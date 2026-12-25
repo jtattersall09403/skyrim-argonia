@@ -11,58 +11,6 @@
  "goods": [],
  "containers": [
   {
-   "ref": "LAY4BD7C0ED15PLACE",
-   "space": "DockTavern",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "thorn.household.DockTavern",
-   "why": "the cask for tomorrow: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
-   ]
-  },
-  {
-   "ref": "LAY6C73FB8C95PLACE",
-   "space": "DockTavern",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "thorn.household.DockTavern",
-   "why": "the cask that is open: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
-   ]
-  },
-  {
    "ref": "LAYCBED820AD6PLACE",
    "space": "DockTavern",
    "kind": "chest",
@@ -114,16 +62,3324 @@
     "person": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
     "why": "it is their own chest"
    }
+  },
+  {
+   "ref": "LAY531AADB1ECPLACE",
+   "space": "Canal16",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal16",
+   "why": "what belonged to a parent: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.MJED5K3792JKBY9KM4JVK33CZS"
+   ]
+  },
+  {
+   "ref": "LAYE0AC2AF94APLACE",
+   "space": "Canal16",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    }
+   ],
+   "owner_household": "thorn.household.Canal16",
+   "why": "smoked fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.MJED5K3792JKBY9KM4JVK33CZS"
+   ]
+  },
+  {
+   "ref": "LAYFA0DED8CC7PLACE",
+   "space": "Canal17",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 10,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.Canal17",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.4ZFAXGBYVM73Q811M0Y78BYGM0"
+   ]
+  },
+  {
+   "ref": "LAY5A9C204C2BPLACE",
+   "space": "Canal17",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.Canal17",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.4ZFAXGBYVM73Q811M0Y78BYGM0"
+   ]
+  },
+  {
+   "ref": "LAY9A3742ADF5PLACE",
+   "space": "Canal17",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 4,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "thorn.household.Canal17",
+   "why": "rice beer: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.4ZFAXGBYVM73Q811M0Y78BYGM0"
+   ]
+  },
+  {
+   "ref": "LAYAFE236B11EPLACE",
+   "space": "Canal23Stilt",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 5,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    }
+   ],
+   "owner_household": "thorn.household.Canal23Stilt",
+   "why": "other people's purses, an Adept lock: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.00Q5H521934VCD0D1ZGN94EVSQ"
+   ]
+  },
+  {
+   "ref": "LAY604BFC122BPLACE",
+   "space": "Canal25",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.Canal25",
+   "why": "an old marriage chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAY02A84A90FDPLACE",
+   "space": "Canal25",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.Canal25",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAYE714FA8BC7PLACE",
+   "space": "Canal25",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal25",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAY3DC1B7954DPLACE",
+   "space": "Canal25",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal25",
+   "why": "water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAYAFF068A6F7PLACE",
+   "space": "Canal25",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 5,
+     "why": "drawn off for the week"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.Canal25",
+   "why": "rice beer: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAY9F87091DFDPLACE",
+   "space": "Cardruhn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 280,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFC6",
+     "count": 1,
+     "why": "an alchemist's book"
+    }
+   ],
+   "owner_household": "thorn.household.Cardruhn",
+   "why": "the family chest, an Expert lock: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M"
+   ]
+  },
+  {
+   "ref": "LAY553B8271D2PLACE",
+   "space": "DockTavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAY27EFD67549PLACE",
+   "space": "DockTavern",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAY7CE81DD305PLACE",
+   "space": "HideStore",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "filled when the boats come: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAY632C0E2012PLACE",
+   "space": "HideStore",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "filled when the boats come: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAYF0526EBF82PLACE",
+   "space": "HideStore",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "the next one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAY6C87EC1024PLACE",
+   "space": "HideStore",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "the next one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAYD89E71EDF6PLACE",
+   "space": "HideStore",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 100,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAYC9FD85DC5FPLACE",
+   "space": "HideStore",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAYD46C235E5BPLACE",
+   "space": "MerchantHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 30,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAYA275E4B369PLACE",
+   "space": "MerchantHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "table linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAY7844E34658PLACE",
+   "space": "MerchantHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "table linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAYC2BF7C4AB4PLACE",
+   "space": "MerchantHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "table linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAYBBB3EF8307PLACE",
+   "space": "MerchantHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "salt fish: sold this morning, not yet fetched: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAY17B8634BB2PLACE",
+   "space": "MerchantHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 2,
+     "why": "resin, sealed"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "resin, sealed: sold this morning, not yet fetched: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAY2F1A7295F9PLACE",
+   "space": "MerchantHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
+   ]
+  },
+  {
+   "ref": "LAY91565D7980PLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877B1",
+     "count": 1,
+     "why": "a silver ring set with a ruby"
+    },
+    {
+     "item": "Skyrim.esm:01397E",
+     "count": 1,
+     "why": "taken off somebody"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 4,
+     "why": "taken off a thief"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "why": "waiting for its owner to be found"
+    }
+   ],
+   "lock": "Adept",
+   "owner_faction": "thorn.guard",
+   "why": "seized weapons; the watch has the key: best tier T3, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9004856AEAPLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 25,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY220578485CPLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY32AAE87827PLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.guard",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY36234D1C16PLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.guard",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA786020142PLACE",
+   "space": "OldKeep",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.guard",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY63F290866EPLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the night walk"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "for a cut"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "kit nobody has claimed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAB6D7B79CCPLACE",
+   "space": "OldKeep",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the night walk"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "for a cut"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "kit nobody has claimed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY2D0EA2DC96PLACE",
+   "space": "ResinShop",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 60,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.ResinShop",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5"
+   ]
+  },
+  {
+   "ref": "LAYAF8C3544C7PLACE",
+   "space": "ResinShop",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.ResinShop",
+   "why": "an old marriage chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5"
+   ]
+  },
+  {
+   "ref": "LAYC409F57554PLACE",
+   "space": "ResinShop",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.ResinShop",
+   "why": "table linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5"
+   ]
+  },
+  {
+   "ref": "LAY3016ACF54APLACE",
+   "space": "ResinShopReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "table linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYCB33C8C7A3PLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "rice given by the gangs: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAY2FBF782129PLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 20,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAYA2C0DE00DAPLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAY55B9BD177FPLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAYA3F5DFCDD6PLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "the same again, by the other wall: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAY4361A19B2CPLACE",
+   "space": "StoneMarket",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal09",
+   "why": "proof weights for barrels: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9"
+   ]
+  },
+  {
+   "ref": "LAYDD4A1770B7PLACE",
+   "space": "StoneMarket",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 2,
+     "why": "resin, sealed"
+    }
+   ],
+   "owner_household": "thorn.household.Canal09",
+   "why": "resin, sealed: waiting for the balance: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9"
+   ]
+  },
+  {
+   "ref": "LAY5AAF73082FPLACE",
+   "space": "ThornPalace",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:1C6F52",
+     "count": 3,
+     "why": "for the table"
+    },
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 2,
+     "why": "a bottle put by"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "rice wine for the table: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY463ACA68F7PLACE",
+   "space": "ThornPalace",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "the next one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYC4F193EFA6PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 310,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY27E74D376BPLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYE113AD0DB5PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY17D29F537APLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:086670",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY5C40BCD283PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYDA89B1A614PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "the household's tools and spare lamps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY4D837DD526PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the night walk"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "for a cut"
+    }
+   ],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "kit nobody has claimed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY8A8988B5E9PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "what belonged to a parent: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY259440E901PLACE",
+   "space": "TollClerk",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.TollClerk",
+   "why": "an old marriage chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D"
+   ]
+  },
+  {
+   "ref": "LAY0C828D5598PLACE",
+   "space": "TollClerk",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.TollClerk",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D"
+   ]
+  },
+  {
+   "ref": "LAY91D3A5C3CEPLACE",
+   "space": "TollClerk",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 15,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.TollClerk",
+   "why": "private papers; the toll clerk's household has the key: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY9BA734A1CEPLACE",
+   "space": "TollClerk",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TollClerk",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D"
+   ]
+  },
+  {
+   "ref": "LAYE038700276PLACE",
+   "space": "TollClerkReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 35,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "forty years of tolls, and the interest Publius Voren took, in a locked chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE6E9F7FB03PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "filled when the boats come: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAYEF5E6A4A62PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1D8",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "an old marriage chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY76740279EAPLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY0FC67E919CPLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0261C0",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "clothes: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY20EC679068PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY94C8828C04PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY2C715DE541PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY48D59AF23CPLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY8100FF5016PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "the household's tools and spare lamps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY2E228C1724PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY00377DD3D4PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAYD8175E296BPLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY2DE00F376BPLACE",
+   "space": "WestForge",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.WestForge",
+   "why": "water, always: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ]
+  },
+  {
+   "ref": "LAYC775FA5E49PLACE",
+   "space": "WestForge",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.WestForge",
+   "why": "the next one: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ]
+  },
+  {
+   "ref": "LAY42AB5789B8PLACE",
+   "space": "WestForge",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 65,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.WestForge",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ]
+  },
+  {
+   "ref": "LAY21B8E0666EPLACE",
+   "space": "WestForge",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.WestForge",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ]
+  },
+  {
+   "ref": "LAY54C06E739EPLACE",
+   "space": "WestForge",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 2,
+     "why": "wood for the next burning"
+    }
+   ],
+   "owner_household": "thorn.household.WestForge",
+   "why": "charcoal: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ]
+  },
+  {
+   "ref": "LAY85B4EA83DEPLACE",
+   "space": "Canal04",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9DC91ADA56PLACE",
+   "space": "Canal16",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal16",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.MJED5K3792JKBY9KM4JVK33CZS"
+   ]
+  },
+  {
+   "ref": "LAYAA4E44E357PLACE",
+   "space": "Canal25",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal25",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAYF7592487DBPLACE",
+   "space": "Canal25",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal25",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAY2AA84B9B87PLACE",
+   "space": "DockTavern",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAYEB7183D4AFPLACE",
+   "space": "DockTavern",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAY059C44CF38PLACE",
+   "space": "HideStore",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAY7CF986FF8EPLACE",
+   "space": "HideStore",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAY630226672DPLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAY6C94A10257PLACE",
+   "space": "ThornPalace",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYD0DA0151B8PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYD990C45C69PLACE",
+   "space": "ThornPalace",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYE74298A672PLACE",
+   "space": "ThornPalace",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
   }
  ],
  "loose": [
   {
-   "id": "LAY9A260A0538PLACE",
-   "space": "DockTavern",
+   "id": "LAYAF985EC246PLACE",
+   "space": "Canal16",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal16",
+   "why": "laid out by the furnishing run: dough at the stone end, fish at the other. Here: a ladle across the pot, salt in a shell and a spoon in the honey"
+  },
+  {
+   "id": "LAYE5C1041286PLACE",
+   "space": "Canal16",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal16",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY09BFDC1E55PLACE",
+   "space": "Canal23Stilt",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYAA642BC19FPLACE",
+   "space": "Canal23Stilt",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYB08CBBAAFBPLACE",
+   "space": "Canal23Stilt",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYCBFC272283PLACE",
+   "space": "Canal23Stilt",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY093FD834DDPLACE",
+   "space": "Canal25",
+   "item": "King of the Murkmire.esp:030639",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: things to be settled across the counter"
+  },
+  {
+   "id": "LAY26F401DF15PLACE",
+   "space": "Canal25",
+   "item": "Skyrim.esm:02E4F4",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: things to be settled across the counter"
+  },
+  {
+   "id": "LAY35CA3CEEBBPLACE",
+   "space": "Canal25",
+   "item": "Skyrim.esm:02E4F4",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: pieces are looked at under the window"
+  },
+  {
+   "id": "LAY44C95C6C0CPLACE",
+   "space": "Canal25",
+   "item": "Journey to Baan Malur.esp:0EFE64",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: pieces are looked at under the window"
+  },
+  {
+   "id": "LAY5A31DD96F6PLACE",
+   "space": "Canal25",
+   "item": "Journey to Baan Malur.esp:0EFE64",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: things to be settled across the counter"
+  },
+  {
+   "id": "LAY8DBEB6C5A9PLACE",
+   "space": "Canal25",
+   "item": "Journey to Baan Malur.esp:0E5633",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: pieces are looked at under the window"
+  },
+  {
+   "id": "LAYA348A860E1PLACE",
+   "space": "Canal25",
+   "item": "Journey to Baan Malur.esp:0E5633",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: pieces are looked at under the window"
+  },
+  {
+   "id": "LAYB1866CCE84PLACE",
+   "space": "Canal25",
+   "item": "Skyrim.esm:02E4F4",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: pieces are looked at under the window"
+  },
+  {
+   "id": "LAYD0DF50B7B3PLACE",
+   "space": "Canal25",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "thorn.SKNAZSEH7EF0086AKFTPDR8DJ0",
+   "why": "laid out by the furnishing run: ash, a candle and something the dead liked. Here: a lock of flax in a dish, amber and honey"
+  },
+  {
+   "id": "LAY53F3F10C26PLACE",
+   "space": "HideStore",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: stores"
+  },
+  {
+   "id": "LAY79B235E7C0PLACE",
+   "space": "HideStore",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a flask of something stronger than it looks, a hide with a brand cut out and a cracked jar"
+  },
+  {
+   "id": "LAYC514A59CCBPLACE",
+   "space": "HideStore",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: odd lots, each on its own board. Here: a saucer of buttons' shell, a flower in a bottle, a jug of water and a lump of wax"
+  },
+  {
+   "id": "LAYF0D38DCDFDPLACE",
+   "space": "HideStore",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a flask of something stronger than it looks, a hide with a brand cut out and a cracked jar"
+  },
+  {
+   "id": "LAYFB44B6061CPLACE",
+   "space": "HideStore",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: odd lots, each on its own board. Here: a saucer of buttons' shell, a flower in a bottle, a jug of water and a lump of wax"
+  },
+  {
+   "id": "LAY03BEA5254CPLACE",
+   "space": "MerchantHall",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_person": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "why": "laid out by the furnishing run: a bargain is finished sitting down. Here: wax, two colours, a broker's silver cup and a quill"
+  },
+  {
+   "id": "LAY6CFD82B41APLACE",
+   "space": "MerchantHall",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_person": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "why": "laid out by the furnishing run: a bargain is finished sitting down. Here: wax, two colours, a broker's silver cup and a quill"
+  },
+  {
+   "id": "LAYE1A6A5CFA4PLACE",
+   "space": "MerchantHall",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "why": "laid out by the furnishing run: mending, and the lamp for it. Here: a knife, a jar with a stopper and a glove"
+  },
+  {
+   "id": "LAYE5C9A87874PLACE",
+   "space": "MerchantHall",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_person": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "why": "laid out by the furnishing run: a bargain is finished sitting down. Here: wax, two colours, a broker's silver cup and a quill"
+  },
+  {
+   "id": "LAYFBF5F7945BPLACE",
+   "space": "MerchantHall",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY173D581437PLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: what is asked for most often. Here: a pipe, a glove, a coin or two and a knife"
+  },
+  {
+   "id": "LAY1AF8D53A0APLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: what is asked for most often. Here: a pipe, a glove, a coin or two and a knife"
+  },
+  {
+   "id": "LAY31C4FD4A42PLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: what is asked for most often. Here: a pipe, a glove, a coin or two and a knife"
+  },
+  {
+   "id": "LAYBE21810E75PLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: what is asked for most often. Here: a pipe, a glove, a coin or two and a knife"
+  },
+  {
+   "id": "LAYD6F807444DPLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: what is asked for most often. Here: a pipe, a glove, a coin or two and a knife"
+  },
+  {
+   "id": "LAYD7C85A8A76PLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: bounties are paid here. Here: a report with a boot print on it, a dagger marked as evidence and a register"
+  },
+  {
+   "id": "LAYDC7DD43F9EPLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: what is asked for most often. Here: a pipe, a glove, a coin or two and a knife"
+  },
+  {
+   "id": "LAY01C220C4ECPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY02CC589B8DPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY069C938E81PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY07A102C908PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAY07ED361A99PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a coil of cord, a saw and a broken hinge"
+  },
+  {
+   "id": "LAY1088B4FEC6PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADF",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY12988A6373PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAY13938B734EPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY14EB57E09FPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:039BE8",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY27AD8B3D81PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADF",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: the seller stands behind"
+  },
+  {
+   "id": "LAY29B3D221E8PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: the seller stands behind"
+  },
+  {
+   "id": "LAY2C2C0B80FBPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE0",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY37682648B0PLACE",
+   "space": "ResinShop",
    "item": "Skyrim.esm:03EADE",
    "count": 1,
-   "owner_person": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAY46F5851AD0PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADF",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
    "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY498E5ED5D9PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAY521964E711PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY521EBB00C2PLACE",
+   "space": "ResinShop",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a spoon nobody may eat with, a small knife for tapping bark and a feather"
+  },
+  {
+   "id": "LAY535D3652D4PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:039BE8",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY545DF16E00PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a coil of cord, a saw and a broken hinge"
+  },
+  {
+   "id": "LAY54E4472F26PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY5697CB36CEPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a coil of cord, a saw and a broken hinge"
+  },
+  {
+   "id": "LAY600B342875PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:039BE8",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY6727E89114PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAY67E8F77AF3PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY6BD0BBAAF9PLACE",
+   "space": "ResinShop",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: ash, a candle and something the dead liked. Here: amber, a feather and a flower"
+  },
+  {
+   "id": "LAY6E12E51665PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:039BE8",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY6FDC95D64BPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY70BB5922D1PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY711FDC2C97PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY753C40B3BAPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAY7AC989DEA4PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a coil of cord, a saw and a broken hinge"
+  },
+  {
+   "id": "LAY7F4A251752PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY87341CC1D5PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE1",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY89E62125EAPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a coil of cord, a saw and a broken hinge"
+  },
+  {
+   "id": "LAY8C6775A01FPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:039BE8",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYA09982FF93PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAYA538F646B0PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYACB54FE1CFPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a leaf for each ailment, pegs, freshly cut and gloves"
+  },
+  {
+   "id": "LAYB15CCC016APLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE3",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYBAC850FFF7PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADF",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: the seller stands behind"
+  },
+  {
+   "id": "LAYBF03CC1662PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE0",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYC0111175BDPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADF",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYC0B1CEC2ABPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYC7F0714A4EPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYC9F32AA6D5PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYCC9EC45C90PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:039BE8",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYD160B918A4PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYD6F795DE55PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYDE95E292CFPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYEBE967588DPLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYEEDA279A73PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:065A64",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: lamps and lamp glass"
+  },
+  {
+   "id": "LAYF98A82B3C3PLACE",
+   "space": "ResinShop",
+   "item": "Skyrim.esm:03EAE7",
+   "count": 1,
+   "owner_person": "thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5",
+   "why": "laid out by the furnishing run: repairs, and anything that needs the vice. Here: a coil of cord, a saw and a broken hinge"
+  },
+  {
+   "id": "LAY3FA978BD7EPLACE",
+   "space": "ResinShopReturn1",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: orders, one board to each customer. Here: a rag stiff with wax, twine and gloves"
+  },
+  {
+   "id": "LAY9D3114F88BPLACE",
+   "space": "ResinShopReturn1",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: a game is left standing here for days. Here: a small lamp, an amber drop and a book with its place kept"
+  },
+  {
+   "id": "LAYBE4BA50903PLACE",
+   "space": "ResinShopReturn1",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: a game is left standing here for days. Here: a small lamp, an amber drop and a book with its place kept"
+  },
+  {
+   "id": "LAYDEFBBE11F6PLACE",
+   "space": "ResinShopReturn1",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: orders, one board to each customer. Here: a rag stiff with wax, twine and gloves"
+  },
+  {
+   "id": "LAYEFB90C0BDCPLACE",
+   "space": "ResinShopReturn1",
+   "item": "Skyrim.esm:01AFC5",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAYFF275456A0PLACE",
+   "space": "ResinShopReturn1",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a bucket of bark, a hat against the drips and a lump of wax"
+  },
+  {
+   "id": "LAYFF436CD4DEPLACE",
+   "space": "ResinShopReturn1",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: orders, one board to each customer. Here: a rag stiff with wax, twine and gloves"
+  },
+  {
+   "id": "LAYE4BC69823BPLACE",
+   "space": "SaintRoris",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_person": "thorn.EEK3SB4R72F989BA402HZ5RW2T",
+   "why": "laid out by the furnishing run: what visitors leave: candles, fruit, a coin. Here: a knife that was theirs, a feather and ash in a silver bowl"
+  },
+  {
+   "id": "LAY471F13541FPLACE",
+   "space": "SaintRorisReturn1",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+   "why": "laid out by the furnishing run: the saint's days, a robe for each. Here: a book with its place kept, a leather strap and a saucer of buttons' shell"
+  },
+  {
+   "id": "LAYB102E1C0DEPLACE",
+   "space": "SaintRorisReturn1",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+   "why": "laid out by the furnishing run: everything for the pot is cut here. Here: carrots with the earth on, a gourd, halved and snails' shells in a bowl"
+  },
+  {
+   "id": "LAY036B8726D8PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B46",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY10E0C2877CPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: carved panels and stone beads"
+  },
+  {
+   "id": "LAY1695EA9D3FPLACE",
+   "space": "StoneMarket",
+   "item": "PrvtI_ArgonianWeapons.esp:00082B",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAY1D6E14AC37PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY1E57864EA0PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY2270D6A670PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY2273BF9AC4PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ADA1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAY257785A10APLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY2EE02EF786PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B46",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY31C516CCA1PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAY36BFFFF76BPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: carved panels and stone beads"
+  },
+  {
+   "id": "LAY3C58675514PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY3D02891FCAPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B46",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAY3D2010AA99PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAY42766CDB48PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAY432648C672PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY53C75AC76BPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY5B5F3BABA0PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAY648AC88A8DPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAY64D73D0C32PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAY6515EDAE2DPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY67F639398BPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAY68B99DF033PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAY6F6CE03317PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY702780427CPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: carved panels and stone beads"
+  },
+  {
+   "id": "LAY79AF43BD65PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ADA1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY7C10C5CB1EPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAY8839AD65E7PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY8C7C9C6EF0PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ADA1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAY90987DD157PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAY9ABB41BD9DPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAY9E02318061PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B46",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYA2933364E6PLACE",
+   "space": "StoneMarket",
+   "item": "PrvtI_ArgonianWeapons.esp:00082B",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYA3E7EAF47CPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAYA76C377F31PLACE",
+   "space": "StoneMarket",
+   "item": "PrvtI_ArgonianWeapons.esp:000828",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYAADB693C26PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYAEDDDC3B95PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYB1F961B68BPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9F",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYB2ACFF3ED7PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYB55CCF7BFDPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYB85D07E049PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYB982A83DD9PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYBABD4CD4F7PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYBBF56F8BA5PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYC07BB63751PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ADA1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYC3D80E4A01PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYD55489D099PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: pots, stacked by size"
+  },
+  {
+   "id": "LAYD70682D4EEPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYDCD1270DE7PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ADA1",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAYE45CF9706EPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05AD9E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAYE5F6D81EABPLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B42",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: carved panels and stone beads"
+  },
+  {
+   "id": "LAYE98C5338A1PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B46",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAYFC8677CE90PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:063B46",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: dearer things, higher up"
+  },
+  {
+   "id": "LAYFEFA60C6A1PLACE",
+   "space": "StoneMarket",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: the weigher's counter"
+  },
+  {
+   "id": "LAYF635A9F1B5PLACE",
+   "space": "TearFactors",
+   "item": "Skyrim.esm:0B91D7",
+   "count": 1,
+   "owner_person": "thorn.0R2RRMNEVAYS2AKVX5Z1JET325",
+   "why": "laid out by the furnishing run: the lodging's keeper"
+  },
+  {
+   "id": "LAY14222EB33CPLACE",
+   "space": "ThornPalace",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a clerk takes down each petition. Here: a gem given as a gift, a certificate of birth and a rolled chart"
+  },
+  {
+   "id": "LAY159FF59E01PLACE",
+   "space": "ThornPalace",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a game is left standing here for days. Here: a spoon, a leather strap and a shell"
+  },
+  {
+   "id": "LAY16BD81AB36PLACE",
+   "space": "ThornPalace",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: small things in daily use. Here: an amber drop, a feather and a peg"
+  },
+  {
+   "id": "LAY7AEE763E16PLACE",
+   "space": "ThornPalace",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a clerk takes down each petition. Here: a glove for hawking and a feather, a map of field and ditch and a petition"
+  },
+  {
+   "id": "LAY911A844A5APLACE",
+   "space": "ThornPalace",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a game is left standing here for days. Here: a spoon, a leather strap and a shell"
+  },
+  {
+   "id": "LAY9604F39AFAPLACE",
+   "space": "ThornPalace",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a clerk takes down each petition. Here: a gem given as a gift, a certificate of birth and a rolled chart"
+  },
+  {
+   "id": "LAYA83E593452PLACE",
+   "space": "ThornPalace",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: small things in daily use. Here: an amber drop, a feather and a peg"
+  },
+  {
+   "id": "LAYE3BE4CFAD5PLACE",
+   "space": "ThornPalace",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a game is left standing here for days. Here: a spoon, a leather strap and a shell"
+  },
+  {
+   "id": "LAYFC2EEA1810PLACE",
+   "space": "ThornPalace",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "thorn.household.ThornPalace",
+   "why": "laid out by the furnishing run: a clerk takes down each petition. Here: a gem given as a gift, a certificate of birth and a rolled chart"
+  },
+  {
+   "id": "LAY0E65FE1842PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:0965AD",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY45CBD765F2PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:01B023",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY4FA7204279PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:01B023",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY8732BEAFA3PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:01B023",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYA81982D645PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:0965AD",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYA8FC7209CDPLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:0965AD",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYC3F5DEF1E3PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:0965AD",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAYD3D69B3129PLACE",
+   "space": "TollClerk",
+   "item": "Skyrim.esm:0965AD",
+   "count": 1,
+   "owner_person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "why": "laid out by the furnishing run: the week's best, at the height of a hand"
+  },
+  {
+   "id": "LAY597485DD91PLACE",
+   "space": "TollClerkReturn1",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a ball of twine, soap in a dish and an amber drop"
+  },
+  {
+   "id": "LAY8E78E284D5PLACE",
+   "space": "TollClerkReturn1",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a ball of twine, soap in a dish and an amber drop"
+  },
+  {
+   "id": "LAY96F5EE1629PLACE",
+   "space": "TollClerkReturn1",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: small things in daily use. Here: a ball of twine, soap in a dish and an amber drop"
+  },
+  {
+   "id": "LAY194D75C739PLACE",
+   "space": "Vicecanons_1",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: both claimants see each other and the factor. Here: a dagger with a ticket on it, a petition for a ditch and a letter half written"
+  },
+  {
+   "id": "LAY44D4BA1374PLACE",
+   "space": "Vicecanons_1",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: both claimants see each other and the factor. Here: a dagger with a ticket on it, a petition for a ditch and a letter half written"
+  },
+  {
+   "id": "LAYCC6FF1D5AEPLACE",
+   "space": "Vicecanons_1",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: both claimants see each other and the factor. Here: a dagger with a ticket on it, a petition for a ditch and a letter half written"
+  },
+  {
+   "id": "LAY1AE7FE510EPLACE",
+   "space": "Votives",
+   "item": "Skyrim.esm:09659B",
+   "count": 1,
+   "owner_person": "thorn.N5WFNQZG8VCCCN4AXSBHFS32NV",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
+  },
+  {
+   "id": "LAY98DA9AD092PLACE",
+   "space": "Votives",
+   "item": "Skyrim.esm:09659B",
+   "count": 1,
+   "owner_person": "thorn.N5WFNQZG8VCCCN4AXSBHFS32NV",
+   "why": "laid out by the furnishing run: goods a buyer may pick up"
   }
  ],
  "possessions": [

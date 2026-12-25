@@ -17354,6 +17354,24 @@
    "never": false
   },
   {
+   "id": "Skyrim.esm:01AFC5",
+   "form_key": "01AFC5:Skyrim.esm",
+   "plugin": "Skyrim.esm",
+   "edid": "SkillAlchemy2",
+   "name": null,
+   "record": "BOOK",
+   "item_kind_id": "skill-book",
+   "value": 55,
+   "material": null,
+   "material_id": null,
+   "power_kind": null,
+   "power": null,
+   "stock_tier_id": "T1",
+   "enchanted": false,
+   "significant": true,
+   "never": false
+  },
+  {
    "id": "Skyrim.esm:01AFC6",
    "form_key": "01AFC6:Skyrim.esm",
    "plugin": "Skyrim.esm",

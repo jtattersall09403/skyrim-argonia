@@ -1,13 +1,12 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-24T21:02:31Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-24T23:24:19Z",
+ "by": "furnishing, Thorn",
  "items": {
   "furnishing": {
    "pct": 0,
-   "why": "its four rooms wait for the rebuilt fort",
-   "from": "newworld/places/fort-thornmoth/STATE.md:10",
-   "at": "2026-12-24T21:02:31Z"
+   "why": "its four rooms wait for the rebuilt fort's rooms",
+   "at": "2026-12-24T23:24:19Z"
   },
   "people": {
    "pct": 95,
@@ -35,15 +34,34 @@
   },
   "law": {
    "pct": 75,
-   "why": "its cell waits for the rebuilt fort",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:21",
-   "at": "2026-12-24T21:01:58Z"
+   "why": "the cell's bedroll and the jail step wait for the new rooms",
+   "at": "2026-12-24T23:23:56Z"
   },
   "build": {
    "pct": 80,
    "why": "built with Thorn; to be built again with the new fort",
    "from": "~/.argonia/state/thorn-intake-dec24.md:23",
    "at": "2026-12-24T21:01:58Z"
+  },
+  "outside": {
+   "pct": 50,
+   "why": "the old outside stands in our files; the owner called it basic and the kit is making it again (PR 14, no hand-over yet)",
+   "at": "2026-12-24T23:23:56Z"
+  },
+  "rooms": {
+   "pct": 50,
+   "why": "four rooms with paired doors from the old kit; the new ones have no hand-over",
+   "at": "2026-12-24T23:23:56Z"
+  },
+  "stock": {
+   "pct": 60,
+   "why": "its ten people's possessions and one trader; no containers or goods until its rooms are furnished",
+   "at": "2026-12-24T23:23:56Z"
+  },
+  "quests": {
+   "none": true,
+   "why": "no quest places a thing or a person here",
+   "at": "2026-12-24T23:23:56Z"
   }
  }
 }

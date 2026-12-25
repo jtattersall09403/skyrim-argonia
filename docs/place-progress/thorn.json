@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-24T21:01:58Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-25T00:54:02Z",
+ "by": "furnishing, Thorn",
  "items": {
   "outside": {
    "pct": 85,
@@ -16,10 +16,9 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "furnishing": {
-   "pct": 5,
-   "why": "the Dock Tavern only",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:22",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 25,
+   "why": "23 of 87 rooms furnished and landing now; 9 in the next run, 55 come in batches of ten with the kit's newer rooms",
+   "at": "2026-12-25T00:54:02Z"
   },
   "people": {
    "pct": 95,
@@ -46,10 +45,9 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "one heap by the palace wall to look at",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:18",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 93,
+   "why": "land stands in spikes at the foot of some walls; being cured",
+   "at": "2026-12-24T23:23:57Z"
   },
   "records": {
    "pct": 95,
@@ -59,7 +57,7 @@
   },
   "law": {
    "pct": 75,
-   "why": "the Owing stands; the fort’s cell waits for the rebuilt fort",
+   "why": "the Owing stands; the fort\u2019s cell waits for the rebuilt fort",
    "from": "~/.argonia/state/thorn-intake-dec24.md:21",
    "at": "2026-12-24T21:01:58Z"
   },
