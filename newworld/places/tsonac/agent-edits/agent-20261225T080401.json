@@ -1,0 +1,5247 @@
+{
+ "save_id": "agent-20261225T080401",
+ "place_id": "tsonac",
+ "name": "Tsonac: the Xanmeer hall: benches for who listens, the council table, a runner",
+ "at": "2026-12-25T08:04:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY067019A627PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY067019A627PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -11.52,
+     662.16,
+     -331.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.30651
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY08A90EAADFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY08A90EAADFPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     222.04,
+     738.92,
+     64.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02646
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY08AD6B518DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY08AD6B518DPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     208.85,
+     909.34,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.19431
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY0D74AEB96APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0D74AEB96APLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     211.54,
+     732.62,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44557
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY0F946D9D36PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0F946D9D36PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     193.0,
+     293.13,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66423
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY101487C02DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY101487C02DPLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     427.27,
+     906.66,
+     61.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20267
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY101B6EEAEAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY101B6EEAEAPLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     169.61,
+     280.28,
+     65.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY10F92FEC38PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY10F92FEC38PLACE",
+    "base": "King of the Murkmire.esp:19DFC9",
+    "kind": "clutter",
+    "pos": [
+     519.64,
+     242.36,
+     -264.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.20206
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY12170E3502PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY12170E3502PLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     255.53,
+     914.91,
+     61.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.32021
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY139D049D1EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY139D049D1EPLACE",
+    "base": "King of the Murkmire.esp:0259E4",
+    "kind": "furniture",
+    "pos": [
+     264.34,
+     739.55,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one for each quarter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY1576EB6B6CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1576EB6B6CPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     213.64,
+     824.32,
+     64.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05581
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY1DD2E692F4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1DD2E692F4PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     413.2,
+     899.5,
+     60.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY1E5291A520PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1E5291A520PLACE",
+    "base": "King of the Murkmire.esp:095FB8",
+    "kind": "clutter",
+    "pos": [
+     275.87,
+     224.0,
+     37.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.9355
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fruit under the first lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY2413A94B59PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2413A94B59PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     203.48,
+     223.85,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.11343
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY2F750A9D92PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2F750A9D92PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     385.2,
+     906.5,
+     60.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72509
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY30A4C980CAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY30A4C980CAPLACE",
+    "base": "Skyrim.esm:05F222",
+    "kind": "clutter",
+    "pos": [
+     812.74,
+     96.88,
+     -383.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY30A4C980CAPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY30A4C980CAPLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     811.74,
+     91.38,
+     -300.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05F222 carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY3775E0318APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3775E0318APLACE",
+    "base": "Skyrim.esm:063B45",
+    "kind": "clutter",
+    "pos": [
+     1185.17,
+     223.39,
+     57.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07428
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a gem in a cup",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY3BE7078241PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3BE7078241PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     203.21,
+     262.08,
+     65.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY43DC76EC8FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY43DC76EC8FPLACE",
+    "base": "King of the Murkmire.esp:080CB0",
+    "kind": "clutter",
+    "pos": [
+     275.17,
+     800.08,
+     25.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.72006
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a carved fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY458F3B8E73PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY458F3B8E73PLACE",
+    "base": "King of the Murkmire.esp:080CB0",
+    "kind": "clutter",
+    "pos": [
+     91.93,
+     552.62,
+     -352.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.24117
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp left burning by somebody",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY48A2BE05CFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY48A2BE05CFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     152.85,
+     908.13,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.10198
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY527F2ACA8FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY527F2ACA8FPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     215.04,
+     843.92,
+     63.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.37404
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY553C588416PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY553C588416PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     166.81,
+     245.28,
+     65.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.35932
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY5741D17957PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5741D17957PLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     193.18,
+     783.08,
+     63.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.58605
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY5A4D3F7DB5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5A4D3F7DB5PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     15.68,
+     590.17,
+     58.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31678
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY5B5308BABFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5B5308BABFPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     182.13,
+     757.29,
+     63.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95291
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY5EC4CE3B43PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5EC4CE3B43PLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     350.37,
+     914.86,
+     61.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.32961
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY66918CD725PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY66918CD725PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -23.62,
+     692.13,
+     -332.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.98065
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY67A82D38F2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY67A82D38F2PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     226.94,
+     839.72,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY6AF92E1C88PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6AF92E1C88PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     343.2,
+     899.5,
+     60.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92632
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY6EFABCB56CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6EFABCB56CPLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     151.34,
+     825.72,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65591
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY716BA10F40PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY716BA10F40PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     234.46,
+     157.11,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24421
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY72DFC97907PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY72DFC97907PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     224.14,
+     729.12,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY733B85E5F8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY733B85E5F8PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     187.04,
+     825.02,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY77380C4111PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY77380C4111PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "kind": "clutter",
+    "pos": [
+     114.55,
+     943.32,
+     -286.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.46134
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY79B7CDEA85PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY79B7CDEA85PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     297.82,
+     912.38,
+     60.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75933
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY8368AB148BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8368AB148BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     159.04,
+     725.62,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03206
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY85F583CB74PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY85F583CB74PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     143.02,
+     899.76,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44826
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY8667F99505PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8667F99505PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     203.14,
+     827.82,
+     64.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.09672
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY8834DDA7D0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8834DDA7D0PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     -43.2,
+     654.14,
+     -332.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.57358
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY8A111AC7DBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8A111AC7DBPLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     258.5,
+     898.1,
+     60.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.53336
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY8C226D075FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8C226D075FPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     195.13,
+     827.87,
+     63.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36756
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY8FEB8A3A81PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8FEB8A3A81PLACE",
+    "base": "King of the Murkmire.esp:19DFC9",
+    "kind": "clutter",
+    "pos": [
+     48.04,
+     650.39,
+     57.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40119
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY942BFF6575PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY942BFF6575PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     160.15,
+     494.57,
+     36.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12121
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an offering",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY942BFF6575PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY942BFF6575PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     160.15,
+     494.57,
+     46.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY95E77022F9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY95E77022F9PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -49.62,
+     683.14,
+     -332.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25579
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAY9A73487569PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9A73487569PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     443.34,
+     692.65,
+     -383.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYA5DD79E460PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA5DD79E460PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     501.68,
+     616.2,
+     -324.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.11386
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the carvings, a lamp and a measuring line",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYA5DD79E460PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYA5DD79E460PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     510.74,
+     666.8,
+     -327.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYA67A90A9C4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA67A90A9C4PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     24.08,
+     643.37,
+     57.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.68095
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYA90E9E8122PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA90E9E8122PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     227.78,
+     168.94,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.9071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYA90E9E8122PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYA90E9E8122PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     222.03,
+     117.85,
+     60.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYA9B641890APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA9B641890APLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     159.04,
+     811.72,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.51752
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYAAFDC561BBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAAFDC561BBPLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     233.94,
+     739.62,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86661
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYAFDB928DD0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAFDB928DD0PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     -44.16,
+     666.7,
+     -332.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.83557
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB2746E7F59PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB2746E7F59PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     -38.02,
+     678.4,
+     -332.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.54154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB31E557913PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB31E557913PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     226.94,
+     753.62,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40268
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB4BBD4DEDDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB4BBD4DEDDPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     185.96,
+     726.24,
+     63.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55804
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB510C15003PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB510C15003PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     26.88,
+     598.57,
+     58.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB6996C78C3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB6996C78C3PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     355.8,
+     900.9,
+     60.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.30532
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB75EB7D07EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB75EB7D07EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     138.8,
+     937.3,
+     -271.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.52693
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYB93DCC59D0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB93DCC59D0PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     275.3,
+     906.5,
+     60.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.6478
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYBB391AA027PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBB391AA027PLACE",
+    "base": "King of the Murkmire.esp:080CB0",
+    "kind": "clutter",
+    "pos": [
+     369.87,
+     580.14,
+     -352.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57503
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the masons turned up: they put it back at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYBB43BF2BD9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBB43BF2BD9PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     365.6,
+     909.3,
+     60.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.52093
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYBE0B632191PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBE0B632191PLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     168.28,
+     907.91,
+     60.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYBFDA9BFA47PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBFDA9BFA47PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     169.59,
+     847.67,
+     63.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07927
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYC71F87CD7APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC71F87CD7APLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     186.56,
+     911.11,
+     60.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYC836A0E650PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC836A0E650PLACE",
+    "base": "King of the Murkmire.esp:0259F5",
+    "kind": "static",
+    "pos": [
+     194.11,
+     222.88,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the plan of the hill lies on it, for settling whose wall goes where",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYC92B4293F9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC92B4293F9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     27.83,
+     655.35,
+     58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.35378
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYC9A1C38724PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC9A1C38724PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     163.79,
+     831.66,
+     64.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD010DA501BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD010DA501BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -32.46,
+     660.57,
+     -332.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.12725
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD205093175PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD205093175PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     155.68,
+     844.92,
+     64.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83344
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD27B3A8DEAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD27B3A8DEAPLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     138.84,
+     913.94,
+     60.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD2EB8CE0CFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD2EB8CE0CFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     55.58,
+     637.77,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.07986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD31D8CBBA1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD31D8CBBA1PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     155.54,
+     224.38,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.48552
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD3282F1A3CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD3282F1A3CPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     150.64,
+     862.12,
+     64.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11938
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD61F4B92A3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD61F4B92A3PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     205.31,
+     180.18,
+     65.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.04095
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD739670AF6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD739670AF6PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     184.9,
+     742.17,
+     63.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22461
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYD8C8B2EB50PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD8C8B2EB50PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     124.85,
+     908.22,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.54689
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYDEE1ABDBF8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDEE1ABDBF8PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     233.94,
+     825.72,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58677
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYE133B6DB0DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE133B6DB0DPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     190.73,
+     802.63,
+     63.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.87239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYE752A7FAA4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE752A7FAA4PLACE",
+    "base": "King of the Murkmire.esp:005C43",
+    "kind": "clutter",
+    "pos": [
+     204.66,
+     760.87,
+     63.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.49078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYE8CF6A5156PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE8CF6A5156PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     161.29,
+     863.33,
+     63.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF0ED5B34A6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF0ED5B34A6PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     261.43,
+     143.94,
+     -0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for whoever says it is his",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF10D11A599PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF10D11A599PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     178.71,
+     738.51,
+     63.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF28D19A88APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF28D19A88APLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     888.89,
+     243.58,
+     -258.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06391
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF2D64A3052PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF2D64A3052PLACE",
+    "base": "King of the Murkmire.esp:098ECC",
+    "kind": "clutter",
+    "pos": [
+     62.5,
+     612.61,
+     60.4
+    ],
+    "rot": [
+     0.05951,
+     5.99038,
+     6.11253
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF3128E28ECPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF3128E28ECPLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     151.34,
+     739.62,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67593
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF384B6874DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF384B6874DPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     19.18,
+     611.87,
+     57.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.58713
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF3B6865C15PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF3B6865C15PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     321.5,
+     909.3,
+     60.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.23066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF45F9395CCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF45F9395CCPLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     403.4,
+     914.9,
+     60.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23953
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF72E59A603PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF72E59A603PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     176.57,
+     267.61,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47738
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the terraces, a measuring line and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYF72E59A603PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYF72E59A603PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     125.48,
+     273.33,
+     60.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYFA325813D3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFA325813D3PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     32.48,
+     583.87,
+     57.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.10974
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYFBFB41129DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFBFB41129DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     514.96,
+     715.05,
+     -383.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYFD85809C5EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFD85809C5EPLACE",
+    "base": "King of the Murkmire.esp:005C43",
+    "kind": "clutter",
+    "pos": [
+     183.25,
+     872.24,
+     63.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4503
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Xanmeer",
+   "id": "LAYFE9526B106PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFE9526B106PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     219.24,
+     834.12,
+     63.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.25471
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9ABD7EF47EPLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     -161.02,
+     998.3,
+     -383.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the brazier",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY139D049D1EPLACE",
+    "base": "King of the Murkmire.esp:0259E7",
+    "kind": "furniture",
+    "pos": [
+     267.18,
+     739.55,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one for each quarter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD6721A3ABBPLACE",
+    "base": "ArgoniaOwn.esp:0F700F",
+    "kind": "static",
+    "pos": [
+     28.92,
+     521.15,
+     -383.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water and lamp oil",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9A73487569PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     443.34,
+     693.35,
+     -383.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30A4C980CAPLACE",
+    "base": "Skyrim.esm:05F222",
+    "kind": "clutter",
+    "pos": [
+     813.67,
+     96.88,
+     -383.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30A4C980CAPLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     812.67,
+     91.38,
+     -300.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05F222 carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFBFB41129DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     514.96,
+     715.75,
+     -383.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY427F0AFA4BPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     173.6,
+     525.5,
+     66.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.99739
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an offering",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY427F0AFA4BPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     173.6,
+     525.5,
+     76.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1BD0B8445APLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     50.52,
+     1019.02,
+     -301.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25528
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "coats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAFDB928DD0PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     119.2,
+     936.6,
+     -287.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.72074
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD010DA501BPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     115.0,
+     1002.4,
+     -287.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76617
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8834DDA7D0PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     203.25,
+     907.96,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.89833
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY95E77022F9PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     192.03,
+     902.4,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB2746E7F59PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     179.24,
+     912.45,
+     60.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55017
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY66918CD725PLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     161.43,
+     913.68,
+     60.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.23418
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY77380C4111PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     213.08,
+     916.33,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27166
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92BFDD4E6EPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     140.24,
+     906.77,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.81933
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEC1AE0DE8EPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     236.34,
+     912.29,
+     60.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.25817
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY48A2BE05CFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     251.5,
+     916.3,
+     60.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78502
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBE0B632191PLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     251.67,
+     900.86,
+     60.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.35579
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY85F583CB74PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     262.7,
+     910.7,
+     60.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.04548
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD27B3A8DEAPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     282.3,
+     907.9,
+     60.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD8C8B2EB50PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     394.3,
+     913.5,
+     60.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.43565
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC71F87CD7APLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     405.5,
+     907.9,
+     60.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY08AD6B518DPLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     384.67,
+     902.26,
+     61.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.36083
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB75EB7D07EPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     364.9,
+     910.7,
+     60.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5511
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF3B6865C15PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     425.1,
+     909.3,
+     60.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.73071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8FEB8A3A81PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     51.16,
+     657.0,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61579
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's business",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY669BB16017PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     519.58,
+     569.18,
+     -324.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.06936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the carvings, a lamp and a measuring line",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY669BB16017PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     505.65,
+     519.69,
+     -327.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A58D1586DPLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     520.55,
+     622.75,
+     -324.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3261
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drawings of the carvings, a lamp and a measuring line",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A58D1586DPLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     571.12,
+     632.02,
+     -327.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Xanmeer",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDEE1ABDBF8PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     233.94,
+     739.62,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58677
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY67A82D38F2PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     226.94,
+     753.62,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAAFDC561BBPLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     192.57,
+     783.17,
+     63.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.34682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB31E557913PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     193.16,
+     801.49,
+     64.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40268
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF3128E28ECPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     196.84,
+     825.72,
+     63.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36756
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8368AB148BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     189.84,
+     819.42,
+     64.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.09672
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6EFABCB56CPLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     190.54,
+     836.22,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA9B641890APLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     224.16,
+     736.31,
+     63.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02646
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5741D17957PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     215.74,
+     732.62,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE133B6DB0DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     216.44,
+     751.52,
+     64.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8C226D075FPLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     231.84,
+     724.22,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44557
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8667F99505PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     160.44,
+     864.22,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY733B85E5F8PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     149.24,
+     864.22,
+     64.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11938
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY08A90EAADFPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     218.62,
+     832.84,
+     63.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.25471
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY72DFC97907PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     211.54,
+     841.12,
+     64.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05581
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE752A7FAA4PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     221.34,
+     825.72,
+     63.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.37404
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D74AEB96APLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     184.9,
+     742.17,
+     63.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22461
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8CF6A5156PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     178.71,
+     738.51,
+     63.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD3282F1A3CPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     196.84,
+     750.12,
+     63.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55804
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFE9526B106PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     186.33,
+     727.19,
+     63.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95291
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 151,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1576EB6B6CPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     156.21,
+     845.18,
+     63.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83344
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 152,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAY527F2ACA8FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     151.16,
+     832.25,
+     64.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07927
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 153,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD739670AF6PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     166.82,
+     848.44,
+     63.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 154,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF10D11A599PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     173.74,
+     861.42,
+     66.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.23569
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 155,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Xanmeer",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB4BBD4DEDDPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     160.45,
+     874.19,
+     63.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.02179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Xanmeer",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 156,
+   "stroke": 1,
+   "at": "2026-12-25T08:04:01Z"
+  }
+ ]
+}
