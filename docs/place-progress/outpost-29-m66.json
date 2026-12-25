@@ -1,0 +1,22 @@
+{
+ "place": "outpost-29-m66",
+ "items": {
+  "people": {
+   "pct": 90,
+   "why": "four wardens with beds, days, stock and a sheet each",
+   "at": "2026-12-25T05:01:15Z"
+  },
+  "talk": {
+   "pct": 90,
+   "why": "all four, the guards' answers and the shared answers, lints 0; lands with the people source",
+   "at": "2026-12-25T05:01:15Z"
+  },
+  "law": {
+   "pct": 90,
+   "why": "the Archwardens' foreign law: a fine and no cell; its crime, guard and town rows are laid",
+   "at": "2026-12-25T05:01:15Z"
+  }
+ },
+ "at": "2026-12-25T05:01:15Z",
+ "by": "people and talk"
+}
