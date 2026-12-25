@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-25T23:06:15Z",
+ "at": "2026-12-25T23:40:06Z",
  "by": "furnishing",
  "items": {
   "rooms": {
@@ -54,9 +54,9 @@
    "at": "2026-12-25T21:52:22Z"
   },
   "furnishing": {
-   "pct": 63,
-   "why": "39 of 61 rooms at Skyrim's figure, 22 being placed",
-   "at": "2026-12-25T23:06:15Z"
+   "pct": 69,
+   "why": "42 of 61 rooms at Skyrim's figure, 19 being placed",
+   "at": "2026-12-25T23:40:06Z"
   },
   "routines": {
    "pct": 100,
