@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T03:50:34Z",
- "by": "furnishing, Tsonac",
+ "at": "2026-12-25T11:42:33Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "outside": {
    "pct": 97,
@@ -46,10 +46,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "records": {
-   "pct": 95,
-   "why": "79 of 83 promises met",
-   "from": "~/.argonia/state/tsonac-intake-dec24.md:21",
-   "at": "2026-12-24T09:12:49Z"
+   "pct": 100,
+   "why": "every promise passes, 90 rows",
+   "at": "2026-12-25T11:42:33Z"
   },
   "law": {
    "pct": 100,
@@ -58,15 +57,34 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "build": {
-   "pct": 97,
-   "why": "built, walkable, on main",
-   "from": "~/.argonia/state/tsonac-intake-dec24.md:22",
-   "at": "2026-12-24T09:12:49Z"
+   "pct": 96,
+   "why": "25 of 26 built checks; the last waits on the world file holding its music",
+   "at": "2026-12-25T11:42:33Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "21 of 27 rooms near Skyrim's middle by the count; six are short of floor pieces and go once more",
-   "at": "2026-12-25T03:50:34Z"
+   "pct": 92,
+   "why": "23 of 27 rooms near Skyrim's middle by the count, nothing falls as a room loads; twelve rooms being placed once more",
+   "at": "2026-12-25T07:12:05Z"
+  },
+  "routines": {
+   "pct": 33,
+   "why": "57 of 57 have a whole day; 0 of 50 sleepers tied to a bed; idle markers 0 of 68; the three averaged",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "services": {
+   "pct": 100,
+   "why": "29 services; each matches its people and hours",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "64 doors, every door leads to a door that leads back to it (counted on its rows)",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "life": {
+   "pct": 0,
+   "why": "no point sound placed; at least 3 wanted; hall and tavern music wait on the world file",
+   "at": "2026-12-25T11:42:33Z"
   }
  }
 }

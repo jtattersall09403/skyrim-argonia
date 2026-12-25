@@ -1,12 +1,12 @@
 {
  "place": "thorn",
- "at": "2026-12-25T06:16:51Z",
- "by": "furnishing",
+ "at": "2026-12-25T11:42:34Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "outside": {
    "pct": 92,
-   "why": "at the kit's 8f77cb66, every picture cured, four looked at here",
-   "at": "2026-12-25T05:42:07Z"
+   "why": "at the kit's 8f77cb66 on main (d0b351b84c); the kit's 4939d1f4 being taken",
+   "at": "2026-12-25T07:38:23Z"
   },
   "rooms": {
    "pct": 88,
@@ -44,8 +44,8 @@
   },
   "ground": {
    "pct": 95,
-   "why": "city and fort ground, their plants stood on it, 50 street blocks",
-   "at": "2026-12-25T05:42:07Z"
+   "why": "city ground on main, its plants stood on it",
+   "at": "2026-12-25T07:38:23Z"
   },
   "records": {
    "pct": 95,
@@ -64,6 +64,26 @@
    "why": "one stair joined by hand since the last build",
    "from": "~/.argonia/state/thorn-intake-dec24.md:23",
    "at": "2026-12-24T21:01:58Z"
+  },
+  "routines": {
+   "pct": 33,
+   "why": "151 of 151 have a whole day; 0 of 143 sleepers tied to a bed; idle markers 0 of 170; the three averaged; 56 lie down at 22:00, at most 36 wanted",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "services": {
+   "pct": 98,
+   "why": "56 services stand; the sale of a house by Arvyn is not made",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "246 doors, every door leads to a door that leads back to it (counted on its rows)",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "life": {
+   "pct": 0,
+   "why": "no point sound placed; at least 3 wanted",
+   "at": "2026-12-25T11:42:34Z"
   }
  }
 }

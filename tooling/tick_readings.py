@@ -329,8 +329,9 @@ def duty_pages() -> tuple[list[str], list[str], list[str]]:
 
 
 def duty_places() -> tuple[list[str], list[str], list[str]]:
-    """A row a place in the history of the chart of progress to 90 per cent, the page's data written again, and each
-    place whose figure has not moved in its last three rows, owed an explanation this tick (owner, 2026-12-24)."""
+    """A row a place in the history of the two charts, the page's data written again, and what is owed: every place whose
+    everything else is under 100, its items short of it by name, and each built place under 90 that has not moved in its
+    last three rows (owner, 2026-12-24; #131, 2026-12-25)."""
     out = Path(os.environ.get("BOARD_PUBLISH", Path.home() / ".argonia" / "projection"))
     rc, got = run([PY, "tooling/place_progress.py", "collect", "--board", "--out", str(out)])
     if rc:

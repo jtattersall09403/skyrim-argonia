@@ -124,8 +124,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     a. One FULL walk: `look <place> playwalk` (one tour past every door, stall, station, Hist and quest spot) and
        `playwalk --rooms` (entering views). Read the table's faults first, then every strip and the map; open a
        look at full size only where a strip or the table shows something doubtful, and at each door, stair, bridge
-       end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one the 90 per cent bar
-       (`place-system`) does not cure is written under "left at 90".
+       end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one about how the
+       place is built, furnished or dressed that the 90 per cent bar (`place-system`) does not cure is written under "left at 90"; any other is fixed.
     b. Fix the issues the bar cures. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
        changed since the last walk), or `playwalk <from> <to>` for one leg, or `at --stand` for one view. Read
        those. A cure that did not take is fixed and its view recaptured.
@@ -172,7 +172,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
     mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean of what the 90 per cent bar
-    (`place-system`) cures; after the deploy, one whole walk.
+    (`place-system`) cures in the built place, and of every fault of anything else; after the deploy, one whole walk.
     The place's talk is not part of the walk: it is reviewed off the game (talk-write's loop, step 6, and
     `python -m tools.argonia_world.talk_check --place <place_id>`, which the lane check runs on every talk change).
 

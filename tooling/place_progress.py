@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
-"""Each place's progress to 90 per cent, over time: the chart on the work page and the tick's flat reading.
+"""Each place's two figures over time: the built place to 90, everything else to 100. The work page's two charts and the
+tick's reading.
 
-    python3 tooling/place_progress.py set <place> <item>=<0-100|none> "<why>" [<item>=.. "<why>" ...] --by "<agent>"
+    python3 tooling/place_progress.py set <place> <item>=<0-100|done|none> "<why>" [<item>=.. "<why>" ...] --by "<agent>"
                                         [--from "<file:line>"]    a place's agent states its items (docs/place-progress/)
     python3 tooling/place_progress.py collect [--board --out DIR]  fetch, add one row a place to the history
     python3 tooling/place_progress.py board --out DIR     write place-progress.json for the page; no row, no fetch
-    python3 tooling/place_progress.py flat                each place whose figure has not moved in its last three rows
-    python3 tooling/place_progress.py show                each place's figure and items now
+    python3 tooling/place_progress.py flat                what each place owes, and which figure has not moved in three rows
+    python3 tooling/place_progress.py show                each place's two figures and its items now
 
+The two figures (GROUPS), each the plain mean of its items, every item counting the same:
+ built  the built place: its buildings outside and inside, furnishing and dressing. The bar is 90; at 90 building stops.
+ rest   everything else a place needs: people, routines, talk, services, stock, law, quests, ground, walking, doors, lights,
+        sounds, records, the main branch, the play machine. The bar is 100: no known gap.
 The places are docs/place-progress/places.json, one row a place (add new ones at the end: a place's colour is its
-position). What is read for each:
- 1. docs/place-progress/<place>.json, the newest copy in any worktree, so nothing waits to land. It lies in docs/ and
-    not in the place's folder because every file there enters the keys that rebuild and recheck a place.
+position); `built_done` in a row is the owner's word that its building is finished whatever its figure says. What is
+read for each:
+ 1. docs/place-progress/<place>.json, each item from the newest copy in any worktree, so nothing waits to land. It lies in
+    docs/ and not in the place's folder because every file there enters the keys that rebuild and recheck a place.
  2. the city kit's work logs, by `git show` on their branches: the mean of the per cents they give, used for the
     outside or the rooms only where the place's agent has stated none, and never from a log its branch has left
     LOG_BEHIND_H hours behind.
- 3. what main and the play machine hold, for "in the game files" (game()).
-The figure is the weighted sum over the items the place has. An item nobody has stated is not known: it is never
-guessed, it is said by name, and it adds nothing until it is stated, so a figure never says more than was reported. A
-place with nothing known has no figure (a gap in its line).
-Conventions of the figures: an item its agent calls done with no number counts as 90, the bar builders stop at; one it
-calls not begun counts as 0; `none` is an item the place does not have.
+ 3. what main and the play machine hold (game()).
+An item nobody has stated is not known: it is never guessed, it is said by name, and it adds nothing until it is stated,
+so a figure never says more than was reported. A figure with nothing known in it is not known (a gap in its line).
+Conventions: an item called done with no number (`done`) counts as its group's bar, 90 or 100; one not begun counts as
+0; `none` is an item the place does not have, left out of the mean. An item of `rest` under 100 says its gap in its reason.
+A history row keeps the items and both figures. A row from before the two figures holds fewer items and one figure of all of
+them: its two figures are worked out from the items it holds (figures()), and an item it did not keep is left out of them.
 """
 from __future__ import annotations
 
@@ -30,20 +37,31 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ledgers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 KIT = Path(os.environ.get("ARGONIA_KIT_REPO", Path.home() / "codex-city-kit-builder"))
-TARGET = 90
-ITEMS = [("outside", "Outside", 15), ("rooms", "Rooms and doors", 15), ("furnishing", "Furnishing and dressing", 15),
-         ("people", "People", 10), ("talk", "Talk", 8), ("stock", "Stock and services", 7),
-         ("quests", "Quest spots", 7), ("ground", "Ground and roads", 7), ("build", "Build and walking mesh", 5),
-         ("records", "Records", 4), ("game", "In the game files", 4), ("law", "Law", 3)]
+GROUPS = {"built": ("The built place", 90), "rest": ("Everything else", 100)}
+ITEMS = [("outside", "Buildings outside", "built"), ("rooms", "Buildings inside", "built"),
+         ("furnishing", "Furnishing and dressing", "built"),
+         ("people", "People", "rest"), ("routines", "Routines and beds", "rest"), ("talk", "Dialogue", "rest"),
+         ("services", "Services", "rest"), ("stock", "Stock and who owns it", "rest"), ("law", "Law and guards", "rest"),
+         ("quests", "Quest people, things and spots", "rest"), ("ground", "Ground and roads", "rest"),
+         ("build", "Walking mesh and built checks", "rest"), ("doors", "Doors paired", "rest"), ("lights", "Lights", "rest"),
+         ("life", "Sounds and small life", "rest"), ("records", "Records and promises", "rest"),
+         ("main", "On the main branch", "rest"), ("machine", "On the play machine", "rest")]
 LABEL = {k: n for k, n, _ in ITEMS}
-WEIGHT = {k: w for k, _, w in ITEMS}
-OWN_FILES = ("furnishing", "people", "talk", "stock", "quests", "ground", "law", "build")
+GROUP = {k: g for k, _, g in ITEMS}
+BAR = {k: GROUPS[g][1] for k, g in GROUP.items()}
+MEASURED = ("main", "machine")               # read from main and the play machine's record, never stated
+OLD_GAME = {0: (0, 0), 33: (100, 0), 67: (100, 50), 100: (100, 100)}   # an old row's one item: main, machine
+OWN_FILES = tuple(k for k in GROUP if k not in ("outside", "rooms", "records", *MEASURED))
 LOG_BEHIND_H = 3
 FLAT_ROWS = 3
 MIN_GAP_S = 10 * 60          # two collects closer than this are one reading, so three rows are about an hour
@@ -87,15 +105,14 @@ def trees() -> list[Path]:
 
 
 def stated(place: str, roots: list[Path]) -> dict:
-    """The newest copy of the place's own file, by the time written in it."""
+    """The place's own file, each item from the copy that stated it last: two agents in two worktrees state side by side."""
     best: dict = {}
     for r in dict.fromkeys(roots):
         try:
             d = json.loads((r / "docs" / "place-progress" / f"{place}.json").read_text())
         except (OSError, ValueError):
             continue
-        if d.get("at", "") > best.get("at", ""):
-            best = d
+        best = ledgers.join_items(best, d) if best else d
     return best
 
 
@@ -140,44 +157,59 @@ def kit_side(p: dict) -> dict:
 
 
 def game(p: dict, main: str = "origin/main", deploys: Path = DEPLOYS) -> dict:
-    """What main and the play machine hold, in thirds: the place is on main; an update of the play machine carried it;
-    its files have not changed since that update. `stands` in the place's row is a file main has only once the place
-    as it is designed now is there (a place made anew over an older one)."""
+    """{main, machine}: whether main, which the game files are made from, holds the place, and whether the play machine
+    does (50 when it holds the place as it was before main last changed it). `stands` in the place's row is a file main
+    has only once the place as it is designed now is there (a place made anew over an older one)."""
     stands, folder = p.get("stands") or f"newworld/places/{p['id']}/place.json", f"newworld/places/{p['id']}"
     if git(ROOT, "cat-file", "-e", f"{main}:{stands}") is None:
-        return {"pct": 0, "why": "the place as now designed is not on the main branch yet"}
+        no = "the place as now designed is not on the main branch yet"
+        return {"main": {"pct": 0, "why": no}, "machine": {"pct": 0, "why": no}}
+    on = {"pct": 100, "why": "on the main branch: the next update's game files are made from it"}
     try:
         row = json.loads([x for x in deploys.read_text().splitlines() if x.strip()][-1])
     except (OSError, ValueError, IndexError):
-        return {"pct": None, "why": "no record of an update of the play machine"}
+        return {"main": on, "machine": {"pct": None, "why": "no record of an update of the play machine"}}
     c = row.get("commit", "")
     if p["id"] not in row.get("places", []) or git(ROOT, "cat-file", "-e", f"{c}:{stands}") is None:
-        return {"pct": 33, "why": "on the main branch, not yet on the play machine"}
+        return {"main": on, "machine": {"pct": 0, "why": "not on the play machine yet"}}
     logs = [f":(exclude,glob){folder}/{x}" for x in ("**/*.md", "timelog*", "walk-faults.jsonl", "*edits/**", "ledger.jsonl")]
     if git(ROOT, "diff", "--quiet", c, main, "--", folder, *logs) is None:
-        return {"pct": 67, "why": f"on the play machine as it was on {row['at'][:10]}; changed since"}
-    return {"pct": 100, "why": f"on the play machine as it is now, since {row['at'][:10]}"}
+        return {"main": on, "machine": {"pct": 50, "why": f"on the play machine as it was on {row['at'][:10]}; changed since"}}
+    return {"main": on, "machine": {"pct": 100, "why": f"on the play machine as it is now, since {row['at'][:10]}"}}
 
 
 def begun(place: str, roots: list[Path]) -> bool:
     return any((r / "newworld" / "places" / place).is_dir() for r in roots)
 
 
-def overall(items: dict) -> float | None:
-    has = [k for k in WEIGHT if not items.get(k, {}).get("none")]
-    known = [k for k in has if items.get(k, {}).get("pct") is not None]
-    if not known:
-        return None
-    return round(sum(WEIGHT[k] * items[k]["pct"] for k in known) / sum(WEIGHT[k] for k in has), 1)
+def row_items(row: dict) -> dict:
+    """A history row's items as the items are now. A row from before the two figures kept one item for main and the play
+    machine; what it did not keep at all is not in the answer."""
+    its = dict(row.get("items") or {})
+    if "game" in its:
+        g = its.pop("game")
+        its["main"], its["machine"] = OLD_GAME.get(g, (None, None))
+    return {k: its[k] for k in GROUP if k in its}
+
+
+def figures(its: dict) -> dict:
+    """{built, rest} of a row's items ({item: per cent, "none" or None}): the mean over the items the place has, one not
+    known adding nothing; None where nothing of the group is known."""
+    out = {}
+    for g in GROUPS:
+        has = [v for k, v in its.items() if GROUP[k] == g and v != "none"]
+        known = [v for v in has if v is not None]
+        out[g] = round(sum(known) / len(has), 1) if known else None
+    return out
 
 
 def reading(p: dict, roots: list[Path]) -> dict:
     own, kit = stated(p["id"], roots), kit_side(p)
-    items = {}
-    for k in WEIGHT:
+    items, held = {}, game(p)
+    for k in GROUP:
         s = (own.get("items") or {}).get(k)
-        if k == "game":
-            items[k] = game(p)
+        if k in MEASURED:
+            items[k] = held[k]
         elif s:
             items[k] = {x: s[x] for x in ("pct", "none", "why", "from", "at") if x in s}
         elif k in kit:
@@ -189,8 +221,12 @@ def reading(p: dict, roots: list[Path]) -> dict:
             if items[k].get("pct") is None and not items[k].get("none"):
                 items[k] = {"pct": 0, "why": "not begun: the place has no files of its own in any copy of the project"}
     pushed = max((v["pushed"] for v in kit.values()), default=None)
-    return {"id": p["id"], "name": p["name"], "owner": p["owner"], "pct": overall(items), "items": items,
-            "stated_at": own.get("at"), "kit_pushed": pushed}
+    return {"id": p["id"], "name": p["name"], "owner": p["owner"], "built_done": p.get("built_done"), "items": items,
+            **figures(plain(items)), "stated_at": own.get("at"), "kit_pushed": pushed}
+
+
+def plain(items: dict) -> dict:
+    return {k: ("none" if v.get("none") else v.get("pct")) for k, v in items.items()}
 
 
 def read_all() -> list[dict]:
@@ -204,8 +240,8 @@ def load(f: Path | None = None) -> list[dict]:
 
 
 def row_of(r: dict, at: str) -> dict:
-    return {"at": at, "place": r["id"], "pct": r["pct"],
-            "items": {k: ("none" if v.get("none") else v.get("pct")) for k, v in r["items"].items()}}
+    its = plain(r["items"])
+    return {"at": at, "place": r["id"], **figures(its), "items": its}
 
 
 def collect(now: float, f: Path | None = None, fetch: bool = True) -> tuple[list[dict], int]:
@@ -228,31 +264,47 @@ def ago(at: str | None, now: float) -> str:
     return f"{(now - ts(at)) / 3600:.1f} h ago" if at else "never"
 
 
+def under(its: dict, group: str) -> tuple[list[str], list[str]]:
+    """The items of a group short of its bar, with their figures, and those not known, by name."""
+    mine = [k for k in GROUP if GROUP[k] == group]
+    return ([f"{LABEL[k]} {its[k]}" for k in mine if isinstance(its.get(k), (int, float)) and its[k] < BAR[k]],
+            [LABEL[k] for k in mine if its.get(k) is None])
+
+
+def still_for(mine: list[dict], group: str) -> int:
+    """How many of the last rows give the same figure for the group."""
+    figs, n = [figures(row_items(r))[group] for r in mine], 0
+    for v in reversed(figs):
+        if v != figs[-1]:
+            break
+        n += 1
+    return n
+
+
 def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: float | None = None) -> list[str]:
-    """One line for each place under the target whose figure is the same in its last FLAT_ROWS rows, or not known in all."""
+    """What the tick acts on. The built place: a line only where its figure is under 90 and the same in its last FLAT_ROWS
+    rows, or not known in them; at 90, or `built_done`, it is left alone. Everything else: a line for every place under 100,
+    each item short of 100 by name, saying where the figure has not moved."""
     out, now = [], now or time.time()
     for p in known:
         mine = [r for r in rows if r["place"] == p["id"] and not r.get("stated")]
-        if len(mine) < FLAT_ROWS:
+        if not mine:
             continue
-        last = mine[-1]
-        if len({r["pct"] for r in mine[-FLAT_ROWS:]}) > 1 or (last["pct"] or 0) >= TARGET:
-            continue
-        n = 0
-        for r in reversed(mine):
-            if r["pct"] != last["pct"]:
-                break
-            n += 1
-        its = last["items"]
-        under = [f"{LABEL[k]} {its[k]}" for k in WEIGHT if isinstance(its.get(k), (int, float)) and its[k] < TARGET]
-        unknown = [LABEL[k] for k in WEIGHT if its.get(k) is None]
-        d = (details or {}).get(p["id"], {})
-        out.append(f"place {p['name']} flat at {'not known' if last['pct'] is None else last['pct']} for {n} rows "
-                   f"({(ts(last['at']) - ts(mine[-n]['at'])) / 3600:.1f} h): items under {TARGET}: "
-                   f"{', '.join(under) or 'none'}; not known: {', '.join(unknown) or 'none'}; owner {p['owner']}; "
-                   f"its agent last stated its items {ago(d.get('stated_at'), now)}"
-                   + (f", its kit branch last moved {ago(d.get('kit_pushed'), now)}" if p.get("kit") else "")
-                   + ": find out why this tick")
+        its, d = row_items(mine[-1]), (details or {}).get(p["id"], {})
+        fig = figures(its)
+        who = (f"; owner {p['owner']}; its agent last stated its items {ago(d.get('stated_at'), now)}"
+               + (f", its kit branch last moved {ago(d.get('kit_pushed'), now)}" if p.get("kit") else ""))
+        for g, (name, bar) in GROUPS.items():
+            if (fig[g] or 0) >= bar or g == "built" and p.get("built_done"):
+                continue
+            n = still_for(mine, g)
+            if g == "built" and n < FLAT_ROWS:
+                continue
+            short, unknown = under(its, g)
+            hours = (ts(mine[-1]["at"]) - ts(mine[-n]["at"])) / 3600
+            out.append(f"place {p['name']}, {name.lower()}: {'not known' if fig[g] is None else fig[g]} of {bar}"
+                       + (f", flat for {n} rows ({hours:.1f} h): find out why this tick" if n >= FLAT_ROWS else "")
+                       + f"; items under {bar}: {', '.join(short) or 'none'}; not known: {', '.join(unknown) or 'none'}" + who)
     return out
 
 
@@ -264,18 +316,18 @@ def thin(pts: list[dict]) -> list[dict]:
 
 
 def board(got: list[dict], rows: list[dict], now: float) -> dict:
-    keys = [k for k, _, _ in ITEMS]
-    out = []
+    """The page's data. A point's item is its per cent, "none", null (not known) or "-" (the row did not keep it). A row
+    `stated` (one figure for a whole place from an old note, with no items) has neither figure and is not drawn."""
+    keys, out = list(GROUP), []
     for r in got:
-        pts = [{"t": x["at"], "pct": x["pct"], **({"stated": x["stated"]} if x.get("stated") else
-                                                {"items": [x["items"].get(k) for k in keys]})}
-               for x in sorted((x for x in rows if x["place"] == r["id"]), key=lambda x: x["at"])]
-        cur = row_of(r, iso(now))
-        pts.append({"t": iso(now), "pct": r["pct"], "items": [cur["items"][k] for k in keys]})
-        out.append({"id": r["id"], "name": r["name"], "pct": r["pct"], "points": thin(pts),
+        mine = sorted((x for x in rows if x["place"] == r["id"] and x.get("items")), key=lambda x: x["at"])
+        pts = [{"t": x["at"], **figures(its), "items": [its.get(k, "-") for k in keys]}
+               for x, its in ((x, row_items(x)) for x in [*mine, row_of(r, iso(now))])]
+        out.append({"id": r["id"], "name": r["name"], "built": r["built"], "rest": r["rest"],
+                    "built_done": bool(r.get("built_done")), "points": thin(pts),
                     "why": [r["items"][k].get("why", "") for k in keys]})
-    return {"as_of": iso(now), "target": TARGET,
-            "items": [{"key": k, "label": n, "weight": w} for k, n, w in ITEMS], "places": out}
+    return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
+            "items": [{"key": k, "label": n, "group": g} for k, n, g in ITEMS], "places": out}
 
 
 def write_board(out: Path, got: list[dict] | None = None, now: float | None = None) -> Path:
@@ -295,11 +347,12 @@ def set_items(place: str, words: list[str], by: str, src: str, now: float, root:
     i = 0
     while i < len(words):
         k, eq, v = words[i].partition("=")
-        if k not in WEIGHT or k == "game" or not eq or not (v == "none" or v.isdigit() and int(v) <= 100):
-            raise SystemExit(f"{words[i]!r}: an item is one of {', '.join(x for x in WEIGHT if x != 'game')}, =0 to 100 or none")
-        if i + 1 >= len(words) or not words[i + 1].strip():
+        if k not in GROUP or k in MEASURED or not eq or not (v in ("none", "done") or v.isdigit() and int(v) <= 100):
+            raise SystemExit(f"{words[i]!r}: an item is one of {', '.join(x for x in GROUP if x not in MEASURED)}, "
+                             "=0 to 100, done or none")
+        if i + 1 >= len(words) or not words[i + 1].strip() or re.match(r"[a-z]+=", words[i + 1]):
             raise SystemExit(f"{k}: give its reason in one line after it")
-        d["items"][k] = {**({"none": True} if v == "none" else {"pct": int(v)}), "why": words[i + 1],
+        d["items"][k] = {**({"none": True} if v == "none" else {"pct": BAR[k] if v == "done" else int(v)}), "why": words[i + 1],
                          **({"from": src} if src else {}), "at": iso(now)}
         i += 2
     d["at"], d["by"] = iso(now), by
@@ -320,14 +373,14 @@ def main(argv=None) -> int:
     a, now = ap.parse_args(argv), time.time()
     if a.verb == "set":
         if len(a.rest) < 3 or not a.by:
-            ap.error('set <place> <item>=<per cent> "<why>" ... --by "<agent>"')
+            ap.error('set <place> <item>=<per cent|done|none> "<why>" ... --by "<agent>"')
         set_items(a.rest[0], a.rest[1:], a.by, a.src, now)
         print(f"docs/place-progress/{a.rest[0]}.json written; the chart reads it from this worktree at once; commit it with your work")
         return 0
     if a.verb == "flat":
         got = read_all()
         lines = flat(load(), places(), {r["id"]: r for r in got}, now)
-        print("\n".join(lines) or "no place is flat")
+        print("\n".join(lines) or "every place is at its bars: nothing owed")
         return 0
     if (a.verb == "board" or a.board) and not a.out:
         ap.error("the page's data needs --out DIR")
@@ -339,8 +392,9 @@ def main(argv=None) -> int:
         print(f"wrote {write_board(Path(a.out).expanduser(), got, now)}")
     if a.verb == "show":
         for r in read_all():
-            print(f"{r['name']}: {'not known' if r['pct'] is None else r['pct']}  " + ", ".join(
-                f"{k} {'-' if v.get('none') else '?' if v.get('pct') is None else v['pct']}" for k, v in r["items"].items()))
+            for g, (name, bar) in GROUPS.items():
+                print(f"{r['name']}, {name.lower()}: {'not known' if r[g] is None else r[g]} of {bar}  " + ", ".join(
+                    f"{k} {'-' if v == 'none' else '?' if v is None else v}" for k, v in plain(r["items"]).items() if GROUP[k] == g))
     return 0
 
 

@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-25T02:29:44Z",
- "by": "furnishing",
+ "at": "2026-12-25T11:42:33Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "rooms": {
    "pct": 90,
@@ -34,16 +34,14 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "quests": {
-   "pct": 90,
-   "why": "stated as done: main quest 6\u2019s marker, tally and chest",
-   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:10",
-   "at": "2026-12-23T12:00:00Z"
+   "pct": 100,
+   "why": "main quest 6\u2019s marker, tally and chest",
+   "at": "2026-12-25T11:42:33Z"
   },
   "ground": {
-   "pct": 90,
-   "why": "stated as done: ground, track and shore",
-   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:9",
-   "at": "2026-12-23T12:00:00Z"
+   "pct": 100,
+   "why": "ground, track and shore",
+   "at": "2026-12-25T11:42:33Z"
   },
   "records": {
    "pct": 100,
@@ -59,9 +57,28 @@
   },
   "build": {
    "pct": 90,
-   "why": "stated as done: its checks found no problem of its own",
-   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:39",
-   "at": "2026-12-23T12:00:00Z"
+   "why": "its checks found no problem on 23 December; not built since its cellar was furnished",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "routines": {
+   "pct": 50,
+   "why": "4 of 4 have a whole day and none sleeps, by design; idle markers 0 of 2; the two averaged",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "services": {
+   "none": true,
+   "why": "nobody gives a service here",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "life": {
+   "pct": 100,
+   "why": "the life check asks for no point sound here",
+   "at": "2026-12-25T11:42:33Z"
   }
  }
 }

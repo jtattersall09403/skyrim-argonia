@@ -1,7 +1,7 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-24T20:35:37Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-25T11:42:35Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "outside": {
    "pct": 95,
@@ -46,10 +46,9 @@
    "at": "2026-12-24T20:35:37Z"
   },
   "records": {
-   "pct": 95,
-   "why": "with stock and promises",
-   "from": "~/.argonia/state/wreck-dec24.md:10",
-   "at": "2026-12-24T20:35:37Z"
+   "pct": 100,
+   "why": "every promise passes, 10 rows",
+   "at": "2026-12-25T11:42:35Z"
   },
   "law": {
    "none": true,
@@ -62,6 +61,31 @@
    "why": "checked and on main",
    "from": "~/.argonia/state/wreck-dec24.md:11",
    "at": "2026-12-24T20:35:37Z"
+  },
+  "routines": {
+   "none": true,
+   "why": "nobody lives there",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "services": {
+   "none": true,
+   "why": "nobody gives a service here",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "its doors lead back to each other (counted on its rows)",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "life": {
+   "pct": 100,
+   "why": "the life check asks for no point sound here",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "the lights check at 0 on 24 December",
+   "at": "2026-12-25T11:42:35Z"
   }
  }
 }

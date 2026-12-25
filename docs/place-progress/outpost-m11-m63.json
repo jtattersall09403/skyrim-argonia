@@ -1,7 +1,7 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-25T11:38:54Z",
- "by": "Highwater place-drafter",
+ "at": "2026-12-25T11:42:34Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "outside": {
    "pct": 92,
@@ -61,6 +61,21 @@
    "why": "game files built from this tree, build check every rule 0, 42 spots of 42 on the walking mesh (job hw-f4)",
    "from": "~/.argonia/jobs/hw-f4.log:1",
    "at": "2026-12-25T11:38:54Z"
+  },
+  "routines": {
+   "pct": 67,
+   "why": "4 of 4 have a whole day; 4 of 4 sleepers tied to a bed; idle markers 0 of 4; the three averaged; two walks of Nur-daro end 33 minutes late",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "life": {
+   "pct": 0,
+   "why": "no point sound placed; at least 3 wanted",
+   "at": "2026-12-25T11:42:34Z"
   }
  }
 }

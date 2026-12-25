@@ -207,9 +207,14 @@ run it in your worktree before you commit the place's files; it is safe to run a
 
 ## The 90 per cent bar
 
-Building is taken to 90 per cent and handed over: each piece of work on a kit, a place's outside, its rooms or its furnishing.
-This is the one bar for every sitting and loop of the skills that build. Authoring is outside it: a place's record and design
-are finished only when they are right (`place-research`, A minor place is a discovery).
+The bar is for the built place: its buildings outside and inside, their furnishing and their dressing, and the kits they are
+made of. Each piece of that work is taken to 90 per cent and handed over. This is the one bar for every sitting and loop
+of the skills that build.
+
+Everything else is outside it and is finished only when it has no known gap: quests, people, dialogue, routines, services,
+stock, law, the walking mesh, doors, lights, sounds and records are delivered as their skills and the owner's rulings say.
+A gap found in one of them is cured, never written as "left at 90". Authoring too: a place's record and design are finished
+only when they are right (`place-research`, A minor place is a discovery).
 
 - **One reader sitting** with no brief (an `inspector` or a `reader`), which returns every finding.
 - **Cured from it:** what is plainly broken (a thing floating, sunk, through a wall, on the floor when it is made to
@@ -226,13 +231,19 @@ by tile.
 ## The hand-over bar
 
 The place's agent states how far each item stands, at the start of its work, whenever one moves, and at hand-over:
-`python3 tooling/place_progress.py set <place> outside=85 "<why, in one line>" talk=none "<why>" --by "<agent>"`, for the
-outside, rooms, furnishing, people, talk, stock, quests, ground, records, law and build (`none`: the place has no such
-thing). The figure is what is done against this bar and the 90 per cent bar above; what is not known is not stated. The
-owner's chart reads it from the worktree at once; commit the file with the work. A place not in
-`docs/place-progress/places.json` gets its row at the end.
+`python3 tooling/place_progress.py set <place> outside=85 "<why, in one line>" talk=none "<why>" --by "<agent>"`
+(`none`: the place has no such thing; `done`: finished). The items make two figures, each a chart of the owner's:
 
-A place is drafted to this bar; the owner may open and edit it in the studio as soon as its files are committed,
+| Figure | Items | Bar |
+|---|---|---|
+| The built place | `outside`, `rooms`, `furnishing` (dressing with it) | 90 |
+| Everything else | `people`, `routines` (whole days, beds, idle markers), `talk`, `services`, `stock` (with who owns it), `law`, `quests`, `ground`, `build` (walking mesh and the built checks), `doors`, `lights`, `life` (sounds, small life), `records` (with promises) | 100 |
+
+Whether it is on main and on the play machine is measured. An item of the second figure under 100 says its gap in its
+reason, so that whoever reads it knows what to do next. What is not known is not stated. The charts read the file from
+the worktree at once; commit it with the work. A place not in `docs/place-progress/places.json` gets its row at the end.
+
+A place is handed over when all of this holds; the owner may open and edit it in the studio as soon as its files are committed,
 with builds and checks run beside his editing:
 
 1. `look <place> probe --all` reports nothing open (accepted faults listed with their reasons).

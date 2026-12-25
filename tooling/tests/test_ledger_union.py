@@ -98,10 +98,27 @@ def test_form_ids_merge_by_key_and_one_key_given_two_ids_is_a_conflict(tmp_path)
     assert g(r, "rebase", "-q", "lane", check=False).returncode != 0
 
 
+def test_two_agents_figures_for_one_place_merge_item_by_item(tmp_path):
+    r = repo(tmp_path)
+    f = "docs/place-progress/p1.json"
+
+    def doc(at, **items):
+        return json.dumps({"place": "p1", "at": at, "by": at, "items": {k: {"pct": v, "why": "w", "at": t} for k, (v, t) in items.items()}}, indent=1) + "\n"
+    put(r, f, doc("1", talk=(10, "1"), law=(10, "1")), "base")
+    g(r, "checkout", "-qb", "lane")
+    put(r, f, doc("3", talk=(90, "3"), law=(10, "1")), "lane")
+    g(r, "checkout", "-q", "main")
+    put(r, f, doc("2", talk=(10, "1"), law=(80, "2"), doors=(100, "2")), "main")
+    g(r, "checkout", "-q", "lane")
+    g(r, "rebase", "-q", "main")
+    got = json.loads((r / f).read_text())
+    assert got["at"] == "3" and {k: v["pct"] for k, v in got["items"].items()} == {"talk": 90, "law": 80, "doors": 100}
+
+
 def test_the_drivers_are_registered_by_the_landing_and_the_lane_check():
     assert '"$here/git_merge_setup.sh"' in (REPO / "tooling/land.sh").read_text()
     gate = (REPO / "tooling/land_gate.py").read_text()
     assert "git_merge_setup.sh" in gate and '"ledgers one row a key"' in gate
     attrs = (REPO / ".gitattributes").read_text().splitlines()
     unions = [ln.split()[0] for ln in attrs if ln.endswith("merge=union")]
-    assert unions == ["docs/owner-rulings.md"]   # every JSON ledger merges by its rows' keys, never by lines
+    assert unions == ["docs/owner-rulings.md", "docs/design/process-history.md"]   # two pages of prose; every JSON ledger merges by its rows' keys, never by lines

@@ -2,7 +2,8 @@
 """Git merge driver for the tracked ledgers: rows joined by their key, never a conflict, never a doubled row.
 
     merge.jsonl-id.driver  = python3 tooling/jsonl_id_merge.py %O %A %B %P    (.gitattributes: merge=jsonl-id)
-    merge.json-keys.driver = python3 tooling/jsonl_id_merge.py %O %A %B %P    (a place's form ids, formids*.json)
+    merge.json-keys.driver = python3 tooling/jsonl_id_merge.py %O %A %B %P    (a place's form ids, formids*.json, and a
+                             place's stated progress, docs/place-progress/<place>.json)
 
 Registered for every worktree by tooling/git_merge_setup.sh. A row's key is its ledger's (tooling/ledgers.py). Each
 side is first read one row a key (its settled copy). Then a row one side changed from the base wins (both changed it:
@@ -72,6 +73,9 @@ def _obj(p):
 def main(argv):
     O, A, B = argv[:3]
     name = argv[3] if len(argv) > 3 else A
+    if "docs/place-progress/" in name:      # a place's stated items: each the one stated later (ledgers.join_items)
+        Path(A).write_text(json.dumps(ledgers.join_items(_obj(A), _obj(B)), indent=1) + "\n", encoding="utf-8")
+        return 0
     if name.endswith(".json"):
         out, clash = merge_object(_obj(O), _obj(A), _obj(B))
         Path(A).write_text(json.dumps(out, sort_keys=True) + "\n", encoding="utf-8")

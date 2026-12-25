@@ -1,14 +1,14 @@
 [
- {"id": "gideon", "name": "Gideon", "owner": "furnishing a610d41ef8cb32c58; people ad6072d2f627321f0", "kit": [
+ {"id": "gideon", "built_done": "owner, #131, 2026-12-25", "name": "Gideon", "owner": "furnishing a610d41ef8cb32c58; people ad6072d2f627321f0", "kit": [
   {"branch": "build/gideon-kit", "log": "cities/gideon/progress/WORKLOG-kit.md", "item": "outside", "not": "Watch|Castle"}]},
- {"id": "giovesse", "name": "Castle Giovesse", "owner": "furnishing a610d41ef8cb32c58", "kit": [
+ {"id": "giovesse", "built_done": "owner, #131, 2026-12-25", "name": "Castle Giovesse", "owner": "furnishing a610d41ef8cb32c58", "kit": [
   {"branch": "build/gideon-kit", "log": "cities/gideon/progress/WORKLOG-kit.md", "item": "outside", "rows": "Castle"}]},
- {"id": "imperial-ruin-m25-m85", "name": "Gideon South Watch", "owner": "furnishing a610d41ef8cb32c58", "kit": [
+ {"id": "imperial-ruin-m25-m85", "built_done": "owner, #131, 2026-12-25", "name": "Gideon South Watch", "owner": "furnishing a610d41ef8cb32c58", "kit": [
   {"branch": "build/gideon-kit", "log": "cities/gideon/progress/WORKLOG-kit.md", "item": "outside", "rows": "Watch"}]},
- {"id": "tsonac", "name": "Tsonac", "owner": "furnishing a3f47b36cc5b963fc", "kit": [
+ {"id": "tsonac", "built_done": "owner, #131, 2026-12-25", "name": "Tsonac", "owner": "furnishing a3f47b36cc5b963fc", "kit": [
   {"branch": "build/tsonac-exterior", "log": "cities/tsonac/progress/WORKLOG.md", "item": "outside"},
   {"branch": "build/tsonac-interior", "log": "cities/tsonac/progress/WORKLOG.md", "item": "rooms"}]},
- {"id": "farm-m6-m64", "name": "Urvyn Farm", "owner": "the lead (its drafter has ended)", "kit": []},
+ {"id": "farm-m6-m64", "built_done": "owner, #131, 2026-12-25", "name": "Urvyn Farm", "owner": "the lead (its drafter has ended)", "kit": []},
  {"id": "thorn", "name": "Thorn", "owner": "Thorn intake a3f2e594bbb250923", "kit": [
   {"branch": "build/thorn-exterior", "log": "cities/thorn/progress/WORKLOG.md", "item": "outside"},
   {"branch": "build/thorn-interior", "log": "cities/thorn/progress/WORKLOG.md", "item": "rooms"}]},
@@ -18,10 +18,10 @@
  {"id": "ysan", "name": "Ysan", "owner": "Ysan drafter afd383fa1d7d15b3b", "kit": [
   {"branch": "build/ysan", "log": "cities/ysan/progress/WORKLOG.md", "item": "outside"},
   {"branch": "build/ysan", "log": "cities/ysan/progress/WORKLOG-insides.md", "item": "rooms"}]},
- {"id": "outpost-m11-m63", "name": "Highwater", "owner": "the Highwater agent (a367)", "stands": "newworld/sources/own/kit_statics/highwater.json", "kit": [
+ {"id": "outpost-m11-m63", "built_done": "owner, #131, 2026-12-25", "name": "Highwater", "owner": "the Highwater agent (a367)", "stands": "newworld/sources/own/kit_statics/highwater.json", "kit": [
   {"branch": "build/highwater", "log": "cities/highwater/progress/WORKLOG.md", "item": "outside", "not": "cavern"},
   {"branch": "build/highwater", "log": "cities/highwater/progress/WORKLOG.md", "item": "rooms", "rows": "cavern"}]},
- {"id": "outpost-m6-m66", "name": "Hist-Deek Fen", "owner": "the Teel-Fen agent (a5db)", "stands": "newworld/sources/own/kit_statics/teelfen.json", "kit": [
+ {"id": "outpost-m6-m66", "built_done": "owner, #131, 2026-12-25", "name": "Hist-Deek Fen", "owner": "the Teel-Fen agent (a5db)", "stands": "newworld/sources/own/kit_statics/teelfen.json", "kit": [
   {"branch": "build/teel-fen", "log": "cities/teel-fen/progress/WORKLOG.md", "item": "outside", "not": "egg house|room of hands"},
   {"branch": "build/teel-fen", "log": "cities/teel-fen/progress/WORKLOG.md", "item": "rooms", "rows": "egg house|room of hands"}]},
  {"id": "nenria", "name": "Nenria", "owner": "the Nenria agent", "kit": []},
@@ -31,5 +31,5 @@
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "rooms", "rows": "The mine"}]},
  {"id": "outpost-29-m66", "name": "Marshgate Watch", "owner": "its cloud kit session (the lead)", "kit": [
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "outside", "not": "The mine|pans|yard"}]},
- {"id": "imperial-ruin-m7-m61", "name": "Calvian Waystation", "owner": "the lead (its drafter has ended)", "kit": []}
+ {"id": "imperial-ruin-m7-m61", "built_done": "owner, #131, 2026-12-25", "name": "Calvian Waystation", "owner": "the lead (its drafter has ended)", "kit": []}
 ]

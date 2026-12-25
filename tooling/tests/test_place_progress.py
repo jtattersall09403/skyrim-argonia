@@ -1,4 +1,4 @@
-"""tooling/place_progress.py: each place's figure from what was stated, nothing guessed, and the flat reading."""
+"""tooling/place_progress.py: each place's two figures from what was stated, nothing guessed, and the tick's reading."""
 import json
 import sys
 from pathlib import Path
@@ -11,17 +11,37 @@ import place_progress as P  # noqa: E402
 NOW = 1798150000.0
 
 
-def _row(k, pct, place="a", **items):
-    return {"at": P.iso(NOW + k * 1200), "place": place, "pct": pct, "items": {**dict.fromkeys(P.WEIGHT), **items}}
+def _row(k, place="a", **items):
+    return {"at": P.iso(NOW + k * 1200), "place": place, "items": {**dict.fromkeys(P.GROUP), **items}}
 
 
-def test_the_weights_are_a_hundred_and_an_unknown_item_adds_nothing_while_none_is_left_out():
-    assert sum(P.WEIGHT.values()) == 100
-    full = {k: {"pct": 90} for k in P.WEIGHT}
-    assert P.overall(full) == 90
-    assert P.overall({**full, "talk": {"none": True}}) == 90
-    assert P.overall({**full, "furnishing": {"pct": None}}) == 76.5      # said nowhere: 15 of the 100 add nothing
-    assert P.overall({k: {"pct": None} for k in P.WEIGHT}) is None
+def test_the_built_place_is_buildings_furnishing_and_dressing_alone_and_everything_else_is_the_rest():
+    assert [k for k, g in P.GROUP.items() if g == "built"] == ["outside", "rooms", "furnishing"]
+    assert {k: b for k, (_, b) in P.GROUPS.items()} == {"built": 90, "rest": 100}
+    its = {**dict.fromkeys(P.GROUP, 100), "outside": 90, "rooms": 90, "furnishing": 60}
+    assert P.figures(its) == {"built": 80, "rest": 100}                        # people and quests never lift a building
+
+
+def test_an_unknown_item_adds_nothing_and_none_is_left_out():
+    full = dict.fromkeys(P.GROUP, 100)
+    assert P.figures({**full, "talk": "none"})["rest"] == 100
+    assert P.figures({**full, "talk": None})["rest"] == round(1400 / 15, 1)
+    assert P.figures({**full, "rooms": None})["built"] == round(200 / 3, 1)
+    assert P.figures(dict.fromkeys(P.GROUP)) == {"built": None, "rest": None}
+
+
+def test_an_old_rows_two_figures_come_from_the_items_it_holds_and_nothing_is_invented():
+    old = {"at": P.iso(NOW), "place": "a", "pct": 92.7, "items": {
+        "outside": 88, "rooms": 98, "furnishing": 90, "people": 95, "talk": 100, "stock": 95, "quests": 100, "ground": 90,
+        "build": 90, "records": 98, "game": 67, "law": "none"}}
+    its = P.row_items(old)
+    assert "game" not in its and (its["main"], its["machine"]) == (100, 50) and "routines" not in its
+    assert P.figures(its) == {"built": 92, "rest": round((95 + 100 + 95 + 100 + 90 + 90 + 98 + 100 + 50) / 9, 1)}
+    r = {"id": "a", "name": "A", "built": 92, "rest": 50, "items": {k: {"pct": 50, "why": "w"} for k in P.GROUP}}
+    b = P.board([r], [old, {"at": P.iso(NOW - 60), "place": "a", "pct": 95, "stated": "a note"}], NOW + 60)
+    first, last = b["places"][0]["points"]                                     # the noted figure has no items: not drawn
+    keys = [i["key"] for i in b["items"]]
+    assert first["built"] == 92 and first["items"][keys.index("routines")] == "-" and last["items"][keys.index("routines")] == 50
 
 
 def test_a_work_log_gives_only_the_numbers_under_its_per_cent_column():
@@ -32,26 +52,40 @@ def test_a_work_log_gives_only_the_numbers_under_its_per_cent_column():
     assert P.log_per_cents(log, rows="mine") == [80] and P.log_per_cents(log, but="mine|yard") == [90]
 
 
-def test_flat_is_three_rows_the_same_under_the_target_with_its_items_and_owner():
-    known = [{"id": "a", "name": "Aa", "owner": "agent x"}, {"id": "b", "name": "Bb", "owner": "y"}]
-    rows = [_row(0, 60, outside=80), _row(1, 70, outside=85, law=95), _row(2, 70, outside=85, law=95)]
-    assert P.flat(rows, known, now=NOW) == []
-    rows.append(_row(3, 70, outside=85, law=95))
-    rows += [_row(k, 92, "b") for k in range(4)]                         # at the target: left alone
+def test_a_built_place_at_its_bar_is_left_alone_and_one_under_it_is_owed_once_it_stops_moving():
+    known = [{"id": "a", "name": "Aa", "owner": "agent x"}, {"id": "b", "name": "Bb", "owner": "y"},
+             {"id": "c", "name": "Cc", "owner": "z", "built_done": "owner"}]
+    done = {k: 100 for k, g in P.GROUP.items() if g == "rest"}
+    at90 = dict(outside=90, rooms=90, furnishing=90)
+    rows = [_row(k, **{**at90, "furnishing": 60 + k, **done}) for k in range(3)]
+    assert P.flat(rows, known, now=NOW) == []                                  # moving
+    rows += [_row(k, **{**at90, "furnishing": 62, **done}) for k in (3, 4)]
+    rows += [_row(k, "b", **at90, **done) for k in range(4)] + [_row(k, "c", outside=80, rooms=90, furnishing=90, **done) for k in range(4)]
     line, = P.flat(rows, known, now=NOW)
-    assert line.startswith("place Aa flat at 70 for 3 rows") and "Outside 85" in line and "Law" not in line.split("not known")[0]
-    assert "Talk" in line.split("not known:")[1] and "owner agent x" in line
-    assert "not known for 3 rows" in P.flat([_row(k, None) for k in range(3)], known, now=NOW)[0]
+    assert line.startswith("place Aa, the built place: 80.7 of 90, flat for 3 rows") and "Furnishing and dressing 62" in line
+    assert "owner agent x" in line and "Buildings outside" not in line
+
+
+def test_everything_else_under_a_hundred_is_owed_at_every_reading_with_its_short_items_by_name():
+    known = [{"id": "a", "name": "Aa", "owner": "x"}]
+    full = dict.fromkeys(P.GROUP, 100)
+    line, = P.flat([_row(0, **{**full, "routines": 33, "talk": None, "law": "none"})], known, now=NOW)
+    assert line.startswith("place Aa, everything else: ") and "flat" not in line
+    assert "items under 100: Routines and beds 33; not known: Dialogue;" in line and "Law" not in line
+    assert P.flat([_row(0, **full)], known, now=NOW) == []
+    line, = P.flat([_row(k, **{**full, "people": 95}) for k in range(3)], known, now=NOW)
+    assert "flat for 3 rows" in line and "People 95" in line
 
 
 def test_rows_are_only_added_and_two_readings_close_together_are_one(tmp_path, monkeypatch):
     f = tmp_path / "h.jsonl"
     f.write_text(json.dumps({"at": P.iso(NOW - 60), "place": "a", "pct": 95, "stated": "a note"}) + "\n")
-    monkeypatch.setattr(P, "read_all", lambda: [{"id": "a", "pct": 50.0, "items": {"outside": {"pct": 50}, "talk": {"none": True}}}])
+    monkeypatch.setattr(P, "read_all", lambda: [{"id": "a", "items": {"outside": {"pct": 50}, "talk": {"none": True}}}])
     before = f.read_text()
     assert P.collect(NOW, f, fetch=False)[1] == 1 and P.collect(NOW + 60, f, fetch=False)[1] == 0
     assert P.collect(NOW + 1200, f, fetch=False)[1] == 1
     assert f.read_text().startswith(before) and P.load(f)[-1]["items"] == {"outside": 50, "talk": "none"}
+    assert P.load(f)[-1]["built"] == 50 and P.load(f)[-1]["rest"] is None
 
 
 def test_set_keeps_the_other_items_and_refuses_an_item_without_a_reason(tmp_path):
@@ -62,9 +96,28 @@ def test_set_keeps_the_other_items_and_refuses_an_item_without_a_reason(tmp_path
     got = P.set_items("a", ["talk=none", "nobody there"], "me", "x.md:3", NOW + 5, tmp_path)
     assert got["items"]["outside"]["pct"] == 80 and got["items"]["talk"]["none"] and got["at"] == P.iso(NOW + 5)
     assert P.stated("a", [tmp_path])["by"] == "me"
-    for bad in (["outside=80"], ["outside=101", "x"], ["roof=5", "x"], ["game=100", "x"]):
+    got = P.set_items("a", ["rooms=done", "all in", "people=done", "all there"], "me", "", NOW + 6, tmp_path)["items"]
+    assert (got["rooms"]["pct"], got["people"]["pct"]) == (90, 100)            # done with no number is its own bar
+    for bad in (["outside=80"], ["outside=101", "x"], ["roof=5", "x"], ["machine=100", "x"], ["outside=92", "rooms=95", "why"]):
         with pytest.raises(SystemExit):
             P.set_items("a", bad, "me", "", NOW, tmp_path)
+
+
+def test_two_agents_stating_one_place_in_two_worktrees_both_stand(tmp_path):
+    for r, at, items in (("x", 5, {"talk": (50, 1), "law": (90, 5)}), ("y", 3, {"talk": (80, 3), "law": (10, 0)})):
+        d = tmp_path / r / "docs" / "place-progress"
+        d.mkdir(parents=True)
+        (d / "a.json").write_text(json.dumps({"place": "a", "at": P.iso(NOW + at), "by": r, "items": {
+            k: {"pct": v, "why": "w", "at": P.iso(NOW + t)} for k, (v, t) in items.items()}}))
+    got = P.stated("a", [tmp_path / "x", tmp_path / "y"])
+    assert (got["by"], got["items"]["talk"]["pct"], got["items"]["law"]["pct"]) == ("x", 80, 90)
+
+
+def test_the_page_shows_a_chart_a_figure_and_needs_no_hover():
+    page = (Path(P.__file__).parent / "projection_page.html").read_text()
+    code = page[page.index("// each place's two figures"):page.index("async function livePlaces")]
+    assert 'id="pl-built"' in page and 'id="pl-rest"' in page and "s.onclick" in code
+    assert not any(w in code for w in ("pointermove", "pointerover", "mouse", 'title="'))
 
 
 def test_every_place_file_names_a_known_place_and_gives_each_item_its_reason():
@@ -77,7 +130,7 @@ def test_every_place_file_names_a_known_place_and_gives_each_item_its_reason():
             continue
         assert f.stem == d["place"] in ids
         for k, v in d["items"].items():
-            assert k in P.WEIGHT and k != "game" and v["why"].strip() and (v.get("none") or 0 <= v["pct"] <= 100), (f.name, k)
+            assert k in P.GROUP and k not in P.MEASURED and v["why"].strip() and (v.get("none") or 0 <= v["pct"] <= 100), (f.name, k)
 
 
 def test_a_run_of_one_reading_is_drawn_from_its_ends():

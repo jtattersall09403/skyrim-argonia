@@ -89,6 +89,16 @@ def settle(path: str, a: dict, b: dict) -> dict:
     return b
 
 
+def join_items(a: dict, b: dict) -> dict:
+    """Two copies of one place's stated progress (docs/place-progress/<place>.json) as one: each item the one stated later, the rest from the later copy."""
+    new, old = (b, a) if b.get("at", "") > a.get("at", "") else (a, b)
+    items = dict(new.get("items") or {})
+    for k, v in (old.get("items") or {}).items():
+        if k not in items or v.get("at", "") > items[k].get("at", ""):
+            items[k] = v
+    return {**new, "items": items}
+
+
 def single(path: str, lines: list[str]) -> list[str]:
     """The ledger's lines one a key, each key where it first stood, holding its settled copy."""
     kf = key_of(path) or _line

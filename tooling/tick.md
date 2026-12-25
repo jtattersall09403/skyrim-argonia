@@ -77,13 +77,17 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   with its evidence, where the work is finished, or given to the agent whose set it belongs to.
 - inbox: each owner reply split into items and acknowledged on its issue; nothing is confirmed when it lands
   (confirmation is one comment per issue at the close); no status comments, ever.
-- places: the readings add a row for each place to the chart of progress to 90 per cent on the work page; send its
-  `place-progress.json` to the page (mode patch) and look at the chart. Each place printed as flat (its figure the same
-  in three rows, about an hour) is explained this tick by measurement: its agent's last output, its kit branch, its job,
-  its landing, or items done and not stated. Act on that cause now, and have the agent state its items
-  (`place_progress.py set`). An item not known is asked of its owner. What stands under 90 is worked on, what stands at
-  90 is left alone and put in the game: a flat line at 90 needs only its update (owner, chat, 2026-12-24: "Monitor it
-  at every tick and if any place progress is flat then figure out why").
+- places: the readings add a row for each place to the two charts of the work page: the built place (buildings outside and
+  inside, furnishing, dressing) to 90, and everything else to 100. Send `place-progress.json` to the page (mode patch) and
+  look at both. A built place at 90, or one the owner has called finished, is left alone for building: no agent is put on
+  it for its look. One under 90 is printed when its figure is the same in three rows, about an hour. Everything else is
+  printed for every place under 100, with each item short of 100 by name: that is work owed, so each named item is with
+  an agent this tick (people, routines, dialogue, services, stock, law, quests, walking, doors, lights, sounds, records),
+  and only the play machine waits for the update. A line marked flat is explained this tick by measurement: its agent's
+  last output, its kit branch, its job, its landing, or items done and not stated. Act on that cause now, and have the
+  agent state its items (`place_progress.py set`). An item not known is asked of its owner (owner, #131, 2026-12-25: "just
+  need to be delivered to my specifications with no known gaps or issues ... That needs to get to 100 for everywhere";
+  chat, 2026-12-24: "Monitor it at every tick and if any place progress is flat then figure out why").
 - pages: a page owed is published this tick, by you, from the levelled main tree: `python3 tooling/pages.py owed`, publish
   what it prints, `mark` it (skill world-build, section 7, step 2). What landed on a place's record reaches the owner only
   then: open the page and see that it shows what the lane says it changed.

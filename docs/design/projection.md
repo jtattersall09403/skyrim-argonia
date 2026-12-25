@@ -126,15 +126,22 @@ on the main tree levelling; in `~/.argonia/scratch/board` (or the folder `--out`
 (slug in `SLUG`, mode replace; the command prints the call)
 and commit `docs/projection-history.jsonl`. `--dry-run` prints the counts and writes nothing.
 
-## Each place's progress to 90 per cent
+## Each place's progress: the built place to 90, everything else to 100
 
-The first chart of the page: one line a place, time across, per cent up, the target line at 90. `tooling/place_progress.py`
-makes it; its head says what is read, how the figure is worked out and what "not known" means, and the page says the
-same in plain words. The places are the rows of `docs/place-progress/places.json` (a new place is one row at the end),
-each agent's own figures are `docs/place-progress/<place>.json`, and the history is
-`docs/place-progress-history.jsonl`, only ever added to: `collect` adds a row a place at each tick, and a row with
-`stated` is an earlier overall figure an agent gave in a dated note, drawn as an open ring. The page reads
-`place-progress.json` beside `board.json`, again every minute while open.
+The first two charts of the page, each one line a place, time across, per cent up. The first is the built place alone
+(buildings outside and inside, furnishing and dressing), with its line at 90. The second is everything else a place needs, from
+people and dialogue to the play machine, with its line at 100. A tap on a line, a point or a place's button pins its figures in
+a panel under the chart: the place, both figures, each item with its number and reason, and what is not known. Nothing needs
+a hover, and the charts fit a screen 360 pixels wide.
+
+`tooling/place_progress.py` makes both; its head says what is read, the items of each figure, how a figure is worked out and
+what "not known" means, and the page says the same in plain words. The places are the rows of
+`docs/place-progress/places.json` (a new place is one row at the end; `built_done` is the owner's word that its building is
+finished), each agent's own figures are `docs/place-progress/<place>.json`, and the history is
+`docs/place-progress-history.jsonl`, only ever added to: `collect` adds a row a place at each tick, with its items and both
+figures. A row from before 2026-12-25 holds one figure of all its items, and both figures are worked out from those items when
+it is read. A row with `stated` is one figure for a whole place from a dated note; it has no items, so no chart draws it. The
+page reads `place-progress.json` beside `board.json`, again every minute while open.
 
 ## Categories and the work pile
 

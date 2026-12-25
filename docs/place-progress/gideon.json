@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-25T07:06:56Z",
- "by": "furnishing, Gideon",
+ "at": "2026-12-25T11:42:33Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "rooms": {
    "pct": 98,
@@ -10,10 +10,9 @@
    "at": "2026-12-24T20:56:14Z"
   },
   "people": {
-   "pct": 95,
-   "why": "74 people, 22 of them guards; bed ties left",
-   "from": "~/.argonia/state/people-dec24.md:6",
-   "at": "2026-12-24T12:50:00Z"
+   "pct": 99,
+   "why": "74 people, 22 guards; the relic dealer stands in a closed shell and not at his stall (F010)",
+   "at": "2026-12-25T11:42:33Z"
   },
   "talk": {
    "pct": 100,
@@ -35,32 +34,53 @@
   },
   "ground": {
    "pct": 90,
-   "why": "stated as done: ground, paint and walking mesh laid",
-   "from": "newworld/places/gideon/STATE.md:8",
-   "at": "2026-12-23T12:00:00Z"
+   "why": "laid; 688 seams bare, two paving faults open (F005, F011)",
+   "at": "2026-12-25T11:42:33Z"
   },
   "records": {
-   "pct": 98,
-   "why": "2 of 139 promises open",
-   "from": "newworld/places/gideon/STATE.md:17",
-   "at": "2026-12-23T12:00:00Z"
+   "pct": 100,
+   "why": "every promise passes, 139 rows",
+   "at": "2026-12-25T11:42:33Z"
   },
   "law": {
-   "pct": 90,
-   "why": "stated as done: the jail in the Custody",
-   "from": "~/.argonia/state/people-dec24.md:51",
-   "at": "2026-12-24T12:50:00Z"
+   "pct": 100,
+   "why": "the jail in the Custody",
+   "at": "2026-12-25T11:42:33Z"
   },
   "build": {
    "pct": 90,
-   "why": "stated as done: 436 spots all on the built walking mesh",
-   "from": "~/.argonia/state/people-dec24.md:16",
-   "at": "2026-12-24T12:50:00Z"
+   "why": "436 spots stood on the built walking mesh; not built since its rooms were filled",
+   "at": "2026-12-25T11:42:33Z"
   },
   "furnishing": {
    "pct": 90,
    "why": "28 of 60 rooms at nine tenths of Skyrim's middle; the rest are placed once the shelf models are solid",
    "at": "2026-12-25T07:06:56Z"
+  },
+  "routines": {
+   "pct": 33,
+   "why": "74 of 74 have a whole day; 0 of 62 sleepers tied to a bed; idle markers 0 of 78; the three averaged",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "services": {
+   "pct": 94,
+   "why": "47 services; in 3 the shop is locked in hours its keeper is out of it: Earanwe, Cassius Nerva, Ovinius Calo",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "124 doors, every door leads to a door that leads back to it (counted on its rows)",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "lights": {
+   "pct": 98,
+   "why": "one of 62 rooms owed: the Mansion hall, lit yellow at night and its chandelier dark (F021, F026)",
+   "at": "2026-12-25T11:42:33Z"
+  },
+  "life": {
+   "pct": 0,
+   "why": "no point sound placed; at least 3 wanted; frogs and turtles stand on its cells",
+   "at": "2026-12-25T11:42:33Z"
   }
  }
 }

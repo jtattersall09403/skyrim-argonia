@@ -47,7 +47,7 @@ the inspector and this check. Only then is it read against the brief. A fault is
 a tool's artefact without proof. A lane's explanation
 of an oddity ("the shell's own plaster") is a claim to be checked, never an answer. Nothing about what Skyrim, the engine, a mod or the play machine does goes to the owner until it is measured: the lead takes the measurement first and answers then, never "not measured", a belief or a default in its place (CLAUDE.md, 0034). Praise is given for what was
 looked at, named; "reads well" with no particulars is not a judgement. The inspector is that work's one no-brief
-sitting (`place-system`, The 90 per cent bar): no further reader is started on it, no lane is sent back for a mark, and
+sitting (`place-system`, The 90 per cent bar, which is for the built place alone): no further reader is started on it, no lane is sent back for a mark, and
 the lead's report says what the inspector and the lead found.
 
 **The owner's items.** A lane working on something the owner wrote is told the issue and the items

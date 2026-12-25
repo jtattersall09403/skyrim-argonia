@@ -14,7 +14,6 @@ docs/work-status.jsonl merge=jsonl-id
 docs/owner-items.jsonl merge=jsonl-id
 newworld/places/*/timelog.jsonl merge=jsonl-id
 docs/owner-rulings.md merge=union
-docs/design/process-history.md merge=union
 docs/rulings-index.jsonl merge=jsonl-id
 newworld/places/*/walk-faults.jsonl merge=jsonl-id
 docs/red-lessons.jsonl merge=jsonl-id
@@ -24,5 +23,7 @@ docs/work-dropped.jsonl merge=jsonl-id
 newworld/places/*/rulings.jsonl merge=jsonl-id
 newworld/places/*/*_owed.jsonl merge=jsonl-id
 newworld/places/*/formids*.json merge=json-keys
+docs/place-progress/*.json merge=json-keys
+docs/place-progress/places.json !merge
 # rows are only ever added at its end, by every lane that changes the process: both sides stand
 docs/design/process-history.md merge=union

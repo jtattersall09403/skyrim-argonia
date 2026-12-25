@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-25T05:29:53Z",
- "by": "furnishing, Tsonac",
+ "at": "2026-12-25T11:43:34Z",
+ "by": "the process role, #131 items 59 to 61",
  "items": {
   "outside": {
    "pct": 95,
@@ -21,10 +21,9 @@
    "at": "2026-12-25T05:29:53Z"
   },
   "people": {
-   "pct": 95,
-   "why": "five, with beds and hours",
-   "from": "~/.argonia/state/calvian-dec24.md:14",
-   "at": "2026-12-24T11:00:00Z"
+   "pct": 100,
+   "why": "five scavengers with beds and hours; identities checked, 0 problems",
+   "at": "2026-12-25T11:43:34Z"
   },
   "stock": {
    "pct": 95,
@@ -62,10 +61,29 @@
    "at": "2026-12-25T03:24:49Z"
   },
   "records": {
-   "pct": 95,
-   "why": "record, people source, stock and promises agree and pass; one hook (the scavenger who wants a witness) is for a later minor quest",
-   "from": "newworld/story/data/db/place_law.jsonl",
-   "at": "2026-12-25T03:24:49Z"
+   "pct": 82,
+   "why": "two of its 11 promises are not on a row: Dro\u2019shavir\u2019s night watch and the stone he heard moved",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "routines": {
+   "pct": 67,
+   "why": "5 of 5 have a whole day; 4 of 4 sleepers tied to a bed; idle markers 0 of 2; the three averaged",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "services": {
+   "none": true,
+   "why": "nobody gives a service here",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "doors": {
+   "none": true,
+   "why": "a roofless ruin, never designed for a door",
+   "at": "2026-12-25T11:42:34Z"
+  },
+  "life": {
+   "pct": 100,
+   "why": "the life check asks for no point sound here",
+   "at": "2026-12-25T11:42:34Z"
   }
  }
 }

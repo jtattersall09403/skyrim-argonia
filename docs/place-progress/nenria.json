@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-24T22:22:02Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-25T11:42:35Z",
+ "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
  "items": {
   "outside": {
    "pct": 90,
@@ -46,10 +46,9 @@
    "at": "2026-12-24T22:22:02Z"
   },
   "records": {
-   "pct": 95,
-   "why": "source, reason and design",
-   "from": "newworld/places/nenria/STATE.md (branch nenria):21",
-   "at": "2026-12-24T22:22:02Z"
+   "pct": 94,
+   "why": "one of 17 promises open: the dead looter in the pale hall has no body",
+   "at": "2026-12-25T11:42:35Z"
   },
   "law": {
    "none": true,
@@ -62,6 +61,31 @@
    "why": "the whole check passes",
    "from": "newworld/places/nenria/STATE.md (branch nenria):27",
    "at": "2026-12-24T22:22:02Z"
+  },
+  "routines": {
+   "none": true,
+   "why": "nobody lives there",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "services": {
+   "none": true,
+   "why": "nobody gives a service here",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "life": {
+   "pct": 100,
+   "why": "the life check asks for no point sound here",
+   "at": "2026-12-25T11:42:35Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "the whole draft check passed on 24 December",
+   "at": "2026-12-25T11:42:35Z"
   }
  }
 }
