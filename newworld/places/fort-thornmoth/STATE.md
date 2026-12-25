@@ -11,7 +11,15 @@ the taken moon sugar; the workbench and the grindstone in the smith's shelter.
 
 **Its ground.** The fort holds cells 46,40 to 50,43. Its paving is said in `kit_land.OF_KIT`; no land stands over it.
 
+The kit's ground is cut on the world's finished land, road beds in it, so the
+court is flat; the toll road's open end at 200448,167296 meets the land (`kit_ends`, three rows of Thorn's cells with it).
+
+**Its people.** Ten, each with a day of their own; both gates and the jetty have somebody at every hour. The captain dines in Thorn
+from seven until ten and waits by the palace door there, since a person's day cannot enter another place's room.
+
 **Decisions.**
+- A day of the week is not used for the captain's dinners: `People.cs` does not write one, and teaching it would build every place again.
+- The guest's bed has no owner: nothing in the game yet earns the captain's trust, so an owner would shut it for good.
 - One fern in a joint of the paving was asked too big for any held plant and is planted smaller (plant 872).
 - Heshka sleeps in the barracks, where the kit made her bed.
 - The three garrison banners are owed until the Archwardens have one; the kit's pennants hang.
@@ -20,4 +28,7 @@ the taken moon sugar; the workbench and the grindstone in the smith's shelter.
 
 **Left at 90.** Two small stools upstairs in the captain's house, four rush mats, the shield stand and the fish frame in the
 yard and the wall walk's stool and barrel found no free place. A pole-and-mat frame crosses the vault in the arms store (the kit's
-building). The ends of some rails meet the arch stones.
+building). The ends of some rails meet the arch stones. From the one reader's sitting of 25 December: fine slits in the gatehouse
+masonry, flames drawn as hard teardrops, lashings standing off the beams, tulips along the toll road, bunting without hooks,
+kerb stones a little clear of a slope. Not faults once measured: the stolen goods chest stands beside the cell gate, not over it;
+the ruined wall stands beside the toll road.
