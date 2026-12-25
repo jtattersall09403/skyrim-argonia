@@ -669,6 +669,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return False   # the world is not free for it: memory and the world are granted together or not at all
     if me.get("fixed") is None and light(d, kind):
         return True    # seconds of one core and under the admission's half gigabyte: it never waits its turn
+    if me.get("fixed") is None and brief(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
+        return True    # a core-minute at most: it is gone before a longer waiter's room could be made
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     # the background never waits for a class: under pressure the brake pauses it (brake_step), never a standing yield
@@ -1025,12 +1027,12 @@ def stopped(pid: int) -> bool:
     return bool(kids) and all(k in ("T", "Z", "") for k in kids)
 
 
-def cpu_fits(d: Path, kind: str, waited: float = 0.0) -> tuple[bool, str]:
+def cpu_fits(d: Path, kind: str, waited: float = 0.0, most: float = 99.0) -> tuple[bool, str]:
     """Processor room by charges, as memory: the cores the running jobs are charged and this kind's own are within the
-    machine's. With nothing charged it runs, whatever it needs, and past its bound (cpu_wait) whatever is charged: jobs that wait for no
+    machine's (`most`: what one that opens only the workers there is room for asks for). With nothing charged it runs, whatever it needs, and past its bound (cpu_wait) whatever is charged: jobs that wait for no
     core can hold the charge over the cores without end (2026-12-24: 6.9 of 4, a build waiting)."""
     cores = _cores()
-    (held, who), need = cpu_charged(d), cpu_need(d, kind)
+    (held, who), need = cpu_charged(d), min(cpu_need(d, kind), most)
     ok = not held or held + need <= cores + 0.05 or waited >= cpu_wait(d, kind)
     return ok, ("" if ok else f"the processors are spoken for: {held:.1f} of {cores:.0f} cores ({'; '.join(who)}), "
                 f"{kind} keeps {need:.1f} busy")
@@ -1126,6 +1128,12 @@ def _step(kind: str, places: set[str]) -> tuple:
     return ("place" if w[0] == "place" else "places", w[1].replace("-", "_"), more)
 
 
+def _only(kind: str) -> frozenset:
+    """The rules a check was asked for (`places draft check thorn only seat,life`), or none."""
+    m = re.search(r"(?:^| )(?:--)?only[ =]([\w,-]+)", kind)
+    return frozenset(m[1].split(",")) if m else frozenset()
+
+
 def _script(kind: str) -> str:
     """The name of the script a kind runs (`script kits shot.py Bath`: shot.py), or ''."""
     return next((w for w in kind.split()[:3] if w.endswith((".py", ".sh"))), "")
@@ -1154,25 +1162,44 @@ def _measured_like(raw: dict, kind: str) -> list[str]:
     if not step:
         return []
     runs = [(k, s) for k in raw.get("_cpu") or {} if (s := _step(k, places)) and s[:2] == step[:2] and _core_s(raw, k)]
+    if asked := _only(kind):      # a check of some rules: the runs of those rules, else of parts that make them up
+        part = [k for k, _ in runs if _only(k) and _only(k) <= asked]
+        if part and frozenset().union(*map(_only, part)) == asked:
+            return [k for k in part if _only(k) == asked] or part
+        return [k for k, _ in runs if _only(k) >= asked]
     if same := [k for k, s in runs if s == step]:
         return same
     every = [k for k, _ in runs]      # a new sub-command: its verb's runs say it is brief when all were, else nothing
     return every if all(max(_core_s(raw, k)) <= BRIEF_CORE_S for k in every) else []
 
 
+def _at(xs, part: float) -> float:
+    xs = sorted(xs)
+    return xs[min(len(xs) - 1, int(part * len(xs)))]
+
+
 def brief(d: Path, kind: str, raw: dict | None = None) -> bool:
-    """Whether every measured run of the kind took at most BRIEF_CORE_S of processor; for a kind never measured, whether
-    every run that says what it takes did (_measured_like)."""
+    """Whether the kind's middle measured run took at most BRIEF_CORE_S of processor; for a kind never measured, whether the
+    middle of the runs that say what it takes did (_measured_like)."""
     raw = estimates(d) if raw is None else raw
     like = _measured_like(raw, kind)
-    return bool(like) and all(max(_core_s(raw, k)) <= BRIEF_CORE_S for k in like)
+    return bool(like) and _at([_at(_core_s(raw, k), 0.5) for k in like], 0.5) <= BRIEF_CORE_S
+
+
+def brief_peak(d: Path, kind: str, raw: dict | None = None) -> float | None:
+    """The memory of a brief kind in bytes: its own largest run, or for one never measured what three in four of the kinds
+    that say it take. None for any other kind."""
+    raw = estimates(d) if raw is None else raw
+    if not brief(d, kind, raw):
+        return None
+    return _at([max(runs_of(raw, k), default=1.0) for k in _measured_like(raw, kind)], 0.75) * GB
 
 
 def light(d: Path, kind: str) -> bool:
-    """A brief job whose measured runs held at most STRAY, the line over which a job is the admission's: it passes at
-    once, for it takes seconds of one core and less memory than what never asks."""
-    raw = estimates(d)
-    return brief(d, kind, raw) and all(max(runs_of(raw, k), default=GB) * GB <= STRAY for k in _measured_like(raw, kind))
+    """A brief job that holds at most STRAY, the line over which a job is the admission's: it passes at once, for it takes
+    seconds of one core and less memory than what never asks."""
+    peak = brief_peak(d, kind)
+    return peak is not None and peak <= STRAY
 
 
 def first_share(pid: int) -> bool:
@@ -1201,16 +1228,50 @@ def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
             "PIDs", "au", "1", str(pid), "CPUWeight", "t", weight, "0"]
 
 
+def oldest(d: Path, q: list, now: float) -> tuple[Path, dict] | None:
+    """The first in line of the jobs that wait for the cores alone and have waited BG_AGE_S: the next core is its own."""
+    for f, e in sorted(q, key=lambda fe: fe[0].name):
+        if f.name[0] in "12" and now - int(f.name.split("-")[1]) / 1e9 > BG_AGE_S and not long_lived(e.get("kind")) and not twin(d, e) \
+                and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], now):
+            return f, e
+    return None
+
+
+def _due(d: Path, f: Path, e: dict, now: float) -> bool:
+    """Whether a waiter has waited its bound (cpu_wait), counted afresh from a start its wait gave to one ahead of it."""
+    return now - max(int(f.name.split("-")[1]) / 1e9, float(e.get("given") or 0.0)) >= cpu_wait(d, e["kind"])
+
+
 def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:
     """Whether the processors have room for this waiter now (cpu_fits); always for class 0, a first lane's job, a step
-    of a running holder, a look daemon, a landing's step, a brief job and one nothing measured says anything of."""
-    cls = cls or next((f.name[0] for f, e in q if e.get("pid") == me.get("pid")), "1")
-    if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me) \
-            or landing(me) or brief(d, me["kind"]) \
-            or not ((estimates(d).get("_cpu") or {}).get(me["kind"]) or _measured_like(estimates(d), me["kind"])):
+    of a running holder, a landing's step, a brief job and one nothing measured says anything of. A look daemon asks for no
+    core, but neither it nor any other job passes the one that has waited BG_AGE_S longest (oldest), which needs one free core
+    and no more; a job whose own bound is up behind it gives it that start, and a daemon passes it after BG_AGE_S of its own."""
+    ticket = next((f for f, e in q if e.get("pid") == me.get("pid")), None)
+    cls = cls or (ticket.name[0] if ticket else "1")
+    daemon = long_lived(me["kind"])
+    if cls == "0" or is_first(me) or holds_children(me) or holder_of(d, me) or landing(me) or not daemon and (
+            brief(d, me["kind"]) or not ((estimates(d).get("_cpu") or {}).get(me["kind"]) or _measured_like(estimates(d), me["kind"]))):
         return True, ""
+    if daemon and waited >= BG_AGE_S:
+        return True, ""
+    now = time.time()
+    old = oldest(d, q, now)
+    if old and old[1].get("pid") != me.get("pid") and (ticket is None or old[0].name < ticket.name):
+        return False, f"the next core is for {old[1]['kind']} pid {old[1]['pid']}, which has waited {now - int(old[0].name.split('-')[1]) / 1e9:.0f} s"
+    if daemon:
+        return True, ""
+    if old and old[1].get("pid") == me.get("pid"):
+        ok, why = cpu_fits(d, me["kind"], waited, 1.0)
+        behind = [] if ok else [(f, e) for f, e in q if f != ticket and f.name[0] in "12" and not long_lived(e.get("kind"))
+                                and not brief(d, e["kind"]) and _due(d, f, e, now)]
+        if behind:
+            f, e = behind[0]
+            f.write_text(json.dumps({**e, "given": now}))
+            return True, ""
+        return ok, why
     ok, why = cpu_fits(d, me["kind"], waited)
-    if ok and waited < cpu_wait(d, me["kind"]) and (o := shorter(d, me, q)):
+    if ok and waited < BG_AGE_S and (o := shorter(d, me, q)):
         return False, f"the cores free now go first to the shorter {o['kind']} pid {o['pid']}"
     return ok, why
 
@@ -1320,6 +1381,8 @@ def first_charge(d: Path, kind: str) -> float:
         return sized
     if (roomed := by_room(top, words)) is not None:
         return roomed
+    if (peak := brief_peak(d, kind)) is not None:
+        return peak
     alone = "alone" in words      # an alone run is never charged the merged plugin's runs of its family
     for n in (3, 2, 1):
         fam = [m for k, m in top.items() if k.split()[:n] == words[:n] and ("alone" in k.split()) == alone]
@@ -1347,6 +1410,13 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
         return True, f"{kind} runs alone (nothing charged is running)"
     if (why := brake()):
         return False, f"{why}; running: {names}"
+    # a brief job takes what is there now: it has ended before the running jobs grow to their peaks (25 December 2026: 27 of
+    # them waited 4.9 hours in six for memory still owed to others). Only what the brief jobs beside it have still to take is kept.
+    if fixed is None and (peak := brief_peak(d, kind)) is not None:
+        with one_look(d):
+            beside = sum(owed(e, d) for _, e in running if not long_lived(e.get("kind")) and brief(d, e["kind"]))
+            if max(est, peak) <= mem_available() - RESERVE - beside:
+                return True, f"{kind} is brief"
 
     # free: available, less what the running jobs have in swap, less their growth to their measured peaks, less the
     # reserve. MemAvailable grows by every page pushed out, and the job it belongs to reads it back: of the 24 ten-minute
@@ -1364,24 +1434,40 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
 RELEASE = "release-idle-daemons"   # in the lock folder: a first-class job short of memory asks idle look daemons to quit
 
 
-def ask_release(kind: str) -> None:
-    f = lock_dir() / RELEASE
+def ask_release(kind: str, every: bool = True) -> None:
+    """Ask for look daemons' memory, only when memory is what the waiter lacks: of every daemon for what the play machine
+    waits on; else of one, the longest without a call and not asked these five minutes. (Asked by a job that waited for
+    cores, each daemon left within a minute of its call and its lane's next picture opened the place again: 189 lives for 479
+    calls in six hours, 25 December 2026.)"""
+    f, now = lock_dir() / RELEASE, time.time()
+    row = _read(f) or {}
+    asked = {p: t for p, t in (row.get("asked") or {}).items() if now - t < 300.0}
+    if every:
+        asked = None
+    else:
+        idle = [e for _, e in _entries(lock_dir(), "running") if long_lived(e.get("kind")) and not e.get("draws") and str(e["pid"]) not in asked]
+        if not idle:
+            return
+        asked[str(min(idle, key=lambda e: float(e.get("last") or e.get("t0") or 0.0))["pid"])] = now
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(kind + "\n")
+    f.write_text(json.dumps({"by": kind, "asked": asked}))
 
 
-def release_asked() -> float:
-    """When a first-class job last asked idle look daemons for their memory (seconds since the epoch), or 0."""
+def release_asked(anyone: bool = False) -> float:
+    """When this look daemon was last asked for its memory (seconds since the epoch), or 0; with `anyone`, when any was."""
+    f = lock_dir() / RELEASE
     try:
-        return (lock_dir() / RELEASE).stat().st_mtime
+        at = f.stat().st_mtime
     except OSError:
         return 0.0
+    asked = (_read(f) or {}).get("asked")
+    return at if anyone or asked is None else float(asked.get(str(os.getpid())) or 0.0)
 
 
 def release_by() -> str:
     try:
-        return (lock_dir() / RELEASE).read_text().strip()
-    except OSError:
+        return json.loads((lock_dir() / RELEASE).read_text())["by"]
+    except (OSError, ValueError, KeyError, TypeError):
         return "?"
 
 
@@ -1701,8 +1787,9 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     return run
             if not wait:
                 raise BlockingIOError(why)
-            if first and (prio == "0" or time.time() - t0 > PASS_HEAD_S.get(prio, 600.0)) and time.time() - release_asked() > 60:
-                ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
+            if first and not ok and (prio == "0" or time.time() - t0 > PASS_HEAD_S.get(prio, 600.0)) \
+                    and time.time() - release_asked(True) > 60:
+                ask_release(kind, every=prio == "0")
             line = why if first else f"{why}; queue head {q[0][1]['kind']} pid {q[0][1]['pid']}"
             head, waited_for = _gist(line), line.split("; running:")[0][:200]
             if head != said:
@@ -1900,7 +1987,7 @@ def drawing():
     try:
         yield
     finally:
-        _amend(lambda e: {"draws": False})
+        _amend(lambda e: {"draws": False, "last": time.time()})
         if (took := time.time() - t0) > 2.0:   # a shorter one says little
             record(lock_dir(), DRAW, tree_rss(os.getpid()), max(tree_cpu(os.getpid()) - c0, 0.0) / took)
 

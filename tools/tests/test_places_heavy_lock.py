@@ -1628,6 +1628,73 @@ def test_a_running_job_is_charged_the_cores_it_uses_never_its_kinds_guess(tmp_pa
     assert HL.cpu_now({**e, "draws": True}, use(0.0, 0.0), 1.3, 131.0) == 1.3   # a draw begun since: a draw's measure
 
 
+def test_no_job_passes_the_one_that_has_waited_ten_minutes_for_the_cores(tmp_path, monkeypatch):
+    """2026-12-25 20:32: two placing batches waited 3,507 s at the head while look daemons and later jobs were let in."""
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "stopped", lambda pid: False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "12")
+    HL.record(d, "batch", HL.GB, cores=4.0, run_s=2000.0)
+    HL.record(d, "later", HL.GB, cores=1.0, run_s=100.0)
+    HL.record(d, "seconds", HL.GB, cores=1.0, run_s=10.0)
+    row = lambda k, pid: {"kind": k, "pid": pid, "cwd": "/w", "world": "none"}   # noqa: E731
+    now = time.time()
+    t = lambda age, pid: d / "queue" / f"1-{int((now - age) * 1e9):020d}-{pid}"   # noqa: E731
+    q = [(t(700, 5), row("batch", 5)), (t(5, 6), row("later", 6)), (t(5, 7), row("look daemon thorn", 7)), (t(5, 8), row("seconds", 8))]
+    for f, e in q:
+        f.write_text(json.dumps(e))
+    turn = lambda i, waited=5: HL.cpu_turn(d, q[i][1], q, waited)   # noqa: E731
+    _held(d, 4, 0.1)
+    assert not turn(0, 700)[0] and "for batch pid 5" in turn(1)[1] and not turn(2)[0] and turn(3)[0]
+    assert turn(2, 601)[0]                                                 # a daemon waits ten minutes and no more
+    (d / "running" / "1-3-13").unlink()
+    assert turn(0, 700)[0] and not turn(1)[0]                              # one free core is enough, though it measures four
+    _held(d, 4, 0.1)
+    q[1] = (t(601, 6), q[1][1])                                            # its own bound is up: the start goes to the one ahead
+    q[1][0].write_text(json.dumps(q[1][1]))
+    assert not turn(1, 601)[0] and turn(0, 700)[0]
+    q[1] = (q[1][0], json.loads(q[1][0].read_text()))
+    assert q[1][1]["given"] >= now and not turn(0, 700)[0]                 # once
+
+
+def test_a_brief_job_takes_the_memory_that_is_there(tmp_path, monkeypatch):
+    """2026-12-25: 89 jobs of under a minute waited 14.2 hours in six, on memory owed to others and on kinds never measured."""
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "stopped", lambda pid: False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    monkeypatch.setattr(HL, "known_places", lambda: {"thorn", "gideon", "ysan"})
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "4")
+    _held(d, 1, 6.0)                                                       # a job still owed six
+    for s in (20.0, 25.0, 90.0):
+        HL.record(d, "place build dump", 1.5 * HL.GB, cores=1.0, run_s=s)
+    HL.record(d, "long", 1.5 * HL.GB, cores=1.0, run_s=300.0)
+    assert HL._fits(d, "place build dump")[0] and not HL._fits(d, "long")[0]
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "2")
+    assert not HL._fits(d, "place build dump")[0]                          # it is not there
+    HL.record(d, "places draft check thorn only seat", 0.1 * HL.GB, cores=1.0, run_s=2.0)
+    HL.record(d, "places draft check thorn only ways", 0.8 * HL.GB, cores=1.0, run_s=200.0)
+    assert HL.light(d, "places draft check gideon only seat") and not HL.light(d, "places draft check gideon only seat,ways")
+    assert HL.first_charge(d, "places draft check gideon only seat") == 0.1 * HL.GB
+
+
+def test_a_daemon_is_asked_for_its_memory_one_at_a_time_the_longest_idle_first(tmp_path, monkeypatch):
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "lock_dir", lambda: d)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    for pid, last, draws in ((os.getpid(), 200.0, False), (7, 300.0, False), (8, 1.0, True)):
+        (d / "running" / f"1-1-{pid}").write_text(json.dumps({"kind": "look daemon thorn", "pid": pid, "cwd": "/w", "est": 1.0, "t0": 1.0,
+                                                              "last": last, "draws": draws}))
+    asked = lambda: set((HL._read(d / HL.RELEASE) or {}).get("asked") or {})   # noqa: E731
+    HL.ask_release("batch", every=False)
+    assert asked() == {str(os.getpid())} and HL.release_asked() > 0 and HL.release_by() == "batch"
+    HL.ask_release("batch", every=False)
+    assert asked() == {str(os.getpid()), "7"}
+    HL.ask_release("the update")
+    assert HL.release_asked() == HL.release_asked(True) > 0
+
+
 def test_of_two_waiters_the_shorter_takes_the_cores_that_hold_one(tmp_path, monkeypatch):
     HL, d = _first(tmp_path, monkeypatch)
     monkeypatch.setattr(HL, "_alive", lambda pid: True)

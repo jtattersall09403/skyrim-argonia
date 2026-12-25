@@ -3398,6 +3398,8 @@ def narrow(ctx: dict, prev: dict | None, shard: Path) -> tuple[list[str], dict[s
 
 def main(argv: list[str]) -> int:
     """Run once admitted by memory (a check reads the whole plugin: about 1 GB a place set)."""
+    if {"-h", "--help"} & set(argv):
+        return _main(argv)      # words, not a check: never queued (25 December 2026: 19 minutes for the help)
     from tools.places.heavy_lock import heavy_lock
     # each place's check is its own kind, charged its own measured peak (Helstrom's is not an outpost's)
     named = [a for a in argv if not a.startswith("-") and "/" not in a][:2]   # place ids, never an option's path
