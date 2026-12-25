@@ -1389,3 +1389,4 @@
 {"item": "ask:i131-32:landed", "state": "done", "evidence": "Gideon, Giovesse and the South Watch stand in newworld/places at the kit's commit; rooms 98c0db67a", "at": "2026-12-25T00:52:11Z"}
 {"item": "ask:chat-1224-two-weirs:landed", "state": "done", "evidence": "Highwater d66873b45, Hist-Deek Fen 272885bf0 and a6ccda761 on main", "at": "2026-12-25T00:52:48Z"}
 {"item": "ask:i131-51:landed", "state": "done", "evidence": "b90a0dce1: A stock row is written only for a container that stands in the place's files", "at": "2026-12-25T01:25:15Z"}
+{"item": "ask:i131-51:landed", "state": "done", "evidence": "a9d957984: A filled room has no more lights on a spot than Skyrim's rooms", "at": "2026-12-25T01:40:08Z"}
