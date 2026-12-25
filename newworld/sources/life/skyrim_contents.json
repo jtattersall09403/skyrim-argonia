@@ -1,0 +1,6337 @@
+{
+ "source": "Skyrim.esm, the rooms of skyrim_rooms.json",
+ "unit": "see tools/places/placing/contents.py",
+ "kinds": {
+  "general store": {
+   "rooms": 7,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 14.0,
+     "beside": [
+      "food"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 10.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 5.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 5.3,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 1.0,
+     "of_100m2": 2.7,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 2.4,
+     "beside": []
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 2.2,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "basket"
+     ]
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "table"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "table"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "book": {
+     "rooms": 0.86,
+     "of_100m2": 2.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "basket",
+      "potion"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.86,
+     "of_100m2": 2.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.86,
+     "of_100m2": 2.2,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.86,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.86,
+     "of_100m2": 1.9,
+     "beside": [
+      "counter"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.86,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.86,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.71,
+     "of_100m2": 3.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "ingredient",
+      "basket"
+     ]
+    },
+    "counter": {
+     "rooms": 0.71,
+     "of_100m2": 2.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.71,
+     "of_100m2": 1.6,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "bottle",
+      "light",
+      "ingot, ore or hide"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 0.71,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bones": {
+     "rooms": 0.71,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.57,
+     "of_100m2": 4.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.57,
+     "of_100m2": 2.9,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "crate": {
+     "rooms": 0.57,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.57,
+     "of_100m2": 1.2,
+     "beside": [
+      "basket"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.57,
+     "of_100m2": 0.7,
+     "beside": [
+      "basket"
+     ]
+    },
+    "bench": {
+     "rooms": 0.43,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.14,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "shelf"
+     ]
+    },
+    "paper": {
+     "rooms": 0.14,
+     "of_100m2": 0.3,
+     "beside": [
+      "ingot, ore or hide",
+      "counter",
+      "dish, cup or cooking ware",
+      "basket",
+      "rug or hide on the floor"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.14,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.14,
+     "of_100m2": 0.2,
+     "beside": [
+      "table",
+      "crate"
+     ]
+    }
+   }
+  },
+  "apothecary": {
+   "rooms": 8,
+   "holds": {
+    "ingredient": {
+     "rooms": 1.0,
+     "of_100m2": 19.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "potion",
+      "food"
+     ]
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 13.9,
+     "beside": [
+      "ingredient"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 9.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient",
+      "table"
+     ]
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 7.5,
+     "beside": [
+      "ingredient",
+      "dish, cup or cooking ware",
+      "food",
+      "light"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 1.0,
+     "of_100m2": 7.2,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 6.3,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 5.9,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 2.9,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "potion",
+      "basket"
+     ]
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 2.7,
+     "beside": [
+      "potion",
+      "light",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 2.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "ingredient"
+     ]
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 2.6,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 2.5,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 1.0,
+     "of_100m2": 2.0,
+     "beside": [
+      "ingredient",
+      "light",
+      "potion",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "ingredient",
+      "table"
+     ]
+    },
+    "work place": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "ingredient",
+      "rug or hide on the floor"
+     ]
+    },
+    "counter": {
+     "rooms": 0.88,
+     "of_100m2": 2.9,
+     "beside": [
+      "ingredient",
+      "dish, cup or cooking ware",
+      "potion"
+     ]
+    },
+    "sack": {
+     "rooms": 0.88,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.88,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.88,
+     "of_100m2": 1.6,
+     "beside": [
+      "ingredient",
+      "dish, cup or cooking ware",
+      "potion",
+      "food"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.88,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.88,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.88,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 0.88,
+     "of_100m2": 0.5,
+     "beside": [
+      "rug or hide on the floor"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.75,
+     "of_100m2": 3.2,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.75,
+     "of_100m2": 2.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.62,
+     "of_100m2": 3.9,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.62,
+     "of_100m2": 1.9,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.62,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.62,
+     "of_100m2": 0.7,
+     "beside": [
+      "rug or hide on the floor"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.62,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.5,
+     "of_100m2": 0.7,
+     "beside": [
+      "bucket or tub"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 0.5,
+     "of_100m2": 0.4,
+     "beside": [
+      "shelf",
+      "dish, cup or cooking ware",
+      "ingredient",
+      "potion",
+      "book"
+     ]
+    },
+    "paper": {
+     "rooms": 0.12,
+     "of_100m2": 0.4,
+     "beside": [
+      "chest",
+      "potion",
+      "shelf",
+      "book"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.12,
+     "of_100m2": 0.2,
+     "beside": [
+      "rug or hide on the floor",
+      "basket"
+     ]
+    }
+   }
+  },
+  "books and learning": {
+   "rooms": 4,
+   "holds": {
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 9.7,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 7.4,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 4.1,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 2.2,
+     "beside": []
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "book",
+      "table",
+      "bottle"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": [
+      "wardrobe or cupboard",
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "hanging": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "bones": {
+     "rooms": 0.75,
+     "of_100m2": 2.4,
+     "beside": [
+      "light"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.75,
+     "of_100m2": 2.4,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "food"
+     ]
+    },
+    "paper": {
+     "rooms": 0.75,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.75,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "food": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient"
+     ]
+    },
+    "crate": {
+     "rooms": 0.75,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 0.75,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.75,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "book",
+      "table",
+      "chair or stool"
+     ]
+    },
+    "potion": {
+     "rooms": 0.75,
+     "of_100m2": 0.5,
+     "beside": [
+      "book",
+      "light"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.75,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.75,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.75,
+     "of_100m2": 0.3,
+     "beside": [
+      "basket",
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.5,
+     "of_100m2": 2.0,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.5,
+     "of_100m2": 1.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.5,
+     "of_100m2": 1.0,
+     "beside": [
+      "food"
+     ]
+    },
+    "counter": {
+     "rooms": 0.5,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "shelf",
+      "rug or hide on the floor"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.25,
+     "of_100m2": 5.3,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.25,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.25,
+     "of_100m2": 0.2,
+     "beside": [
+      "shelf",
+      "dish, cup or cooking ware",
+      "bottle",
+      "weapon"
+     ]
+    },
+    "desk": {
+     "rooms": 0.25,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.25,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.25,
+     "of_100m2": 0.1,
+     "beside": [
+      "paper"
+     ]
+    }
+   }
+  },
+  "smith": {
+   "rooms": 9,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 13.2,
+     "beside": [
+      "food",
+      "table"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 9.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 4.9,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 3.0,
+     "beside": []
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 2.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 1.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "food"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.89,
+     "of_100m2": 2.6,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 0.89,
+     "of_100m2": 2.5,
+     "beside": []
+    },
+    "book": {
+     "rooms": 0.89,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 0.89,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.89,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.78,
+     "of_100m2": 4.9,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.78,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.67,
+     "of_100m2": 4.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "basket"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.67,
+     "of_100m2": 4.0,
+     "beside": [
+      "tool",
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "tool": {
+     "rooms": 0.67,
+     "of_100m2": 1.1,
+     "beside": [
+      "ingot, ore or hide"
+     ]
+    },
+    "potion": {
+     "rooms": 0.56,
+     "of_100m2": 2.0,
+     "beside": [
+      "food",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.56,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "crate": {
+     "rooms": 0.56,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.56,
+     "of_100m2": 0.3,
+     "beside": [
+      "firewood",
+      "bucket or tub"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.44,
+     "of_100m2": 3.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "weapon",
+      "table",
+      "chair or stool",
+      "dried goods hung up"
+     ]
+    },
+    "counter": {
+     "rooms": 0.44,
+     "of_100m2": 3.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "weapon"
+     ]
+    },
+    "sack": {
+     "rooms": 0.44,
+     "of_100m2": 1.7,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware",
+      "shelf",
+      "food",
+      "crate"
+     ]
+    },
+    "bench": {
+     "rooms": 0.44,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.33,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.33,
+     "of_100m2": 1.1,
+     "beside": [
+      "light"
+     ]
+    },
+    "paper": {
+     "rooms": 0.22,
+     "of_100m2": 3.2,
+     "beside": [
+      "shelf"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.11,
+     "of_100m2": 0.3,
+     "beside": [
+      "tool",
+      "food"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.11,
+     "of_100m2": 0.3,
+     "beside": []
+    }
+   }
+  },
+  "inn": {
+   "rooms": 15,
+   "holds": {
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 10.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 9.2,
+     "beside": [
+      "bottle",
+      "food",
+      "table"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 6.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "table"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 4.9,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "food",
+      "bench"
+     ]
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 4.1,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 3.5,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 2.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "weapon"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "hanging": {
+     "rooms": 1.0,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 1.0,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "bottle",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.93,
+     "of_100m2": 6.6,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.93,
+     "of_100m2": 2.3,
+     "beside": []
+    },
+    "book": {
+     "rooms": 0.93,
+     "of_100m2": 0.8,
+     "beside": [
+      "bottle"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.93,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.87,
+     "of_100m2": 1.2,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware",
+      "food",
+      "bottle"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.87,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.8,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.73,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.73,
+     "of_100m2": 1.1,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bones": {
+     "rooms": 0.67,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.4,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "wardrobe or cupboard"
+     ]
+    },
+    "potion": {
+     "rooms": 0.33,
+     "of_100m2": 1.1,
+     "beside": [
+      "shelf",
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "crate": {
+     "rooms": 0.27,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.27,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "counter": {
+     "rooms": 0.2,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.13,
+     "of_100m2": 3.3,
+     "beside": [
+      "weapon"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.07,
+     "of_100m2": 5.0,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.07,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "bedroll": {
+     "rooms": 0.07,
+     "of_100m2": 0.2,
+     "beside": [
+      "ingot, ore or hide"
+     ]
+    },
+    "paper": {
+     "rooms": 0.07,
+     "of_100m2": 0.2,
+     "beside": [
+      "table",
+      "book",
+      "dish, cup or cooking ware",
+      "tool",
+      "light"
+     ]
+    },
+    "key": {
+     "rooms": 0.07,
+     "of_100m2": 0.1,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "food",
+      "coin or gem",
+      "basket"
+     ]
+    }
+   }
+  },
+  "home": {
+   "rooms": 43,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 17.1,
+     "beside": [
+      "food",
+      "bottle"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 12.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "table"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 5.7,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 5.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "table"
+     ]
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 4.3,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "table": {
+     "rooms": 0.98,
+     "of_100m2": 5.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "food"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.98,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "chest": {
+     "rooms": 0.98,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.95,
+     "of_100m2": 2.8,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.91,
+     "of_100m2": 8.0,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.91,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "basket"
+     ]
+    },
+    "barrel": {
+     "rooms": 0.88,
+     "of_100m2": 3.1,
+     "beside": []
+    },
+    "book": {
+     "rooms": 0.86,
+     "of_100m2": 1.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.84,
+     "of_100m2": 3.1,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 0.84,
+     "of_100m2": 1.5,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.84,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.81,
+     "of_100m2": 3.7,
+     "beside": [
+      "food",
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.81,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.7,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.65,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.6,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "food",
+      "table"
+     ]
+    },
+    "tool": {
+     "rooms": 0.6,
+     "of_100m2": 1.0,
+     "beside": [
+      "basket"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 0.58,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.53,
+     "of_100m2": 3.3,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "sack": {
+     "rooms": 0.51,
+     "of_100m2": 3.1,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.51,
+     "of_100m2": 2.4,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.47,
+     "of_100m2": 1.4,
+     "beside": [
+      "food"
+     ]
+    },
+    "bones": {
+     "rooms": 0.42,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.26,
+     "of_100m2": 1.0,
+     "beside": [
+      "food",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "work place": {
+     "rooms": 0.12,
+     "of_100m2": 0.7,
+     "beside": [
+      "basket"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.07,
+     "of_100m2": 4.7,
+     "beside": []
+    },
+    "counter": {
+     "rooms": 0.05,
+     "of_100m2": 3.7,
+     "beside": [
+      "rug or hide on the floor",
+      "sack",
+      "coin or gem",
+      "weapon"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.02,
+     "of_100m2": 1.6,
+     "beside": [
+      "chair or stool"
+     ]
+    },
+    "paper": {
+     "rooms": 0.02,
+     "of_100m2": 0.5,
+     "beside": [
+      "tool",
+      "dish, cup or cooking ware",
+      "basket",
+      "table",
+      "armour or clothes"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.02,
+     "of_100m2": 0.4,
+     "beside": [
+      "tool"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.02,
+     "of_100m2": 0.3,
+     "beside": [
+      "shelf",
+      "basket",
+      "ingredient"
+     ]
+    }
+   }
+  },
+  "rich house": {
+   "rooms": 16,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 12.7,
+     "beside": [
+      "food"
+     ]
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 3.8,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 3.7,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 3.2,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 2.9,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 1.8,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 1.8,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "sack": {
+     "rooms": 1.0,
+     "of_100m2": 1.7,
+     "beside": []
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.94,
+     "of_100m2": 2.5,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.94,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.94,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bench": {
+     "rooms": 0.94,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.94,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "food": {
+     "rooms": 0.88,
+     "of_100m2": 11.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "ingredient",
+      "bottle"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.88,
+     "of_100m2": 4.2,
+     "beside": [
+      "food",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "tool": {
+     "rooms": 0.88,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.81,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.81,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.81,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.75,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf",
+      "ingredient"
+     ]
+    },
+    "bones": {
+     "rooms": 0.75,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.75,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.75,
+     "of_100m2": 0.4,
+     "beside": [
+      "light"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.56,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "work place": {
+     "rooms": 0.44,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.25,
+     "of_100m2": 3.7,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.25,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "counter": {
+     "rooms": 0.19,
+     "of_100m2": 2.5,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.12,
+     "of_100m2": 0.1,
+     "beside": [
+      "basket",
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.06,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "cage or shackles": {
+     "rooms": 0.06,
+     "of_100m2": 0.3,
+     "beside": [
+      "dried goods hung up",
+      "bones",
+      "hanging"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.06,
+     "of_100m2": 0.2,
+     "beside": [
+      "rug or hide on the floor",
+      "bed",
+      "light",
+      "wardrobe or cupboard",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.06,
+     "of_100m2": 0.1,
+     "beside": [
+      "book",
+      "dish, cup or cooking ware",
+      "bottle",
+      "bones",
+      "shelf"
+     ]
+    }
+   }
+  },
+  "temple": {
+   "rooms": 7,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 6.0,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 5.5,
+     "beside": []
+    },
+    "altar or shrine": {
+     "rooms": 1.0,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 0.86,
+     "of_100m2": 4.1,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bench": {
+     "rooms": 0.86,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.86,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "food": {
+     "rooms": 0.71,
+     "of_100m2": 4.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "book": {
+     "rooms": 0.71,
+     "of_100m2": 2.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.71,
+     "of_100m2": 2.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.71,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.71,
+     "of_100m2": 0.9,
+     "beside": [
+      "basket"
+     ]
+    },
+    "bed": {
+     "rooms": 0.71,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 0.57,
+     "of_100m2": 3.5,
+     "beside": []
+    },
+    "table": {
+     "rooms": 0.57,
+     "of_100m2": 1.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.57,
+     "of_100m2": 1.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.57,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.57,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.57,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.57,
+     "of_100m2": 1.1,
+     "beside": [
+      "book",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "chest": {
+     "rooms": 0.57,
+     "of_100m2": 0.4,
+     "beside": [
+      "book",
+      "dish, cup or cooking ware",
+      "wardrobe or cupboard"
+     ]
+    },
+    "tool": {
+     "rooms": 0.57,
+     "of_100m2": 0.3,
+     "beside": [
+      "basket"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.43,
+     "of_100m2": 5.6,
+     "beside": [
+      "light"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.43,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.43,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.43,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.43,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "basket",
+      "table",
+      "shelf"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.29,
+     "of_100m2": 2.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "sack": {
+     "rooms": 0.29,
+     "of_100m2": 1.8,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.29,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.29,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.29,
+     "of_100m2": 0.3,
+     "beside": [
+      "book",
+      "wardrobe or cupboard",
+      "light",
+      "chest"
+     ]
+    },
+    "counter": {
+     "rooms": 0.14,
+     "of_100m2": 4.1,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.14,
+     "of_100m2": 0.5,
+     "beside": [
+      "bottle",
+      "table",
+      "dish, cup or cooking ware",
+      "book"
+     ]
+    },
+    "paper": {
+     "rooms": 0.14,
+     "of_100m2": 0.4,
+     "beside": [
+      "chair or stool",
+      "table",
+      "bottle",
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "bones": {
+     "rooms": 0.14,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "counter",
+      "bottle"
+     ]
+    },
+    "work place": {
+     "rooms": 0.14,
+     "of_100m2": 0.3,
+     "beside": [
+      "basket",
+      "bucket or tub"
+     ]
+    },
+    "desk": {
+     "rooms": 0.14,
+     "of_100m2": 0.2,
+     "beside": [
+      "altar or shrine",
+      "chest",
+      "book",
+      "light"
+     ]
+    }
+   }
+  },
+  "guard room": {
+   "rooms": 8,
+   "holds": {
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 6.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 5.2,
+     "beside": [
+      "bottle",
+      "food"
+     ]
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 5.0,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 3.7,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 1.0,
+     "of_100m2": 2.9,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 1.8,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 1.7,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "food",
+      "chair or stool"
+     ]
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": [
+      "bottle",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.88,
+     "of_100m2": 12.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "bed": {
+     "rooms": 0.88,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.88,
+     "of_100m2": 2.1,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware",
+      "bottle",
+      "food"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.75,
+     "of_100m2": 1.5,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.75,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.62,
+     "of_100m2": 6.8,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.62,
+     "of_100m2": 3.1,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.62,
+     "of_100m2": 3.0,
+     "beside": [
+      "barrel",
+      "table"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.62,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.62,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.62,
+     "of_100m2": 0.6,
+     "beside": [
+      "barrel",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.5,
+     "of_100m2": 6.0,
+     "beside": [
+      "bottle",
+      "chair or stool",
+      "dish, cup or cooking ware",
+      "table",
+      "weapon"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.5,
+     "of_100m2": 4.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "table",
+      "basket",
+      "food"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.5,
+     "of_100m2": 2.5,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.5,
+     "of_100m2": 1.4,
+     "beside": [
+      "bottle",
+      "chair or stool",
+      "coin or gem"
+     ]
+    },
+    "crate": {
+     "rooms": 0.38,
+     "of_100m2": 1.7,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.38,
+     "of_100m2": 1.5,
+     "beside": [
+      "weapon",
+      "food"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.38,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bones": {
+     "rooms": 0.38,
+     "of_100m2": 0.6,
+     "beside": [
+      "light",
+      "armour or clothes"
+     ]
+    },
+    "sack": {
+     "rooms": 0.25,
+     "of_100m2": 5.6,
+     "beside": [
+      "barrel",
+      "food",
+      "dish, cup or cooking ware",
+      "basket"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.25,
+     "of_100m2": 4.2,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.25,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.12,
+     "of_100m2": 0.6,
+     "beside": [
+      "rug or hide on the floor"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.12,
+     "of_100m2": 0.2,
+     "beside": []
+    }
+   }
+  },
+  "hall": {
+   "rooms": 8,
+   "holds": {
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 5.8,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 5.8,
+     "beside": [
+      "bottle"
+     ]
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 5.0,
+     "beside": []
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 4.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 3.0,
+     "beside": [
+      "table",
+      "bottle",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 1.9,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 1.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.88,
+     "of_100m2": 4.2,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.88,
+     "of_100m2": 3.2,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.88,
+     "of_100m2": 1.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "sack": {
+     "rooms": 0.88,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.88,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.88,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 0.88,
+     "of_100m2": 0.6,
+     "beside": [
+      "ingot, ore or hide"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": [
+      "bucket or tub"
+     ]
+    },
+    "paper": {
+     "rooms": 0.88,
+     "of_100m2": 0.2,
+     "beside": [
+      "table"
+     ]
+    },
+    "throne": {
+     "rooms": 0.88,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.75,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.75,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.62,
+     "of_100m2": 2.2,
+     "beside": [
+      "shelf",
+      "dish, cup or cooking ware",
+      "potion"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.62,
+     "of_100m2": 2.0,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.62,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.62,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "crate": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "counter": {
+     "rooms": 0.12,
+     "of_100m2": 0.8,
+     "beside": [
+      "table",
+      "bones",
+      "bottle",
+      "dish, cup or cooking ware",
+      "ingredient"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.12,
+     "of_100m2": 0.1,
+     "beside": []
+    }
+   }
+  },
+  "store or works": {
+   "rooms": 10,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 8.8,
+     "beside": [
+      "bottle",
+      "food"
+     ]
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 5.1,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 3.6,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 3.1,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 0.9,
+     "of_100m2": 6.5,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.9,
+     "of_100m2": 2.7,
+     "beside": []
+    },
+    "table": {
+     "rooms": 0.9,
+     "of_100m2": 1.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "food"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 0.9,
+     "of_100m2": 1.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.9,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "book": {
+     "rooms": 0.8,
+     "of_100m2": 2.6,
+     "beside": [
+      "bottle",
+      "shelf",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.8,
+     "of_100m2": 1.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.8,
+     "of_100m2": 1.3,
+     "beside": [
+      "bottle",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "tool": {
+     "rooms": 0.8,
+     "of_100m2": 1.0,
+     "beside": [
+      "sack"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.8,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.7,
+     "of_100m2": 4.9,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.7,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "food": {
+     "rooms": 0.6,
+     "of_100m2": 11.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient",
+      "bottle"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.6,
+     "of_100m2": 3.1,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.6,
+     "of_100m2": 2.5,
+     "beside": [
+      "bottle",
+      "food",
+      "crate",
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.6,
+     "of_100m2": 1.9,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.6,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "potion": {
+     "rooms": 0.6,
+     "of_100m2": 1.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "sack"
+     ]
+    },
+    "bed": {
+     "rooms": 0.5,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.5,
+     "of_100m2": 1.3,
+     "beside": [
+      "basket"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.5,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.5,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.5,
+     "of_100m2": 0.6,
+     "beside": [
+      "bottle"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 0.3,
+     "of_100m2": 1.3,
+     "beside": [
+      "weapon",
+      "dish, cup or cooking ware",
+      "shelf",
+      "bottle",
+      "potion"
+     ]
+    },
+    "bones": {
+     "rooms": 0.3,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 0.2,
+     "of_100m2": 4.6,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.2,
+     "of_100m2": 4.5,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.1,
+     "of_100m2": 0.6,
+     "beside": [
+      "cooking place",
+      "dish, cup or cooking ware",
+      "food",
+      "firewood"
+     ]
+    },
+    "paper": {
+     "rooms": 0.1,
+     "of_100m2": 0.4,
+     "beside": [
+      "bottle",
+      "bones",
+      "dish, cup or cooking ware",
+      "sack",
+      "table"
+     ]
+    },
+    "work place": {
+     "rooms": 0.1,
+     "of_100m2": 0.2,
+     "beside": [
+      "basket",
+      "food",
+      "weapon"
+     ]
+    }
+   }
+  },
+  "bunkhouse": {
+   "rooms": 5,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 10.2,
+     "beside": [
+      "food",
+      "bottle"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 5.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "bottle"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 3.6,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 3.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 1.7,
+     "beside": [
+      "basket"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 1.7,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 1.0,
+     "of_100m2": 1.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 1.7,
+     "beside": [
+      "bottle",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.8,
+     "of_100m2": 6.2,
+     "beside": []
+    },
+    "light": {
+     "rooms": 0.8,
+     "of_100m2": 3.4,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.8,
+     "of_100m2": 2.6,
+     "beside": [
+      "bottle"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.8,
+     "of_100m2": 1.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "wardrobe or cupboard"
+     ]
+    },
+    "tool": {
+     "rooms": 0.8,
+     "of_100m2": 1.5,
+     "beside": [
+      "basket",
+      "bucket or tub"
+     ]
+    },
+    "book": {
+     "rooms": 0.8,
+     "of_100m2": 1.2,
+     "beside": [
+      "wardrobe or cupboard",
+      "bottle",
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bench": {
+     "rooms": 0.8,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.8,
+     "of_100m2": 0.3,
+     "beside": [
+      "wardrobe or cupboard",
+      "bottle",
+      "book",
+      "table"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.6,
+     "of_100m2": 6.3,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.6,
+     "of_100m2": 1.4,
+     "beside": [
+      "shelf"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.6,
+     "of_100m2": 1.0,
+     "beside": [
+      "bottle",
+      "sack"
+     ]
+    },
+    "crate": {
+     "rooms": 0.4,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.4,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.4,
+     "of_100m2": 0.8,
+     "beside": [
+      "table",
+      "book",
+      "food",
+      "dish, cup or cooking ware",
+      "weapon"
+     ]
+    },
+    "potion": {
+     "rooms": 0.4,
+     "of_100m2": 0.8,
+     "beside": [
+      "tool",
+      "chest",
+      "shelf",
+      "paper"
+     ]
+    },
+    "bones": {
+     "rooms": 0.4,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "paper": {
+     "rooms": 0.4,
+     "of_100m2": 0.3,
+     "beside": [
+      "potion",
+      "food",
+      "dish, cup or cooking ware",
+      "bottle",
+      "wardrobe or cupboard"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.2,
+     "of_100m2": 3.5,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.2,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.2,
+     "of_100m2": 0.3,
+     "beside": [
+      "book",
+      "weapon",
+      "table"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.2,
+     "of_100m2": 0.3,
+     "beside": [
+      "basket"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.2,
+     "of_100m2": 0.1,
+     "beside": [
+      "food",
+      "dish, cup or cooking ware",
+      "wardrobe or cupboard",
+      "ingot, ore or hide",
+      "ingredient"
+     ]
+    }
+   }
+  },
+  "ship's hold": {
+   "rooms": 5,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 7.7,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 1.0,
+     "of_100m2": 6.2,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 4.8,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 4.0,
+     "beside": []
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 2.3,
+     "beside": [
+      "shelf",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": [
+      "barrel",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "chair or stool"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "food"
+     ]
+    },
+    "sack": {
+     "rooms": 0.8,
+     "of_100m2": 3.9,
+     "beside": [
+      "crate",
+      "barrel"
+     ]
+    },
+    "food": {
+     "rooms": 0.8,
+     "of_100m2": 2.6,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "ingredient"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.8,
+     "of_100m2": 2.3,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.8,
+     "of_100m2": 1.3,
+     "beside": [
+      "tool",
+      "shelf",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.8,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "shelf"
+     ]
+    },
+    "tool": {
+     "rooms": 0.8,
+     "of_100m2": 0.8,
+     "beside": [
+      "light",
+      "ingot, ore or hide"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.8,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.8,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.8,
+     "of_100m2": 0.2,
+     "beside": [
+      "basket",
+      "light",
+      "barrel"
+     ]
+    },
+    "counter": {
+     "rooms": 0.6,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "food",
+      "basket"
+     ]
+    },
+    "paper": {
+     "rooms": 0.6,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "chair or stool"
+     ]
+    },
+    "bones": {
+     "rooms": 0.6,
+     "of_100m2": 0.1,
+     "beside": [
+      "light",
+      "armour or clothes",
+      "dish, cup or cooking ware",
+      "ingredient",
+      "sack"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.6,
+     "of_100m2": 0.1,
+     "beside": [
+      "sack",
+      "crate"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.4,
+     "of_100m2": 1.8,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.4,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.4,
+     "of_100m2": 0.1,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "chair or stool",
+      "crate",
+      "sack"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.2,
+     "of_100m2": 0.2,
+     "beside": [
+      "book",
+      "shelf",
+      "sack",
+      "dish, cup or cooking ware",
+      "coffin or urn"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.2,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "cage or shackles": {
+     "rooms": 0.2,
+     "of_100m2": 0.2,
+     "beside": [
+      "sack"
+     ]
+    },
+    "coffin or urn": {
+     "rooms": 0.2,
+     "of_100m2": 0.2,
+     "beside": [
+      "book",
+      "shelf",
+      "dish, cup or cooking ware",
+      "altar or shrine",
+      "coin or gem"
+     ]
+    },
+    "key": {
+     "rooms": 0.2,
+     "of_100m2": 0.1,
+     "beside": []
+    }
+   }
+  },
+  "jail": {
+   "rooms": 8,
+   "holds": {
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 5.2,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 3.0,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 0.88,
+     "of_100m2": 2.9,
+     "beside": [
+      "light",
+      "food"
+     ]
+    },
+    "sack": {
+     "rooms": 0.88,
+     "of_100m2": 2.9,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.88,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "tool": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "food": {
+     "rooms": 0.75,
+     "of_100m2": 2.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "light",
+      "bottle"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": [
+      "sack"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.75,
+     "of_100m2": 1.9,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "book": {
+     "rooms": 0.75,
+     "of_100m2": 1.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "bottle",
+      "shelf"
+     ]
+    },
+    "table": {
+     "rooms": 0.75,
+     "of_100m2": 1.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "chair or stool",
+      "light",
+      "food"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 0.75,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 0.62,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "bedroll": {
+     "rooms": 0.62,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.62,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.62,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 0.5,
+     "of_100m2": 7.3,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.5,
+     "of_100m2": 1.5,
+     "beside": [
+      "light",
+      "armour or clothes"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.5,
+     "of_100m2": 1.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "paper": {
+     "rooms": 0.5,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "cage or shackles": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": [
+      "light",
+      "weapon",
+      "armour or clothes",
+      "dish, cup or cooking ware",
+      "basket"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.38,
+     "of_100m2": 2.7,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.38,
+     "of_100m2": 1.2,
+     "beside": [
+      "light",
+      "weapon"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.38,
+     "of_100m2": 1.1,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 0.38,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.38,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "key": {
+     "rooms": 0.38,
+     "of_100m2": 0.4,
+     "beside": [
+      "table",
+      "paper",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.38,
+     "of_100m2": 0.3,
+     "beside": [
+      "cage or shackles"
+     ]
+    },
+    "potion": {
+     "rooms": 0.38,
+     "of_100m2": 0.3,
+     "beside": [
+      "weapon",
+      "armour or clothes",
+      "coin or gem",
+      "light",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.38,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.25,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.25,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.25,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "barrel",
+      "book",
+      "paper"
+     ]
+    },
+    "counter": {
+     "rooms": 0.12,
+     "of_100m2": 1.0,
+     "beside": [
+      "weapon",
+      "armour or clothes",
+      "coin or gem",
+      "potion",
+      "light"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.12,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "coffin or urn": {
+     "rooms": 0.12,
+     "of_100m2": 0.1,
+     "beside": [
+      "weapon",
+      "armour or clothes",
+      "paper",
+      "book",
+      "rug or hide on the floor"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.12,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "barrel"
+     ]
+    }
+   }
+  },
+  "old prison": {
+   "rooms": 1,
+   "holds": {
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 2.7,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "shelf",
+      "crate",
+      "table"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "bedroll": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "crate",
+      "armour or clothes"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "weapon",
+      "dish, cup or cooking ware",
+      "coin or gem"
+     ]
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "table"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "weapon",
+      "light",
+      "table",
+      "potion"
+     ]
+    },
+    "hanging": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "book",
+      "shelf",
+      "barrel",
+      "armour or clothes"
+     ]
+    },
+    "sack": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "crate"
+     ]
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "weapon",
+      "chest"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "crate",
+      "armour or clothes",
+      "wardrobe or cupboard",
+      "sack"
+     ]
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "potion",
+      "barrel",
+      "sack"
+     ]
+    },
+    "hearth": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "book",
+      "table",
+      "dish, cup or cooking ware",
+      "crate",
+      "coin or gem"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 0.0,
+     "beside": [
+      "weapon",
+      "table",
+      "chest",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.0,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 1.0,
+     "of_100m2": 0.0,
+     "beside": []
+    },
+    "key": {
+     "rooms": 1.0,
+     "of_100m2": 0.0,
+     "beside": [
+      "chair or stool",
+      "weapon",
+      "light",
+      "table",
+      "coin or gem"
+     ]
+    }
+   }
+  },
+  "fighting pit": {
+   "rooms": 2,
+   "holds": {
+    "cart, rope or boat gear": {
+     "rooms": 1.0,
+     "of_100m2": 12.2,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 1.0,
+     "of_100m2": 5.0,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 2.8,
+     "beside": [
+      "shelf",
+      "bottle"
+     ]
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 2.8,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient",
+      "book"
+     ]
+    },
+    "sack": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": [
+      "crate",
+      "basket",
+      "barrel"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "basket",
+      "shelf",
+      "barrel",
+      "paper"
+     ]
+    },
+    "paper": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": [
+      "bottle",
+      "basket",
+      "dish, cup or cooking ware",
+      "shelf",
+      "barrel"
+     ]
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "bones",
+      "dish, cup or cooking ware",
+      "light",
+      "basket",
+      "potion"
+     ]
+    },
+    "crate": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "basket",
+      "sack"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bones",
+      "potion",
+      "shelf",
+      "food"
+     ]
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": [
+      "crate"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "cage or shackles": {
+     "rooms": 1.0,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 1.0,
+     "of_100m2": 0.3,
+     "beside": [
+      "light",
+      "cart, rope or boat gear"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 1.0,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "barrel",
+      "cart, rope or boat gear",
+      "sack"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bones",
+      "basket",
+      "ingredient"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "ingot, ore or hide"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "paper",
+      "book",
+      "potion",
+      "table",
+      "weapon"
+     ]
+    },
+    "bones": {
+     "rooms": 0.5,
+     "of_100m2": 3.3,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.5,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "book",
+      "sack",
+      "bones",
+      "ingredient"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.5,
+     "of_100m2": 0.3,
+     "beside": [
+      "barrel",
+      "food",
+      "paper"
+     ]
+    },
+    "work place": {
+     "rooms": 0.5,
+     "of_100m2": 0.3,
+     "beside": [
+      "bones"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "key": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "barrel",
+      "shelf",
+      "dish, cup or cooking ware",
+      "coin or gem"
+     ]
+    },
+    "tool": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "cart, rope or boat gear",
+      "weapon"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "basket",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": [
+      "bottle",
+      "light",
+      "ingot, ore or hide",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bench": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "hearth",
+      "crate",
+      "basket"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.5,
+     "of_100m2": 0.0,
+     "beside": [
+      "bones",
+      "light",
+      "wardrobe or cupboard"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.5,
+     "of_100m2": 0.0,
+     "beside": [
+      "bones"
+     ]
+    }
+   }
+  },
+  "cellar": {
+   "rooms": 10,
+   "holds": {
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 6.2,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 4.7,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 0.9,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 0.8,
+     "of_100m2": 2.6,
+     "beside": [
+      "barrel",
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "table": {
+     "rooms": 0.8,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "chest": {
+     "rooms": 0.8,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 0.7,
+     "of_100m2": 3.0,
+     "beside": [
+      "table",
+      "bottle"
+     ]
+    },
+    "food": {
+     "rooms": 0.7,
+     "of_100m2": 2.7,
+     "beside": [
+      "barrel",
+      "bottle"
+     ]
+    },
+    "crate": {
+     "rooms": 0.7,
+     "of_100m2": 1.7,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.7,
+     "of_100m2": 1.2,
+     "beside": [
+      "basket",
+      "sack"
+     ]
+    },
+    "book": {
+     "rooms": 0.7,
+     "of_100m2": 0.9,
+     "beside": [
+      "bones",
+      "bottle",
+      "dish, cup or cooking ware",
+      "tool",
+      "armour or clothes"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 0.6,
+     "of_100m2": 1.6,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.6,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "tool": {
+     "rooms": 0.6,
+     "of_100m2": 0.7,
+     "beside": [
+      "book",
+      "shelf"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.6,
+     "of_100m2": 0.4,
+     "beside": [
+      "book",
+      "armour or clothes",
+      "light",
+      "tool",
+      "bones"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.5,
+     "of_100m2": 15.6,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.5,
+     "of_100m2": 3.7,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.5,
+     "of_100m2": 2.1,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 0.5,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.5,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.5,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.4,
+     "of_100m2": 5.7,
+     "beside": [
+      "dried goods hung up"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.4,
+     "of_100m2": 4.1,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.4,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.4,
+     "of_100m2": 0.9,
+     "beside": [
+      "light"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.4,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 0.4,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.3,
+     "of_100m2": 6.0,
+     "beside": []
+    },
+    "paper": {
+     "rooms": 0.3,
+     "of_100m2": 1.1,
+     "beside": [
+      "potion",
+      "weapon",
+      "light",
+      "armour or clothes",
+      "tool"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.3,
+     "of_100m2": 0.9,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "potion",
+      "book"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.3,
+     "of_100m2": 0.9,
+     "beside": [
+      "book"
+     ]
+    },
+    "bench": {
+     "rooms": 0.3,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.3,
+     "of_100m2": 0.5,
+     "beside": [
+      "book",
+      "coin or gem"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.2,
+     "of_100m2": 2.9,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.2,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "coffin or urn": {
+     "rooms": 0.1,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "counter": {
+     "rooms": 0.1,
+     "of_100m2": 1.3,
+     "beside": [
+      "book",
+      "armour or clothes",
+      "light",
+      "basket",
+      "weapon"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.1,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.1,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "desk": {
+     "rooms": 0.1,
+     "of_100m2": 0.2,
+     "beside": [
+      "table",
+      "book",
+      "food",
+      "tool",
+      "chair or stool"
+     ]
+    }
+   }
+  },
+  "hut or shed": {
+   "rooms": 4,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 24.7,
+     "beside": [
+      "ingredient"
+     ]
+    },
+    "rug or hide on the floor": {
+     "rooms": 1.0,
+     "of_100m2": 6.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "wardrobe or cupboard"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 3.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 2.9,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 2.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient",
+      "bottle"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.75,
+     "of_100m2": 8.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "book",
+      "hanging"
+     ]
+    },
+    "light": {
+     "rooms": 0.75,
+     "of_100m2": 7.4,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "rubble or stones": {
+     "rooms": 0.75,
+     "of_100m2": 3.0,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.75,
+     "of_100m2": 3.0,
+     "beside": [
+      "crate"
+     ]
+    },
+    "book": {
+     "rooms": 0.75,
+     "of_100m2": 2.5,
+     "beside": [
+      "ingredient",
+      "shelf",
+      "dish, cup or cooking ware",
+      "paper",
+      "bottle"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.75,
+     "of_100m2": 2.5,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "ingredient"
+     ]
+    },
+    "table": {
+     "rooms": 0.75,
+     "of_100m2": 2.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "chair or stool",
+      "bottle",
+      "sack"
+     ]
+    },
+    "barrel": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "sack",
+      "table",
+      "bottle"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.75,
+     "of_100m2": 2.0,
+     "beside": [
+      "light"
+     ]
+    },
+    "bed": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": [
+      "basket"
+     ]
+    },
+    "chest": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": [
+      "ingredient",
+      "light",
+      "dish, cup or cooking ware",
+      "sack",
+      "barrel"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.75,
+     "of_100m2": 1.0,
+     "beside": [
+      "rug or hide on the floor"
+     ]
+    },
+    "food": {
+     "rooms": 0.5,
+     "of_100m2": 15.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "potion",
+      "paper"
+     ]
+    },
+    "crate": {
+     "rooms": 0.5,
+     "of_100m2": 8.0,
+     "beside": [
+      "sack"
+     ]
+    },
+    "paper": {
+     "rooms": 0.5,
+     "of_100m2": 8.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle",
+      "food",
+      "potion",
+      "light"
+     ]
+    },
+    "potion": {
+     "rooms": 0.5,
+     "of_100m2": 6.0,
+     "beside": [
+      "light",
+      "food",
+      "dish, cup or cooking ware",
+      "paper"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.5,
+     "of_100m2": 4.9,
+     "beside": [
+      "dish, cup or cooking ware",
+      "ingredient"
+     ]
+    },
+    "bench": {
+     "rooms": 0.5,
+     "of_100m2": 2.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.5,
+     "of_100m2": 2.0,
+     "beside": [
+      "food",
+      "bucket or tub",
+      "wardrobe or cupboard",
+      "dish, cup or cooking ware",
+      "paper"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.5,
+     "of_100m2": 1.0,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "cooking place",
+      "food"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.25,
+     "of_100m2": 12.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "paper",
+      "ingredient",
+      "food",
+      "table"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 0.25,
+     "of_100m2": 10.0,
+     "beside": [
+      "ingredient",
+      "food",
+      "chair or stool",
+      "bottle",
+      "crate"
+     ]
+    },
+    "bones": {
+     "rooms": 0.25,
+     "of_100m2": 8.0,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "food",
+      "paper",
+      "rug or hide on the floor"
+     ]
+    },
+    "counter": {
+     "rooms": 0.25,
+     "of_100m2": 8.0,
+     "beside": [
+      "ingredient",
+      "book",
+      "tool",
+      "light",
+      "potion"
+     ]
+    },
+    "work place": {
+     "rooms": 0.25,
+     "of_100m2": 6.0,
+     "beside": [
+      "light"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.25,
+     "of_100m2": 2.5,
+     "beside": [
+      "bed"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.25,
+     "of_100m2": 1.7,
+     "beside": [
+      "basket"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.25,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bottle"
+     ]
+    },
+    "cage or shackles": {
+     "rooms": 0.25,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.25,
+     "of_100m2": 0.4,
+     "beside": [
+      "basket",
+      "dish, cup or cooking ware"
+     ]
+    }
+   }
+  },
+  "cave shrine": {
+   "rooms": 3,
+   "holds": {
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 7.4,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 4.6,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": [
+      "light"
+     ]
+    },
+    "ingredient": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "rubble or stones",
+      "light",
+      "armour or clothes"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "armour or clothes"
+     ]
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": [
+      "shelf",
+      "dish, cup or cooking ware",
+      "paper"
+     ]
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "shelf"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 0.67,
+     "of_100m2": 15.2,
+     "beside": []
+    },
+    "coffin or urn": {
+     "rooms": 0.67,
+     "of_100m2": 1.9,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.67,
+     "of_100m2": 1.9,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.67,
+     "of_100m2": 1.3,
+     "beside": [
+      "paper"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.67,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "table": {
+     "rooms": 0.67,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "barrel": {
+     "rooms": 0.67,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.67,
+     "of_100m2": 0.6,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf",
+      "armour or clothes",
+      "paper"
+     ]
+    },
+    "basket": {
+     "rooms": 0.67,
+     "of_100m2": 0.4,
+     "beside": [
+      "table",
+      "paper"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.67,
+     "of_100m2": 0.3,
+     "beside": [
+      "light",
+      "hearth"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.67,
+     "of_100m2": 0.1,
+     "beside": [
+      "light"
+     ]
+    },
+    "work place": {
+     "rooms": 0.67,
+     "of_100m2": 0.1,
+     "beside": [
+      "table"
+     ]
+    },
+    "paper": {
+     "rooms": 0.33,
+     "of_100m2": 3.6,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "bench": {
+     "rooms": 0.33,
+     "of_100m2": 1.6,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.33,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.33,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.33,
+     "of_100m2": 0.5,
+     "beside": [
+      "light",
+      "bench",
+      "rubble or stones"
+     ]
+    },
+    "bed": {
+     "rooms": 0.33,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.33,
+     "of_100m2": 0.3,
+     "beside": [
+      "light",
+      "hearth"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.33,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "throne": {
+     "rooms": 0.33,
+     "of_100m2": 0.3,
+     "beside": [
+      "rubble or stones",
+      "chair or stool",
+      "light"
+     ]
+    },
+    "counter": {
+     "rooms": 0.33,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bucket or tub",
+      "food"
+     ]
+    },
+    "sack": {
+     "rooms": 0.33,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "barrel",
+      "basket"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": [
+      "ingredient",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "food": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "chair or stool",
+      "counter"
+     ]
+    },
+    "key": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": [
+      "bench",
+      "light"
+     ]
+    },
+    "tool": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": [
+      "table"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bucket or tub",
+      "rubble or stones",
+      "table",
+      "bones"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.33,
+     "of_100m2": 0.0,
+     "beside": [
+      "bones",
+      "ingredient"
+     ]
+    }
+   }
+  },
+  "cave": {
+   "rooms": 27,
+   "holds": {
+    "rubble or stones": {
+     "rooms": 1.0,
+     "of_100m2": 8.5,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 0.96,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.93,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.89,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "light": {
+     "rooms": 0.85,
+     "of_100m2": 1.8,
+     "beside": []
+    },
+    "book": {
+     "rooms": 0.78,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "bones"
+     ]
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 0.74,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 0.74,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.7,
+     "of_100m2": 0.2,
+     "beside": [
+      "light",
+      "table"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.67,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "table": {
+     "rooms": 0.63,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.59,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.56,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 0.52,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "food": {
+     "rooms": 0.52,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "barrel": {
+     "rooms": 0.52,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.52,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.48,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.48,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.44,
+     "of_100m2": 0.2,
+     "beside": [
+      "weapon"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.37,
+     "of_100m2": 0.2,
+     "beside": [
+      "hearth"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.37,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.33,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.33,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.33,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 0.3,
+     "of_100m2": 0.3,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 0.3,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 0.3,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.3,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.3,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "bedroll": {
+     "rooms": 0.26,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.26,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "coffin or urn": {
+     "rooms": 0.22,
+     "of_100m2": 1.7,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.22,
+     "of_100m2": 0.5,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "cage or shackles": {
+     "rooms": 0.22,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.19,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.19,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "paper": {
+     "rooms": 0.19,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf",
+      "bottle",
+      "ingredient",
+      "barrel"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.15,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "weapon",
+      "coffin or urn"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.15,
+     "of_100m2": 0.1,
+     "beside": [
+      "light",
+      "book",
+      "potion"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.07,
+     "of_100m2": 0.9,
+     "beside": [
+      "weapon"
+     ]
+    },
+    "counter": {
+     "rooms": 0.04,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "bones"
+     ]
+    },
+    "key": {
+     "rooms": 0.04,
+     "of_100m2": 0.2,
+     "beside": [
+      "barrel",
+      "shelf",
+      "dish, cup or cooking ware",
+      "coin or gem"
+     ]
+    },
+    "throne": {
+     "rooms": 0.04,
+     "of_100m2": 0.1,
+     "beside": []
+    }
+   }
+  },
+  "mine": {
+   "rooms": 18,
+   "holds": {
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 3.9,
+     "beside": []
+    },
+    "cart, rope or boat gear": {
+     "rooms": 1.0,
+     "of_100m2": 1.9,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 0.94,
+     "of_100m2": 8.1,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 0.94,
+     "of_100m2": 1.5,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 0.94,
+     "of_100m2": 1.2,
+     "beside": [
+      "table",
+      "food"
+     ]
+    },
+    "table": {
+     "rooms": 0.89,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "weapon"
+     ]
+    },
+    "crate": {
+     "rooms": 0.83,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.83,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 0.83,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 0.78,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.78,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "sack": {
+     "rooms": 0.61,
+     "of_100m2": 0.9,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.61,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "weapon",
+      "basket"
+     ]
+    },
+    "book": {
+     "rooms": 0.61,
+     "of_100m2": 0.2,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.56,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "food": {
+     "rooms": 0.5,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "ingredient",
+      "bottle",
+      "rug or hide on the floor"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 0.44,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.44,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.44,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.33,
+     "of_100m2": 1.2,
+     "beside": [
+      "rubble or stones"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.33,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.33,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "bench": {
+     "rooms": 0.33,
+     "of_100m2": 0.3,
+     "beside": [
+      "barrel",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "potion": {
+     "rooms": 0.33,
+     "of_100m2": 0.2,
+     "beside": [
+      "weapon"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.28,
+     "of_100m2": 0.3,
+     "beside": [
+      "table",
+      "sack",
+      "barrel",
+      "crate"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.28,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.22,
+     "of_100m2": 1.9,
+     "beside": [
+      "rubble or stones"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.17,
+     "of_100m2": 0.2,
+     "beside": [
+      "bottle"
+     ]
+    },
+    "ingredient": {
+     "rooms": 0.17,
+     "of_100m2": 0.2,
+     "beside": [
+      "food",
+      "table",
+      "dish, cup or cooking ware",
+      "bottle",
+      "rug or hide on the floor"
+     ]
+    },
+    "hanging": {
+     "rooms": 0.11,
+     "of_100m2": 1.0,
+     "beside": []
+    },
+    "cage or shackles": {
+     "rooms": 0.11,
+     "of_100m2": 0.4,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "weapon rack": {
+     "rooms": 0.06,
+     "of_100m2": 0.6,
+     "beside": [
+      "weapon"
+     ]
+    },
+    "key": {
+     "rooms": 0.06,
+     "of_100m2": 0.3,
+     "beside": [
+      "rubble or stones"
+     ]
+    },
+    "work place": {
+     "rooms": 0.06,
+     "of_100m2": 0.1,
+     "beside": []
+    }
+   }
+  },
+  "fort": {
+   "rooms": 16,
+   "holds": {
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 5.9,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 4.4,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 1.0,
+     "of_100m2": 2.5,
+     "beside": []
+    },
+    "armour or clothes": {
+     "rooms": 1.0,
+     "of_100m2": 1.4,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 1.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "weapon": {
+     "rooms": 1.0,
+     "of_100m2": 1.1,
+     "beside": []
+    },
+    "food": {
+     "rooms": 1.0,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 0.94,
+     "of_100m2": 0.4,
+     "beside": [
+      "book",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "basket": {
+     "rooms": 0.94,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 0.94,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 0.88,
+     "of_100m2": 1.0,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bench": {
+     "rooms": 0.88,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.88,
+     "of_100m2": 0.6,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.88,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "firewood": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 0.88,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "cooking place": {
+     "rooms": 0.81,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.75,
+     "of_100m2": 1.7,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.75,
+     "of_100m2": 0.9,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.75,
+     "of_100m2": 0.7,
+     "beside": [
+      "barrel"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.75,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.75,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.69,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.69,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.62,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.56,
+     "of_100m2": 2.3,
+     "beside": [
+      "weapon"
+     ]
+    },
+    "paper": {
+     "rooms": 0.56,
+     "of_100m2": 1.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "book"
+     ]
+    },
+    "counter": {
+     "rooms": 0.56,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.56,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bedroll": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "key": {
+     "rooms": 0.44,
+     "of_100m2": 0.1,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware",
+      "food"
+     ]
+    },
+    "cage or shackles": {
+     "rooms": 0.38,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "plant or mushroom": {
+     "rooms": 0.25,
+     "of_100m2": 0.6,
+     "beside": [
+      "rubble or stones"
+     ]
+    },
+    "coffin or urn": {
+     "rooms": 0.06,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "altar or shrine": {
+     "rooms": 0.06,
+     "of_100m2": 0.1,
+     "beside": [
+      "weapon",
+      "light",
+      "paper",
+      "bones"
+     ]
+    }
+   }
+  },
+  "tomb": {
+   "rooms": 10,
+   "holds": {
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 11.9,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 4.6,
+     "beside": []
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 1.5,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "shelf": {
+     "rooms": 0.8,
+     "of_100m2": 0.8,
+     "beside": [
+      "light"
+     ]
+    },
+    "coin or gem": {
+     "rooms": 0.8,
+     "of_100m2": 0.4,
+     "beside": [
+      "light",
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "altar or shrine": {
+     "rooms": 0.8,
+     "of_100m2": 0.2,
+     "beside": [
+      "light"
+     ]
+    },
+    "coffin or urn": {
+     "rooms": 0.7,
+     "of_100m2": 2.0,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 0.7,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "rug or hide on the floor": {
+     "rooms": 0.7,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "basket": {
+     "rooms": 0.7,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "wardrobe or cupboard": {
+     "rooms": 0.7,
+     "of_100m2": 0.7,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light"
+     ]
+    },
+    "bottle": {
+     "rooms": 0.7,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bench": {
+     "rooms": 0.7,
+     "of_100m2": 0.3,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.7,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "crate"
+     ]
+    },
+    "book": {
+     "rooms": 0.6,
+     "of_100m2": 0.9,
+     "beside": [
+      "light",
+      "bottle",
+      "bones",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "armour or clothes": {
+     "rooms": 0.6,
+     "of_100m2": 0.3,
+     "beside": [
+      "light"
+     ]
+    },
+    "weapon": {
+     "rooms": 0.6,
+     "of_100m2": 0.3,
+     "beside": [
+      "light",
+      "shelf"
+     ]
+    },
+    "chest": {
+     "rooms": 0.6,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bucket or tub": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "food": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": [
+      "dish, cup or cooking ware",
+      "table",
+      "potion"
+     ]
+    },
+    "barrel": {
+     "rooms": 0.5,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 0.5,
+     "of_100m2": 0.3,
+     "beside": [
+      "table",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "potion": {
+     "rooms": 0.5,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "plant or mushroom": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "bed": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "rubble or stones": {
+     "rooms": 0.4,
+     "of_100m2": 6.0,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 0.4,
+     "of_100m2": 2.7,
+     "beside": []
+    },
+    "crate": {
+     "rooms": 0.4,
+     "of_100m2": 1.3,
+     "beside": []
+    },
+    "tool": {
+     "rooms": 0.4,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "sack": {
+     "rooms": 0.3,
+     "of_100m2": 2.3,
+     "beside": []
+    },
+    "dried goods hung up": {
+     "rooms": 0.3,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 0.3,
+     "of_100m2": 0.2,
+     "beside": [
+      "light",
+      "hearth",
+      "firewood"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.3,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "work place": {
+     "rooms": 0.3,
+     "of_100m2": 0.0,
+     "beside": [
+      "light"
+     ]
+    },
+    "paper": {
+     "rooms": 0.2,
+     "of_100m2": 1.8,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "book",
+      "shelf"
+     ]
+    },
+    "cage or shackles": {
+     "rooms": 0.2,
+     "of_100m2": 1.0,
+     "beside": [
+      "coffin or urn"
+     ]
+    },
+    "counter": {
+     "rooms": 0.2,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware",
+      "barrel",
+      "bucket or tub",
+      "food",
+      "bottle"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.2,
+     "of_100m2": 0.2,
+     "beside": [
+      "bones"
+     ]
+    },
+    "hearth": {
+     "rooms": 0.2,
+     "of_100m2": 0.1,
+     "beside": [
+      "light"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.1,
+     "of_100m2": 1.2,
+     "beside": []
+    },
+    "weapon rack": {
+     "rooms": 0.1,
+     "of_100m2": 0.6,
+     "beside": [
+      "weapon",
+      "armour or clothes",
+      "basket",
+      "sack"
+     ]
+    },
+    "bedroll": {
+     "rooms": 0.1,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "throne": {
+     "rooms": 0.1,
+     "of_100m2": 0.2,
+     "beside": []
+    }
+   }
+  },
+  "flooded ruin": {
+   "rooms": 2,
+   "holds": {
+    "rubble or stones": {
+     "rooms": 1.0,
+     "of_100m2": 5.9,
+     "beside": []
+    },
+    "light": {
+     "rooms": 1.0,
+     "of_100m2": 5.2,
+     "beside": []
+    },
+    "bones": {
+     "rooms": 1.0,
+     "of_100m2": 3.0,
+     "beside": []
+    },
+    "dish, cup or cooking ware": {
+     "rooms": 1.0,
+     "of_100m2": 2.3,
+     "beside": [
+      "light"
+     ]
+    },
+    "book": {
+     "rooms": 1.0,
+     "of_100m2": 0.9,
+     "beside": [
+      "bones",
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "potion": {
+     "rooms": 1.0,
+     "of_100m2": 0.8,
+     "beside": []
+    },
+    "shelf": {
+     "rooms": 1.0,
+     "of_100m2": 0.7,
+     "beside": []
+    },
+    "cooking place": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "table": {
+     "rooms": 1.0,
+     "of_100m2": 0.6,
+     "beside": []
+    },
+    "barrel": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "chair or stool": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "hearth": {
+     "rooms": 1.0,
+     "of_100m2": 0.5,
+     "beside": []
+    },
+    "hanging": {
+     "rooms": 1.0,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "bottle": {
+     "rooms": 1.0,
+     "of_100m2": 0.3,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "bones"
+     ]
+    },
+    "chest": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": []
+    },
+    "coin or gem": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "potion"
+     ]
+    },
+    "wardrobe or cupboard": {
+     "rooms": 1.0,
+     "of_100m2": 0.2,
+     "beside": [
+      "dish, cup or cooking ware"
+     ]
+    },
+    "basket": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "dish, cup or cooking ware",
+      "shelf"
+     ]
+    },
+    "bucket or tub": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": [
+      "shelf"
+     ]
+    },
+    "sack": {
+     "rooms": 1.0,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "counter": {
+     "rooms": 0.5,
+     "of_100m2": 0.5,
+     "beside": [
+      "food",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "bed": {
+     "rooms": 0.5,
+     "of_100m2": 0.4,
+     "beside": []
+    },
+    "ingredient": {
+     "rooms": 0.5,
+     "of_100m2": 0.4,
+     "beside": [
+      "dish, cup or cooking ware",
+      "light",
+      "paper"
+     ]
+    },
+    "food": {
+     "rooms": 0.5,
+     "of_100m2": 0.3,
+     "beside": [
+      "ingredient",
+      "light",
+      "dish, cup or cooking ware",
+      "potion",
+      "counter"
+     ]
+    },
+    "dried goods hung up": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "food"
+     ]
+    },
+    "firewood": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "weapon",
+      "dish, cup or cooking ware",
+      "hearth",
+      "cooking place",
+      "basket"
+     ]
+    },
+    "paper": {
+     "rooms": 0.5,
+     "of_100m2": 0.2,
+     "beside": [
+      "potion",
+      "bones",
+      "ingredient",
+      "dish, cup or cooking ware",
+      "book"
+     ]
+    },
+    "bench": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": [
+      "bones",
+      "cooking place"
+     ]
+    },
+    "cart, rope or boat gear": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": []
+    },
+    "weapon": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": [
+      "light",
+      "dish, cup or cooking ware"
+     ]
+    },
+    "work place": {
+     "rooms": 0.5,
+     "of_100m2": 0.1,
+     "beside": [
+      "bones"
+     ]
+    },
+    "ingot, ore or hide": {
+     "rooms": 0.5,
+     "of_100m2": 0.0,
+     "beside": [
+      "book",
+      "potion",
+      "bones",
+      "dish, cup or cooking ware",
+      "table"
+     ]
+    },
+    "tool": {
+     "rooms": 0.5,
+     "of_100m2": 0.0,
+     "beside": [
+      "book",
+      "ingredient",
+      "cooking place"
+     ]
+    }
+   }
+  }
+ }
+}

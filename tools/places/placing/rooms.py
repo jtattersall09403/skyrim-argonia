@@ -22,7 +22,7 @@ from pathlib import Path
 
 from tools.places import look
 
-from . import gives
+from . import enough, gives
 
 HERE = Path(__file__).parent
 GALLERY = Path.home() / ".argonia/state/gallery/furnishing"
@@ -275,6 +275,13 @@ def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int
     return dict(stills=[str(p) for p in stills if p], undrawn=undrawn)
 
 
+def at_mark(out: Path) -> bool:
+    """Whether the room's last run came to the mark: its list has filled it once and is not asked again."""
+    f = out / "taken.json"
+    got = json.loads(f.read_text()) if f.exists() else {}
+    return bool(got.get("verdict") == "clear" and got.get("much") and got.get("like")) and not enough.short(got["much"], got["like"])
+
+
 def main(argv: list) -> int:
     if "--hang" in argv:             # stills drawn with --held and since read by a reader go up
         for n in _of(argv, "--hang").split(","):
@@ -295,7 +302,12 @@ def main(argv: list) -> int:
     todo = [f.name for f in due([src / n for n in names], last, "--again" in argv, None if draft else place, "--keep" in argv)]
     todo += [n for n in names if n in seen and n not in todo and not has_eyes(n)]
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)
-    if not draft:
+    thin = {}
+    if not draft:           # a list that cannot fill its room is its author's to add to now, not after a run has shown it
+        thin = enough.of(place, src, [n for n in todo if not at_mark(base / n)])
+        for n, w in thin.items():
+            print(f"{n}: not placed, its list is not enough\n" + "\n".join(f"  {q}" for q in w), flush=True)
+        todo = [n for n in todo if n not in thin]
         made_for(src, todo)
     seals = {n: stamp(src / n, None if draft else place) for n in todo}
     for n in todo:
@@ -317,10 +329,11 @@ def main(argv: list) -> int:
         if got is None:
             row["said"] = said or ((out / "broke.txt").read_text()[-600:] if (out / "broke.txt").exists() else "")
         else:
-            row.update(thin=got.get("thin") or [], under=got.get("under") or [], back=got["back"], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
+            row.update(short=enough.short(got["much"], got["like"]) if got.get("much") and got.get("like") else "", thin=got.get("thin") or [], under=got.get("under") or [], back=got["back"], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
         keep(row)
         print(f"{room}: {row['verdict']}, {row['seconds']} s{', owed ' + ', '.join(row['owed']) if row.get('owed') else ''}" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
               + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or [])]) + (f"\n  {row['said']}" if "said" in row else "")
+              + (f"\n  SHORT of Skyrim's rooms of its kind ({got['like']}): add {row['short']}, all of it now, in place of what is told above as left out" if row.get("short") else "")
               + (f"\n  BARE, its builder's to furnish further: barer than all but the barest tenth of Skyrim's rooms of its kind ({got['like']}): {'; '.join(row['thin'])}" if row.get("thin") else ""), flush=True)
     clear = [n for n in names if last.get(n, {}).get("verdict") == "clear"]
     owed = [n for n in clear if not last[n].get("written", True) and (base / n / "ops.json").exists()]
@@ -345,4 +358,4 @@ def main(argv: list) -> int:
             print(f"{n}: {len(got['stills'])} stills, {time.time() - t0:.1f} s" + "".join(f"\n  no picture: {w}" for w in got["undrawn"]), flush=True)
         if opened:                       # the look this run opened goes with it, its browser too
             look.kill_daemon()
-    return 0 if len(clear) == len(names) and not any(last[n].get("thin") for n in clear) else 1
+    return 0 if len(clear) == len(names) and not thin and not any(last[n].get("thin") for n in clear) else 1

@@ -1,0 +1,67 @@
+"""A room's list is counted against Skyrim's rooms of its kind before anything is placed (tools/places/placing/enough.py, contents.py)."""
+from __future__ import annotations
+
+import json
+
+from tools.places.placing import contents, enough, rooms
+
+PIECES = {"wide bed": dict(kind="bed", size=[2.0, 1.5]), "work table": dict(kind="table", size=[1.5, 0.8], tops=True), "stool": dict(kind="seat", size=[0.4, 0.4]), "store barrel": dict(kind="container", size=[0.7, 0.7]),
+          "cupboard": dict(kind="container", size=[1.2, 0.5]), "chest": dict(kind="container", size=[1.0, 0.5]), "lidded basket": dict(kind="store", size=[0.5, 0.5]), "open shelf": dict(kind="shelf", size=[1.5, 0.4]),
+          "drying frost mirriam": dict(kind="over", size=[0.3, 0.3]), "woven panel": dict(kind="hung", size=[1.0, 0.1])}
+
+
+def of(*rows, **more):
+    return dict(kind="home", things=[dict(id=f"t{i}", why="", **r) for i, r in enumerate(rows)], **more)
+
+
+def test_a_thing_is_told_by_its_name_and_its_type():
+    assert contents.what("CommonTableRound01", "FURN") == "table"
+    assert contents.what("CommonBedDouble01", "FURN") == "bed" and contents.what("BedrollHay01", "FURN") == "bedroll"
+    assert contents.what("FoodCabbage", "ALCH") == "food" and contents.what("RestoreHealth01", "ALCH") == "potion"
+    assert contents.what("WoodenBarrel01", "STAT") == "barrel" and contents.what("RoomWallPiece", "STAT") is None
+
+
+def test_what_lies_by_a_thing_is_counted_with_it():
+    cat = {"t": dict(edid="CommonTable01", type="FURN"), "p": dict(edid="ClayPlate01", type="MISC"), "b": dict(edid="WoodenBarrel01", type="STAT")}
+    held, near = contents.held([("t", [0, 0, 0]), ("p", [20, 0, 40]), ("b", [900, 0, 0])], cat)
+    assert held == {"table": 1, "dish, cup or cooking ware": 1, "barrel": 1}
+    assert near["table"]["dish, cup or cooking ware"] == 1 and near["barrel"]["table"] == 0
+
+
+def test_every_kind_of_room_has_its_contents_measured():
+    from tools.places.placing import fuller
+    assert set(contents.read()) == set(fuller.measured())
+
+
+def test_a_thin_list_is_refused_with_how_much_to_write():
+    said = enough.lacks("home", 90.0, 60.0, {}, of(dict(piece="stool", put={"at": "x"})), PIECES)
+    assert "m2 of floor under furniture: write to" in said[0] and "m of wall used" in said[1] and "bed" in said[2]
+
+
+def test_a_full_list_is_taken_and_what_a_room_does_without_is_said():
+    row = [dict(piece=p, put={"against": "w"}) for p in ("wide bed", "wide bed", "work table", "work table", "cupboard", "chest", "store barrel", "open shelf", "lidded basket")]
+    full = of(*row, dict(piece="stool", put={"at": "t2"}), dict(piece="drying frost mirriam", put={"over": "t2"}), dict(piece="woven panel", put={"hung": "w"}), dict(role="goods", goods="kitchen", put={"on": "t2"}))
+    assert enough.lacks("home", 36.0, 26.0, {}, full, PIECES) == []
+    bedless = dict(full, things=full["things"][2:] + [dict(id="more", piece="cupboard", why="", put={"against": "w"}) for _ in range(20)])
+    assert any("bed" in q for q in enough.lacks("home", 80.0, 26.0, {}, bedless, PIECES))
+    assert not enough.lacks("home", 80.0, 26.0, {}, dict(bedless, without={"bed": "they sleep over the shop", "floor": "a stair fills it"}), PIECES)
+    assert not any("bed" in q for q in enough.wanted("home", 80.0, {"built": {"sleeps": 0}}, bedless))
+
+
+def test_a_small_room_is_not_asked_for_a_whole_houses_kinds():
+    assert len(enough.wanted("home", 20.0, {}, {})) < len(enough.wanted("home", 100.0, {}, {}))
+
+
+def test_a_room_left_short_is_told_all_it_wants_at_once():
+    much = dict(floor_m2=50.0, wall_m=40.0, floor_bare=0.9, wall_used=0.4)
+    assert "m2 of floor under furniture and" in enough.short(much, "home")
+    assert enough.short(dict(much, floor_bare=0.7, wall_used=0.8), "home") == ""
+
+
+def test_a_room_whose_last_run_came_to_the_mark_is_not_asked_again(tmp_path):
+    much = dict(floor_m2=50.0, wall_m=40.0, floor_bare=0.7, wall_used=0.8)
+    assert not rooms.at_mark(tmp_path)
+    (tmp_path / "taken.json").write_text(json.dumps(dict(verdict="clear", much=much, like="home")))
+    assert rooms.at_mark(tmp_path)
+    (tmp_path / "taken.json").write_text(json.dumps(dict(verdict="clear", much=dict(much, wall_used=0.3), like="home")))
+    assert not rooms.at_mark(tmp_path)

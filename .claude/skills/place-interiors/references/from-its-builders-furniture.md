@@ -14,12 +14,24 @@ A checkout of the kit made for one place needs the kit's `.venv` and a `work/<Ci
 there, and the run lays those first. A room comes with its loose things chosen or it does not come. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
 
-**The words, then the run.** The words are read first, in seconds, and every line it gives is cured before a room is queued:
+**A room is right at its first placing.** Its author is told how much it wants before writing a line, by this room's own floor
+and walls, from Skyrim's rooms of its kind: square metres of floor under furniture, metres of wall used, pieces, small and hung things, and which kinds
+of thing such rooms hold, how many, and what lies beside each:
+
+    python -m tools.places.placing enough <place> --from <folder of room folders> [--rooms A,B] --told
+
+Write the list to those counts, a tenth over, since a piece or two of any list finds no place. The kinds are what a life or a trade
+needs, never their make: each is stood by whose room it is. A kind this room truly does without is said, with its reason, in `furnish.json`: `"without": {"bed":
+"he sleeps over the shop"}` (`floor` and `walls` too, for a room whose shape leaves no more). Its lights, its fire and its pot come by their own steps and are not in the count.
+Every room of a place is written before the first is placed; writing queues for nothing.
+
+**The lists are read, then run.** Both take seconds, and every line they give is cured before a room is queued:
 
     python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
+    python -m tools.places.placing enough <place> --from <folder of room folders> [--rooms A,B]
 
-It names each piece, part, wall, kind of goods and loose thing that does not resolve, with the nearest there is. A line left
-in costs a rerun or a thinner room.
+The first tells each piece, part, wall, kind of goods and loose thing that does not resolve, with the nearest there is; the
+second each list too thin for its room, with how much to write. `rooms` asks the second itself and places no room that fails it.
 
     python -m tools.places.placing rooms <place> --from <folder of room folders> --write "<why>"
     python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B --held
@@ -167,9 +179,9 @@ A place's rooms are held to the figures by one table; its first line is the plac
     ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
 
 It writes `~/.argonia/state/furnish-density-<place>.md`: each room's kind, its figures, and `Under` for what is short.
-`--kinds` sets the kind where the name misleads. A room still short after its run wants standing furniture: write it into
-its `furnish.json` (a second table, a bed's chest, a work bench, a rack of the trade's tools), or tell its builder by room
-and what is short; then run that room again.
+`--kinds` sets the kind where the name misleads. A room the run left short says so with its verdict: `SHORT ... add 3.2 m2 of floor
+under furniture and 2 m of wall used`, beside each row it left out and why. Write all of it at once (standing furniture: a second table, a work bench, a rack of the trade's tools), on walls and floor
+the refusals show to be free, and run that room once more. Stills and the reading come when the whole place is at the figure.
 
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
 [wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in
