@@ -224,8 +224,8 @@ attested. Every promise is worded as [what the engine does](../../../docs/resear
    the writer rewrites each flagged field whole, facts unchanged; then `python3 -m tools.newworld.prose_lint --base
    origin/main` reads 0 hard hits (the lane check runs it too).
 4. The Atlas is where the owner reads these records. Build it in your worktree (`python -m tools.newworld.map_page`) and read
-   some changed places' pages as he would: what changed shows at a glance. The landing records the page as owed, and the lead
-   publishes it at the next tick (`world-build`, section 7, step 2).
+   some changed places' pages as he would: what changed shows at a glance. The landing records the page as owed, and it is published
+   from there (`owner-pages`).
 
 ## Change a record narrowly
 

@@ -32,14 +32,15 @@ source's display pieces.
    build's `takeable` check fails one, and a thing to take or open whose record carries no name.
 3. **Each thing is held the way it was made to be held.** Look at the model before it is given a place: ears, a hook, a
    ring, a cord or a pole along its top mean it was made to hang. It hangs from what such a thing hangs from (a cooking pot
-   from its spit or stand over a fire, `SpitPotOpen01` being hinged to its hook; a lantern, herbs, a basket or a net from a
+   over its own fire: `place-light`, A camp fire; a lantern, herbs, a basket or a net from a
    beam, a roof or a bracket; a hide from a frame, a rail or a wall), touching it by its own top, or the room goes without
    it. It never stands or lies on a floor or a table. Every other thing rests as it lies under gravity, on a clear stretch
    of the real surface (`place-look`, Placing a thing, Laying a thing on a surface), the way Skyrim's own cells lay that
    base (`resting.json`): nothing long and thin stands on end unless a rack or a basket holds it, and one surface holds a
    few of one thing, never a row of copies.
 4. **Soft things give, hard things never.** A sack or a pillow sinks a little into what it leans on or lies on, as a
-   filled sack would, but never along its sewn seam and never into the floor so its seam vanishes; a cushion sinks
+   filled sack would, but never along its sewn seam and never into the floor so its seam vanishes. Beside an open box, a crate or
+   a basket it leans on the outside, its foot on the floor, and never stands in it: a thing meant to be inside is written as what the box holds; a cushion sinks
    into nothing and nothing sinks into it but a sack or a pillow. Clothing laid on a chest or a bed may sink a little,
    and its underside (seldom textured) never shows from any angle: look from below eye height. A thick rug sinks
    into the floor, a fringed one until its fringe barely clears it; nothing on a rug sinks into it, and furniture
@@ -56,8 +57,8 @@ source's display pieces.
    already scaled past that is drawn back toward it, never further out.
 6. **Lights in a room.** A room is lit by its fixtures as `place-light` (A room's light) lays it: its template, the
    strength of each light, how many reach one spot. Dressing keeps a thing a hand's breadth off a flame or a lamp's
-   glass (a pot pressed to a candle reads as burning), and a hearth with its fuel and flame: logs or peat under a
-   lit fire, the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame.
+   glass (a pot pressed to a candle reads as burning). A hearth has its fuel and flame, logs or peat under a lit fire and no
+   kindling stacked above it; what cooks over it is `place-light`'s (A camp fire).
 7. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
    A room's walking mesh). In a carried room, set every bed, seat and work piece where the maker's own walking mesh

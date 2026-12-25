@@ -327,7 +327,7 @@ elif [ $dry = 1 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
 fi
 # what the checks of the copied version owe, said first
 while IFS= read -r l; do [ -n "$l" ] && owed+=("$l"); done < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("owed", [])))' "$mark" 2>/dev/null)
-[ -z "$ready" ] || provisional_rooms "$ready" || { say "Nothing changed on the play machine: a place has a room read as broken (above); its cured room is taken in again alone (skill place-kit-intake, 4)."; finish 1; }
+[ -z "$ready" ] || provisional_rooms "$ready" || { say "Nothing changed on the play machine: a place has a room read as broken (above); its cured room is taken in again alone (skill place-kit-interiors, Rooms before their reading)."; finish 1; }
 if [ -z "$bo" ] && { [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; }; then
   if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else

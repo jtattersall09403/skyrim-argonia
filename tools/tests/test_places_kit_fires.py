@@ -117,7 +117,7 @@ def test_a_pit_too_small_for_logs_takes_the_cook_fires_flame():
 
 def test_every_bed_the_skill_lists_has_a_flame_and_no_other():
     """The skill's table is the list of cases a hand-over is read against, so it and the tool say the same."""
-    text = (kit_fires.ROOT / ".claude/skills/place-kit-intake/SKILL.md").read_text()
+    text = (kit_fires.ROOT / ".claude/skills/place-kit-interiors/SKILL.md").read_text()
     table = {k: (float(lo), float(hi)) for k, lo, hi in re.findall(r"^\| (\w+) \| ([\d.]+) \| ([\d.]+) \|$", text, re.M)}
     assert set(table) == {k for k, v in kit_fires.KINDS.items() if "bed" in v}
     for kind, (lo, hi) in table.items():

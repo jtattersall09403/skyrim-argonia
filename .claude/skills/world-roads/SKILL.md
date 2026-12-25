@@ -1,0 +1,156 @@
+---
+name: world-roads
+description: The new world's roads as they stand on the ground - the paint that keeps grass off a road and blends its edge, the pieces each road is laid in by who built it (bodies, chunks, bridges, docks), the Imperial roads laid by the city kit's roadway with their levels and bed, and the plants along their verge. Use when a road's look, line, pieces, crossing, bed, paint or verge is made, judged or changed outside a place; world-build runs the stages, and a road added to the map is the Roads row of its changes.md.
+---
+
+# The world's roads
+
+One of the patches over the fixed base that [world-build](../world-build/SKILL.md) runs (its sections 1, 2 and 5 hold here). Which roads there
+are is the database's ([changes.md](../world-build/changes.md), the Roads row); a place's own streets are `place-streets`'
+and its road to the world's is `place-kit-ground`'s.
+
+Who built each road and its class are rows of `newworld/sources/roads/builders.jsonl`, each with its lore line; each
+builder's pieces and skins are in `newworld/sources/roads/pieces.json`, and a builder another stage lays is named there under
+`elsewhere` ([roads by builder](../../../docs/design/roads-by-builder.md)). A road that joins places has class `place` and is laid on
+the ground of the places it joins.
+
+| Part | Stage | Section |
+|---|---|---|
+| A road's paint and its bare core | `road-paint` | The paint |
+| The pieces of every road but the Imperial ones | `road-pieces` | The pieces |
+| The Imperial roads: levels, bed, pieces | `road-kit`, `road-levels`, `ground-patch` | The Imperial roads |
+| Ground cover along the kit roads' edges | `road-verge` | The verge |
+
+## The paint
+
+`road-paint` (`tools/newworld/world/roadpatch.py`) lays its own rows of quadrants beside the base's.
+
+1. **The ground broken as Skyrim's is** (`tools/newworld/world/groundmosaic.py`; measured in docs/research/skyrim/roads.md and
+   place-ground.md). The road's edge wanders, never past a road vertex (`road_vertex_opacity`) where grassy ground stays
+   beside it. The verge gives way in spots to the ground at each vertex, and a one-texture area over 2,000 m2 takes spots of a
+   companion ground.
+2. **No grass on a road.** Any opacity above zero grows a layer's grass at full density, however heavy the road layers over
+   it (0.02 grows dense reeds on a road painted whole); only an exact 0 leaves the ground bare, as Skyrim.esm leaves its
+   grassy layers on its road cores.
+   - Every grass-bearing layer is exactly 0 on every land vertex of every triangle a road's or a walk's walked corridor
+     touches, to the water's edge: its half width plus the widest land grass's sideways reach (`roadpatch.GRASS_REACH_M`: OBND half
+     extent x (1 + height range), held by `grasscheck`), then every vertex sharing a triangle with it (`roadpatch.tri_ring`, the SE-NW split).
+     That is about 6 to 7 m bare on a minor road.
+   - The weight the grass held moves to its texture set's grassless twin (our `ANW_Ground_<id>~nograss`, the same set with no
+     grass, given a material index the base never paints: `roadpatch.twins`, `twins.json`), as Skyrim has its NoGrass twins, so the verge keeps
+     its colour and the road's edge is no stripe. Where a quadrant has no free slot for a twin, the heaviest grassless layer
+     there takes it.
+   - A quadrant a road reaches stands on a grassless base, since the base's grass grows over the whole quadrant
+     (`GroundTextures.cs`, `tools/newworld/world/groundtex.py`, `newworld/sources/ground_textures.json`, whose
+     `grass_on_road_max` is 0).
+3. **Under laid pieces** the paint follows them (`roadpatch.Ways`, read from `refs/roadkit/paint.json` and the chunks in
+   `refs/roads`): a kit route's paint ramps out at `KIT_SCALE` of a major road's, so the ground's own cover comes back to the
+   kerb, and under the kit and round each chunk the road's weight is the mud (`mud_track`), so no other track shows between pieces.
+
+**Checks.** `roadclear paint` fails on any byte of grassy weight on those vertices, in the paint the world file writes; the
+stage's check holds every quadrant it did not touch to the base and counts the world file's own road grass rule over the patched
+rows (`roadpatch.road_vertex_faults`) before the file is written.
+
+**Changing it.** Each choice is made from the vertex's owner quadrant's weights, ties by material index, so a vertex shared by
+quadrants comes out the same in each. Judge a change by the seams of the patched rows against the base patch's, never by look alone, and
+prove it narrow by planning the stage before and after on one base and listing every changed quadrant's cell against the pieces' cells
+(none may lie away from them). A change of the rule runs `road-paint` and the world file after it, then a places build over the
+new world file.
+
+## The pieces
+
+`road-pieces` (`tools/newworld/roadpieces.py`) lays them into `refs/roads`. A skin is put on its own copy of a base, so two
+skins never share one; its skirt is the ground its stones are set in, the pair read from a mod's own record of the piece, or the
+model's stone-by-stone cut shows as steps.
+
+**The line.** Main roads take Skyrim's road bodies centre to centre at the line the kit's own `roadway.settle` gives the route
+(`roadpieces.kit_level`, our measured stock in `roadway.STOCK`, the kit's 8% grade held station to station).
+
+**Bodies.** The run's length is shared out among them: the lap (or gap) nearest none at which the closing body lies no
+further over its neighbour than the others, within what Skyrim's own neighbours show (`LAP_MAX`, `GAP_MAX`). A body in a run too
+short to share out lies 4 units lower than the one it laps, so no two like surfaces share a height. A body is laid only where
+its whole rim, skirt included, has land under it (beside a landing moved onto the bank, up to one bay): zero hanging rim points is
+the check. The land is cut to the level under the carriageway and brought 0.05 m (3.5 units) past the skirt beside it, never
+raised under the water.
+
+**Crossings.** A crossing stands wherever any of nine samples across the body's 6.9 m lies under the water or 1 m under the
+centre. Each deck lies at its lower bank's land plus the lift; each landing at the bank's lip and one bay on, so the end
+module lies on the bank. A dock takes a module a bay with a sunk piling under each leg over the bed, never ending in water; a
+plank bridge stands where one spans the chord.
+
+**Chunks and paint.** Where no body lies the stretch is paved with the large chunks along the road's line; where none lies
+either it stays painted (`bare`). An edge chunk lies wholly inside its run, its steep side on a body and never past the last one.
+A main road's end that meets a kit road paves 4 m on over the kit road's end, and a lone body between chunk-paved stretches is
+paved too.
+
+**Plants off the pieces.** The stage writes `refs/roads/clear.json`: every thing of the plant patch (plants and the painted
+roads' verge shrubs, flowers, rocks and cairns) whose own point lies under a walked piece's top triangles, or three tenths of
+whose foot does (its mesh near the road's height, since an undergrowth piece's stems stand up to 7 m from its point). The `edits`
+stage drops them where it writes the placed refs. There is no margin off the piece's edge, as Skyrim's roads set their densest shrubs and ferns
+right at the edge (docs/research/skyrim/roads.md section 4); `roadclear refs` judges the same rule.
+
+**Walked on.** Decks, a bridge's steps and a road's bodies and paving chunks are marked `floor`: the navmesh walks on their
+up-facing faces (`tools/navmesh/floors.py`, each judged against the highest face over its own plan spot, so an arched deck keeps
+its low ends) and never cuts round them. The ground under them is the LAND with its patches laid, the road's bed among them
+(`tools/navmesh/world.py`, `finished`). A place or road point in a cut-off piece fails the navmesh stage unless
+`tools/navmesh/cutoff_accepted.json` holds it with its measured reason. A deck or span crosses cell lines at any slant: the
+stitch splits and links seam edges by height as well as plan (`stitch.STACKED`, on for the world and the places), so a deck
+joins only the deck across the line; the seam check counts an overlap as a fault only on the same surface (within SEAM_DZ), and an edge that climbs from the
+land to a deck takes the neighbour's point at that point's own height, so both sides share it.
+
+**Checks.** The stage's check seats every piece again on the land's two triangulations, with the roads' bed laid (`finished`),
+the land they were seated on. It refuses a deck the land stands over, a deck end standing over 0.6 m (42 units) sheer with no
+steps, a bridge over dry land, a torn end (a main road's end outside a place whose last piece lies over 8 m from the meeting
+road's nearest piece or kit spine) and an island (a chunk touching no other road piece, each judged by its own real length).
+`check --kit <kit refs>` reads the kit spine. `roadpieces count` lays in memory and compares each road's rows with the standing
+output's: the roads and cells the stages after it must redo. A change to a rule or a table here runs this stage, then
+`navmesh` and the world file.
+
+**By eye.** Read long sections of each route (each crossing zoomed 25 m past its landings) before a route is called laid, then
+the pieces in place:
+
+    python -m tools.places look --world x,y [--refs <laid copy>] at x,y --stand x,y --face deg --eye --plain --clear
+
+It draws the world file's ground and plants, less its own road pieces and the plants `clear.json` names, with the stages' rows
+and the road-kit's patches over it; the ground is read again whenever the world file, the job or the extractor changes. An eye stood on a kit
+piece does not draw that piece: judge a kit road's surface and its joins from `--high`, its edges at eye height from beside it.
+
+## The Imperial roads
+
+They are the owner's city kit's own roadway, built route by route by the `road-kit` stage (`tools/newworld/roadkit.py`), in the kit's order: levels first,
+then the bed cut to them, then the pieces laid on the finished ground.
+
+1. **On the land.** A road follows the land and never stands on a walled bank: the kit's walls are off on every route and water
+   is crossed by its spans. `roadkit_kit.settle` puts each station, 4 m apart, at the land's level plus the kit's lift, graded to
+   the kit's limit by the middle of its highest and lowest allowed profiles, so cut and fill balance and nothing stands over a slope steeper than the limit.
+   The land is raised only where a stretch still stands half a step over it (a dip shorter than the grade can follow), never over
+   water.
+2. **Levels, set once.** A route's first build writes `level.json`; `roadkit levels out/newworld/roadkit` commits it to
+   `newworld/sources/roads/levels/<id>.json`, keyed by the route's spine. Every later build lays the route on that line, as the
+   kit's surveyed stations with its declared spans. Saved stations stand at least 1.5 m apart (the kit's lane strips need area).
+3. **Crossings.** The lane runs straight 15 m onto each bank, so its abutment and wings meet it in line. The deck stands at its
+   banks' level, never lifted towards a far hill, and its span grows by whole bays until both landings stand on the bank, so no
+   road is carried down a ravine wall on a made bank.
+4. **A route the kit refuses** is tried again with coarser stations and its frame moved 7.3 m a try (the paving chunks then fall
+   elsewhere), its ends freed after four tries; the try that built is kept.
+5. **The bed.** The stages' ground (`place.World`: the base and the relief) never holds the roads' bed; only the world file
+   does. Levels are set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` stage
+   (`roadkit patches`) derives each route's bed from its committed line into `out/newworld/roadkit/ground_patches.jsonl`, never
+   committed; a route's rows go stale only with its line, and `ground-patch` lays the layer beside the hand rows (`world-ground`).
+6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
+   of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
+7. **Its wear** takes earth for mud: the kit's silt tiles at 600 m and draws one flat colour on a road.
+
+A new route or a moved spine: build, `levels`, commit the line, then the world run. A route's markers hold the shim's key, so a
+change of the shim rebuilds every route and nothing else. To look at roads before the world run, point `NW_ROADS_LAID` at a copy
+of the layer the world file holds: `look --world` draws the difference. Run `roadkit check` before `navmesh`: it fails a stretch
+whose top stands over a step (32 units, the walking mesh's climb) above the higher land just past either edge, outside spans,
+water and a joining end, and any wall on dry land.
+
+## The verge
+
+`road-verge` dresses each kit road's edges along their length with held ground cover of the world's flora set (`VERGE_DRY`,
+`VERGE_WET` where the land is wet), each piece just past the edge found from the road's own triangles, the palette drifting along
+the run. Its check fails a route whose edge outside the places is bare past the seams tool's share (`tools/places/seams.py`
+MAX_BARE). The painted roads' verge and fences are the plants' (`world-plants`, Road dressing); a place's own roads are dressed
+by its agent (`place-grounds`).

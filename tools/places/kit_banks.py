@@ -1,4 +1,4 @@
-"""The hill at a kit city's foot graded back to a bank (skill place-kit-intake, The ground).
+"""The hill at a kit city's foot graded back to a bank (skill place-kit-ground, Banks).
 
     python -m tools.places.kit_banks gideon,giovesse [--write]    # the places whose ground meets, in one run
 

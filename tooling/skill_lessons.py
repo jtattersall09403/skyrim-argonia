@@ -328,11 +328,11 @@ def gate(base: str, cls: dict | None = None, all_rows: list[dict] | None = None,
 
 
 SKILLS = REPO / ".claude" / "skills"
-MAPS = ("place-system", "quest-system", "place-npcs")   # the routed system's maps, under the index README.md
+MAPS = ("place-system", "quest-system", "place-npcs", "world-build")   # the routed system's maps, under the index README.md
 
 
 def routes(skills: Path | None = None) -> list[str]:
-    """The skills as one routed system: every skill named by the index (README.md) and, for a place or quest skill, by
+    """The skills as one routed system: every skill named by the index (README.md) and, for a place, quest or world skill, by
     its map; every link to a skill's file goes to one that exists; every `<skill>, <Section>` a skill routes to names
     a heading that skill has. Each fault one line."""
     import re
@@ -349,18 +349,18 @@ def routes(skills: Path | None = None) -> list[str]:
     for n in names:
         if f"`{n}`" not in index and n not in index:
             bad.append(f"{n}: no entry in the index (.claude/skills/README.md)")
-        group = "place-system" if n.startswith("place-") else "quest-system" if n.startswith("quest-") else None
+        group = {"place": "place-system", "quest": "quest-system", "world": "world-build"}.get(n.split("-")[0])
         if group and n not in MAPS and group in texts and n not in texts[group] and n not in texts.get("place-npcs", ""):
             bad.append(f"{n}: its map ({group}) does not route to it")
     for n, t in texts.items():
         for link in re.findall(r"\]\(\.\./([\w-]+)/SKILL\.md\)", t):
             if link not in names:
                 bad.append(f"{n}: links to a skill that does not exist ({link})")
-        for ref in set(re.findall(r"`(place-[a-z-]+|quest-[a-z-]+)`", t)):
+        for ref in set(re.findall(r"`(place-[a-z-]+|quest-[a-z-]+|world-[a-z-]+)`", t)):
             own = " ".join(f.read_text(errors="replace") for f in (skills / n).iterdir() if f.is_file() and f.name != "SKILL.md")
             if ref not in names and ref not in agents and ref not in files and ref not in own:   # an agent, a file or a data group
                 bad.append(f"{n}: names a skill that does not exist (`{ref}`)")
-        for ref, sec in re.findall(r"`?((?:place|quest)-[a-z-]+)`?, ([A-Z][A-Za-z' ]{3,60}?)(?=[).;:]|,| \()", t):
+        for ref, sec in re.findall(r"`?((?:place|quest|world|owner)-[a-z-]+)`?, ([A-Z][A-Za-z' ]{3,60}?)(?=[).;:]|,| \()", t):
             if ref in heads and not any(h.lstrip("0123456789. ").startswith(sec.strip().lower()) for h in heads[ref]):
                 bad.append(f"{n}: routes to {ref}, '{sec.strip()}', which has no such section")
     return sorted(set(bad))

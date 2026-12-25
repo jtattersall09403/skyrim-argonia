@@ -247,7 +247,6 @@ hand. A plant rooted inside a porch is inside a placed thing and cleared with it
 ## 6. Pieces kept as they come
 
 The source's own pieces stay as they come, lit or unlit as the source has them, until the swap pass that opens
-`place-adapt` judges each piece of another culture by eye and swaps what is plainly wrong; a piece added from elsewhere that is judged fine gets its looked-at verdict in
-`newworld/places/nordic_review.jsonl` (`neutral`, with what was seen), which a copied room and the build's `nordic`
-check both follow; Nordic signs (a Doomstone, a word wall, a shrine of Talos) never stand (the build's `nordic` check).
+`place-adapt` judges each piece of another culture by eye and swaps what is plainly wrong; how a Nordic verdict is given and recorded is
+`place-adapt`, First: the swap pass (A Nordic verdict); Nordic signs (a Doomstone, a word wall, a shrine of Talos) never stand (the build's `nordic` check).
 Nothing levelled is ever placed (decision 0035; the build's `levelled` check).

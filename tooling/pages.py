@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""The published pages (the Atlas and the story explorer): one publisher, the lead, on the levelled main tree.
+"""The published pages (the Atlas and the story explorer): published by the tick clerk or the lead alone, on the levelled
+main tree (the skill owner-pages).
 
 A lane never publishes a page and its landing gate never checks one. After a landing pushes, it records which pages
-the new main is behind on (`owe`); the lead then runs, in the main tree:
+the new main is behind on (`owe`); the publisher then runs, in the main tree:
 
     python3 tooling/pages.py owed --out DIR            # builds each owed page once; prints what to publish and how. DIR: a
                                                        # folder of the session's scratchpad, from which publish_files sends

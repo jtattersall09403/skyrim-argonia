@@ -127,7 +127,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
        end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one about how the
        place is built, furnished or dressed that the 90 per cent bar (`place-system`) does not cure is written under "left at 90"; any other is fixed.
     b. Fix the issues the bar cures. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
-       changed since the last walk), or `playwalk <from> <to>` for one leg, or `at --stand` for one view. Read
+       changed since the last walk), or `playwalk <from> <to>` for one leg, `at --stand` for one view, or `stills` for several on one sheet (`place-look`, Many stills and one sheet). Read
        those. A cure that did not take is fixed and its view recaptured.
     c. Close the loop the cheap way when every fix was local: each fix's own views recaptured and read clean,
        `look <place> probe --mesh` showing every door and street point on the main walking network, and the checks
@@ -150,7 +150,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     and `python3 -m tools.places handover <place_id>` says it again before returning (exit 1 when not, and the
     consistency stage would refuse the landing). For a stocked place, `handover` also needs `python -m tools.places
     stock reach <place_id>` to flag no row (material reach, region, place class, trade kit; `place-stock`, section 4).
-    `handover` also needs the place's time log to have its phase markers (`place-system`, The time log), no blocker
+    `handover` also needs the place's time log to have its phase markers (`place-lane`, The time log), no blocker
     owed in a road or walk without its reason (`place-streets`), and no note the owner submitted still open past its
     answer time (`place-change`). A check stands for the files it was built from, by content: one another tree
     built from identical files counts. Before landing, the lane check judges the rows the change made

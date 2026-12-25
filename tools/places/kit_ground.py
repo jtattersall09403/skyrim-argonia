@@ -1,4 +1,4 @@
-"""The ground a kit-built place stands on, as land rows of our place files (skill place-kit-intake, The ground).
+"""The ground a kit-built place stands on, as land rows of our place files (skill place-kit-ground, The heights).
 
 The kit's `tools/terrain_delta.py`, run on a window of our live ground (`out/newworld/relief/read/heightmap.npy`),
 finds the smallest patch the built things need and blends it into the world with its skirt. Its applied change on the
@@ -107,7 +107,7 @@ BAND = 8   # vertices over which the kit's height falls to our untouched ground,
 
 
 def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> dict[tuple[int, int], float]:
-    """{(gx, gy): change in units, on the 8-unit step} of the kit's ground (skill place-kit-intake, The ground):
+    """{(gx, gy): change in units, on the 8-unit step} of the kit's ground (skill place-kit-ground, The heights):
     LAND.npz's height blended by its weight (`land`: arrays z, weight, x, y) at every vertex under a grounded kit foot
     (`feet`, global vertices, all the kit places' together), falling linearly to our untouched ground (`ours(gx, gy)`)
     over `band` vertices from the nearest foot, and only inside the kit's patch region (`region`, terrain_delta's

@@ -14,7 +14,7 @@
       as it stood, the store file and line, and whether that row's text has changed since.
 
 The notes live in the artifact's own database (collections drafts, batches, draftReplies), apart from the page's
-html, so a republish never loses them. The pick-up and the answers follow the skill story-feedback."""
+html, so a republish never loses them. The pick-up and the answers follow the skill story-feedback; the page itself is design-pages'."""
 from __future__ import annotations
 
 import argparse

@@ -6,7 +6,8 @@ follows, not a function called with arguments.
 - **One job each, said in one place.** A skill has one job and is the only place that thing is said. It says what it
   owns, when it is used, and which skills it relies on and passes work to.
 - **Reached through a map.** A job is entered at its map skill, which says when to open each skill: `place-system` for a place, `quest-system` for a
-  quest or a story line, `place-npcs` for a person. The map names every part of the job, in order, with the one
+  quest or a story line, `place-npcs` for a person, `world-build` for the open world. A job with many parts of its own inside a map keeps their
+  order in one of its skills (`place-kit-intake` for a kit-built place). The map names every part of the job, in order, with the one
   skill that owns it, and routes to it.
 - **Every part owned once.** Each part of a job is owned by exactly one skill and named in a map; nothing is said
   twice. A part that lives only as a clause inside another part's skill is a fault: it gets its owner and its route.
@@ -26,12 +27,18 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-system`: The map of Argonia's place skills.
 - `quest-system`: The map of Argonia's quest skills.
 - `place-npcs`: A person of a place, any person (a child, an elder at home, a guard, a beggar, a bandit, a trader, a quest person), made whole.
+- `world-build`: The open world changed by local patches over a fixed base, and rebuilt with one command.
 
 ## A place, in place-system's order
 
 - `place-research`: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database, each with who li.
 - `place-plan`: Start a place draft of the new world.
-- `place-kit-intake`: Take a place built custom from the city kits into our world.
+- `place-kit-intake`: Take a place built custom from the city kits into our world: the order of its parts, and its outside.
+- `place-kit-session`: Work with a kit's own session: its brief, its hand-over judged by its pictures, a fault sent back.
+- `place-kit-compose`: Compose a small site from kit pieces the game already has.
+- `place-kit-ground`: Our ground under and round a kit-built place, with its paint, its road and the wilds round it.
+- `place-kit-interiors`: Take a kit's rooms in, with their fires, lamps, built beds and reserved spots.
+- `place-kit-finish`: A kit's outside at Skyrim's cost: backs, lanterns and windows, joined streets, the whole view counted.
 - `place-source`: Settle how a place is made (custom from kits; a source place only where the owner allows it), and find and judge an allowed source.
 - `place-site`: Put a place's source onto our ground.
 - `place-design`: Design a settlement as a place in a game before its rooms are made or dressed.
@@ -53,6 +60,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-people`: Give every person of one drafted place of the new world a light identity.
 - `place-stock`: Stock one place of the new world (a city, a village, a camp, a ruin, a wreck) with what is in it.
 - `place-change`: Change a drafted place narrowly.
+- `place-lane`: How a place's agent works in its worktree, logs its time and lands.
 - `place-lessons`: Turn the owner's studio edits of one place, as he goes or finalised, into better place recipes.
 
 ## A quest, in quest-system's order
@@ -62,7 +70,6 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `quest-review`: A fresh reader's review of one Argonia quest record (or a line's record) against the quest ceiling, the owner's bar and the design principles' checklists, as a player and.
 - `quest-playtest`: Play an Argonia quest on paper with a fresh headless player who knows nothing of it, milestone by milestone, to prove the player always knows what is going on, what they .
 - `quest-build`: Take Argonia's quest records into the game.
-- `story-feedback`: Pick up the owner's note batches from the story explorer page, act on each note through the quest skills, and write the answer back per note.
 
 ## Talk and text
 
@@ -72,8 +79,20 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 
 ## The world
 
-- `world-build`: Change the new world and rebuild it with one command that runs only the stages a change made stale, each check straight after its stage.
+- `world-ground`: Ground outside any place: a row of land, the relief layer, a thing laid by hand in the wilds.
+- `world-roads`: The world's roads on the ground: paint, pieces, crossings, the Imperial roads, the verge.
+- `world-plants`: The world's trees, plants, rocks, road dressing and water plants.
+- `world-creatures`: The world's creatures, encounters and critters, how they behave and the names they show.
+- `world-markers`: The world map's markers, laid by the marker plugin.
+- `world-spaces`: The three worldspaces, their borders and pan boxes.
+- `world-base`: A new base or a moved origin, only on the owner's word.
 - `world-lod`: Build the new world's LOD (far terrain, trees, objects, the map) on the play machine from the world file, running only the steps a change made stale, the small test world.
+
+## The owner's pages
+
+- `story-feedback`: Pick up his notes and thumbs from the pages, act on each through the skill that owns its subject, and answer it.
+- `owner-pages`: The Atlas and the story explorer: built, checked in a lane, published when owed.
+- `design-pages`: The design pages he judges: built whole by a builder, given notes, published round by round.
 
 ## Art and music
 

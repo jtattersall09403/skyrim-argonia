@@ -14,7 +14,7 @@ Every thing is put in position by the one recipe, `place-look`, Placing a thing,
 The first step of lighting any place, indoors and out, kit-built or carried, before a light is added:
 
 1. **A kit's fires come first.** In a place built from a kit, the intake lays the flame and the light of every hearth,
-   bowl, forge, candle and lamp the kit built (`place-kit-intake`, Interiors). They are changed in the kit's row and laid
+   bowl, forge, candle and lamp the kit built (`place-kit-interiors`, Fires; the outside's, `place-kit-finish`). They are changed in the kit's row and laid
    again, never by hand here, and they count in the six lights to a spot.
 2. **List every fitting already there**: the kit's own lamps, lanterns, sconces, braziers, hearths and candles, a
    carried room's maker's, a source's street lights; `python -m tools.places fittings <place> [<space>...]` lists each (its base, where, `lit_form`, and `light`: the
@@ -160,9 +160,11 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   (`fires.stand_faults`, in `draft check`).
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
-- **What cooks, the Skyrim way.** A pot hangs over its own fire, never beside one: Skyrim hangs it on its spit over a
+- **What cooks, the Skyrim way.** A cooking pot is made to hang (`SpitPotOpen01` is hinged to its hook), so it hangs over its own
+  fire, indoors and out, never beside one and never on a floor or a table, a great pot too; a room with no fire has a bin or a jar in
+  its place. Skyrim hangs it on its spit over a
   small fire on a flat stone under the pot's bowl (CookingSpitSm01 over CookingStone01, `FXfireWithEmbersLight` at
-  0.6, 24 over the stones, under the bowl of 37 of its pots), indoors and out, often beside the camp's big fire or a
+  0.6, 24 over the stones, under the bowl of 37 of its pots), often beside the camp's big fire or a
   hall's fireplace; a fire spit stands over its camp fire. Ours is the same with the narrow Argonian stand over the same CookingStone01, at
   0.68 so that the stone lies between the stand's legs (the stand is iron alone, whatever its editor id says): `fires.cook_fire` lays the stand and the pot on one origin, the spot where the cook stands (the pot's
   furniture marker is its origin, facing the bowl 46 ahead, entered from behind), and the small flame on the stone

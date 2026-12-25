@@ -225,7 +225,7 @@ def dark(rows: list[dict], rooms: list[dict] = ()) -> list[str]:
         panes_ = [m for m in panes_ if m in windowed]
         if lamps or panes_:
             out.append(f"{len(lamps)} lantern models and {len(panes_)} window models of the kit {ns} are dark at night, {(lamps + panes_)[0].stem} the first "
-                       f"(python -m tools.places.kit_lights <place> --relight {ns}, then the street blocks again, skill place-kit-intake 5a)")
+                       f"(python -m tools.places.kit_lights <place> --relight {ns}, then the street blocks again, skill place-kit-finish, The streets joined)")
     return out
 
 

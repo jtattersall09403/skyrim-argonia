@@ -43,7 +43,7 @@ trade.
 
 **A kit-built place's signs** are the owner's own work: every sign, guild board and set of door flags the kit hung
 is kept exactly as placed, none replaced, moved, re-textured or removed, and no sign of ours is added (their list is
-the place's `kit_services.json`, `place-kit-intake` section 7). Its banners follow the rules above: a kit banner may
+the place's `kit_services.json`, `place-kit-intake`, What the kit built for its services). Its banners follow the rules above: a kit banner may
 be swapped for the owning faction's banner of ours where needed, and ours are added by who gets one. The built check
 `kitsigns` fails a kit sign missing, moved or changed and a sign of ours added; the approach check asks a kit-built
 place for no sign. The hanging rules (`signhang`) never judge a kit sign or banner whose row still carries its intake

@@ -157,6 +157,8 @@ studio's presentation light, and the game's light is judged in the game. The stu
 "No shadows"), so a doorway recess shows as lit stone, not dark: say so beside the still, never darken it by hand.
 A still that goes to anyone is shot `--clean` (`place-look`, Stills for the owner).
 
+The stills of one pass are taken in one call, on one sheet (`place-look`, Many stills and one sheet).
+
 1. Overviews: far (15 to 25 m out and 10 m up, the whole structure and its framing), three-quarter (8 to 12 m), eye
    height on the path a person walks up (`--stand x,y` with no z puts the eye over the ground there), and the stair
    from its side without grass (`--no-grass`). A structure is never judged from overviews.
@@ -174,7 +176,7 @@ A still that goes to anyone is shot `--clean` (`place-look`, Stills for the owne
    (`look <place> pick <still> px py`): if it is ours, fix it. If it is a world piece, take a still aimed at its
    position: the world's giant trees (scale up to 11) reach branches kilometres from their trunks, so a branch whose
    trunk stands outside the frame reads as floating. Frame the still so such a tree is wholly in or out; a world
-   piece that floats in its own still is a fault of the ground, sent to `world-build`.
+   piece that floats in its own still is a fault of the ground, sent to `world-plants`.
 5. Fix each fault by rewriting the step of this skill that made it, rebuild that part, and take its stills again.
 6. One structure at a time, smallest first: a fresh `inspector` with no brief but the kind of structure and the bar
    "faults a player walking past or up to it would see" reads every still and lists them, the structure's one sitting

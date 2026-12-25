@@ -6,7 +6,7 @@ that counts proves what was fed as well as what came out: the count of the thing
 and is compared with the source's own. The numbers behind each limit are in the research file named.
 
 The base's own checks (`terrain`, `water`, `paint`) ran green when the base was made and run again only with a new
-base (the skill, section 11); on the small world they run on every block. A full run checks the base against its pin
+base (`world-base`); on the small world they run on every block. A full run checks the base against its pin
 (`rebuild.sh preflight`, and the plan's `broken` state) and judges the patches laid over it.
 
 | Stage | Check | It proves | Mend it in | Numbers |
@@ -49,4 +49,4 @@ A place's first row there is green while the world records its ground bundle and
 file's still, and names what moved otherwise (`python3 -m tools.places worldparts <place_id>` is the same test).
 
 Before a long job on another machine reads the world file, `tools/newworld/rebuild.sh settled` must exit 0 (the
-skill's section 7, step 3). The LOD's preflight runs it.
+skill's section 7, step 2). The LOD's preflight runs it.

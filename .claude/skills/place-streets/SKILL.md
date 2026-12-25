@@ -50,7 +50,7 @@ a way in seconds, so it is run after placing and before landing.
   as nobody does on Skyrim's own unlinked ground. Nothing of the place stands on such ground: the `navmesh` check
   fails a stop, patrol point, marker, furniture or door arrival on it, and the fix is to move that thing onto the
   linked mesh or give its ground a way on. In a kit-built place the ground inside a shut shell carries no mesh at all:
-  the build drops it (`place-kit-intake`, section 8).
+  the build drops it (`place-kit-intake`, Its people on its floors).
 - Entrances stay open like ways: a building's door and a tent's open end keep the ground before them clear for a
   walking width and a pace out (no other building, tent, stack or bedroll there), facing the walk they serve. The
   tool checks door ways; a tent's mouth is looked at, `look <place> at <tent> --eye` from the side it opens.
@@ -138,7 +138,7 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    facing in (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth.
 10. **Life on the way in is the world's.** The calm animals and critters a traveller meets round the arrival, at
    each threshold and along the roads near the place are laid by the world's ecology patch (`approach` row of
-   `newworld/sources/ecology_patches.jsonl`, the skill `world-build`), at the surrounding country's own density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), from
+   `newworld/sources/ecology_patches.jsonl`, the skill `world-creatures`), at the surrounding country's own density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), from
    the place's arrival, its `approaches.json` ways and their routes, its walks and what it built; it keeps them off
    every walk, road and built thing and keeps hostiles away from the ways in. The place gives it true ways and an
    arrival and places no wildlife of its own there. A place's own critters are its dressing: a Hist's torchbugs, a
@@ -305,7 +305,7 @@ end that does not meet. Their distances are game units, written with their metre
 
 A walked piece that shows no mesh on it is read first at its collision. A solid of one of our kits gives the mesh every
 face it has, a tilted one too (`tools/navmesh/meshes.py`, `own_kit`), so a bare slab, leaf or ramp of a kit has no
-collision, or one of another shape than people see: it is cured at its intake (`place-kit-intake`, step 3 of the models),
+collision, or one of another shape than people see: it is cured at its intake (`place-kit-intake`, Models and bases),
 never by a zone over it. A carried model is read as the world's own mesh was made, and may lack a tilted face: a walking
 zone gives it one.
 

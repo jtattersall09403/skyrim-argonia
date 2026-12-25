@@ -138,7 +138,7 @@ def unpictured(rows: list[dict]) -> list[str]:
     held = {str(f.relative_to(d)).lower() for d in folders for f in (d / "textures").rglob("*.dds")}
     gone = {w: v for w, v in want.items() if w.split("/")[2] in ours and w not in held}
     return [f"{len(v)} placed models ({v[0]} the first) ask for {w}, which no folder of made models holds, so the game draws them purple: "
-            "paint it by the kit's own command and take the export in again (skill place-kit-intake, The models)" for w, v in sorted(gone.items())]
+            "paint it by the kit's own command and take the export in again (skill place-kit-intake, Models and bases)" for w, v in sorted(gone.items())]
 
 
 def painted(export: Path) -> None:
@@ -1372,10 +1372,10 @@ def _main(argv: list[str]) -> int:
             late, bad = owed(bad, a.owed)
             print("\n".join(["taken in provisionally, each of these owed:", *late]))
     if a.cmd == "data" and a.namespace != "gideon" and bad:
-        print("\n".join(["not taken in: the hand-over has to show every part of it, read by a stranger (skill place-kit-intake, 1)", *bad]))
+        print("\n".join(["not taken in: the hand-over has to show every part of it, read by a stranger (skill place-kit-session, A hand-over is judged by its pictures)", *bad]))
         return 1
     if a.cmd == "rooms" and (bad := rooms_unsound(a.export, a.draft, a.rooms, a.namespace)):
-        print("\n".join(["not taken in: a room's files, cost, collision and doors pass first (skill place-kit-intake, 4)", *bad]))
+        print("\n".join(["not taken in: a room's files, cost, collision and doors pass first (skill place-kit-interiors, Rooms before their reading)", *bad]))
         return 1
     if a.cmd == "rooms" and a.draft:
         meta = json.loads((ROOT / "newworld" / "places" / a.place / "place.json").read_text())

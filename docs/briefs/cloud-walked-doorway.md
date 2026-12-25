@@ -1,7 +1,7 @@
 # Cloud brief: a doorway whose floor is solid but not drawn is reported
 
 ## Read first, whole, and obey
-CLAUDE.md; docs/rulings-for-current-work.md; docs/design/what-your-change-is-tested-on.md; .claude/skills/README.md; .claude/skills/place-kit-intake/SKILL.md; .claude/skills/place-kit-rooms/SKILL.md; in the kit repository (jtattersall09403/codex-city-kit-builder) its own rules and tests/test_lite_walked.py. The owner, chat, 2026-12-23: "consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills". The owner, 2026-12-11: "We must do this every time we find one of our skills causing a fault" (the step that produced the fault is rewritten, never a line added beside it).
+CLAUDE.md; docs/rulings-for-current-work.md; docs/design/what-your-change-is-tested-on.md; .claude/skills/README.md; .claude/skills/place-kit-finish/SKILL.md; .claude/skills/place-kit-rooms/SKILL.md; in the kit repository (jtattersall09403/codex-city-kit-builder) its own rules and tests/test_lite_walked.py. The owner, chat, 2026-12-23: "consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills". The owner, 2026-12-11: "We must do this every time we find one of our skills causing a fault" (the step that produced the fault is rewritten, never a line added beside it).
 You have no game files, no build, no studio, no play machine. Decide from the files, write each decision with its reason in docs/briefs/cloud-walked-doorway-decisions.md, carry on; never wait. Change no other file than those you own. Work on the branch cloud/walked-doorway and open one pull request into main. Have a reader subagent of your own read the change with no reasons given, and cure what it finds.
 
 ## Item
@@ -10,7 +10,7 @@ You have no game files, no build, no studio, no play machine. Decide from the fi
 2. It runs in `check` (before an export) and in the command on the last export, with the words of the other faults: what, how many points, one place.
 3. A test with a made-up doorway of each kind: drawn and solid; solid, not drawn; drawn, not solid.
 4. The general case: does `python -m tools.kits.economy.walked` in this repository, which walks a built place, see the same fault? If not, the same check there.
-5. The principle into the skill that owns the step: the kit repository's own rules for whoever builds a room or a doorway, and in this repository the step of place-kit-intake that runs the walk check (it says what the check finds). Rewrite the step, add no history.
+5. The principle into the skill that owns the step: the kit repository's own rules for whoever builds a room or a doorway, and in this repository the step of place-kit-finish that runs the walk check (it says what the check finds). Rewrite the step, add no history.
 
 ## Files you own
 in the kit repository: kits/core/lite/walked.py, tests/test_lite_walked.py and its rules file that owns room building; here: tools/kits/economy/walked.py, tools/tests/test_kit_ground_walked.py, .claude/skills/place-kit-intake/SKILL.md (the walk check alone), docs/briefs/cloud-walked-doorway-decisions.md.

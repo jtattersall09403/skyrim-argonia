@@ -164,7 +164,7 @@ Earlier measures of furnishing (docs/research/new-art/interior-dressing.md, 112 
 | G60 | In game shows errors the editor hides | HAVE | the owner's in-game check (PLAN section 2) |
 | G61 | Clean the file | HAVE | build |
 | G62 | Run the standards validator; not every warning must be fixed | HAVE | `draft check`, the build's seventeen checks, accepted findings (PC 84) |
-| G63 | Upload; set progress, put up for review, comment, tell the team | HAVE | lane return, the lead lands it (place-system, Where place work is done) |
+| G63 | Upload; set progress, put up for review, comment, tell the team | HAVE | the lane lands itself (place-lane, Land it) |
 | G64 | A reviewer fixes and documents; read the changes to learn | HAVE | skill-fixes and place-lessons (the owner's edits taught to the skills) |
 | G65 | A substantial fault goes back to the maker | HAVE | shortfalls go back to the same agent (CLAUDE.md) |
 

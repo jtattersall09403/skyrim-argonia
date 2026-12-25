@@ -179,7 +179,9 @@ Each walk's lessons go the same way, into the skill that owns the step. When a s
 
 ## Working as lanes
 
-- One lane per quest, line or tool change, in its own worktree, landed by the lead.
+- One lane per quest, line or tool change, in its own worktree, which lands itself when its lane check is green
+  ([the gates](../../../docs/design/gate.md), Landing).
+- Each lane is set its bar in its brief and goes on until it is met (`tooling/lead-guidance.md`, The bar).
 - A lane puts its scratch in a folder of its own (under the worktree's `out/`) and deletes only that folder, since
   lanes share the session's scratch space.
 - Long jobs (a seed, a set of paper runs) run under `tooling/job_guard.sh`.

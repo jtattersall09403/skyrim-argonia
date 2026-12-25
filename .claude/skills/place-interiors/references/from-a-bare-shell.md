@@ -1,6 +1,6 @@
 # Starting from a bare shell
 
-A room with nothing in it but its shell: a kit-built room (the owner's city kit, taken in by `place-kit-intake`) or
+A room with nothing in it but its shell: a kit-built room (the owner's city kit, taken in by `place-kit-interiors`) or
 a room made new from a kit (`place-kit-rooms`). Every thing in it will be ours. Where the loop of
 [place-interiors](../SKILL.md) differs:
 

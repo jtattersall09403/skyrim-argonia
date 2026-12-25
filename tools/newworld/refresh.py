@@ -16,7 +16,7 @@ reaches three generated things, each read from the one before:
 3. the story explorer page (`story_explorer build`, out/story-explorer): built when the published page is behind.
 
 It ends by saying which committed files changed (commit them by path) and whether the story explorer and the Atlas
-now need republishing, with the steps (the story-feedback skill, and world-build for the Atlas).
+now need republishing, with the steps (the skill owner-pages).
 """
 from __future__ import annotations
 

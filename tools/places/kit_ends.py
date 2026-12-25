@@ -1,4 +1,4 @@
-"""A kit road's open end met by the land (skill place-kit-intake, The ground).
+"""A kit road's open end met by the land (skill place-kit-ground, Edges and ends).
 
     python -m tools.places.kit_ends gideon,giovesse --land <ProjectDraft>/LAND.npz [--write]
 

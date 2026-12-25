@@ -131,7 +131,7 @@ everything there and writes that, or writes nothing. A pose is never typed and t
 
 1. **Say what and roughly where.** Look at the room's sheet or the outdoor `at` view, then give the verb the thing and
    where it belongs, built things first:
-   - a spot its maker authored: `in <room> spots` lists them, a kit room's reserves by role (`place-kit-intake`)
+   - a spot its maker authored: `in <room> spots` lists them, a kit room's reserves by role (`place-kit-interiors`)
      or, in a carried room, each piece its maker stood (a bed, a table, a shelf, a chest, a seat) with what the maker
      set on it; with no other where given, the verb tries the spots of the thing's own role first, nearest the
      point; `--spot x,y,z,yaw` names one (its underside and turn). A role with no authored spot in the room (a
@@ -283,7 +283,7 @@ writes it as your draft edit.
    `sink` answer with each deck's height over the ground before and after, which is the number to judge; a move's
    after tile is the same camera carried with the thing, so it shows the thing at its new spot. After every move,
    look at the thing where it now is (`at <thing>` from two sides) and `probe` its height over the real ground
-   there (Placing a thing, below, says how each stroke is seated). A copy
+   there (Placing a thing, above, says how each stroke is seated). A copy
    is seated where it stands and carries the reason you give it. `steps` lays one flight of the place's own kit
    from the deck edge facing the point down to the ground. Seat by sinking; never stretch.
 4. `probe <thing>` to prove it held, and `survey <place> --changed` after every structure placed or changed
@@ -306,7 +306,7 @@ Faults with a known cause:
 
 - **Missing bases** across many pieces: the draft bundle is older than the catalogue. Rebuild it with
   `python -m tools.places draft-bundle <place_id> --force` and probe again.
-- **A lantern in the air**: its tree moved; `draft hang` (`place-interiors`).
+- **A lantern in the air**: its tree moved; `draft hang` (`place-light`, Hanging lanterns).
 - **A piece floating over a pruned floor or a moved deck**: sink or move its whole structure, never the piece alone.
 
 A stage run rewrites the rows it owns: commit the look session first.
@@ -373,32 +373,25 @@ cannot see them):
 
 ## The hand-over look
 
-Before a place goes to the owner (the bar in `place-system`):
+What a place must show before it is handed over is the hand-over bar (`place-system`). This is how its looks are taken and read:
 
-1. `probe --all` reports nothing open.
-   `look materials <place>` lists nothing, or only what no held texture can mend.
-2. `survey <place>` and `survey <place> --all` (every unit, one sheet each, in one call), every tile good or
-   struck through with its reason; for each room a story needs, its `in <room> overview` and `probe --all`; each
-   furnished room passes The hand-over look: a room (above).
-3. `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print first) and `playwalk --rooms`; read the forward filmstrip of the tour, then its strips.
-   A red struck tile is the camera's: judge nothing from it. An orange PLACE tile (the way passes through a piece,
-   a door opens onto a wall, no boards under a bridge, the void in a room) is a fault: fix it. Every "cannot be
-   walked to" is a fault for `place-streets`. Grass on a street or at a door is judged on the `strip` sheets, which
-   draw it, and in the game (`place-walk`).
-   Read the tour at full size.
-4. Read every image. A room's or a place's stills go to an `inspector` agent first, the work's one sitting (the stills, one line naming the
-   kind of place, a path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per
-   tile of every thing, what it rests on and its fault. Its tables go with the hand-over; a room without them is
-   not handed over. Match each sentence of the record's `look` to an image that shows it; name each line not yet
-   met in the hand-over.
-5. Judge the whole, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in
-   and a whole town: does it read as the record's place sitting naturally on our land? If not, go back to the skill
-   that owns what is wrong.
-6. Then the walk in the game (`place-walk`): what the studio cannot show (fade-in, physics, light, music, door
-   text) is judged there, before the owner sees the place.
-7. The owner captures: each side at eye level, each structure the record names, each room a story needs, saved in
-   one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --clean`: the eye where
-   you put it, nothing drawn over the image; its verdict stays in the JSON, and you judge the picture.
+1. **The materials**: `look materials <place>` lists nothing, or only what no held texture can mend.
+2. **The structures**: `survey <place>` and `survey <place> --all` (every unit, one sheet each, in one call), every tile good or
+   struck through with its reason.
+3. **The rooms**: for each room a story needs, its `in <room> overview` and `probe --all`; each furnished room passes The hand-over look:
+   a room (above).
+4. **The walk**: `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print
+   first) and `playwalk --rooms`. Read the forward filmstrip of the tour at full size, then its strips. A red struck tile is the camera's: judge
+   nothing from it. An orange PLACE tile (the way passes through a piece, a door opens onto a wall, no boards under a bridge, the
+   void in a room) is a fault: fix it. Every "cannot be walked to" is a fault for `place-streets`. Grass on a street or at a door is judged on the
+   `strip` sheets, which draw it, and in the game (`place-walk`).
+5. **The inspector**: the stills go to an `inspector` agent first, the work's one sitting (the stills, one line naming the kind of place, a
+   path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per tile of every thing, what it rests on and
+   its fault. Its tables go with the hand-over; a room without them is not handed over.
+6. **The whole**, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in and a whole town: does it
+   read as the record's place sitting naturally on our land? If not, go back to the skill that owns what is wrong.
+7. **The owner captures**, saved in one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --clean`: the
+   eye where you put it, nothing drawn over the image; its verdict stays in the JSON, and you judge the picture.
 
 ## Many stills and one sheet
 
