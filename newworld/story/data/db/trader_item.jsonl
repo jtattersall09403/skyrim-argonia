@@ -727,6 +727,7 @@
 {"person_id":"thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW","item_id":"Skyrim.esm:01BE1A","count":3,"why":"clothes a ferryman never fetched"}
 {"person_id":"thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW","item_id":"Skyrim.esm:0209A6","count":2,"why":"clothes with a belt"}
 {"person_id":"thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW","item_id":"Skyrim.esm:0BACF3","count":2,"why":"a robe"}
+{"person_id":"thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW","item_id":"TelvanniRobes.esp:0036DB","count":2,"why":"a red hood left behind by a Tear trader"}
 {"person_id":"thorn.5VENT3WW5XP1R0CKNPRF6P6MZX","item_id":"Here There Be Monsters - Curse of Cipactli.esp:02A2E3","count":5,"why":"swamp pad that comes up with the reed"}
 {"person_id":"thorn.5VENT3WW5XP1R0CKNPRF6P6MZX","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6D","count":4,"why":"rush shoes"}
 {"person_id":"thorn.5VENT3WW5XP1R0CKNPRF6P6MZX","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6F","count":2,"why":"rough clothes, woven like her mats"}
@@ -959,6 +960,7 @@
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:03EAE1","count":3,"why":"a potion of magicka made in Tear"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:03EAE3","count":1,"why":"the best of the Tear potions"}
 {"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"Skyrim.esm:0E3C16","count":3,"why":"an iron pick"}
+{"person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","item_id":"ccBGSSSE037-Curios.esl:00081A","count":8,"why":"raw saltrice of this year's harvest, from the house's own store"}
 {"person_id":"thorn.W8X536EFRXQQT2C34JBW5ZBNMT","item_id":"Skyrim.esm:01ACE7","count":2,"why":"the second book of The Argonian Account"}
 {"person_id":"thorn.W8X536EFRXQQT2C34JBW5ZBNMT","item_id":"Skyrim.esm:01AFD7","count":2,"why":"the first book of The Argonian Account"}
 {"person_id":"thorn.W8X536EFRXQQT2C34JBW5ZBNMT","item_id":"Skyrim.esm:01AFEC","count":1,"why":"a book from the Dravels' shelves"}
@@ -998,6 +1000,7 @@
 {"person_id":"thorn.WVJMFDC7CTJ89XF710628KAN2E","item_id":"Skyrim.esm:02E4E4","count":2,"why":"a soul gem the mages left in a drawer"}
 {"person_id":"thorn.WVJMFDC7CTJ89XF710628KAN2E","item_id":"Skyrim.esm:04B0BA","count":12,"why":"wheat off a Tear ship"}
 {"person_id":"thorn.WVJMFDC7CTJ89XF710628KAN2E","item_id":"Skyrim.esm:09659A","count":1,"why":"a scroll the mages left behind a sack"}
+{"person_id":"thorn.WVJMFDC7CTJ89XF710628KAN2E","item_id":"ccBGSSSE037-Curios.esl:00081A","count":20,"why":"raw saltrice out of the sack, what the granary is for"}
 {"person_id":"thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61","item_id":"King of the Murkmire.esp:090C07","count":1,"why":"an amulet of the Saxhleel"}
 {"person_id":"thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61","item_id":"King of the Murkmire.esp:0B7A9B","count":2,"why":"a shell from the bay floor"}
 {"person_id":"thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61","item_id":"Skyrim.esm:01CF2B","count":2,"why":"a gold ring she straightened"}
@@ -1131,7 +1134,9 @@
 {"person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","item_id":"Skyrim.esm:03EAE3","count":2,"why":"the best healing draught he mixes"}
 {"person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","item_id":"Skyrim.esm:03EAE4","count":1,"why":"the best draught of magicka"}
 {"person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","item_id":"Skyrim.esm:03EAE5","count":4,"why":"a small draught of stamina, for the gangs"}
+{"person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","item_id":"Skyrim.esm:063B5F","count":5,"why":"clear tree resin, bought from the hamlet of Guxal"}
 {"person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","item_id":"Skyrim.esm:06BC00","count":5,"why":"mudcrab chitin from the ditches"}
+{"person_id":"thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5","item_id":"ccBGSSSE037-Curios.esl:00081A","count":8,"why":"raw saltrice, which he buys at the granary for his draughts"}
 {"person_id":"tsonac.43FFC932HENKVMTST38GER96P0","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7D","count":30,"why":"bamboo arrows"}
 {"person_id":"tsonac.43FFC932HENKVMTST38GER96P0","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7F","count":2,"why":"a bamboo bow"}
 {"person_id":"tsonac.43FFC932HENKVMTST38GER96P0","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F87","count":1,"why":"a bamboo staff"}

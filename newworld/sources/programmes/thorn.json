@@ -407,15 +407,14 @@
    "must": [
     "a work spot at the edge of a paddy that is reached dry from the south (Coldbrine) gate",
     "a bedroll under a field shelter beside it",
-    "the let-go spot at the Hearing"
+    "the let-go spot on the south road, a few steps from the work"
    ],
    "firm": "firm",
    "where": [
-    "Coldbrine",
-    "Hearing"
+    "Coldbrine"
    ],
    "state": "part",
-   "todo": "The let-go court is there. Reserve the work spot and shelter by the nearest paddy. Ervyn Cardruhn is set to work there too in one ending, so leave room for two.",
+   "todo": "The let-go spot is on the south road. Reserve the work spot and shelter by the nearest paddy. Ervyn Cardruhn is set to work there too in one ending, so leave room for two.",
    "by": "exterior",
    "source": "docs/design/law.md; story/design/quests/lines/house-cardruhn.md"
   },
