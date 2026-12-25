@@ -1422,3 +1422,4 @@
 {"item": "ask:i131-47:landed", "state": "start", "by": "lead 062e8110: this session's whole pile", "evidence": "lead 062e8110: this session's whole pile", "at": "2026-12-25T15:31:31Z"}
 {"item": "ask:i131-54:landed", "state": "start", "by": "place agents: fort acbe62de8a2a7a0c0, Thorn a95e9752acf36737c, Coldbrine/Marshgate abea3420ab2637093; Ysan landed 90e163b68a", "evidence": "place agents: fort acbe62de8a2a7a0c0, Thorn a95e9752acf36737c, Coldbrine/Marshgate abea3420ab2637093; Ysan landed 90e163b68a", "at": "2026-12-25T15:31:44Z"}
 {"item": "ask:chat-1224-frame-rates:landed", "state": "start", "by": "lead 062e8110: Gideon frame rate read at the full update", "evidence": "lead 062e8110: Gideon frame rate read at the full update", "at": "2026-12-25T15:31:56Z"}
+{"item": "ask:chat-1224-ysan-custom:landed", "state": "done", "evidence": "90e163b68a: Ysan landed, built 90, whole draft check PASS at 0", "at": "2026-12-25T16:46:50Z"}
