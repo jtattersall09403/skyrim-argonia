@@ -1,0 +1,975 @@
+{
+ "save_id": "agent-20261225T005350",
+ "place_id": "ysan",
+ "name": "The store under its awning furnished as its builder wrote it",
+ "at": "2026-12-25T00:53:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY18E0D4CFACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY18E0D4CFACPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     220821.85,
+     134348.64,
+     174.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "she sleeps with the giant's thumb between her and the wind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY401C1440AFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY401C1440AFPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     221072.93,
+     134470.67,
+     184.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14344
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with nets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY756AB010B4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY756AB010B4PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     221071.42,
+     134464.69,
+     189.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19921
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with nets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY8417311ABFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8417311ABFPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     221099.05,
+     134450.0,
+     199.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "feathers, sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYBAE665748APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBAE665748APLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     221060.62,
+     134469.46,
+     178.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "floats and sinkers the divers trade her",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYC4CCE4194DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC4CCE4194DPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     221063.99,
+     134468.83,
+     214.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.86664
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with nets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCBE5028AE7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCBE5028AE7PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     221062.98,
+     134478.16,
+     213.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.51651
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with nets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYFDD67D9981PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFDD67D9981PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     221062.04,
+     134465.68,
+     213.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.85502
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with nets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18E0D4CFACPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     220779.85,
+     134348.64,
+     171.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "she sleeps with the giant's thumb between her and the wind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY749FF5D7A5PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     221050.89,
+     134379.72,
+     208.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "she sells across it to whoever climbs into the palm",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFAFCD71DE9PLACE",
+    "base": "Skyrim.esm:0E2626",
+    "kind": "clutter",
+    "pos": [
+     220950.42,
+     134272.05,
+     173.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.22889
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the river brings down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8417311ABFPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     221057.05,
+     134450.0,
+     198.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "feathers, sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8972640785PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     220987.06,
+     134448.22,
+     178.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a buyer sits to turn an idol over and over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5CAFAA539EPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     221044.39,
+     134409.8,
+     237.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35064
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY68ACB3B7B9PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     221066.36,
+     134395.93,
+     237.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.24715
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY22CD5CA83APLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     221077.35,
+     134410.56,
+     238.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.14099
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC33AEF991EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     221065.65,
+     134414.0,
+     237.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.96242
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E9EDC10E7PLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     221037.7,
+     134381.19,
+     238.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71011
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE323C0ED09PLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     221040.07,
+     134371.2,
+     238.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40804
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAC947D1A4CPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     221062.22,
+     134364.67,
+     237.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.03665
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8130153AC3PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     221045.12,
+     134361.96,
+     237.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65112
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF4DAEAEC50PLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     221059.69,
+     134343.82,
+     238.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.97458
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC2EFA24C63PLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     221060.18,
+     134349.39,
+     238.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07341
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2274F83AE0PLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     221047.83,
+     134384.91,
+     238.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66548
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD39020FC5CPLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     221027.63,
+     134385.46,
+     239.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25634
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY031A82CF45PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     221044.35,
+     134345.16,
+     237.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15212
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY906D6D3C74PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     220972.94,
+     134267.27,
+     190.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0118A29BC7PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     220944.22,
+     134268.38,
+     190.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.78213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA2978D323CPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     220936.41,
+     134291.55,
+     236.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.05035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Trader",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T00:53:50Z"
+  }
+ ]
+}

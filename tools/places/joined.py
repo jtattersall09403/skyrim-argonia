@@ -168,3 +168,21 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
     nifs.write_solids([(f, o) for o, f in solids.items()])
     refs += out
     return own, [f"fixed things joined: {before} draws made {after} in {len(out)} squares of {SIDE:.0f} m"] if out else []
+
+
+def own_models(things: list[dict], pdir: Path) -> None:
+    """A thing drawn in a square is built on a collision-only copy that no drawn model stands beside: each such thing of a
+    read-back takes the model its own row in the place's files names, the one the draft check reads (changed in place)."""
+    from tools.places.build import jsonl
+    from tools.places.draft.io import catalogue_bases
+    mine = [t for t in things if str(t.get("model") or "").replace("\\", "/").lower().removeprefix("meshes/").startswith(HOME.lower() + "/")
+            and ".block." not in str(t.get("id"))]
+    if not mine:
+        return
+    base = {r["id"]: r.get("base") for r in jsonl(Path(pdir) / "spaces" / "exterior" / "refs.jsonl")}
+    table = load()
+    rows = catalogue_bases({b for t in mine if (b := base.get(t["id"])) and b not in table})
+    for t in mine:
+        b = base.get(t["id"])
+        if model := (table.get(b) or rows.get(b) or {}).get("model"):
+            t["model"] = model

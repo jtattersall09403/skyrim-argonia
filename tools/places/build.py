@@ -2850,6 +2850,12 @@ IDS_KEPT_FOR: list = [None]     # the places whose new form ids this run writes 
 INPUTS_ONLY: list = [False]     # plan only as far as the navmesh inputs (a group neighbour's, navgroup)
 
 
+def save_ids(pid: str, ids) -> None:
+    """A place's new form ids into its own files; a draft check's named place alone (a neighbour's serve its write only)."""
+    if IDS_KEPT_FOR[0] is None or pid in IDS_KEPT_FOR[0]:
+        ids.save()
+
+
 def exterior_doors(S: dict) -> list[dict]:
     """The place's exterior load doors with the point one arrives at by each (its partner's teleport): what a group's
     exterior meshes need of a member to cut their door triangles."""
@@ -3553,8 +3559,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         fixed, said = joined.apply(S["refs"], pid, ids, facts["by_cell"], cell_of)   # what stands fixed, a model a square
         own += fixed
         notes += said
-        if IDS_KEPT_FOR[0] is None or pid in IDS_KEPT_FOR[0]:   # a draft check gives a neighbour's new ids for its own write alone
-            ids.save()  # a plan-only run never writes form ids: it may run beside a build
+        save_ids(pid, ids)  # a plan-only run never writes form ids: it may run beside a build
     plan = {
         "place_id": pid, "world": {"worldspace": facts["worldspace"], "top_cell": facts["top_cell"], "esm": WORLD,
                                    "asked": sorted(list(c) for c in ask)},

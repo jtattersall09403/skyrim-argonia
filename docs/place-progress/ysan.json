@@ -1,57 +1,57 @@
 {
  "place": "ysan",
- "at": "2026-12-25T11:42:34Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T14:42:48Z",
+ "by": "ysan-drafter",
  "items": {
   "outside": {
    "pct": 90,
-   "why": "the reshaped giant, turned head, awning, haulways and 64 plants taken in at kit 4bf7a23c",
-   "at": "2026-12-25T00:22:42Z"
+   "why": "one inspector sitting read and its broken things cured (cook fire's logs, the mason's mat); the giant, head and landing at kit b2235483",
+   "at": "2026-12-25T12:38:40Z"
   },
   "rooms": {
    "pct": 90,
-   "why": "head's room and drowned hall in, doors paired",
-   "at": "2026-12-24T23:23:11Z"
+   "why": "the drowned hall's doorway has its floor drawn; head's room and hall walked",
+   "at": "2026-12-25T12:38:40Z"
   },
   "furnishing": {
-   "pct": 88,
-   "why": "all rooms and yards furnished; the drowned hall, a flooded ruin, is barer than a hall",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 90,
+   "why": "a flooded ruin: bare walls and water with nothing loose are right as authored; every room and yard furnished",
+   "at": "2026-12-25T13:34:14Z"
   },
   "people": {
-   "pct": 90,
-   "why": "seven with beds and days",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "seven, each with a household, bed, whole day and gear; life check 0 faults, 0 warnings",
+   "at": "2026-12-25T14:42:48Z"
   },
   "stock": {
-   "pct": 90,
-   "why": "stock rules 0 breaks",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks, every judgement rests on the place's files",
+   "at": "2026-12-25T14:42:48Z"
   },
   "quests": {
-   "pct": 90,
-   "why": "main quest 7's three spots on main",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "main quest 7's marker, diver and zone stand at the jetty",
+   "at": "2026-12-25T14:42:48Z"
   },
   "ground": {
-   "pct": 96,
-   "why": "the burner's platform slid clear of the waterline, its feet on sand; the kit's three solids taken in, build running",
-   "at": "2026-12-25T05:09:44Z"
+   "pct": 100,
+   "why": "waterline, banks and crests pass; no wild plant or creature left on moved ground",
+   "at": "2026-12-25T14:42:48Z"
   },
   "records": {
-   "pct": 90,
-   "why": "promises pass",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "promises pass, 16 of 16",
+   "at": "2026-12-25T14:42:48Z"
   },
   "build": {
-   "pct": 88,
-   "why": "built with the kit's three cured solids: 27 of 27 checks, four reaches and all 54 people spots pass; its landing check is what is left",
-   "at": "2026-12-25T06:41:26Z"
+   "pct": 100,
+   "why": "whole draft check PASS at 0 (25 Dec)",
+   "at": "2026-12-25T14:42:48Z"
   },
   "talk": {
-   "pct": 90,
-   "why": "seven people's lines and the shared answers written and linted, talk check 0; not yet in the scenes game file",
-   "at": "2026-12-25T00:48:41Z"
+   "pct": 100,
+   "why": "seven people's lines and the shared answers on main, talk checks 0; the scenes game file takes them at the next game files",
+   "at": "2026-12-25T14:42:48Z"
   },
   "law": {
    "none": true,
@@ -59,9 +59,9 @@
    "at": "2026-12-24T23:23:11Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "7 of 7 have a whole day; 7 of 7 sleepers tied to a bed; idle markers 0 of 10; the three averaged",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "7 of 7 with whole days and beds; 13 idle markers, 11 wanted",
+   "at": "2026-12-25T13:34:14Z"
   },
   "services": {
    "pct": 100,
@@ -74,9 +74,9 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "three point sounds: kiln embers, water at the jetty's steps and end",
+   "at": "2026-12-25T13:34:14Z"
   }
  }
 }

@@ -99,3 +99,20 @@ def test_no_lamp_set_out_of_doors_casts_shadows():
     P.shadowless.cache_clear()
     assert P.shadowless("Skyrim.esm:02F363") == "Skyrim.esm:02F364"        # BleakFallsDraugrTorch02 and its twin with no shadow
     assert P.shadowless("Skyrim.esm:088238") == "Skyrim.esm:088238"
+
+
+def test_a_joined_thing_is_checked_by_the_model_its_own_row_names(tmp_path, monkeypatch):
+    """Its built base is a collision-only copy with no drawn model beside it: read so, a tent has no outline, and the built
+    overlap check calls stale what the draft check finds."""
+    import json
+
+    from tools.places import joined
+    from tools.places.draft import io
+    d = tmp_path / "spaces/exterior"
+    d.mkdir(parents=True)
+    (d / "refs.jsonl").write_text(json.dumps({"id": "p.TENT", "base": "Tents.esp:000001"}) + "\n")
+    monkeypatch.setattr(joined, "load", dict)
+    monkeypatch.setattr(io, "catalogue_bases", lambda b: {x: {"model": "tents/tent.nif"} for x in b})
+    things = [{"id": "p.TENT", "model": "meshes/argonia/joined/c587ea7f8067.nif"}, {"id": "p.WALL", "model": "meshes/argonia/fort/wall.nif"}]
+    joined.own_models(things, tmp_path)
+    assert [t["model"] for t in things] == ["tents/tent.nif", "meshes/argonia/fort/wall.nif"]

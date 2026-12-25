@@ -837,9 +837,13 @@ def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
 def check_overlap(ctx) -> list[str]:
     m = mine(ctx)
     rows = m["rows"]
-    things = [{**rows[r["fk"]], "space": r["space"], "pos": r["pos"], "rot": r["rot"], "scale": r.get("scale"),
-               "bounds": r.get("bounds"), "model": r.get("model")} for r in m["refs"].values() if r["fk"] in rows]
+    from tools.places import joined, kit_blocks
     from tools.places import states as ST
+    things = [{**rows[r["fk"]], "space": r["space"], "pos": r["pos"], "rot": r["rot"], "scale": r.get("scale"),
+               "bounds": r.get("bounds"), "model": kit_blocks.drawn_model(str(r.get("model") or "")) or None}
+              for r in m["refs"].values() if r["fk"] in rows]
+    if ctx.get("place_dir"):
+        joined.own_models(things, ctx["place_dir"])
     sts = ST.load(ctx["place_dir"]) if ctx.get("place_dir") else []
     for t in things:   # a build row names its enable parent by form key: as the place's id, as the states name it
         ep = t.get("enable_parent")
