@@ -812,7 +812,7 @@ def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[st
             if a["id"] not in ref_by:
                 bad.append(f"shrine {a['id']} is not placed")
             continue
-        p_ = next((p for p in folk if p["id"] == a["by"]), None)
+        p_ = next((p for p in folk if p["id"] == a.get("by")), None)
         w = (p_ or {}).get("work")
         if w is None:
             bad.append(f"station {a['station']} has nobody to work it")
