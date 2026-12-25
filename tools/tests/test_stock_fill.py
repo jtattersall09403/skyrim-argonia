@@ -55,6 +55,8 @@ def test_a_hands_row_stands_and_a_gone_containers_row_goes(tmp_path):
                                                 {"space": "Other", "ref": "B", "cites": [fill.MARK]}]}),
                  db / "person.jsonl": "", db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T3"}),
                  tmp_path / "newworld/places/p/people.jsonl": "",
+                 tmp_path / "newworld/places/p/spaces/R/refs.jsonl": '{"id": "A"}\n{"id": "N"}\n', tmp_path / "newworld/places/p/spaces/Other/refs.jsonl": '{"id": "B"}\n',
+                 tmp_path / "run/Unwritten/taken.json": json.dumps({"room": "Unwritten", "containers": {"u": {"ref": "U", "piece": "chest"}}}),
                  tmp_path / "run/R/taken.json": json.dumps({"room": "R", "containers": {"left-out": {"why": "a chest no spot was found for"}, 
                      "a": {"ref": "A", "piece": "chest"}, "n": {"ref": "N", "piece": "store barrel", "contents": "food", "why": "rice"}}})}.items():
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -71,6 +73,7 @@ def test_a_space_outdoors_fills_its_containers_in_the_exterior(tmp_path):
     c = {"ref": "N", "piece": "small chest", "contents": "household", "why": "what they have"}
     for f, t in {src: json.dumps({"containers": []}), db / "person.jsonl": "",
                  db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T2"}), tmp_path / "newworld/places/p/people.jsonl": "",
+                 tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl": '{"id": "N"}\n',
                  tmp_path / "run/Egg/taken.json": json.dumps({"space": "Egg", "containers": {"n": c}}),
                  tmp_path / "run/Lip/taken.json": json.dumps({"space": "Lip", "containers": {}})}.items():
         f.parent.mkdir(parents=True, exist_ok=True)
@@ -108,10 +111,7 @@ def test_a_tents_chest_is_a_row_of_the_exterior_and_belongs_to_who_sleeps_there(
     assert got[1]["space"] == "exterior" and got[1]["owner_household"] == "p.h" and got[1]["key"]["person"] == "p.1"
 
 
-def test_a_table_the_builder_keeps_things_in_gets_no_row(tmp_path):
-    f = tmp_path / "newworld/places/p/spaces/R/refs.jsonl"
-    f.parent.mkdir(parents=True)
-    f.write_text("".join(json.dumps(r) + "\n" for r in ({"id": "T", "base": "k:table"}, {"id": "C", "base": "k:chest"})))
+def test_a_table_the_builder_keeps_things_in_gets_no_row():
     ran = [{"room": "R", "containers": {"t": {"ref": "T"}, "c": {"ref": "C"}, "out": {"why": "left out"}}}]
-    fill.only_what_opens("p", ran, lambda keys: {"k:table": {"type": "STAT"}, "k:chest": {"type": "CONT"}}, tmp_path)
-    assert set(ran[0]["containers"]) == {"c", "out"}
+    fill.only_what_opens("p", ran, lambda keys: {"k:table": {"type": "STAT"}, "k:chest": {"type": "CONT"}}, {("R", "T"): "k:table", ("R", "C"): "k:chest"})
+    assert set(ran[0]["containers"]) == {"c"}

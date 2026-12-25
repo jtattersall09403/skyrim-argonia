@@ -89,21 +89,18 @@ def placed(place: str, doc: dict, folk: list[dict], table: dict, bases, root: Pa
     return out
 
 
-def only_what_opens(place: str, ran: list, bases, root: Path) -> None:
-    """A run calls a container what its builder keeps things in; the city's own table with a shelf under it opens for nobody,
-    so it holds no row: what its builder says is on it lies there as goods."""
-    stood = {(r["room"], x["id"]): x["base"] for r in ran if r.get("room") and (f := root / "newworld/places" / place / "spaces" / r["room"] / "refs.jsonl").exists()
-             for x in rows(f) if x.get("base") and not x.get("removed")}
-    asked = {b for r in ran for c in (r.get("containers") or {}).values() if (b := stood.get((r.get("room"), c.get("ref"))))}
-    if not asked:
-        return
-    if bases is None:
+def only_what_opens(place: str, ran: list, bases, stood: dict) -> None:
+    """A run's own list names what it posed, and a room it posed may never have been written: only a container that stands in
+    the place's files holds a row. The city's own table with a shelf under it opens for nobody either: what its builder says
+    is on it lies there as goods. `stood`: {(space, ref): base} of the files."""
+    asked = {b for r in ran for c in (r.get("containers") or {}).values() if (b := stood.get((r["room"], c.get("ref"))))}
+    if asked and bases is None:
         from tools.places.draft import io
         bases = io.catalogue_bases
-    kinds = bases(asked)
+    kinds = bases(asked) if asked else {}
     for r in ran:
-        r["containers"] = {k: c for k, c in (r.get("containers") or {}).items()
-                           if (kinds.get(stood.get((r.get("room"), c.get("ref")))) or {}).get("type") in (None, "CONT")}
+        r["containers"] = {k: c for k, c in (r.get("containers") or {}).items() if (at := (r["room"], c.get("ref"))) in stood
+                           and (kinds.get(stood[at]) or {}).get("type") in (None, "CONT")}
 
 
 def things(why: str, contents: str, table: dict) -> tuple[list, bool]:
@@ -178,8 +175,6 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     bands = {b["id"]: b for b in scale["person_wealth_bands"]}
     doc = json.loads((root / "newworld/sources/stock/places" / f"{place}.json").read_text())
     ran = placed(place, doc, folk, table, bases, root) if taken is None else [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
-    if taken is not None:
-        only_what_opens(place, ran, bases, root)
     # an outdoor space (a tent in a yard) is a part of the exterior: its people are those whose bed it furnished
     stands_in = {r["id"]: r.get("layout") for f in [root / "newworld/places" / place / "spaces/exterior/refs.jsonl"] if f.exists() for r in rows(f)}
     abed = {stands_in.get((p.get("bed") or {}).get("ref")): p for p in reversed(folk)}
@@ -187,8 +182,12 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     for t in ran:
         t["yard"], t["room"] = (None, t["room"]) if t.get("room") else (t.get("space"), "exterior")
         stand.setdefault(t["room"], set()).update(c["ref"] for c in (t.get("containers") or {}).values() if "ref" in c)
-    kept = [c for c in doc.get("containers") or []
-            if taken is None or MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]})]
+    stood = {(f.parent.name, x["id"]): x.get("base") for f in (root / "newworld/places" / place / "spaces").glob("*/refs.jsonl")
+             for x in rows(f) if not x.get("removed")}
+    if taken is not None:
+        only_what_opens(place, ran, bases, stood)
+    kept = [c for c in doc.get("containers") or [] if (MARK not in (c.get("cites") or []) or (c["space"], c["ref"]) in stood)
+            and (taken is None or MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]}))]
     have, n = {(c["space"], c["ref"]) for c in kept}, {"written": 0, "kept": len(kept), "empty": 0}
     for t in ran:
         for cid, c in sorted((t.get("containers") or {}).items()):
