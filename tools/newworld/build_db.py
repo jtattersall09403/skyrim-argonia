@@ -604,16 +604,20 @@ def nearest_region(cell_region: dict, cx: int, cy: int) -> str:
 
 def load_travel(w: db.World) -> None:
     """The travel network, measured on the classified water. `travel` opens the raster and its rows under `frame.OUT`,
-    so for this one call OUT is the folder `made` finds them in. The rows number the raster's bodies: the two are read
-    from one folder or not at all."""
-    png, rows = f.made("water_classified.png"), f.made("water_classified.json")
-    if png.parent != rows.parent:
-        raise SystemExit(f"{png} and {rows} are not of one making: the travel routes need both from the same folder")
-    out, f.OUT = f.OUT, png.parent
+    and the cells by region (which isle a place is on) under `worldspaces.ROOT`, so for this one call each is the folder
+    `made` finds them in. The rows and the database's bodies number the raster: all are of one making or none is read."""
+    from tools.newworld import worldspaces      # read here alone, as travel reads it
+    png, rows, cells = f.made("water_classified.png"), f.made("water_classified.json"), f.made("cell_region.json")
+    if png.parent != rows.parent or (png.parent != f.OUT and (f.OUT / "water_bodies.json").exists()):
+        raise SystemExit(f"{f.OUT} holds a part of this machine's water and not all of it (water_bodies.json, "
+                         "water_classified.png, water_classified.json): the travel routes are never measured on a small "
+                         "copy beside it; finish the water step (`python -m tools.newworld.water_kinds --png`)")
+    was = f.OUT, worldspaces.ROOT
+    f.OUT, worldspaces.ROOT = png.parent, cells.parent
     try:
         travel.load(w)
     finally:
-        f.OUT = out
+        f.OUT, worldspaces.ROOT = was
 
 
 def roads_and_borders(w: db.World) -> None:
