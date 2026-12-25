@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +23,6 @@ CUTS = (0.0, 0.05, 0.3, 0.6, 0.9, 1.3, 1.9, 9.0)     # the heights a piece's out
 OUT = 0.012          # an outline is drawn this much outside the shape, never inside it
 SMALL = 0.0004       # a splinter of an outline
 STAND = 0.36         # from a piece's edge to the middle of whoever stands at it
-LIDS = ("household chest", "fine chest", "strongbox", "saxhleel log chest")
 REACH = 1.95         # nobody sets a thing on a top above this
 
 
@@ -160,6 +160,12 @@ def row(word: str, said: dict, exact: bool = False) -> dict:
     return kept("row", base, (word, sorted((k, repr(v)) for k, v in said.items()), inspect.getsource(_entries), inspect.getsource(sees)), ("table.py", "body.py", "geom.py", "assets.py", "../use_space.py", "../layout.py"), lambda: _row(word, said, exact))
 
 
+def lidded(words: str) -> bool:
+    """Whether a container's own words say it is a chest with a lid, as its proof reads them (use_space); one of drawers has none."""
+    from tools.places import use_space
+    return bool(re.search(use_space.LID_WORDS, words, re.I)) and not re.search("drawers", words, re.I)
+
+
 def _row(word: str, said: dict, exact: bool = False) -> dict:
     from tools.places import use_space
     from tools.places.ware import key_of
@@ -204,7 +210,7 @@ def _row(word: str, said: dict, exact: bool = False) -> dict:
             out[k] = said[k]
     if said.get("light"):
         out["light"] = True
-    if word in LIDS:     # the lid swings up over the chest: nothing stands or hangs there
+    if lidded(f"{word} {base} {m.get('edid')} {m.get('model')}"):     # the lid swings up over the chest: nothing stands or hangs there
         out["lid"] = round(float(min(hi[:2] - lo[:2])), 2)
     if b.moving:
         out["moves"] = True

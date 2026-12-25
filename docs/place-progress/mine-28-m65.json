@@ -2,21 +2,61 @@
  "place": "mine-28-m65",
  "items": {
   "people": {
-   "pct": 70,
-   "why": "nine people written in the people source; beds and days wait for its rooms' intake",
-   "at": "2026-12-25T05:01:14Z"
+   "pct": 50,
+   "why": "nine people written with ties; their beds wait on the furnishing",
+   "at": "2026-12-25T06:20:56Z"
   },
   "talk": {
-   "pct": 85,
-   "why": "all nine and the shared answers, lints 0; lands with the people source, hours checked when their days are laid",
-   "at": "2026-12-25T05:01:14Z"
+   "pct": 90,
+   "why": "written, its checks at 0",
+   "at": "2026-12-25T06:20:56Z"
   },
   "law": {
    "none": true,
-   "why": "nobody keeps the peace here: no guard who answers to a ruler, so no sentence",
-   "at": "2026-12-25T05:01:14Z"
+   "why": "nobody holds the peace here: no jail, a wrong is worked off in the pans",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "outside": {
+   "pct": 75,
+   "why": "pans, houses, headframe and hollow stand; the brine and the yard's things are being placed",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "rooms": {
+   "pct": 80,
+   "why": "hut, pan-house, shed and mine taken in, their doors paired; 13 changed models to take",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "furnishing": {
+   "pct": 35,
+   "why": "first run: hut and shed placed; two chests in the pan-house and four things in the mine refused, being cured",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "stock": {
+   "pct": 50,
+   "why": "written; waits on the chests",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "quests": {
+   "pct": 40,
+   "why": "the gallery, the shed and the crab's burrow stand; the bones, locks and keys to come",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "ground": {
+   "pct": 85,
+   "why": "written under every piece, no foot short",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "records": {
+   "pct": 75,
+   "why": "record, programme and design brought to what is built; promises to come",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "build": {
+   "pct": 0,
+   "why": "not built yet",
+   "at": "2026-12-25T06:20:56Z"
   }
  },
- "at": "2026-12-25T05:01:14Z",
- "by": "people and talk"
+ "at": "2026-12-25T06:20:56Z",
+ "by": "place-drafter coldbrine"
 }

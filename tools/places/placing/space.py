@@ -75,7 +75,10 @@ class Space:
         self.scene = scene
         from .scene import stairs
         self.stair_ends = {f"the {w} of {k}": [float(x) for x in v[n][:3]] for k, v in stairs(scene.programme).items() for w, n in (("foot", 0), ("head", -1))}
-        marks = {**scene.marks, **self.stair_ends}
+        # just inside each of its doors a person stands: a part shut off from the way in is a room all the same
+        inside = {f"in at {d['slot']}": [float(x) for x in d["arrival"][:3]] for d in scene.programme.get("doors") or []
+                  if isinstance(d, dict) and d.get("slot") and d.get("arrival")}
+        marks = {**scene.marks, **self.stair_ends, **inside}
         if was is not None and survey is None and self._same_walls(was, marks):
             for k in ("survey", "fab", "fab_lo", "fab_hi", "fab_rays", "_cell", "_org", "_big", "_cells"):
                 setattr(self, k, getattr(was, k))

@@ -86,3 +86,15 @@ def test_the_hollow_under_a_boxed_in_stair_is_no_floor_and_the_storey_it_leads_t
     assert [round(s["z"], 1) for s in res["surfaces"] if s["kind"] == "floor"] == [0.0, 2.8], res["surfaces"]
     assert "no floor of the room is seen" in res["under"] and res["beside"] is None, (res["under"], res["beside"])
     assert ["the head of 0.0 stair 1"] in res["spots"], res["spots"]
+
+
+def test_a_part_behind_a_shut_door_is_floor_from_the_spot_inside_that_door():
+    """Coldbrine's walled gallery and older shaft: rough floor that nobody reaches from the way in was read as a ledge, and nothing could stand there."""
+    from tools.places.placing.scene import synthetic
+    from tools.places.placing.space import Space
+    shell = np.concatenate([room(8.0, 5.0, h=3.0), box(-0.2, -2.5, 0.0, 0.2, 2.5, 3.0), box(1.4, -2.5, 0.0, 2.6, 2.5, 0.2), box(2.6, -2.5, 0.0, 4.0, 2.5, 0.35)])
+    kinds = []
+    for doors in ([], [dict(slot="works/gallery", arrival=[1.0, 0.0, 0.0, 0.0])]):
+        sv = Space(synthetic(shell, marks={"arrival": [-3.0, 0.0, 0.0]}, programme={"doors": doors})).survey
+        kinds.append([s.reached for s in sv.surfaces if s.z < 1.0 and sv.centre(s.ij)[:, 0].min() > 0.0 and s.area > 2.0])
+    assert not any(kinds[0]) and kinds[1] and all(kinds[1]), kinds
