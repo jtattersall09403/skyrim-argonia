@@ -443,6 +443,8 @@
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","item_id":"Here There Be Monsters - Curse of Cipactli.esp:440029","count":3,"why":"ripper eggs from the reeds (kit food eggs)"}
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","item_id":"King of the Murkmire.esp:0FD891","count":3,"why":"the camp's food by the cook fire: fat sleeper taken from the creek (kit fisher's catch; region good river-fish)"}
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","item_id":"Skyrim.esm:0800E4","count":3,"why":"leather strips by the tanning rack for mending the camp's hides (hide-and-leather; hide is the valley's local material)"}
+{"place_id":"tsonac","space_id":"ApothecaryStores","ref_id":"LAYC760A5420APLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"tsonac","space_id":"ApothecaryStores","ref_id":"LAYC760A5420APLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"tsonac","space_id":"ApothecaryStores","ref_id":"LAYCDDF012250PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"linen to wrap goods in"}
 {"place_id":"tsonac","space_id":"ApothecaryStores","ref_id":"LAYCDDF012250PLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord to tie them"}
 {"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAY7CB55F5DACPLACE","item_id":"Skyrim.esm:063B42","count":1,"why":"a ruby a Thorn buyer gave for a season of lintels, easier to hide on the road than coin"}
@@ -488,6 +490,9 @@
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYB343BAA4ECPLACE","item_id":"Skyrim.esm:0DB5D2","count":5,"why":"dressed skins, the best of the season"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082B","count":8,"why":"bone-headed arrows, bundled"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"for snares"}
+{"place_id":"tsonac","space_id":"ListeningRoom","ref_id":"LAY36674B57B9PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"linen to wrap goods in"}
+{"place_id":"tsonac","space_id":"ListeningRoom","ref_id":"LAY36674B57B9PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"cord to tie them"}
+{"place_id":"tsonac","space_id":"ListeningRoom","ref_id":"LAY36674B57B9PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":4,"why":"old coins a digger could not explain"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:00000A","count":3,"why":"taken from a man who said he was a locksmith"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"taken at the gate from a hand it did not fit"}
