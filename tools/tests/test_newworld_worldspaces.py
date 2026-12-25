@@ -112,7 +112,8 @@ def test_the_travel_menu_pages_each_isle(monkeypatch, tmp_path):
         (tmp_path / n).write_text("\n".join(json.dumps(r) for r in rs))
     monkeypatch.setattr(M, "DB", tmp_path)
     doc = M.generate(tmp_path, tele)
-    assert {"label": "The Isle", "page": "isle-isle"} in doc["pages"]["root"]["buttons"]
+    assert {"label": "Isles", "page": "isles"} in doc["pages"]["root"]["buttons"]      # one page for all of them: the first page's row is full
+    assert {"label": "The Isle", "page": "isle-isle"} in doc["pages"]["isles"]["buttons"]
     assert [b["cell"] for b in doc["pages"]["isle-isle"]["buttons"] if "cell" in b] == ["ANWKeep"]
 
 
@@ -229,7 +230,7 @@ def test_the_place_deploy_holds_its_plugins_to_their_borders():
     nothing is saved or sent while it stands."""
     from pathlib import Path
     s = (Path(__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
-    i = s.index("nwborders check")
+    i = s.index('nwborders check "${borders[@]}"')        # the run itself, never the line that says it was skipped
     assert '"$esm" "$esp"' in s and "ArgoniaProvingGround.esp" in s
     assert i < s.index('stream_raw') and 'red "borders:' in s[i:i + 300]
     assert i < s.index("reds_out || exit 1\n") < s.index("seal_make \"$lay_key\"")

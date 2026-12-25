@@ -4,7 +4,7 @@ import glob
 import json
 from pathlib import Path
 
-from tools.newworld import build_db
+from tools.newworld import build_db, place_record
 from tools.newworld import consistency as C
 from tools.newworld import record_check as rc
 from tools.tests.test_newworld_consistency import ctx
@@ -17,8 +17,9 @@ def test_water_pixel_is_the_pixel_the_point_lies_in():
 
 
 def test_the_database_keeps_each_record_s_population():
-    """build_db writes the research estimate; a source's people count never replaces it."""
-    research = {r["id"]: r["population"] for fn in glob.glob(str(ROOT / "newworld/sources/research/places/*.json"))
+    """build_db writes the record's own number (place_record.population: its demographics' sum, else the figure it gives, else
+    none); a source's people count never replaces it."""
+    research = {r["id"]: place_record.population(r) for fn in glob.glob(str(ROOT / "newworld/sources/research/places/*.json"))
                 for r in json.loads(Path(fn).read_text())["records"]}
     built = {p["id"]: p["population"] for p in
              (json.loads(line) for line in (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines()

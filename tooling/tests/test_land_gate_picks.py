@@ -8,8 +8,9 @@ import land_gate as g  # noqa: E402
 
 def test_the_draft_checks_check_py_picks_its_own_tests_not_every_check_test():
     got = [t for t in g.tests_for(["tools/places/draft/check.py"]) if t not in g.SWEEPS]
-    # its own tests, and the draft package's own test (which imports it), never every check test
-    assert got and all("draft_check" in t or t == "tools/tests/test_places_draft.py" for t in got)
+    # its own tests, the draft package's own test (which imports it) and that of the module beside it which calls it, never
+    # every check test
+    assert got and all("draft_check" in t or t in ("tools/tests/test_places_draft.py", "tools/tests/test_draft_whole.py") for t in got)
     assert "tools/tests/test_talk_check.py" not in got and "tools/tests/test_places_check.py" not in got
 
 
@@ -208,3 +209,8 @@ def test_a_stock_source_or_a_people_source_picks_its_place(tmp_path, monkeypatch
     assert g.stocked(["newworld/sources/stock/places/a.json"]) == ["a"]
     assert g.stocked(["newworld/sources/people/b.json", "newworld/sources/people/none.json"]) == ["b"]
     assert g.places_of(["newworld/sources/stock/places/a.json", "newworld/sources/people/b.json"]) == ["a"]
+
+
+def test_a_module_picks_the_tests_of_the_module_beside_it_that_calls_it():
+    """2026-12-25: a rule added to questform/rules.py refused every sketch with a door: only the sketch's own test reads one."""
+    assert "tools/tests/test_questform_sketch.py" in g.tests_for(["tools/questform/rules.py"])

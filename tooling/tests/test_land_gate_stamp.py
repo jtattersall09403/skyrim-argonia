@@ -194,8 +194,8 @@ def test_the_preflight_says_every_refusal_at_once(monkeypatch, capsys):
     assert G.preflight("origin/main") == ["rebase first", "ledgers one row a key"]   # each asked whatever came before
     assert set(asked) >= {"no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named"}
     monkeypatch.setattr(G, "step", lambda name, cmd, cure, budget=None: False)
-    assert G.preflight("origin/main") == ["rebase first", "no-assets guard", "ledgers one row a key", "red lesson",
-                                          "skill lessons", "cards named"]   # all said, not the first only
+    assert G.preflight("origin/main") == ["rebase first", "no-assets guard", "ledgers one row a key",
+                                          "nothing of another lane's undone", "red lesson", "skill lessons", "cards named"]   # all said, not the first only
     sh = (Path(__file__).resolve().parents[1] / "check_my_place.sh").read_text()
     assert sh.index("--preflight origin/main") < sh.index("same_inputs.sh")   # before the long run
 

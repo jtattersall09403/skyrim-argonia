@@ -817,7 +817,8 @@ def _placement(fm: Form):
         if "existing" in p:
             # a place's own ref is `<place>:<its formids.json key>`; one the place has no id for reaches the form as
             # written, and the seed alone refused it, an hour into a run (2026-12-25, quest 7's hull door)
-            if not re.fullmatch(r"[0-9A-Fa-f]{6}:[^:]+\.es[mpl]", str(p["existing"])):
+            # (a sketch's own word for a thing, `sketch:<id>`, stands for one no place is built for yet)
+            if not re.fullmatch(r"[0-9A-Fa-f]{6}:[^:]+\.es[mpl]|sketch:.+", str(p["existing"])):
                 out.append(("placement", f"ref {r['id']}: {p['existing']} is no form key and no ref its place has: a carried door "
                                          "is `<place>:door:<building>`, a door that is a row of the place's refs `<place>:ref:<its id>`"))
             continue

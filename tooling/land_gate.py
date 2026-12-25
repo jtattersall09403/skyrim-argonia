@@ -107,6 +107,10 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
                              c.read_text(errors="ignore"))]
         callers = [str(Path(c).relative_to(REPO)) for c in callers]
         picked += [t for t in pool if Path(t).stem in own and (imports(t, m) or any(imports(t, c) for c in callers))]
+        # the tests by name of a module beside it that calls it (2026-12-25: a rule added to questform/rules.py refused every
+        # sketch with a door, which only test_questform_sketch.py reads, and it stayed red on main unseen)
+        near = {f"test_{pkg.name}_{Path(c).stem}": c for c in callers}
+        picked += [t for t in pool if (c := near.get(Path(t).stem)) and imports(t, c)]
         # a test that runs the module as a file (copies it into a repo of its own, as test_land.py does land_gate.py)
         picked += [t for t in pool if t not in named and f"{Path(m).name}" in (REPO / t).read_text(errors="ignore")
                    and Path(m).parent.name in ("tooling",)]

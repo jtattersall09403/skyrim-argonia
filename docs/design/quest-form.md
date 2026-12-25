@@ -488,7 +488,8 @@ buildable.md` §4) is expanded to the form a record would compile to (a line onl
 a late trigger's `until`, a check's refusal line and the hidden start's who-must-live gates added as `compile` adds
 them), each reference standing at a stand-in spot per named place (`far` places beyond `AWAY_UNITS`), then checked by
 every rule above, `check_set`, the design rules (`sketch.DESIGN`) and `reach`. It is a relaxed entry to the same
-rules: a built quest is still checked in full.
+rules: a built quest is still checked in full. What stands for a thing no place is built for yet is a word `sketch:<id>`, so a
+rule on a form key, a base or a place takes that word too, and is run on the sketches: `pytest tools/tests/test_questform_sketch.py`.
 
 A writer checks the quest in hand with `--quest <id>` (the rules over the file; the walk of that quest alone, from each
 state the quests before it can leave) and the whole file before it goes to readers. Each quest's walk, and each play of
