@@ -409,7 +409,7 @@ placements:
     need: the place itself, known as Wreck of the Pale Harvest
 - ref: door.mn07.hull
   kind: door
-  formKey: shipwreck-33-m67:door:Katariah01
+  formKey: shipwreck-33-m67:ref:shipwreck-33-m67.EKS3FSMA7WXZ6Z1BP13GGY9FRW
   enabled: true
   placeName: The Pale Harvest
 - ref: npc.mn07.drowned-captain

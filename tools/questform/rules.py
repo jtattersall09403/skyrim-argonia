@@ -815,6 +815,11 @@ def _placement(fm: Form):
     for r in fm.f["refs"]:
         p = r["placement"]
         if "existing" in p:
+            # a place's own ref is `<place>:<its formids.json key>`; one the place has no id for reaches the form as
+            # written, and the seed alone refused it, an hour into a run (2026-12-25, quest 7's hull door)
+            if not re.fullmatch(r"[0-9A-Fa-f]{6}:[^:]+\.es[mpl]", str(p["existing"])):
+                out.append(("placement", f"ref {r['id']}: {p['existing']} is no form key and no ref its place has: a carried door "
+                                         "is `<place>:door:<building>`, a door that is a row of the place's refs `<place>:ref:<its id>`"))
             continue
         # a new door ref has no pair: an auto-load door with no teleport (MN05, #126); the proving ground's stations
         # stand their own test pieces (station 36's locked trapdoor opens onto nothing by design)

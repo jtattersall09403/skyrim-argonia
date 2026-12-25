@@ -58,3 +58,14 @@ def test_an_unset_spot_does_not_hide_the_other_rules():
     form["lines"][0]["last_stage"] = first
     found = {r for r, _ in rules.check(form)}
     assert {"not-placed", "line-window"} <= found and "away" not in found
+
+
+def test_a_places_own_ref_it_has_no_id_for_is_refused_at_the_compile():
+    """Quest 7's hull door was named by a key the wreck never had: only the seed said so, an hour into a run
+    (2026-12-25)."""
+    ref = {"id": "door.mn07.hull", "kind": "door", "enabled": True, "placement": {"existing": "camp:door:Hold"}}
+    fm = rules.Form({"quest": {"id": Q}, "stages": [], "refs": [ref], "lines": [], "triggers": []})
+    out = rules._placement(fm)
+    assert [r for r, _ in out] == ["placement"] and "no ref its place has" in out[0][1]
+    ref["placement"]["existing"] = "0989D4:ArgoniaNWPlaces.esp"
+    assert rules._placement(fm) == []

@@ -219,7 +219,7 @@ general.md's table of dramatic jobs, not scripted.
     Objectives are imperatives with a full stop ("Speak to Wuleen-Sei in the barge's hold.").
 11. **Placements are measured from the world.** Every person, thing, door and marker the quest uses is a
     `placements` row: an existing reference by its form key from the census, or a new one with its base and its
-    anchor. A door is always the place's own, by its form key (`<place>:door:<key>`), never a new one: a door the
+    anchor. A door is always the place's own, by its form key (`<place>:door:<building>` for a carried one, `<place>:ref:<its id>` for one that is a row of the place's refs; the compile refuses a key the place has not), never a new one: a door the
     place lacks is the place's to add (place-doors), and the set check refuses a quest's new door (`door-new`). At a place of the new world the anchor is `{place, rule, need, room?}`: `need` says in words where it
     stands and what it stands by, as a spot the place already shows (a built stall, room, bed or chest before any new
     one, by place-design, Built things first, and its striking spaces first) (a named room, a piece, a door, a person, "the far end"),
