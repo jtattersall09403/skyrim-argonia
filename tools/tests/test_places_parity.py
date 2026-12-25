@@ -126,6 +126,18 @@ def test_a_model_the_build_joins_a_square_into_is_owed_no_studio_row(tmp_path):
     assert [b for b in C.check_parity(c) if "ArgoniaJoined_t_0_0" in b]
 
 
+def test_a_joined_square_of_the_place_built_beside_it_is_that_places_own(tmp_path):
+    """Ysan's six squares, made in Marshgate Watch's build with ids no file held yet, were said to be Marshgate's."""
+    c = ctx(tmp_path, [dref(2, base_edid="ArgoniaJoined_ysan_0_0", pos=[90.0, 90.0, 0.0])], [], [])
+    c["plan"]["cells"] = [{"x": 0, "y": 0}]
+    c["place_dir"] = tmp_path / "all" / "t"
+    assert [b for b in C.check_parity(c) if "no row of the studio" in b]
+    for n in ("t", "ysan"):
+        (tmp_path / "all" / n).mkdir(parents=True)
+        (tmp_path / "all" / n / "place.json").write_text("{}")
+    assert not [b for b in C.check_parity(c) if "no row of the studio" in b]
+
+
 def test_a_texture_the_bases_alternate_textures_replace_is_never_owed(tmp_path):
     """A board whose model names a texture no mod lays, swapped by its base's alternate textures (MODS) as the assets
     audit reads them, shows its swap: the game never loads the named one (Helstrom's direction arms)."""

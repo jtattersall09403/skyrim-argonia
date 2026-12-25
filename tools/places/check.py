@@ -2793,6 +2793,7 @@ def others_refs(pdir: Path) -> set[str]:
     return out
 
 
+JOINED = re.compile(r"ArgoniaJoined_([a-z0-9]+)_")     # a square's joined model (tools.places.joined), its place's id in its name
 CULLERS = re.compile(r"roommarker|portalmarker|multibound", re.I)   # what hides other things by where one stands
 
 
@@ -2810,10 +2811,13 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
         | {a["fk"] for k in ("people", "foes") for a in (plan.get(k) or {}).get("actors", [])}
     own = B.PLUGIN + ":"
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))
+    tags = {f.parent.name.replace("-", "") for f in pdir.parent.glob("*/place.json") if f.parent != pdir}
     others = others_refs(pdir)   # a neighbour built beside it (a kit place group) owns its rows in shared cells
     bad = []
     for fk, r in every.items():
         if not fk.startswith(own) or fk in known or fk in others:
+            continue
+        if (m := JOINED.match(str(r.get("base_edid") or ""))) and m[1] in tags:   # its id is given in this build, in no file yet
             continue
         here = r.get("space") in rooms or (r.get("space") == "exterior" and r.get("pos") is not None
                                            and (int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)) in cells)
