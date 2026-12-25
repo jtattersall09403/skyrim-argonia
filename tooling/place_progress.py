@@ -8,6 +8,8 @@ tick's reading.
     python3 tooling/place_progress.py board --out DIR     write place-progress.json for the page; no row, no fetch
     python3 tooling/place_progress.py flat                what each place owes, and which figure has not moved in three rows
     python3 tooling/place_progress.py cards               each card that is met by places reaching their bar, and what it lacks
+    python3 tooling/place_progress.py card <ask> <item> "<what shows it done>" --by "<agent>"
+                                                          an item of a card that no figure covers, stated done by its lane
     python3 tooling/place_progress.py show                each place's two figures and its items now
 
 The two figures (GROUPS), each the plain mean of its items, every item counting the same:
@@ -517,8 +519,9 @@ def set_items(place: str, words: list[str], by: str, src: str, now: float, root:
 
 
 def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, list[str]]]:
-    """{ask: (what shows it met, what it still lacks)} for the cards of docs/place-cards.json ({ask: {places, items}}),
-    from this copy's own figures and files alone: each named item of each place at its bar, or one the place does not have."""
+    """{ask: (what shows it met, what it still lacks)} for the cards of docs/place-cards.json ({ask: {places, items, also,
+    done}}), from this copy's own figures and files alone: each named item of each place at its bar, or one the place does not
+    have, and each thing the ask's words ask for beyond the figures (`also`) stated done with what shows it (state_card)."""
     f, out = root / "docs" / "place-cards.json", {}
     known = {p["id"]: p for p in places(root)}
     for ask, c in (json.loads(f.read_text()) if f.exists() else {}).items():
@@ -529,13 +532,27 @@ def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, 
             lacks += [f"{pid} {k} {'not known' if its[k] is None else its[k]} of {BAR[k]}" for k in c["items"]
                       if its[k] != "none" and (its[k] is None or its[k] < BAR[k])]
             said.append(f"{pid} " + " ".join(f"{k} {its[k]}" for k in c["items"]))
-        out[ask] = ("; ".join(said), lacks)
+        done = c.get("done") or {}
+        lacks += [f"{k}: {what}" for k, what in c["also"].items() if k not in done]
+        out[ask] = ("; ".join(said + [f"{k}: {done[k]['shows']} ({done[k]['by']})" for k in c["also"] if k in done]), lacks)
     return out
+
+
+def state_card(ask: str, item: str, shows: str, by: str, now: float, root: Path = ROOT) -> None:
+    """An item of a card that no figure covers, done: what shows it, who says so."""
+    f = root / "docs" / "place-cards.json"
+    all_ = json.loads(f.read_text())
+    ask = ask.removeprefix("ask:")
+    if item not in all_.get(ask, {}).get("also", {}) or not shows.strip() or not by.strip():
+        raise SystemExit(f"card <ask> <item> \"<what shows it done>\" --by \"<agent>\": the items of {ask} are "
+                         f"{', '.join(all_.get(ask, {}).get('also', {})) or 'none: no such card, or its figures are all of it'}")
+    all_[ask].setdefault("done", {})[item] = {"shows": shows.strip(), "by": by.strip(), "at": iso(now)}
+    f.write_text(json.dumps(all_, indent=1) + "\n")
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=["set", "collect", "board", "flat", "show", "cards"])
+    ap.add_argument("verb", choices=["set", "collect", "board", "flat", "show", "cards", "card"])
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--by", default="")
     ap.add_argument("--from", dest="src", default="")
@@ -547,6 +564,12 @@ def main(argv=None) -> int:
             ap.error('set <place> <item>=<per cent|done|none> "<why>" ... --by "<agent>"')
         set_items(a.rest[0], a.rest[1:], a.by, a.src, now)
         print(f"docs/place-progress/{a.rest[0]}.json written; the chart reads it from this worktree at once; commit it with your work")
+        return 0
+    if a.verb == "card":
+        if len(a.rest) != 3:
+            ap.error('card <ask> <item> "<what shows it done>" --by "<agent>"')
+        state_card(*a.rest, a.by, now)
+        print("docs/place-cards.json written; commit it with your work: the landing marks the card once nothing is lacking")
         return 0
     if a.verb == "cards":
         for ask, (said, lacks) in cards().items():

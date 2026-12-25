@@ -1,7 +1,72 @@
 {
- "chat-1224-fort-thornmoth-look": {"places": ["fort-thornmoth"], "items": ["outside", "rooms", "furnishing", "main"]},
- "chat-1224-coldbrine-marshgate": {"places": ["mine-28-m65", "outpost-29-m66"], "items": ["outside", "rooms", "furnishing", "records", "main"]},
- "chat-1224-sparse-interiors": {"places": "all", "items": ["furnishing"]},
- "i131-62": {"places": ["tsonac", "farm-m6-m64", "imperial-ruin-m7-m61", "gideon", "outpost-m11-m63", "outpost-m6-m66", "giovesse", "imperial-ruin-m25-m85"],
-             "items": ["people", "routines", "talk", "services", "stock", "law", "quests", "ground", "build", "doors", "lights", "life", "records", "main"]}
+ "chat-1224-fort-thornmoth-look": {
+  "places": [
+   "fort-thornmoth"
+  ],
+  "items": [
+   "outside",
+   "rooms",
+   "furnishing",
+   "main"
+  ],
+  "also": {
+   "kit-export": "the kit's cured export (its pull request 14) taken in: no piece of the fort lets a person walk on air",
+   "cold-read": "a cold read of every district at hand-over, by a reader given no brief, with no fault left open"
+  }
+ },
+ "chat-1224-coldbrine-marshgate": {
+  "places": [
+   "mine-28-m65",
+   "outpost-29-m66"
+  ],
+  "items": [
+   "outside",
+   "rooms",
+   "furnishing",
+   "records",
+   "main"
+  ],
+  "also": {
+   "reauthored": "both place records written anew",
+   "briefed": "the kit's brief written from the new records"
+  }
+ },
+ "chat-1224-sparse-interiors": {
+  "places": "all",
+  "items": [
+   "furnishing"
+  ],
+  "also": {
+   "measured": "every furnished room of every place read by the density table (tools/places/placing/density.py) on the copy that is on main, Marshgate Watch and Coldbrine among them, none under Skyrim's of its kind"
+  }
+ },
+ "i131-62": {
+  "places": [
+   "tsonac",
+   "farm-m6-m64",
+   "imperial-ruin-m7-m61",
+   "gideon",
+   "outpost-m11-m63",
+   "outpost-m6-m66",
+   "giovesse",
+   "imperial-ruin-m25-m85"
+  ],
+  "items": [
+   "people",
+   "routines",
+   "talk",
+   "services",
+   "stock",
+   "law",
+   "quests",
+   "ground",
+   "build",
+   "doors",
+   "lights",
+   "life",
+   "records",
+   "main"
+  ],
+  "also": {}
+ }
 }

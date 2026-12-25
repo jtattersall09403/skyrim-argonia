@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import pytest  # noqa: E402
+
 import card_marks as CM  # noqa: E402
 
 
@@ -331,7 +333,8 @@ def test_an_ask_met_by_places_at_their_bar_is_marked_by_the_landing_that_brings_
     d.mkdir(parents=True)
     (tmp_path / "docs" / "work-status.jsonl").write_text("")
     (d / "places.json").write_text('[{"id": "a", "name": "A", "owner": [], "kit": []}, {"id": "b", "name": "B", "owner": [], "kit": []}]')
-    (tmp_path / "docs" / "place-cards.json").write_text('{"both": {"places": ["a", "b"], "items": ["rooms", "main"]}, "rooms": {"places": "all", "items": ["rooms"]}}')
+    (tmp_path / "docs" / "place-cards.json").write_text('{"both": {"places": ["a", "b"], "items": ["rooms", "main"], "also": {"read": "a cold read"}},'
+                                                       ' "rooms": {"places": "all", "items": ["rooms"], "also": {}}}')
     say = lambda p, v: (d / f"{p}.json").write_text(json.dumps({"place": p, "items": {"rooms": {**v, "at": "2026-12-25T00:00:00Z"}}}))   # noqa: E731
     say("a", {"pct": 90})
     say("b", {"pct": 89})
@@ -341,5 +344,9 @@ def test_an_ask_met_by_places_at_their_bar_is_marked_by_the_landing_that_brings_
     for p in "ab":
         (tmp_path / "newworld" / "places" / p).mkdir(parents=True)
         (tmp_path / "newworld" / "places" / p / "place.json").write_text("{}")
+    assert CM.at_the_bar(tmp_path, "now") == [] and P.cards(tmp_path)["both"][1] == ["read: a cold read"]
+    with pytest.raises(SystemExit):
+        P.state_card("both", "reed", "x", "me", 0.0, tmp_path)
+    P.state_card("ask:both", "read", "read.md, no fault left", "me", 0.0, tmp_path)
     assert CM.at_the_bar(tmp_path, "now") == ["ask:both"] and CM.at_the_bar(tmp_path, "now") == []   # once
-    assert "a rooms 90 main 100" in (tmp_path / "docs" / "work-status.jsonl").read_text()
+    assert "no fault left (me)" in (tmp_path / "docs" / "work-status.jsonl").read_text()
