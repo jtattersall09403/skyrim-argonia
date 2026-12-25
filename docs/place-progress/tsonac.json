@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T22:22:16Z",
+ "at": "2026-12-25T22:44:47Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -62,8 +62,8 @@
   },
   "furnishing": {
    "pct": 86,
-   "why": "26 of 27 rooms at Skyrim's figure for their kind; the Xanmeer in the queue",
-   "at": "2026-12-25T22:22:16Z"
+   "why": "26 of 27 rooms at Skyrim's figure for their kind; the Xanmeer's last run is queued",
+   "at": "2026-12-25T22:44:47Z"
   },
   "routines": {
    "pct": 100,
