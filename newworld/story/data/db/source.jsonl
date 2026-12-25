@@ -11,6 +11,15 @@
 {"id":"cite-newworld-story-quests-main-mn06-yaml","kind":"dossier","title":"newworld/story/quests/main/mn06.yaml","locator":"newworld/story/quests/main/mn06.yaml"}
 {"id":"cite-newworld-story-quests-main-mn07-yaml","kind":"dossier","title":"newworld/story/quests/main/mn07.yaml","locator":"newworld/story/quests/main/mn07.yaml"}
 {"id":"cite-person-farm-m6-m64-galm1svrvynfarmer0000000001","kind":"dossier","title":"person:farm-m6-m64.GALM1SVRVYNFARMER0000000001","locator":"person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"}
+{"id":"cite-person-fort-thornmoth-2p8dtx64m9tn484zacf1jct05x","kind":"dossier","title":"person:fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X","locator":"person:fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X"}
+{"id":"cite-person-fort-thornmoth-5ah0bwgws770qp6v43enn5afwz","kind":"dossier","title":"person:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","locator":"person:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ"}
+{"id":"cite-person-fort-thornmoth-5xvftkqv2jejm8fw9m984qaawh","kind":"dossier","title":"person:fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH","locator":"person:fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH"}
+{"id":"cite-person-fort-thornmoth-ccde8ejk71fsyxb78xctbykkjh","kind":"dossier","title":"person:fort-thornmoth.CCDE8EJK71FSYXB78XCTBYKKJH","locator":"person:fort-thornmoth.CCDE8EJK71FSYXB78XCTBYKKJH"}
+{"id":"cite-person-fort-thornmoth-fbbq3xdt6y7ecw1bttvxcqdqfn","kind":"dossier","title":"person:fort-thornmoth.FBBQ3XDT6Y7ECW1BTTVXCQDQFN","locator":"person:fort-thornmoth.FBBQ3XDT6Y7ECW1BTTVXCQDQFN"}
+{"id":"cite-person-fort-thornmoth-k4ae3kr8kag210jnqqwn5vt303","kind":"dossier","title":"person:fort-thornmoth.K4AE3KR8KAG210JNQQWN5VT303","locator":"person:fort-thornmoth.K4AE3KR8KAG210JNQQWN5VT303"}
+{"id":"cite-person-fort-thornmoth-q64te35gqhab3safx2839q4d6g","kind":"dossier","title":"person:fort-thornmoth.Q64TE35GQHAB3SAFX2839Q4D6G","locator":"person:fort-thornmoth.Q64TE35GQHAB3SAFX2839Q4D6G"}
+{"id":"cite-person-fort-thornmoth-x58zbj58v8jrhx57yhy7f851fh","kind":"dossier","title":"person:fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH","locator":"person:fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH"}
+{"id":"cite-person-fort-thornmoth-zdz7z9pqqrs5ypvc7q78qvtew9","kind":"dossier","title":"person:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9","locator":"person:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9"}
 {"id":"cite-person-gideon-00vgn61h54dbbtydy7p9tammn3","kind":"dossier","title":"person:gideon.00VGN61H54DBBTYDY7P9TAMMN3","locator":"person:gideon.00VGN61H54DBBTYDY7P9TAMMN3"}
 {"id":"cite-person-gideon-0v6cswm5x5hmqx0a542143tc3y","kind":"dossier","title":"person:gideon.0V6CSWM5X5HMQX0A542143TC3Y","locator":"person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"}
 {"id":"cite-person-gideon-1fhtqcxw4ny503adpteevt6ett","kind":"dossier","title":"person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT","locator":"person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"}
@@ -165,6 +174,7 @@
 {"id":"cite-place-give-farm-m6-m64-6","kind":"reasoning","title":"place_give:farm-m6-m64/6","locator":"place_give:farm-m6-m64/6"}
 {"id":"cite-place-give-fort-thornmoth-0","kind":"reasoning","title":"place_give:fort-thornmoth/0","locator":"place_give:fort-thornmoth/0"}
 {"id":"cite-place-give-fort-thornmoth-3","kind":"reasoning","title":"place_give:fort-thornmoth/3","locator":"place_give:fort-thornmoth/3"}
+{"id":"cite-place-give-fort-thornmoth-5","kind":"reasoning","title":"place_give:fort-thornmoth/5","locator":"place_give:fort-thornmoth/5"}
 {"id":"cite-place-give-gideon-11","kind":"reasoning","title":"place_give:gideon/11","locator":"place_give:gideon/11"}
 {"id":"cite-place-give-gideon-15","kind":"reasoning","title":"place_give:gideon/15","locator":"place_give:gideon/15"}
 {"id":"cite-place-give-gideon-18","kind":"reasoning","title":"place_give:gideon/18","locator":"place_give:gideon/18"}

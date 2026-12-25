@@ -354,8 +354,8 @@
 {"place_id":"fort-swiftmoth","seq":4,"give_kind_id":"combat-creature","detail":"mud-crocodiles in the ditch and the drain","count":4,"reward_kind_id":"unique-item"}
 {"place_id":"fort-swiftmoth","seq":5,"give_kind_id":"harvest-common","detail":"reeds and marsh herbs along the ditch","count":3}
 {"place_id":"fort-thornmoth","seq":0,"give_kind_id":"trader-blacksmith","detail":"the Dunmer quartermaster, selling iron and steel arms and Imperial-pattern armour left from the Legion","count":1}
-{"place_id":"fort-thornmoth","seq":1,"give_kind_id":"grindstone","detail":"in the yard","count":1}
-{"place_id":"fort-thornmoth","seq":2,"give_kind_id":"armour-workbench","detail":"in the yard","count":1}
+{"place_id":"fort-thornmoth","seq":1,"give_kind_id":"grindstone","detail":"in the smith's shelter in the yard","count":1}
+{"place_id":"fort-thornmoth","seq":2,"give_kind_id":"armour-workbench","detail":"in the smith's shelter in the yard","count":1}
 {"place_id":"fort-thornmoth","seq":3,"give_kind_id":"trainer","detail":"Block, Journeyman, the watch captain","count":1}
 {"place_id":"fort-thornmoth","seq":4,"give_kind_id":"free-bed","detail":"a bunk in the barracks once the captain trusts the player","count":1}
 {"place_id":"fort-thornmoth","seq":5,"give_kind_id":"treasure","detail":"the locked store room: confiscated moon sugar and some silver taken from smugglers","count":1}

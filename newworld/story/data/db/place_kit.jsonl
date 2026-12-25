@@ -92,8 +92,7 @@
 {"place_id":"fort-silvermoth","seq":2,"kit_id":"canopy","part":"the hanging walks"}
 {"place_id":"fort-swiftmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set and brick drain"}
 {"place_id":"fort-swiftmoth","seq":1,"kit_id":"wild-deep","part":"dug dens"}
-{"place_id":"fort-thornmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-thornmoth","seq":1,"kit_id":"imperial-workings"}
+{"place_id":"fort-thornmoth","seq":0,"kit_id":"fort-thornmoth"}
 {"place_id":"fort-willowmoth","seq":0,"kit_id":"imperial-frontier","part":"the stone fort, its two corner towers, barracks, cellar and cells"}
 {"place_id":"fort-willowmoth","seq":1,"kit_id":"root-and-sap","part":"the roots through the barracks and the cellar"}
 {"place_id":"fort-willowmoth","seq":2,"kit_id":"argonian-stilt-reed","part":"the timber jetty"}

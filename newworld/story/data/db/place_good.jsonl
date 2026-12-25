@@ -1,3 +1,6 @@
+{"place_id":"fort-thornmoth","good_id":"saltrice","relation":"needs","why":"The garrison sends rice and lamp oil to its wardens at Marshgate, so it needs more rice than it eats (Marshgate Watch's place note: economy)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"fort-thornmoth","good_id":"salvage","relation":"trades","why":"The quartermaster sells leftover Legion steel to travellers (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"fort-thornmoth","good_id":"timber-and-stone","relation":"needs","why":"Boards go to Fort Thornmoth by raft (Cutbank Camp's place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"giovesse","good_id":"river-fish","relation":"trades","why":"They sell eels and herbs at Gideon's gate (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"giovesse","good_id":"salvage","relation":"makes","why":"They scavenge stone and iron from the castle walls (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"helstrom","good_id":"eggs","relation":"makes","why":"its market traders sell eggs (economy note)","statement_tier_id":"CANON_EXPLICIT"}

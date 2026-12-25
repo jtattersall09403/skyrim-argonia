@@ -291,6 +291,24 @@
   },
   "free_beds": [
    "LAY84586AB652PLACE"
+  ],
+  "accepted_checks": [
+   {
+    "check": "footing",
+    "ids": [
+     "fort-thornmoth.M9QQ5Y93SC9EX1GVMDV8KDDMV7"
+    ],
+    "why": "the kit's bunting cords are strung over the court from wall to wall; their pennants hang free by design",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/fort-thornmoth/29b84075e00ab1c0.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "fort-thornmoth.PJ42NW7XNZ91SZ1TW3JR5WZZ1C"
+    ],
+    "why": "the low point is the watch boat's mooring rope, slung from the jetty post over open water; the davit itself stands on the quay",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/fort-thornmoth/c565f10b56d8898d.png"
+   }
   ]
  },
  "factions": [
