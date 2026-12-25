@@ -20,4 +20,10 @@ assert.equal(applyNeighbourLand(t, [{ cell: [0, 0], verts: [[5, 32, 40]] }]).len
 assert.equal(t.h([0, 0], 5, 32), 42);
 t.override = new Map([['0,0', new Map([[5 * 33 + 32, 3]])]]);
 assert.equal(t.h([0, 0], 5, 32), 45);
+// an edge both places write: the copy in the place's own cell is its own rows', never added to twice
+const e = new Terrain(json, new Float32Array(2 * n), json.cells.map((c) => ({ ...c })));
+applyNeighbourLand(e, [{ cell: [1, 0], verts: [[7, 0, 40]], place: 'a' }], [{ cell: [0, 0], verts: [[7, 32, 40]] }]);
+e.override = new Map([['0,0', new Map([[7 * 33 + 32, 40]])]]);
+assert.equal(e.h([0, 0], 7, 32), 40);
+assert.equal(e.h([1, 0], 7, 0), 40);
 console.log('neighbour land ok');

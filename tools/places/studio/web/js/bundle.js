@@ -44,10 +44,13 @@ export async function loadBundle(id, { extras = false, optional = false, terrain
 // the game's build applies every place's land (tools/places/build.py plan_land; seat.Ground.apply_patches): a cell's
 // rows add, one height per global vertex written to every cell's copy, a vertex two cells disagree on kept at its
 // first value and returned as a clash. Read only: the place's own edits stay in `override`, and nothing here is saved.
-export function applyNeighbourLand(t, rows) {
+// `own`: the place's own land rows. On the edge of two places' cells both write the one height; a copy the place's own
+// rows write is left to them, or the height would be added twice and stand as a ridge along the edge.
+export function applyNeighbourLand(t, rows, own = []) {
   const clashes = [];
   if (!t || !rows?.length || t.neighbourLand) return clashes;
-  const per = t.grid - 1, perCell = new Map(), target = new Map();
+  const per = t.grid - 1, perCell = new Map(), target = new Map(), mine = new Set();
+  for (const r of own || []) for (const [row, col] of r.verts) mine.add(`${r.cell[0]},${r.cell[1]},${row},${col}`);
   for (const r of rows) {
     const [cx, cy] = r.cell, k = `${cx},${cy}`, d = perCell.get(k) || new Map();
     for (const [row, col, dz] of r.verts) { const g = `${cx * per + col},${cy * per + row}`; d.set(g, (d.get(g) || 0) + dz); }
@@ -61,7 +64,7 @@ export function applyNeighbourLand(t, rows) {
     const [gx, gy] = g.split(',').map(Number);
     for (const cx of new Set([Math.floor(gx / per), Math.floor((gx - 1) / per)])) for (const cy of new Set([Math.floor(gy / per), Math.floor((gy - 1) / per)])) {
       const c = t.cells.get(`${cx},${cy}`), col = gx - cx * per, row = gy - cy * per;
-      if (c && col >= 0 && col <= per && row >= 0 && row <= per) { t.f32[c.heights + row * t.grid + col] += dz; t.bump(`${cx},${cy}`); }
+      if (c && col >= 0 && col <= per && row >= 0 && row <= per && !mine.has(`${cx},${cy},${row},${col}`)) { t.f32[c.heights + row * t.grid + col] += dz; t.bump(`${cx},${cy}`); }
     }
   }
   t.neighbourLand = { rows: rows.length, clashes };
