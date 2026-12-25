@@ -65,7 +65,8 @@ kit repository on the place's own branch, `cities/<place>/ruin.py` lists each pi
 site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Calvian's is the pattern). Then:
 1. Read the ground under the site first and choose one street level; the kit's walls are tall, so a low wall is a tall
    piece standing deep. Set the level by the gate: measure the clear height under its arch.
-2. Leave the site square to the world: the outdoor placing refuses a turned space.
+2. Leave the site square to the world where you can. An outdoor space drawn about axes of its own (`turn` in its room.json)
+   is squared by the placing itself; in it, each thing stands by a spot or by another thing, never against a wall by the compass.
 3. Make a piece only for what no held piece does; its maker script stands beside the composition, its base is one row of
    the place's file under `newworld/sources/own/kit_statics/`, and its docstring says what was tried.
 4. Take the pieces in with section 3's command, with `--sections` as the composition's own name.
