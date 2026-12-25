@@ -45,7 +45,11 @@ static class QuestFormRead
         var ctx = new Ctx(mod, all, formed, mods);
         Survey.Lap("context");
         var bad = 0;
-        foreach (var q in formed)
+        // QUESTFORM_READ_ONLY: a file of form ids, one a line; only those are read back, the rest being held as read
+        // from the same inputs (tools/questform/scenes_key.py)
+        var only = Environment.GetEnvironmentVariable("QUESTFORM_READ_ONLY") is { Length: > 0 } list ? File.ReadAllLines(list).Where(l => l.Length > 0).ToHashSet() : null;
+        var read = formed.Where(q => only is null || !ctx.Rows.TryGetValue(q.FormKey, out var r) || only.Contains(r.qid)).ToList();
+        foreach (var q in read)
         {
             try
             {
@@ -64,7 +68,7 @@ static class QuestFormRead
             if (q.VirtualMachineAdapter?.Scripts.Any(s => s.Name.StartsWith("ARG_") && s.Name is QuestForm.StagesScript or QuestForm.AliasScript) == true)
             { bad++; Console.WriteLine($"FAIL questform-read {q.EditorID}: runs a generic script without being a form-built quest"); }
         Survey.Lap("read");
-        Console.WriteLine($"questform-read: {formed.Count - bad} of {formed.Count} form-built quests read back");
+        Console.WriteLine($"questform-read: {read.Count - bad} of {read.Count} form-built quests read back{(read.Count < formed.Count ? $"; {formed.Count - read.Count} held from the same inputs" : "")}");
         return bad == 0 ? 0 : 1;
     }
 

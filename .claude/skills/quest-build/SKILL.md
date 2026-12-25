@@ -300,7 +300,9 @@ stops prints its problem: it is cured at that place, or its agent is told. A pla
 Work on one commit from start to end: a run is never started again because main moved. When it ends, each quest that
 reads back to its design is recorded by its compiled form, whatever the other quests did, and lands on its own row.
 Later, `tooling/check_my_quests.sh --owed` on the new main says which quests' own inputs moved, and
-`tooling/check_my_quests.sh <quest id> ...` reads back those alone, over their own places. A change of the quest
+`tooling/check_my_quests.sh <quest id> ...` reads back those alone, over their own places. The places file and the
+scenes file stand between two runs in one worktree while nothing they are made of moved, so make a second run in the
+worktree of the first. A change of the quest
 builder runs the whole set.
 
 The run gives

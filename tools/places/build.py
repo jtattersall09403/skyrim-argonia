@@ -226,7 +226,12 @@ def write_key(esp: Path, shards: list[str], world_sha: str, copy_ids: Path | Non
     plugin's path (the shards are named by path, so a moved out dir writes again)."""
     from tools import output_versions
     h = hashlib.sha256(f"{esp}|{world_sha}|{output_versions.version('places-write')}".encode())
-    h.update((esp.parent / "items.json").read_bytes())
+    items = (esp.parent / "items.json").read_bytes()
+    # the recipes held off are read from this very plugin as last written (reachable.py), so a first write moves its own
+    # key; the quest check, which judges no recipe, leaves them out and never writes twice for them
+    if os.environ.get("ARGONIA_PLACES_HELD_OFF_STANDS") == "1":
+        items = json.dumps({k: v for k, v in json.loads(items).items() if k != "held_off"}, sort_keys=True).encode() + b"\0"
+    h.update(items)
     for s in shards:
         h.update(s.encode() + sha256(Path(s)).encode())
     h.update(copy_ids.read_bytes() if copy_ids and copy_ids.exists() else b"")

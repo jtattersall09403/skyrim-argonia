@@ -1,5 +1,6 @@
 """The places build writes the plugin again only when what the writer reads changed (tools/places/build.py
 write_key): a shard's plan, the items, the world file or the tool itself; a heavy-lock wait is counted."""
+import json
 import os
 
 from tools.places import build, heavy_lock
@@ -109,3 +110,16 @@ def test_a_plan_is_shared_only_under_its_own_key(tmp_path, monkeypatch, capsys):
     assert not build.kept_problems("p", dst, keep_going=False)
     assert "p: a door with no way in" in capsys.readouterr().out
     assert build.shared_shard("p", pdir, other, False) is None                # never from itself
+
+
+def test_the_quest_check_never_writes_the_plugin_twice_for_the_recipes_it_holds_off(tmp_path, monkeypatch):
+    """The recipes held off are read from the plugin as last written, so the first write moved its own key and the next
+    quest check wrote it again with every plan standing (2026-12-25, 248 s)."""
+    esp = tmp_path / "p.esp"
+    def key(held, items=()):
+        (tmp_path / "items.json").write_text(json.dumps({"items": list(items), "held_off": held}))
+        return build.write_key(esp, [], "w")
+    monkeypatch.delenv("ARGONIA_PLACES_HELD_OFF_STANDS", raising=False)
+    assert key([]) != key(["stew"])
+    monkeypatch.setenv("ARGONIA_PLACES_HELD_OFF_STANDS", "1")
+    assert key([]) == key(["stew"]) != key([], ["a sword"])

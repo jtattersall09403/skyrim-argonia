@@ -235,6 +235,14 @@ case "${1:-}" in
     ls "$tmp"/forms/*.json >/dev/null 2>&1 || { echo "scenes: no scene to build"; exit 0; }
     rm -rf "$tmp/quests"; "$py" -m tools.questform compile --all --out "$tmp/quests" --owed-ok >/dev/null
     fi
+    # SCENES_STAND=1 (the quest check): the plugin stands while all it is made of does, and only a scene whose own inputs
+    # moved is read back (tools/questform/scenes_key.py)
+    whole() { "$py" -m tools.questform.scenes_key whole "$tmp/forms" "$tmp/quests" "$ARGONIA_PLACES_DIR/ArgoniaNWPlaces.esp" "${lo[@]}"; }
+    if [ -n "${SCENES_STAND:-}" ] && [ -f out/ArgoniaScenes.esp ] && [ -f out/SEQ/ArgoniaScenes.seq ] \
+        && [ "$(cat out/ArgoniaScenes.key 2>/dev/null)" = "$(whole)" ]; then
+      echo "scenes: nothing they are made of moved: the plugin and its checks stand"; exit 0
+    fi
+    rm -f out/ArgoniaScenes.key
     [ -f out/questform-windows.json ] || echo "scenes: no out/questform-windows.json (plugin.sh seed writes it): no rumours built"
     TALK_DIR=newworld/story/talk RUMOUR_FORMS="$tmp/quests" QUEST_WINDOWS=out/questform-windows.json tool seed-forms out/ArgoniaScenes.esp newworld/story/scenes/formids.json "$tmp/forms" "${lo[@]}" | grep -E "^questform|^wrote|^mortality|^talk"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: the seed or the talk read-back failed (above)"; exit 1; }
@@ -243,6 +251,12 @@ case "${1:-}" in
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: talk the engine would not offer (above)"; exit 1; }
     # the plugin is written: its read-back, its questcheck and its start check only read it and the load order, so
     # one process runs the three in turn over one opening of the plugins (Many.cs), admitted once
+    designed=$tmp/forms
+    if [ -n "${SCENES_STAND:-}" ] && "$py" -m tools.questform.scenes_key each "$tmp/forms" \
+        "$ARGONIA_PLACES_DIR/ArgoniaNWPlaces.esp" out/ArgoniaScenes.esp "$tmp/each.json" > "$tmp/owed.txt"; then
+      export QUESTFORM_READ_ONLY=$tmp/owed.txt; designed=$tmp/owed; mkdir -p "$designed" "$tmp/read"
+      while read -r s; do [ -z "$s" ] || cp "$tmp/forms/$s.json" "$designed/"; done < "$tmp/owed.txt"
+    fi
     many_row "$tmp/read.txt" questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" > "$tmp/ArgoniaScenes-checks"
     many_row "$tmp/questcheck.txt" questcheck out/ArgoniaScenes.esp papyrus "${lo[@]}" >> "$tmp/ArgoniaScenes-checks"
     many_row "$tmp/starts.txt" queststarts out/ArgoniaScenes.esp "${lo[@]}" >> "$tmp/ArgoniaScenes-checks"
@@ -250,11 +264,16 @@ case "${1:-}" in
     grep -E "^(FAIL|questform-read)" "$tmp/read.txt" || true
     [ "$(many_rc "$tmp/read.txt")" = 0 ] || { echo "scenes: a built scene did not read back (FAIL above)"; exit 1; }
     # every scene against its read-back in one process (diff --each: each pair as its own call would compare it)
-    "$py" -m tools.questform diff --each --quiet-zero "$tmp/forms" "$tmp/read" || diffs=1
-    [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }
-    "$py" -m tools.questform check "$tmp"/read/*.json | grep -v ": passes$" || true
+    if ls "$designed"/*.json >/dev/null 2>&1; then
+      "$py" -m tools.questform diff --each --quiet-zero "$designed" "$tmp/read" || diffs=1
+      [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }
+      "$py" -m tools.questform check "$tmp"/read/*.json | grep -v ": passes$" || true
+    fi
+    [ ! -s "$tmp/each.json" ] || "$py" -m tools.questform.scenes_key keep "$tmp/each.json"
     grep -E "^(FAIL|questcheck)" "$tmp/questcheck.txt" || true
-    grep -v "^heavy: " "$tmp/starts.txt" || true; exit "$(many_rc "$tmp/starts.txt")" ;;
+    grep -v "^heavy: " "$tmp/starts.txt" || true
+    [ -z "${SCENES_STAND:-}" ] || [ "$(many_rc "$tmp/starts.txt")$(many_rc "$tmp/questcheck.txt")" != 00 ] || whole > out/ArgoniaScenes.key
+    exit "$(many_rc "$tmp/starts.txt")" ;;
   quests)
     # the new world's quests (their YAML views, newworld/story/quests): every one that fits the form, or the ids given,
     # seeded alone by the forms-only seed over the new world's load order into out/ArgoniaQuests.esp (its form ids kept

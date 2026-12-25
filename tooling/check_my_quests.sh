@@ -82,7 +82,7 @@ done
 # the places made: those the change touches, and every one a built quest is placed in (the set's reach check reads its
 # walking mesh). A plan that is of this tree's files stands and returns at once; a place no quest stands in is never
 # planned here. The places' own checks are check_my_place.sh's: built, never checked
-export ARGONIA_REFRESH_NO_CHECKS=1
+export ARGONIA_REFRESH_NO_CHECKS=1 ARGONIA_PLACES_HELD_OFF_STANDS=1
 make=$(printf '%s\n' $changed $used | sort -u | tr '\n' ' ')
 if [ -n "${make// }" ]; then
   plog=out/quest-check-places.log
@@ -94,14 +94,10 @@ if [ -n "${make// }" ]; then
   fi
   grep -E '^build [^ ]+: ' "$plog"
 fi
-places=out/places/plugin
-if grep -qE '^newworld/story/(scenes|talk)/' <<<"$mine"; then
-  ARGONIA_PLACES_DIR="$places" bash tools/ArgoniaPlugin/plugin.sh scenes || exit 1
-  scenes=out/ArgoniaScenes.esp
-else   # the scenes over this commit's places, made here: never another tree's of another hour
-  ARGONIA_PLACES_DIR="$places" bash tools/ArgoniaPlugin/plugin.sh scenes || exit 1
-  scenes=out/ArgoniaScenes.esp
-fi
+places=out/places/plugin; scenes=out/ArgoniaScenes.esp
+# the scenes over this commit's places, made here and never taken from another tree; they stand while nothing they are
+# made of moved, and only a scene whose own inputs moved is read back
+SCENES_STAND=1 ARGONIA_PLACES_DIR="$places" bash tools/ArgoniaPlugin/plugin.sh scenes || exit 1
 # which game files the quests are judged on, and of what hour
 for f in "$places/ArgoniaNWPlaces.esp" "$scenes"; do
   echo "check_my_quests: judged on $f ($(sha256sum < "$f" | cut -c1-8), made $(date -r "$f" '+%Y-%m-%d %H:%M'))"
