@@ -75,5 +75,10 @@ None of these is a doorway. Each is a solid made broader or higher than its ston
 - A doorway that is drawn and not solid is reported by the kit's first fault only from 8 walked points, about 2 square
   metres. The made-up one of ordinary depth, 0.6 m, is not reported. That limit is the first fault's own and stops
   exports, so changing it needs every export looked at again for that fault. It is not part of this brief.
-- Two texts of the kit repository still say the walk check finds two faults: `docs/new-settlement.md` and the opening of
-  `tools/look.py`. They are not files of this brief.
+- Two texts of the kit repository still say the walk check finds two faults: its page on a new settlement and the opening
+  of its look tool. They are not files of this brief.
+- `make land GATE_BASE=origin/main` stops at `tools/tests/test_places_variant.py`, which is red on main for five files that
+  this change does not touch. Every step before it is green, and so are this change's own tests.
+- `tooling/tests/test_dead_paths.py` is red on this branch for the brief itself, which names a test of the kit repository. It
+  wants one line in `tooling/dead_paths_allow.txt`: the brief's path, two colons, then that test's path as the brief writes
+  it. Neither file is this brief's to change.
