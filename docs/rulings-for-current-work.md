@@ -1,8 +1,8 @@
-# Owner rulings that bear on the current work (read whole on 24 December 2026, 10:00Z)
+# Owner rulings that bear on the current work (read whole on 25 December 2026, 18:00Z)
 
 Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
 
-## 1. Every agent (84)
+## 1. Every agent (87)
 
 - **S-terse-messages-override** "2026-12-09: "Now go back to the ultra terse message style for every single message apart from direct responses to a question I've asked. For you and all subagents." / Literally just put one or two tokens as a placeholder. I'm not reading these. Apply this rule to all subagents as well. It should override all other rules about message styles. / 2026-11-22: Unattended means terse: no status prose, a few-letter code per turn; keep tool output small."
   - 2026-12-09; docs/rulings-index.jsonl:316; owner, chat, 2026-12-07; docs/owner-rulings.md
@@ -253,11 +253,20 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **pages-overwritten-not-patched** "Overwrite the relevant sections of what is in the homepage/UI artifact, don't patch onto it."
   - 2026-12-15; issue comments:1226; owner, #128
   - holds the agent to: a page he reads has its sections rewritten, never new text patched on.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect." / (2026-12-24) "Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game." / (2026-12-25) "the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc." / (chat, 2026-12-25) "I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work"
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. / (2026-12-24) Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. / (2026-12-25) the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc. / (chat, 2026-12-25) I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work / (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24; #131, 2026-12-25
-  - holds the agent to: 90 is the bar for buildings inside and out, furnishing, dressing and kits only; quests, people, dialogue, routines, services, stock, the walking mesh and the rest are delivered to his specification with no known gap; authoring is perfect. For building work: one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule). A built place at 90 or over is left alone for building; one under 90 is worked to 90, whichever place it is.
+  - holds the agent to: 90 is the bar for buildings inside and out, furnishing, dressing and kits only; quests, people, dialogue, routines, services, stock, the walking mesh and the rest are delivered to his specification with no known gap; authoring is perfect. For building work: one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule). A built place at 90 or over is left alone for building; one under 90 is worked to 90, whichever place it is. A place with faulted rooms is not at 90, whatever its average says.
+- **G-slice-2-places** "Next set of slice places - this is my choice for issue 125 ... Let's make that selection be our next slice of places."
+  - 2026-12-14; docs/rulings-index.jsonl:395; owner, chat, 2026-12-14 (#125); #131, 2026-12-23
+  - holds the agent to: the slice's twelve places, custom from kits; with the minor places on the route, to the end of main quest 7 (E-main-quest-to-the-end-of-quest-7).
+- **never-commit-game-files** recorded as: "Never commit a game or mod file, converted or not, decompiles, or secrets; never bypass the no-assets guard."
+  - undated; CLAUDE.md:24; CLAUDE.md (Never); decision 0003
+  - holds the agent to: no game or mod file and no secret goes into any repository, a cloud session's export branch included.
+- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
+  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
+  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
 
-## 2. Kit exteriors (87)
+## 2. Kit exteriors (93)
 
 - **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
@@ -368,9 +377,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-size-figures-rough** recorded as: "300m across was only ever a very rough estimate"
   - 2026-12-14; docs/rulings-index.jsonl:392; owner, #125 comment 7702509208, 2026-12-14
   - holds the agent to: record size figures are never targets.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect." / (2026-12-24) "Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game." / (2026-12-25) "the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc." / (chat, 2026-12-25) "I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work"
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. / (2026-12-24) Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. / (2026-12-25) the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc. / (chat, 2026-12-25) I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work / (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24; #131, 2026-12-25
-  - holds the agent to: 90 is the bar for buildings inside and out, furnishing, dressing and kits only; quests, people, dialogue, routines, services, stock, the walking mesh and the rest are delivered to his specification with no known gap; authoring is perfect. For building work: one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule). A built place at 90 or over is left alone for building; one under 90 is worked to 90, whichever place it is.
+  - holds the agent to: 90 is the bar for buildings inside and out, furnishing, dressing and kits only; quests, people, dialogue, routines, services, stock, the walking mesh and the rest are delivered to his specification with no known gap; authoring is perfect. For building work: one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule). A built place at 90 or over is left alone for building; one under 90 is worked to 90, whichever place it is. A place with faulted rooms is not at 90, whatever its average says.
 - **P-builders-dress-own-spaces-no-outdoor-agent** "do we _need_ an outdoor agent here too? I've told the exterior and interior lanes to own their dressing and furnishing"
   - 2026-12-23; docs/rulings-index.jsonl:486; owner, chat, 2026-12-23
   - holds the agent to: exterior builder dresses its own spaces.
@@ -521,6 +530,24 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **sign-board-fits-the-building** "And wouldn't we want different underlying sign board models for different architectures anyway? Presumably it wouldn't make sense to have the same sign board for a mud hut and a tent and an Imperial customs house and a Dunmer merchant? Do we really need to generste new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods anyway? Create a table: the different architectural styles that will be used in our game (the actual ones, based on the pieces we [...]"
   - 2026-12-01; issue comments:927; owner, #94
   - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
+- **G-thorn-tsonac-custom-kits** "Once Gideon is done (and everything else from the current work pile too) pick up the Tsonac and Thorn work that codex started in the codex-city-kit-builder repo as well, get them built and furnished and dressed and populated and dialogue done etc etc and in the game too and the next main quests up to the point of arrival in thorn."
+  - 2026-12-23; docs/rulings-index.jsonl:393; owner, #131 comment 7993293340, 2026-12-23
+  - holds the agent to: Thorn and Tsonac are built custom from kits, no source place; the main quest beside them ends at quest 7 (E-main-quest-to-the-end-of-quest-7).
+- **G-studies-by-fal-with-a-budget-each** ""Look of the kit-built places" I didn't see any generated studies for those two places you mentioned, these builders should still be doing generated studies - but for key overall ones, they should be thinking critically about them and redoing them if they don't look great for whatever reason. A lot cascades from those early generated studies so it's important for them to be good. Try to have them apply what my own taste would be. Sometimes I will make my own overall concept art to start from in [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:507; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: studies through Fal, each key one judged by his taste within its budget, else skipped and designed directly.
+- **no-bare-or-rough-first** "why do I keep seeing bare interiors and exteriors first? / they place a rough material first and then hone it (e.g. the thatch in the mine and watch agent's lane) rather than placing it in a high quality way first - why?"
+  - 2026-12-24; docs/skill-fixes.md:20; docs/skill-fixes.md
+  - holds the agent to: a space is furnished and dressed with its shell, and materials are laid finished the first time.
+- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
+  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
+  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
+- **helstrom-no-stone** recorded as: "No stone in Helstrom but the Xanmeer: no building, wall, arch, bridge or other structure outdoors is of built stone; the Xanmeer and its pieces are the one exception."
+  - 2026-12-02; newworld/places/helstrom/rulings.jsonl:1; the place row (docs/owner-items.jsonl:164)
+  - holds the agent to: Helstrom only: nothing of built stone outdoors but the Xanmeer.
+- **gallery-kept-fed** "Nothing has been updating the work in progress gallery"
+  - 2026-12-25; ~/.argonia/state/handover.md:717; owner, chat; with L-owner-sees-work-unfolding
+  - holds the agent to: the gallery is built and published at every tick, and every place, kit and furnishing brief orders plenty of pictures added as the agent goes.
 
 ## 3. Kit interiors and rooms (37)
 
@@ -637,7 +664,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; docs/owner-items.jsonl:98
   - holds the agent to: a lodge or inn fits the number of people sent to it.
 
-## 4. Furnishing and dressing (40)
+## 4. Furnishing and dressing (43)
 
 - **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
@@ -761,8 +788,17 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **bedrolls-on-purpose** recorded as: "Bedrolls are placed intentionally, at a hut's side, never loose beside a Hist or clipping a tent."
   - 2026-12-02; newworld/places/rulings.jsonl:13
   - holds the agent to: a bedroll lies at a hut's side on purpose, never loose beside a Hist or through a tent.
+- **no-bare-or-rough-first** "why do I keep seeing bare interiors and exteriors first? / they place a rough material first and then hone it (e.g. the thatch in the mine and watch agent's lane) rather than placing it in a high quality way first - why?"
+  - 2026-12-24; docs/skill-fixes.md:20; docs/skill-fixes.md
+  - holds the agent to: a space is furnished and dressed with its shell, and materials are laid finished the first time.
+- **helstrom-no-stone** recorded as: "No stone in Helstrom but the Xanmeer: no building, wall, arch, bridge or other structure outdoors is of built stone; the Xanmeer and its pieces are the one exception."
+  - 2026-12-02; newworld/places/helstrom/rulings.jsonl:1; the place row (docs/owner-items.jsonl:164)
+  - holds the agent to: Helstrom only: nothing of built stone outdoors but the Xanmeer.
+- **gallery-kept-fed** "Nothing has been updating the work in progress gallery"
+  - 2026-12-25; ~/.argonia/state/handover.md:717; owner, chat; with L-owner-sees-work-unfolding
+  - holds the agent to: the gallery is built and published at every tick, and every place, kit and furnishing brief orders plenty of pictures added as the agent goes.
 
-## 5. People (63)
+## 5. People (66)
 
 - **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
@@ -953,8 +989,17 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **arrival-moment-and-town-scenes** recorded as: "Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and read as subtitles, which the play machine now [...]"
   - 2026-12-02; docs/owner-rulings.md:1483
   - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
+- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
+  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
+  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
+- **no-faction-unless-given** "villager with no guild - default to no faction. just like morrowind, not everyone has a faction"
+  - 2026-10-17; docs/research/writing/owner-rulings-on-factions.md:47; owner-rulings-on-factions.md
+  - holds the agent to: a person has no faction unless one is given.
+- **seized-goods-reachable** recorded as: "in a room of the place where the player can reach it if our design lets him recover the goods, hidden only if nothing in play ever opens it by hand"
+  - 2026-11-30; docs/owner-rulings.md:1263; docs/owner-rulings.md (the lead's call under his words)
+  - holds the agent to: a chest of goods taken under native law is reachable where the goods can be recovered.
 
-## 6. Talk, dialogue, quests and story (151)
+## 6. Talk, dialogue, quests and story (155)
 
 - **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -1410,6 +1455,18 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on impacts for quests and story stuff and anything else, I authorise you to make moderate changes to the bits of story and quests affecting those places."
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
   - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
+- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
+  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
+  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
+- **tree-minders-know-nothing-of-dreamers** recorded as: "No tree-minder knows of the dreamers; the face of the reveal at the gate is Cuts-the-Old-Knot"
+  - 2026-11-17; story/design/owner-bar.md:353; story/design/owner-bar.md; owner, #75
+  - holds the agent to: no tree-minder's talk shows knowledge of the dreamers.
+- **B-no-companions** "no companions anywhere"
+  - 2026-08-26; docs/rulings-index.jsonl:490; owner decisions, 2026-08-26, "all three as recommended" (ESA 0028); docs/research/writing/owner-rulings-on-factions.md:213
+  - holds the agent to: nobody joins the player as companion or follower.
+- **P-main-quest-destinations-stand** "Also forgot something really important: I already reviewed and signed off the main quest storyline. I am fine with the early couple of weirs being reauthored as discussed but I don't want the other later main quest locations reauthored or changed. The minor places you pass through or by can be (as long as they still deliver what's needed, like boat services and whatever) but the actual destinations should not be / Similar for the major faction places too but not quite the same, I haven't signed [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a main quest's destination is never reauthored or renamed; a place passed through keeps what the quest needs of it.
 
 ## 7. Taking a kit city into the world (90)
 
@@ -1684,7 +1741,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-19; issue comments:1384; owner, #131
   - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
 
-## 8. Minor places (85)
+## 8. Minor places (89)
 
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -1941,6 +1998,18 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
   - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
+- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
+  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
+  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
+- **P-main-quest-destinations-stand** "Also forgot something really important: I already reviewed and signed off the main quest storyline. I am fine with the early couple of weirs being reauthored as discussed but I don't want the other later main quest locations reauthored or changed. The minor places you pass through or by can be (as long as they still deliver what's needed, like boat services and whatever) but the actual destinations should not be / Similar for the major faction places too but not quite the same, I haven't signed [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a main quest's destination is never reauthored or renamed; a place passed through keeps what the quest needs of it.
+- **P-place-names-grounded** "I'm also suspicious of the names being invented for some of the minor places too, what is that grounded in? Anything? Sort it"
+  - 2026-12-24; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a name comes from the map, the lore or attested words, with its derivation.
+- **P-shipwrecks-stay-shipwrecks** "Pale harvest keep it as it is now. And I don't think shipwrecks massively need reauthoring as part of the minor places work, maybe a bit of tweaking if there are interesting things we can build about the seabed or rock formations or attached underwater caves or whatever that will make them interesting, but I do like shipwrecks so I don't want to get rid of them totally. I guess a couple could be overhauled and replaced if the author comes up with some particularly great ideas though / well... [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:504; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: the Pale Harvest stands as it is; a wreck stays a wreck.
 
 ## 9. Music and sound (10)
 
@@ -1975,7 +2044,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; docs/owner-items.jsonl:106
   - holds the agent to: no sound stands louder against the music than Skyrim's own does.
 
-## 10. World rebuild, play machine, walks, LOD, closing (85)
+## 10. World rebuild, play machine, walks, LOD, closing (88)
 
 - **A-no-world-rebuild-unasked** recorded as: "The world rebuild is never run until the owner explicitly says so ... the ground is good and stays"
   - 2026-11-22; docs/rulings-index.jsonl:33; docs/owner-rulings.md:140
@@ -2232,8 +2301,17 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **latency-logged-by-itself** recorded as: "Latency and stream health are logged automatically; the owner never records anything by hand (2026-10-28)."
   - 2026-10-28; docs/owner-rulings.md:86
   - holds the agent to: play latency is logged by the tools; he records nothing.
+- **tick-laziness-cured-at-root** "is there a line somewhere that suggests you are allowed to do this? Fix it ... Figure out how you've been allowed to be so lazy like this and make it so it won't happen going forward"
+  - 2026-12-25; ~/.argonia/state/tick-audit-dec25.md:3; owner, chat; tick-audit-dec25.md
+  - holds the agent to: every duty the tick owes is found, given an owner and closed, by a tool that stops it being skipped.
+- **old-code-run-is-stopped** "you shouldn't have been waiting for the old one to run that long! ... that is so dumb that you let it go rather than stopping it and using the new one."
+  - 2026-12-15; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/stop-superseded-passes.md:10; memory/stop-superseded-passes.md
+  - holds the agent to: when a cure to a test or job lands, the running old-code pass is stopped and the new one started.
+- **directions-checked-by-agents** "We shouldn't have an automated tool checking against the world anyway, it won't be able to get the nuance, just have agents check against the world themselves."
+  - 2026-12-06; docs/owner-rulings.md:1840; docs/owner-rulings.md
+  - holds the agent to: directions are judged against the world by agents reading it, never by an automated judge.
 
-## 11. The lead (77)
+## 11. The lead (88)
 
 - **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25; docs/owner-rulings.md
@@ -2284,13 +2362,13 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **P-kit-fault-generalised** "Whenever you find and fix a kit fault: consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills."
   - 2026-12-23; docs/rulings-index.jsonl:482; owner, chat, 2026-12-23
   - holds the agent to: briefs ask: this kit, other kits, skill.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect." / (2026-12-24) "Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game." / (2026-12-25) "the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc." / (chat, 2026-12-25) "I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work"
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. / (2026-12-24) Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. / (2026-12-25) the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc. / (chat, 2026-12-25) I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work / (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24; #131, 2026-12-25
-  - holds the agent to: 90 is the bar for buildings inside and out, furnishing, dressing and kits only; quests, people, dialogue, routines, services, stock, the walking mesh and the rest are delivered to his specification with no known gap; authoring is perfect. For building work: no lane loops on reader marks; at each tick ask what was left at 90 and whether a second sitting is running (lead's rule). A built place at 90 or over is left alone for building; one under 90 is worked to 90, whichever place it is.
+  - holds the agent to: 90 is the bar for buildings inside and out, furnishing, dressing and kits only; quests, people, dialogue, routines, services, stock, the walking mesh and the rest are delivered to his specification with no known gap; authoring is perfect. For building work: no lane loops on reader marks; at each tick ask what was left at 90 and whether a second sitting is running (lead's rule). A built place at 90 or over is left alone for building; one under 90 is worked to 90, whichever place it is. A place with faulted rooms is not at 90, whatever its average says.
 - **L-rulings-reread-and-passed-on** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them. / Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and exterior deliverers."
   - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: the scout before each stretch of work; every brief says its sections; every agent's ledger settled before it lands.
-- **L-cloud-sessions-for-all-work-that-can** "As a general way of working for planners (get it in claude.md and wherever else): use cloud sessions for work that can be done on them. This will enable us to do more in parallel as we will be less constrained by memory and processor on the build machine." / (chat, 2026-12-25) "Also check what is currently running on the build machine and move to cloud sessions anything that can be. That is the standing rule going forward as well, so things don't queue for the build machine unless they absolutely have to"
+- **L-cloud-sessions-for-all-work-that-can** "As a general way of working for planners (get it in claude.md and wherever else): use cloud sessions for work that can be done on them. This will enable us to do more in parallel as we will be less constrained by memory and processor on the build machine. / Ok start the cloud sessions yourself rather than requiring me to do the copy pasting. Opus 5.6 medium. Make sure they access and use and obey all relevant rulings and skills. / Several sessions are waiting for you. They seem to send pictures back to you but why dont you just get them to run their own reader subagents? / (2026-12-25) Also check what is currently running on the build machine and move to cloud sessions anything that can be. That is the standing rule going forward as well, so things don't queue for the build machine unless they absolutely have to"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25
   - holds the agent to: at every tick each running or queued job is asked "can a cloud session run this?", by the measured table ~/.argonia/state/cloud-movable-jobs.md; one that can is moved; only what must queue for the build machine does.
 - **L-lead-owns-delivery-of-every-agent** "Thorn exterior agent seemed to have stopped early so I restarted it with a goal slash command. Gideon interiors says it's done. You need to be staying on top of and keeping track of all these agents! | it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power" | "Keep an eye on the approaches to "shared stuff" at various levels, reuse what's reusable, keep responsibility for the holistic overall project delivery, and get everything delivered as efficiently as possible."
@@ -2467,6 +2545,39 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **F-place-progress-chart** "On one of the artifacts, add a chart tracking each place's progress to 90%: one line for each place, all on one interactive chart, tracking numbers over time. Monitor it at every tick and if any place progress is flat then figure out why." / (2026-12-25) "The interactive chart should only be showing the first category progress to 90. Edit the interactive chart in the artifact and any rules or instructions anywhere about this bar. And give me a second interactive chart showing everywhere's progress to 100% on all the other items/categories (I.e. everything *except* the physical buildings, inside and out, and their furnishing and dressing). That needs to get to 100 for everywhere. And make the artifact more mobile friendly, I can't easily bring up the hover tooltip."
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 22:10Z; docs/owner-rulings.md; #131, 2026-12-25
   - holds the agent to: two interactive charts, one line a place, both usable by a tap on a phone: the built place to 90, everything else to 100 for every place; both read at every tick; the cause of each flat line found.
+- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
+  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
+  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
+- **P-main-quest-destinations-stand** "Also forgot something really important: I already reviewed and signed off the main quest storyline. I am fine with the early couple of weirs being reauthored as discussed but I don't want the other later main quest locations reauthored or changed. The minor places you pass through or by can be (as long as they still deliver what's needed, like boat services and whatever) but the actual destinations should not be / Similar for the major faction places too but not quite the same, I haven't signed [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a main quest's destination is never reauthored or renamed; a place passed through keeps what the quest needs of it.
+- **owed-tick-lines-are-done** "Why on earth not?"
+  - 2026-12-25; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/tick-duties-are-done-not-listed.md:8; owner, chat, on a tick reply listing what was not done; memory/tick-duties-are-done-not-listed.md
+  - holds the agent to: every owed line of a tick (long jobs, main's findings, memory, rulings ledgers, pages, gallery) goes to its owner in that tick; a reply never carries a 'not done' list.
+- **owner-call-goes-on-its-issue** "you didn't post an owner call issue like you are supposed to ... why can only I make it not you?"
+  - 2026-12-25; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/tick-duties-are-done-not-listed.md:8; owner, chat; memory/tick-duties-are-done-not-listed.md
+  - holds the agent to: a reversible call, or one his rulings settle, is decided by the lead and recorded; a hard-to-reverse one goes on its GitHub issue by owner_inbox.py --post call --on N, never only in chat.
+- **tick-laziness-cured-at-root** "is there a line somewhere that suggests you are allowed to do this? Fix it ... Figure out how you've been allowed to be so lazy like this and make it so it won't happen going forward"
+  - 2026-12-25; ~/.argonia/state/tick-audit-dec25.md:3; owner, chat; tick-audit-dec25.md
+  - holds the agent to: every duty the tick owes is found, given an owner and closed, by a tool that stops it being skipped.
+- **gallery-kept-fed** "Nothing has been updating the work in progress gallery"
+  - 2026-12-25; ~/.argonia/state/handover.md:717; owner, chat; with L-owner-sees-work-unfolding
+  - holds the agent to: the gallery is built and published at every tick, and every place, kit and furnishing brief orders plenty of pictures added as the agent goes.
+- **open-cards-worked-in-parallel** "yes I did mean do as much as possible in parallel for everything from open cards. The point is that the whole main quest isn't supposed to be an open card, only up to the end of quest 7 (I think), the pale harvest one"
+  - 2026-12-25; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/scope-ends-at-main-quest-7.md:15; owner, chat; memory/scope-ends-at-main-quest-7.md
+  - holds the agent to: every open card inside the scope is worked at once, cloud sessions included; nothing for quests 8 to 19.
+- **cloud-list-shows-active-only** "clean up the cloud sessions you create once they're completed, there are a bunch that have finished that are clogging up my "scheduled" list, I only want to see the active ones there"
+  - 2026-12-24; ~/.argonia/state/cloud-sessions-owed.md:100; owner, chat; cloud-sessions-owed.md
+  - holds the agent to: a finished scheduled task is re-used for the next piece of work before any new one is made.
+- **old-code-run-is-stopped** "you shouldn't have been waiting for the old one to run that long! ... that is so dumb that you let it go rather than stopping it and using the new one."
+  - 2026-12-15; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/stop-superseded-passes.md:10; memory/stop-superseded-passes.md
+  - holds the agent to: when a cure to a test or job lands, the running old-code pass is stopped and the new one started.
+- **sub-report-checked-before-relayed** "where have you got that from? genuinely answer that question / I don't particularly believe your unevidenced assertions"
+  - 2026-12-14; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/check-a-sub-report-before-relaying.md:13; memory/check-a-sub-report-before-relaying.md
+  - holds the agent to: a sub-agent's 'cannot', 'fails' or 'exempt' is checked against his rulings, the tool and the files before he hears it.
+- **studio-taste-edits-never-rules** recorded as: "Lessons from fault edits land in the skill as their own revertible commit; taste edits never become rules."
+  - 2026-11-09; docs/owner-rulings.md:552; docs/owner-rulings.md
+  - holds the agent to: learn fault lessons from his studio edits; a taste edit never becomes a rule.
 
 ## 12. Stock and goods (36)
 
@@ -2585,61 +2696,70 @@ What a person sells, wears, stores, gives or leaves lying, in a place, a kit's r
 
 ## Likely being broken now
 
-Read at 10:10Z on 24 December 2026.
+Read at 18:00Z on 25 December 2026. Chart figures are `python3 tooling/place_progress.py show` at that time; tick lines are `~/.argonia/state/tick-readings/tick-20261225-1740.txt`.
 
-- [MEASURED] **furnishing, people, Thorn intake**: every interior serves the player: plain homes are down to Gideon 23%, Tsonac 22%, Thorn 24%, and 129 gives are still owed to the rooms (handover.md, 09:30Z; `~/.argonia/state/interiors-owed/`).
-- [MEASURED] **lead, minor places**: each place is a discovery: 18 of the Atlas's 271 files changed when it was made again, so the minor places' text is largely as it was (handover.md, 09:42Z); agent ac6dadfc24a52cb6e is rewriting it.
-- [MEASURED] **cloud session Tsonac interior (PR 4)**: its branch has not moved for 483 minutes (cloud_sessions.sh, 10:09Z); a local agent has taken its work over (a1c6f588cf35afd42).
-- [MEASURED] **lead**: the rows above whose name has no capital letter in front come from his issue comments and other records and have no row in `docs/rulings-index.jsonl`, so the `rulings-reader` cannot return them for an order.
-- [MEASURED] **furnishing (a562d)**: Thorn 91 and Gideon 61 rooms were placed with no stills (handover.md:567); the study loop and "prove it once" ask that results are looked at.
-- [MEASURED] **furnishing**: Gideon outdoors: 13 of 44 final stills read; 31 owed (handover.md:528). 3.4 things within 5 m of a door against Solitude 1.7 (exteriors-dec23.md).
-- [MEASURED] **furnishing and room sessions**: under the bar: Gideon CoastHold 38 against Skyrim rooms 63 (reader-calibration-dec24.md); 27 to 48 models a room against about 80 (handover.md:522).
-- [MEASURED] **kits, Gideon kit session (PR 9), lead**: cost above "Skyrim's own": Gideon heaviest view 3.06 M triangles, 1.6 M with every limit met, against 0.7 M; the lead set 1.6 M (handover.md:556), his to confirm. Thorn 1,913 draws (handover.md:543).
-- [MEASURED] **kits, Thorn intake, Thorn exterior (PR 6)**: eight street doors walled over by their own house and four basins with no water, now with the kits lane; doorsteps, streets and the fort's cell with furnishing (thorn-intake-dec24.md; handover.md, 09:07Z).
-- [MEASURED] **people, furnishing**: Gideon promises open: 54 beds, containers and the store key, forge, workbench, alchemy lab, shrine, cooking pot, p006, p008 (people-dec24.md).
-- [MEASURED] **furnishing, Gideon kit session, lead**: Gideon's spice market stalls and three serpents owed (handover.md, 09:12Z).
-- [MEASURED] **music (ended)**: no piece passes every measured trait; both Tsonac hall pieces are major where Skyrim halls are minor (handover.md:559). Under "iterate to the bar" this is not for his ear yet.
-- [MEASURED] **main quest**: MN07 written, not built: 13 spots unset (people-dec24.md second set). Goal asks to the departure from Thorn.
-- [SUSPECTED] **Urvyn, Nenria drafters**: every-interior and place-give rulings were written after their briefs; both were asked at 10:00Z where they stand (handover.md, 09:59Z).
+- [MEASURED] **furnishing, place drafters**: under 90 for the built place (P-places-to-ninety-percent): Castle Giovesse 83.3 (furnishing 70), Fort Thornmoth 80.0 (furnishing 60), Thorn 87.7 (rooms 88, furnishing 83), Coldbrine Mine 89.3 (furnishing 88) (docs/place-progress/).
+- [MEASURED] **lead, furnishing**: Tsonac (90.0, furnishing 78) and Gideon (91.0, furnishing 85) are stated at or over 90 while rooms are thin from a known fault; "a place with faulted rooms is not at 90" (I-rooms-as-full-as-skyrims-walls-designed). Gideon has 29 of 60 rooms done; Ruction Hall covers 3% of floor against Skyrim's 19% (~/.argonia/state/furnish-density-gideon.md). The furnishing agent was ordered at 17:55Z to restate both (handover.md); not yet restated.
+- [MEASURED] **furnishing**: ~/.argonia/state/furnish-density-others.md still excuses rooms by their use (Ruction Hall, Salt Hold, Giovesse Gaol and Outshut 3, South Watch cellar passage, Hist-Deek room of hands, Ysan drowned hall), and South Watch, Hist-Deek Fen and Ysan are stated at 90 furnishing; ordered to be measured and dressed at 17:55Z, not yet shown done. Ysan's drowned hall is not in that order (I-rooms-as-full).
+- [MEASURED] **lead, furnishing**: the same file's "Decision, 25 Dec 17:40" leaves 27 Gideon rooms under Skyrim's figure because "the city [is] over 90"; his later words that day require every room to be as full as Skyrim's of its kind (I-rooms-as-full-as-skyrims-walls-designed).
+- [MEASURED] **outdoor dressing, place drafters**: Gideon's streets are bare (his still), yet its outside is stated at 90; about half of Blackwood Way and Castle Road is in no dressed space, and Thorn has 10,008 m2 of walked ground in no space (~/.argonia/state/outdoor-dressing-dec25.md). No other place's streets have been judged against Bethesda's.
+- [MEASURED] **place drafters (Thorn, fort, Coldbrine), people**: everything else must be 100 with no known gap: Coldbrine 66.2 (walking mesh 20, routines 50, not on main), Fort Thornmoth 69.1 (life 0, stock 60, routines 67, law 75, lights not known), Thorn 75.7 (life 0, routines 67, walking mesh 80, lights not known).
+- [MEASURED] **people, lead**: the eight are short of 100 on walking mesh or ground at Gideon, Giovesse and South Watch (90), Giovesse doors 89, Urvyn talk 90; Nenria 88.9 (show).
+- [MEASURED] **place lanes**: owed known gaps: waterline rows Gideon 304, Giovesse 89, South Watch 6, Tsonac 2, kit_banks rows, Gideon's 25 stale street blocks (~/.argonia/state/process-dec25.md); main's findings on Gideon, South Watch, Thorn, Helstrom, Nenria, Tsonac, 17 groups unassigned (mains-findings-1449.txt, tick line `mains_findings`).
+- [MEASURED] **lead**: owed tick lines at 17:40Z: 4 long jobs unchallenged (thorn-c5 139 min), 7 cards whose agent ended (30 h), 1 memory line, 17 mains findings, 7 rulings ledgers, 18 place lines, 2 gallery lines (tick reading) (owed-tick-lines-are-done).
+- [MEASURED] **lead**: over 24 ticks to 17:40Z no duty was ever recorded as assigned, AWS and Claude usage were never reported, lead-rulings.md was not read whole after compaction, and rulings-reader was not asked before orders since the compaction (~/.argonia/state/tick-audit-dec25.md). The assign-and-close tool is ordered, not landed.
+- [MEASURED] **lead, cloud sessions**: no cloud session list was run after 15:12Z and eleven kit sessions have been quiet for hours (handover.md 18:10Z; L-lead-owns-delivery-of-every-agent); the ordered ~/.argonia/state/cloud-kit-owed-dec25.md does not exist at 18:00Z.
+- [MEASURED] **lead, Marshgate and Coldbrine drafter**: gallery: 5 pictures not on his page (fort 4, Thorn 1), none from abea3420ab2637093 in 2 h (tick line `gallery`; gallery-kept-fed).
+- [MEASURED] **drafters**: rulings ledgers unsettled: coldbrine 452 rows, marshgate 452, thorn-intake 237, fort-thornmoth 191, ysan 137; none for ysan-land or ysan-land2 (tick line `rulings`; L-rulings-reread-and-passed-on).
+- [MEASURED] **process**: today's words on owed tick lines, owner calls and the gallery have no row in docs/rulings-index.jsonl, so rulings-reader cannot return them (CLAUDE.md: every ruling indexed the day it is made).
+- [SUSPECTED] **lead**: the Thorn id files "for the owner's call" (handover.md 15:05Z, ysan-now.md) and the river bank edge held back from him have no owner call on an issue that was found (owner-call-goes-on-its-issue).
+- [SUSPECTED] **furnishing**: "Parallelize per place" (I-rooms-as-full): room furnishing for Gideon, Giovesse, the fort and Coldbrine still runs through one furnishing agent, a5d2c59012bd934c6 (roles in the tick's place lines).
+- [SUSPECTED] **lead**: the frame rate target of Helstrom and Jal-Veesa (P-frame-rate-of-helstrom-first-time) has no live owner: card ask:chat-1224-frame-rates belongs to an ended agent (tick line `ended`).
+
 
 ## Read in full
 
-Every line below was read on 24 December 2026 by nine readers, and each part's rows file ends on the part's last line (`rulings_ledger.py covered`). His issue comments are his 154 from 28 October to 23 December 2026.
+Every line below was read on 25 December 2026 by ten readers, and each part's rows file ends on the part's last line (`rulings_ledger.py covered`). No source failed to read.
 
 - docs/owner-rulings.md 1-462
 - docs/owner-rulings.md 463-897
 - docs/owner-rulings.md 898-1381
 - docs/owner-rulings.md 1382-1802
-- docs/owner-rulings.md 1803-1875
-- docs/owner-rulings.md 1876-1931
-- docs/owner-rulings.md 1932-2070
-- docs/owner-rulings.md 2071-2313
-- docs/owner-rulings.md 2314-2375; docs/rulings-index.jsonl 1-33
-- docs/rulings-index.jsonl 34-104
-- docs/rulings-index.jsonl 105-172
-- docs/rulings-index.jsonl 173-244
-- docs/rulings-index.jsonl 245-296
-- docs/rulings-index.jsonl 297-335
-- docs/rulings-index.jsonl 336-375
-- docs/rulings-index.jsonl 376-433
-- docs/rulings-index.jsonl 434-489; story/design/owner-bar.md 1-2
-- story/design/owner-bar.md 3-407
-- story/design/owner-bar.md 408-553; newworld/places/rulings.jsonl 1-45
-- newworld/places/rulings.jsonl 46-95; docs/research/writing/owner-rulings-on-factions.md 1-79
-- docs/research/writing/owner-rulings-on-factions.md 80-404; CLAUDE.md 1-41
-- CLAUDE.md 42-93; docs/skill-fixes.md 1-45; docs/owner-items.jsonl 1-54
+- docs/owner-rulings.md 1803-1876
+- docs/owner-rulings.md 1877-1932
+- docs/owner-rulings.md 1933-2069
+- docs/owner-rulings.md 2070-2311
+- docs/owner-rulings.md 2312-2481
+- docs/owner-rulings.md 2482-2490; docs/rulings-index.jsonl 1-58
+- docs/rulings-index.jsonl 59-128
+- docs/rulings-index.jsonl 129-191
+- docs/rulings-index.jsonl 192-272
+- docs/rulings-index.jsonl 273-316
+- docs/rulings-index.jsonl 317-352
+- docs/rulings-index.jsonl 353-401
+- docs/rulings-index.jsonl 402-449
+- docs/rulings-index.jsonl 450-501
+- docs/rulings-index.jsonl 502-509; story/design/owner-bar.md 1-299
+- story/design/owner-bar.md 300-568; newworld/places/rulings.jsonl 1-11
+- newworld/places/rulings.jsonl 12-77
+- newworld/places/rulings.jsonl 78-107; docs/research/writing/owner-rulings-on-factions.md 1-118
+- docs/research/writing/owner-rulings-on-factions.md 119-404; CLAUDE.md 1-54
+- CLAUDE.md 55-94; docs/skill-fixes.md 1-51; docs/owner-items.jsonl 1-54
 - docs/owner-items.jsonl 55-213
 - docs/owner-items.jsonl 214-386
-- docs/owner-items.jsonl 387-421; newworld/places/gideon/rulings.jsonl 1-4; newworld/places/helstrom/rulings.jsonl 1-23; newworld/places/imperial-ruin-m25-m85/rulings.jsonl 1-2; newworld/places/imperial-ruin-m7-m61/rulings.jsonl 1-1; newworld/places/jal-veesa/rulings.jsonl 1-7; newworld/places/outpost-m11-m63/rulings.jsonl 1-3; newworld/places/outpost-m13-m65/rulings.jsonl 1-10; newworld/places/outpost-m6-m66/rulings.jsonl 1-6; newworld/places/proving-ground/rulings.jsonl 1-5; newworld/places/tribal-camp-m2-m68/rulings.jsonl 1-7; memory/MEMORY.md 1-96
-- memory/MEMORY.md 97-113; memory/a-place-draft-is-a-draft.md 1-12; memory/agent-comments-trigger-false-wakes.md 1-15; memory/agents-wait-in-the-foreground.md 1-12; memory/an-old-ruling-may-be-overruled.md 1-17; memory/ask-how-bethesda-did-it.md 1-21; memory/builders-furnish-as-they-build.md 1-12; memory/cancel-spot-request-terminates-stopped-instance.md 1-18; memory/chain-end-wakes-via-pending-file.md 1-11; memory/challenge-every-full-rebuild-claim.md 1-12; memory/check-a-sub-report-before-relaying.md 1-15; memory/close-owner-issues-immediately.md 1-15; memory/commit-by-path-not-am.md 1-19; memory/commit-guard-override-standing-permission.md 1-12; memory/confirm-on-the-owners-issue-at-the-close.md 1-15; memory/core-blocks-engine-saves-after-load.md 1-11; memory/crons-survive-resumes.md 1-12; memory/cure-and-prevent-in-one-order.md 1-17; memory/design-rounds-iterate-to-the-bar.md 1-17; memory/dialogue-written-once-no-reviews.md 1-12; memory/disk-review-unasked.md 1-15; memory/do-not-overuse-names.md 1-12; memory/docs-whole-as-current-truth.md 1-15; memory/done-line-watch-at-projection-tick.md 1-15; memory/doors-are-part-of-their-building.md 1-17; memory/every-interior-serves-the-player.md 1-15; memory/eyes-and-hands-before-pipelines.md 1-16; memory/fable-writes-the-overall-story.md 1-12; memory/failed-check-needs-a-change.md 1-19
-- memory/failed-check-needs-a-change.md 20-21; memory/faults-for-the-owner-say-where-to-look.md 1-12; memory/follow-on-work-is-no-excuse.md 1-17; memory/furnishing-is-automated-not-hand-placed.md 1-12; memory/game-machine-standing-permission.md 1-15; memory/geometry-not-bounding-boxes.md 1-14; memory/gideon-walk-fewest-shapes-and-film.md 1-15; memory/goal-hook-loop-burns-allowance.md 1-12; memory/handover-lists-skill-rows-awaiting-his-check.md 1-15; memory/keeps-only-literal.md 1-19; memory/kit-faults-are-generalised.md 1-12; memory/kit-labels-are-not-his-words.md 1-12; memory/kits-are-opus-to-change.md 1-15; memory/landing-is-one-attempt.md 1-12; memory/lanes-and-models.md 1-17; memory/lead-guides-lanes-throughout.md 1-12; memory/lead-is-never-the-bottleneck.md 1-15; memory/lead-no-scope-creep-in-orders.md 1-17; memory/lead-owns-the-cloud-sessions.md 1-15; memory/long-jobs-run-once.md 1-20; memory/loops-must-converge.md 1-21; memory/make-the-tool-change.md 1-12; memory/never-ask-to-resize-the-build-machine.md 1-12; memory/never-ask-when-unattended.md 1-15; memory/never-claim-about-skyrim-unmeasured.md 1-19; memory/never-disable-the-idle-stop-alarm.md 1-12; memory/never-edit-a-running-script.md 1-18; memory/never-hold-work-on-the-owner.md 1-17; memory/never-relabel-a-build-stamp.md 1-15; memory/no-context-caps-on-agents.md 1-15; memory/no-fixed-cap-on-parallel-work.md 1-12; memory/no-guessed-times.md 1-10
-- memory/no-guessed-times.md 11-17; memory/no-in-a-line-filler.md 1-15; memory/no-next-steps-left-written-up.md 1-14; memory/no-status-comments-on-issues.md 1-12; memory/no-whole-redraft-for-a-small-change.md 1-14; memory/nothing-heavy-beside-a-rebuild.md 1-18; memory/one-agent-owns-a-place.md 1-18; memory/one-agent-per-set-of-tasks.md 1-12; memory/owner-calls-as-issues.md 1-17; memory/owner-calls-only-what-changes-a-story.md 1-15; memory/owner-compares-by-cards.md 1-15; memory/owner-issue-replies-watch.md 1-19; memory/owner-prose-spell-it-out.md 1-16; memory/owner-rulings-2026-11-22-working.md 1-19; memory/owner-wants-critical-planning.md 1-15; memory/place-agents-run-without-a-length-limit.md 1-12; memory/place-the-way-the-kit-places.md 1-17; memory/places-to-ninety-percent.md 1-12; memory/placing-tool-on-opus-5-6-medium.md 1-12; memory/plain-words-for-process.md 1-17; memory/preserve-owner-wording-in-phase-plans.md 1-12; memory/proposals-start-from-the-plan.md 1-12; memory/question-every-capture.md 1-12; memory/read-all-owner-rulings-on-quests.md 1-12; memory/read-his-comments-whole-before-ordering.md 1-12; memory/read-issue-comments-directly.md 1-16; memory/read-stills-cold.md 1-15; memory/readers-do-not-rule-on-look.md 1-15; memory/record-and-recall-owner-rulings.md 1-15; memory/records-never-stale.md 1-14; memory/reflect-on-the-approach.md 1-11
-- memory/reflect-on-the-approach.md 12-12; memory/rejected-step-means-skip-not-stop.md 1-15; memory/replies-are-one-or-two-tokens.md 1-17; memory/reviews-weighed-by-player-impact.md 1-19; memory/rulings-spell-out-the-fix.md 1-14; memory/search-nexus-before-calling-a-gap.md 1-17; memory/shortfalls-are-not-finished.md 1-12; memory/skills-are-a-modular-routed-system.md 1-17; memory/skills-read-as-clean-recipes.md 1-15; memory/stop-superseded-passes.md 1-12; memory/studio-always-shows-latest.md 1-12; memory/template-the-load-orders-winner.md 1-15; memory/test-our-integration-not-modders-work.md 1-20; memory/the-loop-fix-all-then-update-then-walk.md 1-25; memory/tick-means-optimise.md 1-17; memory/two-gates-lanes-land-themselves.md 1-17; memory/unattended-never-waits-on-a-prompt.md 1-20; memory/usage-in-percent-and-tidy-disk.md 1-21; memory/verify-main-before-deleting-lane-branch.md 1-15; memory/walk-lessons-go-into-place-skills.md 1-12; memory/walk-routes-count-by-their-pieces.md 1-12; memory/walkers-fight-only-by-console.md 1-11; memory/walks-by-agents-by-hand.md 1-26; memory/walks-check-the-work-and-reopen-its-card.md 1-12; memory/what-not-to-flag-to-the-owner.md 1-18; handover.md 454-455
-- handover.md 456-542
-- handover.md 543-581
-- issue comments 1-452
-- issue comments 453-804
+- docs/owner-items.jsonl 387-427; newworld/places/gideon/rulings.jsonl 1-4; newworld/places/helstrom/rulings.jsonl 1-23; newworld/places/imperial-ruin-m25-m85/rulings.jsonl 1-2; newworld/places/imperial-ruin-m7-m61/rulings.jsonl 1-1; newworld/places/jal-veesa/rulings.jsonl 1-7; newworld/places/outpost-29-m66/rulings.jsonl 1-1; newworld/places/outpost-m11-m63/rulings.jsonl 1-4; newworld/places/outpost-m13-m65/rulings.jsonl 1-10; newworld/places/outpost-m6-m66/rulings.jsonl 1-7; newworld/places/proving-ground/rulings.jsonl 1-5; newworld/places/shipwreck-33-m67/rulings.jsonl 1-1; newworld/places/tribal-camp-m2-m68/rulings.jsonl 1-7; newworld/places/ysan/rulings.jsonl 1-1; memory/MEMORY.md 1-56
+- memory/MEMORY.md 57-120; memory/a-place-draft-is-a-draft.md 1-12; memory/agent-comments-trigger-false-wakes.md 1-15; memory/agents-wait-in-the-foreground.md 1-12; memory/an-old-ruling-may-be-overruled.md 1-17; memory/ask-how-bethesda-did-it.md 1-21; memory/builders-furnish-as-they-build.md 1-12; memory/cancel-spot-request-terminates-stopped-instance.md 1-18; memory/chain-end-wakes-via-pending-file.md 1-11; memory/challenge-every-full-rebuild-claim.md 1-12; memory/check-a-sub-report-before-relaying.md 1-15; memory/close-owner-issues-immediately.md 1-15; memory/cloud-sessions-for-parallel-work.md 1-14; memory/commit-by-path-not-am.md 1-19; memory/commit-guard-override-standing-permission.md 1-12; memory/confirm-on-the-owners-issue-at-the-close.md 1-15; memory/core-blocks-engine-saves-after-load.md 1-11; memory/crons-survive-resumes.md 1-12; memory/cure-and-prevent-in-one-order.md 1-17; memory/design-rounds-iterate-to-the-bar.md 1-17; memory/dialogue-written-once-no-reviews.md 1-12; memory/disk-review-unasked.md 1-15; memory/do-not-overuse-names.md 1-12; memory/docs-whole-as-current-truth.md 1-15; memory/done-line-watch-at-projection-tick.md 1-15
+- memory/doors-are-part-of-their-building.md 1-17; memory/every-interior-serves-the-player.md 1-15; memory/eyes-and-hands-before-pipelines.md 1-16; memory/fable-writes-the-overall-story.md 1-12; memory/failed-check-needs-a-change.md 1-21; memory/faults-for-the-owner-say-where-to-look.md 1-12; memory/follow-on-work-is-no-excuse.md 1-17; memory/furnishing-is-automated-not-hand-placed.md 1-12; memory/game-machine-standing-permission.md 1-15; memory/geometry-not-bounding-boxes.md 1-14; memory/gideon-walk-fewest-shapes-and-film.md 1-15; memory/goal-hook-loop-burns-allowance.md 1-12; memory/handover-lists-skill-rows-awaiting-his-check.md 1-15; memory/keeps-only-literal.md 1-19; memory/kit-faults-are-generalised.md 1-12; memory/kit-labels-are-not-his-words.md 1-12; memory/kits-are-opus-to-change.md 1-15; memory/landing-is-one-attempt.md 1-12; memory/lanes-and-models.md 1-17; memory/lead-guides-lanes-throughout.md 1-12; memory/lead-is-never-the-bottleneck.md 1-15; memory/lead-no-scope-creep-in-orders.md 1-19; memory/lead-owns-the-cloud-sessions.md 1-15; memory/long-jobs-run-once.md 1-20; memory/loops-must-converge.md 1-21; memory/main-quest-destinations-are-signed-off.md 1-17; memory/make-the-tool-change.md 1-12; memory/minor-places-physical-wonder-lore-grounded.md 1-11; memory/never-ask-to-resize-the-build-machine.md 1-7
+- memory/never-ask-to-resize-the-build-machine.md 8-12; memory/never-ask-when-unattended.md 1-15; memory/never-claim-about-skyrim-unmeasured.md 1-19; memory/never-disable-the-idle-stop-alarm.md 1-12; memory/never-edit-a-running-script.md 1-18; memory/never-hold-work-on-the-owner.md 1-17; memory/never-relabel-a-build-stamp.md 1-15; memory/no-context-caps-on-agents.md 1-15; memory/no-fixed-cap-on-parallel-work.md 1-12; memory/no-guessed-times.md 1-17; memory/no-in-a-line-filler.md 1-15; memory/no-next-steps-left-written-up.md 1-14; memory/no-room-bare-by-its-use.md 1-12; memory/no-status-comments-on-issues.md 1-12; memory/no-whole-redraft-for-a-small-change.md 1-14; memory/nothing-heavy-beside-a-rebuild.md 1-18; memory/one-agent-owns-a-place.md 1-18; memory/one-agent-per-set-of-tasks.md 1-12; memory/owner-calls-as-issues.md 1-17; memory/owner-calls-only-what-changes-a-story.md 1-15; memory/owner-compares-by-cards.md 1-15; memory/owner-issue-replies-watch.md 1-19; memory/owner-prose-spell-it-out.md 1-16; memory/owner-rulings-2026-11-22-working.md 1-19; memory/owner-wants-critical-planning.md 1-15; memory/place-agents-run-without-a-length-limit.md 1-12; memory/place-builders-make-rock-and-cliff-kits.md 1-11; memory/place-the-way-the-kit-places.md 1-17; memory/places-to-ninety-percent.md 1-15; memory/placing-tool-on-opus-5-6-medium.md 1-11
+- memory/placing-tool-on-opus-5-6-medium.md 12-12; memory/plain-words-for-process.md 1-17; memory/preserve-owner-wording-in-phase-plans.md 1-12; memory/proposals-start-from-the-plan.md 1-12; memory/question-every-capture.md 1-12; memory/read-all-owner-rulings-on-quests.md 1-12; memory/read-his-comments-whole-before-ordering.md 1-12; memory/read-issue-comments-directly.md 1-16; memory/read-stills-cold.md 1-15; memory/readers-do-not-rule-on-look.md 1-15; memory/record-and-recall-owner-rulings.md 1-15; memory/records-never-stale.md 1-14; memory/reflect-on-the-approach.md 1-12; memory/rejected-step-means-skip-not-stop.md 1-15; memory/replies-are-one-or-two-tokens.md 1-17; memory/reviews-weighed-by-player-impact.md 1-19; memory/rulings-spell-out-the-fix.md 1-14; memory/scope-ends-at-main-quest-7.md 1-17; memory/search-nexus-before-calling-a-gap.md 1-17; memory/shortfalls-are-not-finished.md 1-12; memory/skills-are-a-modular-routed-system.md 1-17; memory/skills-read-as-clean-recipes.md 1-15; memory/stop-superseded-passes.md 1-12; memory/studio-always-shows-latest.md 1-12; memory/template-the-load-orders-winner.md 1-15; memory/test-our-integration-not-modders-work.md 1-20; memory/the-loop-fix-all-then-update-then-walk.md 1-25; memory/tick-duties-are-done-not-listed.md 1-12; memory/tick-means-optimise.md 1-17; memory/two-gates-lanes-land-themselves.md 1-6
+- memory/two-gates-lanes-land-themselves.md 7-17; memory/unattended-never-waits-on-a-prompt.md 1-20; memory/usage-in-percent-and-tidy-disk.md 1-21; memory/verify-main-before-deleting-lane-branch.md 1-15; memory/walk-lessons-go-into-place-skills.md 1-12; memory/walk-routes-count-by-their-pieces.md 1-12; memory/walkers-fight-only-by-console.md 1-11; memory/walks-by-agents-by-hand.md 1-26; memory/walks-check-the-work-and-reopen-its-card.md 1-12; memory/what-not-to-flag-to-the-owner.md 1-18; handover.md 438-486
+- handover.md 487-577
+- handover.md 578-642
+- handover.md 643-714
+- handover.md 715-715; issue comments 1-450
+- issue comments 451-804
 - issue comments 805-1191
 - issue comments 1192-1605
-- issue comments 1606-1640
-- Found by the readers and left off the list, since each is a settled one-off, is about a place outside this work, or is overtaken by a later ruling: S-nesh-runners-room, D-street-signs-case-by-case, S-local-map-door-names-no-city-guide, P-tree-minders-hall-panes-opaque, P-helstrom-safe-house-trapdoor, P-helstrom-market-cave-public, P-helstrom-south-gate-calm-creatures-removed, P-helstrom-f086-later, P-helstrom-f091-fixed-now, P-helstrom-f103-fixed-now, P-outpost-m13-f024-fixed-now, G-relief-proving-ground-is-no-place, D-128-closed, D-helstrom-signs-xanmeer-arm.
+- issue comments 1606-1651
+- Found by the readers and left off the list, each a settled one-off, about a place outside this work, or overtaken by a later ruling: S-nesh-runners-room, D-street-signs-case-by-case, S-local-map-door-names-no-city-guide, P-tree-minders-hall-panes-opaque, P-helstrom-safe-house-trapdoor, P-helstrom-market-cave-public, P-helstrom-south-gate-calm-creatures-removed, P-helstrom-f086-later, P-helstrom-f091-fixed-now, P-helstrom-f103-fixed-now, P-outpost-m13-f024-fixed-now, G-relief-proving-ground-is-no-place, D-128-closed, D-helstrom-signs-xanmeer-arm (his #131 item 17, a done order), K-teel-fen-figures-measured-not-remade (Teel-Fen is outside this work), D-spell-crafting-dropped, D-main-menu-covers-the-screen, D-menu-talon-and-im-fell, D-menu-cream-proper-case (menu work, no place). Gone from the index and from the list's rules: E-whole-main-quest-delivered (replaced by E-main-quest-to-the-end-of-quest-7).
+- Non-index rows (his items, comments, memory files, prose records) not listed: each is covered by a listed rule, is an order for one piece of work, or is about one place outside this work.
