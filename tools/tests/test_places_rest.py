@@ -29,6 +29,7 @@ def test_a_jar_on_its_base_rests_and_one_on_its_corner_does_not():
 
 def test_a_flat_thing_set_as_used_is_not_turned():
     assert rest.judge(box(100, 6, 80), "ALPAFenceWoven01") is None
+    assert rest.judge(box(100, 3, 8, np.pi / 2), "PI_ArgonianFishSpear") is None        # a spear stood in its corner
 
 
 def test_the_rest_pose_lays_a_fish_on_its_side():

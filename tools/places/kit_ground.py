@@ -6,6 +6,7 @@ world's own LAND points (`terrain-applied.npz`: X, Y world units, applied metres
 
 Every cell the patch touches is given to exactly one place, the one whose pin is nearest the cell's middle, so no cell
 is overridden by two places' LAND records; a vertex on the edge of two cells is written in both with the same change.
+A cell that a kit place outside the run holds stays that place's, and our edge beside it takes its heights (`beside`).
 
     python -m tools.places.kit_ground <terrain-applied.npz> --pin gideon X Y --pin giovesse X Y ... [--write]
 """
@@ -63,6 +64,42 @@ def held_cells(pins: dict, places: Path | None = None) -> dict[tuple[int, int], 
             if r.get("by") == "kit":
                 seen.setdefault(tuple(r["cell"]), set()).add(p)
     return {c: next(iter(h)) for c, h in seen.items() if len(h) == 1}
+
+
+def beside(got: dict[str, list[dict]], places: Path | None = None) -> tuple[dict[str, list[dict]], dict]:
+    """`got` fitted to the kit places of this tree that are no part of the run: a cell one of them holds by its kit rows
+    is left to it, and a vertex on the line with such a cell takes that place's height there, in every cell of ours that
+    holds it. Returns the rows and {cell left out: the place that holds it}."""
+    from tools.places.draft.landshare import _read, summed
+    theirs, z = {}, {}
+    for f in sorted((places or ROOT / "newworld" / "places").glob("*/land.jsonl")):
+        if f.parent.name in got:
+            continue
+        rows = _read(f)
+        cells = {tuple(r["cell"]) for r in rows if r.get("by") == "kit"}
+        theirs |= {c: f.parent.name for c in cells}
+        for cx, cy in cells:       # the whole rim of a cell they hold, nought where they change nothing
+            for i in range(33):
+                for gx, gy in ((cx * 32 + i, cy * 32), (cx * 32 + i, cy * 32 + 32), (cx * 32, cy * 32 + i), (cx * 32 + 32, cy * 32 + i)):
+                    z.setdefault((gx, gy), 0.0)
+        z.update({g: v[c] for g, v in summed(rows).items() for c in v if c in cells})
+    out, left = {}, {}
+    for place, rows in got.items():
+        out[place] = []
+        for r in rows:
+            cx, cy = c = tuple(r["cell"])
+            if c in theirs:
+                left[c] = theirs[c]
+                continue
+            v = {(row, col): h for row, col, h in r["verts"]}
+            for row in range(33):
+                for col in range(33) if row in (0, 32) else (0, 32):
+                    g = (cx * 32 + col, cy * 32 + row)
+                    if g in z:
+                        v[(row, col)] = z[g]
+            if v := {k: h for k, h in v.items() if h}:
+                out[place].append({**r, "verts": [[*k, h] for k, h in sorted(v.items())]})
+    return out, left
 
 
 BAND = 8   # vertices over which the kit's height falls to our untouched ground, from the nearest grounded foot
@@ -252,6 +289,9 @@ def _run(a) -> int:
                             held=held_cells(pins))
     else:
         got = rows_by_place(z["X"], z["Y"], z["applied"], pins, held=held_cells(pins))
+    got, left = beside(got)
+    for c, p in sorted(left.items()):
+        print(f"cell {c}: {p} holds it: left to it, our edge brought to its height")
     for place, rows in got.items():
         n = sum(len(r["verts"]) for r in rows)
         print(f"{place}: {len(rows)} cells, {n} vertices changed")
