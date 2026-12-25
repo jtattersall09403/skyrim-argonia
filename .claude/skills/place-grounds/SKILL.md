@@ -142,7 +142,8 @@ through a deck's planks, a stair's treads, a fire or a bedroll. `python3 -m tool
 the grassless twin of the ground the piece stands on (the same picture, no grass, as Skyrim clears its camps; the
 place's street texture only where the ground has no twin) (`paint.jsonl`, rows `stage: bare`, `under: <ref id>`; a
 kept row of the agent's takes the twin on the next run) under every deck,
-platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool, from the piece's real triangles projected
+platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool, and every kit piece that one can walk
+inside (a hollow house, a cave's mouth: known by its triangles), from the piece's real triangles projected
 to the ground, 1 m beyond them, out to every land vertex that footprint reaches. A deck whose lowest floor stands
 higher than the tallest grass the place's land grows (measured from the grass models and their height range) shades
 nothing a player sees growing through it and gets none; nor does a piece under paint a hand laid there. A land

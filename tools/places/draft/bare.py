@@ -29,6 +29,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from functools import lru_cache
 
 import numpy as np
 
@@ -59,9 +60,38 @@ def what(row: dict, base: dict) -> str | None:
         return "fire"
     if BED.search(words):
         return "bed"
-    if DECK.search(words) and not NOT_DECK.search(words):
+    if DECK.search(words) and not NOT_DECK.search(words) or row.get("kit") and base.get("model") and walked_inside(base["model"]):
         return "deck"
     return None
+
+
+HEAD, ROOFED = 105.0, 4.0        # units a person stands under (1.5 m); square metres of floor with a roof over it
+
+
+@lru_cache(maxsize=None)
+def walked_inside(model: str) -> bool:
+    """Whether a kit's piece has a floor of its own with room to stand under its own roof (a hollow house, a cave's
+    mouth, a beast one walks through): its name says nothing, so its triangles are asked."""
+    from tools.places.look.outline import model_tris
+    T = model_tris(model)
+    if T is None or not len(T):
+        return False
+    T = np.asarray(T, float).reshape(-1, 3, 3)
+    while (big := np.abs(T - T[:, [1, 2, 0]]).max((1, 2)) > 70).any():        # a broad face is read all over, not at its middle
+        a, b, c = T[big].transpose(1, 0, 2)
+        ab, bc, ca = (a + b) / 2, (b + c) / 2, (c + a) / 2
+        T = np.concatenate([T[~big], *(np.stack(q, 1) for q in ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)))])
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    size = np.linalg.norm(n, axis=1)
+    up = n[:, 2] / np.maximum(size, 1e-9)
+    mid, floor, cell = T.mean(1), {}, lambda p: (int(p[0] // 35), int(p[1] // 35))
+    roof: dict = {}
+    for p, u, a in zip(mid, up, size / 2):
+        if u > FLAT:
+            floor.setdefault(cell(p), []).append((p[2], a))
+        if u < 0:
+            roof[cell(p)] = max(roof.get(cell(p), -1e9), p[2])
+    return sum(a for c, fs in floor.items() for z, a in fs if roof.get(c, -1e9) - z > HEAD) / 4900 >= ROOFED
 
 
 def tallest_grass(grd) -> float:

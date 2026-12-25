@@ -472,6 +472,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
      lacks). A stroke's breadth is its `size`, in units. A light kit says its ground in plain words (`want`, `ground`: "trodden dark earth"): `paint_rows` takes a
      table of those words to our keys, each chosen by looking at the texture. Only an id the world lacks takes our
      nearest, by its look against the kit's draft.
+   - Under a floor, a fire and a bed: `python -m tools.places draft bare <place>` once the pieces and furniture stand
+     (`place-grounds`, No grass through it), and again after each new kit commit.
    - Under paving: every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture
      (its GNAM list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`; no
      grassy layer above 0 on any of the 126 vertices round them). Any opacity above 0 of a grassy texture grows its

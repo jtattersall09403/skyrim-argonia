@@ -177,3 +177,16 @@ def test_a_twin_never_makes_a_seventh_texture_in_a_quadrant(tmp_path, monkeypatc
     fire = next(r for r in st.files["paint"] if r.get("under") == "p.FIRE")
     assert fire["texture"] == BARE_KEY                 # the street's grassless texture the quadrant already carries
     assert build_rule(st.files["paint"]) == {}
+
+
+def test_a_kits_piece_one_walks_inside_is_a_floor_and_a_solid_one_is_not(monkeypatch):
+    """Teel-Fen's hollow crocodile: marsh grass stood through its mud floor, for no word in its name says floor."""
+    out = lambda *a: box(*a)[:, ::-1]          # its faces look outwards, as a model's do  # noqa: E731
+    hollow = np.concatenate([out(-200, -200, 200, 200, 0, 10), out(-200, -200, 200, 200, 250, 260)])
+    low = np.concatenate([out(-200, -200, 200, 200, 0, 10), out(-200, -200, 200, 200, 90, 100)])
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: {"h.nif": hollow, "l.nif": low, "s.nif": out(-200, -200, 200, 200, 0, 300)}.get(m))
+    bare.walked_inside.cache_clear()
+    kind = lambda m, **r: bare.what({"kind": "static", "base": "b", **r}, {"edid": "ArgoniaKitBeast", "model": m})  # noqa: E731
+    assert [kind(m, kit={"id": "x"}) for m in ("h.nif", "l.nif", "s.nif")] == ["deck", None, None]
+    assert kind("h.nif") is None          # a carried piece is known by its maker's name for it
+    bare.walked_inside.cache_clear()
