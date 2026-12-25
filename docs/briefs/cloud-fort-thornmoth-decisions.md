@@ -41,3 +41,14 @@
 - **Two walks take half an hour.** At two in the afternoon Ozrik-Jei and Pip-Tzar change places between the west gate and the jetty,
   31 and 33 game minutes by the life check's measure. It is a note of that check, not a fault.
 - **The `patrol` rows are as they were.** No routine has a patrol stop, so the build does not read them.
+
+### 2. Goods
+
+- **Trades: salvage.** The leftover Legion steel of the fort's own economy note. The good "ironwork" is bog iron forged by one of our
+  smiths, so it is not what the quartermaster's trade rests on.
+- **Needs: saltrice, and timber and stone.** The fort's own economy note says nothing of what it needs. Two neighbours' economy notes do:
+  the fort sends rice to Marshgate Watch and grows none, and Cutbank Camp sends it boards. Each row carries that note's words and cites it.
+- **Makes: no row.** No note says that the fort makes a thing to sell. Moon sugar has no row either: it is not one of the 18 goods.
+- **`stock.rules` reads 1 here, before the change and after it, and it is this machine's fault.** The break is the rule `useful`,
+  which looks up each item's type in the catalogue of the game's files. There are none here, so almost every seller of Thorn, Gideon
+  and Helstrom reads as useless too. The other rules read 0, and the rows that `useful` reads were not changed.
