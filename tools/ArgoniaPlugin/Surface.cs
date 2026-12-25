@@ -175,13 +175,13 @@ static class Surface
     internal static P3Float Add(P3Float a, P3Float b) => new(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
     internal static P3Float Mul(float[] m, P3Float v, float s) => new(s * (m[0] * v.X + m[1] * v.Y + m[2] * v.Z), s * (m[3] * v.X + m[4] * v.Y + m[5] * v.Z), s * (m[6] * v.X + m[7] * v.Y + m[8] * v.Z));
 
-    // A ref's rotation (Skyrim: radians, applied Z then Y then X, i.e. world = Rz * Ry * Rx; we need its inverse to bring
-    // the probe into model space).
+    // A ref's rotation, as tools/places/xform.py proves it on the game's data: radians, each clockwise about its axis, the
+    // Z turn first, then Y, then X: world = Rx(-x) * Ry(-y) * Rz(-z) * local. Its inverse brings a probe into model space.
     internal static float[] RefRot(P3Float r)
     {
         float cx = MathF.Cos(-r.X), sx = MathF.Sin(-r.X), cy = MathF.Cos(-r.Y), sy = MathF.Sin(-r.Y), cz = MathF.Cos(-r.Z), sz = MathF.Sin(-r.Z);
         float[] X = [1, 0, 0, 0, cx, -sx, 0, sx, cx], Y = [cy, 0, sy, 0, 1, 0, -sy, 0, cy], Z = [cz, -sz, 0, sz, cz, 0, 0, 0, 1];
-        return M(M(Z, Y), X);
+        return M(M(X, Y), Z);
     }
     static float[] M(float[] a, float[] b)
     {

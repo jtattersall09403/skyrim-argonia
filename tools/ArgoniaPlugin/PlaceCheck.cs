@@ -111,6 +111,11 @@ static class PlaceCheck
         (float d, float t, bool bedded)[] cases = [(3, 14, true), (7, 53, true), (12, 14, false), (30, 120, false), (14, 14, false)];
         (float z, float? water, bool swims)[] wet = [(-500, 0, true), (-30, 0, false), (4, 0, false), (-500, null, false)];
         foreach (var w in wet.Where(w => Swims(w.z, w.water) != w.swims)) { Console.WriteLine($"FAIL at {w.z} in water {w.water}: expected {(w.swims ? "swimming" : "standing")}"); return 1; }
+        // a ref turned about all three axes, as xform.py (proven on the game's data) turns it: MN03's scar on the Hist's bark,
+        // whose face looks along its own +z (2026-12-25: turned in the reverse order it read 19 into the trunk, 6.5 by its bark)
+        var turned = Surface.Mul(Surface.RefRot(new P3Float(1.2489f, -1.3477f, -2.8271f)), new P3Float(0, 0, 1), 1);
+        if (MathF.Abs(turned.X - 0.975f) > 0.001f || MathF.Abs(turned.Y - 0.210f) > 0.001f || MathF.Abs(turned.Z - 0.070f) > 0.001f)
+        { Console.WriteLine($"FAIL a turn about three axes: {turned}"); return 1; }
         // a mod that lays both a "Meshes" and a "meshes" is read whole (Journey to Baan Malur's saltrice, 2026-12-25)
         var tmp = Directory.CreateTempSubdirectory("loose").FullName;
         Directory.CreateDirectory(Path.Combine(tmp, "Meshes", "clutter")); Directory.CreateDirectory(Path.Combine(tmp, "meshes", "Plants"));
