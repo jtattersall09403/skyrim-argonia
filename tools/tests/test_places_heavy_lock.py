@@ -1753,6 +1753,12 @@ def test_a_daemon_is_asked_for_its_memory_one_at_a_time_the_longest_idle_first(t
     assert asked() == {str(os.getpid())} and HL.release_asked() > 0 and HL.release_by() == "batch"
     HL.ask_release("batch", every=False)
     assert asked() == {str(os.getpid()), "7"}
+    (d / "running" / "1-1-7").unlink()
+    (d / HL.RELEASE).unlink()
+    (d / "running" / f"1-1-{os.getpid()}").write_text(json.dumps({"kind": "look daemon thorn", "pid": os.getpid(), "cwd": "/w", "est": 1.0, "t0": 1.0,
+                                                                  "last": HL.time.time() - HL.DAEMON_PAUSE_S / 2}))
+    HL.ask_release("batch", every=False)          # its lane may call again within the minute
+    assert not asked()
     HL.ask_release("the update")
     assert HL.release_asked() == HL.release_asked(True) > 0
 

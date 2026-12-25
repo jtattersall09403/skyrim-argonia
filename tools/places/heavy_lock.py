@@ -1471,10 +1471,13 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
 
 RELEASE = "release-idle-daemons"   # in the lock folder: a first-class job short of memory asks idle look daemons to quit
 
+DAEMON_PAUSE_S = 60.0    # what it is asked after, whatever its own code honours: a lane's daemon runs its lane's copy of the look
+
 
 def ask_release(kind: str, every: bool = True) -> None:
     """Ask for look daemons' memory, only when memory is what the waiter lacks: of every daemon for what the play machine
-    waits on; else of one, the longest without a call and not asked these five minutes. (Asked by a job that waited for
+    waits on; else of one, the longest without a call, a minute at least (`DAEMON_PAUSE_S`: its lane calls again within it nine times in
+    ten), and not asked these five minutes. (Asked by a job that waited for
     cores, each daemon left within a minute of its call and its lane's next picture opened the place again: 189 lives for 479
     calls in six hours, 25 December 2026.)"""
     f, now = lock_dir() / RELEASE, time.time()
@@ -1483,7 +1486,8 @@ def ask_release(kind: str, every: bool = True) -> None:
     if every:
         asked = None
     else:
-        idle = [e for _, e in _entries(lock_dir(), "running") if long_lived(e.get("kind")) and not e.get("draws") and str(e["pid"]) not in asked]
+        idle = [e for _, e in _entries(lock_dir(), "running") if long_lived(e.get("kind")) and not e.get("draws") and str(e["pid"]) not in asked
+                and now - float(e.get("last") or e.get("t0") or 0.0) >= DAEMON_PAUSE_S]
         if not idle:
             return
         asked[str(min(idle, key=lambda e: float(e.get("last") or e.get("t0") or 0.0))["pid"])] = now
@@ -2033,12 +2037,12 @@ def drawing():
 
 def settle() -> None:
     """A long-lived job whose work is loaded (a look daemon after a call: its scene open) is charged from now on what
-    it holds and the margin, never its load-time estimate (charge)."""
+    it holds and the margin, never its load-time estimate (charge); and when that call was is told with it."""
     def change(e):
         now = tree_rss(os.getpid())
         if e.get("settled") and e.get("recent", 0) >= now:
-            return None
-        return dict(settled=True, recent=max(now, e.get("recent", 0.0) if e.get("settled") else now))
+            return dict(last=time.time())
+        return dict(settled=True, last=time.time(), recent=max(now, e.get("recent", 0.0) if e.get("settled") else now))
     _amend(change)
 
 
