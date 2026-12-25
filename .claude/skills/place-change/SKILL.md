@@ -14,6 +14,8 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 
 - A thing to move, turn, sink, prune, add or relabel is done by hand in the studio scene and `look commit`
   (`place-look`), by the recipe of the step that owns it (`place-site`, `place-adapt`, `place-story`).
+- A thing that a room's or a space's list placed is moved, swapped or taken out in that list, and `python -m tools.places furnish <place> --rooms <Room>` run
+  (`place-interiors`): a hand's change to such a row goes back at the next run.
 - A raise or lower of a seated thing (a door on its house, a box on a deck) is the seat's own `dz`: the studio's lift
   handle and Up and Down buttons write it in every seat mode, so `python3 -m tools.places seat <place_id>` keeps it.
 - A piece that must lean (a boarding plank from a dock to a deck, a fallen beam) is tilted, not sunk: select the piece
@@ -56,11 +58,11 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 | `names` | who lives or works in a room changed; `draft.room_names` changed | `place-rooms` |
 | `people` | the people source or the promises changed; a person has no fit base | `place-npcs` |
 | `jail` | the law, the jail room or its door changed | `place-law` |
-| `lights` | a station was added; a room's lights changed | `place-interiors` |
-| `stations` | the record promises a station the files lack | `place-interiors` |
-| `hang` | trees round a Hist moved, turned or were swapped | `place-interiors` |
-| `sap` | a Hist was added, moved, swapped or died | `place-interiors` |
-| `bare` | a deck, stair, fire set, bedroll or sap pool was added, moved or swapped on the ground | `place-interiors` |
+| `lights` | a station was added; a room's lights changed | `place-light` |
+| `stations` | the record promises a station the files lack | `place-grounds` |
+| `hang` | trees round a Hist moved, turned or were swapped | `place-light` |
+| `sap` | a Hist was added, moved, swapped or died | `place-grounds` |
+| `bare` | a deck, stair, fire set, bedroll or sap pool was added, moved or swapped on the ground | `place-grounds` |
 | `primitives` | kept or pruned pieces changed what a collision box touches | `place-interiors` |
 | `quests` | a quest placement at the place was added or changed | `place-story` |
 

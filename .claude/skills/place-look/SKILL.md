@@ -121,10 +121,8 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 ## Placing a thing
 
-A room's furnishing and dressing is laid out whole, never thing by thing: `place-interiors`, step 6 (`python -m
-tools.places layout`: each thing by a relation to a wall, a corner or another thing, makers' whole arrangements from
-`furniture_kit`, the room judged at once, applied as one stroke with `op`). An outdoor space is filled the same way,
-from the place's one outdoor list (`place-grounds`, Placing). The verbs below are the hand's way to
+Rooms, streets and spaces are furnished and dressed whole, from their lists, by one command (`python -m tools.places furnish <place>`: `place-interiors`, `place-grounds`),
+never thing by thing. The verbs below are the hand's way to
 mend or add a single thing outside a layout (a maker's piece in a carried room, a sign, a plant, a story thing, a
 thing outdoors): the hand says what and roughly where, and the verb finds the free pose from the real triangles of
 everything there and writes that, or writes nothing. A pose is never typed and then tested, and never forced.
@@ -318,11 +316,12 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 
 1. `in <room> view <Name>`: a kit room's own judging views by use (its room.json: Entry, Hearth, Work, Craft, Rise,
    Loft), each from the kit's own eye; a wrong name lists the room's views. `at --stand x,y` with no height stands
-   on the lowest floor there (under a loft, the room's floor).
+   on the lowest floor there (under a loft, the room's floor). `--stand x,y,z` puts the eye itself at z: a
+   floor's height and 119 units (1.7 m). A walled city of Skyrim's is looked at in its own world, never in Tamriel, which holds only its shell.
 2. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
    facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
    two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
-   judged by (`place-interiors`, The loop, step 7).
+   judged by.
 3. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening

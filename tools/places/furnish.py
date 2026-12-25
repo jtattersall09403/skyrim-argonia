@@ -47,7 +47,6 @@ NEXT = "NEXT: "
 ALIKE = 0.8         # two rooms whose lists share so much of their words are one room twice
 ONE_IN, AT_LEAST = 8, 3
 VIEWS = 3           # of a room in the sample
-LEFT = {"helstrom": "the owner leaves it as it is, but for the things he asked for on its issue (25 December 2026)"}
 
 
 # ---- a place's rooms and where each one's list is ---------------------------------------------------------------------
@@ -71,6 +70,12 @@ def targets_of(place: str) -> dict:
 
 def is_kit(place: str) -> bool:
     return bool(json.loads((ROOT / "newworld/places" / place / "place.json").read_text()).get("kit"))
+
+
+def left_alone(place: str) -> bool:
+    """Whether the owner leaves the place as it is."""
+    f = ROOT / "docs/place-progress/places.json"
+    return f.exists() and any(r["id"] == place and r.get("as_is") for r in json.loads(f.read_text()))
 
 
 def builders(place: str, given: str | None, home: Path) -> Path | None:
@@ -611,8 +616,8 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     if not (ROOT / "newworld/places" / a.place / "place.json").exists():
         ap.error(f"no place {a.place}")
-    if a.place in LEFT:
-        ap.error(f"{a.place} is not furnished again: {LEFT[a.place]}")
+    if left_alone(a.place):
+        ap.error(f"the owner leaves {a.place} as it is (docs/place-progress/places.json, as_is): only what he asked for there is changed")
     a.home = HOME / a.place
     a.src = builders(a.place, a.given, a.home)
     if a.src and not a.src.is_dir():

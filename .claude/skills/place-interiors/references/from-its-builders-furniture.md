@@ -3,73 +3,46 @@
 A room or an outdoor space of a kit-built place, whose builder said while building it what stands in it: `furnish.json`
 beside its `room.json`, in the kit's repository. The builder says each thing by its relation to the room; the kit's
 `put.py` finds its place in the free space, on the room's own triangles; our run swaps in the held pieces, fills them
-with goods, proves the whole and draws it. Nobody places a thing by hand, here or there. This replaces steps 2 to 6 of
-[place-interiors](../SKILL.md); steps 1 and 7 to 10 stand.
+with goods and proves the whole. The steps are [place-interiors](../SKILL.md)'; this page says how the list is written and what the run does with it.
+
+**The checkout.** `--from` is the folder of room folders in a checkout of the kit's repository, on the city's branch, with the kit's main branch merged
+into it: the command refuses one whose shape table is behind. A list is edited there and nowhere else, and pushed there once it is placed. The rooms' shells are taken
+in first (`place-kit-interiors`).
 
 **What the builder is given** is in the kit's repository: `docs/furnish-while-building.md` (the words, the relations,
-what a room is sent back for) and `kits/core/furnish/table.json` (every held and made piece with its measured size,
-front, tops, seats and beds), and `kits/core/furnish/held.json` (every loose thing we can lay, by name, kind and size).
-A checkout of the kit made for one place needs the kit's `.venv` and a `work/<City>/src` with the room's judge beside its own
-(link both from the kit's main checkout) before the first run. The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
-there, and the run lays those first. A room comes with its loose things chosen or it does not come. A piece the table lacks is measured and added by us: its word in
+what a room is sent back for), `kits/core/furnish/table.json` (every held and made piece with its measured size,
+front, tops, seats and beds) and `kits/core/furnish/held.json` (every loose thing we can lay, by name, kind and size).
+The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
+there, and the run lays those first. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
 
-**A room is right at its first placing.** Its author is told how much it wants before writing a line, by this room's own floor
-and walls, from Skyrim's rooms of its kind: square metres of floor under furniture, metres of wall used, pieces, small and hung things, and which kinds
-of thing such rooms hold, how many, and what lies beside each:
+**Writing it.**
 
-    python -m tools.places.placing enough <place> --from <folder of room folders> [--rooms A,B] --told
+- Write to the brief's counts, which are a tenth over Skyrim's middle, since a piece or two of any list finds no place. Its lights, its fire and its pot come
+  by their own steps and are not in the count.
+- Look at the room as you write: in the kit's checkout `python kits/core/furnish/check.py <room folder> --plan <plan.png>` poses every row in seconds and draws the plan with what
+  meets what. The run nudges small overlaps clear by itself; a row the check finds no wall or floor for wants another wall now, before a run.
+- A seat is `at` its table or bench and faces it. At a wide work bench it wants a `gap`, or is a chair: a stool drawn up to a deep top meets it.
+- A kind the room does without: `"without": {"bed": "he sleeps over the shop"}` (`floor` and `walls` too, for a room whose shape leaves no more).
+- `left_free` is for a wall or a spot and its reason (what the room is known by, a founder's plaque), never for a room.
+- A bed goes on a wall longer than it, a store in a corner, a shelf where a person has room before it; a free wall, a window's sill and the ways are in `room.json`.
+- Nothing is written under a boxed-in stair or in a doorway: what stands there counts for nothing.
 
-Write the list to those counts, a tenth over, since a piece or two of any list finds no place. The kinds are what a life or a trade
-needs, never their make: each is stood by whose room it is. A kind this room truly does without is said, with its reason, in `furnish.json`: `"without": {"bed":
-"he sleeps over the shop"}` (`floor` and `walls` too, for a room whose shape leaves no more). Its lights, its fire and its pot come by their own steps and are not in the count.
-Every room of a place is written before the first is placed; writing queues for nothing.
+**One room or space by itself**, while its builder is at work on it: `python -m tools.places.placing furnish <place> <room> --from <its folder>`, and an outdoor space before
+its city is taken in: `placing space <place> <space> --from <its folder> --draft <ProjectDraft>` (`<ProjectDraft>` is the kit's output, `place-kit-intake`, 1);
+all of a draft's spaces: `placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> --write "<why>"`.
 
-**The lists are read, then run.** Both take seconds, and every line they give is cured before a room is queued:
+**When the code changes.** A change to the placing code that lays every room as before is written in `placing/as_before.json` (each file's git blob now and
+the blob it lays rooms like), proved by one room's `ops.json` before and after, so no city is placed again for it; the rooms a cure does
+reach are taken by name (`placing rooms <place> --from <folder> --rooms A,B --again --write "<why>"`). The run's measure is processor seconds a room, in each room's
+`taken.json` (`parts`): one far over the others is asked why before the next city.
 
-    python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
-    python -m tools.places.placing enough <place> --from <folder of room folders> [--rooms A,B]
-
-The first tells each piece, part, wall, kind of goods and loose thing that does not resolve, with the nearest there is; the
-second each list too thin for its room, with how much to write. `rooms` asks the second itself and places no room that fails it.
-
-    python -m tools.places.placing rooms <place> --from <folder of room folders> --write "<why>"
-    python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B --held
-    python -m tools.places.placing rooms <place> --hang A,B
-    python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [the same options]
-
-The rooms' shells are taken in first (`place-kit-interiors`); `<ProjectDraft>` is the kit's output (`place-kit-intake`, 1), and the last
-line does an outdoor space as the others do a room. **Place first, then draw.** The first line places and
-proves every room of the city in one process and puts the clear ones into the place files as one save, so the beds and work spots its people wait on are there at once; a model used in forty rooms is read once.
-The second draws the rooms a reader will look at (`all`, or the ones listed) with their real pieces from their best eyes, each with a
-caption that counts what the picture shows; the third hangs those a reader has passed (Stills, below). A room whose files and code are as they
-were is passed over. With `--keep` a room in the place files stays as it stands unless its own three files or what it gives
-the player changed: use it for every run after a city's first, and take the rooms a cure of the code reaches by name
-(`--rooms A,B --again`). `--at-once 2` places two rooms side by side, each run let in by the machine's admission when there is room for it; runs
-of several cities share the catalogue and the archives' lists on disk, so they may go side by side too. The measure is processor
-seconds a room, in each room's `taken.json` (`parts`): one far over the others is asked why before the next city. A change to
-the placing code that lays every room as before is written in `placing/as_before.json` (each file's git blob now and the blob
-it lays rooms like), proved by one room's `ops.json` before and after, so no city is placed again for it.
-One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
---from <its folder> --draft <ProjectDraft>`. A stock row belongs to a chest that stands in the place's files: rooms
-are written first, their chests' rows after them, and both go in one commit with nothing of the place's files left out or
-taken from another tree. Four things follow every written run, before it lands, for one room as for sixty:
-
-    python -m tools.places.stock.fill <place> --placed       a row for every chest that opens and has none; the rows of chests that are gone go
-    python -m tools.places.stock.rules <place>               to 0 breaks: the same reading stops the place's build
-    python -m tools.places.placing borne <place>             to 0: each loose thing lies on what the game makes solid
-                                                             (--settle lays small drops down after a shelf's model changed;
-                                                             --take-up takes away the rest in a room that gets no other run)
-    tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
-
-Then the people's beds are given out again (`place-npcs`, Beds decide the people).
-
-Goods lie where the shelf is solid, never where it is only drawn: the run asks this of every sill, board, tray and basket before
-it lays a thing, by the piece's own collision. A thing that still falls lies on one that is drawn and not solid. The goods stay; the piece is made solid
+**Goods lie where the shelf is solid**, never where it is only drawn: the run asks this of every sill, board, tray and basket before
+it lays a thing, by the piece's own collision. A thing that still falls (`placing borne`) lies on one that is drawn and not solid. The goods stay; the piece is made solid
 there: `python -m tools.places.kit_baked spots <place> <points.json>` lists the spots by model, and the kit's
 `kits/core/lite/goods_solids.py <meshes> <folder> --at <points.json>` writes those models with boards at them, their drawn
-faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in and gives the rooms' own files the new solids.
-The kit's own writer does it for each shelf, tray and niche of a new city as it writes it.
+faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in and gives the rooms' own files the new solids; then
+`placing borne <place> --settle` lays small drops down. The kit's own writer does it for each shelf, tray and niche of a new city as it writes it.
 
 **What the run settles, so nobody writes it:**
 
@@ -83,8 +56,6 @@ The kit's own writer does it for each shelf, tray and niche of a new city as it 
   makes it as a fixed thing or says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
 - which make stands for a plain word: in a temple, a hall and a well-off house a chair, bench, table, bed or cupboard is
   the finer held make of the same size (`words.json`, `fine`); hill stone and reed lodges keep the plain one;
-- where it is drawn from: a market by a buyer's eyes before each counter, a room by the eyes that show most of it, a shop, workshop, temple, hall, court or inn from its door, where its customer stands, and then by
-  its builder's own views; never with one piece over a third of the picture or a surface nearer than a metre;
 - how a selling top is set out (`goods: for sale` on a counter, a stall or a table): some of every kind all along it, small
   things in a bowl or a heap, jars two or three together, as many to a metre as Skyrim's shop counters and stalls hold
   (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A trade with three kinds of its own or more
@@ -105,10 +76,6 @@ The kit's own writer does it for each shelf, tray and niche of a new city as it 
   its row says so. The candle lantern alone may also stand on a table or the floor, as it does in most of Skyrim's rooms.
   `python -m tools.places.placing hangs <place>` reads a place's rooms, a copied one with all its source left standing, for
   any that is not held (a loop put over a pole is);
-- where on a top goods may lie: only where the shelf, sill or basket is solid under what is drawn, since the game holds a
-  loose thing by nothing else. A kit's shelf is solid board by board, as Skyrim's are: where a run
-  says that things fall from it, the shelf's collision is cured in its kit and the room is placed again. A room thinned
-  by such falls is not written;
 - what is round a selling counter out of doors: things hung from its frame and stock at its back and ends, by what it
   sells (`goods.json`, `stalls`), added to what its builder wrote till there is as much as round Skyrim's own stocked
   stalls (`newworld/sources/life/skyrim_markets.json`). A stepped stand is filled board by board, and a drying frame has
@@ -161,8 +128,8 @@ and its row in `fuller.json` says what stands and hangs in such a room, from wha
 prison has chairs, crates, straw, shelves and bedrolls in it, and its holds are stacked with crates, straw and casks: a room whose use is over is dressed with what
 was left behind, what fell apart and whoever came after. The open middle of a pit, a court or a passage is a way and stays
 one; the room round it is filled till the whole reaches the figure. `left_free` is for a wall or a spot and its reason,
-never for a room. A room may stay under the figure only where Skyrim's own of its kind are as bare: write both figures beside its row in
-`~/.argonia/state/furnish-density-others.md` and tell the lead.
+never for a room. A room may stay under the figure only where Skyrim's own of its kind are as bare, and both figures are written beside its row in
+`~/.argonia/state/furnish-density-others.md`.
 
 The builder stands the main
 furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
@@ -171,17 +138,10 @@ two of a word, three of a barrel, crate or sack where goods are kept, and more o
 (`walls.most`). A store or a hold
 gets its goods before its clerk's shelves, and a shelf stands only where a person has room before it. What stands on a way, in a doorway or at a
 stair's foot counts for nothing, since the proof leaves it out; once the walls are lined and the floor is still bare, what
-covers most floor comes first. The figures are read after the first two rooms of a batch, before the rest run: several of one
+covers most floor comes first. Several rooms of one
 kind short together are the run's own fault, cured there and never room by room.
-A place's rooms are held to the figures by one table, which this writes; copy the table's first line, the place's per cent, into the place's
-STATE.md:
-
-    ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
-
-It writes `~/.argonia/state/furnish-density-<place>.md`: each room's kind, its figures, and `Under` for what is short.
-`--kinds` sets the kind where the name misleads. A room the run left short says so with its verdict: `SHORT ... add 3.2 m2 of floor
-under furniture and 2 m of wall used`, beside each row it left out and why (`placing why <place> <room>` says it again later). Write all of it at once (standing furniture: a second table, a work bench, a rack of the trade's tools), on walls and floor
-the refusals show to be free, and run that room once more. Stills and the reading come when the whole place is at the figure.
+The rooms are held to the figures by one table, `~/.argonia/state/furnish-density-<place>.md`, which the command's `count` writes: each room's kind, its
+figures, and `Under` for what is short. A room's kind is its list's; where a list's kind misleads, the list is what is mended.
 
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
 [wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in
@@ -203,24 +163,13 @@ wall (pegs, racks, a lamp by its bench) stands where he wrote it.
 **A banner taller than the wall** (a faction's is 2.9 m) is no row: hang it after the run at its scale with `signhang ...
 --kind flat --rod --space <room> --on <the shell's ref>` (`place-signs`), on a stretch of wall seen from the door.
 
-**Stills.** None is taken of a room before its whole place is at the figure by the density table; then one call for all its rooms on one daemon, one sheet and one
-cold read: `python -m tools.places look <place> stills <Room> <Room> .. --sheet <out.jpg>`. `--held` draws a room's stills and hangs none; `--hang` puts them in the gallery once a reader with no brief has
-passed them for how the walls are composed and how full the room is.
-
-**Reading it.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
-must have and which found no place: they go back to him like any fault. A log line `whose: nothing that shows <owner> lies on a table`
-is an owner whose things are all too large for a top, so the room shows nothing of them: write a stand, a rack or a hanging of theirs into its
-`furnish.json` and run the room again. `whose: the room has no top for what shows <owner>` wants a table or a shelf the same way. `to mend` means a bed or a work place found no spot, so nothing
-of that room is written: its rows are listed by id with the reason. `not drawn` means a still showed a stand-in
-or none was made: run it again. Look at each still cold, then give an `inspector` a sample (step 7).
+**Reading what the run says.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
+must have and which found no place: write them another. A line `whose: nothing that shows <owner> lies on a table`
+is an owner whose things are all too large for a top: write a stand, a rack or a hanging of theirs into the list. `whose: the room has no top for what shows <owner>`
+wants a table or a shelf the same way. `to mend` means a bed or a work place found no spot, so nothing
+of that room is written: its rows are listed by id with the reason.
 
 **A fault goes to whoever made it.** A row in the wrong place or missing, a thin room, a made piece that looks plain: to
 the builder, on the city's pull request, by room and row id, in words (no picture of a game's piece leaves our machines:
-that repository is public). A thing that lies, faces or fills wrongly wherever it is used: to the code or its table here,
+that repository is public); where the city has no builder at work, whoever furnishes it mends the row. A thing that lies, faces or fills wrongly wherever it is used: to the code or its table here,
 with a test.
-
-**Where a city stops.** One sitting for the whole batch: a sample of its rooms, a few of Skyrim's own among them drawn the
-same way (`python -m tools.places.placing cell --source skyrim.riverwood RiverwoodRiverwoodTrader --out <folder>`, any
-cell of any source), read by one reader with no word of whose they are. Before a still is hung, ask of each thing in it
-whether it rests or hangs the way it is made to. What is cured from that sitting, what is left and when the next city starts is
-the 90 per cent bar (`place-system`); each cure is made once, in the code or its table. `count.json` of the same command counts what is in a room, the game's or ours, when a room is called thin.

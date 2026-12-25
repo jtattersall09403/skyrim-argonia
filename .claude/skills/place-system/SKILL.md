@@ -47,7 +47,7 @@ Doors, at every step: a building's door is part of the building and is never cha
 - **Every builder works from the whole of what the world says of the place**: its story, quests, people by race,
   services, law and rulings. Those who model a kit's outside and its rooms are given it before they model anything
   (`place-source`, section 0); whoever furnishes a room or dresses a space is given it for that room or space
-  (`place-interiors`, The loop, step 1). What the lore, a quest, a ruling or a named person's role fixes is met; the
+  (`place-interiors`, Furnish a place). What the lore, a quest, a ruling or a named person's role fixes is met; the
   record's number of people, its radius and its unnamed households are estimates that the build settles.
 - **The place's character is the brief for every layer**: the record's `idea`, `conflict` and `arrival` notes,
   written at `place-plan` step 1 (`docs/design/town-character.md`). People, routines, rooms, dressing, stock, story
@@ -99,7 +99,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, authored room by room, placed by code in one run, inspected tile by tile), no wall one plain colour, idle markers, point sounds, collision boxes | `place-interiors` |
+| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds, collision boxes | `place-interiors` (the recipe), `place-grounds` (the streets' list) |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
@@ -143,7 +143,7 @@ Which skill for a common job:
 | Several stills to take at once, or a before and an after | `place-look` (Many stills and one sheet) |
 | A form id clash, a rebase stopped on a ledger, a job that waits for the machine | `place-lane` |
 | An arcade, an open-sided hall, a porch, a market stall | `place-grounds` (Covered and open-sided spaces) |
-| Furnishing any interior, its tableware, soft goods, books and hangings | `place-interiors` (The loop, and its family's reference); what containers hold, `place-stock` |
+| "Furnish and dress <place>", any room or space of it, its tableware, soft goods, books and hangings | `place-interiors` (Furnish a place); what containers hold, `place-stock` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
 | A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |
 | A sap pool, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
@@ -168,8 +168,8 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
   who waits on what (a quest lane on a spot, the map on a marker).
 - **Eyes and hands for the layout, code for the furnishing.** A place's streets, its plan and a carried place's
   adapting are worked in the scene: look (`look overview`, `at`, `section`), measure (`look probe`), change one thing, look
-  again. Furnishing and dressing, indoors and out, are authored for the whole place and placed by code in one run
-  (`place-interiors`), the stills then read cold. Measure for truth, look for judgement.
+  again. Furnishing and dressing, indoors and out, are authored for the whole place, placed by code in one run and
+  judged by count (`place-interiors`). Measure for truth, look for judgement.
 - **Distances are game units, written with their metres, converted by the tool.** The game measures in units,
   70 to a metre (Bethesda's scale: a unit is 1.428 cm), and a cell is 4,096 units (58.5 m) a side. Every distance
   written down, in a note, a fault row, a verdict, a caption, a hand-back or a report to the owner, has its unit and
@@ -210,7 +210,7 @@ only when they are right (`place-research`, A minor place is a discovery).
 
 A piece of the built place reaches 90 so:
 
-- **One reader sitting** with no brief (an `inspector` or a `reader`), which returns every finding.
+- **One reader sitting** (of furnishing and dressing, the end sample: `place-interiors`, step 9) with no brief (an `inspector` or a `reader`), which returns every finding.
 - **Cured from it:** what is plainly broken (a thing floating, sunk, through a wall, on the floor when it is made to
   hang, a hole, a door walled over), what stops a player, what breaks a ruling of the owner's, and what makes a room or
   place not read as what it is. Each is cured once, at the tool or kit that made it, for every place.

@@ -13,7 +13,7 @@ people use (a rootworm stop, a diggers' camp) is planned by the family of that u
 **Layers.** Nature's own; a beast's (bones, nest, droppings, the kill); any visitors' few things.
 
 **Furnishing** is mostly not furniture: rock, root, plant, water, bones, the den, the glow. Every held piece is
-still placed by the layout (step 6) and judged by the inspector; a crate or a table appears only where a person
+placed by code from the room's list; a crate or a table appears only where a person
 brought it.
 
 **Measure from.** Census kind `cave` (13 rooms); the cave and root pieces of the kits (`place-kit-rooms`) and of

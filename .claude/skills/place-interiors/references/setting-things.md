@@ -3,9 +3,9 @@
 How each thing is set once the plan has chosen it, for every family ([place-interiors](../SKILL.md)); the walls,
 the day's spots, point sounds and collision boxes of any interior.
 
-Every thing is put in position by `place-look`, Placing a thing: the hand says what and roughly where, the verb
-finds the free pose from the real triangles of everything there, or refuses. What the baseline carried from the
-source (its collision boxes) stays as it came; a carried room is never stripped to start again.
+The command and its lists ([place-interiors](../SKILL.md)) keep these rules by themselves for what they place; they bind the author of a list, and the hand that changes a
+single thing (`place-look`, Placing a thing: the hand says what and roughly where, the verb finds the free pose from the real triangles, or refuses). What the baseline
+carried from the source (its collision boxes) stays as it came.
 
 Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
 
@@ -68,7 +68,7 @@ source's display pieces.
    on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. Stair heads and feet,
    doorways, arrivals, a door's swing, a bed's or seat's use and a chest's lid and opening side are kept clear by the
    placing verbs themselves (`place-look`, Placing a thing).
-8. **Check, then look.** `python -m tools.places interiors <place> check --space <room> --session` names every
+8. **Check.** `python -m tools.places interiors <place> check --space <room> [--session]` says every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through
    another's (`crosses`: a blade through a candle), every loose thing alone, every ruled row, every
    piece scaled against the rule of 5, every furniture piece half on a rug, two copies of one book or more than
@@ -76,12 +76,9 @@ source's display pieces.
    mend each. It also
    says whether the room holds more pieces than nine in ten of Skyrim's own interiors (`over_refs`: then thin it, or
    split a great room in two cells) and whether it has a north marker. `interiors <place> alike` confirms the room
-   is no copy of another. Then the hand-over look for a room (`place-look`, The hand-over look: a room); commit the
-   session (`look commit`) room by room.
+   is no copy of another.
 
-Never copy another room's layout whole: a maker's arrangement round one piece, from `furniture_kit` (`place-interiors`, step 6), is what is
-used; clutter
-only as the household needs, judged by eye against Skyrim's comparable rooms, never to a count. Never build a piece
+Never build a piece
 we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
 held piece that does the job, or name the gap to the lead.
 

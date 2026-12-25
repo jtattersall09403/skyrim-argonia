@@ -113,9 +113,11 @@ def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, 
 def test_a_place_the_owner_leaves_as_it_is_is_refused(town, tmp_path, capsys):
     (town.parent / "helstrom").mkdir()
     (town.parent / "helstrom/place.json").write_text("{}")
+    (tmp_path / "docs/place-progress").mkdir(parents=True)
+    (tmp_path / "docs/place-progress/places.json").write_text(json.dumps([dict(id="town"), dict(id="helstrom", as_is="Leave it as it is")]))
     with pytest.raises(SystemExit):
         N.main(["helstrom"])
-    assert "leaves it as it is" in capsys.readouterr().err
+    assert "leaves helstrom as it is" in capsys.readouterr().err
 
 
 def test_a_list_changed_while_the_rooms_were_placed_is_not_kept_as_placed(town, tmp_path):

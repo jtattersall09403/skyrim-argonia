@@ -21,7 +21,7 @@ after a change of code, go through `refresh` (step 4), never `finish` one after 
 
    ```
    tooling/job_guard.sh run fin-<place_id> -- python3 -m tools.places finish <place_id>
-       [--rooms-from <folder of room folders> --write "<why>" [--rooms A,B]]    rooms a builder handed over, placed first
+       [--rooms-from <folder of room folders> --write "<why>" [--rooms A,B]]    rooms a builder handed over, furnished first (`place-interiors`)
        [--stills <target> ...]    what `look <place_id> stills` is to take, last (`place-look`, Many stills and one sheet)
    ```
    The stills' sheet is `out/places/stills/<place_id>/finish.jpg`.
@@ -33,9 +33,9 @@ after a change of code, go through `refresh` (step 4), never `finish` one after 
    `out/places/finish/<place_id>/`. Mend the cause (A failure, below), commit, and give the same command: it goes on
    from that step, and runs an earlier one again only where the mend changed what that one reads.
 
-The steps are `placing`, `tables`, `draft`, `build`, `check` and `stills`. `--only <step>` runs that step alone, even one
+The steps are `furnish`, `tables`, `draft`, `build`, `check` and `stills`. `--only <step>` runs that step alone, even one
 that would be skipped. `--from <step>` runs that step so, then the later ones as usual; the earlier ones are neither run
-nor looked at, so the place is finished only by a call with neither. `placing` needs `--rooms-from` and `--write`,
+nor looked at, so the place is finished only by a call with neither. `furnish` needs `--rooms-from` and `--write`,
 `stills` needs `--stills`. Never write a chain of these commands in a script of your own.
 
 Any other heavy command of this page: commit first, start it in the background with `tooling/job_guard.sh run <name> --

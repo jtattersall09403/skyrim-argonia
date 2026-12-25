@@ -61,3 +61,5 @@ newworld/rewrite/
 # the kit repository's own export tool, run in its checkout (place-kit-intake)
 tools/export.py
 docs/briefs/cloud-walked-doorway.md::tests/test_lite_walked.py
+# the lists and targets `tools.places furnish` writes for each place (tools/places/furnish.py)
+newworld/sources/furnish/
