@@ -2459,6 +2459,7 @@ def room_view(at, heading: float, T: np.ndarray, to: dict) -> tuple[float, float
     if float(np.hypot(at[0] - leaf[0], at[1] - leaf[1])) < arrivals.NEAR:
         return None
     o = at + np.array([0.0, 0.0, VIEW_Z])
+    T = T[(T[:, :, 2].min(1) <= o[2] + 1) & (T[:, :, 2].max(1) >= o[2] - 1)]      # every ray is level: it meets only what crosses its height
     deep = _deepest(o, heading, T)
     if deep >= VIEW_DEEP or deep >= VIEW_REACH:
         return None

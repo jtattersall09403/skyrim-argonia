@@ -1003,6 +1003,29 @@ def room_spot(mid, look: float, at, tris) -> tuple[list[float], float] | None:
     return stand(mid, look, pts, floor, lambda eye: True)
 
 
+def standing_by(rows: list[dict], bases: dict, spots: list, reach: float) -> list[list[tuple[dict, "object"]]]:
+    """For each of `spots`, the pieces with a point of their surface within `reach` of it on the ground, each with its points as it
+    stands. Every piece is posed once, for all the spots, and only the points of one that stands by a spot stay in memory."""
+    import numpy as np
+
+    from tools.places.draft import doors as D
+    at = np.array([s[:2] for s in spots], float).reshape(-1, 2)
+    out: list[list] = [[] for _ in spots]
+    for n, r in enumerate(rows):
+        got = D._pose_pts(r, bases.get(r["base"]) or {})
+        if n % 200 == 199:
+            D._POSED.clear()
+        if got is None or not len(got[0]):
+            continue
+        P = got[0]
+        lo, hi = P[:, :2].min(0), P[:, :2].max(0)
+        for i in np.flatnonzero(((at > lo - reach) & (at < hi + reach)).all(1)):
+            if (np.linalg.norm(P[:, :2] - at[i], axis=1) < reach).any():
+                out[i].append((r, P))
+    D._POSED.clear()
+    return out
+
+
 def clear_ways(place: str, rooms: set[str] | None = None) -> list[str]:
     """Each street door's way out set where a body stands free of what the kit built before the door (a counter, a post),
     and each arrival into a room turned to where the room opens. Every other arrival is left; with `rooms`, only the doors of
@@ -1020,26 +1043,21 @@ def clear_ways(place: str, rooms: set[str] | None = None) -> list[str]:
     ext = [json.loads(x) for x in ext_f.read_text().splitlines() if x.strip()]
     solid = [r for r in refs if r.get("kind") not in ("marker", "light", "actor", "plant", "tree", "door", "activator", "other") and not r.get("removed")]
     short, moved = [], 0
-    pts: dict = {}                                                           # each piece's points as it stands, read once for every door
-
-    def posed(r):
-        if r["id"] not in pts:
-            pts[r["id"]] = D._pose_pts(r, bases.get(r["base"]) or {})
-        return pts[r["id"]]
-    for e in ext:
-        d = e.get("door") or {}
-        if not (e.get("kit") and d.get("to_space") and d["to_space"] != "exterior" and d.get("arrival")) or rooms and d["to_space"] not in rooms:
-            continue
+    doors = [e for e in ext if e.get("kit") and (d := e.get("door") or {}).get("to_space") and d["to_space"] != "exterior" and d.get("arrival")
+             and (not rooms or d["to_space"] in rooms)]
+    turned: dict = {}                                 # the rooms' rows, written once at the end: the place's files are read once for every room
+    by = standing_by(solid, bases, [e["pos"] for e in doors], 500)
+    for i, e in enumerate(doors):
+        d, (here, by[i]) = e["door"], (by[i], [])
         f = pdir / "spaces" / d["to_space"] / "refs.jsonl"
-        rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+        rows = turned.get(f) or [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
         back = next(r for r in rows if r["id"] == d["to_ref"])
         cloud = D._pose_pts(e, bases[e["base"]])[0]
-        near = [r for r in solid if (P := posed(r)) is not None and len(P[0])
-                and (np.linalg.norm(P[0][:, :2] - e["pos"][:2], axis=1) < 500).any()]
+        near = [r for r, _ in here]
         T = [np.asarray(t).reshape(-1, 3, 3) for r in near if (t := signhang._mesh(r, bases)) is not None]
         T = np.concatenate(T) if T else np.zeros((0, 3, 3))
         T = T[(np.abs(T.mean(1)[:, :2] - e["pos"][:2]) < 600).all(1)]
-        P = np.concatenate([posed(r)[0] for r in near]) if near else np.zeros((0, 3))
+        P = np.concatenate([p for _, p in here]) if here else np.zeros((0, 3))
         P = P[np.linalg.norm(P[:, :2] - e["pos"][:2], axis=1) < 500]
         yaw = float(back["door"]["to_rot"][2])
         look = float((e.get("rot") or [0, 0, 0])[2]) + math.pi               # the open side of a kit leaf is its -y
@@ -1060,9 +1078,9 @@ def clear_ways(place: str, rooms: set[str] | None = None) -> list[str]:
             short.append(f"{d['to_space']}: no free spot before its street door at {mid[0]:.0f},{mid[1]:.0f}")
         elif math.dist(got[0], d["arrival"]) > 1 or abs(math.sin(got[1] - yaw)) > .01:
             d["arrival"], back["door"]["to_pos"], back["door"]["to_rot"] = got[0], list(got[0]), [0, 0, got[1]]
-            write_rows(f, rows)
+            turned[f] = rows
             moved += 1
-        sc = Scene(place, None, space=d["to_space"])
+        sc = Scene(place, None, space=d["to_space"], floor=False)
         from tools.places import surfaces
         from tools.places.draft import geom
         R = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
@@ -1092,15 +1110,13 @@ def clear_ways(place: str, rooms: set[str] | None = None) -> list[str]:
         if (h := next((out_ + t for t in turns if ahead(out_ + t)), None)) is not None:          # as far toward the room as stays clear ahead
             d["to_rot"] = [0, 0, round(h % (2 * math.pi), 5)]
             moved += 1
-    for r in ext:                                                 # a post of ours (a totem) stands on the paving, clear of the kit's things
-        if not ((r.get("kit") or {}).get("sign") and r["kind"] == "static"):
-            continue
+    posts = [r for r in ext if (r.get("kit") or {}).get("sign") and r["kind"] == "static"]
+    for r, here in zip(posts, standing_by(solid, bases, [r["pos"] for r in posts], 600)):      # a post of ours (a totem) stands on the paving, clear of the kit's things
         own = D._pose_pts(r, bases[r["base"]])[0]
         mid, low = np.array(r["pos"], float), float(own[:, 2].min())
-        near = [q for q in solid if q["id"] != r["id"] and (P := D._pose_pts(q, bases.get(q["base"]) or {})) is not None and len(P[0])
-                and (np.linalg.norm(P[0][:, :2] - mid[:2], axis=1) < 600).any()]
-        T = np.concatenate([np.asarray(t).reshape(-1, 3, 3) for q in near if (t := signhang._mesh(q, bases)) is not None])
-        P = np.concatenate([D._pose_pts(q, bases[q["base"]])[0] for q in near])
+        here = [(q, p) for q, p in here if q["id"] != r["id"]]
+        T = np.concatenate([np.asarray(t).reshape(-1, 3, 3) for q, _ in here if (t := signhang._mesh(q, bases)) is not None])
+        P = np.concatenate([p for _, p in here])
         wide = float(np.linalg.norm(own[:, :2] - mid[:2], axis=1).max())
         got = sorted((math.hypot(a, b), a, b, z) for a in range(-400, 401, 25) for b in range(-400, 401, 25)
                      if (z := D._floor_over(T, np.array([mid[0] + a, mid[1] + b, low + 60.0]), low - 200.0)) is not None)
@@ -1114,6 +1130,8 @@ def clear_ways(place: str, rooms: set[str] | None = None) -> list[str]:
                 break
         else:
             short.append(f"no free paving for the post {r['id']}")
+    for f, rows in turned.items():
+        write_rows(f, rows)
     write_rows(ext_f, ext)
     print(moved, "ways through set clear")
     return short

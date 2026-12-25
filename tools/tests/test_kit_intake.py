@@ -827,3 +827,19 @@ def test_a_cells_gate_is_hung_shut_and_an_inner_opening_stays_open(tmp_path):
     assert [p["slot"] for p in placed] == ["Bond.door", "Bond.gate-0"]
     row, = K.gates(rec, placed, {"CellGate": "base", "Leaf": "other"}, "fort", "Bond")
     assert row["base"] == "base" and row["pos"] == [140.0, 0.0, 0.0] and row["lock"]["level"] == "Adept" and "door" not in row
+
+
+def test_a_place_is_posed_once_for_every_door_and_only_what_stands_by_one_stays(monkeypatch):
+    import numpy as np
+
+    from tools.places.draft import doors as D
+    asked = []
+
+    def pose(r, base):
+        asked.append(r["id"])
+        return None if r["id"] == "none" else (np.array([[r["x"], 0.0, 0.0], [r["x"] + 100, 0.0, 0.0]]), None)
+    monkeypatch.setattr(D, "_pose_pts", pose)
+    rows = [{"id": i, "base": "b", "x": x} for i, x in (("near", 450), ("far", 5000), ("none", 0), ("both", -40))]
+    got = K.standing_by(rows, {}, [[0, 0, 0], [100, 0, 0], [9000, 0, 0]], 500)
+    assert [[r["id"] for r, _ in g] for g in got] == [["near", "both"], ["near", "both"], []]
+    assert asked == ["near", "far", "none", "both"] and got[0][0][1] is got[1][0][1]
