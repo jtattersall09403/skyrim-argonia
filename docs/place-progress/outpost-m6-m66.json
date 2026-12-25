@@ -1,6 +1,6 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-25T04:03:56Z",
+ "at": "2026-12-25T05:02:37Z",
  "by": "place-drafter, Teel-Fen",
  "items": {
   "furnishing": {
@@ -21,9 +21,9 @@
    "at": "2026-12-24T21:04:00Z"
   },
   "quests": {
-   "pct": 95,
-   "why": "reach yes to every spot; two last points asked on the last build",
-   "at": "2026-12-25T04:03:56Z"
+   "pct": 100,
+   "why": "reach yes to every spot",
+   "at": "2026-12-25T05:02:37Z"
   },
   "talk": {
    "pct": 90,
@@ -42,14 +42,14 @@
    "at": "2026-12-25T00:49:15Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "bowl, worn track, bare floors",
-   "at": "2026-12-25T04:03:56Z"
+   "pct": 100,
+   "why": "landed",
+   "at": "2026-12-25T05:02:37Z"
   },
   "build": {
-   "pct": 92,
-   "why": "final models in; last build running",
-   "at": "2026-12-25T04:03:56Z"
+   "pct": 100,
+   "why": "27 of 27; landed 3fa371ff41",
+   "at": "2026-12-25T05:02:37Z"
   },
   "records": {
    "pct": 90,

@@ -11,6 +11,11 @@ tools.newart.posed`), base in `kit_statics/bodies.json`. The camp carried from H
 **What stands.** The kit outside and in; the held Hist with its sick and dead twins, pool, eggs; held things (`…PLACE`
 rows); furnishing of six outdoor spaces; people with beds and days; stock, needs, programme; the quests' seven spots.
 
+**Last verdicts** (25 December): the built check 27 of 27; the place check passes on main's files; `reach` says yes from the
+road to the jar (239 m), the note, the sap-takers, the ground under the scar, Heem-Jasa, the spears, the last figure and
+the root room. The way to the jar passes beside a figure at -81632,140896, where its mesh is 0.46 m wide, on open ground.
+Next: the people's talk (the talk agent), then the owner's look in the studio.
+
 **After a new kit push:** in the kit checkout merge its main and `python tools/export.py take teel-fen <commit>`, then
 `kit_intake data, statics, refs`, `kit_ground --land`, `rooms`, `planes`; the held things and spots are read again from
 its `spots.json`. The models are the export of b5a31c24, the kit at b1847659. Never run `kit_intake clear-ways` here: the
