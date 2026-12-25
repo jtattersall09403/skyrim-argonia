@@ -182,6 +182,54 @@ def people_of(record: dict) -> list[dict]:
     return [dict(q) for q in record.get("people") or []]
 
 
+COMPASS = dict(n=0.0, e=-np.pi / 2, s=np.pi, w=np.pi / 2)      # the turn of a spot that looks that way
+
+
+def squared(record: dict, furnish: dict, solids: list) -> tuple[dict, dict, list]:
+    """A space its builder drew about axes of its own (`turn`), written about the world's: every spot, way in, eye, solid and standing
+    thing turned with it. Its zones become the squares round them, since a zone is no wall. What he set in the middle of a zone
+    gets a spot of its own there, looking the way he said; `against` and `corner` find the real wall only square to the axes, so
+    they are asked of him by spot."""
+    t = -float(record.get("turn") or 0.0)
+    if abs(t) < 1e-6:
+        return record, furnish, solids
+    c, s = np.cos(t), np.sin(t)
+    turn = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+    def at(p):
+        return [*(turn @ np.asarray(p[:3], float)).round(4).tolist(), *([round(float(p[3]) + t, 5)] if len(p) > 3 else [])]
+    rec, things, own = json.loads(json.dumps(record)), json.loads(json.dumps(furnish["things"])), []
+    if rec.get("uses") or rec.get("walls"):
+        raise SystemExit(f"space: {rec.get('shell')} is drawn turned and has uses or walls: write it about the world's own axes")
+    zones = {f"zone:{z['zone']}": z for z in record.get("zones") or []}
+    for r in things:
+        put = r.get("put") or {}
+        if {"against", "corner"} & set(put):
+            raise SystemExit(f"space: {rec.get('shell')} is drawn turned and {r['id']} is put against a wall by the compass: give it a spot")
+        if put.get("middle") in zones:
+            lo, hi = (np.asarray(zones[put["middle"]][k], float) for k in ("lo", "hi"))
+            wide = float((hi - lo)[:2].max())
+            own.append(dict(role="floor", id=f"{r['id']}.spot", position=[*((lo + hi) / 2)[:2].tolist(), float(lo[2]), COMPASS[put.get("faces", "s")]], extent=[wide, wide, 1.0]))
+            r["put"] = dict(fills=f"{r['id']}.spot")
+        elif "middle" in put and put.get("faces", "s") in COMPASS:
+            raise SystemExit(f"space: {rec.get('shell')} is drawn turned and {r['id']} looks by the compass: give it a spot")
+        if r.get("pose"):
+            r["pose"] = at(r["pose"])
+    rec["reserves"] = [dict(q, position=at(q["position"])) for q in [*(record.get("reserves") or []), *own]]
+    if rec.get("arrival"):
+        rec["arrival"] = at(rec["arrival"])
+    for d in rec.get("doors") or []:
+        d.update({k: at(d[k]) for k in ("position", "arrival") if d.get(k)})
+    for q in [*(rec.get("fires") or []), *(rec.get("lights") or []), *(q for q in rec.get("people") or [] if isinstance(q.get("at"), list))]:
+        q["at"] = at(q["at"])
+    rec["views"] = {k: [at(v[0]), at(v[1]), *v[2:]] for k, v in (rec.get("views") or {}).items()}
+    for z in rec.get("zones") or []:
+        four = np.array([at([x, y, 0.0])[:2] for x in (z["lo"][0], z["hi"][0]) for y in (z["lo"][1], z["hi"][1])])
+        z["lo"], z["hi"] = [*four.min(0).tolist(), z["lo"][2]], [*four.max(0).tolist(), z["hi"][2]]
+    rec["turn"] = 0.0
+    return rec, dict(furnish, things=things), [[*at(r[:3]), *r[3:6], *(turn @ np.reshape(r[6:15], (3, 3))).ravel().tolist()] for r in solids]
+
+
 def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None, eyes: bool = True) -> dict:
     from tools.places.ware import key_of
 
@@ -190,8 +238,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     put = kit_put(folder)
     furnish = json.loads((folder / "furnish.json").read_text())
     record = json.loads((folder / "room.json").read_text())
-    if record.get("turn"):
-        raise SystemExit(f"space: {space} is written about axes turned {record['turn']} against ours: write it about the world's own")
+    record, furnish, boxes = squared(record, furnish, json.loads((folder / "solids.json").read_text()))
     own = folder.parent / "pieces.json"          # what the city modelled for its spaces, where it did
     table = {**put.table()["pieces"], **(json.loads(own.read_text())["pieces"] if own.exists() else {})}
     stands = refs_of(place, space, draft, furnish.get("in_refs") or [],
@@ -211,7 +258,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     poses = {r["id"]: r["pose"] for r in rows if r["id"] in stands}
     sp = outdoors.read(sc)
     by = (np.asarray(record["world"], float) - sc.origin) / UNITS
-    solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
+    solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in boxes]
     laid, why = put.lay(record, rows, Drawn(Shifted(sp.fab_rays, by), put.Boxes(solids)), pieces, standing=poses)
     back.update({i: w for i, w in why.items() if i not in stands})
     key = {**{r["piece"]: None for r in rows if r["id"] in stands}, **key}      # what the city modelled stands there already, under its own ref
