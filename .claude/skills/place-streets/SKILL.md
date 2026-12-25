@@ -219,9 +219,11 @@ the same cells. Each cell's mesh is written once, by one place:
    main's, or the shared test's. Only where none stands does the build plan that neighbour's inputs itself, and it
    says so in capitals. The write refuses a group member with no plan, and gives the build to run. A hand change
    re-makes only the generator cells whose inputs it moved, and their stitch ring.
-3. **Any other neighbours each bring their own ring** (a carried ruin beside a camp). In a cell both carry, the place
-   that changed the mesh writes it; a copy that is still the world's own mesh gives way, and the write log says which
-   did. A cell both changed stops the write and gives both places: one of the two is moved or its change drawn in.
+3. **Any other neighbours each bring their own ring** (a carried ruin beside a camp), and the write joins them
+   (`tools/places/navmeet.py`). A cell both carry goes to the place that changed its floor, the nearer of the two when
+   both did, and the meshes round it are linked again edge for edge; the write log gives how many cells each carries.
+   The write stops only where both stand in one cell and both changed its floor: one of the two is moved or its change
+   drawn in.
 4. **Prove it with every place written together**: the whole `draft check <place>` does that and
    `tooling/check_my_place.sh` does not, so a place with a neighbour has its whole `draft check` green before it lands.
 

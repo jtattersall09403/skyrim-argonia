@@ -4073,6 +4073,8 @@ def main(argv: list[str]) -> int:
         from tools.places import navgroup
         members = set().union(*(navgroup.group(pid, root, NAV_RING) for pid in ids)) - set(ids)
         shards = [navmesh_only_shard(out, Path(s)) if Path(s).parent.name in members else s for s in shards]
+    from tools.places import navmeet
+    shards = navmeet.shards(out, shards, root)   # two places near each other: each cell both ship is carried by one
     bad = torn_ground(shards, root) if not a.alone else []
     if a.alone:
         bad, others = torn_for(shards, root, a.places or ids)
