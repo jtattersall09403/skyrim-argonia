@@ -178,6 +178,7 @@ def test_a_room_not_changed_since_is_not_judged_again_and_each_is_judged_alone(t
     from tools.places import lanecheck as LC
     from tools.places.draft import check as dcheck
     from tools.places.draft import rowcache
+    monkeypatch.setattr(LC, "START", "fork")          # the stand-ins below reach a copy of this process alone
     monkeypatch.setattr(rowcache, "_volatile", lambda p: "said" in p or "/rows" in p)     # a test's files lie under /tmp
     monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
     monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)

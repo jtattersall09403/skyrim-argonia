@@ -383,6 +383,9 @@ def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str
     return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways", "signs", "seat") else {}
 
 
+START = "forkserver"     # never a plain fork: the admission's sampling thread runs here, and a lock it holds would stay shut in the copy
+
+
 def _judge(pid: str, rule: str, kept: bool, words: dict) -> list[str]:
     from tools.places import edits
     from tools.places.draft import check as dcheck
@@ -404,11 +407,14 @@ def alone(pid: str, names: set[str], **words) -> list[str]:
     base's temporary copy) is judged and not kept."""
     from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
+    ctx = get_context(START)
+    if START == "forkserver":
+        ctx.set_forkserver_preload(["tools.places.draft.check"])
     out = []
     for rule in sorted(names):
         parts = [{**words, "spaces": {s}} for s in sorted(words["spaces"])] if rule == "rooms" and words.get("spaces") is not None else [words]
         for w in parts:
-            with ProcessPoolExecutor(1, mp_context=get_context("fork")) as one:
+            with ProcessPoolExecutor(1, mp_context=ctx) as one:
                 out += one.submit(_judge, pid, rule, "places" not in words, w).result()
     return out
 
