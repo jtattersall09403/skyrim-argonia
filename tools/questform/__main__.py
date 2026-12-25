@@ -47,16 +47,35 @@ def check_file(p: Path, others: list[dict] | None = None) -> list[tuple[str, str
 def base_keys(form: dict) -> list[tuple[str, str]]:
     """A new-world form's load-order keys and item names held to the load order itself (tools/questform/baseindex.py):
     a key in no plugin or of the wrong kind, or a name the game does not show, before any seed. A machine without the
-    game's plugins skips it."""
+    game's plugins holds them to the kept table and says at the end which keys that lacks (`left_lines`); one with
+    neither stops."""
     text = json.dumps(form)
     if "ArgoniaNewWorld.esm" not in text and "ArgoniaNWPlaces.esp" not in text:
         return []
     from tools.questform import baseindex
     try:
         idx = baseindex.new_world()
+    except baseindex.NoSource:
+        raise
     except (OSError, SystemExit, ImportError):
         return []
     return [("base-key", e) for e in baseindex.form_faults(form, idx)]
+
+
+def left_lines(idx: dict) -> list[str]:
+    """What a run over the kept table (baseindex.Kept) leaves to the build machine: a line a key, then their count.
+    Nothing over the load order itself."""
+    from tools.questform import baseindex
+    if not isinstance(idx, baseindex.Kept):
+        return []
+    rows = idx.rows()
+    return [f"left: {r}" for r in rows] + [f"{len(rows)} record keys not in the kept table, left to the build machine"]
+
+
+def say_left() -> None:
+    from tools.questform import baseindex
+    for idx in baseindex.read_kept():
+        print(*(f"questform: {ln}" for ln in left_lines(idx)), sep="\n")
 
 
 _ALL: dict[int, list[dict]] = {}
@@ -99,6 +118,8 @@ def save_owed(quests: dict[str, list[str]]) -> None:
 
 def gate(w: db.World) -> list[str]:
     errs = []
+    from tools.questform import baseindex
+    baseindex.new_world()       # stops here when this machine can look no record up: stations.faults would pass over it
     for p in sorted(EXAMPLES.glob("*.json")):
         errs += [f"example {p.name}: {r}: {m}" for r, m in check_file(p, load_forms([EXAMPLES]))]
     # the stations: every rule, save a thing in the hall before the place's draft gives the hall its cell
@@ -166,7 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["proven"]:      # the proven set's check (tools/questform/proven.py), beside the C# questcheck
         from tools.questform import proven
-        return proven.main(argv[1:])
+        rc = proven.main(argv[1:])
+        say_left()
+        return rc
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
@@ -236,6 +259,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"the set of {len(files)}: " + ("passes" if not fails else f"{len(fails)} failure(s)"))
             for r, m in fails:
                 print(f"  {r}: {m}")
+        say_left()
         return 1 if bad else 0
     w = db.open()
     if a.cmd == "compile":
@@ -265,6 +289,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{qid}: does not fit ({', '.join(terms)})")
             for ln in lines:
                 print(f"  {ln}")
+        say_left()
         return 1 if bad else 0
     if a.cmd == "gate":
         errs = gate(w)
@@ -273,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         if not errs:
             n = len(qc.staged_quests(w))
             print(f"questform: {n} staged quest records: {n - len(load_owed())} fit, {len(load_owed())} owed")
+        say_left()
         return 1 if errs else 0
     owed = load_owed()
     for qid in list(owed):

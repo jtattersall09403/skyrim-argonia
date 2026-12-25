@@ -23,6 +23,15 @@ gates round it are in [gate](gate.md).
    (`state/judged.json`), that commit's verdict stands for the new one, green or red, and the line says which commit
    was judged. A green verdict is carried only while its checked game files are whole (a file not rewritten since it
    was last read is not read again). This takes no memory admission.
+   When the digest has moved by sources alone (`newworld/sources/`, the tables made of them), the steps' own records
+   are asked which of them read what changed (`judged.py selects`): none, with every place current, and a green verdict
+   stands in the same way.
+   Each step's record is its key's listing. Three keys hold a part of a file or a sum in place of a path, and say so
+   there: the faces, the plugin's records of people and faces with each person's plan and people rows
+   (`faces-people.txt`); the quests' check against the built places, the places plugin by its content wherever it
+   stands (`places-plugin.sum`); the scenes' and quests' seeds, the names of the people their own lines say
+   (`scenes-people.txt`, `quests-people.txt`), with the folder `newworld/sources/people/` in the listing, so that a
+   change to any person is still a pass and the keys then choose its steps.
 3. **Otherwise the pass**: `infra/gpu-box/places_deploy.sh --preflight`, every step whatever an earlier one found,
    each red in one table. The unit tests the changes reach run beside it, from the commit the tests were last judged
    at, with the tests still red then (`state/tests-judged.json`). A test still red is not run again while nothing
@@ -67,7 +76,8 @@ only as its step's declared output version in `tools/output_versions.json`.
   cured by a change, and the change moves an input.
 - A file under `~/.argonia/state` or a scratch folder is never an input: results and ledgers there change with every
   run. The one exception is a digest the key function itself writes from the step's real inputs just before keying
-  (`faces inputs` into `faces-people.txt`).
+  (`faces inputs` into `faces-people.txt`, `plugin_sum`, `people_of`). A file a step reads from two places in one pass (built,
+  then its staged copy) is keyed by such a sum: `--in` of the file holds its path, and the step would run twice.
 
 The C# tool is built once per content of its sources and found by `tools/ArgoniaPlugin/bin.sh`; no step builds it.
 

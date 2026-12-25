@@ -8,14 +8,19 @@ of earth or is walked on in the paving's stead. --write lowers the vertices roun
 the land under and never deeper than the paving there, on the land's own 8-unit step, as rows `by: "agent"` of the place that already writes the cell (the
 first place named where none does); it never raises. Exits 1 while a spot is left.
 
+The heights are the world's own land. A clone that has none (a cloud session's) reads tools/cloud_data/land/<place>.npz, the
+same heights for the cells round the place, and stops at any vertex outside them.
+
 --level raises a walled yard's ground, between two corners in world units, to the kit's own: our patch gives the kit's
 heights only at its pieces' feet and falls to our ground between them, so a yard wider than its feet reach sinks into a
 hollow. The land under the yard's paving is lowered again in the same run."""
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -33,6 +38,7 @@ OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d"),
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
 MOST = 1016.0          # units: the land record keeps a step between two points in a signed byte of 8 units
 LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet (python -m tools.places.kit_land --level)"
+SMALL = ROOT / "tools" / "cloud_data" / "land"      # the land round one place, for a clone that has no world (tools/cloud_inputs.py)
 
 
 def is_paving(row: dict) -> bool:
@@ -114,20 +120,73 @@ def patched(places: list[str], root: Path | None = None) -> tuple[dict, dict]:
     return total, cells
 
 
-def ground(total: dict):
-    """The world's land with these changes on it: height (units) of the vertex x, y."""
+def own_land():
+    """This machine's land of the world, or None where it has none (a cloud session's clone)."""
     from tools.navmesh import world
     from tools.places.build import WORLD_DIR
-    L = world.Land.load(WORLD_DIR)
+    return world.Land.load(WORLD_DIR) if (WORLD_DIR / "land" / "manifest.json").is_file() else None
+
+
+@functools.lru_cache(maxsize=None)
+def steps_of(f: Path) -> np.ndarray:
+    """A small file's heights in units, laid out as `Land.heights`."""
+    print(f"no land of the world on this machine: heights read from {f}", file=sys.stderr)
+    z = np.load(f)
+    return z["steps"].astype("f4") * np.float32(z["step"])
+
+
+class Window:
+    """The land where this machine has none of the world: of the small files of the places named, the first that covers them
+    all. With none named, every small file is opened, and each vertex is read from those that have it."""
+
+    def __init__(self, places: list[str] | None = None):
+        from tools.places.build import WORLD_DIR, jsonl
+        files = [SMALL / f"{p}.npz" for p in places] if places else sorted(SMALL.glob("*.npz"))
+        # the first and last vertex of each, west to east and south to north
+        self.box = {f: (c[:2] * 32, c[2:] * 32 + 32) for f in files if f.is_file() for c in [np.load(f)["cell"].astype(int)]}
+        if places and self.box:
+            at = np.array([r["pos"][:2] for p in places for r in jsonl(ROOT / "newworld" / "places" / p / "spaces/exterior/refs.jsonl")]).reshape(-1, 2)
+            self.box = dict([(f, (lo, hi)) for f, (lo, hi) in self.box.items() if (at >= lo * STEP).all() and (at <= hi * STEP).all()][:1])
+        if not self.box:
+            raise SystemExit(f"the heights of the land are missing: there is no {WORLD_DIR / 'land' / 'manifest.json'}. No small file "
+                             f"covers {' and '.join(places or ['any place'])} ({', '.join(map(str, files)) or SMALL / '<place>.npz'}). The "
+                             "build machine writes one: python -m tools.cloud_inputs land <place>")
+        for f in self.box if places else ():
+            steps_of(f)
+
+    def block(self, lo, hi) -> np.ndarray:
+        """The heights from vertex `lo` to vertex `hi`, both ends in: row 0 north, column 0 west."""
+        got = [steps_of(f)[b[1] - hi[1]:b[1] - lo[1] + 1, lo[0] - a[0]:hi[0] - a[0] + 1] for f, (a, b) in self.box.items()
+               if a[0] <= lo[0] and a[1] <= lo[1] and hi[0] <= b[0] and hi[1] <= b[1]]
+        first, last = (f"{v[0] * STEP}, {v[1] * STEP}" for v in (lo, hi))
+        where = f"at {first}" if first == last else f"from {first} to {last}"
+        if not got:
+            raise SystemExit(f"stopped: the land {where} lies outside {', '.join(map(str, self.box))}")
+        if any(not np.array_equal(got[0], g) for g in got[1:]):
+            raise SystemExit(f"stopped: the small files under {SMALL} give the land {where} different heights. Write them again on the "
+                             "build machine: python -m tools.cloud_inputs land <place>")
+        return got[0]
+
+
+def ground(total: dict, places: list[str] | None = None):
+    """The world's land with these changes on it: height (units) of the vertex x, y. `places` choose the small file."""
+    L = own_land()
+    if L is None:
+        W = Window(places)
+        return lambda x, y: float(W.block((x, y), (x, y))[0, 0]) + total.get((x, y), 0.0)
     H, g = L.heights(), L.grid
     return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
 
 
 def water() -> float:
     """The height the world's water stands at, units."""
-    from tools.navmesh import world
-    from tools.places.build import WORLD_DIR
-    return float(world.Land.load(WORLD_DIR).grid.water)
+    if L := own_land():
+        return float(L.grid.water)
+    at = {f: float(np.load(f)["water"]) for f in Window().box}
+    print(f"no land of the world on this machine: the water's height read from {', '.join(map(str, at))}", file=sys.stderr)
+    if len(set(at.values())) > 1:
+        raise SystemExit(f"stopped: the small files under {SMALL} give the world's water different heights: {sorted(set(at.values()))}")
+    return next(iter(at.values()))
 
 
 def levelled(box: tuple[float, float, float, float], X, Y, Z, W, height) -> dict:
@@ -170,7 +229,7 @@ def patched_alone(place: str, root: Path | None = None) -> set:
 def record(places: list[str], change: dict, total: dict, held: dict, why: str, height=None) -> None:
     """`change` ({vertex: units}) added to land.jsonl, each cell in the file of the place that writes it already. Nothing
     is written while a vertex it moves stands steeper to a neighbour than the land record holds: that stops every build."""
-    at = height or ground(total)
+    at = height or ground(total, places)
     if bad := too_steep(lambda x, y: at(x, y) + change.get((x, y), 0.0), change):
         raise SystemExit(f"nothing written: {len(bad)} steps of land over the {MOST:.0f} units the land record holds, so no place "
                          "beside them would build. Grade them over more points: "
@@ -206,13 +265,13 @@ def main(argv: list[str] | None = None) -> int:
         if not a.land:
             ap.error("--level needs --land")
         z = np.load(a.land)
-        up = levelled(a.level, z["x"], z["y"], z["z"], z["weight"], ground(total))
+        up = levelled(a.level, z["x"], z["y"], z["z"], z["weight"], ground(total, places))
         print(f"{len(up)} vertices to raise, by up to {max(up.values(), default=0):.0f} units")
         if a.write and up:
             record(places, up, total, held, LEVEL)
             total, held = patched(places)
     P = paving(places)
-    change, n = lowered(P, ground(total))
+    change, n = lowered(P, ground(total, places))
     print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units")
     if a.write and change:
         record(places, change, total, held, WHY)
