@@ -17,6 +17,7 @@ from .survey import CELL, Survey
 
 RADIUS, HEIGHT = 32 / 70, 128 / 70   # a person, as the kit measures one (review/headroom.py)
 HEADWAY = HEIGHT + 0.10                # how high the lowest of a hanging thing is over floor a person walks
+WAY_TALL = 2.0    # and how high over it (interiors.WAY_TALL)
 WAY = 40 / 70 + 0.04   # a walker's half-width and a margin, as the room's judge has it (interiors.BLOCK_NEAR)
 UNDER = 0.1       # this share of a thing straight under another on the same floor: it stands in its leg room
 SEAT = 0.035      # a foot this near the height the thing rests at is seated
@@ -494,7 +495,7 @@ class Space:
             return None
         pts = p.points()
         for label, a, b, z in ways:
-            q = pts[(pts[:, 2] > z - 24 / 70) & (pts[:, 2] < z + 180 / 70)]
+            q = pts[(pts[:, 2] > z - 24 / 70) & (pts[:, 2] < z + WAY_TALL)]
             if not len(q):
                 continue
             a, b = np.asarray(a, float), np.asarray(b, float)

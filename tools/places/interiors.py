@@ -1032,6 +1032,7 @@ def outside(pieces: list[dict], mine: set | None = None) -> list[dict]:
     return out
 
 
+WAY_TALL = 140.0        # how high over a way a thing is still in it: a person's 128 units and a hand; more reaches through a ceiling to the floor above a stair
 BLOCK_NEAR = 40.0       # a walker's half-width and a margin (the player's collision capsule radius, the check's chosen margin); to be re-measured against the game's own furniture
 BED_WALL = 24.0         # a bed stands against a wall when its mesh lies this near one
 DOOR_STEP = 60.0        # the walk-through point of a door: this far out of it into the room
@@ -1221,11 +1222,11 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
             if label.endswith(KIT_HEARTH) and re.search("cookingpot|cookpot", name(f), re.I):      # the same, the hearth built into the shell
                 continue
             lo, hi = np.minimum(a, b) - BLOCK_NEAR, np.maximum(a, b) + BLOCK_NEAR
-            keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z - 24) & (t[:, :, 2].min(1) < z + 180)]
+            keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z - 24) & (t[:, :, 2].min(1) < z + WAY_TALL)]
             if not len(keep):
                 continue
             S = _sample(keep)
-            S = S[(S[:, 2] > z - 24) & (S[:, 2] < z + 180)]
+            S = S[(S[:, 2] > z - 24) & (S[:, 2] < z + WAY_TALL)]
             if not len(S):
                 continue
             d = float(_seg_dist(S[:, :2], a[None], b[None]).min())

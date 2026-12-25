@@ -92,6 +92,15 @@ def test_a_bed_standing_at_the_head_level_blocks_it():
     assert [x for x in run(ps, sh) if x["rule"] == "way"] == []
 
 
+def test_a_bed_on_the_floor_above_a_stairs_head_is_in_nobodys_way():
+    from tools.places.placing import space
+    ps, shapes = room((0, 210), 100)
+    assert any(h["id"] == "bed" and h["rule"] == "way" for h in interiors.blocking(ps, tris=tris_of(shapes)))
+    ps, shapes = room((0, 210), 100 + 231 - 58)          # a storey of 3.3 m, and a banister that lifts what is read as the stair's head by 0.83
+    assert not [h for h in interiors.blocking(ps, tris=tris_of(shapes)) if h["rule"] == "way"]
+    assert abs(space.WAY_TALL * 70 - interiors.WAY_TALL) < 1e-6
+
+
 def test_no_straight_way_is_kept_to_a_kit_rooms_hearth_nor_to_one_on_another_floor():
     door = piece("door", "door", "Leaf", 0, 0, 0)
 
