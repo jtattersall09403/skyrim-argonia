@@ -457,6 +457,20 @@ def test_a_look_daemon_is_charged_and_measured_as_the_place_it_opens(tmp_path, m
     assert e["kind"] == "look daemon outpost-m6-m66" and abs(e["est"] / HL.GB - 1.1) < 0.01
 
 
+def test_a_look_daemon_that_opened_no_page_measures_nothing(tmp_path):
+    """2026-12-25: nenria's daemon, 1.9 GB, was charged from two runs of 0.05 that were asked to quit before a draw."""
+    from tools.places import heavy_lock as HL
+    kind = "look daemon nenria"
+    for gb in (1.9, 0.05, 0.05):
+        HL.record(tmp_path, kind, gb * HL.GB)
+    assert HL.estimates(tmp_path)[kind] == [1.9]
+    v = HL.memory_version()
+    assert HL.runs_of({kind: [1.9, 0.05, 0.05], "_ver": {kind: [v] * 3}}, kind) == [1.9]    # those already on record
+    assert HL.runs_of({kind: [0.05]}, kind) == []                                            # charged as never measured
+    HL.record(tmp_path, "places rulings", 0.05 * HL.GB)
+    assert HL.estimates(tmp_path)["places rulings"] == [0.05]
+
+
 def test_the_status_of_05_30_clears(tmp_path, monkeypatch):
     """2026-12-08 05:30: only the shared test (charged 0.0) ran; the head, a place check of an outpost and a camp
     charged 9.1 GB (Helstrom's), waited forever with six fitting jobs behind it, while the waiters held the memory."""

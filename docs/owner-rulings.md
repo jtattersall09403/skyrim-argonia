@@ -2444,6 +2444,8 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - "Ok start the cloud sessions yourself rather than requiring me to do the copy pasting. Opus 5.6 medium. Make sure they access and use and obey all relevant rulings and skills."
 - "Several sessions are waiting for you. They seem to send pictures back to you but why dont you just get them to run their own reader subagents?"
 - Every piece of work that can run in a cloud session runs in one: the lead starts it itself (Opus 5.6, medium effort), never asking him to paste a prompt, and its prompt makes it read and obey the relevant rulings and skills. A session reads its own pictures with its own reader subagents and never waits on the lead for that. Only work needing the game's files, the build machine's tools or the play machine stays local.
+- (chat, 2026-12-25) "Also check what is currently running on the build machine and move to cloud sessions anything that can be. That is the standing rule going forward as well, so things don't queue for the build machine unless they absolutely have to"
+- Nothing queues for the build machine unless it has to: each running or queued job is asked at every tick whether a cloud session can run it, and one that can is moved. Whether it can is measured from the files it reads (~/.argonia/state/cloud-movable-jobs.md), never guessed.
 
 ## 2026-12-24: every room is full, and its walls are designed (chat)
 

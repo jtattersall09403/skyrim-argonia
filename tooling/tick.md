@@ -99,8 +99,11 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   so more work runs in parallel; the build machine is never called too small and no count of lanes or jobs is ever
   the cure (owner, #128, 2026-12-15: "not just the heaviest. Add memory optimisation to your list of things to check
   at the tick").
-- every job: the readings print what each running job runs, however short it has run; judge each that tick as
-  needed or not: a proof, a replay, a whole build or check, a re-render or a second run of something already run is
+- every job: the readings print what each running job runs, however short it has run. Ask of each one running or queued
+  first: can a cloud session run this? `~/.argonia/state/cloud-movable-jobs.md` answers for each family of jobs, from the
+  files it was measured to read; one that can is moved this tick to a session the lead starts or wakes, and a family not
+  in the table is measured and added (owner, chat, 2026-12-25: "so things don't queue for the build machine unless they
+  absolutely have to"). Then judge each that stays as needed or not: a proof, a replay, a whole build or check, a re-render or a second run of something already run is
   questioned with its lane (what it runs, what one unit of it costs, why nothing narrower proves or makes the same
   thing: a smaller place, one commit of each kind, a built file reused, a number read from a log) and stopped where
   the answer is not measured; one past 20 minutes is printed as owed (owner, chat, 2026-12-19: "Why is your tick

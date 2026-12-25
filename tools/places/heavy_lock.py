@@ -316,6 +316,15 @@ def place_class(pid: str) -> str:
     return re.sub(r"-m\d+-m\d+$", "", pid)
 
 
+NO_SCENE_GB = 0.3      # a look daemon that peaked under this opened no page (its browser alone holds more): it measures nothing
+
+
+def _opened(kind: str, gb: float) -> bool:
+    """A run that says what its kind holds. A look daemon asked for its memory before it had drawn ended at 0.05 GB, and
+    the median of its last three runs then charged the next one, which held 2 GB, next to nothing (2026-12-25)."""
+    return gb >= NO_SCENE_GB or not kind.startswith("look daemon ")
+
+
 def current_runs(raw: dict, strict: bool = False) -> dict[str, list[float]]:
     """Each kind's measured peaks of the program running now: a run of an earlier memory program never counts (its
     program held what this one no longer does); a kind with none of this program keeps its older runs (strict: is
@@ -327,7 +336,10 @@ def current_runs(raw: dict, strict: bool = False) -> dict[str, list[float]]:
             continue
         vs = ver.get(k) or []
         vs = [1] * (len(v) - len(vs)) + vs
-        mine = [x for x, n in zip(v, vs) if n == now]
+        said = [(x, n) for x, n in zip(v, vs) if _opened(k, x)]
+        if not said:
+            continue
+        v, mine = [x for x, _ in said], [x for x, n in said if n == now]
         if mine or not strict:
             out[k] = mine or v
     return out
@@ -1722,6 +1734,8 @@ def fits_now(kind: str) -> tuple[bool, str]:
 def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak: float | None = None,
            run_s: float | None = None, again: bool = False) -> None:
     """A run's measures joined to its kind's; `again`: the last run's peak, higher now."""
+    if not _opened(kind, peak / GB):
+        return
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = _read(d / "estimates.json") or {}
