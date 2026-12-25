@@ -13,11 +13,11 @@ the taken moon sugar; the workbench and the grindstone in the smith's shelter.
 
 **Decisions.**
 - One fern in a joint of the paving was asked too big for any held plant and is planted smaller (plant 872).
-- Heshka sleeps in the barracks, where the kit made her bed. Pip-Tzar shares Senka-Vor's bed: one keeps the night, one the day.
+- Heshka sleeps in the barracks, where the kit made her bed.
 - The three garrison banners are owed until the Archwardens have one; the kit's pennants hang.
 - The held weapon rack (Valenwood) comes with a green glass axe on it, so it stands nowhere here.
 - Raw fish is laid at the jetty and in the stores, never on a table where people eat.
 
-**Left at 90.** Two small stools upstairs in the captain's house, a rush mat in each room, the shield stand and the fish frame in the
+**Left at 90.** Two small stools upstairs in the captain's house, four rush mats, the shield stand and the fish frame in the
 yard and the wall walk's stool and barrel found no free place. A pole-and-mat frame crosses the vault in the arms store (the kit's
 building). The ends of some rails meet the arch stones.
