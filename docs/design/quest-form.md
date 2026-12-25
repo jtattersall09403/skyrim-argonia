@@ -218,6 +218,8 @@ persistent placed reference (flagged disabled when it starts off) at the spot it
   log says so); no surface at that height is refused;
 - where there is no navmesh within 300 units, a person the player does not fight stands at the form's exact `at` and
   will not walk (the build log says so); a person the player fights, or one with no `at`, is refused;
+- a creature whose `at` is more than 50 under the water swims at that depth, over a navmesh no more than 300 units
+  across from it and any depth below: 92 of Skyrim's 98 outdoor slaughterfish are placed so (measured in Skyrim.esm);
 - a person placed by a load door faces where the player comes out of it.
 
 **The persons.** A new person is a base of ours (`ARG_R_<ref>_Base`) templated on the form's base with everything taken

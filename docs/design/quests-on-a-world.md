@@ -49,7 +49,8 @@ as any change to the method; the quest skills carry it step by step, and their m
 - **Read the winner:** a record's live version is the last plugin in the load order that overrides it, never the
   master alone; every override copies the winner.
 - **Ground truth for a spot:** a person stands on the winning navmesh (`plugin.sh inspect navnear`), or, where they
-  never walk or fight, on a modelled floor with none; a thing rests on a modelled surface or the land (`plugin.sh
+  never walk or fight, on a modelled floor with none; a swimmer is set at its own depth no more than 300 units across
+  from a navmesh of the bed below it (quest-form, "the rule"); a thing rests on a modelled surface or the land (`plugin.sh
   surface`, `inspect cellat`, `cellgrid`). Every spot is measured, never taken from a record's guess.
 - **What a place reads as** is what its built things show: a place is named for what it is only where something
   built clearly reads as that.

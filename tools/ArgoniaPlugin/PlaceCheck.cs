@@ -100,11 +100,17 @@ static class PlaceCheck
     // rests bedded in it; deeper, or most of its thickness, it is inside.
     public static bool Bedded(float depth, float thinnest) => depth <= MathF.Min(QuestForm.SettleDrop, thinnest / 3);
 
-    // placecheck --selftest: the bedded rule on the two things that found it (MN02's moss 3 into the weir's log, 14
+    // A creature more than 50 under the water swims at its own depth, over a navmesh that may lie far below it: of
+    // Skyrim's 98 outdoor slaughterfish 92 have a navmesh within 300 across, up to 842 under them (Skyrim.esm, 2026-12-25).
+    public static bool Swims(float z, float? water) => water is float w && z < w - 50;
+
+    // placecheck --selftest: the swimming rule, and the bedded rule on the two things that found it (MN02's moss 3 into the weir's log, 14
     // thin; MN03's scar 7 into the Hist, 53 thin) and on swallowed ones (the moss 12 in, a crate 30 into a wall)
     public static int SelfTest()
     {
         (float d, float t, bool bedded)[] cases = [(3, 14, true), (7, 53, true), (12, 14, false), (30, 120, false), (14, 14, false)];
+        (float z, float? water, bool swims)[] wet = [(-500, 0, true), (-30, 0, false), (4, 0, false), (-500, null, false)];
+        foreach (var w in wet.Where(w => Swims(w.z, w.water) != w.swims)) { Console.WriteLine($"FAIL at {w.z} in water {w.water}: expected {(w.swims ? "swimming" : "standing")}"); return 1; }
         var bad = cases.Where(c => Bedded(c.d, c.t) != c.bedded).ToList();
         foreach (var c in bad) Console.WriteLine($"FAIL depth {c.d} thinnest {c.t}: expected {(c.bedded ? "bedded" : "inside")}");
         Console.WriteLine($"placecheck selftest: {(bad.Count == 0 ? "PASS" : "FAIL")}");
@@ -511,7 +517,8 @@ static class PlaceCheck
                 var water = Water(space, p.X, p.Y);
                 var support = hits.Where(h => h.Kind != "water").FirstOrDefault(h => h.Top <= p.Z + 10);
                 var floor = support == null ? float.NaN : p.Z - support.Top;
-                if (float.IsNaN(best.gap) && water is float wz && p.Z < wz - 50) detail = "swimming (under the water, no navmesh)";
+                if ((float.IsNaN(best.gap) || best.gap > 40) && Swims(p.Z, water))
+                    detail = float.IsNaN(best.gap) ? "swimming (under the water, no navmesh)" : $"swimming {best.gap:F0} over the navmesh";
                 else if (float.IsNaN(best.gap) && r is IPlacedNpcGetter pn && !Aggressive(pn.Base.FormKey))
                 {
                     detail = $"standing (no navmesh in the host), floor {floor:+0;-0;0} on {support?.EditorId ?? support?.Kind}";

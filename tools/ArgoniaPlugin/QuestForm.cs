@@ -924,7 +924,12 @@ static class QuestForm
             b.Refs[r.Id] = r;
         }
         // containers first: a thing in a container names the container's alias
-        foreach (var r in b.Refs.Values) Place(c, b, r);
+        // every ref the builder refuses is named in the one pass, never the first alone
+        var refused = new List<Refused>();
+        foreach (var r in b.Refs.Values)
+            try { Place(c, b, r); }
+            catch (Refused e) { refused.Add(e); }
+        if (refused.Count > 0) throw new Refused(refused[0].Quest, refused[0].Rule, string.Join("\n  ", refused.Select(e => e.Message[(e.Message.IndexOf(": ", StringComparison.Ordinal) + 2)..])));
         foreach (var r in b.Refs.Values.Where(r => r.Fresh)) Decorate(c, b, r);
         // a place that changes (blocks.md): a ref with a `parent` hangs on that marker of the form, as Skyrim's sets of
         // references do on one enable parent (the Hist's states, Whiterun's siege); `parent_opposite` shows it while the
@@ -1286,6 +1291,13 @@ static class QuestForm
                 var at2 = new P3Float(MathF.Round(o.at.X), MathF.Round(o.at.Y), MathF.Ceiling(o.at.Z) + 1);
                 return (interior ? cell : CellAt(c, world, at2), world, interior, at2);
             }
+            // a swimmer keeps its own depth: over a navmesh within 300 across, however far under it (PlaceCheck.Swims)
+            if (r.Kind == "person" && !nearDoor && PlaceCheck.Swims(p.Z, WaterAt(c, cell, world, interior))
+                && NearestOn(c, Neighbours(c.Grid, cell, world, interior, p), p, float.MaxValue, take: false) is { dist: <= 300 } bed)
+            {
+                Console.WriteLine($"questform {c.Q}: {r.Id} swims at {p.X:F0},{p.Y:F0},{p.Z:F0}, over the navmesh at {bed.at.Z:F0}, {bed.dist:F0} across");
+                return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(p.Z)));
+            }
             // no navmesh where the form puts a person: one who is not fought stands at the form's exact spot and will not
             // walk; a person the player fights, or one placed by a door, needs navmesh
             var why = on == null ? $"no navmesh at its level in or beside cell {cell}" : $"the nearest navmesh at its level is {on.Value.dist:F0} units from its spot";
@@ -1416,6 +1428,14 @@ static class QuestForm
         float cs = MathF.Cos(heading), sn = MathF.Sin(heading);
         // a heading turns clockwise seen from above (0 faces +y)
         return [.. low.Select(v => new P3Float(v.X * cs + v.Y * sn, -v.X * sn + v.Y * cs, v.Z))];
+    }
+
+    /// The water's height in a cell: its own, else its world's default; an interior's only when it has water.
+    static float? WaterAt(Ctx c, FormKey cell, FormKey world, bool interior)
+    {
+        var w = c.Placed.Copies(new[] { cell }).LastOrDefault();
+        if (interior) return w != null && w.Flags.HasFlag(Cell.Flag.HasWater) ? w.WaterHeight : null;
+        return w?.WaterHeight is float h && h < 1e6f ? h : Survey.WorldWinner(c.Mods, world).rec.LandDefaults?.DefaultWaterHeight;
     }
 
     /// Every modelled surface (and the land, outdoors) under a spot.

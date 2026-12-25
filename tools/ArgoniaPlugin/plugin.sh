@@ -315,12 +315,13 @@ case "${1:-}" in
     fi
     mark "" "form ids" true
     [ "$seedrc" = 0 ] || { mark "" seed false; echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
-    mark "" seed true
+    if grep -qE "^questform: dry seed, [1-9]" "$tmp/seed.txt"; then   # QUESTS_GO_ON=1: the rest are read back all the same
+      mark "" seed false; ok=1; echo "quests: refused forms (above): the others are read back"
+    else mark "" seed true; ok=0; fi
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
     # from here every check runs and marks its row, a red one included, so one run lists every red (the shared test's
     # table): only the seed above stops the run, since nothing after it has a plugin to read without it
     set +e
-    ok=0
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" talk true || { mark "" talk false; ok=1; echo "quests: talk the engine would not offer (above)"; }
     # the read-back, questcheck, placecheck, queststarts and coreholds read only the written plugin, the forms and the

@@ -27,13 +27,16 @@ static class SeedForms
         // names every load-order key that is in no plugin)
         if (Environment.GetEnvironmentVariable("SEED_DRY") == "1")
         {
+            // QUESTS_GO_ON=1 (the quest check, whose files go nowhere): the quests that build are written and read back
+            // whatever another's refusal; the caller marks the refusal red
+            var goOn = Environment.GetEnvironmentVariable("QUESTS_GO_ON") == "1";
             var left = forms.ToList(); var refused = 0; SkyrimMod? clean = null; FormIds? cleanIds = null; List<string>? cleanBuilt = null;
             while (left.Count > 0)
             {
                 var dry = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
                 if (Environment.GetEnvironmentVariable("QUEST_TALK") == "1") Talk.Add(dry);
                 var dryIds = FormIds.Load(idsPath);
-                try { var got = QuestForm.Build(dry, mods, left, dryIds); if (refused == 0) (clean, cleanIds, cleanBuilt) = (dry, dryIds, got); break; }
+                try { var got = QuestForm.Build(dry, mods, left, dryIds); if (refused == 0 || goOn) (clean, cleanIds, cleanBuilt) = (dry, dryIds, got); break; }
                 catch (QuestForm.Refused r)
                 {
                     Console.WriteLine(r.Message); refused++;
@@ -43,8 +46,9 @@ static class SeedForms
                 }
             }
             Console.WriteLine($"questform: dry seed, {refused} quest(s) refused, {forms.Count - refused} build");
-            if (refused > 0) return 1;   // nothing written; with none refused the same load goes on to the seed
+            if (refused > 0 && (!goOn || left.Count == 0)) return 1;   // nothing written; with none refused the same load goes on to the seed
             // with none refused, the dry pass's build is the seed's: it is kept, never built a second time
+            if (refused > 0) forms = left;
             if (clean != null) { mod = clean; ids = cleanIds!; prebuilt = cleanBuilt; }
         }
         // QUEST_TALK=1: the plugin holds its quests' lines that stay open once a quest has ended (an ending's greetings)

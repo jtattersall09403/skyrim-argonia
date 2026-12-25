@@ -103,7 +103,8 @@ for f in "$places/ArgoniaNWPlaces.esp" "$scenes"; do
   echo "check_my_quests: judged on $f ($(sha256sum < "$f" | cut -c1-8), made $(date -r "$f" '+%Y-%m-%d %H:%M'))"
 done
 # the builder is this tree's own build, kept by the content of its sources (tools/ArgoniaPlugin/bin.sh)
-ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
+# one quest's refusal never leaves the others unread: this run's files go nowhere (QUESTS_GO_ON)
+QUESTS_GO_ON=1 ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
 echo "What your change was checked on:"
 "$py" -m tools.places.verdicts --out "$places/.." --commit "$(git rev-parse HEAD)" --quests-only; rc=$?
 # each quest read back to its design is recorded by its form, one red quest never holding the others' (--owed reads it)
