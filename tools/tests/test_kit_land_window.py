@@ -108,3 +108,10 @@ def test_with_neither_the_command_stops_and_says_which_file_is_missing(world):
     for ask in (lambda: kit_land.ground({}, ["west"]), kit_land.water, lambda: kit_land.ground({})):
         with pytest.raises(SystemExit, match=r"missing: there is no .*manifest\.json.*\.npz"):
             ask()
+
+
+def test_the_banks_stop_for_the_missing_land_before_any_model_is_read(world, monkeypatch):
+    gone(world)
+    monkeypatch.setattr(kit_banks, "load", lambda: pytest.fail("the models were read first"))
+    with pytest.raises(SystemExit, match="missing: there is no"):
+        kit_banks.ground(["north"])

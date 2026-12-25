@@ -137,7 +137,7 @@ def steps_of(f: Path) -> np.ndarray:
 
 class Window:
     """The land where this machine has none of the world: of the small files of the places named, the first that covers them
-    all; with none named, each file there is, asked for what lies in it."""
+    all. With none named, every small file is opened, and each vertex is read from those that have it."""
 
     def __init__(self, places: list[str] | None = None):
         from tools.places.build import WORLD_DIR, jsonl
@@ -148,7 +148,7 @@ class Window:
             at = np.array([r["pos"][:2] for p in places for r in jsonl(ROOT / "newworld" / "places" / p / "spaces/exterior/refs.jsonl")]).reshape(-1, 2)
             self.box = dict([(f, (lo, hi)) for f, (lo, hi) in self.box.items() if (at >= lo * STEP).all() and (at <= hi * STEP).all()][:1])
         if not self.box:
-            raise SystemExit(f"the heights of the land are missing: there is no {WORLD_DIR / 'land' / 'manifest.json'}, and no small file "
+            raise SystemExit(f"the heights of the land are missing: there is no {WORLD_DIR / 'land' / 'manifest.json'}. No small file "
                              f"covers {' and '.join(places or ['any place'])} ({', '.join(map(str, files)) or SMALL / '<place>.npz'}). The "
                              "build machine writes one: python -m tools.cloud_inputs land <place>")
         for f in self.box if places else ():
@@ -158,12 +158,13 @@ class Window:
         """The heights from vertex `lo` to vertex `hi`, both ends in: row 0 north, column 0 west."""
         got = [steps_of(f)[b[1] - hi[1]:b[1] - lo[1] + 1, lo[0] - a[0]:hi[0] - a[0] + 1] for f, (a, b) in self.box.items()
                if a[0] <= lo[0] and a[1] <= lo[1] and hi[0] <= b[0] and hi[1] <= b[1]]
-        where = f"from {lo[0] * STEP}, {lo[1] * STEP} to {hi[0] * STEP}, {hi[1] * STEP}"
+        first, last = (f"{v[0] * STEP}, {v[1] * STEP}" for v in (lo, hi))
+        where = f"at {first}" if first == last else f"from {first} to {last}"
         if not got:
-            raise SystemExit(f"stopped: the land {where} is asked for, and it is outside {', '.join(map(str, self.box))}")
+            raise SystemExit(f"stopped: the land {where} lies outside {', '.join(map(str, self.box))}")
         if any(not np.array_equal(got[0], g) for g in got[1:]):
-            raise SystemExit(f"stopped: the small files under {SMALL} give the land {where} different heights: the build machine writes "
-                             "them again (python -m tools.cloud_inputs land <place>)")
+            raise SystemExit(f"stopped: the small files under {SMALL} give the land {where} different heights. Write them again on the "
+                             "build machine: python -m tools.cloud_inputs land <place>")
         return got[0]
 
 
