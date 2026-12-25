@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-25T11:42:33Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T12:37:55Z",
+ "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
  "items": {
   "rooms": {
    "pct": 98,
@@ -58,14 +58,15 @@
    "at": "2026-12-25T07:06:56Z"
   },
   "routines": {
-   "pct": 33,
-   "why": "74 of 74 have a whole day; 0 of 62 sleepers tied to a bed; idle markers 0 of 78; the three averaged",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 67,
+   "why": "74 of 74 have a whole day; 62 of 62 sleepers have their bed; idle markers 0 of 78; the three averaged",
+   "at": "2026-12-25T12:37:55Z"
   },
   "services": {
-   "pct": 94,
-   "why": "47 services; in 3 the shop is locked in hours its keeper is out of it: Earanwe, Cassius Nerva, Ovinius Calo",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "47 services; every shop's keeper is in it for its hours: Earanwe, Cassius Nerva and Ovinius Calo given their own (life check: no R34)",
+   "from": "newworld/places/gideon/people.jsonl",
+   "at": "2026-12-25T12:36:51Z"
   },
   "doors": {
    "pct": 100,

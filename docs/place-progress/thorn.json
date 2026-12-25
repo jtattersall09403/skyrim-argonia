@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-25T11:42:34Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T12:37:55Z",
+ "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
  "items": {
   "outside": {
    "pct": 92,
@@ -66,9 +66,9 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "routines": {
-   "pct": 33,
-   "why": "151 of 151 have a whole day; 0 of 143 sleepers tied to a bed; idle markers 0 of 170; the three averaged; 56 lie down at 22:00, at most 36 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 67,
+   "why": "151 of 151 have a whole day; 143 of 143 sleepers have their bed; idle markers 0 of 170; the three averaged; 56 lie down at 22:00, at most 36 wanted",
+   "at": "2026-12-25T12:37:55Z"
   },
   "services": {
    "pct": 98,

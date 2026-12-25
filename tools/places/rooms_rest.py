@@ -132,6 +132,23 @@ def room_faults(place_id: str, space: str, places: Path | None = None) -> list[s
     return [f["text"] for f in judge(sc)]
 
 
+SHELL = 2**20      # a model's kept triangles over this are a room's own shell: no other room asks for them
+
+
+def release() -> None:
+    """Let go of what one room's judging kept (its shell's triangles, its pieces posed and their floors): sixty rooms of
+    Gideon's stood in memory to the end of its check, 3.9 GB. The furniture's models, which the next room asks for too, stay."""
+    from tools.places import shape, use_space
+    from tools.places.look import geom, outline
+    from tools.places.look.daemon import release_freed
+    for k in [k for k, t in outline._TRIS.items() if t is not None and t.nbytes > SHELL]:
+        del outline._TRIS[k]
+    for kept in (use_space._FLOOR, shape._POSED, shape._SORTED):
+        kept.clear()
+    geom._in_world.cache_clear()
+    release_freed()
+
+
 def place_faults(place_id: str, places: Path, spaces: set[str] | None = None) -> list[str]:
     """Every room's findings, or only the rooms in `spaces` (the lane check's: the rooms a branch changed)."""
     sdir = places / place_id / "spaces"
@@ -142,4 +159,5 @@ def place_faults(place_id: str, places: Path, spaces: set[str] | None = None) ->
         if d.name == "exterior" or not (d / "refs.jsonl").exists() or (spaces is not None and d.name not in spaces):
             continue
         out += room_faults(place_id, d.name, places)
+        release()
     return out

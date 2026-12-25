@@ -32,8 +32,9 @@ def texture(data: Path, uri: str, wide: int = 1024):
         got = []
         for u in (uri, uri.replace(".dds", "_n.dds")):
             f = K.picture(data, u, wide)
-            a = np.asarray(Image.open(f).convert("RGB"), "f4") / 255 if f else np.full((4, 4, 3), .5, "f4")
-            m = [a]
+            whole = np.asarray(Image.open(f).convert("RGB")) if f else None
+            a = np.asarray(whole, "f4") / 255 if f else np.full((4, 4, 3), .5, "f4")
+            m = [whole if f else a]      # the largest copy stays in its file's bytes: a quarter of its size, the same colours
             while min(a.shape[:2]) > 4:
                 a = (a[::2, ::2] + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4
                 m.append(a)
@@ -47,11 +48,12 @@ def sample(copies, uv, level):
     for l in np.unique(L):
         k, a = L == l, copies[l]
         h, w = a.shape[:2]
+        of = (lambda y, x: a[y, x]) if a.dtype != np.uint8 else (lambda y, x: a[y, x].astype("f4") / 255)
         x, y = uv[k, 0] * w - .5, uv[k, 1] * h - .5
         i, j = np.floor(x).astype(int), np.floor(y).astype(int)
         fx, fy = (x - i)[:, None], (y - j)[:, None]
-        out[k] = ((a[j % h, i % w] * (1 - fx) + a[j % h, (i + 1) % w] * fx) * (1 - fy)
-                  + (a[(j + 1) % h, i % w] * (1 - fx) + a[(j + 1) % h, (i + 1) % w] * fx) * fy)
+        out[k] = ((of(j % h, i % w) * (1 - fx) + of(j % h, (i + 1) % w) * fx) * (1 - fy)
+                  + (of((j + 1) % h, i % w) * (1 - fx) + of((j + 1) % h, (i + 1) % w) * fx) * fy)
     return out
 
 

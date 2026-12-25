@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T11:42:33Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T12:37:55Z",
+ "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
  "items": {
   "outside": {
    "pct": 97,
@@ -67,9 +67,9 @@
    "at": "2026-12-25T07:12:05Z"
   },
   "routines": {
-   "pct": 33,
-   "why": "57 of 57 have a whole day; 0 of 50 sleepers tied to a bed; idle markers 0 of 68; the three averaged",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 67,
+   "why": "57 of 57 have a whole day; 50 of 50 sleepers have their bed; idle markers 0 of 68; the three averaged",
+   "at": "2026-12-25T12:37:55Z"
   },
   "services": {
    "pct": 100,
