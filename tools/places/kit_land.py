@@ -127,7 +127,7 @@ def ground(total: dict):
     from tools.navmesh import world
     from tools.places.build import WORLD_DIR
     L = world.Land.load(WORLD_DIR)
-    H, g = L.heights(), L.grid
+    H, g = L.finished(), L.grid
     return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
 
 

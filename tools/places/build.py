@@ -2418,7 +2418,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
     heights = None
     if patched:
         g = land.grid
-        heights = np.array(land.heights(), np.float32)
+        heights = np.array(land.finished(), np.float32)
         for (gx, gy), v in patched.items():
             heights[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32] = v * 8.0
 

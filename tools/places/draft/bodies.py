@@ -59,4 +59,4 @@ def load(bases: dict, plugin: Path | None = None) -> Bodies | None:
         resolver = meshes.Resolver(game_data())
     finally:
         meshes.PROFILE = was
-    return Bodies(bases, land.heights(), (land.grid.origin_x, land.grid.origin_y, world.VERTEX_SPACING_UNITS), resolver)
+    return Bodies(bases, land.finished(), (land.grid.origin_x, land.grid.origin_y, world.VERTEX_SPACING_UNITS), resolver)

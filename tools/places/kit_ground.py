@@ -244,7 +244,7 @@ def _run(a) -> int:
         from tools.navmesh import world
         from tools.places.build import WORLD_DIR
         W = world.Land.load(WORLD_DIR)
-        g, H = W.grid, np.array(W.heights(), np.float32)
+        g, H = W.grid, np.array(W.finished(), np.float32)
         ours = lambda gx, gy: float(H[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32])   # noqa: E731 - units
         ch = fine_change(land, UNITS * np.array(json.loads(a.land.with_name("heights.json").read_text())["z"], float)) if fine else land_change(land, region, ours, feet, a.band)
         keys = sorted(ch)
