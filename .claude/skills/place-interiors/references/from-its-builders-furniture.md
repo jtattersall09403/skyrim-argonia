@@ -157,7 +157,8 @@ The builder stands the main
 furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
 house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
 two of a word, three of a barrel, crate or sack where goods are kept, and more of each in a great room
-(`walls.most`). What stands on a way, in a doorway or at a
+(`walls.most`). A store or a hold
+gets its goods before its clerk's shelves, and a shelf stands only where a person has room before it. What stands on a way, in a doorway or at a
 stair's foot counts for nothing, since the proof leaves it out; once the walls are lined and the floor is still bare, what
 covers most floor comes first. The figures are read after the first two rooms of a batch, before the rest run: several of one
 kind short together are the run's own fault, cured there and never room by room.

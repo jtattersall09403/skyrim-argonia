@@ -157,6 +157,22 @@ class Ground:
         lv = max((q for q in self.levels if q["z"] < t.pose[2]), key=lambda q: q["z"], default=None)
         return lv is not None and min(t.piece["size"][:2]) > 0.12 and bool((self.under(lv, t) & lv["shut"]).any())
 
+    def reached(self, lv, t, c) -> bool:
+        """Whether a person has room to stand and open it, where the proof stands him (Proposal._user_spot, `reach`): before its front,
+        or a step to either side of its middle."""
+        from .space import RADIUS
+        q = np.concatenate([o for _l, _h, outs in t.layers() for o in outs])[:, :2]
+        lo, hi = q.min(0), q.max(0)
+        f = np.asarray(t.way(t.piece["front"]), float)[:2]
+        half = (hi - lo)[0 if abs(f[0]) > abs(f[1]) else 1] / 2
+        bare = lv["floor"] & ~lv["taken"] & ~c
+        for s in (0.0, 0.12, -0.12, 0.24, -0.24):
+            at = (lo + hi) / 2 + f * (half + RADIUS + 0.06) + np.array([-f[1], f[0]]) * s
+            a, b = (np.floor((at + d * (RADIUS - 0.01) - self.sp.survey.lo[:2]) / CELL).astype(int) - lv["org"] for d in (-1, 1))
+            if (a >= 0).all() and (b < lv["floor"].shape).all() and bare[a[0]:b[0] + 1, a[1]:b[1] + 1].mean() > 0.97:
+                return True
+        return False
+
     def takes(self, t) -> bool:
         """Whether the thing stands on bare floor of the room, in nobody's place, with every spot still come to and its own user's too."""
         lv = self.at(t.pose[2])
@@ -170,6 +186,8 @@ class Ground:
         start = self.start(lab, lv)
         spots = {k: lv["spots"][k] for k in self.open(lv)}
         if t.piece["kind"] in ("container", "shelf", "station"):
+            if not self.reached(lv, t, c):
+                return False
             spots["its user"] = self.user(lv, t)
         return all(self.way_at(lab, k) == start for k in spots.values()) if start else not lv["spots"]
 
