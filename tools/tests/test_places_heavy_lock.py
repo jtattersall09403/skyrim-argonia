@@ -1738,6 +1738,9 @@ def test_each_admission_leaves_its_wait(tmp_path, monkeypatch):
     HL.note_wait(tmp_path, "b", 0.0, "")
     rows = [json.loads(x) for x in (tmp_path / "waits.jsonl").read_text().splitlines()]
     assert rows[-1]["kind"] == "b" and len(rows) < 50000
+    HL.note_run(tmp_path, "places build x", 41.26, 90.0, 3.0, HL.GB, "f1")        # one row a run, for the tick's speed reading
+    [r] = [json.loads(x) for x in (tmp_path / "runs.jsonl").read_text().splitlines()]
+    assert (r["kind"], r["cpu_s"], r["wait_s"], r["peak_gb"], r["files"]) == ("places build x", 41.3, 3.0, 1.0, "f1")
 
 
 def test_a_lane_check_and_a_job_of_no_measure_wait_for_memory_alone(tmp_path, monkeypatch):

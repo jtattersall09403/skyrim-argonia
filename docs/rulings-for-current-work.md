@@ -2,8 +2,11 @@
 
 Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
 
-## 1. Every agent (88)
+## 1. Every agent (89)
 
+- **P-speed-up-patterns-not-stuck-jobs** "Why do you keep thinking you need to judge stuck jobs?? Where does that come from? I REPEATEDLY tell agents it's not just about stuck jobs, it's about proactively speeding up patterns, optimising tools etc that are causing work to go *slower than it could be*"
+  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
+  - holds the agent to: one line in its state file for each step it repeats, `Round: <step>: <minutes> min, <n> times: <what is the same>`, the minutes from its logs; a repeated step a tool could do is made a tool.
 - **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
   - holds the agent to: works to the bar its brief sets (90 for a place's buildings, rooms, furnishing and dressing; 100 with no known gap for the rest), judging its own evidence with its own inspector, and returns only when it is met or it is truly blocked.
@@ -2314,8 +2317,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-06; docs/owner-rulings.md:1840; docs/owner-rulings.md
   - holds the agent to: directions are judged against the world by agents reading it, never by an automated judge.
 
-## 11. The lead (89)
+## 11. The lead (90)
 
+- **P-speed-up-patterns-not-stuck-jobs** "Why do you keep thinking you need to judge stuck jobs?? Where does that come from? I REPEATEDLY tell agents it's not just about stuck jobs, it's about proactively speeding up patterns, optimising tools etc that are causing work to go *slower than it could be*"
+  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
+  - holds the agent to: each hour every `speed-` line gets its cheaper way made and measured on one unit, or its figure showing no waste; the next hour reads whether it fell.
 - **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
   - holds the agent to: every brief sets the bar, its measure and the order to iterate to it; no work sent back round by round; the lead's hour is for the whole delivery.

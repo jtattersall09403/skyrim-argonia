@@ -47,13 +47,14 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
   with all of its lines in it, a few words each. An agent told of the same line within the hour is not told again.
 - `assign <id>... --held "<the measured dependency>"`: the thing it waits for, read in a file or log.
 - `hand <id>... --why "<the judgement it needs, one sentence>"`: everything else. A lane's approach or quality; a choice
-  between ways; a cure row with no guard or no skill to accept or send back; a job that may be needless or could run in the
-  cloud (`~/.argonia/state/cloud-movable-jobs.md` answers by family; say what it answers); a ruling that may be broken; a line
+  between ways; a cure row with no guard or no skill to accept or send back; a kind of job that could run in the
+  cloud (`~/.argonia/state/cloud-movable-jobs.md` answers by family; say what it answers); a dead job (no processor time and its
+  agent ended: say both figures), never a job for being long; a ruling that may be broken; a line
   printed STALE; a flat place whose cause the files do not show; a card or lane with no agent; anything you are not sure of.
 - `hand ... --urgent`, and at once a SendMessage to `main` with the id and the sentence: a job killed, main red, a lane
   stopped with work owed, the machine short of memory with nothing giving way, a reply of the owner's not yet acknowledged.
 
-A line already with somebody, held or handed, and not printed STALE, stands. A line printed "LEAD'S HOUR" (`lanes-`,
+A line already with somebody, held or handed, and not printed STALE, stands. A line printed "LEAD'S HOUR" (`speed-`, `lanes-`,
 `broken-`, `ledger-`, `idle-`, `orders-`) is the lead's own: read it, leave it. You start no lane, stop no job of another's,
 order nothing built or changed, rule on nothing, and never post to the owner.
 

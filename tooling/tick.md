@@ -20,7 +20,7 @@ from it while it runs. If no agent is running and nothing is left to do, delete 
 ## The lead's tick: cron `1 * * * *`
 
 ```
-Lead tick. Run `python3 tooling/tick_readings.py mine`: the lines the clerk handed to you, then your own (`lanes-`, `broken-`,
+Lead tick. Run `python3 tooling/tick_readings.py mine`: the lines the clerk handed to you, then your own (`speed-`, `lanes-`, `broken-`,
 `ledger-`, `idle-`, `orders-`). Read all of it. It ends only when each is answered, in this tick, by one of:
 - `tick_readings.py assign <id>... --to <agent id|cloud:<session>|lead> --how "<what was sent or done>"`, after the message has
   gone; `lead` is for what you do yourself before the tick ends;
@@ -45,7 +45,14 @@ Never redo a lane's work, and never invent an improvement. Working by eye and ha
 and the adapting of a carried place. Furnishing and dressing are authored per place, building and room, then placed by code in
 one run, for thousands of interiors (owner, chat, 2026-12-23): never steer a lane towards placing them by hand.
 
-Your hour is for the whole delivery:
+Your hour is for the whole delivery. First, speed: "it's not just about stuck jobs, it's about proactively speeding up patterns,
+optimising tools etc that are causing work to go *slower than it could be*" (owner, chat, 2026-12-25). Each `speed-` line is a
+pattern with its number: a family of runs by its processor hours and its time in the queue, a step several lanes each wrote for
+themselves, a lane's repeated round. For each, this hour, you or the agent that owns the tool make the cheaper way: the tool made
+faster or lighter, one shared method, a narrower run, a result held by its inputs, a job that runs in the cloud. Measure one unit
+before and after. The next hour prints the line again with the number it had and what was done: where it has not fallen, the
+cure was the wrong one: find the true cause. Where the measured unit shows no waste, say so with that figure as the evidence.
+Then:
 - what is asked and nobody is on; the owner's asks and calls; how far main quests 1 to 7 are from the game, and what is slowest;
 - the order of work across lanes: what waits on what, what several lanes need made once (code, tools, kits, pieces, methods);
 - the same fault in two lanes, or a bar met by its measure and wrong by his words: a fault of the skill, the tool or the measure,
@@ -101,11 +108,11 @@ What is handed to you, by its duty:
 - memory: a job past the admission is stopped or queued and the gap in the tool cured; the next tools on the list, every tool
   and not only the heaviest, go to the process agent to cut their memory. The build machine is never called too small and
   no count of lanes or jobs is ever the cure (owner, #128, 2026-12-15).
-- jobs: one a cloud session can run is moved to a session you start or wake (owner, chat, 2026-12-25: "so things don't queue
-  for the build machine unless they absolutely have to"). A proof, a replay, a whole build or check, a re-render or a second
-  run is questioned with its lane, however short (what one unit costs, why nothing narrower proves or makes the same thing),
-  and stopped where the answer is not measured (owner, chat, 2026-12-19). Finished work waiting more than an hour, or one step
-  refused twice for a cause that is not in the work, is a process fault: remove its cause at the root.
+- jobs: a kind of job a cloud session can run is moved to a session you start or wake (owner, chat, 2026-12-25: "so things
+  don't queue for the build machine unless they absolutely have to"). An agent that says it needs a full recheck, rerun or
+  rebuild is asked for the measurement, and runs only what changed (owner, chat, 2026-12-19). Finished work waiting more than an
+  hour, or one step refused twice for a cause that is not in the work, is a process fault: remove its cause at the root. A dead
+  job (no processor time, its agent ended) is stopped by the agent or session that started it.
 - gallery: a lane that shows no pictures is asked for the last thing it drew. Every brief to a place, kit or furnishing agent,
   local or cloud, carries the line of the skill place-system (Planner sessions).
 

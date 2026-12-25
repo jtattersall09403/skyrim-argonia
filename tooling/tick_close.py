@@ -39,7 +39,7 @@ STORE, NOW, CLOSED, RIGHT = "tick-assignments.json", "tick-now.json", "tick-clos
 STALE_TICKS, LEAD_TICKS, HELD_TICKS, DONE_TICKS = 3, 1, 9, {"lanes": 3}
 TAKEN_OVER = {"cloud": 1}      # a cloud session woken and not moved by the next tick is taken over by a local agent
 ONCE = re.compile(r"^(cloud|broken|memory|cures)$|killed for memory")   # one event or one state read: done stands while its words do
-LEAD_DUTIES = ("lanes", "broken", "ledger", "idle", "orders")   # his own conversations and acts
+LEAD_DUTIES = ("speed", "lanes", "broken", "ledger", "idle", "orders")   # his own conversations and acts
 LEAD = "tick-lead.json"        # {opened, closed}: when the lead's own tick was last opened and closed
 LEAD_S = 75 * 60               # his tick is hourly: past this without a close it is said first
 SAME_TICK_S = 10 * 60          # the readings run twice within this are one tick
@@ -48,7 +48,8 @@ AGE = re.compile(r"(,? ?flat for \d+ rows \([\d.]+ h\))|(started )?[\d.]+ ?(h|ho
                  r"|(?<=running )\d+m?\b|\(written to .*\)")
 NUM = re.compile(r"(?<![\w.-])\d+(\.\d+)?%?(?![\w-])")
 # what a line is about, where its words also hold figures or reasons that move
-KEYS = {"jobs": r"(?:long job|running [^:]*): (\S+)|killed for memory: \S+ (pid\d+)|(the studio's tree)", "ended": r"ended: (\S+)", "places": r"place ([^:]+):", "rulings": r"([^:]+):",
+SPEED_S = 50 * 60              # what was done about a speed line stands to his next hour, which reads the number again
+KEYS = {"speed": r"speed: ([^:]+?)(?: by \d+ lanes)?:", "jobs": r"running [^:]*: (\S+)|killed for memory: \S+ (pid\d+)|(the studio's tree)", "ended": r"ended: (\S+)", "places": r"place ([^:]+):", "rulings": r"([^:]+):",
         "mains_findings": r"([^:]+):", "gallery": r"gallery: (?:\d+ (pictures)|no picture in [\d.]+ h from (\w+)|the kit branch (\S+))",
         "lanes": r"lane (\w+)", "cloud": r"PR (\d+ \S+)", "broken": r"(.{0,90})", "memory": r"grew since the last reading: (.*?) [\d.]+ ->",
         "gap": r"(gap)", "cures": r"(\S+):", "lost": r"(lost work)", "inbox": r"(the owner(?:'s inbox)?)"}
@@ -78,7 +79,7 @@ def identify(duty: str, lines: list[str]) -> list[dict]:
     """Each owed line with its id; two lines about one thing are told apart by their words."""
     keys = [key(duty, x) for x in lines]
     return [{"id": _short(duty, k if keys.count(k) == 1 else f"{k} {cause(x)}"), "duty": duty, "text": x, "value": value(x),
-             "cause": cause(x) if duty not in ("places", "mains_findings", "rulings", "jobs", "gallery", "memory", "lanes") else k}
+             "cause": cause(x) if duty not in ("places", "mains_findings", "rulings", "jobs", "gallery", "memory", "lanes", "speed") else k}
             for x, k in zip(lines, keys)]
 
 
@@ -248,7 +249,7 @@ def settle(owed: dict[str, list[str]], now: float, alive, state: Path = STATE) -
             "open_before": sorted(ids & set(prev.get("open", []))) if new_tick else prev.get("open_before", [])}
     _write(STORE, store, state)
     for x in items:
-        x["state"] = standing(x, store.get(x["id"]), alive)
+        x["state"] = standing(x, store.get(x["id"]), alive, now)
         if x["duty"] in LEAD_DUTIES and x["state"].split()[0] in ("OPEN", "STALE"):
             x["state"] = "LEAD'S HOUR " + x["state"]
     tick["open"] = [x["id"] for x in items if x["state"].split()[0] in ("OPEN", "STALE")]
@@ -260,10 +261,13 @@ def once(x: dict) -> bool:
     return bool(ONCE.search(x["duty"]) or ONCE.search(x["text"]))
 
 
-def standing(x: dict, a: dict | None, alive) -> str:
+def standing(x: dict, a: dict | None, alive, now: float | None = None) -> str:
     """"OPEN ..", "STALE ..", or what stands for the line."""
     if not a:
         return "OPEN"
+    if x["duty"] == "speed" and (now or time.time()) - a["at"] > SPEED_S:
+        did = a.get("done") or a.get("how") or a.get("held") or a.get("ask") or ""
+        return f"OPEN (has it fallen?) At {time.strftime('%H:%MZ', time.gmtime(a['at']))} it read [{a.get('then', '')[:160]}] and this was done: {did[:100]}. Now:"
     still = a.get("still", 0)
     if "done" in a:
         n = 10**9 if once(x) else DONE_TICKS.get(x["duty"], 1)
@@ -309,7 +313,7 @@ def record(ids: list[str], state: Path = STATE, now: float | None = None, to: st
             raise SystemExit(f"no message went to {to} in the last hour: send it the line first, then assign it")
         row = {"to": to, "how": _lint(how, "--how")}
     for i in ids:
-        store[i] = {**row, "cause": lines[i]["cause"], "value": lines[i]["value"], "still": 0, "at": now or time.time(), "tick": tick["t"]}
+        store[i] = {**row, "cause": lines[i]["cause"], "value": lines[i]["value"], "then": lines[i]["text"], "still": 0, "at": now or time.time(), "tick": tick["t"]}
     _write(STORE, store, state)
     if put_right := [lines[i]["text"] for i in ids if evidence and lines[i]["duty"] == "broken"]:
         _write(RIGHT, {"rows": [*_read(RIGHT, state).get("rows", []), *put_right][-400:]}, state)

@@ -61,7 +61,14 @@ def duty_jobs() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "tooling/tick_jobs.py"])
     rc, status = run(["tooling/job_guard.sh", "status"])
     now = time.time()
-    return out.splitlines() + running_commands(status), memory_kills(now - 24 * 3600) + behind(now - TICK_S - 600) + long_jobs(status), []
+    return out.splitlines() + running_commands(status), memory_kills(now - 24 * 3600) + behind(now - TICK_S - 600), []
+
+
+def duty_speed() -> tuple[list[str], list[str], list[str]]:
+    """Where the machine's hours and the lanes' waiting went by pattern, each pattern owed a cheaper way (owner, chat, 2026-12-25)."""
+    import speed
+    got = speed.reading()
+    return ([] if got else ["speed: no run in these hours"]), got, []
 
 
 def memory_kills(since: float, kernel: str | None = None, jobs_dir: Path | None = None) -> list[str]:
@@ -94,9 +101,7 @@ def behind(since: float, notices: Path | None = None) -> list[str]:
 
 
 def running_commands(status: str, jobs_dir: Path | None = None) -> list[str]:
-    """What every running job runs, however short it has run: its log's first line, so the lead judges each tick
-    whether the job is needed at all (a proof, a replay, a whole build or a re-render that a narrower run or a
-    number already in a log would replace), not only whether it is long (owner, chat, 2026-12-19)."""
+    """What every running job runs, however short it has run: its log's first line."""
     import re
     jobs_dir = jobs_dir or Path.home() / ".argonia" / "jobs"
     lines = []
@@ -111,26 +116,7 @@ def running_commands(status: str, jobs_dir: Path | None = None) -> list[str]:
         except OSError:
             pass
         lines.append(f"  running {m.group(2)} min: {m.group(1)}: {head[:200] or '(no log line yet)'}")
-    return (["  every running job, to be judged needed or not this tick:"] + lines) if lines else []
-
-
-LONG_JOB_MIN = 20
-
-
-def long_jobs(status: str | None = None) -> list[str]:
-    """Every job running past LONG_JOB_MIN minutes is owed a challenge: what it runs, why nothing shorter proves
-    or makes the same thing, and what one unit of it costs (owner, chat, 2026-12-19)."""
-    import re
-    if status is None:
-        rc, status = run(["tooling/job_guard.sh", "status"])
-    owed = []
-    for line in status.splitlines():
-        m = re.match(r"\s*(\S+)\s+running\s+(\d+)m", line)
-        if m and int(m.group(2)) >= LONG_JOB_MIN:
-            owed.append(f"long job: {m.group(1)} running {m.group(2)} min: challenge its lane this tick (what it "
-                        f"runs, why nothing shorter does it, the cost of one unit); read its log head "
-                        f"(~/.argonia/jobs/{m.group(1)}.log)")
-    return owed
+    return (["  every running job:"] + lines) if lines else []
 
 
 def duty_lost() -> tuple[list[str], list[str], list[str]]:
@@ -501,7 +487,7 @@ def readings(now: float | None = None, ledger: Path = LEDGER, state: Path | None
     now, state = now or time.time(), state or ledger.parent
     prev = last_row(ledger)
     since = prev.get("t", now - TICK_S)
-    duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
+    duties = {"speed": duty_speed, "jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
               "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
               "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since),
@@ -552,7 +538,7 @@ def text(r: dict, whole: bool = False) -> str:
         opened = [x for x in mine if x["id"] in tick["open"]]
         out.append(f"== {name}: " + (f"{len(opened)} of {len(mine)} owed lines open" if mine else "nothing owed"))
         new = [x for x in mine if (whole or tick["was"].get(x["id"]) != x["value"]) and x["id"] not in said]
-        out += [f"  {x['id']}  {x['state'][:120]}  {x['text']}" for x in new]
+        out += [f"  {x['id']}  {x['state'][:120 if x['duty'] != 'speed' else 400]}  {x['text']}" for x in new]
         rest = [x["id"] + ("" if x in opened else " +") for x in mine if x not in new and x["id"] not in said]
         if rest:
             out.append(f"  as at the last tick ({len(rest)}; + is assigned, held or done): {', '.join(rest)}")

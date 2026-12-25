@@ -10,6 +10,9 @@ on, the order of work across lanes, what several lanes share, the bottleneck, th
   and prose, never the lead's;
 - the order: "Iterate until the bar is met, judging your own evidence. Return only when it is, or when you are truly blocked by
   something no agent can move, saying what you tried. Do not return a list of what is left."
+The brief also asks for the lane's rounds: "In your state file keep one line for each step you repeat, brought up to date as you
+go: `Round: <step>: <minutes> min, <n> times: <what is the same each time>`, the minutes from its job or time log, never a guess."
+The tick's speed reading takes them from there, so nobody asks for them. A repeated step that a tool could do is made a tool.
 A loop that stops getting nearer is the lane's to break: it changes its method, not its pace. At a bar of 90 the lane stops at
 90: one sitting, its cures, one check, never a second sitting for a higher mark.
 

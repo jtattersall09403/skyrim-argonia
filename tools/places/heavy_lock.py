@@ -1742,6 +1742,39 @@ def note_wait(d: Path, kind: str, waited: float, why: str) -> None:
         pass
 
 
+RUNS_KEPT = 2**21    # bytes of runs.jsonl: past it the older half goes
+
+
+def _files_mark() -> str:
+    """The files a job had, in a few letters: the commit its folder stands on and what is changed there since; '' outside a
+    repository or where git does not answer in two seconds."""
+    import subprocess
+    try:
+        r = subprocess.run(["bash", "-c", "git rev-parse HEAD && git diff HEAD --no-ext-diff | sha1sum && git status --porcelain"],
+                           capture_output=True, timeout=2, start_new_session=True)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    import hashlib
+    return hashlib.sha1(r.stdout).hexdigest()[:10] if r.returncode == 0 else ""
+
+
+def note_run(d: Path, kind: str, cpu_s: float, run_s: float, waited: float, peak: float, files: str = "") -> None:
+    """One row a run, when it ends: what the tick's speed reading (tooling/speed.py) adds up by pattern."""
+    f = d / "runs.jsonl"
+    try:
+        if f.is_file() and f.stat().st_size > RUNS_KEPT:
+            rows = f.read_text().splitlines(keepends=True)
+            tmp = f.with_name(f"runs.jsonl.{os.getpid()}")
+            tmp.write_text("".join(rows[len(rows) // 2:]))
+            tmp.replace(f)
+        with open(f, "a") as h:
+            h.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": kind, "cwd": os.getcwd(),
+                                "cpu_s": round(cpu_s, 1), "run_s": round(run_s, 1), "wait_s": round(waited, 1),
+                                "peak_gb": round(peak / GB, 2), **({"files": files} if files else {})}) + "\n")
+    except OSError:
+        pass
+
+
 def _gist(line: str) -> str:
     """What a waiting line says of the jobs it waits for: it is said again when they change, never for a figure that moved."""
     return re.sub(r"[\d.,]+", "", line.split("; running:")[-1])
@@ -1996,6 +2029,9 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                     cpu_s = sum((b.ru_utime + b.ru_stime) - (a.ru_utime + a.ru_stime) for a, b in zip(_ru0, _ru1))
                     record(lock_dir(), kind, max(peak[0], 0.05 * GB), max(cpu_s / max(time.time() - t_run, 1.0), wants), tpeak[0],
                            time.time() - t_run)
+                    took = time.time() - t_run
+                    note_run(lock_dir(), kind, cpu_s, took, waited_s, peak[0],
+                             _files_mark() if took > 60 and not kind.startswith(("look", "script")) else "")
 
 
 

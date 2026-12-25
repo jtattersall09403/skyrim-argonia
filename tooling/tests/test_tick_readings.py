@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
-DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
+DUTIES = ("speed", "jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
           "shared_test", "lane_reds", "mains_findings", "rulings", "broken", "pages", "places", "gallery", "cloud")
 MINE = ("lanes", "ledger", "idle", "orders")
 
@@ -222,8 +222,8 @@ def test_an_id_stays_while_ages_and_figures_move_and_differs_between_things():
     b = one("place Thorn, the built place: 88.1 of 90, flat for 7 rows (2.0 h): find out why; items under 90: Furnishing 85")
     c = one("place Thorn, everything else: 75.7 of 100, flat for 4 rows (1.0 h): find out why")
     assert a["id"] == b["id"] != c["id"] and a["cause"] == b["cause"] and a["value"] != b["value"]
-    j, k = one("long job: thorn-c5 running 139 min: challenge", "jobs"), one("long job: thorn-c5 running 159 min: challenge", "jobs")
-    assert j["id"] == k["id"] and j["value"] == k["value"]
+    j, k = one("speed: places build: 32 runs in 6 h, 3.3 processor hours", "speed"), one("speed: places build: 9 runs in 6 h, 1.1 processor hours", "speed")
+    assert j["id"] == k["id"] and j["cause"] == k["cause"]
     two = T.C.identify("skills", ["lesson owed: fault:helstrom:F140", "lesson owed: fault:helstrom:F141"])
     assert two[0]["id"] != two[1]["id"]
 
@@ -404,3 +404,16 @@ def test_a_done_event_stays_done_while_what_was_read_is_the_same(tmp_path):
         t = _tick(tmp_path, 1000.0 + n * 1200, owed("abc1", 60 + n * 20))
     assert [x["state"][:4] for x in t["items"]] == ["done", "OPEN", "done", "OPEN"]
     assert _tick(tmp_path, 1000.0 + 4 * 1200, owed("def2", 3))["items"][0]["state"] == "OPEN"
+
+
+def test_what_was_done_about_a_speed_line_stands_to_the_next_hour_which_reads_the_number_again(tmp_path):
+    line = "speed: places build: {} runs in 6 h, {} processor hours (9% of all)"
+    [x] = _tick(tmp_path, 1000.0, {"speed": [line.format(32, 3.3)]})["items"]
+    (tmp_path / T.C.LEAD).write_text('{"opened": 1000.0}')
+    T.C.record([x["id"]], tmp_path, evidence="the outdoor mesh is held by what a walker meets, landed abc123", now=1100.0)
+    [y] = _tick(tmp_path, 1100.0 + 1200, {"speed": [line.format(30, 3.0)]})["items"]
+    assert y["state"].startswith("done")
+    t = _tick(tmp_path, 1100.0 + 3600, {"speed": [line.format(9, 1.1)]})
+    [z] = t["items"]
+    assert z["state"].startswith("LEAD'S HOUR OPEN") and [z["id"]] == [f["id"] for f in T.C.fresh(t, None, tmp_path, lead=True)]
+    assert "3.3 processor hours" in z["state"] and "a walker meets" in z["state"]
