@@ -1193,7 +1193,7 @@
 "ArgoniaOwn.esp:0F3024":{"edid":"ArgoniaKitTsonac_ARGYsaHallLintel2","model":"Argonia/Tsonac/ARGYsaHallLintel2.nif","bounds":[[-81,-44,0],[81,3,38]],"sig":"STAT","kit":"ARGYsaHallLintel2","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3025":{"edid":"ArgoniaKitTsonac_ARGYsaHallLintel3","model":"Argonia/Tsonac/ARGYsaHallLintel3.nif","bounds":[[-81,-44,0],[81,4,38]],"sig":"STAT","kit":"ARGYsaHallLintel3","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3026":{"edid":"ArgoniaKitTsonac_ARGYsaHallNave","model":"Argonia/Tsonac/ARGYsaHallNave.nif","bounds":[[-1983,-522,-77],[-976,158,532]],"sig":"STAT","kit":"ARGYsaHallNave","namespace":"tsonac"},
-"ArgoniaOwn.esp:0F3027":{"edid":"ArgoniaKitTsonac_ARGYsaHallPassage","model":"Argonia/Tsonac/ARGYsaHallPassage.nif","bounds":[[-943,-277,-242],[95,4,98]],"sig":"STAT","kit":"ARGYsaHallPassage","namespace":"tsonac"},
+"ArgoniaOwn.esp:0F3027":{"edid":"ArgoniaKitTsonac_ARGYsaHallPassage","model":"Argonia/Tsonac/ARGYsaHallPassage.nif","bounds":[[-980,-277,-242],[95,4,98]],"sig":"STAT","kit":"ARGYsaHallPassage","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3028":{"edid":"ArgoniaKitTsonac_ARGYsaHallSleeperA","model":"Argonia/Tsonac/ARGYsaHallSleeperA.nif","bounds":[[-37,-36,-3],[37,52,120]],"sig":"STAT","kit":"ARGYsaHallSleeperA","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3029":{"edid":"ArgoniaKitTsonac_ARGYsaHallSleeperB","model":"Argonia/Tsonac/ARGYsaHallSleeperB.nif","bounds":[[-37,-36,-3],[37,52,122]],"sig":"STAT","kit":"ARGYsaHallSleeperB","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F302A":{"edid":"ArgoniaKitTsonac_ARGYsaHallSleeperC","model":"Argonia/Tsonac/ARGYsaHallSleeperC.nif","bounds":[[-37,-36,-3],[36,52,118]],"sig":"STAT","kit":"ARGYsaHallSleeperC","namespace":"tsonac"},

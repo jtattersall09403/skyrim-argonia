@@ -1,7 +1,7 @@
 # Ysan: state
 
-- **What**: the Stone-Sleepers' landing, custom kit build (city kit `cities/ysan`, 6e0ce25f;
-  its checkout `~/argonia-wt/ysan-kit`, never pushed). Design: `design.md`.
+- **What**: the Stone-Sleepers' landing, custom kit build (city kit `cities/ysan`, b2235483;
+  its checkout `~/argonia-wt/ysan-kit`, pushed to build/ysan and export/ysan). Design: `design.md`.
 - **Done**: outside, land, head's room, drowned hall with both doors paired, all furnishing (kit rows posed by
   `tools.places.placing rooms`), seven people with beds and days, dreugh (foes.jsonl), eye, smugglers' chest, promises 16 of 16.
 - **The giant** (24 m, headless, seated, facing east) and its head (turned -50 degrees, jaw to the jetty) are PR 10's own at 4bf7a23c;
@@ -9,12 +9,15 @@
 - **Refurnishing a tent or the awning**: the kit's `draft/spaces.json` lacks `one_way_in` for Trader, Mason, Buyer, Burner and HeadHall;
   add it first, or the counter and shelf are left out.
 - **Per cent**: `docs/place-progress/ysan.json`. One cold reader of three stills (2026-12-25) called the giant and its head at once and found nothing certainly broken.
-- **Left at 90**: the drowned hall stays barer than a jarl's hall (11% of its floor against 19%): it is a flooded ruin, and its rows of
+- **Left at 90**: the drowned hall has less on its floor than a jarl's hall (11% against 19%): it is a flooded ruin, and its rows of
   sleepers are the furniture; from straight behind, the head is a spiked round mass; few joints show inside its mouth;
   the haulway's bed wants paint to its edge; the store's basket of nets was left out.
+  From the one inspector sitting of rooms and yards (2026-12-25), cured: the hall's doorway had no floor drawn (kit b2235483), the mason's mat
+  cut by the stone under it, the cook fire had no logs. Left: sand over the edge of the head's boards, the kit's mat under the stones of its
+  mouth, two empty crates alike on the jetty, the haulway's end short of the pier.
 - **Quest 7**: marker.mn07.ysan-jetty at the jetty's end, npc.mn07.ysan-diver by the cords; the quests lane adds
   zone.mn07.ysan at the shore end.
-- **Walking mesh**: with the kit's three cured solids (6e0ce25f) all 54 spots of the seven people are on the mesh the arrival reaches; the road reaches the jetty's shore end, its outer end, the palm and the lid; the hall is walked from its street door to under the hatch.
-- **Next**: the owner's studio look. Talk is the people agent's.
+- **Walking mesh**: with the kit's three cured solids (b2235483) all 54 spots of the seven people are on the mesh the arrival reaches; the road reaches the jetty's shore end, its outer end, the palm and the lid; the hall is walked from its street door to under the hatch.
+- **Next**: the owner's studio look. Talk is written, linted and on main.
 - **For quests not yet written**: Oleeta is the Chainbreakers' keeper; the buyer stands on the jetty from 15:00 to 18:00.
 - **Decisions**: no signs, no guard; the shop's list has T1 goods at the place's band P1; the reward band is D2 T2.
