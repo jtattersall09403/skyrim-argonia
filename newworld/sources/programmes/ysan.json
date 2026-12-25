@@ -7,11 +7,11 @@
   "interior": "a9a2ed8"
  },
  "who": [
-  "Seven people live at Ysan: six Argonians, most of them Stone-Sleepers of Tsonac, and a Dunmer buyer from Thorn. They dive for the blocks of a colossal seated figure and build it again on the beach.",
-  "Nobody runs the landing. Tsonac's elders own it and leave the seven people to their work."
+  "Seven people live at Ysan: six Argonians, most of them Stone-Sleepers of Tsonac, and a Dunmer buyer from Thorn. The Argonians dive for the blocks of a colossal seated figure and build it again on the beach.",
+  "The landing belongs to Tsonac. The elders of Tsonac leave the seven people to their work, so Ysan has no leader of its own."
  ],
  "rule": [
-  "Ysan has no leader, no guard and no jail. A quarrel goes to Tsonac's elders."
+  "Ysan has no leader, guard or jail. Its people take their quarrels to Tsonac's elders."
  ],
  "soft": [],
  "day": [
@@ -29,11 +29,11 @@
   ],
   [
    "Night, 10 to 6",
-   "asleep, each in a place of their own"
+   "most of them asleep, each in their own bed"
   ]
  ],
  "forbidden": [
-  "A Hist: Ysan has none.",
+  "Any Hist, since Ysan has none.",
   "A sign, a tally, a toll or an office of any kind.",
   "A word from anyone that the giant is odd, or about who set the lintels in the drowned hall."
  ],
@@ -83,7 +83,7 @@
     },
     {
      "kind": "knowledge",
-     "what": "the three vanished lintels, set over the old doorways"
+     "what": "the three lintels that disappeared on their way to Thorn, now set over the old doorways"
     }
    ],
    "beds": 0
@@ -131,7 +131,7 @@
    "gives": [
     {
      "kind": "treasure",
-     "what": "the locked money offered for the giant's head"
+     "what": "the money offered for the giant's head, in a locked chest"
     }
    ],
    "beds": 1
@@ -143,7 +143,7 @@
     {
      "kind": "knowledge",
      "person": "Oleeta",
-     "what": "the keeper sees every boat that passes the bight at night"
+     "what": "Oleeta, on watch at night, sees every boat that passes the bight at night"
     }
    ],
    "beds": 1

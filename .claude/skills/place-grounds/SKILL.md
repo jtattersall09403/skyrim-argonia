@@ -92,7 +92,8 @@ the other fixed dressing, so that a hundred of them cost a few draws (`tools/pla
 that sways is a draw of its own, and a long wall's foot takes a tenth of what a view may cost. By water a seam is dressed at the waterline: reeds and cattails stand where the bed is no
 more than about 40 units under the surface, ferns, grass and shrubs only where the land stands above it, measured
 from the land and water heights at the spot (`seat.Ground`: `height` and `water`), never judged from a still; a seam
-that stands in deeper water (a pile, a pier's foot, a wreck) has no ground seam and is left bare. This holds for
+that stands in deeper water (a pile, a pier's foot, a wreck) has no ground seam: it is left bare, and `seams` leaves
+it out. A kit's own strewn stone (its chips, spoil and litter) dresses the seams it lies along, and takes plants among it. This holds for
 kit-built and carried places alike: at a kit place, the outside of its curtain wall, every building's foot and every
 edge of its kit roads.
 Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
@@ -111,7 +112,7 @@ court, a deck, an apron) meets the land at its own height. The same `seams` run 
 piece's top stands over the land just outside its seam (median and worst, `--all` lists them) and fails one whose
 median is over a step (16, the kit stair's tread rises 12); a flight of steps (its treads at three levels or more,
 whatever its name), a scarp, a scree or a bank is meant to stand proud and is left out, as is anything taller than a
-person (a wall, a hut). Cure a failure before dressing it: bring the land up to the edge with a local grade along each
+person (a wall, a hut) and a block that is worked on, narrower than a walk. Cure a failure before dressing it: bring the land up to the edge with a local grade along each
 open side (`place-site`, the land brush, `--grade` level at the edge's top less a few units, its shoulder easing back),
 re-seat what stood on the land there, and measure again.
 

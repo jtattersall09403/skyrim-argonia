@@ -1,0 +1,4953 @@
+{
+ "save_id": "agent-20261225T195959",
+ "place_id": "ysan",
+ "name": "Seams dressed, haulway and yards painted, the beach laid back, seats set to their tables, logs, net, crates",
+ "at": "2026-12-25T19:59:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK003HKPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     219891.11,
+     136079.33,
+     135.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32003
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the blocks' foot dressed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK006HKPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     219964.55,
+     135864.95,
+     144.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.101
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the blocks' foot dressed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK037HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218173.83,
+     134115.03,
+     110.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56676
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK049HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218110.92,
+     133783.44,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.41831
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK056HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218151.44,
+     133533.24,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.04346
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK063HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218282.59,
+     133595.1,
+     106.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.94356
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK070HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218213.42,
+     133365.6,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.63954
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK074HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218309.52,
+     133172.02,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10661
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK082HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218418.17,
+     133004.97,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.04039
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK086HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218549.95,
+     132854.98,
+     96.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.90372
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK093HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218636.59,
+     132926.39,
+     96.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.21446
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK103HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219086.63,
+     132634.06,
+     91.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.406
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK109HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     219725.29,
+     135714.07,
+     132.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.98999
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK110HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219399.26,
+     135619.86,
+     120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.67534
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK129HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218714.04,
+     135531.72,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.23423
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK136HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218402.8,
+     135222.64,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62523
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK143HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218303.72,
+     135096.4,
+     120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.32955
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK150HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218158.42,
+     135056.26,
+     115.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.86297
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK157HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218144.19,
+     134744.95,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.35115
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK164HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218079.62,
+     134570.0,
+     119.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09355
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK168HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218762.23,
+     132663.28,
+     96.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.66898
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 3,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK180HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     219677.18,
+     135477.06,
+     129.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91709
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 3,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK181HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219221.55,
+     135442.03,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.96564
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 3,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK188HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219048.72,
+     135413.19,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.48073
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 3,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK195HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218045.16,
+     134314.35,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.842
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 4,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK203HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220548.52,
+     134398.18,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29769
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 5,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK209HKPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     221266.87,
+     134640.98,
+     140.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91167
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 5,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK212HKPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     221266.63,
+     134827.34,
+     159.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.734
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 5,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK228HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220908.89,
+     134779.02,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.48335
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 5,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK244HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220614.34,
+     134887.32,
+     160.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62387
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 5,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK260HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220653.85,
+     134124.42,
+     138.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.70688
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 6,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK273HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221206.21,
+     134174.5,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.06939
+    ],
+    "scale": 1.14,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 6,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK276HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     221297.55,
+     134254.26,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.55573
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the fallen chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 6,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK280HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221838.24,
+     135347.28,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.39234
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK287HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     223032.51,
+     135112.5,
+     124.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.73634
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK291HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     223422.19,
+     135098.04,
+     115.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41868
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK298HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     222610.83,
+     135247.14,
+     140.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00397
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK308HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     223752.89,
+     135111.08,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.85726
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK315HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     223068.05,
+     135215.42,
+     127.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28807
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK322HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     222507.91,
+     135348.86,
+     144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.40741
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK324HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     222341.54,
+     135457.06,
+     144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.72019
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK331HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     222094.0,
+     135408.73,
+     159.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15198
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK334HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     221601.61,
+     135546.58,
+     168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.50022
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK336HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     221217.57,
+     135571.9,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.07516
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK337HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221444.41,
+     135472.51,
+     175.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79522
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK340HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     221054.26,
+     135587.06,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.18461
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK341HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220340.17,
+     135682.38,
+     163.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23924
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK350HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220864.57,
+     135584.67,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.04691
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK357HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220648.66,
+     135590.17,
+     174.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.34337
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK364HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220072.11,
+     135652.13,
+     154.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48366
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 7,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK366HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     222293.05,
+     135158.64,
+     138.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03601
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 8,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK379HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220914.39,
+     135361.69,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.73916
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 8,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK383HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219803.63,
+     135647.99,
+     137.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.70486
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 9,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK387HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221565.25,
+     135340.81,
+     168.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.84294
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts along the haulway's edge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 9,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK397HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221159.86,
+     132873.87,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0666
+    ],
+    "scale": 1.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 10,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK407HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221303.43,
+     133285.62,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.88116
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 10,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK416HKPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     221064.09,
+     133342.11,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.11019
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 10,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK426HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221109.96,
+     133784.18,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.8667
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 10,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK438HKPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     221252.0,
+     132505.22,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13892
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 11,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK439HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221335.44,
+     133053.89,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.77006
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 11,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK442HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     221563.5,
+     133590.76,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.26283
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 11,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK446HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221290.47,
+     133542.06,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 11,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK447HKPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     221438.05,
+     133699.82,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.06859
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 11,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK462HKPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     220916.16,
+     133010.74,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.54359
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 12,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK463HKPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     221042.69,
+     133482.77,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07239
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the giant's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 12,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK467HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221439.26,
+     136271.6,
+     163.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39081
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 13,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK470HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     221649.5,
+     136230.07,
+     160.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38168
+    ],
+    "scale": 1.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 13,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK477HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221670.09,
+     136357.82,
+     137.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.46324
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 14,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK490HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219379.26,
+     136593.67,
+     111.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74155
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 15,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK506HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219191.87,
+     136593.85,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68623
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 15,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK524HKPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     219049.37,
+     135956.03,
+     106.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.44786
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 16,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK527HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     219560.8,
+     136091.8,
+     120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.29557
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 16,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK529HKPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     219542.8,
+     136240.38,
+     116.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64642
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 16,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK530HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219525.8,
+     136381.24,
+     112.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6412
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts at the blocks' foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 16,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK536HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     218917.12,
+     132410.57,
+     83.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.49724
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts beside the levers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 17,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK541HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218720.77,
+     132325.59,
+     76.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.25564
+    ],
+    "scale": 1.19,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts beside the levers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 18,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK545HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219441.12,
+     135808.37,
+     115.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.99488
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and tufts beside the levers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 19,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK548HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     220999.8,
+     132453.26,
+     145.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.88929
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 20,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK549HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220838.33,
+     132432.77,
+     146.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3747
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 20,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK556HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220586.28,
+     132454.55,
+     133.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.80524
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 20,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK566HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     219663.54,
+     132667.11,
+     96.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72801
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 20,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK567HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220851.43,
+     132207.5,
+     141.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.50572
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 21,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK574HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     221012.74,
+     132222.97,
+     157.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.70476
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 21,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK576HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     220397.58,
+     132208.9,
+     96.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.96794
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 22,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK577HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     220411.71,
+     132501.95,
+     127.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.20028
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips where the scaffold stands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 22,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK579HKPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     222759.79,
+     135992.1,
+     63.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87186
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 23,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK587HKPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     222402.35,
+     136075.65,
+     123.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.9288
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 23,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK593HKPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     222764.97,
+     135416.18,
+     133.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80196
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 24,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK600HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     222886.4,
+     135704.09,
+     124.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.31981
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 24,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK609HKPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     222901.69,
+     135883.12,
+     119.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74265
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 24,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK611HKPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     222632.75,
+     136022.86,
+     125.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.26383
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 24,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK620HKPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     222532.28,
+     135549.8,
+     136.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.19347
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 25,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK621HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     222447.22,
+     135893.95,
+     134.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.78294
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "burnt stone and weeds at the kiln's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 25,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK623HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     218423.28,
+     134929.57,
+     120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56353
+    ],
+    "scale": 1.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 26,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK626HKPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     218814.68,
+     135133.44,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.42921
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 26,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK656HKPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     218899.72,
+     134956.57,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.87496
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 27,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK658HKPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     218481.1,
+     134690.41,
+     120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.52226
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 28,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK662HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218619.3,
+     134657.78,
+     127.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75746
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 28,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK675HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218562.84,
+     134910.9,
+     115.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13021
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 29,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK679HKPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     218549.46,
+     135167.83,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.28991
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "weeds round the stacked timber",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 29,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK681HKPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     224702.54,
+     135253.25,
+     -35.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76606
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "stones where the jetty leaves the beach",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 30,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK684HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     224460.62,
+     135266.76,
+     -18.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.953
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "stones where the jetty leaves the beach",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 30,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK685HKPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     224315.45,
+     135233.3,
+     76.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.21689
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "stones where the jetty leaves the beach",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 30,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK686HKPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     224494.69,
+     134805.42,
+     87.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38722
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "stones where the jetty leaves the beach",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 31,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK688HKPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     223365.95,
+     135863.25,
+     46.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.09637
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the head's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 32,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK691HKPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     223781.19,
+     135349.53,
+     98.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.82792
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the head's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 33,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK697HKPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     223252.73,
+     135765.08,
+     105.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12253
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "chips and weeds at the head's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 34,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK700HKPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     218357.2,
+     136916.78,
+     112.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12916
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "tufts at the deck's posts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 35,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK702HKPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     218180.58,
+     136935.9,
+     122.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.77946
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "tufts at the deck's posts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 35,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK705HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     218688.7,
+     136864.98,
+     104.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.58686
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "tufts at the deck's posts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 36,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK714HKPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     218191.15,
+     136371.67,
+     123.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.09088
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "tufts at the deck's posts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 37,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK716HKPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     218400.73,
+     136388.48,
+     120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82196
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "tufts at the deck's posts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 37,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK718HKPLACE",
+    "base": "ArgoniaOwn.esp:0F302C",
+    "kind": "static",
+    "pos": [
+     218651.18,
+     136541.4,
+     110.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98771
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "tufts at the deck's posts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 37,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "LAY208460F178PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218351.04,
+     136741.92,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     218373.04,
+     136746.92,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 114,
+   "stroke": 38,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "LAY208460F178PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218373.04,
+     136746.92,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     218373.04,
+     136746.92,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 115,
+   "stroke": 39,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "LAY8972640785PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     220987.06,
+     134448.22,
+     178.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     220982.06,
+     134392.22,
+     178.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65809
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 116,
+   "stroke": 40,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    53,
+    33
+   ],
+   "verts": [
+    [
+     8,
+     10,
+     0.0,
+     0.5
+    ],
+    [
+     8,
+     11,
+     0.0,
+     0.1
+    ],
+    [
+     9,
+     8,
+     0.0,
+     1.9
+    ],
+    [
+     9,
+     9,
+     0.0,
+     9.3
+    ],
+    [
+     9,
+     10,
+     0.0,
+     12.4
+    ],
+    [
+     9,
+     11,
+     0.0,
+     11.2
+    ],
+    [
+     9,
+     12,
+     0.0,
+     5.0
+    ],
+    [
+     10,
+     7,
+     0.0,
+     0.2
+    ],
+    [
+     10,
+     8,
+     0.0,
+     4.7
+    ],
+    [
+     10,
+     9,
+     0.0,
+     14.0
+    ],
+    [
+     10,
+     10,
+     0.0,
+     14.0
+    ],
+    [
+     10,
+     11,
+     0.0,
+     14.0
+    ],
+    [
+     10,
+     12,
+     0.0,
+     21.6
+    ],
+    [
+     10,
+     13,
+     0.0,
+     8.7
+    ],
+    [
+     11,
+     7,
+     0.0,
+     1.5
+    ],
+    [
+     11,
+     8,
+     0.0,
+     6.0
+    ],
+    [
+     11,
+     9,
+     0.0,
+     6.0
+    ],
+    [
+     11,
+     10,
+     0.0,
+     22.0
+    ],
+    [
+     11,
+     11,
+     0.0,
+     22.0
+    ],
+    [
+     11,
+     12,
+     0.0,
+     22.0
+    ],
+    [
+     11,
+     13,
+     0.0,
+     19.5
+    ],
+    [
+     12,
+     7,
+     0.0,
+     1.6
+    ],
+    [
+     12,
+     8,
+     0.0,
+     6.0
+    ],
+    [
+     12,
+     9,
+     0.0,
+     6.0
+    ],
+    [
+     12,
+     10,
+     0.0,
+     22.0
+    ],
+    [
+     12,
+     11,
+     0.0,
+     22.0
+    ],
+    [
+     12,
+     12,
+     0.0,
+     22.0
+    ],
+    [
+     12,
+     13,
+     0.0,
+     20.2
+    ],
+    [
+     13,
+     7,
+     0.0,
+     0.4
+    ],
+    [
+     13,
+     8,
+     0.0,
+     5.1
+    ],
+    [
+     13,
+     9,
+     0.0,
+     6.0
+    ],
+    [
+     13,
+     10,
+     0.0,
+     22.0
+    ],
+    [
+     13,
+     11,
+     0.0,
+     22.0
+    ],
+    [
+     13,
+     12,
+     0.0,
+     29.9
+    ],
+    [
+     13,
+     13,
+     0.0,
+     10.6
+    ],
+    [
+     14,
+     8,
+     0.0,
+     1.3
+    ],
+    [
+     14,
+     9,
+     0.0,
+     17.3
+    ],
+    [
+     14,
+     10,
+     0.0,
+     21.2
+    ],
+    [
+     14,
+     11,
+     0.0,
+     19.8
+    ],
+    [
+     14,
+     12,
+     0.0,
+     14.3
+    ],
+    [
+     14,
+     13,
+     0.0,
+     0.1
+    ],
+    [
+     15,
+     9,
+     0.0,
+     0.3
+    ],
+    [
+     15,
+     10,
+     0.0,
+     2.3
+    ],
+    [
+     15,
+     11,
+     0.0,
+     1.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground meets the buyer's deck",
+   "space": "exterior",
+   "n": 117,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.LOOK700HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218357.2,
+     136916.78,
+     112.0
+    ]
+   },
+   "after": {
+    "pos": [
+     218357.2,
+     136916.78,
+     133.141
+    ]
+   },
+   "n": 118,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.LOOK702HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218180.58,
+     136935.9,
+     122.44
+    ]
+   },
+   "after": {
+    "pos": [
+     218180.58,
+     136935.9,
+     130.185
+    ]
+   },
+   "n": 119,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.LOOK705HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218688.7,
+     136864.98,
+     104.0
+    ]
+   },
+   "after": {
+    "pos": [
+     218688.7,
+     136864.98,
+     120.125
+    ]
+   },
+   "n": 120,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.LOOK714HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218191.15,
+     136371.67,
+     123.05
+    ]
+   },
+   "after": {
+    "pos": [
+     218191.15,
+     136371.67,
+     130.701
+    ]
+   },
+   "n": 121,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.LOOK716HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218400.73,
+     136388.48,
+     120.0
+    ]
+   },
+   "after": {
+    "pos": [
+     218400.73,
+     136388.48,
+     132.949
+    ]
+   },
+   "n": 122,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "ysan.LOOK718HKPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218651.18,
+     136541.4,
+     110.3
+    ]
+   },
+   "after": {
+    "pos": [
+     218651.18,
+     136541.4,
+     129.454
+    ]
+   },
+   "n": 123,
+   "stroke": 41,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    54,
+    32
+   ],
+   "verts": [
+    [
+     13,
+     5,
+     0.0,
+     3.7
+    ],
+    [
+     14,
+     4,
+     16.0,
+     10.4
+    ],
+    [
+     14,
+     5,
+     16.0,
+     68.0
+    ],
+    [
+     14,
+     6,
+     0.0,
+     43.7
+    ],
+    [
+     15,
+     5,
+     16.0,
+     -50.7
+    ],
+    [
+     15,
+     6,
+     16.0,
+     68.0
+    ],
+    [
+     15,
+     7,
+     0.0,
+     43.7
+    ],
+    [
+     16,
+     6,
+     8.0,
+     -54.1
+    ],
+    [
+     16,
+     7,
+     0.0,
+     68.0
+    ],
+    [
+     16,
+     8,
+     0.0,
+     3.7
+    ],
+    [
+     17,
+     6,
+     0.0,
+     -4.9
+    ],
+    [
+     17,
+     7,
+     0.0,
+     60.0
+    ],
+    [
+     17,
+     8,
+     0.0,
+     43.7
+    ],
+    [
+     18,
+     7,
+     0.0,
+     -52.9
+    ],
+    [
+     18,
+     8,
+     0.0,
+     68.0
+    ],
+    [
+     18,
+     9,
+     0.0,
+     4.1
+    ],
+    [
+     19,
+     7,
+     0.0,
+     -52.9
+    ],
+    [
+     19,
+     8,
+     0.0,
+     68.0
+    ],
+    [
+     19,
+     9,
+     0.0,
+     4.1
+    ],
+    [
+     20,
+     6,
+     0.0,
+     -4.9
+    ],
+    [
+     20,
+     7,
+     0.0,
+     60.0
+    ],
+    [
+     20,
+     8,
+     0.0,
+     43.7
+    ],
+    [
+     21,
+     6,
+     0.0,
+     -52.9
+    ],
+    [
+     21,
+     7,
+     0.0,
+     68.0
+    ],
+    [
+     21,
+     8,
+     0.0,
+     3.7
+    ],
+    [
+     22,
+     5,
+     0.0,
+     -4.9
+    ],
+    [
+     22,
+     6,
+     0.0,
+     60.0
+    ],
+    [
+     22,
+     7,
+     0.0,
+     43.7
+    ],
+    [
+     23,
+     5,
+     0.0,
+     -52.9
+    ],
+    [
+     23,
+     6,
+     0.0,
+     68.0
+    ],
+    [
+     23,
+     7,
+     0.0,
+     3.7
+    ],
+    [
+     24,
+     4,
+     0.0,
+     -18.8
+    ],
+    [
+     24,
+     5,
+     0.0,
+     68.0
+    ],
+    [
+     24,
+     6,
+     0.0,
+     43.7
+    ],
+    [
+     25,
+     4,
+     0.0,
+     59.7
+    ],
+    [
+     25,
+     5,
+     0.0,
+     63.5
+    ],
+    [
+     26,
+     4,
+     0.0,
+     -18.8
+    ],
+    [
+     26,
+     5,
+     0.0,
+     68.0
+    ],
+    [
+     26,
+     6,
+     0.0,
+     43.7
+    ],
+    [
+     27,
+     5,
+     0.0,
+     -52.9
+    ],
+    [
+     27,
+     6,
+     0.0,
+     60.0
+    ],
+    [
+     27,
+     7,
+     0.0,
+     3.3
+    ],
+    [
+     28,
+     6,
+     0.0,
+     -4.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the sand cliff before the giant's feet laid back to a beach",
+   "space": "exterior",
+   "n": 124,
+   "stroke": 42,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0001",
+    "brush": "soft",
+    "by": "agent",
+    "why": "crushed stone worn out from the haulway",
+    "texture": "ArgoniaNewWorld.esm:000965",
+    "size": 250.0,
+    "softness": 0.8,
+    "points": [
+     [
+      219889.0,
+      135589.0,
+      1.0
+     ],
+     [
+      220192.0,
+      135573.0,
+      1.0
+     ],
+     [
+      220587.0,
+      135526.0,
+      1.0
+     ],
+     [
+      220935.0,
+      135457.0,
+      1.0
+     ],
+     [
+      221323.0,
+      135401.0,
+      1.0
+     ],
+     [
+      221690.0,
+      135360.0,
+      1.0
+     ],
+     [
+      222055.0,
+      135338.0,
+      1.0
+     ],
+     [
+      222437.0,
+      135286.0,
+      1.0
+     ],
+     [
+      222800.0,
+      135181.0,
+      1.0
+     ],
+     [
+      223166.0,
+      135109.0,
+      1.0
+     ],
+     [
+      223538.0,
+      135052.0,
+      1.0
+     ],
+     [
+      223858.0,
+      135044.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "crushed stone worn out from the haulway",
+   "space": "exterior",
+   "n": 125,
+   "stroke": 43,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0002",
+    "brush": "soft",
+    "by": "agent",
+    "why": "crushed stone worn out from the haulway",
+    "texture": "ArgoniaNewWorld.esm:000965",
+    "size": 250.0,
+    "softness": 0.8,
+    "points": [
+     [
+      219037.0,
+      132494.0,
+      1.0
+     ],
+     [
+      218735.0,
+      132778.0,
+      1.0
+     ],
+     [
+      218392.0,
+      133150.0,
+      1.0
+     ],
+     [
+      218225.0,
+      133510.0,
+      1.0
+     ],
+     [
+      218131.0,
+      133871.0,
+      1.0
+     ],
+     [
+      218097.0,
+      134250.0,
+      1.0
+     ],
+     [
+      218122.0,
+      134610.0,
+      1.0
+     ],
+     [
+      218179.0,
+      134981.0,
+      1.0
+     ],
+     [
+      218400.0,
+      135230.0,
+      1.0
+     ],
+     [
+      218712.0,
+      135358.0,
+      1.0
+     ],
+     [
+      219100.0,
+      135520.0,
+      1.0
+     ],
+     [
+      219481.0,
+      135615.0,
+      1.0
+     ],
+     [
+      219889.0,
+      135589.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "crushed stone worn out from the haulway",
+   "space": "exterior",
+   "n": 126,
+   "stroke": 44,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0003",
+    "brush": "scatter",
+    "by": "agent",
+    "why": "stone dust trodden between the blocks and the kiln",
+    "texture": "ArgoniaNewWorld.esm:000965",
+    "size": 300.0,
+    "softness": 0.9,
+    "strength": 0.6,
+    "seed": 53578,
+    "points": [
+     [
+      219600.0,
+      136700.0,
+      1.0
+     ],
+     [
+      219700.0,
+      136300.0,
+      1.0
+     ],
+     [
+      220500.0,
+      136450.0,
+      1.0
+     ],
+     [
+      221100.0,
+      136100.0,
+      1.0
+     ],
+     [
+      221500.0,
+      136000.0,
+      1.0
+     ],
+     [
+      222000.0,
+      135700.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "stone dust trodden between the blocks and the kiln",
+   "space": "exterior",
+   "n": 127,
+   "stroke": 45,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0004",
+    "brush": "scatter",
+    "by": "agent",
+    "why": "stone dust trodden from the haulway to the fire",
+    "texture": "ArgoniaNewWorld.esm:000965",
+    "size": 320.0,
+    "softness": 0.9,
+    "strength": 0.5,
+    "seed": 31632,
+    "points": [
+     [
+      221000.0,
+      134900.0,
+      1.0
+     ],
+     [
+      221500.0,
+      134900.0,
+      1.0
+     ],
+     [
+      222100.0,
+      134700.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "stone dust trodden from the haulway to the fire",
+   "space": "exterior",
+   "n": 128,
+   "stroke": 46,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK719HKPLACE",
+    "base": "Skyrim.esm:035F4C",
+    "kind": "clutter",
+    "pos": [
+     222419.0,
+     134937.0,
+     141.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "ysan.2KK85JA0BCD7Q7H2VZCJ7KE30C"
+    },
+    "why": "the logs under the pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 47,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK720HKPLACE",
+    "base": "Journey to Baan Malur.esp:0DB1AC",
+    "kind": "clutter",
+    "pos": [
+     225030.0,
+     135144.0,
+     116.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LAY67EE3C5844PLACE"
+    },
+    "why": "a mason's hammer, just landed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 48,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK721HKPLACE",
+    "base": "Journey to Baan Malur.esp:0DB1AC",
+    "kind": "clutter",
+    "pos": [
+     222229.0,
+     135921.0,
+     157.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LAY687C40C739PLACE"
+    },
+    "why": "a hammer off the last boat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 49,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK722HKPLACE",
+    "base": "Skyrim.esm:097F6E",
+    "kind": "container",
+    "pos": [
+     222229.0,
+     135869.0,
+     149.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "LAY2EAAB7010DPLACE"
+    },
+    "why": "folded sacking off the same boat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 50,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "LAYA0D2533767PLACE",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:0F0026",
+    "pos": [
+     225082.25,
+     135147.92,
+     87.89
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "from the same boat",
+    "swapped_from": null,
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:0F004B",
+    "pos": [
+     225082.25,
+     135147.92,
+     88.07
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tar from the same boat, not a second empty crate",
+    "swapped_from": "ArgoniaOwn.esp:0F0026",
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 133,
+   "stroke": 51,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "LAY9ABD40E0B8PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     218508.37,
+     136831.31,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     218504.37,
+     136775.31,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 134,
+   "stroke": 52,
+   "at": "2026-12-25T19:59:59Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "ysan.LOOK723HKPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     220626.87,
+     134471.56,
+     183.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a net bought from the divers, for sale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 53,
+   "at": "2026-12-25T19:59:59Z"
+  }
+ ]
+}

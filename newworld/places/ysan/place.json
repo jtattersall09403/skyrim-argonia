@@ -5,7 +5,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/ysan",
-  "commit": "ad2e0de8",
+  "commit": "ade91451",
   "namespace": "tsonac",
   "sections": [
    "Ysan"
@@ -47,7 +47,7 @@
     },
     {
      "line": "whose the place is, at every scale",
-     "by": "no faction's banner: the landing is a working yard of Tsonac's people, and the giant says whose it is"
+     "by": "no faction's banner: the landing is a working yard of Tsonac's people, who live and work round the giant they are building"
     }
    ],
    "gives": [
@@ -207,9 +207,13 @@
   "agent-20261224T160444",
   "agent-20261225T001549",
   "agent-20261225T005350",
+  "agent-20261225T195959",
+  "agent-20261225T201623",
   "agent-20261225T211119",
   "agent-20261225T221900",
-  "agent-20261225T222206"
+  "agent-20261225T222206",
+  "agent-20261225T224253",
+  "agent-20261225T224658"
  ],
  "lights": {
   "added": [

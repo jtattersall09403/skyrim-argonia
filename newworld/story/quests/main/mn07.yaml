@@ -388,7 +388,7 @@ placements:
   kind: person
   base:
     kind: template_person
-    id: a person of Ysan, cast from its people once Ysan is drafted
+    id: ysan.SGB0PRQH1R828FKYCKVE2NVMZ6 (Tsatva-Ru, a row of newworld/sources/people/ysan.json)
   anchor:
     place: ysan
     rule: navmesh

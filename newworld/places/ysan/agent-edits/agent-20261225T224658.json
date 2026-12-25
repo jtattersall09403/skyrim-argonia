@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261225T224658",
+ "place_id": "ysan",
+ "name": "The boat for Thorn lies along the jetty",
+ "at": "2026-12-25T22:46:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"exterior","id":"ysan.LOOK735HKPLACE","call":"fault","before":{"pos":[225420.0,134620.0,-12.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[225420.0,134620.0,-12.0],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-25T22:46:58Z"},
+  {"op":"ref.move","space":"exterior","id":"ysan.LOOK735HKPLACE","call":"fault","before":{"pos":[225420.0,134620.0,-12.0],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[225460.0,134572.0,-12.0],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":2,"stroke":2,"at":"2026-12-25T22:46:58Z"}
+ ]
+}

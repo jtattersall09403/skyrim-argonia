@@ -44,7 +44,7 @@
      "why": "serpent feathers meant for a buyer up the coast"
     }
    ],
-   "why": "the smugglers' stash in the hollow under the jetty (give 5): small goods that pass Thorn's gate unseen; nobody's",
+   "why": "the smugglers' stash in the hollow under the jetty (give 5): small goods that pass Thorn's gate unseen; no person of Ysan owns them",
    "cites": [
     "place_give:ysan/5"
    ]
@@ -70,7 +70,7 @@
    ],
    "owner_exception": {
     "ruling": "Combat is always paired with a reward in proportion to its difficulty (owner-bar)",
-    "why": "nobody of Ysan's owns it: it lies in the drowned hall, whose dreugh is level 12, so it takes the reward band of that danger (D2, T2) and not the poor landing's own ceiling"
+    "why": "it has no owner at Ysan: it lies in the drowned hall, whose dreugh is level 12, so it takes the reward band of that danger (D2, T2) and not the poor landing's own ceiling"
    }
   },
   {
@@ -567,7 +567,7 @@
    "space": "DrownedHall",
    "item": "King of the Murkmire.esp:090C07",
    "count": 1,
-   "why": "The Giant's Eye, on the block in the dry chamber (give 3); nobody's",
+   "why": "The Giant's Eye, on the block in the dry chamber (give 3); it has no owner",
    "cites": [
     "place_give:ysan/3"
    ]
