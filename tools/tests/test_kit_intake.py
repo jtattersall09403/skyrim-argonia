@@ -677,7 +677,8 @@ def test_an_export_without_the_sheets_its_models_name_is_not_taken_in(tmp_path):
 def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monkeypatch):
     """Ysan's drowned hall: the room's rows stand in its record, its doors are matched to ours by model and place, each
     leaf hangs where its own row says, the lid has a model of its own inside, and the step out is the kit's (the last
-    arch opens to its leaf's +y, where a step worked out from the leaf would stand inside the stone)."""
+    arch opens to its leaf's +y, where a step worked out from the leaf would stand inside the stone). A leaf between two
+    parts of the one room (Coldbrine's walled gallery) leads nowhere else and has no pair."""
     ext, room, exp = tmp_path / "newworld/places/p/spaces/exterior", tmp_path / "e/rooms/Hall", tmp_path / "e"
     ext.mkdir(parents=True), room.mkdir(parents=True)
     (ext / "refs.jsonl").write_text(json.dumps({"id": "p.A", "base": "o:1", "kind": "door", "pos": [100.0, 0.0, 5.0], "rot": [0, 0, 0],
@@ -686,8 +687,10 @@ def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monke
                                                         "middle": [100.0, 0.0, 5.0], "arrival": [100.0, 84.0, 5.0]},
                                                        {"id": "p/in", "slot": "p/in", "key": "LidIn", "room": "rooms/Hall", "partner": "p/lid", "pos": [0, 0, 0]}]))
     (room / "room.json").write_text(json.dumps({"shell": "Hall", "title": "Hall", "doors": [
-        {"slot": "p/in", "base": "LidIn", "position": [0, 0, 1, 3.1416], "arrival": [0, -1, 1, 3.1416]}],
-        "refs": [{"mesh": "LidIn", "type": "DOOR", "slot": "p/in", "position": [-42.0, 9.0, 70.0], "yaw": 0.0, "scale": 1}]}))
+        {"slot": "p/in", "base": "LidIn", "position": [0, 0, 1, 3.1416], "arrival": [0, -1, 1, 3.1416]},
+        {"slot": "p/between", "leaves": 1, "partner": "", "position": [5, 0, 0, 0], "arrival": [5, 1, 0, 0]}],
+        "refs": [{"mesh": "LidIn", "type": "DOOR", "slot": "p/in", "position": [-42.0, 9.0, 70.0], "yaw": 0.0, "scale": 1},
+                 {"mesh": "LidIn", "type": "DOOR", "slot": "p/between", "position": [350.0, 0.0, 0.0], "yaw": 1.0, "scale": 1}]}))
     b = [[-2, -10, 0], [84, 7, 121]]
     table = {"o:1": {"kit": "LidOut", "namespace": "n", "bounds": b}, "o:2": {"kit": "LidIn", "namespace": "n", "bounds": b}}
     monkeypatch.setattr(K, "ROOT", tmp_path)
@@ -696,7 +699,8 @@ def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monke
     monkeypatch.setattr(K, "room_statics", lambda *a, **k: table)
     monkeypatch.setattr(K, "room_atlas", lambda *a, **k: [])
     K.rooms_paired(exp, exp, "p", ["Hall"], {"*": {"copy_of": "x/y"}}, "n")
-    door = json.loads((tmp_path / "newworld/places/p/spaces/Hall/refs.jsonl").read_text())
+    door, between = sorted(map(json.loads, (tmp_path / "newworld/places/p/spaces/Hall/refs.jsonl").read_text().splitlines()), key=lambda r: r["pos"])
+    assert (between["kind"], between["pos"], between["rot"]) == ("door", [350.0, 0.0, 0.0], [0, 0, 1.0]) and "door" not in between
     assert (door["base"], door["pos"], door["rot"]) == ("o:2", [-42.0, 9.0, 70.0], [0, 0, 0.0])
     assert door["door"]["to_ref"] == "p.A" and door["door"]["to_pos"] == [100.0, 84.0, 5.0] and door["door"]["to_rot"] == [0, 0, 0.0]
 

@@ -90,6 +90,12 @@ ACTIVATORS = {
     BASIN: {"edid": "ArgoniaBasinWater", "model_from": "Skyrim.esm:0FD0DC", "water": BASIN_WATER, "own_model": True,
             "model": "argonia/still/water/waterdisc.nif", "bounds": [[-512, -512, -1], [512, 512, 0]]},
 }
+# Still water in the outline a kit gives (a salt pan, a rock pool): one activator a row, over its own shaped sheet
+# (tools/newart/still.py `sheet`).
+for _w in json.loads((Path(__file__).resolve().parents[2] / "newworld/sources/own/water_sheets.json").read_text())["sheets"]:
+    _x, _y = zip(*_w["outline"])
+    ACTIVATORS[_w["key"]] = {"edid": _w["edid"], "model_from": "Skyrim.esm:0FD0DC", "water": BASIN_WATER, "own_model": True,
+                             "model": "argonia/still/" + _w["model"], "bounds": [[int(min(_x)) - 1, int(min(_y)) - 1, -1], [int(max(_x)) + 1, int(max(_y)) + 1, 0]]}
 
 
 # The Hist's states (place-story, quest states), shown as Skyrim shows the Eldergleam and the Gildergreen dead and

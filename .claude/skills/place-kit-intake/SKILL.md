@@ -369,7 +369,8 @@ tools.places.stock.fill <place> --placed` writes each new container's row, and `
 each ware on a stall its seller does not sell (`place-stock`, section 5). Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
 kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
 (`place-doors`, rule 3). Inside, a room wears the leaf its kit made for that side: a street leaf's back is left out, and its opening may be wider. A light kit models its leaf from the hinge; `refs` hangs it by its own edge, and every door of
-a room is paired, the second and the third with the first.
+a room is paired, the second and the third with the first; a leaf wholly inside a room, with no partner and no slot of the
+outside's, is hung as a plain door of that room.
 
 `python -m tools.places.kit_intake clear-ways <place>` then gives each door its way: what stands in the first steps out
 of a leaf is moved aside, each way out stands straight before its own leaf, on the side it opens to, on the kit's floor or
@@ -386,7 +387,7 @@ are taken in and again when they are furnished; a listed model goes back to its 
 
 A finding on a room's models waits for the kit's next commit and holds nothing else up: the rooms' records, doors and
 homes stay, the outdoors goes on, and only the models whose names changed are taken again. A basin's water (a cistern,
-a well, a pool) is a round water disc of ours only where a held one fits the basin; otherwise it is asked of the kit.
+a well, a pool) is a round water disc of ours where a circle fits the basin, else a sheet shaped to its outline (section 5a, step 4).
 
 A bed or a seat the kit modelled itself is taken in as furniture, never as a static: nobody can lie or sit on a static.
 Its row (`kits/core/furnish/made/<city>.json` in the kit) says `enter`, and `lie` or `sit`.
@@ -605,6 +606,10 @@ goes back to the kit.
 
 4. A round basin the kit built (a well, a cistern, a court's pool) and left dry is filled with `ArgoniaBasinWater`
    (`own_bases.BASIN`), one ref at the basin's middle and its water's height, its scale the basin's radius over 512.
+   A pan or a pool that no circle fits is filled with a sheet of its own: the kit's outline of it (`water.json`), in units about
+   a spot that sees the whole of it, is one row of `newworld/sources/own/water_sheets.json`, `python -m tools.newart.still build`
+   makes its model and `own_bases` its record, and one ref stands at that spot and the water's height. A pool in a room that
+   lies below all its dry floor is the cell's own water (`water` in its `space.json`).
 
 ## 6. Records to what is built
 

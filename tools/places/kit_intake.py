@@ -820,6 +820,17 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
                          "kind": "static", "pos": at, "rot": [0, 0, float(p["yaw"])], "scale": p["scale"], "layer": "place",
                          "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": p.get("slot")}})
         for d in rec["doors"]:
+            if d.get("leaves") and not d.get("partner") and d["slot"] not in leaves:      # a door between two parts of the one room
+                own = [p for p in placed if p["type"] == "DOOR" and p.get("slot") == d["slot"]]
+                if not own:
+                    raise SystemExit(f"{name}: the door {d['slot']} leads nowhere outside and has no leaf of its own")
+                for i, p in enumerate(own):
+                    rows.append({"id": mint(place_id, "kit-room", name, "door", d["slot"], str(i)), "edid": None, "base": keys[p["mesh"]],
+                                 "kind": "door", "pos": [round(float(v), 3) for v in p["position"]], "rot": [0, 0, float(p["yaw"])],
+                                 "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
+                                 "kit": {"room": rec["shell"], "slot": d["slot"]}})
+                    n_doors += 1
+                continue
             outside = leaves[d["slot"]]
             inner = [p for p in placed if p["type"] == "DOOR" and p.get("slot") == d["slot"] and p["mesh"] in keys]
             if len(inner) != len(outside):
