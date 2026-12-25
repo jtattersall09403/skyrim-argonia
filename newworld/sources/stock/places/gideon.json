@@ -1,6 +1,6 @@
 {
  "place_id": "gideon",
- "about": "Gideon's stock, first derived by `python -m tools.places stock derive gideon`, its sellers' lists then authored by hand to their gives and their own words; the containers' contents wait for the rooms' furnishing.",
+ "about": "Gideon's stock, first derived by `python -m tools.places stock derive gideon`, its sellers' lists then authored by hand to their gives and their own words; each container holds what its keeper puts in it, or its `why` says that it is empty.",
  "facts": {
   "wealth": "P5",
   "ceiling": "T5",
@@ -86,11 +86,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0F431E",
+     "count": 2,
+     "why": "covered bowls kept back for a guest who comes down late from the baths"
+    },
+    {
+     "item": "King of the Murkmire.esp:1C6F52",
+     "count": 1,
+     "why": "her own cup's worth, for when the last guest has gone up"
+    }
+   ],
    "owner_household": "gideon.household.BathInn",
    "why": "for a pie cut in six, cups: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
    ]
   },
@@ -131,9 +141,9 @@
    ],
    "lock": "Adept",
    "owner_faction": "gideon.town",
-   "why": "it came aboard after dark, and somebody paid extra to have it behind the crates: best tier T3, behind an Adept lock (S3)",
+   "why": "it came aboard after dark, and somebody paid extra to have it behind the crates; nobody aboard will say whose it is, and the key went ashore with whoever paid, so the lock is there to be picked: best tier T3, behind an Adept lock (S3)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -211,11 +221,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 2,
+     "why": "honeycomb to go with the apples, and nobody touches that either"
+    },
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 1,
+     "why": "Leyawiin wine for a petitioner of rank who is kept waiting"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
    "why": "for a dish of apples nobody dares touch: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -273,11 +293,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 4,
+     "why": "what the forty cups are filled with on a sitting day"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+     "count": 2,
+     "why": "cane spirit for the councillors who find wine too thin"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
    "why": "for cups for forty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -309,11 +339,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:01ACE7",
+     "count": 1,
+     "why": "a book on Black Marsh, the margins filled in the same quick hand"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 1,
+     "why": "a draught against late sittings"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
    "why": "for a pen, notes in a quick hand: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -354,11 +394,27 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 2,
+     "why": "each warder leaves the other a bottle at the change of watch"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+     "count": 2,
+     "why": "supper for whoever has the night"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 1,
+     "why": "a draught for the last hours before light"
+    }
+   ],
    "owner_faction": "gideon.guard",
    "why": "for his cup, her cup, a note between them: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -368,11 +424,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:077E1D",
+     "count": 1,
+     "why": "the one flower"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "lavender folded into the note"
+    }
+   ],
    "owner_household": "gideon.household.Home19",
    "why": "for one flower, a folded note: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
    ]
   },
@@ -383,11 +449,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 3,
+     "why": "cut that morning"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 3,
+     "why": "cut that morning"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 1,
+     "why": "honeycomb left with the flowers for the goddess"
+    }
+   ],
    "owner_household": "gideon.household.Home19",
    "why": "for flowers in every cup the temple owns: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
    ]
   },
@@ -414,9 +495,13 @@
    "owner_household": "gideon.household.Home33",
    "why": "for a cup of water and a book of rulings; the sealed orders are in its drawer: best tier T3, behind an Adept lock (S3)",
    "cites": [
-    "fill:words",
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
-   ]
+   ],
+   "key": {
+    "name": "Drawer Key",
+    "person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+    "why": "the judge locks up the sealed orders herself"
+   }
   },
   {
    "ref": "LAYBB26F8846EPLACE",
@@ -503,11 +588,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 1,
+     "why": "her clothes for days off the road"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A9A",
+     "count": 4,
+     "why": "hackle-lo, which she chews at home and not at the reins"
+    },
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 1,
+     "why": "a bottle she has not yet found the evening for"
+    }
+   ],
    "owner_household": "gideon.household.Home14",
    "why": "what she owns that is not for carting: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
   },
@@ -619,11 +719,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:213FC0",
+     "count": 4,
+     "why": "old Legion coins he has not priced yet"
+    },
+    {
+     "item": "Skyrim.esm:01AFFC",
+     "count": 1,
+     "why": "a book on Black Marsh the letter writer left behind"
+    }
+   ],
    "owner_household": "gideon.household.Home16",
    "why": "it was here when he took the rooms, ink stains and all: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
    ]
   },
@@ -807,11 +917,16 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 1,
+     "why": "a draught for her breath, taken before she sings"
+    }
+   ],
    "owner_household": "gideon.household.Home19",
    "why": "the words, large: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
    ]
   },
@@ -843,11 +958,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:077E1D",
+     "count": 3,
+     "why": "red petals she grinds for her lips"
+    },
+    {
+     "item": "Skyrim.esm:034CDD",
+     "count": 1,
+     "why": "white powder for her face"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "cloths to take it all off with"
+    }
+   ],
    "owner_household": "gideon.household.Home19",
    "why": "paint and powder: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
    ]
   },
@@ -995,11 +1125,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "ties for the tags"
+    },
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "a book she bought to learn what Argonians will pay for"
+    }
+   ],
    "owner_household": "gideon.household.Home22",
    "why": "half of it is price tags: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK"
    ]
   },
@@ -1010,11 +1150,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECE",
+     "count": 2,
+     "why": "cooked boar for the road, since he eats nothing that grew"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "ties for the letter bundle"
+    }
+   ],
    "owner_household": "gideon.household.Home23",
    "why": "the ones for tomorrow: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
    ]
   },
@@ -1025,11 +1175,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1D8",
+     "count": 1,
+     "why": "his other shirt and breeches"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "why": "his other boots, resoled twice"
+    },
+    {
+     "item": "Skyrim.esm:023D6F",
+     "count": 3,
+     "why": "eggs, wrapped in the shirt"
+    }
+   ],
    "owner_household": "gideon.household.Home23",
    "why": "little enough to carry: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
    ]
   },
@@ -1066,11 +1231,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 1,
+     "why": "an eel from the last smoking, his supper"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A9A",
+     "count": 2,
+     "why": "leaves he throws on the fire to sweeten the smoke"
+    }
+   ],
    "owner_household": "gideon.household.Home24",
    "why": "pushed out of the way of the wood: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F"
    ]
   },
@@ -1281,11 +1456,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 1,
+     "why": "Leyawiin wine, one glass a night"
+    },
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 1,
+     "why": "cold salmon under a cover"
+    },
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 1,
+     "why": "white bread from the arcade"
+    }
+   ],
    "owner_household": "gideon.household.Home27",
    "why": "laid properly for one: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
    ]
   },
@@ -1406,11 +1596,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 1,
+     "why": "what is left of the last pilgrim's boots"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 1,
+     "why": "half her dinner"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 1,
+     "why": "the other half"
+    }
+   ],
    "owner_household": "gideon.household.Home29",
    "why": "upstairs, where it is quiet; she eats at it too: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE"
    ]
   },
@@ -1530,11 +1735,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 1,
+     "why": "a worked splinter from Ring Cairn, which he turns under the lamp"
+    },
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "a book on Black Marsh he argues with in the margin"
+    }
+   ],
    "owner_household": "gideon.household.Home31",
    "why": "the piece he looks at: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.KS1R8HH0ZFT652AQKRDQBFWNK8"
    ]
   },
@@ -1621,24 +1836,18 @@
    "space": "Home33",
    "kind": "barrel",
    "security": "S1",
-   "tier": "T1",
+   "tier": "T2",
    "gold": 0,
    "items": [
     {
-     "item": "King of the Murkmire.esp:005C43",
-     "count": 3,
-     "why": "saltrice bread from the last sack"
-    },
-    {
-     "item": "Skyrim.esm:04B0BA",
-     "count": 3,
-     "why": "grain"
+     "item": "Skyrim.esm:0B91D7",
+     "count": 1,
+     "why": "the last bottle drawn off the cask"
     }
    ],
    "owner_household": "gideon.household.Home33",
-   "why": "brandy: best tier T1, owned and unlocked (S1)",
+   "why": "brandy: best tier T2, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
    ]
   },
@@ -1649,11 +1858,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 2,
+     "why": "wine from Leyawiin, a glass when the court has risen"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "a draught for her chest in the wet months"
+    }
+   ],
    "owner_household": "gideon.household.Home33",
    "why": "for a glass: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
    ]
   },
@@ -1941,11 +2160,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl, one for the empty place"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "flat bread, one for the empty place"
+    },
+    {
+     "item": "King of the Murkmire.esp:1C6F52",
+     "count": 1,
+     "why": "the bottle her mother used to pour"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
    "why": "laid for two and used by one: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -1977,11 +2211,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000826",
+     "count": 1,
+     "why": "the knife he guts with before he weighs"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+     "count": 2,
+     "why": "ripper eel scales, sold by the pinch"
+    }
+   ],
    "owner_household": "gideon.household.Home38",
    "why": "a scale with a thumb mark on it: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
    ]
   },
@@ -2019,11 +2263,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 5,
+     "why": "eelfin, bought from the Olvani boats"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+     "count": 1,
+     "why": "roe that came in with them"
+    }
+   ],
    "owner_household": "gideon.household.Home38",
    "why": "eels in brine: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
    ]
   },
@@ -2112,11 +2366,16 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "the draught that waits for her after every fight"
+    }
+   ],
    "owner_household": "gideon.household.Home41",
    "why": "where it can be seen from the door: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
    ]
   },
@@ -2169,11 +2428,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+     "count": 1,
+     "why": "the shell, from her first day in the marsh"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "what the braid of horse hair is tied with"
+    }
+   ],
    "owner_household": "gideon.household.Home41",
    "why": "for a horn, a braid of horse hair, a shell: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
    ]
   },
@@ -2195,13 +2464,13 @@
    "owner_household": "gideon.household.HomeCastleBankFactors",
    "why": "customs seals and what was taken; only he has the key and she has never asked: best tier T3, behind an Expert lock (S4)",
    "cites": [
-    "fill:words",
-    "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K"
+    "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K",
+    "person:gideon.WFZ3603YP85K0TC6GGKNW5XMR9"
    ],
    "key": {
     "name": "Strongbox Key",
-    "person": "gideon.JBXNW9TRZX0HHQ3YVX500AXG3K",
-    "why": "it is their own chest"
+    "person": "gideon.WFZ3603YP85K0TC6GGKNW5XMR9",
+    "why": "the harbour officer keeps the customs seals, and he alone has the key"
    }
   },
   {
@@ -2232,11 +2501,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:1C1C86",
+     "count": 1,
+     "why": "stew from the arcade, his choice"
+    },
+    {
+     "item": "King of the Murkmire.esp:102BED",
+     "count": 1,
+     "why": "fat sleeper stew, hers"
+    },
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 2,
+     "why": "what they agree on"
+    }
+   ],
    "owner_household": "gideon.household.HomeCastleBankFactors",
    "why": "they talk about food here: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K"
    ]
   },
@@ -2274,11 +2558,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:01ACE8",
+     "count": 1,
+     "why": "a book on Black Marsh that Yusra at-Hadri reads between sums"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:213FC0",
+     "count": 3,
+     "why": "dead coin turned up in the bank's takings"
+    }
+   ],
    "owner_household": "gideon.household.HomeCastleBankTallyHouse",
    "why": "columns: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
    ]
   },
@@ -2289,11 +2583,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "why": "Wets-the-Ink's good tunic, the one without a stain"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded over it"
+    }
+   ],
    "owner_household": "gideon.household.HomeCastleBankTallyHouse",
    "why": "folded: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
    ]
   },
@@ -2304,11 +2608,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 1,
+     "why": "on Yusra at-Hadri's side of the line, for the end of the quarter"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "on Wets-the-Ink's side, for the end of the morning"
+    }
+   ],
    "owner_household": "gideon.household.HomeCastleBankTallyHouse",
    "why": "a line of ink across the middle: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
    ]
   },
@@ -2435,11 +2749,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 4,
+     "why": "clean strips for a cut"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "why": "a draught for a crushed hand"
+    },
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 1,
+     "why": "a bottle to go with it"
+    }
+   ],
    "owner_household": "gideon.household.HomeCompany",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "for hands hurt on the quay: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
    ]
   },
@@ -2471,11 +2800,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 3,
+     "why": "saltrice, this season's"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA1",
+     "count": 1,
+     "why": "rootworm jelly, which goes to Leyawiin's apothecaries"
+    },
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 2,
+     "why": "resin in sealed twists"
+    }
+   ],
    "owner_household": "gideon.household.HomeCompany",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "samples the factor shows a buyer: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
    ]
   },
@@ -2523,11 +2867,31 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:077E1D",
+     "count": 2,
+     "why": "for the reds"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 2,
+     "why": "for the blues"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 2,
+     "why": "for the purple of the temple's cloths"
+    },
+    {
+     "item": "Skyrim.esm:06F950",
+     "count": 1,
+     "why": "for the brown nobody asks for"
+    }
+   ],
    "owner_household": "gideon.household.HomeDyer",
    "why": "for bowls of colour in order, light to dark: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0"
    ]
   },
@@ -2601,11 +2965,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:07E8C8",
+     "count": 1,
+     "why": "the painted egg"
+    },
+    {
+     "item": "Skyrim.esm:06BC00",
+     "count": 1,
+     "why": "the shell"
+    }
+   ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
    "why": "for a painted egg, a shell, a drawing of a house: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
   },
@@ -2616,11 +2990,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "one pair of sandals between them"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "one good cloth"
+    }
+   ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
    "why": "all they have, and room to spare: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
   },
@@ -2714,11 +3098,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 6,
+     "why": "a sheet for the baths, folded and not yet paid for"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "lavender to lay between the folds"
+    }
+   ],
    "owner_household": "gideon.household.HomeWeaver",
    "why": "big enough for a sheet: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
    ]
   },
@@ -2729,11 +3123,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CDD",
+     "count": 1,
+     "why": "the dust from his filing, which the herb sellers buy"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 1,
+     "why": "cord to try a needle's eye with"
+    }
+   ],
    "owner_household": "gideon.household.Lodge2",
    "why": "by the door, where he can see it from the block: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.C9954SNWVQEPT7814WGPQKGDK6"
    ]
   },
@@ -2744,11 +3148,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "offcuts of canoe cloth"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 1,
+     "why": "cord for the hems"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "why": "a hat of canoe cloth, wanting its brim"
+    }
+   ],
    "owner_household": "gideon.household.Lodge3",
    "why": "beside the door: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.23D4N8V7P82RYX1SDRK7SMEDF0"
    ]
   },
@@ -2806,11 +3225,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0B8A84",
+     "count": 1,
+     "why": "a frog's leg, dried, which she tells nobody the use of"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFB8",
+     "count": 3,
+     "why": "mucksponge from under the lodge"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "her sandals for the garden"
+    }
+   ],
    "owner_household": "gideon.household.Lodge7",
    "why": "behind the bed: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.7ARD3QZYXBM2NH4748F5ESV51V"
    ]
   },
@@ -2821,11 +3255,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "grips for two paddles"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "his dinner"
+    }
+   ],
    "owner_household": "gideon.household.Lodge8",
    "why": "by the door: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB"
    ]
   },
@@ -2835,15 +3279,25 @@
    "kind": "chest",
    "security": "S2",
    "tier": "T1",
-   "gold": 0,
-   "items": [],
+   "gold": 15,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFFC",
+     "count": 1,
+     "why": "a book on Black Marsh, kept among her teacher's ledgers"
+    }
+   ],
    "lock": "Apprentice",
    "owner_household": "gideon.household.Lodge9",
-   "why": "by the door: best tier T1, behind an Apprentice lock (S2)",
+   "why": "her teacher's ledgers of every ship lost in the bay, and coin the shipmasters pay her for a warning; it stands by the door: best tier T1, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
     "person:gideon.50FE4VS484CV1YZV605GDPEHN1"
-   ]
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.50FE4VS484CV1YZV605GDPEHN1",
+    "why": "her teacher left her the ledgers and the key together"
+   }
   },
   {
    "ref": "LAY8068619DD4PLACE",
@@ -2861,31 +3315,45 @@
    ],
    "lock": "Apprentice",
    "owner_household": "gideon.household.RiverCabin",
-   "why": "the takings and the papers of whoever is aboard: locked, and in sight of the berth: best tier T2, behind an Apprentice lock (S2)",
+   "why": "the takings and the papers of whoever is aboard: locked, and in sight of the berth; Seeks-Kesh, the coaster's pilot, has the key: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
-    "person:gideon.87W8KT7WSDXBYR9PPV862M9F1R"
-   ]
+    "person:gideon.87W8KT7WSDXBYR9PPV862M9F1R",
+    "person:gideon.QYAS53JGQG7SHYKSVRMXE96744"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "gideon.QYAS53JGQG7SHYKSVRMXE96744",
+    "why": "he pilots the coaster and takes the fares, so he answers for what is in its strongbox"
+   }
   },
   {
    "ref": "LAY4D3FE2B4C5PLACE",
    "space": "RuctionHall",
    "kind": "chest",
    "security": "S5",
-   "tier": "T3",
-   "gold": 0,
+   "tier": "T5",
+   "gold": 710,
    "items": [
     {
      "item": "Skyrim.esm:0877B1",
      "count": 1,
      "why": "a silver ring set with a ruby"
+    },
+    {
+     "item": "Skyrim.esm:087833",
+     "count": 1,
+     "why": "a silver necklace set with an emerald, too well known on the quay to be sold in the open"
+    },
+    {
+     "item": "Skyrim.esm:0877C9",
+     "count": 1,
+     "why": "a gold ring set with a diamond, waiting for a buyer from outside the city"
     }
    ],
    "lock": "Master",
    "owner_household": "gideon.household.Home40",
-   "why": "what is not for sale to just anyone; Drusus Faleria has the key: best tier T3, behind a Master lock (S5)",
+   "why": "the store of the city's fence, behind his screened counter: what is not for sale to just anyone, and the money to buy more; these are the trade's wares and not his own things; Drusus Faleria has the key: best tier T5, behind a Master lock (S5)",
    "cites": [
-    "fill:words",
     "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
    ],
    "key": {
@@ -3063,11 +3531,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 3,
+     "why": "the wine he sells to travellers"
+    },
+    {
+     "item": "Skyrim.esm:03133B",
+     "count": 1,
+     "why": "one of the better sort, for the Company's table"
+    }
+   ],
    "owner_household": "gideon.household.Shopfloor",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "wine from Leyawiin, the bottles bedded in straw: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
    ]
   },
@@ -3078,11 +3556,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "bread, sliced through to show there is nothing in it"
+    },
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 2,
+     "why": "cooked salmon"
+    },
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 1,
+     "why": "a bottle, for the gaoler"
+    }
+   ],
    "owner_household": "gideon.household.Shopfloor",
-   "why": "a basket packed again each week: best tier T1, owned and unlocked (S1)",
+   "why": "a basket packed again each week for his brother, who is locked up at Slough Point: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
    ]
   },
@@ -3125,9 +3618,13 @@
    "owner_household": "gideon.household.Shopfloor",
    "why": "four generations of good shirts: best tier T1, behind a Novice lock (S2)",
    "cites": [
-    "fill:words",
     "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
-   ]
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.37JW3FXFASNX469PKCVWXRMFDV",
+    "why": "it is his family's own chest"
+   }
   },
   {
    "ref": "LAY1EC13077E3PLACE",
@@ -3188,8 +3685,14 @@
    "owner_faction": "gideon.town",
    "why": "what people gave at the altar, counted here before it goes to the bank: best tier T3, behind an Adept lock (S3)",
    "cites": [
-    "fill:words"
-   ]
+    "place_note:gideon/economy",
+    "person:gideon.NEYG65TF7A2V17NN1P76N6YTYZ"
+   ],
+   "key": {
+    "name": "Offering Chest Key",
+    "person": "gideon.NEYG65TF7A2V17NN1P76N6YTYZ",
+    "why": "the priestess counts the offerings before they go to the bank"
+   }
   },
   {
    "ref": "LAY0BECD164AEPLACE",
@@ -3226,9 +3729,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "pots stood out on the ground before the potter's shelves: best tier T1, owned and unlocked (S1)",
+   "why": "pots stood out on the ground before the potter's shelves, new and empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3266,9 +3769,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "why": "water for the cloister's beds, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3280,9 +3783,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "why": "water for the garden by the south prospect, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3314,9 +3817,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "why": "a stone urn beside the reading seat, there for its looks and empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3353,9 +3856,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "why": "the second watering jar of the governor's garden, emptied this morning: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3367,9 +3870,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "why": "the second watering jar of the scriptorium passage, empty until somebody fills it: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3381,9 +3884,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Lodge1",
-   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "why": "a stone urn beside the cloister's reading seat, there for its looks and empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8"
    ]
   },
@@ -3394,11 +3896,22 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 3,
+     "why": "saltrice in the husk"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 4,
+     "why": "garlic, away from the damp"
+    }
+   ],
    "owner_faction": "gideon.town",
-   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
+   "why": "a store jar kept cool under the wall, for the baths' kitchen: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3477,9 +3990,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "why": "the second watering jar of the cloister, empty until somebody fills it: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3489,11 +4002,27 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 2,
+     "why": "left for Dibella"
+    },
+    {
+     "item": "Skyrim.esm:077E1D",
+     "count": 2,
+     "why": "left for Dibella"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "lights to be lit at the temple entry"
+    }
+   ],
    "owner_faction": "gideon.town",
    "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3571,9 +4100,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "why": "water for the beds by the courthouse, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3583,11 +4112,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFB5",
+     "count": 2,
+     "why": "stinkhorn, which nobody will have indoors"
+    }
+   ],
    "owner_faction": "gideon.town",
-   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
+   "why": "a jar in the shade at the herbalist's end of the lane: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3624,9 +4159,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with potsforsale: best tier T1, owned and unlocked (S1)",
+   "why": "one of the pots for sale, new and empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3656,11 +4191,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 3,
+     "why": "swamp pads, kept wet"
+    }
+   ],
    "owner_faction": "gideon.town",
-   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
+   "why": "a jar in the shade of the herbalist's yard: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3693,9 +4234,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
+   "why": "a store jar in the shade by the baths, rinsed out and left to dry; it is empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3707,9 +4248,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "why": "water for the pots along the scriptorium passage, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3719,11 +4260,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Dragonborn.esm:01FF75",
+     "count": 5,
+     "why": "hanging moss, which dries to dust in the sun"
+    }
+   ],
    "owner_faction": "gideon.town",
-   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
+   "why": "a store jar kept cool under the wall, for the herbalist's end of the lane: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3781,9 +4328,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "why": "water for the governor's garden, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3795,9 +4342,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "why": "the second watering jar by the courthouse, emptied this morning: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3809,9 +4356,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "Ri'shana, seller of Onkobra pottery: the pots she has no room for inside: best tier T1, owned and unlocked (S1)",
+   "why": "Ri'shana, seller of Onkobra pottery: the pots she has no room for inside, all of them empty but for what she forgets in them: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3823,9 +4370,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "Ysolde Marrec, the temple's bard and singer: sweet water for the temple: best tier T1, owned and unlocked (S1)",
+   "why": "Ysolde Marrec, the temple's bard and singer: sweet water for the temple, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3858,9 +4405,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "why": "the second watering jar by the south prospect, empty until somebody fills it: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3872,9 +4419,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "why": "a stone urn beside the reading seat of the governor's garden, there for its looks and empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3884,11 +4431,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 3,
+     "why": "honeycomb to sweeten a draught"
+    }
+   ],
    "owner_faction": "gideon.town",
-   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
+   "why": "a store jar kept cool under the wall of the herbalist's yard: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -3942,20 +4495,19 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:0669A5",
+     "item": "Skyrim.esm:0B08C5",
      "count": 3,
-     "why": "vegetables for the pot"
+     "why": "comb with the wax still in it"
     },
     {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "husk, to be melted down last"
     }
    ],
    "owner_household": "gideon.household.Home15",
    "why": "beeswax, paid for by the temple: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
    ]
   },
@@ -3981,11 +4533,16 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0B7A9B",
+     "count": 1,
+     "why": "a pearled shell off the floor of Topal Bay"
+    }
+   ],
    "owner_household": "gideon.household.HomeCompany",
-   "why": "it shows whose room this is: best tier T1, owned and unlocked (S1)",
+   "why": "it shows whose room this is: a shell from the first ship she sent over Topal Bay: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
    ]
   },
@@ -3996,11 +4553,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:057A7A",
+     "count": 1,
+     "why": "a fighter's bottle, taken against a debt"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:213FC0",
+     "count": 5,
+     "why": "Legion coins, used as counters for the stakes"
+    }
+   ],
    "owner_household": "gideon.household.Home40",
-   "why": "it shows whose room this is: best tier T1, owned and unlocked (S1)",
+   "why": "it shows whose room this is: what the losers left behind: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
    ]
   },
@@ -4053,11 +4620,31 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "cloth to wrap what comes out of the ground"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the chambers with no light"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 3,
+     "why": "for boxes whose keys were lost long ago"
+    },
+    {
+     "item": "Skyrim.esm:080699",
+     "count": 1,
+     "why": "boots he does not mind losing to the mud"
+    }
+   ],
    "owner_household": "gideon.household.Home16",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "what he wears and carries when he goes out with the diggers: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
    ]
   },
@@ -4068,11 +4655,27 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    },
+    {
+     "item": "Skyrim.esm:10D666",
+     "count": 4,
+     "why": "gourds"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 2,
+     "why": "saltrice noodles, for the end of the pot"
+    }
+   ],
    "owner_faction": "gideon.town",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "roots and fish for the shared pot: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -4107,17 +4710,11 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:065C9F",
-     "count": 3,
-     "why": "the catch"
-    }
-   ],
+   "items": [],
    "owner_faction": "gideon.town",
    "why": "empty, going home: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:gideon/economy"
    ]
   },
   {
@@ -4222,9 +4819,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Lodge7",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "river water for the Hist cutting, carried up each morning; nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.7ARD3QZYXBM2NH4748F5ESV51V"
    ]
   },
@@ -4256,11 +4852,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 1,
+     "why": "a measure of grain, paid to him for a paddle"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 1,
+     "why": "flat bread from the last measure"
+    }
+   ],
    "owner_household": "gideon.household.Lodge8",
    "why": "grain: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB"
    ]
   },
@@ -4273,9 +4879,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Lodge8",
-   "why": "water: best tier T1, owned and unlocked (S1)",
+   "why": "water, to wet the wood; nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB"
    ]
   },
@@ -4307,11 +4912,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "why": "a torch for the signal shelf, when the lamp blows out"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 1,
+     "why": "cord off the end of the rope"
+    }
+   ],
    "owner_household": "gideon.household.Lodge9",
    "why": "lamp wicks and a rope: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.50FE4VS484CV1YZV605GDPEHN1"
    ]
   },
@@ -4374,11 +4989,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "the ends of old candles, to be melted again"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender he is trying in the temple's wax"
+    }
+   ],
    "owner_household": "gideon.household.Home15",
    "why": "a candle, of course: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
    ]
   },
@@ -4389,11 +5014,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 2,
+     "why": "wax still stuck in the moulds"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "ties to hold the halves of a mould together"
+    }
+   ],
    "owner_household": "gideon.household.Home15",
    "why": "moulds he was given and does not use: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
    ]
   },
@@ -4404,11 +5039,16 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "cord for the eel lines"
+    }
+   ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "his lines, for the moat at dawn: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
   },
@@ -4419,11 +5059,16 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 2,
+     "why": "what she could not sell by noon"
+    }
+   ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "this morning's eels from the moat, alive an hour ago: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
   },
@@ -4434,11 +5079,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0B9BCC",
+     "count": 4,
+     "why": "glazed bowls that go out with the plate when the quarters dine here"
+    },
+    {
+     "item": "Skyrim.esm:0B9BD2",
+     "count": 2,
+     "why": "glazed pots of the same firing"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 2,
+     "why": "wax to polish the table it is laid on"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
    "why": "the city's plate: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -4449,11 +5109,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0B9BCC",
+     "count": 2,
+     "why": "the last two of the governor's own set"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "linen between the pieces, so that nothing chips"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
    "why": "the plate that came with the house: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -4485,11 +5155,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+     "count": 4,
+     "why": "sweet cane from Soulrest"
+    },
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 1,
+     "why": "cooked salmon from Slough Point"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 2,
+     "why": "honeycomb from Gul-Tej"
+    }
+   ],
    "owner_household": "gideon.household.Home14",
    "why": "five plates from five towns: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
   },
@@ -4500,11 +5185,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 1,
+     "why": "a hide for new straps"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "strips cut for stitching"
+    }
+   ],
    "owner_household": "gideon.household.Home14",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "harness leather, for the mending she does at home: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
   },
@@ -4515,11 +5210,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "a blanket's worth of cloth"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 3,
+     "why": "light for a night beside the road"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+     "count": 1,
+     "why": "cooked crocodile, which lasts four days"
+    }
+   ],
    "owner_household": "gideon.household.Home14",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "what she takes when the cart will not make the next town: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
   },
@@ -4530,11 +5240,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 2,
+     "why": "swamp pods, not yet sorted"
+    },
+    {
+     "item": "Skyrim.esm:057F91",
+     "count": 4,
+     "why": "moss in a wet bundle"
+    }
+   ],
    "owner_household": "gideon.household.Home17",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "fungus and moss from Hixinoag, kept damp: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
    ]
   },
@@ -4566,11 +5286,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0B9BCC",
+     "count": 2,
+     "why": "two glazed bowls that belong to the temple"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 1,
+     "why": "honeycomb for her throat"
+    }
+   ],
    "owner_household": "gideon.household.Home19",
    "why": "dishes, not all of them hers: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
    ]
   },
@@ -4581,11 +5311,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 1,
+     "why": "a bottle to finish the night's baking on"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "why": "a torch to light the oven before the city wakes"
+    }
+   ],
    "owner_household": "gideon.household.Home21",
    "why": "a cup and a stub of candle: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
    ]
   },
@@ -4722,11 +5462,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 3,
+     "why": "fronds, cut long"
+    },
+    {
+     "item": "Skyrim.esm:077E1D",
+     "count": 3,
+     "why": "dried red blossom"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "cut stems and dried blossom for the hall's vases: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -4739,9 +5489,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Home36",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "water for the councillors' cups, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -4752,11 +5501,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 5,
+     "why": "flat bread, handed out at noon"
+    },
+    {
+     "item": "Skyrim.esm:10D666",
+     "count": 3,
+     "why": "gourds, sliced to go with it"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "bread for petitioners who have waited since dawn: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -4767,11 +5526,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 6,
+     "why": "one for each who walks down the hill in the dark"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "a cloth to wipe the pitch off fine sleeves"
+    }
+   ],
    "owner_household": "gideon.household.Home36",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "lights for the councillors' walk home after a late sitting: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
   },
@@ -4810,20 +5579,14 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "a draught against the road"
-    },
-    {
-     "item": "King of the Murkmire.esp:005C43",
-     "count": 1,
-     "why": "bread for the way"
+     "item": "Skyrim.esm:05ACE4",
+     "count": 2,
+     "why": "iron for rivets"
     }
    ],
    "owner_household": "gideon.household.Home14",
    "why": "a hammer, a chisel, rivets: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
   },
@@ -4836,20 +5599,19 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:03EADD",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
      "count": 1,
-     "why": "a draught against the road"
+     "why": "a lump of bog iron for the next batch of rivets"
     },
     {
-     "item": "King of the Murkmire.esp:005C43",
-     "count": 1,
-     "why": "bread for the way"
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "harness ends waiting to be riveted"
     }
    ],
    "owner_household": "gideon.household.Home14",
    "why": "a hammer, a chisel, rivets: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
   },
@@ -4862,20 +5624,19 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
+     "item": "Skyrim.esm:06F993",
+     "count": 2,
+     "why": "cut branches with the bark still on"
     },
     {
-     "item": "King of the Murkmire.esp:0FD88B",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516174",
      "count": 2,
-     "why": "dried fish"
+     "why": "the moss that grew on them"
     }
    ],
    "owner_household": "gideon.household.Home17",
    "why": "bark in the rough: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
    ]
   },
@@ -4888,9 +5649,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Home17",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "water, to sprinkle on the leaves, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
    ]
   },
@@ -4922,11 +5682,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 3,
+     "why": "somnalius fronds, all of one length"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 1,
+     "why": "the one swamp pad worth selling from yesterday's load"
+    }
+   ],
    "owner_household": "gideon.household.Home17",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "sorted, and waiting to be tied in bunches: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
    ]
   },
@@ -5010,11 +5780,16 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+     "count": 4,
+     "why": "cane that came in with the reed, which he chews while he scrapes"
+    }
+   ],
    "owner_household": "gideon.household.Lodge6",
    "why": "reed, standing: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.RWZAQ9MRQ4WGV5PMN46Y9022RM"
    ]
   },
@@ -5025,11 +5800,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:10D666",
+     "count": 4,
+     "why": "gourds too soft to sell, thrown in with the husks"
+    },
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 2,
+     "why": "cabbages gone the same way"
+    }
+   ],
    "owner_household": "gideon.household.Home26",
    "why": "husks, for the pigs on the east side: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
    ]
   },
@@ -5066,11 +5851,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:10CFF1",
+     "count": 1,
+     "why": "a plain robe she does not mind seeing burnt"
+    },
+    {
+     "item": "Skyrim.esm:02E4E2",
+     "count": 1,
+     "why": "an empty stone to practise on"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 2,
+     "why": "a draught for when the lesson runs on"
+    }
+   ],
    "owner_household": "gideon.household.Home27",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "what she lends to a pupil: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
    ]
   },
@@ -5081,11 +5881,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:09659B",
+     "count": 1,
+     "why": "a light that will not set fire to the lamp oil"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "a cloth for her eyes"
+    }
+   ],
    "owner_household": "gideon.household.Home27",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "her reading, and a light for it: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
    ]
   },
@@ -5098,9 +5908,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Home27",
-   "why": "water: best tier T1, owned and unlocked (S1)",
+   "why": "water, for the day a pupil sets fire to the floor; nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
    ]
   },
@@ -5113,9 +5922,8 @@
    "gold": 0,
    "items": [],
    "owner_household": "gideon.household.Home27",
-   "why": "water, kept full: best tier T1, owned and unlocked (S1)",
+   "why": "a second barrel of water, kept full; nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
    ]
   },
@@ -5147,11 +5955,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1D9",
+     "count": 1,
+     "why": "a light dress for a warmer court"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 4,
+     "why": "summer linen"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender that has lost its smell"
+    }
+   ],
    "owner_household": "gideon.household.Home33",
-   "why": "the south, folded, and never opened: best tier T1, owned and unlocked (S1)",
+   "why": "clothes for a posting in the south, folded, and never opened: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
    ]
   },
@@ -5162,11 +5985,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "a man's coat and breeches, brushed"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "why": "his boots, with the toes stuffed"
+    },
+    {
+     "item": "Skyrim.esm:01397E",
+     "count": 1,
+     "why": "his belt knife"
+    }
+   ],
    "owner_household": "gideon.household.Home33",
    "why": "his; nobody has come: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
    ]
   },
@@ -5186,16 +6024,10 @@
    ],
    "lock": "Adept",
    "owner_household": "gideon.household.Home35",
-   "why": "nobody has the key: best tier T1, behind an Adept lock (S3)",
+   "why": "nobody has the key; it was lost before Hamid al-Tarik took the rooms, so the lock is there to be picked: best tier T1, behind an Adept lock (S3)",
    "cites": [
-    "fill:words",
     "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
-   ],
-   "key": {
-    "name": "Strongbox Key",
-    "person": "gideon.R76VGAAE893Z6S21RM1YF73GSA",
-    "why": "it is their own chest"
-   }
+   ]
   },
   {
    "ref": "LAYE41DFDFEB0PLACE",
@@ -5204,11 +6036,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 4,
+     "why": "wraps for the hands"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "ties to mend the post with"
+    }
+   ],
    "owner_household": "gideon.household.Home35",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "what a pupil needs for the straw post: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
    ]
   },
@@ -5245,11 +6087,26 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 4,
+     "why": "carrots, washed"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "leeks, tied"
+    },
+    {
+     "item": "Skyrim.esm:07E8C8",
+     "count": 2,
+     "why": "eggs from the garden ward"
+    }
+   ],
    "owner_household": "gideon.household.Home26",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "greens for tomorrow's stall: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
    ]
   },
