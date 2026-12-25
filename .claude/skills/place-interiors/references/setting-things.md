@@ -160,12 +160,17 @@ and with none there a person stands. Each place carries, per resident (guards ap
 seats and 0.7 to 2 pieces of work furniture ([town-life rule 33](../../../../docs/research/skyrim/town-life.md)); a third
 of a village's or camp's outdoors.
 
-1. `python -m tools.places.life handwork <place>` lists the faults and proposes spots: a warm-hands marker and a seat
-   by every fire, a browse marker at every stall or counter, a look-far marker at the end of every jetty.
-2. Judge each spot by eye in the studio scene and place it by hand: the marker stands on the walking mesh, inside the
-   radius of the sandbox meant to use it, facing what it plays at. Work furniture stands at least half a metre clear
-   of a rail or wall beyond it: a worker leans over the bench as they hammer, and a rail at its far edge takes their
-   head.
+1. **Stand the idle markers and the point sounds by the tool, last**, once the people have their days, the rooms are
+   furnished and the place is built: `python -m tools.places idles <place>` prints what it would stand, by room and by
+   kind, and `--write` lays the rows. It works from the built walking mesh and the pieces' real triangles: a marker
+   stands on floor the arrival reaches, inside the radius of someone's stop, within a hand's reach of its thing and
+   facing it, with nothing between, and clear of every seat, bed, door and other person's spot. After a change of the
+   people, the furnishing or the floor, build, then run it again: it takes its own older rows (`IDLE...`, `SOUND...`)
+   out first and leaves every row a hand laid.
+2. **Seats and work furniture are the furnishing's.** `python -m tools.places.life handwork <place>` lists what is
+   short. Work furniture stands at least half a metre clear of a rail or wall beyond it: a worker leans over the
+   bench as they hammer, and a rail at its far edge takes their head. A trade's own marker (net-mending, a chopping
+   block) goes in by hand where its worker stops.
 3. An idle marker plays at a thing: warm-hands at a lit fire, spit or brazier within 3.7 m; browse at a stall,
    counter or table; chopping at a block; a lean at a wall. A marker carried without its thing drawn (its fire's
    enable parent left disabled, or the fire pruned) is a person acting at nothing: give it its thing or take it out.
@@ -182,11 +187,13 @@ of a village's or camp's outdoors.
 
 ## Point sounds
 
-The place record (`look`, `economy`) and its people's stations say where the place is heard. Lay Skyrim's own sound markers there
+`python -m tools.places idles <place> --write` lays them with the idle markers (above), from the fires, boats, landings, inns
+and caves the place holds, or the water's edge by its people where it has no boat; a sound the record alone tells of (a weir, a
+mill) is laid by hand. The place record (`look`, `economy`) and its people's stations say where it is heard. They are Skyrim's own sound markers
 (vanilla `SOUN` records, placed refs, no art), the kinds Skyrim's towns use most (`newworld/sources/life/skyrim_towns.json`,
 `sound_bases`): boats lapping at a landing or jetty (`AMBWaterBoatLapExteriorSmallLP`), water through a weir or over
 rapids (`AMBWaterfallRapidsSmall`), the inn's bed at its door and inside (`AMBTavernExteriorLP`,
-`AMBTavernInteriorA2DLP`), embers at a fire (`FXFireEmbers02LP`). Skyrim's cities place 13 to 72, its towns 3 to 54;
+`AMBTavernInteriorA2DLP`), embers at a fire (`FXFireEmbers02LP`), drips in a cave or a cellar (`AMBDungeonCaveDripsA2DLP`). Skyrim's cities place 13 to 72, its towns 3 to 54;
 a camp needs two or three. A forge or a market is heard from its people at work, never from a marker. The region's
 bed and the music are the world's and the sound design's (`docs/design/soundscape.md`, `docs/design/music.md`): a
 place's music cells set the place's music themselves, so a town plays its own music inside its streets; the walk

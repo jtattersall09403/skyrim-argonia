@@ -615,11 +615,8 @@ def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vil
     return out
 
 
-def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
-    """Small life by day along every walk of a built place, not only at its ways in: each point of its walks has a calm
-    animal or a day critter spawner (the world's ecology, or one the place set among its own things) within Skyrim's
-    median nearest calm animal round its villages. A walled town keeps the approach rule's life outside its walls (it
-    lays nothing within CLEAR_M of what the place built), so its streets have only what the place set itself."""
+def bare_walks(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
+    """(x, y) of each point of a built place's walks with no small life by day within its reach (`walk_faults`)."""
     d = Path(plugin or P.PLUGIN) / "ecology"
     if not (d / "actors.json").exists() or not Path(villages or VILLAGES).exists():
         return []
@@ -652,11 +649,19 @@ def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vi
     eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
     life += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
              and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
-    far = [(x, y) for x, y in walks if not any(math.hypot(x - a, y - b) <= reach for a, b in life)]
+    return [(x, y) for x, y in walks if not any(math.hypot(x - a, y - b) <= reach for a, b in life)]
+
+
+def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
+    """Small life by day along every walk of a built place, not only at its ways in: each point of its walks has a calm
+    animal or a day critter spawner (the world's ecology, or one the place set among its own things) within Skyrim's
+    median nearest calm animal round its villages. A walled town keeps the approach rule's life outside its walls (it
+    lays nothing within CLEAR_M of what the place built), so its streets have only what the place set itself."""
+    far = bare_walks(name, places, plugin, villages)
     if not far:
         return []
-    return [f"{len(far)} of {len(walks)} points of its walks have no calm animal or day critter within "
-            f"{m['nearest_calm_m']:g} m (Skyrim's median round its villages), first at {far[0][0]:.0f},{far[0][1]:.0f}: "
+    return [f"{len(far)} of {len(walk_points(name, places))} points of its walks have no calm animal or day critter within "
+            f"{measures(villages)['nearest_calm_m']:g} m (Skyrim's median round its villages), first at {far[0][0]:.0f},{far[0][1]:.0f}: "
             f"set the region's calm kinds beside those walks (place-interiors)"]
 
 
@@ -685,6 +690,16 @@ def day_spawners(name: str, places: Path = PLACES, plugin: Path | None = None, v
     out += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
             and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
     return out
+
+
+def bare_ways(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
+    """(x, y) of each way in of a built place with no day critter spawner of Skyrim's own within its median distance."""
+    m = measures(villages)
+    reach = m["nearest_critter_m"] * U
+    pts, _ = ways(name, places)
+    xs, ys = [x for x, _ in pts], [y for _, y in pts]
+    crit = day_spawners(name, places, plugin, villages, (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
+    return [(x, y) for x, y in pts if not any(math.hypot(x - a, y - b) <= reach for a, b in crit)]
 
 
 def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:

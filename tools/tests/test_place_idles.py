@@ -1,0 +1,77 @@
+"""Idle markers stood from the walking mesh and the pieces' real shapes, and the point sounds (tools/places/idles.py)."""
+import json
+import math
+
+import numpy as np
+
+from tools.places import idles
+
+
+class _Floor(idles.Floor):
+    """A level square floor, 400 a side round the origin."""
+    def __init__(self, half=200.0):
+        q = np.array([[-half, -half, 0], [half, -half, 0], [half, half, 0], [-half, half, 0]], float)
+        from tools.places import reach
+        self.R = reach
+        self.tri = np.array([[q[0], q[1], q[2]], [q[0], q[2], q[3]]])
+        self.seg = np.array([[*q[i], *q[(i + 1) % 4]] for i in range(4)])
+
+
+class _Shapes(idles.Shapes):
+    def __init__(self, clouds):
+        self.rows = [{"id": k} for k in clouds]
+        self._c, self.tree = dict(clouds), None
+
+
+def _box(x, y, r=20.0, top=120.0):
+    g = np.linspace(-r, r, 9)
+    return np.array([[x + a, y + b, z] for a in g for b in g for z in np.arange(0, top, 10.0)])
+
+
+def test_a_marker_stands_before_its_thing_and_faces_it():
+    got = idles.at_thing(None, _Floor(), _Shapes({"shelf": _box(0, 180)}), {"id": "shelf"}, (28.0, 90.0), [])
+    x, y, _ = got["pos"]
+    gap = math.hypot(max(abs(x) - 20, 0), max(160 - y, 0))
+    assert 28 <= gap <= 90 and y < 160
+    assert abs(math.atan2(0 - x, 160 - y) - got["face"]) < 0.6      # it looks to the shelf
+
+
+def test_none_where_something_stands_between_or_a_body_already_does():
+    wall = np.array([[x, 130.0, z] for x in np.arange(-200, 201, 5.0) for z in np.arange(0, 120, 10.0)])
+    shapes = _Shapes({"shelf": _box(0, 180), "wall": wall})
+    assert idles.at_thing(None, _Floor(100.0), _Shapes({"shelf": _box(0, 180)}), {"id": "shelf"}, (40.0, 90.0), [])
+    assert idles.at_thing(None, _Floor(100.0), shapes, {"id": "shelf"}, (40.0, 90.0), []) is None
+    taken = [((x, y, 0.0), idles.APART) for x in range(-200, 201, 50) for y in range(-200, 201, 50)]
+    assert idles.at_thing(None, _Floor(), _Shapes({"shelf": _box(0, 180)}), {"id": "shelf"}, (28.0, 90.0), taken) is None
+
+
+def test_near_keeps_the_floor_round_a_stop_alone():
+    f = _Floor(4000.0)
+    assert len(f.near((0, 0), 100.0).seg) == 0 and len(f.near((0, 0), 100.0).tri) == 2
+    assert len(f.near((3950, 0), 100.0).seg) == 1
+
+
+def test_the_bank_is_the_nearest_water_and_none_without():
+    class G:
+        def water(self, x, y):
+            return -10.0
+
+        def wet(self, x, y, margin=0.0):
+            return y > 300
+    x, y, z = idles.bank(G(), (0.0, 0.0, 0.0))
+    assert z == -10.0 and 300 < y < 400
+    G.wet = lambda self, x, y, margin=0.0: False
+    assert idles.bank(G(), (0.0, 0.0, 0.0)) is None
+
+
+def test_write_takes_its_own_older_rows_out_and_leaves_the_hands(tmp_path):
+    d = tmp_path / "spaces" / "Hall"
+    d.mkdir(parents=True)
+    hand = {"id": "p.HANDMARK", "base": "Skyrim.esm:05EF7A", "kind": "marker", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    (d / "refs.jsonl").write_text("\n".join(json.dumps(r) for r in (hand, {**hand, "id": "p.IDLEOLD"})) + "\n")
+    made = idles.rows_of("p", [{"kind": "sweep", "base": "Skyrim.esm:064106", "space": "Hall", "pos": (1, 2, 3), "face": 0.5, "thing": "room"}], "IDLE")
+    idles.write(tmp_path, made)
+    ids = [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()]
+    assert ids[0] == "p.HANDMARK" and len(ids) == 2 and ids[1].startswith("p.IDLE") and ids[1] != "p.IDLEOLD"
+    idles.write(tmp_path, made)
+    assert [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()] == ids

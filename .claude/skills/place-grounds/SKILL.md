@@ -206,7 +206,8 @@ in-game list, seen at night as `place-walk` says for night critters.
 A place's small life by day is insects and birds: Skyrim's own critter spawners of the region's day kinds (bees,
 dragonflies, flesh flies by fish and meat, Skyrim's circling bird; frogs and mudskippers at water), set as exterior
 spawner rows on open ground or over water, never in a doorway, seated by their rule (60 over the ground, or over a
-deck; a bird 900 over it). Calm animals are not a place's: they are the countryside's between places, laid by the
+deck; a bird 900 over it). `python -m tools.places idles <place> --write` sets the ones a way in or a walk lacks (dragonflies by water, bees
+elsewhere), with the idle markers and point sounds; flies by meat, a bird and a pond's fish go in by hand. Calm animals are not a place's: they are the countryside's between places, laid by the
 world's ecology (`world-build`). Each point of the place's walks has day life within 78 m, and each way in (its arrival
 and each road's threshold) a day critter spawner within 20.5 m (Skyrim's median round its villages), the place's own
 rows or the world's; `python -m tools.places check <place>`'s wildlife check fails a walk point or a way in without,
