@@ -92,6 +92,13 @@ def formids(place: str, root: Path = REPO) -> dict[str, int]:
     return ids
 
 
+def standing(place: str, ref: str, root: Path = REPO) -> bool:
+    """Whether the place's files place this ref today, in any of its spaces; True for a place with no spaces drafted."""
+    files = list((root / "newworld/places" / place / "spaces").glob("*/refs.jsonl"))
+    return not files or any(ref in (json.loads(ln).get("id") for ln in f.read_text(encoding="utf-8").splitlines() if ref in ln)
+                            for f in files)
+
+
 def faults(doc: dict, root: Path = REPO) -> list[str]:
     """Every broken rule of a place's scenes."""
     place = doc["place"]
@@ -133,6 +140,10 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
                 out += [f"{where}: {x}" for x in way_in_faults(place, s["space"], str(s["enter"]).removeprefix("ref:"), root)]
         if s.get("near") not in ids:
             out.append(f"{where}: near {s.get('near')!r} is no placed ref of the place (formids.json)")
+        # an id outlives its thing in formids.json: a place taken in again from its kit drops pieces a scene stood at
+        elif str(s["near"]).startswith("ref:") and not standing(place, s["near"].removeprefix("ref:"), root):
+            out.append(f"{where}: near {s['near']} stands nowhere in the place any more: give the scene a thing that "
+                       "stands there (spaces/*/refs.jsonl)")
         if not CITE.match(s.get("cites") or ""):
             out.append(f"{where}: cites a place's arrival, conflict or idea note, or a person's news or relationships note")
         lines = s.get("lines") or []

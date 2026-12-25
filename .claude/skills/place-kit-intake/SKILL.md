@@ -567,7 +567,9 @@ Read the kit's own list of differences (its site docs) and our records of each p
 record changes to what is built and says so where the record is (`docs/design/consistency.md`). Its number of people
 and its radius were only estimates: a kit is never made larger, smaller or fuller to meet them; both are rewritten
 from the built place (`place-check`, step 3). A pin moves only to
-stand on what is built, by its measured distance, with its reason.
+stand on what is built, by its measured distance, with its reason. An intake drops the pieces the kit no longer has, and a
+scene or a quest may stand at one of them: `python3 -m tools.questform.scenes check <place>` names each scene whose
+thing is gone or whose speakers no longer meet at it, and each gets a thing that stands where they now work.
 
 ## 7. What the kit built for its services
 

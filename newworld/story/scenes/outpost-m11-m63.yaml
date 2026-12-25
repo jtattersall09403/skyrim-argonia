@@ -3,7 +3,7 @@ scenes:
 - id: arrival
   heard: '9e10ad331c2e'
   kind: arrival
-  near: ref:outpost-m11-m63.LOOK013PLACE
+  near: ref:outpost-m11-m63.DA49JY8ZH6BNKD8VNSY5MX9KB9
   cites: place_note:outpost-m11-m63/arrival
   lines:
   - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Your two crocodiles are under the last leaf again. Bury those eel guts, Dee-kai. Don't throw them in the pool. You are teaching them to come to us for their dinner."]

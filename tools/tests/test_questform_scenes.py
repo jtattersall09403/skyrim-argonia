@@ -290,3 +290,14 @@ def test_a_hearing_brings_every_speaker_its_elder_too():
     moved = {r["ref"]: r["to"] for r in f["stages"][0]["results"] if r.get("do") == "move_to"}
     assert {ln["speaker"] for ln in f["lines"]} <= set(moved)
     assert any(t.startswith("seat.scene.helstrom.hearing-feather-load.") for t in moved.values())
+
+
+def test_a_scene_at_a_thing_the_place_no_longer_holds_is_a_fault(tmp_path):
+    """2026-12-25: Highwater was taken in again from its kit; its arrival scene stood at a cooking pot that was gone, the
+    pot's id was still in formids.json, and the scenes plugin stopped the main quests' read-back."""
+    root, doc = _root(tmp_path, GOOD)
+    refs = root / "newworld/places/p/spaces/exterior/refs.jsonl"; refs.parent.mkdir(parents=True)
+    refs.write_text(json.dumps({"id": "p.other", "pos": [0, 0, 0]}) + "\n")
+    assert any("stands nowhere in the place" in x for x in scenes.faults(doc, root))
+    refs.write_text(json.dumps({"id": "p.post", "pos": [0, 0, 0]}) + "\n")
+    assert scenes.faults(doc, root) == []
