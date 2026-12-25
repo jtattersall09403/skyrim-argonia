@@ -5,6 +5,11 @@
  },
  "name": "The Wash-House, Upper Floor",
  "kit": {
-  "room": "Canal04Return1.1"
+  "room": "Canal04Return1.1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "basic",
+   "says": "A workshop with benches below and a store and bedroom above; it does not read as a general store: no counter, no scales, no goods set out for sale. (1) Top right view, left wall: two plain tan lumps are stuck on the plaster with no peg, cord or rim; it cannot be told what they are. (2) Top left view, right: a flat round loaf or tray stands on its edge on the side table with nothing behind it. (3) Top left view: the shelf rack stands in front of the lattice window and blocks it. (4) Bottom left view: the fringe under the wall mat is faint separate triangles that do not join the rod. (5) Top right view: a bright round patch on the back wall has no lamp near it. (6) Top right view: the big walls left and right are bare plaster, and the front bench holds one cup and a few sticks. (7) Bottom right view: the long chest is a plain plank box without hinges, lock or handles."
+  }
  }
 }

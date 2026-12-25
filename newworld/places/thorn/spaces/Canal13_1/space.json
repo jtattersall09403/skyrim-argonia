@@ -5,6 +5,10 @@
  },
  "name": "Over the Bead Shop",
  "kit": {
-  "room": "Canal13.1"
+  "room": "Canal13.1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "unread"
+  }
  }
 }

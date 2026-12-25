@@ -5,6 +5,10 @@
  },
  "name": "The Boatman's House",
  "kit": {
-  "room": "Canal24"
+  "room": "Canal24",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "unread"
+  }
  }
 }

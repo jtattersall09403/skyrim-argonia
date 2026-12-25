@@ -5,6 +5,10 @@
  },
  "name": "Ulvarys Counting-House",
  "kit": {
-  "room": "Ulvarys"
+  "room": "Ulvarys",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "unread"
+  }
  }
 }

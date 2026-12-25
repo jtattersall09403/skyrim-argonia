@@ -5,6 +5,11 @@
  },
  "name": "House Threeth",
  "kit": {
-  "room": "Canal12.1"
+  "room": "Canal12.1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "broken",
+   "says": "A long hall with tables, seats and beds at the far end; reads more as an inn or store than a rich house. Right of centre, fireplace: the pale pointed ring stands out from a thin stone stack with no hood, no fire and an empty stone back, and a round pan sits half in its edge. Left wall past the door: gourds and leaf bunches hang in front of the shelf and window with no rail or hook to hold them. Left foreground: a lone squared log lies across the floor border by the door. Right wall and left wall above the shelf line: large bare plaster."
+  }
  }
 }

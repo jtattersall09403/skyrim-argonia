@@ -5,6 +5,11 @@
  },
  "name": "A Rented Room",
  "kit": {
-  "room": "Canal04Return1.3"
+  "room": "Canal04Return1.3",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "basic",
+   "says": "A small corner room with a chest, a stool and a table; no bed, hearth or food place shows, so it could be a store as well as a home. (1) Bottom right corner: a plain pale slab with smeared stone grain and a blank edge pushes into the picture in front of the table; it needs a moulded edge or a visible support. (2) Right table: the rolls are a stack of identical eight-sided bars with a printed weave on side and end. (3) Right table: the ball and the flat lump are one brown colour with no stem, crust or rim. (4) Left and right of the window: the walls are bare from the low band to the top of the picture, with one lamp; a home would have hangings, shelves or pegs. (5) Bottom left: the stand with the round tray has nothing on it."
+  }
  }
 }

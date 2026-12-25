@@ -5,6 +5,11 @@
  },
  "name": "The Reed End House",
  "kit": {
-  "room": "Canal05Return1"
+  "room": "Canal05Return1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "broken",
+   "says": "A home with a kitchen, a loft bedroom and a store. (1) Bottom left view, right wall: the yellow wall rail comes through the middle of the round wall basket as a bright bar. (2) Bottom left view, left front: the legs of the cloth-drying rack stand in the bed; one goes down through the blanket. (3) Top view, left: the end of the stone-topped table goes into the frame of the blind arch, and a piece of its top sticks out on the other side of the stone. (4) Top view: the stair side is a wide bare plaster face with visible square patches in the plaster. (5) Bottom right view: the wall basket sits hard under the stone bracket so that the two touch, and its rim is a coarse polygon. (6) Bottom right view: the pale gourd on the rack is a coarse shape with flat faces."
+  }
  }
 }

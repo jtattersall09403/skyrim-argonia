@@ -5,6 +5,11 @@
  },
  "name": "House Threeth, Upper Floor",
  "kit": {
-  "room": "Canal12"
+  "room": "Canal12",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "broken",
+   "says": "A corner with a bed, a small table and a rack; nothing says rich house. Right, under the window sill: a small wooden stub sticks out of the wall by itself, the end of a shelf or bracket lost in the wall. Left, big mat on the wall: grey teeth of a fringe are sunk in the stone below its bottom rod, and the stone weights hang on its face instead of below it. Right, rack: three wooden cups on top and the shelves below all but empty."
+  }
  }
 }

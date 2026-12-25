@@ -5,6 +5,10 @@
  },
  "name": "The Weaver's House",
  "kit": {
-  "room": "Canal26"
+  "room": "Canal26",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "unread"
+  }
  }
 }

@@ -5,6 +5,10 @@
  },
  "name": "The Gallery House",
  "kit": {
-  "room": "Canal25Return1"
+  "room": "Canal25Return1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "unread"
+  }
  }
 }

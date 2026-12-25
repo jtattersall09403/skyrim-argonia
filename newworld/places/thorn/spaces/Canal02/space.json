@@ -5,6 +5,11 @@
  },
  "name": "Dravel, Books and Papers",
  "kit": {
-  "room": "Canal02"
+  "room": "Canal02",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "basic",
+   "says": "A library or reading room with a stair and an upper landing. (1) Top view, left table: a huge egg-shaped lump with flat facets and one smooth orange-tan colour, no neck, stem or rim; it cannot be told whether it is a gourd or a jar. (2) Top view, middle table: the pile of rolls is five thick eight-sided prisms with the same basket weave on side and cut end; finished rolls would be round, with a spiral of layers at the end and a tie. (3) Both reading tables carry no open book, ink, pen or candle, so the use shows only in the cases. (4) Top view, middle: the stair side is a wide bare plaster face with two shallow blind arches whose joints are only short dark ticks. (5) Bottom right view: the tall bookcase stands over the right foot of the stone arch and hides it, narrowing the way through. (6) Bottom right view, front: the newel top has a thin loose slab sticking out of its side that does not join the block."
+  }
  }
 }

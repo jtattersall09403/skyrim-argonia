@@ -5,6 +5,11 @@
  },
  "name": "The Pattern Room",
  "kit": {
-  "room": "Canal19.1"
+  "room": "Canal19.1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "broken",
+   "says": "A room with a big hearth, a bench and a writing table; what is made here cannot be told. Left edge, striped hanging: a wooden shelf comes out through the middle of the cloth. Top middle, chimney hood: the vault rib runs into the hood and stops with no corbel. Front table: a leaf bunch made to hang stands up on the board with its hanger in the air. Right: the desk is pushed into the stone wall seat so its legs and the seat overlap. For a works there is no vice, tool rack or half-made piece in sight."
+  }
  }
 }

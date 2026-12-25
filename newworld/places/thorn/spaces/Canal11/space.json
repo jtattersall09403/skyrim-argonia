@@ -5,6 +5,11 @@
  },
  "name": "House Dravel",
  "kit": {
-  "room": "Canal11"
+  "room": "Canal11",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "broken",
+   "says": "A well-off home, long vaulted room with bed, table and dresser. Right, dresser: the back board stops half way, so the blue wall tiles and their scroll line show through behind the lower shelf. Right, dresser shelves: the goods are plain coloured balls and ovals with one even colour, no stem, tie or rind, so they cannot be told as food or yarn. Left and right walls above the tile band: long bare plaster with two tiny shelves, no hangings for a rich house."
+  }
  }
 }

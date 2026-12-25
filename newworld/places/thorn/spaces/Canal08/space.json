@@ -5,6 +5,11 @@
  },
  "name": "Iron and Cloth",
  "kit": {
-  "room": "Canal08"
+  "room": "Canal08",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "broken",
+   "says": "A trader's store room with matting bales, a counter and living rooms behind. Top view right, beside the striped hanging: pale flat wavy bands lie on the wall and run out from under the cloth, reading as stray strips with no fixing or meaning. Top view, bales left and right: large boxes with one coarse weave picture blown up over each face, the weave cut off at the edges and no fold, seam or stitched end. Top view, doorway right: the bale stack stands across the door. Bottom left view, chimney hood: the vault rib stops in the air at the hood with no corbel or stone to land on. Bottom right view, tall hanging: its lower corner lies over the arch stones."
+  }
  }
 }

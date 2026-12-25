@@ -5,6 +5,10 @@
  },
  "name": "Red Straw Baskets",
  "kit": {
-  "room": "Canal24Return1"
+  "room": "Canal24Return1",
+  "provisional": {
+   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
+   "reading": "unread"
+  }
  }
 }
