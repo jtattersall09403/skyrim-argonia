@@ -249,8 +249,20 @@ def is_door(ref: dict | None, base: dict | None = None) -> bool:
 def is_nordic(key: str, base: dict, review: dict[str, dict]) -> bool:
     """For a base we add from elsewhere: Nordic by the review where it was looked at, else by the extractor's folder
     rule (the cautious default)."""
-    v = review.get(key)
+    v = reviewed(key, base, review)
     return v["verdict"] == "nordic" if v else bool(base.get("nordic"))
+
+
+def reviewed(key: str, base: dict, review: dict[str, dict]) -> dict | None:
+    """The verdict on a base: its own, else the one on another base of the very same model, where neither wears a texture
+    swap (`alt_tex` of the base, `swap` of the review's row): two crops of one mesh are one look (2026-12-25)."""
+    if v := review.get(key):
+        return v
+    model = (base.get("model") or "").lower()
+    if not model or base.get("alt_tex"):
+        return None
+    same = [v for v in review.values() if (v.get("model") or "").lower() == model and not v.get("swap")]
+    return same[0] if same and len({v["verdict"] for v in same}) == 1 else None
 
 
 def zero_bounds(b: dict) -> bool:

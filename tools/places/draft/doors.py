@@ -24,6 +24,7 @@ leaf's outline only where a shut slab of the leaf's own shape stands behind it (
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import re
@@ -2489,8 +2490,8 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spa
     (an upward face within 48 of its feet), with a body's room round it at chest height: an arrival on a
     door wall's plane stands in the wall, outside the shell, where the player is wedged and cannot walk; and what the
     room shows ahead on arriving (room_view), the maker's own arrival too."""
-    from tools.places.draft import geom, io
-    from tools.places import surfaces
+    from tools.places.draft import geom, io, rowcache
+    from tools.places.look import piecekeep
     pdir = (places or io.PLACES) / place_id
     if scene is None and pdir.parent.resolve() != io.PLACES.resolve():
         return []       # the studio's scene draws only the project's own places (a test's fixture has none to draw)
@@ -2498,28 +2499,50 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spa
     rows = [r for r in io.read_jsonl(ext) if (r.get("door") or {}).get("to_space") not in (None, "exterior")
             and (r.get("door") or {}).get("to_pos") and not r.get("removed")
             and (spaces is None or r["door"]["to_space"] in spaces)] if ext.exists() else []
-    tris: dict = {}
-    out = []
+    said: dict[str, list[str]] = {}
+    for sp in dict.fromkeys(r["door"]["to_space"] for r in rows):
+        if scene is None:
+            from tools.places.look.scene import Scene
+            try:
+                sc = Scene(place_id, None, space=sp)
+            except Exception:   # noqa: BLE001 - a room the scene cannot draw is the rooms check's
+                continue
+        else:
+            sc = scene(sp)
+        # what has a body (draft.geom.solid): a mist or a marker is no wall one faces or is wedged by
+        built = [{k: p.get(k) for k in ("base", "model", "m")} for p in sc.pieces if p.get("model") and p.get("kind")
+                 not in ("door", "clutter", "light", "actor") and geom.solid({"model": p["model"]})]
+        leaves = [{k: p.get(k) for k in ("id", "pos", "m")} for p in sc.pieces if p.get("kind") == "door"]
+        known = {b: sc.bases.get(b) or {} for b in sorted({p["base"] for p in built if p.get("base")})}
+        f = pdir / "spaces" / sp / "refs.jsonl"
+        try:
+            composed = place_inputs(place_id, places, space=sp)[0]
+        except (OSError, ValueError, KeyError):   # a place with no source to compose its room from
+            composed = []
+        held = composed + (io.read_jsonl(f) if f.exists() else [])
+        ins = [r for r in rows if r["door"]["to_space"] == sp]
+        given = {r["id"]: (next((x for x in held if x.get("id") == r["door"].get("to_ref") and x.get("pos")), None),
+                           makers_arrival(r, held, np.asarray(r["door"]["to_pos"], float))) for r in ins}
+        meshes = [piecekeep.mesh_key(p) for p in built]
+        ask = functools.partial(_room_arrivals, sp, ins, built, leaves, known, given)
+        said.update(ask() if scene is not None or None in meshes else rowcache.cached(
+            f"draft-arrivals/{place_id}.{sp}", ask, args=[piecekeep.row(x) for x in (ins, built, leaves, known, given)] + meshes))
+    return [t for r in rows for t in said.get(r["id"], [])]
+
+
+def _room_arrivals(sp: str, rows: list[dict], built: list[dict], leaves: list[dict], bases: dict,
+                   given: dict) -> dict[str, list[str]]:
+    """What `arrivals_in_rooms` says of each door into one room, by the door's id, from its pieces with a body (`built`),
+    its doors (`leaves`) and, for each door, its partner's row and whether the arrival is the maker's own (`given`): all it
+    reads is handed to it, so its answer is kept by them."""
+    from tools.places import surfaces
+    ts = [t for p in built for _, t in surfaces._shapes(p, bases)]
+    T = np.concatenate(ts) if ts else None
+    said: dict[str, list[str]] = {}
+    if T is None:
+        return said
     for r in rows:
-        sp, at = r["door"]["to_space"], np.asarray(r["door"]["to_pos"], float)
-        if sp not in tris:
-            if scene is None:
-                from tools.places.look.scene import Scene
-                try:
-                    sc = Scene(place_id, None, space=sp)
-                except Exception:   # noqa: BLE001 - a room the scene cannot draw is the rooms check's
-                    tris[sp] = None
-                    continue
-            else:
-                sc = scene(sp)
-            # what has a body (draft.geom.solid): a mist or a marker is no wall one faces or is wedged by
-            ts = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
-                  and geom.solid({"model": p["model"]}) for _, t in surfaces._shapes(p, sc.bases)]
-            tris[sp] = np.concatenate(ts) if ts else None
-            tris[("refs", sp)] = [p for p in sc.pieces if p.get("kind") == "door"]
-        T = tris[sp]
-        if T is None:
-            continue
+        at, out = np.asarray(r["door"]["to_pos"], float), said.setdefault(r["id"], [])
         near = T[(np.abs(T[:, :, 0].mean(1) - at[0]) < 400) & (np.abs(T[:, :, 1].mean(1) - at[1]) < 400)]
         fl = _floor_over(near, at + np.array([0.0, 0.0, 48.0]), at[2] - 48.0)
         if fl is None:
@@ -2528,14 +2551,7 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spa
             continue
         rz = float((r["door"].get("to_rot") or [0, 0, 0])[2])
         fwd = np.array([np.sin(rz), np.cos(rz), 0.0])
-        if ("rows", sp) not in tris:
-            f = pdir / "spaces" / sp / "refs.jsonl"
-            try:
-                composed = place_inputs(place_id, places, space=sp)[0]
-            except (OSError, ValueError, KeyError):   # a place with no source to compose its room from
-                composed = []
-            tris[("rows", sp)] = composed + (io.read_jsonl(f) if f.exists() else [])
-        to_row = next((x for x in tris[("rows", sp)] if x.get("id") == r["door"].get("to_ref") and x.get("pos")), None)
+        to_row, theirs = given[r["id"]]
         if to_row is not None:
             seen = room_view(at, rz, T, to_row)
             if seen is not None:
@@ -2544,13 +2560,13 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spa
                            f"room opens {best:.0f} away at heading {toward:.0f} (Skyrim's rooms show {VIEW_DEEP:.0f} or "
                            f"more ahead, or no deeper view within {LIMIT_TURN:.0f} degrees of the way in): turn the "
                            f"arrival toward the room or set it further in")
-        if makers_arrival(r, tris[("rows", sp)], at):
+        if theirs:
             continue      # the maker's own arrival into its own room, carried with the room: kept as designed
         if surfaces._hits(at + np.array([0.0, 0.0, 100.0]), fwd, near, CLEAR_AHEAD):
             out.append(f"door {r['id']} (to {sp}): on arriving the player faces a wall within {CLEAR_AHEAD:.0f} at "
                        f"{at[0]:.0f},{at[1]:.0f} (Skyrim's rooms leave at least {CLEAR_AHEAD:.0f} clear ahead): turn "
                        f"the arrival into the room or set it further in")
-        to = next((x for x in tris.get(("refs", sp)) or [] if x.get("id") == r["door"].get("to_ref")), None)
+        to = next((x for x in leaves if x.get("id") == r["door"].get("to_ref")), None)
         tp = to.get("pos") if to is not None else None
         if tp is None and to is not None and to.get("m") is not None:
             tp = [to["m"][0][3], to["m"][1][3], to["m"][2][3]]
@@ -2571,7 +2587,7 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spa
             else:
                 continue
             break
-    return out
+    return said
 
 
 def _floor_over(T: np.ndarray, o: np.ndarray, top: float) -> float | None:

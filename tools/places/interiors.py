@@ -1234,7 +1234,8 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
                 out.append({"id": f["id"], "edid": f.get("edid"), "rule": "way", "blocks": label, "dist": round(d, 1), "say": _say(d)})
     # a bed's wall is judged for the beds the stroke moved (with `mine`) or every bed (without): a cupboard put
     # down leaves another bed's wall where it was, and reading every wall for it cost 21 s a judge (2026-12-20)
-    beds = [p for p in pieces if bed(p) and (mine is None or p["id"] in mine)]
+    # a bed swapped like for like stands where the source's own bed stood: its place is the maker's, no choice of ours
+    beds = [p for p in pieces if bed(p) and not p.get("swapped_from") and (mine is None or p["id"] in mine)]
     walls, stands = [], False
     # only the walls that come within BED_WALL of some bed, about its height, are held
     at = [t.reshape(-1, 3) for t in map(T, beds) if t is not None]

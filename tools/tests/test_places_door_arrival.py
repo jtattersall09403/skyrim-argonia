@@ -101,7 +101,7 @@ def test_a_mist_is_no_wall_and_a_makers_own_arrival_is_still_read(tmp_path, monk
         bases = {}
         pieces = [{"id": "shell", "kind": "static", "model": "m"},
                   {"id": "mist", "kind": "static", "model": "effects/fxmistlow.nif"}]
-    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter([("w.dds", mist if p["id"] == "mist" else shell)]))
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter([("w.dds", mist if "mist" in p["model"] else shell)]))
     monkeypatch.setattr(arrivals, "leaf_at", lambda d: list(d["pos"]))
     monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([], {}, None))
     monkeypatch.setattr(doors, "makers_arrival", lambda *a, **k: True)

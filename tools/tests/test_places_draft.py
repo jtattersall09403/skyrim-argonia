@@ -409,3 +409,11 @@ def test_two_quest_people_never_stand_inside_each_other():
     assert len(bad) == 2 and all("npc.b" in b for b in bad)   # a's two quests' spots are one body; the thing is no body
     rows[1]["pos"] = [80, 0, 0]
     assert quest_body_faults(rows) == []
+
+
+def test_a_verdict_on_a_model_counts_for_every_base_of_it_with_no_texture_swap():
+    from tools.places.draft import io as dio
+    rv = {"A:1": {"model": "m/saltrice.nif", "verdict": "neutral"}, "A:2": {"model": "m/bench.nif", "verdict": "neutral", "swap": True}}
+    assert not dio.is_nordic("B:1", {"nordic": True, "model": "M/saltrice.nif"}, rv)
+    assert dio.is_nordic("B:2", {"nordic": True, "model": "m/saltrice.nif", "alt_tex": [1]}, rv)
+    assert dio.is_nordic("B:3", {"nordic": True, "model": "m/bench.nif"}, rv)

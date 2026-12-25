@@ -168,3 +168,11 @@ def test_a_pot_hung_over_its_hearth_does_not_block_the_hearths_mouth():
         pot = {**piece("t_block", "furniture", edid), "id": "p"}
         return [b["blocks"] for b in interiors.blocking([pot], (), {"p"}, hearths=[([0, 0, 0], interiors.KIT_HEARTH)])]
     assert not built_in("CraftingCookingPotSm") and built_in("Desk") == [f"the mouth of {interiors.KIT_HEARTH}"]
+
+
+def test_a_bed_swapped_where_the_sources_own_stood_needs_no_wall():
+    """Helstrom's safe house (2026-12-25): six mats swapped for the maker's beds were owed a wall the maker never gave them."""
+    ps, sh = room((0, 900))
+    assert [x["rule"] for x in run(ps, sh)] == ["free"]
+    ps[1]["swapped_from"] = "Skyrim.esm:030091"
+    assert run(ps, sh) == []

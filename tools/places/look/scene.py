@@ -408,7 +408,7 @@ class Scene:
         return {"id": r["id"], "base": r["base"], "kind": r.get("kind") or base.get("kind"), "cluster": r.get("cluster"),
                 "edid": base.get("edid"), "model": base.get("model"), "resolved": ok,
                 "m": xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1)),
-                "lo": list(b[0]), "hi": list(b[1]), "door": r.get("door"), "seat": r.get("seat")}
+                "lo": list(b[0]), "hi": list(b[1]), "door": r.get("door"), "seat": r.get("seat"), "swapped_from": r.get("swapped_from")}
 
     # ---------- names ----------
     def clusters(self) -> dict[str, list[dict]]:
