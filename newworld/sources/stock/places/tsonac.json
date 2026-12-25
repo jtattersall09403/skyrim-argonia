@@ -1699,65 +1699,6 @@
    ]
   },
   {
-   "ref": "LAYCDDF012250PLACE",
-   "space": "ApothecaryStores",
-   "kind": "chest",
-   "security": "S2",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "linen to wrap goods in"
-    },
-    {
-     "item": "Skyrim.esm:0800E4",
-     "count": 4,
-     "why": "cord to tie them"
-    }
-   ],
-   "lock": "Novice",
-   "owner_household": "tsonac.household.QuarryBunks",
-   "why": "the costly gums, locked: best tier T1, behind a Novice lock (S2)",
-   "cites": [
-    "fill:words",
-    "person:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J"
-   ]
-  },
-  {
-   "ref": "LAY36674B57B9PLACE",
-   "space": "ListeningRoom",
-   "kind": "chest",
-   "security": "S2",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:0F5CAF",
-     "count": 1,
-     "why": "a recipe worth having"
-    },
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "linen to wrap goods in"
-    },
-    {
-     "item": "Skyrim.esm:0800E4",
-     "count": 2,
-     "why": "cord to tie them"
-    }
-   ],
-   "lock": "Apprentice",
-   "owner_household": "tsonac.household.DreamLodgings",
-   "why": "gifts left for the tree, more than the plinths can carry: best tier T1, behind an Apprentice lock (S2)",
-   "cites": [
-    "fill:words",
-    "person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
-   ]
-  },
-  {
    "ref": "LAY60EC44CEA0PLACE",
    "space": "TreeMindersHall",
    "kind": "chest",

@@ -29,11 +29,12 @@ the player changed: use it for every run after a city's first, and take the room
 (`--rooms A,B --again`). `--at-once 2` places two rooms side by side. The measure is processor seconds a room, in each
 room's `taken.json` (`parts`): one far over the others is asked why before the next city. One city at a time.
 One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
---from <its folder> --draft <ProjectDraft>`. A written run changes which chests and tables stand, and so
-which of the place's stock rows are true. Three things follow it, in the same commit, for one room as for sixty:
+--from <its folder> --draft <ProjectDraft>`. A stock row belongs to a chest that stands in the place's files: rooms
+are written first, their chests' rows after them, and both go in one commit with nothing of the place's files left out or
+taken from another tree. Three things follow every written run, before it lands, for one room as for sixty:
 
-    python -m tools.places.stock.fill <place> --placed       a row for every chest that opens and has none
-    python -m tools.places.stock.rules <place>               to 0 breaks: a row on a table, a gone chest, a wrong owner
+    python -m tools.places.stock.fill <place> --placed       a row for every chest that opens and has none; the rows of chests that are gone go
+    python -m tools.places.stock.rules <place>               to 0 breaks: the same reading stops the place's build
     tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
 
 and the people's beds are given again (`place-npcs`).
@@ -92,7 +93,7 @@ and the people's beds are given again (`place-npcs`).
 - what the room gives the player (its row in the place's programme, `place-design`): a room that gives treasure and whose
   builder stood no chest gets the city's own chest against a wall by its owner's bed; a skill book, the row's `item`, lies
   on the desk, table or shelf nearest the bed before anything else is laid there. `taken.json` lists every container and
-  the book with the id each has in the place, for `place-stock` to fill and lock;
+  the book with the id each has, for `place-stock` to fill and lock once the room is written;
 - how often one hanging or rug comes in a city: in no more than one room in six. The other rooms that ask for it have
   one of the word's others by who lives there and how rich, or a bare wall (`words.json`, `else`);
 - a narrow piece, a fixed set or a trade's own rack is one of the dressing kit's 83 shapes (`words_dressing.json`: shop and
