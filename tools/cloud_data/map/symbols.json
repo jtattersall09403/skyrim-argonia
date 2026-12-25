@@ -1,0 +1,9085 @@
+[
+{
+"cell": [
+-11,
+-59
+],
+"fx": 0.2,
+"fy": 0.55,
+"glyph": "icon",
+"shape": null,
+"icon": "Aldmer ruin",
+"fill": "white",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": "Gemin",
+"label_style": "italic",
+"sure": true,
+"note": "label to the left; possibly truncated name",
+"tile": "tile_-20_-60",
+"index": 0,
+"px": 1209.5,
+"py": 421.4,
+"fixed": true,
+"fill_rgb": [
+244,
+248,
+246
+],
+"glow_share": 0.155,
+"icon_rgb": [
+183,
+195,
+182
+]
+},
+{
+"cell": [
+-3,
+-60
+],
+"fx": 0.75,
+"fy": 0.15,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "bright green",
+"outline": "white",
+"square": "bright green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-10_-60",
+"index": 0,
+"px": 1550.6,
+"py": 448.1,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+0,
+220,
+127
+],
+"tint_rgb": [
+114,
+214,
+159
+]
+},
+{
+"cell": [
+-7,
+-61
+],
+"fx": 0.5,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Third Empire ruin (brown tower)",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 1,
+"px": 1381.5,
+"py": 509.5,
+"glyph_id": 58,
+"snap_px": 2.1,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+64
+]
+},
+{
+"cell": [
+-1,
+-61
+],
+"fx": 0.7,
+"fy": 0.2,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "grey-brown",
+"outline": "white",
+"square": "tan-brown",
+"square_cells": 1,
+"label": "[Outpost]",
+"label_style": "bracketed",
+"sure": false,
+"note": "label cut off by tile edge; probably [Outpost]",
+"tile": "tile_-10_-70",
+"index": 0,
+"px": 1629.6,
+"py": 490.2,
+"snap_px": 2.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+114,
+108,
+92
+],
+"tint_rgb": [
+168,
+154,
+134
+]
+},
+{
+"cell": [
+-7,
+-62
+],
+"fx": 0.5,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": "JAL-VEESA",
+"label_style": "caps",
+"sure": true,
+"note": "concentric pentagon (inner ring)",
+"tile": "tile_-10_-70",
+"index": 2,
+"px": 1381.9,
+"py": 540.7,
+"snap_px": 2.0,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+0,
+220,
+127
+],
+"tint_rgb": [
+111,
+210,
+152
+]
+},
+{
+"cell": [
+-2,
+-62
+],
+"fx": 0.1,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "ringed-octagon",
+"icon": null,
+"fill": "grey-brown",
+"outline": "white",
+"square": "tan-brown",
+"square_cells": 2,
+"label": "STORMHOLD",
+"label_style": "bold-caps-italic",
+"sure": true,
+"note": "square spans cells -3 and -2",
+"tile": "tile_-10_-70",
+"index": 3,
+"px": 1563.9,
+"py": 540.2,
+"snap_px": 0.2,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+114,
+108,
+92
+],
+"tint_rgb": [
+168,
+154,
+134
+]
+},
+{
+"cell": [
+0,
+-62
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Fort Willowmoth",
+"label_style": "regular",
+"sure": true,
+"note": "label above-left",
+"tile": "tile_0_-70",
+"index": 0,
+"px": 1667.6,
+"py": 546.2,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+232,
+125,
+124
+]
+},
+{
+"cell": [
+25,
+-62
+],
+"fx": 0.55,
+"fy": 0.35,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple pagoda/temple ruin",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Kharraluhl",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 0,
+"px": 2662.0,
+"py": 535.4,
+"glyph_id": 69,
+"snap_px": 1.4,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+74,
+68,
+98
+]
+},
+{
+"cell": [
+32,
+-62
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water",
+"tile": "tile_30_-70",
+"index": 1,
+"px": 2940.7,
+"py": 542.1,
+"glyph_id": 70,
+"snap_px": 3.9,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-11,
+-63
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "bright green",
+"outline": "white",
+"square": "bright green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-70",
+"index": 0,
+"px": 1224.6,
+"py": 582.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+0,
+220,
+127
+],
+"tint_rgb": [
+111,
+210,
+152
+]
+},
+{
+"cell": [
+3,
+-63
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "grey-brown",
+"outline": "white",
+"square": "grey-brown",
+"square_cells": 1,
+"label": "Tenmal",
+"label_style": "regular",
+"sure": true,
+"note": "label above",
+"tile": "tile_0_-70",
+"index": 1,
+"px": 1783.5,
+"py": 580.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+114,
+108,
+92
+],
+"tint_rgb": [
+168,
+154,
+134
+]
+},
+{
+"cell": [
+12,
+-63
+],
+"fx": 0.55,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_10_-70",
+"index": 0,
+"px": 2142.6,
+"py": 585.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+25,
+-63
+],
+"fx": 0.55,
+"fy": 0.85,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Logging Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 2,
+"px": 2662.0,
+"py": 594.0,
+"fill_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+28,
+-63
+],
+"fx": 0.65,
+"fy": 0.15,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "salmon-red",
+"square_cells": 1,
+"label": "Fort Thornmoth",
+"label_style": "regular",
+"sure": true,
+"note": "sits inside a large 3+ cell red square belonging to the big octagon",
+"tile": "tile_20_-70",
+"index": 1,
+"px": 2786.6,
+"py": 569.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+30,
+-63
+],
+"fx": 0.02,
+"fy": 0.15,
+"glyph": "settlement",
+"shape": "heptagon",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 3,
+"label": "THORN",
+"label_style": "bold-caps-italic",
+"sure": true,
+"note": "glyph on boundary of 29/30; square spans 29-31 and runs off tile west",
+"tile": "tile_30_-70",
+"index": 0,
+"px": 2840.9,
+"py": 566.2,
+"snap_px": 0.2,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+-6,
+-64
+],
+"fx": 0.8,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "grey",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 4,
+"px": 1432.0,
+"py": 628.0,
+"fill_rgb": [
+114,
+108,
+92
+]
+},
+{
+"cell": [
+-1,
+-64
+],
+"fx": 0.3,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "grey",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "label to the west",
+"tile": "tile_-10_-70",
+"index": 5,
+"px": 1612.0,
+"py": 620.0,
+"fill_rgb": [
+114,
+108,
+92
+]
+},
+{
+"cell": [
+5,
+-64
+],
+"fx": 0.65,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "dark brown pick with blue head and torch",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "mine variant: crossed pick plus lit torch",
+"tile": "tile_0_-70",
+"index": 2,
+"px": 1867.9,
+"py": 627.9,
+"fixed": true,
+"fill_rgb": [
+76,
+50,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+33
+]
+},
+{
+"cell": [
+14,
+-64
+],
+"fx": 0.5,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "cyan",
+"outline": "white",
+"square": "light blue",
+"square_cells": 1,
+"label": "Tselan",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-70",
+"index": 1,
+"px": 2219.6,
+"py": 629.2,
+"snap_px": 3.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+86,
+219,
+255
+],
+"tint_rgb": [
+154,
+209,
+216
+]
+},
+{
+"cell": [
+23,
+-64
+],
+"fx": 0.2,
+"fy": 0.8,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Outpost]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 3,
+"px": 2568.0,
+"py": 632.0,
+"fill_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+-13,
+-65
+],
+"fx": 0.7,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "grey",
+"outline": "white",
+"square": "dark grey",
+"square_cells": 1,
+"label": "[Outpost]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-70",
+"index": 1,
+"px": 1148.6,
+"py": 664.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+114,
+108,
+92
+],
+"tint_rgb": [
+168,
+154,
+134
+]
+},
+{
+"cell": [
+-8,
+-65
+],
+"fx": 0.8,
+"fy": 0.2,
+"glyph": "icon",
+"shape": null,
+"icon": "new: glowing white trident/tree in dark arched tomb",
+"fill": "white/pale blue",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 6,
+"px": 1352.0,
+"py": 648.0,
+"fill_rgb": [
+243,
+246,
+243
+],
+"glow_share": 0.155,
+"icon_rgb": [
+183,
+195,
+182
+]
+},
+{
+"cell": [
+0,
+-65
+],
+"fx": 0.55,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "grey-brown",
+"outline": "white",
+"square": "grey-brown",
+"square_cells": 1,
+"label": "Surkina",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-70",
+"index": 3,
+"px": 1662.5,
+"py": 652.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+114,
+108,
+92
+],
+"tint_rgb": [
+171,
+158,
+141
+]
+},
+{
+"cell": [
+6,
+-65
+],
+"fx": 0.5,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "olive green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-70",
+"index": 4,
+"px": 1901.6,
+"py": 661.2,
+"snap_px": 2.0,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+26,
+-65
+],
+"fx": 0.45,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": "Guxal",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 4,
+"px": 2698.6,
+"py": 661.2,
+"snap_px": 6.8,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+28,
+-65
+],
+"fx": 0.75,
+"fy": 0.8,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Mine]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 5,
+"px": 2790.0,
+"py": 672.0,
+"fill_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+31,
+-65
+],
+"fx": 0.35,
+"fy": 0.56,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark indigo stepped domed temple/ziggurat",
+"fill": "dark indigo",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Bala Karag",
+"label_style": "italic",
+"sure": true,
+"note": "label above",
+"tile": "tile_30_-70",
+"index": 2,
+"px": 2896.7,
+"py": 657.9,
+"glyph_id": 116,
+"snap_px": 5.2,
+"fill_rgb": [
+88,
+79,
+116
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+74,
+107
+]
+},
+{
+"cell": [
+-12,
+-66
+],
+"fx": 0.3,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "new: white tree/trident glyph in a dark green arched frame (pale glowing)",
+"fill": "white/pale",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Loriasel",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-70",
+"index": 2,
+"px": 1172.0,
+"py": 704.0,
+"fill_rgb": [
+243,
+246,
+243
+],
+"glow_share": 0.155,
+"icon_rgb": [
+184,
+195,
+182
+]
+},
+{
+"cell": [
+-6,
+-66
+],
+"fx": 0.6,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 7,
+"px": 1425.6,
+"py": 711.2,
+"snap_px": 3.6,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+0,
+220,
+127
+],
+"tint_rgb": [
+111,
+210,
+152
+]
+},
+{
+"cell": [
+-3,
+-66
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "new: glowing white trident/tree in dark arched tomb",
+"fill": "white/pale blue",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Nenria",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 8,
+"px": 1536.0,
+"py": 700.0,
+"fill_rgb": [
+247,
+248,
+246
+],
+"glow_share": 0.155,
+"icon_rgb": [
+183,
+188,
+175
+]
+},
+{
+"cell": [
+19,
+-66
+],
+"fx": 0.5,
+"fy": 0.25,
+"glyph": "settlement",
+"shape": "hexagon",
+"icon": null,
+"fill": "cyan",
+"outline": "white",
+"square": "light blue",
+"square_cells": 1,
+"label": "TSONAC",
+"label_style": "bold-caps-italic",
+"sure": true,
+"note": "ringed (concentric) hexagon; square 1 wide x 2 tall (y-65..-66); label sits in y=-65",
+"tile": "tile_10_-70",
+"index": 2,
+"px": 2420.2,
+"py": 690.0,
+"snap_px": 0.2,
+"glyph_px": 31,
+"glyph_id": "white-ring",
+"fill_rgb": [
+86,
+219,
+255
+],
+"tint_rgb": [
+109,
+215,
+228
+]
+},
+{
+"cell": [
+24,
+-66
+],
+"fx": 0.2,
+"fy": 0.65,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple pagoda/temple ruin",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Ovezza",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 7,
+"px": 2610.0,
+"py": 708.4,
+"glyph_id": 143,
+"snap_px": 3.1,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+74,
+68,
+98
+]
+},
+{
+"cell": [
+29,
+-66
+],
+"fx": 0.25,
+"fy": 0.15,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Outpost]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 6,
+"px": 2810.0,
+"py": 686.0,
+"fill_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+-15,
+-67
+],
+"fx": 0.4,
+"fy": 0.4,
+"glyph": "icon",
+"shape": null,
+"icon": "Third Empire ruin",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Agia Nero",
+"label_style": "italic",
+"sure": false,
+"note": "brown icon; could be Second Empire ruin",
+"tile": "tile_-20_-70",
+"index": 3,
+"px": 1056.8,
+"py": 736.5,
+"fixed": true,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+64
+]
+},
+{
+"cell": [
+1,
+-67
+],
+"fx": 0.4,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "teal green",
+"outline": "white",
+"square": "teal green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-70",
+"index": 5,
+"px": 1695.6,
+"py": 751.2,
+"snap_px": 3.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+0,
+220,
+127
+],
+"tint_rgb": [
+111,
+210,
+152
+]
+},
+{
+"cell": [
+31,
+-67
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "cyan",
+"outline": "white",
+"square": "blue",
+"square_cells": 1,
+"label": "Ysan",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_30_-70",
+"index": 3,
+"px": 2895.6,
+"py": 742.2,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+86,
+219,
+255
+],
+"tint_rgb": [
+154,
+209,
+216
+]
+},
+{
+"cell": [
+33,
+-67
+],
+"fx": 0.4,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water",
+"tile": "tile_30_-70",
+"index": 4,
+"px": 2976.8,
+"py": 743.0,
+"fixed": true,
+"fill_rgb": [
+120,
+148,
+163
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-16,
+-68
+],
+"px": 1020,
+"py": 775,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "dark green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "missed by the tile reader; found in the review crops",
+"tile": "corrections",
+"index": 260,
+"fixed": true,
+"also_read_in": [
+"tile_-20_-70"
+],
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+-9,
+-68
+],
+"fx": 0.6,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: glowing white trident/tree in dark arched tomb",
+"fill": "white/pale blue",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Gandranen",
+"label_style": "italic",
+"sure": true,
+"note": "label above icon",
+"tile": "tile_-10_-70",
+"index": 10,
+"px": 1305.5,
+"py": 787.8,
+"fixed": true,
+"fill_rgb": [
+244,
+248,
+246
+],
+"glow_share": 0.155,
+"icon_rgb": [
+183,
+195,
+182
+]
+},
+{
+"cell": [
+-2,
+-68
+],
+"fx": 0.65,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow flame",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Naga Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 9,
+"px": 1586.0,
+"py": 780.0,
+"fill_rgb": [
+252,
+255,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+2,
+-68
+],
+"fx": 0.4,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "grey",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Outpost]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_0_-70",
+"index": 6,
+"px": 1736.0,
+"py": 776.0,
+"fill_rgb": [
+114,
+108,
+92
+]
+},
+{
+"cell": [
+13,
+-68
+],
+"fx": 0.55,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "cyan",
+"outline": "white",
+"square": "light blue",
+"square_cells": 1,
+"label": "Oxayo",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-70",
+"index": 3,
+"px": 2182.6,
+"py": 780.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+86,
+219,
+255
+],
+"tint_rgb": [
+154,
+209,
+216
+]
+},
+{
+"cell": [
+20,
+-68
+],
+"fx": 0.45,
+"fy": 0.45,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple pagoda/temple ruin",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Kaochalit",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 8,
+"px": 2459.0,
+"py": 782.4,
+"glyph_id": 174,
+"snap_px": 4.5,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+84,
+77,
+111
+]
+},
+{
+"cell": [
+25,
+-68
+],
+"fx": 0.45,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "pick with flame",
+"tile": "tile_20_-70",
+"index": 9,
+"px": 2658.0,
+"py": 772.0,
+"fill_rgb": [
+76,
+50,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+61
+]
+},
+{
+"cell": [
+-15,
+-69
+],
+"fx": 0.45,
+"fy": 0.65,
+"glyph": "icon",
+"shape": null,
+"icon": "new: white tree/trident glyph in a dark green arched frame (pale glowing)",
+"fill": "white/pale",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Outpost]",
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-70",
+"index": 7,
+"px": 1057.0,
+"py": 826.5,
+"fixed": true,
+"also_read_in": [
+"tile_-20_-70"
+],
+"fill_rgb": [
+243,
+246,
+243
+],
+"glow_share": 0.155,
+"icon_rgb": [
+185,
+192,
+180
+]
+},
+{
+"cell": [
+-13,
+-69
+],
+"fx": 0.5,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Nord fortress ruin",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Fort Rustmoth",
+"label_style": "italic",
+"sure": false,
+"note": "grey castle with red banner; could be other fort/ruin icon",
+"tile": "tile_-20_-70",
+"index": 5,
+"px": 1136.7,
+"py": 814.4,
+"glyph_id": 191,
+"snap_px": 4.1,
+"fill_rgb": [
+152,
+160,
+155
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+151,
+146
+]
+},
+{
+"cell": [
+-12,
+-69
+],
+"fx": 0.55,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 1,
+"label": "Slough Point",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-70",
+"index": 6,
+"px": 1182.5,
+"py": 820.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+197,
+212,
+176
+]
+},
+{
+"cell": [
+7,
+-69
+],
+"fx": 0.3,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "teal green",
+"outline": "white",
+"square": "teal green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-70",
+"index": 7,
+"px": 1933.6,
+"py": 829.2,
+"snap_px": 2.0,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+0,
+220,
+127
+],
+"tint_rgb": [
+111,
+210,
+152
+]
+},
+{
+"cell": [
+16,
+-69
+],
+"fx": 0.4,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown/torch",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_10_-70",
+"index": 4,
+"px": 2296.0,
+"py": 828.0,
+"fill_rgb": [
+102,
+123,
+144
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+33
+]
+},
+{
+"cell": [
+26,
+-69
+],
+"fx": 0.45,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "cyan",
+"outline": "white",
+"square": "light blue",
+"square_cells": 1,
+"label": "Ayiin",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-70",
+"index": 10,
+"px": 2696.6,
+"py": 816.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+86,
+219,
+255
+],
+"tint_rgb": [
+154,
+209,
+216
+]
+},
+{
+"cell": [
+34,
+-69
+],
+"fx": 0.65,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark indigo stepped domed temple/ziggurat",
+"fill": "dark indigo",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Kornakim",
+"label_style": "italic",
+"sure": true,
+"note": "label below",
+"tile": "tile_30_-70",
+"index": 5,
+"px": 3028.0,
+"py": 823.2,
+"glyph_id": 197,
+"snap_px": 2.2,
+"fill_rgb": [
+81,
+74,
+107
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+74,
+107
+]
+},
+{
+"cell": [
+-9,
+-70
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow flame",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Naga Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-70",
+"index": 11,
+"px": 1297.8,
+"py": 866.5,
+"glyph_id": 213,
+"snap_px": 6.7,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+227,
+209,
+112
+]
+},
+{
+"cell": [
+20,
+-70
+],
+"fx": 0.75,
+"fy": 0.95,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "pick with flame; on -70/-71 row border; label 'moth'/'Noota Nara..' nearby belongs to row -71",
+"tile": "tile_20_-70",
+"index": 11,
+"px": 2470.0,
+"py": 878.0,
+"also_read_in": [
+"tile_20_-80"
+],
+"fill_rgb": [
+100,
+77,
+61
+],
+"tint_rgb": [
+232,
+217,
+202
+],
+"glow_share": 0.0,
+"icon_rgb": [
+227,
+209,
+191
+]
+},
+{
+"cell": [
+-18,
+-71
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Aldmer ruin",
+"fill": "white",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-80",
+"index": 0,
+"px": 946.3,
+"py": 904.4,
+"fixed": true,
+"fill_rgb": [
+247,
+248,
+246
+],
+"glow_share": 0.155,
+"icon_rgb": [
+183,
+193,
+181
+]
+},
+{
+"cell": [
+-14,
+-71
+],
+"fx": 0.4,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Breton crypt",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "grey castle/tower icon, could be Other ruin",
+"tile": "tile_-20_-80",
+"index": 1,
+"px": 1100.8,
+"py": 912.1,
+"glyph_id": 238,
+"snap_px": 6.3,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+-2,
+-71
+],
+"fx": 0.75,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Naga Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-80",
+"index": 0,
+"px": 1590.0,
+"py": 908.0,
+"fill_rgb": [
+252,
+255,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+11,
+-71
+],
+"fx": 0.8,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Cave",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_10_-80",
+"index": 1,
+"px": 2111.0,
+"py": 899.6,
+"glyph_id": 229,
+"snap_px": 1.1,
+"fill_rgb": [
+66,
+66,
+66
+],
+"glow_share": 0.0,
+"icon_rgb": [
+114,
+114,
+114
+]
+},
+{
+"cell": [
+12,
+-71
+],
+"fx": 0.2,
+"fy": 0.1,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": null,
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Sarpa Camp]",
+"label_style": "italic",
+"sure": true,
+"note": "label to the right",
+"tile": "tile_10_-80",
+"index": 0,
+"px": 2129.5,
+"py": 889.3,
+"glyph_id": 222,
+"snap_px": 5.5,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+18,
+-71
+],
+"fx": 0.5,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "pink-red",
+"square_cells": 1,
+"label": "Fort Chalkmoth",
+"label_style": "regular",
+"sure": true,
+"note": "label to the left",
+"tile": "tile_10_-80",
+"index": 2,
+"px": 2380.6,
+"py": 902.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+25,
+-71
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 1,
+"px": 2661.6,
+"py": 906.2,
+"snap_px": 2.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+27,
+-71
+],
+"fx": 0.4,
+"fy": 0.55,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple/indigo domed ruin with spikes",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Balormaak",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 2,
+"px": 2737.0,
+"py": 906.4,
+"glyph_id": 236,
+"snap_px": 4.5,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+74,
+107
+]
+},
+{
+"cell": [
+35,
+-71
+],
+"fx": 0.9,
+"fy": 0.1,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/blue",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "near top edge of core row",
+"tile": "tile_30_-80",
+"index": 0,
+"px": 3072.7,
+"py": 889.1,
+"glyph_id": 221,
+"snap_px": 6.1,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-17,
+-72
+],
+"fx": 0.6,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 1,
+"label": "Umpholo",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-80",
+"index": 2,
+"px": 986.5,
+"py": 937.0,
+"snap_px": 2.7,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+197,
+212,
+176
+]
+},
+{
+"cell": [
+19,
+-72
+],
+"fx": 0.65,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange-brown",
+"square_cells": 1,
+"label": "Noota Nara",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-80",
+"index": 3,
+"px": 2426.5,
+"py": 938.0,
+"snap_px": 2.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+-15,
+-73
+],
+"fx": 0.65,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "magenta",
+"outline": "white",
+"square": "magenta",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-80",
+"index": 3,
+"px": 1066.6,
+"py": 981.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+207,
+37,
+213
+],
+"tint_rgb": [
+215,
+118,
+195
+]
+},
+{
+"cell": [
+23,
+-73
+],
+"fx": 0.3,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple/indigo domed ruin with spikes",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 3,
+"px": 2573.0,
+"py": 987.4,
+"glyph_id": 270,
+"snap_px": 3.5,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+74,
+107
+]
+},
+{
+"cell": [
+33,
+-73
+],
+"fx": 0.35,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "dark green",
+"square_cells": 1,
+"label": "Yuva-Goli",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_30_-80",
+"index": 1,
+"px": 2974.6,
+"py": 977.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+72,
+119,
+96
+]
+},
+{
+"cell": [
+-21,
+-74
+],
+"fx": 0.4,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "magenta",
+"outline": "white",
+"square": "magenta",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-30_-80",
+"index": 0,
+"px": 816.6,
+"py": 1024.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+207,
+37,
+213
+],
+"tint_rgb": [
+215,
+118,
+195
+]
+},
+{
+"cell": [
+-19,
+-74
+],
+"fx": 0.4,
+"fy": 0.4,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-80",
+"index": 5,
+"px": 893.7,
+"py": 1013.9,
+"glyph_id": 276,
+"snap_px": 3.1,
+"fill_rgb": [
+145,
+125,
+66
+],
+"glow_share": 0.0,
+"icon_rgb": [
+146,
+124,
+64
+]
+},
+{
+"cell": [
+-12,
+-74
+],
+"fx": 0.6,
+"fy": 0.45,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": null,
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Naga Camp]",
+"label_style": "italic",
+"sure": true,
+"note": "label above glyph",
+"tile": "tile_-20_-80",
+"index": 4,
+"px": 1185.5,
+"py": 1021.3,
+"glyph_id": 286,
+"snap_px": 3.6,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+-4,
+-74
+],
+"fx": 0.05,
+"fy": 0.0,
+"glyph": "settlement",
+"shape": "heptagon",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "olive green",
+"square_cells": 2,
+"label": "HELSTROM",
+"label_style": "bold-caps-italic",
+"sure": false,
+"note": "glyph centre at corner of 4 cells; square is 2x2 (-5,-4 x -75,-74)",
+"tile": "tile_-10_-80",
+"index": 1,
+"px": 1482.9,
+"py": 1038.2,
+"snap_px": 2.0,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+]
+},
+{
+"cell": [
+14,
+-74
+],
+"fx": 0.3,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "lime yellow",
+"outline": "white",
+"square": "lime",
+"square_cells": 1,
+"label": "Hirecan",
+"label_style": "regular",
+"sure": true,
+"note": "label below",
+"tile": "tile_10_-80",
+"index": 4,
+"px": 2211.6,
+"py": 1012.2,
+"snap_px": 0.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+213,
+250,
+47
+],
+"tint_rgb": [
+218,
+225,
+112
+]
+},
+{
+"cell": [
+1,
+-75
+],
+"fx": 0.7,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_0_-80",
+"index": 0,
+"px": 1709.6,
+"py": 1060.2,
+"snap_px": 2.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+24,
+-75
+],
+"fx": 0.7,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange",
+"square_cells": 1,
+"label": "Joxhi",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 4,
+"px": 2627.5,
+"py": 1059.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+28,
+-75
+],
+"fx": 0.7,
+"fy": 0.25,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple/indigo domed ruin with spikes",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Virtluush",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 5,
+"px": 2788.0,
+"py": 1052.4,
+"glyph_id": 310,
+"snap_px": 2.4,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+74,
+107
+]
+},
+{
+"cell": [
+-23,
+-76
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Other ruin (grey keep/tower)",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_-30_-80",
+"index": 1,
+"px": 735.9,
+"py": 1102.6,
+"fixed": true,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+28,
+-76
+],
+"fx": 0.45,
+"fy": 0.25,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Sarpa Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 6,
+"px": 2778.0,
+"py": 1090.0,
+"fill_rgb": [
+252,
+255,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+-20,
+-77
+],
+"fx": 0.5,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": "dark purple",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-80",
+"index": 8,
+"px": 861.6,
+"py": 1147.2,
+"snap_px": 2.0,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+47,
+6,
+128
+],
+"tint_rgb": [
+137,
+107,
+159
+]
+},
+{
+"cell": [
+-17,
+-77
+],
+"fx": 0.5,
+"fy": 0.95,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 1,
+"label": "GUL-TEJ",
+"label_style": "caps",
+"sure": true,
+"note": "shaded square spans 2 cells tall (-77,-78)",
+"tile": "tile_-20_-80",
+"index": 7,
+"px": 979.9,
+"py": 1158.6,
+"snap_px": 0.6,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+197,
+212,
+176
+]
+},
+{
+"cell": [
+-13,
+-77
+],
+"fx": 0.3,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": null,
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Paatru Camp]",
+"label_style": "italic",
+"sure": true,
+"note": "label below glyph",
+"tile": "tile_-20_-80",
+"index": 6,
+"px": 1131.5,
+"py": 1134.3,
+"glyph_id": 353,
+"snap_px": 2.4,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+192,
+162,
+33
+]
+},
+{
+"cell": [
+-7,
+-77
+],
+"fx": 0.35,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "magenta",
+"outline": "white",
+"square": "pink/magenta",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-10_-80",
+"index": 2,
+"px": 1374.6,
+"py": 1145.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+207,
+37,
+213
+],
+"tint_rgb": [
+215,
+118,
+195
+]
+},
+{
+"cell": [
+6,
+-77
+],
+"fx": 0.5,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_0_-80",
+"index": 1,
+"px": 1901.6,
+"py": 1145.2,
+"snap_px": 3.6,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+11,
+-77
+],
+"fx": 0.7,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "lime yellow",
+"outline": "white",
+"square": "lime",
+"square_cells": 1,
+"label": "Icalca",
+"label_style": "regular",
+"sure": true,
+"note": "label to the left",
+"tile": "tile_10_-80",
+"index": 5,
+"px": 2109.6,
+"py": 1147.2,
+"snap_px": 2.0,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+213,
+250,
+47
+],
+"tint_rgb": [
+218,
+225,
+112
+]
+},
+{
+"cell": [
+22,
+-77
+],
+"fx": 0.6,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-80",
+"index": 7,
+"px": 2544.6,
+"py": 1139.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+31,
+-77
+],
+"fx": 0.3,
+"fy": 0.8,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange",
+"square_cells": 1,
+"label": "Arorha",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_30_-80",
+"index": 2,
+"px": 2890.5,
+"py": 1153.0,
+"snap_px": 1.8,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+38,
+-77
+],
+"fx": 0.5,
+"fy": 0.75,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow flame",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Pirate Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_30_-80",
+"index": 3,
+"px": 3178.4,
+"py": 1151.4,
+"fixed": true,
+"fill_rgb": [
+252,
+255,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+40,
+-77
+],
+"fx": 0.6,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: grey castle/keep with red banner (similar to Breton castle ruin)",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Rainbreaker Keep",
+"label_style": "italic",
+"sure": false,
+"note": "label below",
+"tile": "tile_40_-80",
+"index": 0,
+"px": 3258.4,
+"py": 1152.9,
+"glyph_id": 372,
+"snap_px": 7.4,
+"fill_rgb": [
+152,
+160,
+155
+],
+"glow_share": 0.0,
+"icon_rgb": [
+152,
+160,
+155
+]
+},
+{
+"cell": [
+15,
+-78
+],
+"fx": 0.5,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "hexagon",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange-brown",
+"square_cells": 1,
+"label": "AROXHU",
+"label_style": "caps",
+"sure": true,
+"note": "concentric hexagons; square 2 cells tall (-77,-78); small-caps style",
+"tile": "tile_10_-80",
+"index": 6,
+"px": 2262.2,
+"py": 1172.0,
+"snap_px": 2.2,
+"glyph_px": 31,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+25,
+-78
+],
+"fx": 0.0,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange-brown",
+"square_cells": 2,
+"label": "INOJA",
+"label_style": "caps",
+"sure": false,
+"note": "square 2 cells wide (25,26) x 1 tall; glyph centre on the 25/26 border",
+"tile": "tile_20_-80",
+"index": 8,
+"px": 2679.9,
+"py": 1183.7,
+"snap_px": 0.4,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+42,
+-78
+],
+"fx": 0.8,
+"fy": 0.95,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive green",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "glyph near boundary of -77/-78",
+"tile": "tile_40_-80",
+"index": 1,
+"px": 3350.7,
+"py": 1160.1,
+"glyph_id": 376,
+"snap_px": 2.5,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-24,
+-79
+],
+"fx": 0.4,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "pale green",
+"outline": "white",
+"square": "pale green",
+"square_cells": 1,
+"label": "Hixinoag",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-80",
+"index": 2,
+"px": 695.5,
+"py": 1219.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+197,
+212,
+176
+]
+},
+{
+"cell": [
+-19,
+-79
+],
+"fx": 0.6,
+"fy": 0.4,
+"glyph": "icon",
+"shape": null,
+"icon": "Breton crypt",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "grey castle/tower icon",
+"tile": "tile_-20_-80",
+"index": 9,
+"px": 904.0,
+"py": 1216.0,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+-13,
+-79
+],
+"fx": 0.5,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "magenta",
+"outline": "white",
+"square": "magenta",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-80",
+"index": 10,
+"px": 1140.6,
+"py": 1223.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+207,
+37,
+213
+],
+"tint_rgb": [
+215,
+118,
+195
+]
+},
+{
+"cell": [
+-2,
+-79
+],
+"fx": 0.7,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-10_-80",
+"index": 3,
+"px": 1588.6,
+"py": 1222.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+19,
+-79
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": null,
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Sarpa Camp]",
+"label_style": "italic",
+"sure": true,
+"note": "label below",
+"tile": "tile_10_-80",
+"index": 7,
+"px": 2428.5,
+"py": 1226.3,
+"glyph_id": 424,
+"snap_px": 2.4,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+191,
+162,
+33
+]
+},
+{
+"cell": [
+39,
+-79
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Landmark",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Peak]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_30_-80",
+"index": 4,
+"px": 3216.0,
+"py": 1225.5,
+"glyph_id": 426,
+"snap_px": 5.5,
+"fill_rgb": [
+93,
+98,
+94
+],
+"glow_share": 0.0,
+"icon_rgb": [
+156,
+140,
+125
+]
+},
+{
+"cell": [
+-25,
+-80
+],
+"fx": 0.3,
+"fy": 0.2,
+"glyph": "icon",
+"shape": null,
+"icon": "Other ruin (grey keep/tower)",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_-30_-80",
+"index": 3,
+"px": 651.8,
+"py": 1249.0,
+"glyph_id": 436,
+"snap_px": 1.0,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+161,
+161,
+161
+]
+},
+{
+"cell": [
+-23,
+-80
+],
+"fx": 0.65,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-30_-80",
+"index": 4,
+"px": 745.6,
+"py": 1269.2,
+"snap_px": 1.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+121,
+144,
+104
+]
+},
+{
+"cell": [
+-7,
+-80
+],
+"fx": 0.35,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Naga Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-80",
+"index": 4,
+"px": 1374.5,
+"py": 1258.3,
+"glyph_id": 446,
+"snap_px": 6.3,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+227,
+209,
+191
+]
+},
+{
+"cell": [
+36,
+-80
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow flame",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Smuggler Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_30_-80",
+"index": 5,
+"px": 3106.4,
+"py": 1266.7,
+"glyph_id": 452,
+"snap_px": 3.1,
+"fill_rgb": [
+222,
+162,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+227,
+209,
+106
+]
+},
+{
+"cell": [
+1,
+-81
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "dark green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label seen",
+"tile": "tile_0_-90",
+"index": 0,
+"px": 1699.6,
+"py": 1308.2,
+"snap_px": 4.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+-19,
+-82
+],
+"fx": 0.9,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Second/Third Empire ruin (brown tower)",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_-20_-90",
+"index": 1,
+"px": 915.5,
+"py": 1348.5,
+"glyph_id": 497,
+"snap_px": 0.7,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+64
+]
+},
+{
+"cell": [
+-16,
+-82
+],
+"fx": 0.8,
+"fy": 0.4,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow flame",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Paatru Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-90",
+"index": 0,
+"px": 1032.4,
+"py": 1338.5,
+"fixed": true,
+"fill_rgb": [
+252,
+255,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+28,
+-82
+],
+"fx": 0.55,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple pagoda/temple ruin",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "second glyph in same cell as Yina",
+"tile": "tile_20_-90",
+"index": 1,
+"px": 2782.0,
+"py": 1349.4,
+"glyph_id": 501,
+"snap_px": 1.4,
+"fill_rgb": [
+74,
+68,
+98
+],
+"tint_rgb": [
+218,
+225,
+112
+],
+"glow_share": 0.0,
+"icon_rgb": [
+85,
+78,
+109
+]
+},
+{
+"cell": [
+28,
+-82
+],
+"fx": 0.75,
+"fy": 0.15,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "lime yellow",
+"outline": "white",
+"square": "lime green",
+"square_cells": 1,
+"label": "Yina",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 0,
+"px": 2790.6,
+"py": 1329.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+213,
+250,
+47
+],
+"tint_rgb": [
+218,
+225,
+112
+]
+},
+{
+"cell": [
+36,
+-82
+],
+"fx": 0.7,
+"fy": 0.25,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive green",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_30_-90",
+"index": 0,
+"px": 3106.5,
+"py": 1330.1,
+"glyph_id": 484,
+"snap_px": 1.5,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-25,
+-83
+],
+"fx": 0.4,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 1,
+"label": "Giovesse",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-90",
+"index": 0,
+"px": 656.6,
+"py": 1390.1,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+197,
+212,
+176
+]
+},
+{
+"cell": [
+-22,
+-83
+],
+"fx": 0.7,
+"fy": 0.75,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Paatru Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-90",
+"index": 2,
+"px": 787.5,
+"py": 1393.3,
+"glyph_id": 529,
+"snap_px": 3.3,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+213,
+162,
+33
+]
+},
+{
+"cell": [
+-3,
+-83
+],
+"fx": 0.45,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "unlabelled triangle",
+"tile": "tile_-10_-90",
+"index": 1,
+"px": 1537.6,
+"py": 1380.2,
+"snap_px": 0.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+5,
+-83
+],
+"fx": 0.7,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "olive",
+"outline": "white",
+"square": "grey-olive",
+"square_cells": 1,
+"label": "Julo",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-90",
+"index": 1,
+"px": 1847.6,
+"py": 1376.2,
+"snap_px": 20.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+126,
+123,
+90
+],
+"tint_rgb": [
+128,
+141,
+132
+]
+},
+{
+"cell": [
+9,
+-83
+],
+"fx": 0.65,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow flame",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Tumnatu Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_0_-90",
+"index": 2,
+"px": 2021.8,
+"py": 1391.5,
+"glyph_id": 524,
+"snap_px": 8.6,
+"fill_rgb": [
+217,
+194,
+172
+],
+"glow_share": 0.0,
+"icon_rgb": [
+168,
+152,
+33
+]
+},
+{
+"cell": [
+12,
+-83
+],
+"fx": 0.3,
+"fy": 0.75,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "dark orange-red",
+"outline": "white",
+"square": "orange-brown",
+"square_cells": 1,
+"label": "Marzai",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-90",
+"index": 0,
+"px": 2133.5,
+"py": 1391.0,
+"snap_px": 1.8,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+17,
+-83
+],
+"fx": 0.1,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "lime",
+"outline": "white",
+"square": "yellow-lime",
+"square_cells": 2,
+"label": "YULCA",
+"label_style": "caps",
+"sure": true,
+"note": "concentric pentagon; square spans cells 16-17; label below",
+"tile": "tile_10_-90",
+"index": 1,
+"px": 2322.9,
+"py": 1383.7,
+"snap_px": 1.2,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+213,
+250,
+47
+],
+"tint_rgb": [
+216,
+225,
+112
+]
+},
+{
+"cell": [
+21,
+-83
+],
+"fx": 0.5,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange",
+"square_cells": 1,
+"label": "Gaweja",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 2,
+"px": 2501.5,
+"py": 1381.0,
+"snap_px": 1.8,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+-26,
+-84
+],
+"fx": 0.4,
+"fy": 0.1,
+"glyph": "settlement",
+"shape": "ringed-octagon",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 3,
+"label": "GIDEON",
+"label_style": "bold-caps-italic",
+"sure": false,
+"note": "concentric octagons; shaded area about 3x2 cells (-27..-25, -84..-83), overlapping Giovesse's square; glyph centre near the -83/-84 border",
+"tile": "tile_-30_-90",
+"index": 1,
+"px": 615.9,
+"py": 1402.2,
+"snap_px": 1.8,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+190,
+225,
+176
+]
+},
+{
+"cell": [
+-21,
+-84
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Nord fortress ruin",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "grey castle; could be Breton crypt/castle ruin",
+"tile": "tile_-30_-90",
+"index": 3,
+"px": 811.5,
+"py": 1420.2,
+"glyph_id": 547,
+"snap_px": 12.5,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+-18,
+-84
+],
+"fx": 0.5,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-90",
+"index": 3,
+"px": 939.6,
+"py": 1418.2,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+47,
+6,
+128
+],
+"tint_rgb": [
+135,
+103,
+152
+]
+},
+{
+"cell": [
+-11,
+-84
+],
+"fx": 0.7,
+"fy": 0.2,
+"glyph": "icon",
+"shape": null,
+"icon": "Landmark",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Peak]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-90",
+"index": 2,
+"px": 1227.0,
+"py": 1412.0,
+"glyph_id": 546,
+"snap_px": 4.1,
+"fill_rgb": [
+93,
+98,
+94
+],
+"glow_share": 0.0,
+"icon_rgb": [
+98,
+98,
+112
+]
+},
+{
+"cell": [
+24,
+-84
+],
+"fx": 0.5,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple pagoda/temple ruin",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "",
+"tile": "tile_20_-90",
+"index": 3,
+"px": 2615.4,
+"py": 1435.2,
+"glyph_id": 558,
+"snap_px": 8.5,
+"fill_rgb": [
+84,
+77,
+111
+],
+"glow_share": 0.0,
+"icon_rgb": [
+74,
+68,
+98
+]
+},
+{
+"cell": [
+-25,
+-85
+],
+"fx": 0.95,
+"fy": 0.65,
+"glyph": "icon",
+"shape": null,
+"icon": "Third Empire ruin",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "could be Second Empire ruin (same brown icon)",
+"tile": "tile_-30_-90",
+"index": 4,
+"px": 670.4,
+"py": 1468.4,
+"fixed": true,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+144,
+124,
+62
+]
+},
+{
+"cell": [
+-8,
+-85
+],
+"fx": 0.65,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Nacydes",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-90",
+"index": 0,
+"px": 1345.6,
+"py": 1464.2,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+11,
+17
+],
+"tint_rgb": [
+167,
+105,
+97
+]
+},
+{
+"cell": [
+9,
+-85
+],
+"fx": 0.65,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "dark green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label seen",
+"tile": "tile_0_-90",
+"index": 3,
+"px": 2025.6,
+"py": 1469.2,
+"snap_px": 1.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+]
+},
+{
+"cell": [
+14,
+-85
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "dark green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_10_-90",
+"index": 2,
+"px": 2216.6,
+"py": 1461.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+]
+},
+{
+"cell": [
+29,
+-85
+],
+"fx": 0.6,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange",
+"square_cells": 1,
+"label": "Renhu",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 4,
+"px": 2825.5,
+"py": 1455.0,
+"snap_px": 1.8,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+-17,
+-86
+],
+"fx": 0.4,
+"fy": 0.35,
+"glyph": "icon",
+"shape": null,
+"icon": "Nord fortress ruin (grey castle)",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_-20_-90",
+"index": 4,
+"px": 974.5,
+"py": 1495.2,
+"glyph_id": 612,
+"snap_px": 1.9,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+24,
+-86
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "lime yellow",
+"outline": "white",
+"square": "green-yellow",
+"square_cells": 1,
+"label": "Xibcan",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 5,
+"px": 2614.6,
+"py": 1501.2,
+"snap_px": 9.5,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+213,
+250,
+47
+],
+"tint_rgb": [
+211,
+215,
+110
+]
+},
+{
+"cell": [
+28,
+-86
+],
+"fx": 0.8,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "slate blue",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Outpost]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 6,
+"px": 2772.0,
+"py": 1492.0,
+"fixed": true,
+"fill_rgb": [
+83,
+87,
+117
+]
+},
+{
+"cell": [
+-27,
+-87
+],
+"fx": 0.7,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 1,
+"label": "Olvani",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-90",
+"index": 6,
+"px": 588.5,
+"py": 1539.0,
+"snap_px": 3.0,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+197,
+212,
+176
+]
+},
+{
+"cell": [
+-23,
+-87
+],
+"fx": 0.6,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Fort Silvermoth",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-90",
+"index": 5,
+"px": 743.6,
+"py": 1551.2,
+"snap_px": 3.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+-16,
+-87
+],
+"fx": 0.3,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "light blue",
+"outline": "white",
+"square": "grey-blue",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-90",
+"index": 5,
+"px": 1012.6,
+"py": 1551.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+122,
+150,
+180
+]
+},
+{
+"cell": [
+2,
+-87
+],
+"fx": 0.4,
+"fy": 0.75,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark crimson",
+"outline": "white",
+"square": "brown-red",
+"square_cells": 1,
+"label": "Nemeon",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-90",
+"index": 4,
+"px": 1735.6,
+"py": 1552.2,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+11,
+17
+],
+"tint_rgb": [
+167,
+105,
+97
+]
+},
+{
+"cell": [
+7,
+-87
+],
+"fx": 0.45,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "olive",
+"outline": "white",
+"square": "grey-olive",
+"square_cells": 1,
+"label": "Luntoc",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-90",
+"index": 5,
+"px": 1936.6,
+"py": 1540.2,
+"snap_px": 2.6,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+126,
+123,
+90
+],
+"tint_rgb": [
+174,
+161,
+133
+]
+},
+{
+"cell": [
+20,
+-87
+],
+"fx": 0.4,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange",
+"square_cells": 1,
+"label": "Badal",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 8,
+"px": 2455.5,
+"py": 1544.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+204,
+132,
+95
+]
+},
+{
+"cell": [
+28,
+-87
+],
+"fx": 0.55,
+"fy": 0.85,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "slate blue",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 9,
+"px": 2782.0,
+"py": 1554.0,
+"fill_rgb": [
+83,
+87,
+117
+]
+},
+{
+"cell": [
+28,
+-87
+],
+"fx": 0.8,
+"fy": 0.25,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": "Vicrium",
+"label_style": "italic",
+"sure": true,
+"note": "pick with flame",
+"tile": "tile_20_-90",
+"index": 7,
+"px": 2792.0,
+"py": 1530.0,
+"fill_rgb": [
+76,
+50,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+61
+]
+},
+{
+"cell": [
+29,
+-88
+],
+"fx": 0.55,
+"fy": 0.2,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "slate blue",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Homestead]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 10,
+"px": 2822.0,
+"py": 1568.0,
+"fill_rgb": [
+83,
+87,
+117
+]
+},
+{
+"cell": [
+-24,
+-89
+],
+"fx": 0.6,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Nord fortress ruin",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "grey castle",
+"tile": "tile_-30_-90",
+"index": 7,
+"px": 705.5,
+"py": 1614.2,
+"glyph_id": 706,
+"snap_px": 9.9,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+-14,
+-89
+],
+"fx": 0.6,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-90",
+"index": 6,
+"px": 1105.6,
+"py": 1626.2,
+"snap_px": 2.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+47,
+6,
+128
+],
+"tint_rgb": [
+135,
+103,
+152
+]
+},
+{
+"cell": [
+13,
+-89
+],
+"fx": 0.1,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "hexagon",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 2,
+"label": "TRUOWA",
+"label_style": "bold-caps-italic",
+"sure": true,
+"note": "small-caps bold; square spans 12-13",
+"tile": "tile_10_-90",
+"index": 3,
+"px": 2163.2,
+"py": 1611.0,
+"snap_px": 1.2,
+"glyph_px": 31,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+234,
+146,
+158
+]
+},
+{
+"cell": [
+28,
+-89
+],
+"fx": 0.75,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "slate blue",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-90",
+"index": 11,
+"px": 2790.0,
+"py": 1622.0,
+"fill_rgb": [
+83,
+87,
+117
+]
+},
+{
+"cell": [
+30,
+-89
+],
+"fx": 0.35,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "concentric-square",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": "grey-purple",
+"square_cells": 1,
+"label": "Seafalls",
+"label_style": "regular",
+"sure": true,
+"note": "square within square; label above",
+"tile": "tile_30_-90",
+"index": 1,
+"px": 2854.5,
+"py": 1626.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+233,
+234,
+236
+],
+"tint_rgb": [
+155,
+148,
+154
+]
+},
+{
+"cell": [
+31,
+-89
+],
+"fx": 0.55,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "Seafalls Lighthouse",
+"label_style": "regular",
+"sure": true,
+"note": "label to the right",
+"tile": "tile_30_-90",
+"index": 2,
+"px": 2902.0,
+"py": 1628.0,
+"fill_rgb": [
+83,
+87,
+117
+]
+},
+{
+"cell": [
+-25,
+-90
+],
+"fx": 0.6,
+"fy": 0.35,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-30_-90",
+"index": 9,
+"px": 664.6,
+"py": 1657.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+47,
+6,
+128
+],
+"tint_rgb": [
+137,
+107,
+159
+]
+},
+{
+"cell": [
+-22,
+-90
+],
+"fx": 0.6,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "light green",
+"outline": "white",
+"square": "light green",
+"square_cells": 1,
+"label": "Armanias",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-90",
+"index": 8,
+"px": 785.5,
+"py": 1654.0,
+"snap_px": 2.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+172,
+225,
+175
+],
+"tint_rgb": [
+200,
+217,
+183
+]
+},
+{
+"cell": [
+-4,
+-90
+],
+"fx": 0.3,
+"fy": 0.45,
+"glyph": "icon",
+"shape": null,
+"icon": "Landmark",
+"fill": "grey-green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Peak]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-90",
+"index": 2,
+"px": 1492.0,
+"py": 1653.9,
+"glyph_id": 738,
+"snap_px": 4.1,
+"fill_rgb": [
+104,
+106,
+100
+],
+"glow_share": 0.0,
+"icon_rgb": [
+227,
+209,
+191
+]
+},
+{
+"cell": [
+10,
+-90
+],
+"fx": 0.3,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "light red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Fort Gysilla",
+"label_style": "regular",
+"sure": true,
+"note": "label sits just south, in row -91",
+"tile": "tile_10_-90",
+"index": 4,
+"px": 2053.6,
+"py": 1665.2,
+"snap_px": 2.0,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+-30,
+-91
+],
+"fx": 0.8,
+"fy": 0.1,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water",
+"tile": "tile_-30_-100",
+"index": 0,
+"px": 468.7,
+"py": 1689.1,
+"glyph_id": 760,
+"snap_px": 6.1,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-18,
+-91
+],
+"fx": 0.4,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": "yellow",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Paatru Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-100",
+"index": 0,
+"px": 936.5,
+"py": 1708.3,
+"glyph_id": 771,
+"snap_px": 4.3,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+-3,
+-91
+],
+"fx": 0.8,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark red",
+"outline": "white",
+"square": "crimson",
+"square_cells": 1,
+"label": "Tydeos",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-100",
+"index": 0,
+"px": 1553.6,
+"py": 1694.2,
+"snap_px": 2.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+11,
+17
+],
+"tint_rgb": [
+167,
+105,
+97
+]
+},
+{
+"cell": [
+4,
+-91
+],
+"fx": 0.3,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Camp",
+"fill": null,
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Tumnatu Camp]",
+"label_style": "italic",
+"sure": true,
+"note": "label above glyph",
+"tile": "tile_0_-100",
+"index": 0,
+"px": 1813.5,
+"py": 1702.3,
+"glyph_id": 766,
+"snap_px": 2.7,
+"fill_rgb": [
+252,
+162,
+0
+],
+"glow_share": 0.0,
+"icon_rgb": [
+252,
+162,
+0
+]
+},
+{
+"cell": [
+20,
+-91
+],
+"fx": 0.65,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "purple",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": "Inoio",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-100",
+"index": 0,
+"px": 2466.6,
+"py": 1705.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+105,
+6,
+128
+],
+"tint_rgb": [
+166,
+107,
+159
+]
+},
+{
+"cell": [
+-35,
+-92
+],
+"fx": 0.7,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Aphon Belvedere",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-40_-100",
+"index": 0,
+"px": 267.6,
+"py": 1743.2,
+"snap_px": 3.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+-32,
+-92
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Cave",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-40_-100",
+"index": 1,
+"px": 395.2,
+"py": 1746.5,
+"glyph_id": 788,
+"snap_px": 7.6,
+"fill_rgb": [
+217,
+194,
+172
+],
+"glow_share": 0.0,
+"icon_rgb": [
+114,
+114,
+114
+]
+},
+{
+"cell": [
+-9,
+-92
+],
+"fx": 0.25,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark red",
+"outline": "white",
+"square": "crimson",
+"square_cells": 1,
+"label": "Oeneas",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-100",
+"index": 1,
+"px": 1290.6,
+"py": 1737.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+11,
+17
+],
+"tint_rgb": [
+167,
+105,
+97
+]
+},
+{
+"cell": [
+8,
+-92
+],
+"fx": 0.2,
+"fy": 0.2,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "olive grey",
+"outline": "white",
+"square": "olive grey",
+"square_cells": 1,
+"label": "Yalugo",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-100",
+"index": 1,
+"px": 1970.6,
+"py": 1729.2,
+"snap_px": 2.9,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+126,
+123,
+90
+],
+"tint_rgb": [
+174,
+161,
+133
+]
+},
+{
+"cell": [
+26,
+-92
+],
+"fx": 0.6,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "orange-red",
+"outline": "white",
+"square": "orange",
+"square_cells": 1,
+"label": "Khiar",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-100",
+"index": 1,
+"px": 2704.5,
+"py": 1750.0,
+"snap_px": 2.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+180,
+55,
+0
+],
+"tint_rgb": [
+201,
+127,
+88
+]
+},
+{
+"cell": [
+28,
+-92
+],
+"fx": 0.3,
+"fy": 0.65,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple domed hut/beehive",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_20_-100",
+"index": 2,
+"px": 2776.1,
+"py": 1754.8,
+"glyph_id": 801,
+"snap_px": 9.7,
+"fill_rgb": [
+217,
+194,
+172
+],
+"glow_share": 0.0,
+"icon_rgb": [
+74,
+68,
+98
+]
+},
+{
+"cell": [
+-12,
+-93
+],
+"fx": 0.45,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Nord fortress ruin",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "grey castle; could be Breton crypt/castle ruin",
+"tile": "tile_-20_-100",
+"index": 4,
+"px": 1178.0,
+"py": 1772.0,
+"fill_rgb": [
+161,
+161,
+161
+],
+"glow_share": 0.0,
+"icon_rgb": [
+127,
+127,
+127
+]
+},
+{
+"cell": [
+1,
+-93
+],
+"fx": 0.4,
+"fy": 0.0,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "dark crimson",
+"outline": "white",
+"square": "dark red",
+"square_cells": 1,
+"label": "KORYDON",
+"label_style": "caps",
+"sure": false,
+"note": "concentric pentagons (white ring, inner crimson); square spans 2 cells tall (-92,-93); glyph on boundary of -92/-93",
+"tile": "tile_0_-100",
+"index": 2,
+"px": 1696.9,
+"py": 1761.7,
+"snap_px": 1.9,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+11,
+17
+],
+"tint_rgb": [
+167,
+105,
+97
+]
+},
+{
+"cell": [
+18,
+-93
+],
+"fx": 0.5,
+"fy": 0.2,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark purple",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": "Siluo",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-100",
+"index": 1,
+"px": 2379.6,
+"py": 1770.2,
+"snap_px": 2.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+105,
+6,
+128
+],
+"tint_rgb": [
+164,
+103,
+152
+]
+},
+{
+"cell": [
+11,
+-94
+],
+"fx": 0.65,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark purple",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": "Shalaia",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-100",
+"index": 0,
+"px": 2106.6,
+"py": 1812.2,
+"snap_px": 0.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+105,
+6,
+128
+],
+"tint_rgb": [
+164,
+103,
+152
+]
+},
+{
+"cell": [
+20,
+-94
+],
+"fx": 0.6,
+"fy": 0.55,
+"glyph": "icon",
+"shape": null,
+"icon": "new: grey fort with red banner",
+"fill": "grey",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": "Fort Swiftmoth",
+"label_style": "italic",
+"sure": true,
+"note": "label italic to the east",
+"tile": "tile_20_-100",
+"index": 3,
+"px": 2463.9,
+"py": 1822.3,
+"glyph_id": 859,
+"snap_px": 0.3,
+"fill_rgb": [
+114,
+43,
+51
+],
+"glow_share": 0.0,
+"icon_rgb": [
+146,
+154,
+149
+]
+},
+{
+"cell": [
+-36,
+-95
+],
+"fx": 0.75,
+"fy": 0.75,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/blue",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-40_-100",
+"index": 2,
+"px": 228.7,
+"py": 1874.1,
+"glyph_id": 898,
+"snap_px": 4.3,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-19,
+-95
+],
+"fx": 0.5,
+"fy": 0.0,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "light blue",
+"outline": "white",
+"square": "blue-grey",
+"square_cells": 1,
+"label": "JARECAI",
+"label_style": "caps",
+"sure": false,
+"note": "glyph centre on the -94/-95 border; shaded square spans 2 cells tall (-94,-95); concentric pentagon",
+"tile": "tile_-20_-100",
+"index": 1,
+"px": 900.9,
+"py": 1841.6,
+"snap_px": 1.9,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+173,
+176,
+186
+]
+},
+{
+"cell": [
+-6,
+-95
+],
+"fx": 0.3,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "blue",
+"outline": "white",
+"square": "blue-grey",
+"square_cells": 1,
+"label": "KHARAXOS",
+"label_style": "caps",
+"sure": true,
+"note": "large caps label",
+"tile": "tile_-10_-100",
+"index": 2,
+"px": 1412.9,
+"py": 1860.7,
+"snap_px": 1.1,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+173,
+176,
+186
+]
+},
+{
+"cell": [
+5,
+-95
+],
+"fx": 0.75,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark red",
+"outline": "white",
+"square": "dark red",
+"square_cells": 1,
+"label": "Myroleon",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-100",
+"index": 3,
+"px": 1870.6,
+"py": 1863.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+11,
+17
+],
+"tint_rgb": [
+167,
+105,
+97
+]
+},
+{
+"cell": [
+22,
+-95
+],
+"fx": 0.75,
+"fy": 0.75,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "Oju",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-100",
+"index": 4,
+"px": 2550.5,
+"py": 1870.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+25,
+-95
+],
+"fx": 0.6,
+"fy": 0.2,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water, no label",
+"tile": "tile_20_-100",
+"index": 5,
+"px": 2662.2,
+"py": 1852.2,
+"glyph_id": 883,
+"snap_px": 4.6,
+"fill_rgb": [
+78,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-34,
+-96
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-40_-100",
+"index": 3,
+"px": 300.5,
+"py": 1905.5,
+"glyph_id": 926,
+"snap_px": 1.6,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+62
+]
+},
+{
+"cell": [
+-13,
+-96
+],
+"fx": 0.7,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "steel blue",
+"outline": "white",
+"square": "blue-grey",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-100",
+"index": 2,
+"px": 1146.6,
+"py": 1895.2,
+"snap_px": 3.5,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+173,
+176,
+186
+]
+},
+{
+"cell": [
+2,
+-96
+],
+"fx": 0.6,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "olive green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-100",
+"index": 4,
+"px": 1745.6,
+"py": 1896.2,
+"snap_px": 1.6,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+-17,
+-97
+],
+"fx": 0.5,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-100",
+"index": 3,
+"px": 980.6,
+"py": 1936.2,
+"snap_px": 4.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+-6,
+-97
+],
+"fx": 0.25,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin (green tower-like)",
+"fill": "olive green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label; resembles Direnni ruin",
+"tile": "tile_-10_-100",
+"index": 3,
+"px": 1415.0,
+"py": 1944.7,
+"glyph_id": 956,
+"snap_px": 5.0,
+"fill_rgb": [
+113,
+114,
+83
+],
+"glow_share": 0.0,
+"icon_rgb": [
+112,
+114,
+83
+]
+},
+{
+"cell": [
+6,
+-97
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "white/pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_0_-100",
+"index": 5,
+"px": 1897.4,
+"py": 1936.6,
+"snap_px": 3.6,
+"glyph_px": 6,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+146,
+153
+],
+"tint_rgb": [
+238,
+170,
+163
+]
+},
+{
+"cell": [
+9,
+-97
+],
+"fx": 0.5,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: brown multi-tier stilted hut/pagoda",
+"fill": "dark brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "a small ring of water above it",
+"tile": "tile_0_-100",
+"index": 6,
+"px": 2021.0,
+"py": 1944.5,
+"glyph_id": 957,
+"snap_px": 3.6,
+"fill_rgb": [
+81,
+62,
+38
+],
+"glow_share": 0.0,
+"icon_rgb": [
+64,
+48,
+38
+]
+},
+{
+"cell": [
+23,
+-97
+],
+"fx": 0.65,
+"fy": 0.35,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark purple domed hut/beehive",
+"fill": "dark purple",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_20_-100",
+"index": 6,
+"px": 2589.0,
+"py": 1936.8,
+"glyph_id": 955,
+"snap_px": 4.1,
+"fill_rgb": [
+74,
+68,
+98
+],
+"glow_share": 0.0,
+"icon_rgb": [
+77,
+71,
+102
+]
+},
+{
+"cell": [
+-22,
+-98
+],
+"fx": 0.7,
+"fy": 0.25,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark navy",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-30_-100",
+"index": 1,
+"px": 789.6,
+"py": 1972.2,
+"snap_px": 2.7,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+47,
+6,
+128
+],
+"tint_rgb": [
+135,
+103,
+152
+]
+},
+{
+"cell": [
+27,
+-98
+],
+"fx": 0.7,
+"fy": 0.35,
+"glyph": "settlement",
+"shape": "ringed-octagon",
+"icon": null,
+"fill": "gold",
+"outline": "white",
+"square": "tan",
+"square_cells": 2,
+"label": "ARCHON",
+"label_style": "bold-caps-italic",
+"sure": false,
+"note": "ring may be heptagon/octagon; square 2 cells wide (x27-28)",
+"tile": "tile_20_-100",
+"index": 7,
+"px": 2748.9,
+"py": 1974.2,
+"snap_px": 0.9,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+220,
+195,
+115
+],
+"tint_rgb": [
+221,
+197,
+144
+]
+},
+{
+"cell": [
+-9,
+-99
+],
+"fx": 0.25,
+"fy": 0.2,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark green",
+"outline": "white",
+"square": "green",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-10_-100",
+"index": 4,
+"px": 1291.6,
+"py": 2009.2,
+"snap_px": 2.0,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+15,
+79,
+17
+],
+"tint_rgb": [
+119,
+139,
+97
+]
+},
+{
+"cell": [
+9,
+-99
+],
+"fx": 0.5,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "pink-red",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "Tei-Kur",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-100",
+"index": 7,
+"px": 2019.5,
+"py": 2023.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+24,
+-99
+],
+"fx": 0.35,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "purple",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": "Xi-Inou",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-100",
+"index": 8,
+"px": 2614.6,
+"py": 2026.2,
+"snap_px": 4.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+105,
+6,
+128
+],
+"tint_rgb": [
+164,
+103,
+152
+]
+},
+{
+"cell": [
+-24,
+-100
+],
+"fx": 0.2,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "dark brown",
+"outline": "white",
+"square": "brown-grey",
+"square_cells": 1,
+"label": "Naxan",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-100",
+"index": 2,
+"px": 689.5,
+"py": 2056.0,
+"snap_px": 1.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+147,
+127,
+118
+]
+},
+{
+"cell": [
+-10,
+-100
+],
+"fx": 0.35,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark brown multi-roofed hall/barrow building",
+"fill": "dark brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_-10_-100",
+"index": 5,
+"px": 1254.5,
+"py": 2070.3,
+"glyph_id": 1074,
+"snap_px": 2.4,
+"fill_rgb": [
+64,
+54,
+50
+],
+"tint_rgb": [
+232,
+217,
+202
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+62,
+42
+]
+},
+{
+"cell": [
+-2,
+-100
+],
+"fx": 0.65,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "dark red",
+"outline": "white",
+"square": "crimson",
+"square_cells": 1,
+"label": "TOKLEA",
+"label_style": "caps",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-100",
+"index": 6,
+"px": 1585.9,
+"py": 2057.7,
+"snap_px": 1.7,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+112,
+10,
+16
+],
+"tint_rgb": [
+170,
+110,
+104
+]
+},
+{
+"cell": [
+18,
+-100
+],
+"fx": 0.55,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "dark purple",
+"outline": "white",
+"square": "purple",
+"square_cells": 1,
+"label": "Tapauo",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-100",
+"index": 2,
+"px": 2381.6,
+"py": 2055.2,
+"snap_px": 3.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+105,
+6,
+128
+],
+"tint_rgb": [
+166,
+107,
+156
+]
+},
+{
+"cell": [
+-19,
+-101
+],
+"fx": 0.3,
+"fy": 0.75,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "dark",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 1,
+"label": "[Logging Camp]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-110",
+"index": 0,
+"px": 892.0,
+"py": 2110.0,
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+145,
+122,
+111
+]
+},
+{
+"cell": [
+6,
+-101
+],
+"fx": 0.1,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 2,
+"label": "Blackrose Prison",
+"label_style": "regular",
+"sure": true,
+"note": "square spans cells 5-6",
+"tile": "tile_0_-110",
+"index": 0,
+"px": 1882.6,
+"py": 2105.2,
+"snap_px": 1.8,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+11,
+-101
+],
+"fx": 0.5,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "Delta Ferry",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-110",
+"index": 0,
+"px": 2101.4,
+"py": 2090.6,
+"snap_px": 1.9,
+"glyph_px": 6,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+146,
+156
+],
+"tint_rgb": [
+204,
+152,
+164
+]
+},
+{
+"cell": [
+30,
+-101
+],
+"fx": 0.3,
+"fy": 0.35,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spired temple/tower with curved side arms (offshore)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water, no label",
+"tile": "tile_30_-110",
+"index": 0,
+"px": 2853.0,
+"py": 2095.8,
+"glyph_id": 1105,
+"snap_px": 2.1,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+-11,
+-102
+],
+"fx": 0.35,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "blue",
+"outline": "white",
+"square": "blue-grey",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-110",
+"index": 1,
+"px": 1214.6,
+"py": 2137.2,
+"snap_px": 1.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+173,
+176,
+186
+]
+},
+{
+"cell": [
+-3,
+-102
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Bucalos",
+"label_style": "italic",
+"sure": false,
+"note": "label sits left of icon; association probable dark hut icon; Direnni ruin by shape, darker tint than key",
+"tile": "tile_-10_-110",
+"index": 0,
+"px": 1536.0,
+"py": 2140.0,
+"fill_rgb": [
+64,
+53,
+38
+],
+"glow_share": 0.0,
+"icon_rgb": [
+64,
+48,
+32
+]
+},
+{
+"cell": [
+3,
+-102
+],
+"fx": 0.75,
+"fy": 0.1,
+"glyph": "settlement",
+"shape": "octagon",
+"icon": null,
+"fill": "dark olive green",
+"outline": "white",
+"square": "olive",
+"square_cells": 2,
+"label": "BLACKROSE",
+"label_style": "bold-caps-italic",
+"sure": false,
+"note": "concentric octagon (inner ring); olive square irregular, cells 3-4 rows -101/-102",
+"tile": "tile_0_-110",
+"index": 1,
+"px": 1789.9,
+"py": 2124.2,
+"snap_px": 0.2,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+94,
+107,
+0
+],
+"tint_rgb": [
+174,
+163,
+110
+]
+},
+{
+"cell": [
+22,
+-102
+],
+"fx": 0.7,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "Sal-Axan",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 0,
+"px": 2547.5,
+"py": 2137.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+-23,
+-103
+],
+"fx": 0.45,
+"fy": 0.55,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "gold-brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-30_-110",
+"index": 0,
+"px": 734.6,
+"py": 2183.7,
+"glyph_id": 1169,
+"snap_px": 3.8,
+"fill_rgb": [
+149,
+127,
+64
+],
+"glow_share": 0.0,
+"icon_rgb": [
+144,
+124,
+62
+]
+},
+{
+"cell": [
+-22,
+-103
+],
+"fx": 0.9,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown/torch",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_-30_-110",
+"index": 1,
+"px": 797.5,
+"py": 2178.4,
+"fixed": true,
+"fill_rgb": [
+76,
+50,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+33
+]
+},
+{
+"cell": [
+-19,
+-103
+],
+"fx": 0.55,
+"fy": 0.8,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "blue",
+"outline": "white",
+"square": "blue-grey",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-110",
+"index": 2,
+"px": 901.6,
+"py": 2193.2,
+"snap_px": 1.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+173,
+176,
+186
+]
+},
+{
+"cell": [
+10,
+-103
+],
+"fx": 0.55,
+"fy": 0.8,
+"glyph": "icon",
+"shape": null,
+"icon": "new: green domed building (Direnni/Aldmer-like ruin)",
+"fill": "green-grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "possibly Direnni ruin",
+"tile": "tile_10_-110",
+"index": 2,
+"px": 2062.5,
+"py": 2193.6,
+"glyph_id": 1176,
+"snap_px": 1.7,
+"fill_rgb": [
+123,
+125,
+91
+],
+"glow_share": 0.0,
+"icon_rgb": [
+123,
+125,
+91
+]
+},
+{
+"cell": [
+17,
+-103
+],
+"fx": 1.0,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "dark purple",
+"outline": "white",
+"square": "purple",
+"square_cells": 2,
+"label": "ULUO",
+"label_style": "caps",
+"sure": true,
+"note": "concentric pentagon; on 17/18 boundary; square 2 cells",
+"tile": "tile_10_-110",
+"index": 1,
+"px": 2358.9,
+"py": 2177.7,
+"snap_px": 1.2,
+"glyph_px": 26,
+"glyph_id": "white-ring",
+"fill_rgb": [
+105,
+6,
+128
+],
+"tint_rgb": [
+164,
+103,
+152
+]
+},
+{
+"cell": [
+23,
+-103
+],
+"fx": 0.7,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin",
+"fill": "olive green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 1,
+"px": 2592.2,
+"py": 2180.0,
+"glyph_id": 1165,
+"snap_px": 4.2,
+"fill_rgb": [
+113,
+114,
+83
+],
+"glow_share": 0.0,
+"icon_rgb": [
+113,
+114,
+83
+]
+},
+{
+"cell": [
+24,
+-103
+],
+"fx": 0.5,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Fort Reedmoth",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 2,
+"px": 2620.6,
+"py": 2191.2,
+"snap_px": 3.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+28,
+-103
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spiky tower with curved tendrils, drawn on open water (sea ruin)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 3,
+"px": 2787.0,
+"py": 2189.8,
+"glyph_id": 1171,
+"snap_px": 5.9,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+-6,
+-104
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin",
+"fill": "olive",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": " dark hut icon; Direnni ruin by shape, darker tint than key",
+"tile": "tile_-10_-110",
+"index": 1,
+"px": 1404.7,
+"py": 2218.5,
+"glyph_id": 1203,
+"snap_px": 11.4,
+"fill_rgb": [
+123,
+125,
+91
+],
+"glow_share": 0.0,
+"icon_rgb": [
+111,
+114,
+83
+]
+},
+{
+"cell": [
+-2,
+-104
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "white/dark",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": "Lujei Ferry",
+"label_style": "regular",
+"sure": true,
+"note": "minor location dot",
+"tile": "tile_-10_-110",
+"index": 2,
+"px": 1584.0,
+"py": 2220.0,
+"fill_rgb": [
+222,
+199,
+176
+]
+},
+{
+"cell": [
+0,
+-104
+],
+"fx": 0.0,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "olive",
+"outline": "white",
+"square": "olive",
+"square_cells": 2,
+"label": "Lujei",
+"label_style": "regular",
+"sure": true,
+"note": "glyph on boundary of cells -1/0; square spans -1,0",
+"tile": "tile_0_-110",
+"index": 3,
+"px": 1640.5,
+"py": 2215.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+94,
+107,
+0
+],
+"tint_rgb": [
+177,
+165,
+119
+]
+},
+{
+"cell": [
+2,
+-104
+],
+"fx": 0.6,
+"fy": 0.25,
+"glyph": "icon",
+"shape": null,
+"icon": "Breton castle ruin (dark brown)",
+"fill": "dark brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-110",
+"index": 2,
+"px": 1743.1,
+"py": 2211.0,
+"fixed": true,
+"fill_rgb": [
+64,
+54,
+50
+],
+"glow_share": 0.0,
+"icon_rgb": [
+64,
+48,
+38
+]
+},
+{
+"cell": [
+22,
+-104
+],
+"fx": 0.35,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 4,
+"px": 2532.0,
+"py": 2214.5,
+"snap_px": 7.8,
+"glyph_px": 6,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+199,
+176
+]
+},
+{
+"cell": [
+10,
+-105
+],
+"fx": 0.4,
+"fy": 0.55,
+"glyph": "icon",
+"shape": null,
+"icon": "new: brown castle/barrow icon",
+"fill": "dark brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Khariton",
+"label_style": "italic",
+"sure": false,
+"note": "",
+"tile": "tile_10_-110",
+"index": 3,
+"px": 2056.0,
+"py": 2262.0,
+"fill_rgb": [
+64,
+53,
+50
+],
+"glow_share": 0.0,
+"icon_rgb": [
+81,
+62,
+38
+]
+},
+{
+"cell": [
+20,
+-105
+],
+"fx": 0.7,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin",
+"fill": "olive green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 5,
+"px": 2467.5,
+"py": 2252.6,
+"glyph_id": 1225,
+"snap_px": 0.8,
+"fill_rgb": [
+123,
+125,
+91
+],
+"glow_share": 0.0,
+"icon_rgb": [
+123,
+125,
+91
+]
+},
+{
+"cell": [
+22,
+-105
+],
+"fx": 0.6,
+"fy": 0.65,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 6,
+"px": 2543.5,
+"py": 2267.5,
+"glyph_id": 1234,
+"snap_px": 1.6,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+64
+]
+},
+{
+"cell": [
+-19,
+-106
+],
+"fx": 0.45,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "dark brown",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 1,
+"label": "Chasepoint",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-110",
+"index": 3,
+"px": 897.5,
+"py": 2309.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+145,
+122,
+111
+]
+},
+{
+"cell": [
+-17,
+-106
+],
+"fx": 0.3,
+"fy": 0.2,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "mine pick with flame (camp-like) as in key Camp+Mine; y approx -106/-107 border",
+"tile": "tile_-20_-110",
+"index": 4,
+"px": 972.0,
+"py": 2314.5,
+"fixed": true,
+"fill_rgb": [
+100,
+77,
+61
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+61
+]
+},
+{
+"cell": [
+-16,
+-106
+],
+"fx": 0.5,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Landmark",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Percar Scar",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-110",
+"index": 5,
+"px": 1020.0,
+"py": 2299.6,
+"glyph_id": 1264,
+"snap_px": 7.6,
+"fill_rgb": [
+93,
+98,
+94
+],
+"glow_share": 0.0,
+"icon_rgb": [
+157,
+123,
+112
+]
+},
+{
+"cell": [
+5,
+-106
+],
+"fx": 0.7,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "olive",
+"outline": "white",
+"square": "olive",
+"square_cells": 1,
+"label": "Ka-Asei",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-110",
+"index": 5,
+"px": 1868.5,
+"py": 2306.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+94,
+107,
+0
+],
+"tint_rgb": [
+158,
+153,
+88
+]
+},
+{
+"cell": [
+19,
+-106
+],
+"fx": 0.4,
+"fy": 0.35,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "Nundi",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-110",
+"index": 4,
+"px": 2416.5,
+"py": 2295.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+23,
+-106
+],
+"fx": 0.7,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "[Estate]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 7,
+"px": 2588.6,
+"py": 2300.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+-24,
+-107
+],
+"fx": 0.0,
+"fy": 0.35,
+"glyph": "settlement",
+"shape": "ringed-octagon",
+"icon": null,
+"fill": "dark brown",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 2,
+"label": "SOULREST",
+"label_style": "bold-caps-italic",
+"sure": true,
+"note": "glyph centre on the x -25/-24 boundary; square 2 wide (x-25..-24) and 3 tall (y-106..-108)",
+"tile": "tile_-30_-110",
+"index": 2,
+"px": 681.0,
+"py": 2334.1,
+"snap_px": 1.0,
+"glyph_px": 41,
+"glyph_id": "white-ring",
+"fill_rgb": [
+67,
+45,
+45
+]
+},
+{
+"cell": [
+-20,
+-107
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "dark",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 1,
+"label": "[Logging Camp]",
+"label_style": "bracketed",
+"sure": false,
+"note": "label cut off at tile edge, likely [Logging Camp]",
+"tile": "tile_-20_-110",
+"index": 9,
+"px": 860.0,
+"py": 2344.0,
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+147,
+127,
+118
+]
+},
+{
+"cell": [
+-14,
+-107
+],
+"fx": 0.99,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "dark",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 2,
+"label": "[Quarry]",
+"label_style": "bracketed",
+"sure": true,
+"note": "dot on boundary of -14/-13, square 2 cells",
+"tile": "tile_-20_-110",
+"index": 6,
+"px": 1119.6,
+"py": 2336.0,
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+145,
+122,
+111
+]
+},
+{
+"cell": [
+-12,
+-107
+],
+"fx": 0.4,
+"fy": 0.25,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "pick with flame",
+"tile": "tile_-20_-110",
+"index": 7,
+"px": 1177.6,
+"py": 2328.4,
+"fixed": true,
+"fill_rgb": [
+76,
+50,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+33
+]
+},
+{
+"cell": [
+-11,
+-107
+],
+"fx": 0.75,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "new: brown multi-turret castle/barrow icon",
+"fill": "dark brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "resembles Breton castle ruin / Nord barrow",
+"tile": "tile_-20_-110",
+"index": 8,
+"px": 1230.6,
+"py": 2332.5,
+"fixed": true,
+"fill_rgb": [
+64,
+53,
+38
+],
+"glow_share": 0.0,
+"icon_rgb": [
+64,
+48,
+32
+]
+},
+{
+"cell": [
+-6,
+-107
+],
+"fx": 0.45,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "pentagon",
+"icon": null,
+"fill": "dark brown",
+"outline": "white",
+"square": "brown",
+"square_cells": 1,
+"label": "MIR-XAL",
+"label_style": "caps",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-110",
+"index": 4,
+"px": 1418.0,
+"py": 2342.0,
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+145,
+122,
+111
+]
+},
+{
+"cell": [
+1,
+-107
+],
+"fx": 0.2,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin (green dome)",
+"fill": "green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-110",
+"index": 4,
+"px": 1688.1,
+"py": 2336.8,
+"glyph_id": 1284,
+"snap_px": 4.8,
+"fill_rgb": [
+102,
+104,
+75
+],
+"glow_share": 0.0,
+"icon_rgb": [
+113,
+114,
+83
+]
+},
+{
+"cell": [
+8,
+-107
+],
+"fx": 0.35,
+"fy": 0.7,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "olive",
+"outline": "white",
+"square": "olive",
+"square_cells": 1,
+"label": "Amalaja",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_0_-110",
+"index": 6,
+"px": 1974.5,
+"py": 2349.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+94,
+107,
+0
+],
+"tint_rgb": [
+174,
+165,
+110
+]
+},
+{
+"cell": [
+-26,
+-108
+],
+"fx": 0.6,
+"fy": 0.4,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "red",
+"square_cells": 1,
+"label": "Fort Shellmoth",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-110",
+"index": 3,
+"px": 624.6,
+"py": 2378.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+16,
+-108
+],
+"fx": 0.65,
+"fy": 0.75,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "[Estate]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_10_-110",
+"index": 5,
+"px": 2305.6,
+"py": 2393.2,
+"snap_px": 3.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+29,
+-108
+],
+"fx": 0.6,
+"fy": 0.3,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "crimson",
+"square_cells": 1,
+"label": "Bell Station",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 8,
+"px": 2824.6,
+"py": 2373.2,
+"snap_px": 1.4,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+]
+},
+{
+"cell": [
+30,
+-108
+],
+"fx": 0.55,
+"fy": 0.55,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spired temple/tower with curved side arms (offshore)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water, no label",
+"tile": "tile_30_-110",
+"index": 1,
+"px": 2863.0,
+"py": 2385.8,
+"glyph_id": 1320,
+"snap_px": 3.9,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+-18,
+-109
+],
+"fx": 0.5,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "dark",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 1,
+"label": "[Quarry]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_-20_-110",
+"index": 10,
+"px": 940.0,
+"py": 2420.0,
+"fill_rgb": [
+79,
+63,
+63
+],
+"tint_rgb": [
+145,
+122,
+111
+]
+},
+{
+"cell": [
+-4,
+-109
+],
+"fx": 0.6,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Direnni ruin",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": " dark hut icon; Direnni ruin by shape, darker tint than key",
+"tile": "tile_-10_-110",
+"index": 7,
+"px": 1504.0,
+"py": 2420.0,
+"fill_rgb": [
+81,
+62,
+50
+],
+"glow_share": 0.0,
+"icon_rgb": [
+64,
+48,
+38
+]
+},
+{
+"cell": [
+-1,
+-109
+],
+"fx": 0.4,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "olive green",
+"outline": "white",
+"square": "olive",
+"square_cells": 1,
+"label": "Natai",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-110",
+"index": 6,
+"px": 1615.5,
+"py": 2416.0,
+"snap_px": 2.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+94,
+107,
+0
+],
+"tint_rgb": [
+158,
+153,
+88
+]
+},
+{
+"cell": [
+2,
+-109
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Third Empire ruin (brown tower)",
+"fill": "brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_0_-110",
+"index": 7,
+"px": 1741.5,
+"py": 2426.5,
+"glyph_id": 1359,
+"snap_px": 2.9,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+144,
+124,
+62
+]
+},
+{
+"cell": [
+8,
+-109
+],
+"fx": 0.5,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "Breton castle ruin (dark brown)",
+"fill": "dark brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Tarak Shan",
+"label_style": "italic",
+"sure": true,
+"note": "label below",
+"tile": "tile_0_-110",
+"index": 8,
+"px": 1979.9,
+"py": 2423.4,
+"glyph_id": 1351,
+"snap_px": 4.6,
+"fill_rgb": [
+81,
+62,
+38
+],
+"glow_share": 0.0,
+"icon_rgb": [
+64,
+48,
+38
+]
+},
+{
+"cell": [
+14,
+-109
+],
+"fx": 0.45,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "gold-brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "yellow tower",
+"tile": "tile_10_-110",
+"index": 6,
+"px": 2217.5,
+"py": 2424.5,
+"glyph_id": 1358,
+"snap_px": 0.7,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+64
+]
+},
+{
+"cell": [
+24,
+-109
+],
+"fx": 0.4,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spiky tower with curved tendrils, drawn on open water (sea ruin)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 9,
+"px": 2617.0,
+"py": 2423.8,
+"glyph_id": 1352,
+"snap_px": 3.9,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+-8,
+-110
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "dark brown",
+"outline": "white",
+"square": "brown",
+"square_cells": 1,
+"label": "Salaxul",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-10_-110",
+"index": 5,
+"px": 1348.5,
+"py": 2467.0,
+"snap_px": 3.0,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+147,
+127,
+118
+]
+},
+{
+"cell": [
+12,
+-110
+],
+"fx": 0.7,
+"fy": 0.65,
+"glyph": "icon",
+"shape": null,
+"icon": "new: green domed building (Direnni/Aldmer-like ruin)",
+"fill": "green-grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "",
+"tile": "tile_10_-110",
+"index": 7,
+"px": 2148.2,
+"py": 2466.2,
+"fixed": true,
+"fill_rgb": [
+123,
+125,
+91
+],
+"glow_share": 0.0,
+"icon_rgb": [
+123,
+125,
+91
+]
+},
+{
+"cell": [
+15,
+-110
+],
+"fx": 0.8,
+"fy": 0.45,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "[Estate]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_10_-110",
+"index": 8,
+"px": 2271.6,
+"py": 2459.1,
+"snap_px": 1.2,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+241,
+175,
+171
+]
+},
+{
+"cell": [
+18,
+-110
+],
+"fx": 0.8,
+"fy": 0.85,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "no shaded square seen",
+"tile": "tile_10_-110",
+"index": 10,
+"px": 2391.3,
+"py": 2474.5,
+"snap_px": 0.9,
+"glyph_px": 9,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+]
+},
+{
+"cell": [
+19,
+-110
+],
+"fx": 0.6,
+"fy": 0.35,
+"glyph": "icon",
+"shape": null,
+"icon": "new: green domed building (Direnni/Aldmer-like ruin)",
+"fill": "green-grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "",
+"tile": "tile_10_-110",
+"index": 9,
+"px": 2424.0,
+"py": 2456.5,
+"glyph_id": 1382,
+"snap_px": 2.5,
+"fill_rgb": [
+123,
+125,
+91
+],
+"glow_share": 0.0,
+"icon_rgb": [
+113,
+125,
+91
+]
+},
+{
+"cell": [
+26,
+-110
+],
+"fx": 0.55,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Landmark",
+"fill": "grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "Echo Deep",
+"label_style": "italic",
+"sure": true,
+"note": "",
+"tile": "tile_20_-110",
+"index": 10,
+"px": 2702.0,
+"py": 2460.0,
+"fill_rgb": [
+164,
+177,
+169
+],
+"glow_share": 0.0,
+"icon_rgb": [
+91,
+98,
+96
+]
+},
+{
+"cell": [
+31,
+-110
+],
+"fx": 0.4,
+"fy": 0.4,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spired temple/tower with curved side arms (offshore)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on water, no label",
+"tile": "tile_30_-110",
+"index": 2,
+"px": 2895.0,
+"py": 2458.8,
+"glyph_id": 1381,
+"snap_px": 3.0,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+0,
+-111
+],
+"fx": 0.2,
+"fy": 0.2,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/dark",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "no label",
+"tile": "tile_0_-120",
+"index": 0,
+"px": 1645.7,
+"py": 2492.1,
+"glyph_id": 1405,
+"snap_px": 4.7,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+91,
+90,
+59
+]
+},
+{
+"cell": [
+11,
+-111
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 1,
+"label": "Karketa",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-120",
+"index": 0,
+"px": 2100.5,
+"py": 2504.0,
+"snap_px": 0.5,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+239,
+171,
+164
+]
+},
+{
+"cell": [
+15,
+-111
+],
+"fx": 0.3,
+"fy": 0.8,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_10_-120",
+"index": 1,
+"px": 2253.4,
+"py": 2510.6,
+"snap_px": 1.9,
+"glyph_px": 6,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+151,
+159
+]
+},
+{
+"cell": [
+25,
+-111
+],
+"fx": 0.66,
+"fy": 0.1,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive/brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": "[Downed Bathysphere]",
+"label_style": "bracketed",
+"sure": true,
+"note": "on water; label below",
+"tile": "tile_20_-120",
+"index": 0,
+"px": 2664.7,
+"py": 2486.1,
+"glyph_id": 1402,
+"snap_px": 2.7,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+27,
+-111
+],
+"fx": 0.5,
+"fy": 0.4,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spired dome with curved arms (underwater structure)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_20_-120",
+"index": 1,
+"px": 2739.0,
+"py": 2500.8,
+"glyph_id": 1408,
+"snap_px": 4.9,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+-22,
+-112
+],
+"fx": 0.4,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "square",
+"icon": null,
+"fill": "dark brown",
+"outline": "white",
+"square": "dark brown",
+"square_cells": 1,
+"label": "Acra-Tiin",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_-30_-120",
+"index": 0,
+"px": 776.5,
+"py": 2547.0,
+"snap_px": 1.1,
+"glyph_px": 18,
+"glyph_id": "white-ring",
+"fill_rgb": [
+67,
+45,
+45
+],
+"tint_rgb": [
+145,
+122,
+111
+]
+},
+{
+"cell": [
+-17,
+-112
+],
+"fx": 0.1,
+"fy": 0.3,
+"glyph": "icon",
+"shape": null,
+"icon": "Mine",
+"fill": "dark brown pick with torch",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "mine variant with lit torch",
+"tile": "tile_-20_-120",
+"index": 0,
+"px": 965.5,
+"py": 2533.3,
+"fixed": true,
+"fill_rgb": [
+76,
+50,
+33
+],
+"glow_share": 0.0,
+"icon_rgb": [
+100,
+77,
+33
+]
+},
+{
+"cell": [
+-15,
+-112
+],
+"fx": 0.5,
+"fy": 0.25,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "light blue",
+"outline": "white",
+"square": "blue-grey",
+"square_cells": 1,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-120",
+"index": 2,
+"px": 1059.6,
+"py": 2531.2,
+"snap_px": 1.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+123,
+152,
+196
+],
+"tint_rgb": [
+173,
+176,
+186
+]
+},
+{
+"cell": [
+14,
+-112
+],
+"fx": 0.3,
+"fy": 0.65,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Farm]",
+"label_style": "bracketed",
+"sure": true,
+"note": "",
+"tile": "tile_10_-120",
+"index": 2,
+"px": 2213.4,
+"py": 2543.6,
+"snap_px": 2.7,
+"glyph_px": 6,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+151,
+159
+]
+},
+{
+"cell": [
+16,
+-112
+],
+"fx": 0.8,
+"fy": 0.75,
+"glyph": "settlement",
+"shape": "heptagon",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": "pink",
+"square_cells": 2,
+"label": "LILMOTH",
+"label_style": "bold-caps-italic",
+"sure": true,
+"note": "square L-shaped, spans 2 cells wide",
+"tile": "tile_10_-120",
+"index": 3,
+"px": 2310.9,
+"py": 2550.3,
+"snap_px": 1.1,
+"glyph_px": 34,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+142,
+151
+],
+"tint_rgb": [
+255,
+142,
+151
+]
+},
+{
+"cell": [
+18,
+-112
+],
+"fx": 0.5,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "gold-brown",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "yellow tower",
+"tile": "tile_10_-120",
+"index": 4,
+"px": 2379.4,
+"py": 2543.0,
+"glyph_id": 1429,
+"snap_px": 1.2,
+"fill_rgb": [
+151,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+145,
+124,
+64
+]
+},
+{
+"cell": [
+23,
+-112
+],
+"fx": 0.3,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "new: dark green spired dome with curved arms (underwater structure)",
+"fill": "dark green",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "no label",
+"tile": "tile_20_-120",
+"index": 2,
+"px": 2573.0,
+"py": 2543.8,
+"glyph_id": 1426,
+"snap_px": 3.9,
+"fill_rgb": [
+36,
+61,
+43
+],
+"glow_share": 0.0,
+"icon_rgb": [
+36,
+61,
+43
+]
+},
+{
+"cell": [
+-25,
+-113
+],
+"fx": 0.7,
+"fy": 0.5,
+"glyph": "icon",
+"shape": null,
+"icon": "Shipwreck",
+"fill": "olive",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "on a small island",
+"tile": "tile_-30_-120",
+"index": 1,
+"px": 669.2,
+"py": 2581.2,
+"fixed": true,
+"fill_rgb": [
+91,
+90,
+59
+],
+"glow_share": 0.0,
+"icon_rgb": [
+78,
+74,
+11
+]
+},
+{
+"cell": [
+-17,
+-113
+],
+"fx": 0.7,
+"fy": 0.6,
+"glyph": "icon",
+"shape": null,
+"icon": "Second Empire ruin",
+"fill": "brown",
+"outline": "dark",
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": true,
+"note": "",
+"tile": "tile_-20_-120",
+"index": 1,
+"px": 988.8,
+"py": 2583.7,
+"fixed": true,
+"fill_rgb": [
+152,
+131,
+68
+],
+"glow_share": 0.0,
+"icon_rgb": [
+144,
+124,
+62
+]
+},
+{
+"cell": [
+12,
+-113
+],
+"fx": 0.65,
+"fy": 0.55,
+"glyph": "settlement",
+"shape": "triangle",
+"icon": null,
+"fill": "red",
+"outline": "white",
+"square": "dark red",
+"square_cells": 1,
+"label": "Southwatch Keep",
+"label_style": "regular",
+"sure": true,
+"note": "",
+"tile": "tile_10_-120",
+"index": 6,
+"px": 2146.6,
+"py": 2584.2,
+"snap_px": 2.3,
+"glyph_px": 20,
+"glyph_id": "white-ring",
+"fill_rgb": [
+237,
+41,
+57
+],
+"tint_rgb": [
+230,
+120,
+117
+]
+},
+{
+"cell": [
+14,
+-113
+],
+"fx": 0.7,
+"fy": 0.7,
+"glyph": "icon",
+"shape": null,
+"icon": "new: green domed building (Direnni/Aldmer-like ruin)",
+"fill": "green-grey",
+"outline": null,
+"square": null,
+"square_cells": null,
+"label": null,
+"label_style": null,
+"sure": false,
+"note": "",
+"tile": "tile_10_-120",
+"index": 5,
+"px": 2226.5,
+"py": 2589.6,
+"glyph_id": 1458,
+"snap_px": 2.2,
+"fill_rgb": [
+123,
+125,
+91
+],
+"glow_share": 0.0,
+"icon_rgb": [
+111,
+114,
+83
+]
+},
+{
+"cell": [
+9,
+-114
+],
+"fx": 0.35,
+"fy": 0.5,
+"glyph": "settlement",
+"shape": "dot",
+"icon": null,
+"fill": "pink",
+"outline": "white",
+"square": null,
+"square_cells": null,
+"label": "[Lighthouse]",
+"label_style": "bracketed",
+"sure": true,
+"note": "on a small island",
+"tile": "tile_0_-120",
+"index": 1,
+"px": 2013.0,
+"py": 2622.5,
+"snap_px": 2.7,
+"glyph_px": 6,
+"glyph_id": "white-ring",
+"fill_rgb": [
+255,
+199,
+176
+]
+}
+]
