@@ -98,34 +98,6 @@
      "reasoning": "The four wardens stand on the bridge, at the bar, by the pot in the house and in the channel near the rope. The hedge itself is between them and the lake end. They know that the beasts are there and leave that end of the channel alone, as people of the marsh do. The dead man was a smuggler who landed in the dark, and nobody at the post knows about him."
     }
    ]
-  },
-  "owing_chest": {
-   "space": "exterior",
-   "pos": [
-    204600.0,
-    147560.0,
-    560.0
-   ],
-   "rz": 0.8488,
-   "why": "in the wardens' house against the back wall: the four wardens are the only law here"
-  },
-  "owing": {
-   "work": [
-    204109.6,
-    148431.6,
-    113.4
-   ],
-   "back": [
-    203312.0,
-    148674.0,
-    142.8
-   ],
-   "bed": [
-    204062.0,
-    148560.0,
-    113.4
-   ],
-   "work_at": "beside the bar, where the wardens put a debtor to splitting wood for the fire basket"
   }
  },
  "factions": [
@@ -134,8 +106,9 @@
    "kind": "crime",
    "name": "Marshgate Watch",
    "jail": null,
-   "law": "native",
-   "law_why": "Argonian law, no cell: an honest sergeant of the wardens"
+   "law": "foreign",
+   "law_why": "kept by an office inherited from the Empire: the Archwardens of Fort Thornmoth; it has no cell of its own, so its wardens take a fine",
+   "owing": null
   },
   {
    "id": "outpost-29-m66.guard",

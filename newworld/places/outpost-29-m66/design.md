@@ -42,7 +42,7 @@ on. What it gives is for those who stop.
 ## Who runs it
 
 The Archwardens, through Fort Thornmoth. One banner on the house over the road says so, and there is no sign. The law
-is the Argonian one: a debtor splits wood for the fire basket and sleeps by the bar.
+is the Archwardens' own. The post has no cell, so its wardens take a fine.
 
 ## Its people
 
