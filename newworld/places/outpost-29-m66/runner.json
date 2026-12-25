@@ -1,0 +1,25 @@
+{
+ "call": "one",
+ "how_strongly": "full",
+ "why": "The Archwardens of Fort Thornmoth hold the post and nobody else has a part in it. It is one small guard post, so one banner and the four wardens say so.",
+ "shows": [
+  {
+   "way": "guards",
+   "faction": "The Archwardens"
+  },
+  {
+   "way": "members",
+   "faction": "The Archwardens",
+   "count": 4
+  },
+  {
+   "way": "banner",
+   "faction": "The Archwardens"
+  },
+  {
+   "way": "talk",
+   "faction": "The Archwardens",
+   "speakers": 2
+  }
+ ]
+}
