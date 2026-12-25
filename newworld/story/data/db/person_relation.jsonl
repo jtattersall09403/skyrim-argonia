@@ -112,6 +112,10 @@
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","other_id":"jal-veesa.2W0S9FR08886SKP3HS2VPP27C9","relation_kind_id":"partner-of"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","other_id":"jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV","relation_kind_id":"rival-of"}
 {"person_id":"jal-veesa.PT329S5J02ND56EMP6XQYX391H","other_id":"jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC","relation_kind_id":"rival-of"}
+{"person_id":"outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA","other_id":"outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C","relation_kind_id":"rival-of"}
+{"person_id":"outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD","other_id":"outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE","relation_kind_id":"friend-of"}
+{"person_id":"outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE","other_id":"outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD","relation_kind_id":"friend-of"}
+{"person_id":"outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C","other_id":"outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA","relation_kind_id":"works-for"}
 {"person_id":"outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD","other_id":"outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T","relation_kind_id":"rival-of"}
 {"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","other_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","relation_kind_id":"friend-of"}
 {"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","other_id":"outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","relation_kind_id":"works-for"}

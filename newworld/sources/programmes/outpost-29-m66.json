@@ -11,7 +11,7 @@
  ],
  "rule": [
   "The Archwardens hold the post, under Sergeant Tarneeth, who answers to the captain at Fort Thornmoth.",
-  "The law is the Argonian one: no jail and no cell."
+  "The law is the Archwardens': a fine at the post. Their nearest cell is at Fort Thornmoth."
  ],
  "soft": [
   "The number of people.",
@@ -220,5 +220,28 @@
  "sites": [
   "outpost-29-m66"
  ],
- "rooms": []
+ "rooms": [
+  {
+   "room": "WardensHouse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "the fifth mat, for whoever climbs up",
+     "seq": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "the stew pot on the clay hearth",
+     "seq": 2
+    },
+    {
+     "kind": "treasure",
+     "what": "the sergeant's letter, in the one locked chest"
+    }
+   ],
+   "errand": "the sergeant wants his letter put into the captain's hand by somebody who is not of the fort",
+   "beds": 5
+  }
+ ]
 }

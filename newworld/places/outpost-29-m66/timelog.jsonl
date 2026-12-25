@@ -2,3 +2,4 @@
 {"t": "phase", "at": 1798161610.79, "name": "people, plan and records", "note": "", "pass": "p1798161610"}
 {"t": "cmd", "place": "outpost-29-m66", "verb": "demographics", "sub": "", "kind": "other", "start": 1798161722.08, "end": 1798161722.18, "secs": 0.1, "rc": 2, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798161610", "args": "outpost-29-m66 pool", "counts": {}}
 {"t": "cmd", "place": "outpost-29-m66", "verb": "needs", "sub": "", "kind": "checking", "start": 1798162081.32, "end": 1798162087.86, "secs": 6.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798161610", "args": "open outpost-29-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-29-m66", "verb": "programme", "sub": "", "kind": "other", "start": 1798163525.05, "end": 1798163527.67, "secs": 2.6, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798161610", "args": "check outpost-29-m66 --kit /home/ubuntu/argonia-wt/marshgate-kit/cities/marshgate", "counts": {}}

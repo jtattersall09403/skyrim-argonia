@@ -870,7 +870,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles in the ditch and giant snakes in the grass, some way from the post.",
+     "text": "A crocodile lies where the ditch meets the lake, with giant snakes in the grass, some way from the post.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -945,7 +945,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "crocodiles in the ditch and giant snakes in the grass",
+     "detail": "a crocodile where the ditch meets the lake and two giant snakes in the grass near it",
      "count": 1,
      "reward": "treasure",
      "setting": "nearby",
@@ -955,7 +955,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the pack of a smuggler whom the crocodiles caught",
+     "detail": "the pack of a smuggler whom the crocodile caught",
      "count": 1,
      "setting": "nearby"
     }

@@ -1140,10 +1140,10 @@
 {"place_id":"outpost-28-m86","seq":5,"give_kind_id":"grindstone","detail":"a grindstone beside the spear rack","count":1}
 {"place_id":"outpost-28-m86","seq":6,"give_kind_id":"free-bed","detail":"a mat in the scale-hide tent","count":1}
 {"place_id":"outpost-29-m66","seq":0,"give_kind_id":"treasure","detail":"the bribed warden's pay, coin and potions in a box sunk in the channel under the hedge, at the foot of his rope","count":1}
-{"place_id":"outpost-29-m66","seq":1,"give_kind_id":"free-bed","detail":"a hammock in the wardens' house","count":1}
+{"place_id":"outpost-29-m66","seq":1,"give_kind_id":"free-bed","detail":"a spare mat in the wardens' house, for whoever climbs up","count":1}
 {"place_id":"outpost-29-m66","seq":2,"give_kind_id":"cooking-pot","detail":"the wardens' stew pot, over a clay hearth in the same house","count":1}
-{"place_id":"outpost-29-m66","seq":3,"give_kind_id":"combat-creature","detail":"crocodiles in the ditch and giant snakes in the grass","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"in the long grass at the lake end of the hedge","bearing_deg":230.0,"distance_m":100.0}
-{"place_id":"outpost-29-m66","seq":4,"give_kind_id":"treasure","detail":"the pack of a smuggler whom the crocodiles caught","count":1,"setting":"nearby"}
+{"place_id":"outpost-29-m66","seq":3,"give_kind_id":"combat-creature","detail":"a crocodile where the ditch meets the lake and two giant snakes in the grass near it","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"in the long grass at the lake end of the hedge","bearing_deg":230.0,"distance_m":100.0}
+{"place_id":"outpost-29-m66","seq":4,"give_kind_id":"treasure","detail":"the pack of a smuggler whom the crocodile caught","count":1,"setting":"nearby"}
 {"place_id":"outpost-6-m65","seq":0,"give_kind_id":"unique-item","detail":"the Brace, a carved ring that strengthens blocking, on the hand of the elder's dead son","count":1}
 {"place_id":"outpost-6-m65","seq":1,"give_kind_id":"combat-creature","detail":"megalania in the hollow behind the roots","count":2,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-6-m65","seq":2,"give_kind_id":"treasure","detail":"the son's bow and the packs of two hunters in the lizards' bedding","count":1}
