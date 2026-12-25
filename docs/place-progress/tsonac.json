@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T03:07:14Z",
+ "at": "2026-12-25T03:50:34Z",
  "by": "furnishing, Tsonac",
  "items": {
   "outside": {
@@ -64,9 +64,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "furnishing": {
-   "pct": 95,
-   "why": "all 27 rooms at Skyrim's middle and the outdoors inside its budget; two pots and an enchanting table left out",
-   "at": "2026-12-25T03:07:14Z"
+   "pct": 90,
+   "why": "21 of 27 rooms near Skyrim's middle by the count; six are short of floor pieces and go once more",
+   "at": "2026-12-25T03:50:34Z"
   }
  }
 }

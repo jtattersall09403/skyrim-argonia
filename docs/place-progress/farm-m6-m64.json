@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-25T00:48:41Z",
- "by": "people ad6072d2f627321f0",
+ "at": "2026-12-25T03:49:12Z",
+ "by": "furnishing, Tsonac",
  "items": {
   "outside": {
    "pct": 95,
@@ -16,9 +16,9 @@
    "at": "2026-12-24T17:40:00Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "house and stables furnished, landing with Tsonac's rooms",
-   "at": "2026-12-24T23:41:53Z"
+   "pct": 95,
+   "why": "both rooms filled and drawn; nothing owed",
+   "at": "2026-12-25T03:49:12Z"
   },
   "people": {
    "pct": 90,
