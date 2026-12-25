@@ -156,7 +156,10 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     Finishing a change): every `FAIL` it prints is mended, a finding marked main's is left to the change that made it.
     A place's first landing, and one that takes in a world cell it did not carry, runs the whole `draft check` of step 1 in
     `make land`, every neighbour written with it: have it PASS on the committed files first, since a cell two places both
-    change stops every place's write once on main.
+    change stops every place's write once on main. `make land` also asks the build's own questions of a changed place's stock
+    (`python -m tools.places.stock.rules --stops origin/main <place_id>`, seconds): each row's owner is one the build knows, and its
+    chest stands there and opens. Ask it before landing whenever a chest, a table laid with goods, a person or a stock
+    row changed.
     The place's game files and its built checks run after landing, in the shared test, which cards a red back to the
     lane that made it; `tooling/check_my_place.sh <place_id> --whole` (under job_guard) makes and checks them in the
     worktree, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6 when shared build

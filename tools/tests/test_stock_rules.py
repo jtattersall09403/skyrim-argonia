@@ -108,6 +108,17 @@ def test_a_chest_with_no_row_and_a_row_with_no_chest_are_said(tmp_path):
     assert [(f[0], f[1].split()[1]) for f in rules.judge(P, {"empty", "stands"})] == [("stands", "GONE"), ("empty", "NEW")]
 
 
+def test_a_row_of_an_emptied_rooms_missing_chest_is_said(tmp_path):
+    """2026-12-25: Gideon's EelSeller room, a copied cell emptied for the kit's walls, had two rows of chests laid again."""
+    d, b = place(tmp_path, containers=[{"ref": "LAYGONE", "space": "Shop", "security": "S0", "tier": "T1", "items": []}])
+    room = tmp_path / "newworld/places/p/spaces/Shop"
+    room.mkdir(parents=True)
+    (room / "refs.jsonl").write_text(json.dumps({"id": "OTHER", "base": "x"}) + "\n")
+    for cut, n in (({"empty": True}, 1), ({}, 0)):      # a room carried whole has its source's own chests, not in our rows
+        (room / "space.json").write_text(json.dumps({"copy_of": "Skyrim.esm/X", "cut": cut}))
+        assert len(rules.stands(rules.Place("p", tmp_path / "newworld/places", W(), d, b))) == n
+
+
 def test_an_owed_break_is_said_and_its_row_fails_once_cured(tmp_path, monkeypatch):
     f = ("arms", "trader p.a", BONE, "why")
     row = {"key": rules.owed_key(f), "rule": f[0], "holder": f[1], "item": f[2], "why": f[3]}
@@ -178,3 +189,12 @@ def test_a_thing_of_ours_worth_taking_with_no_row_is_said(tmp_path, monkeypatch)
     (tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl").write_text("".join(json.dumps(dict(r, layer="place", kind="clutter")) + "\n" for r in lie))
     P = rules.Place("p", tmp_path / "newworld/places", W(), d, b)
     assert [f[1] for f in rules.judge(P, {"laid"})] == ["laid NEW in exterior"]
+
+
+def test_a_landing_is_stopped_by_what_the_build_stops_on_and_never_by_mains(tmp_path, monkeypatch):
+    from tools.places import lanecheck
+    was, now = ("stands", "container A in Hut", "", "gone"), ("owned", "loose B in Hut", "", "no such household")
+    monkeypatch.setattr(rules, "judge", lambda P, only: [was, now] if P.dir.parent == rules.PLACES else [was])
+    monkeypatch.setattr(lanecheck, "merge_base", lambda base: "m")
+    monkeypatch.setattr(lanecheck, "export_base", lambda pid, mb, tmp: tmp / "newworld/places")
+    assert rules.stops("p", "origin/main", W()) == [rules.say(now)] and rules.STOPS <= set(rules.RULES)

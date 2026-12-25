@@ -121,7 +121,7 @@ class Place:
         out = set()
         for f in (self.dir / "spaces").glob("*/space.json"):
             s = json.loads(f.read_text())
-            if s.get("copy_of") or s.get("source_cell") or s.get("source"):
+            if (s.get("copy_of") or s.get("source_cell") or s.get("source")) and not (s.get("cut") or {}).get("empty"):   # (an emptied copy holds our things alone)
                 out.add(f.parent.name)
         return out
 
@@ -533,6 +533,10 @@ RULES = {f.__name__: f for f in (useful, food, province, offered, arms, worth, a
                                  alike, ceiling, budget, people, held, locks, owned, stands, empty, laid, reward, script)}
 
 
+# the two rules the place's build itself stops on (plan.py): asked of a changed place at every landing, on trial or not
+STOPS = {"owned", "stands"}
+
+
 def judge(P: Place, only: set[str] | None = None) -> list[tuple[str, str, str, str]]:
     """(rule, holder, item, what is wrong) for every break of the place's rows."""
     return [(n, *f) for n, rule in RULES.items() if P.doc and (only is None or n in only) for f in rule(P)]
@@ -591,7 +595,25 @@ def quest_rewards(forms: Path = ROOT / "newworld" / "story" / "quests") -> list[
     return out
 
 
+def stops(pid: str, base: str, w=None) -> list[str]:
+    """What the build would stop on in the place's stock rows (STOPS) that it did not at the merge base with `base`."""
+    import tempfile
+
+    from tools.places import lanecheck
+    now = judge(Place(pid, PLACES, w), STOPS)
+    if not now:
+        return []
+    with tempfile.TemporaryDirectory(prefix="stock-stops-") as tmp:
+        was = {f[:3] for f in judge(Place(pid, lanecheck.export_base(pid, lanecheck.merge_base(base), Path(tmp)), w), STOPS)}
+    return [say(f) for f in now if f[:3] not in was]
+
+
 def main(argv: list[str]) -> int:
+    if "--stops" in argv:      # --stops <base ref> <place>...
+        base, *pids = argv[argv.index("--stops") + 1:]
+        bad = [f"FAIL {pid}: {f}" for pid in pids for f in stops(pid, base, _world())]
+        print("\n".join(bad) or f"stock the build takes: ok ({', '.join(pids)})")
+        return 1 if bad else 0
     if "--table" in argv:
         for n, rid, how in TABLE:
             print(f"{n:>2}  {rid}: {how}")

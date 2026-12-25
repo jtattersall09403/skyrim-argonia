@@ -99,7 +99,9 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
 - What a person sells, wears, stores or leaves lying keeps the owner's 34 rules on stock (**stock**): `python -m
   tools.places.stock.rules <place>` judges the stock source's own rows in seconds, with no built place, and names the rule, the
   holder, the item and the cure (`--table`: what judges each of the 34, and why four cannot be judged by a tool). Its rule `owned` is the build's
-  own rule of ownership (`tools/places/stock/owners.py`), so an owner the build would stop on fails here first. The lane check
+  own rule of ownership (`tools/places/stock/owners.py`), so an owner the build would stop on fails here first, and its
+  rule `stands` finds a row whose chest is gone or opens for nobody, which stops it too: `make land` asks these two of each
+  place whose stock, people or things changed, under the blackout trial as well (`stock.rules --stops origin/main <place>`). The lane check
   runs it for a change to the place's stock source, people source, people or refs, `make land` runs it at every place for a change to
   a rule or a scale, and the built stock check runs it after landing. A new break fails; one main already has is main's; one that waits
   on another step is a row of the place's `stock_owed.jsonl`, and a row whose break is gone fails until it is deleted.

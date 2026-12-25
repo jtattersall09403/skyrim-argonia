@@ -96,6 +96,34 @@ def test_a_first_landing_or_a_new_cell_runs_the_whole_draft_check_even_under_the
     assert G.owes_whole_check(["newworld/places/mound/spaces/exterior/refs.jsonl"], "base")["mound"].endswith("1,0")
 
 
+def test_what_stops_a_places_build_is_asked_even_under_the_trial(tmp_path, monkeypatch):
+    """2026-12-24: a stock row on a table, an owner no table has each passed the trial's
+    lane check and stopped the play machine's update an hour in."""
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    monkeypatch.delenv("ARGONIA_BLACKOUT_AUDIT", raising=False)
+    r = tmp_path / "r"; r.mkdir(); lane(r)
+    monkeypatch.setattr(G, "REPO", r)
+    monkeypatch.setattr(G, "makers", lambda paths, own: True)
+    monkeypatch.setattr(G, "whole_checks", lambda paths, base: True)
+    monkeypatch.setattr(B, "build", lambda repo=None: (True, "built"))
+    ran, red = [], []
+    monkeypatch.setattr(G, "step", lambda name, cmd, cure, **k: name == "no-assets guard" or (ran.append(cmd), not red)[1])
+    B.main(["on"])
+
+    def lay(path, text="{}\n"):
+        ran.clear()
+        (r / path).parent.mkdir(parents=True, exist_ok=True); (r / path).write_text(text)
+        git(r, "branch", "-f", "base", "HEAD"); git(r, "add", "-A"); git(r, "commit", "-qm", path)
+        return G.main(["--base", "base"])
+    assert lay("newworld/places/mound/place.json") == 0 and ran == []
+    assert lay("newworld/sources/stock/places/mound.json") == 0 and ran[0][-3:] == ["--stops", "base", "mound"]
+    for f in ("people.jsonl", "spaces/Hut/refs.jsonl"):
+        assert lay(f"newworld/places/mound/{f}") == 0 and [c[-1] for c in ran] == ["mound"], f
+    assert lay("newworld/places/mound/promises.jsonl") == 0 and ran == []
+    red.append(1)
+    assert lay("newworld/sources/stock/places/mound.json", '{"loose": []}\n') == 1
+
+
 def maker_lane(tmp_path, monkeypatch):
     """A lane that changed a people source, in a repo whose maker copies the source into its table."""
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))

@@ -308,6 +308,17 @@ def stocked(paths: list[str]) -> list[str]:
     return sorted(p for p in pids if (REPO / "newworld/sources/stock/places" / f"{p}.json").exists())
 
 
+def stock_stops(paths: list[str], base: str) -> bool:
+    """A place whose stock, people or things changed, asked the build's own two questions of its stock rows (whose each
+    thing is, and whether each chest stands and opens), on trial or not: either stops the place's plan, and the play
+    machine's update with it (Gideon 4229947b0, Helstrom 4bf0b56eb, 2026-12-24)."""
+    rows = [p for p in paths if p.startswith(("newworld/sources/stock/places/", "newworld/sources/people/"))
+            or p.startswith("newworld/places/") and p.endswith(("/people.jsonl", "/refs.jsonl"))]
+    pids = sorted(set(stocked(rows)) | {p for p in places_of(rows) if (REPO / "newworld/sources/stock/places" / f"{p}.json").exists()})
+    return not pids or step(f"stock the build takes ({', '.join(pids)})", [_py(), "-m", "tools.places.stock.rules", "--stops", base, *pids],
+                            "each FAIL names the row: give it an owner the build knows, or a chest that stands there and opens (place-stock)")
+
+
 def stands_changed(paths: list[str]) -> bool:
     """The rule of what a trader shows, or a trader's list: judged at every drafted place's stands, not only the
     changed places (a rule added unswept left a stand red on main until the place was next touched)."""
@@ -950,7 +961,7 @@ def blackout_gate(a, paths: list[str]) -> int:
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
         ok = good
     if ok and a.base and not a.paths:
-        ok = whole_checks(paths, a.base)
+        ok = stock_stops(paths, a.base) and whole_checks(paths, a.base)
     head = _git("rev-parse", "HEAD")
     whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
     skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [
