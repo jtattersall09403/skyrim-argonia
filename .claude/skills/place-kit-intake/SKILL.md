@@ -490,7 +490,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    dark zigzag: one that our rows raised out of the province's water goes back under it, and one of the province's own dry
    ground stays dry, worn no lower than 48 units over the water. Without `--write` it is the check (no group of 16
    squares over 45 degrees, no crest, no strip of ours, no strip of the province's that this tool's own rows wore low:
-   take the entries it prints out of `land.jsonl` and run it again). Run it before
+   take the entries it prints out of `land.jsonl` and run it again). Then look down on each shore a player walks beside: a
+   sheer lip that runs aslant shows the water's edge as a stair of square steps, and `--lay X,Y,RADIUS --write` lays it
+   back round that spot, no dry vertex under the water and none wet raised; the plain run after it settles the ends. Run it before
    the walking mesh, then steps 9 and 10 again for the plants that stood on the lowered ground, and look at each bank a
    road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at
    the edge and grass above it (`look <place> paint`, clear of the roads).

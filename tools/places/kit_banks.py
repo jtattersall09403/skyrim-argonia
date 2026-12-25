@@ -15,6 +15,10 @@ of the province's water: its edge is a zigzag. Ground that is the province's own
 rows did to it: a crest of it that is a strip is worn to CREST over the water, no lower, which is neither a crest nor a
 low strip. Before it writes, the run judges its rows by the draft check's rule (`kit_land.crossings`) and writes none
 where one breaks it.
+A sheer shore that runs aslant to the land's squares draws its water line as a stair of straight steps, because the line
+clings to the wet vertices below a high lip. Where a player sees one, `--lay X,Y,RADIUS --write` lays the lip back round that
+spot: the dry vertices beside the water come down to the depth beside them, so the line runs through the middle of its squares.
+No dry vertex goes under and no wet one is touched.
 Each cell goes to the place that writes it already, else to the first place named. A clone with no world reads the land as
 tools.places.kit_land does. Exit 1 while a group of LEFT or more
 or a crest stands, or a strip of either kind: ours, or the province's own that rows of this tool wore low (take those entries
@@ -37,6 +41,7 @@ DRY = 8.0                          # the least a shore is worn to: a step over t
 ROUNDS = 12
 STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
 CREST, SHORE = 48.0, 384.0
+LOW = 16.0                          # a laid shore's first dry vertices over the water: as far over it as the bed beside them is under
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
 HILL = "the hill beside the fort cut back to a slope no steeper than its own"      # the country's hill where a kit's cut ends in it
 
@@ -111,6 +116,18 @@ def worn(A: np.ndarray, near: np.ndarray, least: np.ndarray | float = DRY) -> np
     return np.minimum(np.floor((C - A) / 8) * 8, 0)           # down, so that a strip at CREST is no crest: under a step below `least`
 
 
+def laid_back(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
+    """The change (0 or less, in steps of 8) that lays the dry shore within `spot` back from the water at PITCH, its first
+    vertices LOW over it, and never under it."""
+    from scipy import ndimage as nd
+    wet = A < WATER
+    if not wet.any():
+        return np.zeros(A.shape)
+    d = nd.distance_transform_edt(~wet) * STEP
+    top = np.maximum(WATER + LOW, WATER + LOW + math.tan(math.radians(PITCH)) * (d - STEP))
+    return np.where(~wet & spot & (near >= APRON) & (top < A), np.floor((top - A) / 8) * 8, 0.0)
+
+
 def strips(A: np.ndarray) -> np.ndarray:
     """The dry vertices of strips no wider than two vertices, water on both sides."""
     dry = A >= WATER
@@ -175,8 +192,9 @@ def shore(A: np.ndarray, near: np.ndarray, own: np.ndarray, pick: np.ndarray | N
         least = np.where(low, CREST, least)
 
 
-def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
-    """(heights, units to the nearest kit piece, first column, first row, cell -> its place) round the places."""
+def ground(places: list[str], rocks: bool = True) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
+    """(heights, units to the nearest kit piece, first column, first row, cell -> its place) round the places. `rocks`: count
+    the kit's loose rocks as pieces; a shore is laid back among them, and the seat check tells of one left in the air."""
     from scipy import ndimage as nd
 
     L = own_land()
@@ -186,6 +204,8 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
         f = K.model_file(r, table)
         if f not in geo:
             geo[f] = K.spread(K.faces(K.once(f)[1])[0].astype("f8"), 1.2)[0]
+        if not rocks and "Rock" in f.name:
+            continue
         q = (geo[f] @ (K.turn(*r["rot"]) * r["scale"]).T * UNITS + r["pos"])[:, :2]
         pts.append(np.unique(np.round(q / STEP).astype(int), axis=0))
     P = np.concatenate(pts)
@@ -227,9 +247,10 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("places")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--lay", metavar="X,Y,RADIUS", help="lay the sheer shore round this spot back, and do nothing else")
     a = ap.parse_args(argv)
     places = a.places.split(",")
-    A, near, x0, y0, held = ground(places)
+    A, near, x0, y0, held = ground(places, rocks=False) if a.lay else ground(places)
     found = groups(A, near)[1]
     s = slopes(A)
     for q in sorted(found, key=len, reverse=True):
@@ -258,9 +279,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(low)} vertices of the province's own dry strips that this tool's rows wore low. Take their entries out of the rows of "
               "land.jsonl that say `the hill's cliff at the water's edge`, in each cell that holds them, and run again: "
               + "; ".join(f"cell {c[0]},{r[0]} vertex {r[1]},{c[1]}" for r, c in zip(at[::2], at[1::2])))
-    if not a.write or not (found or len(sharp) or len(thin)):
+    if a.lay:
+        X, Y, reach = map(float, a.lay.split(","))
+        j, i = np.mgrid[0:A.shape[0], 0:A.shape[1]]
+        D = laid_back(A, near, np.hypot((i + x0) * STEP - X, (j + y0) * STEP - Y) <= reach)
+        if not a.write or not D.any():
+            print(f"{int((D < 0).sum())} vertices to lay back, by up to {-D.min():.0f}")
+            return 0
+    elif not a.write or not (found or len(sharp) or len(thin)):
         return int(bool(len(sharp)) or bool(len(thin)) or bool(len(low)) or any(len(q) >= LEFT for q in found))
-    D = settled(A, near, own)
+    else:
+        D = settled(A, near, own)
     after = groups(A + D, near)[1]
     print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
           f"{max(map(len, after), default=0)} squares, and {int((left := crests(A + D, near)[1]).sum())} crests")
