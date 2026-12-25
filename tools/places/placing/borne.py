@@ -1,4 +1,7 @@
-"""What a player can take lies on something solid: `placing borne <place> [--rooms A,B]`.
+"""What a player can take lies on something solid: `placing borne <place> [--rooms A,B] [--settle]`.
+
+`--settle` lays each thing that would come down SETTLE or less, on a shelf made again since it was laid, where it comes to rest, and
+writes only those rows; one that would sink into what is drawn there, or falls farther, is said and stays for its room's next run.
 
 A thing is drawn on what is drawn under it and the game holds it by what is solid there, and the two differ: a sill's stone is
 drawn to its front edge and is solid only from twelve units in, a basket's rim is drawn and its hollow is not solid. Nothing holds a loose thing up by
@@ -14,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 DROP = 0.08        # m: a fall no player sees; a small model is solid to within this of what is drawn
+SETTLE = 0.25      # m: a jar stood a little over its board; farther is another shelf, which its room's run chooses
 NEAR = 6.0         # m: another piece whose origin is farther off than its own reach and this bears nothing here
 GRID = 7           # rays a side over a thing's foot
 
@@ -26,6 +30,19 @@ def solid(base: str):
     m = (catalogue().get(base) or {}).get("model")
     try:
         t = _collision_tris(m) if m else None
+    except (OSError, ValueError, KeyError, IndexError, AttributeError, SystemExit):
+        return None
+    return None if t is None or not len(t) else np.asarray(t, float).reshape(-1, 3, 3)
+
+
+@lru_cache(maxsize=None)
+def drawn(base: str):
+    """A base's drawn triangles in its own units, or None."""
+    from tools.places.draft_bundle import catalogue
+    from tools.places.look import outline
+    m = (catalogue().get(base) or {}).get("model")
+    try:
+        t = outline.model_tris(m) if m else None
     except (OSError, ValueError, KeyError, IndexError, AttributeError, SystemExit):
         return None
     return None if t is None or not len(t) else np.asarray(t, float).reshape(-1, 3, 3)
@@ -46,8 +63,8 @@ def drop(thing: np.ndarray, under: np.ndarray) -> float:
     return float(down.min())
 
 
-def unborne(rows: list, only=None) -> list:
-    """[(row, how far it falls)] of the loose things of a space with nothing solid under them."""
+def unborne(rows: list, only=None, by=None) -> list:
+    """[(row, how far it falls)] of the loose things of a space with nothing solid under them (`by=drawn`: nothing drawn)."""
     from scipy.spatial import cKDTree
 
     from tools.places import xform
@@ -62,7 +79,7 @@ def unborne(rows: list, only=None) -> list:
 
     @lru_cache(maxsize=None)
     def tris(i):
-        t = solid(rows[i]["base"])
+        t = (by or solid)(rows[i]["base"])
         if t is None:
             return None
         M = np.asarray(xform.matrix(rows[i]["pos"], rows[i].get("rot") or [0, 0, 0], rows[i].get("scale") or 1.0), float)
@@ -105,6 +122,35 @@ def falling(refs: dict, stand: list) -> dict:
                        "lies where its shelf is drawn and not solid" for k, d in got.items()})
 
 
+def settle(rows: list) -> tuple[dict, list]:
+    """({id: how far down it is laid}, [the rows left as they are]): the lowest first, since what stands on one comes down with it.
+    `rows` are moved where they lie."""
+    down: dict = {}
+    for _ in range(4):
+        bad = sorted(unborne(rows), key=lambda q: q[0]["pos"][2])
+        seen = {r["id"]: d for r, d in unborne(rows, {r["id"] for r, _d in bad}, by=drawn)}      # nothing drawn is in the way of so much
+        go = [(r, d) for r, d in bad if d <= SETTLE and seen.get(r["id"], 0.0) > d - 0.03]
+        if not go:
+            return down, bad
+        for r, d in go:
+            r["pos"][2] = round(r["pos"][2] - d * 70, 2)
+            down[r["id"]] = down.get(r["id"], 0.0) + d
+    return down, unborne(rows)
+
+
+def _written(f: Path, rows: list, down: dict) -> None:
+    """Only the heights of the rows moved, each line else as it stands."""
+    now, out = {r["id"]: r for r in rows if r["id"] in down}, []
+    for line in f.read_text().splitlines():
+        was = json.loads(line) if line.strip() else {}
+        if was.get("id") in now:
+            for sep in ((",", ":"), (", ", ": ")):
+                line = line.replace(json.dumps(was["pos"], separators=sep), json.dumps(now[was["id"]]["pos"], separators=sep))
+            assert json.loads(line)["pos"] == now[was["id"]]["pos"]
+        out.append(line)
+    f.write_text("\n".join(out) + "\n")
+
+
 def main(argv: list[str]) -> int:
     root, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", 0
     rooms = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None
@@ -112,6 +158,11 @@ def main(argv: list[str]) -> int:
         if f.parent.name == "exterior" or rooms and f.parent.name not in rooms:
             continue
         rows = [r for r in map(json.loads, f.read_text().splitlines()) if r.get("pos") and r.get("base") and not r.get("removed")]
+        if "--settle" in argv:
+            down, _ = settle(rows)
+            if down:
+                _written(f, rows, down)
+                print(f"{f.parent.name}: {len(down)} laid down where they come to rest", flush=True)
         for r, d in unborne(rows):
             hits += 1
             print(f"{f.parent.name} {r['id']} {r['base']} at {[round(v) for v in r['pos']]}: nothing solid is under it" + (f" for {d * 100:.0f} cm" if np.isfinite(d) else "") + f" ({r.get('why')})", flush=True)

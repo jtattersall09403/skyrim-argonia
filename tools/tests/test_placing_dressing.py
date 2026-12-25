@@ -177,3 +177,30 @@ def test_goods_are_laid_only_where_a_top_is_solid():
         g.on_solid(Rack(tris))
         x = (np.nonzero(np.isfinite(g.h))[0] + g.lo[0] + 0.5) * lay.CELL
         assert bool(len(x)) is left and (not left or x.max() < 0.01)
+
+
+def test_a_jar_over_its_new_shelf_is_laid_down_and_never_into_what_is_drawn(monkeypatch):
+    import numpy as np
+
+    from tools.places import draft_bundle
+    from tools.places.placing import borne, hung
+    from tools.places.placing.geom import box
+
+    def b(z0, z1, w):
+        return np.asarray(box(-w, -w, z0, w, w, z1), float).reshape(-1, 3, 3)
+    solids = {"jar": b(0, 10, 4), "shelf": b(0, 60, 30)}
+    looks = {"jar": b(0, 10, 4), "shelf": b(0, 60, 30)}
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: {"jar": {"type": "MISC"}, "shelf": {"type": "STAT"}})
+    monkeypatch.setattr(hung, "_reach", lambda base: 50)
+
+    def rows():
+        return [dict(id="s", base="shelf", pos=[0, 0, 0]), dict(id="j", base="jar", pos=[0, 0, 70.0], layout="x")]
+    monkeypatch.setattr(borne, "solid", lambda base: solids[base])
+    monkeypatch.setattr(borne, "drawn", lambda base: looks[base])
+    got = rows()
+    down, left = borne.settle(got)
+    assert abs(got[1]["pos"][2] - 60) < 0.5 and list(down) == ["j"] and not left
+    looks["shelf"] = b(0, 70, 30)                 # a board drawn where nothing is solid: the jar would sink into it
+    got = rows()
+    down, left = borne.settle(got)
+    assert not down and got[1]["pos"][2] == 70 and len(left) == 1
