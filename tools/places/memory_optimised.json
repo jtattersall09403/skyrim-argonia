@@ -142,5 +142,33 @@
   "before": "0.90 GB, 186 s (64 cells)",
   "after": "0.75 GB, 51 s (64 cells)",
   "source": "tools/tests/test_navmesh_placed.py test_a_build_cut_short_takes_up_where_it_was_and_holds_no_row_whole"
+ },
+ "tools.places.placing": {
+  "date": "2026-12-25",
+  "what": "a room's survey stands a bit a cube and keeps its plans of the air packed (survey.Grid, Plan); the batch of the same day places a room in a process that ends with it (5730e40740). Highwater's Cavern, 877 million cubes, surveyed alone",
+  "before": "2,734 MB, 71 s of processor (its grid 836 MB); three Gideon rooms 1,404 MB, 162 s",
+  "after": "863 MB, 33 s of processor (its grid 105 MB); three Gideon rooms 893 MB, 133 s",
+  "source": "the same surfaces, faces and heights by hash; tools/tests/test_placing_survey.py, test_placing_cost.py"
+ },
+ "tools.places.placing.run": {
+  "date": "2026-12-25",
+  "what": "the room's survey, as the row tools.places.placing says: it is the same Space",
+  "before": "the survey of Highwater's Cavern 2,734 MB",
+  "after": "863 MB",
+  "source": "as tools.places.placing"
+ },
+ "places lanecheck": {
+  "date": "2026-12-25",
+  "what": "the rooms rule lets go of each room's shell, posed pieces and floors before the next (rooms_rest.release); the doors rule reads the makers' arrivals once for every place, kept by their files (arrivals.makers_arrivals), where it parsed 69 source bundles for each of their 621 spaces, twice",
+  "before": "eight Gideon rooms held 1,258 MB at their end and grew with each (61 rooms: 3.9 GB); the doors rule 125 s of processor, most of it the arrivals",
+  "after": "the eight rooms hold 409 MB at their end, the largest 1,148 MB while judged; the arrivals 2 s, 0.01 s once kept",
+  "source": "the same findings, file for file; tools/tests/test_places_rooms_rest.py, test_places_draft_doors.py"
+ },
+ "tools.places.lanecheck": {
+  "date": "2026-12-25",
+  "what": "the same check, as the row places lanecheck says",
+  "before": "eight Gideon rooms held 1,258 MB at their end and grew with each (61 rooms: 3.9 GB); the doors rule 125 s of processor, most of it the arrivals",
+  "after": "the eight rooms hold 409 MB at their end, the largest 1,148 MB while judged; the arrivals 2 s, 0.01 s once kept",
+  "source": "the same findings, file for file; tools/tests/test_places_rooms_rest.py, test_places_draft_doors.py"
  }
 }

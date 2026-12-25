@@ -76,3 +76,29 @@ def test_a_swapped_piece_cuts_no_deeper_than_its_makers_own_is_the_makers(tmp_pa
     got = rooms_rest._not_its_makers(Sc, [cut("new", "floor", 10.5), cut("new", "floor", 14.0), cut("new", "sack", 9.0),
                                           cut("ours", "floor", 5.0)])
     assert [(c["into"], c["depth"]) for c in got] == [("floor", 14.0), ("sack", 9.0), ("floor", 5.0)]
+
+
+def test_a_room_judged_lets_go_of_its_shell_before_the_next(monkeypatch, tmp_path):
+    """Sixty rooms' shells stood in memory to the end of Gideon's check (3.9 GB, 2026-12-25): each goes with its room, and
+    the small models the next room asks for too stay."""
+    import numpy as np
+
+    from tools.places import rooms_rest, shape, use_space
+    from tools.places.look import outline
+    seen = []
+
+    def judged(place, space, places=None):
+        seen.append(sum(t.nbytes for t in outline._TRIS.values()))
+        outline._TRIS[f"kit/{space}.nif"] = np.zeros((30_000, 3, 3))
+        use_space._FLOOR[space] = shape._POSED[space] = shape._SORTED[space] = 1
+        return [space]
+    monkeypatch.setattr(outline, "_TRIS", {"chair.nif": np.zeros((9, 3, 3))})
+    for m, k in ((use_space, "_FLOOR"), (shape, "_POSED"), (shape, "_SORTED")):
+        monkeypatch.setattr(m, k, {})
+    monkeypatch.setattr(rooms_rest, "room_faults", judged)
+    for r in "abc":
+        (tmp_path / "p" / "spaces" / r).mkdir(parents=True)
+        (tmp_path / "p" / "spaces" / r / "refs.jsonl").write_text("")
+    assert rooms_rest.place_faults("p", tmp_path) == ["a", "b", "c"]
+    assert set(seen) == {9 * 9 * 8} and list(outline._TRIS) == ["chair.nif"]
+    assert not use_space._FLOOR and not shape._POSED and not shape._SORTED
