@@ -34,6 +34,7 @@ def by_a_stair(at, ways) -> bool:
 OPEN_SHELF = (1.2, 2.15)       # m over its floor: a board with the open roof over it is a shelf here; lower it is a ledge or a rail, higher a lintel
 
 
+LEDGE = 0.2          # m as read in cells, up to two of them over: a pier's or a wall's own ledge, a string course, a frame's edge (Skyrim's shallowest shelf board is 0.26 deep)
 BORNE = 0.02         # m: how far under a drawn top its solid may be and still bear what lies there
 
 
@@ -102,7 +103,7 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
         step = mid + f * (deep / 2 + 0.35)
         if not any(LOW < z - fz < HIGH and len(fp) and np.linalg.norm(fp - step, axis=1).min() < REACH for fz, fp in floors):
             continue
-        if head == HEAD[1] and deep < 0.15:         # a string course or a frame's edge
+        if deep < LEDGE:
             continue
         if len(cells) * STEP * STEP < 0.5 * wide * deep:        # an edge that runs round something, no board
             continue
