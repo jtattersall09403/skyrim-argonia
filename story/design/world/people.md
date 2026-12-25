@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 448 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 452 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -285,6 +285,15 @@ The person table holds 448 people. They are the people of the drafted places, gi
 | Jeeta-Sakka | male Argonian, guard | Hesseth's (levy) | the Unbound's hired warband, day watch at the longhouse fire; keeps the key to the cage | Poor | He is the hired Naga who stands at the fire by the longhouse and carries the key to the cage at the camp's edge. He took the Unbound's coin first and talked the others into it. | <!-- person:tribal-camp-m2-m68.7PPTW3WSTPDPAZ05VNAD6T0165 -->
 | Mazh-Teel | female Argonian, guard | Hesseth's (levy) | the Unbound's hired warband, night watch | Poor | She guards the jars by night for the Unbound's coin. She once took tolls on the road from Stormhold to Helstrom and misses the travellers more than the coin. | <!-- person:tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1 -->
 | Vuxalt | male Argonian, resident | Hesseth's (elder) | keeps the bone shrine to Sithis | Poor | He is the oldest of the camp and keeps the shrine of bones to Sithis. Old as he is, he takes up his bone knife against any stranger who comes near. He says the jars bring nothing good and takes his share of the coin all the same. The jars bring nothing good to the camp, though he takes his share of the coin. Vuxalt keeps the bone shrine and holds that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to keep quiet about it. | <!-- person:tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY -->
+
+## Marshgate Watch (Hatandros Bight)
+
+| Name | Who | Household | Trade | Means | What the data says of them |
+|---|---|---|---|---|---|
+| Tarneeth | male Argonian, guard | Tarneeth's (head) | sergeant of the garrison at Marshgate Watch | Modest | His grandmother swam under this hedge with a shackle on one ankle and got to the other side, and he has turned down two better posts since he asked for this one. He has written to the captain at Fort Thornmoth about one of his own wardens and a guard at the fort who takes pay for a covered cart, and the letter is still locked in the chest. Covered carts come down from the salt pans at Coldbrine a few times in a month, and the fort has waved them through before they reach him. The carters say that it is salt. Salt does not need four guards. | <!-- person:outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA -->
+| Chuna-Lei | female Argonian, guard | Tarneeth's (levy) | warden of the garrison at Marshgate Watch, at the bar from midnight to noon | Poor | She has the bar from midnight and has done two turns here in a row. A new warden is on his way from the fort to take her place, and she is going home to her village to lay her eggs by its tree. Pip-Tzar comes down from Fort Thornmoth next week for his first turn here. She has heard that he has packed already. | <!-- person:outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD -->
+| Dezeem | female Argonian, guard | Tarneeth's (levy) | warden of the garrison at Marshgate Watch, who cooks and catches the crabs | Poor | She has been at the post longer than any of them, does the cooking, and feels for crabs among the roots in the channel. The spare mat was her idea, and so was the wet cloth over any shackle that she has to work beside. The bread from Arorha was two days late, because the boy who brings it saw a crocodile lying across the shore road by the lake and waited for it to go. | <!-- person:outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE -->
+| Jaxeel | male Argonian, guard | Tarneeth's (levy) | warden of the garrison at Marshgate Watch, at the bar from noon to midnight | Poor | The smugglers have paid him for three years to be looking at the road when a boat goes under the bridge, since a bad season for his mother's eel traps. He sinks the money in a box at the foot of the knotted rope and has spent none of it. The sergeant taught him to stand a watch, and has stopped joking with him. | <!-- person:outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C -->
 
 ## Thorn (Arnesian Jungle)
 

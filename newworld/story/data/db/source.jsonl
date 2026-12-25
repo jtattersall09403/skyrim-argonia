@@ -159,6 +159,7 @@
 {"id":"cite-person-ysan-sgb0prqh1r828fkyckve2nvmz6","kind":"dossier","title":"person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6","locator":"person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6"}
 {"id":"cite-person-ysan-vpsd8behapexezt2de9z4s3004","kind":"dossier","title":"person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004","locator":"person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004"}
 {"id":"cite-person-ysan-w3he4pv1mjwmj51r2bazg1zkqg","kind":"dossier","title":"person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG","locator":"person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG"}
+{"id":"cite-place-encounter-outpost-29-m66-3","kind":"dossier","title":"place_encounter:outpost-29-m66/3","locator":"place_encounter:outpost-29-m66/3"}
 {"id":"cite-place-give-balormaak-2","kind":"reasoning","title":"place_give:balormaak/2","locator":"place_give:balormaak/2"}
 {"id":"cite-place-give-farm-m6-m64-1","kind":"reasoning","title":"place_give:farm-m6-m64/1","locator":"place_give:farm-m6-m64/1"}
 {"id":"cite-place-give-farm-m6-m64-6","kind":"reasoning","title":"place_give:farm-m6-m64/6","locator":"place_give:farm-m6-m64/6"}
@@ -230,6 +231,8 @@
 {"id":"cite-place-give-jal-veesa-7","kind":"reasoning","title":"place_give:jal-veesa/7","locator":"place_give:jal-veesa/7"}
 {"id":"cite-place-give-jal-veesa-8","kind":"reasoning","title":"place_give:jal-veesa/8","locator":"place_give:jal-veesa/8"}
 {"id":"cite-place-give-jal-veesa-9","kind":"reasoning","title":"place_give:jal-veesa/9","locator":"place_give:jal-veesa/9"}
+{"id":"cite-place-give-outpost-29-m66-0","kind":"reasoning","title":"place_give:outpost-29-m66/0","locator":"place_give:outpost-29-m66/0"}
+{"id":"cite-place-give-outpost-29-m66-4","kind":"reasoning","title":"place_give:outpost-29-m66/4","locator":"place_give:outpost-29-m66/4"}
 {"id":"cite-place-give-outpost-m11-m63-0","kind":"reasoning","title":"place_give:outpost-m11-m63/0","locator":"place_give:outpost-m11-m63/0"}
 {"id":"cite-place-give-outpost-m11-m63-5","kind":"reasoning","title":"place_give:outpost-m11-m63/5","locator":"place_give:outpost-m11-m63/5"}
 {"id":"cite-place-give-outpost-m13-m65-0","kind":"reasoning","title":"place_give:outpost-m13-m65/0","locator":"place_give:outpost-m13-m65/0"}

@@ -2,21 +2,61 @@
  "place": "outpost-29-m66",
  "items": {
   "people": {
-   "pct": 90,
-   "why": "four wardens with beds, days, stock and a sheet each",
-   "at": "2026-12-25T05:01:15Z"
+   "pct": 80,
+   "why": "four wardens with beds, days and patrols; walking spots not yet proved on the built floor",
+   "at": "2026-12-25T06:20:55Z"
   },
   "talk": {
    "pct": 90,
-   "why": "all four, the guards' answers and the shared answers, lints 0; lands with the people source",
-   "at": "2026-12-25T05:01:15Z"
+   "why": "written, its checks at 0",
+   "at": "2026-12-25T06:20:55Z"
   },
   "law": {
    "pct": 90,
-   "why": "the Archwardens' foreign law: a fine and no cell; its crime, guard and town rows are laid",
-   "at": "2026-12-25T05:01:15Z"
+   "why": "fines only, no cell",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "outside": {
+   "pct": 85,
+   "why": "its pieces, water edge, boat, bar and basket stand; not yet seen as built by a reader",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "rooms": {
+   "pct": 85,
+   "why": "its one room is the wardens' house, open to the outside, taken in whole",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "furnishing": {
+   "pct": 85,
+   "why": "beds, chest, jars, hearth and pot placed by code; no reader yet",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "stock": {
+   "pct": 80,
+   "why": "possessions, the sergeant's chest and the bribe box filled; not yet proved in the built files",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "quests": {
+   "pct": 70,
+   "why": "the sergeant, his letter's chest and the bar stand; not yet checked as built",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "ground": {
+   "pct": 85,
+   "why": "written and matched to Thorn's edge",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "records": {
+   "pct": 80,
+   "why": "record, needs and ties brought to what is built; six lines still to answer",
+   "at": "2026-12-25T06:20:55Z"
+  },
+  "build": {
+   "pct": 20,
+   "why": "first build of the place is running",
+   "at": "2026-12-25T06:20:55Z"
   }
  },
- "at": "2026-12-25T05:01:15Z",
- "by": "people and talk"
+ "at": "2026-12-25T06:20:55Z",
+ "by": "place-drafter marshgate"
 }
