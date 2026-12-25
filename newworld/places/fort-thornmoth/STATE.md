@@ -4,7 +4,7 @@
 `build/fort-thornmoth` at 7a2c6ab3 (namespace `thornmoth`, keys 0F6000 on; staged by `kit_stage` from the kit's own draft).
 
 **Done.** The outside (209 pieces, 508 plants on our ground, fires, night windows, 14 occlusion planes, street squares) and its ground;
-four rooms (barracks, bond house, arms store, captain's house with the room over the east gate), their nine doors paired, about 400
+four rooms (barracks, bond house, arms store, captain's house with the room over the east gate), their nine doors paired, about 450
 things placed from the builder's lists with goods on solid shelves; five outdoor spaces (yard, toll, west gate, wall walk, jetty); beds
 for all ten people; the gaol (sentence in the dry cell, three gates hung shut under Adept locks); the lent bed; the locked store with
 the taken moon sugar; the workbench and the grindstone in the smith's shelter.
@@ -32,3 +32,6 @@ building). The ends of some rails meet the arch stones. From the one reader's si
 masonry, flames drawn as hard teardrops, lashings standing off the beams, tulips along the toll road, bunting without hooks,
 kerb stones a little clear of a slope. Not faults once measured: the stolen goods chest stands beside the cell gate, not over it;
 the ruined wall stands beside the toll road.
+
+**Checks (25 December).** Whole built check PASS at 15:54Z; the lane check of every later change PASS. Owed lists all empty.
+Figures: built place 90; everything else 100 apart from the play machine's update, which is the lead's.

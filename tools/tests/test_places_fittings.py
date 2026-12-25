@@ -11,10 +11,10 @@ def test_fitting_paired_and_unlit_form():
     assert not got["b"]["lit_form"] and got["b"]["light"] is None
 
 
-def test_kit_window_bays_stairs_roofs_and_barges_are_not_fittings():
+def test_kit_window_bays_stairs_roofs_barges_and_bushes_are_not_fittings():
     names = ["ArgoniaKitGideon_ARGGidochrelight", "ArgoniaKitGideon_ARGGidplasterlightB_81840ef6b",
              "ArgoniaKitGideon_ARGGidashlarlight", "ArgoniaKitGideon_ARGGidWatchFlight", "ArgoniaKitGideon_ARGGidFirebreak2",
-             "ArgoniaKitGideon_ARGGidLighter", "ArgoniaKitGideon_ARGGidWardLights"]
+             "ArgoniaKitGideon_ARGGidLighter", "ArgoniaKitGideon_ARGGidWardLights", "001yellowbush"]
     lamps = ["ArgoniaKitGideon_ARGGidWallLamp", "ArgoniaKitGideon_ARGGidPileLight", "ArgoniaKitGideon_ARGGidProcessionLamp"]
     B = {n: {"edid": n, "model": f"Argonia/Gideon/{n}.nif"} for n in names + lamps}
     refs = [{"id": n, "base": n, "pos": [i * 1000, 0, 0], "space": "exterior"} for i, n in enumerate(names + lamps)]

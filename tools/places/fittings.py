@@ -16,7 +16,7 @@ import re
 from tools.places import life, light_pairs
 from tools.places.draft import lights
 
-NOT_BURNING = re.compile(r"window|lancet|flight|lighter|firebreak|(?:ochre|plaster|brick|ashlar|stone|timber)light|wardlights",
+NOT_BURNING = re.compile(r"window|lancet|bush|flight|lighter|firebreak|(?:ochre|plaster|brick|ashlar|stone|timber)light|wardlights",
                          re.I)
 
 

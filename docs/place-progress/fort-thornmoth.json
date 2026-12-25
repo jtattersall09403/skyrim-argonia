@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T18:30:58Z",
+ "at": "2026-12-25T18:44:38Z",
  "by": "place-drafter acbe",
  "items": {
   "furnishing": {
@@ -78,6 +78,11 @@
    "pct": 100,
    "why": "5 point sounds against 3 wanted (four fires, one landing); no stretch of the ways in lacks small life by day, so no swarm is owed",
    "at": "2026-12-25T18:07:03Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "every fire and lamp glows; 21 of 23 outdoor fittings are matched to a light and the jetty's lamp post carries its light at its head; the last, a wall lamp 435 units from the next, is left without one on purpose; each room has 8 to 11 lights; the light rules find 0",
+   "at": "2026-12-25T18:44:38Z"
   }
  }
 }
