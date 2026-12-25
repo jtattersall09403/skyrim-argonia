@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import functools
 import gzip
 import hashlib
 import itertools
@@ -2600,16 +2601,17 @@ def drawn_ways(people: list[dict]) -> list[list[tuple]]:
     return out
 
 
-def carried_navmesh(mine: list[dict], pid: str, places: Path, ways=()) -> dict:
+def carried_navmesh(mine: list[dict], given: dict, ways=()) -> dict:
     """Write a wholesale place's source navmesh into the shipped cells its footprint touches (place.json
     `wholesale.navmesh: "source"`; docs/design/place-studio.md, Navmesh): inside the footprint the source's own
-    triangles (srcnav.place_carry: carried at the place's one transform, ground vertices on our ground), in its zones
+    triangles (srcnav.place_carry of `given`, what srcnav.carry_inputs takes of the place: carried at the place's one
+    transform, ground vertices on our ground), in its zones
     (what was deleted, moved or added by hand, and what re-grounding made too steep) and round it the generated mesh,
     cut on our cell lines and joined with shared vertices (carrynav). Each changed cell's NVNM is replaced whole and its
     links opened; unlink_one_way and join_seams then join every shipped seam edge for edge, as for a generated place."""
     from tools.places import carrynav as cn
     from tools.places.draft import srcnav
-    g = srcnav.place_carry(pid, places)
+    g = srcnav.place_carry(given)
     region = cn.Region(cn.disk(g["centre"], g["radius"]), g["zones"])
     by_cell = {tuple(n["cell"]): n for n in mine if n["space"] == "exterior"}
     ring = cn.planes(region.outer)
@@ -2660,6 +2662,21 @@ def carried_navmesh(mine: list[dict], pid: str, places: Path, ways=()) -> dict:
         if s["min_area"] is not None:
             st["min_area"] = round(float(min(st["min_area"] or 1e9, s["min_area"])), 2)
     return st
+
+
+def kept_exterior_navmesh(pid: str, touched: set, objects, patched: dict, polylines, work: Path, cleared, walk, shut,
+                          ways, given: dict | None) -> tuple[list[dict], dict]:
+    """The outdoor walking mesh of one place, kept by the content of what it was given and every file it read (rowcache): a
+    change of the place that moves none of it (a person's spot, a package, a plant) keeps it whole. `given`: a wholesale
+    place's own part (srcnav.carry_inputs), which counts by what a walker meets of the place (srcnav.carry_key)."""
+    from tools.places.draft import rowcache, srcnav
+    carry = functools.partial(carried_navmesh, given=given, ways=ways) if given is not None else None
+    return rowcache.cached(
+        f"build-navmesh/{pid}", functools.partial(exterior_navmesh, touched, objects, patched, polylines, work, cleared, carry,
+                                                  walk, shut),
+        args=[sorted(touched), objects, sorted(patched.items()), polylines, cleared,
+              srcnav.carry_key(given) if given is not None else False,
+              ways, walk, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=work)
 
 
 def shipped_differ(ship: set, differ: set) -> set:
@@ -3481,14 +3498,11 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         walk_ext = [r for r in P["walk"] if (r.get("space") or "exterior") == "exterior"]
         touched |= walk_cells(walk_ext)
         if touched:
-            # the costly steps, kept by the content of what they were given and every file they read (rowcache):
-            # a change of the place that moves none of their inputs (a person's spot, a package) reuses them whole
-            from tools.places.draft import rowcache
             objects, tally = collision_objects(S["refs"])
             STEP_TIMES['collision'] = round(time.time() - t0, 1)
             ways = drawn_ways(P["people"])
             polylines = navworld.road_polylines() + [[(x, y, False) for x, y, *_ in p["points"]] for p in P["paths"]] + ways
-            carry = (lambda mine: carried_navmesh(mine, pid, pdir.parent, ways)) if source_navmesh(P) else None
+            carried_own = source_navmesh(P)
             cleared_at = [r["pos"] for r in clear if not r.get("actor")]
             from tools.places import navgroup
             mine_in = {"touched": sorted(touched), "objects": objects, "patched": dict(patched), "polylines": polylines,
@@ -3496,27 +3510,18 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             NAV_INPUTS[0] = mine_in
             if INPUTS_ONLY[0]:   # a neighbour's navmesh inputs alone, for its group's mesh (navgroup)
                 return {"inputs": mine_in}
-            members = [] if carry is not None else navgroup.group(pid, pdir.parent, NAV_RING)
+            members = [] if carried_own else navgroup.group(pid, pdir.parent, NAV_RING)
             shut = (sorted([float(x) for x in d["at"][:3]] for d in mine_in["doors"])   # a kit place's shells are shut
-                    if carry is None and navgroup.is_kit(pdir) else None)
-            def ext_mesh():
-                from tools.places import edits   # the place's people are read only where the mesh asks for them
-                edits.PEOPLE_LAZY = True
-                try:
-                    return exterior_navmesh(touched, objects, patched, polylines, out / "navmesh" / pid, cleared_at, carry,
-                                            walk_ext, shut)
-                finally:
-                    edits.PEOPLE_LAZY = False
+                    if not carried_own and navgroup.is_kit(pdir) else None)
             if members:   # one mesh over the group's union, each cell carried by one member (navgroup)
                 group_store, nav_info, gnotes = group_navmesh(pid, members, mine_in, pdir.parent, out,
                                                               nav_fid(facts["worldspace"]))
                 notes += gnotes
                 ext = []
             else:
-                ext, nav_info = rowcache.cached(
-                    f"build-navmesh/{pid}", ext_mesh,
-                    args=[sorted(touched), objects, sorted(patched.items()), polylines, cleared_at, carry is not None,
-                          ways, walk_ext, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=out / "navmesh" / pid)
+                from tools.places.draft import srcnav
+                ext, nav_info = kept_exterior_navmesh(pid, touched, objects, patched, polylines, out / "navmesh" / pid, cleared_at,
+                                                      walk_ext, shut, ways, srcnav.carry_inputs(pid, pdir.parent) if carried_own else None)
             STEP_TIMES['exterior navmesh'] = round(time.time() - t0, 1)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]

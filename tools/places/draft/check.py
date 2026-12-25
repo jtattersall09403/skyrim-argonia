@@ -21,11 +21,12 @@ import sys
 import time
 from pathlib import Path
 
-from tools.places.draft import geom, interiors, io, people
+from tools.places.draft import geom, interiors, io, people, rulerows
 from tools.places.draft import paths as paths_mod
 from tools.places.draft.geom import LEVELLED
 from tools.places.draft.fit import relief_allowed
 from tools.places.draft.paths import connected, dist_to_paths
+from tools.places.draft.rulerows import rule, shared
 from tools.places.look import geom as lookgeom
 from tools.places import ground_check, occlusion, worldparts
 from tools.places.seat import Ground, foot_points, foot_relief, seat_all
@@ -77,33 +78,30 @@ def fast_overlap_fails(fails: list[str]) -> list[str]:
 
 
 def check(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, gives: list | None = None) -> list[str]:
-    """The fast phase's faults in two parts: the place's rows (pieces, ground, rooms, paths, beds, lights, plan),
-    kept by `rowcache` against every file they read, so they rerun only when one of those changed; and the people
-    rows (people, promises, stations, life, voices, worn gear), which run each time and cost seconds."""
-    if not cacheable(places, bundles):
-        return _check(place_id, bundles, places, gives, "all")
-    from tools.places.draft import rowcache
-    geo = rowcache.cached(f"draft-place/{place_id}", lambda: _place_rows(place_id, bundles, places))
+    """The fast phase's faults, rule by rule (RULES, below): each rule's findings are a kept row of its own, read again
+    only when a file it read or a function it ran changed (draft/rulerows.py), over inputs made once a run by the first
+    rule that asks."""
+    R = rules_of(place_id, bundles, places, gives)
     summary.clear()
-    summary.update(geo["summary"])
-    return geo["bad"] + _check(place_id, bundles, places, gives, "people", geo)
+    bad: list[str] = []
+    for part in ("place", "promises", "people") if R.inputs.keep else ("promises", "place", "people"):
+        got, measures = R.part(part)
+        bad += got
+        summary.update(measures)
+    return bad
+
+
+def rules_of(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, gives: list | None = None) -> rulerows.Rules:
+    """The place's rules for one run, kept where its files are the repository's own."""
+    return rulerows.Rules(rulerows.Shared(place_id, bundles, places, gives, keep=cacheable(places, bundles)))
 
 
 def cacheable(places: Path, bundles: Path) -> bool:
-    """The place rows are kept (shared by every worktree, under the place's name) only for the repository's own
+    """The rules' rows are kept (shared by every worktree, under the place's name) only for the repository's own
     places and bundles: a check pointed elsewhere (PLACES_DIR at a test's or an audit's copy) reads files the cache
     does not keep, and its result would stand for the real place."""
     return Path(places) == io.ROOT / "newworld" / "places" and Path(bundles) == io.ROOT / "out" / "places" / "bundles"
 
-
-def _place_rows(place_id: str, bundles: Path, places: Path) -> dict:
-    """The place's rows alone, the people files read only where a row asks for them (`edits.PEOPLE_LAZY`)."""
-    from tools.places import edits
-    edits.PEOPLE_LAZY = True
-    try:
-        return _check(place_id, bundles, places, None, "place")
-    finally:
-        edits.PEOPLE_LAZY = False
 
 
 UNNAMED_USE = ("DOOR", "CONT")
@@ -155,210 +153,394 @@ def _spaces_as_built(pdir: Path, src, bundles: Path, exterior: list[dict]) -> di
     return out
 
 
-def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode: str, geo: dict | None = None):
-    """mode "all" every row; "place" the place's rows, returned with what the people rows read of them; "people"
-    the people rows, given that."""
-    P, Q = mode in ("all", "place"), mode in ("all", "people")
-    pdir = places / place_id
-    place = json.loads((pdir / "place.json").read_text())
-    src = io.load(f"src.{place['source_id']}", bundles)
-    grd = io.load(f"ground.{place_id}", bundles)
-    bases = io.place_bases(src, grd, place)
-    if gives is None and Q:
-        from tools.places.draft.run import place_record
-        gives = place_record(place_id)[1]
-    land = io.read_jsonl(pdir / "land.jsonl")
-    if P:
-        from tools.places.draft.doors import with_land
-        G = with_land(Ground.load(grd.path), pdir)
-    S = src.ground
-    # a removed row (the editor's {id, src, removed}: the source piece kept out) stands for nothing a check reads
-    refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
-    # a piece placed by hand from another plugin is known by its catalogue base (a bedroll is a bed), as the stages know it
-    bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))
-    ledger = io.read_jsonl(pdir / "ledger.jsonl")
-    paths = io.read_jsonl(pdir / "paths.jsonl")
-    folk = io.read_jsonl(pdir / "people.jsonl") if Q else []
-    bad: list[str] = []
-    summary.clear()
-    if Q:
-        from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
-        bad += promise_list.faults(place_id, pdir)
-    if Q and not P:
-        return bad + _people_rows(place_id, places, bundles, pdir, place, src, bases, refs, folk, gives, geo)
+# ---- what the rules share: each made once a run by the first rule that asks (rulerows.Shared) ------------------------
+@shared
+def _place(C) -> dict:
+    return json.loads((C.pdir / "place.json").read_text())
 
-    if not P:
-        raise AssertionError(mode)
-    # 1. every source ref accounted for
-    seen = {(r["space"], r["src"]) for r in ledger}
-    for sid, sp in src.spaces.items():
+
+@shared
+def _src(C):
+    return io.load(f"src.{C.place['source_id']}", C.bundles)
+
+
+@shared
+def _grd(C):
+    return io.load(f"ground.{C.place_id}", C.bundles)
+
+
+@shared
+def _refs(C) -> list[dict]:
+    """The exterior's rows: a removed one (the editor's {id, src, removed}: the source piece kept out) stands for nothing
+    a check reads."""
+    return [r for r in io.read_jsonl(C.pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
+
+
+@shared
+def _bases(C) -> dict:
+    """The place's bases; a piece placed by hand from another plugin is known by its catalogue base (a bedroll is a bed),
+    as the stages know it."""
+    bases = io.place_bases(C.src, C.grd, C.place)
+    bases.update(io.catalogue_bases({r["base"] for r in C.refs if r.get("base")} - set(bases)))
+    return bases
+
+
+@shared
+def _ground(C):
+    """The ground as the build lays it."""
+    from tools.places.draft.doors import with_land
+    return with_land(Ground.load(C.grd.path), C.pdir)
+
+
+@shared
+def _land(C) -> list[dict]:
+    return io.read_jsonl(C.pdir / "land.jsonl")
+
+
+@shared
+def _ledger(C) -> list[dict]:
+    return io.read_jsonl(C.pdir / "ledger.jsonl")
+
+
+@shared
+def _paths(C) -> list[dict]:
+    return io.read_jsonl(C.pdir / "paths.jsonl")
+
+
+@shared
+def _folk(C) -> list[dict]:
+    return io.read_jsonl(C.pdir / "people.jsonl")
+
+
+@shared
+def _world(C) -> list[dict]:
+    return C.grd.exterior.refs if C.grd.exterior else []
+
+
+@shared
+def _src_by(C) -> dict:
+    return {r["id"]: r for r in C.src.exterior.refs}
+
+
+@shared
+def _doors(C) -> list[dict]:
+    """The doors into rooms. A prison marker's teleport is an arrest's (the jail's release point), not a door one walks to."""
+    return [r for r in C.refs if r.get("door") and r["door"].get("to_space") not in (None, "exterior") and r.get("kind") != "marker"]
+
+
+@shared
+def _built(C) -> dict[str, list[dict]]:
+    return _spaces_as_built(C.pdir, C.src, C.bundles, C.refs)
+
+
+@shared
+def _all_bases(C) -> dict:
+    """The place's bases with those of every room's refs as built."""
+    bases = dict(C.bases)
+    for room, rrefs in C.built.items():
+        if room != "exterior":
+            bases.update(io.catalogue_bases({r["base"] for r in rrefs if r.get("base")} - set(bases)))
+    return bases
+
+
+@shared
+def _rooms_said(C) -> dict[str, str]:
+    """What each room says it is a copy of ("<source>/<cell>", or "")."""
+    return {d.name: str((json.loads((d / "space.json").read_text()) if (d / "space.json").exists() else {}).get("copy_of") or "")
+            for d in sorted((C.pdir / "spaces").glob("*"))}
+
+
+# ---- the promises ----------------------------------------------------------------------------------------------------
+@rule("promises", part="promises")
+def _promises(C):
+    from tools.places import promises as promise_list     # the promise list, met at plan time, not at hand-over
+    return promise_list.faults(C.place_id, C.pdir)
+
+
+# ---- the place's rules, in the order their findings are said ---------------------------------------------------------
+@rule("source refs")
+def _source_refs(C):
+    """1. Every source ref accounted for."""
+    bad = []
+    seen = {(r["space"], r["src"]) for r in C.ledger}
+    for sid, sp in C.src.spaces.items():
         whole = (sid, "*") in seen
         for r in sp.refs:
             if (sid, r["id"]) not in seen and not (whole and r.get("kind") != "actor"):
                 bad.append(f"unaccounted source ref {sid}/{r['id']}")
-    # the record is the brief: a plan against it, and nothing of the source's it does not bring
-    bad += plan_checks(place, refs)
-    bad += unplaceable(refs)
-    bad += unknown_paint(pdir)
-    bad += unnamed_use(refs, {**io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)), **bases})
+    return bad
+
+
+@rule("plan")
+def _plan(C):
+    """The record is the brief: a plan against it, and nothing of the source's it does not bring."""
+    return plan_checks(C.place, C.refs)
+
+
+@rule("unplaceable")
+def _unplaceable(C):
+    return unplaceable(C.refs)
+
+
+@rule("paint")
+def _paint(C):
+    return unknown_paint(C.pdir)
+
+
+@rule("unnamed use")
+def _unnamed(C):
+    return unnamed_use(C.refs, C.bases)
+
+
+@rule("leftovers")
+def _leftovers(C):
     from tools.places import leftovers                      # no source actor, dead, blood or note left in a room
-    bad += leftovers.faults(place_id, places, bundles)
-    bad += unresolved(pdir, bases)
+    return leftovers.faults(C.place_id, C.places, C.bundles)
+
+
+@rule("unresolved")
+def _unresolved(C):
+    return unresolved(C.pdir, C.bases)
+
+
+@rule("design table")
+def _design(C):
     from tools.places import design_table            # the place's design table names buildings and doors that stand
-    bad += [f"design table: {b}" for b in design_table.faults(place_id, pdir)]
+    return [f"design table: {b}" for b in design_table.faults(C.place_id, C.pdir)]
+
+
+@rule("serves")
+def _serves(C):
     from tools.places import serves                  # every building gives the player something; homes and shut doors few
-    bad += serves.faults(place_id, places)
+    return serves.faults(C.place_id, C.places)
+
+
+@rule("record", part="answer")
+def _record(C):
     from tools.places.draft import promised
-    unwanted = promised.drops(src.exterior.refs, bases, promised.record(place_id), (place.get("draft") or {}).get("add"))
-    for r in refs:
-        if r.get("src") in unwanted:
-            bad.append(f"{r['id']} ({(bases.get(r['base']) or {}).get('edid')}) stands: {unwanted[r['src']]}")
-    # every room a player can enter says what it is: a name on its door, no builder's leftover, no two alike
-    from tools.places import edits
-    files = edits.load_place(pdir)
-    srcn = {sid: (c.meta.get("name") if c else None) for sid, sp in files["spaces"].items()
-            if sid != "exterior" for c in [io.copied_space((sp.get("space") or {}).get("copy_of") or "", src, bundles)]}
+    return promised.record(C.place_id)
+
+
+@rule("unwanted", takes=("record",))
+def _unwanted(C, record):
+    from tools.places.draft import promised
+    unwanted = promised.drops(C.src.exterior.refs, C.bases, record, (C.place.get("draft") or {}).get("add"))
+    return [f"{r['id']} ({(C.bases.get(r['base']) or {}).get('edid')}) stands: {unwanted[r['src']]}"
+            for r in C.refs if r.get("src") in unwanted]
+
+
+@rule("hanging lanterns")
+def _hanging(C):
     from tools.places.draft import hang
-    if any(r.get("base") in hang.LANTERNS for r in refs):   # each hanging lantern on a limb of the tree it hangs from
-        bad += hang.faults(refs, bases, *hang.measurers(bases))
-    from tools.places.draft import sap
-    bad += sap.faults(refs, bases, (place.get("sap") or {}).get("none"))                       # every living Hist stands in its sap pool
+    if any(r.get("base") in hang.LANTERNS for r in C.refs):   # each hanging lantern on a limb of the tree it hangs from
+        return hang.faults(C.refs, C.bases, *hang.measurers(C.bases))
+    return []
+
+
+@rule("sap")
+def _sap(C):
+    from tools.places.draft import sap                     # every living Hist stands in its sap pool
+    return sap.faults(C.refs, C.bases, (C.place.get("sap") or {}).get("none"))
+
+
+@rule("torchbugs")
+def _torchbugs(C):
     from tools.places.draft import torchbugs              # torchbugs at every living Hist and sap pool, past findings owed
-    bad += torchbugs.faults(refs, bases, pdir)
+    return torchbugs.faults(C.refs, C.bases, C.pdir)
+
+
+@rule("floating")
+def _floating(C):
     from tools.places.draft import obvious                 # no stand-in box, nothing floating, no bridge on one leg
-    wrefs = grd.exterior.refs if grd.exterior else []
     from tools.places.look import piecekeep               # each piece's grounding kept by exactly what it read
     with piecekeep.kept():
-        bad += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
-                              (place.get("draft") or {}).get("accepted_faults") or [])
+        return obvious.faults(C.refs, {**io.catalogue_bases({r["base"] for r in C.refs + C.world} - set(C.bases)), **C.bases},
+                              C.ground, C.world, (C.place.get("draft") or {}).get("accepted_faults") or [])
+
+
+@rule("falls")
+def _falls(C):
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
-    for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
-        sp_refs, sup = io.read_jsonl(spf), falls.carried(pdir, spf.parent.name)
-        bad += falls.faults(sp_refs, falls.bases_of(sp_refs + sup), ground=G if spf.parent.name == "exterior" else None,
+    bad = []
+    for spf in sorted((C.pdir / "spaces").glob("*/refs.jsonl")):
+        sp_refs, sup = io.read_jsonl(spf), falls.carried(C.pdir, spf.parent.name)
+        bad += falls.faults(sp_refs, falls.bases_of(sp_refs + sup), ground=C.ground if spf.parent.name == "exterior" else None,
                             support=sup)
+    return bad
+
+
+@rule("overlap")
+def _overlap(C):
     from tools.places import check as build_check          # one overlap rule and one accepted list with the build's check
     from tools.places import states as quest_states
     from tools.places.draft import overlap as ovl
-    found = build_check.overlap_lines([ovl.thing(r, bases) for r in refs if not r.get("removed")], quest_states.load(pdir))
-    fails, _acc = build_check.apply_accepted({"overlap": found}, [a for a in build_check.accepted_checks({"place_dir": pdir})
+    found = build_check.overlap_lines([ovl.thing(r, C.bases) for r in C.refs], quest_states.load(C.pdir))
+    fails, _acc = build_check.apply_accepted({"overlap": found}, [a for a in build_check.accepted_checks({"place_dir": C.pdir})
                                                                   if a.get("check") == "overlap"   # the rows it reads
-                                                                  and set(map(str, a.get("ids") or [])) <= {r["id"] for r in refs}])
-    bad += [f"overlap: {f}" for f in fast_overlap_fails(fails.get("overlap", []))]
+                                                                  and set(map(str, a.get("ids") or [])) <= {r["id"] for r in C.refs}])
+    return [f"overlap: {f}" for f in fast_overlap_fails(fails.get("overlap", []))]
+
+
+@rule("companions")
+def _companions(C):
     from tools.places.draft import companions              # a thing its source makes of two models stays one thing
-    srcs = [src.exterior.refs if src.exterior else []]
-    for sid in sorted({str((sp.get("space") or {}).get("copy_of") or "").split("/")[0] for sp in files["spaces"].values()} - {""}):
-        if (bundles / f"src.{sid}").exists():
-            other = io.load(f"src.{sid}", bundles)
+    srcs = [C.src.exterior.refs if C.src.exterior else []]
+    for sid in sorted({copy_of.split("/")[0] for copy_of in C.rooms_said.values()} - {""}):
+        if (C.bundles / f"src.{sid}").exists():
+            other = io.load(f"src.{sid}", C.bundles)
             srcs.append(other.exterior.refs if other.exterior else [])
-    bad += companions.faults(refs, srcs)
-    if places == io.PLACES:                                # the plan answers the record and the source's structures
-        from tools.places.draft import plan
-        bad += [f"draft.plan: {c}: {d}" for c, d in plan.for_place(place_id)[1] if c != plan.MISSING]
-        from tools.places.draft import differs             # a later place on a shared source says how it differs
-        bad += differs.faults(place_id, places)
-        from tools.places import units                     # a house stays on its platform; a tree is not moved with it
-        bad += units.check_faults(place_id)
-    for r in ledger:
+    return companions.faults(C.refs, srcs)
+
+
+@rule("plan and record")
+def _plan_record(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places.draft import plan                    # the plan answers the record and the source's structures
+    return [f"draft.plan: {c}: {d}" for c, d in plan.for_place(C.place_id)[1] if c != plan.MISSING]
+
+
+@rule("differs")
+def _differs(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places.draft import differs             # a later place on a shared source says how it differs
+    return differs.faults(C.place_id, C.places)
+
+
+@rule("units")
+def _units(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places import units                     # a house stays on its platform; a tree is not moved with it
+    return units.check_faults(C.place_id)
+
+
+@rule("ledger")
+def _ledger_rows(C):
+    bad = []
+    for r in C.ledger:
         if r["status"] not in ("placed", "adapted", "replaced", "dropped"):
             bad.append(f"ledger {r['src']}: unknown status {r['status']}")
         if r["status"] == "dropped" and not r.get("why"):
             bad.append(f"ledger {r['src']}: dropped without a reason")
+    return bad
 
 
-    # 2. seated as the rule says
-    want = [dict(r, pos=list(r["pos"])) for r in refs]
-    seat_all(want, G)
-    for r, w in zip(refs, want):
-        if abs(r["pos"][2] - w["pos"][2]) > SEAT_TOL:
-            bad.append(f"{r['id']} ({r['base']}) not seated: z {r['pos'][2]:.1f}, its rule gives {w['pos'][2]:.1f}")
+@rule("seat")
+def _seat(C):
+    """2. Seated as the rule says."""
+    want = [dict(r, pos=list(r["pos"])) for r in C.refs]
+    seat_all(want, C.ground)
+    return [f"{r['id']} ({r['base']}) not seated: z {r['pos'][2]:.1f}, its rule gives {w['pos'][2]:.1f}"
+            for r, w in zip(C.refs, want) if abs(r["pos"][2] - w["pos"][2]) > SEAT_TOL]
 
-    # 3. buildings on ground no steeper than the source's (or patched)
-    src_by = {r["id"]: r for r in src.exterior.refs}
-    patched = {tuple(p["cell"]) for p in land}
-    for r in refs:
+
+@rule("steep ground")
+def _steep(C):
+    """3. Buildings on ground no steeper than the source's (or patched)."""
+    bad = []
+    patched = {tuple(p["cell"]) for p in C.land}
+    for r in C.refs:
         if r.get("kind") != "building" or not r["seat"].get("foot"):
             continue
         f = r["seat"]["foot"]
-        s = src_by.get(r.get("src"))
-        src_rel = foot_relief(S, s["pos"][0], s["pos"][1], s["rot"][2], f) if s else 0.0
-        rel = foot_relief(G, r["pos"][0], r["pos"][1], r["rot"][2], f)
-        allow = relief_allowed(src_rel, r["seat"], place["fit"].get("relief_norm", 64.0))
+        s = C.src_by.get(r.get("src"))
+        src_rel = foot_relief(C.src.ground, s["pos"][0], s["pos"][1], s["rot"][2], f) if s else 0.0
+        rel = foot_relief(C.ground, r["pos"][0], r["pos"][1], r["rot"][2], f)
+        allow = relief_allowed(src_rel, r["seat"], C.place["fit"].get("relief_norm", 64.0))
         if allow is not None and rel > allow + 1:
             cell = (math.floor(r["pos"][0] / 4096), math.floor(r["pos"][1] / 4096))
             bad.append(f"{r['id']} on ground rising {rel:.0f} (source {src_rel:.0f})"
                        f"{' despite a patch' if cell in patched else ' with no patch'}")
+    return bad
 
-    # 4. water where the source had water, land where it had land
-    for r in refs:
-        s = src_by.get(r.get("src"))
+
+@rule("water")
+def _water(C):
+    """4. Water where the source had water, land where it had land."""
+    bad = []
+    for r in C.refs:
+        s = C.src_by.get(r.get("src"))
         if not s or r["seat"].get("mode") in ("on", "free", "above"):
             continue
-        sw, ow = S.wet(s["pos"][0], s["pos"][1], 16), G.wet(r["pos"][0], r["pos"][1], 16)
+        sw, ow = C.src.ground.wet(s["pos"][0], s["pos"][1], 16), C.ground.wet(r["pos"][0], r["pos"][1], 16)
         if r.get("kind") in ("building", "static", "furniture", "container", "door") and sw != ow:
             bad.append(f"{r['id']} ({r['kind']}) {'in water' if ow else 'on land'}; the source had it "
                        f"{'in water' if sw else 'on land'}")
+    return bad
 
-    # 5. every door reached by a path, one network
-    # a prison marker's teleport is an arrest's (the jail's release point), not a door one walks to
-    doors = [r for r in refs if r.get("door") and r["door"].get("to_space") not in (None, "exterior") and r.get("kind") != "marker"]
+
+@rule("ways to doors")
+def _ways_to_doors(C):
+    """5. Every door reached by a path, one network."""
+    bad = []
     ends = {}
-    for p in paths:
+    for p in C.paths:
         ends.setdefault(p.get("from"), p["points"][0])
         ends.setdefault(p.get("to"), p["points"][-1])
-    reached = set()
-    for d in doors:
+    for d in C.doors:
         p = door_end(d, ends)
-        if place.get("kit") and not paths:
+        if C.place.get("kit") and not C.paths:
             continue        # a kit's streets are its own paving, never paths of ours: `places reach` proves each door on the walking mesh
-        if G.swum_to(d["pos"]):
-            reached.add(d["id"])       # a drowned door is swum to
-        elif p is None or dist_to_paths(p, paths) > DOOR_REACH:
+        if C.ground.swum_to(d["pos"]):
+            continue        # a drowned door is swum to
+        if p is None or dist_to_paths(p, C.paths) > DOOR_REACH:
             bad.append(f"door {d['id']} reached by no path")
-        else:
-            reached.add(d["id"])
-    if not connected(paths):
+    if not connected(C.paths):
         bad.append("the paths are not one network")
-    for d in doors:
+    for d in C.doors:
         sid = d["door"]["to_space"]
-        if not (pdir / "spaces" / sid / "space.json").exists():
+        if not (C.pdir / "spaces" / sid / "space.json").exists():
             bad.append(f"door {d['id']} leads to {sid}, which is not drafted")
+    return bad
 
-    # 8. land patches: small, bounded, never across the waterline (kit_land.crossings, the rule the kit's ground tools write by)
-    G0 = Ground.load(grd.path)
-    points = 0
+
+@rule("land")
+def _land_rows(C):
+    """8. Land patches: small, bounded, never across the waterline (kit_land.crossings, the rule the kit's ground tools
+    write by); one value per vertex across places; the kit edge's feather."""
     from tools.places import kit_land
-    for p in land:
-        bound = land_bound(p, place)
+    from tools.places.draft import landshare
+    bad, say = [], []
+    G0 = Ground.load(C.grd.path)
+    points = 0
+    for p in C.land:
+        bound = land_bound(p, C.place)
         for row, col, dz in p["verts"]:
             points += 1
             if abs(dz) > bound + 0.5:
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) changes the ground by {dz:.0f} (bound {bound:.0f})")
     # at a kit place each vertex with all its rows, which are written over one another; elsewhere each row on its own
     crossed = []
-    for rows in [land] if place.get("kit") else [[p] for p in land]:
-        crossed += kit_land.crossings(rows, G0.vertex, lambda x, y: G0.water(x * 128.0, y * 128.0), bool(place.get("kit")))
-    said, owes = kit_land.owed(place_id, pdir, crossed)
+    for rows in [C.land] if C.place.get("kit") else [[p] for p in C.land]:
+        crossed += kit_land.crossings(rows, G0.vertex, lambda x, y: G0.water(x * 128.0, y * 128.0), bool(C.place.get("kit")))
+    said, owes = kit_land.owed(C.place_id, C.pdir, crossed)
     bad += said
     if owes:
-        print(f"  land (8): {owes} vertices taken across the waterline are owed ({kit_land.OWED})")
-    from tools.places.draft import landshare                # one value per vertex across places; the kit edge's feather
-    others = landshare.neighbours(place_id, places, land)
-    mine, intake = landshare.clashes(place_id, land, others)
-    bad += mine + landshare.feather_faults(land, others)
-    summary["land_kit_clashes"] = intake      # two places' kit rows disagree: the intake's finding, each place's agent cures it
-    summary["patch_cells"], summary["patch_points"] = len(land), points
-    summary["patch_largest"] = max((abs(v[2]) for p in land for v in p["verts"]), default=0.0)
+        say.append(f"  land (8): {owes} vertices taken across the waterline are owed ({kit_land.OWED})")
+    others = landshare.neighbours(C.place_id, C.places, C.land)
+    mine, intake = landshare.clashes(C.place_id, C.land, others)
+    bad += mine + landshare.feather_faults(C.land, others)
+    # two places' kit rows disagree: the intake's finding, each place's agent cures it
+    return {"bad": bad, "say": say, "measures": {
+        "land_kit_clashes": intake, "patch_cells": len(C.land), "patch_points": points,
+        "patch_largest": max((abs(v[2]) for p in C.land for v in p["verts"]), default=0.0)}}
 
-    # 9. streets: never through a building, never over open water without a walkway
-    walk = [r for r in refs if paths_mod.walked(bases.get(r["base"]))
+
+@rule("streets")
+def _streets(C):
+    """9. Streets: never through a building, never over open water without a walkway."""
+    bad = []
+    walk = [r for r in C.refs if paths_mod.walked(C.bases.get(r["base"]))
             or "street" in str(r.get("why", ""))]
-    solid_b = [r for r in refs if r.get("kind") == "building" and r not in walk and r["seat"].get("foot")
-               and not geom.underfoot(r, bases, G)]
+    solid_b = [r for r in C.refs if r.get("kind") == "building" and r not in walk and r["seat"].get("foot")
+               and not geom.underfoot(r, C.bases, C.ground)]
     total = 0.0
-    for p in paths:
+    for p in C.paths:
         pts = p["points"]
         # a link walks the building an end of it stands in (a ship's hatch is on its ship), and no other
-        own = {r["id"] for r in solid_b for e in (pts[0], pts[-1]) if geom.contains_xy(r, bases, e[0], e[1], 64)}
+        own = {r["id"] for r in solid_b for e in (pts[0], pts[-1]) if geom.contains_xy(r, C.bases, e[0], e[1], 64)}
         for a, b in zip(pts, pts[1:]):
             n = max(1, int(math.dist(a[:2], b[:2]) // 128))
             total += math.dist(a[:2], b[:2])
@@ -366,20 +548,24 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
                 q = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
                 if min(math.dist(q, pts[0][:2]), math.dist(q, pts[-1][:2])) < DOOR_REACH:
                     continue      # the step up to a door
-                if any(geom.contains_xy(r, bases, q[0], q[1], -48) for r in solid_b if r["id"] not in own):
+                if any(geom.contains_xy(r, C.bases, q[0], q[1], -48) for r in solid_b if r["id"] not in own):
                     bad.append(f"street {p['id']} runs through a building at {q[0]:.0f},{q[1]:.0f}")
                     break
-                if G.wet(q[0], q[1], WADE) and not any(geom.contains_xy(r, bases, q[0], q[1], 96) for r in walk):
+                if C.ground.wet(q[0], q[1], WADE) and not any(geom.contains_xy(r, C.bases, q[0], q[1], 96) for r in walk):
                     bad.append(f"street {p['id']} crosses open water at {q[0]:.0f},{q[1]:.0f} with no walkway")
                     break
-    summary["streets"], summary["street_length_m"] = len(paths), round(total / 70.0)
+    return {"bad": bad, "measures": {"streets": len(C.paths), "street_length_m": round(total / 70.0)}}
 
-    # 11. a replaced door or directional piece lies in the original's plane
-    for r in refs:
+
+@rule("aligned")
+def _aligned(C):
+    """11. A replaced door or directional piece lies in the original's plane."""
+    bad, aligned = [], 0
+    for r in C.refs:
         al = r.get("align")
         if not al:
             continue
-        old, new = geom.plane(bases.get(al["of"]) or {}), geom.plane(bases.get(r["base"]) or {})
+        old, new = geom.plane(C.bases.get(al["of"]) or {}), geom.plane(C.bases.get(r["base"]) or {})
         if not old or not new:
             bad.append(f"{r['id']}: no geometry to prove its plane against {al['of']}")
             continue
@@ -395,52 +581,65 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             bad.append(f"{r['id']} ({r['kind']}) faces across the original's plane")
         if math.dist(ow, nw) > 16:
             bad.append(f"{r['id']} ({r['kind']}) plane {math.dist(ow, nw):.0f} units from the original's")
-        summary.setdefault("aligned", 0)
-        summary["aligned"] += 1
+        aligned += 1
+    return {"bad": bad, "measures": {"aligned": aligned} if aligned else {}}
 
-    # 12. nothing floating or buried: the gap between a thing's underside along its true outline and the ground,
-    # against how it sat in the source
-    norm = place.get("fit", {}).get("relief_norm", 64.0)
-    for r in refs:
+
+@rule("floats or buried")
+def _gaps(C):
+    """12. Nothing floating or buried: the gap between a thing's underside along its true outline and the ground, against
+    how it sat in the source."""
+    bad = []
+    for r in C.refs:
         f = (r.get("seat") or {}).get("foot")
-        s_ = src_by.get(r.get("src"))
+        s_ = C.src_by.get(r.get("src"))
         if not f or not s_ or r["seat"].get("mode") not in ("ground", "clear") or r.get("base") != s_.get("base") \
                 or r.get("kind") not in SOLID:
             continue
-        b = geom.bounds(r, bases)
+        b = geom.bounds(r, C.bases)
         if not b:
             continue
 
         def gaps(g_, x, y, z, rot):
             hs = [g_.height(px, py) for px, py in foot_points(x, y, rot[2], f, 5)]
             return [z + geom.z_span(b, rot)[0] - h for h in hs if h is not None]
-        go = gaps(G, r["pos"][0], r["pos"][1], r["pos"][2], r["rot"])
-        gs = gaps(S, s_["pos"][0], s_["pos"][1], s_["pos"][2], s_["rot"])
+        go = gaps(C.ground, r["pos"][0], r["pos"][1], r["pos"][2], r["rot"])
+        gs = gaps(C.src.ground, s_["pos"][0], s_["pos"][1], s_["pos"][2], s_["rot"])
         if not go or not gs:
             continue
         if r["seat"]["mode"] == "ground" and max(go) > max(max(gs), 0.0) + 16:
             bad.append(f"{r['id']} ({r['kind']}) floats {max(go):.0f} above our ground (source {max(gs):.0f})")
-        src_rel = foot_relief(S, s_["pos"][0], s_["pos"][1], s_["rot"][2], f)
-        allow = relief_allowed(src_rel, r["seat"], norm) or max(norm, RELIEF_SLACK_ALL)
         lo_z, hi_z = (r["pos"][2] + v for v in geom.z_span(b, r["rot"]))
-        part = lookgeom.is_part({"kind": r["kind"], "edid": (bases.get(r.get("base")) or {}).get("edid")})
+        part = lookgeom.is_part({"kind": r["kind"], "edid": (C.bases.get(r.get("base")) or {}).get("edid")})
         if lookgeom.is_buried(lo_z, hi_z, lo_z - max(go), False, part):
             bad.append(f"{r['id']} ({r['kind']}) buried: most of it is under our ground (lowest ground {-max(go):.0f} over its foot)")
+    return bad
 
-    # 12b. a thing we added on the ground has ground under its whole footprint: no slope beyond the source's
-    # builders' (it would float over the low side or sink into the high), no water under any of it
+
+@rule("ground under adds")
+def _under_adds(C):
+    """12b. A thing we added on the ground has ground under its whole footprint: no slope beyond the source's builders'
+    (it would float over the low side or sink into the high), no water under any of it."""
     from tools.places.draft import adds as adds_mod
-    for r in refs:
+    bad = []
+    norm = C.place.get("fit", {}).get("relief_norm", 64.0)
+    for r in C.refs:
         if r.get("src") or r.get("kind") not in adds_mod.STAND or (r.get("seat") or {}).get("mode") != "ground":
             continue
-        if not adds_mod.ground_ok(r, G, norm):
+        if not adds_mod.ground_ok(r, C.ground, norm):
             f = r["seat"].get("foot")
-            rel = foot_relief(G, r["pos"][0], r["pos"][1], r["rot"][2], f) if f else 0.0
+            rel = foot_relief(C.ground, r["pos"][0], r["pos"][1], r["rot"][2], f) if f else 0.0
             bad.append(f"{r['id']} ({r['kind']}) has no ground under its whole footprint: the ground under it rises "
                        f"{rel:.0f} (at most {norm:.0f}) or water lies under part of it")
+    return bad
 
-    # 13. every door opens the way out: its arrival on our ground, clear of collision, its plane across the way out
-    for d in doors:
+
+@rule("ways out")
+def _ways_out(C):
+    """13. Every door opens the way out: its arrival on our ground, clear of collision, its plane across the way out."""
+    bad = []
+    G, bases = C.ground, C.bases
+    for d in C.doors:
         a = (d["door"] or {}).get("arrival")
         if not a:
             bad.append(f"door {d['id']} has no arrival point outside it")
@@ -462,197 +661,429 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             n_, lc = geom.turn(f, d["rot"][2]), geom.turn(pl["centre"], d["rot"][2])
             if n_[0] * (a[0] - d["pos"][0] - lc[0]) + n_[1] * (a[1] - d["pos"][1] - lc[1]) < 0:
                 bad.append(f"door {d['id']} faces in: its front is away from its arrival")
-    # 13b. one stepping through a door faces away from it: out of a house down its lane, into a room with the door
-    # behind (tools/places/draft/arrivals.py)
-    from tools.places.draft import arrivals
-    from tools.places.draft import doors as doors_owe
-    arr_found = arrivals.faults(arrivals.rows_of(pdir))
-    arr_bad, arr_owed = doors_owe.owed_split(arr_found, pdir)
-    bad += arr_bad
-    if arr_owed:
-        print(f"  arrivals (13b): {len(arr_owed)} finding(s) owed to open fault rows ({doors_owe.OWED})")
+    return bad
 
-    # 7. nothing Nordic among what we add from elsewhere (the source place's own pieces are accepted as they come:
-    # io.place_bases), and no levelled base placed
+
+@rule("arrivals read", part="answer")
+def _arrivals_read(C):
+    """13b. One stepping through a door faces away from it: out of a house down its lane, into a room with the door behind
+    (tools/places/draft/arrivals.py)."""
+    from tools.places.draft import arrivals
+    return arrivals.faults(arrivals.rows_of(C.pdir))
+
+
+@rule("arrivals", takes=("arrivals read",), live=True)      # it asks git what this change moved; seconds, no input made
+def _arrivals(C, found):
+    from tools.places.draft import doors
+    bad, owes = doors.owed_split(found, C.pdir)
+    return {"bad": bad, "say": [f"  arrivals (13b): {len(owes)} finding(s) owed to open fault rows ({doors.OWED})"] if owes else []}
+
+
+@rule("nordic")
+def _nordic(C):
+    """7. Nothing Nordic among what we add from elsewhere (the source place's own pieces are accepted as they come:
+    io.place_bases), and no levelled base placed."""
+    bad = []
     review = io.nordic_review()
-    for r in refs:
-        b = bases.get(r["base"]) or {}
+    for r in C.refs:
+        b = C.bases.get(r["base"]) or {}
         why = added_nordic(r["base"], b, review)
         if why:
             bad.append(f"{r['id']} places a Nordic base {r['base']}{why}")
         if str(b.get("type")) in LEVELLED:
             bad.append(f"{r['id']} places a levelled base {r['base']}")
-    bad += nordic_in_copies(pdir, src, bases, bundles)
-    bad += light_checks(pdir, place, src, bases, refs)
-    # 13b. no carried base's texture swap lands on another shape in the mesh the game loads (F131: a mod of ours ships
-    # the mesh with its shapes in another order); cured by `python -m tools.places.own_bases moved --write`
+    return bad
+
+
+@rule("nordic in rooms")
+def _nordic_rooms(C):
+    return nordic_in_copies(C.pdir, C.src, C.bases, C.bundles)
+
+
+@rule("lights")
+def _lights(C):
+    return light_checks(C.pdir, C.place, C.src, C.bases, C.refs)
+
+
+@rule("texture swaps")
+def _swaps(C):
+    """13b. No carried base's texture swap lands on another shape in the mesh the game loads (F131: a mod of ours ships
+    the mesh with its shapes in another order); cured by `python -m tools.places.own_bases moved --write`."""
     from tools.places import own_bases
+    say = []
     try:
-        moved = own_bases.moved_audit([place_id])
+        moved = own_bases.moved_audit([C.place_id])
     except (OSError, ValueError) as e:   # no asset stack on this machine: the shared test reads it where there is one
         moved = []
-        print(f"draft check: texture swaps not read ({e})")
-    bad += [f"texture swap: {m} (python -m tools.places.own_bases moved --write)" for m in moved]
+        say.append(f"draft check: texture swaps not read ({e})")
+    return {"bad": [f"texture swap: {m} (python -m tools.places.own_bases moved --write)" for m in moved], "say": say}
 
-    # 14. no world plant left standing in what we placed or on a street (the build's clear check)
+
+@rule("clear")
+def _clear(C):
+    """14. No world plant left standing in what we placed or on a street (the build's clear check)."""
     from tools.places.draft import clear as clearmod
-    world = [r for r in (grd.exterior.refs if grd.exterior else []) if r.get("layer", "world") == "world"]
-    cleared = {c.get("ref") for c in io.read_jsonl(pdir / "clear.jsonl")}
-    placed = [r for r in refs if r.get("kind") in geom.SOLID_KINDS]
-    bad += clearmod.stray(world, cleared, placed, bases, paths)
-    bad += clearmod.unfounded(io.read_jsonl(pdir / "clear.jsonl"), refs, bases, paths)
-    # 14b. each way in from a road painted grassless from the world road to its threshold, no plant on it
-    from tools.places.draft import roadway
-    bad += roadway.place_faults(place_id, places)
-    # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
-    from tools.places.draft import edges
-    dry = [r for r in refs if not (r.get("kind") == "door" and r.get("pos") and G.swum_to(r["pos"]))]   # no apron under water
-    bad += edges.ratchet(edges.faults(dry, paths, world, cleared), pdir)
-    # 14d. every door of every space, outside and in, by the recipe (the skill place-doors, tools/places/draft/doors.py):
-    # each leaf against a person, its building and its opening, read from the meshes and the ground as built; a frame
-    # its sources fill standing empty. A finding a walk's open fault row holds is owed to that row (doors_owed.jsonl).
-    from tools.places.draft import doors as doors_mod
-    from tools.places.look import piecekeep
-    with piecekeep.kept():   # each door's reading kept by exactly what it read (look/piecekeep.py)
-        door_found, door_problems = doors_mod.accepted_split(doors_mod.place_faults(place_id, places, bundles), pdir)
-    doors_mod.release()      # the door check's held meshes and placements, ~1 GB at Helstrom, not read again
-    # the stale owed rows judged once, over every door finding: the door check's and the arrivals' (13b)
-    door_bad, door_owed = doors_mod.owed_split(door_found, pdir, stale=True, also=arr_found)
-    bad += door_bad + door_problems
-    if door_owed:
-        print(f"  doors (14d): {len(door_owed)} finding(s) owed to open fault rows ({doors_mod.OWED})")
-    # 14f. no plant, the place's or the world's, with its leaves in a doorway or its approach, read from its whole drawn
-    # mesh (tools/places/draft/doorplants.py)
-    from tools.places.draft import doorplants
-    bad += doorplants.ratchet(doorplants.faults(doorplants.found(refs, world, cleared, bases)), pdir)
-    # 14e. every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)
-    from tools.places.draft import scales
-    bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir)
+    rows = io.read_jsonl(C.pdir / "clear.jsonl")
+    placed = [r for r in C.refs if r.get("kind") in geom.SOLID_KINDS]
+    return clearmod.stray(_wild(C), {c.get("ref") for c in rows}, placed, C.bases, C.paths) \
+        + clearmod.unfounded(rows, C.refs, C.bases, C.paths)
 
-    # 15. every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air,
-    # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)
+
+def _wild(C) -> list[dict]:
+    """The world's own refs about the place."""
+    return [r for r in C.world if r.get("layer", "world") == "world"]
+
+
+@rule("roadway")
+def _roadway(C):
+    """14b. Each way in from a road painted grassless from the world road to its threshold, no plant on it."""
+    from tools.places.draft import roadway
+    return roadway.place_faults(C.place_id, C.places)
+
+
+@rule("edges")
+def _edges(C):
+    """14c. Each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)."""
+    from tools.places.draft import edges
+    dry = [r for r in C.refs if not (r.get("kind") == "door" and r.get("pos") and C.ground.swum_to(r["pos"]))]   # no apron under water
+    cleared = {c.get("ref") for c in io.read_jsonl(C.pdir / "clear.jsonl")}
+    return edges.ratchet(edges.faults(dry, C.paths, _wild(C), cleared), C.pdir)
+
+
+# The doors are the check's dearest rule and read the outdoors whole, yet a plant matters to one in three places only:
+# over a door that lies flat (a hatch: which floor is topmost at its spot), at the seat where a carried building's maker
+# hangs its leaf (a piece standing there closes it), and where its own name says it is a leaf. So the outdoors' rows but
+# the plants are one part of the doors' key (`outdoors built`), the plants in those places another (`plants at doors`).
+def _exterior(C) -> Path:
+    return C.pdir / "spaces" / "exterior"
+
+
+@rule("outdoors built", part="answer")
+def _outdoors_built(C):
+    """What the doors read of the outdoors: every row but the plants, and which plants there are."""
+    rows = io.read_jsonl(_exterior(C) / "refs.jsonl")
+    sj = _exterior(C) / "space.json"
+    return rulerows.sha([[r for r in rows if r.get("kind") != "plant"], sorted({str(r.get("base")) for r in rows if r.get("kind") == "plant"}),
+                         sj.read_text() if sj.exists() else None])
+
+
+@rule("plants' places at doors", part="answer", takes=("outdoors built",), unread=_exterior)
+def _plant_places(C, _outdoors):
+    """Where a plant matters to a door: [[x, y, half the side of the square round it]], and the plants that are leaves."""
+    from tools.places import xform
+    from tools.places.draft import doors
+    refs, bases, _ground = doors.place_inputs(C.place_id, C.places, C.bundles)
+    bases = doors.with_catalogue(refs, bases)
+    spots = []
+    if any(r.get("kind") in doors.BUILT and r.get("src") and not r.get("removed") for r in refs):
+        rel = {p["frame"]: p["rel"] for v in doors.maker_placements(C.bundles).values() for p in v}
+        for r in refs:
+            if r.get("kind") in doors.BUILT and r.get("pos") and r.get("src") in rel:
+                at = doors.np.asarray(r["pos"]) + doors.np.asarray(xform.rotation(r.get("rot") or [0, 0, 0]), float) @ (
+                    doors.np.asarray(rel[r["src"]]) * float(r.get("scale") or 1.0))
+                spots.append([float(at[0]), float(at[1]), doors.SEAT_POS + 1])
+    for d in doors.doors_of(refs):
+        b = (bases.get(d.get("base")) or {}).get("bounds")
+        M = doors.np.array(xform.matrix(d["pos"], d.get("rot") or [0, 0, 0], d.get("scale", 1)), float)
+        zs = [float((M @ [x, y, z, 1.0])[2]) for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1]) for z in (b[0][2], b[1][2])] if b else [0.0]
+        if max(zs) - min(zs) < 2 * doors.HATCH_THIN:      # twice the check's own measure: the two read a door's extent apart
+            spots.append([float(d["pos"][0]), float(d["pos"][1]), HATCH_OVER])
+    return {"spots": spots, "leaves": sorted({r["base"] for r in refs if r.get("kind") == "plant" and doors._is_leaf(r, bases)})}
+
+
+HATCH_OVER = 3500.0      # doors.buried_hatches asks the pieces within 3,000 of a hatch's middle, which lies within its extent
+
+
+@rule("plants at doors", part="answer", takes=("plants' places at doors",))
+def _plants_at_doors(C, where):
+    leaves = set(where["leaves"])
+    return rulerows.sha([r for r in io.read_jsonl(_exterior(C) / "refs.jsonl") if r.get("kind") == "plant" and (
+        not r.get("pos") or r.get("door") or r.get("base") in leaves
+        or any(abs(r["pos"][0] - x) <= n and abs(r["pos"][1] - y) <= n for x, y, n in where["spots"]))])
+
+
+@rule("doors read", part="answer", takes=("outdoors built", "plants at doors"), unread=_exterior)
+def _doors_read(C, _outdoors, _plants):
+    """14d. Every door of every space, outside and in, by the recipe (the skill place-doors, tools/places/draft/doors.py):
+    each leaf against a person, its building and its opening, read from the meshes and the ground as built; a frame its
+    sources fill standing empty."""
+    from tools.places.draft import doors
+    from tools.places.look import piecekeep
+    try:
+        with piecekeep.kept():   # each door's reading kept by exactly what it read (look/piecekeep.py)
+            return doors.place_faults(C.place_id, C.places, C.bundles)
+    finally:
+        doors.release()      # the door check's held meshes and placements, ~1 GB at Helstrom, not read again
+
+
+@rule("doors", takes=("doors read", "arrivals read"), live=True)      # it asks git what this change moved; no input made
+def _doors_said(C, read, arrivals):
+    """A finding a walk's open fault row holds is owed to that row (doors_owed.jsonl); the stale owed rows are judged once,
+    over every door finding: the door check's and the arrivals' (13b)."""
+    from tools.places.draft import doors
+    found, problems = doors.accepted_split(read, C.pdir)
+    bad, owes = doors.owed_split(found, C.pdir, stale=True, also=arrivals)
+    return {"bad": bad + problems,
+            "say": [f"  doors (14d): {len(owes)} finding(s) owed to open fault rows ({doors.OWED})"] if owes else []}
+
+
+@rule("plants in doorways")
+def _doorplants(C):
+    """14f. No plant, the place's or the world's, with its leaves in a doorway or its approach, read from its whole drawn
+    mesh (tools/places/draft/doorplants.py)."""
+    from tools.places.draft import doorplants
+    cleared = {c.get("ref") for c in io.read_jsonl(C.pdir / "clear.jsonl")}
+    return doorplants.ratchet(doorplants.faults(doorplants.found(C.refs, _wild(C), cleared, C.bases)), C.pdir)
+
+
+def _source_rows(C) -> list:
+    """The size and time of every source's rows, by which their scales are kept in a cache no row can see (scales._index)."""
+    return [[str(f), f.stat().st_size, f.stat().st_mtime_ns] for f in sorted(C.bundles.glob("src.*/spaces/*/refs.jsonl"))]
+
+
+@rule("scales", given=_source_rows)
+def _scales(C):
+    """14e. Every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)."""
+    from tools.places.draft import scales
+    return scales.ratchet(scales.place_faults(C.place_id, C.places, C.bundles), C.pdir)
+
+
+@rule("fires")
+def _fires(C):
+    """15. Every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air, its
+    pot and spit over it (tools/places/draft/fires.py)."""
     from tools.places.draft import fires
-    fired = fires.faults(refs, bases, G)
-    built_spaces = _spaces_as_built(pdir, src, bundles, refs)
-    for room, rrefs in built_spaces.items():   # what cooks and smiths in each room
+    fired = fires.faults(C.refs, C.bases, C.ground)
+    for room, rrefs in C.built.items():   # what cooks and smiths in each room
         if room != "exterior":
-            bases.update(io.catalogue_bases({r["base"] for r in rrefs if r.get("base")} - set(bases)))
-            sj = pdir / "spaces" / room / "space.json"
-            fired += fires.faults(rrefs, bases, None, room=room,
+            sj = C.pdir / "spaces" / room / "space.json"
+            fired += fires.faults(rrefs, C.all_bases, None, room=room,
                                   on_ship=fires.aboard(json.loads(sj.read_text()) if sj.exists() else None))
-    bad += fires.ratchet(fired, pdir)
-    # 15e. no kit plant with its foot on paving or a floor (tools/places/kit_plants.py)
+    return fires.ratchet(fired, C.pdir)
+
+
+@rule("plants on paving")
+def _plants_on_paving(C):
+    """15e. No kit plant with its foot on paving or a floor (tools/places/kit_plants.py)."""
     from tools.places import kit_plants
-    for room, rrefs in {**built_spaces, "exterior": refs}.items():
-        bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
-    from tools.places import kit_blocks, kit_intake, kit_lights
-    bad += kit_blocks.unseen(refs)
-    bad += kit_lights.dark(refs, [r for room, rr in built_spaces.items() if room != "exterior" for r in rr])   # its lamps and windows glow
-    bad += kit_intake.unpictured(refs)           # every sheet its models ask for is made
+    return [f for room, rrefs in {**C.built, "exterior": C.refs}.items()
+            for f in kit_plants.footing(rrefs, C.all_bases, "" if room == "exterior" else f" ({room})")]
+
+
+def _models_read(rows: list[dict]) -> None:
+    """The kits' models some rows stand on, kept as read: whether one is there, and its key from a cache by size and
+    time, are asked without opening it."""
+    from tools.places import kit_blocks
+    from tools.places.draft import rowcache
+    table = kit_blocks.load()
+    for m in {str((table.get(r.get("base")) or {}).get("model") or "").removeprefix("meshes/") for r in rows} - {""}:
+        if "/" in m:
+            rowcache.note(kit_blocks.DERIVED / f"argonia-{m.split('/')[1].lower()}" / "meshes" / m)
+
+
+@rule("blocks unseen")
+def _blocks_unseen(C):
+    from tools.places import kit_blocks
+    _models_read(C.refs)
+    return kit_blocks.unseen(C.refs)
+
+
+@rule("dark kit lights")
+def _kit_dark(C):
+    from tools.places import kit_lights
+    inside = [r for room, rrefs in C.built.items() if room != "exterior" for r in rrefs]
+    _models_read(C.refs + inside)
+    return kit_lights.dark(C.refs, inside)         # its lamps and windows glow
+
+
+@rule("unpictured")
+def _unpictured(C):
+    from tools.places import kit_intake
+    return kit_intake.unpictured(C.refs)           # every sheet its models ask for is made
+
+
+@rule("kits")
+def _kits(C):
     from tools.newworld import place_designs
-    bad += place_designs.unregistered(place_id, places=places)   # every kit it stands on is in the register of kits
-    bad += kit_blocks.stale(pdir, refs)          # its street blocks, drawn from the pieces and models as they are now
-    # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
+    return place_designs.unregistered(C.place_id, places=C.places)   # every kit it stands on is in the register of kits
+
+
+@rule("blocks")
+def _blocks(C):
+    from tools.places import kit_blocks
+    _models_read(C.refs)
+    return kit_blocks.stale(C.pdir, C.refs)          # its street blocks, drawn from the pieces and models as they are now
+
+
+@rule("stalls")
+def _stalls(C):
+    """15d. Every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)."""
     from tools.places.draft import stalls
-    bad += stalls.faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
-    bad += stalls.post_faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
-    bad += stalls.facing_faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
+    return [f for fn in (stalls.faults, stalls.post_faults, stalls.facing_faults) for f in fn(C.built, C.all_bases, C.folk)]
+
+
+@rule("signs")
+def _signs(C):
+    from tools.places import signhang                    # every banner hung clear of its post
+    return signhang.faults(C.refs, C.all_bases)
+
+
+@rule("signs fixed")
+def _signs_fixed(C):
+    """15a. Every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
+    walker's head, a banner's cloth through its sway clear of the ground and of what it does not hang by."""
     from tools.places import signhang
-    bad += signhang.faults(refs, bases)
-    # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
-    # walker's head, a banner's cloth through its sway clear of the ground and of what it does not hang by
-    bad += signhang.ratchet(signhang.kept_faults(place_id, refs, bases, G) if cacheable(places, bundles) else
-                            signhang.sign_faults(refs, bases, G), pdir)
-    # 15c. every loose thing we lay rests as its shape rests (a fish on its side, a jar on its base), from its mesh
+    return signhang.ratchet(signhang.kept_faults(C.place_id, C.refs, C.all_bases, C.ground) if C.keep else
+                            signhang.sign_faults(C.refs, C.all_bases, C.ground), C.pdir)
+
+
+@rule("rest")
+def _rest(C):
+    """15c. Every loose thing we lay rests as its shape rests (a fish on its side, a jar on its base), from its mesh."""
     from tools.places import rest
-    bad += rest.place_faults(place_id, places)
-    # 15f. what rested on a carried piece we moved moved with it (a stall's wares, a table's cups), by the meshes
+    return rest.place_faults(C.place_id, C.places)
+
+
+@rule("riders")
+def _riders(C):
+    """15f. What rested on a carried piece we moved moved with it (a stall's wares, a table's cups), by the meshes."""
     from tools.places import riders
-    bad += riders.place_faults(place_id, places, bundles=bundles)
-    # 15g. a trader's goods on show are real items from the trader's own list (tools/places/displays.py)
+    return riders.place_faults(C.place_id, C.places, bundles=C.bundles)
+
+
+@rule("displays")
+def _displays(C):
+    """15g. A trader's goods on show are real items from the trader's own list (tools/places/displays.py)."""
     from tools.places import displays
-    bad += displays.place_faults(place_id, places, bundles=bundles)
-    # 15h. no spot in a room reached by more lights than Skyrim's rooms let reach one (place-light, A room's light)
+    return displays.place_faults(C.place_id, C.places, bundles=C.bundles)
+
+
+@rule("lit spots")
+def _lit(C):
+    """15h. No spot in a room reached by more lights than Skyrim's rooms let reach one (place-light, A room's light)."""
     from tools.places import interiors as rooms
     ltab = rooms.light_table()
-    for room, rrefs in built_spaces.items():
-        if room != "exterior" and ltab:
-            bad += [f"room {room}: {b}" for b in rooms.lit_spots(rrefs, ltab)]
-    # 15b. no banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)
-    bad += signhang.palette_missed(built_spaces)
-    # 15e. every banner hung is a palette piece or a source banner looked at and kept (banners-kept.jsonl)
-    for room, rrefs in built_spaces.items():
-        bases.update(io.catalogue_bases({r["base"] for r in rrefs if r.get("base")} - set(bases)))
-    bad += signhang.banner_unlisted(built_spaces, bases)
+    return [f"room {room}: {b}" for room, rrefs in C.built.items() if room != "exterior" and ltab
+            for b in rooms.lit_spots(rrefs, ltab)]
 
-    # what the people rows read of the place: its beds, its venues' room, its rooms' source names
-    beds_total = 0
-    bed_refs = {}
-    for sdir in sorted((pdir / "spaces").iterdir()):
+
+@rule("banners missed")
+def _banners_missed(C):
+    """15b. No banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)."""
+    from tools.places import signhang
+    return signhang.palette_missed(C.built)
+
+
+@rule("banners unlisted")
+def _banners_unlisted(C):
+    """15e. Every banner hung is a palette piece or a source banner looked at and kept (banners-kept.jsonl)."""
+    from tools.places import signhang
+    return signhang.banner_unlisted(C.built, C.all_bases)
+
+
+def _rooms(C):
+    """Each room of the place: (its folder, its space.json, its source cell, its source's refs with our rows over them, the
+    bases of them all, the rows we added)."""
+    bases = C.all_bases
+    for sdir in sorted((C.pdir / "spaces").iterdir()):
         sj = sdir / "space.json"
         if sdir.name == "exterior" or not sj.exists():
             continue
         sj = json.loads(sj.read_text())
-        copied = io.copied_space(sj["copy_of"], src, bundles)
+        copied = io.copied_space(sj["copy_of"], C.src, C.bundles)
         known = {**io.catalogue_bases({r["base"] for r in copied.refs} - set(bases)), **bases} if sj.get("added") and copied else bases
-        rows_ = io.read_jsonl(sdir / "refs.jsonl") if (sdir / "refs.jsonl").exists() else []
-        as_built = swapped_in(copied.refs if copied else [], rows_)
+        rows = io.read_jsonl(sdir / "refs.jsonl") if (sdir / "refs.jsonl").exists() else []
+        as_built = swapped_in(copied.refs if copied else [], rows)
         known = {**io.catalogue_bases({r["base"] for r in as_built if r.get("base")} - set(known)), **known}
-        for b in interiors.beds_in(as_built, known, sj.get("room"), sj["copy_of"], sj.get("cut")):
-            beds_total += b["sleeps"]
-            bed_refs[(sdir.name, b["ref"])] = b["sleeps"]
-        own = [r for r in io.read_jsonl(sdir / "refs.jsonl") if not r.get("src") and not r.get("removed")] \
-            if (sdir / "refs.jsonl").exists() else []
+        own = [r for r in rows if not r.get("src") and not r.get("removed")]
         known = {**io.catalogue_bases({r["base"] for r in own} - set(known)), **known}
-        if P and any(".SIGN" in r["id"] or signhang.is_banner(known.get(r.get("base")) or {}) for r in own):
-            # 15a in a room: its hung signs and banners fixed by their real triangles against the room's own walls
-            over = {r.get("src") or r["id"]: r for r in io.read_jsonl(sdir / "refs.jsonl")}   # as stages.room_refs
-            room = [{**r, **over.pop(r["id"], {})} for r in (copied.refs if copied else [])] + list(over.values())
-            room = [r for r in room if not r.get("removed") and r.get("pos")]
-            known = {**io.catalogue_bases({r["base"] for r in room if r.get("base")} - set(known)), **known}
-            mine = {r["id"] for r in own}
-            found = signhang.kept_faults(f"{place_id}.{sdir.name}", room, known, None, mine) if cacheable(places, bundles) \
-                else signhang.sign_faults(room, known, None, mine)
-            bad += signhang.ratchet([f"{f} (in {sdir.name})" for f in found], pdir)
+        yield sdir, sj, copied, as_built, known, own, rows
+
+
+@rule("signs in rooms")
+def _signs_in_rooms(C):
+    """15a in a room: its hung signs and banners fixed by their real triangles against the room's own walls."""
+    from tools.places import signhang
+    bad = []
+    for sdir, _sj, copied, _as_built, known, own, rows in _rooms(C):
+        if not any(".SIGN" in r["id"] or signhang.is_banner(known.get(r.get("base")) or {}) for r in own):
+            continue
+        over = {r.get("src") or r["id"]: r for r in rows}   # as stages.room_refs
+        room = [{**r, **over.pop(r["id"], {})} for r in (copied.refs if copied else [])] + list(over.values())
+        room = [r for r in room if not r.get("removed") and r.get("pos")]
+        known = {**io.catalogue_bases({r["base"] for r in room if r.get("base")} - set(known)), **known}
+        mine = {r["id"] for r in own}
+        found = signhang.kept_faults(f"{C.place_id}.{sdir.name}", room, known, None, mine) if C.keep \
+            else signhang.sign_faults(room, known, None, mine)
+        bad += signhang.ratchet([f"{f} (in {sdir.name})" for f in found], C.pdir)
+    return bad
+
+
+# ---- what the people's rules take of the place -----------------------------------------------------------------------
+@rule("beds", part="answer")
+def _beds(C):
+    """Every bed of the draft: [[space, ref, how many it sleeps]], and how many they sleep together."""
+    total, at = 0, {}
+    for sdir, sj, _copied, as_built, known, own, _rows in _rooms(C):
+        for b in interiors.beds_in(as_built, known, sj.get("room"), sj["copy_of"], sj.get("cut")):
+            total += b["sleeps"]
+            at[(sdir.name, b["ref"])] = b["sleeps"]
         for r in own:   # a bed added in the room by hand (a bedroll in a ship's hold)
             if r.get("kind") == "furniture" and interiors.is_bed(known.get(r.get("base")) or {}):
-                n_ = interiors.sleeps(known.get(r["base"]) or {})
-                beds_total += n_
-                bed_refs[(sdir.name, r["id"])] = n_
-    for r in refs:   # the guard camp's beds, outdoors
-        if r.get("kind") == "furniture" and not r.get("removed") and interiors.is_bed(bases.get(r.get("base")) or {}):
-            n_ = interiors.sleeps(bases.get(r["base"]) or {})
-            beds_total += n_
-            bed_refs[("exterior", r["id"])] = n_
-    from tools.places.draft import stages as dstages
-    out = {"bad": bad, "summary": dict(summary), "bed_refs": [[a, b, n] for (a, b), n in bed_refs.items()],
-           "beds_total": beds_total, "srcn": srcn,
-           "venue_of": _venue_of(dstages.Standing(place_id, places, bundles))}
-    if mode == "place":
-        return out
-    return bad + _people_rows(place_id, places, bundles, pdir, place, src, bases, refs, folk, gives, out)
+                n = interiors.sleeps(known.get(r["base"]) or {})
+                total += n
+                at[(sdir.name, r["id"])] = n
+    for r in C.refs:   # the guard camp's beds, outdoors
+        if r.get("kind") == "furniture" and interiors.is_bed(C.all_bases.get(r.get("base")) or {}):
+            n = interiors.sleeps(C.all_bases.get(r["base"]) or {})
+            total += n
+            at[("exterior", r["id"])] = n
+    return {"at": [[a, b, n] for (a, b), n in at.items()], "total": total}
 
 
-def _venue_of(st) -> dict:
+@rule("source names", part="answer")
+def _source_names(C):
+    """Each room's name in its source: every room a player can enter says what it is."""
+    return {sid: (c.meta.get("name") if c else None) for sid, copy_of in C.rooms_said.items()
+            if sid != "exterior" for c in [io.copied_space(copy_of, C.src, C.bundles)]}
+
+
+@rule("evening rooms", part="answer")
+def _evening_rooms(C):
     """What every room of the place would hold as the evening's hearth (`stages.venue`): which rooms are hearths is
-    the people's (an innkeeper's work room), so the people rows choose among these."""
-    from tools.places.draft import stages as dstages
-    return json.loads(json.dumps({sp: dstages.venue(st, sp) for sp in st.files["spaces"] if sp != "exterior"}, default=str))
+    the people's (an innkeeper's work room), so the people rules choose among these."""
+    from tools.places.draft import stages
+    st = stages.Standing(C.place_id, C.places, C.bundles)
+    return json.loads(json.dumps({sp: stages.venue(st, sp) for sp in st.files["spaces"] if sp != "exterior"}, default=str))
 
 
-def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: dict, src, bases: dict, refs: list,
-                 folk: list, gives: list, geo: dict) -> list[str]:
-    """The rows that read the place's people, quests, stock or talk: they run every time, on what the place's rows
-    kept of the place (`geo`)."""
-    from tools.places import built_first, edits
+@rule("gives", part="answer", given=lambda C: C.given)
+def _gives(C):
+    """What the record promises of the place."""
+    if C.given is not None:
+        return C.given
+    from tools.places.draft.run import place_record
+    return place_record(C.place_id)[1]
+
+
+# ---- the people's rules ----------------------------------------------------------------------------------------------
+@rule("names", part="people", takes=("gives", "source names"))
+def _names(C, gives, source_names):
+    """Every room says what it is: a name on its door, no builder's leftover, no two alike."""
+    from tools.places import edits
     from tools.places.draft import names
+    files = edits.load_place(C.pdir)
+    return names.faults(files, names.room_names(C.place_id, files, C.place, gives, C.places, source_names),
+                        people=(C.places.parent / "sources" / "people" / f"{C.place_id}.json").exists())
+
+
+@rule("services and beds", part="people", takes=("gives", "beds"))
+def _services_beds(C, gives, beds):
+    """6. Services, beds, people."""
+    from tools.places import built_first
     bad: list[str] = []
-    files = edits.load_place(pdir)
-    bad += names.faults(files, names.room_names(place_id, files, place, gives, places, geo["srcn"]),
-                        people=(places.parent / "sources" / "people" / f"{place_id}.json").exists())
-    bed_refs = {(a, b): n for a, b, n in geo["bed_refs"]}
-    beds_total = geo["beds_total"]
-    # 6. services, beds, people
+    folk = C.folk
+    bed_refs = {(a, b): n for a, b, n in beds["at"]}
     given = {(g["seq"]) for p in folk for g in p.get("services") or []}
     for g in gives:
         if g["give_kind_id"] in people.PERSON_GIVES and g["seq"] not in given:
@@ -660,8 +1091,8 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     bad += trainer_faults(folk)
     sleepers = [p for p in folk if people.needs_bed(p)]   # innkeepers keep the inn all night, a band its post (Skyrim)
     at_once = built_first.asleep(sleepers)      # a day guard and a night guard take one bed between them
-    if beds_total < at_once:
-        bad.append(f"{at_once} people asleep at once for {beds_total} beds")
+    if beds["total"] < at_once:
+        bad.append(f"{at_once} people asleep at once for {beds['total']} beds")
     use: dict = {}
     for p in folk:
         hours = sum(s["hours"] for s in p["routine"])
@@ -694,66 +1125,133 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     for hh, hs in homes.items():
         if len(hs) != 1:
             bad.append(f"household {hh} lives in several homes {sorted(map(str, hs))}")
+    return bad
+
+
+@rule("actor bases", part="people")
+def _actor_bases(C):
     from tools.places.demographics import cast_races
-    races = cast_races(place_id, places)      # a person cast as a Nord may stand on a Nord actor
-    for p in folk:
+    bad = []
+    races = cast_races(C.place_id, C.places)      # a person cast as a Nord may stand on a Nord actor
+    for p in C.folk:
         if people.needs_patrol(p) and len((p.get("patrol") or {}).get("points") or []) < 2:
             bad.append(f"guard {p['id']} has no patrol")
         if not p.get("base_from"):
             bad.append(f"{p['id']} ({p['role']}) has no actor base")
-        elif p["base_from"] in src.npcs and not people.usable(src.npcs[p["base_from"]], src.npcs,
-                                                                             race_wanted=races.get(p["id"])):
+        elif p["base_from"] in C.src.npcs and not people.usable(C.src.npcs[p["base_from"]], C.src.npcs,
+                                                                race_wanted=races.get(p["id"])):
             bad.append(f"{p['id']} built on a Nordic, levelled or beast actor {p['base_from']}")
-
-    # no hearth sent more people at one hour than its seats and standing spots hold
-    from tools.places.draft import people as dpeople
-    hearths = [sp for p in folk for sp in [(p.get("work") or {}).get("space")]     # as stages.hearths reads them
-               if p.get("role") == "innkeeper" and sp not in (None, "exterior")]
-    hearths += (place.get("draft") or {}).get("hearths") or []
-    bad += dpeople.venue_faults(folk, {sp: geo["venue_of"][sp] for sp in dict.fromkeys(hearths) if geo["venue_of"].get(sp)})
-
-    # how people live there (town-life.md rules 28 to 34): counts, own days, open shops, spots, beds, markers
-    from tools.places import life
-    kind = life.place_kind(place_id)[0] if places == io.PLACES else None
-    # (the floors of idle markers and seats are dressing's, judged by hand after the draft: `life check` at hand-over)
-    bad += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)), kind)[0]
-                                if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
-
-    # voices dealt so no one voice serves over 35% of a sex's Argonians and no household of three shares one
-    from tools.places import voices
-    vrows = voices.rows_of(place_id)
-    bad += voices.faults(place_id, vrows, voices.deal(place_id, vrows))
-
-    # no person wears or carries a mesh the worn audit fails (tools/places/wornmesh.py; cached by its inputs)
-    if places == io.PLACES:
-        from tools.places import wornmesh
-        bad += wornmesh.faults(place_id)
-    # 10. every promised crafting station placed and worked by someone
-    st = place.get("stations") or {}
-    for s_ in st.get("missing") or []:
-        bad.append(f"promised station {s_} is missing")
-    bad += station_faults(st.get("added") or [], folk, {r["id"]: r for r in refs})
-
-    from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
-    bad += rulings.check_place(place_id, places)
-    from tools.places import demographics     # its people cast to the record's demographics (place-people)
-    bad += demographics.faults(place_id, places)
-    # the place's built beds given out in the cast's order (place-design)
-    bad += built_first.faults(place_id, places)
-    if places == io.PLACES:                  # a person speaking of another place has its tie recorded (place-people)
-        from tools.places import ties
-        bad += [x for x in ties.unrecorded() if f" of {place_id} speaks of " in x]
-    if places == io.PLACES:
-        from tools.places import runner, state    # who runs it, as the design's call says; the state and the order here
-        bad += runner.faults(place_id)[0] + state.faults(place_id)
-        bad += stranger_faults(place_id, folk)
-        from tools.places import owners       # each sign on what its owner runs; an owed row a cure made stale fails here
-        bad += owners.apply_owed(owners.faults(place_id, places), owners.owed_rows(pdir))[0]
-    bad += quest_body_faults(io.read_jsonl(pdir / "quests.jsonl"))
-    from tools.places.draft import fires
-    bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
-                                                            io.read_jsonl(pdir / "quests.jsonl")))
     return bad
+
+
+@rule("evenings", part="people", takes=("evening rooms",))
+def _evenings(C, venue_of):
+    """No hearth sent more people at one hour than its seats and standing spots hold."""
+    hearths = [sp for p in C.folk for sp in [(p.get("work") or {}).get("space")]     # as stages.hearths reads them
+               if p.get("role") == "innkeeper" and sp not in (None, "exterior")]
+    hearths += (C.place.get("draft") or {}).get("hearths") or []
+    return people.venue_faults(C.folk, {sp: venue_of[sp] for sp in dict.fromkeys(hearths) if venue_of.get(sp)})
+
+
+@rule("life", part="people")
+def _life(C):
+    """How people live there (town-life.md rules 28 to 34): counts, own days, open shops, spots, beds, markers. (The
+    floors of idle markers and seats are dressing's, judged by hand after the draft: `life check` at hand-over.)"""
+    from tools.places import life
+    kind = life.place_kind(C.place_id)[0] if C.places == io.PLACES else None
+    return life.split_accepted([f for f in life.faults(life.load(C.place_id, C.places, bases=dict(C.bases)), kind)[0]
+                                if not f.startswith(("R33 idle markers", "R33 seats"))], C.pdir)[0]
+
+
+@rule("voices", part="people")
+def _voices(C):
+    """Voices dealt so no one voice serves over 35% of a sex's Argonians and no household of three shares one."""
+    from tools.places import voices
+    rows = voices.rows_of(C.place_id)
+    return voices.faults(C.place_id, rows, voices.deal(C.place_id, rows))
+
+
+@rule("worn gear", part="people", live=True)      # its own cache, by the size and time of the player's plugins
+def _worn(C):
+    """No person wears or carries a mesh the worn audit fails (tools/places/wornmesh.py)."""
+    if C.places != io.PLACES:
+        return []
+    from tools.places import wornmesh
+    return wornmesh.faults(C.place_id)
+
+
+@rule("stations", part="people")
+def _stations(C):
+    """10. Every promised crafting station placed and worked by someone."""
+    st = C.place.get("stations") or {}
+    return [f"promised station {s_} is missing" for s_ in st.get("missing") or []] \
+        + station_faults(st.get("added") or [], C.folk, {r["id"]: r for r in C.refs})
+
+
+@rule("glaze", part="people")
+def _rulings(C):
+    from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
+    return rulings.check_place(C.place_id, C.places)
+
+
+@rule("demographics", part="people")
+def _demographics(C):
+    from tools.places import demographics     # its people cast to the record's demographics (place-people)
+    return demographics.faults(C.place_id, C.places)
+
+
+@rule("cast", part="people")
+def _cast(C):
+    from tools.places import built_first      # the place's built beds given out in the cast's order (place-design)
+    return built_first.faults(C.place_id, C.places)
+
+
+@rule("ties", part="people")
+def _ties(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places import ties             # a person speaking of another place has its tie recorded (place-people)
+    return [x for x in ties.unrecorded() if f" of {C.place_id} speaks of " in x]
+
+
+@rule("runner", part="people")
+def _runner(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places import runner           # who runs it, as the design's call says
+    return runner.faults(C.place_id)[0]
+
+
+@rule("state", part="people")
+def _state(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places import state            # the state and the order here
+    return state.faults(C.place_id)
+
+
+@rule("strangers", part="people")
+def _strangers(C):
+    return stranger_faults(C.place_id, C.folk) if C.places == io.PLACES else []
+
+
+@rule("owners", part="people")
+def _owners(C):
+    if C.places != io.PLACES:
+        return []
+    from tools.places import owners       # each sign on what its owner runs; an owed row a cure made stale fails here
+    return owners.apply_owed(owners.faults(C.place_id, C.places), owners.owed_rows(C.pdir))[0]
+
+
+@rule("quest bodies", part="people")
+def _quest_bodies(C):
+    return quest_body_faults(io.read_jsonl(C.pdir / "quests.jsonl"))
+
+
+@rule("stands at fires", part="people")
+def _fire_stands(C):
+    from tools.places.draft import fires
+    return fires.stand_faults(C.refs, C.bases, fires.stands_of(C.refs, C.bases, C.folk, io.read_jsonl(C.pdir / "quests.jsonl")))
 
 
 BODY_WIDTH = 50.0   # a standing person's width (PlaceCheck.BodyWidth): two quest people nearer stand inside each other
@@ -1073,6 +1571,7 @@ def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tupl
     checks (minutes) only when the first phase is clean. Returns the faults and the phase they came from. The first
     phase changes no bundle: each is parsed once for the run (io.READ_ONLY). A stale ground bundle stops it before
     any rule runs."""
+    rulerows.watch()
     stale = stale_ground(place_id)
     if stale:
         return stale, "fast"
@@ -1140,67 +1639,54 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         out += stock_rules.faults(place_id, places)
         if names == {"stock"}:
             return out
-    place = json.loads((pdir / "place.json").read_text())
-    refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
-    G = grd = bases = None
-    if names & {"seat", "floating", "life", "lights", "signs", "ways"}:
-        src = io.load(f"src.{place['source_id']}", bundles)
-        grd = io.load(f"ground.{place_id}", bundles)
-        bases = io.place_bases(src, grd, place)
-        bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))      # as the full check reads them
-    if names & {"seat", "floating", "signs", "ways"}:
-        from tools.places.draft.doors import with_land
-        G = with_land(Ground.load(grd.path), pdir)
+    R = rules_of(place_id, bundles, places)      # the rows of the whole check, and its inputs where a rule is asked in part
+    C = R.inputs
     if "seat" in names:
-        want = [dict(r, pos=list(r["pos"])) for r in refs]
-        seat_all(want, G)
-        out += [f"{r['id']} ({r['base']}) not seated: z {r['pos'][2]:.1f}, its rule gives {w['pos'][2]:.1f}"
-                for r, w in zip(refs, want) if abs(r["pos"][2] - w["pos"][2]) > SEAT_TOL
-                and (rows is None or r["id"] in rows)]
+        out += [f for f in R.said("seat") if rows is None or f.split(" ", 1)[0] in rows]
     if "floating" in names:
-        from tools.places.draft import obvious
-        from tools.places.look import piecekeep
-        wrefs = grd.exterior.refs if grd.exterior else []
-        frefs, fw = refs, wrefs
-        if rows is not None:
-            mine = [r for r in refs if r["id"] in rows]
+        if rows is None:
+            out += R.said("floating")
+        else:
+            from tools.places.draft import obvious
+            from tools.places.look import piecekeep
+            mine = [r for r in C.refs if r["id"] in rows]
             near = lambda q: any(math.dist(q["pos"][:2], m["pos"][:2]) < NEAR for m in mine)  # noqa: E731
-            frefs, fw = [r for r in refs if r["id"] in rows or near(r)], [w for w in wrefs if near(w)]
-        with piecekeep.kept():
-            got = obvious.faults(frefs, {**io.catalogue_bases({r["base"] for r in frefs + fw} - set(bases)), **bases},
-                                 G, fw, (place.get("draft") or {}).get("accepted_faults") or [])
-        out += got if rows is None else [f for f in got if f.split(" ", 1)[0] in rows]
+            frefs, fw = [r for r in C.refs if r["id"] in rows or near(r)], [w for w in C.world if near(w)]
+            with piecekeep.kept():
+                got = obvious.faults(frefs, {**io.catalogue_bases({r["base"] for r in frefs + fw} - set(C.bases)), **C.bases},
+                                     C.ground, fw, (C.place.get("draft") or {}).get("accepted_faults") or [])
+            out += [f for f in got if f.split(" ", 1)[0] in rows]
     if "life" in names:
-        from tools.places import life
-        out += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)),
-                                                           life.place_kind(place_id)[0])[0]
-                                    if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
+        if places == io.PLACES:
+            out += R.said("life")
+        else:      # another tree's copy of a real place (the lane check's merge base) is of that place's kind
+            from tools.places import life
+            out += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(C.bases)),
+                                                               life.place_kind(place_id)[0])[0]
+                                        if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
     if "doors" in names:
         from tools.places.draft import doors
-        out += doors.accepted_split(doors.place_faults(place_id, places, bundles, spaces=spaces), pdir)[0]
+        found = R.said("doors read") if spaces is None else doors.place_faults(place_id, places, bundles, spaces=spaces)
+        out += doors.accepted_split(found, pdir)[0]
     if "glaze" in names:
-        from tools.places import rulings
-        out += rulings.check_place(place_id, places)
+        out += R.said("glaze")
     if "serves" in names:
-        from tools.places import serves
-        out += serves.faults(place_id, places)
+        out += R.said("serves")
     if "cast" in names:
-        from tools.places import built_first
-        out += built_first.faults(place_id, places)
+        out += R.said("cast")
     if "lights" in names:
-        out += light_checks(pdir, place, src, bases, refs)
-        from tools.places.draft import hang
-        if any(r.get("base") in hang.LANTERNS for r in refs):
-            out += hang.faults(refs, bases, *hang.measurers(bases))
+        out += R.said("lights") + R.said("hanging lanterns")
     if "signs" in names:
-        from tools.places import signhang
-        out += signhang.faults(refs, bases) + signhang.ratchet(signhang.sign_faults(refs, bases, G, only=rows), pdir)
+        if rows is None:
+            out += R.said("signs") + R.said("signs fixed")
+        else:
+            from tools.places import signhang
+            out += signhang.faults(C.refs, C.bases) + signhang.ratchet(signhang.sign_faults(C.refs, C.bases, C.ground, only=rows), pdir)
     if "ways" in names:
         from tools.places import ways
         out += ways.place_faults(place_id, places, bundles, only=rows)
     if "blocks" in names:          # a kit city's streets drawn as they stand (tools/places/kit_blocks.py)
-        from tools.places import kit_blocks
-        out += kit_blocks.unseen(refs) + kit_blocks.stale(pdir, refs)
+        out += R.said("blocks unseen") + R.said("blocks")
     if "land" in names:            # no step of land the game's record cannot hold: it stops every build beside it
         from tools.places import kit_land
         out += kit_land.place_faults(place_id, places)
@@ -1208,11 +1694,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         from tools.places import links
         out += links.problems(place_id, places)
     if "kits" in names:
-        from tools.newworld import place_designs
-        out += place_designs.unregistered(place_id, places=places)
+        out += R.said("kits")
     if "promises" in names:
-        from tools.places import promises as promise_list
-        out += promise_list.faults(place_id, pdir)
+        out += R.said("promises")
     if "rooms" in names:   # each thing we set in a room rests on a real surface and cuts into nothing (triangles)
         from tools.places import rooms_rest
         out += rooms_rest.place_faults(place_id, places, spaces)

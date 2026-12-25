@@ -479,15 +479,19 @@ def test_a_black_plane_behind_an_opening_is_drawn_not_hidden_as_a_helper():
     assert capture.helper_kind({"model": "markers/xmarker.nif", "edid": "XMarker", "kind": "static"}) == "x-marker"
 
 
-def test_every_finding_about_an_owed_door_is_held_whichever_check_made_it():
+def test_every_finding_about_an_owed_door_is_held_whichever_check_made_it(monkeypatch, tmp_path):
     assert doors.door_of("door helstrom.RPOUTSTEWPOT: one stepping into StewPot at x faces 111 degrees off") \
         == "helstrom.RPOUTSTEWPOT"
     assert doors.door_of("door King of the Murkmire.esp:00AF7B: one stepping") == "King of the Murkmire.esp:00AF7B"
     assert doors.door_of("door King of the Murkmire.esp:00AF7B (in StewPot): x") == "King of the Murkmire.esp:00AF7B"
-    import inspect
+    from types import SimpleNamespace
 
     from tools.places.draft import check
-    assert "owed_split(arr_found, pdir)" in inspect.getsource(check)
+    monkeypatch.setattr(doors, "owed", lambda _pdir: {"p.OWED"})
+    found = ["door p.OWED: one stepping into Hut at x faces 111 degrees off", "door p.NEW: one stepping into Hut at x faces 111 degrees off"]
+    C = SimpleNamespace(pdir=tmp_path / "newworld" / "places" / "p")
+    assert check._arrivals(C, found)["bad"] == found[1:]
+    assert check._doors_said(C, found, found)["bad"] == found[1:]
 
 
 def test_a_ruin_door_put_back_on_its_vestibules_back_wall_keeps_its_street_arrival():
