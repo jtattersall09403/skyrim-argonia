@@ -2764,6 +2764,12 @@
       "its stories"
      ],
      "needs": "A vault behind a locked door."
+    },
+    {
+     "asked_by": [
+      "mn16"
+     ],
+     "needs": "Four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, eight plague-dead in the halls and their lord in the vault; the third seal-stone in the chest at his feet."
     }
    ],
    "made": {
@@ -3459,6 +3465,18 @@
       "its stories"
      ],
      "needs": "A locked room that is the quartermaster's store; the reed-cord pennants."
+    },
+    {
+     "asked_by": [
+      "mn12"
+     ],
+     "needs": "The wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker."
+    },
+    {
+     "asked_by": [
+      "mn19"
+     ],
+     "needs": "The keep with its trainer, smith, bed and benches (in the place's record)."
     }
    ],
    "made": {

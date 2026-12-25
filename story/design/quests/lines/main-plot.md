@@ -822,9 +822,8 @@ same posts, because Skyrim's bandits attack anyone whatever their faction says (
   its part in the plot without anyone having to remember. Changed with this page: Ashgate Post became Ashgate
   Landing, the Owing reed-cutters' camp with the barge; Hist-Deek Fen took the young sick Hist, which Tum-Deek no longer has; Tall Sedge lost the barge; Jal-Veesa's blessing names the Argonian's
   blessing; the Grey Tooth and the Stormwidow carry quest 11's hooks.
-- *Place records still to correct to it:* Fort Chalkmoth (the store of sap by the stair), Teku-Sul Spire (the
-  Root beyond the gate), Crocodile Light (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; its
-  diving bell is never worked) and the Kelp Lantern (a wreck, not a brass sphere).
+- *The records of the places that quests 8 to 19 send the player to* carry their rows of the table above as `quest_needs`
+  (`newworld/sources/research/places/`), so that each place is built to them. A row changed in the table is changed there.
 - *Rewards, changed from the page the owner signed off* (lead, 24 December 2026). The third rank, Reel-Ka, gives the
   order's cuirass and 300 gold and no helm, because the Stormhold Warrior Armor has no helm. The free beds in the
   Archwarden forts come with the second rank, Toh-Wo, since the player's first errand inside a fort, quest 12, follows it.

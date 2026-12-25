@@ -400,7 +400,7 @@ placements:
   name: Cuts-the-Old-Knot
   anchor:
     place: tribal-camp-m2-m68
-    room: tribal-camp-m2-m68:space:DushnikhYalLonghouse
+    room: Hesseth's House
     rule: navmesh
     need: in the middle of the longhouse of Karsh-Naal Camp, facing its door
   base:
@@ -544,7 +544,7 @@ placements:
   name: Never-Writes-Twice
   anchor:
     place: helstrom
-    room: Runners' Room
+    room: The Xanmeer
     rule: navmesh
     need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
   waits:
@@ -559,7 +559,7 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Runners' Room
+    room: The Xanmeer
     rule: navmesh
     need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
   waits:

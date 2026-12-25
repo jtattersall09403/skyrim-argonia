@@ -457,6 +457,12 @@
       "its stories"
      ],
      "needs": "An old stone house on the east shore with three locked rooms; a moored hulk at the boardwalks with a deck hatch that locks and a room below it; a bunkhouse room set aside for the Chainbreakers; the enchanting table in the beached hulk."
+    },
+    {
+     "asked_by": [
+      "mn14"
+     ],
+     "needs": "A quay where the boat from Korydon ties up."
     }
    ],
    "made": {
@@ -676,6 +682,14 @@
      "radius_m": 120,
      "why": "the fortress footprint and its yard"
     }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn14"
+     ],
+     "needs": "A gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall."
+    }
    ]
   },
   {
@@ -840,6 +854,14 @@
      "id": "shore-access",
      "radius_m": 110,
      "why": "boat landings on the fork"
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn08"
+     ],
+     "needs": "The Chime-Keepers' elder and her apprentice, in the old Kothringi greathouse in the middle of the town."
     }
    ]
   },
@@ -3451,6 +3473,14 @@
      "id": "flat-pad",
      "radius_m": 60,
      "why": "the village platform"
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn08"
+     ],
+     "needs": "A chest under water in the drowned street, holding the grave-stake, with crocodiles on the roof peaks above (the record has the chest and the crocodiles)."
     }
    ]
   },

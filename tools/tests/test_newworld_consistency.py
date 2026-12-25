@@ -170,6 +170,17 @@ def test_story_against_records():
     cast["a"]["spots"] = cast["a"]["spots"] | {"cast/thing.x"}  # a person of the place's people source cast as the placement's ref
     c = ctx(quests=[{"path": "newworld/story/quests/main/mn99.yaml", "text": text, "data": q}], drafts=cast)
     assert "a quest placement with no spot in its place's quests.jsonl" not in causes(c, "story")[0]
+    own = copy.deepcopy(q)
+    own["placements"][0]["formKey"] = "a:actor:a.HESSETH"   # one of the place's own people, by id: no spot is owed
+    held = copy.deepcopy(drafted)
+    held["a"].update(ids={"a.HESSETH"}, built="the quay under the market")
+    c = ctx(quests=[{"path": "newworld/story/quests/main/mn99.yaml", "text": text, "data": own}], drafts=held)
+    got = causes(c, "story")[0]
+    assert "a quest placement with no spot in its place's quests.jsonl" not in got
+    assert not any(x.startswith("a quest asks of a place what its record and draft lack") for x in got)   # built there
+    c = ctx(quests=[{"path": "newworld/story/quests/main/mn99.yaml", "text": text, "data": q}], drafts=drafted)
+    c["quest_needs"] = {"a": ["a quay by the market"]}                      # or a need the record carries
+    assert not any(x.startswith("a quest asks of a place what its record and draft lack") for x in causes(c, "story")[0])
     q2 = {"id": "quest.side.s1", "settlement": "a"}
     assert causes(ctx(quests=[{"path": "newworld/story/quests/side/s1.yaml", "text": "", "data": q2}]), "story")[0] == set()
 

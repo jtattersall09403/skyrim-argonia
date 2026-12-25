@@ -192,6 +192,12 @@
       "its stories"
      ],
      "needs": "A door from the kings' vault to the lower town that opens from the vault side only."
+    },
+    {
+     "asked_by": [
+      "mn15"
+     ],
+     "needs": "A ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith."
     }
    ],
    "made": {

@@ -1,6 +1,7 @@
 {"place_id":"abandoned-village-2-m104","seq":0,"asked_by":"Shadowscales 9, The Caged Hatchlings"}
 {"place_id":"abandoned-village-2-m104","seq":1,"asked_by":"Blackrose, the communion of the drowned Hist"}
 {"place_id":"abandoned-village-m10-m100","seq":0,"asked_by":"Lampbearers 13, The Witness in the Dead Village"}
+{"place_id":"abandoned-village-m4-m109","seq":0,"asked_by":"mn08"}
 {"place_id":"acra-tiin","seq":0,"asked_by":"Topal Bay Company 4, Wreckers' Lights"}
 {"place_id":"acra-tiin","seq":1,"asked_by":"Bramman's Brethren, joining"}
 {"place_id":"amalaja","seq":0,"asked_by":"Lampbearers, The Bad Shellfish"}
@@ -16,7 +17,10 @@
 {"place_id":"bala-karag","seq":1,"asked_by":"House Cardruhn 5"}
 {"place_id":"bala-karag","seq":2,"asked_by":"Chainbreakers 7"}
 {"place_id":"balormaak","seq":0,"asked_by":"the Sisei-Xul's sixth quest, Grave-Iron"}
+{"place_id":"bell-station","seq":0,"asked_by":"mn13"}
 {"place_id":"blackrose","seq":0,"asked_by":"its stories"}
+{"place_id":"blackrose","seq":1,"asked_by":"mn14"}
+{"place_id":"blackrose-prison","seq":0,"asked_by":"mn14"}
 {"place_id":"chasepoint","seq":0,"asked_by":"The Lampbearers 6, The Lost Cart"}
 {"place_id":"delta-ferry","seq":0,"asked_by":"Thieves 6, The Marked Sack"}
 {"place_id":"echo-deep","seq":0,"asked_by":"mn19"}
@@ -30,6 +34,8 @@
 {"place_id":"farm-6-m97","seq":0,"asked_by":"Thieves 2, The Rice Shed"}
 {"place_id":"farm-m1-m64","seq":0,"asked_by":"Chainbreakers 4, The Dunmer's Field"}
 {"place_id":"fort-chalkmoth","seq":0,"asked_by":"its stories"}
+{"place_id":"fort-chalkmoth","seq":1,"asked_by":"mn12"}
+{"place_id":"fort-chalkmoth","seq":2,"asked_by":"mn19"}
 {"place_id":"fort-gysilla","seq":0,"asked_by":"Chainbreakers 9, The Island Keep"}
 {"place_id":"fort-gysilla","seq":1,"asked_by":"Eelskins 8, The Toll Chest"}
 {"place_id":"fort-gysilla","seq":2,"asked_by":"the communion of Truowa (magic.json)"}
@@ -64,6 +70,9 @@
 {"place_id":"kornakim","seq":1,"asked_by":"House Cardruhn 3"}
 {"place_id":"kornakim","seq":2,"asked_by":"Pirates 8"}
 {"place_id":"kothringi-ruin-m12-m93","seq":0,"asked_by":"its stories"}
+{"place_id":"kothringi-ruin-m12-m93","seq":1,"asked_by":"mn15"}
+{"place_id":"kothringi-ruin-m25-m80","seq":0,"asked_by":"mn09"}
+{"place_id":"kothringi-ruin-m25-m80","seq":1,"asked_by":"mn09"}
 {"place_id":"lilmoth","seq":0,"asked_by":"its stories"}
 {"place_id":"lilmothiit-ruin-20-m105","seq":0,"asked_by":"The Eelskins 10, Two of Four"}
 {"place_id":"lilmothiit-ruin-23-m103","seq":0,"asked_by":"The Shadowscales 4, The Hatchling Seller"}
@@ -108,6 +117,7 @@
 {"place_id":"olvani","seq":2,"asked_by":"Merchants 13, The Landing"}
 {"place_id":"olvani","seq":2,"asked_by":"Merchants 2, Iron from the Heron"}
 {"place_id":"orestheia","seq":0,"asked_by":"its stories"}
+{"place_id":"orestheia","seq":1,"asked_by":"mn15"}
 {"place_id":"outlaw-camp-38-m77","seq":0,"asked_by":"its stories"}
 {"place_id":"outpost-1-m81","seq":0,"asked_by":"mn13"}
 {"place_id":"outpost-1-m81","seq":0,"asked_by":"mn15"}
@@ -143,6 +153,7 @@
 {"place_id":"ovezza","seq":1,"asked_by":"House Cardruhn 12"}
 {"place_id":"ovezza","seq":1,"asked_by":"House Cardruhn 8, Below the Spider"}
 {"place_id":"ovezza","seq":1,"asked_by":"Sisei-Xul 10, The Barred Cellar"}
+{"place_id":"peak-39-m79","seq":0,"asked_by":"mn11"}
 {"place_id":"rainbreaker-keep","seq":0,"asked_by":"its stories"}
 {"place_id":"sal-axan","seq":0,"asked_by":"The Shadowscales 6, The Burnt Fort"}
 {"place_id":"seafalls","seq":0,"asked_by":"mn10"}
@@ -150,12 +161,18 @@
 {"place_id":"seafalls","seq":2,"asked_by":"Pirates 10, The Akaviri Chest"}
 {"place_id":"shipwreck-33-m67","seq":0,"asked_by":"mn06"}
 {"place_id":"shipwreck-33-m67","seq":0,"asked_by":"mn07"}
+{"place_id":"shipwreck-36-m82","seq":0,"asked_by":"mn11"}
 {"place_id":"soulrest","seq":0,"asked_by":"its stories"}
 {"place_id":"southwatch-keep","seq":0,"asked_by":"the law of the Archwardens on this coast"}
 {"place_id":"sunken-ruin-23-m112","seq":0,"asked_by":"its stories"}
+{"place_id":"sunken-ruin-23-m112","seq":1,"asked_by":"mn13"}
+{"place_id":"sunken-ruin-23-m112","seq":1,"asked_by":"mn17"}
+{"place_id":"sunken-ruin-23-m112","seq":1,"asked_by":"mn18"}
+{"place_id":"sunken-ruin-23-m112","seq":1,"asked_by":"mn19"}
 {"place_id":"sunken-ruin-31-m110","seq":0,"asked_by":"the main plot, the Undermarsh"}
 {"place_id":"tarak-shan","seq":0,"asked_by":"Lampbearers 11, The Clean Kills"}
 {"place_id":"tenmal","seq":0,"asked_by":"Chainbreakers 3, Behind the Old Wall"}
+{"place_id":"toklea","seq":0,"asked_by":"mn08"}
 {"place_id":"tribal-camp-m12-m74","seq":0,"asked_by":"House Cardruhn 9, The Urn"}
 {"place_id":"tribal-camp-m12-m74","seq":0,"asked_by":"Sisei-Xul 8, The Empty Niche"}
 {"place_id":"tribal-camp-m7-m80","seq":0,"asked_by":"House Cardruhn 11, The Night at Ixu-Maan"}
@@ -167,8 +184,10 @@
 {"place_id":"tselan","seq":0,"asked_by":"Sisei-Xul 4, Under the Oldest Foundation"}
 {"place_id":"umpholo","seq":0,"asked_by":"the Chainbreakers' safe houses"}
 {"place_id":"velothi-ruin-23-m73","seq":0,"asked_by":"its stories"}
+{"place_id":"velothi-ruin-23-m73","seq":1,"asked_by":"mn16"}
 {"place_id":"velothi-ruin-28-m82","seq":0,"asked_by":"Sisei-Xul 9, The Humming Door"}
 {"place_id":"velothi-ruin-28-m92","seq":0,"asked_by":"Shadowscales 5, The Spell-Fire"}
+{"place_id":"vicrium","seq":0,"asked_by":"mn10"}
 {"place_id":"virtluush","seq":0,"asked_by":"House Cardruhn 10"}
 {"place_id":"xi-inou","seq":0,"asked_by":"Shadowscales 1, The Drowned Man's Writ"}
 {"place_id":"xi-inou","seq":0,"asked_by":"Shadowscales, the joining"}

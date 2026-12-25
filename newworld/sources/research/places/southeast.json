@@ -5988,6 +5988,14 @@
      "radius_m": 40,
      "why": "boat landing at the platform"
     }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn13"
+     ],
+     "needs": "The station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter."
+    }
    ]
   },
   {
@@ -6419,6 +6427,15 @@
       "its stories"
      ],
      "needs": "The guardian's hall and, beyond the gate, the Root's chamber."
+    },
+    {
+     "asked_by": [
+      "mn13",
+      "mn17",
+      "mn18",
+      "mn19"
+     ],
+     "needs": "East halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest beside it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate with a wide black pool and a ledge above it that the hydra can't climb, a locked door at the ledge's far end, and a last chamber with a plinth among the roots that stays when the Eye is lifted out of it."
     }
    ],
    "made": {

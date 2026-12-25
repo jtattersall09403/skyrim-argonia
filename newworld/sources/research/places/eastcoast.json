@@ -2781,6 +2781,14 @@
      "radius_m": 40,
      "why": "stands on the island's crag"
     }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn11"
+     ],
+     "needs": "The Collector's men camped at the foot of the goat-path, and their dig in the small cave high in the north face, reached by a ledge from the goat-path, with a rubbing beside the empty niche; pirate lookouts only on the summit and the upper path."
+    }
    ]
   },
   {
@@ -3056,6 +3064,14 @@
      "id": "shore-access",
      "radius_m": 45,
      "why": "the beach she lies on"
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn11"
+     ],
+     "needs": "Unbound scouts camped in the sand-filled hold, away from its mudcrabs, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow."
     }
    ]
   },
@@ -4480,6 +4496,14 @@
      "id": "flat-pad",
      "radius_m": 30,
      "why": "sheds and headframe"
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn10"
+     ],
+     "needs": "A locked timber door, with no plug behind it, from the upper galleries to the lower, its key on the gallery-boss; the old lower adit on the creek bank with water in its first passage; the knights' strongbox past the smugglers."
     }
    ]
   },

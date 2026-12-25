@@ -1870,6 +1870,20 @@
      "facing_deg": 180,
      "why": "the ruin's entrance is cut into a bank"
     }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn09"
+     ],
+     "needs": "The knight-captain's tomb behind a sealed door that the keystone opens, with the bronze disc inside."
+    },
+    {
+     "asked_by": [
+      "mn09"
+     ],
+     "needs": "A side room of the barracks wing, its door shut against the dead, with three Unbound at a fire and their packs with bottles of paralysis poison; five dead knights in the wing between it and the tomb."
+    }
    ]
   },
   {
@@ -2453,6 +2467,12 @@
       "its stories"
      ],
      "needs": "A crypt below the stage."
+    },
+    {
+     "asked_by": [
+      "mn15"
+     ],
+     "needs": "The ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end."
     }
    ],
    "made": {

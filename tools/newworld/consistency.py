@@ -109,7 +109,7 @@ def load(root: Path = REPO, out: Path | None = None) -> dict:
     out = out or out_root(root)
     T = {n: load_table(root, n) for n in (
         "place", "place_note", "place_give", "place_danger", "place_source", "source_place", "settlement_tier",
-        "symbol", "region", "culture", "road_node", "place_alias", "person", "travel_route")}
+        "symbol", "region", "culture", "road_node", "place_alias", "person", "travel_route", "place_quest_need")}
     ctx: dict = {"root": root, "out": out}
     ctx["places"] = {r["id"]: r for r, _ in T["place"]}
     ctx["place_ev"] = {r["id"]: ev for r, ev in T["place"]}
@@ -121,6 +121,10 @@ def load(root: Path = REPO, out: Path | None = None) -> dict:
     for r, ev in T["place_give"]:
         gives[r["place_id"]].append(dict(r, _ev=ev))
     ctx["gives"] = gives
+    needs: dict = collections.defaultdict(list)
+    for r, _ in T["place_quest_need"]:
+        needs[r["place_id"]].append(r["needs"])
+    ctx["quest_needs"] = needs
     ctx["danger"] = {r["place_id"]: dict(r, _ev=ev) for r, ev in T["place_danger"]}
     ps: dict = collections.defaultdict(list)
     for r, ev in T["place_source"]:
@@ -164,6 +168,11 @@ def load_quests(root: Path) -> list[dict]:
     return qs
 
 
+def built_words(promises: Path) -> str:
+    rows = [json.loads(x) for x in promises.read_text().splitlines() if x.strip()] if promises.exists() else []
+    return " ".join(r.get("what") or "" for r in rows if r.get("verdict") == "built")
+
+
 def load_drafts(root: Path, out: Path) -> dict:
     def cast_spots(root, pid) -> set[str]:
         """A person a quest places who is one of the place's own people (`cast` in its people source) stands where
@@ -188,6 +197,11 @@ def load_drafts(root: Path, out: Path) -> dict:
                   "spots": ({json.loads(x)["id"] for x in (pj.parent / "quests.jsonl").read_text().splitlines()
                              if x.strip()} if (pj.parent / "quests.jsonl").exists() else set())
                            | cast_spots(root, pid),
+                  # what the place itself holds, by id: a quest placement whose formKey is one of these needs no spot
+                  "ids": {k.split(":")[-1] for k in json.loads((pj.parent / "formids.json").read_text())}
+                  if (pj.parent / "formids.json").exists() else set(),
+                  # what the promise list says is built there, in its own words
+                  "built": built_words(pj.parent / "promises.jsonl"),
                   "check": chk, "check_newer": chk_ok, "check_why": chk_why,
                   "check_owed": not chk_ok and (code_only_stale(chk, root, out, pid) or main_owes(root, out, pid))}
     return d
@@ -578,7 +592,8 @@ def place_words(ctx, pid) -> str:
     w += " " + " ".join(ctx["aliases"].get(pid, [])) + " " + (ctx["places"][pid].get("held_by") or "")
     d = ctx["drafts"].get(pid)
     if d:
-        w += " " + " ".join(room_names(d))
+        w += " " + " ".join(room_names(d)) + " " + d.get("built", "")
+    w += " " + " ".join(ctx.get("quest_needs", {}).get(pid, []))   # what the record says its quests need of it
     return w.lower()
 
 
@@ -638,7 +653,8 @@ def check_story(ctx, R: Report, only=None):
                 spot = f"{qid.split('.')[-1] if isinstance(qid, str) else qid}/{pl.get('ref')}"
                 d = ctx["drafts"].get(pid)
                 spots = d["spots"] if d else set()   # quests.jsonl spots and the place's own people cast as a quest ref
-                if d and not any(s.endswith("/" + str(pl.get("ref"))) for s in spots):
+                own = str(pl.get("formKey") or "").split(":")[-1] in (d or {}).get("ids", ())   # the place's own thing
+                if d and not own and not any(s.endswith("/" + str(pl.get("ref"))) for s in spots):
                     R.add("story", "a quest placement with no spot in its place's quests.jsonl", pid, spot, ln)
                 room = a.get("room")
                 if room and d:

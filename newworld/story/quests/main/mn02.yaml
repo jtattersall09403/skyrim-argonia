@@ -273,7 +273,7 @@ cast:
     race: Argonian
     sex: male
     role: moss-cutter, who sells in Stormhold
-    home: none; he sleeps where he cuts
+    home: null
     voice: easy
     mercenary: null
     personality:
