@@ -91,3 +91,12 @@ def test_a_pot_on_the_floor_is_said(monkeypatch):
 def test_every_pot_the_words_hold_has_its_frame():
     words = json.loads((hung.Path(hung.__file__).parent / "words.json").read_text())["pieces"]
     assert {r["base"] for w, r in words.items() if w.endswith("cooking pot")} == set(hung.frames())
+
+
+def test_a_frame_its_builder_made_holds_its_pot_and_is_never_brought(monkeypatch):
+    ours = next(f for f in hung.frames()[POT] if f.get("built"))
+    monkeypatch.setattr(hung, "_middle", lambda b: (0, 0, 0))
+    frame = dict(id="f", base=ours["base"], pos=[v * 70 for v in ours["at"]], rot=[0, 0, 0])
+    assert hung.faults([dict(id="p", base=POT, pos=[0, 0, 0], rot=[0, 0, 0]), frame], [[0, 0, -10]]) == []
+    monkeypatch.setattr(hung, "frames", lambda: {POT: [ours]})
+    assert hung.over(room(), POT, FIRE, 0.0) is None

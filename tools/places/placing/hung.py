@@ -84,7 +84,7 @@ def over(cast, base: str, fire: dict, yaw: float) -> dict | None:
     floor about the flame, that crosses nothing, with the bowl over the flame and floor and head room for its cook; the asked
     side first, then the others by how far round they are. yaw in radians. None where no frame stands there."""
     fz = float(fire["at"][2])
-    for f in frames()[base]:
+    for f in (f for f in frames()[base] if not f.get("built")):
         got = []
         for a, off in ((yaw + k * np.pi / 6, o) for k in sorted(range(-5, 7), key=abs) for o in OFF):
             if any(abs(np.degrees(a) - q[3]) < 1 for q in got):

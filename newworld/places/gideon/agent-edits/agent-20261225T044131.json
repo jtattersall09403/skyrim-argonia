@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261225T044131",
+ "place_id": "gideon",
+ "name": "F034: the forge's shovel no longer stands through the window's sill",
+ "at": "2026-12-25T04:41:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYEF81C9AFC3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEF81C9AFC3PLACE",
+    "base": "Skyrim.esm:0F5D06",
+    "kind": "clutter",
+    "pos": [
+     -244757.06,
+     -4147.88,
+     238.55
+    ],
+    "rot": [
+     0.12377,
+     0.12337,
+     5.50324
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "slag passage",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with slagtubs",
+    "tier": "AGENT_INVENTED",
+    "_filed_pos": [
+     -244757.06,
+     -4147.88,
+     238.55
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T04:41:31Z"
+  }
+ ]
+}
