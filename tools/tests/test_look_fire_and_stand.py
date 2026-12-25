@@ -91,3 +91,10 @@ def test_a_look_from_a_side_over_deep_water_also_stands_at_its_surface():
     assert eye(-117.0) == framing.SWIM_EYE
     assert eye(-40.0) == round(-40.0 + framing.geom.EYE, 2)   # he wades: his own eye
     assert framing.stand([0, 0, 0], [1, 0], 500.0, lambda x, y: -117.0, lambda e: None)["pos"][2] < 0   # a room: no water asked
+
+
+def test_a_stand_draws_what_is_behind_the_thing_whole():
+    """Ysan from its jetty's end: the view ended 2,000 units past the giant, and the trees behind it hung in the sky as
+    crowns with no trunks. A person's view reaches far past the thing it looks at, however near that is."""
+    c = framing.stand_camera([], None, [0, 0, 0], [500, 0, 0], [600, 100, 100], 400, 300)
+    assert c["far"] >= 20000

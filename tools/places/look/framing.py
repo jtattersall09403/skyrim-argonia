@@ -211,6 +211,9 @@ def inside_mesh(pieces: list[dict], pt) -> str | None:
     return None
 
 
+FAR = 20000            # a person's own view reaches this far: nearer, the trees behind the thing were cut to crowns with no trunks
+
+
 def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov: float = 60.0, face: float | None = None,
                  eye_over: bool = False, walk=None) -> dict:
     """`at <subject> --stand x,y[,z]`: a camera at the eye (STAND_EYE) over the surface under (x, y) (stand_surface;
@@ -257,4 +260,4 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
         d = float(np.linalg.norm(tgt - np.asarray(eye)))
         r = float(np.linalg.norm(np.asarray(hi, float) - np.asarray(lo, float))) / 2
     return {"pos": [round(v, 2) for v in eye], "target": [round(float(v), 2) for v in tgt], "up": [0, 0, 1],
-            "fov": fov, "w": w, "h": h, "near": 8, "far": round(d + 3 * r + 2000), "stood": {"on": on}}
+            "fov": fov, "w": w, "h": h, "near": 8, "far": max(FAR, round(d + 3 * r + 2000)), "stood": {"on": on}}   # what stands behind the thing is drawn whole
