@@ -80,6 +80,12 @@ def on_road_bed(M: dict, share_at, accept_kinds=("building", "static")) -> list[
     return out
 
 
+def own_rows(pdir: Path) -> set[str]:
+    """The ids of the open air's things the owner's city kit built there (each row holds its `kit`)."""
+    p = pdir / "spaces" / "exterior" / "refs.jsonl"
+    return {r["id"] for r in map(json.loads, p.read_text().splitlines()) if r.get("kit")} if p.exists() else set()
+
+
 def faults(place_id: str, M: dict | None = None, share_at=None, kind: str | None = None, paths=None) -> list[str]:
     from tools.places import placemap
     from tools.places.planview import PORCH_WALK, porch_rows
@@ -99,8 +105,10 @@ def faults(place_id: str, M: dict | None = None, share_at=None, kind: str | None
     f = placemap.PLACES / place_id.split("@")[0] / "place.json"
     own_paving = not (paths or M.get("paths")) and f.exists() and json.loads(f.read_text()).get("kind") == "kit"
     kinds = ("building", "static", "rock") if kind in TOWN_KINDS else ("building", "static")
+    # the city kit's own street, bridge or road wall is the road where the world's road enters it
+    kit = own_rows(f.parent) if f.exists() else set()
     out = [f"{x['ref']} ({Path(x['model'] or '').name}) stands on the world road's painted bed ({x['m2']} m2): move it "
-           "off the road to front it" for x in on_road_bed(M, share_at, kinds)]
+           "off the road to front it" for x in on_road_bed(M, share_at, kinds) if x["ref"] not in kit]
     if kind in TOWN_KINDS:
         for w in M.get("ways_in") or []:
             if own_paving:

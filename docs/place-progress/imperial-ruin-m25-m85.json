@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-25T11:42:33Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T14:35:22Z",
+ "by": "people-and-talk",
  "items": {
   "rooms": {
    "pct": 90,
@@ -61,9 +61,10 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "routines": {
-   "pct": 50,
-   "why": "4 of 4 have a whole day and none sleeps, by design; idle markers 0 of 2; the two averaged",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "every person a whole day and a bed, 2 idle markers where Skyrim's measure is 2; life check 0 faults",
+   "from": "newworld/places/imperial-ruin-m25-m85/people.jsonl:1",
+   "at": "2026-12-25T14:35:21Z"
   },
   "services": {
    "none": true,
@@ -77,8 +78,18 @@
   },
   "life": {
    "pct": 100,
-   "why": "the life check asks for no point sound here",
-   "at": "2026-12-25T11:42:33Z"
+   "why": "4 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:22Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "13 fittings, 12 lit with their light; the thirteenth is a shrine's candle left dark on purpose, its reason on its row",
+   "at": "2026-12-25T13:06:42Z"
+  },
+  "outside": {
+   "pct": 90,
+   "why": "one no-brief look over its outside on 25 December; what it found broken is cured and looked at again (food off the nets, the brazier clear of reeds, the crates beside the hatch stacked clear of the root, the crate off the pier's edge)",
+   "at": "2026-12-25T14:22:43Z"
   }
  }
 }

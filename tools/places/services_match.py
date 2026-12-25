@@ -56,7 +56,10 @@ def said_hours_problems(people: list[dict], pid: str, root: Path = ROOT) -> list
             continue
         sells = next((s["sells"] for s in p["services"] if s.get("sells")), None)
         room = sells or max(work, key=lambda s: s["hours"])["at"].get("space", "exterior")
-        hours = vendor_hours([s for s in work if s["at"].get("space", "exterior") == room or sells == "near_self"])
+        # as the build gives them (people.py): the stops at the counter itself; out of doors, that stall's own point
+        long = max(work, key=lambda s: s["hours"])["at"]
+        hours = vendor_hours([s for s in work if s["at"].get("space", "exterior") == room
+                              and (room != "exterior" or s["at"].get("pos") == long.get("pos")) or sells == "near_self"])
         talk = root / "newworld" / "story" / "talk" / pid / f"{p['id']}.tsv"
         said = service_hours.said_hours(talk, names - {p.get("name")})
         if said and tuple(said) != tuple(hours):

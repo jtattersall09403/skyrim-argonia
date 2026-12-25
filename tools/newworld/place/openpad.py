@@ -217,7 +217,7 @@ def banks(places: list[str], moved: dict) -> dict[str, list[dict]]:
         for r in patch.replace(cx, cy, near[k], factor):
             fid, plugin = r["base"].split(":", 1)
             row = {"id": f"{p}.BANK{r['id'].rsplit('/', 1)[-1].upper()}", "base": f"{plugin}:{fid}",
-                   "kind": KIND.get(P._P.rec[r["base"]]["sig"], "static"), "pos": r["pos"], "rot": r["rot"], "scale": r["scale"],
+                   "kind": KIND.get(P._P.rec[r["base"]]["sig"], "static"), "pos": r["pos"], "rot": r["rot"], "scale": min(r["scale"], 10.0),   # Skyrim.esm's own statics go no larger
                    "layer": "place", "flags": [], "layout": BANKS, "seat": {"mode": "free", "dz": 0.0},
                    "why": f"{r['cls'].replace('_', ' ')} of the country's own mix on ground the place moved", "tier": "AGENT_INVENTED"}
             out[p].append(row)

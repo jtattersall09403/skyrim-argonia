@@ -194,6 +194,25 @@ def _paved(x: float, y: float, z: float, own: tuple, posed: list) -> bool:
     return theirs >= 3
 
 
+TOUCH = 2.0         # how close two surfaces of one kit are where the kit fits them together
+
+
+def _carried(S, ground, posed: list, tol: float) -> str | None:
+    """The piece of the same kit that a piece wholly clear of the ground is fitted to (a roof's hip on its walls, a
+    sister post strapped to a walk's side): no part of it comes down to the land, so its low point is no foot. A
+    house with one leg on the ground and another in the air is not one."""
+    from scipy.spatial import cKDTree
+    cl = S.clearance(ground)
+    if cl is None or cl["over"] <= tol or not len(S.P):
+        return None
+    t = cKDTree(S.P)
+    for oid, o in posed:
+        q = o.P[((o.P >= S.lo - TOUCH) & (o.P <= S.hi + TOUCH)).all(1)]
+        if len(q) and np.isfinite(t.query(q, distance_upper_bound=TOUCH)[0]).any():
+            return oid
+    return None
+
+
 def _of_kit(p: dict) -> bool:
     from tools.places import kit_intake
     global _KIT
@@ -278,6 +297,10 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                 if by is None and _of_kit(p):
                     kits = [(i, o) for i, o in others(x, y, z, p["id"], SEAM) if _of_kit(at[i])]
                     by = _seamed(x, y, z, kits) or ("paving" if _paved(x, y, z, (p["id"], S), kits) else None)
+                    if by is None:
+                        box = np.nonzero((lo <= S.hi + TOUCH).all(1) & (hi >= S.lo - TOUCH).all(1))[0]
+                        by = _carried(S, ground, [(solids[k]["id"], shape.posed(solids[k])) for k in box if solids[k]["id"] != p["id"]
+                                                  and standing(solids[k]["id"]) and _of_kit(solids[k])], tol["float"])
                 if raw:
                     out.append(dict(row, sample="float", held_by=by))
                 elif by is None:

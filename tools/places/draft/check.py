@@ -547,7 +547,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
     from tools.places import kit_blocks, kit_intake, kit_lights
     bad += kit_blocks.unseen(refs)
-    bad += kit_lights.dark(refs)                 # its lanterns and windows glow by night
+    bad += kit_lights.dark(refs, [r for room, rr in built_spaces.items() if room != "exterior" for r in rr])   # its lamps and windows glow
     bad += kit_intake.unpictured(refs)           # every sheet its models ask for is made
     from tools.newworld import place_designs
     bad += place_designs.unregistered(place_id, places=places)   # every kit it stands on is in the register of kits
@@ -836,13 +836,12 @@ def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[st
 def land_bound(row: dict, place: dict) -> float:
     """The most a land row may change the ground: the source's ground carried (`by` "ground") is bounded by the ground
     stage's cap (the place's `draft.ground_cap`, else ground.CAP); any other row eases the ground under a building, by
-    `fit.patch_max` at most."""
+    `fit.patch_max` at most, but in a kit-built place, where the kit's cap holds for every row."""
     if row.get("by") == "ground":
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
-    from tools.places import kit_banks, kit_ends, kit_land, kit_spikes
-    # the owner's city kit's terrain (kit_ground.py) and what lowers it to its paving and banks: the kit's own cap
-    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_banks.HILL, kit_ends.WHY, kit_land.WHY, kit_land.LEVEL, kit_spikes.WHY)):
+    # in a kit-built place every row cuts or fills the kit's own terrain (its moats, podiums and quays): the kit's cap
+    if row.get("by") == "kit" or place.get("kit"):
         return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
 

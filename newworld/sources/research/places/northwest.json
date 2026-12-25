@@ -2482,6 +2482,21 @@
    "status": "ruined",
    "held_by": "Wild; scavengers shelter in it",
    "population": 0,
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Calvian Waystation has no residents. Five scavengers camp in it: two Dunmer of Stormhold, who have bought and sold scrap there, and three hands they hired on the road, a Breton, a Khajiit and an Argonian who knows the dry ways through the marsh.",
+    "counts": {
+     "DarkElfRace": 2,
+     "ArgonianRace": 1,
+     "BretonRace": 1,
+     "KhajiitRace": 1
+    },
+    "why": {
+     "DarkElfRace": "Sevran Uvenas, a scrap dealer of Stormhold's Dunmer minority, and Mivryna Seloth, who came north with him",
+     "BretonRace": "Aubric Daine, hired on the road from Stormhold, who cooks for the band",
+     "KhajiitRace": "Dro'shavir, hired for the night watch, because he sees well in the dark"
+    }
+   },
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D4",

@@ -175,3 +175,12 @@ def test_a_bunk_is_a_bed():
     from tools.places.draft import interiors
     assert interiors.is_bed({"edid": "ArgoniaKitThorn_ARGThoInBunk2"})
     assert interiors.is_bed({"edid": "ArgoniaKitTownware_ReedPallet"})
+
+
+def test_an_iron_brazier_burns_by_itself(monkeypatch):
+    """ImpBrazier01 carries its flame and Skyrim's light pair: embers heard at it have their fire; at a cold pit, none."""
+    monkeypatch.setattr(fires, "_world", lambda r, bases: None)
+    bases = {**BASES, "Skyrim.esm:05F227": {"edid": "ImpBrazier01"}, "pit": {"edid": "FirePitCold"}}
+    embers = row("e", fires.EMBERS, (0, 0, 10), "sound")
+    assert not [x for x in fires.faults([row("b", "Skyrim.esm:05F227", (0, 0, 0)), embers], bases, Flat()) if "embers" in x]
+    assert [x for x in fires.faults([row("b", "pit", (0, 0, 0)), embers], bases, Flat()) if "embers" in x]

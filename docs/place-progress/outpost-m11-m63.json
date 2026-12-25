@@ -1,7 +1,7 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-25T11:42:34Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T15:45:54Z",
+ "by": "people-and-talk",
  "items": {
   "outside": {
    "pct": 92,
@@ -19,9 +19,9 @@
    "at": "2026-12-25T04:25:42Z"
   },
   "people": {
-   "pct": 90,
-   "why": "four people, beds and staggered days; spots proved once the new floors are in",
-   "at": "2026-12-24T23:23:18Z"
+   "pct": 100,
+   "why": "four people with beds, days and spots; every spot on the mesh its arrival reaches; built check 27 of 27",
+   "at": "2026-12-25T15:45:54Z"
   },
   "talk": {
    "pct": 100,
@@ -29,14 +29,14 @@
    "at": "2026-12-25T04:25:42Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "0 breaks",
-   "at": "2026-12-24T23:23:18Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
+   "at": "2026-12-25T15:45:53Z"
   },
   "quests": {
-   "pct": 95,
-   "why": "ground=90",
-   "at": "2026-12-25T04:25:42Z"
+   "pct": 100,
+   "why": "every promise and quest hook of its record read back; built check 27 of 27",
+   "at": "2026-12-25T15:45:54Z"
   },
   "ground": {
    "pct": 100,
@@ -63,9 +63,10 @@
    "at": "2026-12-25T11:38:54Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "4 of 4 have a whole day; 4 of 4 sleepers tied to a bed; idle markers 0 of 4; the three averaged; two walks of Nur-daro end 33 minutes late",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "every person a whole day and a bed, 8 idle markers where Skyrim's measure is 5; life check 0 faults",
+   "from": "newworld/places/outpost-m11-m63/people.jsonl:1",
+   "at": "2026-12-25T14:35:22Z"
   },
   "doors": {
    "pct": 100,
@@ -73,9 +74,19 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "5 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:22Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "7 fittings lit with their light; the smoke rack's is a bed of coals, as the kit built it",
+   "at": "2026-12-25T13:06:42Z"
+  },
+  "services": {
+   "none": true,
+   "why": "its record promises no trader or service: a home, fishing, a cooking pot and creatures",
+   "at": "2026-12-25T13:06:42Z"
   }
  }
 }

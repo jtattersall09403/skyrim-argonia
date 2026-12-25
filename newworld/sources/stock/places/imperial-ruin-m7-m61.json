@@ -146,10 +146,10 @@
    "why": "Sevran Uvenas, the leader, a Dunmer dealer in scrap from Stormhold, W4",
    "items": [
     {
-     "item": "BonemoldWeapons.esp:01AD50",
+     "item": "Skyrim.esm:013989",
      "count": 1,
      "worn": true,
-     "why": "a chitin sword: Morrowind make, which reaches the valley by river and road",
+     "why": "a steel sword, bought in Stormhold with the first money the scrap made",
      "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
     },
     {
@@ -193,10 +193,10 @@
      "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
     },
     {
-     "item": "Cyrodiilic Thief.esp:000872",
+     "item": "Skyrim.esm:03619E",
      "count": 1,
      "worn": true,
-     "why": "a patched leather cuirass",
+     "why": "a plain leather cuirass",
      "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
     },
     {
@@ -265,10 +265,10 @@
      "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
     },
     {
-     "item": "King of the Murkmire.esp:27F427",
+     "item": "King of the Murkmire.esp:086676",
      "count": 1,
      "worn": true,
-     "why": "hide wraps of the marsh",
+     "why": "a brown marsh tunic, light enough to swim in",
      "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
     },
     {

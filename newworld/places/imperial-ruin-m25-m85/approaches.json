@@ -24,7 +24,83 @@
    ],
    "why": "the city kit's own road from Gideon (path K32F...H7A) is the one way in by land; the threshold is where it steps off its second viaduct onto the tower's bank, where the travel power lands",
    "landmark": "tower",
-   "road": "Gideon"
+   "road": "Gideon",
+   "route": [
+    [
+     -232118,
+     -8285
+    ],
+    [
+     -231937.5,
+     -9200.0
+    ],
+    [
+     -231923.8,
+     -9268.9
+    ],
+    [
+     -231817.3,
+     -9806.4
+    ],
+    [
+     -231710.8,
+     -10344.0
+    ],
+    [
+     -231699.7,
+     -10400.0
+    ],
+    [
+     -231699.7,
+     -10400.0
+    ],
+    [
+     -231680.0,
+     -10504.0
+    ],
+    [
+     -231664.0,
+     -10520.0
+    ],
+    [
+     -231672.0,
+     -10544.0
+    ],
+    [
+     -231632.0,
+     -10696.0
+    ],
+    [
+     -231584.0,
+     -10896.0
+    ],
+    [
+     -231544.0,
+     -11048.0
+    ],
+    [
+     -231488.0,
+     -11248.0
+    ],
+    [
+     -231448.0,
+     -11320.0
+    ],
+    [
+     -231431.7,
+     -11400.4
+    ],
+    [
+     -231411.4,
+     -11450.0
+    ]
+   ],
+   "bridge": [
+    "imperial-ruin-m25-m85.C9R10PC8857KYVEWSJWKCY5W9H",
+    "imperial-ruin-m25-m85.FYDRFYCYEQ1C04JECDAXVYBWQ2",
+    "imperial-ruin-m25-m85.TCKAHHWM6ZDWTSDKY35S3WK201",
+    "imperial-ruin-m25-m85.YBP5DD9M1RMTZKDFZGV7EV4KCE"
+   ]
   }
  ]
 }

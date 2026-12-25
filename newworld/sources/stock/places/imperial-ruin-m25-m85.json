@@ -211,10 +211,17 @@
    "security": "S0",
    "tier": "T2",
    "gold": 0,
-   "items": [],
-   "why": "he rests the bow on it: best tier T2, no one owns it, and it is open (S0)",
+   "items": [
+    {
+     "item": "Dawnguard.esm:000BB3",
+     "count": 12,
+     "why": "spare steel bolts for the crossbow that he rests on it"
+    }
+   ],
+   "why": "Marus Venatus's barrel at his post on the pier's tip, where he rests the crossbow: his spare bolts are in it; best tier T2, no one owns it, and it is open (S0)",
    "cites": [
-    "fill:words"
+    "place_note:imperial-ruin-m25-m85/arrival",
+    "place_note:imperial-ruin-m25-m85/dangers"
    ]
   },
   {
@@ -224,10 +231,16 @@
    "security": "S0",
    "tier": "T2",
    "gold": 0,
-   "items": [],
-   "why": "its fellow: best tier T2, no one owns it, and it is open (S0)",
+   "items": [
+    {
+     "item": "Skyrim.esm:0B91D7",
+     "count": 1,
+     "why": "a bottle of the same brandy, landed with the barrel beside it"
+    }
+   ],
+   "why": "the fellow of the brandy barrel beside it, from the same boat, with the duty unpaid: best tier T2, no one owns it, and it is open (S0)",
    "cites": [
-    "fill:words"
+    "place_note:imperial-ruin-m25-m85/present"
    ]
   },
   {
@@ -292,6 +305,30 @@
    "cites": [
     "fill:words",
     "person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF"
+   ]
+  },
+  {
+   "ref": "LAYE3B1D49FA9PLACE",
+   "space": "WatchCellar",
+   "kind": "sack",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "as Skyrim's rooms of its kind have: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
    ]
   }
  ],

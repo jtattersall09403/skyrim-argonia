@@ -178,7 +178,8 @@ a trader sells first what the place itself makes, and each household keeps the t
   which it runs by itself), and `python -m tools.places.stock.fill <place> --placed` writes every other one that stands in the
   place's files (the kit's street barrels, a hand-laid chest); run it after the intake and after any chest is laid by
   hand. The words say what is in it, its owner's wealth and its lock say how much, and a key goes to the person its
-  words give it to. A thing with nothing to take (water, an empty barrel) has its row all the same, with no items.
+  words give it to. A thing with nothing to take (water, an empty barrel) has its row all the same, with no items; the law's two
+  evidence chests (owner `<place>.crime`) have none, since the game fills them.
   Write by hand, before the command, the rows a quest, a promise, a give or a jail speaks of and any strongbox;
   a hand's row is never written over. A word the tool does not know is added to `tools/places/stock/fill.json`.
   Last it puts in what the room's programme gives the player: a `treasure` locks the best of the tool's chests in the

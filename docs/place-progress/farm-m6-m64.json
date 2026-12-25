@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-25T14:16:59Z",
- "by": "Tsonac and farm rooms",
+ "at": "2026-12-25T15:45:54Z",
+ "by": "people-and-talk",
  "items": {
   "outside": {
    "pct": 95,
@@ -31,10 +31,9 @@
    "at": "2026-12-25T00:48:41Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "the food seller\u2019s list",
-   "from": "~/.argonia/state/urvyn-farm-dec24.md:11",
-   "at": "2026-12-24T17:40:00Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
+   "at": "2026-12-25T15:45:53Z"
   },
   "quests": {
    "none": true,
@@ -61,14 +60,15 @@
    "at": "2026-12-24T17:40:00Z"
   },
   "build": {
-   "pct": 90,
-   "why": "draft check: its walking mesh and Jal-Veesa's both change cell 606D04, differently; a new road at cell -19,38 is newer than the world's mesh",
-   "at": "2026-12-25T14:16:59Z"
+   "pct": 100,
+   "why": "built with Jal-Veesa, their shared cell joined; built check 27 of 27",
+   "at": "2026-12-25T15:45:54Z"
   },
   "routines": {
    "pct": 100,
-   "why": "4 of 4 have a whole day and a bed; the life check finds no fault",
-   "at": "2026-12-25T11:42:34Z"
+   "why": "every person a whole day and a bed, 13 idle markers where Skyrim's measure is 6; life check 0 faults",
+   "from": "newworld/places/farm-m6-m64/people.jsonl:1",
+   "at": "2026-12-25T14:35:22Z"
   },
   "services": {
    "pct": 100,
@@ -81,9 +81,9 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 67,
-   "why": "2 point sounds of 3",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "2 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:22Z"
   },
   "lights": {
    "pct": 100,

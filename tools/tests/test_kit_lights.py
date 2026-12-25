@@ -115,3 +115,17 @@ def test_a_model_that_a_kit_writes_dark_is_named_until_it_glows(tmp_path, monkey
     monkeypatch.setattr(K, "glows", lambda model, glass=None: True)
     assert K.unlit([a, b], "gideon") == ([], [])
     assert K.unlit([a, b], "a kit with no glass of its own") == ([], [])
+
+
+def test_a_halls_hanging_lamp_that_stays_dark_is_named_and_a_rooms_window_is_not(tmp_path, monkeypatch):
+    """The bronze bowls of the Governor's hall hung dark over a lit floor: only outdoor models were given their glow (F026)."""
+    from tools.kits.economy import blocks, nifs
+    from tools.places import kit_intake
+    table = {b: {"namespace": "gideon", "model": f"{b}.nif"} for b in ("lamp", "hall", "house")}
+    for b, glass in (("lamp", "amber"), ("hall", "quarry"), ("house", "quarry")):
+        (tmp_path / f"{b}.nif").write_bytes(f"textures\\argonia\\gideon\\{glass}.dds".encode())
+    monkeypatch.setattr(kit_intake, "load", lambda: table)
+    monkeypatch.setattr(blocks, "model_file", lambda r, t: tmp_path / f"{r['base']}.nif")
+    monkeypatch.setattr(nifs, "nights", lambda models, glass, *_: [1] * len(models))
+    got = K.dark([{"base": "house"}], [{"base": "lamp"}, {"base": "hall"}])
+    assert len(got) == 1 and "1 lantern models and 1 window models" in got[0]

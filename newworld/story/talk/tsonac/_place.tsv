@@ -3,7 +3,7 @@ talk.place	A council of three elders runs the city. They sit in the Xanmeer, the
 talk.place	The Hist stands in the square there. It's a great tree, sacred to every Argonian. This one is asleep. People speak softly near it so that it stays that way.
 talk.place	The market is down by the river, with the quay where the raft lies.
 talk.services	Haj-Tulei sells hot food and lets out a room at the Quay House, from eight in the morning and right through the night.
-talk.services	Gam-Meesh sells arms, armour and tools at the forge in the hearth court from eight until eight. He teaches smithing too.
+talk.services	Gam-Meesh sells arms, armour and tools at the forge in the hearth court from eight until six. He teaches smithing too.
 talk.services	At The Sap-Seller, Meekta-Xol sells potions and has an alchemy table. She closes at eight.
 talk.services	Tuxa-Leel sells carvings at the Carvers' Yard until eight. There are hides and a tanning rack at the Smokehouse.
 talk.services	At the market there's fruit, cloth and lanterns until seven. Cook Row has hot food, and the Wheelwright sells bows.
@@ -28,7 +28,7 @@ talk.name:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B	Tzalak-Ru is a master mason and one 
 talk.name:tsonac.GZY2NFJK3852S7S59MMNSPTYGR	Hleetz cuts stone in Masons' Lane. His grandfather is an elder. The two of them live in the west Mason's House.
 talk.name:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N	Skeel-Ixta is the mason who cut too deep under the mound. She still works in the Xanmeer by day. Her home is the east Mason's House.
 talk.name:tsonac.X2EAHP635K6YF2C6YE2JKB38JW	Ruxan-Tel sells building blocks from the front room of the east Mason's House. He says his prices with a straight face.
-talk.name:tsonac.B5W8KE1TR6C74P340C05VKYAD1	Gam-Meesh is the smith. You'll hear him before you see him, at the forge in the hearth court. He works there until eight.
+talk.name:tsonac.B5W8KE1TR6C74P340C05VKYAD1	Gam-Meesh is the smith. You'll hear him before you see him, at the forge in the hearth court. He works there until six.
 talk.name:tsonac.0AWN2JMNYJ4HQC0AWSEFYWEXA0	Ilxa-Mei works the bellows for the smith, who is her uncle. She's at the forge by day and at Gam-Meesh's House after dark.
 talk.name:tsonac.8VW6RY8JP04HHA294374GGPDRK	Meekta-Xol is the apothecary. Her shop is called The Sap-Seller. She lives there, so somebody will answer the door.
 talk.name:tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y	Huzt-Nakal is a potter, the partner of the apothecary. By day he works in the Resin Stores. He'll talk to you about clay.

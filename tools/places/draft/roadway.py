@@ -132,7 +132,14 @@ def water_at(S: np.ndarray, lc: Path | None = None) -> np.ndarray:
     return (np.asarray(fl[r, c]) & 1) == 1
 
 
+UNDER_DECK = 96.0          # a plant whose foot is this far under a bridge piece's origin grows under it
 BRIDGE_REACH = 700.0     # units from a bridge piece's middle: half the longest rope span held (1,083) and a step
+
+
+def under_deck(pos, decks: np.ndarray) -> bool:
+    """Whether `pos` lies under one of the bridge pieces `decks` (their origins)."""
+    return bool(len(decks)) and bool(((np.linalg.norm(decks[:, :2] - np.asarray(pos[:2], float), axis=1) <= BRIDGE_REACH)
+                                      & (pos[2] < decks[:, 2] - UNDER_DECK)).any())
 
 
 def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB, lc: Path | None = None,
@@ -175,7 +182,8 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
             g = place_inputs(place_id, places)[2]
             wet &= np.array([g is None or g.wet(float(x), float(y)) for x, y in S])
         bridged = np.zeros(len(S), bool)
-        for p in [r["pos"] for r in _jsonl(pdir / "spaces/exterior/refs.jsonl") if r["id"] in (w.get("bridge") or [])]:
+        bridge = [(r["pos"], r["id"]) for r in _jsonl(pdir / "spaces/exterior/refs.jsonl") if r["id"] in (w.get("bridge") or [])]
+        for p, _ in bridge:
             bridged |= np.linalg.norm(S - p[:2], axis=1) <= BRIDGE_REACH      # carried over the water by the way's own bridge
         wet &= ~bridged
         if wet.any():
@@ -219,7 +227,9 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         for r in world_refs(plugin, box) if (plugin / "refs/flora").exists() else []:
             if r.get("cls") in PLANTS and (round(r["x"]), round(r["y"])) not in cleared:
                 plants.append((r["x"], r["y"], r["cls"], "world"))
-        plants += [(r["pos"][0], r["pos"][1], r.get("kind"), "place") for r in own]
+        decks = np.array([p for p, _ in bridge], float).reshape(-1, 3)      # what grows on the bank under a bridge is not on the way
+        plants += [(r["pos"][0], r["pos"][1], r.get("kind"), "place") for r in own
+                   if not under_deck(r["pos"], decks)]
         on_line = []
         if plants:
             Q = np.array([[x, y] for x, y, *_ in plants])

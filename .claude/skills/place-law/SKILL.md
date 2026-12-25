@@ -66,7 +66,9 @@ A place taken in from the city kit goes through the same stage; it differs only 
   the release point and the two evidence chests. Look at the cell (`look at`). A kit room's bars are part of its shell,
   so its spots come from the kit: `place.json` `draft.jail` `{space, bed, marker, chests, rz, release, why}`, read from
   the room's `room.json` (`custody`, `checks`, `reserves`; metres by 70), `bed` the row of the sentence cell's bed,
-  `chests` the stolen goods' then the belongings', `release` the walk in front of its street door.
+  `chests` the stolen goods' then the belongings', `release` the walk in front of its street door. `marker` is open
+  floor of the cell, a body clear of its bed, and the bed's open side has nothing stood against it. The two chests are
+  locked at Adept and start empty: the game fills them, so neither has a stock row, and a spare key lies elsewhere.
 - A native law has the Owing (labour served in place of a jail, `docs/design/law.md`): a work spot where the place's labour is done with a bedroll, a return spot at least
   384 units off on a street, the stolen goods chest, our Owing line and resist line for the
   place's guards. Look at both spots. A kit place's floor is the kit's and it has no street rows to find them by:

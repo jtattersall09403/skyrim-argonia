@@ -13,7 +13,7 @@ a ship's cook works at a table, by a browse marker); a brazier on an open deck f
 cook fire (owner, #128, 2026-12-15).
 
 The check (`faults`), on every flame but a lamp's own (a lamp, lantern, sconce or torch within LAMP_REACH): a flame
-with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a standing lamp (a brazier) with a foot on
+with no hearth base within REACH; a camp fire's light or embers with no flame, lamp, forge or hearth that burns by itself within REACH; a standing lamp (a brazier) with a foot on
 nothing, by its real triangles; a flame on planks with no hearth under it; a pot not hung over its own flame under its bowl, a fire
 spit with no fire in it, any fire, pot or spit of ours aboard a ship, and a flame's ember bed past its hearth's rim or floating over
 it (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
@@ -196,7 +196,8 @@ def faults(refs: list[dict], bases: dict, G, room: str | None = None, on_ship: b
         e = _edid(r, bases)
         if not (CAMP_LIGHT.search(e) or re.match(r"fxfireembers", e.strip(), re.I)):
             continue
-        owners = fires + lamps + [q for q in live if FORGE.search(_edid(q, bases))]
+        # a hearth whose model Skyrim gives a light of its own burns by itself (the iron brazier ImpBrazier01)
+        owners = fires + lamps + [q for q in hearths if light_pair(q["base"])] + [q for q in live if FORGE.search(_edid(q, bases))]
         if not any(math.dist(r["pos"][:2], f["pos"][:2]) <= REACH for f in owners):
             out.append(f"fire {r['id']}: a camp fire's {'light' if CAMP_LIGHT.search(e) else 'embers'} with no flame "
                        f"within {REACH:.0f}")

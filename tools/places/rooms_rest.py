@@ -25,6 +25,11 @@ from pathlib import Path
 SAME = 1.0     # a cut no more than this deeper than the maker's own is the maker's
 
 
+def hangs(r: dict | None) -> bool:
+    """A cooking spit or pot frame: the pot hangs in it, over the fire, as Skyrim sets the two on one point."""
+    return bool(r) and "hangs from" in str(r.get("why") or "") and r.get("kind") != "furniture"
+
+
 def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
     """The room's findings on the things of ours: [{id, rule, into, text}]. `also`: ids a stroke or settle touched;
     `only`: judge those alone (a stroke's own things: what they cut into is still named, by the cut's other side)."""
@@ -44,7 +49,8 @@ def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
              "text": f"{b['id']} ({b.get('edid')}) cuts {b['depth']:.0f} units into {b['into']} ({b.get('into_edid')}) "
                      f"in room {space}: settle it " + fix.format(b["id"])}
             for b in _not_its_makers(sc, [b for b in interiors.bleeders(sc.pieces, of=mine, fabric=kit)
-                                          if b["id"] in mine or b["into"] in mine])]
+                                          if b["id"] in mine or b["into"] in mine])
+            if not (hangs(sc.refs.get(b["id"])) or hangs(sc.refs.get(b["into"])))]
     out += [{"id": p["id"], "rule": "use", "into": u,
              "text": f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again " + fix.format(p["id"])}
             for p in sc.pieces if p["id"] in mine and p.get("kind") in ("furniture", "container")

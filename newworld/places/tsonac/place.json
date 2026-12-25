@@ -351,7 +351,24 @@
     "kind": "city",
     "services": "the programme's table (newworld/sources/programmes/tsonac.json)",
     "day": "half the city works out of doors at the stone, the quay, the market and the gates; the rest in their own house's trade or the Xanmeer",
-    "buildings": "27 rooms, each with its household or its workers"
+    "buildings": [
+     {
+      "space": "CartStore",
+      "holds": "store",
+      "why": "a locked chest with the arms of the caravan's three dead guards"
+     },
+     {
+      "space": "FruitReturn",
+      "holds": "store",
+      "why": "gourds, yams, sugar cane and leaves from Veelah-Mai"
+     },
+     {
+      "space": "RaftStore",
+      "holds": "store",
+      "why": "the raft crew's locked chest of fares"
+     }
+    ],
+    "about": "27 rooms, each with its household or its workers"
    },
    "hostiles": []
   },

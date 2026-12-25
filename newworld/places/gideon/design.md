@@ -59,8 +59,9 @@ is a presence under the arena and runs nothing above ground.
 
 ## The people
 
-55 people, one to each bed the kit built, none added (owner, chat, 2026-12-19: the record's earlier 90 was an
-estimate; its race shares are approximate targets). The kit built 56 bed places outside the cells: one bed in each
+74 people, 22 of them guards: 62 sleep, each in a bed of their own, and eleven guards and the innkeeper are never off theirs (a city is
+filled to its built beds and spots; the race shares are approximate targets). No bed was added. The table counts the 55
+who came first, before the guards and the services were filled. The kit built 56 bed places outside the cells: one bed in each
 tenement and workshop, a family bed or a pair of bunks in each curtain house, a mat in each reed lodge, the inn's host
 and guest beds, the warders' bunks and the priestess's cell. The inn's guest bed is rented; the two cell beds hold
 nobody. The mansion, the courthouse, the records, the smithy, the Ruction Ring and the boats have no bed, so the people

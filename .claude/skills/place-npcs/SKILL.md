@@ -81,7 +81,8 @@ person whose role the source has no furniture for gets it added beside the place
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
 mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it. Then prove them all
 on the built place: `python -m tools.places people_mesh <place>` names every spot that is not on the mesh the place's
-arrival reaches, by a body's width, and `--fix` moves those written as points.
+arrival reaches, by a body's width, and `--fix` moves those written as points. Last, `python -m tools.places idles
+<place> --write` gives each stop something to do there (`place-interiors`, setting-things).
 
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives

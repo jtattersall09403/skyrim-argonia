@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.places import build as B
-from tools.places import service_gates
+from tools.places import formids, service_gates
 from tools.places.people import TRAVEL_STOP
 from tools.game_units import say
 
@@ -855,18 +855,27 @@ def check_overlap(ctx) -> list[str]:
     return overlap_lines(things, sts)
 
 
+FOOTING = re.compile(r"a footing course under the water, from the foot of")   # kit_ends' courses, laid one on the next under a pier
+SEAM = re.compile(r"seam dressing: rock at the foot of|.{0,60}mud chunk against a narrow foot")
+
+
 def overlap_lines(things: list[dict], sts: list[dict]) -> list[str]:
     """The one overlap rule's findings, worded once: the build's check runs it on the read-back, `draft check` on the
     place rows (tools/places/draft/overlap.thing), and both split off the same `draft.accepted_checks` rows."""
+    from tools.places import rooms_rest
     from tools.places import outline_overlap as OO   # large things on their traced outlines, never their boxes
     from tools.newworld.place.openpad import BANKS   # the country's own mix, as thick as the world plants it
     from tools.places.draft.fires import POTS, STONES
     from tools.places.draft.doors import body_free   # what stands in a kit's open hall stands in no wall of it
     wild = {t["id"] for t in things if t.get("layout") == BANKS}
+    # a rock or a mud chunk pressed against a wall's foot to close its seam stands in that foot by design
+    seam = {t["id"] for t in things if SEAM.match(str(t.get("why") or "")) or FOOTING.match(str(t.get("why") or ""))
+            or t.get("space") != "exterior" and rooms_rest.hangs(t)}   # a pot hangs in its frame
     # what the placer set out of doors, in a tent or an open hall, it proved free of everything by the real triangles
     posed = {t["id"] for t in things if t.get("layout") and str(t["id"]).startswith("LAY") and t["id"] not in wild}
     return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)
-            if not (a["id"] in wild and b["id"] in wild)
+            if b["id"] not in wild   # a wild tree over a wall or a rock is judged by its boughs' real mesh (OO.branches)
+            and not (a["id"] in seam or b["id"] in seam)
             and not (a.get("base") == STONES and b.get("base") in POTS)   # the cooking stone lies under its hung pot
             and not (a.get("space") == "exterior" and (a["id"] in posed or b["id"] in posed))
             and not (a.get("space") != "exterior" and a.get("kit") and a.get("kind") in ("building", "static") and not b.get("kit"))   # a
@@ -1105,6 +1114,12 @@ def name_problems(n: dict, got: dict) -> list[str]:
     return bad
 
 
+def standing_post(n: dict, minutes: dict) -> bool:
+    """A guard whose day is one round-the-clock post or patrol: they have no bed, as half of Skyrim's city guards.
+    `minutes`: each planned package's length by its form key."""
+    return n.get("role") == "guard" and any(minutes.get(k, 0) >= 1440 for k in n.get("packages") or [])
+
+
 def check_people(ctx) -> list[str]:
     m = mine(ctx)
     ppl = ctx["plan"].get("people") or {}
@@ -1114,6 +1129,7 @@ def check_people(ctx) -> list[str]:
     node = nav_index(ctx).at
     fac_edid = {f["fk"]: f.get("edid") for f in ctx["dump"].get("factions") or []}
     bad = unlock_problems(ppl.get("packages") or [], pk, allrefs)
+    minutes = {p["fk"]: float(p.get("minutes") or 0) for p in ppl.get("packages") or []}
 
     def where(fk):
         r = allrefs.get(fk)
@@ -1136,8 +1152,9 @@ def check_people(ctx) -> list[str]:
         # a couple's bed is owned by their household's faction (never the vendor faction an inn's rented bed has)
         mine_ = {n["fk"], *(f for f in got.get("faction_keys") or [] if "_Household_" in (fac_edid.get(f) or ""))}
         beds = [r for r in m["refs"].values() if r.get("owner") in mine_ and r.get("base_type") == "FURN"]
-        # vanilla's innkeepers keep the inn all day (one 24-hour package); a hostile band keeps its post with no bed
-        if not beds and n.get("role") != "innkeeper" and n.get("aggression") != "aggressive":
+        # vanilla's innkeepers keep the inn all day (one 24-hour package), as half of its city guards keep a standing post
+        # (place-law, "Where they sleep"); a hostile band keeps its post with no bed
+        if not beds and n.get("role") != "innkeeper" and n.get("aggression") != "aggressive" and not standing_post(n, minutes):
             bad.append(f"{who}: no bed owned")
         prev = None
         for k in got["packages"]:
@@ -1615,6 +1632,10 @@ def shrine_problems(ctx: dict, m: dict) -> list[str]:
     spells = {s["fk"]: s for s in dump.get("spells") or []}
     msgs = {x["fk"]: x for x in dump.get("messages") or []}
     shrines = [r for r in m["refs"].values() if r.get("base") in acts]
+    # a temple of the Nine keeps Skyrim's own shrine of its divine, whose script and blessing are the game's
+    if any(str(r.get("base")).startswith("Skyrim.esm:") and re.match(r"shrineof", str(r.get("base_edid") or ""), re.I)
+           for r in m["refs"].values()):
+        return []
     if not shrines:
         return ["no shrine ref: the draft must add one where the source town's shrine or Hist stands"]
     tried = []
@@ -2788,14 +2809,14 @@ def check_parity(ctx) -> list[str]:
 
 
 def others_refs(pdir: Path) -> set[str]:
-    """The plugin's form keys every other place's `formids.json` holds: rows of a neighbour the lane's plugin builds
+    """The plugin's form keys every other place's form ids hold (every part of them): rows of a neighbour the lane's plugin builds
     beside the place (a kit place's navmesh group), never this place's to show."""
     out = set()
     for f in pdir.parent.glob("*/formids.json"):
         if f.parent == pdir or "@" in f.parent.name:
             continue
         try:
-            ids = json.loads(f.read_text())
+            ids = formids.read(f.parent)
         except (OSError, ValueError):
             continue
         out |= {f"{B.PLUGIN}:{v:06X}" for v in ids.values() if isinstance(v, int)}

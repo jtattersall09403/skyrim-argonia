@@ -915,6 +915,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if to == "cured":   # the commit the cure landed in: a seen still is of a build holding it
             ev["cure"] = cure or subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short=12", "HEAD"],
                                                 capture_output=True, text=True).stdout.strip() or None
+    row["log"] = row.get("log") or []       # a row added from the records has none yet
     last = next((e for e in reversed(row["log"]) if not e.get("void")), {})
     withdrawn = (to == "seen" and row["state"] == "reopened" and last.get("session") and
                  last.get("session") == ev.get("session"))   # the walker's own reopening of this session, withdrawn

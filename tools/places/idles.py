@@ -30,6 +30,7 @@ from pathlib import Path
 import numpy as np
 
 STEP = 12.0
+CELL = 4096.0      # a world cell's side
 CLEAR = 6.0        # from the mesh's end, which itself lies a body's radius off every solid
 APART = 80.0       # a body and its swing from the next person's spot
 DOORWAY = 110.0    # nobody plays where people come in
@@ -73,7 +74,7 @@ class Floor:
     def __init__(self, ctx, comp, home, space: str):
         from tools.places import reach as R
         self.navs = [n for n in ctx["navs"].values() if n.space in (space, f"ANP_{space}")]   # a room's cell is built as ANP_<room>
-        self.space, self.R = space, R
+        self.space, self.R, self.cells = space, R, None
         self.tri, self.seg = [], []
         for n in self.navs:
             g = n._geom()
@@ -116,7 +117,8 @@ class Floor:
             uv = uv[(uv >= 0).all(axis=1) & (uv.sum(axis=1) <= 1)]
             if len(uv):
                 out.append(A + uv[:, :1] * (B - A) + uv[:, 1:] * (C - A))
-        return np.concatenate(out) if out else np.zeros((0, 3))
+        p = np.concatenate(out) if out else np.zeros((0, 3))
+        return p[[tuple(c) in self.cells for c in (p[:, :2] // CELL).astype(int).tolist()]] if self.cells and len(p) else p
 
     def clear(self, p) -> float:
         return self.R._clear(self.seg, p)
@@ -194,6 +196,7 @@ def stops(folk: list[dict], refs: dict) -> dict[str, list[dict]]:
 def taken_spots(P, folk, refs) -> dict[str, list]:
     """Where bodies already stand: people's exact stops, the seats and beds, the doors' arrivals."""
     from tools.places import life
+    from tools.places.draft import fires
     got: dict = {}
     for space, rows in stops(folk, refs).items():
         for s in rows:
@@ -205,6 +208,10 @@ def taken_spots(P, folk, refs) -> dict[str, list]:
             got.setdefault(d.get("to_space"), []).append((d["to_pos"], DOORWAY))
         if r.get("pos") and life.btype(P, r) in ("Furniture", "FURN"):
             got.setdefault(r["space"], []).append((r["pos"], 62.0))
+        # out of doors nobody stands nearer a fire's stones than the draft check's own distance (fires.stand_faults)
+        if r.get("pos") and r["space"] == "exterior" and r.get("kind") != "light" and fires.HEARTH.search(life.edid(P, r)):
+            b = np.abs(np.asarray((P["bases"].get(r["base"]) or {}).get("bounds") or [[0] * 3], float))[:, :2].max()
+            got.setdefault("exterior", []).append((r["pos"], fires.STAND_CLEAR + 2 + float(b) * float(r.get("scale") or 1)))
     return got
 
 
@@ -324,11 +331,21 @@ def _lit(P, r) -> bool:
     return life.btype(P, r) not in ("Light", "LIGH", "IdleMarker", "IDLM", "Sound", "SOUN")
 
 
+def own_cells(pid: str, rows: list[dict]) -> set[tuple[int, int]]:
+    """The world cells the place carries without this tool's rows. A person standing about never takes a place into a
+    cell more: that cell's walking mesh would be the place's to write from then on, beside every neighbour's."""
+    from tools.places import life
+    f = life.PLACES / pid / "land.jsonl"
+    land = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    return {(int(r["pos"][0] // CELL), int(r["pos"][1] // CELL)) for r in rows} | {tuple(r["cell"]) for r in land if r.get("cell")}
+
+
 def outdoors(P, ctx, comp, home, here: list[dict], taken: list) -> tuple[list[dict], int]:
     """Markers inside the rings people keep outdoors: each ring gets two of its own kinds where it holds none yet."""
     from tools.places import shut_in
     rows = [r for r in _live(P) if r["space"] == "exterior" and r.get("pos")]
     whole = Floor(ctx, comp, home, "exterior")
+    whole.cells = own_cells(P["id"], rows)
     solids = shut_in.solids(ctx)
     got: list = []
     taken = list(taken)
@@ -462,7 +479,7 @@ def swarms(pid: str, ctx) -> list[dict]:
     clear = clear_of(out_of, io.catalogue_bases({r["base"] for r in out_of if r.get("base")}))
     # its own older rows stand: the bare spots are read with them counted
     m, out = approach.measures(), [{"kind": "swarm", "base": r["base"], "space": "exterior", "pos": r["pos"], "face": 0.0, "thing": "way",
-                                    "why": r["why"], "id": r["id"]} for r in refs if str(r["id"]).split(".")[-1].startswith("SWARM") and clear(*r["pos"])]
+                                    "why": r["why"], "id": r["id"], "seat": r["seat"]} for r in refs if str(r["id"]).split(".")[-1].startswith("SWARM") and clear(*r["pos"])]
     want = [(p, m["nearest_critter_m"] * approach.U * .9) for p in approach.bare_ways(pid, life.PLACES, eco)]
     want += [(p, m["nearest_calm_m"] * approach.U * .8) for p in approach.bare_walks(pid, life.PLACES, eco)]
     for at, reach in want:
@@ -486,6 +503,8 @@ def swarms(pid: str, ctx) -> list[dict]:
         _, x, y, z, _ = min(spots)
         damp = bank(ground, (x, y, z), 900.0) is not None
         out.append({"kind": "swarm", "base": DRAGONFLIES if damp else BEES, "space": "exterior", "pos": (x, y, z + 60.0), "face": 0.0,
+                    # over water it hangs from the water's face, and the seat rule reads the bed under it: its height stands
+                    "seat": {"mode": "free", "dz": 0.0} if z > ground.height(x, y) else {"mode": "above", "dz": 60.0},
                     "thing": "way", "why": ("dragonflies" if damp else "bees") + " by day beside a way people walk, as round Skyrim's villages"})
     return out
 
@@ -507,7 +526,7 @@ def rows_of(pid: str, made: list[dict], what: str) -> list[dict]:
         out.append({"space": m["space"], "row": {
             "id": m.get("id") or f"{pid}.{what}{key}", "base": m["base"], "kind": {"SOUND": "sound", "SWARM": "activator"}.get(what, "marker"),
             "pos": [round(float(v), 1) for v in m["pos"]], "rot": [0.0, 0.0, round(float(m["face"]) % math.tau, 4)], "scale": 1.0,
-            "layer": "place", "flags": [], "seat": {"mode": "above", "dz": 60.0} if what == "SWARM" else {"mode": "free", "dz": 0.0}, "why": why, "tier": "AGENT_INVENTED"}})
+            "layer": "place", "flags": [], "seat": m.get("seat") or {"mode": "free", "dz": 0.0}, "why": why, "tier": "AGENT_INVENTED"}})
     return out
 
 

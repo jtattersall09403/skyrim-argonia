@@ -569,7 +569,7 @@ What a story writer will want and the database does not hold. These are for the 
 - The names of rivers and lakes: of 1770 bodies of water in the regions, 0 carry a name; a river is named only where a region's or a place's notes name it.
 - What a culture believes: its row says nothing of belief for Soulrest and the Topal Coast, The Agaceph, The Archon Harbour Folk, The Hutan-Tzel, The Shadowfen Border (Stormhold) and The Three Waters Tribe (the places' faith notes say what each place keeps).
 - Named people: the person table holds 456 people, all of Ashgate Landing, Calvian Waystation, Fort Thornmoth, Gideon, Gideon South Watch, Giovesse, Helstrom, Highwater, Hist-Deek Fen, Jal-Veesa, Karsh-Naal Camp, Marshgate Watch, Thorn, Tsonac, Urvyn Farm and Ysan; every other place's people are numbers only. Faction memberships (48 rows) and ties between people (328 rows) are empty.
-- Goods: what places make, trade and need is a table of 18 rows (one place's market); the rest lives only in the economy notes.
+- Goods: what places make, trade and need is a table of 21 rows (one place's market); the rest lives only in the economy notes.
 - Uniques: the world's unique things are a table of 1 rows; two places promise a unique item in their gives.
 - The make-up of a source place: the mining counts buildings, interiors, residents and hostiles, and names its piece families, but how many of each kind of building (houses, halls, piers, shrines) it holds: the data does not say.
 - How many live in Gideon South Watch: the place row says 0 (its source's residents), the person table names 4.

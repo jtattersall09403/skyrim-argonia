@@ -136,3 +136,8 @@ def test_a_rooms_promised_lock_and_book_go_into_its_own_chest():
         assert sum(ITEMS[i["item"]]["value"] * i["count"] for i in got["items"]) <= budget(got)
     assert fill.lock_said("the grain money, an Adept lock") == 3 and fill.lock_said("her letters, in a locked chest") == 2
     assert fill.lock_said("spare bedding") == 0
+
+
+def test_ash_yams_are_yams_and_ash_is_not():
+    assert row("ash yams from the garden, in his people's urn", contents="food")["items"][0]["item"] == "Dragonborn.esm:0206E7"
+    assert row("the ash from the forge")["items"][0]["item"] == "Skyrim.esm:06F993"

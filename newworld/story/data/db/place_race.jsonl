@@ -50,6 +50,10 @@
 {"place_id":"imperial-ruin-m25-m85","race_id":"ArgonianRace","count":2}
 {"place_id":"imperial-ruin-m25-m85","race_id":"DarkElfRace","count":1,"why":"the Smuggler Boss, a Dunmer who brings moon sugar up the delta from the coast (main quest 6's cast)"}
 {"place_id":"imperial-ruin-m25-m85","race_id":"ImperialRace","count":1,"why":"Marus Venatus, of Gideon's Nibenese-descended families, who knows the town's buyers"}
+{"place_id":"imperial-ruin-m7-m61","race_id":"ArgonianRace","count":1}
+{"place_id":"imperial-ruin-m7-m61","race_id":"BretonRace","count":1,"why":"Aubric Daine, hired on the road from Stormhold, who cooks for the band"}
+{"place_id":"imperial-ruin-m7-m61","race_id":"DarkElfRace","count":2,"why":"Sevran Uvenas, a scrap dealer of Stormhold's Dunmer minority, and Mivryna Seloth, who came north with him"}
+{"place_id":"imperial-ruin-m7-m61","race_id":"KhajiitRace","count":1,"why":"Dro'shavir, hired for the night watch, because he sees well in the dark"}
 {"place_id":"inoio","race_id":"ArgonianRace","count":7}
 {"place_id":"jal-veesa","race_id":"ArgonianRace","count":13}
 {"place_id":"joxhi","race_id":"ArgonianRace","count":10}

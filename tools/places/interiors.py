@@ -1051,7 +1051,7 @@ STAIR_WORDS = re.compile(r"stair|steps|ramp|ladder", re.I)
 BED_WORDS = re.compile(r"bed(?!side|post|stand|ding)|bedroll|hammock", re.I)
 BED_NOT = re.compile(r"marker|rug|pelt|fur(?!n)|^fx", re.I)
 FURNITURE_WORDS = re.compile(r"bed|bench|table|shelf|shelves|chest|cupboard|dresser|wardrobe|desk|counter|crate|barrel|mat\b|hammock|chair|stool|cabinet", re.I)
-WALL_NOT = re.compile(r"floor|ceil|roof|rug|marker|^fx|stair|steps|ramp|ladder|door", re.I)
+WALL_NOT = re.compile(r"(?<!shop)floor|ceil|roof|rug|marker|^fx|stair|steps|ramp|ladder|door", re.I)   # a kit room named Shopfloor is a whole room
 
 
 def _sample(T, n: int = 4):
