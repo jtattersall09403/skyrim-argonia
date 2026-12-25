@@ -478,7 +478,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
 
 def spare_keys(S: dict, stock_ref, cont_of: dict, ids, out: dict, problem) -> None:
     """A second copy of a key of the place, lying in a container for the player to find: the container's row has
-    `spare_key` {"space", "ref"} (the locked container it opens) or {"room"} (the room whose way-in doors it opens)."""
+    `spare_key` {"space", "ref"} (the locked container or hand-keyed door it opens) or {"room"} (the room whose way-in doors it opens)."""
     made = {k["fk"] for k in out["keys"]}
     for r in S["refs"]:
         sk = r.get("spare_key")
@@ -486,7 +486,8 @@ def spare_keys(S: dict, stock_ref, cont_of: dict, ids, out: dict, problem) -> No
             continue
         where = f"stock: {stock_ref(r)} in {r['space']}: spare key {sk}"
         c = cont_of.get(r["fk"])
-        fk = ids(f"keym:door:{sk['room']}" if "room" in sk else f"keym:stock:{sk['space']}:{sk['ref']}")
+        door = any(isinstance(x.get("key"), dict) and x["space"] == sk.get("space") and stock_ref(x) == sk.get("ref") for x in S["refs"])
+        fk = ids(f"keym:door:{sk['room']}" if "room" in sk else f"keym:{'door' if door else 'stock'}:{sk['space']}:{sk['ref']}")
         if c is None:
             problem(f"{where}: lies in no stocked container")
         elif fk not in made:

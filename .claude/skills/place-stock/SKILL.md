@@ -194,7 +194,7 @@ a trader sells first what the place itself makes, and each household keeps the t
   (`in`) or at a spot (`pos`). The build makes the key, sets it as the lock's key and places it; a lock nobody keeps
   stays keyless, to be picked.
 - A spare of a key, for the player to find and use, is a container ref's `spare_key` on its row in the place's
-  `refs.jsonl`: {"space", "ref"} of the locked container it opens, or {"room"} whose way-in doors it opens. The build
+  `refs.jsonl`: {"space", "ref"} of the locked container or hand-keyed door it opens, or {"room"} whose way-in doors it opens. The build
   puts a second copy of that key in the container; the keeper's own copy stays with the keeper.
 - A written paper that lies in a container (a looter's note, a list) is the container ref's `note` {name, text} on its
   row in the place's `refs.jsonl`, added with the ref; the build makes the paper and puts it in.
