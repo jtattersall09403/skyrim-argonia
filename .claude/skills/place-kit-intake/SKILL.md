@@ -82,6 +82,13 @@ site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Ca
 
 ## 1. Take the kit's made models
 
+A made model under `~/.argonia/derived` is changed only by a tool, never copied there by hand, and never while an update of
+the play machine runs: the update would send rows of one state with models of another. `data`, `changed`, `room`, `rooms` and
+the makers of the ware and the bodies refuse while one runs, and `blocks --write` waits for its end. For a change to a
+place that stands in the game's files, work beside: copy the kit's `argonia-<name>` folder into a folder of yours, run the
+intake and the street blocks with `ARGONIA_DERIVED=<that folder>`, bring the lane check green, then
+`python -m tools.places.kit_intake swap <that folder>`, which waits for a running update, and land at once.
+
 **Nothing of a kit is built, drawn or tested here.** Its session does that and pushes what it made. In a kit checkout of
 your own, level with the kit's main: `python tools/export.py take <city> <commit of the hand-over>` fills
 `cities/<city>/draft/Data` from the branch `export/<city>` and stops when the export was made at another commit or a file
@@ -650,9 +657,9 @@ the place is first built, as the innkeeper's `room_bed`: the build stops without
 
 `~/.argonia/bin/heavy python -m tools.kits.view_cost <place[,place]>`, the places a player sees together in one run, counts
 the heaviest view with everything in it: kit, dressing, plants, lamps. Run it when a kit is taken in and again when its dressing is in; `--check` fails over the
-budget (1,520 draws, 1.5 million triangles, 330 textures, 35 lamps, no lamp that casts a shadow outdoors), which is the
-heaviest view of Jal-Veesa, the frame rate every place of ours meets: 38 to 41 frames a second over a walk by day, 33 to
-39 by night, no steady view under 30. It prints which things make the draws. Then, in this order:
+budget: 1,750 draws, 1.45 million triangles, 330 textures, 40 lamps, 90 layers of leaves and other cut-out cards, no lamp
+that casts a shadow outdoors. That is what Jal-Veesa and Helstrom cost, which run at 60 frames a second, with the room
+they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). `--at=X,Y,Z,HEADING` counts one stand. It prints which things make the draws. Then, in this order:
 
 1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull
    request with the model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.

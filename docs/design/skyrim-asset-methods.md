@@ -81,16 +81,30 @@ included; people do not.
 
 ### What stands in one view: the bar is Jal-Veesa and Helstrom
 
-Every place of ours runs as well as those two do. Walked by hand on the play machine on 2026-12-24, by day and by night,
-in frames a second: Jal-Veesa 41 and 39, Helstrom 37 and 33, no steady view under 30. One thread of the
-processor was 88 to 100 in 100 busy in every reading and the graphics card 38 to 50, so what binds is what that thread
-does for each thing drawn. Jal-Veesa's emptiest view (53 draws) took 22.1 ms and its heaviest (1,514 draws) 26.9: some
-3 ms for each 1,000 draws, and the same over seventeen stands with Gideon's among them. So in its heaviest view, dressing
-and plants and lamps counted (`python -m tools.kits.view_cost <place>`), a place has at most:
+Every place of ours runs as well as those two do: 60 frames a second at 1080p on the play machine. Read there by hand on
+2026-12-24, by day, with the frame cap off: a walk through Jal-Veesa took 12.4 ms a frame in the middle, one through
+Helstrom 15.4; 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the busiest thread of the
+processor was 85 to 88 in 100 busy and the graphics card 67 to 68; under Helstrom's great Hist the card was full. So the
+budget is Jal-Veesa's heaviest view with the room those readings leave (draws by the thread, triangles by the card), and
+Helstrom's lamps and leaves as they are. In its heaviest view, with dressing, lamps and the world's own plants counted
+(`python -m tools.kits.view_cost <place>`), a place has at most:
 
-| Draws | Triangles | Textures | Lamps | Lamps that cast a shadow outdoors |
+| Draws | Triangles | Textures | Lamps | Layers of leaves, cloth and other cut-out cards over the picture | Lamps that cast a shadow outdoors |
+|---|---|---|---|---|---|
+| **1,750, the kit's own 750** | 1.45 M, the kit's own 1.0 M | 330, the kit's own 90 | 40 | 90 | none |
+
+| Heaviest view, all in it, 2026-12-25 | Draws | Triangles | Lamps | Layers |
 |---|---|---|---|---|
-| **1,520, the kit's own 750** | 1.5 M, the kit's own 1.0 M | 330, the kit's own 90 | 35 | none |
+| Skyrim's five walled cities (without grass and people) | 2,099 to 2,890 | 0.54 to 0.92 M | 20 to 34 | |
+| Jal-Veesa | 1,516 | 1.00 M | 12 | 7 |
+| Helstrom | 1,740 | 0.97 M | 40 | 89 |
+| Tsonac | 1,634 | 1.42 M | 29 | 33 |
+| Thorn's near side with Fort Thornmoth, before Thorn's outside | 833 | 0.90 M | 12 | 3 |
+| Ysan | 657 | 0.39 M | 10 | 1 |
+| Gideon, over it in two figures | 1,619 | 2.34 M | 58 | 3 |
+
+What a triangle or a lamp costs in milliseconds is not in these readings; the budget is a count, and a place inside it is
+no dearer than the two in any figure but by the room said above.
 
 ### A room's empty shell, before furniture
 
@@ -201,16 +215,7 @@ materials at most in it, and put small materials on one shared sheet.
 
 The same is done for the dressing: every plain static of a 20 m square is one model in the game files, a shape a
 material (`tools/places/joined.py`, at the build, for every kit place). Each thing stays in its place as its own
-collision. Tsonac's heaviest view went from 1,955 draws to 1,693 by it. What moves, sways,
-burns or is taken is never joined, so in the count of a place (`python -m tools.kits.view_cost`) that is what remains.
-
-| Heaviest view, all in it, 2026-12-24 | Draws | Triangles | Lamps |
-|---|---|---|---|
-| Skyrim's five walled cities | 2,099 to 2,890 | 0.54 to 0.92 M | 20 to 34 |
-| Gideon with Giovesse and the ruin | 1,869 | 2.19 M | 65 |
-| Tsonac | 1,693 | 1.41 M | 29 |
-| Thorn with its fort | 745 | 0.84 M | 22 |
-| Ysan | 505 | 0.28 M | 11 |
+collision. What moves, sways, burns or is taken is never joined, so in the count of a place (`python -m tools.kits.view_cost`) that is what remains.
 
 ### 2.9 Not drawing what cannot be seen
 

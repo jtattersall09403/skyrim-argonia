@@ -1,13 +1,13 @@
 """What a placed place costs the game to draw, counted from its files the way the game loads it: kit, dressing, plants and lamps together.
 
-    python -m tools.kits.view_cost <place[,place]> [--root <checkout>] [--check]
+    python -m tools.kits.view_cost <place[,place]> [--root <checkout>] [--at=X,Y,Z,HEADING ...] [--check]
 
 The heaviest single view (from each door and from spots all over the place, twelve ways round, all whose bounding ball meets
 the picture and that stands in the five by five squares of ground round the eye, walls in between or not) and all of the five
 by five heaviest squares, which is what stands loaded at full detail at once. Neighbours that a player sees together are
 counted together. Streets count as the models they are joined into (kit_blocks.json) and the fixed dressing as the build
-joins it (tools/places/joined.py). People, grass and the far landscape are not in it, and the frame time it prints is a guide only. BUDGET is measured: the kit repository's docs/cost.md
-says on what. `--check` ends with an error where a figure is over."""
+joins it (tools/places/joined.py). The world's own plants, roads and caches round it are in it, where this machine holds the world's files. People, grass and the far landscape are not. `--at` counts a stand of your
+own in place of the heaviest. BUDGET is measured: the kit repository's docs/cost.md says on what. `--check` ends with an error where a figure is over."""
 from __future__ import annotations
 
 import argparse
@@ -20,9 +20,12 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-# Jal-Veesa's heaviest view has 1,514 draws and stood at 26.9 ms on the play machine (24 December 2026, by day), its emptiest at 22.1.
-BUDGET = {"draws": 1520, "triangles": 1_500_000, "textures": 330, "lamps": 35, "shadow lamps": 0}
-BARE, PER_DRAW = 24.4, .00315        # ms a frame, fitted to seventeen stands in Helstrom, Jal-Veesa and Gideon: within 2.5 on average, 4.4 at worst
+# Counts of the two places that ran at 60 on the play machine on 24 December 2026, by day (state/framerate-walk-dec24.md).
+# Jal-Veesa's heaviest view, 1,516 draws and 1.00 M triangles, at the 60 cap: its busiest thread 85 to 88 in 100 of a core,
+# the card 67 to 68. So draws take the thread's room (1,516 / .87) and triangles the card's (1.00 M / .68).
+# Helstrom under its great Hist, uncapped at 15.5 to 15.8 ms with the card full: 1,084 draws, 39 lamps, 80 layers of leaves; its heaviest
+# view, walked through but not stood at: 1,740 draws, 40 lamps, 89 layers.
+BUDGET = {"draws": 1750, "triangles": 1_450_000, "textures": 330, "lamps": 40, "shadow lamps": 0, "layers": 90}
 SKYRIM = "Skyrim's five walled cities: 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures, 20 to 34 lamps, no shadow lamp"
 CELL, EYE, FAR = 4096.0, 120.0, 10240.0
 PICTURE = 1.885         # the picture's own area one unit from the eye, 85 by 54 degrees
@@ -85,6 +88,34 @@ class Meshes:
             return None
 
 
+def world(got: list) -> list:
+    """The world's own plants, roads and caches in the squares round a place, as things of kind `world`."""
+    from tools.kits.economy.blocks import turn
+    from tools.places import outlink
+    from tools.places.joined import read
+    home = (outlink.main_tree(ROOT) or ROOT) / "out/newworld/plugin/refs"
+    q = np.floor(np.array([t[2][:2] for t in got]) / CELL).astype(int)
+    (x0, y0), (x1, y1) = q.min(0) - 2, q.max(0) + 2
+    kept, out = {}, []
+    for sub in ("flora", "caches", "roads", "roadkit", "roadverge", "shore"):
+        for y in range(y0, y1 + 1):
+            f = home / sub / f"cy{y:+04d}.jsonl"
+            for r in map(json.loads, f.read_text().splitlines() if f.is_file() else ()):
+                at = r.get("pos") or [r["x"], r["y"], r["z"]]
+                if not r.get("model") or not x0 <= at[0] // CELL <= x1:
+                    continue
+                if (name := r["model"]) not in kept:
+                    try:
+                        kept[name] = shape_of(read(name, False) or b"")
+                    except Exception:
+                        kept[name] = None
+                if m := kept[name]:
+                    s = r.get("scale") or 1
+                    out.append(("world", Path(name.replace("\\", "/")).stem, turn(*(r.get("rot") or [r["rx"], r["ry"], r["rz"]])) @ ((m["lo"] + m["hi"]) / 2) * s + at,
+                                float(np.linalg.norm(m["hi"] - m["lo"]) / 2) * s, m["tris"], m["mats"], m["cards"] * s * s))
+    return out
+
+
 def turned(row: dict, m: dict) -> tuple[np.ndarray, float]:
     from tools.kits.economy.blocks import turn
     s = row.get("scale") or 1
@@ -134,10 +165,6 @@ def lit_from(e, way: float, L: np.ndarray) -> np.ndarray:
     return in_view(e, way, L, np.full(len(L), 512.)) & (np.linalg.norm(L[:, :2] - e[:2], axis=1) < FAR) if len(L) else np.zeros(0, bool)
 
 
-def frame(view: dict) -> float:
-    return BARE + PER_DRAW * view["draws"]
-
-
 def shadows(lamps: list[dict]) -> np.ndarray:
     from tools.places.interiors import light_table
     table = light_table()
@@ -151,50 +178,60 @@ def count(got, k: np.ndarray, lit: int, shade: int) -> dict:
             "textures": len({t for m in mats for t in m[0] if t}), "lamps": lit, "shadow lamps": shade}
 
 
-def measure(got, lamps, eyes) -> dict:
+def measure(got, lamps, eyes, at=None) -> dict:
     C, R = np.array([t[2] for t in got]), np.array([t[3] for t in got])
     D, T = np.array([len(t[5]) for t in got]), np.array([t[4] for t in got])
     L, dark = np.array([r["pos"] for r in lamps], float).reshape(-1, 3), shadows(lamps)
     best = None
-    for e in [*eyes, *C[:: max(1, len(C) // 80)]]:
+    mine = np.array([t[0] != "world" for t in got])
+    for e in [at[:3]] if at else [*eyes, *C[mine][:: max(1, int(mine.sum()) // 80)]]:
         e = np.array(e, float) + [0, 0, EYE]
         near = np.linalg.norm(C[:, :2] - e[:2], axis=1) < FAR
-        for h in range(0, 360, 30):
+        for h in [at[3]] if at else range(0, 360, 30):
             k = in_view(e, h, C, R) & near
             w = D[k].sum() / BUDGET["draws"] + T[k].sum() / BUDGET["triangles"]
             if best is None or w > best[0]:
                 best = (w, e, h, k)
     _, e, h, k = best
     lit = lit_from(e, h, L)
-    by, kinds = Counter(), Counter()
+    by, kinds, tris, heavy = Counter(), Counter(), Counter(), Counter()
     for i in np.flatnonzero(k):
         by[got[i][1]] += len(got[i][5])
         kinds[got[i][0]] += len(got[i][5])
+        tris[got[i][0]] += got[i][4]
+        heavy[got[i][1]] += got[i][4]
     q, ql = np.floor(C[:, :2] / CELL), np.floor(L[:, :2] / CELL)
-    c = max({tuple(x) for x in q}, key=lambda c: T[(np.abs(q - c) <= 2).all(1)].sum())
+    c = max({tuple(x) for x in q[mine]}, key=lambda c: T[(np.abs(q - c) <= 2).all(1)].sum())
     here, hl = (np.abs(q - c) <= 2).all(1), (np.abs(ql - c) <= 2).all(1)
-    return dict(view=count(got, k, int(lit.sum()), int((lit & dark).sum())), layers=layers(got, k, e), stand=[*(int(v) for v in e - [0, 0, EYE]), h],
-                squares=count(got, here, int(hl.sum()), int((hl & dark).sum())), kinds=kinds, most=by.most_common(12),
+    return dict(view=count(got, k, int(lit.sum()), int((lit & dark).sum())) | {"layers": round(layers(got, k, e), 1)}, stand=[*(int(v) for v in e - [0, 0, EYE]), h],
+                squares=count(got, here, int(hl.sum()), int((hl & dark).sum())), kinds=kinds, most=by.most_common(12), tris=tris, heavy=heavy.most_common(12),
                 shadow=[r["id"] for r, s in zip(lamps, dark) if s])
 
 
 def over(view: dict) -> list[str]:
-    return [f"{view[k]:,} {k}, budget {n:,}" for k, n in BUDGET.items() if view[k] > n]
+    return [f"{view[k]:,} {k}, budget {n:,}" for k, n in BUDGET.items() if view.get(k, 0) > n]
 
 
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("places")
     a.add_argument("--root", type=Path, default=ROOT)
+    a.add_argument("--at", action="append", type=lambda s: [float(v) for v in s.split(",")], help="a stand and its heading, counted in place of the heaviest")
     a.add_argument("--check", action="store_true")
     a = a.parse_args(argv)
     got, lamps, eyes, lost = things(a.places.split(","), a.root)
-    m = measure(got, lamps, eyes)
+    got += world(got)
     said = lambda n: ", ".join(f"{v:,} {k}" for k, v in n.items())
+    for at in a.at or ():
+        m = measure(got, lamps, eyes, at)
+        print(f"{a.places} at {at}: {said(m['view'])}; draws by kind: {said(m['kinds'])}; triangles by kind: {said(m['tris'])}")
+    if a.at:
+        return 0
+    m = measure(got, lamps, eyes)
     print(f"{a.places}: heaviest view {said(m['view'])}\n  stand {m['stand']}\n  heaviest squares {said(m['squares'])}")
-    print(f"  leaves and other cut-out cards cover the picture {m['layers']:.1f} times over")
-    print(f"  about {frame(m['view']):.0f} ms a frame by day; the bar is 24 to 26 over a walk and under 33 in any one view")
     print("  draws by kind: " + ", ".join(f"{k} {v:,}" for k, v in m["kinds"].most_common()))
+    print("  triangles by kind: " + ", ".join(f"{k} {v:,}" for k, v in m["tris"].most_common()))
+    print("  most triangles: " + ", ".join(f"{k} {v:,}" for k, v in m["heavy"]))
     print("  most draws: " + ", ".join(f"{k} {v}" for k, v in m["most"]))
     if m["shadow"]:
         print("  lamps that cast shadows: " + ", ".join(m["shadow"]))

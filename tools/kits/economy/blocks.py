@@ -30,6 +30,7 @@ from tools.kits import block as K
 from tools.kits.economy import mesh as M
 from tools.places import kit_blocks as B
 from tools.places.kit_intake import DERIVED, load, pose_key
+from tools.places.assets.resolve import when_free
 
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = Path.home() / ".argonia" / "cache" / "kit-blocks"
@@ -588,6 +589,7 @@ def main(argv: list[str] | None = None) -> int:
     if q.out:
         leave(got, org, q.out)
     if q.write:
+        when_free()          # an update of the play machine reads the models these replace
         write(places, got, org, q.jobs)
         if q.mend and q.mend != last:
             last.parent.mkdir(parents=True, exist_ok=True)

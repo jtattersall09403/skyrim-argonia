@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 from pathlib import Path
 
 from tools.places import cold
@@ -82,6 +83,52 @@ def remade(derived: Path = DERIVED) -> None:
     running looks again (a look's server that had met a model before it was made showed its stand-in for good)."""
     derived.mkdir(parents=True, exist_ok=True)
     (derived / REMADE).touch()
+
+
+def updating() -> bool:
+    """Whether an update of the play machine runs (tooling/update_play_machine.sh sets the mark at its start and takes it
+    away at its end): it reads the made models from the first check to the last file sent."""
+    try:
+        return time.time() - (Path(os.environ.get("ARGONIA_STATE", HOME / ".argonia" / "state")) / "play-machine-updating").stat().st_mtime < 86400
+    except OSError:
+        return False
+
+
+def live(derived: Path) -> bool:
+    return derived.resolve() == (HOME / ".argonia" / "derived").resolve()
+
+
+def when_free(derived: Path = DERIVED) -> None:
+    """Waits, before a long job's own models are written, until no update reads the folder they go to."""
+    while live(derived) and updating():
+        time.sleep(20)
+
+
+def to_write(derived: Path = DERIVED) -> None:
+    """Asked by whatever is about to change made models: refused while an update reads them, for one whose models change
+    under it sends rows of one state with models of another. A folder beside them may be written at any hour."""
+    if live(derived) and updating():
+        raise SystemExit("an update of the play machine is reading the made models: nothing written. Make them beside: run this again with "
+                         "ARGONIA_DERIVED=<a full copy of ~/.argonia/derived/argonia-<kit> in a folder of yours>, then `python -m tools.places.kit_intake swap <folder>`, "
+                         "which waits for the update's end, and land at once")
+
+
+def swap(beside: Path, made: Path = HOME / ".argonia" / "derived") -> int:
+    """Models made beside set over the live ones once no update reads them. Returns how many files changed."""
+    import shutil
+    n = 0
+    when_free(made)
+    for f in sorted(p for p in beside.glob("argonia-*/**/*") if p.is_file()):
+        to = made / f.relative_to(beside)
+        if to.is_file() and to.stat().st_size == f.stat().st_size and to.read_bytes() == f.read_bytes():
+            continue
+        to.parent.mkdir(parents=True, exist_ok=True)
+        part = to.with_name(to.name + ".part")
+        shutil.copy2(f, part)
+        part.replace(to)
+        n += 1
+    remade(made)
+    return n
 
 
 class Resolver:

@@ -52,7 +52,8 @@ BODIES = {
 def main() -> int:
     from tools.navmesh.nif_bounds import bounds
     from tools.places import kit_intake
-    from tools.places.assets.resolve import default, remade
+    from tools.places.assets.resolve import default, remade, to_write
+    to_write(kit_intake.DERIVED)
     held = default()
     dest = kit_intake.DERIVED / "argonia-bodies" / "meshes" / "Argonia" / "Bodies"
     dest.mkdir(parents=True, exist_ok=True)

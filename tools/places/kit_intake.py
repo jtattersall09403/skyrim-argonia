@@ -29,7 +29,7 @@ from collections import Counter
 from pathlib import Path
 
 from tools.places import kit_table
-from tools.places.assets.resolve import remade
+from tools.places.assets.resolve import remade, swap, to_write
 
 ROOT = Path(__file__).resolve().parents[2]
 KIT_FILE = kit_table.FOLDER
@@ -1195,6 +1195,8 @@ def _main(argv: list[str]) -> int:
     p = sub.add_parser("clear", help="delete exports' models and pictures once ours hold them all (`changed` does it for its own)")
     p.add_argument("folders", type=Path, nargs="+")
     p.add_argument("--namespace", required=True)
+    p = sub.add_parser("swap", help="models made beside (ARGONIA_DERIVED) set over the made ones, once no update of the play machine reads them")
+    p.add_argument("beside", type=Path)
     p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
     p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
@@ -1220,6 +1222,8 @@ def _main(argv: list[str]) -> int:
         n, gone = doorways(a.place)      # the ways set, the kit's plants are eased out of them: one step, never a second to remember
         print(f"{n} plants turned or made smaller clear of the doors, {len(gone)} taken out: {' '.join(gone)}")
         return bool(short)
+    if a.cmd in ("data", "changed", "room", "rooms"):
+        to_write(DERIVED)
     if a.cmd == "changed":
         places = {p: tuple(filter(None, s.split(","))) for p, _, s in (q.partition("=") for q in a.places)}
         if any(places.values()) and not a.registration:
@@ -1252,6 +1256,9 @@ def _main(argv: list[str]) -> int:
             n += 1
         write_rows(ext_f, ext_rows)
         print(n, "door pairs given their ways through")
+        return 0
+    if a.cmd == "swap":
+        print(swap(a.beside), "files set over the made models: land the rows that go with them now")
         return 0
     if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):
         if a.owed:
