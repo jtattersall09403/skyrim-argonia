@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T18:07:03Z",
+ "at": "2026-12-25T18:30:58Z",
  "by": "place-drafter acbe",
  "items": {
   "furnishing": {
@@ -9,10 +9,9 @@
    "at": "2026-12-25T18:07:03Z"
   },
   "people": {
-   "pct": 95,
-   "why": "11 people, spots corrected on the built walking mesh",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:16",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 100,
+   "why": "10 people; every one of their 78 spots on the built walking mesh (25 Dec 15:54Z); the two pieces set on the court since stand 116 units or more from every spot, patrol, door and arrival",
+   "at": "2026-12-25T18:30:58Z"
   },
   "talk": {
    "pct": 100,
@@ -21,10 +20,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "the toll road joins the fort and Thorn",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:18",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 100,
+   "why": "the court is flat, the toll road meets the land at both ends, no cliff at the kit's foot, no bare road edge or undressed door left, the seat rule finds 0",
+   "at": "2026-12-25T18:30:58Z"
   },
   "records": {
    "pct": 100,
@@ -37,10 +35,9 @@
    "at": "2026-12-25T18:07:03Z"
   },
   "build": {
-   "pct": 80,
-   "why": "built with Thorn; to be built again with the new fort",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:23",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 100,
+   "why": "the whole built check passes with nothing owed (25 Dec 15:54Z, and again on the landed tree); the rules the later change reaches pass (17:58Z)",
+   "at": "2026-12-25T18:30:58Z"
   },
   "outside": {
    "pct": 90,
