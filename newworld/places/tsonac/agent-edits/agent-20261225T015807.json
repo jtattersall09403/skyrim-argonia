@@ -1,0 +1,77 @@
+{
+ "save_id": "agent-20261225T015807",
+ "place_id": "tsonac",
+ "name": "no spot has more lights on it than Skyrim's rooms",
+ "at": "2026-12-25T01:58:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY4C6F38C582PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4C6F38C582PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     491.51,
+     355.91,
+     24.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.186
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a thank gift",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T01:58:07Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY4C6F38C582PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY4C6F38C582PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     491.51,
+     355.91,
+     34.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ListeningRoom",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T01:58:07Z"
+  }
+ ]
+}
