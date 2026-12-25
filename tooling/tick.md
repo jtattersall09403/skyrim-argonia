@@ -5,10 +5,20 @@ it only when none is listed, delete extras), then `CronCreate` with cron `7,27,4
 word for word.
 
 ```
-Tick. First run `python3 tooling/tick_readings.py` and read all of it: every reading this tick calls for, each owed
-thing by its id, where it is and who owes it, and first what the last tick missed. The readings are symptoms; the
-tick is a conversation with every running lane about how it is working and the quality of what it will deliver. A
-recent commit shows a lane is alive, nothing more.
+Tick. First run `python3 tooling/tick_readings.py` and read all of it: every line owed, each with its id
+(`places-3f2a`), first and last those nobody has; `tick_readings.py show <id|duty>` prints any whole. The tick ends only
+when each line is answered, in this tick, by one of three:
+- `tick_readings.py assign <id>... --to <agent id|cloud:<session>|lead> --how "<what was sent or done>"`, after the message
+  to that agent has gone; `lead` is for what you do yourself before the tick ends;
+- `tick_readings.py assign <id>... --held "<the measured dependency it waits for>"`;
+- `tick_readings.py done <id>... --evidence "<what you read, looked at or made>"`.
+Many lines? The biggest pile is split among agents this tick; size is never a reason to leave one. A line printed STALE
+was given and has not moved, or its agent has ended: find out why and change what is done about it, never assign it again
+the same way.
+
+The readings are symptoms; the tick is a conversation with every running lane about how it is working and the quality of
+what it will deliver: each lane has its own line (`lanes-…`), done with what you looked at and what you told it. A recent
+commit shows a lane is alive, nothing more.
 
 Before any SendMessage to a lane run `python3 tooling/agent_idle.py <id>`: exit 3 (its stored context expired) means
 the lane is not woken; start its successor, a new agent of the same type briefed from `agent_idle.py handover <id>
@@ -26,15 +36,15 @@ paths go to it, it decides, writes the decision down and carries on (owner, chat
 A lane, local or cloud, that has moved nothing since the last tick is explained in this one: read its last output, its
 branch, its job and its session until you know why it is quiet (in a long step, waiting, stopped, out of allowance), and
 act on that cause now. "Asked it" and "look again next tick" are not answers.
-The cloud kit sessions are lanes like any other, and theirs is the same conversation: run
-`~/.argonia/bin/cloud_sessions.sh` and read `~/.argonia/state/cloud-sessions-owed.md` (what each owes, and how to tell a
+The cloud kit sessions are lanes like any other, and theirs is the same conversation: the readings print each quiet
+one (`cloud-…`); read `~/.argonia/state/cloud-sessions-owed.md` (what each owes, and how to tell a
 stopped session from a working one). One whose turn has ended with work owed is sent its whole owed list in one message
 that tells it to finish and push every item without stopping to report; one that cannot be woken, or was woken and has
 not moved by the next tick, is taken over by a local Opus 5.6 agent on its branch (fetch first, never force-push). Bring the file up to date. A stopped
 session is never reported to the owner as his to restart.
 Rulings (skill rulings-ledger): read your own ledger, ~/.argonia/state/lead-rulings.md, whole at a session's first tick
-and at the first after a compaction. Read "Likely being broken now" in docs/rulings-for-current-work.md and ask the
-owner of each row what has changed; a row put right is taken out. Hold each lane, cloud sessions among them, to its
+and at the first after a compaction. Ask the holder of each row of "Likely being broken now" (docs/rulings-for-current-work.md; its lines are `broken-…`)
+what has changed; a row put right is taken out. Hold each lane, cloud sessions among them, to its
 ledger: the rulings reading prints each with rows not settled and each lane with none; pick the rows its newest work
 touches, look whether the work obeys them, and send it any row it breaks, his words verbatim. A new ruling of his since
 the last tick is in its sections and sent to the lanes that hold them. A new stretch of work, or work the list does not
@@ -51,7 +61,7 @@ machine minutes a room and what is still done afresh for each. Where a lane work
 and its evidence is good, leave it alone: never invent an improvement. Do not put the same questions to a lane again
 within the hour unless something changed: follow up on what you advised and whether it helped.
 
-Then act on every owed line of the readings, that tick, each by giving it an owner:
+Then act on every owed line of the readings, that tick:
 - skills: each LESSON LOST and each lesson owed goes to the lane that owns its skill, to read the skill whole,
   find the step that produced the fault, say which, and rewrite that step so a follower cannot make it (never a
   recipe added beside it), with the guard that catches it
@@ -130,8 +140,10 @@ Nothing starts the machine for part of a batch. When every card is confirmed don
 landscape last). Before changing a process, read docs/design/process-history.md. Before any brief or order that
 changes how work is done, ask the `rulings-reader` agent with its text and read what it returns.
 
-Reply in one or two tokens, plus one line for each thing assigned or replaced that tick. If no lane is running and
-nothing is left to do, delete this cron.
+Last, run `python3 tooling/tick_readings.py close`. It lists every line still open: answer each and run it again until it
+prints REPLY. Your reply to the tick is what it prints under REPLY and nothing else; it holds no list of things left. A
+line that truly cannot be answered is said with `close --cannot <id> --why "<one sentence>"`, and the next tick prints it
+first. If no lane is running and nothing is left to do, delete this cron.
 ```
 
 - A red that the game files show only after a change reached main is a gap in what agents are told: the same day, add its sentence to docs/design/what-your-change-is-tested-on.md (with its row in the table at its end) and give agents a check that shows it on their own change first.

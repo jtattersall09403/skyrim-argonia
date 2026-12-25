@@ -18,7 +18,8 @@ FOLDERS = re.compile(rf"(?:{re.escape(_HOME)}/\.argonia/(?:scratch|state)|/tmp/c
 # what a landing and a job's start run and wait on, by script and verb: 0.05 to 0.13 GB each, a tidy ends at its own budget.
 # A script is judged by every run of its name, so another verb of it (`pages.py owed`, seven minutes of processor) had them
 # queued ten minutes a step (2026-12-25)
-STEPS = {("pages.py", "owe"), ("tidy.py", "tidy"), ("tidy.py", "remove"), ("tidy.py", "landed")}
+STEPS = {("pages.py", "owe"), ("tidy.py", "tidy"), ("tidy.py", "remove"), ("tidy.py", "landed"),
+         ("projection.py", "--gap")}
 ADMISSION = "heavy_lock.py"      # the admission's own program: it asks for the command it runs, never for itself
 _OVER = 0.5 * 2**30
 _EVERY = float(os.environ.get("ARGONIA_GUARD_EVERY", "3"))

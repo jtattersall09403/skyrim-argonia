@@ -5,14 +5,19 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
 DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
-          "shared_test", "lane_reds", "mains_findings", "rulings", "pages", "places", "gallery")
+          "shared_test", "lane_reds", "mains_findings", "rulings", "broken", "pages", "places", "gallery", "cloud")
+MINE = ("lanes", "ledger", "idle", "orders")
 
 
 def _fake(monkeypatch, owed_skill=()):
+    monkeypatch.setattr(T.C, "lead_duties", lambda now, since: {n: [] for n in MINE})
+    monkeypatch.setattr(T, "agent_alive", lambda i, now: True)
     for n in DUTIES:
         if n == "cures":
             monkeypatch.setattr(T, "duty_cures", lambda since: (["cure rows: nothing owed"], [], []))
@@ -24,25 +29,41 @@ def _fake(monkeypatch, owed_skill=()):
             monkeypatch.setattr(T, f"duty_{n}", lambda n=n: ([f"{n} read"], [], []))
 
 
-def test_every_duty_runs_and_one_owed_across_two_ticks_is_said_first(tmp_path, monkeypatch):
+def test_every_duty_runs_and_one_owed_across_two_ticks_is_said_first_and_last(tmp_path, monkeypatch):
     led = tmp_path / "tick-ledger.jsonl"
     _fake(monkeypatch, owed_skill=["lesson owed: fault:helstrom:F140, owner skill not set"])
     r = T.readings(now=1000.0, ledger=led)
-    assert set(r["duties"]) == set(DUTIES) and all(d["run"] for d in r["duties"].values())
-    led.write_text(json.dumps({"t": 1000.0, "duties": {n: {"run": True, "owed": r["duties"][n]["owed"]} for n in DUTIES}}) + "\n")
+    assert set(r["duties"]) == set(DUTIES + MINE) and all(d["run"] for d in r["duties"].values())
     r2 = T.readings(now=1000.0 + 1200, ledger=led)
     assert any("across two ticks" in m and "F140" in m for m in r2["missed"])
-    assert T.text(r2).startswith("MISSED OR OWED ACROSS TWO TICKS, FIRST:")
+    assert any("NEVER CLOSED" in m for m in r2["missed"])
+    out = T.text(r2)
+    assert out.startswith("FIRST, WHAT NOBODY HAS:") and r2["tick"]["open"][0] in out.rsplit("AGAIN, WHAT NOBODY HAS:", 1)[1]
 
 
 def test_a_duty_that_did_not_run_and_a_skipped_tick_are_said(tmp_path, monkeypatch):
     led = tmp_path / "tick-ledger.jsonl"
-    led.write_text(json.dumps({"t": 0.0, "duties": {"churn": {"run": False, "owed": []}}}) + "\n")
+    led.write_text(json.dumps({"t": 0.0, "duties": {}}) + "\n")
     _fake(monkeypatch)
     monkeypatch.setattr(T, "duty_gap", lambda: (_ for _ in ()).throw(RuntimeError("no board")))
     r = T.readings(now=4000.0, ledger=led)
     m = " ".join(r["missed"])
-    assert "churn: did not run at the last tick" in m and "gap: did not run now" in m and "skipped" in m
+    assert "gap: did not run now" in m and "skipped" in m
+    assert [x["duty"] for x in r["tick"]["items"]] == ["gap"]          # and it is a line the tick must answer
+
+
+def test_lines_as_at_the_last_tick_fold_and_changed_ones_print_whole(tmp_path, monkeypatch):
+    led = tmp_path / "tick-ledger.jsonl"
+    _fake(monkeypatch)
+    said = {"v": ["place Thorn, the built place: 87.7 of 90, flat for 6 rows (1.7 h): find out why",
+                  "place Ysan, everything: 92 of 100, flat for 2 rows (0.5 h): find"]}
+    monkeypatch.setattr(T, "duty_places", lambda: ([f"detail of row{i}x" for i in range(40)], said["v"], []))
+    r = T.readings(now=1000.0, ledger=led)
+    led.write_text(json.dumps({"t": 1000.0, "seen": T.seen_of(r), "duties": {}}) + "\n")
+    T.C.record([x["id"] for x in r["tick"]["items"]], tmp_path, 1000.0, to=AID, how="sent it the two items with the build log's cause")
+    said["v"] = [said["v"][0].replace("6 rows (1.7 h)", "7 rows (2.0 h)"), said["v"][1].replace("92 of", "93 of")]
+    out = T.text(T.readings(now=2200.0, ledger=led))
+    assert "93 of 100" in out and "place Thorn" not in out and "40 lines as at the last tick" in out and "row7x" not in out
 
 
 def test_a_cure_row_with_none_not_accepted_is_owed_by_name(tmp_path):
@@ -183,3 +204,155 @@ def test_the_pictures_not_on_the_page_are_owed_with_the_way_to_send_them(tmp_pat
     assert len(owed) == 1 and "1 pictures not on the owner's page (thorn 1)" in owed[0] and T.GALLERY_PAGE in owed[0]
     gallery.build(str(tmp_path / "out"), str(tmp_path))
     assert T.duty_gallery()[1] == []
+
+
+# ---- closing the tick ----------------------------------------------------------------------------------------------
+
+AID = "a" + "0" * 16
+
+
+def _tick(tmp, now, owed, alive=lambda i: True):
+    return T.C.settle(owed, now, alive, tmp)
+
+
+def test_an_id_stays_while_ages_and_figures_move_and_differs_between_things():
+    def one(s, d="places"):
+        return T.C.identify(d, [s])[0]
+    a = one("place Thorn, the built place: 87.7 of 90, flat for 6 rows (1.7 h): find out why; items under 90: Furnishing 83")
+    b = one("place Thorn, the built place: 88.1 of 90, flat for 7 rows (2.0 h): find out why; items under 90: Furnishing 85")
+    c = one("place Thorn, everything else: 75.7 of 100, flat for 4 rows (1.0 h): find out why")
+    assert a["id"] == b["id"] != c["id"] and a["cause"] == b["cause"] and a["value"] != b["value"]
+    j, k = one("long job: thorn-c5 running 139 min: challenge", "jobs"), one("long job: thorn-c5 running 159 min: challenge", "jobs")
+    assert j["id"] == k["id"] and j["value"] == k["value"]
+    two = T.C.identify("skills", ["lesson owed: fault:helstrom:F140", "lesson owed: fault:helstrom:F141"])
+    assert two[0]["id"] != two[1]["id"]
+
+
+def test_a_tick_closes_only_when_every_line_is_answered_and_its_reply_is_what_was_done(tmp_path):
+    owed = {"places": ["place Thorn: 87 of 90"], "memory": ["grew since the last reading: look draw 1.70 -> 2.56 GB"], "ledger": ["your own ledger"]}
+    t = _tick(tmp_path, 1000.0, owed)
+    ids = {x["duty"]: x["id"] for x in t["items"]}
+    rc, out = T.C.close(lambda i: True, state=tmp_path)
+    assert rc == 1 and all(i in out for i in ids.values()) and "REPLY" not in out
+    T.C.record([ids["places"]], tmp_path, to=AID, how="sent it the two short items with the measured cause", told=lambda i: True)
+    T.C.record([ids["memory"]], tmp_path, held="the draw's peak is measured by the job pdec25-draw, which runs now")
+    rc, out = T.C.close(lambda i: True, state=tmp_path, live={"ledger": []})       # the ledger was read since
+    assert rc == 0 and "REPLY" in out and "two short items" in out and "pdec25-draw" in out and "not done" not in out
+    assert T.C.last_unclosed(1000.0, tmp_path) == []
+
+
+def test_an_assignment_goes_stale_unmoved_with_its_agent_ended_or_its_cause_changed(tmp_path):
+    owed = {"jobs": ["long job: thorn-c5 running 139 min"], "cloud": ["PR 3 tsonac-exterior head x 1 min ago. QUIET 60 min: read"]}
+    ids = [x["id"] for x in _tick(tmp_path, 1000.0, owed)["items"]]
+
+    def give():
+        T.C.record(ids, tmp_path, to=AID, how="challenged with the cost of one unit of it", told=lambda i: True)
+    give()
+    assert _tick(tmp_path, 1000.0 + 1200, owed)["open"] == [ids[1]]                # a woken session is taken over a tick later
+    assert _tick(tmp_path, 1000.0 + 2 * 1200, owed)["open"] == [ids[1]]
+    t = _tick(tmp_path, 1000.0 + 3 * 1200, owed)
+    assert set(t["open"]) == set(ids) and all(x["state"].startswith("STALE with") for x in t["items"])
+    give()
+    assert all("has ended" in x["state"] for x in _tick(tmp_path, 1000.0 + 4 * 1200, owed, lambda i: False)["items"])
+
+
+def test_the_lead_cannot_answer_a_line_with_an_excuse_or_an_agent_he_told_nothing(tmp_path):
+    i = _tick(tmp_path, 1000.0, {"places": ["place Thorn: 87 of 90"]})["open"]
+    for kw in ({"to": "lead", "how": "I will look again next tick"}, {"held": "there was no time for it at all"}, {"evidence": "read"},
+               {"to": AID, "how": "sent it the short items", "told": lambda i: False}, {"to": "somebody", "how": "sent it the short items"}):
+        with pytest.raises(SystemExit):
+            T.C.record(i, tmp_path, **kw)
+    with pytest.raises(SystemExit):
+        T.C.record(["places-0000"], tmp_path, to="lead", how="read the log of its last build")
+
+
+def test_a_tick_that_cannot_close_says_why_and_the_next_prints_it_first(tmp_path):
+    t = _tick(tmp_path, 1000.0, {"places": ["place Thorn: 87 of 90"]})
+    rc, out = T.C.close(lambda i: True, [(t["open"][0], "its agent refused two messages and its transcript cannot be read")], tmp_path)
+    assert rc == 1 and "cannot close" in out
+    assert "refused two messages" in T.C.last_unclosed(1000.0, tmp_path)[0]
+
+
+def test_the_leads_own_duties_are_read_from_what_he_did():
+    did = [{"t": 100, "tool": "Read", "input": {"file_path": "/s/lead-rulings.md"}}, {"t": 200, "tool": "compacted", "input": {}}]
+    assert T.C.unread_ledger(did) and not T.C.unread_ledger([*did, {"t": 300, "tool": "Bash", "input": {"command": "cat ~/lead-rulings.md"}}])
+    order = {"t": 1000, "tool": "SendMessage", "input": {"to": AID, "summary": "Thorn", "message": "x" * 1200}}
+    asked = {"t": 900, "tool": "Agent", "input": {"subagent_type": "rulings-reader", "prompt": "x"}}
+    assert T.C.unread_orders([order], 500) and not T.C.unread_orders([asked, order], 500)
+    who = {AID: {"parent": None, "type": "placing-tool", "description": "Thorn", "last": 950},
+           "b": {"parent": AID, "type": "deliver", "description": "", "last": 950},
+           "c": {"parent": None, "type": "find", "description": "", "last": 950}}
+    assert len(T.C.lanes(who, 1000)) == 1
+
+
+def test_the_stop_hook_reminds_once_a_tick_and_never_a_session_that_ran_none(tmp_path):
+    _tick(tmp_path, 1000.0, {"places": ["place Thorn: 87 of 90"]})
+    mine, other = tmp_path / "s.jsonl", tmp_path / "o.jsonl"
+    mine.write_text(json.dumps({"type": "assistant", "timestamp": "1970-01-01T00:16:50.000Z", "message": {"content": [
+        {"type": "tool_use", "id": "x", "name": "Bash", "input": {"command": "python3 tooling/tick_readings.py"}}]}}) + "\n")
+    other.write_text("")
+
+    def hook(f, **k):
+        return T.C.stop_hook({"transcript_path": str(f), **k}, lambda i: True, tmp_path)
+    assert hook(other) is None and hook(mine, stop_hook_active=True) is None
+    assert "OPEN 1" in hook(mine) and hook(mine) is None
+
+
+def test_a_worktree_nothing_has_moved_in_for_hours_is_no_lane(tmp_path):
+    import subprocess
+    for n in ("ysan", "ysan-land"):
+        subprocess.run(["git", "init", "-q", str(tmp_path / n)], check=True)
+        (tmp_path / n / "ids.json").write_text("{}")
+    rows, now = ["ysan: 137 rows", "ysan-land: no state file", "the lead has no ledger: x"], time.time()
+    assert T.held_trees(rows, now, tmp_path) == rows
+    import os
+    os.utime(tmp_path / "ysan-land" / "ids.json", (now - 40000, now - 40000))
+    assert T.held_trees(rows, now, tmp_path) == [rows[0], rows[2]]
+
+
+def test_a_card_marked_by_its_step_is_with_the_agent_marked():
+    card = [{"id": "ask:x", "column": "fixing", "title": "X"}]
+    marks = [{"item": "ask:x", "state": "start", "by": "a1111111111111111", "at": "2026-12-25T10:00:00Z"}, {"item": "ask:x:landed", "state": "start", "by": AID, "at": "2026-12-25T15:30:00Z"}]
+    assert T.ended_cards(card, marks, lambda i: i == AID, 1_798_300_000.0) == []
+
+
+def test_a_kill_for_memory_and_a_tree_left_behind_are_owed_by_their_own_lines(tmp_path):
+    (tmp_path / "thorn-c4.pid").write_text("1")
+    (tmp_path / "thorn-c4.cwd").write_text("/x/argonia-wt/thorn\n")
+    t = int((tmp_path / "thorn-c4.pid").stat().st_mtime) + 60
+    k = f"{t}.123 ip kernel: Out of memory: Killed process 665475 (python) total-vm:16797524kB, anon-rss:9254164kB, file-rss:4640kB"
+    got = T.memory_kills(0, k, tmp_path)
+    assert len(got) == 1 and "8.8 GB" in got[0] and "thorn-c4 (in thorn)" in got[0]
+    n = tmp_path / "notices.jsonl"
+    n.write_text(json.dumps({"at": "2026-12-25T15:31:11Z", "by": "level_main", "what": "the studio's tree /x is behind origin/main: unlanded files collide"}) + "\n")
+    assert "15:31Z" in T.behind(0, n)[0] and T.behind(1_900_000_000, n) == []
+
+
+def test_a_kind_has_grown_only_past_every_peak_it_held_by_a_third_and_a_third_of_a_gb():
+    import machine_memory as M
+    last = {"look draw": 0.25, "export": 0.08, "batch": 1.4, "early": 0.05, "w.py x": 1.0}
+    est = {"look draw": [2.5, 0.25, 1.7], "export": [0.08, 0.17], "batch": [1.2, 1.4, 4.2], "early": [0.05, 2.0], "w.py x": [1.0, 5.0]}
+    assert [g.split(": ")[1].split()[0] for g in M.memory(est, {}, last=last)[1]] == ["batch"]
+
+
+def test_a_duty_whose_program_does_not_finish_did_not_run(tmp_path):
+    with pytest.raises(RuntimeError):
+        T.run(["tail", "-f", "/dev/null"], timeout=0.2)
+
+
+def test_the_bypass_reading_leaves_out_what_the_start_up_guard_admitted(tmp_path):
+    import machine_memory as M
+    (tmp_path / "running").mkdir()
+    (tmp_path / "running" / "a").write_text(json.dumps({"pid": 5, "stray": True}))
+    (tmp_path / "running" / "b").write_text(json.dumps({"pid": 6, "stray": True, "booked": True}))
+    assert M.admitted(tmp_path) == {5}
+
+
+def test_a_lanes_own_ledger_comes_before_one_that_only_holds_its_name(tmp_path, monkeypatch):
+    import os
+    import rulings_ledger as R
+    monkeypatch.setattr(R, "STATE", tmp_path)
+    for n, t in (("coldbrine", 1000), ("furnish-coldbrine", 2000), ("thorn-intake-dec24", 1500), ("old-thorn-intake", 3000)):
+        (tmp_path / f"{n}.md").write_text(R.HEADING + "\n")
+        os.utime(tmp_path / f"{n}.md", (t, t))
+    assert R.ledgers("coldbrine")[0].stem == "coldbrine" and R.ledgers("thorn-intake")[0].stem == "thorn-intake-dec24"

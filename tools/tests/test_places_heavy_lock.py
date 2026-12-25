@@ -1805,3 +1805,12 @@ def test_the_update_goes_before_a_first_lane_even_from_that_lanes_folder(tmp_pat
     q = [(d / "queue" / "0-01-1", {"kind": "k", "cwd": f"/w/{lane}"}),
          (d / "queue" / "0-02-2", {"kind": "k", "cwd": f"/w/{lane}", "play": True})]
     assert [e.get("play") for _, e in HL.in_order(q)] == [True, None]
+
+
+def test_a_script_is_foretold_by_its_runs_asked_the_same_thing():
+    """`pages.py mark` waited 16 minutes for want of a run of its own, judged by `pages.py owed` (2026-12-25)."""
+    from tools.places import heavy_lock as HL
+    raw = {"_cpu": {"pages.py mark atlas --version 1-a": [0.5], "pages.py owed": [0.9]},
+           "_dur": {"pages.py mark atlas --version 1-a": [30.0], "pages.py owed": [400.0]}}
+    assert HL._measured_like(raw, "pages.py mark explorer --version 2-b") == ["pages.py mark atlas --version 1-a"]
+    assert len(HL._measured_like(raw, "pages.py open")) == 2

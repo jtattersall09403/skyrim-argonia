@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Every reading the 20-minute tick calls for, run in one command and read whole (tooling/tick.md).
 
-    python3 tooling/tick_readings.py           run every duty, print each owed thing, write the tick's ledger row
+    python3 tooling/tick_readings.py           run every duty, print what is new, write the tick's ledger row
     python3 tooling/tick_readings.py --json    the same as JSON
+    python3 tooling/tick_readings.py assign|done|show|close ...     what was done about each line (tooling/tick_close.py)
 
 The readings are the tick's symptoms, never the tick: what each lane is told comes from the conversation with it
-(tick.md). Each duty prints what it owes thing by thing (its id, where, what put it there, and who owes it), or
-"nothing owed" in one line. It writes one row a tick to ~/.argonia/state/tick-ledger.jsonl (the time, each duty run
-or not, what was owed, what was assigned to whom), and it starts with what the ledger shows was missed: a duty that
-did not run at the last tick, a thing owed and unassigned across two ticks, or a gap of more than two ticks since the
-last one. It exits 1 while anything is owed and unassigned. It is read by the lead and gates nothing: no landing,
-update or deploy waits on it.
+(tick.md). Each duty gives what it owes thing by thing, each line with an id that stays while the thing is owed. Lines as
+they were at the last tick fold to their ids and count; new and changed ones print whole; `show <id|duty>` prints any
+whole. First and last stands what no one has: the last tick's failure to close, every line open across two ticks, an
+assignment gone stale, a duty that could not run. The tick ends with `close`, which exits 0 only when every owed line is
+assigned, held or done, and prints the lead's reply. One row a tick goes to ~/.argonia/state/tick-ledger.jsonl.
 """
 from __future__ import annotations
 
@@ -23,13 +23,18 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tick_close as C  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 LEDGER = STATE / "tick-ledger.jsonl"
 OUT = STATE / "tick-readings"
 LESSONS = REPO / "docs" / "red-lessons.jsonl"
 TICK_S = 20 * 60
-PY = sys.executable
+PY = str(Path.home() / ".argonia/venv/bin/python")      # the tools' own libraries: with the system's python the pages were never read
+PY = PY if Path(PY).exists() else sys.executable
+NEW_LINES = 14            # a duty's new detail lines printed; the rest by `show <duty>`
 
 
 def run(argv: list[str], timeout: float = 300) -> tuple[int, str]:
@@ -37,7 +42,7 @@ def run(argv: list[str], timeout: float = 300) -> tuple[int, str]:
         r = subprocess.run(argv, cwd=REPO, capture_output=True, text=True, timeout=timeout)
         return r.returncode, (r.stdout + (r.stderr if r.returncode else "")).rstrip()
     except subprocess.TimeoutExpired:
-        return 124, f"did not finish in {timeout:.0f} s"
+        raise RuntimeError(f"{' '.join(argv)[-80:]} did not finish in {timeout:.0f} s") from None
     except OSError as e:
         return 127, f"could not run: {e}"
 
@@ -55,7 +60,37 @@ def last_row(ledger: Path = LEDGER) -> dict:
 def duty_jobs() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "tooling/tick_jobs.py"])
     rc, status = run(["tooling/job_guard.sh", "status"])
-    return out.splitlines() + running_commands(status), long_jobs(status), []
+    now = time.time()
+    return out.splitlines() + running_commands(status), memory_kills(now - 24 * 3600) + behind(now - TICK_S - 600) + long_jobs(status), []
+
+
+def memory_kills(since: float, kernel: str | None = None, jobs_dir: Path | None = None) -> list[str]:
+    """Each program the kernel killed for memory: owed by its own line until it is done, with the jobs running then."""
+    if kernel is None:
+        kernel = run(["sudo", "-n", "journalctl", "-k", "-o", "short-unix", "--since", f"@{int(since)}", "--no-pager"])[1]
+    jobs_dir, out = jobs_dir or Path.home() / ".argonia" / "jobs", []
+    for t, pid, name, kb in re.findall(r"^(\d+)[.\d]* .*Killed process (\d+) \(([^)]*)\).*?anon-rss:(\d+)kB", kernel, re.M):
+        ran = []
+        for p in jobs_dir.glob("*.pid"):
+            rc = p.with_suffix(".rc")
+            if p.stat().st_mtime <= int(t) and (not rc.exists() or rc.stat().st_mtime >= int(t)) and int(t) - p.stat().st_mtime < 86400:
+                cwd = p.with_suffix(".cwd")
+                ran.append(f"{p.stem} (in {Path(cwd.read_text().strip()).name if cwd.exists() else '?'})")
+        out.append(f"killed for memory: {name} pid{pid} at {time.strftime('%H:%MZ', time.gmtime(int(t)))} holding {int(kb) / 1048576:.1f} GB: find its job "
+                   f"and why the admission let it grow, cure that; jobs running then: {', '.join(sorted(ran)[:12]) or 'none under job_guard'}")
+    return out
+
+
+def behind(since: float, notices: Path | None = None) -> list[str]:
+    """Each notice since the last tick that the studio's tree could not be levelled: owed even when it is level by now."""
+    try:
+        rows = [json.loads(x) for x in (notices or STATE / "notices.jsonl").read_text().splitlines()[-400:] if x.startswith("{")]
+    except (OSError, ValueError):
+        return []
+    cut = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(since))
+    got = [r for r in rows if r.get("by") == "level_main" and str(r.get("at")) >= cut and "behind" in str(r.get("what"))]
+    return [f"the studio's tree fell behind main at {got[-1]['at'][11:16]}Z: {got[-1]['what'][:260]}: whose files collided and what stops it again "
+            "(level now? tooling/level_main.sh --line)"] if got else []
 
 
 def running_commands(status: str, jobs_dir: Path | None = None) -> list[str]:
@@ -109,7 +144,7 @@ def duty_lost() -> tuple[list[str], list[str], list[str]]:
 
 def duty_skills() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "tooling/skill_lessons.py", "report"])
-    lines = out.splitlines()
+    lines = [ln for ln in out.splitlines() if not re.match(r"\s+[0-9a-f]{8,12} ", ln)]      # the fixes already taught: counted by their heading
     unassigned = [ln.strip() for ln in lines if "LESSON LOST" in ln and "[owner:" not in ln]
     unassigned += [ln.strip() for ln in lines if ln.strip().startswith("lesson owed:") and "[owner:" not in ln]
     unassigned += [ln.strip() for ln in lines if "which no longer exists" in ln or "no Skill line:" in ln]
@@ -131,7 +166,8 @@ def duty_churn() -> tuple[list[str], list[str], list[str]]:
             rounds[m.group(1)] = (m.group(2), ln.strip())
     bad = [ln for _, ln in rounds.values() if re.search(r": (churning|circling)$", ln)]
     bad += [ln.strip() for ln in lines if re.search(r"untaught|cured (two|three|\d) times", ln)]
-    return lines, bad, []
+    past = sum(bool(re.match(r"\s*[a-z0-9-]+\s+\d{4}-\d\d-\d\d\s", ln)) for ln in lines)
+    return [f"{past} rounds of walks and cures read, the verdict of each place's latest judged (python3 -m tools.ingame.faults churn)"], bad, []
 
 
 def duty_gap() -> tuple[list[str], list[str], list[str]]:
@@ -172,7 +208,7 @@ def ended_cards(cards: list[dict], marks: list[dict], alive, now: float) -> list
     for c in cards:
         if c.get("column") != "fixing":
             continue
-        starts = [m for m in marks if m.get("state") == "start" and m.get("item") == c["id"]]
+        starts = [m for m in marks if m.get("state") == "start" and (m.get("item") == c["id"] or str(m.get("item")).startswith(c["id"] + ":"))]
         if not starts:
             continue
         m = max(starts, key=lambda r: r["at"])
@@ -242,8 +278,34 @@ def duty_mains_findings() -> tuple[list[str], list[str], list[str]]:
     """Findings a lane check attributed to main (tools/places/lanecheck.py), owed by the owner of that change."""
     sys.path.insert(0, str(REPO))
     from tools.places import lanecheck
-    owed = lanecheck.mains_owed()
+    owed = by_place(lanecheck.mains_owed())
     return owed or ["no finding of main's owed"], owed, []
+
+
+def by_place(rows: list[str]) -> list[str]:
+    """main's findings, one line a place: how many, and each change they came with."""
+    per: dict[str, list[str]] = {}
+    for r in rows:
+        per.setdefault(r.partition(":")[0], []).append(r)
+    out = []
+    for place, mine in per.items():
+        n = [int(m[1]) for r in mine if (m := re.search(r": (\d+) finding", r))]
+        from_ = [f"{m[1][:9]} ({k}): {m[2].strip()[:90]}" for r, k in zip(mine, n) if (m := re.search(r"the lane of (\w+).*?first: (.*)", r))]
+        out.append(f"{place}: {sum(n)} findings of main's in {len(mine)} groups, by the change they came with (count): " + "; ".join(from_) if n else mine[0])
+    return out
+
+
+def duty_cloud() -> tuple[list[str], list[str], list[str]]:
+    """Every cloud session quiet for over forty minutes: finished work is held with what it finished, the rest woken or taken over."""
+    rc, out = run([str(Path.home() / ".argonia/bin/cloud_sessions.sh")], timeout=180)
+    if rc or "PR " not in out:
+        raise RuntimeError(out[-200:] or "no session listed")
+    return [*out.splitlines(), "what each owes: ~/.argonia/state/cloud-sessions-owed.md"], C.cloud(out), []
+
+
+def duty_broken() -> tuple[list[str], list[str], list[str]]:
+    owed = C.broken()
+    return owed or ["nothing under Likely being broken now"], owed, []
 
 
 def duty_inbox() -> tuple[list[str], list[str], list[str]]:
@@ -309,11 +371,30 @@ def duty_shared_test(since: float) -> tuple[list[str], list[str], list[str]]:
     return owed or ["no run over its kind's expected time"], owed, []
 
 
+def held_trees(rows: list[str], now: float, trees: Path = Path.home() / "argonia-wt") -> list[str]:
+    """The rulings rows whose worktree has moved within WORKED_H hours (its last commit, a changed file): one that
+    has not is an ended agent's and no lane, though its files may still be wanted."""
+    out = []
+    for r in rows:
+        t = trees / r.partition(":")[0]
+        if t.is_dir():
+            changed = [t / ln[3:].strip('"') for ln in run(["git", "-C", str(t), "--no-optional-locks", "status", "--porcelain"])[1].splitlines()]
+            made = run(["git", "-C", str(t), "log", "-1", "--format=%ct"])[1]
+            moved = max([p.stat().st_mtime for p in changed if p.exists()] + [int(made) if made.isdigit() else 0])
+            if now - moved > WORKED_H * 3600:
+                continue
+        out.append(r)
+    return out
+
+
+WORKED_H = 6
+
+
 def duty_rulings() -> tuple[list[str], list[str], list[str]]:
     """Each lane that changes a place with no ledger of the owner's rulings, or with rows not settled (rulings-ledger)."""
     sys.path.insert(0, str(REPO / "tooling"))
     import rulings_ledger
-    owed = rulings_ledger.lanes()
+    owed = held_trees(rulings_ledger.lanes(), time.time())
     return owed or ["every ledger settled"], owed, []
 
 
@@ -397,6 +478,9 @@ def duty_gallery(now: float | None = None) -> tuple[list[str], list[str], list[s
             *([f"{len(refused)} left out by the gallery's own rules, the last: {refused[-1]}"] if refused else [])], owed, []
 
 
+UPDATE_ONLY = re.compile(r"items under 100: On the play machine \d+; not known: none")      # it waits for the update alone: owed by nobody
+
+
 def duty_places() -> tuple[list[str], list[str], list[str]]:
     """A row a place in the history of the two charts, the page's data written again, and what is owed: every place whose
     everything else is under 100, its items short of it by name, and each built place under 90 that has not moved in its
@@ -408,72 +492,149 @@ def duty_places() -> tuple[list[str], list[str], list[str]]:
     rc, still = run([PY, "tooling/place_progress.py", "flat"])
     if rc:
         raise RuntimeError(still[-300:])
-    owed = [ln for ln in still.splitlines() if ln.startswith("place ")]
+    owed = [ln for ln in still.splitlines() if ln.startswith("place ") and not UPDATE_ONLY.search(ln)]
     return [*got.splitlines(), f"send {out / 'place-progress.json'} to the work page (the lead)",
             *([] if owed else [still])], owed, []
 
 
-def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
-    now = now or time.time()
+def readings(now: float | None = None, ledger: Path = LEDGER, state: Path | None = None) -> dict:
+    now, state = now or time.time(), state or ledger.parent
     prev = last_row(ledger)
     since = prev.get("t", now - TICK_S)
     duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
               "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
               "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since),
-              "rulings": duty_rulings, "pages": duty_pages, "places": duty_places,
-              "gallery": duty_gallery}
+              "rulings": duty_rulings, "broken": duty_broken, "pages": duty_pages, "places": duty_places,
+              "gallery": duty_gallery, "cloud": duty_cloud}
     got = {}
     for name, fn in duties.items():
+        begun = time.time()
         try:
             lines, owed, assigned = fn()
             got[name] = {"run": True, "lines": lines, "owed": owed, "assigned": assigned}
         except Exception as e:  # noqa: BLE001 - a duty that cannot run is said, never skipped silently
-            got[name] = {"run": False, "lines": [f"did not run: {type(e).__name__}: {e}"], "owed": [], "assigned": []}
-    missed = []
+            got[name] = {"run": False, "lines": [], "owed": [f"did not run: {type(e).__name__}: {e}: cure it this tick"], "assigned": []}
+        got[name]["secs"] = round(time.time() - begun, 1)
+    try:
+        mine = C.lead_duties(now, since)
+    except Exception as e:  # noqa: BLE001
+        mine = {"lanes": [f"did not run: {type(e).__name__}: {e}: cure it this tick"]}
+    for name, owed in mine.items():
+        got[name] = {"run": True, "lines": [], "owed": owed, "assigned": []}
+    before = C._read(C.NOW, state)
+    tick = C.settle({n: d["owed"] for n, d in got.items()}, now, lambda i: agent_alive(i, now), state)
+    missed = C.last_unclosed(before.get("t") if before.get("t") != tick["t"] else None, state)
     if prev and now - prev.get("t", now) > 2 * TICK_S:
         missed.append(f"no tick for {(now - prev['t']) / 60:.0f} minutes: at least one tick was skipped")
-    for name, d in (prev.get("duties") or {}).items():
-        if not d.get("run"):
-            missed.append(f"{name}: did not run at the last tick")
-        again = set(d.get("owed") or []) & set(got.get(name, {}).get("owed") or [])
-        missed += [f"{name}: owed and unassigned across two ticks: {x}" for x in sorted(again)]
-    missed += [f"{name}: did not run now" for name, d in got.items() if not d["run"]]
-    return {"t": now, "missed": missed, "duties": got}
+    missed += [f"{n}: did not run now" for n, d in got.items() if not d["run"]]
+    opened = set(tick["open"])
+    missed += [f"{x['id']}  {x['state']}, owed across two ticks: {x['text']}" for x in tick["items"]
+               if x["id"] in opened and (x["id"] in tick["open_before"] or x["state"].startswith("STALE"))]
+    return {"t": now, "missed": missed, "duties": got, "tick": tick, "seen": prev.get("seen") or {}}
 
 
-def text(r: dict) -> str:
-    out = []
+def seen_of(r: dict) -> dict[str, list[str]]:
+    """{duty: a mark of each detail line}: what the next tick folds."""
+    import hashlib
+    return {n: sorted({hashlib.sha1(C.value(x).encode()).hexdigest()[:8] for x in d["lines"]}) for n, d in r["duties"].items()}
+
+
+def text(r: dict, whole: bool = False) -> str:
+    out, tick = [], r["tick"]
     if r["missed"]:
-        out += ["MISSED OR OWED ACROSS TWO TICKS, FIRST:"] + [f"  {m}" for m in r["missed"]] + [""]
+        out += ["FIRST, WHAT NOBODY HAS:"] + [f"  {m[:420]}" for m in r["missed"]] + [""]
+    said = " ".join(r["missed"])
     for name, d in r["duties"].items():
-        n = len(d["owed"])
-        out.append(f"== {name}: " + (f"{n} owed and unassigned" if n else "nothing owed")
-                   + (f", {len(d['assigned'])} assigned" if d["assigned"] else ""))
-        out += [f"  OWED {x}" for x in d["owed"]]
-        out += [f"  {ln}" for ln in d["lines"] if ln.strip() and ln.strip() not in d["owed"]]
+        mine = [x for x in tick["items"] if x["duty"] == name]
+        opened = [x for x in mine if x["id"] in tick["open"]]
+        out.append(f"== {name}: " + (f"{len(opened)} of {len(mine)} owed lines open" if mine else "nothing owed"))
+        new = [x for x in mine if (whole or tick["was"].get(x["id"]) != x["value"]) and x["id"] not in said]
+        out += [f"  {x['id']}  {x['state'][:120]}  {x['text']}" for x in new]
+        rest = [x["id"] + ("" if x in opened else " +") for x in mine if x not in new and x["id"] not in said]
+        if rest:
+            out.append(f"  as at the last tick ({len(rest)}; + is assigned, held or done): {', '.join(rest)}")
+        old, owed = set(r["seen"].get(name) or []), {C.value(x) for x in d["owed"]}
+        import hashlib
+        lines = [ln for ln in d["lines"] if ln.strip() and C.value(ln) not in owed]
+        fresh = [ln for ln in lines if whole or hashlib.sha1(C.value(ln).encode()).hexdigest()[:8] not in old]
+        show = fresh if whole else fresh[:NEW_LINES]
+        out += [f"  {ln[:300]}" for ln in show]
+        if len(lines) > len(show):
+            out.append(f"  ({len(lines) - len(fresh)} lines as at the last tick, {len(fresh) - len(show)} new not shown: show {name})")
+    if r["missed"]:
+        ids, said = [m.split("  ")[0] for m in r["missed"] if re.match(r"\w+-[0-9a-f]{4}  ", m)], [m for m in r["missed"] if not re.match(r"\w+-[0-9a-f]{4}  ", m)]
+        out += ["", "AGAIN, WHAT NOBODY HAS:"] + [f"  {m[:200]}" for m in said] + ([f"  {', '.join(ids)}"] if ids else [])
     return "\n".join(out)
 
 
+def shown(names: list[str], state: Path) -> str:
+    tick, detail, out = C._read(C.NOW, state), C._read("tick-lines.json", state), []
+    for n in names:
+        mine = [x for x in tick.get("items", []) if n in (x["id"], x["duty"])]
+        out += [f"{x['id']}  {x.get('state', '')}\n  {x['text']}" for x in mine] + detail.get(n, [])
+        if not mine and n not in detail:
+            out.append(f"{n}: neither an owed line nor a duty of this tick")
+    return "\n".join(out)
+
+
+def act(argv: list[str], state: Path) -> int:
+    ap = argparse.ArgumentParser(description=C.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("verb", choices=["assign", "done", "show", "close"])
+    ap.add_argument("ids", nargs="*")
+    for w in ("--to", "--how", "--held", "--evidence"):
+        ap.add_argument(w, default="")
+    ap.add_argument("--cannot", action="append", default=[])
+    ap.add_argument("--why", action="append", default=[])
+    ap.add_argument("--check", action="store_true", help="only what is open: writes nothing")
+    ap.add_argument("--hook", action="store_true", help="as the session's Stop hook: its payload on the input, one reminder a tick")
+    a, now = ap.parse_args(argv), time.time()
+    ids = [i for i in a.ids if "-" in i or a.verb == "show"]           # a duty written before its line's id is let through
+    if a.verb == "show":
+        print(shown(ids, state))
+        return 0
+    if a.verb in ("assign", "done"):
+        if not ids or a.verb == "done" and not a.evidence or a.verb == "assign" and not (a.held or a.to and a.how):
+            ap.error('assign <line id>... --to <who> --how "<what>" | --held "<dependency>"; done <line id>... --evidence "<what>"')
+        got = C.record(ids, state, now, a.to, a.how, a.held, a.evidence, C.told_lately(now) if a.to.startswith("a") else None)
+        print("recorded: " + ", ".join(got))
+        return 0
+    since = C._read(C.NOW, state).get("t", now) - TICK_S
+    alive = lambda i: agent_alive(i, now)      # noqa: E731
+    if a.hook:
+        why = C.stop_hook(json.loads(sys.stdin.read() or "{}"), alive, state, C.lead_duties(now, since))
+        print(json.dumps({"decision": "block", "reason": why}) if why else "{}")
+        return 0
+    if len(a.cannot) != len(a.why):
+        ap.error("each --cannot <line id> has its --why")
+    rc, body = C.close(alive, list(zip(a.cannot, a.why)), state, now, C.lead_duties(now, since), C.costs, a.check)
+    print(body)
+    return rc
+
+
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("assign", "done", "show", "close"):
+        return act(argv, STATE)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     r = readings()
-    body = json.dumps(r, indent=1) if a.json else text(r)
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / time.strftime("tick-%Y%m%d-%H%M.txt", time.gmtime(r["t"]))
-    path.write_text(text(r) + "\n")
+    path.write_text(text(r, whole=True) + "\n")
+    C._write("tick-lines.json", {n: d["lines"] for n, d in r["duties"].items()}, STATE)
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with LEDGER.open("a") as f:
         f.write(json.dumps({"t": r["t"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(r["t"])),
-                            "missed": r["missed"],
-                            "duties": {n: {"run": d["run"], "owed": d["owed"], "assigned": d["assigned"]}
+                            "missed": r["missed"], "seen": seen_of(r),
+                            "duties": {n: {"run": d["run"], "secs": d.get("secs"), "owed": [x["id"] for x in r["tick"]["items"] if x["duty"] == n and x["id"] in r["tick"]["open"]],
+                                           "assigned": [x["id"] for x in r["tick"]["items"] if x["duty"] == n and x["id"] not in r["tick"]["open"]]}
                                        for n, d in r["duties"].items()}}) + "\n")
-    print(body)
-    print(f"\n(written to {path})")
-    owed = r["missed"] or any(d["owed"] for d in r["duties"].values())
-    return 1 if owed else 0
+    print(json.dumps(r, indent=1) if a.json else text(r))
+    print(f"\n(whole: {path})")
+    print(f"{len(r['tick']['open'])} lines open. Assign, hold or do each, then: python3 tooling/tick_readings.py close")
+    return 1 if r["tick"]["open"] else 0
 
 
 if __name__ == "__main__":

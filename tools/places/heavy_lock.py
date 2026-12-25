@@ -1120,14 +1120,24 @@ def _script(kind: str) -> str:
     return next((w for w in kind.split()[:3] if w.endswith((".py", ".sh"))), "")
 
 
+def _script_verb(kind: str) -> str:
+    """What a script is asked to do, the word after its name (`pages.py mark atlas --version 1798..`: mark), or ''."""
+    w = kind.split()
+    i = w.index(_script(kind))
+    return w[i + 1] if len(w) > i + 1 else ""
+
+
 def _measured_like(raw: dict, kind: str) -> list[str]:
-    """The kinds whose runs say what this one takes: itself once measured; a script, every run of a script of its name,
-    whatever lane ran it and on what; a place step, every measured run of it (of the verb whole where its second word
+    """The kinds whose runs say what this one takes: itself once measured; a script, every run of a script of its name
+    asked the same thing (_script_verb), whatever lane ran it and on what, else its every run (of the 1,338 script kinds the
+    machine had measured on 25 December 2026, 599 were so foretold light against 496, and 13 wrongly: `pages.py mark`, 17 s
+    and 0.3 GB, waited 16 minutes for `pages.py owed`'s seven); a place step, every measured run of it (of the verb whole where its second word
     was never seen, a place not yet drafted or a new sub-command, and every run of the verb was brief). None: nothing measured says anything of it."""
     if _core_s(raw, kind):
         return [kind]
     if name := _script(kind):
-        return [k for k in raw.get("_cpu") or {} if _script(k) == name and _core_s(raw, k)]
+        runs = [k for k in raw.get("_cpu") or {} if _script(k) == name and _core_s(raw, k)]
+        return [k for k in runs if _script_verb(k) == _script_verb(kind)] or runs
     places = known_places()
     step = _step(kind, places)
     if not step:
@@ -2011,7 +2021,7 @@ def command_kind(argv) -> str:
             out.append(x.split("=")[0] if x.startswith("--") else " ".join(x.split())[:80])   # inline code: its first words
         if len(out) >= 6 or out[-3:] == ["tools.places", "search", "query"]:   # what is asked of the index is no kind
             break
-    return alone_word(" ".join(out) or "heavy")
+    return alone_word(" ".join(out) or "stdin")       # code read from its input: no two runs of it are one kind of work
 
 
 ALONE_VERBS = ("build", "refresh", "check")
