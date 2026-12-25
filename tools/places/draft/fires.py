@@ -76,6 +76,7 @@ COOK_FLAME_UP = 16.5                            # over the stones' origin: Skyri
 EMBERS = "Skyrim.esm:0355A4"                    # FXFireEmbers02LP (sound)
 STAND = "King of the Murkmire.esp:1AD604"       # CookingStand01WithStoneArgonian (cookingstand02.nif): the narrow one, iron alone
 STONES = "Skyrim.esm:1018E2"                    # CookingStone01: a flat round stone, 53 across and 24 high
+POTS = {"King of the Murkmire.esp:1AD601", "King of the Murkmire.esp:1AD602"}   # the hung pots of ours: small, without and with its chain
 RING = re.compile(r"cookingstone", re.I)
 OPEN = re.compile(r"campfire|burner|firepit|fire ?pit", re.I)   # an open fire: never aboard
 PAIRS = Path(__file__).resolve().parents[1] / "light_pairs.json"
