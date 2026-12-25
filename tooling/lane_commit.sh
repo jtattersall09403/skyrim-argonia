@@ -82,16 +82,44 @@ level_after() {
 # The landing gate on the staged paths (tooling/land_gate.py); LANE_GATE overrides it.
 staged=$(git diff --cached --name-only -- "${paths[@]}" | tr '\n' ' ')
 ${LANE_GATE:-make -s land GATE_PATHS="$staged"} || die "refused: the gate is red (staged, not committed)"
-git commit -q -m "$msg" -m "Co-Authored-By: $COAUTHOR" -- "${paths[@]}" || die "commit failed"
-new=$(git rev-parse HEAD)
-echo "committed $new"
+# While a run stands on the main tree's commit (an update of the play machine: tooling/level_main.py held), neither its head nor
+# its files move: the commit is made in a scratch worktree at that head and landed by the one below. lane-held/ has the files this
+# command has landed so since the tree last moved: the next such commit is made over them, so it brings its own change alone.
+heldby=""
+if [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
+  heldby=$(python3 "$(dirname "$0")/level_main.py" --held 2>/dev/null) || heldby=""
+fi
+if [ -n "$heldby" ]; then
+  had="$(git rev-parse --absolute-git-dir)/lane-held"; top=$(git rev-parse --show-toplevel)
+  [ "$(cat "$had/head" 2>/dev/null)" = "$(git rev-parse HEAD)" ] || { rm -rf "$had"; mkdir -p "$had/files"; git rev-parse HEAD > "$had/head"; : > "$had/gone"; }
+  mapfile -t mine < <(git -c core.quotepath=off diff --cached --name-only --no-renames -- "${paths[@]}")
+  side=$(mktemp -d "${TMPDIR:-/tmp}/lane_commit.XXXXXX") || die "mktemp failed"
+  trap 'git worktree remove --force "$side/wt" >/dev/null 2>&1; rm -rf "$side"; git worktree prune' EXIT
+  git worktree add -q --detach "$side/wt" HEAD || die "worktree add failed"
+  (cd "$side/wt" && cp -a "$had/files/." . && while IFS= read -r f; do rm -f -- "$f"; done < "$had/gone" && git add -A && git commit -q --allow-empty -m "landed already") \
+    || die "the scratch worktree could not be brought to what is landed"
+  for f in "${mine[@]}"; do
+    if [ -e "$top/$f" ]; then mkdir -p "$(dirname "$side/wt/$f")" && cp -a "$top/$f" "$side/wt/$f"; else rm -f -- "$side/wt/$f"; fi || die "$f could not be copied"
+  done
+  git -C "$side/wt" add -A
+  if git -C "$side/wt" diff --cached --quiet; then git reset -q -- "${paths[@]}"; die "nothing to commit: these paths are landed as they stand"; fi
+  git -C "$side/wt" commit -q -m "$msg" -m "Co-Authored-By: $COAUTHOR" || die "commit failed"
+  new=$(git -C "$side/wt" rev-parse HEAD)
+  git worktree remove --force "$side/wt" >/dev/null 2>&1; rm -rf "$side"
+  echo "committed $new beside the main tree, which stays at $(git rev-parse --short HEAD) for the run of pid $heldby"
+else
+  git commit -q -m "$msg" -m "Co-Authored-By: $COAUTHOR" -- "${paths[@]}" || die "commit failed"
+  new=$(git rev-parse HEAD)
+  echo "committed $new"
+fi
 
-if git push -q origin HEAD:main 2>/dev/null; then
+if [ -z "$heldby" ] && git push -q origin HEAD:main 2>/dev/null; then
   echo "pushed; main is at $(git rev-parse --short HEAD) ($new)"
   level_after; exit 0
 fi
 
-echo "push refused; landing via a scratch worktree (working tree untouched)"
+[ -n "$heldby" ] || echo "push refused"
+echo "landing via a scratch worktree (working tree untouched)"
 git fetch -q origin || die "fetch failed"
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/lane_commit.XXXXXX") || die "mktemp failed"
 cleanup() { git worktree remove --force "$scratch/wt" >/dev/null 2>&1; rm -rf "$scratch"; git worktree prune; }
@@ -114,6 +142,14 @@ done
 [ -n "$landed" ] || die "push still refused after retries; commit $new kept locally"
 
 git fetch -q origin
+if [ -n "$heldby" ]; then   # the files stay in the tree as they are: copies of landed work, cleared by the level when the run ends
+  for f in "${mine[@]}"; do
+    if [ -e "$top/$f" ]; then mkdir -p "$(dirname "$had/files/$f")"; cp -a "$top/$f" "$had/files/$f"; grep -vxF -- "$f" "$had/gone" > "$had/gone.n"; mv "$had/gone.n" "$had/gone"
+    else rm -f -- "$had/files/$f"; echo "$f" >> "$had/gone"; fi
+  done
+  git reset -q -- "${paths[@]}"
+  echo "main on origin is at $landed"; level_after; exit 0
+fi
 # the main tree's head and files move under the leveller's own lock (tooling/level_main.py), never beside it
 exec 9>>"$(git rev-parse --path-format=absolute --git-common-dir)/argonia-level.lock"; flock 9
 branch=$(git symbolic-ref -q HEAD || true)

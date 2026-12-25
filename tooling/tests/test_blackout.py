@@ -13,6 +13,9 @@ import blackout as B  # noqa: E402
 import land_gate as G  # noqa: E402
 
 
+KEPT = ("no-assets guard", "nothing of another lane's undone")      # asked at every landing before anything else
+
+
 def git(root, *a):
     env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
            "PATH": "/usr/bin:/bin", "HOME": str(root)}
@@ -53,7 +56,7 @@ def test_with_the_switch_the_lane_check_runs_only_the_kept_steps_and_logs_the_re
     B.main(["on"])
     assert G.main(["--base", "base"]) == 0
     out = capsys.readouterr().out
-    assert ran == ["no-assets guard"]
+    assert ran == list(KEPT)
     assert B.KEPT == "assets guard, makers, build" and "BLACKOUT: skipped" in out and "LAND GATE GREEN" in out
     rows = [json.loads(ln) for ln in (state / "blackout-skipped.jsonl").read_text().splitlines()]
     assert {r["tool"] for r in rows} == {"land_gate"} and any("tests" in r["step"] for r in rows)
@@ -71,7 +74,7 @@ def test_a_first_landing_or_a_new_cell_runs_the_whole_draft_check_even_under_the
     monkeypatch.setattr(G, "REPO", r)
     monkeypatch.setattr(G, "makers", lambda paths, own: True)
     ran, green = [], [False]
-    monkeypatch.setattr(G, "step", lambda name, cmd, cure, **k: name == "no-assets guard" or (ran.append(cmd[-3:]), green[0])[1])
+    monkeypatch.setattr(G, "step", lambda name, cmd, cure, **k: name in KEPT or (ran.append(cmd[-3:]), green[0])[1])
     monkeypatch.setattr(B, "build", lambda repo=None: (True, "built"))
     B.main(["on"])
     refs = r / "newworld/places/mound/spaces/exterior/refs.jsonl"
@@ -107,7 +110,7 @@ def test_what_stops_a_places_build_is_asked_even_under_the_trial(tmp_path, monke
     monkeypatch.setattr(G, "whole_checks", lambda paths, base: True)
     monkeypatch.setattr(B, "build", lambda repo=None: (True, "built"))
     ran, red = [], []
-    monkeypatch.setattr(G, "step", lambda name, cmd, cure, **k: name == "no-assets guard" or (ran.append(cmd), not red)[1])
+    monkeypatch.setattr(G, "step", lambda name, cmd, cure, **k: name in KEPT or (ran.append(cmd), not red)[1])
     B.main(["on"])
 
     def lay(path, text="{}\n"):
@@ -120,7 +123,10 @@ def test_what_stops_a_places_build_is_asked_even_under_the_trial(tmp_path, monke
     for f in ("people.jsonl", "spaces/Hut/refs.jsonl"):
         assert lay(f"newworld/places/mound/{f}") == 0 and [c[-1] for c in ran] == ["mound"], f
     assert lay("newworld/places/mound/promises.jsonl") == 0 and ran == []
+    assert lay("tools/navmesh/nif.py", "x = 1\n") == 0 and ran[0][-2:] == ["tools.navmesh", "against"]
+    assert lay("tools/navmesh/README.md", "x\n") == 0 and ran == []
     red.append(1)
+    assert lay("tools/navmesh/nif.py", "x = 2\n") == 1
     assert lay("newworld/sources/stock/places/mound.json", '{"loose": []}\n') == 1
 
 

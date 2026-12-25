@@ -76,7 +76,7 @@ finish() { echo; echo "Summary:"
   [ ${#owed[@]} = 0 ] || { echo "  OWED, said first and not stopping this update ($(( ${#owed[@]} )); main is not ready until each is paid):"
     for s in "${owed[@]}"; do echo "    ! $s"; done; }
   for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
-  if [ $dry = 0 ]; then rm -f "$state/play-machine-updating" "$state/update-lays"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
+  if [ $dry = 0 ]; then rm -f "$state/play-machine-updating" "$state/update-lays" "$state/hold-main/$$"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
   exit "$1"; }
 # the ready commit's list, by what reaches the play machine (stack.py list-key): a row's note or reason moves nothing
 mods_key() { git show "${ready:-HEAD}:mods/dependencies.json" | python3 "$gpu/stack.py" list-key -; }
@@ -108,6 +108,8 @@ ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[
 . "$gpu/stream_guard.sh"
 if [ $dry = 0 ]; then
   stream_guard || { say "Nothing changed: the owner is watching the play machine. Run again when he stops."; finish 4; }
+  # the main tree stays at this run's commit until it ends (tooling/level_main.py held)
+  mkdir -p "$state/hold-main"; : > "$state/hold-main/$$"
   # the dashboard's board says the play machine is being updated while this runs (tooling/board_refresh.py)
   touch "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update started" || true
 else

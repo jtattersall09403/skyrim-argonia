@@ -180,6 +180,24 @@ def running_jobs(tree: Path) -> list[str]:
     return out
 
 
+def held() -> int:
+    """The pid of a run that stands on the main tree's commit from its start to its last read of the tree, waiting for memory or
+    not (state/hold-main/<pid>: an update of the play machine makes its file, and any job that pins a commit may), else 0.
+    The run's own steps are not held off by it; a dead run's file counts for nothing."""
+    d = Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia/state") / "hold-main"
+    above, p = set(), os.getpid()
+    while p > 1 and p not in above:
+        above.add(p)
+        try:
+            p = int(Path(f"/proc/{p}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+    for f in sorted(d.glob("[0-9]*")) if d.is_dir() else []:
+        if int(f.name) not in above and Path(f"/proc/{f.name}").exists():
+            return int(f.name)
+    return 0
+
+
 LANDINGS = ("land.sh",)
 
 
@@ -461,7 +479,8 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
     if mode in ("report", "check", "line", "line-nofetch"):
         res["code"] = (1 if res["behind"] or stale else 3 if real else 0) if mode != "check" else (1 if stale else 0)
         return res
-    if auto and (jobs := running_jobs(tree)) and (res["behind"] or stale):
+    jobs = [f"pid {pid} (it stands on this commit until its last read of the tree)"] if (pid := held()) else running_jobs(tree) if auto else []
+    if jobs and (res["behind"] or stale):
         JOBS.mkdir(parents=True, exist_ok=True)
         (JOBS / PENDING).write_text(str(tree) + "\n")
         res.update(code=4, deferred=", ".join(jobs))
@@ -560,11 +579,16 @@ def run(argv=None) -> int:
     g.add_argument("--line", action="store_true")
     g.add_argument("--ids-back", nargs="+", metavar="FILE", help="a stopped run's form id files, as HEAD has them (fast_places.sh)")
     g.add_argument("--pending", action="store_true", help="job_guard at a job's end: level only if a level waits")
+    g.add_argument("--held", action="store_true", help="prints the run that stands on the main tree's commit, else exit 1")
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--auto", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
+    if a.held:
+        pid = held()
+        print(pid or "")
+        return 0 if pid else 1
     if a.pending:
         pf = JOBS / PENDING
         if not pf.exists():

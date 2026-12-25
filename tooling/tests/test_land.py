@@ -288,3 +288,35 @@ def test_the_check_commits_nothing_when_head_moved_since_it_read(tmp_path):
         assert r.returncode == 1 and said in r.stderr and "a.txt" in r.stderr, r.stderr
         assert "the second" not in git(lane, "log", "--format=%s")
         git(lane, "checkout", "-q", "HEAD", "--", "a.txt")
+
+
+def test_a_lane_that_takes_main_back_is_refused_until_it_says_so(tmp_path):
+    """a6ccda761, 2026-12-24: a tree saved from an older main, committed over a newer one, undid 27 files of two lanes."""
+    main, lane = setup(tmp_path)
+    old = (main / "a.txt").read_text()
+    main_moves(main, "a.txt", "a\nanother lane's\n")
+    (main / "docs/new").mkdir()
+    (main / "docs/new/b.md").write_text("b\n")
+    git(main, "add", "-A"); git(main, "commit", "-qm", "main adds"); git(main, "push", "-q", "origin", "main")
+    git(lane, "fetch", "-q"); git(lane, "rebase", "-q", "origin/main")
+    (lane / "a.txt").write_text(old)
+    (lane / "own.txt").write_text("own\n")
+    git(lane, "rm", "-q", "docs/new/b.md"); git(lane, "add", "-A"); git(lane, "commit", "-qm", "records")
+    stamp(lane)
+    r = land(main, lane)
+    assert r.returncode == 1 and "a.txt: back to its version before" in r.stderr and "docs/new/b.md: deleted" in r.stderr and "own.txt" not in r.stderr
+    git(lane, "commit", "-q", "--amend", "-m", "records\n\nUndoes: a.txt - it was wrong\nUndoes: docs/new/ - not used")
+    r = land(main, lane)
+    assert r.returncode == 0, r.stderr
+
+
+def test_what_a_tool_writes_again_and_what_the_lane_changes_onward_are_let_through(tmp_path):
+    main, lane = setup(tmp_path)
+    f = "newworld/places/fen/formids.json"
+    (main / f).write_text("1"); git(main, "add", "-A"); git(main, "commit", "-qm", "ids"); git(main, "push", "-q", "origin", "main")
+    main_moves(main, f, "2"); main_moves(main, "a.txt", "b\n")
+    git(lane, "fetch", "-q"); git(lane, "rebase", "-q", "origin/main")
+    (lane / f).write_text("1"); (lane / "a.txt").write_text("c\n")
+    git(lane, "commit", "-qam", "lane")
+    r = subprocess.run(["python3", str(REPO / "tooling/guards/undoes.py")], cwd=lane, capture_output=True, text=True, env=ENV)
+    assert r.returncode == 0, r.stdout

@@ -73,4 +73,25 @@ git -C "$t/o.git" cat-file -e main:six.txt || fail "origin lacks six"
 [ "$(git rev-list --count origin/main..HEAD)" = 0 ] || fail "local commit left ahead of origin: $out"
 git diff --cached --name-only | grep -q st.txt || fail "the staged file of another was touched"
 
+# 6: a run stands on the main tree's commit (an update of the play machine, waiting for memory or not): commits land and neither
+# the tree's head nor another lane's incoming change moves it; the second brings its own change alone, over main's newest
+cd "$t/b"; git fetch -q origin; git merge -q --ff-only origin/main; printf 'r1\n' > log.txt; echo old > gone.txt; "$script" -m "log" -- log.txt gone.txt >/dev/null
+echo late > five.txt; git add five.txt; git commit -qm "later landing" -- five.txt
+cd "$t/a"; git reset -q -- st.txt; rm st.txt six.txt; git fetch -q origin; git merge -q --ff-only origin/main; at=$(git rev-parse HEAD)
+mkfifo "$t/end"; python3 -c 'import sys; open(sys.argv[1]).read()' "$t/end" & holder=$!   # the stand-in run: ends when the pipe is closed
+mkdir -p "$ARGONIA_STATE/hold-main"; : > "$ARGONIA_STATE/hold-main/$holder"; : > "$ARGONIA_STATE/hold-main/999999999"
+git -C "$t/b" push -q origin HEAD:main
+printf 'r1\nr2\n' > log.txt; rm gone.txt
+out=$("$script" -m "row 2" -- log.txt gone.txt 2>&1) || fail "held commit: $out"
+printf 'r1\nr2\nr3\n' > log.txt; out=$("$script" -m "row 3" -- log.txt 2>&1) || fail "second held commit: $out"
+"$script" -m "again" -- log.txt >/dev/null 2>&1 && fail "a landed file committed twice"
+[ "$(git rev-parse HEAD)" = "$at" ] && [ "$(cat five.txt)" = five ] || fail "the held tree moved"
+[ "$(git -C "$t/o.git" show main:log.txt | tr '\n' ' ')" = "r1 r2 r3 " ] && [ "$(git -C "$t/o.git" show main:five.txt)" = late ] || fail "origin lacks a change"
+git -C "$t/o.git" cat-file -e main:gone.txt 2>/dev/null && fail "the deletion did not land"
+[ "$(git -C "$t/o.git" show --name-only --format= main | tr '\n' ' ')" = "log.txt " ] || fail "the second held commit carries more than its own change"
+[ -z "$(git diff --cached --name-only)" ] && [ -z "$(git worktree list | sed -n 2p)" ] || fail "left something behind"
+: > "$t/end"; wait $holder
+"$here/level_main.sh" --tree "$t/a" >/dev/null 2>&1 || true
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && [ -z "$(git status --porcelain)" ] || fail "not level after the run: $(git status --porcelain)"
+
 echo PASS

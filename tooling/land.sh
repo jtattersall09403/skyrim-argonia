@@ -4,7 +4,7 @@
 #   1. the worktree is clean and its HEAD's tree carries the lane check's green stamp (`make land` in the lane,
 #      tooling/land_gate.py), else refused: run make land, commit, land again;
 #   2. fetch, rebase onto origin/main (ledgers merge by their rows' keys: .gitattributes, tooling/ledgers.py), the no-assets guard on what
-#      the lane adds, push; a push race fetches, rebases and pushes again; a true conflict is the only refusal and
+#      the lane adds, nothing of another lane's undone unsaid (guards/undoes.py), push; a push race fetches, rebases and pushes again; a true conflict is the only refusal and
 #      names its files;
 #   3. when the rebase brought in a change to something the lane check read, the lane check again (only then);
 #   4. the pages main now owes recorded (tooling/pages.py owe), the main tree levelled (level_main.sh), the worktree
@@ -62,6 +62,7 @@ for try in 1 2 3 4 5; do
     die "conflict with main in: ${files:-?} (nothing landed, rebase undone): in the lane, git rebase origin/main, resolve, make land, land again"
   fi
   (cd "$wt" && python3 "$here/guards/no_assets.py" --since origin/main >/dev/null) || die "a game or mod file is in the lane: python3 tooling/guards/no_assets.py --since origin/main names it"
+  undoes=$(cd "$wt" && python3 "$here/guards/undoes.py" origin/main) || die "$undoes"
   # the lane's NEW form id keys off the ids main took while it worked (two lanes on one place each take the next free
   # id), then every place's form ids one id a form: before the lane check is asked whether it holds
   fplaces=$(git -C "$wt" diff --name-only origin/main...HEAD -- 'newworld/places/*/formids*.json' | cut -d/ -f3 | sort -u | tr '\n' ' ')

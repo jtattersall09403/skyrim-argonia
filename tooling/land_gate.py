@@ -319,6 +319,19 @@ def stock_stops(paths: list[str], base: str) -> bool:
                             "each FAIL names the row: give it an owner the build knows, or a chest that stands there and opens (place-stock)")
 
 
+NAV_READS = ("tools/navmesh/", "tools/newworld/world/relief_read.py", "tools/newworld/world/units.py", "tools/newworld/world/land.py")
+
+
+def walking_mesh(paths: list[str]) -> bool:
+    """Code that reads a mesh or makes the walking mesh changed: a block of the world's cells made by it, beside the
+    world's own, on trial or not. Every place's mesh joins the world's, so one moved cell stops every place's plan (the
+    collision reader of 4f4cf929b, 2026-12-24)."""
+    if not any(p.startswith(NAV_READS) and p.endswith((".py", ".cs", ".csproj")) for p in paths):
+        return True
+    return step("the world's walking mesh by this code", [str(Path.home() / ".argonia/bin/heavy"), _py(), "-m", "tools.navmesh", "against"],
+                "the cells named come out unlike the world's: read what only our kits need for our kits alone (meshes.own_kit; place-streets)")
+
+
 def stands_changed(paths: list[str]) -> bool:
     """The rule of what a trader shows, or a trader's list: judged at every drafted place's stands, not only the
     changed places (a rule added unswept left a stand red on main until the place was next touched)."""
@@ -691,7 +704,8 @@ def preflight(base: str | None) -> list[str]:
              ("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
               "python3 tooling/ledgers.py single <the file it names>, read what it kept, commit it by path", True)]
     if base:
-        steps += [("red lesson", [_py(), "tooling/red_lesson.py", "branch", base],
+        steps += [("nothing of another lane's undone", [*UNDOES, base], UNDOES_CURE, True),
+                  ("red lesson", [_py(), "tooling/red_lesson.py", "branch", base],
                    "write how to prevent that red into the skill it belongs to (.claude/skills/), as clean recipe, in "
                    "this branch", (REPO / "tooling/red_lesson.py").exists()),
                   ("skill lessons", [_py(), "tooling/skill_lessons.py", "gate", base],
@@ -727,6 +741,8 @@ def world_behind(base: str, repo: Path = REPO) -> str:
 # what gives a settlement its people, its spot or its way (tools/newworld/roadnet.py)
 ROAD_SOURCES = ("newworld/sources/research/", "newworld/sources/roads/", "newworld/sources/road_corrections.json",
                 "newworld/sources/travel/network.json", "tools/newworld/roadnet.py")
+UNDOES = ("python3", "tooling/guards/undoes.py")
+UNDOES_CURE = "write main's version of each file back, or say it is meant: `Undoes: <path> - <why>` in a commit message of the lane"
 PREFLIGHT = ("no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named")
 
 
@@ -951,6 +967,7 @@ def blackout_gate(a, paths: list[str]) -> int:
     import blackout
     ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--since", a.base or "HEAD"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)")
+    ok = ok and (not a.base or bool(a.paths) or step("nothing of another lane's undone", [*UNDOES, a.base], UNDOES_CURE))
     bad = parse_faults([p for p in paths if p.endswith((".json", ".jsonl", ".yaml", ".yml"))]) if ok else []
     if bad:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
@@ -961,7 +978,7 @@ def blackout_gate(a, paths: list[str]) -> int:
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
         ok = good
     if ok and a.base and not a.paths:
-        ok = stock_stops(paths, a.base) and whole_checks(paths, a.base)
+        ok = stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
     head = _git("rev-parse", "HEAD")
     whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
     skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [

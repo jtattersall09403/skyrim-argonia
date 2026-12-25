@@ -341,8 +341,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A change to code that reads a mesh's collision or makes the walking mesh (`tools/navmesh/`) leaves the world's own
   cells as they stand, or every place's update stops with "unlike the world's" at its rings:
-  `~/.argonia/bin/heavy ~/.argonia/venv/bin/python -m tools.navmesh against` makes a hundred cells and sets them beside the
-  world's, about three minutes. What only our kits need is read for our kits alone (`meshes.own_kit`).
+  `~/.argonia/bin/heavy ~/.argonia/venv/bin/python -m tools.navmesh against` makes a block of the world beside an
+  outpost and sets its middle cells beside the world's, about 20 s of processor; `make land` runs
+  it for such a change, under the blackout trial too. What only our kits need is read for our kits alone (`meshes.own_kit`).
 
 ## A script
 
