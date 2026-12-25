@@ -413,6 +413,7 @@ class Group {
     if (b[1].some((v, i) => v - b[0][i] > 20000)) b = [[-32, -32, 0], [32, 32, 64]];
     this.bmin = b[0]; this.bsize = [0, 1, 2].map((i) => Math.max(1, b[1][i] - b[0][i]));
     this.radius = Math.hypot(...this.bsize) / 2;
+    this.middle = this.bmin.map((v, i) => v + this.bsize[i] / 2);   // of the model, however far its own origin is from it
     boundsM.makeScale(...this.bsize); boundsM.setPosition(...this.bmin); this.boxLocal = boundsM.clone();
     if (this.flame) {   // a flame half the fire's width (a hand to an arm's length across), a little taller than wide
       const w = Math.min(64, Math.max(16, Math.min(this.bsize[0], this.bsize[1]) * 0.5));
@@ -483,7 +484,7 @@ class Group {
       if (!big && !always && d > farD + this.radius) continue;
       const st = this.layer.stage;   // an agent's --stage: nothing past the stage's radius drawn
       if (st && (Math.hypot(tmpV.x - st.x, tmpV.y - st.y) > st.r || (st.world && (this.kind === 'plant' || this.kind === 'groundcover')))) continue;
-      sphere.center.copy(tmpV); sphere.radius = this.radius * (this.refs[i].scale ?? 1) * 1.8 + 50;
+      sphere.center.set(...this.middle).applyMatrix4(m); sphere.radius = this.radius * (this.refs[i].scale ?? 1) * 1.8 + 50;
       if (!frustum.intersectsSphere(sphere)) continue;
       if (skips && d > near * scale * 0.5 && i % detail.density) continue;
       nearest = Math.min(nearest, d);
