@@ -27,6 +27,7 @@ import math
 import os
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -362,7 +363,7 @@ def quest_words(pid: str) -> dict[str, dict]:
     """{spot id: {name, about, hostile}} of the place's quest spots, in plain words from the quest records
     (quest_spots.plain, about); {} where they cannot be read: a map is still drawn without the words."""
     f = PLACES / pid / "quests.jsonl"
-    spots = [q["id"] for q in jsonl(f) if q.get("pos")]
+    spots = {q["id"]: q for q in jsonl(f) if q.get("pos")}
     if not spots:
         return {}
     from tools.places import quest_spots
@@ -372,8 +373,8 @@ def quest_words(pid: str) -> dict[str, dict]:
             told = {i["id"]: i for i in quest_spots.payload(pid, PLACES, url="")["items"]}
         except Exception:  # noqa: BLE001
             told = {}
-        return {i: {"name": it.get("name"), "about": it.get("about"), "hostile": bool(it.get("hostile"))}
-                for i in spots for it in [told.get(i, {})]}
+        return {i: {"name": it.get("name") or quest_spots._words(q.get("ref") or ""), "about": it.get("about"), "hostile": bool(it.get("hostile"))}
+                for i, q in spots.items() for it in [told.get(i, {})]}
     return once(f"quests {pid}", (_stat(f), *map(_stat, sorted(quest_spots.QUESTS.glob("*/*.yaml")))), read)
 
 
@@ -414,8 +415,10 @@ def road_lines(rid: str, centre, R: float) -> dict:
     roads = []
     for road_id, V in verts.items():
         P = [(v["world_x"], v["world_y"]) for v in sorted(V, key=lambda v: v["seq"])]
-        if not any(math.hypot(p[0] - centre[0], p[1] - centre[1]) < R for p in P):
+        keep = [i for i, p in enumerate(P) if math.hypot(p[0] - centre[0], p[1] - centre[1]) < R]
+        if not keep:
             continue
+        P = P[max(0, keep[0] - 4):keep[-1] + 5]   # a way in looks back three points along its road; beyond, nothing is read
         rd = roads_db.get(road_id, {})
         a, b = rd.get("from_node_id"), rd.get("to_node_id")
         roads.append({"id": road_id, "class": rd.get("road_class_id"), "pts": P,
@@ -428,6 +431,24 @@ def road_lines(rid: str, centre, R: float) -> dict:
                "roads": [{"id": r["id"], "class": r.get("road_class_id"), "beyond": named_from(
                    r["to_node_id"] if r["from_node_id"] == here["id"] else r["from_node_id"], {here["id"]})} for r in ends]}
     return {"roads": roads, "hub": hub}
+
+
+def shown_lines(lines: dict, ends) -> dict:
+    """The part of `road_lines` a map shows: the name beyond a road's end only where a way in was made from that end
+    (`ends`: [road id, 0 or 1], or the hub's id and None), so another town's new name draws no map that lacks it."""
+    ends = {tuple(e) for e in ends}
+    hub = lines["hub"]
+    return {"roads": [{**r, "beyond": [n if (r["id"], i) in ends else None for i, n in enumerate(r["beyond"])]} for r in lines["roads"]],
+            "hub": hub and {**hub, "roads": hub["roads"] if (hub["id"], None) in ends else bool(hub["roads"])}}
+
+
+FAILED = re.compile(r"^\w*(Error|Exception|Expired|Timeout)\w*: ")   # how shape says that reading a mesh raised
+
+
+def mesh_failed(model: str) -> bool:
+    """Whether reading the model's mesh raised in this process, against a model that has none: it may read the next time."""
+    from tools.places import shape
+    return bool(FAILED.match(shape.unread().get(model) or ""))
 
 
 def mesh_id(model: str):
@@ -460,7 +481,7 @@ def _inputs(pid: str, bundles: Path | None = None) -> str | None:
         h.update(f"|{f.parent.name}/{f.name}:".encode() + (hashlib.sha256(f.read_bytes()).digest() if f.is_file() else b"-"))
     people = jsonl(bdir / "people.jsonl")
     own = place_rows().get(rid, {})
-    h.update(_sha([anchor, (gdir / "bundle.json").is_file(), [own.get(c) for c in ("name", "place_kind_id", "world_x", "world_y")],
+    h.update(_sha([anchor, ground_terrain(gdir) is not None, [own.get(c) for c in ("name", "place_kind_id", "world_x", "world_y")],
                    [stop_of(rid, s["kind"][:-5], s.get("destinations") or []) for p in people for s in p.get("services") or []
                     if (s.get("kind") or "").endswith("-stop")],
                    sorted(service_words(pid, people).items(), key=str), quest_words(pid), thresholds(pid)]).encode())
@@ -484,7 +505,7 @@ def key(pid: str, bundles: Path | None = None, maps: Path | None = None) -> str 
     try:
         seen = json.loads(seen_of(pid, maps).read_text())
         lines = road_lines(pid.split("@")[0], seen["centre"], seen["extent"] + NEAR_ROAD)
-        return _key(inputs, {m: mesh_id(m) for m in seen["models"]}, lines)
+        return _key(inputs, {m: mesh_id(m) for m in seen["models"]}, shown_lines(lines, seen["ends"]))
     except (OSError, ValueError, KeyError, TypeError):
         return _key(inputs, {}, None)
 
@@ -511,20 +532,24 @@ def ensure(pid: str, bundles: Path | None = None, maps: Path | None = None, forc
         k = key(pid, bundles, maps)
         if k is not None and current_key(pid, maps) == k:
             return {"path": str(p), "key": k, "rebuilt": False, "seconds": 0.0}
-    inputs = _inputs(pid, bundles)   # before the drawing: what changes under it leaves a map whose key does not stand
+    inputs = _inputs(pid, bundles)   # before the drawing: a file saved while it runs leaves a map whose key does not stand
     if inputs is None:
         return {"path": None, "key": None, "rebuilt": False, "why": "no draft bundle"}
     seen: dict = {}
     data = build(pid, "", bundles, seen)
-    k = data["key"] = _key(inputs, seen["meshes"], seen["lines"])
-    _write(seen_of(pid, maps), {"centre": seen["centre"], "extent": seen["extent"], "models": sorted(seen["meshes"])})
+    k = data["key"] = _key(inputs, seen["meshes"], shown_lines(seen["lines"], seen["ends"]))
+    if any(mesh_failed(m) for m in seen["meshes"]):   # drawn without a structure that may read the next time: drawn again
+        seen_of(pid, maps).unlink(missing_ok=True)
+    else:
+        _write(seen_of(pid, maps), {"centre": seen["centre"], "extent": seen["extent"], "models": sorted(seen["meshes"]),
+                                    "ends": seen["ends"]})
     _write(p, data)
     return {"path": str(p), "key": k, "rebuilt": True, "seconds": round(time.time() - t0, 2)}
 
 
 def _write(p: Path, data) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(tmp, p)
 
@@ -538,7 +563,7 @@ def jail_space(crime: dict) -> str | None:
 
 def build(pid: str, k: str, bundles: Path | None = None, seen: dict | None = None) -> dict:
     """The map. `seen`, when given, is filled with what the key reads and only the drawing knows: the centre and the
-    extent of what is built, each structure's mesh, the roads in reach."""
+    extent of what is built, each structure's mesh, the roads in reach and the ends a way in was made from."""
     seen = {} if seen is None else seen
     meshes = seen["meshes"] = {}
     bdir = (bundles or BUNDLES) / f"draft.{pid}"
@@ -565,7 +590,7 @@ def build(pid: str, k: str, bundles: Path | None = None, seen: dict | None = Non
     for r in ext:
         b = bases.get(r.get("base")) or {}
         kind = r.get("kind")
-        if kind not in STRUCT_KINDS or not b.get("model"):
+        if kind not in STRUCT_KINDS or not b.get("model") or MIN_AREA.get(kind, 1e12) >= 1e12:   # a door, a container: no outline
             continue
         fp = footprint(b["model"])
         if b["model"].lower() not in meshes:
@@ -733,7 +758,6 @@ def build(pid: str, k: str, bundles: Path | None = None, seen: dict | None = Non
 
     # quest spots
     quests = []
-    from tools.places import quest_spots
     told = quest_words(pid)
     for q in jsonl(PLACES / pid / "quests.jsonl"):
         if not q.get("pos"):
@@ -741,7 +765,7 @@ def build(pid: str, k: str, bundles: Path | None = None, seen: dict | None = Non
         sp = q.get("space") or "exterior"
         it = told.get(q["id"], {})
         quests.append({"id": q["id"], "quest": q.get("quest"), "thing": q.get("ref"), "space": sp,
-                       "name": it.get("name") or quest_spots._words(q.get("ref") or ""),
+                       "name": it.get("name"),
                        "about": it.get("about"), "hostile": bool(it.get("hostile")),
                        "pos": [r1(v) for v in q["pos"]], "why": q.get("why"),
                        "door": outside_door(sp) if sp != "exterior" else None,
@@ -776,8 +800,9 @@ def build(pid: str, k: str, bundles: Path | None = None, seen: dict | None = Non
     corners = [(x, y) for _, g, _ in posed for x in (g.box[0], g.box[2]) for y in (g.box[1], g.box[3])] or pts
     extent = max(1000.0, max((math.hypot(p[0] - centre[0], p[1] - centre[1]) for p in corners), default=2000.0))
     lines = road_lines(rid, centre, extent + NEAR_ROAD)
-    seen.update(centre=centre, extent=extent, lines=lines)
-    roads, ways = roads_near(centre, extent, posed, lines)
+    ends = []
+    seen.update(centre=centre, extent=extent, lines=lines, ends=ends)
+    roads, ways = roads_near(centre, extent, posed, lines, ends)
     at_thresholds(ways, roads, thresholds(pid))
     streets = jsonl(bdir / "paths.jsonl")
     for w in ways:
@@ -872,15 +897,22 @@ def porches(posed, doors: list[dict], model_of: dict) -> list[dict]:
     return out
 
 
+def ground_terrain(gdir: Path):
+    """The ground bundle's terrain, or None where it cannot be read: the reader draws plain land."""
+    try:
+        from tools.places.bundle import Bundle
+        return Bundle(gdir).space("exterior").terrain
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def ground_grid(gdir: Path, centre, extent, n: int = 128) -> dict | None:
     """The ground round the place as a small grid for a reader with no terrain of its own (the Atlas): heights and
     water levels in game units, int16 little-endian, base64, rows from the south. The place's own land patches are
     not in it."""
     import base64
-    try:
-        from tools.places.bundle import Bundle
-        t = Bundle(gdir).space("exterior").terrain
-    except Exception:  # noqa: BLE001 - no ground bundle: the reader draws plain land
+    t = ground_terrain(gdir)
+    if t is None:
         return None
     half = 2 * extent + 4000.0
     x0, y0, step = centre[0] - half, centre[1] - half, 2 * half / n
@@ -940,10 +972,10 @@ def at_thresholds(ways: list[dict], roads: list[dict], thresholds: list) -> None
             w["at"] = [r1(t[0]), r1(t[1])]
 
 
-def roads_near(centre, extent, posed, lines: dict):
+def roads_near(centre, extent, posed, lines: dict, ends: list):
     """The world's roads within NEAR_ROAD of the built extent (`road_lines`), and the points where each comes into the
     place: walking a road from its far end inward, the first point within REACH of a structure, looking along the road
-    inward; named for the first place along the road outward."""
+    inward; named for the first place along the road outward. Each end a way is made from is added to `ends`."""
     R = extent + NEAR_ROAD
     struct_pts = [(r, g) for r, g, a in posed if r["kind"] in ("building", "static")]
     out, ways = [], []
@@ -957,7 +989,8 @@ def roads_near(centre, extent, posed, lines: dict):
         keep = [i for i, p in enumerate(P) if math.hypot(p[0] - centre[0], p[1] - centre[1]) < R]
         a, b = max(0, keep[0] - 1), min(len(P), keep[-1] + 2)
         out.append({"id": rd["id"], "class": rd["class"], "pts": [[r1(x), r1(y)] for x, y in P[a:b]]})
-        for seq, frm in ((P, rd["beyond"][0]), (P[::-1], rd["beyond"][1])):
+        for end, seq in enumerate((P, P[::-1])):
+            frm = rd["beyond"][end]
             if near_struct(seq[0]):
                 continue
             for k in range(1, len(seq)):
@@ -965,6 +998,7 @@ def roads_near(centre, extent, posed, lines: dict):
                     at = seq[k]
                     back = seq[max(0, k - 3)]
                     look = unit([at[0] - back[0], at[1] - back[1]])
+                    ends.append([rd["id"], end])
                     ways.append({"id": f"road:{rd['id']}:{len(ways)}", "kind": "road", "class": rd["class"],
                                  "at": [r1(at[0]), r1(at[1])], "look": look, "road": rd["id"],
                                  "from": [frm] if frm else [],
@@ -975,6 +1009,7 @@ def roads_near(centre, extent, posed, lines: dict):
     if lines["hub"] is not None:
         hp, hub = lines["hub"]["at"], lines["hub"]["roads"]
         if hub and not near_struct(hp) and math.hypot(hp[0] - centre[0], hp[1] - centre[1]) < R:
+            ends.append([lines["hub"]["id"], None])
             names = list(dict.fromkeys(r["beyond"] for r in hub if r["beyond"]))
             ways.append({"id": f"road-hub:{lines['hub']['id']}", "kind": "road", "class": hub[0]["class"],
                          "at": [r1(hp[0]), r1(hp[1])], "look": unit([centre[0] - hp[0], centre[1] - hp[1]]),
