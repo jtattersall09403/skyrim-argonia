@@ -112,6 +112,8 @@ def branches(rows: list[dict], model_of, states=None) -> list[tuple[dict, dict, 
     for t in rows:
         if t.get("kind") not in ("tree", "plant") or not t.get("pos") or t.get("removed"):
             continue
+        if t.get("space", "exterior") != "exterior":
+            continue   # a bundle of herbs hung in a room is inside its shell, as it should be
         m = model_of(t)
         if not m or "hist" in m.lower():
             continue   # a Hist's boughs over a place are its canopy, as the place was built round it

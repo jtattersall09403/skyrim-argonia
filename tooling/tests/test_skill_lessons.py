@@ -210,3 +210,23 @@ def test_demand_is_written_and_a_seen_row_of_an_unproven_class_prints_the_proved
     cls["x"]["unproven"] = True
     d = S.reading(3, cls, [row], NOW, changed=lambda s, t: True, fx=lambda h: [])
     assert "newest seen row: p:F001" in S.text(d)
+
+
+def test_the_skills_changed_since_the_last_review_are_listed_and_marked(tmp_path):
+    import subprocess
+    repo, seen = tmp_path / "r", tmp_path / "seen.json"
+    f = repo / ".claude" / "skills" / "place-x" / "SKILL.md"
+    f.parent.mkdir(parents=True)
+    git = lambda *a: subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)  # noqa: E731
+
+    def put(text):
+        f.write_text(text)
+        git("add", "-A")
+        git("commit", "-qm", "x")
+        git("update-ref", "refs/remotes/origin/main", "HEAD")
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    put("one\n")
+    S.changed(True, repo, seen)
+    assert S.changed(repo=repo, seen=seen)[1] == []
+    put("one\ntwo\n")
+    assert S.changed(repo=repo, seen=seen)[1] == [".claude/skills/place-x/SKILL.md: +1 -0"]

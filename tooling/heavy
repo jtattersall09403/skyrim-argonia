@@ -9,6 +9,7 @@ first time charged all the free memory there is.
 
     heavy --list                             what runs and what waits, each with its reason
     heavy --estimates [words]                each kind's measured peaks
+    heavy --cured "<kind>" [--keep N]        its tool holds less now: only its last runs speak for it
     heavy <command...>                       HEAVY_NEED_MB=1900 heavy ...   (the peak expected until it is measured)
 
 The copy that runs is ~/.argonia/bin/heavy (tooling/heavy_install.sh); it runs the installed admission
@@ -27,5 +28,7 @@ if argv[0] in ("--list", "--status", "status", "list"):     # what runs, what wa
     os.execv(sys.executable, [sys.executable, str(lib), "status"])
 if argv[0] == "--estimates":
     os.execv(sys.executable, [sys.executable, str(lib), "estimates", *argv[1:]])
+if argv[0] == "--cured":
+    os.execv(sys.executable, [sys.executable, str(lib), "cured", *argv[1:]])
 extra = ["--declare", str(int(os.environ["HEAVY_NEED_MB"]) / 1024)] if os.environ.get("HEAVY_NEED_MB") else []
 os.execv(sys.executable, [sys.executable, str(lib), "run", *extra, "--", *argv])

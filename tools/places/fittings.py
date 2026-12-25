@@ -3,7 +3,8 @@ it (a copied room's carried refs included), one JSON line each: id, space, base,
 an unlit or burnt-out form, by light_pairs.CLASSES) and `light` (the id of a placed light within lights.BIND of it, or
 null). A fitting is what the lights stage binds a light to (lights.is_fixture) and that burns: a window, a stair
 flight, a roof's firebreak wall or a lighter (a barge) matches the fixture words but holds no flame (NOT_BURNING; the
-city kit's `<material>light` pieces are window bays, its `...Flight` stairs, measured in the kit's source). `--unlit` prints only those lacking
+city kit's `<material>light` pieces are window bays, its `Light...Lattice` and `Light...Slot` pieces panes in a wall, its
+`...Flight` stairs, measured in the kit's source; stacked firewood, a bush, a spell tome and light armour are none). `--unlit` prints only those lacking
 either; the last line is the tally. Exit 1 while any fitting lacks either (the place-light check).
 """
 from __future__ import annotations
@@ -16,7 +17,8 @@ import re
 from tools.places import life, light_pairs
 from tools.places.draft import lights
 
-NOT_BURNING = re.compile(r"window|lancet|bush|flight|lighter|firebreak|(?:ochre|plaster|brick|ashlar|stone|timber)light|wardlights",
+NOT_BURNING = re.compile(r"window|lancet|flight|lighter|firebreak|(?:ochre|plaster|brick|ashlar|stone|timber)light|wardlights"
+                         r"|firewood|bush|spelltome|funerarymask|light(?:helmet|gauntlets|cuirass|boots)|hidegauntlets|light\w*(?:lattice|slot)\d",
                          re.I)
 
 

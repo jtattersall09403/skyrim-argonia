@@ -1,13 +1,13 @@
 talk.greet-stranger	Shh, please. They're sitting on eggs.
-talk.greet-stranger	If you've come to see the prisoner, wipe your feet. For the ducks, do it twice.
+talk.greet-stranger	If you've come to see a prisoner, I haven't got one. If you've come to see the ducks, wipe your feet.
 talk.greet-stranger	You're not being locked up, are you? No? Then sit down.
 talk.greet-friend	I'm pleased it's you. I've a bit of bread and we can share it with them.
-talk.greet-friend	Hello! Come and see how they've grown. The ducks, I mean. The prisoner's the same.
+talk.greet-friend	Hello! Come and see how they've grown. The ducks, I mean. I've no prisoners to show you.
 talk.self	I'm Heshka, the gaoler. I look after two cells. One of them has a family of ducks in it. They came in through the drain and I hadn't the heart to put them out.
 talk.self	Prisoners get the dry cell. The ducks like the other one. If I ever have two prisoners, there will have to be a talk.
-talk.place	The fort lives on the toll. We take it on carts, on boats and on travellers who come into Thorn from the jungle and the south.
+talk.place	We're all paid out of the toll. We take it on carts, on boats and on travellers who come into Thorn from the jungle and the south.
 talk.place	A share of it goes to the Archwardens, whose officers rule all the forts and roads. The rest stays here. I couldn't tell you where it goes after that. It hasn't gone on the drain.
-talk.work	I've a smuggler in the dry cell. He says that he paid at the gate already and he wants his money back. He has asked me to write it down as a complaint.
+talk.work	The last man I had in the dry cell was a smuggler. He said that he'd paid at the gate already and he wanted his money back. He asked me to write it down as a complaint.
 talk.work	I don't know who to give it to. If he did pay, then somebody here took it. So I've put the complaint under the duck. She won't let anyone near it.
 talk.name:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ	Dulvas Raviel is the quartermaster and he's my friend. He looks fierce, but he brings crusts for the ducks and he thinks that I haven't seen. He's worried sick about that store of his. Be patient with him.
 talk.name:fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH	I'm Heshka. I'm in the lock-up until seven. Then I take the air in the yard. The ducks would rather stay in.

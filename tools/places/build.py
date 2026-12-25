@@ -2196,6 +2196,9 @@ def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path, walk=()) -
             and (r.get("kind") not in ("marker", "light", "door") or collision_box(r))]
     arrivals = [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {}).get("to_space") == I["space"]
                 and d["door"].get("to_pos")]
+    # a kit's room keeps where one stands on its own door's row, no way out written on the door outside
+    arrivals += [d["door"]["arrival"][:3] for d in S["refs"] if d["space"] == I["space"]
+                 and len((d.get("door") or {}).get("arrival") or []) >= 3 and d["door"].get("to_space") != I["space"]]
     arrivals += [p for w in walk if w.get("kind") == "join" for p in w["points"]]
 
     def geometry():

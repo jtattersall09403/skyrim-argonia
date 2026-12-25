@@ -187,9 +187,9 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "a smuggler in the dry cell says that he has already paid the gate and wants his money back",
+    "situation": "both cells are empty of prisoners; the last one, a smuggler, said that he had already paid the gate and wanted his money back",
     "attitude": "civil",
-    "cares": "the ducks; her prisoner; keeping the cells dry",
+    "cares": "the ducks; her prisoners, when she has any; keeping the cells dry",
     "register": "plain",
     "why": "she is kind in a dull job"
    }

@@ -10,7 +10,10 @@
 {"id":"cite-newworld-story-quests-main-mn04-yaml","kind":"dossier","title":"newworld/story/quests/main/mn04.yaml","locator":"newworld/story/quests/main/mn04.yaml"}
 {"id":"cite-newworld-story-quests-main-mn06-yaml","kind":"dossier","title":"newworld/story/quests/main/mn06.yaml","locator":"newworld/story/quests/main/mn06.yaml"}
 {"id":"cite-newworld-story-quests-main-mn07-yaml","kind":"dossier","title":"newworld/story/quests/main/mn07.yaml","locator":"newworld/story/quests/main/mn07.yaml"}
+{"id":"cite-person-farm-m6-m64-13ms56jgdmbz427bs8spgdp6t2","kind":"dossier","title":"person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2","locator":"person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"}
+{"id":"cite-person-farm-m6-m64-1ffdrt41ys4tnyqa7wnf8tnk3z","kind":"dossier","title":"person:farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","locator":"person:farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z"}
 {"id":"cite-person-farm-m6-m64-galm1svrvynfarmer0000000001","kind":"dossier","title":"person:farm-m6-m64.GALM1SVRVYNFARMER0000000001","locator":"person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"}
+{"id":"cite-person-farm-m6-m64-h5xgh0sdr1sz2v8fnwrmkqkwek","kind":"dossier","title":"person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK","locator":"person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"}
 {"id":"cite-person-fort-thornmoth-2p8dtx64m9tn484zacf1jct05x","kind":"dossier","title":"person:fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X","locator":"person:fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X"}
 {"id":"cite-person-fort-thornmoth-5ah0bwgws770qp6v43enn5afwz","kind":"dossier","title":"person:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","locator":"person:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ"}
 {"id":"cite-person-fort-thornmoth-5xvftkqv2jejm8fw9m984qaawh","kind":"dossier","title":"person:fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH","locator":"person:fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH"}
@@ -33,7 +36,6 @@
 {"id":"cite-person-gideon-7ard3qzyxbm2nh4748f5esv51v","kind":"dossier","title":"person:gideon.7ARD3QZYXBM2NH4748F5ESV51V","locator":"person:gideon.7ARD3QZYXBM2NH4748F5ESV51V"}
 {"id":"cite-person-gideon-87w8kt7wsdxbyr9ppv862m9f1r","kind":"dossier","title":"person:gideon.87W8KT7WSDXBYR9PPV862M9F1R","locator":"person:gideon.87W8KT7WSDXBYR9PPV862M9F1R"}
 {"id":"cite-person-gideon-9mwk8hwrtxd2h97ga11happhp2","kind":"dossier","title":"person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2","locator":"person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"}
-{"id":"cite-person-gideon-anq3ct8vnfmkexgfxdw982kyyt","kind":"dossier","title":"person:gideon.ANQ3CT8VNFMKEXGFXDW982KYYT","locator":"person:gideon.ANQ3CT8VNFMKEXGFXDW982KYYT"}
 {"id":"cite-person-gideon-bd6k01d3j37ete5c6cpafwwgkb","kind":"dossier","title":"person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB","locator":"person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB"}
 {"id":"cite-person-gideon-c9954snwvqept7814wgpqkgdk6","kind":"dossier","title":"person:gideon.C9954SNWVQEPT7814WGPQKGDK6","locator":"person:gideon.C9954SNWVQEPT7814WGPQKGDK6"}
 {"id":"cite-person-gideon-d93y806c7c5rv77m0g8j0nv3w4","kind":"dossier","title":"person:gideon.D93Y806C7C5RV77M0G8J0NV3W4","locator":"person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"}
@@ -64,6 +66,7 @@
 {"id":"cite-person-gideon-t0qh5zsnk00fz65ykxrfhqh0fw","kind":"dossier","title":"person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW","locator":"person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"}
 {"id":"cite-person-gideon-v19q4zv4wyqcnfnb2jcnw04hry","kind":"dossier","title":"person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY","locator":"person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"}
 {"id":"cite-person-gideon-vczm2nttst2tnh3f2dqttvkbm6","kind":"dossier","title":"person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6","locator":"person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"}
+{"id":"cite-person-gideon-wfz3603yp85k0tc6ggknw5xmr9","kind":"dossier","title":"person:gideon.WFZ3603YP85K0TC6GGKNW5XMR9","locator":"person:gideon.WFZ3603YP85K0TC6GGKNW5XMR9"}
 {"id":"cite-person-gideon-x0cwj63q640e9ee81rqy4gn245","kind":"dossier","title":"person:gideon.X0CWJ63Q640E9EE81RQY4GN245","locator":"person:gideon.X0CWJ63Q640E9EE81RQY4GN245"}
 {"id":"cite-person-gideon-x4bvtjg92myc7nskv32jwv7js9","kind":"dossier","title":"person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9","locator":"person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"}
 {"id":"cite-person-gideon-x5bpk79daemn4m2jmp2yvs58zh","kind":"dossier","title":"person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH","locator":"person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"}
@@ -104,6 +107,8 @@
 {"id":"cite-person-jal-veesa-6j2hena7bdwshrd3h1j2ehd6pk","kind":"dossier","title":"person:jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK","locator":"person:jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK"}
 {"id":"cite-person-jal-veesa-7w40egbarbv6s6hwtt0d8284jx","kind":"dossier","title":"person:jal-veesa.7W40EGBARBV6S6HWTT0D8284JX","locator":"person:jal-veesa.7W40EGBARBV6S6HWTT0D8284JX"}
 {"id":"cite-person-jal-veesa-hvxfp5gxq7x8t0fbgn9t38cwqf","kind":"dossier","title":"person:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","locator":"person:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF"}
+{"id":"cite-person-outpost-m11-m63-a18znrsb82mnw5n5xnfhp8324t","kind":"dossier","title":"person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T","locator":"person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"}
+{"id":"cite-person-outpost-m11-m63-q8m0wvxc047wmhkq1q44e775vd","kind":"dossier","title":"person:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD","locator":"person:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD"}
 {"id":"cite-person-outpost-m13-m65-rhyfydyg75ynbgw69r8x9pzfba","kind":"dossier","title":"person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","locator":"person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA"}
 {"id":"cite-person-outpost-m13-m65-vd51zd4gp90n4wygpgw43d7ppc","kind":"dossier","title":"person:outpost-m13-m65.VD51ZD4GP90N4WYGPGW43D7PPC","locator":"person:outpost-m13-m65.VD51ZD4GP90N4WYGPGW43D7PPC"}
 {"id":"cite-person-outpost-m6-m66-yd5kbebaej872qv0fz3x1w0d5v","kind":"dossier","title":"person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","locator":"person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"}
@@ -135,8 +140,8 @@
 {"id":"cite-person-tsonac-124cwkgv5xb1gbj1sp6nvhvkrf","kind":"dossier","title":"person:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF","locator":"person:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF"}
 {"id":"cite-person-tsonac-3trg2sygev16114wn2x99sbbma","kind":"dossier","title":"person:tsonac.3TRG2SYGEV16114WN2X99SBBMA","locator":"person:tsonac.3TRG2SYGEV16114WN2X99SBBMA"}
 {"id":"cite-person-tsonac-43ffc932henkvmtst38ger96p0","kind":"dossier","title":"person:tsonac.43FFC932HENKVMTST38GER96P0","locator":"person:tsonac.43FFC932HENKVMTST38GER96P0"}
-{"id":"cite-person-tsonac-4mdjgqhepg6ksbkm9pzq8ky7y3","kind":"dossier","title":"person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3","locator":"person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"}
 {"id":"cite-person-tsonac-55yskdjkxhvt4wbrbqh70n0mj3","kind":"dossier","title":"person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3","locator":"person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3"}
+{"id":"cite-person-tsonac-5krpzwsts23jq59m0418dafgxy","kind":"dossier","title":"person:tsonac.5KRPZWSTS23JQ59M0418DAFGXY","locator":"person:tsonac.5KRPZWSTS23JQ59M0418DAFGXY"}
 {"id":"cite-person-tsonac-871z6erjkt3q2mgt8kyr8ex5ck","kind":"dossier","title":"person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK","locator":"person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK"}
 {"id":"cite-person-tsonac-8vw6ry8jp04hha294374ggpdrk","kind":"dossier","title":"person:tsonac.8VW6RY8JP04HHA294374GGPDRK","locator":"person:tsonac.8VW6RY8JP04HHA294374GGPDRK"}
 {"id":"cite-person-tsonac-9aa0spf7dh3pex9ebk3ad0hm7n","kind":"dossier","title":"person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N","locator":"person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"}
@@ -144,7 +149,6 @@
 {"id":"cite-person-tsonac-atndyx78ksbm78epbvycdjd21x","kind":"dossier","title":"person:tsonac.ATNDYX78KSBM78EPBVYCDJD21X","locator":"person:tsonac.ATNDYX78KSBM78EPBVYCDJD21X"}
 {"id":"cite-person-tsonac-ax7nqq67sq5d6t8samfr8wwcwf","kind":"dossier","title":"person:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF","locator":"person:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF"}
 {"id":"cite-person-tsonac-aym5b4wc7t30m3y2q3p15g8x8b","kind":"dossier","title":"person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B","locator":"person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"}
-{"id":"cite-person-tsonac-b5hc6dkjqkdzefjx1f5ph6j13j","kind":"dossier","title":"person:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J","locator":"person:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J"}
 {"id":"cite-person-tsonac-b5w8ke1tr6c74p340c05vkyad1","kind":"dossier","title":"person:tsonac.B5W8KE1TR6C74P340C05VKYAD1","locator":"person:tsonac.B5W8KE1TR6C74P340C05VKYAD1"}
 {"id":"cite-person-tsonac-bbe3jkdwgr6e0psa5q0xxt021m","kind":"dossier","title":"person:tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M","locator":"person:tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M"}
 {"id":"cite-person-tsonac-exeyejmna5nj8q4pjg95e8sf2y","kind":"dossier","title":"person:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y","locator":"person:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y"}
@@ -158,7 +162,6 @@
 {"id":"cite-person-tsonac-pfcnjg3t8wws4bhemrtr3hfn89","kind":"dossier","title":"person:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89","locator":"person:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89"}
 {"id":"cite-person-tsonac-pxzymdxm6brrwcrs99k19qcj5y","kind":"dossier","title":"person:tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y","locator":"person:tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y"}
 {"id":"cite-person-tsonac-ry7pa4qf2dkpqc15bbecn877en","kind":"dossier","title":"person:tsonac.RY7PA4QF2DKPQC15BBECN877EN","locator":"person:tsonac.RY7PA4QF2DKPQC15BBECN877EN"}
-{"id":"cite-person-tsonac-wnx1gbyxt093kf3jk72htqpyd5","kind":"dossier","title":"person:tsonac.WNX1GBYXT093KF3JK72HTQPYD5","locator":"person:tsonac.WNX1GBYXT093KF3JK72HTQPYD5"}
 {"id":"cite-person-tsonac-x23n13jsscwtjbxff69mf81zjc","kind":"dossier","title":"person:tsonac.X23N13JSSCWTJBXFF69MF81ZJC","locator":"person:tsonac.X23N13JSSCWTJBXFF69MF81ZJC"}
 {"id":"cite-person-tsonac-x2eahp635k6yf2c6ye2jkb38jw","kind":"dossier","title":"person:tsonac.X2EAHP635K6YF2C6YE2JKB38JW","locator":"person:tsonac.X2EAHP635K6YF2C6YE2JKB38JW"}
 {"id":"cite-person-tsonac-zhth9mtznnpp9v1372vhbe413t","kind":"dossier","title":"person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T","locator":"person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T"}
@@ -171,6 +174,7 @@
 {"id":"cite-place-encounter-outpost-29-m66-3","kind":"dossier","title":"place_encounter:outpost-29-m66/3","locator":"place_encounter:outpost-29-m66/3"}
 {"id":"cite-place-give-balormaak-2","kind":"reasoning","title":"place_give:balormaak/2","locator":"place_give:balormaak/2"}
 {"id":"cite-place-give-farm-m6-m64-1","kind":"reasoning","title":"place_give:farm-m6-m64/1","locator":"place_give:farm-m6-m64/1"}
+{"id":"cite-place-give-farm-m6-m64-2","kind":"reasoning","title":"place_give:farm-m6-m64/2","locator":"place_give:farm-m6-m64/2"}
 {"id":"cite-place-give-farm-m6-m64-6","kind":"reasoning","title":"place_give:farm-m6-m64/6","locator":"place_give:farm-m6-m64/6"}
 {"id":"cite-place-give-fort-thornmoth-0","kind":"reasoning","title":"place_give:fort-thornmoth/0","locator":"place_give:fort-thornmoth/0"}
 {"id":"cite-place-give-fort-thornmoth-3","kind":"reasoning","title":"place_give:fort-thornmoth/3","locator":"place_give:fort-thornmoth/3"}
@@ -325,8 +329,10 @@
 {"id":"cite-place-note-gideon-economy","kind":"reasoning","title":"place_note:gideon/economy","locator":"place_note:gideon/economy"}
 {"id":"cite-place-note-gideon-people","kind":"reasoning","title":"place_note:gideon/people","locator":"place_note:gideon/people"}
 {"id":"cite-place-note-gideon-present","kind":"reasoning","title":"place_note:gideon/present","locator":"place_note:gideon/present"}
+{"id":"cite-place-note-giovesse-conflict","kind":"reasoning","title":"place_note:giovesse/conflict","locator":"place_note:giovesse/conflict"}
 {"id":"cite-place-note-giovesse-dangers","kind":"reasoning","title":"place_note:giovesse/dangers","locator":"place_note:giovesse/dangers"}
 {"id":"cite-place-note-giovesse-economy","kind":"reasoning","title":"place_note:giovesse/economy","locator":"place_note:giovesse/economy"}
+{"id":"cite-place-note-giovesse-history","kind":"reasoning","title":"place_note:giovesse/history","locator":"place_note:giovesse/history"}
 {"id":"cite-place-note-giovesse-people","kind":"reasoning","title":"place_note:giovesse/people","locator":"place_note:giovesse/people"}
 {"id":"cite-place-note-giovesse-present","kind":"reasoning","title":"place_note:giovesse/present","locator":"place_note:giovesse/present"}
 {"id":"cite-place-note-guxal-economy","kind":"reasoning","title":"place_note:guxal/economy","locator":"place_note:guxal/economy"}
@@ -338,6 +344,7 @@
 {"id":"cite-place-note-helstrom-look","kind":"reasoning","title":"place_note:helstrom/look","locator":"place_note:helstrom/look"}
 {"id":"cite-place-note-helstrom-people","kind":"reasoning","title":"place_note:helstrom/people","locator":"place_note:helstrom/people"}
 {"id":"cite-place-note-helstrom-present","kind":"reasoning","title":"place_note:helstrom/present","locator":"place_note:helstrom/present"}
+{"id":"cite-place-note-imperial-ruin-m25-m85-arrival","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/arrival","locator":"place_note:imperial-ruin-m25-m85/arrival"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-dangers","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/dangers","locator":"place_note:imperial-ruin-m25-m85/dangers"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-present","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/present","locator":"place_note:imperial-ruin-m25-m85/present"}
 {"id":"cite-place-note-imperial-ruin-m7-m61-conflict","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/conflict","locator":"place_note:imperial-ruin-m7-m61/conflict"}

@@ -114,14 +114,6 @@
    {
     "check": "overlap",
     "ids": [
-     "imperial-ruin-m25-m85.LOOK019XCPLACE",
-     "imperial-ruin-m25-m85.Z547A60B63GZ7FTNNSDQE55QGA"
-    ],
-    "why": "The moon-sugar sack rests on the pier's tip deck, its foot on the planks (probe: no crossings, box bottom at the deck's top). The overlap rule judges the pier by its whole box, which reaches up its posts, so anything set on the deck stands inside it."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "imperial-ruin-m25-m85.LOOK094XCPLACE",
      "imperial-ruin-m25-m85.8YH1743NAG48K1KR7RYJGMB11B"
     ],

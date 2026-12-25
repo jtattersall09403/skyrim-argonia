@@ -54,3 +54,14 @@ def test_a_models_feet_are_its_columns_that_start_on_the_ground():
     from tools.places.placemap import foot_columns
     C = np.array([[0, 0, 0.0, 400.0], [8, 0, 300.0, 400.0], [16, 0, 5.0, 380.0]])   # a leg, the span, a leg
     assert foot_columns(C).tolist() == [True, False, True]
+
+
+def test_the_kits_own_road_is_the_road():
+    """A kit's street or bridge wall on the world road's bed is that road coming in; the same piece added by hand is a fault."""
+    import json
+    import tempfile
+    from pathlib import Path
+    d = Path(tempfile.mkdtemp())
+    (d / "spaces/exterior").mkdir(parents=True)
+    (d / "spaces/exterior/refs.jsonl").write_text(json.dumps({"id": "a", "kit": "wall-1"}) + "\n" + json.dumps({"id": "b"}) + "\n")
+    assert townplan.own_rows(d) == {"a"} and townplan.own_rows(d / "none") == set()

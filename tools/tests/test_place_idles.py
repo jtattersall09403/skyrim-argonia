@@ -12,7 +12,7 @@ class _Floor(idles.Floor):
     def __init__(self, half=200.0):
         q = np.array([[-half, -half, 0], [half, -half, 0], [half, half, 0], [-half, half, 0]], float)
         from tools.places import reach
-        self.R = reach
+        self.R, self.cells = reach, None
         self.tri = np.array([[q[0], q[1], q[2]], [q[0], q[2], q[3]]])
         self.seg = np.array([[*q[i], *q[(i + 1) % 4]] for i in range(4)])
 
@@ -81,3 +81,10 @@ def test_a_swarm_never_hangs_inside_a_solid():
     wall = {"id": "p.W", "kind": "static", "base": "X.esp:000001", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
     clear = idles.clear_of([wall], {"X.esp:000001": {"kind": "static", "bounds": [[-500, -500, 0], [500, 500, 400]]}})
     assert not clear(100.0, 100.0, 60.0) and clear(900.0, 100.0, 60.0)
+
+
+def test_nobody_stands_in_a_cell_the_place_does_not_carry():
+    f = _Floor()
+    f.cells = {(0, 0)}
+    p = f.points(np.array([-200.0, -200.0]), np.array([200.0, 200.0]))
+    assert len(p) and (p[:, :2] >= 0).all()

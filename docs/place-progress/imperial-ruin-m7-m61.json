@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-25T11:43:34Z",
- "by": "the process role, #131 items 59 to 61",
+ "at": "2026-12-25T15:45:54Z",
+ "by": "people-and-talk",
  "items": {
   "outside": {
    "pct": 95,
@@ -26,10 +26,9 @@
    "at": "2026-12-25T11:43:34Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "its chest",
-   "from": "~/.argonia/state/calvian-dec24.md:15",
-   "at": "2026-12-24T11:00:00Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
+   "at": "2026-12-25T15:45:53Z"
   },
   "quests": {
    "none": true,
@@ -38,10 +37,9 @@
    "at": "2026-12-25T00:43:15Z"
   },
   "ground": {
-   "pct": 90,
-   "why": "road and mud",
-   "from": "~/.argonia/state/calvian-dec24.md:11",
-   "at": "2026-12-24T11:00:00Z"
+   "pct": 100,
+   "why": "built check of land, streets and footing green, 27 of 27",
+   "at": "2026-12-25T15:45:54Z"
   },
   "build": {
    "pct": 100,
@@ -61,14 +59,16 @@
    "at": "2026-12-25T03:24:49Z"
   },
   "records": {
-   "pct": 82,
-   "why": "two of its 11 promises are not on a row: Dro\u2019shavir\u2019s night watch and the stone he heard moved",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "11 of 11 promises on a row (promises --check: PASS); its people's mix is in the record",
+   "from": "newworld/places/imperial-ruin-m7-m61/promises.jsonl",
+   "at": "2026-12-25T12:36:51Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "5 of 5 have a whole day; 4 of 4 sleepers tied to a bed; idle markers 0 of 2; the three averaged",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "every person a whole day and a bed, 3 idle markers where Skyrim's measure is 2; life check 0 faults",
+   "from": "newworld/places/imperial-ruin-m7-m61/people.jsonl:1",
+   "at": "2026-12-25T14:35:21Z"
   },
   "services": {
    "none": true,
@@ -82,8 +82,13 @@
   },
   "life": {
    "pct": 100,
-   "why": "the life check asks for no point sound here",
-   "at": "2026-12-25T11:42:34Z"
+   "why": "0 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:21Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "4 fittings, each lit and with its light (fittings)",
+   "at": "2026-12-25T13:06:41Z"
   }
  }
 }

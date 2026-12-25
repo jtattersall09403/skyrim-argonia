@@ -24,3 +24,10 @@ def test_two_shrines_carry_the_blessing_under_their_own_editor_ids(monkeypatch):
     assert len(out) == 2
     edids = [m["edid"] for s in out for m in s["mgefs"]] + [s["spell"]["edid"] for s in out]
     assert len(edids) == len(set(edids)), edids
+
+
+def test_a_temple_of_the_nine_keeps_skyrims_own_shrine():
+    from tools.places import check
+    ctx = {"dump": {}}
+    assert check.shrine_problems(ctx, {"refs": {1: {"base": "Skyrim.esm:0D9881", "base_edid": "ShrineofDibella"}}}) == []
+    assert check.shrine_problems(ctx, {"refs": {1: {"base": "Skyrim.esm:0D9881", "base_edid": "BannerCompany"}}})

@@ -490,6 +490,8 @@ def stands(P: Place) -> list[Found]:
         if at is None:
             if c["space"] not in P.copied and ":" not in c["ref"]:
                 out.append((f"container {c['ref']} in {c['space']}", "", "no such thing stands there: the row's chest is gone or moved"))
+        elif str(at.get("owner") or "").endswith(".crime"):
+            out.append((f"container {c['ref']} in {c['space']}", "", "the law's own evidence chest, which starts empty and the game fills: its row goes"))
         elif (b := P.bases.get(at.get("base")) or {}).get("type") not in (None, "CONT") and not c.get("base"):
             out.append((f"container {c['ref']} in {c['space']}", "", f"{b.get('edid')} ({at.get('why')}) is a {b['type']} and opens for nobody: "
                         f"its row goes, or its goods move to a chest of the room"))

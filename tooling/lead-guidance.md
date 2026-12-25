@@ -23,7 +23,7 @@ flaws in the design (a contradiction, a requirement of the owner's not answered,
 it), and what to bring back next. It writes
 nothing the lane is writing.
 
-**At every tick.** The [tick](tick.md) carries the same conversation on between the milestones: every 20 minutes
+**At every hour.** The [lead's tick](tick.md) carries the same conversation on between the milestones: every hour
 the lead asks each lane about its approach and about the quality of what is coming, looks at one piece of its
 evidence, and guides it. The design note and the tick are one practice, not two.
 
@@ -84,4 +84,4 @@ comes from (`owner_inbox.py --post call --on N`) and the lane carries on with ev
 
 - The lead never orders a place changed on an in-game "unreachable / blocked / no way to" report. Walkers move by console and are poor route finders; the lead asks for the measurement first (`python -m tools.places reach <place> --from A --to B`, or probe --mesh and playwalk), and orders the change only when it shows no route.
 - Challenge every claim of a full recheck, full rerun or full rebuild, of anything, whoever makes it: ask why, what input truly changed, and for the measurement; send the agent back to run only that, or to show by measurement that nothing narrower can be correct. Never pass such a claim on unchallenged.
-- The owner sees the work unfolding (owner, chat, 2026-12-23: "I would like to see lots of images from the place/kit agents as they go along ... basically I just want to see the work unfolding"): every place and kit brief tells the lane to add plenty of its images, as it goes, with `python3 tooling/gallery.py add <lane> <still> --title "..." --note "..."` (a look still shot `--clean`: `place-look`, Stills for the owner); at each tick the lead runs `python3 tooling/gallery.py build --out <dir>` and republishes the gallery page with the files it prints.
+- The owner sees the work unfolding (owner, chat, 2026-12-23: "I would like to see lots of images from the place/kit agents as they go along ... basically I just want to see the work unfolding"): every place and kit brief tells the lane to add plenty of its images, as it goes, with `python3 tooling/gallery.py add <lane> <still> --title "..." --note "..."` (a look still shot `--clean`: `place-look`, Stills for the owner); the tick clerk brings the page up to date every 20 minutes ([tick-clerk](tick-clerk.md)).

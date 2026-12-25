@@ -16,7 +16,7 @@ MINE = ("lanes", "ledger", "idle", "orders")
 
 
 def _fake(monkeypatch, owed_skill=()):
-    monkeypatch.setattr(T.C, "lead_duties", lambda now, since: {n: [] for n in MINE})
+    monkeypatch.setattr(T.C, "lead_duties", lambda now, since, state=None: {n: [] for n in MINE})
     monkeypatch.setattr(T, "agent_alive", lambda i, now: True)
     for n in DUTIES:
         if n == "cures":
@@ -229,15 +229,15 @@ def test_an_id_stays_while_ages_and_figures_move_and_differs_between_things():
 
 
 def test_a_tick_closes_only_when_every_line_is_answered_and_its_reply_is_what_was_done(tmp_path):
-    owed = {"places": ["place Thorn: 87 of 90"], "memory": ["grew since the last reading: look draw 1.70 -> 2.56 GB"], "ledger": ["your own ledger"]}
+    owed = {"places": ["place Thorn: 87 of 90"], "memory": ["grew since the last reading: look draw 1.70 -> 2.56 GB"]}
     t = _tick(tmp_path, 1000.0, owed)
     ids = {x["duty"]: x["id"] for x in t["items"]}
     rc, out = T.C.close(lambda i: True, state=tmp_path)
     assert rc == 1 and all(i in out for i in ids.values()) and "REPLY" not in out
     T.C.record([ids["places"]], tmp_path, to=AID, how="sent it the two short items with the measured cause", told=lambda i: True)
     T.C.record([ids["memory"]], tmp_path, held="the draw's peak is measured by the job pdec25-draw, which runs now")
-    rc, out = T.C.close(lambda i: True, state=tmp_path, live={"ledger": []})       # the ledger was read since
-    assert rc == 0 and "REPLY" in out and "two short items" in out and "pdec25-draw" in out and "not done" not in out
+    rc, out = T.C.close(lambda i: True, state=tmp_path)
+    assert rc == 0 and out.endswith("nothing for you")
     assert T.C.last_unclosed(1000.0, tmp_path) == []
 
 
@@ -286,10 +286,11 @@ def test_the_leads_own_duties_are_read_from_what_he_did():
 
 
 def test_the_stop_hook_reminds_once_a_tick_and_never_a_session_that_ran_none(tmp_path):
-    _tick(tmp_path, 1000.0, {"places": ["place Thorn: 87 of 90"]})
+    _tick(tmp_path, 1000.0, {"lanes": ["lane a: talk with it"]})
+    T.C.mine(tmp_path, 1010.0)
     mine, other = tmp_path / "s.jsonl", tmp_path / "o.jsonl"
     mine.write_text(json.dumps({"type": "assistant", "timestamp": "1970-01-01T00:16:50.000Z", "message": {"content": [
-        {"type": "tool_use", "id": "x", "name": "Bash", "input": {"command": "python3 tooling/tick_readings.py"}}]}}) + "\n")
+        {"type": "tool_use", "id": "x", "name": "Bash", "input": {"command": "python3 tooling/tick_readings.py mine"}}]}}) + "\n")
     other.write_text("")
 
     def hook(f, **k):
@@ -362,5 +363,44 @@ def test_a_broken_row_put_right_is_not_printed_again_while_its_words_stand(tmp_p
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "rulings-for-current-work.md").write_text("## Likely being broken now\n\n- one\n- two\n\n## Read\n- three\n")
     t = _tick(tmp_path, 1000.0, {"broken": T.C.broken(tmp_path, tmp_path)})
+    T.C.mine(tmp_path, 1010.0)
     T.C.record([x["id"] for x in t["items"] if x["text"] == "one"], tmp_path, evidence="its row was put right on main and read there")
     assert T.C.broken(tmp_path, tmp_path) == ["two"]
+
+
+def test_the_clerk_hands_a_line_to_the_lead_who_alone_answers_it_and_his_own(tmp_path):
+    """The owner, chat, 2026-12-25: a cheap clerk every 20 minutes, and "it hands me only the lines that need judgement"."""
+    owed = {"places": ["place Thorn: 87 of 90", "place Ysan: 80 of 90"], "lanes": ["lane a: talk with it"], "ledger": ["your own ledger"]}
+    t = _tick(tmp_path, 1000.0, owed)
+    thorn, ysan, lane, _ = (x["id"] for x in t["items"])
+    assert set(t["open"]) == {thorn, ysan}                                          # the lead's own never hold the clerk
+    with pytest.raises(SystemExit):
+        T.C.record([lane], tmp_path, evidence="read its last output and it seems well")
+    T.C.record([thorn], tmp_path, ask="two ways to finish its shops, and one of them undoes a ruling")
+    T.C.record([ysan], tmp_path, ask="its lane has stopped with work owed", urgent=True)
+    rc, out = T.C.close(lambda i: True, state=tmp_path, now=1100.0)
+    assert rc == 0 and out.index(ysan) < out.index(thorn) and "URGENT" in out and lane not in out
+    t = _tick(tmp_path, 1000.0 + 9 * 1200, owed)
+    assert not t["open"] and all("FOR THE LEAD" in x["state"] for x in t["items"][:2])     # printed until he answers
+    assert T.C.close(lambda i: True, state=tmp_path, lead=True)[0] == 1                     # not opened
+    said = T.C.mine(tmp_path, 12000.0)
+    assert said.index(ysan) < said.index(thorn) < said.index(lane)
+    assert T.C.close(lambda i: True, state=tmp_path, lead=True, live={"ledger": []}, now=12010.0)[1].startswith("OPEN 3")
+    T.C.record([thorn, ysan], tmp_path, to=AID, how="told it which of the two ways, in his words", told=lambda i: True, now=12020.0)
+    T.C.record([lane], tmp_path, evidence="looked at its last still and told it what the room lacks", now=12030.0)
+    rc, out = T.C.close(lambda i: True, state=tmp_path, lead=True, live={"ledger": []}, now=12040.0)
+    assert rc == 0 and "which of the two ways" in out and "what the room lacks" in out
+    assert not T.C.lead_open(tmp_path) and not T.C.lead_late(12050.0, tmp_path) and T.C.lead_late(12040.0 + 5000, tmp_path)
+
+
+def test_a_done_event_stays_done_while_what_was_read_is_the_same(tmp_path):
+    """2026-12-25: a kill of 16:27Z and two quiet pull requests, each answered, were printed as owed again a tick later."""
+    pr = "PR 4 thorn-interior head {} {} min ago. QUIET {} min: read its session"
+    owed = lambda h, m: {"cloud": [pr.format(h, m, m)], "places": ["place Thorn: 87 of 90"],   # noqa: E731
+                         "jobs": ["killed for memory: 16:27Z pid4242 python 3.1 GB: cure it", f"long job: thorn-c5 running {m} min"]}
+    t = _tick(tmp_path, 1000.0, owed("abc1", 60))
+    T.C.record([x["id"] for x in t["items"]], tmp_path, evidence="read its log and its last words, and nothing is owed")
+    for n in (1, 2, 3):
+        t = _tick(tmp_path, 1000.0 + n * 1200, owed("abc1", 60 + n * 20))
+    assert [x["state"][:4] for x in t["items"]] == ["done", "OPEN", "done", "OPEN"]
+    assert _tick(tmp_path, 1000.0 + 4 * 1200, owed("def2", 3))["items"][0]["state"] == "OPEN"

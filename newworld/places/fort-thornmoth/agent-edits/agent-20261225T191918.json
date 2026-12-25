@@ -1,0 +1,1194 @@
+{
+ "save_id": "agent-20261225T191918",
+ "place_id": "fort-thornmoth",
+ "name": "The banks beside the west road are grown over with marsh grass and fern",
+ "at": "2026-12-25T19:19:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOK002QTPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     194065.36,
+     168446.19,
+     642.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27097
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK000PLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     193893.26,
+     168466.1,
+     619.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8905
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK001PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     193684.53,
+     168420.69,
+     581.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2231
+    ],
+    "scale": 0.77,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK002PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     193250.29,
+     168350.03,
+     464.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.445
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK003PLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     194149.83,
+     167800.46,
+     712.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9515
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK004PLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     194317.38,
+     167979.12,
+     700.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2142
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK005PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     193516.76,
+     167991.84,
+     516.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.9952
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK006PLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     193635.48,
+     168009.21,
+     558.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.316
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK007PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194286.07,
+     167817.86,
+     714.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4225
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK008PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     193202.47,
+     168586.45,
+     473.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9817
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK009PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     193565.16,
+     168375.52,
+     539.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.9298
+    ],
+    "scale": 0.76,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK010PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     193739.91,
+     167812.21,
+     706.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.6592
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK011PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194322.12,
+     168539.03,
+     682.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8671
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK012PLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     193386.34,
+     167979.92,
+     479.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3181
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK013PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     193950.34,
+     168036.1,
+     621.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.0254
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK014PLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     193743.13,
+     168488.34,
+     616.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.0903
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK015PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     194001.88,
+     168487.41,
+     645.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3395
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK016PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194306.98,
+     168620.98,
+     696.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6446
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK017PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     193792.76,
+     168029.29,
+     598.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3655
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK018PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     193622.69,
+     168472.9,
+     592.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5854
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK019PLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     193192.04,
+     167930.64,
+     440.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0227
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK020PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     193387.1,
+     168373.2,
+     509.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7248
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK021PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194052.37,
+     168074.53,
+     643.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7009
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK022PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     194247.58,
+     167934.34,
+     702.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3736
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK023PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194219.41,
+     168070.85,
+     658.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7506
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK024PLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     193278.24,
+     167955.01,
+     452.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7682
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK025PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194224.6,
+     168587.38,
+     675.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3593
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK026PLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     193524.89,
+     168462.55,
+     543.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6373
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK027PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     193819.5,
+     167822.43,
+     708.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8558
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK028PLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     193344.13,
+     168630.21,
+     521.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.7528
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK029PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     193867.53,
+     167997.69,
+     636.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9396
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK030PLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     194322.48,
+     167900.92,
+     717.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2298
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK031PLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     194048.56,
+     167817.48,
+     714.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.736
+    ],
+    "scale": 0.79,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK032PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "static",
+    "pos": [
+     194214.12,
+     167860.38,
+     703.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3425
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK033PLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     193904.8,
+     168108.33,
+     602.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.1354
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK034PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194079.34,
+     168477.8,
+     644.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.6935
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKBANK035PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "static",
+    "pos": [
+     194296.86,
+     168082.75,
+     668.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.319
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "the bank beside the west road is grown over, not bare mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-25T19:19:18Z"
+  }
+ ]
+}

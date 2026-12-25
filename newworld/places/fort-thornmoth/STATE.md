@@ -3,7 +3,7 @@
 **What it is.** The Archwardens' toll fort on the road to Thorn, built by the city kit as a kit of its own and taken in from
 `build/fort-thornmoth` at 7a2c6ab3 (namespace `thornmoth`, keys 0F6000 on; staged by `kit_stage` from the kit's own draft).
 
-**Done.** The outside (209 pieces, 508 plants on our ground, fires, night windows, 14 occlusion planes, street squares) and its ground;
+**Done.** The outside (209 pieces, 545 plants on our ground, fires, night windows, 14 occlusion planes, street squares) and its ground;
 four rooms (barracks, bond house, arms store, captain's house with the room over the east gate), their nine doors paired, about 450
 things placed from the builder's lists with goods on solid shelves; five outdoor spaces (yard, toll, west gate, wall walk, jetty); beds
 for all ten people; the gaol (sentence in the dry cell, three gates hung shut under Adept locks); the lent bed; the locked store with

@@ -76,8 +76,10 @@ def measure(veg: list[dict], buildings: list[dict], bases: dict, paths: list[dic
 
 def inside_placed(plant: dict, placed: list[dict], bases: dict) -> bool:
     """A plant whose root is inside a placed thing's whole box (true mesh extent or record bounds, as the build
-    checks) below its top."""
-    return any(geom.stands_in(b, bases, plant["pos"], 1.0) for b in placed)
+    checks) below its top. A tree of the country's own mix on ground the place moved is no such thing: its box is its
+    boughs', and the marsh's plants grow under them as they do under every tree of the world's."""
+    from tools.newworld.place.openpad import BANKS
+    return any(geom.stands_in(b, bases, plant["pos"], 1.0) for b in placed if b.get("layout") != BANKS)
 
 
 def stray(world: list[dict], cleared: set, placed: list[dict], bases: dict, paths: list[dict]) -> list[str]:

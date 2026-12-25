@@ -178,16 +178,22 @@ def unlit(models: list[Path], namespace: str) -> tuple[list[Path], list[Path]]:
 
 
 def relit(derived: Path, namespace: str) -> int:
-    """Every model of a kit that stands outdoors in some place, in a folder of made models, given its glow by night: the
-    last step of whatever writes them (kit_intake `data`, `changed`, `swap`), since a model comes from its kit dark. How
-    many were dark. A room's own windows are not touched: its light is the room's."""
+    """Every model of a kit that stands in some place, in a folder of made models, given its glow: the last step of
+    whatever writes them (kit_intake `data`, `changed`, `swap`), since a model comes from its kit dark. How many were dark.
+    A lamp glows wherever it stands, a hall's hanging bowls too; a window by night only outdoors, since a room's own
+    windows have the room's light."""
     from tools.kits.economy import nifs, textures
     from tools.places.kit_intake import load
     root, table = derived / f"argonia-{namespace}", load()
     from tools.places import variant
-    out = {m[1] for d in variant.place_folders() if (f := d / "spaces/exterior/refs.jsonl").exists() for m in re.finditer(r'"base": ?"([^"]+)"', f.read_text())}
-    near = [m for b in sorted(out & table.keys()) if table[b]["namespace"] == namespace and (m := root / "meshes" / table[b]["model"]).is_file()]
-    lamps, panes_ = unlit(near, namespace)
+    out: dict[str, bool] = {}                  # each base that stands somewhere: whether it stands outdoors
+    for f in (f for d in variant.place_folders() for f in d.glob("spaces/*/refs.jsonl")):
+        for m in re.finditer(r'"base": ?"([^"]+)"', f.read_text()):
+            out[m[1]] = out.get(m[1], False) or f.parent.name == "exterior"
+    near = {m: out[b] for b in sorted(out.keys() & table.keys())
+            if table[b]["namespace"] == namespace and (m := root / "meshes" / table[b]["model"]).is_file()}
+    lamps, _ = unlit(list(near), namespace)
+    _, panes_ = unlit([m for m, outdoors in near.items() if outdoors], namespace)
     lamp, pane = NIGHT.get(namespace, (None, None))
     if panes_:
         for t in (root / "textures").rglob(f"{pane}.dds"):
@@ -199,18 +205,24 @@ def relit(derived: Path, namespace: str) -> int:
     return len(lamps) + len(panes_)
 
 
-def dark(rows: list[dict]) -> list[str]:
-    """The fault of the draft check: a kit's placed models whose lanterns or windows stay dark at night."""
+def dark(rows: list[dict], rooms: list[dict] = ()) -> list[str]:
+    """The fault of the draft check: a kit's placed models whose lanterns (outdoors and in its rooms) or windows
+    (outdoors) stay dark at night."""
     from tools.kits.economy import blocks as K
     from tools.places.kit_intake import load
     table, by = load(), {}
-    for r in rows:
+    outdoors = {r.get("base") for r in rows}
+    windowed = set()
+    for r in [*rows, *rooms]:
         t = table.get(r.get("base"))
         if t and t.get("namespace") in NIGHT and not r.get("removed") and (m := K.model_file(r, table)).is_file():
             by.setdefault(t["namespace"], set()).add(m)
+            if r["base"] in outdoors:
+                windowed.add(m)
     out = []
     for ns, models in sorted(by.items()):
         lamps, panes_ = unlit(sorted(models), ns)
+        panes_ = [m for m in panes_ if m in windowed]
         if lamps or panes_:
             out.append(f"{len(lamps)} lantern models and {len(panes_)} window models of the kit {ns} are dark at night, {(lamps + panes_)[0].stem} the first "
                        f"(python -m tools.places.kit_lights <place> --relight {ns}, then the street blocks again, skill place-kit-intake 5a)")

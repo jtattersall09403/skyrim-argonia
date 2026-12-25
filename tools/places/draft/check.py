@@ -870,13 +870,13 @@ def _plants_on_paving(C):
             for f in kit_plants.footing(rrefs, C.all_bases, "" if room == "exterior" else f" ({room})")]
 
 
-def _models_read(C) -> None:
-    """The kits' models the outdoors stand on, kept as read: whether one is there, and its key from a cache by size and
+def _models_read(rows: list[dict]) -> None:
+    """The kits' models some rows stand on, kept as read: whether one is there, and its key from a cache by size and
     time, are asked without opening it."""
     from tools.places import kit_blocks
     from tools.places.draft import rowcache
     table = kit_blocks.load()
-    for m in {str((table.get(r.get("base")) or {}).get("model") or "").removeprefix("meshes/") for r in C.refs} - {""}:
+    for m in {str((table.get(r.get("base")) or {}).get("model") or "").removeprefix("meshes/") for r in rows} - {""}:
         if "/" in m:
             rowcache.note(kit_blocks.DERIVED / f"argonia-{m.split('/')[1].lower()}" / "meshes" / m)
 
@@ -884,15 +884,16 @@ def _models_read(C) -> None:
 @rule("blocks unseen")
 def _blocks_unseen(C):
     from tools.places import kit_blocks
-    _models_read(C)
+    _models_read(C.refs)
     return kit_blocks.unseen(C.refs)
 
 
 @rule("dark kit lights")
 def _kit_dark(C):
     from tools.places import kit_lights
-    _models_read(C)
-    return kit_lights.dark(C.refs)                 # its lanterns and windows glow by night
+    inside = [r for room, rrefs in C.built.items() if room != "exterior" for r in rrefs]
+    _models_read(C.refs + inside)
+    return kit_lights.dark(C.refs, inside)         # its lamps and windows glow
 
 
 @rule("unpictured")
@@ -910,7 +911,7 @@ def _kits(C):
 @rule("blocks")
 def _blocks(C):
     from tools.places import kit_blocks
-    _models_read(C)
+    _models_read(C.refs)
     return kit_blocks.stale(C.pdir, C.refs)          # its street blocks, drawn from the pieces and models as they are now
 
 
@@ -1333,13 +1334,12 @@ def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[st
 def land_bound(row: dict, place: dict) -> float:
     """The most a land row may change the ground: the source's ground carried (`by` "ground") is bounded by the ground
     stage's cap (the place's `draft.ground_cap`, else ground.CAP); any other row eases the ground under a building, by
-    `fit.patch_max` at most."""
+    `fit.patch_max` at most, but in a kit-built place, where the kit's cap holds for every row."""
     if row.get("by") == "ground":
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
-    from tools.places import kit_banks, kit_ends, kit_land, kit_spikes
-    # the owner's city kit's terrain (kit_ground.py) and what lowers it to its paving and banks: the kit's own cap
-    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_banks.HILL, kit_ends.WHY, kit_land.WHY, kit_land.LEVEL, kit_spikes.WHY)):
+    # in a kit-built place every row cuts or fills the kit's own terrain (its moats, podiums and quays): the kit's cap
+    if row.get("by") == "kit" or place.get("kit"):
         return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
 

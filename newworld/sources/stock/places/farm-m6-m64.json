@@ -40,10 +40,22 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other satchel: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "Weelasha's flatbread, for the ride"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "why": "for the road after dark"
+    }
+   ],
+   "why": "the bag that Meesu Urvyn takes on the cart to Stormhold: what he eats on the way and a torch; the household's money is in its store, Skyrim.esm:098B7E",
    "cites": [
-    "place_wealth:farm-m6-m64"
+    "place_wealth:farm-m6-m64",
+    "place_note:farm-m6-m64/economy"
    ]
   },
   {
@@ -54,10 +66,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "items": [
+    {
+     "item": "ccBGSSSE037-Curios.esl:00082E",
+     "count": 1,
+     "why": "a leaf from the beds by the house, dried"
+    }
+   ],
+   "why": "an end table of the farmhouse with a leaf of the family's own hackle-lo in it; the household's money is in its store, Skyrim.esm:098B7E",
    "cites": [
-    "place_wealth:farm-m6-m64"
+    "place_wealth:farm-m6-m64",
+    "place_give:farm-m6-m64/2"
    ]
   },
   {
@@ -68,8 +87,14 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "leather strips to bind a basket"
+    }
+   ],
+   "why": "an end table of the farmhouse with the strips that Meesu Urvyn mends his baskets with in the evening; the household's money is in its store, Skyrim.esm:098B7E",
    "cites": [
     "place_wealth:farm-m6-m64"
    ]
@@ -82,10 +107,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:09DA01; set dressing stays",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 2,
+     "why": "eel off his own racks"
+    }
+   ],
+   "why": "the end table in the barn, Talzeel-Dal's: he smokes the farm's eels and puts a little by for himself; his money is in his chest, Skyrim.esm:09DA01",
    "cites": [
-    "place_wealth:farm-m6-m64"
+    "place_wealth:farm-m6-m64",
+    "place_note:farm-m6-m64/people"
    ]
   },
   {
@@ -136,6 +168,1032 @@
    "why": "the travellers' chest beside the free mat (place give 6): nobody's, free to take, filled once",
    "cites": [
     "place_give:farm-m6-m64/6"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAYEE95D76DDDPLACE",
+   "space": "KatlasFarm",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Dragonborn.esm:0206E7",
+     "count": 4,
+     "why": "ash yams from the garden"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "ash yams from the garden, in his people's urn: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z"
+   ]
+  },
+  {
+   "ref": "LAY12EB813E59PLACE",
+   "space": "SolitudeStables",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "saltrice for the cart: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "LAYEAD53B2BFBPLACE",
+   "space": "SolitudeStables",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "the catch as it comes in: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY1764EA7500PLACE",
+   "space": "SolitudeStables",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "threshed saltrice, sacked: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY1F085ECF38PLACE",
+   "space": "SolitudeStables",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Dragonborn.esm:0206E7",
+     "count": 4,
+     "why": "ash yams from the garden"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "the hired hand's share of ash yams: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY2A8782085BPLACE",
+   "space": "SolitudeStables",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "the season's saltrice in barrels for the Stormhold cart: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY45D9BE5A11PLACE",
+   "space": "SolitudeStables",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C41",
+     "count": 2,
+     "why": "marshmerrow soup, made from what was cut"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "marshmerrow from the garden beds: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY74C2D7B7A8PLACE",
+   "space": "SolitudeStables",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "the season's saltrice in barrels for the Stormhold cart: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY7CE7D3932BPLACE",
+   "space": "SolitudeStables",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "threshed saltrice, sacked: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAY81557413BBPLACE",
+   "space": "SolitudeStables",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "cut saltrice drying by the smoke hearth: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAYABB6F07338PLACE",
+   "space": "SolitudeStables",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "cut saltrice drying by the smoke hearth: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LAYEA510D2269PLACE",
+   "space": "SolitudeStables",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "threshed saltrice, sacked: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.0FZ7561CQ72QRAEBE8J51FDKY5",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.1HE642B7FV0TD7TE3KP5QVSZNW",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.38MTXC5VJBFHEHJYN98M55JFEM",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.67MNPTF8CAE0R9CNGS72Q3QVEQ",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.6G10MDEJHR48CXBJW5P34JKVHY",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.6XXBV3P6S176RK5AT4K3EZHGWR",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.78ZWZE7AQRT2K229001Q8MZ2PD",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.9EB7ZGHN3DMBC7H3XJVCY68N4Q",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.AGBPYW5R21JT0TRS9X00Y7YRF9",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.AQY95EK71WVJ1PTP0QZMDNS09X",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.DE2SDJJFVAEBZVX68E293MNYNT",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.DK1035RNGDQC5Z64RE9VRW703K",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.ET7NBY2P1CY56KA2AZH2J1R3YZ",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.H0YWN56BS3CPE01NPRWATW4H5G",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LOADBARREL1",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "the loading spot by the cart, where Hist-Deek Fen's gar and the farm's saltrice wait for Stormhold (tie outpost-m6-m66.weir-catch-to-urvyn): saltrice in the barrel: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LOADBARREL2",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "the loading spot by the cart, where Hist-Deek Fen's gar and the farm's saltrice wait for Stormhold (tie outpost-m6-m66.weir-catch-to-urvyn): saltrice in the barrel: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LOADFISH1",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 4,
+     "why": "salted fish from Hist-Deek Fen's gar, for the cart"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "the loading spot by the cart, where Hist-Deek Fen's gar and the farm's saltrice wait for Stormhold (tie outpost-m6-m66.weir-catch-to-urvyn): a basket of the weir catch: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LOADFISH2",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 4,
+     "why": "salted fish from Hist-Deek Fen's gar, for the cart"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "the loading spot by the cart, where Hist-Deek Fen's gar and the farm's saltrice wait for Stormhold (tie outpost-m6-m66.weir-catch-to-urvyn): a basket of the weir catch: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LOADSACK1",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "the loading spot by the cart, where Hist-Deek Fen's gar and the farm's saltrice wait for Stormhold (tie outpost-m6-m66.weir-catch-to-urvyn): saltrice in the sack: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.LOADSACK2",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "the loading spot by the cart, where Hist-Deek Fen's gar and the farm's saltrice wait for Stormhold (tie outpost-m6-m66.weir-catch-to-urvyn): saltrice in the sack: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.MYGVBZV9GTXYNQT946957HN9DJ",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.N52QH8CNKYNFX94Y9JTPBN8TSE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.NJ3NGD6PSAJTM8TGF1TD76JNH0",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.NV4MZKZT5KP5TCT65G5W7Y74PK",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.PYYR88RRNPBKFZWMEXNK59MAWD",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.RWR2ZAWW39JS5BS73KT272TT5D",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "farm-m6-m64.town",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.W2WE5EVET8S9EH5KQA2R76RACD",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.WN073M7S1X6BAJCZFBPBJNA9QX",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.YE12QWWKRR736XKWPEASC0WYY2",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "why": "food: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
    ]
   }
  ],

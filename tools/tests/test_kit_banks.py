@@ -252,3 +252,18 @@ def test_a_crossing_written_before_the_rule_is_owed_and_a_new_one_fails(tmp_path
     assert n == 1 and len(bad) == 1 and "(3,3)" in bad[0]
     bad, n = L.owed("p", tmp_path, [])                           # cured: the row goes, by the command the line gives
     assert n == 0 and "owedlist drop p" in bad[0]
+
+
+def test_a_sheer_shore_is_laid_back_and_no_vertex_crosses_the_water():
+    j, i = np.mgrid[0:20, 0:20]
+    A = np.where(i + j < 18, -16.0, 112.0)                # a slanting lip: its water line is a stair
+    near = np.full(A.shape, 1000.0)
+    spot = j < 12
+    D = B.laid_back(A, near, spot)
+    C = A + D
+    assert ((A < 0) == (C < 0)).all() and (D[A < 0] == 0).all() and (D[~spot] == 0).all() and (D % 8 == 0).all()
+    lip = (i + j == 18) & spot
+    assert (C[lip] == B.LOW).all()                # as far over as the bed is under: the line runs mid-square
+    assert (C[(i + j > 24) & spot] == 112).all()          # the land behind stands
+    assert not B.laid_back(C, near, spot).any()   # a second run finds nothing
+    assert not B.laid_back(A, near * 0, spot).any()       # beside a wall nothing is taken

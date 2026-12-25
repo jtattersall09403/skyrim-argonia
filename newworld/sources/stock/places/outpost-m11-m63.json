@@ -87,6 +87,48 @@
    "cites": [
     "place_note:outpost-m11-m63/people"
    ]
+  },
+  {
+   "ref": "LAY81475140C1PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "outpost-m11-m63.household.exterior",
+   "why": "this morning's eels: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD"
+   ]
+  },
+  {
+   "ref": "LAY8DCB8CA1C8PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "outpost-m11-m63.household.exterior",
+   "why": "what the night lines brought: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
+   ]
   }
  ],
  "loose": [],

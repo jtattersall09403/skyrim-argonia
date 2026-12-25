@@ -240,7 +240,54 @@
     "kind": "city",
     "services": "the design's table (design.md)",
     "day": "most people work indoors in their own house's trade or at a shop, hall or the court; 32 of 90 work outdoors by day at stalls, gates and the quay",
-    "buildings": "61 rooms, each with its household or its workers (design.md)"
+    "buildings": [
+     {
+      "space": "CoastHold",
+      "holds": "store",
+      "why": "a locked crate somebody paid extra to hide, among Soulrest cargo a thief can take"
+     },
+     {
+      "space": "Home14",
+      "holds": "store",
+      "why": "Ma'zahra's road map marks Canebrake Waystation, where bandits have a chest in the upper room"
+     },
+     {
+      "space": "Home30",
+      "holds": "store",
+      "why": "a skill book, Smithing: with his tools"
+     },
+     {
+      "space": "Lodge4",
+      "holds": "store",
+      "why": "his channel chart shows where the bay's wrecks lie; the ferry money, in a locked chest"
+     },
+     {
+      "space": "Lodge5",
+      "holds": "store",
+      "why": "the shared pot, which anyone may cook at; roots, fish and herbs free to whoever eats there"
+     },
+     {
+      "space": "PlaitCabin",
+      "holds": "store",
+      "why": "river pearls and shells for trade, in a lidded basket"
+     },
+     {
+      "space": "Retreat",
+      "holds": "store",
+      "why": "a skill book, Restoration: among her eleven; her letters, in a locked chest"
+     },
+     {
+      "space": "SaltHold",
+      "holds": "store",
+      "why": "iron bars by the ladder, light enough to steal"
+     },
+     {
+      "space": "Vesting",
+      "holds": "store",
+      "why": "the temple's locked offering chest"
+     }
+    ],
+    "about": "61 rooms, each with its household or its workers (design.md)"
    },
    "hostiles": []
   },
@@ -279,8 +326,8 @@
    "space": "Custody",
    "bed": "gideon.LOOK005BQPLACE",
    "marker": [
-    92.05,
-    131.88,
+    58.0,
+    120.0,
     0.43
    ],
    "chests": [

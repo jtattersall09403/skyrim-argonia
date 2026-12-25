@@ -73,7 +73,11 @@ def is_span(p: dict) -> bool:
     if p.get("kind") == "door":          # a plank door is hung in its frame, not laid across a gap
         return False
     words = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
-    return any(w in words for w in SPAN_WORDS)
+    hit = [w for w in SPAN_WORDS if w in words]
+    if hit == ["pier"] and p.get("lo") and p.get("hi"):   # a gate's or a wall's pier is a post: taller than it is long
+        lo, hi = p["lo"], p["hi"]
+        return hi[2] - lo[2] <= max(hi[0] - lo[0], hi[1] - lo[1])
+    return bool(hit)
 
 
 def effect(p: dict) -> bool:
@@ -81,6 +85,7 @@ def effect(p: dict) -> bool:
     return _effect(p)
 
 
+KIT_PART = re.compile(r"ArgoniaKit(?!Townware)")   # a piece of a kit's own building
 FIRE_HOLDS_NOT = re.compile(r"fire|brazier|flame|embers|burning", re.I)
 FIRE_CONTACT = 2.0     # a thing on a fire's logs touches them within this: anything higher hangs over the flames
 
@@ -617,6 +622,10 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
                 on.update(hung_from(S, B))
             if wall_fixed(p) or p.get("kind") == "door":   # a lantern, sconce, window, sign or door: held by the wall it is set in
                 on.update(B.ids[i] for i in B.touching(lo, hi))
+            if KIT_PART.match(str(p.get("edid") or "")):   # a kit's cheek or coping: held by the wall its maker let it into
+                on.update(B.ids[i] for i in B.touching(lo, hi) if B.ids[i] != p["id"]
+                          and KIT_PART.match(str(B.by[B.ids[i]].get("edid") or ""))
+                          and shape.overlap(S, shape.posed(B.by[B.ids[i]])))
             car = (p.get("seat") or {}).get("carrier")   # an egg in its nest, a cup on its tray: held by the carrier it
             for car in ([car] if isinstance(car, str) else car or []):   # rests on, whatever its kind (one id or a
                 if car in by_id:                         # list of them); a sign's rod or beam: by the wall or post

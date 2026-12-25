@@ -32,6 +32,6 @@ def test_the_cooking_stone_under_a_hung_pot_is_no_overlap(monkeypatch):
     from tools.places import check
     from tools.places.draft import fires
     stone = {"id": "s", "space": "R", "pos": [0, 0, 0], "base": fires.STONES}
-    pot, chest = ({"id": i, "space": "R", "pos": [0, 0, 0], "base": b} for i, b in (("pot", "King of the Murkmire.esp:1AD601"), ("chest", "x")))
+    pot, chest = ({"id": i, "space": "R", "pos": [0, 0, 0], "base": b} for i, b in (("pot", "King of the Murkmire.esp:1AD602"), ("chest", "x")))
     monkeypatch.setattr(check, "overlap_pairs", lambda things, states=None: [(stone, pot), (stone, chest)])
     assert [x for x in check.overlap_lines([stone, pot, chest], []) if "stands inside" in x] == ["s stands inside chest"]
