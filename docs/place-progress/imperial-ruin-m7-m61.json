@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-25T00:49:12Z",
- "by": "people ad6072d2f627321f0",
+ "at": "2026-12-25T03:24:49Z",
+ "by": "people and talk",
  "items": {
   "outside": {
    "pct": 95,
@@ -55,6 +55,18 @@
    "none": true,
    "why": "its five scavengers are always hostile, so nobody there talks",
    "at": "2026-12-25T00:49:12Z"
+  },
+  "law": {
+   "none": true,
+   "why": "no one keeps law: a hostile scavengers' camp",
+   "from": "newworld/story/data/db/place_law.jsonl",
+   "at": "2026-12-25T03:24:49Z"
+  },
+  "records": {
+   "pct": 95,
+   "why": "record, people source, stock and promises agree and pass; one hook (the scavenger who wants a witness) is for a later minor quest",
+   "from": "newworld/story/data/db/place_law.jsonl",
+   "at": "2026-12-25T03:24:49Z"
   }
  }
 }

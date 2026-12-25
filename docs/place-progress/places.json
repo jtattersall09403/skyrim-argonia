@@ -21,7 +21,7 @@
  {"id": "outpost-m11-m63", "name": "Highwater", "owner": "the Highwater agent (a367)", "stands": "newworld/sources/own/kit_statics/highwater.json", "kit": [
   {"branch": "build/highwater", "log": "cities/highwater/progress/WORKLOG.md", "item": "outside", "not": "cavern"},
   {"branch": "build/highwater", "log": "cities/highwater/progress/WORKLOG.md", "item": "rooms", "rows": "cavern"}]},
- {"id": "outpost-m6-m66", "name": "Teel-Fen", "owner": "the Teel-Fen agent (a5db)", "stands": "newworld/sources/own/kit_statics/teelfen.json", "kit": [
+ {"id": "outpost-m6-m66", "name": "Hist-Deek Fen", "owner": "the Teel-Fen agent (a5db)", "stands": "newworld/sources/own/kit_statics/teelfen.json", "kit": [
   {"branch": "build/teel-fen", "log": "cities/teel-fen/progress/WORKLOG.md", "item": "outside", "not": "egg house|room of hands"},
   {"branch": "build/teel-fen", "log": "cities/teel-fen/progress/WORKLOG.md", "item": "rooms", "rows": "egg house|room of hands"}]},
  {"id": "nenria", "name": "Nenria", "owner": "the Nenria agent", "kit": []},

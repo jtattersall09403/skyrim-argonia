@@ -1,7 +1,7 @@
 {
  "place": "giovesse",
- "at": "2026-12-25T02:29:43Z",
- "by": "furnishing",
+ "at": "2026-12-25T03:24:49Z",
+ "by": "people and talk",
  "items": {
   "rooms": {
    "pct": 90,
@@ -56,6 +56,12 @@
    "why": "stated as done: its checks found no problem",
    "from": "newworld/places/giovesse/STATE.md:18",
    "at": "2026-12-23T12:00:00Z"
+  },
+  "law": {
+   "none": true,
+   "why": "native law, but nobody keeps it: three poor households and no guard, so no sentence (place-law)",
+   "from": "newworld/story/data/db/place_law.jsonl:55",
+   "at": "2026-12-25T03:24:49Z"
   }
  }
 }
