@@ -9,6 +9,7 @@ import pytest
 from tools.places import bundle as B
 from tools.places import ground_check
 from tools.places import worldparts as W
+from tools.places.draft import check as D
 from tools.tests.test_newworld_lodkeys import grup, rec, sub
 from tools.tests.test_places_bundle import make_bundle
 
@@ -229,3 +230,19 @@ def test_a_split_world_file_is_read_in_the_mainland_alone_by_name(world):
         f.write_bytes(order)
         p = W.read(f, [OWN])
         assert p["cells"] == plain["cells"] and p["world"] == plain["world"] and p["bases"] == plain["bases"], order is split
+
+
+def test_a_stale_ground_bundle_stops_the_draft_check_before_any_rule(world, tmp_path, monkeypatch):
+    f, write = world
+    bundles = tmp_path / "bundles"
+    d = make_bundle(bundles)
+    meta = json.loads((d / "bundle.json").read_text())
+    B.write_json(d / "bundle.json", dict(meta, world=W.stamp(f, [OWN])))
+    monkeypatch.setattr(ground_check, "ESM", f)
+    monkeypatch.setattr(D, "stale_ground", lambda p, real=D.stale_ground: real(p, bundles))
+    fast = lambda p: ["a floats"]                                               # noqa: E731
+    assert D.phases("t", no_build=True, fast=fast) == (["a floats"], "fast")    # fresh: the rules run
+    write(land=b"\x08" * 40)
+    bad, phase = D.phases("t", fast=fast, built=fast)
+    assert phase == "fast" and len(bad) == 1 and "ground.t is stale" in bad[0]
+    assert "1 cell (3,-4)" in bad[0] and "tools.places extract --ground t`" in bad[0]

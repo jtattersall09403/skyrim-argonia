@@ -27,7 +27,9 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
 1. `python3 -m tools.places draft check <place_id> --no-build` after every group of edits: every rule that needs no
    build (ledger, promises, plan, seats, lights, sap, paths, people, the files' canonical text) in seconds. Then
    `draft check <place_id>` PASS: the same fast phase, and only when it is clean the draft built and every build
-   check run.
+   check run. A
+   draft check that stops on a stale ground bundle is answered by running the `extract --ground` command its line
+   gives, then the check again.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved. `python -m tools.places character <place_id>`: ok (the
    record's idea, conflict and arrival, news tellers, services by size, ties across households; a failure goes to
    `place-plan` for the notes, `place-people` for news and ties). `python -m tools.places runner <place_id>`: ok (the
