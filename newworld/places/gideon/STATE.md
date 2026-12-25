@@ -23,12 +23,11 @@ sounds.
 - The ground is never raised at the four causeway road pieces whose walls hang (9GEC1, TZ35X, XJSGS, FHV3F): every
   point that would rise is under water, and 25 of 48 would turn to dry land. The roads lane cures them by spans or piers.
 
-**Waits until the lead says the furnishing method is proved in one Gideon room.**
-Main's 19 findings all wait here, by rule: R29 beds, 17 (a bedroll in Home22, 23, 24, 29, 31, 37, 38, 40, 41, HomeDyer,
-Lodge1 to 4 and 6 to 8: item 1). `life check` adds R33 idle markers, R33 seats and the
-point sounds (item 5).
-1. Every room furnished for its household, the beds first. The bed changes are strokes of an uncommitted look session
-   (`out/places/look/d3cca0be/gideon/session.json`, 46 strokes; copy in `~/.argonia/scratch/gideoncity/session-backup/`).
+**Furnishing: 86 per cent.** Every room is furnished for its household and placed by the furnishing run. Fourteen more were
+filled on 2026-12-25 to or near the middle of Skyrim's own rooms of their kind: the reed lodges 2 to 6, 8 and 9, the Plait Cabin, the
+Retreat, the Vesting Room, Custody, the Smithy, Homes 16 and 24. What stops 90:
+1. The other homes, the bank, the toll houses, the bath and the great halls are still under Skyrim's middle for floor
+   covered; their furniture is written and their runs are under way.
 2. What the containers hold (the baker's loft chest: 15 gold, first tier, owned, unlocked), one shop store of the fifth security level among them (`spread` reads short until then).
 3. The sellers' pitches and goods: the fish court, the Castle Gate court, the Spice market, the arena.
 4. Seams where wall and paving meet the ground (688 bare), the banks by the gates, the streets' own things.

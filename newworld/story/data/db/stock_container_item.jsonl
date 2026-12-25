@@ -151,8 +151,14 @@
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYD8ABB17C13PLACE","item_id":"Skyrim.esm:077E1E","count":2,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:0CEE80","count":1,"why":"the fine linen dress she wove for her own wedding"}
+{"place_id":"gideon","space_id":"Lodge2","ref_id":"LAY87CA310349PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"the catch"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAY36EA219886PLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic, kept dry"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAY36EA219886PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"gideon","space_id":"Lodge4","ref_id":"LAYF7D1A82297PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"gideon","space_id":"Lodge4","ref_id":"LAYF7D1A82297PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
+{"place_id":"gideon","space_id":"Lodge6","ref_id":"LAYC658FE0D6APLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"gideon","space_id":"Lodge8","ref_id":"LAY19598889CBPLACE","item_id":"Skyrim.esm:065C9F","count":2,"why":"the catch"}
+{"place_id":"gideon","space_id":"Lodge9","ref_id":"LAY35796027EBPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"the catch"}
 {"place_id":"gideon","space_id":"RiverCabin","ref_id":"LAY8068619DD4PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY4D3FE2B4C5PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5A6670D8B9PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"clean linen"}
@@ -201,6 +207,7 @@
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:03B97C","count":1,"why":"a silver ring taken from a prisoner and never given back"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:03EADE","count":1,"why":"a restore-health potion, the last of the gaol's stores"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:05ACE3","count":1,"why":"a bar of silver among the gaol's old takings"}
+{"place_id":"giovesse","space_id":"Outshut1","ref_id":"LAY8117F59C7FPLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"giovesse","space_id":"Outshut2","ref_id":"giovesse.9J81BB0SG3XXV5PGZ7H30E755K","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"saltrice flatbread, the household's food"}
 {"place_id":"giovesse","space_id":"Outshut3","ref_id":"giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"eelfin meat for Gideon's gate, with the yams (economy note: eels)"}
 {"place_id":"giovesse","space_id":"Outshut3","ref_id":"giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W","item_id":"Skyrim.esm:07E8B7","count":2,"why":"swamp fungal pods from the castle wall (economy note: herbs)"}
