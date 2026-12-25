@@ -5,11 +5,18 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/coldbrine-marshgate",
-  "commit": "",
+  "commit": "4f749799",
   "namespace": "coldbrine",
   "sections": [
    "coldbrine"
   ],
+  "rooms": {
+   "heads": {
+    "Mine": {
+     "copy_of": "Skyrim.esm/StonehillsMine"
+    }
+   }
+  },
   "why": "built custom for the place with Marshgate Watch beside it, in cities/coldbrine of the kit repository, and taken in by place-kit-intake"
  },
  "similar": [],
