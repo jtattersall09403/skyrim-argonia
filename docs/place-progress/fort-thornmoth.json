@@ -1,12 +1,12 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T16:41:21Z",
+ "at": "2026-12-25T18:07:03Z",
  "by": "place-drafter acbe",
  "items": {
   "furnishing": {
-   "pct": 60,
-   "why": "all four rooms furnished from the kit's own lists, 450 things, 0 owed; the five outdoor spaces wait for the ground",
-   "at": "2026-12-25T05:19:00Z"
+   "pct": 90,
+   "why": "all four rooms measured by the furnishing agent over Skyrim's middle for their kinds; no loose thing falls, nothing hangs on air, 4 buildings each give the player something; yard: 27 pieces of dressing in the court's circle, against 30 in the densest such circle at Fort Sungard and 48 at Fort Neugrad",
+   "at": "2026-12-25T18:07:03Z"
   },
   "people": {
    "pct": 95,
@@ -27,15 +27,14 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "records": {
-   "pct": 95,
-   "why": "every promise passes",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:19",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 100,
+   "why": "20 of 20 promises pass; ten people in the record's race mix (nine Argonians, one Dunmer); all six gives delivered",
+   "at": "2026-12-25T18:07:03Z"
   },
   "law": {
-   "pct": 75,
-   "why": "the cell's bedroll and the jail step wait for the new rooms",
-   "at": "2026-12-24T23:23:56Z"
+   "pct": 100,
+   "why": "the gaol is whole: sentence mark and bunk in the dry cell, way out, both evidence chests, 9 of 9 guards in the fort's crime and guard factions; the gaol step run again changes nothing",
+   "at": "2026-12-25T18:07:03Z"
   },
   "build": {
    "pct": 80,
@@ -45,20 +44,18 @@
   },
   "outside": {
    "pct": 90,
-   "why": "on the branch, not on main yet: read by an inspector with no brief on 25 Dec, its plain faults cured (shrine and pot in the air), the river gate's gap filled; the whole draft check at 0 at 15:54Z",
-   "from": "docs/place-progress/fort-thornmoth.json",
-   "at": "2026-12-25T16:41:21Z"
+   "why": "on main at 0bb1cad890: read by an inspector with no brief on 25 Dec, its plain faults cured, the river gate's gap filled; the Archwardens' banners at the west gate and the dressed lock-up door follow in the next landing",
+   "at": "2026-12-25T18:07:03Z"
   },
   "rooms": {
    "pct": 90,
-   "why": "on the branch, not on main yet: four rooms read by the same inspector; the stairs of all four cleared, every bed and seat reached on foot (kit walk)",
-   "from": "docs/place-progress/fort-thornmoth.json",
-   "at": "2026-12-25T16:41:21Z"
+   "why": "on main at 0bb1cad890: four rooms read by the same inspector; the stairs of all four cleared, every bed and seat reached on foot (kit walk)",
+   "at": "2026-12-25T18:07:03Z"
   },
   "stock": {
-   "pct": 60,
-   "why": "its ten people's possessions and one trader; no containers or goods until its rooms are furnished",
-   "at": "2026-12-24T23:23:56Z"
+   "pct": 100,
+   "why": "27 of 27 household containers have their contents and why, the other two are the gaol's evidence chests; one trader with his list; the stock rules find 0 breaks",
+   "at": "2026-12-25T18:07:03Z"
   },
   "quests": {
    "none": true,
@@ -66,9 +63,9 @@
    "at": "2026-12-24T23:23:56Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "10 of 10 have a whole day; 10 of 10 sleepers have their bed; idle markers 0 of 2; the three averaged",
-   "at": "2026-12-25T12:37:55Z"
+   "pct": 100,
+   "why": "10 of 10 have a whole day, 10 of 10 have their own bed, 31 idle markers against 15 wanted; the life check finds 0 faults",
+   "at": "2026-12-25T18:07:03Z"
   },
   "services": {
    "pct": 100,
@@ -81,9 +78,9 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "5 point sounds against 3 wanted (four fires, one landing); no stretch of the ways in lacks small life by day, so no swarm is owed",
+   "at": "2026-12-25T18:07:03Z"
   }
  }
 }
