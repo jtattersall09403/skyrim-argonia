@@ -205,3 +205,11 @@ def test_a_room_with_nothing_in_it_counts_as_under_the_mark():
     rooms = {"Yard": {"empty": True}}
     text, short = density.table("nowhere", rooms, {"Yard": "home"})
     assert short == ["Yard"] and "| Yard | home | 0% |" in text and rooms["Yard"] == {"empty": True, "like": "home", "under": ["floor", "walls"]}
+
+
+def test_a_room_s_kind_once_settled_is_not_guessed_from_its_name():
+    """Thorn's SaintRoris is a temple: with its run gone from the machine the table read it by its name, as a home."""
+    from tools.places.placing import density
+    assert density.like("nowhere", "SaintRoris", {}, {"like": "temple"}) == "temple"
+    assert density.like("nowhere", "SaintRoris", {"SaintRoris": "hall"}, {"like": "temple"}) == "hall"
+    assert density.like("nowhere", "SaintRoris", {}, None) == "home"

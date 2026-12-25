@@ -338,22 +338,24 @@ GUESS = (("ship's hold", r"wreck|hold$|hull|katariah|barge"), ("flooded ruin", r
 NEAR_MIDDLE = 0.9       # the owner's 90 per cent: a room this near the middle of its kind is done
 
 
-def like(place: str, room: str, said: dict) -> str:
-    """The kind of Skyrim's rooms one of ours is read against: said, or as its run took it, or by its name. Every room has one."""
+def like(place: str, room: str, said: dict, last: dict | None = None) -> str:
+    """The kind of Skyrim's rooms one of ours is read against: said, or as its run took it, or as it was last read, or by its name. Every room has one."""
     if room in said:
         return said[room]
     f = Path.home() / ".argonia/scratch/furnish" / place / room / "taken.json"
     if f.exists() and (got := json.loads(f.read_text()).get("like")):
         return got
+    if last and last.get("like"):       # its run is gone from this machine: a kind once settled is not guessed over
+        return last["like"]
     return next((k for k, w in GUESS if re.search(w, room, re.I)), "home")
 
 
-def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
+def table(place: str, rooms: dict, said: dict, last: dict | None = None) -> tuple[str, list]:
     """(the table of a place's rooms, those not near the middle of their kind in floor covered or walls used)."""
     aim, rows, short = json.loads(OUT.read_text())["kinds"], [], []
     done = []
     for n, r in sorted(rooms.items()):
-        k = like(place, n, said)
+        k = like(place, n, said, (last or {}).get(n))
         r = {"floor_bare": 1.0, "wall_used": 0.0, "furniture_10m2": 0, "small_10m2": 0} if r.get("empty") else r
         cov, want, used, wall = 1 - r["floor_bare"], 1 - aim[k]["floor_bare"][1], r["wall_used"], aim[k]["wall_used"][1]
         under = [w for w, a, b in (("floor", cov, want), ("walls", used, wall)) if a < NEAR_MIDDLE * b]
@@ -379,8 +381,9 @@ def main(argv: list) -> int:
     only = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None
     said = dict(q.split("=") for q in argv[argv.index("--kinds") + 1].split(",")) if "--kinds" in argv else {}
     f = Path.home() / ".argonia/state" / f"furnish-density-{argv[0]}.json"
-    rooms = {**(json.loads(f.read_text()) if only and f.exists() else {}), **ours(argv[0], only)}
-    text, short = table(argv[0], rooms, said)
+    last = json.loads(f.read_text()) if f.exists() else {}
+    rooms = {**(last if only else {}), **ours(argv[0], only)}
+    text, short = table(argv[0], rooms, said, last)
     f.write_text(json.dumps(rooms))
     f.with_suffix(".md").write_text(text)
     print(f"{text.splitlines()[2]}\nnot done: {', '.join(short)}\n{f.with_suffix('.md')}")
