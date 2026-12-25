@@ -294,6 +294,20 @@
 {"place_id":"jal-veesa","space_id":"SeekhatCarpenterHut","ref_id":"King of the Murkmire.esp:1A31F8","item_id":"Skyrim.esm:03B97C","count":1,"why":"modest savings in a ring"}
 {"place_id":"jal-veesa","space_id":"SeekhatFishersHut","ref_id":"King of the Murkmire.esp:1C1C95","item_id":"Skyrim.esm:03B97C","count":1,"why":"modest savings in a ring"}
 {"place_id":"jal-veesa","space_id":"SeekhatTreeminderHut","ref_id":"King of the Murkmire.esp:198D05","item_id":"Skyrim.esm:03B97C","count":1,"why":"modest savings in a ring"}
+{"place_id":"mine-28-m65","space_id":"Hut","ref_id":"LAYEC7E48361CPLACE","item_id":"Dragonborn.esm:0207E6","count":2,"why":"sujamma, from home"}
+{"place_id":"mine-28-m65","space_id":"Hut","ref_id":"LAYEC7E48361CPLACE","item_id":"Skyrim.esm:086993","count":1,"why":"boots for the city, kept for the day that he is called back to it"}
+{"place_id":"mine-28-m65","space_id":"Mine","ref_id":"LAYC0C35B13C5PLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082F","count":1,"why":"an Argonian trident, taken from a digger who came with it"}
+{"place_id":"mine-28-m65","space_id":"Mine","ref_id":"LAYC0C35B13C5PLACE","item_id":"Skyrim.esm:02E4E2","count":2,"why":"petty soul gems"}
+{"place_id":"mine-28-m65","space_id":"Mine","ref_id":"LAYC0C35B13C5PLACE","item_id":"Skyrim.esm:03EADE","count":3,"why":"healing potions laid by for the diggers in the older shaft"}
+{"place_id":"mine-28-m65","space_id":"Mine","ref_id":"LAYC0C35B13C5PLACE","item_id":"Skyrim.esm:05ACE3","count":2,"why":"silver bars: what House Dres's overseers paid for guards with"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAY0E5F1A04A0PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F69","count":1,"why":"a clean shirt"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAY0E5F1A04A0PLACE","item_id":"Here There Be Monsters.esp:053503","count":1,"why":"a flint knife"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAYE1E82FFC05PLACE","item_id":"Skyrim.esm:00000A","count":2,"why":"lockpicks, which she says that she found on the road"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAYE1E82FFC05PLACE","item_id":"Skyrim.esm:02E4E2","count":1,"why":"a petty soul gem taken in payment for a ride to Thorn"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAYE1E82FFC05PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a healing draught for the road"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","item_id":"Skyrim.esm:03EADE","count":2,"why":"healing potions for the road"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","item_id":"Skyrim.esm:05ACE3","count":1,"why":"a silver bar, part of the price of a load of salt"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","item_id":"Skyrim.esm:065A64","count":1,"why":"a cure for poison"}
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"Nyhus.esp:08B74B","item_id":"King of the Murkmire.esp:4CF86F","count":1,"why":"a gilded Ayleid sword laid with the dead king's own things"}
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"Nyhus.esp:08B74B","item_id":"Skyrim.esm:02E4F4","count":1,"why":"a greater soul gem: the Ayleids fed their stones with souls"}
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"Nyhus.esp:08B74B","item_id":"ccBGSSSE037-Curios.esl:000801","count":1,"why":"a flawed Varla stone, the rarest thing an Ayleid hall gives up"}

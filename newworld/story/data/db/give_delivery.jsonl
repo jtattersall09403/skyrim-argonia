@@ -907,12 +907,12 @@
 {"place_id":"mine-25-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a chest under the stage, with the silver of the house)"}
 {"place_id":"mine-25-m68","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: pale quarried stone and iron on the dry ledge)"}
 {"place_id":"mine-25-m68","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a cot in the crew's hut)"}
-{"place_id":"mine-28-m65","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a sealed chest in the walled gallery at the end of the older shaft)"}
-{"place_id":"mine-28-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: an old giant mudcrab in its burrow beside the walled gallery)"}
-{"place_id":"mine-28-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: salt piles along the lowest pan and at the working face)"}
-{"place_id":"mine-28-m65","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron veins in the older shaft)"}
-{"place_id":"mine-28-m65","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs on the lake shore below the slope)"}
-{"place_id":"mine-28-m65","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the strongbox of a salt cart that went into the lake)"}
+{"place_id":"mine-28-m65","give_seq":0,"seq":0,"by":"container","ref_id":"LAYC0C35B13C5PLACE","status":"delivered","why":"the sealed chest at the end of the walled gallery"}
+{"place_id":"mine-28-m65","give_seq":1,"seq":0,"by":"record","status":"delivered","why":"foes.jsonl: the old giant mudcrab in its burrow, at one fixed level"}
+{"place_id":"mine-28-m65","give_seq":2,"seq":0,"by":"ref","ref_id":"mine-28-m65.SALTPAN1PLACE","status":"delivered","why":"salt piles to pick up on the white pan and at the working face"}
+{"place_id":"mine-28-m65","give_seq":3,"seq":0,"by":"ref","ref_id":"mine-28-m65.IRONVEIN1PLACE","status":"delivered","why":"two iron veins in the older shaft"}
+{"place_id":"mine-28-m65","give_seq":4,"seq":0,"by":"record","status":"delivered","why":"foes.jsonl: three mudcrabs on the lake shore, each at one fixed level"}
+{"place_id":"mine-28-m65","give_seq":5,"seq":0,"by":"container","ref_id":"mine-28-m65.CARTBOXPLACE","status":"delivered","why":"the strongbox in the shallows beside the mudcrabs"}
 {"place_id":"mine-5-m64","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Priest's Stone, a necklace of filled Stormhold Crystal whose wearer's wounds close faster, on the arm of the crystal throne)"}
 {"place_id":"mine-5-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant spiders in the gallery behind the timber door)"}
 {"place_id":"mine-5-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the spiders' brood-mother, in the hall that the priests cut)"}

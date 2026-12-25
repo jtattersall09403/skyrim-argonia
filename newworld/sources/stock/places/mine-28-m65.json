@@ -19,9 +19,9 @@
    ]
   },
   {
-   "good": "rice",
+   "good": "saltrice",
    "relation": "needs",
-   "why": "rice comes back on the salt cart",
+   "why": "saltrice comes back on the salt cart",
    "cites": [
     "place_note:mine-28-m65/economy"
    ]

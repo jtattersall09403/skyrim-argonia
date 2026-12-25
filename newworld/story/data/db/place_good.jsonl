@@ -9,6 +9,8 @@
 {"place_id":"helstrom","good_id":"sap","relation":"makes","why":"its market traders sell sap (economy note); a sap-gatherer and the sap and herb seller live here","statement_tier_id":"CANON_EXPLICIT"}
 {"place_id":"imperial-ruin-m25-m85","good_id":"salvage","relation":"trades","why":"smugglers bring goods up the delta and keep them in the cellar (place note: present, economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"imperial-ruin-m7-m61","good_id":"salvage","relation":"trades","why":"the scavengers carry off the post's metal (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"mine-28-m65","good_id":"salt","relation":"makes","why":"brine dried in seven pans and boiled in six more","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"mine-28-m65","good_id":"saltrice","relation":"needs","why":"saltrice comes back on the salt cart","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-29-m66","good_id":"river-fish","relation":"needs","why":"dried fish from Arorha, since the channel gives crabs and little else","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m11-m63","good_id":"river-fish","relation":"makes","why":"Eels are smoked on the first leaf and go up the road to Jal-Veesa's market with Zee-nassa (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m13-m65","good_id":"river-fish","relation":"trades","why":"The cook sells dried fish and salted meat in the barge's hold, where she cooks and sleeps (place note: economy)","statement_tier_id":"EXTRAPOLATED"}

@@ -92,6 +92,9 @@
 {"id":"jal-veesa.household.CormarisFarmhut","place_id":"jal-veesa","home_space":"AltenDockmasterHouse"}
 {"id":"jal-veesa.household.CormarisLabourersHouse","place_id":"jal-veesa","home_space":"SeekhatCarpenterHut"}
 {"id":"jal-veesa.household.CormarisMareinFarmhouse","place_id":"jal-veesa","home_space":"SeekhatFishersHut"}
+{"id":"mine-28-m65.household.Hut","place_id":"mine-28-m65","home_space":"Hut"}
+{"id":"mine-28-m65.household.PanHouse","place_id":"mine-28-m65","home_space":"PanHouse"}
+{"id":"mine-28-m65.household.Shed","place_id":"mine-28-m65","home_space":"Shed"}
 {"id":"outpost-29-m66.household.exterior","place_id":"outpost-29-m66","home_space":"exterior"}
 {"id":"outpost-m11-m63.household.Cavern","place_id":"outpost-m11-m63","home_space":"Cavern"}
 {"id":"outpost-m11-m63.household.exterior","place_id":"outpost-m11-m63","home_space":"exterior"}

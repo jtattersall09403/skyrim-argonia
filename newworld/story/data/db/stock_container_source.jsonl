@@ -648,6 +648,14 @@
 {"place_id":"jal-veesa","space_id":"SeekhatSmithyHut","ref_id":"King of the Murkmire.esp:951860","source_id":"cite-place-wealth-jal-veesa"}
 {"place_id":"jal-veesa","space_id":"SeekhatTreeminderHut","ref_id":"King of the Murkmire.esp:198D05","source_id":"cite-person-jal-veesa-4mc5qnqfymtg1yv6vqe7y2002q"}
 {"place_id":"jal-veesa","space_id":"SeekhatTreeminderHut","ref_id":"King of the Murkmire.esp:198D05","source_id":"cite-place-wealth-jal-veesa"}
+{"place_id":"mine-28-m65","space_id":"Hut","ref_id":"LAYEC7E48361CPLACE","source_id":"cite-place-note-mine-28-m65-present"}
+{"place_id":"mine-28-m65","space_id":"Mine","ref_id":"LAYC0C35B13C5PLACE","source_id":"cite-place-give-mine-28-m65-0"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAY0E5F1A04A0PLACE","source_id":"cite-place-note-mine-28-m65-people"}
+{"place_id":"mine-28-m65","space_id":"PanHouse","ref_id":"LAYE1E82FFC05PLACE","source_id":"cite-place-note-mine-28-m65-people"}
+{"place_id":"mine-28-m65","space_id":"Shed","ref_id":"LAY01CE83D98BPLACE","source_id":"cite-fill-words"}
+{"place_id":"mine-28-m65","space_id":"Shed","ref_id":"LAY01CE83D98BPLACE","source_id":"cite-person-mine-28-m65-h7zq4wne1mxk8rtd5cvb3jyg9p"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","source_id":"cite-place-encounter-mine-28-m65-4"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","source_id":"cite-place-give-mine-28-m65-5"}
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"Nyhus.esp:08B74A","source_id":"cite-place-note-nenria-present"}
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"Nyhus.esp:08B74B","source_id":"cite-place-note-nenria-present"}
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"Nyhus.esp:08B74C","source_id":"cite-place-note-nenria-present"}

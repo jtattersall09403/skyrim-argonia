@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Thorn, 650 m away by diving. <!-- travel_ap
 
 ### Coldbrine Mine
 
-A mine, about 100 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by the overseer of House Ulvarys; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-28-m65 -->
+A mine, about 100 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by the overseer of House Ulvarys; 9 people live there. It is drafted: its place files are in newworld/places/mine-28-m65. <!-- place:mine-28-m65 -->
 
 Less salt is made each month. An old giant mudcrab has dug from the rock hollow into the older shaft, and the brine drains out there. The diggers want their dead brought out. The overseer refuses to open the wall. <!-- place_note:mine-28-m65/present --> Six Argonian diggers are working off Owings, the debts of labour that House Ulvarys bought. The Dunmer overseer and his two hired hands lock them in at night. People walk on the walls, because a muddy foot spoils a pan. <!-- place_note:mine-28-m65/people --> House Dres levelled the slope for saltrice and worked it with slaves. The well was too salt for rice, so they made salt. House Ulvarys took over later. <!-- place_note:mine-28-m65/history -->
 
