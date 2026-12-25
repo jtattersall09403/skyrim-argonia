@@ -214,7 +214,7 @@ def tool(*args: str) -> None:
         from tools.places import timelog
         timelog.count("dotnet_s", int(time.time() - t0))
     if r.returncode:
-        raise SystemExit(f"ArgoniaPlacesBuild {args[0]} failed\n{(r.stdout + r.stderr)[-4000:]}")
+        raise SystemExit(f"ArgoniaPlacesBuild {args[0]} failed\n{(r.stdout + r.stderr)[-4000:]}{crash_line(r.stderr)}")
     if r.stdout.strip():
         log(r.stdout.strip())
 
@@ -519,6 +519,12 @@ class NeighbourFailed(RuntimeError):
 
 PLAN_FAILED = "PLAN FAILED "     # `PLAN FAILED <place>: <its error>`: the line a failed plan ends with (set_aside reads it)
 NEIGHBOUR_RC = 3                 # the build's exit when the place that failed is one it did not name
+
+
+def crash_line(said: str) -> str:
+    """The line a dotnet crash is said in, put last: its long stack pushed it out of every tail (2026-12-25)."""
+    got = [x.strip() for x in said.splitlines() if "xception: " in x or x.startswith("Unhandled exception")]
+    return "".join(f"\n{x[:600]}" for x in dict.fromkeys(got[:3]))
 
 
 def error_line(e: BaseException) -> str:
@@ -3714,6 +3720,14 @@ def _read_json(f: Path):
         return None
 
 
+def of_these_files(q: str, root: Path, sh: Path) -> None:
+    """Drops a neighbour's plan made of other files than it has now: its ground and mesh would be read as they no longer
+    are. Asked before a draft check counts who is to be planned (2026-12-25: Thorn's old plan counted as standing, was
+    dropped after, and Ysan's write found none)."""
+    if (sh / "plan.json").exists() and _read_json(sh / "files.json") != built_files(root / q):
+        (sh / "plan.json").unlink()
+
+
 def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
     """The named places and every member of their navmesh groups whose plan here no longer stands on the world file
     (world_stands), or who has none here nor on main: such a member is planned in this run too, asked before the long
@@ -3758,8 +3772,7 @@ def beside(out: Path, root: Path, ids: list[str]) -> list[str]:
         if not any(abs(x - a) <= r and abs(y - b) <= r for x, y in cells[q] for a, b in mine):
             continue
         sh = out / "shards" / q
-        if (sh / "plan.json").exists() and _read_json(sh / "files.json") != built_files(root / q):
-            (sh / "plan.json").unlink()   # of other files: its ground would be compared as it no longer is
+        of_these_files(q, root, sh)
         unnamed_from_elsewhere(q, root, out, ids)
         if (sh / "plan.json").exists() and world_stands(q, sh) and not membership_moved(q, root, sh):
             continue
@@ -3916,6 +3929,10 @@ def main(argv: list[str]) -> int:
         print("a place on an isle cannot be built into the layer plugin yet: " + ", ".join(isle), file=sys.stderr)
         return 2
     if a.places:
+        if a.alone and alone_here(a):
+            from tools.places import navgroup
+            for q in {q for p in ids for q in navgroup.group(p, root, NAV_RING)} - set(ids):
+                of_these_files(q, root, out / "shards" / q)
         ids = with_stale_members(out, root, list(ids))
         if a.alone and alone_here(a):
             ids = beside(out, root, ids)
@@ -4036,6 +4053,7 @@ def main(argv: list[str]) -> int:
         report["write_skipped"] = True
     else:
         wkp.unlink(missing_ok=True)
+        __import__("tools.places.outlink", fromlist=["own_plugin"]).own_plugin(ROOT)
         tool("write", str(esp), str(WORLD_ESM), "--ids", str(copy_ids), *kept, *shards)
         # no quadrant written with an alpha layer that weighs nothing (a hard square in the far terrain and the map)
         from tools.newworld.world import groundtex as _gtx

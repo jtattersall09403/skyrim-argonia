@@ -32,6 +32,19 @@ def test_a_member_with_no_plan_anywhere_is_planned_first_not_missed_at_the_write
     assert B.with_stale_members(tmp_path, tmp_path, ["thorn"]) == ["thorn"]
 
 
+def test_a_neighbours_plan_of_other_files_is_dropped_before_the_members_are_counted(tmp_path, monkeypatch):
+    sh = tmp_path / "shards/thorn"
+    sh.mkdir(parents=True)
+    (sh / "plan.json").write_text("{}")
+    (sh / "files.json").write_text('{"refs": "old"}')
+    monkeypatch.setattr(B, "built_files", lambda d: {"refs": "old"})
+    B.of_these_files("thorn", tmp_path, sh)
+    assert (sh / "plan.json").exists()
+    monkeypatch.setattr(B, "built_files", lambda d: {"refs": "new"})
+    B.of_these_files("thorn", tmp_path, sh)
+    assert not (sh / "plan.json").exists()
+
+
 def test_a_neighbours_plan_leaves_this_places_navmesh_inputs(tmp_path, monkeypatch):
     """2026-12-20: planning South Watch's inputs in Giovesse's build left NAV_INPUTS as South Watch's, and Giovesse's
     stored navinputs.pkl held them."""
@@ -47,3 +60,8 @@ def test_a_neighbours_plan_leaves_this_places_navmesh_inputs(tmp_path, monkeypat
     B.NAV_INPUTS[0] = {"touched": ["mine"]}
     assert B.neighbour_inputs("south", tmp_path, tmp_path) == {"touched": ["theirs"]}
     assert B.NAV_INPUTS[0] == {"touched": ["mine"]}
+
+
+def test_a_crash_of_the_writer_ends_with_what_it_was():
+    said = "Unhandled exception. System.IO.IOException: gone\n" + "   at A.B()\n" * 200
+    assert B.crash_line(said) == "\nUnhandled exception. System.IO.IOException: gone" and B.crash_line("fine\n") == ""

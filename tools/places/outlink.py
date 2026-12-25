@@ -103,6 +103,21 @@ def ensure(root: Path) -> Path:
     return out
 
 
+def own_plugin(root: Path, name: str = "Argonia.esp") -> None:
+    """A worktree that has not built our own plugin takes a copy of the main tree's before the places are written: the
+    write masters it when a plan holds a record of it (Thorn's court mage), and six lanes had linked it by hand
+    (2026-12-25: Ysan's draft check wrote Thorn beside it and crashed). A copy, since the lane's own build writes there."""
+    import os
+    import shutil
+    main, f = main_tree(root), root / "out" / name
+    if main is None or f.exists() or f.is_symlink() or not (main / "out" / name).exists():
+        return
+    f.parent.mkdir(exist_ok=True)
+    half = f.with_name(f".{name}.{os.getpid()}")
+    shutil.copy2(main / "out" / name, half)
+    half.replace(f)
+
+
 def place_out(out: Path, pid: str) -> Path:
     """The out/ whose built check stands for this tree's place: this tree's own when it built the place, else the
     main tree's (a worktree's `out` is <tree>/out). Judged by content either way (handover.current_check)."""

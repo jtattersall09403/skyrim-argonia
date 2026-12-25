@@ -60,7 +60,7 @@ def split(found: list[str], ids: set[str], base) -> tuple[list[str], list[str]]:
     """(this branch's, main's): `base()` gives the merge base's findings, asked only when some could be main's."""
     from tools.places import lanecheck as L
     word = re.compile(r"[\w.]+")
-    ours = [f for f in found if ids & set(word.findall(f)) or f.startswith("build failed")]
+    ours = [f for f in found if ids & set(word.findall(f)) or f.startswith("build failed")]   # a neighbour's own failure is set aside before this
     rest = [f for f in found if f not in ours]
     mine, mains = L.attribute(rest, base()) if rest else ([], [])
     return ours + mine, mains

@@ -131,3 +131,15 @@ def test_mains_stale_check_of_a_place_the_lane_did_not_touch_is_mains_to_owe(tmp
     (out / "places/shards/p/check.json").write_text("{}")
     assert not handover.main_owes(wt, out, "p", base="main")          # the lane built it: judged as its own
     assert not handover.main_owes(main, main / "out", "p", base="main")   # main's own gate never excuses itself
+
+
+def test_a_lane_that_built_no_plugin_of_ours_takes_a_copy_of_mains_and_its_own_stands(tmp_path):
+    main, wt = _tree(tmp_path)
+    outlink.own_plugin(wt)                                   # main has none: nothing to take
+    (main / "out" / "Argonia.esp").write_bytes(b"main")
+    outlink.own_plugin(wt)
+    f = wt / "out" / "Argonia.esp"
+    assert f.read_bytes() == b"main" and not f.is_symlink()
+    f.write_bytes(b"lane")
+    outlink.own_plugin(wt)
+    assert f.read_bytes() == b"lane" and (main / "out" / "Argonia.esp").read_bytes() == b"main"
