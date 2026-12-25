@@ -10,6 +10,8 @@ adds to `land.jsonl` the rows that lower the hill to a bank rising from the shor
 as a bank's does: nothing under the water, nothing within APRON of a piece, and no land raised. A crest beside the water
 (land over CREST higher than both of two opposite neighbours) is one spike or a thin dyke, which a player sees as a shard
 with its paint drawn out in streaks: with `--write` it is worn down with the shore about it, to 128 units from a piece.
+A strip of low land no wider than two vertices between two waters, left by our own ground changes, is taken under them:
+its edge is a zigzag. Where the province has such a strip itself it is left: no water line of the province moves.
 Each cell goes to the place that writes it already, else to the first place named. Exit 1 while a group of LEFT or more
 or a crest stands."""
 from __future__ import annotations
@@ -26,6 +28,7 @@ from tools.places.kit_intake import ROOT, UNITS, load
 from tools.places.kit_land import patched
 
 STEP, WATER = 128.0, -14.0
+ROUNDS = 12
 STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
 CREST, SHORE = 48.0, 384.0
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
@@ -102,6 +105,26 @@ def worn(A: np.ndarray, near: np.ndarray) -> np.ndarray:
     return np.minimum(np.round((C - A) / 8) * 8, 0)
 
 
+def slivers(A: np.ndarray, near: np.ndarray, ours: np.ndarray) -> np.ndarray:
+    """The change that takes a strip of low land no wider than two vertices, water on both sides, under that water. Its shore
+    follows the squares of the land mesh, so from beside it a player sees a dark zigzag across the water. Only where our
+    own changes made the strip (`ours`)."""
+    dry, C = A >= WATER, A.copy()
+    P, (h, w) = np.pad(dry, 2, constant_values=True), A.shape
+    at = lambda y, x: ~P[2 + y:2 + y + h, 2 + x:2 + x + w]
+    thin = np.zeros(A.shape, bool)
+    for y, x in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        a, b = at(y, x), at(-y, -x)
+        thin |= a & b
+        if not x * y:                       # two abreast; on a slant one square is already 180 units
+            thin |= a & at(-2 * y, -2 * x) | b & at(2 * y, 2 * x)
+    hit = ours & thin & dry & (A <= CREST) & (near >= STEP) & (near < REACH)
+    for j, i in np.argwhere(hit):
+        round_ = A[max(j - 2, 0):j + 3, max(i - 2, 0):i + 3]
+        C[j, i] = min(float(np.median(round_[round_ < WATER])), WATER - 26)
+    return np.minimum(np.round((C - A) / 8) * 8, 0)
+
+
 def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
     """(heights, units to the nearest kit piece, first column, first row, cell -> its place) round the places."""
     from scipy import ndimage as nd
@@ -162,10 +185,21 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(found)} steep groups at the kit's foot, {sum(len(q) >= LEFT for q in found)} of them cliffs ({LEFT} squares or more)")
     sharp = np.argwhere(crests(A, near)[1])
     print(f"{len(sharp)} crests at the water's edge" + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in sharp[:6]))
-    if not a.write or not (found or len(sharp)):
-        return int(bool(len(sharp)) or any(len(q) >= LEFT for q in found))
+    ours = np.zeros(A.shape, bool)
+    for (x, y), d in patched(places)[0].items():
+        if d and 0 <= y - y0 < A.shape[0] and 0 <= x - x0 < A.shape[1]:
+            ours[y - y0, x - x0] = True
+    thin = np.argwhere(slivers(A, near, ours))
+    print(f"{len(thin)} vertices of thin low strips between two waters" + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in thin[:6]))
+    if not a.write or not (found or len(sharp) or len(thin)):
+        return int(bool(len(sharp)) or bool(len(thin)) or any(len(q) >= LEFT for q in found))
     D = graded(A, pick, near) if any(len(q) >= LEFT for q in found) else np.zeros(A.shape)
-    D += worn(A + D, near)
+    for _ in range(ROUNDS):                 # a strip taken under leaves the one beside it thin, or a crest: until none is left
+        step = worn(A + D, near)
+        step += slivers(A + D + step, near, ours | (D + step != 0))
+        if not step.any():
+            break
+        D += step
     after = groups(A + D, near)[1]
     print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
           f"{max(map(len, after), default=0)} squares, and {int((left := crests(A + D, near)[1]).sum())} crests")

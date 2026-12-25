@@ -47,3 +47,20 @@ def test_a_bank_never_takes_in_a_cell_no_place_carries():
     assert beyond == 1 and dict(cells) == {(0, 0): {(5, 5): -8.0}}
     cells, beyond = B.by_cell(D, 0, 0, {(0, 0), (1, 0)})
     assert not beyond and cells[0, 0][5, 32] == cells[1, 0][5, 0] == -8.0
+
+
+def test_a_thin_low_strip_between_two_waters_goes_under_and_an_island_or_a_quay_stays():
+    A, near = np.full((40, 40), -100.0), np.full((40, 40), 900.0)
+    A[5:20, 10:12] = 8.0                                 # two vertices wide, just over the water
+    for k in range(10):
+        A[25 + k, 20 + k] = 16.0                         # one wide, on the slant: the zigzag
+    A[5:10, 25:31] = 16.0                                # an island a player can stand on
+    A[30:38, 5] = 16.0
+    near[30:38, 5] = 0.0                                 # a quay's own ground
+    A[2, 30:38] = 8.0                                    # the province's own strip
+    ours = np.ones(A.shape, bool)
+    ours[:4] = False
+    D = B.slivers(A, near, ours)
+    now = A + D
+    assert D.max() <= 0 and (now[6:19, 10:12] < B.WATER).all() and all(now[25 + k, 20 + k] < B.WATER for k in range(10))
+    assert (D[6:9, 26:30] == 0).all() and (D[30:38, 5] == 0).all() and (D[:4] == 0).all()

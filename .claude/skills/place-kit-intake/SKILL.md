@@ -469,9 +469,11 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or
    upwards, and wears down the crests at the water (one vertex or a thin dyke over its neighbours), which a player sees
-   as shards with their paint drawn out in streaks; without `--write` it is the check (no group of 16 squares over 45
-   degrees, no crest). Run it before the walking mesh, move the plants that stood on the lowered ground down with it, then
-   look at each bank a road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at
+   as shards with their paint drawn out in streaks, and takes under the water the strips one or two vertices wide that the
+   place's own ground left between two waters, whose shore is a dark zigzag from beside it (a strip the province has itself
+   stays); without `--write` it is the check (no group of 16 squares over 45 degrees, no crest, no such strip). Run it before
+   the walking mesh, then steps 9 and 10 again for the plants that stood on the lowered ground, and look at each bank a
+   road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at
    the edge and grass above it (`look <place> paint`, clear of the roads).
 6. Compare LAND.npz with our live ground before the run, corner to corner: a kit drawn on an older ground lacks a hill or a
    bank of ours, and its road can end in one. The patch falls from the kit's feet to our ground (`--band` widens the fall where
