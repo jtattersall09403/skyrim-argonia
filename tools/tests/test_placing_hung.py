@@ -100,3 +100,21 @@ def test_a_frame_its_builder_made_holds_its_pot_and_is_never_brought(monkeypatch
     assert hung.faults([dict(id="p", base=POT, pos=[0, 0, 0], rot=[0, 0, 0]), frame], [[0, 0, -10]]) == []
     monkeypatch.setattr(hung, "frames", lambda: {POT: [ours]})
     assert hung.over(room(), POT, FIRE, 0.0) is None
+
+
+def test_a_lantern_skyrim_stands_on_tables_is_held_by_its_table_and_a_carried_one_is_its_makers(monkeypatch):
+    from tools.places import layout
+    from tools.places.placing.geom import box
+    lamp = "Skyrim.esm:02D847"
+
+    def b(lo, hi):
+        return np.asarray(box(*lo, *hi), float).reshape(-1, 3, 3)
+    looks = {lamp: b((-.15, -.15, 0), (.15, .15, .6)), "herbs": b((-.1, -.1, -.6), (.1, .1, 0)), "table": b((-1, -1, 0), (1, 1, .8))}
+    monkeypatch.setattr(hung, "hanging", lambda: {lamp: "candle lantern", "herbs": "drying herbs"})
+    monkeypatch.setattr(hung, "measured", lambda base: base)
+    monkeypatch.setattr(hung, "_reach", lambda base: 100.0)
+    monkeypatch.setattr(layout, "world_tris", lambda r, base: looks[base] + np.array(r["pos"]) / 70)
+    table = dict(id="t", base="table", pos=[0, 0, 0])
+    assert hung.untied([table, dict(id="a", base=lamp, pos=[0, 0, 56.0])]) == []
+    assert [i for i, _ in hung.untied([table, dict(id="a", base=lamp, pos=[0, 0, 100.0]), dict(id="h", base="herbs", pos=[50.0, 0, 150.0])])] == ["a", "h"]
+    assert hung.untied([table, dict(id="h", base="herbs", pos=[0, 0, 150.0], src="mod:1")]) == []

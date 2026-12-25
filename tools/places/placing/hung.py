@@ -148,6 +148,7 @@ def _middle(base: str) -> tuple:
 
 
 TIED = 0.12         # m: what a thing hangs from is this near its highest point, over it or about it
+STANDS = {"Skyrim.esm:02D847"}   # hung or stood: of the candle lantern's 1,173 placements in Skyrim.esm's rooms 347 hang and 818 stand on a table or a floor
 FAN = np.array([[0, 0, 1.0]] + [[np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)] for e in np.radians([0, 15, 35, 55, 75]) for a in np.radians(range(0, 360, 20))])
 NEAR = 700.0        # units: another piece whose origin is farther off than its own reach and this cannot hold it
 
@@ -164,14 +165,15 @@ def hanging() -> dict:
 
 
 def untied(rows: list) -> list:
-    """Every thing of these placed rows made to hang with nothing over or about its highest point, by the real triangles."""
+    """Every thing of these placed rows made to hang with nothing over or about its highest point, by the real triangles; one
+    Skyrim also stands down (STANDS) is held by what is under it too."""
     from scipy.spatial import cKDTree
 
     from tools.places import layout
 
     from .geom import Rays
     over = hanging()
-    mine = [r for r in rows if r["base"] in over]
+    mine = [r for r in rows if r["base"] in over and not r.get("src")]       # a carried thing hangs where its maker hung it
     if not mine:
         return []
     out, at = [], np.array([r["pos"] for r in rows], float)
@@ -192,12 +194,18 @@ def untied(rows: list) -> list:
             continue
         p = T.reshape(-1, 3)
         tip = p[p[:, 2] > p[:, 2].max() - 0.02].mean(0)
+        low, high = p.min(0), p.max(0)
+        foot = np.array([[x, y, low[2]] for x in np.linspace(low[0], high[0], 5)[1:4] for y in np.linspace(low[1], high[1], 5)[1:4]]) if r["base"] in STANDS else None
         held = False
         for i in sorted({*tree.query_ball_point(at[k], NEAR), *big}, key=lambda i: float(np.linalg.norm(at[i] - at[k]))):
             q = tris(i) if i != k and np.abs(at[i] - at[k]).max() < _reach(rows[i]["base"]) * (rows[i].get("scale") or 1.0) * 1.8 + 250 else None
             if q is None:
                 continue
             lo, hi = q.min(1), q.max(1)
+            if foot is not None and len(u := q[((lo < foot.max(0) + 0.15) & (hi > foot.min(0) - 0.15)).all(1)]) and float(
+                    Rays(u).cast(foot + [0, 0, 0.14], np.repeat([[0, 0, -1.0]], len(foot), 0), 0.22)[0].min()) <= 0.22:
+                held = True
+                break
             q = q[((lo < tip + 0.5) & (hi > tip - 0.5)).all(1)]
             if not len(q):
                 continue
@@ -227,12 +235,18 @@ def main(argv: list[str]) -> int:
     """Every space of a place read; the hits said by room and row."""
     from tools.places.draft import fires
     from tools.places.draft_bundle import catalogue
-    root, bases, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", catalogue(), 0
+    root, bases, hits, blind = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", catalogue(), 0, []
     for f in sorted(root.glob("*/refs.jsonl")):
         rows = [r for r in map(json.loads, f.read_text().splitlines()) if r.get("pos") and r.get("base") and not r.get("removed")]
         flames = [r["pos"] for r in rows if fires.is_flame(r, bases)]
-        for i, why in [*faults(rows, flames), *untied(rows)]:
+        loose, space = untied(rows), f.with_name("space.json")
+        if loose and space.exists() and json.loads(space.read_text()).get("copy_of"):      # a source's room: its own tables and beams are in no row of ours
+            blind += [f"{f.parent.name} {i}" for i, _ in loose]
+            loose = []
+        for i, why in [*faults(rows, flames), *loose]:
             hits += 1
             print(f"{f.parent.name} {i}: {why}", flush=True)
+    if blind:
+        print(f"{argv[0]}: {len(blind)} in a source's rooms, whose own pieces no row holds: look at each: {', '.join(blind)}")
     print(f"{argv[0]}: {hits} made to hang with nothing it hangs from")
     return 1 if hits else 0

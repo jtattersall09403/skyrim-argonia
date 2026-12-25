@@ -88,7 +88,9 @@ and the people's beds are given again (`place-npcs`).
   lantern, herbs, a basket or a net from the beam or the roof, on a cord where that is high; a cooking pot from its spit
   or stand, the frame's feet on the hearth's stones, the bowl over the flame, its cook's feet on the floor before it
   (`hung.json`, the frames Skyrim's own pots hang from). Where a room has nothing to hang it from it is not placed, and
-  its row says so. `python -m tools.places.placing hangs <place>` reads a place's files for any that is not held;
+  its row says so. The candle lantern alone may also stand on a table or the floor, as it does in most of Skyrim's rooms.
+  `python -m tools.places.placing hangs <place>` reads a place's files for any that is not held, and lists apart those in
+  a source's rooms, whose own beams no row holds: look at a still of each;
 - where on a top goods may lie: only where the shelf, sill or basket is solid under what is drawn, since the game holds a
   loose thing by nothing else. A kit's shelf is solid board by board, as Skyrim's are (`place-kit-intake`): where a run
   says that things fall from it, the shelf's collision is cured in its kit and the room is placed again. A room thinned
