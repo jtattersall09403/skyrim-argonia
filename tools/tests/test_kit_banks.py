@@ -38,3 +38,12 @@ def test_a_spike_and_a_thin_dyke_at_the_water_are_worn_down_and_a_mound_is_left(
     D = B.worn(A, near)
     assert D.max() <= 0 and not B.crests(A + D, near)[1].any()
     assert (A + D)[10, 10] < 20 and ((A + D)[21:29, 20] < 40).all() and D[10, 30] == 0
+
+
+def test_a_bank_never_takes_in_a_cell_no_place_carries():
+    D = np.zeros((40, 40))
+    D[5, 5] = D[5, 32] = -8.0                # inside cell 0,0; on the edge it shares with 1,0
+    cells, beyond = B.by_cell(D, 0, 0, {(0, 0)})
+    assert beyond == 1 and dict(cells) == {(0, 0): {(5, 5): -8.0}}
+    cells, beyond = B.by_cell(D, 0, 0, {(0, 0), (1, 0)})
+    assert not beyond and cells[0, 0][5, 32] == cells[1, 0][5, 0] == -8.0

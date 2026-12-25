@@ -129,6 +129,21 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
     return A, nd.distance_transform_edt(~own) * STEP, int(lo[0]), int(lo[1]), {c: v[0] for c, v in held.items()}
 
 
+def by_cell(D: np.ndarray, x0: int, y0: int, carried: set) -> tuple[dict, int]:
+    """({cell: {(row, column): change}}, vertices left out). A vertex on an edge is written in every cell that shares it or in none,
+    so no crack opens; and in none where one of them is a cell no named place carries."""
+    cells, beyond = defaultdict(dict), 0
+    for j, i in np.argwhere(D):
+        X, Y = int(i) + x0, int(j) + y0
+        on = [(cx, cy) for cx in {X // 32, (X - 1) // 32} for cy in {Y // 32, (Y - 1) // 32}]
+        if not carried.issuperset(on):
+            beyond += 1
+            continue
+        for cx, cy in on:
+            cells[cx, cy][Y - cy * 32, X - cx * 32] = float(D[j, i])
+    return cells, beyond
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places.kit_banks", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -153,12 +168,10 @@ def main(argv: list[str] | None = None) -> int:
     after = groups(A + D, near)[1]
     print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
           f"{max(map(len, after), default=0)} squares, and {int((left := crests(A + D, near)[1]).sum())} crests")
-    cells: dict = defaultdict(dict)
-    for j, i in np.argwhere(D):
-        X, Y = int(i) + x0, int(j) + y0
-        for cx in {X // 32, (X - 1) // 32}:
-            for cy in {Y // 32, (Y - 1) // 32}:
-                cells[cx, cy][Y - cy * 32, X - cx * 32] = float(D[j, i])
+    carried = set(held) | {(int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)) for p in places for r in K.rows_of(p)}
+    cells, beyond = by_cell(D, x0, y0, carried)
+    if beyond:
+        print(f"{beyond} vertices left as they are: they lie on a cell none of these places stands in, which a bank alone never takes in")
     for p in places:
         mine = [json.dumps({"cell": list(c), "verts": [[r, k, d] for (r, k), d in sorted(v.items())], "by": "agent", "why": WHY})
                 for c, v in sorted(cells.items()) if held.get(c, places[0]) == p]
