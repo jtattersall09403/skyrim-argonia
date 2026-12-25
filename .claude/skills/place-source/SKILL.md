@@ -46,8 +46,11 @@ to 8 run far enough to grade one).
      gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
      nothing Nordic in it.
    - **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
-     pieces and their ids, its cost and how to take it. One that already looks right for this country is placed as it is
-     (its pieces are statics of ours, set by hand like any other). Where none fits, make one: sculpt it with
+     country, its pieces and their ids, its cost and how to take it. Pick the row that says this country, look at its picture
+     beside the place's study, and place its pieces as they are, by hand like any other static: runs end to end where `ends`
+     says, turned up to 20 degrees at a joint; banks and boulders set into what stands beside them; an end or a corner
+     where a run stops; the ground brought up behind the top edge and down to the foot (`cities/rocks/use/<kit>.md` in the
+     kit repository, half a page with pictures). Where none fits, make one: sculpt it with
      `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
      and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
      start of its models' names in `models`), so that the next place finds it.
