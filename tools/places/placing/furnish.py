@@ -610,11 +610,14 @@ def wares(r: dict, sold: list, named: list) -> list:
 
 
 def stood_in_the_way(faults: dict, rows: list) -> dict:
-    """{a thing: what of} for what may be left out and stands where people use a piece the room cannot do without. A table others
-    are said to stand by or to lie on is no loose end: its chairs and its goods would go with it."""
+    """{a thing: what of} for what may be left out and stands where people use a piece the room cannot do without. A piece
+    with no `pose` was never in its builder's own check: a table written in afterwards gives way as a basket does, and
+    nothing of his gives way to it. A piece others are said to stand by or to lie on is no loose end: its chairs and its
+    goods would go with it."""
     named = {n for r in rows for v in (r.get("put") or {}).values() for n in (v if isinstance(v, list) else [v]) if isinstance(n, str) and n != r["id"]}
-    free = {r["id"] for r in rows if not r.get("must") and r.get("role") in ("goods", "dressing", "store") and r["id"] not in named}
-    return {i: at for at, w in faults.items() for i in re.findall(r": ([\w-]+)", w) if i in free}
+    late = {r["id"] for r in rows if not r.get("must") and not r.get("pose")}
+    free = ({r["id"] for r in rows if not r.get("must") and r.get("role") in ("goods", "dressing", "store")} | late) - named
+    return {i: at for at, w in faults.items() for i in re.findall(r": ([\w-]+)", w) if i in free and (at not in late or i in late)}
 
 
 def looked_down_on(base: str) -> bool:

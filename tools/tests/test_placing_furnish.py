@@ -399,6 +399,10 @@ def test_what_may_be_left_out_gives_way_to_a_work_place():
     assert furnish.stood_in_the_way(said, rows) == {"coal-goods": "anvil"}
     chair = [*rows, {"id": "chair", "role": "seat", "put": {"at": "coal-goods", "side": "front"}}]        # what others stand by stays
     assert furnish.stood_in_the_way(said, chair) == {}
+    # a table written in after the builder's own check gives way to his chest, and his shelf never gives way to it
+    rows = [{"id": "chest", "role": "container", "must": True, "pose": [0]}, {"id": "shelf", "role": "store", "pose": [0]}, {"id": "late", "role": "table"}]
+    assert furnish.stood_in_the_way({"chest": "nobody has the 0.91 m to stand at it (-y: late)"}, rows) == {"late": "chest"}
+    assert furnish.stood_in_the_way({"late": "nobody has the 0.91 m to stand at it (-y: shelf)"}, rows) == {}
 
 
 def test_a_shelf_of_pots_stays_one_of_pots_and_no_bottle_is_sold_off_the_floor(monkeypatch):
