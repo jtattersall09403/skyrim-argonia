@@ -1,0 +1,140 @@
+{
+ "save_id": "agent-20261225T060004",
+ "place_id": "outpost-29-m66",
+ "name": "the wardens' stew pot hung over their own hearth",
+ "at": "2026-12-25T06:00:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5BAFFA9072PLACE",
+    "base": "Skyrim.esm:1010B3",
+    "kind": "furniture",
+    "pos": [
+     204249.34,
+     147628.08,
+     559.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.722
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WardensHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wardens' stew pot, over the clay hearth: anyone may cook in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T06:00:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5BAFFA9072PLACEL",
+    "base": "Skyrim.esm:0AF8BA",
+    "kind": "light",
+    "pos": [
+     204279.27,
+     147648.76,
+     604.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:1010B3 carries where the game places it",
+    "layout": "WardensHouse",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T06:00:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB940985E2PLACE",
+    "base": "Skyrim.esm:1018E3",
+    "kind": "clutter",
+    "pos": [
+     204283.75,
+     147659.74,
+     573.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.722
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WardensHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T06:00:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB940985E2PLACEL",
+    "base": "Dragonborn.esm:0336E7",
+    "kind": "light",
+    "pos": [
+     204319.83,
+     147689.66,
+     631.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:1018E3 carries where the game places it",
+    "layout": "WardensHouse",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T06:00:04Z"
+  }
+ ]
+}

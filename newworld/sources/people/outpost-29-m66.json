@@ -3,7 +3,7 @@
  "about": "Marshgate Watch's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-29-m66/people.jsonl under the same ids. All four sleep in the reed house over the gap. The sergeant is House Cardruhn 2's and Jaxeel is the warden of Bramman's Brethren 8.",
  "guard_body": "garrison",
  "guard_name": "Warden",
- "cast_from": "",
+ "cast_from": "4281217b20c8",
  "households": [
   {
    "id": "outpost-29-m66.household.exterior",
@@ -23,7 +23,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "sergeant of the wardens at Marshgate Watch",
+   "trade": "sergeant of the garrison at Marshgate Watch",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -31,7 +31,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "His grandmother swam under this hedge with a shackle on one ankle and got to the other side. He asked for the post, and he has turned down two better ones since. He has written to the captain at Fort Thornmoth about one of his own wardens and a guard at the fort who takes pay for a covered cart, and the letter is still locked in the chest.",
+     "text": "His grandmother swam under this hedge with a shackle on one ankle and got to the other side, and he has turned down two better posts since he asked for this one. He has written to the captain at Fort Thornmoth about one of his own wardens and a guard at the fort who takes pay for a covered cart, and the letter is still locked in the chest.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-29-m66/people",
@@ -87,7 +87,7 @@
     "role": "levy"
    },
    "role": "guard",
-   "trade": "warden at the bar of Marshgate Watch from noon to midnight",
+   "trade": "warden of the garrison at Marshgate Watch, at the bar from noon to midnight",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -95,7 +95,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "The smugglers pay him to be looking at the road when a boat goes under the bridge. He sinks the money in a box at the foot of the knotted rope and has spent none of it. He began after a bad season for his mother's eel traps, and that was three years ago.",
+     "text": "The smugglers have paid him for three years to be looking at the road when a boat goes under the bridge, since a bad season for his mother's eel traps. He sinks the money in a box at the foot of the knotted rope and has spent none of it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-29-m66/present",
@@ -150,7 +150,7 @@
     "role": "levy"
    },
    "role": "guard",
-   "trade": "warden at the bar of Marshgate Watch from midnight to noon",
+   "trade": "warden of the garrison at Marshgate Watch, at the bar from midnight to noon",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -212,7 +212,7 @@
     "role": "levy"
    },
    "role": "guard",
-   "trade": "warden of Marshgate Watch, who cooks and catches the crabs",
+   "trade": "warden of the garrison at Marshgate Watch, who cooks and catches the crabs",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -220,7 +220,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She has been at the post longer than any of them and does the cooking. She feels for crabs among the roots in the channel, and hangs a wet cloth over any shackle that she has to work beside. The spare mat was her idea.",
+     "text": "She has been at the post longer than any of them, does the cooking, and feels for crabs among the roots in the channel. The spare mat was her idea, and so was the wet cloth over any shackle that she has to work beside.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-29-m66/people",
