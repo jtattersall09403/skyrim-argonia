@@ -175,7 +175,7 @@ Where foreign law holds (an office the Empire left, with cells), and whose cell 
 - Fort Reedmoth (Althii Archipelago), held by a small garrison of the Archwardens, the Xeech-Leel's soldiers, drawn from old Archein families; cells at Fort Reedmoth. <!-- place_law:fort-reedmoth; place:fort-reedmoth -->
 - Fort Rustmoth (Barsaebica), held by An Archwarden captain and his soldiers; cells at Fort Rustmoth. <!-- place_law:fort-rustmoth; place:fort-rustmoth -->
 - Fort Shellmoth (Topal Bay), held by A small garrison of the Archwardens, Archein-descended; cells at Fort Shellmoth. <!-- place_law:fort-shellmoth; place:fort-shellmoth -->
-- Fort Thornmoth (Arnesian Jungle), held by The Archwardens: the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name; cells at Fort Thornmoth. <!-- place_law:fort-thornmoth; place:fort-thornmoth -->
+- Fort Thornmoth (Arnesian Jungle), held by The Archwardens: the garrison of old land-managing families mans the fort and its cells and takes its toll in the Archwardens' name; cells at Fort Thornmoth. <!-- place_law:fort-thornmoth; place:fort-thornmoth -->
 - Fort Willowmoth (Valley of Storms), held by a captain of the Archwardens; cells at Fort Willowmoth. <!-- place_law:fort-willowmoth; place:fort-willowmoth -->
 - Gideon (Kotherra Mangroves), held by The Gideon civic council: a civic council of Lukiul and Nibenese merchants and elders sits in the old Governor's Mansion and decides the city's business; it denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth; cells at Gideon. <!-- place_law:gideon; place:gideon -->
 - Marshgate Watch (Hatandros Bight), held by The Archwardens: four wardens from Fort Thornmoth live at the post and watch the road for them; cells at Fort Thornmoth. <!-- place_law:outpost-29-m66; place:outpost-29-m66 -->
@@ -576,4 +576,4 @@ What a story writer will want and the database does not hold. These are for the 
 - How many live in Calvian Waystation: the place row says 0 (its source's residents), the person table names 5.
 - Built places: only Ashgate Landing, Calvian Waystation, Fort Thornmoth, Gideon, Gideon South Watch, Giovesse, Helstrom, Highwater, Hist-Deek Fen, Jal-Veesa, Karsh-Naal Camp, Marshgate Watch, Nenria, Proving Ground, Thorn, Tsonac, Urvyn Farm, Wreck of the Pale Harvest and Ysan is drafted; every other place is a record and a source, not yet ground a quest can be checked against.
 
-The region files list 1387 hooks the notes already hold.
+The region files list 1389 hooks the notes already hold.

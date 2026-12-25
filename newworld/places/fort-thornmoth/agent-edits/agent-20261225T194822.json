@@ -1,0 +1,285 @@
+{
+ "save_id": "agent-20261225T194822",
+ "place_id": "fort-thornmoth",
+ "name": "A mud track from the setts' west end down to the road from Tsonac",
+ "at": "2026-12-25T19:48:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0091",
+    "brush": "soft",
+    "by": "agent",
+    "why": "the track from the end of the setts down to the road from Tsonac",
+    "texture": "ArgoniaNewWorld.esm:000969",
+    "size": 190.0,
+    "softness": 0.6,
+    "strength": 0.9,
+    "points": [
+     [
+      192790.0,
+      168010.0,
+      1.0
+     ],
+     [
+      192650.0,
+      167720.0,
+      1.0
+     ],
+     [
+      192520.0,
+      167400.0,
+      1.0
+     ],
+     [
+      192330.0,
+      167150.0,
+      1.0
+     ],
+     [
+      192130.0,
+      166950.0,
+      1.0
+     ],
+     [
+      191860.0,
+      166760.0,
+      1.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "the track from the end of the setts down to the road from Tsonac",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND0PLACE",
+    "base": "King of the Murkmire.esp:03A8A9",
+    "kind": "static",
+    "pos": [
+     192700,
+     168118,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4944
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND1PLACE",
+    "base": "King of the Murkmire.esp:03A8AB",
+    "kind": "static",
+    "pos": [
+     192726,
+     167880,
+     435.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.4178
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND2PLACE",
+    "base": "King of the Murkmire.esp:03A8AC",
+    "kind": "static",
+    "pos": [
+     192690,
+     168085,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.3233
+    ],
+    "scale": 0.45,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND3PLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     192742,
+     167850,
+     436.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7926
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND4PLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     192672,
+     168140,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.9295
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND5PLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     192700,
+     167890,
+     436.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4115
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.LOOKEND6PLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     192650,
+     168120,
+     429.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0827
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T19:48:22Z"
+  }
+ ]
+}

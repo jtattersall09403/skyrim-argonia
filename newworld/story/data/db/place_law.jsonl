@@ -46,7 +46,7 @@
 {"place_id":"fort-shellmoth","law_id":"foreign","jail_place_id":"fort-shellmoth","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, Archein-descended; its own cell (fort)"}
 {"place_id":"fort-silvermoth","law_id":"native","why":"Argonian law, no cell: Captain Hareel Tullan and his company"}
 {"place_id":"fort-swiftmoth","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens: the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name; its own cell (fort)"}
+{"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens: the garrison of old land-managing families mans the fort and its cells and takes its toll in the Archwardens' name; its own cell (fort)"}
 {"place_id":"fort-willowmoth","law_id":"foreign","jail_place_id":"fort-willowmoth","why":"kept by an office inherited from the Empire ('Archwarden'): a captain of the Archwardens; its own cell (fort)"}
 {"place_id":"gandranen","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"gaweja","law_id":"native","why":"Argonian law, no cell: the elders of Gaweja, under the Aroxhu council"}

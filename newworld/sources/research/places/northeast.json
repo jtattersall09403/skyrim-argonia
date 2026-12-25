@@ -487,7 +487,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The road into Thorn runs through the middle of this fort, under the captain's bedroom. The Archwardens took it after the secession and hang reed-cord pennants from the old Imperial banner iron. Confiscated goods go into the locked store and the quartermaster sells the remaining Legion steel.",
+   "summary": "The road into Thorn runs through the middle of this fort, under the captain's bedroom. The Archwardens took the fort after the secession and hang reed-cord pennants from the old Imperial banner iron. Confiscated goods go into the locked store and the quartermaster sells the remaining Legion steel.",
    "notes": [
     {
      "aspect": "look",
@@ -496,17 +496,17 @@
     },
     {
      "aspect": "people",
-     "text": "Argonian families of old Archein lines, under a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. Having no Hist, they hatch and bury in their home village.",
+     "text": "Argonian families of old Archein lines, under a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. The fort has no Hist, so the Argonians hatch and bury in their home village.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The quartermaster sells leftover Legion steel to travellers, and soldiers take bribes to pass smugglers' carts.",
+     "text": "The quartermaster sells leftover Legion steel to travellers. Soldiers take bribes to pass smugglers' carts.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A dozen at most guard the gate and watch the river, drilling in the Legion's way. The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned.",
+     "text": "A dozen people at most guard the gate and watch the river, drilling the Legion's way. The captain wants an outsider to carry word past the gate. One guard passes a cart unsearched. Confiscated moon sugar has not been burned.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -516,17 +516,17 @@
     },
     {
      "aspect": "dangers",
-     "text": "The gate is guarded. Bribes and smugglers make a traveller's money more at risk than their life.",
+     "text": "The gate is guarded. A traveller here is more likely to lose money to bribes and smugglers than their life.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "idea",
-     "text": "An Imperial fort without legionaries. Its Argonian soldiers drill from an old handbook, sell the gate for bribes, and their captain has begun to notice.",
+     "text": "An Imperial fort without legionaries. Its Argonian soldiers drill from an old handbook. They take bribes to let carts through the gate. Their captain has begun to notice.",
      "tier": "AGENT_INVENTED"
     },
     {
      "aspect": "conflict",
-     "text": "Moon sugar is going missing from the locked store. The quartermaster Dulvas Raviel and Captain Tullus Xoth-Mar have the only keys, and each of them suspects the other. Senka-Vor lets a covered cart through the night gate for money and hopes that they go on suspecting each other.",
+     "text": "Moon sugar is going missing from the locked store. The quartermaster Dulvas Raviel and Captain Tullus Xoth-Mar have the only keys. Each of them suspects the other. Senka-Vor lets a covered cart through the night gate for money. She hopes that the two men will go on suspecting each other.",
      "tier": "AGENT_INVENTED"
     },
     {
@@ -645,14 +645,14 @@
     {
      "faction": "The Archwardens",
      "role": "governs",
-     "what": "the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name",
+     "what": "the garrison of old land-managing families mans the fort and its cells and takes its toll in the Archwardens' name",
      "tier": "EXTRAPOLATED",
      "source": "the place record's people and history notes (newworld/sources/research/places/northeast.json, fort-thornmoth)"
     }
    ],
    "the_state": {
     "xeech-leel": {
-     "text": "The fort belongs to the party. Its garrison are Archwardens, from families who once collected for the Empire and now collect for Helstrom. The toll that they take at the gate on Thorn's side is the party's money. Captain Tullus Xoth-Mar stays on good terms with Thorn. He takes the toll on carts and leaves the city's law to the city.",
+     "text": "The fort belongs to the party. Its garrison are Archwardens, from families who once collected for the Empire and now collect for Helstrom. The toll that they take at the gate on Thorn's side is the party's money. Captain Tullus Xoth-Mar stays on good terms with Thorn. He takes the toll on carts but does not meddle in Thorn's law.",
      "people": [
       {
        "name": "Captain Tullus Xoth-Mar",
@@ -672,7 +672,7 @@
      "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party, the Archwardens and their tolls), City institutions (the ex-Archein families); the place record"
     },
     "toh-reel-ka": {
-     "text": "None of the order live here, because a toll post of ten with a road through its yard has no Hist to watch and none of its people is worth placing. Its word goes by to Thorn's quay with the carriers.",
+     "text": "None of the order live here. This toll post of ten, with a road through its yard, has no Hist to watch. The order does not think that any of its people are worth placing. The carriers take news from the post to Thorn's quay.",
      "people": [],
      "hooks": "",
      "tier": "EXTRAPOLATED",

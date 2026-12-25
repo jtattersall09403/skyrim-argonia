@@ -108,3 +108,6 @@
 {"base":"Skyrim.esm:0B8A65","pos":[194446.4,166444.6,190.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:63AC55"}
 {"base":"Skyrim.esm:0B8A65","pos":[194706.7,166667.9,307.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:449592"}
 {"base":"Skyrim.esm:0B8A65","pos":[195462.3,166929.7,513.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6FAF6D"}
+{"base": "ArgoniaNewWorld.esm:0023D7", "pos": [192209.3, 166976.6, 244.2], "by": "agent", "why": "street", "ref": "ArgoniaNewWorld.esm:3C7E40"}
+{"base": "Black Marsh.esm:155105", "pos": [192190.1, 166911.3, 171.2], "by": "agent", "why": "street", "ref": "ArgoniaNewWorld.esm:7420A6"}
+{"base": "Black Marsh.esm:196181", "pos": [192147.8, 166981.3, 174], "by": "agent", "why": "street", "ref": "ArgoniaNewWorld.esm:7420A7"}

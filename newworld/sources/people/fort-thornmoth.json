@@ -45,7 +45,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "His family came to the fort as clerks to the Legion and stayed to command it. He still drills his people from a Legion handbook with the eagle scraped off its cover.",
+     "text": "His family came to the fort as clerks to the Legion and stayed to command the fort. He still drills his people from a Legion handbook with the eagle scraped off its cover.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -78,7 +78,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "he has a word to get to somebody in Thorn, and he does not want it carried through his own gate",
+    "situation": "he has a message for a person in Thorn but does not want it carried through his own gate",
     "attitude": "civil",
     "cares": "drill; dinner with the Vicecanons; the word he cannot send by his own men",
     "register": "official",
@@ -105,7 +105,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He sells off the arms that the Legion left behind, two centuries' worth of them, and says that he will be done in another two. The keys of the locked store are his, and he counts what is in it every night.",
+     "text": "He sells off the arms that the Legion left behind, two centuries' worth of them. He says that he will be done in another two. He has a key to the locked store. Every night he counts what is in it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -137,7 +137,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "there is less moon sugar in the locked store than there was on the last count, and only he and the captain have keys",
+    "situation": "there is less moon sugar in the locked store than there was on the last count. Only he and the captain have keys",
     "attitude": "curt",
     "cares": "oiled steel; the locked store; who else has a key",
     "register": "brisk",
@@ -187,7 +187,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "both cells are empty of prisoners; the last one, a smuggler, said that he had already paid the gate and wanted his money back",
+    "situation": "both cells are empty of prisoners; the last prisoner, a smuggler, said that he had already paid the guards at the gate and wanted his money back",
     "attitude": "civil",
     "cares": "the ducks; her prisoners, when she has any; keeping the cells dry",
     "register": "plain",
@@ -213,7 +213,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He takes the toll by day and reads out the price from a board that nobody else can see. His mother took it before him and was better liked.",
+     "text": "He takes the toll by day and reads out the price from a board that he does not show to the carters. His mother took it before him and was better liked.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -258,7 +258,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She works the night gate and lets one covered cart through every few days without lifting the cover. The money goes to her brother's debt at the Ulvarys counting-house.",
+     "text": "She works the night gate and lets one covered cart through unsearched every few days. The money goes to her brother's debt at the Ulvarys counting-house.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -303,7 +303,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He rides out to Coldbrine to collect the toll on the salt carts and eats his dinner there because the food is better. He has offered to be posted there twice.",
+     "text": "He rides out to Coldbrine to collect the toll on the salt carts and eats his dinner there because the food is better. He has twice offered to be posted there.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -327,7 +327,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "the salt carts have been short, and the captain thinks that he has been selling salt",
+    "situation": "the salt carts have been short. The captain thinks that he has been selling salt",
     "attitude": "civil",
     "cares": "dinner; salt; clearing his name",
     "register": "plain",
@@ -353,7 +353,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She takes out the watch boat and has never caught a smuggler, although she has rescued four of them. She says that a wet smuggler will tell you anything.",
+     "text": "She takes out the watch boat and has never caught a smuggler, although she has rescued four of them. She says that a wet smuggler will say anything.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -372,7 +372,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "the watch boat leaks, and the quartermaster will not sell her any resin on credit",
+    "situation": "the watch boat leaks. The quartermaster will not sell her any resin on credit",
     "attitude": "warm",
     "cares": "the boat; the leak; the river at night",
     "register": "plain",
@@ -398,7 +398,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He stands outside the locked store room and has begun to sleep better than a man should on his feet. Moon sugar has a sweet smell that comes under the door.",
+     "text": "He stands outside the locked store room and has begun to fall asleep on his feet there. Moon sugar has a sweet smell that comes under the door.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",
@@ -417,7 +417,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "he has had the same dream three times on duty and wonders if it is the door",
+    "situation": "he has had the same dream three times on duty and wonders if something coming from behind the door is causing it",
     "attitude": "warm",
     "cares": "the smell from the store; his dreams; staying awake",
     "register": "plain",
@@ -493,7 +493,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He joined in the spring and polishes the bracket where the Imperial banner used to hang, because no one has told him to stop. He had thought there would be more fighting.",
+     "text": "He joined in the spring and polishes the bracket where the Imperial banner used to hang, because he has not been told to stop. He had thought there would be more fighting.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:fort-thornmoth/people",

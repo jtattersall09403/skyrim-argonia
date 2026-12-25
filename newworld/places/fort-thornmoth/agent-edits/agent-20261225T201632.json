@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261225T201632",
+ "place_id": "fort-thornmoth",
+ "name": "A stone off the track",
+ "at": "2026-12-25T20:16:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "fort-thornmoth.LOOKEND1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "fort-thornmoth.LOOKEND1PLACE",
+    "base": "King of the Murkmire.esp:03A8AB",
+    "kind": "static",
+    "pos": [
+     192726,
+     167880,
+     435.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.4178
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -3.0
+    },
+    "why": "loose stones and growth where the setts give out",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T20:16:32Z"
+  }
+ ]
+}
