@@ -286,3 +286,184 @@ def test_how_the_machine_runs_is_no_input():
               str(Path.home() / ".argonia/lib/heavy_lock/heavy_lock.py")):
         assert rowcache._volatile(p), p
     assert not rowcache._volatile("@/.gitignore") and not rowcache._volatile("@/tools/places/build.py::")
+
+
+FAR = """import functools
+from made import main
+STORE = {}
+
+
+def fill():
+    STORE["a"] = 5
+
+
+def outside():
+    main._TABLE["far"] = 6
+
+
+def through(m):
+    m._TABLE["far"] = 8
+
+
+def nothing():
+    return 0
+
+
+class Far:
+    @functools.cached_property
+    def big(self):
+        return 11
+
+
+class Base:
+    def __init_subclass__(cls):
+        cls.n = 7
+"""
+MORE = """
+from made import far
+
+
+def by_alias():
+    t = _TABLE
+    if "a" not in t:
+        t["a"] = deeper()
+    return t["a"]
+
+
+def by_default(_c={}):
+    if "a" not in _c:
+        _c["a"] = deeper()
+    return _c["a"]
+
+
+def put(d):
+    d["p"] = 5
+
+
+def by_call():
+    if "p" not in _TABLE:
+        put(_TABLE)
+    return _TABLE["p"]
+
+
+def from_far():
+    return far.STORE["a"]
+
+
+def from_here():
+    return _TABLE["far"] + far.nothing()
+
+
+def of_far(t=far.Far()):
+    return t.big + far.nothing()
+
+
+class Holder:
+    def __init__(self):
+        self.a, self.b = 5, None
+
+    def first(self):
+        return self.a
+
+    def memo(self):
+        if self.b is None:
+            self.b = deeper()
+        return self.b
+
+    @functools.cached_property
+    def big(self):
+        return 5
+
+
+HELD = Holder()
+FUNCS = (deeper,)
+VALUES = [f() for f in FUNCS]
+
+
+class Sub(far.Base):
+    pass
+
+
+def spawns():
+    import os
+    import sys
+    return os.system(f"{sys.executable} -c pass")
+
+
+def says():
+    return says.__doc__
+
+
+def branches(flag=False):
+    _TABLE["n"] = 1
+    if flag:
+        _TABLE["n"] = idle()
+    return _TABLE.get("n")
+
+
+if __name__"""
+
+
+@pytest.fixture
+def more(made, tmp_path):
+    edit, run = made
+    (tmp_path / "repo" / "made" / "far.py").write_text(FAR)
+    edit("\nif __name__", MORE)
+    return edit, run
+
+
+FIVE = ("return 5\n\n\n@functools.lru_cache", "return 6\n\n\n@functools.lru_cache", "main")
+
+
+@pytest.mark.parametrize("call, before, edit_", [
+    ("by_alias", "by_alias", FIVE),
+    ("by_default", "by_default", FIVE),
+    ("by_call", "by_call", ('d["p"] = 5', 'd["p"] = 6', "main")),
+    ("from_far", lambda m: m.far.fill(), ('STORE["a"] = 5', 'STORE["a"] = 6', "far")),
+    ("from_here", lambda m: m.far.outside(), ('["far"] = 6', '["far"] = 7', "far")),
+    ("from_here", lambda m: m.far.through(m), ('["far"] = 8', '["far"] = 9', "far")),
+    ("of_far", "of_far", ("return 11", "return 12", "far")),
+    (lambda m: m.HELD.first(), None, ("self.a, self.b = 5", "self.a, self.b = 6", "main")),
+    (lambda m: m.HELD.memo(), lambda m: m.HELD.memo(), FIVE),
+    (lambda m: m.idle() and m.VALUES, None, FIVE),
+    (lambda m: m.idle() and m.Sub.n, None, ("cls.n = 7", "cls.n = 8", "far")),
+    ("spawns", None, ('return "idle"', 'return "busy"', "main")),
+])
+def test_what_stood_filled_before_the_row_counts_however_it_was_filled(more, call, before, edit_):
+    edit, run = more
+    first = (lambda m: getattr(m, before)()) if isinstance(before, str) else before
+    assert run(call, first) == run(call, first) == 1
+    edit(*edit_)
+    assert run(call, first) == 2
+
+
+def test_a_file_that_reads_a_docstring_counts_them(more):
+    edit, run = more
+    edit("def says():\n", 'def says():\n    """One."""\n')
+    assert run("says") == run("says") == 1
+    edit("One.", "Two.")
+    assert run("says") == 2
+
+
+def test_a_function_a_filler_names_but_nothing_ever_ran_keeps_the_row(more):
+    edit, run = more
+    assert run("branches") == 1
+    edit('return "idle"', 'return "busy"')
+    assert run("branches") == 1
+    assert run("branches", lambda m: m.branches(True)) == 1      # the row kept above still stands on what it stood on
+
+
+def test_an_interpreter_that_cannot_tell_what_ever_ran_takes_all_a_filler_names(more, monkeypatch):
+    edit, run = more
+    monkeypatch.setattr(rowcache, "_tells", lambda: False)
+    assert run("branches") == 1
+    edit('return "idle"', 'return "busy"')
+    assert run("branches") == 2
+
+
+def test_an_expression_too_deep_to_write_out_counts_its_file_whole(made):
+    edit, run = made
+    edit("def idle():", "def long():\n    return " + "+".join(["1"] * 1200) + "\n\n\ndef idle():")
+    assert run("long") == run("long") == 1
+    edit('return "idle"', 'return "busy"')
+    assert run("long") == 2
