@@ -417,9 +417,12 @@ NEAR_MIDDLE = 0.9       # the owner's 90 per cent: a room this near the middle o
 
 
 def like(place: str, room: str, said: dict, last: dict | None = None) -> str:
-    """The kind of Skyrim's rooms one of ours is read against: said, or as its run took it, or as it was last read, or by its name. Every room has one."""
+    """The kind of Skyrim's rooms one of ours is read against: said, or as its list or its run took it, or as it was last read, or by its name. Every room has one."""
     if room in said:
         return said[room]
+    f = ROOT / "newworld/sources/furnish" / place / f"{room}.json"
+    if f.exists():
+        return json.loads(f.read_text())["kind"]
     f = Path.home() / ".argonia/scratch/furnish" / place / room / "taken.json"
     if f.exists() and (got := json.loads(f.read_text()).get("like")):
         return got

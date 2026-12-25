@@ -10,6 +10,8 @@ the machine's admission tool.
     python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--again] [--write "<why>"] [--draw A,B | all]
         every room its builder handed over, placed and proved in one process, written into the place files, and then those
         a reader will look at drawn with their real pieces and put into the gallery (rooms.py)
+    python -m tools.places.placing carried <place> [--rooms A,B] [--from <folder of lists>] [--again] [--write "<why>"]
+        the rooms no builder handed over, each from its list in newworld/sources/furnish/<place>, placed once to Skyrim's amount (carried.py)
     python -m tools.places.placing loose <place> [--write]
         the stock row of each thing worth taking that a run laid down, which every written run gives them itself (loose.py)
     python -m tools.places.placing cell --source <source id> <cell> | <place> <room> [--ops ops.json] [--out DIR]
@@ -71,13 +73,16 @@ def _opt(rest: list, name: str, many: bool = False):
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
+    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "carried", "batch", "space", "cell", "count",
                                    "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "stills", "held", "stretches", "bare"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
         from . import rooms
         return rooms.main(argv[1:])
+    if argv[0] == "carried":
+        from . import rooms
+        return rooms.main([*argv[1:], "--carried"])
     if argv[0] == "stills":
         from . import kit_stills
         return kit_stills.main(argv[1:])

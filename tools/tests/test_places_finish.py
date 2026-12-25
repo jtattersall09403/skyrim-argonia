@@ -138,9 +138,9 @@ def test_a_step_whose_reads_cannot_be_told_runs_every_time(bench, capsys):
 
 
 def test_a_step_not_asked_for_is_said_and_holds_nothing_up(bench, capsys):
-    steps = [F.Step("placing", None, lambda: {}), *bench.steps()]
+    steps = [F.Step("furnish", None, lambda: {}), *bench.steps()]
     assert bench.run(steps)[0] == 0
-    assert "placing  not asked for" in capsys.readouterr().out
+    assert "furnish  not asked for" in capsys.readouterr().out
 
 
 STOPPED = """
@@ -203,13 +203,13 @@ def test_the_steps_are_the_commands_a_hand_would_run_in_the_skills_order(tmp_pat
     steps = F.steps_of(a)
     assert tuple(s.name for s in steps) == F.STEPS
     said = {s.name: s.cmd and " ".join(s.cmd[2:]) for s in steps}
-    assert said == {"placing": None, "tables": "tools.newworld.refresh", "draft": "tools.places draft check farm",
+    assert said == {"furnish": None, "tables": "tools.newworld.refresh", "draft": "tools.places draft check farm",
                     "build": "tools.places build farm", "check": "tools.places check farm", "stills": None}
     (tmp_path / "Hall").mkdir()
     (tmp_path / "Hall/furnish.json").write_text("{}")
     a.rooms_from, a.write, a.stills = str(tmp_path), "the hall furnished", ["Hall:door", "at:barrel"]
     said = {s.name: s.cmd for s in F.steps_of(a)}
-    assert said["placing"][2:] == ["tools.places.placing", "rooms", "farm", "--from", str(tmp_path), "--write", "the hall furnished"]
+    assert said["furnish"][2:] == ["tools.places", "furnish", "farm", "--from", str(tmp_path), "--write", "the hall furnished"]
     assert said["stills"][3:7] == ["look", "farm", "stills", "Hall:door"] and "--sheet" in said["stills"]
 
 
@@ -294,7 +294,7 @@ def test_the_reads_are_asked_of_a_process_of_their_own(tmp_path, monkeypatch):
         F.asked_apart(["no-such-place"], "check")
 
 
-@pytest.mark.parametrize("argv", [["farm-m6-m64", "--only", "stills"], ["farm-m6-m64", "--from", "placing"], ["farm-m6-m64", "--write", "x"],
+@pytest.mark.parametrize("argv", [["farm-m6-m64", "--only", "stills"], ["farm-m6-m64", "--from", "furnish"], ["farm-m6-m64", "--write", "x"],
                                   ["no-such-place"], ["farm-m6-m64", "--from", "draft", "--only", "check"]])
 def test_a_call_that_cannot_be_meant_is_refused_before_anything_runs(argv):
     with pytest.raises(SystemExit) as e:

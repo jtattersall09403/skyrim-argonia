@@ -1,0 +1,637 @@
+"""python -m tools.places furnish <place>: a place's rooms and streets furnished and dressed, resumed where it stopped.
+
+    python -m tools.places furnish <place> [--from <the builder's folder of room folders>] [--rooms A,B] [--part rooms|streets]
+                                   [--write "<why>"] [--dry] [--step <step> | --only <step>] [--by "<agent>"]
+
+The steps, each kept under what it reads, so a second call does only what a change made stale. A step that wants something of its author stops
+the call and its last line says the one thing to do; the same call then goes on from there:
+
+    targets   each room measured, and what Skyrim's rooms of its kind hold on so much floor and wall, into newworld/sources/furnish/<place>/targets.json
+    lists     a brief for each room that is short, and each list read against it: a thin list, an unknown word and a room much like another stop here
+    place     every room in one run, by relation, into the place files (--dry: worked out and measured, nothing written)
+    follow    what follows every written run: stock rows, lamps, things that would fall or hang on nothing, empty shelves, beds, the programme
+    count     the rooms measured again: each at nine tenths of Skyrim's middle, or named with what to add; the place's figure stated
+    ground    every street and space has a row in newworld/places/<place>/outdoors.json that a run can fill, none bare by its use
+    streets   every space filled in one run, and what follows it: written, its casks and chests stocked, its sellers behind their stalls
+    view      a walker's look along each street and space against Skyrim's own; the figure stated
+    check     the place's own check, and each list kept where the next run will find it
+    sample    at the place's end alone: stills of one room in eight and one space in eight, at least three of each, drawn by the place's name
+    read      the sample's one cold read, each fault in it answered
+
+`lists` needs no game file: it runs in a cloud session from targets.json and the kit's shape table. `place`, `follow`, `count`, `streets` and `view` run where the
+game's files are. A room of a kit-built place is furnished by its builder's furnish.json (`--from`, remembered); any other by its list in
+newworld/sources/furnish/<place>/<Room>.json (placing/carried.py). No still is taken before `sample`, and none decides whether a room is done.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+from tools.places import finish as F
+
+ROOT = Path(__file__).resolve().parents[2]
+HOME = ROOT / "out/places/furnish"
+HEAVY = Path.home() / ".argonia/bin/heavy"
+STEPS = ("targets", "lists", "place", "follow", "count", "ground", "streets", "view", "check", "sample", "read")
+ROOMS, STREETS = STEPS[:5], STEPS[5:8]
+NEXT = "NEXT: "
+ALIKE = 0.8         # two rooms whose lists share so much of their words are one room twice
+ONE_IN, AT_LEAST = 8, 3
+
+
+# ---- a place's rooms and where each one's list is ---------------------------------------------------------------------
+
+def spaces(place: str) -> Path:
+    return ROOT / "newworld/places" / place / "spaces"
+
+
+def rows_of(f: Path) -> list:
+    return [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+
+
+def lists_dir(place: str) -> Path:
+    return ROOT / "newworld/sources/furnish" / place
+
+
+def targets_of(place: str) -> dict:
+    f = lists_dir(place) / "targets.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def is_kit(place: str) -> bool:
+    return bool(json.loads((ROOT / "newworld/places" / place / "place.json").read_text()).get("kit"))
+
+
+def builders(place: str, given: str | None, home: Path) -> Path | None:
+    """The builder's folder of room folders, as it was last said."""
+    f = home / "from"
+    if given:
+        home.mkdir(parents=True, exist_ok=True)
+        f.write_text(str(Path(given).expanduser().resolve()))
+    return Path(f.read_text()) if f.exists() else None
+
+
+def rooms_of(place: str, only: str | None, src: Path | None) -> tuple[list, list]:
+    """(the rooms their builder furnishes, those with a list of ours) among the rooms asked for."""
+    here = sorted(d.name for d in spaces(place).iterdir() if d.name != "exterior" and (d / "refs.jsonl").exists()) if spaces(place).is_dir() else []
+    here = here or sorted(targets_of(place))
+    if only:
+        lost = [r for r in only.split(",") if r not in here]
+        if lost:
+            raise SystemExit(f"furnish: {place} has no room {', '.join(lost)}; it has {', '.join(here)}")
+        here = only.split(",")
+    kit = [r for r in here if src and (src / r / "room.json").exists()]
+    return kit, [r for r in here if r not in kit]
+
+
+def list_of(place: str, room: str, src: Path | None) -> Path:
+    return src / room / "furnish.json" if src and (src / room / "room.json").exists() else lists_dir(place) / f"{room}.json"
+
+
+def said(step: str, line: str) -> int:
+    """The step stops, and its last line is the one thing to do."""
+    print(f"{NEXT}{line}", flush=True)
+    return 1
+
+
+def run(*cmd, heavy: bool = False) -> int:
+    print(f"  $ {' '.join(map(str, cmd))[:260]}", flush=True)
+    return subprocess.run([*([str(HEAVY)] if heavy and HEAVY.exists() else []), *map(str, cmd)], cwd=ROOT).returncode
+
+
+def tool(*words, heavy: bool = False) -> int:
+    return run(sys.executable, "-m", *words, heavy=heavy)
+
+
+# ---- the rooms --------------------------------------------------------------------------------------------------------
+
+def room_key(place: str, room: str) -> str:
+    f = spaces(place) / room / "refs.jsonl"
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:16] if f.exists() else "-"
+
+
+# a room's use in the programme, as the kind of room its list is written for
+USE = {"home": "home", "player home": "home", "shop": "shop", "workshop": "works", "store": "store", "inn": "inn", "lodging": "lodge", "office": "office", "hall": "hall", "temple": "temple", "watch": "guard", "ship": "hold", "hideout": "home"}
+
+
+def settled(place: str, room: str, src: Path | None) -> str | None:
+    """The kind of Skyrim's rooms a room is read against, by its builder's list or its use in the programme: never by its name while either is there."""
+    from tools.places.placing import enough
+    if not (src and (src / room / "room.json").exists()):
+        return None
+    f = src / room / "furnish.json"
+    his = json.loads(f.read_text()) if f.exists() else {}
+    if not his.get("kind"):
+        if not (use := USE.get(record_of(place, room).get("use"))):
+            return None
+        his = dict(his, kind=use)
+    return enough.like(place, room, json.loads((src / room / "room.json").read_text()), his)
+
+
+def measure(place: str, rooms: list, src: Path | None = None) -> None:
+    """The rooms' figures as they stand, those alone whose files changed since they were last read."""
+    was = targets_of(place)
+    owed = [r for r in rooms if was.get(r, {}).get("rows") != room_key(place, r)]
+    if owed:
+        kinds = ",".join(f"{r}={k}" for r in owed if (k := settled(place, r, src)))
+        tool("tools.places.placing.density", place, "--rooms", ",".join(owed), *(["--kinds", kinds] if kinds else []), heavy=True)      # its exit says only that a room is short
+        state = json.loads((Path.home() / ".argonia/state" / f"furnish-density-{place}.json").read_text())
+        write_targets(place, {r: state[r] for r in owed if r in state})
+
+
+def write_targets(place: str, got: dict) -> None:
+    from tools.places.placing import carried
+    now, cat = targets_of(place), None
+    for r, d in got.items():
+        rows = rows_of(spaces(place) / r / "refs.jsonl")
+        if cat is None:
+            from tools.places.draft_bundle import catalogue
+            cat = catalogue()
+        now[r] = {"kind": d["like"], **{k: d.get(k) for k in ("floor_m2", "wall_m", "floor_bare", "wall_used")}, "under": d["under"],
+                  "holds": sorted(carried.standing_kinds(rows, cat)), "rows": room_key(place, r)}
+    f = lists_dir(place) / "targets.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(now.items())) + "\n}\n")
+
+
+def do_targets(a) -> int:
+    measure(a.place, a.kit + a.own, a.src)
+    lost = [r for r in a.kit + a.own if not targets_of(a.place).get(r, {}).get("floor_m2")]
+    if lost:
+        return said("targets", f"the count found no floor in {', '.join(lost)}: its shell is read wrongly in tools/places/placing/density.py (carried_shell, shell); cure it there with a test")
+    return 0
+
+
+def record_of(place: str, room: str) -> dict:
+    from tools.places import serves
+    with contextlib.suppress(OSError, ValueError, KeyError, SystemExit):
+        return next((r for r in serves.rows(place) or [] if r["room"] == room), {})
+    return {}
+
+
+def brief(place: str, room: str, t: dict, src: Path | None, home: Path) -> Path:
+    """What the author of one room is told before the first word of its list."""
+    from tools.places.placing import enough, household
+    kit, f = bool(src and (src / room / "room.json").exists()), list_of(place, room, src)
+    built = json.loads((src / room / "room.json").read_text()) if kit else {}
+    his = json.loads(f.read_text()) if f.exists() else {}
+    his = his if isinstance(his, dict) else {}
+    row, who = record_of(place, room), {}
+    with contextlib.suppress(Exception, SystemExit):
+        who = household.facts(place, room, built)
+    lines = [f"# {place} {room}", "", f"The list: {f}", f"It is written as {'docs/furnish-while-building.md of the kit says' if kit else 'tools/places/placing/carried.py says, in its first lines'}.", "",
+             f"Whose room: {who.get('does') or built.get('about') or 'nobody on record: say whose in `about`'}",
+             f"People {who.get('race') or '?'}, wealth {who.get('wealth') or '?'}, {who.get('people', 0)} live here.",
+             f"What it is for: {row.get('use') or 'no row in the programme'}; it gives the player {'; '.join(g.get('what') or g['kind'] for g in row.get('gives') or []) or 'nothing on record'}.", "",
+             f"Stands already: {', '.join(t.get('holds') or []) or 'nothing'}; floor covered {1 - (t.get('floor_bare') or 0):.0%}, walls used {t.get('wall_used') or 0:.0%}.",
+             f"To the count of Skyrim's rooms of its kind: {enough.told(t['kind'], t['floor_m2'], t['wall_m'], built, his)}"]
+    out = home / "briefs" / f"{room}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n")
+    return out
+
+
+def alike(lists: dict) -> list:
+    """The pairs of rooms that say nearly the same things: no two rooms of a place are near copies."""
+    words = {r: Counter(str(q.get("piece")) for q in d.get("things") or [] if q.get("piece")) for r, d in lists.items()}
+    out, names = [], sorted(r for r, w in words.items() if sum(w.values()) >= 8)
+    for n, r in enumerate(names):
+        for q in names[n + 1:]:
+            if sum((words[r] & words[q]).values()) >= ALIKE * max(sum(words[r].values()), sum(words[q].values())):
+                out.append((r, q))
+    return out
+
+
+def stale_table(src: Path) -> str:
+    """What stands between a builder's checkout and a run: that it is one, and the shape table as the kit's main branch has it."""
+    kit = next((p for p in (src, *src.parents) if (p / "kits/core/furnish/put.py").exists()), None)
+    if kit is None:
+        return f"{src} lies in no checkout of the city kit (kits/core/furnish/put.py is in none of its parents)"
+    from tools.places.kit_intake import KIT_REPO
+    main = subprocess.run(["git", "-C", str(KIT_REPO), "show", "origin/main:kits/core/furnish/table.json"], capture_output=True, text=True)
+    if main.returncode == 0:
+        lacks = set(json.loads(main.stdout)["pieces"]) - set(json.loads((kit / "kits/core/furnish/table.json").read_text())["pieces"])
+        if lacks:
+            return f"{kit}'s shape table lacks {len(lacks)} pieces its main branch has ({', '.join(sorted(lacks)[:4])}): merge the kit's main branch"
+    return ""
+
+
+def do_lists(a) -> int:
+    from tools.places.placing import carried, enough
+    place, goals = a.place, targets_of(a.place)
+    lost = [r for r in a.kit + a.own if r not in goals]
+    if lost:
+        return said("lists", f"{', '.join(lost)} not measured: `--step targets` where the game's files are")
+    if a.src and a.kit and (bad := stale_table(a.src)):
+        return said("lists", bad)
+    if is_kit(place) and not a.src and (built := [r for r in a.own if any(q.get("kit") for q in rows_of(spaces(place) / r / "refs.jsonl"))]):
+        return said("lists", f"{len(built)} rooms were built by the city's kit: give its folder of room folders, --from <kit checkout>/cities/<city>/.../rooms")
+    want = [r for r in a.kit + a.own if goals[r]["under"] or (list_of(place, r, a.src).exists() and r in a.own)]
+    briefs = {r: brief(place, r, goals[r], a.src, a.home) for r in want}
+    unwritten = [r for r in want if not list_of(place, r, a.src).exists()]
+    print(f"{place}: {len(a.kit + a.own)} rooms, {len(want)} to furnish, {len(unwritten)} with no list yet; a brief for each in {a.home / 'briefs'}")
+    if unwritten:
+        return said("lists", f"write {len(unwritten)} lists, each from its brief, all before the first is placed: {', '.join(unwritten)}")
+    kit = [r for r in want if r in a.kit]
+    mine = {r: json.loads(list_of(place, r, None).read_text()) for r in want if r in a.own}
+    thin = {**(enough.of(place, a.src, kit) if kit else {}), **carried.unready(place, mine, goals)}
+    if kit and tool("tools.places.placing", "check-words", place, "--from", a.src, "--rooms", ",".join(kit)):
+        return said("lists", "cure each word told above in its room's furnish.json")
+    for r, w in thin.items():
+        print(f"{r}: {briefs[r]}\n" + "\n".join(f"  {q}" for q in w))
+    if thin:
+        return said("lists", f"add what is told above to {len(thin)} lists: {', '.join(thin)}")
+    for r, q in (pairs := alike({**mine, **{r: json.loads(list_of(place, r, a.src).read_text()) for r in kit}})):
+        print(f"  {r} and {q} say nearly the same things")
+    if pairs:
+        return said("lists", f"make one of each pair its own household's: {', '.join(f'{r} and {q}' for r, q in pairs)}")
+    return 0
+
+
+def due(a) -> tuple[list, list]:
+    """The rooms the run is asked for: those short of the mark, and those whose list changed since they were placed here (rooms.py passes over the rest)."""
+    log = Path.home() / ".argonia/scratch/furnish" / a.place / "rooms.jsonl"
+    goals, ran = targets_of(a.place), {r["room"] for r in rows_of(log)}
+    asked = [r for r in a.kit + a.own if list_of(a.place, r, a.src).exists() and (goals[r]["under"] or r in ran)]
+    return [r for r in asked if r in a.kit], [r for r in asked if r in a.own]
+
+
+def do_place(a) -> int:
+    kit, own = due(a)
+    rc, why = 0, [] if a.dry else ["--write", a.write or f"{a.place} furnished to Skyrim's amounts and kinds"]
+    if kit:
+        rc |= tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
+    if own:
+        rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), "--keep", *why)
+    if rc:
+        return said("place", "cure in each room's list what the run told above, all of it at once, by where it says there is room; "
+                             "a refusal that comes in a second room is the tool's own: cure it in tools/places/placing with a test")
+    return 0
+
+
+def lost_beds(place: str) -> list:
+    """Whoever sleeps in a bed that no longer stands."""
+    stood: dict = {}
+    out = []
+    for p in rows_of(ROOT / "newworld/places" / place / "people.jsonl"):
+        b = p.get("bed") or {}
+        if b.get("ref") and b.get("space"):
+            if b["space"] not in stood:
+                stood[b["space"]] = {r["id"] for r in rows_of(spaces(place) / b["space"] / "refs.jsonl") if not r.get("removed")}
+            if b["ref"] not in stood[b["space"]]:
+                out.append(f"{p.get('name') or p['id']}'s bed in {b['space']}")
+    return out
+
+
+OPEN_FLAME = re.compile(r"fxfirewithembers|campfire\d*burning", re.I)
+
+
+def ours_in(place: str, room: str) -> list:
+    """The things of ours that stand in a room: the city's own models and the lights are none."""
+    return [r for r in rows_of(spaces(place) / room / "refs.jsonl") if r.get("pos") and r.get("base") and r.get("kind") != "light" and not r.get("removed") and not (r.get("kit") or {}).get("room")]
+
+
+def out_of_place(place: str, rooms: list, cat: dict | None = None, shape=None) -> dict:
+    """{what is wrong: [the things]} of the rooms as they stand, by the pieces' real triangles: shelves and racks with nothing on them, beds over an open
+    flame, things under the room's water that nobody said lie there."""
+    import numpy as np
+
+    from tools.places import interiors, layout
+    from tools.places.placing import hung
+    from tools.places.placing.geom import Rays
+    from tools.places.placing.table import words
+    if cat is None:
+        from tools.places.draft_bundle import catalogue
+        cat = catalogue()
+    shape, shelf = shape or hung.measured, re.compile(r"shelf|shelves|rack|peg|rail of hooks")
+    holds = {b: w for w, d in words().items() if d.get("kind") == "shelf" or shelf.search(w) for b in [d.get("base"), *(d.get("makes") or {}).values()] if b}
+    out: dict = {"shelves with nothing on them": [], "beds over a flame": [], "things under water": []}
+    for room in rooms:
+        rows, f = ours_in(place, room), spaces(place) / room / "space.json"
+        water = (json.loads(f.read_text()).get("water") or {}).get("height") if f.exists() else None
+        at, named = np.array([r["pos"] for r in rows], float).reshape(-1, 3) / 70, [f"{(cat.get(r['base']) or {}).get('edid')} {(cat.get(r['base']) or {}).get('model')}" for r in rows]
+        flames = at[[bool(OPEN_FLAME.search(n)) for n in named]] if rows else at
+        for n, r in enumerate(rows):
+            bed = interiors.BED_WORDS.search(named[n]) and not interiors.BED_NOT.search(named[n])
+            low = water is not None and r.get("layout") and at[n, 2] * 70 < water
+            if r["base"] not in holds and not low and not (bed and len(flames)):
+                continue
+            try:
+                q = np.asarray(layout.world_tris(dict(r, rot=r.get("rot") or [0, 0, 0], scale=r.get("scale") or 1.0), shape(r["base"])), float)
+            except (Exception, SystemExit):  # noqa: BLE001 - a shape no archive here holds is not judged
+                continue
+            lo, hi, who = q.reshape(-1, 3).min(0), q.reshape(-1, 3).max(0), f"{room} {r['id'].split('.')[-1]} {named[n].split()[0]}"
+            if r["base"] in holds:
+                on = (at[:, :2] > lo[:2] - 0.08).all(1) & (at[:, :2] < hi[:2] + 0.08).all(1) & (at[:, 2] > lo[2] - 0.6) & (at[:, 2] < hi[2] + 0.1)
+                on[n] = False
+                if not any(rows[k]["base"] not in holds for k in np.flatnonzero(on)):
+                    out["shelves with nothing on them"].append(who)
+            if bed and len(flames) and np.isfinite(Rays(q).cast(flames, (0.0, 0.0, 1.0), 2.0)[0]).any():
+                out["beds over a flame"].append(who)
+            if low and hi[2] * 70 < water and not re.search("water|drown|sunk|flood", str(r.get("why") or ""), re.I):
+                out["things under water"].append(who)
+    return {k: v for k, v in out.items() if v}
+
+
+def stocked(a) -> int:
+    """The stock rows of everything that stands: containers, loose things, then the rules over them."""
+    tool("tools.places.stock.fill", a.place, "--placed")
+    tool("tools.places.placing", "loose", a.place, "--every", "--write")
+    return tool("tools.places.stock.rules", a.place)
+
+
+def do_follow(a) -> int:
+    bad = []
+    if stocked(a):
+        bad.append("the stock rules' breaks")
+    tool("tools.places.placing", "lamps", a.place, "--write", "no more lamps on a spot than Skyrim's rooms have")
+    for v, of in (("borne", "things that would fall"), ("hangs", "things that hang on nothing")):
+        if tool("tools.places.placing", v, a.place):
+            bad.append(of)
+    if tool("tools.places", "serves", a.place, "--owed"):
+        bad.append("the programme's faults")
+    for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.kit + a.own)}.items():
+        for line in got:
+            print(f"  {what}: {line}")
+        bad.append(what)
+    return said("follow", f"cure {'; '.join(bad)}, each in its room's list or its record, never by hand in refs.jsonl, where the next run undoes it") if bad else 0
+
+
+def state(a, share: float, why: str) -> None:
+    """The place's figure on the owner's chart, as each count ends."""
+    if not a.dry:
+        run(sys.executable, "tooling/place_progress.py", "set", a.place, f"furnishing={round(share)}", why, "--by", a.by)
+
+
+def figure(place: str, home: Path, rooms: tuple | None = None, ground: tuple | None = None) -> tuple[float, str]:
+    """(the share of the place's rooms and streets at Skyrim's figure, in words): the mean of the two where it has both."""
+    f = home / "figure.json"
+    got = json.loads(f.read_text()) if f.exists() else {}
+    got.update({k: v for k, v in (("rooms", rooms), ("streets and spaces", ground)) if v and v[1]})
+    home.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(got))
+    parts = {k: 100 * v[0] / v[1] for k, v in got.items()}
+    return sum(parts.values()) / max(len(parts), 1), ", ".join(f"{v[0]} of {v[1]} {k} at Skyrim's figure for their kind" for k, v in got.items())
+
+
+def do_count(a) -> int:
+    from tools.places.placing import enough
+    base, rooms = Path.home() / ".argonia/scratch/furnish" / a.place, a.kit + a.own
+    if a.dry:
+        under = []
+        for r in rooms:
+            f = base / r / "taken.json"
+            got = json.loads(f.read_text()) if f.exists() else {}
+            under += [r] * bool(targets_of(a.place)[r]["under"] and (not got.get("much") or enough.short(got["much"], got["like"])))
+        ok = len(rooms) - len(under)
+    else:
+        measure(a.place, rooms, a.src)
+        every = targets_of(a.place)
+        under, ok = [r for r in rooms if every[r]["under"]], sum(not d["under"] for d in every.values())
+        state(a, *figure(a.place, a.home, rooms=(ok, len(every))))
+    if under:
+        tool("tools.places.placing", "why", a.place, *under)
+    print(f"{a.place}: {ok} rooms at the figure, {len(under)} of those asked for under it")
+    return said("count", f"add to the lists of {', '.join(under)} all that is told above, in one go") if under else 0
+
+
+# ---- the streets and spaces ---------------------------------------------------------------------------------------------
+
+def grounds_wrong(table: dict) -> list:
+    """What in the outdoor list cannot be filled, in words."""
+    out = []
+    for r in table.get("spaces") or []:
+        name = r.get("space") or "/".join(r.get("zones") or ["?"])
+        if r.get("bare") and not str(r.get("of") or "").strip():
+            out.append(f"{name}: no ground is bare by its use; `bare` is for ground another place's list holds, and `of` names that place")
+        if not str(r.get("why") or "").strip():
+            out.append(f"{name}: `why` does not say who uses it and what for")
+        if not r.get("bare") and not (r.get("sets") or r.get("things") or r.get("growth") or (table.get("defaults") or {}).get("growth")):
+            out.append(f"{name}: nothing is asked for in it")
+    return out
+
+
+def do_ground(a) -> int:
+    f = ROOT / "newworld/places" / a.place / "outdoors.json"
+    if not f.exists():
+        tool("tools.places.placing", "stretches", a.place)
+        return said("ground", f"write {f}: a row for each street stretch told above and each of the kit's zones (skill place-grounds, Placing)")
+    if bad := grounds_wrong(json.loads(f.read_text())):
+        print("\n".join(f"  {q}" for q in bad))
+        return said("ground", f"cure the {len(bad)} rows told above in {f}")
+    return 0
+
+
+def ops_of(place: str) -> Path:
+    return ROOT / "out/places/outdoors" / place / "ops.json"
+
+
+def do_streets(a) -> int:
+    if tool("tools.places.placing", "streets", a.place, *([] if a.dry else ["--people"])):
+        return said("streets", "each space not clear says why in its log.txt; ground no row holds wants a row; `streets <place> <space> --ground` draws where a thing may stand")
+    if a.dry:
+        return 0
+    strokes = [json.loads((d / "ops.json").read_text()) for d in sorted(ops_of(a.place).parent.iterdir()) if (d / "key").exists() and (d / "ops.json").exists()]
+    from tools.places.look import verbs
+    got = verbs.write_agent_save(a.place, [s for s in strokes if s], a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
+    print(f"written: {got['ops']} strokes, {got['save']}")
+    return said("streets", "cure the stock rules' breaks told above") if stocked(a) else 0
+
+
+def do_view(a) -> int:
+    out = a.home / "view.json"
+    a.home.mkdir(parents=True, exist_ok=True)
+    rc = tool("tools.places.placing", "bare", a.place, "--out", out, *(["--ops", ops_of(a.place)] if a.dry else []))
+    from tools.places.placing import street_life
+    rows, bar = json.loads(out.read_text()), street_life.bar()
+    under = [r["name"] for r in rows if r["dressed"] < bar[r["kind"]]["dressed"] or r["blank"] > bar[r["kind"]]["blank"]]
+    state(a, *figure(a.place, a.home, ground=(len(rows) - len(under), len(rows))))
+    return said("view", f"more growth, or another trade's set, in the rows of {', '.join(under[:12])}{' and more' if len(under) > 12 else ''}") if rc else 0
+
+
+# ---- the end ------------------------------------------------------------------------------------------------------------
+
+def unkept(src: Path | None, rooms: list) -> list:
+    """The rooms whose builder's list, as it was placed, is on no branch of the kit's own repository: the next run would start from an older one."""
+    kit = next((p for p in (src, *src.parents) if (p / "kits/core/furnish/put.py").exists()), None) if src and rooms else None
+    if kit is None:
+        return []
+    from tools.places.kit_intake import KIT_REPO
+
+    def git(*q):
+        return subprocess.run(["git", "-C", str(KIT_REPO), *q], capture_output=True, text=True).stdout
+    git("fetch", "-q", "origin")
+    base, held = str(src.relative_to(kit)), set()
+    for ref in git("for-each-ref", "--format=%(refname)", "refs/remotes/origin").split():
+        held |= {(ln.split()[2], ln.split("\t")[1]) for ln in git("ls-tree", "-r", ref, "--", base).splitlines() if ln.endswith("furnish.json")}
+    out = []
+    for r in rooms:
+        f = src / r / "furnish.json"
+        if f.exists():
+            blob = hashlib.sha1(b"blob %d\0" % f.stat().st_size + f.read_bytes()).hexdigest()
+            out += [r] * ((blob, f"{base}/{r}/furnish.json") not in held)
+    return out
+
+
+def do_check(a) -> int:
+    if gone := unkept(a.src, a.kit):
+        return said("check", f"push the lists of {', '.join(gone)}, as they were placed ({a.src}), to the city's branch of the kit's repository")
+    if run("bash", "tooling/check_my_place.sh", a.place):
+        return said("check", "cure each red row told above at the list, the record or the tool that made it")
+    return 0
+
+
+def sample_of(place: str, names: list) -> list:
+    """One in eight, three at the least, the same ones each time a place is asked."""
+    names = sorted(names)
+    return sorted(random.Random(f"furnish {place}").sample(names, min(len(names), max(AT_LEAST, -(-len(names) // ONE_IN)))))
+
+
+def sampled(a) -> dict:
+    f = a.home / "view.json"
+    return dict(rooms=sample_of(a.place, a.kit + a.own), spaces=sample_of(a.place, [r["name"] for r in json.loads(f.read_text())]) if f.exists() else [])
+
+
+def along(ground, z: float) -> dict:
+    """A walker's look down a street or across a space: from inside its one end to its other, the eye 1.7 m over its floor, in game units."""
+    import numpy as np
+    import shapely as sh
+    from shapely.ops import nearest_points
+    box = np.asarray(sh.minimum_rotated_rectangle(ground).exterior.coords)[:4]
+    if np.linalg.norm(box[1] - box[0]) > np.linalg.norm(box[2] - box[1]):
+        box = np.roll(box, -1, axis=0)
+    a, b = (box[0] + box[1]) / 2, (box[2] + box[3]) / 2           # the middles of its two short sides
+    eye, to = (np.asarray(nearest_points(ground.buffer(-min(1.0, 0.1 * float(np.linalg.norm(b - a)))) or ground, sh.Point(q))[0].coords[0]) for q in (a, b))
+    return dict(eye=[*(eye * 70).round(1).tolist(), round((z + 1.7) * 70, 1)], to=[*(to * 70).round(1).tolist(), round((z + 1.2) * 70, 1)])
+
+
+def do_sample(a) -> int:
+    from tools.places import look
+    from tools.places.placing import rooms, street_life
+    got, sheet, at = sampled(a), a.home / "sample.jpg", a.home / "stills"
+    at.mkdir(parents=True, exist_ok=True)
+    made, lost, opened = [], [], not look._alive()
+    for r in got["rooms"]:
+        rc = tool("tools.places.placing", "cell", a.place, r, "--out", at / r)
+        made += [f for f in [at / r / "view1.jpg"] if f.exists() and not rc]
+        lost += [r] * bool(rc or not (at / r / "view1.jpg").exists())
+    where = street_life.grounds(a.place) if got["spaces"] else {}
+    for n in got["spaces"]:
+        _kind, g, z = where[n]
+        still, bad = rooms.shoot(a.place, None, along(g, z), at / f"{re.sub(r'[^a-z0-9]+', '-', n.lower())}.jpg")
+        made += [still] if still else []
+        lost += [f"{n}: {'; '.join(bad)}"] * (still is None)
+    if opened:
+        look.kill_daemon()
+    if lost:
+        print("\n".join(f"  {q}" for q in lost))
+        return said("sample", "the stills told above were not made: give the same call again")
+    rc = tool("tools.places", "look", a.place, "stills", *made, "--sheet", sheet)
+    (a.home / "sample.json").write_text(json.dumps(dict(got, sheet=str(sheet), stills=[str(f) for f in made]), indent=1))
+    return rc
+
+
+def read_wrong(rows: list) -> list:
+    """The rows of a cold read that nobody answered."""
+    out = []
+    for r in rows:
+        if not str(r.get("what") or "").strip():
+            out.append("a row with no `what`")
+        elif not (r.get("check") or r.get("left")):
+            out.append(f"{r.get('where')}: {r['what']}")
+    return out
+
+
+def do_read(a) -> int:
+    f, sheet = a.home / "read.jsonl", a.home / "sample.jpg"
+    if not f.exists():
+        return said("read", f"one `inspector` with no brief reads the stills of {a.home / 'sample.json'} ({sheet}) once; its faults go into {f}, "
+                            'a row each {"where", "what"}, an empty file when it finds none')
+    if owed := read_wrong(rows_of(f)):
+        print("\n".join(f"  {q}" for q in owed))
+        return said("read", f"answer each fault told above in {f}: `check` (the test or the refusal that now finds it in every room of every place) or `left` (the reason: a matter of taste, or true of Skyrim's own)")
+    return 0
+
+
+# ---- what each step reads -------------------------------------------------------------------------------------------------
+
+def reads(a, step: str) -> dict:
+    """What a step stands on. A list or a place file that moves while its step runs is told, and the step is not kept (finish.chain)."""
+    place, rooms = a.place, a.kit + a.own
+    # the steps before `place` and it alone read the lists; what comes after reads the files they came to
+    got = {"asked": json.dumps([rooms, a.dry, str(a.src)])}
+    if step in ("targets", "follow", "count"):
+        got |= {f"room {r}": room_key(place, r) for r in rooms}
+    if step in ("lists", "place"):
+        got |= {f"{F.BY_HAND}list {r}": F._sha(f) for r in rooms if (f := list_of(place, r, a.src)).exists()}
+        got |= {f"kind and size of {r}": json.dumps({k: v for k, v in d.items() if k not in ("rows", "under", "floor_bare", "wall_used", "holds")}) for r, d in targets_of(place).items() if r in rooms}
+    if step in ("place", "streets"):
+        got[f"{F.BY_HAND}placing code"] = F.code("tools.places.placing.rooms" if step == "place" else "tools.places.placing.streets", a.home)
+    if step == "follow":
+        got |= F._files([ROOT / "newworld/places" / place / "people.jsonl", ROOT / "newworld/sources/stock/places" / f"{place}.json", ROOT / "newworld/sources/programmes" / f"{place}.json"])
+    if step in ("ground", "streets", "view"):
+        got |= F._files([ROOT / "newworld/places" / place / "outdoors.json"])
+    if step == "view":
+        got |= {"outdoors": F._sha(f) for f in [spaces(place) / "exterior" / "refs.jsonl", *([ops_of(place)] if a.dry else [])] if f.exists()}
+    if step == "check":
+        got |= F.place_files(place, ROOT / "newworld/places")
+        got |= {f"{F.BY_HAND}list {r}": F._sha(f) for r in a.kit if (f := list_of(place, r, a.src)).exists()}
+    if step in ("sample", "read"):
+        got["the sample"] = json.dumps(sampled(a))
+    if step == "read":
+        got |= F._files([a.home / "read.jsonl"])
+    return got
+
+
+def steps_of(a) -> list:
+    part = {"rooms": ROOMS, "streets": STREETS}.get(a.part, STEPS)
+    if not is_kit(a.place):
+        part = [s for s in part if s not in STREETS]        # its streets are its source's, dressed as place-grounds says
+    if a.dry:
+        part = [s for s in part if s not in ("follow", "check", "sample", "read")]
+    elif a.rooms:
+        part = [s for s in part if s not in ("sample", "read")]     # the sample is the whole place's, at its end
+    me = [sys.executable, "-m", "tools.places", "furnish", *a.argv, "--do"]
+    return [F.Step(s, [*me, s] if s in part else None, lambda s=s: reads(a, s), heavy=False) for s in STEPS]
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="python -m tools.places furnish", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("place")
+    ap.add_argument("--from", dest="given", metavar="FOLDER", help="the kit's folder of room folders; remembered")
+    ap.add_argument("--rooms", metavar="A,B", help="those rooms alone")
+    ap.add_argument("--part", choices=("rooms", "streets"), help="that half alone")
+    ap.add_argument("--write", metavar="WHY", help="the reason kept with what is written")
+    ap.add_argument("--dry", action="store_true", help="worked out and measured, nothing of the place written")
+    ap.add_argument("--by", default="furnish", metavar="AGENT", help="who states the figure")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--step", choices=STEPS, help="run this step whatever is kept, then go on")
+    g.add_argument("--only", choices=STEPS, help="run this step alone")
+    ap.add_argument("--do", choices=STEPS, help=argparse.SUPPRESS)
+    a = ap.parse_args(argv)
+    if not (ROOT / "newworld/places" / a.place / "place.json").exists():
+        ap.error(f"no place {a.place}")
+    a.home = HOME / a.place
+    a.src = builders(a.place, a.given, a.home)
+    if a.src and not a.src.is_dir():
+        ap.error(f"no folder {a.src}: give --from again")
+    a.kit, a.own = rooms_of(a.place, a.rooms, a.src)
+    a.argv = [q for n, q in enumerate(argv) if q not in ("--step", "--only") and (n == 0 or argv[n - 1] not in ("--step", "--only"))]
+    if a.do:
+        return globals()[f"do_{a.do}"](a)
+    with F.alone(a.home):
+        return F.chain(a.place, steps_of(a), a.home / ("dry" if a.dry else "steps"), lambda names: contextlib.nullcontext(), a.step, a.only, verb="furnish")
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    sys.exit(main(sys.argv[1:]))

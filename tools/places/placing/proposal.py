@@ -185,7 +185,7 @@ class Placer:
             olo, ohi = o.box()
             if (olo[:2] > hi[:2] + 0.02).any() or (ohi[:2] < lo[:2] - 0.02).any():
                 continue
-            rest = on == oid or ctx.on.get(oid) == t.id or (t.kind == "over" and t.raw["over"].get("rail") and t.parent == oid)
+            rest = on == oid or ctx.on.get(oid) == t.id or (t.kind == "over" and (t.raw.get("over") or {}).get("rail") and t.parent == oid)
             either = p.body.soft or o.body.soft
             kin = rest or t.parent == oid or self.things[oid].parent == t.id
             got = clash.meets(p, o, resting=rest, soft=either)

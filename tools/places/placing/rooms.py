@@ -3,6 +3,7 @@
     python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--again] [--write "<why>"]
                                          [--draw A,B | all] [--views 2]
                                          [--draft <the city's ProjectDraft>]   the folders are outdoor spaces (open_air.py)
+    python -m tools.places.placing carried <place> [--from <folder of lists>] [the same options]     rooms with no builder (carried.py)
 
 The placing pass is one process for the whole city (`batch`), so a model used in forty rooms is read once; every clear room goes
 into the place files as one save (`--write`), with no look opened. Drawing is a pass of its own, of the rooms named alone. A
@@ -57,13 +58,22 @@ def stamp(folder: Path, place: str | None = None) -> str:
     return f"{h.hexdigest()[:16]}.{code.hexdigest()[:8]}"
 
 
+def carried_stamp(f: Path) -> str:
+    """The same of a room of no builder's: its list, and the code and tables that lay it."""
+    code = hashlib.sha1(b"".join(_code(HERE / n) for n in (*CODE, "carried.py", "stands.py")))
+    return f"{hashlib.sha1(f.read_bytes()).hexdigest()[:16]}.{code.hexdigest()[:8]}"
+
+
+def stale(row: dict | None, now: str, keep: bool = False) -> bool:
+    """Whether a room is to be placed: never clear, or not from what is there now. `keep`: a change of the code alone is none."""
+    was = str((row or {}).get("stamp"))
+    return not row or row.get("verdict") != "clear" or (was.split(".")[0] != now.split(".")[0] if keep else was != now)
+
+
 def due(folders: list, last: dict, again: bool = False, place: str | None = None, keep: bool = False) -> list:
     """The rooms to do: never done, changed since, or not clear the last time. `keep`: a room placed by the code as it was
     stays, and only one whose own files or gifts changed is done again (a long run gone on with after a cure)."""
-    def same(f):
-        a, b = str(last.get(f.name, {}).get("stamp")), stamp(f, place)
-        return a.split(".")[0] == b.split(".")[0] if keep else a == b
-    return [f for f in folders if again or not same(f) or last[f.name].get("verdict") != "clear"]
+    return [f for f in folders if again or stale(last.get(f.name), stamp(f, place), keep)]
 
 
 def counted(shot: dict, loose: list) -> dict:
@@ -146,7 +156,7 @@ def batch(argv: list) -> int:
     faulthandler.enable(sys.__stdout__, all_threads=False)      # a crash inside a library says the line it was called from, and the room's row says it on
     cold.using()
     place, src, base = argv[0], Path(_of(argv, "--from")), Path(_of(argv, "--base"))
-    draft, eyes = _of(argv, "--draft"), set((_of(argv, "--eyes") or "").split(","))
+    draft, theirs, eyes = _of(argv, "--draft"), "--carried" in argv, set((_of(argv, "--eyes") or "").split(","))
     for room in _of(argv, "--rooms").split(","):
         t0, out = time.time(), base / room
         if (out / "taken.json").exists():       # done before this process was stopped and started again
@@ -156,6 +166,9 @@ def batch(argv: list) -> int:
             if draft:
                 from . import open_air
                 open_air.take(place, room, src / room, Path(draft), out, eyes=room in eyes)
+            elif theirs:
+                from . import carried
+                carried.take(place, room, json.loads((src / f"{room}.json").read_text()), out)
             else:
                 from . import furnish
                 furnish.take(place, room, src / room, out, sheet=False, eyes=room in eyes)
@@ -176,7 +189,7 @@ def great(folder: Path) -> bool:
     return f.exists() and sum(float(r.get("area") or 0) for r in json.loads(f.read_text()).get("rooms") or [] if isinstance(r, dict)) > GREAT
 
 
-def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: str | None, at_once: int = 1):
+def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: str | None, at_once: int = 1, theirs: bool = False):
     """(room, seconds, what was said) of each room as it is done, from `at_once` processes, each let in by the machine's one
     admission (heavy) and followed by another when it has read as many models as it may hold."""
     import queue
@@ -188,7 +201,7 @@ def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: 
         while left:
             went = len(left)
             run = subprocess.Popen([*([str(heavy)] if heavy.exists() else []), sys.executable, "-m", "tools.places.placing", "batch", place, *words, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
-                                    "--eyes", ",".join(eyes), *(["--draft", draft] if draft else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                                    "--eyes", ",".join(eyes), *(["--draft", draft] if draft else []), *(["--carried"] if theirs else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             said = []
             for line in run.stdout:
                 said.append(line)
@@ -244,6 +257,20 @@ def write(place: str, base: Path, rooms: list, why: str) -> dict:
     return got
 
 
+def emptier(place: str, base: Path, room: str) -> str:
+    """What a run would lose against the room as it stands (density): a room at the mark, or fuller than the run's, is never written over by it."""
+    f = base / room / "taken.json"
+    was, got = enough._read(place).get(room) or {}, json.loads(f.read_text()) if f.exists() else {}
+    if not (was.get("floor_m2") and got.get("much") and got.get("like")):
+        return ""
+    want = enough.counts(got["like"], was["floor_m2"], was["wall_m"])
+
+    def full(r):
+        return min(1.0, (1 - r["floor_bare"]) * r["floor_m2"] / max(want["covered"], 0.1)) + min(1.0, r["wall_used"] * r["wall_m"] / max(want["walls"], 0.1))
+    a, b = full(was), full(got["much"])
+    return f"it stands at {a / 2:.0%} of Skyrim's middle and this run brings it to {b / 2:.0%}" if b < a - 0.04 else ""
+
+
 def best_of(shots: list, n: int) -> list:
     """The views that show the most between them: the fullest, then the one with the most the others missed. One that shows
     nothing placed is never taken; where things are sold one of them is a buyer's."""
@@ -287,29 +314,33 @@ def main(argv: list) -> int:
         for n in _of(argv, "--hang").split(","):
             show(*json.loads((Path.home() / ".argonia/scratch/furnish" / argv[0] / n / "still.json").read_text()))
         return 0
-    place, src = argv[0], Path(_of(argv, "--from"))
+    from . import carried
+    theirs = "--carried" in argv        # no builder's folders but lists of our own, a file a room
+    place, src = argv[0], Path(_of(argv, "--from") or carried.LISTS / argv[0])
     only, draft, why, draw = _of(argv, "--rooms"), _of(argv, "--draft"), _of(argv, "--write"), _of(argv, "--draw", "")
     base = Path(_of(argv, "--base") or Path.home() / ".argonia/scratch/furnish" / place) / ("outdoors" if draft else "")
     base.mkdir(parents=True, exist_ok=True)
     log = base / "rooms.jsonl"
     last = {r["room"]: r for r in map(json.loads, log.read_text().splitlines())} if log.exists() else {}
-    names = only.split(",") if only else sorted(p.name for p in src.iterdir() if (p / "furnish.json").exists())
+    names = only.split(",") if only else sorted(carried.lists(place, src)) if theirs else sorted(p.name for p in src.iterdir() if (p / "furnish.json").exists())
     seen = set(names if draw == "all" else draw.split(",") if draw else ())
 
     def has_eyes(n):
         f = base / n / "taken.json"
         return f.exists() and bool(json.loads(f.read_text()).get("shots"))
-    todo = [f.name for f in due([src / n for n in names], last, "--again" in argv, None if draft else place, "--keep" in argv)]
+    todo = [n for n in names if "--again" in argv or stale(last.get(n), carried_stamp(src / f"{n}.json"), "--keep" in argv)] if theirs else [f.name for f in due([src / n for n in names], last, "--again" in argv, None if draft else place, "--keep" in argv)]
     todo += [n for n in names if n in seen and n not in todo and not has_eyes(n)]
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)
     thin = {}
     if not draft:           # a list that cannot fill its room is its author's to add to now, not after a run has shown it
-        thin = enough.of(place, src, [n for n in todo if not at_mark(base / n)])
+        ask = [n for n in todo if not at_mark(base / n)]
+        thin = carried.unready(place, {n: d for n, d in carried.lists(place, src).items() if n in ask}) if theirs else enough.of(place, src, ask)
         for n, w in thin.items():
             print(f"{n}: not placed, its list is not enough\n" + "\n".join(f"  {q}" for q in w), flush=True)
         todo = [n for n in todo if n not in thin]
-        made_for(src, todo)
-    seals = {n: stamp(src / n, None if draft else place) for n in todo}
+        if not theirs:
+            made_for(src, todo)
+    seals = {n: carried_stamp(src / f"{n}.json") if theirs else stamp(src / n, None if draft else place) for n in todo}
     for n in todo:
         for old in ("taken.json", "ops.json", "broke.txt"):         # a run that breaks leaves nothing of the last one to be taken for its own
             (base / n / old).unlink(missing_ok=True)
@@ -322,7 +353,7 @@ def main(argv: list) -> int:
         last[row["room"]] = row
         with log.open("a") as h:
             h.write(json.dumps(row) + "\n")
-    for room, took, said in place_all(place, src, base, todo, seen if "--draw" in argv else set(), draft, int(_of(argv, "--at-once", 1))):
+    for room, took, said in place_all(place, src, base, todo, seen if "--draw" in argv else set(), draft, int(_of(argv, "--at-once", 1)), theirs):
         out = base / room
         got = json.loads((out / "taken.json").read_text()) if (out / "taken.json").exists() else None
         row = dict(room=room, stamp=seals[room], verdict=got["verdict"] if got else "broke", seconds=round(took, 1), written=False)
@@ -336,7 +367,14 @@ def main(argv: list) -> int:
               + (f"\n  SHORT of Skyrim's rooms of its kind ({got['like']}): add {row['short']}, all of it now, in place of what is told above as left out" if row.get("short") else "")
               + (f"\n  BARE, its builder's to furnish further: barer than all but the barest tenth of Skyrim's rooms of its kind ({got['like']}): {'; '.join(row['thin'])}" if row.get("thin") else ""), flush=True)
     clear = [n for n in names if last.get(n, {}).get("verdict") == "clear"]
+    poorer: list = []
     owed = [n for n in clear if not last[n].get("written", True) and (base / n / "ops.json").exists()]
+    if why and "--again" not in argv:
+        for n, w in ((n, emptier(place, base, n)) for n in list(owed)):
+            if w:
+                owed.remove(n)
+                poorer.append(n)
+                print(f"{n}: not written: {w}; add to its list, or --again to write it so", flush=True)
     if why and owed:
         got = write(place, base, owed, why)
         for n in owed:
@@ -358,4 +396,4 @@ def main(argv: list) -> int:
             print(f"{n}: {len(got['stills'])} stills, {time.time() - t0:.1f} s" + "".join(f"\n  no picture: {w}" for w in got["undrawn"]), flush=True)
         if opened:                       # the look this run opened goes with it, its browser too
             look.kill_daemon()
-    return 0 if len(clear) == len(names) and not thin and not any(last[n].get("thin") for n in clear) else 1
+    return 0 if len(clear) == len(names) and not thin and not poorer and not any(last[n].get("thin") for n in clear) else 1

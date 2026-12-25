@@ -2,7 +2,7 @@
 
 The steps, in the order of the skill place-check, each the command an agent would run by hand:
 
-    placing   python -m tools.places.placing rooms <place> --from <folder> --write "<why>"   (asked for by --rooms-from)
+    furnish   python -m tools.places furnish <place> --from <folder> --write "<why>"          (asked for by --rooms-from)
     tables    python -m tools.newworld.refresh        the world tables and the story digest, which the checks read
     draft     python -m tools.places draft check <place>
     build     python -m tools.places build <place>    the game files
@@ -103,8 +103,9 @@ def _run(cmd: list[str], log: Path, held: bool) -> tuple[int, list[str]]:
                 p.wait()
 
 
-def chain(place: str, steps: list[Step], home: Path, admit, start: str | None = None, only: str | None = None) -> int:
-    """The steps in order. `admit(names)` is the context the heavy ones run in, entered once, at the first that runs."""
+def chain(place: str, steps: list[Step], home: Path, admit, start: str | None = None, only: str | None = None, verb: str = "finish") -> int:
+    """The steps in order. `admit(names)` is the context the heavy ones run in, entered once, at the first that runs. `verb`: whose
+    chain it is. A step that stops with a last line `NEXT: ...` has that line said again at the very end."""
     home.mkdir(parents=True, exist_ok=True)
     names = [s.name for s in steps]
     first = names.index(only or start) if only or start else 0
@@ -122,7 +123,7 @@ def chain(place: str, steps: list[Step], home: Path, admit, start: str | None = 
             gone = moved(was, now) if was is not None and now is not None else None
             if gone == [] and s.name not in (start, only):
                 rows[s.name] = ("kept", 0.0, "nothing it reads has changed")
-                print(f"finish {place}: {s.name}: kept, nothing it reads has changed", flush=True)
+                print(f"{verb} {place}: {s.name}: kept, nothing it reads has changed", flush=True)
                 continue
             why = untold or ("asked for by name" if s.name in (start, only) else "never passed here" if was is None else
                              f"{len(gone)} changed: {', '.join(gone[:4])}{' ...' if len(gone) > 4 else ''}")
@@ -131,7 +132,7 @@ def chain(place: str, steps: list[Step], home: Path, admit, start: str | None = 
                 entering.__enter__()
                 room, waited = entering, waited + time.time() - t
                 now = _reads(s)[0]        # as it is now, not as it was before the wait
-            print(f"finish {place}: {s.name}: runs ({why})", flush=True)
+            print(f"{verb} {place}: {s.name}: runs ({why})", flush=True)
             f.unlink(missing_ok=True)     # an interrupted or failed run leaves no pass standing
             t = time.time()
             rows[s.name] = ("stopped", None, why)
@@ -139,7 +140,7 @@ def chain(place: str, steps: list[Step], home: Path, admit, start: str | None = 
             took = time.time() - t
             if rc:
                 rows[s.name] = (f"FAILED ({rc})", took, why)
-                print(f"\nfinish {place}: {s.name} failed (exit {rc}). Its last lines ({home / f'{s.name}.log'}):", flush=True)
+                print(f"\n{verb} {place}: {s.name} failed (exit {rc}). Its last lines ({home / f'{s.name}.log'}):", flush=True)
                 print("\n".join(f"  {ln}" for ln in last if not ln.startswith("heavy: ")), flush=True)
                 break
             rows[s.name] = ("ran", took, why)
@@ -153,19 +154,20 @@ def chain(place: str, steps: list[Step], home: Path, admit, start: str | None = 
     finally:
         if room:
             room.__exit__(None, None, None)
-        print("\n" + table(place, rows, waited), flush=True)
+        print("\n" + table(place, rows, waited, verb), flush=True)
     if rc:
-        print(f"finish {place}: stopped at {s.name}; mend it, then the same command goes on from there")
+        todo = next((ln for ln in reversed(last) if ln.startswith("NEXT: ")), None)
+        print(f"{verb} {place}: stopped at {s.name}; {todo + '. Then' if todo else 'mend it, then'} the same command goes on from there")
         return rc if 0 < rc < 128 else 1
     if again:
-        print(f"finish {place}: not finished: files changed under {', '.join(again)} while it ran; give the same command again")
+        print(f"{verb} {place}: not finished: files changed under {', '.join(again)} while it ran; give the same command again")
         return 1
-    print(f"finish {place}: {'every step asked for has passed' if not (start or only) else 'the steps named have passed; the others were not looked at'}")
+    print(f"{verb} {place}: {'every step asked for has passed' if not (start or only) else 'the steps named have passed; the others were not looked at'}")
     return 0
 
 
-def table(place: str, rows: dict[str, tuple], waited: float) -> str:
-    out = [f"finish {place}", f"  {'step':<9}{'result':<15}{'seconds':>8}  why"]
+def table(place: str, rows: dict[str, tuple], waited: float, verb: str = "finish") -> str:
+    out = [f"{verb} {place}", f"  {'step':<9}{'result':<15}{'seconds':>8}  why"]
     for name, (what, secs, why) in rows.items():
         out.append(f"  {name:<9}{what:<15}{'' if secs is None else f'{secs:.0f}':>8}  {why}".rstrip())
     out.append(f"  {'waited':<24}{waited:>8.0f}  for room on the machine")
@@ -236,7 +238,7 @@ def code(module: str, home: Path = HOME) -> str:
     return held[module]
 
 
-def placing_reads(pid: str, src: Path, rooms: list[str]) -> dict[str, str]:
+def furnish_reads(pid: str, src: Path, rooms: list[str]) -> dict[str, str]:
     """The rooms as their builder handed them over and the code that lays them (rooms.stamp), never the place's own files: a
     piece moved by hand after the run is not placed again."""
     from tools.places.placing import rooms as R
@@ -313,7 +315,7 @@ def stills_reads(pid: str, cmd: list[str], sheet: Path, src: Path | None) -> dic
 
 # ---- the command ----------------------------------------------------------------------------------------------------
 
-STEPS = ("placing", "tables", "draft", "build", "check", "stills")
+STEPS = ("furnish", "tables", "draft", "build", "check", "stills")
 
 
 def asked_apart(argv: list[str], name: str) -> dict[str, str]:
@@ -333,8 +335,8 @@ def steps_of(a) -> list[Step]:
     sheet = ROOT / "out/places/stills" / pid / "finish.jpg"
     look = [*a.stills, "--sheet", str(sheet), *(["--rooms", str(src)] if src else [])]
     return [
-        Step("placing", [*py, "tools.places.placing", "rooms", pid, "--from", str(src), "--write", a.write,
-                         *(["--rooms", a.rooms] if a.rooms else [])] if src else None, lambda: placing_reads(pid, src, rooms)),
+        Step("furnish", [*verb, "furnish", pid, "--from", str(src), "--write", a.write,
+                         *(["--rooms", a.rooms] if a.rooms else [])] if src else None, lambda: furnish_reads(pid, src, rooms), heavy=False),
         Step("tables", [*py, "tools.newworld.refresh"], tables_reads, heavy=False),
         Step("draft", [*verb, "draft", "check", pid], lambda: draft_reads(pid)),
         Step("build", [*verb, "build", pid], lambda: build_reads(pid)),
@@ -389,7 +391,7 @@ def main(argv: list[str]) -> int:
     steps = [replace(s, reads=functools.partial(asked_apart, argv, s.name)) for s in steps]
     named_step = a.start or a.only
     if named_step and next(s for s in steps if s.name == named_step).cmd is None:
-        ap.error(f"{named_step} needs {'--rooms-from and --write' if named_step == 'placing' else '--stills'}")
+        ap.error(f"{named_step} needs {'--rooms-from and --write' if named_step == 'furnish' else '--stills'}")
     home = HOME / a.place_id
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))      # stopped: the step at work and the admission go with it
     with alone(home):

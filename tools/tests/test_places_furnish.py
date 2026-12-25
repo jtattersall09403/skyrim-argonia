@@ -1,0 +1,125 @@
+"""`python -m tools.places furnish <place>` (tools/places/furnish.py): what stops it and what it says to do next."""
+import json
+from argparse import Namespace
+
+import numpy as np
+import pytest
+
+from tools.places import finish as F
+from tools.places import furnish as N
+
+
+@pytest.fixture
+def town(tmp_path, monkeypatch):
+    """A made-up place of three rooms, its files and nothing of the game's."""
+    monkeypatch.setattr(N, "ROOT", tmp_path)
+    p = tmp_path / "newworld/places/town"
+    for r in ("Shop", "Home", "Inn", "exterior"):
+        (p / "spaces" / r).mkdir(parents=True)
+        (p / "spaces" / r / "refs.jsonl").write_text(json.dumps({"id": f"town.{r}1", "pos": [0, 0, 0], "base": "x"}) + "\n")
+    (p / "place.json").write_text("{}")
+    return p
+
+
+def asked(tmp_path, **more):
+    return Namespace(**{**dict(place="town", home=tmp_path / "home", src=None, kit=[], own=["Home", "Shop"], dry=False, write=None, part=None, rooms=None, argv=["town"], by="t"), **more})
+
+
+def goals(tmp_path, **rooms):
+    f = tmp_path / "newworld/sources/furnish/town/targets.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rooms))
+
+
+SHORT = dict(kind="home", floor_m2=60.0, wall_m=40.0, floor_bare=0.95, wall_used=0.1, under=["floor", "walls"], holds=[], rows="a")
+
+
+def test_a_room_with_no_list_stops_the_run_and_its_brief_says_how_much_to_write(town, tmp_path, capsys):
+    goals(tmp_path, Home=SHORT, Shop=dict(SHORT, under=[]))
+    assert N.do_lists(asked(tmp_path)) == 1
+    last = capsys.readouterr().out.splitlines()[-1]
+    assert last.startswith(N.NEXT) and "write 1 lists" in last and last.endswith("Home")
+    said = (tmp_path / "home/briefs/Home.md").read_text()
+    assert "m2 of floor under furniture" in said and "must have" in said and "Home.json" in said
+
+
+def test_a_room_never_measured_is_not_authored_blind(town, tmp_path, capsys):
+    goals(tmp_path, Home=SHORT)
+    assert N.do_lists(asked(tmp_path)) == 1
+    assert "Shop not measured" in capsys.readouterr().out
+
+
+def test_two_rooms_that_say_the_same_things_are_told():
+    row = [{"piece": w} for w in ("bed", "stool", "table", "chest", "rug", "shelf", "barrel", "crate", "cot", "desk")]
+    assert N.alike({"A": {"things": row}, "B": {"things": [*row[:9], {"piece": "loom"}]}, "C": {"things": row[:4] + [{"piece": f"p{k}"} for k in range(6)]}}) == [("A", "B")]
+
+
+def test_no_ground_is_bare_by_its_use():
+    bad = N.grounds_wrong({"defaults": {}, "spaces": [dict(space="ring", bare=True, why="a pit is bare"), dict(space="far bank", bare=True, of="giovesse", why="the castle's"), dict(space="quay", sets=["nets"]),
+                                                      dict(space="lane", why="the potters' way home")]})
+    assert [q.split(":")[0] for q in bad] == ["ring", "quay", "lane"]
+    assert not N.grounds_wrong({"defaults": {"growth": {"foot": 0.3}}, "spaces": [dict(space="lane", why="the potters' way home")]})
+
+
+def test_the_sample_is_one_in_eight_and_three_at_the_least_and_the_same_each_time():
+    rooms = [f"r{k}" for k in range(61)]
+    assert len(N.sample_of("gideon", rooms)) == 8 and N.sample_of("gideon", rooms) == N.sample_of("gideon", rooms[::-1])
+    assert len(N.sample_of("ysan", rooms[:9])) == 3 and N.sample_of("ysan", rooms[:2]) == rooms[:2]
+
+
+def test_a_fault_read_in_the_sample_is_answered_by_a_check_or_a_reason():
+    rows = [dict(where="Inn", what="a jug floats"), dict(where="Inn", what="a plain wall", left="Skyrim's inns have such walls"), dict(where="Shop", what="a rug on a stair", check="test_x")]
+    assert N.read_wrong(rows) == ["Inn: a jug floats"]
+
+
+def test_the_figure_is_the_mean_of_the_rooms_and_the_ground(tmp_path):
+    assert N.figure("town", tmp_path, rooms=(9, 10))[0] == 90
+    share, said = N.figure("town", tmp_path, ground=(1, 2))
+    assert share == 70 and "9 of 10 rooms" in said and "1 of 2 streets" in said
+
+
+def test_a_bed_somebody_sleeps_in_that_is_gone_is_told(town):
+    (town / "people.jsonl").write_text("\n".join(json.dumps(p) for p in (dict(id="1", name="Ako", bed=dict(space="Home", ref="town.Home1")), dict(id="2", name="Bii", bed=dict(space="Home", ref="town.GONE")))))
+    assert N.lost_beds("town") == ["Bii's bed in Home"]
+
+
+def test_an_empty_shelf_a_bed_over_a_flame_and_an_urn_under_water_are_told(town, monkeypatch):
+    from tools.places import layout
+    from tools.places.placing import table
+    box = np.array([[[-.5, -.5, 0], [.5, -.5, 0], [.5, .5, 0]], [[-.5, -.5, 1], [.5, .5, 1], [-.5, .5, 1]], [[-.5, -.5, 1], [.5, -.5, 1], [.5, .5, 1]]], float)
+    monkeypatch.setattr(layout, "world_tris", lambda r, t: t + np.asarray(r["pos"], float) / 70)
+    monkeypatch.setattr(table, "words", lambda: {"open shelf": dict(kind="shelf", base="shelf")})
+    cat = {"shelf": dict(edid="Shelf01"), "bed": dict(edid="CommonBed01"), "fire": dict(edid="FX", model="effects/fxfirewithembers01.nif"), "urn": dict(edid="Urn01"), "jug": dict(edid="Jug01")}
+    rows = [dict(id="t.S1", base="shelf", pos=[0, 0, 0]), dict(id="t.S2", base="shelf", pos=[700, 0, 0]), dict(id="t.J", base="jug", pos=[700, 0, 30]), dict(id="t.B", base="bed", pos=[0, 700, 0]),
+            dict(id="t.F", base="fire", pos=[10, 690, 5]), dict(id="t.U", base="urn", pos=[0, 1400, -300], layout="Home", why="a filler"), dict(id="t.V", base="urn", pos=[70, 1400, -300], layout="Home", why="sunk when the hall flooded")]
+    (town / "spaces/Home/refs.jsonl").write_text("\n".join(map(json.dumps, rows)))
+    (town / "spaces/Home/space.json").write_text(json.dumps({"water": {"height": 0}}))
+    got = N.out_of_place("town", ["Home"], cat, lambda b: box)
+    assert {k: [q.split()[1] for q in v] for k, v in got.items()} == {"shelves with nothing on them": ["S1"], "beds over a flame": ["B"], "things under water": ["U"]}
+
+
+def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, tmp_path):
+    (town / "place.json").write_text('{"kit": {"namespace": "town"}}')
+    def steps(**k):
+        return [s.name for s in N.steps_of(asked(tmp_path, **k)) if s.cmd]
+    assert steps() == list(N.STEPS)
+    assert steps(dry=True) == ["targets", "lists", "place", "count", "ground", "streets", "view"]
+    assert steps(rooms="Home", part="rooms") == ["targets", "lists", "place", "follow", "count"]
+    assert steps(rooms="Home")[-1] == "check"
+
+
+def test_a_list_changed_while_the_rooms_were_placed_is_not_kept_as_placed(town, tmp_path):
+    goals(tmp_path, Home=SHORT, Shop=SHORT)
+    f = tmp_path / "newworld/sources/furnish/town/Home.json"
+    f.write_text('{"things": []}')
+    a = asked(tmp_path)
+    was = N.reads(a, "lists")
+    f.write_text('{"things": [1]}')
+    assert F.moved(was, N.reads(a, "lists")) == [f"{F.BY_HAND}list Home"]
+
+
+def test_a_walkers_look_goes_along_the_ground():
+    import shapely as sh
+    got = N.along(sh.box(0, 0, 30, 4), 2.0)
+    eye, to = np.array(got["eye"]) / 70, np.array(got["to"]) / 70
+    assert abs(abs(eye[0] - to[0]) - 28) < 0.5 and abs(eye[1] - 2) < 0.1 and abs(eye[2] - 3.7) < 0.02

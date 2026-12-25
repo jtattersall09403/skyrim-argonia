@@ -51,6 +51,7 @@ def kinds_of(word: str, piece: dict) -> set:
 def _read(place: str) -> dict:
     """The rooms' own floor and wall as last measured (density), where they were."""
     f = STATE / f"furnish-density-{place}.json"
+    f = f if f.exists() else HERE.parents[2] / "newworld/sources/furnish" / place / "targets.json"      # a machine with no game file reads the repository's
     return json.loads(f.read_text()) if f.exists() else {}
 
 
