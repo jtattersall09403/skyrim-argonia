@@ -3337,7 +3337,7 @@ def recheck(place_id: str, out: Path, places_dir: Path, names: tuple[str, ...], 
         (shard / "check_failures").mkdir(parents=True, exist_ok=True)
         (shard / "check_failures" / f"{k}.txt").write_text("".join(f"{f}\n" for f in v))
         if k in raw:
-            (shard / "check_failures" / f"{k}.raw.txt").write_text("".join(f"{f}\n" for f in raw[k]))
+            (shard / "check_failures" / f"{k}.raw.txt").write_text("".join(f"{f}\n" for f in raw.get(k, [])))
     st = report["stamp"]
     st.setdefault("check_codes", {}).update({n: check_codes()[n] for n in names})
     if set(st["check_codes"]) >= set(CHECKS) and all(st["check_codes"][n] == k for n, k in check_codes().items()):
@@ -3518,7 +3518,7 @@ def check_one(a, place_id: str, shared: dict) -> int:
     full.mkdir(parents=True, exist_ok=True)
     for k, v in res.items():
         (full / f"{k}.txt").write_text("".join(f"{f}\n" for f in v))
-        (full / f"{k}.raw.txt").write_text("".join(f"{f}\n" for f in raw[k]))
+        (full / f"{k}.raw.txt").write_text("".join(f"{f}\n" for f in raw.get(k, [])))
     if a.json:
         print(json.dumps(report, sort_keys=True))
     else:
