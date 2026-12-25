@@ -151,7 +151,8 @@ SLEEP_RADIUS = 256
 def trainer_of(detail: str) -> tuple[str | None, str | None]:
     """A trainer give's level and skill from its words ("Journeyman One-handed (the levy's leader)", "Speech, Expert, a
     factor", "the captain, an Adept trainer in Block"): the first word of a level the game's trainers have, wherever it
-    stands, else None, which the draft check and the build refuse; the skill as people write it, "One-handed" or "Light Armour" as well as "OneHanded"."""
+    stands, else None, which the draft check and the build refuse; the skill as people write it, "One-handed" or
+    "Light Armour" as well as "OneHanded"."""
     words = detail.split()
     norm = {k.lower(): k for k in TRAINER_SKILL} | {"marksman": "Archery"}   # the skill's name in Skyrim's own classes
     flat = [w.strip("(),.;:").replace("-", "").lower().replace("armour", "armor") for w in words]

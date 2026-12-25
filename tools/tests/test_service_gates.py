@@ -11,7 +11,7 @@ HEEM = "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"
 
 def _plan():
     one = {"id": HEEM, "base_from": "Skyrim.esm:000001", "role": "resident",
-           "services": [{"seq": 3, "kind": "trader-apothecary"}, {"seq": 4, "kind": "trainer", "skill": "Alchemy", "level": "Adept"}],
+           "services": [{"seq": 1, "kind": "trader-apothecary"}, {"seq": 2, "kind": "trainer", "skill": "Alchemy", "level": "Adept"}],
            "routine": [{"start": 0, "hours": 24, "kind": "work", "at": {"space": "exterior", "pos": [0, 0, 0]}}]}
     B.PROBLEMS.clear()
     out = people.plan({"place": {"place_id": "outpost-m6-m66"}, "people": [one]}, {"refs": [], "by_id": {}}, Ids(), facts(), [])
@@ -19,8 +19,8 @@ def _plan():
 
 
 def test_heem_jasas_services_are_gated_by_the_truth_number():
-    assert service_gates.opened_by("outpost-m6-m66", 3) == "flag.mn03.truth"
-    assert service_gates.opened_by("outpost-m6-m66", 4) == "flag.mn03.truth"
+    assert service_gates.opened_by("outpost-m6-m66", 1) == "flag.mn03.truth"
+    assert service_gates.opened_by("outpost-m6-m66", 2) == "flag.mn03.truth"
     assert service_gates.opened_by("outpost-m6-m66", 0) is None
     assert f"ANP_outpost-m6-m66_{HEEM.split('.')[-1]}" in service_gates.person_edids()
 
