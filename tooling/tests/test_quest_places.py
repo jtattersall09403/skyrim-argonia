@@ -8,6 +8,9 @@ qp = importlib.util.module_from_spec(spec); spec.loader.exec_module(qp)
 
 def test_a_changed_record_reaches_only_the_places_its_placements_point_at(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    for p in ("gideon", "helstrom"):   # drafted: a record's placement at a place with no draft counts for nothing
+        (tmp_path / "newworld/places" / p).mkdir(parents=True)
+        (tmp_path / "newworld/places" / p / "place.json").write_text("{}")
     rec = tmp_path / "newworld/story/quests/main/q.yaml"; rec.parent.mkdir(parents=True)
     rec.write_text("placements:\n- ref: a\n  anchor: {place: gideon, rule: navmesh}\n"
                    "- ref: b\n  formKey: 'helstrom:ref:X/King of the Murkmire.esp:84072C'\n"
