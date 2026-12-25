@@ -26,6 +26,10 @@
 {"place_id":"imperial-ruin-m25-m85","need_seq":0,"need_sign_id":"look","detail":"the only chest in the strongroom, on its plinth at the end of the cellar"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"label","detail":"its door shows Vosh-Leera's House"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"person","detail":"Vosh-Leera heads its household and is home there; Weeltul sends the player back to her house","person_id":"jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33"}
+{"place_id":"outpost-29-m66","need_seq":0,"need_sign_id":"look","detail":"one small locked chest against the back wall of the reed house over the road"}
+{"place_id":"outpost-29-m66","need_seq":0,"need_sign_id":"person","detail":"Tarneeth stands on the bridge in the gap by day, the one warden with a helmet"}
+{"place_id":"outpost-29-m66","need_seq":1,"need_sign_id":"look","detail":"a long bar on a post, standing open, with a basket of fire beside it"}
+{"place_id":"outpost-29-m66","need_seq":1,"need_sign_id":"person","detail":"one warden always stands beside the open bar, where the road goes into the hedge"}
 {"place_id":"outpost-m11-m63","need_seq":0,"need_sign_id":"label","detail":"looking at the satchel, the game shows whose it is, and the moss is inside"}
 {"place_id":"outpost-m11-m63","need_seq":0,"need_sign_id":"look","detail":"moss growing on the stalk over the leaf where the moss-cutter camps, soft and grey and cut short all round, and a dry brown curtain of the same moss on the ninth leaf outside"}
 {"place_id":"outpost-m13-m65","need_seq":0,"need_sign_id":"look","detail":"Black Marsh & Valenwood's Imperial ship moored along the camp's bank, masts up, its hold door in its waist, a jetty from the bank and a boarding plank from the jetty's end onto its forward deck"}

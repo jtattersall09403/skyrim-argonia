@@ -691,6 +691,10 @@
 {"place_id":"nenria","space_id":"NyhusAyleidRuin","ref_id":"nenria.IN_satchel","source_id":"cite-place-note-nenria-present"}
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.CASK","source_id":"cite-place-note-nenria-present"}
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.PACK","source_id":"cite-place-note-nenria-present"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"LAY321D8F78E5PLACE","source_id":"cite-place-note-outpost-29-m66-present"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.BRIBEBOXPLACE","source_id":"cite-place-give-outpost-29-m66-0"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","source_id":"cite-place-encounter-outpost-29-m66-3"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","source_id":"cite-place-give-outpost-29-m66-4"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAYAD8956B842PLACE","source_id":"cite-place-note-outpost-m11-m63-people"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","source_id":"cite-place-give-outpost-m11-m63-5"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"outpost-m11-m63.HWHOMECHEST","source_id":"cite-place-give-outpost-m11-m63-0"}
