@@ -152,12 +152,18 @@
   },
   "accepted_checks": [
    {
-    "check": "overlap",
+    "check": "streets",
     "ids": [
-     "outpost-m6-m66.LOOK022PLACE",
-     "LAY0B408C1367PLACE"
+     "outpost-m6-m66.4GH348DT5TBXPPMTN1155SPM0C"
     ],
-    "why": "the spot where Heem-Jasa kneels lies on her own kneeling mat, as it is meant to"
+    "why": "the torn bank behind the way down lies on the east edge of the road, as the kit built it; measured from its triangles, 2.7 m of the painted road stays free on the west side along the 4.5 m that the bank covers"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m6-m66.J27PSNEFV0WMX98T0Q5XCKCNVH"
+    ],
+    "why": "the kit made this dark opening to run 0.12 m into the mud so that no light shows under it; the threshold that the player crosses is level with the ground, and there is no leaf to jam"
    }
   ]
  },
