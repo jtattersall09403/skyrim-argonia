@@ -274,6 +274,12 @@ marked by the run in its `space.json`, `kit.provisional` with the kit's commit a
 
 An update of the play machine stops while a room's reading is broken, and says each unread one first.
 
+**An outside with pictures owed.** Where a session has passed its date and only pictures are owed, the lead may order the
+outside in: `kit_intake data ... --owed "lead, <date>: <why>"` prints each owed picture and goes on; cost, collision, doors
+and sheets stop it still. `refs` writes what is owed into `place.json`, `kit.provisional`, and it stands to the rooms' rules
+1 to 4: not at 90, never sent to the game while a picture is broken, renewed or cleared when `refs` runs on the cured
+hand-over. A hole, a missing side or a floating piece is owed, never written as `left`.
+
 A room is ready to furnish when it offers what
 [rooms made to be furnished](../../../docs/design/rooms-for-furnishing.md) lists: its free walls and clear floor by use,
 every fixed fitting built in, nothing loose standing in it, and in `room.json` its arrival, checks, routes, views,

@@ -1,4 +1,4 @@
-"""The rooms of kit places taken in before a stranger read their picture, so that furnishing never waits.
+"""The rooms and outsides of kit places taken in before their pictures passed their reading, so that nothing waits.
 
     python -m tools.places.kit_provisional [<place>...]            each provisional room, its kit commit and its reading
     python -m tools.places.kit_provisional --update [--at REF] [<place>...]   what an update of the play machine reads:
@@ -7,6 +7,8 @@
 `kit_intake rooms` takes a room whose files, cost, collision and doors pass (`unsound`), whatever its picture's reading.
 Where the reading is not yet passed, the room's `space.json` says so in `kit.provisional`: {commit, reading, says}. Such
 a room is furnished like any other and does not count as at 90. The cured room taken again alone loses the mark.
+A place's outside is taken in so by the lead's dated order alone (`kit_intake data --owed "lead, <date>: <why>"`); its mark, in
+`place.json`, says each picture still owed, and `kit_intake refs` renews it or takes it away.
 """
 from __future__ import annotations
 
@@ -83,14 +85,28 @@ def reading(row: dict | None) -> tuple[str, str]:
     """(the reading of a room's picture, its words): unread, broken, basic, or passed by the kit's own rule."""
     if row is None or not row.get("read"):
         return "unread", ""
-    if row["read"] == "good" or row["read"] == "basic" and any(row.get(k) for k in ("cured", "was", "meant")):
+    if row["read"] == "good" or row.get("left") or row["read"] == "basic" and any(row.get(k) for k in ("cured", "was", "meant")):
         return "passed", ""
     return row["read"], row.get("says", "")
 
 
+OUTSIDE = "exterior"
+PICTURE = r"\S+\.(jpg|png): (broken|basic|no stranger has read it)|in no picture: "     # what the lead's order can take in as owed
+
+
+def owed(bad: list[str], order: str) -> tuple[list[str], list[str]]:
+    """(the pictures an outside may be taken in with, owed; what stops it still) under the lead's dated order. Its cost,
+    collision, doors, sheets and spaces are never owed: a picture alone is."""
+    import re
+    if not re.match(r"lead, \d{4}-\d\d-\d\d.*?: \S", order):
+        raise SystemExit('--owed "lead, <date>: <why>": an outside goes in with pictures owed by the lead\'s dated order alone')
+    return [b for b in bad if re.match(PICTURE, b)], [b for b in bad if not re.match(PICTURE, b)]
+
+
 def mark(place: str, name: str, commit: str, row: dict | None, root: Path = ROOT) -> str:
-    """Writes a room's mark into its space.json, or takes it away once its reading has passed."""
-    f = root / "newworld" / "places" / place / "spaces" / name / "space.json"
+    """Writes a room's mark into its space.json (the outside's into place.json), or takes it away once its reading has passed."""
+    d = root / "newworld" / "places" / place
+    f = d / "place.json" if name == OUTSIDE else d / "spaces" / name / "space.json"
     space, (read, says) = json.loads(f.read_text()), reading(row)
     space["kit"].pop("provisional", None)
     if read != "passed":
@@ -100,17 +116,17 @@ def mark(place: str, name: str, commit: str, row: dict | None, root: Path = ROOT
 
 
 def marked(places: list[str] = (), at: str | None = None, root: Path = ROOT) -> list[tuple[str, str, dict]]:
-    """Every provisional room: (place, room, its mark), in the files as they stand or in a commit."""
+    """Every provisional room and outside: (place, room, its mark), in the files as they stand or in a commit."""
     if at:
-        got = subprocess.run(["git", "-C", str(root), "grep", "-l", '"provisional"', at, "--", "newworld/places/*/space.json"], capture_output=True, text=True)
+        got = subprocess.run(["git", "-C", str(root), "grep", "-l", '"provisional"', at, "--", "newworld/places/*/space.json", "newworld/places/*/place.json"], capture_output=True, text=True)
         if got.returncode > 1:
             raise SystemExit(f"the provisional rooms could not be read: {got.stderr.strip()}")
         files = [ln.split(":", 1)[1] for ln in got.stdout.splitlines()]
     else:
-        files = [f.relative_to(root).as_posix() for f in root.glob("newworld/places/*/spaces/*/space.json")]
+        files = [f.relative_to(root).as_posix() for g in ("spaces/*/space.json", "place.json") for f in root.glob("newworld/places/*/" + g)]
     out = []
     for path in files:
-        place, room = Path(path).parts[2], Path(path).parts[4]
+        place, room = Path(path).parts[2], OUTSIDE if path.endswith("/place.json") else Path(path).parts[4]
         if places and place not in places:
             continue
         text = subprocess.run(["git", "-C", str(root), "show", f"{at}:{path}"], capture_output=True, text=True, check=True).stdout if at else (root / path).read_text()
@@ -131,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
         for p, n, m in rows:
             print(f"{p} {n}: {m['reading']} at kit {m['commit'][:8]}" + (f": {m['says'][:160]}" if m.get("says") else ""))
         return 0
-    for word, group in (("STOPS THE UPDATE: rooms whose picture was read as broken, to be cured and taken again", broken),
+    for word, group in (("STOPS THE UPDATE: rooms (or the exterior) whose picture was read as broken, to be cured and taken again", broken),
                         ("NOT YET READ OR CURED: rooms taken in provisionally", other)):
         for p in sorted({r[0] for r in group}):
             print(f"{word}: {p}: {', '.join(r[1] for r in group if r[0] == p)}")

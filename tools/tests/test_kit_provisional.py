@@ -12,7 +12,7 @@ FLOOR = np.array([[[-300, -300, 0], [300, -300, 0], [300, 300, 0]], [[-300, -300
 def test_a_room_is_stopped_by_its_files_cost_collision_and_doors_alone(tmp_path, monkeypatch):
     for m in ("Floor", "Dear"):
         (tmp_path / f"{m}.nif").write_bytes(m.encode())
-    monkeypatch.setattr("tools.navmesh.nif.collision", lambda raw: type("C", (), {"tris": FLOOR if raw == b"Floor" else np.zeros((0, 3, 3))}))
+    monkeypatch.setattr("tools.navmesh.nif.collision", lambda raw, whole=False: type("C", (), {"tris": FLOOR if raw == b"Floor" else np.zeros((0, 3, 3))}))
     def stat(m):
         return {"mesh": m, "type": "STAT", "position": [700, 0, 70], "yaw": 1.0, "scale": 1}
     def room(*ms, at=(10, 0, 1, 0), slot="a"):
@@ -55,3 +55,25 @@ def test_a_staged_room_is_marked_from_the_checkout_its_models_link_into(tmp_path
     monkeypatch.setattr(P, "mark", lambda place, n, commit, row: got.append((n, len(commit), (row or {}).get("read"))) or "x")
     K.provisional(stage, "x", ["Hall_1", "Loft"])
     assert got == [("Hall_1", 40, "broken"), ("Loft", 40, None)]
+
+
+def test_an_outside_goes_in_with_pictures_owed_by_the_leads_dated_order_alone(tmp_path):
+    bad = ["a/p04.jpg: broken: a slit", "a/p05.jpg: no stranger has read it", "in no picture: fields: X", "cost: triangles over"]
+    late, stops = P.owed(bad, "lead, 2026-12-25 01:05Z: taken in now")
+    assert late == bad[:3] and stops == bad[3:]                                     # its cost still stops it
+    for order in ("it is small", "lead: now", ""):
+        try:
+            P.owed(bad, order)
+        except SystemExit:
+            continue
+        raise AssertionError(order)
+
+
+def test_an_outsides_mark_stands_in_its_place_file_and_stops_an_update(tmp_path):
+    f = tmp_path / "newworld/places/x/place.json"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"kit": {"commit": "a"}}))
+    P.mark("x", P.OUTSIDE, "abc", {"read": "broken", "says": "1 owed: p04.jpg: broken"}, tmp_path)
+    assert [(p, n, m["reading"]) for p, n, m in P.marked(root=tmp_path)] == [("x", "exterior", "broken")]
+    P.mark("x", P.OUTSIDE, "abc", {"read": "broken", "left": "lead, 2026-12-25: small"}, tmp_path)
+    assert P.marked(root=tmp_path) == [] and json.loads(f.read_text()) == {"kit": {"commit": "a"}}

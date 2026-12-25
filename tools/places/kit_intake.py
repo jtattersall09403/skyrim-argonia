@@ -158,6 +158,18 @@ def provisional(export: Path, place: str, names: list[str]) -> None:
     print(f"kit {commit[:8]}: " + ", ".join(f"{v} {k}" for k, v in said.items()) + "; every one not passed is marked provisional")
 
 
+def outside_mark(export: Path, place: str) -> None:
+    """Marks a place's outside with each picture it still owes, or takes the mark away when its hand-over passes."""
+    from tools.places.kit_provisional import OUTSIDE, mark
+    bad, root = unseen_by_a_stranger(export), checkout(export)
+    commit = "" if root is None else subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    worst = next((w for w in ("broken", "basic") if any(f": {w}" in b for b in bad)), "unread")
+    says = f"{len(bad)} owed: " + "; ".join(re.sub(r"^\S+/", "", ": ".join(b.split(": ")[:2])) for b in bad)
+    mark(place, OUTSIDE, commit, {"read": worst, "says": says} if bad else {"read": "good"})
+    if bad:
+        print(f"{place}: its outside is provisional, not at 90: {says}")
+
+
 def clear(folder: Path, namespace: str) -> int:
     """A kit export's models and pictures deleted once ours hold every one of them (an export is 1 to 3 GB, made again in
     minutes): its records (placements, rooms, ground) stay. Returns the bytes freed; a file we lack stops it."""
@@ -1135,6 +1147,8 @@ def _main(argv: list[str]) -> int:
         p = sub.add_parser(name)
         p.add_argument("draft", type=Path)
         p.add_argument("--namespace", default="gideon")
+        if name == "data":
+            p.add_argument("--owed", help='the lead\'s dated order, "lead, <date>: <why>": the outside goes in with its unpassed pictures owed')
     p = sub.add_parser("refs")
     p.add_argument("draft", type=Path)
     p.add_argument("place")
@@ -1226,6 +1240,11 @@ def _main(argv: list[str]) -> int:
         print(n, "door pairs given their ways through")
         return 0
     if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):
+        if a.owed:
+            from tools.places.kit_provisional import owed
+            late, bad = owed(bad, a.owed)
+            print("\n".join(["taken in provisionally, each of these owed:", *late]))
+    if a.cmd == "data" and a.namespace != "gideon" and bad:
         print("\n".join(["not taken in: the hand-over has to show every part of it, read by a stranger (skill place-kit-intake, 1)", *bad]))
         return 1
     if a.cmd == "rooms" and (bad := rooms_unsound(a.export, a.draft, a.rooms, a.namespace)):
@@ -1308,6 +1327,8 @@ def _main(argv: list[str]) -> int:
             if r["base"] in HELD_HIST:
                 print(f"{r['id']}: {r.get('why', 'a root-tree')}: {r['base']} at {r['pos']}, scale {r['scale']}")
         print(len(rows), "refs")
+        if a.namespace != "gideon" and (d.parents[1] / "place.json").exists():
+            outside_mark(a.draft, a.place)
     return 0
 
 
