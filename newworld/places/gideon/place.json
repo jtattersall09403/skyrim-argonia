@@ -10,10 +10,237 @@
   "sections": [
    "every section but Giovesse* and Watch*"
   ],
-  "why": "built whole by the owner's city kit with Castle Giovesse and Gideon South Watch (owner, #131); taken in by place-kit-intake"
+  "why": "built whole by the owner's city kit with Castle Giovesse and Gideon South Watch (owner, #131); taken in by place-kit-intake",
+  "plants_out": [
+   "street-pot-1",
+   "street-pot-11",
+   "street-pot-12",
+   "street-pot-14",
+   "street-pot-16",
+   "street-pot-18",
+   "street-pot-2",
+   "street-pot-21",
+   "street-pot-22",
+   "street-pot-24",
+   "street-pot-25",
+   "street-pot-30",
+   "street-pot-32",
+   "street-pot-33",
+   "street-pot-34",
+   "street-pot-38",
+   "street-pot-39",
+   "street-pot-4",
+   "street-pot-8"
+  ]
  },
  "similar": [],
  "draft": {
+  "room_names": {
+   "BathInn": {
+    "name": "Blackwood Baths",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Custody": {
+    "name": "Custody House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Dibellaseum": {
+    "name": "Temple of Dibella",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home14": {
+    "name": "Carter's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home15": {
+    "name": "Chandler's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home16": {
+    "name": "Letter Writer's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home17": {
+    "name": "Herb Sorters' House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home18": {
+    "name": "Nerva House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home19": {
+    "name": "Quayside Laundry",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home20": {
+    "name": "Tsaxi House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home21": {
+    "name": "Arcade Bakery",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home22": {
+    "name": "Book Stitcher's Room",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home23": {
+    "name": "Courier's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home24": {
+    "name": "Fish Smokehouse",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home25": {
+    "name": "Castle Bank",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home26": {
+    "name": "Spice Mill",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home27": {
+    "name": "Rope Splicer's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home28": {
+    "name": "Arcade Eating House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home29": {
+    "name": "Pilgrim Mender's",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home30": {
+    "name": "Lamp Repairer's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home31": {
+    "name": "Copyist's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home32": {
+    "name": "Watch Lodging",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home33": {
+    "name": "Packer's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home34": {
+    "name": "Basket Weavers' House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home35": {
+    "name": "Net Knotter's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home36": {
+    "name": "Ink Maker's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home37": {
+    "name": "Cobbler's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home38": {
+    "name": "Eel Dealer's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home40": {
+    "name": "Pilgrims' Wash Room",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Home41": {
+    "name": "Fighters' Lodging",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeCastleBankFactors": {
+    "name": "Factor's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeCastleBankTallyHouse": {
+    "name": "Tally House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeCastleGateTollHouse": {
+    "name": "Toll House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeCompany": {
+    "name": "Topal Bay Company House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeDyer": {
+    "name": "Dye House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeHerbalist": {
+    "name": "Marsh Physic",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeUpperGateEelSeller": {
+    "name": "Eel Seller's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeUpperGateHerbDryer": {
+    "name": "Herb Dryer's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HomeWeaver": {
+    "name": "Weaver's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge1": {
+    "name": "Jeela-Ruus's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge2": {
+    "name": "Hixal's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge3": {
+    "name": "Weesha-Tel's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge4": {
+    "name": "Seeks-Kesh's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge6": {
+    "name": "Tsux-Nei's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge7": {
+    "name": "Ree-Sheeh's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge8": {
+    "name": "Moon-Shell's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Lodge9": {
+    "name": "Uxith-Tal's Lodge",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Retreat": {
+    "name": "Priestess's Cell",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "RiverCabin": {
+    "name": "Coaster's Cabin",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Shopfloor": {
+    "name": "Blackwood Way Provisions",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "SmithyShop": {
+    "name": "Arena Forge",
+    "why": "the kit's room, by the name the city's design gives it"
+   }
+  },
   "plan": {
    "source": "Built whole by the owner's city kit (codex-city-kit-builder 94ea501, cities/gideon) and taken in as built (place-kit-intake): no source place is carried, so nothing is pruned or relabelled. The kit's buildings, doors, lamps and 61 rooms are kept exactly; our work is the people, their rooms' furniture and dressing, light, stock, signs and talk.",
    "look": [
@@ -532,5 +759,13 @@
    "kind": "town",
    "crime": "gideon.crime"
   }
- ]
+ ],
+ "sap": {
+  "none": [
+   {
+    "on": "gideon.HISTCUTTING",
+    "why": "a young tree of 5 m grown from a cutting, planted in the last years: it has no pool of its own yet"
+   }
+  ]
+ }
 }

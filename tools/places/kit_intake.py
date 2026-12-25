@@ -989,6 +989,8 @@ def room_spot(mid, look: float, at, tris) -> tuple[list[float], float] | None:
     import numpy as np
 
     from tools.places.draft import doors as D
+    if mid[2] - at[2] > 80:                        # a hatch: the kit lands one on the floor under it, at its ladder's foot
+        return None
     tris = tris[(np.abs(tris[:, :, :2].clip(np.array(at[:2]) - 400, np.array(at[:2]) + 400) - tris[:, :, :2]).max(2).min(1) == 0)
                 | (np.ptp(tris[:, :, :2], axis=1).max(1) > 200)]
     pts = np.concatenate([tris.reshape(-1, 3), *(cut_at(tris, at[2] + h) for h in (35, 55, 75, 100, 120))])

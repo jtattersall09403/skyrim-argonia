@@ -67,6 +67,7 @@ def test_an_arrival_in_a_wall_is_set_a_step_in_and_a_good_one_is_left():
     post = [t for z in range(0, 200, 20) for t in quad([-10, 60, z], [10, 60, z], [10, 60, z + 20], [-10, 60, z + 20])]
     tris = np.array(floor + post, float)
     assert room_spot([0, 0, 0], 0.0, [200, 200, 0], tris) is None          # open floor: the kit's own spot stands
+    assert room_spot([0, 0, 147], 0.0, [0, 60, 0], tris) is None            # under a hatch: the kit's own spot at its ladder stands
     got = room_spot([0, 0, 0], 0.0, [0, 60, 0], tris)                      # in the post: the free spot nearest the door
     assert got and abs(got[0][2]) < 1 and np.hypot(got[0][0], got[0][1] - 60) > 15
     wall = quad([-300, 30, -10], [300, 30, -10], [300, 30, 300], [-300, 30, 300])          # two great triangles, no corner near

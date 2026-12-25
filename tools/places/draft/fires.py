@@ -339,7 +339,8 @@ def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> 
     if burns in ("torch", "smoke"):
         return []
     p, r = np.asarray(f["pos"], float), 2.0 if burns == "candle" else BED_RADIUS * float(f.get("scale") or 1.0)
-    near = []
+    from tools.places.placing.hung import frames
+    near, hangs = [], []
     for q in live:
         b = (bases.get(q.get("base")) or {}).get("bounds")
         if q is f or q.get("kind") in ("light", "sound", "marker", "actor") or is_flame(q, bases) or not b:
@@ -351,6 +352,8 @@ def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> 
             if W is not None:
                 lo, hi = W.min(1), W.max(1)
                 near.append(W[((lo[:, :2] <= p[:2] + r) & (hi[:, :2] >= p[:2] - r)).all(1)])
+                hangs.append(q["base"] in frames())
+    built = [w for w, h in zip(near, hangs) if not h]      # a pot made to hang over the flame has the flame about it
     W = np.concatenate(near) if near else np.zeros((0, 3, 3))
     if not len(W):
         return [f"fire {f['id']}{where}: nothing under it"]
@@ -369,7 +372,7 @@ def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> 
     from tools.places.kit_fires import KINDS
     high = max((k.get("high", 0) for k in KINDS.values() if k.get("flame") == f["base"]), default=0) * float(f.get("scale") or 1.0)
     logs = max(.45 * high, 20.0)      # the kit's own logs stand in the foot of the flame, up to 0.3 m
-    roof = _ray_mesh(p + [0, 0, logs], np.array([0.0, 0.0, 1.0]), W) if high else None
+    roof = _ray_mesh(p + [0, 0, logs], np.array([0.0, 0.0, 1.0]), np.concatenate(built)) if high and built else None
     if roof is not None and roof + logs < high:
         return [f"fire {f['id']}{where}: its flame, {high:.0f} units high, comes out through what stands {roof + logs:.0f} over its bed; "
                 f"a low mouth takes the kind `cook` or a narrower bed"]

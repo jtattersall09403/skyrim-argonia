@@ -444,7 +444,7 @@
        "name": "Heem-Tolu",
        "job": "passes word to the order's runners without asking what is done with it",
        "trade": "keeper of the rootworm stop",
-       "household": "Home20"
+       "household": "gideon.household.Home20"
       }
      ],
      "hooks": "She never mentions the order; a player of the order who asks her about the Unbound hears what she sent up the line.",

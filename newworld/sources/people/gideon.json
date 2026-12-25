@@ -2771,8 +2771,8 @@
    "race": "ArgonianRace",
    "culture_id": "pale-green",
    "household": {
-    "id": "gideon.household.BathInn",
-    "role": "lodger"
+    "id": "gideon.household.watch",
+    "role": "levy"
    },
    "role": "guard",
    "trade": "guard of the Gideon watch, at the Castle Gate by day",
@@ -2961,7 +2961,7 @@
    "race": "ArgonianRace",
    "culture_id": "pale-green",
    "household": {
-    "id": "gideon.household.BathInn",
+    "id": "gideon.household.Home32",
     "role": "lodger"
    },
    "role": "guard",

@@ -1,6 +1,6 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-25T19:58:46Z",
+ "at": "2026-12-25T21:33:34Z",
  "by": "people-and-talk",
  "items": {
   "outside": {
@@ -26,9 +26,10 @@
    "at": "2026-12-25T11:43:34Z"
   },
   "talk": {
-   "pct": 90,
-   "why": "four people's lines and the shared answers written and linted, talk check 0; not yet in the scenes game file",
-   "at": "2026-12-25T00:48:41Z"
+   "pct": 100,
+   "why": "built into the scenes file on 25 Dec with the read-back at no difference and no line the engine would not offer; every written line of the farm's people is in it",
+   "from": "tools/ArgoniaPlugin/Talk.cs:1",
+   "at": "2026-12-25T21:33:34Z"
   },
   "stock": {
    "pct": 100,

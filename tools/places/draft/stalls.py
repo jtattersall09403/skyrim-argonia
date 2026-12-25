@@ -67,6 +67,9 @@ def away(stall: dict, space: str, folk: list[dict], at_pos) -> list[str]:
         for s in stops:
             if s in at or not (first <= s["start"] < last):
                 continue
+            pos = at_pos(s.get("at") or {}) if (s.get("at") or {}).get("space", "exterior") == space else None
+            if pos is not None and math.dist(pos[:2], stall["pos"][:2]) <= KEEP:
+                continue                                                          # a meal eaten at the stall leaves it kept
             out.append(f"{p.get('name') or p['id']} leaves it at {s['start']}:00 for {s.get('kind')} "
                        f"({(s.get('why') or (s.get('at') or {}).get('space') or '')[:60]}) inside its hours {first} to "
                        f"{last}: a keeper keeps the stall all its trading hours (a scene meets them after closing)")
@@ -99,7 +102,8 @@ def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list
             if not on:
                 out.append(f"stall {st['id']} in {space}: kept by {', '.join(who)} but bare (no goods within "
                            f"{REACH:.0f}): lay the seller's goods on it (place-stock)")
-            if space == "exterior" and _ours(st) and not any("SIGN" in r["id"] and r.get("pos")
+            kit_city = any((r.get("kit") or {}).get("section") for r in rows)     # its signs are its kit's: none of ours is
+            if space == "exterior" and _ours(st) and not kit_city and not any("SIGN" in r["id"] and r.get("pos")
                                                              and math.dist(r["pos"][:2], st["pos"][:2]) <= SIGN for r in rows):
                 out.append(f"stall {st['id']}: kept by {', '.join(who)} with no trade sign within {SIGN:.0f}: hang the "
                            f"trade's mark from the palette by it (place-signs)")

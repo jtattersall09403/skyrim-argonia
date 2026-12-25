@@ -37,6 +37,16 @@ def test_a_keeper_keeps_the_stall_all_its_hours():
                                   {"start": 11, "hours": 7, "kind": "work", "at": at}])
     bad = stalls.faults({"exterior": [STALL, goods, sign]}, BASES, [split])
     assert len(bad) == 1 and "leaves it at 10:00" in bad[0]
+    meal = dict(split, routine=[split["routine"][0], {"start": 10, "hours": 1, "kind": "eat", "at": at}, split["routine"][2]])
+    assert stalls.faults({"exterior": [STALL, goods, sign]}, BASES, [meal]) == []      # eaten at the stall
+
+
+def test_a_kit_citys_stall_takes_no_sign_of_ours():
+    ours = {**BASES, "stall": {**BASES["stall"], "edid": "ArgoniaMarketStall"}}
+    goods = {"id": "p.G", "base": "bread", "pos": [10.0, 80.0, 100.0]}
+    wall = {"id": "p.W", "base": "x", "pos": [900.0, 0.0, 0.0], "kit": {"id": "gideon/1", "section": "Curtain"}}
+    assert "no trade sign" in stalls.faults({"exterior": [STALL, goods]}, ours, [SELLER])[0]
+    assert stalls.faults({"exterior": [STALL, goods, wall]}, ours, [SELLER]) == []
 
 
 def test_a_keepers_marker_facing_a_wall_fails(monkeypatch):

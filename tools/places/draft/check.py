@@ -683,16 +683,7 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
         n = built_first.asleep(who)
         if n > bed_refs.get(k, 0):
             bad.append(f"bed {k} slept in by {n} at once: {', '.join(str(p.get('name') or p['id']) for p in who)}")
-    # an inn that rents a room keeps a bed nobody owns; guards sleep in their camp or barracks, never the inn's rooms
-    for p in folk:
-        if not any((g.get("give_kind_id") or g.get("kind")) == "inn-room" for g in p.get("services") or []):
-            continue
-        inn = (p.get("work") or {}).get("space")
-        if not any(sp_ == inn and k_ not in use for (sp_, k_) in bed_refs):
-            bad.append(f"{p['id']} rents the inn's room, but every bed of {inn} is owned")
-        for q in folk:
-            if q["role"] == "guard" and (q.get("bed") or {}).get("space") == inn:
-                bad.append(f"guard {q['id']} sleeps in the inn {inn}")
+    bad += inn_beds(folk, bed_refs, use)
     homes: dict = {}
     for p in folk:
         hh = (p.get("household") or {}).get("id")
@@ -939,6 +930,24 @@ def added_nordic(key: str, base: dict, review: dict) -> str | None:
     if base.get("nordic") and io.is_nordic(key, base, review):
         return " from outside the source place"
     return None
+
+
+def inn_beds(folk: list[dict], bed_refs: dict, use: dict) -> list[str]:
+    """An inn that rents a room keeps a bed no one owns; guards sleep in their camp or barracks, never in the inn's
+    rooms. The inn is the room of the bed it lets (`room_bed`: a lodging house apart from the common room has it there),
+    else the room its keeper works in."""
+    bad = []
+    for p in folk:
+        lets = [g for g in p.get("services") or [] if (g.get("give_kind_id") or g.get("kind")) == "inn-room"]
+        if not lets:
+            continue
+        rented = {g["room_bed"] for g in lets if g.get("room_bed")}
+        inn = next((sp for (sp, k) in bed_refs if k in rented), (p.get("work") or {}).get("space"))
+        if not any(sp == inn and (sp, k) not in use and (not rented or k in rented) for (sp, k) in bed_refs):
+            bad.append(f"{p['id']} rents the inn's room, but every bed of {inn} is owned")
+        bad += [f"guard {q['id']} sleeps in the inn {inn}" for q in folk
+                if q["role"] == "guard" and (q.get("bed") or {}).get("space") == inn]
+    return bad
 
 
 def nordic_in_copies(pdir: Path, src, bases: dict, bundles: Path = io.BUNDLES) -> list[str]:

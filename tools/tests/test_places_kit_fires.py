@@ -95,6 +95,19 @@ def test_a_flame_taller_than_its_oven_is_refused(monkeypatch, kind, width, bad):
     assert (len(got) == 1 and "comes out through" in got[0]) if bad else not got
 
 
+def test_a_pot_hung_over_the_flame_is_no_roof_of_it(monkeypatch):
+    tris = {"hearth.nif": slab(35, 60), "pot.nif": slab(65, 12)}
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: tris.get(m))
+    pot = {"edid": "CraftingCookingPotSm", "model": "pot.nif", "bounds": [[-12, -12, 0], [12, 12, 65]]}
+    bases = {"hearth": {"edid": "ArgoniaKitThorn_Hearth", "model": "hearth.nif", "bounds": [[-60, -60, 0], [60, 60, 35]]},
+             "Skyrim.esm:1010B3": pot, "hood": pot, "Skyrim.esm:033DA4": {"edid": "FXfireWithEmbersHeavy", "model": "fx.nif"}}
+    fire = {"id": "b", "kind": "brazier", "at": [0, 0, .5], "width": .9, "light": False, "why": "a test"}
+    stands = [{"id": "p.h", "base": "hearth", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}, *kit_fires.rows([fire], "p", "Inn")]
+    over = {"id": "p.p", "kind": "furniture", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    said = [" ".join(fires.faults([*stands, {**over, "base": b}], bases, None, room="Inn")) for b in ("Skyrim.esm:1010B3", "hood")]
+    assert ["comes out through" in s for s in said] == [False, True]
+
+
 def test_a_pit_too_small_for_logs_takes_the_cook_fires_flame():
     from tools.places import kit_fires as F
     pit = {"id": "p", "kind": "hearth", "at": [0, 0, 0], "width": 0.74, "light": True, "fixture": "x"}
