@@ -1,23 +1,32 @@
-"""A draft check row's result, kept on disk and keyed by the files it read.
+"""A draft check row's result, kept on disk and keyed by the files it read and the code it ran.
 
-`cached(name, fn)` runs `fn` with every file open, every module import and every directory listing recorded (the
-interpreter's audit hook), and keeps its result beside the stamp of each thing read: a file in the repository by its
-content, any other file (the bundles, the player's plugins) by its size and time, a directory by its names. A later
-call, by any lane or by the main check, rechecks those stamps and returns the kept result when none moved; else it runs
-`fn` again. So a row is recomputed exactly when something it read changed, never when anything else did, and nobody
-lists a row's inputs by hand.
+`cached(name, fn)` runs `fn` with every file open and every directory listing recorded (the interpreter's audit hook)
+and every function that starts (sys.monitoring), and keeps its result beside the stamp of each: a file in the repository
+by its content, any other file (the bundles, the player's plugins) by its size and time, a directory by its names, and
+our code by what of it ran (kinds "c" and "m", below). A later call, by any lane or by the main check, rechecks those
+stamps and returns the kept result when none moved; else it runs `fn` again. So a row is recomputed exactly when
+something it read or ran changed, never when anything else did, and nobody lists a row's inputs by hand.
+
+Code: "c" `<file>::<function>` is one function's own source (its decorators, default values and the functions nested in
+it with it), "m" `<file>::` the statements of a file outside its functions, both by their syntax, so a comment, a
+docstring or a move down the file changes neither. What did not start in the row yet stands behind it counts too
+(`_behind`): a function called as its file loads, one behind a cache or a module's table filled before the row, and the
+constants of another file of ours. Where the interpreter cannot say what ran, the file counts whole (kind "f").
 
 Kept under `~/.argonia/state/draft-rows/<name>/` (ARGONIA_DRAFT_ROWS overrides; ARGONIA_DRAFT_NOCACHE=1 runs every
 row), the newest KEEP results a row, written whole by rename so lanes may share it.
 """
 from __future__ import annotations
 
+import ast
+import functools
 import hashlib
 import json
 import os
 import re
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -31,9 +40,22 @@ def root() -> Path:
     return Path(os.environ.get("ARGONIA_DRAFT_ROWS") or Path.home() / ".argonia" / "state" / "draft-rows")
 
 
+IMPORTER = "<frozen importlib._bootstrap_external>"
+PYTHON = re.compile(r"(^|[/ ])python[\d.]*( |$)")
+
+
+def _words(args: tuple) -> list:
+    """The program and the arguments of a subprocess.Popen event."""
+    cmd = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
+    return [a for a in (args[0], *cmd) if isinstance(a, (str, bytes, os.PathLike))]
+
+
 def _hook(event: str, args: tuple) -> None:
-    if not _rec:
+    if not _rec or getattr(_own, "on", False):
         return
+    if event in ("open", "os.listdir") and sys._getframe(1).f_code.co_filename == IMPORTER \
+            and str(args[0]).startswith(f"{REPO}{os.sep}"):
+        return      # a module of ours found and loaded: its code counts by what of it runs, never as a file read
     if event == "open":
         p, mode = args[0], args[1]
         if isinstance(p, int):
@@ -46,6 +68,9 @@ def _hook(event: str, args: tuple) -> None:
         if isinstance(p, int):
             return
         what = ("d", os.fsdecode(p if p is not None else "."))
+    elif event == "subprocess.Popen" and any(PYTHON.search(os.fsdecode(a)) for a in _words(args)):
+        _saw(("", None, 0))      # another interpreter's functions are not seen: every file that ran counts whole
+        return
     else:
         return
     for s in _rec:
@@ -54,29 +79,53 @@ def _hook(event: str, args: tuple) -> None:
 
 _TOOL = 4            # a sys.monitoring tool id of our own (0-5 are free for tools; 0-2 and 5 are taken by debuggers,
 _runs: list = []     # coverage and profilers)
+_own = threading.local()        # .on while this cache reads and stamps for itself: no row's reads or code
+_kids: list = []     # (a file a forked worker writes what it ran to, the process that opened it)
+GENERATED = "__create_fn__."    # a dataclass's own methods, made from its fields: the class statement says all of them
+
+
+def _saw(item: tuple) -> None:
+    """One thing the rows running now stand on: (file, function, line) of a function that started, function None for the
+    whole file; or (None, kind, path), a stamp a kept row inside this one stands on. A forked worker tells its parent."""
+    for r in _runs:
+        r.add(item)
+    if _kids and _kids[0][1] != os.getpid():
+        os.write(_kids[0][0].fileno(), json.dumps(item).encode() + b"\n")
+
+
+def _started(code, _offset):
+    """sys.monitoring's call as a function starts, or a generator goes on."""
+    if getattr(_own, "on", False):
+        return None                   # not switched off: a row may run the same function in earnest later
+    f, q, line = code.co_filename, code.co_qualname, code.co_firstlineno
+    if f == __file__:
+        return sys.monitoring.DISABLE     # this cache's own code is each entry's `v`
+    if f.startswith("<") and not f.startswith("<frozen"):    # made by exec: its module's file, whole
+        f = sys._getframe(1).f_globals.get("__file__")
+        q = "<module>" if q.startswith(GENERATED) else None
+    if f:
+        _saw((f, q, line))
+    return sys.monitoring.DISABLE         # once per function
 
 
 def _code_start() -> set:
-    """Begin recording the source file of every function that starts running; the set it fills."""
+    """Begin recording every function that starts running; the set it fills."""
     ran: set = set()
     mon = getattr(sys, "monitoring", None)
-    if mon is None:      # an interpreter without it: every module of ours loaded counts as run
-        ran.update(m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None))
+    _runs.append(ran)
+    if mon is None:      # an interpreter without it: every module of ours loaded counts as run, whole
         ran.add(None)
         return ran
-    _runs.append(ran)
+    if not _kids:
+        _kids.append((tempfile.TemporaryFile(buffering=0), os.getpid()))
     if len(_runs) == 1:
         try:
             mon.use_tool_id(_TOOL, "rowcache")
         except ValueError:
             pass
-
-        def start(code, _offset):
-            for r in _runs:
-                r.add(code.co_filename)
-            return mon.DISABLE        # once per function: the file is known
-        mon.register_callback(_TOOL, mon.events.PY_START, start)
-        mon.set_events(_TOOL, mon.events.PY_START)
+        for event in (mon.events.PY_START, mon.events.PY_RESUME):
+            mon.register_callback(_TOOL, event, _started)
+        mon.set_events(_TOOL, mon.events.PY_START | mon.events.PY_RESUME)
     mon.restart_events()              # every function seen anew for this row, also those an earlier or outer row saw
     return ran
 
@@ -90,17 +139,25 @@ def _drop(stack: list, one: set) -> None:
             return
 
 
-def _code_stop(ran: set) -> None:
+def _code_stop(ran: set, told: int = 0) -> None:
+    """End it, with what its forked workers ran (their file from `told` on)."""
     mon = getattr(sys, "monitoring", None)
+    _drop(_runs, ran)
     if mon is None or None in ran:
         ran.discard(None)
-        ran.update(m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None))
+        ran.update((m.__file__, None, 0) for m in list(sys.modules.values()) if getattr(m, "__file__", None))
         return
-    _drop(_runs, ran)
     if not _runs:
         mon.set_events(_TOOL, 0)
-        mon.register_callback(_TOOL, mon.events.PY_START, None)
+        for event in (mon.events.PY_START, mon.events.PY_RESUME):
+            mon.register_callback(_TOOL, event, None)
         mon.free_tool_id(_TOOL)
+    fd = _kids[0][0].fileno()
+    ran.update(tuple(json.loads(ln)) for ln in os.pread(fd, os.fstat(fd).st_size - told, told).splitlines())
+
+
+def _told() -> int:
+    return os.fstat(_kids[0][0].fileno()).st_size if _kids else 0
 
 
 def note(path) -> None:
@@ -133,7 +190,12 @@ _hashed: dict[str, tuple] = {}      # a file's content hash, by the state of the
 
 def stamp(kind: str, path: str) -> str | None:
     """A thing read, as it stands now: a file's content hash (outside the repository only up to HASH_UP_TO: a larger
-    one by its size and time), a directory's sorted names; None when it is gone."""
+    one by its size and time), a directory's sorted names, a function's source ("c") or the statements of a file outside
+    its functions ("m"); None when it is gone."""
+    if kind in ("c", "m"):
+        file, _, unit = path.partition("::")
+        src = _source(file)
+        return src.stamp(unit) if src else None
     inrepo = path.startswith("@/")
     p = REPO / path[2:] if inrepo else Path(path)
     try:
@@ -154,11 +216,287 @@ def stamp(kind: str, path: str) -> str | None:
         return None
 
 
+# decorators that hand back the function as it is, or call it each time: any other may keep what it made (a cache), note
+# the function in a table as its file loads, or compile it out of sys.monitoring's sight
+PLAIN = {"property", "setter", "getter", "deleter", "staticmethod", "classmethod", "contextmanager", "abstractmethod", "overload",
+         "wraps"}
+FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+
+def _chain(node: ast.AST) -> list[str]:
+    """`a.b.c` as its names; [] for anything else."""
+    names = []
+    while isinstance(node, ast.Attribute):
+        names.append(node.attr)
+        node = node.value
+    return [node.id, *reversed(names)] if isinstance(node, ast.Name) else []
+
+
+def _marks(node: ast.AST) -> list:
+    """A function's decorators that are not PLAIN."""
+    return [d for d in node.decorator_list if (_chain(d.func if isinstance(d, ast.Call) else d) or [""])[-1] not in PLAIN]
+
+
+def _sha(nodes, *more) -> str:
+    return hashlib.sha1("\0".join([*(n if isinstance(n, str) else ast.dump(n) for n in nodes), *more]).encode()).hexdigest()[:16]
+
+
+class _Bare(ast.NodeTransformer):
+    """Takes the functions outside other functions out of a file's tree, into `units` by qualified name. In their place
+    stand a method's name (a new one can hide an inherited one) and the decorators that may do something at load."""
+
+    def __init__(self):
+        self.units, self.classes, self.at = {}, {}, ""
+
+    def visit_FunctionDef(self, node):
+        self.units.setdefault(self.at + node.name, []).append(node)
+        marks = _marks(node)
+        if not self.at and not marks:
+            return None
+        return ast.Expr(ast.Tuple([ast.Constant(node.name), *(ast.Call(d, [], []) for d in marks)], ast.Load()))
+
+    visit_AsyncFunctionDef = visit_FunctionDef
+
+    def visit_ClassDef(self, node):
+        was, self.at = self.at, f"{self.at}{node.name}."
+        self.classes[self.at[:-1]] = node
+        self.generic_visit(node)
+        self.at = was
+        return node
+
+    def visit_Lambda(self, node):
+        return node
+
+
+def _tree(data: bytes) -> ast.Module:
+    """A file's syntax without its docstrings."""
+    tree = ast.parse(data)
+    for n in ast.walk(tree):
+        body = getattr(n, "body", None)
+        if isinstance(n, (ast.Module, ast.ClassDef, *FUNC)) and body and isinstance(body[0], ast.Expr) \
+                and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
+            body[0] = ast.copy_location(ast.Pass(), body[0])
+    return tree
+
+
+class _Source:
+    """One of our files taken apart: its functions (`units`), what is left of it (`bare`), and what each names."""
+
+    def __init__(self, name: str, data: bytes):
+        self.name = name
+        tree = _tree(data)
+        self.alias = {}                # a name an import binds, anywhere in the file -> what it stands for, dotted
+        pkg = name[2:].split("/")[:-1]
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    self.alias[a.asname or a.name.split(".")[0]] = a.name if a.asname else a.name.split(".")[0]
+            elif isinstance(n, ast.ImportFrom):
+                base = pkg[:len(pkg) - n.level + 1] if n.level else []
+                for a in n.names:
+                    self.alias[a.asname or a.name] = ".".join([*base, *([n.module] if n.module else []), a.name])
+        state = {g for n in ast.walk(tree) if isinstance(n, ast.Global) for g in n.names}
+        cut = _Bare()
+        self.bare = cut.visit(tree)
+        self.units, self.classes = cut.units, cut.classes
+        self.binds = {n.id for n in ast.walk(self.bare) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        self.stamps, self.known = {}, {}
+        self.state = state | self.binds | self.units.keys()       # what outlives a call and a function can change
+        self.fills = {}                                           # each of those -> the functions that change it
+        for u in self.units:
+            for name in self.names(u)[1] & self.state:
+                self.fills.setdefault(name, []).append(u)
+
+    def unit(self, qual: str, line: int) -> str | None:
+        """The function a started one belongs to; "" for a statement outside them; None when this file does not hold it
+        (the file has moved since it was loaded)."""
+        q = qual.split(".<locals>")[0]
+        if q in self.units:
+            return q if any(min([n.lineno, *(d.lineno for d in n.decorator_list)]) <= line <= n.end_lineno
+                            for n in self.units[q]) else None
+        return "" if q.split(".")[-1].startswith("<") or q in self.classes else None
+
+    def names(self, unit: str) -> tuple:
+        """What a function names: (each dotted name, the module's names whose value it changes, those it reads)."""
+        if unit in self.known:
+            return self.known[unit]
+        nodes = [x for n in self.units[unit] for x in ast.walk(n)]
+        glob = {g for x in nodes if isinstance(x, ast.Global) for g in x.names}
+        local = {x.id for x in nodes if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Store)} - glob
+        for x in (x for x in nodes if isinstance(x, ast.arguments)):
+            local |= {a.arg for a in (*x.posonlyargs, *x.args, *x.kwonlyargs, x.vararg, x.kwarg) if a}
+        inner = {id(x.value) for x in nodes if isinstance(x, ast.Attribute)}
+        chains, changed, loads = set(), {}, {}
+
+        def change(node, by):
+            while isinstance(node, (ast.Subscript, ast.Attribute)):
+                node = node.value
+            if isinstance(node, ast.Name) and node.id not in local:
+                changed[node.id] = changed.get(node.id, 0) + by
+        for x in nodes:
+            if isinstance(x, (ast.Attribute, ast.Name)) and id(x) not in inner and (c := _chain(x)) \
+                    and (c[0] in ("self", "cls") or c[0] not in local):
+                chains.add(tuple(c))
+            if isinstance(x, ast.Attribute):
+                chains.add(("", x.attr))            # of a value: only a cached method of this file answers to it
+            if isinstance(x, ast.Name):
+                if isinstance(x.ctx, ast.Load):
+                    loads[x.id] = loads.get(x.id, 0) + 1
+                elif x.id in glob:
+                    change(x, 0)
+            elif isinstance(x, (ast.Subscript, ast.Attribute)) and not isinstance(x.ctx, ast.Load):
+                change(x, 1)                        # `TABLE[k] = v` names TABLE and does not read it
+            elif isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in CHANGES:
+                change(x.func, x.func.attr != "setdefault")
+        reads = {n for n, k in loads.items() if n not in local and k > changed.get(n, 0)}
+        self.known[unit] = chains, set(changed), reads
+        return self.known[unit]
+
+    def loads(self) -> tuple:
+        """What the statements outside functions name: (every dotted name, those inside a call). The block a script runs
+        as its own program makes nothing a row reads."""
+        if "" not in self.known:
+            told, called = set(), set()
+
+            def walk(node, in_call):
+                if isinstance(node, ast.If) and "__main__" in ast.dump(node.test):
+                    return
+                in_call = in_call or isinstance(node, ast.Call)
+                if isinstance(node, (ast.Attribute, ast.Name)) and (c := _chain(node)):
+                    if isinstance(node.ctx, ast.Load):
+                        (called if in_call else told).add(tuple(c))
+                    return
+                for ch in ast.iter_child_nodes(node):
+                    walk(ch, in_call)
+            walk(self.bare, False)
+            self.known[""] = (told | called, called)
+        return self.known[""]
+
+    def kept(self, unit: str) -> bool:
+        return any(_marks(n) for n in self.units[unit])
+
+    def stamp(self, unit: str) -> str | None:
+        if unit not in self.stamps:
+            if unit and unit not in self.units:
+                return None
+            # with the functions of this file it names: one added later hides an import or a builtin of that name
+            self.stamps[unit] = _sha(self.units[unit], *sorted({c[0] for c in self.names(unit)[0]} & self.units.keys())) \
+                if unit else _sha([self.bare])
+        return self.stamps[unit]
+
+
+CHANGES = {"setdefault", "update", "append", "add", "extend", "insert"}
+_sources: dict[str, tuple] = {}     # a file taken apart, by its content
+
+
+def _source(name: str) -> _Source | None:
+    """A file of ours (`@/...`) taken apart; None when it cannot be read as Python."""
+    sha = stamp("f", name)
+    if (had := _sources.get(name)) is None or had[0] != sha:
+        try:
+            src = _Source(name, (REPO / name[2:]).read_bytes()) if sha else None
+        except (OSError, SyntaxError, ValueError, RecursionError):
+            src = None
+        had = _sources[name] = (sha, src)
+    return had[1]
+
+
+@functools.lru_cache(maxsize=None)
+def _module(dotted: str, repo: Path) -> tuple[str, str] | None:
+    """The file of ours a dotted name lies in, and the rest of the name inside it."""
+    parts = dotted.split(".")
+    if not (repo / parts[0]).exists() and not (repo / f"{parts[0]}.py").exists():
+        return None
+    for i in range(len(parts), 0, -1):
+        base = repo.joinpath(*parts[:i])
+        for f in (base.with_suffix(".py"), base / "__init__.py"):
+            if f.is_file():
+                return f"@/{f.relative_to(repo)}", ".".join(parts[i:])
+    return None
+
+
+def _means(src: _Source, chain: tuple, unit: str = "", depth: int = 0) -> tuple[_Source, str] | None:
+    """What a dotted name in a file of ours stands for: (the file it is made in, its name there)."""
+    if chain[0] in ("self", "cls") and "." in unit:
+        chain = (*unit.split(".")[:-1], *chain[1:])
+    first = chain[0]
+    if first in src.alias and first not in src.units and first not in src.classes and depth < 8:
+        at = _module(".".join([src.alias[first], *chain[1:]]), REPO)
+        there = _source(at[0]) if at and at[1] and not _volatile(at[0]) else None
+        return _means(there, tuple(at[1].split(".")), "", depth + 1) if there else None
+    return src, ".".join(chain)
+
+
+def _behind(ran: set) -> set:
+    """The stamps ("c", "m") of the functions that ran, given as (file, function), and of what stands behind them that
+    did not start in the row: each file's own statements; the functions those call as the file loads; a constant's file;
+    a function whose decorator may keep its answer; and, where a function reads a module's table or a global that some
+    function of its file fills, the filler and all it reaches (it may have been filled before the row began). `deep`:
+    everything the function names counts, since it may have run then."""
+    seen, todo = set(), [(f, u, False) for f, u in ran]
+    while todo:
+        name, unit, deep = item = todo.pop()
+        if item in seen or (name, unit, True) in seen or _volatile(name):
+            continue
+        seen.add(item)
+        src = _source(name)
+        todo.append((name, "", False))
+        chains, called = src.loads() if not unit else (src.names(unit)[0], ())
+        if unit:
+            todo += [(name, w, True) for n in src.names(unit)[2] & src.fills.keys() for w in src.fills[n]]
+        for c in chains:
+            if c[0] == "":
+                todo += [(name, u, True) for u in src.units if u.endswith(f".{c[1]}") and src.kept(u)]
+                continue
+            there, what = _means(src, c, unit) or (None, "")
+            if there is None:
+                continue
+            every = deep or c in called
+            while what and what not in there.units and what not in there.classes and "." in what:
+                what = what.rpartition(".")[0]        # `TABLE.get`, `Class.CONSTANT`: the thing it is asked of
+            if what in there.units:
+                if every or there.kept(what):
+                    todo.append((there.name, what, True))
+            elif what in there.classes:
+                if every and c[0] not in ("self", "cls"):      # an object made then: any method may have run
+                    todo += [(there.name, u, True) for u in there.units if u.startswith(f"{what}.")]
+                todo.append((there.name, "", False))
+            elif what in there.binds:
+                todo.append((there.name, "", False))
+    return {("c" if u else "m", f"{f}::{u}") for f, u, _ in seen}
+
+
+def _code(ran: set) -> set:
+    """What a row ran, as the things its stamps are taken of."""
+    whole, parts, out = set(), set(), {i[1:] for i in ran if i[0] is None}
+    blind = any(i[0] == "" for i in ran)          # another interpreter ran for the row
+    for f, q, line in (i for i in ran if i[0] and i[0].startswith(str(REPO))):
+        n = _norm(f)
+        if _volatile(n) or not n.startswith("@/"):
+            continue
+        src = None if blind or q is None else _source(n)
+        unit = src.unit(q, line) if src else None
+        if unit is None:
+            whole.add(n)
+        else:
+            parts.add((n, unit))
+    return out | {("f", n) for n in whole} | {(k, p) for k, p in _behind(parts) if p.partition("::")[0] not in whole}
+
+
+@functools.cache
+def _form() -> str:
+    """The version of this cache an entry was written by: its own code, so an entry it would now write otherwise is stale."""
+    return _sha([_tree(Path(__file__).read_bytes())])
+
+
 def _valid(entry: dict) -> bool:
-    """Every thing it read stands as it was; and it kept the code that ran (an entry that kept no file of ours knew
-    nothing of what it read)."""
-    return any(p.startswith("@/") and p.endswith(".py") for _k, p, _s in entry["reads"]) \
-        and all(stamp(k, p) == s for k, p, s in entry["reads"])
+    """Every thing it read and ran stands as it was; and it kept the code that ran (an entry that kept no file of ours
+    knew nothing of what it read). An entry an older form of this cache wrote never stands. A file whose content is the
+    recorded one (`files`) is not taken apart: all its parts stand."""
+    if entry.get("v") != _form() or not any(p.startswith("@/") and ".py" in p for _k, p, _s in entry["reads"]):
+        return False
+    same = functools.cache(lambda file: entry["files"].get(file) == stamp("f", file))
+    return all((k in ("c", "m") and same(p.partition("::")[0])) or stamp(k, p) == s for k, p, s in entry["reads"])
 
 
 def _load(d: Path) -> list[tuple[Path, dict]]:
@@ -190,6 +528,15 @@ def _timed(x, path: str = "", depth: int = 0) -> str | None:
     return None
 
 
+def _apart(fn, *args):
+    """`fn(*args)`, this cache's own reading: none of it is recorded for a row that runs now."""
+    was, _own.on = getattr(_own, "on", False), True
+    try:
+        return fn(*args)
+    finally:
+        _own.on = was
+
+
 def cached(name: str, fn, args=None, pickled: bool = False):
     """`fn()`'s result, kept by the stamps of what it read (the module's words) and by `args`, the values it was
     given (hashed by their pickle): JSON, or any picklable value when `pickled`."""
@@ -201,22 +548,25 @@ def cached(name: str, fn, args=None, pickled: bool = False):
     d = root() / name
     verify = bool(os.environ.get("ARGONIA_ROWCACHE_VERIFY"))   # the shared test: every kept result made again
     kept_hit = None
-    for f, e in _load(d) if d.is_dir() else []:
-        if e.get("args") == given and _valid(e):
+    for f, e in _apart(_load, d) if d.is_dir() else []:
+        if e.get("args") == given and _apart(_valid, e):
             if not verify:
                 os.utime(f)
+                for k, p, _s in e["reads"] if _rec else ():      # the row this one is inside stands on them too
+                    _saw((None, k, p))
                 return pickle.loads(base64.b64decode(e["result"])) if e.get("pickled") else e["result"]
             kept_hit = (f, e)
             break
     _install()
     reads: set = set()
     _rec.append(reads)
+    told = _told()
     ran = _code_start()
     try:
         result = fn()
     finally:
         _drop(_rec, reads)
-        _code_stop(ran)
+        _code_stop(ran, told)
     if _timed(result):
         raise ValueError(f"{name}: a kept result holds its timings ({_timed(result)}): they differ every run, so the "
                          "shared test's fresh copy never matches; return them apart from the kept result")
@@ -230,24 +580,35 @@ def cached(name: str, fn, args=None, pickled: bool = False):
             red.parent.mkdir(parents=True, exist_ok=True)
             with red.open("a") as h:
                 h.write(f"{name}: a kept result differs from the one made afresh (dropped)\n")
-    # the code that ran: each file of ours a function of which ran in the row (never every module the process had
-    # loaded: an edit of the checks remade Helstrom's navmesh, 300 s, 2026-12-19)
-    reads |= {("f", f) for f in ran if f.startswith(str(REPO))}
+    _apart(_keep, d, given, pickled, result, reads, ran)
+    return result
+
+
+def _keep(d: Path, given: str | None, pickled: bool, result, reads: set, ran: set) -> None:
+    """A result written beside the stamps of what its row read and ran."""
+    import base64
+    import pickle
+    # the code that ran, function by function (never every module the process had loaded: an edit of the checks remade
+    # Helstrom's navmesh, 300 s, 2026-12-19; never a whole file for one function of it: 2,823 room meshes made again in
+    # two days, 1,974 of them the same, 2026-12-25)
     made = {_norm(p) for k, p in reads if k == "w"}      # what the row wrote is its output, never its input
-    kept = sorted({(k, n) for k, p in reads if k != "w" for n in [_norm(p)] if not _volatile(n)} - {("f", m) for m in made})
+    stood = {(k, _norm(p)) for k, p in reads if k != "w"} | _code(ran)
+    whole = {n for k, n in stood if k == "f"}
+    kept = sorted((k, n) for k, n in stood if not _volatile(n) and (k, n) not in {("f", m) for m in made}
+                  and not (k in ("c", "m") and n.partition("::")[0] in whole))
     stamped = [[k, p, stamp(k, p)] for k, p in kept]
+    files = {n: stamp("f", n) for n in sorted({p.partition("::")[0] for k, p in kept if k in ("c", "m")})}
     # a thing read that is gone now (a temporary file) is no input; one that never existed (a probe) must stay absent
-    entry = {"at": time.time(), "reads": stamped, "args": given, "pickled": pickled,
+    entry = {"v": _form(), "at": time.time(), "files": files, "reads": stamped, "args": given, "pickled": pickled,
              "result": base64.b64encode(pickle.dumps(result, protocol=4)).decode() if pickled else result}
     d.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha1(json.dumps([entry["reads"], given]).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([entry["v"], entry["reads"], given]).encode()).hexdigest()[:16]
     fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
     with os.fdopen(fd, "w") as h:
         json.dump(entry, h)
     os.replace(tmp, d / f"{key}.json")
     for f, _e in _load(d)[KEEP:]:
         f.unlink(missing_ok=True)
-    return result
 
 
 # caches every place tool keeps by its own content key (meshes, shapes, footprints): derived, rewritten by others
@@ -259,17 +620,23 @@ DERIVED = ("/out/places/assets/", "/out/places/shapes/", "/out/places/maps/", "/
 # kept them as read, so one walking mesh of the same inputs was made four times in one update (110 of 145 place rows held
 # them); and what a .NET build leaves beside its sources
 LOCKS = str(Path.home() / ".argonia" / "locks")
+# how the machine runs, never what a result is, each as LOCKS is (2026-12-25: one gear list made 15 times, the same each
+# time, for a change of `.git` or of heavy_lock.py): `.git` is opened only to find the main tree of a worktree; heavy_lock
+# decides when a job starts, with its copy for every tree under ~/.argonia/lib; outlink where a tree's out/ lies, and what
+# is read there is kept as read itself; and this cache, whose own code is each entry's `v` (`_form`)
+RUN_ONLY = ("@/.git", "@/tools/places/heavy_lock.py", "@/tools/places/outlink.py", "@/tools/places/draft/rowcache.py")
+LOCK_LIB = os.environ.get("ARGONIA_HEAVY_LIB") or str(Path.home() / ".argonia" / "lib" / "heavy_lock")
 NET_MADE = re.compile(r"/(?:obj|bin)(?:/|$)")
 
 
 def _volatile(p: str) -> bool:
     """What a row reads that is no input: the interpreter's own files, /proc, /dev, temporary files, the derived
-    caches (DERIVED) and this cache. A repository file (`@/...`) is an input wherever the repository stands, a
+    caches (DERIVED), how the machine runs (RUN_ONLY, LOCKS) and this cache. A repository file (`@/...`) is an input wherever the repository stands, a
     worktree under /tmp too (else a row run there keeps nothing it read and stands for the place for ever)."""
     if p.startswith("@/"):
-        return any(x in p for x in DERIVED) or "__pycache__" in p or bool(NET_MADE.search(p))
+        return p.partition("::")[0] in RUN_ONLY or p.startswith("@/.git/") or any(x in p for x in DERIVED) or "__pycache__" in p or bool(NET_MADE.search(p))
     return any(x in p or p.startswith("@" + x) for x in DERIVED) or p.startswith(("/proc", "/dev", "/sys", "/tmp", sys.prefix, sys.base_prefix, tempfile.gettempdir())) \
-        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED), LOCKS)) \
+        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED), LOCKS, LOCK_LIB)) \
         or "site-packages" in p
 
 
