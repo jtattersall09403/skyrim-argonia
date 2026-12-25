@@ -1394,3 +1394,4 @@
 {"item": "ask:chat-1224-place-names:landed", "state": "done", "evidence": "a6ccda761 (89 names, derivations), 3bb692387 (rules, check); python -m tools.newworld.place_names check: 189 read, 0 faults", "at": "2026-12-25T03:03:18Z"}
 {"item": "ask:chat-1224-wonder-rules:landed", "state": "done", "evidence": "e8eef46c5: Fort Thornmoth and Giovesse: no tolls or purses in the place's idea (discovery check at 0)", "at": "2026-12-25T03:12:11Z"}
 {"item": "ask:i131-51:landed", "state": "done", "evidence": "b3a94d262: Every word a builder writes for a room is read before it is placed; common goods have a held stand-in", "at": "2026-12-25T03:13:18Z"}
+{"item": "ask:chat-1224-hanging-pot:landed", "state": "done", "evidence": "249b2d356: Tsonac: its fourteen hanging herbs, baskets and chimes lifted to the ceiling they hang from", "at": "2026-12-25T03:21:19Z"}
