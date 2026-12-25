@@ -21,7 +21,9 @@ who sells at Gideon's Castle Gate in the morning.
 
 - Life: 11 idle markers, three point sounds, insects by the way in; every spot of the three is on the walking mesh.
 
-**Owed:** the gate leaf of Tavia's cell (p08): the kit designs it, but its files have no model for it.
+- Tavia's cell (p08) has Skyrim's barred Imperial jail door in the doorway the kit made for a leaf; it opens into the cell.
+
+**Owed:** nothing.
 
 **Left at 90 (building work only).** Seats in the outshuts; more dressing on the stair, the ward and the ducal gate; the seams
 looked at again; small life along 15 of the 96 walk points, set by hand or by the world's next ecology patch.
