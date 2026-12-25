@@ -19,6 +19,7 @@
 - **Walking mesh**: with the kit's three cured solids (b2235483) all 54 spots of the seven people are on the mesh the arrival reaches; the road reaches the jetty's shore end, its outer end, the palm and the lid; the hall is walked from its street door to under the hatch.
 - **Idles and sounds**: 13 idle markers (Skyrim's measure for seven people is 11) and three point sounds: embers in the kiln, water at the jetty's steps and end.
 - **Country** (25 Dec): no creature, critter or harvest plant of the world stands on its cells; the three road boulders on lowered ground stay sunk 36 units or more; no openpad row, since the bare circle's open country is the boats' water (680 of 684 samples).
+- **Checks** (25 Dec): whole draft check PASS at 0; life, stock rules, needs, promises, talk all 0. People to records stand at 100; outside, rooms and furnishing at 90 by the stop rule.
 - **Next**: the owner's studio look. Talk is written, linted and on main.
 - **For quests not yet written**: Oleeta is the Chainbreakers' keeper; the buyer stands on the jetty from 15:00 to 18:00.
 - **Decisions**: no signs, no guard; the shop's list has T1 goods at the place's band P1; the reward band is D2 T2.

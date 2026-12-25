@@ -1,6 +1,6 @@
 {
  "place": "ysan",
- "at": "2026-12-25T13:34:14Z",
+ "at": "2026-12-25T14:42:48Z",
  "by": "ysan-drafter",
  "items": {
   "outside": {
@@ -19,39 +19,39 @@
    "at": "2026-12-25T13:34:14Z"
   },
   "people": {
-   "pct": 90,
-   "why": "seven with beds and days",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "seven, each with a household, bed, whole day and gear; life check 0 faults, 0 warnings",
+   "at": "2026-12-25T14:42:48Z"
   },
   "stock": {
-   "pct": 90,
-   "why": "stock rules 0 breaks",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks, every judgement rests on the place's files",
+   "at": "2026-12-25T14:42:48Z"
   },
   "quests": {
-   "pct": 90,
-   "why": "main quest 7's three spots on main",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "main quest 7's marker, diver and zone stand at the jetty",
+   "at": "2026-12-25T14:42:48Z"
   },
   "ground": {
-   "pct": 96,
-   "why": "the burner's platform slid clear of the waterline, its feet on sand; the kit's three solids taken in, build running",
-   "at": "2026-12-25T05:09:44Z"
+   "pct": 100,
+   "why": "waterline, banks and crests pass; no wild plant or creature left on moved ground",
+   "at": "2026-12-25T14:42:48Z"
   },
   "records": {
-   "pct": 90,
-   "why": "promises pass",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 100,
+   "why": "promises pass, 16 of 16",
+   "at": "2026-12-25T14:42:48Z"
   },
   "build": {
-   "pct": 88,
-   "why": "built with the kit's three cured solids: 27 of 27 checks, four reaches and all 54 people spots pass; its landing check is what is left",
-   "at": "2026-12-25T06:41:26Z"
+   "pct": 100,
+   "why": "whole draft check PASS at 0 (25 Dec)",
+   "at": "2026-12-25T14:42:48Z"
   },
   "talk": {
-   "pct": 90,
-   "why": "seven people's lines and the shared answers written and linted, talk check 0; not yet in the scenes game file",
-   "at": "2026-12-25T00:48:41Z"
+   "pct": 100,
+   "why": "seven people's lines and the shared answers on main, talk checks 0; the scenes game file takes them at the next game files",
+   "at": "2026-12-25T14:42:48Z"
   },
   "law": {
    "none": true,
