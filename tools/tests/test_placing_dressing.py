@@ -101,6 +101,8 @@ def test_a_builders_words_are_read_before_a_room_is_placed():
     for w in ("nearest: household chest", "`against: wall` is no side", "called 'zone:B'", "loose scissors", "'food' is no kind", "whose lid opens"):
         assert w in said, w
     assert "chart" not in said and "twine" not in said and "t:" not in said.split()
+    out = c.room_words(dict(things=[]), dict(outdoors=True, people=[dict(who="the guard", position=[0, 0, 0, 0]), dict(who="the cook", at="t")]), [], pieces, goods["roles"], goods, story)
+    assert len(out) == 1 and "the guard" in out[0]
 
 
 def test_every_word_that_goods_stand_for_has_a_common_role_or_a_held_thing():

@@ -2,7 +2,7 @@
  "place_id": "fort-thornmoth",
  "about": "The Archwardens' garrison of Fort Thornmoth, cast from its record and from the four fort buildings the owner's kit built with Thorn (codex-city-kit-builder, build/thorn-interior: MothCaptain, MothArms, MothBarracks, MothBond). Bed ids, spots and faces wait for the kit's intake.",
  "guard_body": "garrison",
- "cast_from": "65b4f470e9a0",
+ "cast_from": "889c7ab576ba",
  "households": [
   {
    "id": "fort-thornmoth.household.MothCaptain",
@@ -152,8 +152,8 @@
    "race": "ArgonianRace",
    "culture_id": "crimson-red",
    "household": {
-    "id": "fort-thornmoth.household.MothBond",
-    "role": "head"
+    "id": "fort-thornmoth.household.MothBarracks",
+    "role": "levy"
    },
    "role": "guard",
    "trade": "gaoler of the garrison",

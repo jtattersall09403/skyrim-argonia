@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261225T051808",
+ "place_id": "fort-thornmoth",
+ "name": "the kit builder's own furniture for the rebuilt fort's rooms, with what lies on it",
+ "at": "2026-12-25T05:18:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7D44EF8182PLACE",
+    "base": "Skyrim.esm:01B01A",
+    "kind": "clutter",
+    "pos": [
+     464.75,
+     100.81,
+     60.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.20943
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the book this room gives whoever reads it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:18:08Z"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "buildings": [
+  {
+   "section": "Fort/FortToll",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGFtmNightCart": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Fort/FortYard",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGFtmHandCart": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Fort/fort",
+   "signs": [
+    "ARGFtmTowerSignal"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Fort/river",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGFtmBoatShed": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "MothArms",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "MothBarracks",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "MothBond",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "MothCaptain",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 3
+  }
+ ],
+ "stations": [
+  {
+   "id": "fort-thornmoth.0F88JC6FB1G2EA7C7D4XTJGPN1",
+   "section": "Fort/river",
+   "model": "ARGFtmBoatShed",
+   "pos": [
+    199396.8,
+    168743.4,
+    -168.0
+   ]
+  },
+  {
+   "id": "fort-thornmoth.H6GC797WJ4JZ7N1JXW11H0C24H",
+   "section": "Fort/FortYard",
+   "model": "ARGFtmHandCart",
+   "pos": [
+    196754.3,
+    167829.2,
+    721.7
+   ]
+  },
+  {
+   "id": "fort-thornmoth.JVZHQ9BVT5NEFREW6W3C336JQX",
+   "section": "Fort/FortToll",
+   "model": "ARGFtmNightCart",
+   "pos": [
+    197811.3,
+    167962.2,
+    717.5
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "id": "fort-thornmoth.CA7J8W761Q0G5H6CAJRECXZ8DQ",
+   "kit": "thornmoth-d324e8baa7e36a",
+   "base": "ArgoniaOwn.esp:0F604C",
+   "model": "ARGFtmTowerSignal",
+   "pos": [
+    194738.3,
+    169600.2,
+    475.3
+   ],
+   "rot": [
+    0,
+    0,
+    0.0
+   ],
+   "scale": 1.0,
+   "section": "Fort/fort"
+  }
+ ]
+}

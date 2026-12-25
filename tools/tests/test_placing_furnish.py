@@ -511,3 +511,9 @@ def test_a_given_book_lies_on_a_desks_writing_board_not_on_its_pigeonholes():
     cls = next(c for c in vars(compose).values() if hasattr(c, "_ground"))
     me = N(out=[dict(id="desk", base="x")], said=[], _g={"desk": dict(boards=boards, vessel=None)})
     assert cls._ground(me, "desk", said["on"]) == [boards[0]]
+
+
+def test_a_piers_cap_its_builder_left_free_is_no_shelf():
+    from tools.places.placing.furnish import shelves_built
+    assert shelves_built({}) and shelves_built({"left_free": [{"id": "open", "at": "zone:A"}]})
+    assert not shelves_built({"left_free": [{"id": "caps", "at": "built", "why": "the piers' caps"}]})

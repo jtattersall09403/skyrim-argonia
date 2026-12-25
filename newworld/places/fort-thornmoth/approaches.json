@@ -1,16 +1,16 @@
 {
- "idea": "A small Imperial fort on its own hill across the road into Thorn: whoever comes from Tsonac goes in at the west gate, over the court and out at the toll gate.",
+ "idea": "A small Imperial fort on its own rock across the road into Thorn: whoever comes from Tsonac climbs the cart road to the west gate, goes over the yard and out at the toll gate, and has the jetty and the outworks below the walls.",
  "heart": [
-  197216,
-  168312
+  196300,
+  168300
  ],
  "landmarks": [
   {
    "id": "fort",
    "name": "the fort's towers over the road",
    "refs": [
-    "fort-thornmoth.QC3K7SJYQFB8E3NV260ERAARZR",
-    "fort-thornmoth.TX8V1V8P466E80C277MXCXZQ3G"
+    "fort-thornmoth.CA7J8W761Q0G5H6CAJRECXZ8DQ",
+    "fort-thornmoth.PKEW7P0JCQNYYVWAWARWXCRW7K"
    ]
   }
  ],
@@ -20,23 +20,35 @@
    "name": "the road from Tsonac to the fort's west gate",
    "kind": "road",
    "threshold": [
-    194836,
-    168172
+    194560,
+    168310
    ],
-   "why": "the world's road 346 from Tsonac (arrival.json)",
+   "why": "the world's road 346 from Tsonac (arrival.json); the kit's west road begins where the two meet",
    "landmark": "fort",
    "road": "346",
    "route": [
     [
-     194206,
-     166702
+     193530,
+     166464
     ],
     [
-     194136,
-     167542
+     193400,
+     166900
     ],
     [
-     194556,
+     193152,
+     167552
+    ],
+    [
+     193300,
+     168145
+    ],
+    [
+     193850,
+     168270
+    ],
+    [
+     194530,
      168312
     ]
    ]
@@ -46,8 +58,8 @@
    "name": "the toll road up from Thorn to the toll gate",
    "kind": "road",
    "threshold": [
-    198686,
-    168172
+    197725,
+    168312
    ],
    "why": "the way from Thorn",
    "landmark": "fort",
@@ -58,16 +70,16 @@
      166562
     ],
     [
-     200926,
-     166982
+     200850,
+     167050
     ],
     [
-     199876,
-     167402
+     198500,
+     167540
     ],
     [
-     198686,
-     168172
+     197725,
+     168312
     ]
    ]
   }

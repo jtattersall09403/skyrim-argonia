@@ -580,6 +580,11 @@ def by_bed(room, bed: str, roles: dict, own: dict) -> list:
     return out
 
 
+def shelves_built(furnish: dict) -> bool:
+    """Whether what the room itself has flat is a shelf: its builder says `left_free` at `built` where it is only a pier's cap."""
+    return not any(q.get("at") == "built" for q in furnish.get("left_free") or [])
+
+
 def asked_for(rows: list) -> tuple[dict, list]:
     """The roles of the goods rows that say their own `items` ({"<row> items": [bases]}), and what of them is not taken:
     a thing of ours a player could not carry off, or one nobody holds."""
@@ -710,7 +715,7 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         kind = next((r.get("goods") for r in furnish["things"] if r.get("role") == "goods" and (r.get("put") or {}).get("on") == i), "household")
         if room.things[i].piece["kind"] == "table" and room.things[i].piece["tops"] and i not in empty and kind in ("household", "kitchen"):
             few = table["amounts"]["few"]
-            lay[i] = [dict(of=pick(kinds["kitchen"], "top", depth(i)) or [], how="strew", on="top", wants=settings(room, i, seats, roles, table["own"]),
+            lay[i] = [dict(of=[k for k in pick(kinds["kitchen"], "top", depth(i)) or [] if k != "raw fish"], how="strew", on="top", wants=settings(room, i, seats, roles, table["own"]),
                            n=count(area(i), few), cover=few["cover"] + 0.25, most=few["most"], why="a table laid for who sits at it")]
             laid.add(i)
     unsaid = [dict(id=f"{i}-goods", role="goods", put={"on": i}, goods="household", amount="few", why="what its people leave about")
@@ -949,6 +954,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     if sp.scene.panes is not None and len(sp.scene.panes):
         glass = np.asarray(sp.scene.fabric)[np.flatnonzero(sp.scene.panes)]
         tops = [b for b in tops if not shelving.in_a_window(b, glass)]
+    if not shelves_built(furnish):
+        tops = []
     lay, built, odd = goods(dict(furnish, things=rows, sold=sold, tops=tops, fabric=np.asarray(sp.scene.fabric), bases={t["id"]: t["base"] for t in stand}), laid, roles)
     odd += [*lost, *ungiven]
     part('filling')
