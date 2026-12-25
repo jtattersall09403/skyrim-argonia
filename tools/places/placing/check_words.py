@@ -1,5 +1,6 @@
 """What a builder wrote for a place's rooms, read in seconds before any room is placed: every piece, goods word, palette and part
-resolved, with the nearest there is offered. No shape is read and nothing is written.
+resolved, with the nearest there is offered, and every bed, seat and work place that could not be come to and used as the list
+stands (the kit's own check, a few seconds a room). Nothing is written.
 
     python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
 """
@@ -74,6 +75,19 @@ def room_words(furnish: dict, record: dict, parts, pieces: dict, roles: dict, go
     return out
 
 
+def unusable(folder: Path, record: dict, his: dict, put) -> list:
+    """The beds, seats and work places of a list nobody could come to and use. The walls are the kit's boxes, a little thicker than the
+    walls drawn: a line here is to be looked at, and one for a bed or a work place is always cured."""
+    import numpy as np
+
+    from . import furnish
+    f = folder / "solids.json"
+    if not f.exists():
+        return []
+    solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads(f.read_text())]
+    return [f"{i}: {w}" for i, w in furnish.out_of_reach(folder, record, his, solids, furnish.known(put.table()["pieces"], his["things"])).items()]
+
+
 def main(argv: list) -> int:
     from . import compose, furnish, household
     from . import table as shapes
@@ -95,6 +109,8 @@ def main(argv: list) -> int:
             roles = goods["roles"]
             print(f"{n}: read without its household ({str(e)[:90]})")
         got = room_words(his, record, put.Room(record, None, {}).parts, pieces, roles, goods, story)
+        if not got:             # words that resolve are stood in the room: a berth no way leads to is known before the room is queued
+            got = unusable(src / n, record, his, put)
         said += len(got)
         if got:
             print(f"{n}:\n" + "\n".join(f"  {g}" for g in got))

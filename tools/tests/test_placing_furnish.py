@@ -450,7 +450,7 @@ def test_what_may_be_left_out_gives_way_to_a_work_place():
 
 
 def test_a_jar_that_shuts_a_bed_in_is_left_out_with_what_stands_by_it():
-    """Thorn's TearFactors_1: two jars stood in the only way in to the second bed, the kit's check said "no way" and no more, and the whole room was held back."""
+    """The kit's check says "no way" and does not say what stands in it, so a whole room was held back by a jar."""
     from tools.places.placing import furnish
     rows = [{"id": "bed-b", "role": "bed", "put": {"against": "w1"}}, {"id": "jar-a", "role": "store", "put": {"against": "w3"}}, {"id": "jar-b", "role": "store", "put": {"at": "jar-a", "side": "left"}},
             {"id": "rack", "role": "store", "put": {"against": "w3"}}, {"id": "stool", "role": "seat", "put": {"at": "rack"}}, {"id": "far", "role": "store", "put": {"against": "w4"}}]
