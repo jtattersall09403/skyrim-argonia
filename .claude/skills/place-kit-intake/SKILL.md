@@ -452,7 +452,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    --level <two corners> --land <ProjectDraft>/LAND.npz --write` raises it before anything is furnished there.
    No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
    meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
-   is the check (nought points).
+   is the check (nought points). A new kit's paving is first said in its `OF_KIT` row (each court, quay, road and gate floor by
+   name): the run refuses a kit without one.
    No road ends in the air: `python -m tools.places.kit_ends <place[,place]> --land <ProjectDraft>/LAND.npz --write`, the
    same places in one run, finds paving on the rim of the kit's patch, where its ground gives way to ours, that stands
    over 40 units above the land with no wall between, and raises the land to it with a fall of 28 in 100 on every open

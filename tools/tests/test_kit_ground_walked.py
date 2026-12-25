@@ -54,3 +54,13 @@ def test_a_walled_yard_between_the_feet_is_raised_to_the_kits_ground():
     ours = {(1, 1): 1136.0, (2, 1): 1251.0, (0, 0): 900.0}
     got = L.levelled((384, 256, 100, 100), X, Y, Z, W, lambda x, y: ours.get((x, y), 1208.0))
     assert got == {(1, 1): 112.0, (1, 2): 40.0, (2, 2): 40.0}       # never lowered, never past the kit's own ground, never outside the box
+
+
+def test_a_kit_whose_paving_nobody_has_said_is_not_passed(tmp_path):
+    """Fort Thornmoth's hill stood through its court: the check knew none of its pieces for paving and said nought."""
+    import json
+    for p, n in (("fort", "thornmoth"), ("new", "stilts"), ("old", None)):
+        (tmp_path / p).mkdir()
+        (tmp_path / p / "place.json").write_text(json.dumps({"kit": {"namespace": n}} if n else {}))
+    assert L.unsaid(["fort", "new", "old"], tmp_path) == ["stilts"]
+    assert L.is_paving({"namespace": "thornmoth", "kit": "ARGFtmCourt"}) and not L.is_paving({"namespace": "thornmoth", "kit": "ARGFtmCourtWorks"})

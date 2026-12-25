@@ -28,11 +28,19 @@ GROUND = re.compile(r"(Yard|Lane|Pav|Street|Plaza|Path|Road|Setts|Flags)(?!.*(Wa
 # a light kit names its paving pieces its own way (Tsonac's are its ground by square, and its `Yard` pieces are furniture)
 OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d"),
           "thorn": re.compile(r"^ARGTho(PaveSetts|PaveFlags|LaneFlags|IslandPave|IslandLandings|GrainYard|FortYard|TollRoad|SouthRoad|StoneQuay|ClaimsStair)"),
+          "thornmoth": re.compile(r"^ARGFtm(Court|Quay|RoadWest|Toll|GateEast|GateWest)$"),
           # Highwater has no street: its people walk on the tops of its leaves and on the planks between them
           "highwater": re.compile(r"^ARGHig(Leaf|Planks)\d")}
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
 MOST = 1016.0          # units: the land record keeps a step between two points in a signed byte of 8 units
 LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet (python -m tools.places.kit_land --level)"
+
+
+def unsaid(places: list[str], root: Path | None = None) -> list[str]:
+    """The kits of these places whose paving nobody has said: their land would be judged against nothing and pass."""
+    spaces = {(json.loads(f.read_text()).get("kit") or {}).get("namespace") for p in places
+              if (f := (root or ROOT / "newworld" / "places") / p / "place.json").exists()}
+    return sorted(n for n in spaces if n and n != "gideon" and n not in OF_KIT)
 
 
 def is_paving(row: dict) -> bool:
@@ -201,6 +209,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--land", type=Path, help="with --level: the kit's ProjectDraft/LAND.npz")
     a = ap.parse_args(argv)
     places = a.places.split(",")
+    if new := unsaid(places):
+        raise SystemExit(f"say in OF_KIT which pieces of {', '.join(new)} people walk on (its courts, quays and roads): the land over them is judged by it")
     total, held = patched(places)
     if a.level:
         if not a.land:
