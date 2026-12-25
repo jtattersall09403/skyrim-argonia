@@ -6,7 +6,7 @@
   "ceiling": "T5",
   "open": "T1",
   "danger": "D0",
-  "why": "score 112 = metropolis 40 + importance 5 25 + population 55 17 + trade 24 (3 roads, major, boat stop, 5 traders) + economy +6 (+trade +market) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)"
+  "why": "score 113 = metropolis 40 + importance 5 25 + population 74 18 + trade 24 (3 roads, major, boat stop, 5 traders) + economy +6 (+trade +market) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)"
  },
  "goods": [],
  "containers": [
@@ -99,7 +99,7 @@
     }
    ],
    "owner_household": "gideon.household.BathInn",
-   "why": "for a pie cut in six, cups: best tier T1, owned and unlocked (S1)",
+   "why": "under the table where the pie is cut: supper for a guest who comes down late: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
    ]
@@ -141,7 +141,7 @@
    ],
    "lock": "Adept",
    "owner_faction": "gideon.town",
-   "why": "it came aboard after dark, and somebody paid extra to have it behind the crates; nobody aboard will say whose it is, and the key went ashore with whoever paid, so the lock is there to be picked: best tier T3, behind an Adept lock (S3)",
+   "why": "it came aboard after dark, and somebody paid extra to have it behind the crates; nobody aboard will say whose it is, and the key went ashore with whoever paid: best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_note:gideon/economy"
    ]
@@ -225,16 +225,16 @@
     {
      "item": "Skyrim.esm:0B08C5",
      "count": 2,
-     "why": "honeycomb to go with the apples, and nobody touches that either"
+     "why": "honeycomb, which nobody touches either"
     },
     {
      "item": "Skyrim.esm:03133B",
      "count": 1,
-     "why": "Leyawiin wine for a petitioner of rank who is kept waiting"
+     "why": "Leyawiin wine for a petitioner of rank who has to wait"
     }
    ],
    "owner_household": "gideon.household.Home36",
-   "why": "for a dish of apples nobody dares touch: best tier T1, owned and unlocked (S1)",
+   "why": "under the dish of apples that nobody dares touch: what goes to the table with them: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
@@ -297,7 +297,7 @@
     {
      "item": "Skyrim.esm:03133C",
      "count": 4,
-     "why": "what the forty cups are filled with on a sitting day"
+     "why": "wine for the first round"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
@@ -306,7 +306,7 @@
     }
    ],
    "owner_household": "gideon.household.Home36",
-   "why": "for cups for forty: best tier T1, owned and unlocked (S1)",
+   "why": "the cupboard of forty cups: the first bottles for a sitting day: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
@@ -343,7 +343,7 @@
     {
      "item": "Skyrim.esm:01ACE7",
      "count": 1,
-     "why": "a book on Black Marsh, the margins filled in the same quick hand"
+     "why": "a book on Black Marsh, with notes in the margins in a quick hand"
     },
     {
      "item": "Skyrim.esm:03EAE5",
@@ -352,7 +352,7 @@
     }
    ],
    "owner_household": "gideon.household.Home36",
-   "why": "for a pen, notes in a quick hand: best tier T1, owned and unlocked (S1)",
+   "why": "beside the place where the notes are written up: a book and a draught for late sittings: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
@@ -403,7 +403,7 @@
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
      "count": 2,
-     "why": "supper for whoever has the night"
+     "why": "supper for whoever has the night watch"
     },
     {
      "item": "Skyrim.esm:03EAE5",
@@ -412,7 +412,7 @@
     }
    ],
    "owner_faction": "gideon.guard",
-   "why": "for his cup, her cup, a note between them: best tier T1, owned and unlocked (S1)",
+   "why": "the drawer the two warders share: what each leaves for the other: best tier T1, owned and unlocked (S1)",
    "cites": [
     "place_note:gideon/economy"
    ]
@@ -483,12 +483,12 @@
     {
      "item": "Skyrim.esm:068521",
      "count": 2,
-     "why": "flawless garnets"
+     "why": "two garnets, sealed as evidence in a case she has not yet heard"
     },
     {
      "item": "Skyrim.esm:0F5CBB",
      "count": 1,
-     "why": "among the papers"
+     "why": "a recipe, taken in as evidence in the same case"
     }
    ],
    "lock": "Adept",
@@ -606,7 +606,7 @@
     }
    ],
    "owner_household": "gideon.household.Home14",
-   "why": "what she owns that is not for carting: best tier T1, owned and unlocked (S1)",
+   "why": "her own things, which are not cargo: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
@@ -732,7 +732,7 @@
     }
    ],
    "owner_household": "gideon.household.Home16",
-   "why": "it was here when he took the rooms, ink stains and all: best tier T1, owned and unlocked (S1)",
+   "why": "the old letter writer's desk, ink stains and all; it was here when he took the rooms: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN"
    ]
@@ -925,7 +925,7 @@
     }
    ],
    "owner_household": "gideon.household.Home19",
-   "why": "the words, large: best tier T1, owned and unlocked (S1)",
+   "why": "beside her song sheets: what she takes before she sings: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
    ]
@@ -1138,7 +1138,7 @@
     }
    ],
    "owner_household": "gideon.household.Home22",
-   "why": "half of it is price tags: best tier T1, owned and unlocked (S1)",
+   "why": "ties for her price tags, and a book on what Argonians buy: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK"
    ]
@@ -1154,7 +1154,7 @@
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECE",
      "count": 2,
-     "why": "cooked boar for the road, since he eats nothing that grew"
+     "why": "cooked boar for the road, since a Bosmer of the old way eats nothing from a plant"
     },
     {
      "item": "Skyrim.esm:0800E4",
@@ -1163,7 +1163,7 @@
     }
    ],
    "owner_household": "gideon.household.Home23",
-   "why": "the ones for tomorrow: best tier T1, owned and unlocked (S1)",
+   "why": "food and ties for tomorrow's letters: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
    ]
@@ -1244,7 +1244,7 @@
     }
    ],
    "owner_household": "gideon.household.Home24",
-   "why": "pushed out of the way of the wood: best tier T1, owned and unlocked (S1)",
+   "why": "his supper, pushed clear of the wood: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F"
    ]
@@ -1614,7 +1614,7 @@
     }
    ],
    "owner_household": "gideon.household.Home29",
-   "why": "upstairs, where it is quiet; she eats at it too: best tier T1, owned and unlocked (S1)",
+   "why": "the table upstairs where she sews and eats: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE"
    ]
@@ -1744,11 +1744,11 @@
     {
      "item": "Skyrim.esm:01AFD7",
      "count": 1,
-     "why": "a book on Black Marsh he argues with in the margin"
+     "why": "a book on Black Marsh; he disputes it in the margins"
     }
    ],
    "owner_household": "gideon.household.Home31",
-   "why": "the piece he looks at: best tier T1, owned and unlocked (S1)",
+   "why": "the stone he studies, and the book he reads beside it: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.KS1R8HH0ZFT652AQKRDQBFWNK8"
    ]
@@ -2224,7 +2224,7 @@
     }
    ],
    "owner_household": "gideon.household.Home38",
-   "why": "a scale with a thumb mark on it: best tier T1, owned and unlocked (S1)",
+   "why": "under the weighing scale: his knife, and scales he sells by the pinch: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
    ]
@@ -2370,11 +2370,11 @@
     {
      "item": "Skyrim.esm:03EADD",
      "count": 1,
-     "why": "the draught that waits for her after every fight"
+     "why": "a draught for her bruises"
     }
    ],
    "owner_household": "gideon.household.Home41",
-   "why": "where it can be seen from the door: best tier T1, owned and unlocked (S1)",
+   "why": "the draught she drinks after a fight, put where she can see it from the door: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
    ]
@@ -2441,7 +2441,7 @@
     }
    ],
    "owner_household": "gideon.household.Home41",
-   "why": "for a horn, a braid of horse hair, a shell: best tier T1, owned and unlocked (S1)",
+   "why": "her own few treasures: a shell, and ties for a braid of horse hair: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.1FHTQCXW4NY503ADPTEEVT6ETT"
    ]
@@ -2457,7 +2457,7 @@
     {
      "item": "Skyrim.esm:0877B1",
      "count": 1,
-     "why": "a silver ring set with a ruby"
+     "why": "a silver ring set with a ruby, seized by the customs at the quay"
     }
    ],
    "lock": "Expert",
@@ -2519,7 +2519,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeCastleBankFactors",
-   "why": "they talk about food here: best tier T1, owned and unlocked (S1)",
+   "why": "supper for the two of them: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K"
    ]
@@ -2567,11 +2567,11 @@
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:213FC0",
      "count": 3,
-     "why": "dead coin turned up in the bank's takings"
+     "why": "old coin that no longer passes, found in the bank's takings"
     }
    ],
    "owner_household": "gideon.household.HomeCastleBankTallyHouse",
-   "why": "columns: best tier T1, owned and unlocked (S1)",
+   "why": "under her columns of figures: a book, and old coin: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
    ]
@@ -2596,7 +2596,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeCastleBankTallyHouse",
-   "why": "folded: best tier T1, owned and unlocked (S1)",
+   "why": "clothes, folded: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.9MWK8HWRTXD2H97GA11HAPPHP2"
    ]
@@ -2890,7 +2890,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeDyer",
-   "why": "for bowls of colour in order, light to dark: best tier T1, owned and unlocked (S1)",
+   "why": "her dye stuffs, sorted light to dark: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0"
    ]
@@ -2978,7 +2978,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "for a painted egg, a shell, a drawing of a house: best tier T1, owned and unlocked (S1)",
+   "why": "her small treasures: a painted egg and a shell: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
@@ -3003,7 +3003,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "all they have, and room to spare: best tier T1, owned and unlocked (S1)",
+   "why": "all that Neetra-Ussa and Okeel-Wan have, and room to spare: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
@@ -3102,7 +3102,7 @@
     {
      "item": "Skyrim.esm:034CD6",
      "count": 6,
-     "why": "a sheet for the baths, folded and not yet paid for"
+     "why": "sheets for the baths, not yet paid for"
     },
     {
      "item": "Skyrim.esm:045C28",
@@ -3111,7 +3111,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeWeaver",
-   "why": "big enough for a sheet: best tier T1, owned and unlocked (S1)",
+   "why": "sheets for the baths, folded: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
    ]
@@ -3162,7 +3162,7 @@
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
-     "why": "a hat of canoe cloth, wanting its brim"
+     "why": "a hat of canoe cloth with no brim yet"
     }
    ],
    "owner_household": "gideon.household.Lodge3",
@@ -3611,12 +3611,27 @@
     {
      "item": "Skyrim.esm:01BE1A",
      "count": 1,
-     "why": "clean, and folded away"
+     "why": "his own shirt, clean and folded"
+    },
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 1,
+     "why": "his father's"
+    },
+    {
+     "item": "Skyrim.esm:0261C0",
+     "count": 1,
+     "why": "his grandfather's"
+    },
+    {
+     "item": "Skyrim.esm:03452E",
+     "count": 1,
+     "why": "the first Faenius's, mended at the collar"
     }
    ],
    "lock": "Novice",
    "owner_household": "gideon.household.Shopfloor",
-   "why": "four generations of good shirts: best tier T1, behind a Novice lock (S2)",
+   "why": "good shirts from four generations of the family: best tier T1, behind a Novice lock (S2)",
    "cites": [
     "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
    ],
@@ -4537,11 +4552,11 @@
     {
      "item": "King of the Murkmire.esp:0B7A9B",
      "count": 1,
-     "why": "a pearled shell off the floor of Topal Bay"
+     "why": "a pearled shell"
     }
    ],
    "owner_household": "gideon.household.HomeCompany",
-   "why": "it shows whose room this is: a shell from the first ship she sent over Topal Bay: best tier T1, owned and unlocked (S1)",
+   "why": "a shell brought back by the first ship that Opilia Cassena sent over Topal Bay: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.MAC010PX303N4V4XG7BDM7JSMQ"
    ]
@@ -4566,7 +4581,7 @@
     }
    ],
    "owner_household": "gideon.household.Home40",
-   "why": "it shows whose room this is: what the losers left behind: best tier T1, owned and unlocked (S1)",
+   "why": "what the losers left in payment: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
    ]
@@ -4669,11 +4684,11 @@
     {
      "item": "King of the Murkmire.esp:005C40",
      "count": 2,
-     "why": "saltrice noodles, for the end of the pot"
+     "why": "saltrice noodles, which go in last"
     }
    ],
    "owner_faction": "gideon.town",
-   "why": "roots and fish for the shared pot: best tier T1, owned and unlocked (S1)",
+   "why": "fish, gourds and noodles for the shared pot: best tier T1, owned and unlocked (S1)",
    "cites": [
     "place_note:gideon/economy"
    ]
@@ -4712,7 +4727,7 @@
    "gold": 0,
    "items": [],
    "owner_faction": "gideon.town",
-   "why": "empty, going home: best tier T1, owned and unlocked (S1)",
+   "why": "a fish basket emptied at Gideon; it goes back to Soulrest empty: best tier T1, owned and unlocked (S1)",
    "cites": [
     "place_note:gideon/economy"
    ]
@@ -4925,7 +4940,7 @@
     }
    ],
    "owner_household": "gideon.household.Lodge9",
-   "why": "lamp wicks and a rope: best tier T1, owned and unlocked (S1)",
+   "why": "a spare torch and cord for the signal shelf: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.50FE4VS484CV1YZV605GDPEHN1"
    ]
@@ -5002,7 +5017,7 @@
     }
    ],
    "owner_household": "gideon.household.Home15",
-   "why": "a candle, of course: best tier T1, owned and unlocked (S1)",
+   "why": "candle ends, and a scent he is trying: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
    ]
@@ -5047,7 +5062,7 @@
     }
    ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "his lines, for the moat at dawn: best tier T1, owned and unlocked (S1)",
+   "why": "Okeel-Wan's lines, for the moat at dawn: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
@@ -5063,11 +5078,11 @@
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
      "count": 2,
-     "why": "what she could not sell by noon"
+     "why": "eelfin that did not sell by noon"
     }
    ],
    "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "this morning's eels from the moat, alive an hour ago: best tier T1, owned and unlocked (S1)",
+   "why": "this morning's eels from the moat, cleaned: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
    ]
@@ -5083,7 +5098,7 @@
     {
      "item": "Skyrim.esm:0B9BCC",
      "count": 4,
-     "why": "glazed bowls that go out with the plate when the quarters dine here"
+     "why": "glazed bowls, brought out when the heads of the city's quarters dine here"
     },
     {
      "item": "Skyrim.esm:0B9BD2",
@@ -5097,7 +5112,7 @@
     }
    ],
    "owner_household": "gideon.household.Home36",
-   "why": "the city's plate: best tier T1, owned and unlocked (S1)",
+   "why": "the city's best dishes, for a dinner of the council: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
@@ -5122,7 +5137,7 @@
     }
    ],
    "owner_household": "gideon.household.Home36",
-   "why": "the plate that came with the house: best tier T1, owned and unlocked (S1)",
+   "why": "the dishes that came with the house: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
    ]
@@ -5173,7 +5188,7 @@
     }
    ],
    "owner_household": "gideon.household.Home14",
-   "why": "five plates from five towns: best tier T1, owned and unlocked (S1)",
+   "why": "food from three towns on her road: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
@@ -5320,11 +5335,11 @@
     {
      "item": "Skyrim.esm:01D4EC",
      "count": 1,
-     "why": "a torch to light the oven before the city wakes"
+     "why": "a torch to light the oven while it is still dark"
     }
    ],
    "owner_household": "gideon.household.Home21",
-   "why": "a cup and a stub of candle: best tier T1, owned and unlocked (S1)",
+   "why": "a bottle and a torch, for the night's baking: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
    ]
@@ -5585,7 +5600,7 @@
     }
    ],
    "owner_household": "gideon.household.Home14",
-   "why": "a hammer, a chisel, rivets: best tier T1, owned and unlocked (S1)",
+   "why": "beside the hammer and chisel: iron for her next rivets: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
@@ -5610,7 +5625,7 @@
     }
    ],
    "owner_household": "gideon.household.Home14",
-   "why": "a hammer, a chisel, rivets: best tier T1, owned and unlocked (S1)",
+   "why": "beside the hammer and chisel: bog iron, and harness ends to be riveted: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
    ]
@@ -5788,7 +5803,7 @@
     }
    ],
    "owner_household": "gideon.household.Lodge6",
-   "why": "reed, standing: best tier T1, owned and unlocked (S1)",
+   "why": "reed stood on end, with some cane among it: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.RWZAQ9MRQ4WGV5PMN46Y9022RM"
    ]
@@ -5894,7 +5909,7 @@
     }
    ],
    "owner_household": "gideon.household.Home27",
-   "why": "her reading, and a light for it: best tier T1, owned and unlocked (S1)",
+   "why": "beside her bed: a light to read by, and a cloth for her eyes: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW"
    ]
@@ -5973,7 +5988,7 @@
     }
    ],
    "owner_household": "gideon.household.Home33",
-   "why": "clothes for a posting in the south, folded, and never opened: best tier T1, owned and unlocked (S1)",
+   "why": "clothes for a posting in the south, folded, and never unpacked: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
    ]
@@ -6003,7 +6018,7 @@
     }
    ],
    "owner_household": "gideon.household.Home33",
-   "why": "his; nobody has come: best tier T1, owned and unlocked (S1)",
+   "why": "a man's clothes; he has not come for them: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
    ]
@@ -6019,12 +6034,12 @@
     {
      "item": "Skyrim.esm:0F5CAF",
      "count": 1,
-     "why": "a recipe worth having"
+     "why": "a healer's recipe that an earlier lodger locked away"
     }
    ],
    "lock": "Adept",
    "owner_household": "gideon.household.Home35",
-   "why": "nobody has the key; it was lost before Hamid al-Tarik took the rooms, so the lock is there to be picked: best tier T1, behind an Adept lock (S3)",
+   "why": "nobody has the key; it was lost before Hamid al-Tarik took the rooms: best tier T1, behind an Adept lock (S3)",
    "cites": [
     "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
    ]
@@ -6105,7 +6120,7 @@
     }
    ],
    "owner_household": "gideon.household.Home26",
-   "why": "greens for tomorrow's stall: best tier T1, owned and unlocked (S1)",
+   "why": "greens and eggs for tomorrow's stall: best tier T1, owned and unlocked (S1)",
    "cites": [
     "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
    ]
