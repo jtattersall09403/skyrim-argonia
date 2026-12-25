@@ -144,13 +144,18 @@ def test_owed_rows_hold_their_findings_and_stale_rows_fail():
     assert found[1] in fails and any("town.B9" in f and "no longer fails" in f for f in fails)
 
 
-def test_the_lanes_draft_check_runs_the_owners_check_with_its_owed_list():
+def test_the_lanes_draft_check_runs_the_owners_check_with_its_owed_list(monkeypatch, tmp_path):
     """A cure that makes an owed row stale fails in the lane's own draft check (make land), not only in the built
     check after the change reaches main."""
-    import inspect
-    from tools.places.draft import check
-    src = inspect.getsource(check)
-    assert "owners.apply_owed(owners.faults(place_id, places), owners.owed_rows(pdir))" in src
+    from types import SimpleNamespace
+    from tools.places import owners
+    from tools.places.draft import check, io
+    asked = []
+    monkeypatch.setattr(owners, "faults", lambda pid, places: ["a sign of nobody's"])
+    monkeypatch.setattr(owners, "owed_rows", lambda pdir: ["a row a cure made stale"])
+    monkeypatch.setattr(owners, "apply_owed", lambda bad, owed: asked.append((bad, owed)) or (["stale"], []))
+    assert check._owners(SimpleNamespace(place_id="p", places=io.PLACES, pdir=tmp_path)) == ["stale"]
+    assert asked == [(["a sign of nobody's"], ["a row a cure made stale"])]
 
 
 def test_a_work_hour_of_the_day_ties_the_trade(tmp_path):
