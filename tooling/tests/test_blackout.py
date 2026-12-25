@@ -85,7 +85,7 @@ def test_a_first_landing_or_a_new_cell_runs_the_whole_draft_check_even_under_the
         (r / "newworld/places/mound/land.jsonl").write_text("".join(json.dumps({"cell": c, "verts": []}) + "\n" for c in land))
         git(r, "add", "-A"); git(r, "commit", "-qm", "place")
     lay(100.0)
-    assert G.main(["--base", "base"]) == 1 and ran == [["draft", "check", "mound"]]      # its first landing, red
+    assert G.main(["--base", "base"]) == 1 and ran == [["mound", "--base", "base"]]      # its first landing, red
     green[0] = True
     assert G.main(["--base", "base"]) == 0 and len(ran) == 2
     (r / "tools/a.py").write_text("x = 3\n"); git(r, "commit", "-qam", "tool")

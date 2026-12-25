@@ -15,6 +15,10 @@ import sys
 
 _HOME = os.path.expanduser("~")
 FOLDERS = re.compile(rf"(?:{re.escape(_HOME)}/\.argonia/(?:scratch|state)|/tmp/claude-\d+/.+/scratchpad)/")
+# what a landing and a job's start run and wait on, by script and verb: 0.05 to 0.13 GB each, a tidy ends at its own budget.
+# A script is judged by every run of its name, so another verb of it (`pages.py owed`, seven minutes of processor) had them
+# queued ten minutes a step (2026-12-25)
+STEPS = {("pages.py", "owe"), ("tidy.py", "tidy"), ("tidy.py", "remove"), ("tidy.py", "landed")}
 _OVER = 0.5 * 2**30
 _EVERY = float(os.environ.get("ARGONIA_GUARD_EVERY", "3"))
 
@@ -50,6 +54,13 @@ def _script(argv: list) -> str:
             p = os.path.abspath(x)
             return p if p.endswith(".py") and not p.startswith(sys.prefix + "/") else ""
     return ""
+
+
+def _step(script: str, argv: list) -> bool:
+    """Whether the command is one of STEPS, of any checkout's tooling folder."""
+    at = next((i for i, x in enumerate(argv) if i and os.path.abspath(x) == script), None)
+    folder, name = os.path.split(script)
+    return at is not None and os.path.basename(folder) == "tooling" and (name, (argv[at + 1:] or [""])[0]) in STEPS
 
 
 def _named(script: str) -> bool:
@@ -101,6 +112,8 @@ def _start() -> None:
     here = os.getcwd() + "/"
     argv = _command()
     script = _script(argv)
+    if script and _step(script, argv):
+        return
     ours = bool(FOLDERS.match(script))
     if script and (ours or _named(script)) and (lib := _lib()) is not None and hasattr(lib, "for_admission"):
         full = [argv[0], *[script if os.path.abspath(x) == script else x for x in argv[1:]]]

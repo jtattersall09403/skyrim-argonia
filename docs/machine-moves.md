@@ -110,8 +110,8 @@ free; `TIDY_BUDGET_S=600` before it gives a hand run longer. Nobody has to ask f
 | A lane lands | `tooling/land.sh <worktree>` (every lane, a place lane too) | that lane's worktree and branch |
 | Free disk under a tenth of the disk (DISK_FLOOR_GB) | `tooling/job_guard.sh run`, before the job starts | worktrees and disk, never the bucket; at most every 20 minutes (`TIDY_AGAIN_MIN`), sooner once 1.5 GB more is gone or under 5 GB is free |
 
-Git's own clean-up is off (`gc.auto 0`, set by `tooling/worktree.sh` and by every tidy, so a new clone has it): it started
-inside whatever git command came next, and a landing waited on it. A tidy, above the disk floor or under it, that finds over
+Git's own clean-up is off (`gc.auto 0`, set by `tooling/worktree.sh` and by every tidy, so a new clone has it): it could start
+inside any git command of any worktree, which then waited on it. A tidy, above the disk floor or under it, that finds over
 6,700 loose objects starts `tooling/tidy.py gc` through the machine's admission and does not wait for it (89 s and 0.5 GB,
 2026-12-25). It lets an update of the play machine, a landing or a level end first, and prunes nothing younger than two
 weeks, since another worktree may be mid-commit. Its result is a line in `tidy.log`.
@@ -333,7 +333,7 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
    holds, more as it grows (`heavy_lock.catch`, `regrow`; the log is `~/.argonia/state/heavy-bypass.log`). The tick lists every process over 0.5 GB outside the admission with its lane
    (`python3 tooling/machine_memory.py bypass`), and no script of a lane does: one in `~/.argonia/scratch`,
    `~/.argonia/state` or the session scratchpad is admitted in its own process before its first line runs, as is any
-   script measured over 0.5 GB or a core-minute (`tooling/scratch_guard.py`, loaded by the venv), and the same script on
+   script measured over 0.5 GB or a core-minute (`tooling/scratch_guard.py`, loaded by the venv; its `STEPS`, the light verbs a landing or a job's start waits on, never queue), and the same script on
    the same arguments never runs twice at once. The tick also ranks every command family by
    measured peak times runs (`machine_memory.py memory`); the family at the top not yet in
    `tools/places/memory_optimised.json` is the next to be made lighter, its before and after measured.

@@ -289,7 +289,7 @@ def whole_checks(paths: list[str], base: str) -> bool:
             print(f"land gate: whole draft check {pid}: these files passed it already")
             continue
         print(f"land gate: {pid}: {why}: its whole draft check, the places that share its cells or its walking mesh with it", flush=True)
-        if step(f"whole draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid],
+        if step(f"whole draft check {pid}", [_py(), "-m", "tools.places.draft.whole", pid, "--base", base],
                 f"python -m tools.places draft check {pid}, and cure what it names (skill place-check, step 1)"):
             kept[pid] = tree
             kept_f.write_text(json.dumps(kept))

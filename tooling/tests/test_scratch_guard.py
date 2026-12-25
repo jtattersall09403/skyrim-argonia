@@ -68,6 +68,21 @@ def test_a_script_elsewhere_is_brought_in_once_measured_over_a_core_minute(home)
     assert "repo_tool.py" in _record(home)
 
 
+def test_a_step_a_landing_waits_on_is_never_queued_for_its_scripts_heavy_verb(home):
+    """2026-12-25: `pages.py owe` and `tidy.py remove`, seconds each, waited 600 s in every landing: a script is judged by
+    every run of its name, and `pages.py owed` and `tidy.py gc` had taken minutes of processor."""
+    (home / "tooling").mkdir()
+    pool = home / ".argonia/locks/heavy"
+    pool.mkdir(parents=True, exist_ok=True)
+    (pool / "estimates.json").write_text(json.dumps({k: [0.1] for k in ("pages.py owed", "tidy.py gc")} | {
+        "_cpu": {"pages.py owed": [1.0], "tidy.py gc": [1.0]}, "_dur": {"pages.py owed": [400.0], "tidy.py gc": [90.0]}}))
+    for name, verb, asked in (("pages.py", "owe", False), ("tidy.py", "remove", False), ("pages.py", "owed", True)):
+        f = home / "tooling" / name
+        f.write_text(SAY)
+        _go(home, f, verb, "lane", stdin=subprocess.PIPE).communicate("", timeout=60)
+        assert any(k.startswith(f"{name} {verb} lane") for k in _record(home)) == asked
+
+
 def test_the_same_call_waits_for_the_first_and_another_does_not(home):
     """2026-12-24 12:21: 12 to 21 `sheet.py check` at once, bayou.json twice, at load 49."""
     f = home / ".argonia/state/lane/sheet.py"

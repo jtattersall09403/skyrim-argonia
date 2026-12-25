@@ -645,7 +645,7 @@ def test_transcripts_over_a_week_go_never_a_live_sessions(tmp_path):
 
 
 def test_gits_clean_up_runs_beside_the_tidy_never_inside_a_landing_or_an_update(repo):
-    """2026-12-25: git's automatic clean-up started inside a landing's level, which waited ten minutes on it."""
+    """2026-12-25: 6,915 loose objects: any git command, a landing's among them, could start git's own clean-up."""
     import fcntl
     said, started = [], []
     go = lambda: tidy.git_housekeeping(repo, False, said.append, start=lambda cmd, **k: started.append((cmd, k)))  # noqa: E731

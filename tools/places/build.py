@@ -2830,6 +2830,7 @@ def join_seams(navs: list[dict], tol_z: float = 32.0) -> int:
 
 
 NAV_INPUTS: list = [None]      # the plan's own navmesh inputs (navgroup), saved beside its plan
+IDS_KEPT_FOR: list = [None]     # the places whose new form ids this run writes into their files (None: every one it plans)
 INPUTS_ONLY: list = [False]     # plan only as far as the navmesh inputs (a group neighbour's, navgroup)
 
 
@@ -3523,7 +3524,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         fixed, said = joined.apply(S["refs"], pid, ids, facts["by_cell"], cell_of)   # what stands fixed, a model a square
         own += fixed
         notes += said
-        ids.save()  # a plan-only run never writes form ids: it may run beside a build
+        if IDS_KEPT_FOR[0] is None or pid in IDS_KEPT_FOR[0]:   # a draft check gives a neighbour's new ids for its own write alone
+            ids.save()  # a plan-only run never writes form ids: it may run beside a build
     plan = {
         "place_id": pid, "world": {"worldspace": facts["worldspace"], "top_cell": facts["top_cell"], "esm": WORLD,
                                    "asked": sorted(list(c) for c in ask)},
@@ -3917,6 +3919,8 @@ def main(argv: list[str]) -> int:
         ids = with_stale_members(out, root, list(ids))
         if a.alone and alone_here(a):
             ids = beside(out, root, ids)
+    # another place's id files are its own lane's and main's to write: Ysan's landing left Thorn's changed (2026-12-25)
+    IDS_KEPT_FOR[0] = set(a.places) if a.alone else None
     build_tool()
     world_sha = sha256(WORLD_ESM)
     report = {"remade_this_run": {}, "world_sha256": world_sha}
@@ -4024,8 +4028,7 @@ def main(argv: list[str]) -> int:
     # quests name it by that id, in plugins built at other times (2026-12-23: a fast update of Gideon renumbered 1,240 and
     # every new game crashed on a Helstrom wardrobe whose base had become a keyword). A lane's plugin adds none
     copy_ids = root / COPY_IDS
-    # (a draft check's write gives them, as the lane commits them: only a tree that writes alone by itself does not)
-    kept = ["--ids-kept"] if alone_here(argparse.Namespace(whole_plugin=a.whole_plugin)) else []
+    kept = ["--ids-kept"] if alone_here(a) else []
     wk = write_key(esp, shards, world_sha, copy_ids)
     wkp = esp.parent / "write.key"
     if not a.force and esp.exists() and wkp.exists() and wkp.read_text() == wk:

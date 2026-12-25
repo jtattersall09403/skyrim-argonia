@@ -1190,8 +1190,8 @@ def git_gc(main: Path, log, patience: float = 600) -> int:
 
 
 def git_housekeeping(main: Path, dry: bool, log, start=subprocess.Popen) -> None:
-    """The repository's own clean-up, done on purpose: git's automatic one is off (gc.auto 0), as it started inside
-    whatever git command came next and a landing waited on it. When the loose objects pass the number git's own would
+    """The repository's own clean-up, done on purpose: git's automatic one is off (gc.auto 0), as it could start
+    inside any git command, a landing's among them, which then waited on it. When the loose objects pass the number git's own would
     start at (6,700, its default) or an earlier one left gc.log, `tidy.py gc` starts through the machine's admission in a
     session of its own, so no tidy waits on it and no budget cuts it short."""
     if not dry and git(main, "config", "gc.auto", check=False).stdout.strip() != "0":
