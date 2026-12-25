@@ -37,18 +37,24 @@ def draw(want: float, share: dict, sets: dict, seed: str) -> list:
 
 
 def standing(place: str, area, own: str) -> int:
-    """The things set down within three metres of the ground, this space's own layout left out."""
+    """The things set down within three metres of the ground (`area`, in the kit's own metres), this space's own layout left out."""
     import json
     from pathlib import Path
 
+    from tools.places.draft_bundle import catalogue
+    from tools.places.layout import kit_site
+    f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces/exterior/refs.jsonl"
+    return stood((json.loads(x) for x in f.read_text().splitlines() if x.strip()), area, kit_site(place)["project"], own, catalogue())
+
+
+def stood(rows, area, project, own: str, cat: dict) -> int:
+    """How many of the rows are set down there. `project`: where the kit's own metres begin in the world, in game units."""
     import shapely as sh
 
-    from tools.places.draft_bundle import catalogue
-
     from .street_life import KIT_LIFE, NOT_LIFE, SETS_DOWN, UNITS
-    f, cat, near, n = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces/exterior/refs.jsonl", catalogue(), area.buffer(3.0), 0
-    for r in (json.loads(x) for x in f.read_text().splitlines() if x.strip()):
-        if r.get("layout") == own or r.get("removed") or not sh.contains_xy(near, r["pos"][0] / UNITS, r["pos"][1] / UNITS):
+    near, n = area.buffer(3.0), 0
+    for r in rows:
+        if str(r.get("layout") or "").lower() == own.lower() or r.get("removed") or not sh.contains_xy(near, *((r["pos"][k] - project[k]) / UNITS for k in (0, 1))):
             continue
         b = cat.get(r["base"]) or {}
         name = str(b.get("edid"))
