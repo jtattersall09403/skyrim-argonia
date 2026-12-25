@@ -2,61 +2,61 @@
  "place": "outpost-29-m66",
  "items": {
   "people": {
-   "pct": 80,
-   "why": "four wardens with beds, days and patrols; walking spots not yet proved on the built floor",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "four wardens, beds, days, every spot on the walking mesh",
+   "at": "2026-12-25T12:44:40Z"
   },
   "talk": {
-   "pct": 90,
-   "why": "written, its checks at 0",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "written once, checks at 0",
+   "at": "2026-12-25T12:44:40Z"
   },
   "law": {
-   "pct": 90,
-   "why": "fines only, no cell",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "foreign law, fines, no cell",
+   "at": "2026-12-25T12:44:40Z"
   },
   "outside": {
-   "pct": 85,
-   "why": "its pieces, water edge, boat, bar and basket stand; not yet seen as built by a reader",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 90,
+   "why": "kit outside whole, basket lit, its six of six at 90; left at 90 listed in the kit's work log",
+   "at": "2026-12-25T12:44:40Z"
   },
   "rooms": {
-   "pct": 85,
-   "why": "its one room is the wardens' house, open to the outside, taken in whole",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 90,
+   "why": "the one open room over the gap",
+   "at": "2026-12-25T12:44:40Z"
   },
   "furnishing": {
-   "pct": 85,
-   "why": "beds, chest, jars, hearth and pot placed by code; no reader yet",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 90,
+   "why": "one run, borne and hangs at 0, pot measured over its fire",
+   "at": "2026-12-25T12:44:40Z"
   },
   "stock": {
-   "pct": 80,
-   "why": "possessions, the sergeant's chest and the bribe box filled; not yet proved in the built files",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "rules at 0, spears the wardens' own, pack at its fight's band",
+   "at": "2026-12-25T12:44:40Z"
   },
   "quests": {
-   "pct": 70,
-   "why": "the sergeant, his letter's chest and the bar stand; not yet checked as built",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "every promise answered, needs tied to their lines",
+   "at": "2026-12-25T12:44:40Z"
   },
   "ground": {
-   "pct": 85,
-   "why": "written and matched to Thorn's edge",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "meets Thorn's edge at one height",
+   "at": "2026-12-25T12:44:40Z"
   },
   "records": {
-   "pct": 80,
-   "why": "record, needs and ties brought to what is built; six lines still to answer",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "tables made again, at 0",
+   "at": "2026-12-25T12:44:40Z"
   },
   "build": {
-   "pct": 20,
-   "why": "first build of the place is running",
-   "at": "2026-12-25T06:20:55Z"
+   "pct": 100,
+   "why": "whole draft check PASS with the game files made",
+   "at": "2026-12-25T12:44:40Z"
   }
  },
- "at": "2026-12-25T06:20:55Z",
+ "at": "2026-12-25T12:44:40Z",
  "by": "place-drafter marshgate"
 }

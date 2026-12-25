@@ -22,3 +22,9 @@ the Archwardens' banner on the outer west rail of the house; the furniture of th
 - One banner and no sign: nobody trades here.
 - The crocodile and the snakes are at the lake end, 65 m and more from the wardens, each at one fixed level.
 - The smuggler left only his pack: a crocodile takes a body into the water.
+
+**Last check (25 December).** `draft check` PASS whole, every build check at 0; borne 0, hangs 0, stock rules 0; seat moves
+nothing. The hearth's flame is 1 unit from the middle of the hearth's rim and the pot 9 units (0.13 m); the studio draws the
+flame's card beside it.
+
+**Left at 90.** The hedge's top is even from afar; some root arches bend hard; no wet band at the water.
