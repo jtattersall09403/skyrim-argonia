@@ -135,6 +135,8 @@ def test_a_hung_thing_whose_tie_is_off_the_beam_is_let_down_on_a_cord():
 def test_a_guards_widow_who_cooks_is_no_guard():
     cook = "cook of the market, a dead guard's widow"
     assert "weapon rack" not in fuller.words("inn", "", 2, cook)[0] and "weapon rack" in fuller.words("inn", "", 2, "guard of the market")[0]
+    salter = fuller.words("works", "", 2, "hired hand at the salt works, who guards the shed")[0]      # guarding a shed at night makes no guard room of a works
+    assert "straw post" not in salter and "weapon rack" not in salter and salter[0] == "open sack stand"
 
 
 def test_a_loaf_on_a_shelf_that_is_only_drawn_falls(monkeypatch):
