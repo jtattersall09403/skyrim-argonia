@@ -21,7 +21,9 @@ from __future__ import annotations
 import ast
 import functools
 import hashlib
+import inspect
 import json
+import opcode
 import os
 import re
 import sys
@@ -44,9 +46,12 @@ IMPORTER = "<frozen importlib._bootstrap_external>"
 PYTHON = re.compile(r"(^|[/ ])python[\d.]*( |$)")
 
 
+STARTS = ("subprocess.Popen", "os.system", "os.posix_spawn")
+
+
 def _words(args: tuple) -> list:
-    """The program and the arguments of a subprocess.Popen event."""
-    cmd = args[1] if isinstance(args[1], (list, tuple)) else [args[1]]
+    """The program and the arguments of an event that starts one."""
+    cmd = args[1] if len(args) > 1 and isinstance(args[1], (list, tuple)) else args[1:2]
     return [a for a in (args[0], *cmd) if isinstance(a, (str, bytes, os.PathLike))]
 
 
@@ -54,7 +59,7 @@ def _hook(event: str, args: tuple) -> None:
     if not _rec or getattr(_own, "on", False):
         return
     if event in ("open", "os.listdir") and sys._getframe(1).f_code.co_filename == IMPORTER \
-            and str(args[0]).startswith(f"{REPO}{os.sep}"):
+            and (event == "os.listdir" or str(args[0]).endswith((".py", ".pyc"))) and str(args[0]).startswith(f"{REPO}{os.sep}"):
         return      # a module of ours found and loaded: its code counts by what of it runs, never as a file read
     if event == "open":
         p, mode = args[0], args[1]
@@ -68,7 +73,7 @@ def _hook(event: str, args: tuple) -> None:
         if isinstance(p, int):
             return
         what = ("d", os.fsdecode(p if p is not None else "."))
-    elif event == "subprocess.Popen" and any(PYTHON.search(os.fsdecode(a)) for a in _words(args)):
+    elif event in STARTS and any(PYTHON.search(os.fsdecode(a)) for a in _words(args)):
         _saw(("", None, 0))      # another interpreter's functions are not seen: every file that ran counts whole
         return
     else:
@@ -81,6 +86,8 @@ _TOOL = 4            # a sys.monitoring tool id of our own (0-5 are free for too
 _runs: list = []     # coverage and profilers)
 _own = threading.local()        # .on while this cache reads and stamps for itself: no row's reads or code
 _kids: list = []     # (a file a forked worker writes what it ran to, the process that opened it)
+_ever: set = set()   # every function this cache has seen start in this process
+SPAWNS = ("spawnv_passfds",)
 GENERATED = "__create_fn__."    # a dataclass's own methods, made from its fields: the class statement says all of them
 
 
@@ -95,9 +102,14 @@ def _saw(item: tuple) -> None:
 
 def _started(code, _offset):
     """sys.monitoring's call as a function starts, or a generator goes on."""
+    _ever.add((code.co_filename, code.co_qualname.split(".<locals>")[0]))
     if getattr(_own, "on", False):
         return None                   # not switched off: a row may run the same function in earnest later
     f, q, line = code.co_filename, code.co_qualname, code.co_firstlineno
+    if q in SPAWNS and f.endswith("multiprocessing/util.py"):
+        f, q = "", None               # another Python started with no event of its own
+        _saw((f, q, line))
+        return None
     if f == __file__:
         return sys.monitoring.DISABLE     # this cache's own code is each entry's `v`
     if f.startswith("<") and not f.startswith("<frozen"):    # made by exec: its module's file, whole
@@ -195,7 +207,11 @@ def stamp(kind: str, path: str) -> str | None:
     if kind in ("c", "m"):
         file, _, unit = path.partition("::")
         src = _source(file)
-        return src.stamp(unit) if src else None
+        try:
+            return src.stamp(unit) if src else None
+        except RecursionError:           # an expression too deep to write out: the file counts whole (`_keep`)
+            _sources[file] = (_sources[file][0], None)
+            return None
     inrepo = path.startswith("@/")
     p = REPO / path[2:] if inrepo else Path(path)
     try:
@@ -269,8 +285,10 @@ class _Bare(ast.NodeTransformer):
 
 
 def _tree(data: bytes) -> ast.Module:
-    """A file's syntax without its docstrings."""
+    """A file's syntax without its docstrings, unless it reads one (`__doc__`)."""
     tree = ast.parse(data)
+    if b"__doc__" in data:
+        return tree
     for n in ast.walk(tree):
         body = getattr(n, "body", None)
         if isinstance(n, (ast.Module, ast.ClassDef, *FUNC)) and body and isinstance(body[0], ast.Expr) \
@@ -302,10 +320,13 @@ class _Source:
         self.binds = {n.id for n in ast.walk(self.bare) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
         self.stamps, self.known = {}, {}
         self.state = state | self.binds | self.units.keys()       # what outlives a call and a function can change
+        self.far = set()         # (what of another file a function here changes, that function)
         self.fills = {}                                           # each of those -> the functions that change it
         for u in self.units:
-            for name in self.names(u)[1] & self.state:
-                self.fills.setdefault(name, []).append(u)
+            for name in self.names(u)[1]:
+                if name in self.state or "." in name or name.startswith("="):
+                    self.fills.setdefault(name, []).append(u)
+        self.loads()
 
     def unit(self, qual: str, line: int) -> str | None:
         """The function a started one belongs to; "" for a statement outside them; None when this file does not hold it
@@ -327,12 +348,38 @@ class _Source:
             local |= {a.arg for a in (*x.posonlyargs, *x.args, *x.kwonlyargs, x.vararg, x.kwarg) if a}
         inner = {id(x.value) for x in nodes if isinstance(x, ast.Attribute)}
         chains, changed, loads = set(), {}, {}
+        owner = unit.rpartition(".")[0]
+        lent = {}                    # a local name for a table that outlives the call: a global's, or a default value's
+        for x in nodes:
+            if isinstance(x, ast.Assign) and len(x.targets) == 1 and isinstance(x.targets[0], ast.Name) \
+                    and isinstance(x.value, ast.Name) and x.value.id not in local:
+                lent[x.targets[0].id] = x.value.id
+            elif isinstance(x, ast.arguments):
+                pos = [*x.posonlyargs, *x.args]
+                for a, d in (*zip(pos[len(pos) - len(x.defaults):], x.defaults), *zip(x.kwonlyargs, x.kw_defaults)):
+                    if isinstance(d, (ast.Dict, ast.List, ast.Set, ast.Call)):
+                        lent[a.arg] = f"={unit}:{a.arg}"
+
+        def key(node) -> str | None:
+            """What outlives the call and `node` is, or lies in: a global, a table lent to a local, `Class.attribute`."""
+            while isinstance(node, (ast.Subscript, ast.Attribute)):
+                if owner and isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in ("self", "cls"):
+                    return f"{owner}.{node.attr}"
+                node = node.value
+            if not isinstance(node, ast.Name):
+                return None
+            return lent.get(node.id) or (None if node.id in local else node.id)
 
         def change(node, by):
-            while isinstance(node, (ast.Subscript, ast.Attribute)):
-                node = node.value
-            if isinstance(node, ast.Name) and node.id not in local:
-                changed[node.id] = changed.get(node.id, 0) + by
+            if k := key(node):
+                changed[k] = changed.get(k, 0) + by
+                while isinstance(node, ast.Subscript):
+                    node = node.value
+                c = _chain(node)
+                if c and c[0] in self.alias:
+                    self.far |= {(tuple(c[:i]), unit) for i in range(1, len(c) + 1)}
+            else:                       # of a value: any table or attribute of that name may be the one
+                self.far |= {(("", x.attr), unit) for x in ast.walk(node) if isinstance(x, ast.Attribute)}
         for x in nodes:
             if isinstance(x, (ast.Attribute, ast.Name)) and id(x) not in inner and (c := _chain(x)) \
                     and (c[0] in ("self", "cls") or c[0] not in local):
@@ -340,15 +387,22 @@ class _Source:
             if isinstance(x, ast.Attribute):
                 chains.add(("", x.attr))            # of a value: only a cached method of this file answers to it
             if isinstance(x, ast.Name):
-                if isinstance(x.ctx, ast.Load):
-                    loads[x.id] = loads.get(x.id, 0) + 1
+                if isinstance(x.ctx, ast.Load) and (k := key(x)):
+                    loads[k] = loads.get(k, 0) + 1
                 elif x.id in glob:
                     change(x, 0)
             elif isinstance(x, (ast.Subscript, ast.Attribute)) and not isinstance(x.ctx, ast.Load):
-                change(x, 1)                        # `TABLE[k] = v` names TABLE and does not read it
+                # `TABLE[k] = v` names TABLE and does not read it; `self.a = v` names nothing it could have read
+                change(x, not (isinstance(x, ast.Attribute) and isinstance(x.value, ast.Name) and x.value.id in ("self", "cls")))
+            elif isinstance(x, ast.Attribute) and isinstance(x.value, ast.Name) and x.value.id in ("self", "cls") and owner:
+                loads[key(x)] = loads.get(key(x), 0) + 1
             elif isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr in CHANGES:
-                change(x.func, x.func.attr != "setdefault")
-        reads = {n for n, k in loads.items() if n not in local and k > changed.get(n, 0)}
+                change(x.func.value, x.func.attr != "setdefault")
+            elif isinstance(x, ast.Call) and (c := _chain(x.func)) and (c[0] in self.alias or c[0] in self.units):
+                for a in x.args:                    # handed to a function of ours, which may fill it
+                    if isinstance(a, ast.Name) and a.id not in self.alias and a.id not in self.units:
+                        change(a, 0)
+        reads = {n for n, k in loads.items() if k > changed.get(n, 0)}
         self.known[unit] = chains, set(changed), reads
         return self.known[unit]
 
@@ -356,11 +410,13 @@ class _Source:
         """What the statements outside functions name: (every dotted name, those inside a call). The block a script runs
         as its own program makes nothing a row reads."""
         if "" not in self.known:
-            told, called = set(), set()
+            told, called, loops = set(), set(), [False]
 
             def walk(node, in_call):
                 if isinstance(node, ast.If) and "__main__" in ast.dump(node.test):
                     return
+                # a loop that calls: what it goes over may be a table of functions filled anywhere in the file
+                loops[0] |= isinstance(node, LOOPS) and any(isinstance(x, ast.Call) for x in ast.walk(node))
                 in_call = in_call or isinstance(node, ast.Call)
                 if isinstance(node, (ast.Attribute, ast.Name)) and (c := _chain(node)):
                     if isinstance(node.ctx, ast.Load):
@@ -369,7 +425,7 @@ class _Source:
                 for ch in ast.iter_child_nodes(node):
                     walk(ch, in_call)
             walk(self.bare, False)
-            self.known[""] = (told | called, called)
+            self.known[""] = (told | called, told | called if loops[0] else called)
         return self.known[""]
 
     def kept(self, unit: str) -> bool:
@@ -385,6 +441,7 @@ class _Source:
         return self.stamps[unit]
 
 
+LOOPS = (ast.For, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 CHANGES = {"setdefault", "update", "append", "add", "extend", "insert"}
 _sources: dict[str, tuple] = {}     # a file taken apart, by its content
 
@@ -415,26 +472,89 @@ def _module(dotted: str, repo: Path) -> tuple[str, str] | None:
     return None
 
 
-def _means(src: _Source, chain: tuple, unit: str = "", depth: int = 0) -> tuple[_Source, str] | None:
-    """What a dotted name in a file of ours stands for: (the file it is made in, its name there)."""
+def _means(src: _Source, chain: tuple, unit: str = "", depth: int = 0) -> tuple[_Source | None, str] | None:
+    """What a dotted name in a file of ours stands for: (the file it is made in, its name there); (None, the file) when
+    that file cannot be taken apart."""
     if chain[0] in ("self", "cls") and "." in unit:
         chain = (*unit.split(".")[:-1], *chain[1:])
     first = chain[0]
     if first in src.alias and first not in src.units and first not in src.classes and depth < 8:
         at = _module(".".join([src.alias[first], *chain[1:]]), REPO)
         there = _source(at[0]) if at and at[1] and not _volatile(at[0]) else None
-        return _means(there, tuple(at[1].split(".")), "", depth + 1) if there else None
+        if there is None:
+            return (None, at[0]) if at and at[1] and not _volatile(at[0]) else None
+        return _means(there, tuple(at[1].split(".")), "", depth + 1)
     return src, ".".join(chain)
+
+
+def _untouched(code) -> bool:
+    """The interpreter rewrites a function's first instruction, RESUME, in place the first time it runs: this one's is as
+    compiled."""
+    resume, plain = opcode.opmap["RESUME"], code.co_code
+    at = next((i for i in range(0, len(plain), 2) if plain[i] == resume), None)
+    return at is not None and code._co_code_adaptive[at] == resume
+
+
+def _tells() -> bool:
+    """This interpreter shows by its bytecode whether a function has ever run: tried on two of our own, since nothing
+    promises it. Where it does not, every function may have."""
+    def used(x): return [len(x)]
+    def unused(x): return [len(x)]
+    used("")
+    try:
+        return _untouched(unused.__code__) and not _untouched(used.__code__)
+    except (AttributeError, KeyError):
+        return False
+
+
+def _never(src: _Source, unit: str, mods: dict) -> bool:
+    """The function has never run in this process, so nothing a row reads can have come from it."""
+    path = str(REPO / src.name[2:])
+    if path not in mods:
+        return not any(f == path for f, _u in _ever)      # never loaded
+    if (path, unit) in _ever or len(src.units[unit]) > 1:
+        return False
+    obj = mods[path]
+    for part in unit.split("."):
+        obj = inspect.getattr_static(obj, part, None)
+    while obj is not None and not hasattr(obj, "__code__"):
+        obj = next((o for a in ("__func__", "__wrapped__", "fget", "func") if (o := getattr(obj, a, None))), None)
+    code = getattr(obj, "__code__", None)
+    return code is not None and (code.co_filename, code.co_qualname) == (path, unit) and _untouched(code)
 
 
 def _behind(ran: set) -> set:
     """The stamps ("c", "m") of the functions that ran, given as (file, function), and of what stands behind them that
     did not start in the row: each file's own statements; the functions those call as the file loads; a constant's file;
-    a function whose decorator may keep its answer; and, where a function reads a module's table or a global that some
-    function of its file fills, the filler and all it reaches (it may have been filled before the row began). `deep`:
-    everything the function names counts, since it may have run then."""
-    seen, todo = set(), [(f, u, False) for f, u in ran]
-    while todo:
+    a function whose decorator may keep its answer; and, where a function reads a table, a global or an object's
+    attribute that another fills, the filler and all it names (it may have been filled before the row began: `deep`).
+    A function that has never run in this process stands behind nothing."""
+    mods = {f: m for m in list(sys.modules.values()) if isinstance(f := getattr(m, "__file__", None), str)}
+    seen, tables, attrs, whole, never = set(), set(), set(), set(), {}
+    todo = [(f, u, False) for f, u in ran]
+    tells = _tells()
+
+    def add(src, unit):
+        at = (src.name, unit)
+        if at not in ran and at not in never:
+            never[at] = tells and _never(src, unit, mods)
+        if not never.get(at):
+            todo.append((*at, True))
+
+    def across() -> bool:
+        """Over the files met: a value's cached method, and a table or an attribute filled from another file."""
+        named = {n.rpartition(".")[2] for _f, n in tables}
+        for src in [_source(n) for n in {n for n, _u, _d in seen}]:
+            for u in src.units:
+                if u.rpartition(".")[2] in attrs and "." in u and src.kept(u):
+                    add(src, u)
+            for c, u in src.far:
+                at = _means(src, c) if c[0] else None
+                if c[1] in named if not c[0] else at and at[0] and at[0] is not src and (at[0].name, at[1]) in tables:
+                    add(src, u)
+        todo[:] = [t for t in todo if t not in seen]
+        return bool(todo)
+    while todo or across():
         name, unit, deep = item = todo.pop()
         if item in seen or (name, unit, True) in seen or _volatile(name):
             continue
@@ -443,32 +563,45 @@ def _behind(ran: set) -> set:
         todo.append((name, "", False))
         chains, called = src.loads() if not unit else (src.names(unit)[0], ())
         if unit:
-            todo += [(name, w, True) for n in src.names(unit)[2] & src.fills.keys() for w in src.fills[n]]
+            for w in {w for n in src.names(unit)[2] & src.fills.keys() for w in src.fills[n]}:
+                add(src, w)
+            tables |= {(name, n) for n in src.names(unit)[2]}
         for c in chains:
             if c[0] == "":
-                todo += [(name, u, True) for u in src.units if u.endswith(f".{c[1]}") and src.kept(u)]
+                attrs.add(c[1])
                 continue
             there, what = _means(src, c, unit) or (None, "")
             if there is None:
+                whole |= {("f", what)} if what else set()
                 continue
             every = deep or c in called
             while what and what not in there.units and what not in there.classes and "." in what:
                 what = what.rpartition(".")[0]        # `TABLE.get`, `Class.CONSTANT`: the thing it is asked of
             if what in there.units:
                 if every or there.kept(what):
-                    todo.append((there.name, what, True))
+                    add(there, what)
             elif what in there.classes:
                 if every and c[0] not in ("self", "cls"):      # an object made then: any method may have run
-                    todo += [(there.name, u, True) for u in there.units if u.startswith(f"{what}.")]
+                    for u in there.units:
+                        if u.startswith(f"{what}."):
+                            add(there, u)
+                if not unit and f"{what}.__init_subclass__" in there.units:
+                    add(there, f"{what}.__init_subclass__")
                 todo.append((there.name, "", False))
             elif what in there.binds:
                 todo.append((there.name, "", False))
-    return {("c" if u else "m", f"{f}::{u}") for f, u, _ in seen}
+                if there is not src and unit:
+                    tables.add((there.name, what))
+                    for w in there.fills.get(what, ()):
+                        add(there, w)
+    return whole | {("c" if u else "m", f"{f}::{u}") for f, u, _ in seen}
 
 
 def _code(ran: set) -> set:
     """What a row ran, as the things its stamps are taken of."""
-    whole, parts, out = set(), set(), {i[1:] for i in ran if i[0] is None}
+    whole, parts = set(), set()
+    out = {(k, p) if k not in ("c", "m") or _source(p.partition("::")[0]) else ("f", p.partition("::")[0])
+           for k, p in (i[1:] for i in ran if i[0] is None)}
     blind = any(i[0] == "" for i in ran)          # another interpreter ran for the row
     for f, q, line in (i for i in ran if i[0] and i[0].startswith(str(REPO))):
         n = _norm(f)
@@ -592,11 +725,14 @@ def _keep(d: Path, given: str | None, pickled: bool, result, reads: set, ran: se
     # Helstrom's navmesh, 300 s, 2026-12-19; never a whole file for one function of it: 2,823 room meshes made again in
     # two days, 1,974 of them the same, 2026-12-25)
     made = {_norm(p) for k, p in reads if k == "w"}      # what the row wrote is its output, never its input
-    stood = {(k, _norm(p)) for k, p in reads if k != "w"} | _code(ran)
-    whole = {n for k, n in stood if k == "f"}
-    kept = sorted((k, n) for k, n in stood if not _volatile(n) and (k, n) not in {("f", m) for m in made}
-                  and not (k in ("c", "m") and n.partition("::")[0] in whole))
-    stamped = [[k, p, stamp(k, p)] for k, p in kept]
+    while True:
+        stood = {(k, _norm(p)) for k, p in reads if k != "w"} | _code(ran)
+        whole = {n for k, n in stood if k == "f"}
+        kept = sorted((k, n) for k, n in stood if not _volatile(n) and (k, n) not in {("f", m) for m in made}
+                      and not (k in ("c", "m") and n.partition("::")[0] in whole))
+        stamped = [[k, p, stamp(k, p)] for k, p in kept]
+        if not any(k in ("c", "m") and st is None and not _source(p.partition("::")[0]) for k, p, st in stamped):
+            break             # else a file could not be taken apart after all: once more, with it whole
     files = {n: stamp("f", n) for n in sorted({p.partition("::")[0] for k, p in kept if k in ("c", "m")})}
     # a thing read that is gone now (a temporary file) is no input; one that never existed (a probe) must stay absent
     entry = {"v": _form(), "at": time.time(), "files": files, "reads": stamped, "args": given, "pickled": pickled,
