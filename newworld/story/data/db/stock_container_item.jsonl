@@ -320,6 +320,14 @@
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.CASK","item_id":"Skyrim.esm:0877D5","count":1,"why":"a gold necklace, put by in the hall's own cask"}
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.PACK","item_id":"Skyrim.esm:03EADE","count":1,"why":"a healing potion he had no time to go back for"}
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.PACK","item_id":"ccBGSSSE037-Curios.esl:000800","count":1,"why":"the one Welkynd stone his partner threw up to him: it shows a player what lies in the chapel"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"LAY321D8F78E5PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"clean linen for cuts"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.BRIBEBOXPLACE","item_id":"Skyrim.esm:03EADD","count":2,"why":"healing draughts that came with the money"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.BRIBEBOXPLACE","item_id":"Skyrim.esm:03EAE0","count":1,"why":"a small draught for magicka, which he has no use for"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.BRIBEBOXPLACE","item_id":"Skyrim.esm:03EAE5","count":1,"why":"a small draught for stamina, given him to stay awake on"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","item_id":"Skyrim.esm:00000A","count":4,"why":"lockpicks"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","item_id":"Skyrim.esm:03EADE","count":2,"why":"healing potions"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","item_id":"Skyrim.esm:065A64","count":1,"why":"a cure for poison, against the snakes"}
+{"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","item_id":"Skyrim.esm:0A26E6","count":1,"why":"a spell tome of Waterbreathing, for a man who goes under hedges and hulls"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAYAD8956B842PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"what Sinks-Slowly has caught from her porch"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","item_id":"Skyrim.esm:013986","count":1,"why":"a good steel dagger, out of a boat that some old flood carried in"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","item_id":"Skyrim.esm:03B97C","count":1,"why":"the silver ring of the record's strongbox"}
