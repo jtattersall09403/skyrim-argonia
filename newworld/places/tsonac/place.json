@@ -380,6 +380,21 @@
     ],
     "why": "two corners behind the planted bed and the terrace wall; seen from the terrace and from the bed, the wall meets the earth and no gap shows",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/tsonac/9925715f3f286a1f.png"
+   },
+   {
+    "check": "shore",
+    "ids": [
+     "132480,143424",
+     "132160,143808"
+    ],
+    "why": "the water's edge at the feet of the Thorn road's rope bridge, among eight of the city's own boulders: the ground there bears the bridge and stands as it is, and the boulders stand along the edge"
+   },
+   {
+    "check": "shore",
+    "ids": [
+     "130560,142592"
+    ],
+    "why": "the corner under the terrace wall, where the ground bears the wall and stands as it is; one of the city's own rocks stands over it with its foot in the bed (tsonac.SHOREROCKTERRACE)"
    }
   ],
   "owing": {

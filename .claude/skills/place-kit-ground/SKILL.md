@@ -22,7 +22,7 @@ start again at the first step the change touches and run the rest:
 | 2 | No yard lies in a hollow; yards, lanes and squares lie under their paving | `kit_land --level`, then `kit_land --write` | The yards |
 | 3 | No road ends in the air | `kit_ends --write` | Edges and ends |
 | 4 | No land stands in teeth before a wall | `kit_spikes --write` | Edges and ends |
-| 5 | Every shore is a bank | `kit_banks --write`, its check, then each stair or saw by `--lay` and `kit_banks --write` once more | Banks |
+| 5 | Every shore is a bank | `kit_banks --shore --write`, `kit_banks --write`, then its check | Banks |
 | 6 | The paint, bare under paving | `paint_rows`, `draft bare`, `ground-paint` | The paint |
 | 7 | The kit's road meets the world's | rows, `ends.jsonl` | The road to the world's |
 | 8 | Wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | `patch lane --removes`, `kit_plants --ground`, `openpad` | The wilds round it |
@@ -136,21 +136,21 @@ of it in the open, and a still from the low side.
 The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff taller than the
 city.
 
-1. **The run.** `python -m tools.places.kit_banks <places> --write` lowers such a hill to a bank rising from the shore at Skyrim's
+1. **The water's edge.** `python -m tools.places.kit_banks <places> --shore --write` draws every stretch of shore that is rougher than 95
+   in 100 of Skyrim's own along a smooth line: the bank comes down to it and the bed beside it shelves, no vertex crosses the water, and the
+   ground within 256 units of the kit's walls and of our own pieces' feet stands.
+2. **The run.** `python -m tools.places.kit_banks <places> --write` lowers such a hill to a bank rising from the shore at Skyrim's
    pitch, never under water, within 256 units of a piece, or upwards. It wears down the crests at the water (one vertex or a thin dyke over
    its neighbours), which a player sees as shards with their paint drawn out in streaks. A strip one or two vertices wide between two
    waters shows its shore as a dark zigzag: one that our rows raised out of the province's water goes back under it, and one of the
    province's own dry ground stays dry, worn no lower than 48 units over the water.
-2. **The check**, the same command without `--write`: no group of 16 squares over 45 degrees, no crest, no strip of ours, and no strip of
-   the province's that this tool's own rows wore low (take the entries it prints out of `land.jsonl` and run it again). It also
-   finds each shore whose edge runs as a stair of square steps or as a saw (a slant across the land's squares), and is red until each is
-   cured or accepted.
-3. **A stair or a saw.** Look at each from where a player stands.
-   - Where the steps show, `kit_banks <places> --lay=X,Y,RADIUS --write` lays the lip back round that spot and takes out its teeth, clear of
-     walls and of our own pieces' feet, no dry vertex under the water and none wet raised. Then the run of step 1 once more, which
-     settles the ends of what was laid back. A corner under a wall takes one of the place's own rocks over it.
-   - Where they do not show, accept it in `place.json` `draft.accepted_checks` (check `shore`, ids `["x,y"]`, why).
-4. **The look of the bank.** Look at each bank a road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at the edge and
+3. **The check**, the same command without `--write`: no group of 16 squares over 45 degrees, no crest, no strip of ours, and no strip of
+   the province's that this tool's own rows wore low (take the entries it prints out of `land.jsonl` and run it again). It
+   also reads how the water's edge runs beside Skyrim's shores, and is red where, clear of the kit's pieces, it runs in teeth or steps as
+   only 1 in 100 of theirs do.
+4. **A stretch still red** stands at the feet of our own pieces. Set one of the place's own rocks over it with its foot in the bed, or
+   accept it in `place.json` `draft.accepted_checks` (check `shore`, ids `["x,y"]`, why).
+5. **The look of the bank.** Look at each bank a road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at the edge and
    grass above it (`look <place> paint`, clear of the roads).
 
 ## The paint

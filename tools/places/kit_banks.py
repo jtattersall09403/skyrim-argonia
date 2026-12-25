@@ -1,6 +1,6 @@
 """The hill at a kit city's foot graded back to a bank (skill place-kit-ground, Banks).
 
-    python -m tools.places.kit_banks gideon,giovesse [--write]    # the places whose ground meets, in one run
+    python -m tools.places.kit_banks gideon,giovesse [--shore] [--write]    # the places whose ground meets, in one run
 
 A kit is fitted to ground whose rivers and shores the province's base cut straight down: beside a wall or a moat that
 reads as a cliff of bare land, taller than the walls. Skyrim's own land has such groups round its walled towns (over the
@@ -15,13 +15,17 @@ of the province's water: its edge is a zigzag. Ground that is the province's own
 rows did to it: a crest of it that is a strip is worn to CREST over the water, no lower, which is neither a crest nor a
 low strip. Before it writes, the run judges its rows by the draft check's rule (`kit_land.crossings`) and writes none
 where one breaks it.
-A sheer shore that runs aslant to the land's squares draws its water line as a stair of straight steps, because the line
-clings to the wet vertices below a high lip. Where a player sees one, `--lay X,Y,RADIUS --write` lays the lip back round that
-spot: the dry vertices beside the water come down to the depth beside them, so the line runs through the middle of its squares.
-No dry vertex goes under and no wet one is touched.
+A shore that runs aslant to the land's squares draws its water line as a stair of square steps or a saw, because the line clings
+to the wet vertices below a high lip, or to the dry ones over a deep bed. `teeth` measures how far the line is bent inside each
+square as the studio splits it, `clinging` how often it runs in the last eighth beside a vertex. Skyrim's own shores set the marks, by
+stretches of SPAN squares in Skyrim.esm's Tamriel (5,275 for the teeth, 18,466 for the clinging): 95 in 100 are under ROUGH and
+CLINGS, 99 in 100 under WORST and CLUNG. With `--shore --write` the run draws every
+stretch over the first marks along a smooth line and does nothing else: the ground beside the water stands at PITCH_SHORE a
+vertex by its distance from the line, the bank brought down to it and the bed beside it up or down. No vertex
+crosses the water, and none within APRON of a kit piece or of our own pieces' feet is touched.
 Each cell goes to the place that writes it already, else to the first place named. A clone with no world reads the land as
 tools.places.kit_land does. Exit 1 while a group of LEFT or more
-or a crest stands, or a strip of either kind: ours, or the province's own that rows of this tool wore low (take those entries
+or a crest stands, a stretch of shore clear of the pieces is over the second marks and not accepted, or a strip of either kind stands: ours, or the province's own that rows of this tool wore low (take those entries
 out of `land.jsonl`, then run again)."""
 from __future__ import annotations
 
@@ -43,9 +47,11 @@ ROUNDS = 12
 STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
 CREST, SHORE = 48.0, 384.0
 ROCK = re.compile(r"rock|cliff|boulder|reef", re.I)
-CLING, STAIR, SEEN = 0.8, 3, 1536.0  # a stair: the edge in the last fifth of its square, three corners in a run, so near a piece
-TOOTH, SAW, MOST = 20.0, 300.0, 40.0  # a saw, by eye on nine shores: 500 units of teeth in a run and more read as one, 250 and less do not
-LOW = 16.0                          # a laid shore's first dry vertices over the water: as far over it as the bed beside them is under
+SEEN = 1536.0                       # so near a piece a shore is seen from the place
+# Skyrim's own stretches of shore, SPAN squares each way: the 95th and the 99th in a hundred by the mean tooth, and by the share of clinging crossings
+ROUGH, WORST, CLINGS, CLUNG, CLING, SPAN = 17.6, 24.6, 0.75, 0.91, 0.12, 8
+PITCH_SHORE, FLOW = 48.0, 1.0       # units a vertex from the drawn line; how far, in vertices, the line is smoothed
+DRAWN = "the water's edge drawn along a smooth line, no rougher than Skyrim's own shores"
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
 HILL = "the hill beside the fort cut back to a slope no steeper than its own"      # the country's hill where a kit's cut ends in it
 
@@ -120,9 +126,11 @@ def worn(A: np.ndarray, near: np.ndarray, least: np.ndarray | float = DRY) -> np
     return np.minimum(np.floor((C - A) / 8) * 8, 0)           # down, so that a strip at CREST is no crest: under a step below `least`
 
 
-def standing(places: list[str], spots: list[tuple]) -> np.ndarray:
-    """The places' own outdoor pieces round the spots (a rope bridge's end, a tent, a hearth), by their triangles, in vertices:
-    the ground at their feet stands as it is. Plants and rocks are not counted; they are seated again."""
+def standing(places: list[str], A: np.ndarray, x0: int, y0: int, spot: np.ndarray) -> np.ndarray:
+    """Units from each vertex to the places' own outdoor pieces near `spot` (a rope bridge's end, a tent, a boat), by their
+    triangles: the ground at their feet stands as it is. Plants and rocks are not counted; they are seated again."""
+    from scipy import ndimage as nd
+
     from tools.newworld.place.openpad import BANKS
     from tools.places import xform
     from tools.places.build import jsonl
@@ -131,7 +139,12 @@ def standing(places: list[str], spots: list[tuple]) -> np.ndarray:
     rows = [r for p in places for r in jsonl(ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl")
             if r.get("pos") and not r.get("removed") and not r.get("kit") and r.get("kind") not in ("plant", "tree", "marker", "light")
             and r.get("layout") != BANKS]
-    rows = [r for r in rows if any(math.dist(r["pos"][:2], s[:2]) < s[2] + 2048 for s in spots)]
+    by, (h, w) = nd.distance_transform_edt(~spot) * STEP, A.shape
+
+    def beside(r) -> bool:
+        x, y = round(r["pos"][0] / STEP) - x0, round(r["pos"][1] / STEP) - y0
+        return 0 <= x < w and 0 <= y < h and by[y, x] < 2048
+    rows = [r for r in rows if beside(r)]
     bases, pts = catalogue_bases({r["base"] for r in rows}), [np.zeros((0, 2), int)]
     for r in rows:
         b = bases.get(r["base"]) or {}
@@ -140,11 +153,15 @@ def standing(places: list[str], spots: list[tuple]) -> np.ndarray:
         T, m = model_tris(b.get("model")), np.asarray(xform.matrix(r["pos"], r["rot"], r.get("scale") or 1))
         q = np.array([r["pos"]], float) if T is None else K.spread(T, STEP / 2)[0] @ m[:3, :3].T + m[:3, 3]
         pts.append(np.unique(np.round(q[:, :2] / STEP).astype(int), axis=0))
-    return np.concatenate(pts)
+    clear = np.ones(A.shape, bool)
+    for x, y in np.concatenate(pts) - (x0, y0):
+        if 0 <= y < h and 0 <= x < w:
+            clear[y, x] = False
+    return np.full(A.shape, 1e9) if clear.all() else nd.distance_transform_edt(clear) * STEP
 
 
 def seen(q: tuple[float, float], places: list[str]) -> bool:
-    """Whether a place accepts the stair at q after a look: a `draft.accepted_checks` row {check: "shore", ids: ["x,y"], why}."""
+    """Whether a place accepts the shore at q after a look: a `draft.accepted_checks` row {check: "shore", ids: ["x,y"], why}."""
     for p in places:
         f = ROOT / "newworld" / "places" / p / "place.json"
         for r in ((json.loads(f.read_text()) if f.exists() else {}).get("draft") or {}).get("accepted_checks") or []:
@@ -173,63 +190,60 @@ def teeth(A: np.ndarray) -> np.ndarray:
     return out
 
 
-def stairs(A: np.ndarray, near: np.ndarray) -> list[np.ndarray]:
-    """The groups of corners where the water's edge runs as a stair of square steps: a dry vertex with the water beside it both
-    ways, over a lip so high that the edge clings to the wet vertices, STAIR or more of them in a run, within SEEN of a piece.
-    Or as a saw: a run of squares with a tooth (`teeth`) of TOOTH or more each, SAW units of teeth in all. One with a piece or a rock on it
-    (`near` counts them) is hidden."""
+def clinging(A: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(how many times the water's edge crosses the lines of the land's grid beside each vertex, how many of those lie in the last
+    CLING of the way to a vertex: over a sheer lip or bed the edge clings to the grid's corners, whichever way it runs)."""
+    B, n, k = np.where(A == WATER, 1e-3, A - WATER), np.zeros(A.shape), np.zeros(A.shape)
+    for a, b, at in ((B[:, :-1], B[:, 1:], np.s_[:, :-1]), (B[:-1], B[1:], np.s_[:-1])):
+        over = (a < 0) != (b < 0)
+        t = np.where(over, a / np.where(over, a - b, 1), 0.5)
+        n[at] += over
+        k[at] += np.minimum(t, 1 - t) < CLING
+    return n, k
+
+
+def rough(A: np.ndarray, near: np.ndarray, marks: tuple[float, float] | None = None, bared: float = STEP) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(which stretches, by their middle vertex, are shore near a piece, which of them are rougher than the marks, the vertices
+    beside the edge in those). The marks: a mean tooth, and a share of clinging crossings. A square nearer a piece than
+    `bared` is not counted: the piece hides it, or stands too near for the ground to move."""
     from scipy import ndimage as nd
+    bare = nd.minimum_filter(near, 2, origin=-1) >= bared
+    tooth, share = marks or (ROUGH, CLINGS)
 
-    def clings(axis: int) -> np.ndarray:
-        got = np.zeros(A.shape, bool)
-        for step in (1, -1):
-            B = np.roll(A, step, axis)
-            got |= (A > WATER) & (B < WATER) & ((A - WATER) >= CLING * (A - B))
-        return got
-    corner = clings(0) & clings(1) & (near >= STEP) & (near <= SEEN)
-    corner[[0, -1]] = corner[:, [0, -1]] = False
-    saw = (teeth(A) >= TOOTH) & (near >= STEP) & (near <= SEEN)
-    runs, T = [], teeth(A)
-    for mark, enough in ((corner, lambda q: len(q) >= STAIR), (saw, lambda q: T[tuple(q.T)].sum() >= SAW)):
-        at, n = nd.label(nd.binary_dilation(mark, np.ones((3, 3), bool)), np.ones((3, 3), int))
-        runs += [q for k in range(1, n + 1) if enough(q := np.argwhere(mark & (at == k)))]
-    return sorted(runs, key=len, reverse=True)
+    def total(Z):
+        return nd.uniform_filter(Z * bare, SPAN, mode="constant") * SPAN * SPAN
+    wet, E = A < WATER, np.zeros(A.shape)
+    E[:-1, :-1] = wet[:-1, 1:] != wet[1:, :-1]
+    n, k = clinging(A)
+    squares, sides = total(E), total(n)
+    live = (sides >= SPAN - 0.5) & (nd.minimum_filter(near, SPAN) < SEEN)
+    bad = live & ((squares > 5.5) & (total(teeth(A)) > tooth * squares) | (total(k) > share * sides))
+    return live, bad, nd.binary_dilation(bad, np.ones((SPAN + 1, SPAN + 1))) & bare & (E + n > 0)
 
 
-def laid_back(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
-    """The change (0 or less, in steps of 8) that lays the dry shore within `spot` back from the water at PITCH, its first
-    vertices LOW over it, and never under it."""
+def drawn(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
+    """The change (in steps of 8) that draws the water's edge within `spot` along a smooth line: each vertex beside it stands
+    over or under the water by its distance from the line. The bank only comes down; nothing crosses the water."""
     from scipy import ndimage as nd
     wet = A < WATER
-    if not wet.any():
-        return np.zeros(A.shape)
-    d = nd.distance_transform_edt(~wet) * STEP
-    top = np.maximum(WATER + LOW, WATER + LOW + math.tan(math.radians(PITCH)) * (d - STEP))
-    top = np.where(strips(A), np.maximum(top, CREST), top)       # dry ground between two waters stays that high
-    return np.where(~wet & spot & (near >= APRON) & (top < A), np.floor((top - A) / 8) * 8, 0.0)
+    f = nd.gaussian_filter(np.where(wet, -1.0, 1.0), FLOW)
+    h = PITCH_SHORE * f / np.maximum(np.hypot(*np.gradient(f)), 0.15)      # squares from the line, wet ones negative
+    ok, D = spot & (near >= APRON) & ~strips(A), np.zeros(A.shape)
+    dry = ok & ~wet & (nd.distance_transform_edt(~wet) < 4.5)
+    bed = ok & wet & (nd.distance_transform_edt(wet) < 1.5)
+    D[dry] = np.minimum(np.ceil((np.maximum(h, DRY) - A) / 8) * 8, 0)[dry]
+    D[bed] = (np.round((np.minimum(h, -16.0) - A) / 8) * 8)[bed]
+    return D
 
 
-def smoothed(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
-    """The change (0 or less, in steps of 8, MOST at the most) that takes the teeth out of the water's edge within `spot`: one
-    vertex beside it lowered at a time, dry or wet, only where the teeth round it shrink, and none across the water."""
-    B, thin = A.copy(), strips(A)
-    size = lambda y, x: float((teeth(B[max(y - 2, 0):y + 3, max(x - 2, 0):x + 3]) ** 2).sum())
-    for _ in range(8):
-        moved = False
-        for y, x in np.argwhere((teeth(B) > 5) & spot):
-            for i, j in ((y, x), (y, x + 1), (y + 1, x), (y + 1, x + 1)):
-                if near[i, j] < APRON or thin[i, j]:
-                    continue
-                while A[i, j] - B[i, j] < MOST and not WATER <= B[i, j] < WATER + 16:
-                    was = size(i, j)
-                    B[i, j] -= 8
-                    if size(i, j) > was - 6:
-                        B[i, j] += 8
-                        break
-                    moved = True
-        if not moved:
-            break
-    return B - A
+def shored(A: np.ndarray, near: np.ndarray, clear: np.ndarray) -> np.ndarray:
+    """The change that draws every rough stretch (`drawn`), and wears down a crest it leaves. `clear`: units to what may not move."""
+    from scipy import ndimage as nd
+    spot = nd.binary_dilation(rough(A, near)[2], np.ones((3, 3)), 3)
+    D = drawn(A, clear, spot)
+    if (crests(A + D, clear)[1] & ~crests(A, clear)[1]).any():
+        D += np.where(clear >= APRON, worn(A + D, clear, np.where(strips(A), CREST, DRY)), 0)
+    return D
 
 
 def strips(A: np.ndarray) -> np.ndarray:
@@ -345,17 +359,33 @@ def by_cell(D: np.ndarray, x0: int, y0: int, carried: set) -> tuple[dict, int]:
     return cells, beyond
 
 
+def told(A: np.ndarray, near: np.ndarray, x0: int, y0: int, places: list[str]) -> int:
+    """Prints how the shore runs beside Skyrim's; -> the stretches clear of the kit's pieces that are over the second marks and that no place accepts."""
+    from scipy import ndimage as nd
+    live, over, _ = rough(A, near)
+    n, m = int(live.sum()), int(over.sum())
+    print(f"{n - m} of {n} stretches of shore run as smoothly as 95 in 100 of Skyrim's own")
+    at, k = nd.label(rough(A, near, (WORST, CLUNG), APRON)[1], np.ones((3, 3), int))
+    bad = 0
+    for y, x in nd.center_of_mass(at > 0, at, range(1, k + 1)):
+        X, Y = (x + x0) * STEP, (y + y0) * STEP
+        if not seen((X, Y), places):
+            bad += 1
+            print(f"  the water's edge runs in teeth or steps round {X:.0f},{Y:.0f}, rougher than 99 in 100 of Skyrim's shores: draw it "
+                  "(--shore), or look at it and accept it (draft.accepted_checks, check `shore`)")
+    return bad
+
+
 def main(argv: list[str] | None = None) -> int:
     from tools.places.build import jsonl
     ap = argparse.ArgumentParser(prog="python -m tools.places.kit_banks", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("places")
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--lay", metavar="X,Y,RADIUS", action="append", help="lay the sheer shore round this spot back, and do nothing "
-                    "else; may be given more than once")
+    ap.add_argument("--shore", action="store_true", help="draw the rough stretches of shore along a smooth line, and do nothing else")
     a = ap.parse_args(argv)
     places = a.places.split(",")
-    A, near, x0, y0, held = ground(places, rocks=False) if a.lay else ground(places)
+    A, near, x0, y0, held = ground(places, rocks=False) if a.shore else ground(places)
     found = groups(A, near)[1]
     s = slopes(A)
     for q in sorted(found, key=len, reverse=True):
@@ -365,15 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(found)} steep groups at the kit's foot, {sum(len(q) >= LEFT for q in found)} of them cliffs ({LEFT} squares or more)")
     sharp = np.argwhere(crests(A, near)[1])
     print(f"{len(sharp)} crests at the water's edge" + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in sharp[:6]))
-    stair = 0
-    if not a.lay:
-        for q in stairs(A, near):
-            y, x = q.mean(0)
-            if seen(((x + x0) * STEP, (y + y0) * STEP), places):
-                continue
-            stair += 1
-            print(f"  the water's edge runs as a stair of {len(q)} square steps round {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}: "
-                  "look at it, and lay it back (--lay) or accept it (draft.accepted_checks, check `shore`)")
+    bad = 0 if a.shore else told(*ground(places, rocks=False)[:4], places)      # from the same pieces as `--shore`
     if (sea := water()) != WATER:
         raise SystemExit(f"stopped: this land's water stands at {sea:.0f} units, and the banks are drawn for {WATER:.0f}")
     own = A.copy()                          # the province's ground, with no row of ours on it
@@ -393,33 +415,25 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(low)} vertices of the province's own dry strips that this tool's rows wore low. Take their entries out of the rows of "
               "land.jsonl that say `the hill's cliff at the water's edge`, in each cell that holds them, and run again: "
               + "; ".join(f"cell {c[0]},{r[0]} vertex {r[1]},{c[1]}" for r, c in zip(at[::2], at[1::2])))
-    if a.lay:
-        from scipy import ndimage as nd
-        spots = [tuple(map(float, x.split(","))) for x in a.lay]
-        j, i = np.mgrid[0:A.shape[0], 0:A.shape[1]]
-        spot = np.any([np.hypot((i + x0) * STEP - X, (j + y0) * STEP - Y) <= reach for X, Y, reach in spots], axis=0)
-        ours = np.ones(A.shape, bool)
-        for x, y in standing(places, spots) - (x0, y0):
-            if 0 <= y < A.shape[0] and 0 <= x < A.shape[1]:
-                ours[y, x] = False
-        clear = near if ours.all() else np.minimum(near, nd.distance_transform_edt(ours) * STEP)
-        D = laid_back(A, clear, spot)
-        D += smoothed(A + D, clear, spot)
+    if a.shore:
+        spot = rough(A, near)[2]
+        D = shored(A, near, np.minimum(near, standing(places, A, x0, y0, spot))) if spot.any() else np.zeros(A.shape)
+        told(A + D, near, x0, y0, places)
         if not a.write or not D.any():
-            print(f"{int((D < 0).sum())} vertices to lay back, by up to {-D.min():.0f}")
+            print(f"{int((D != 0).sum())} vertices to move, down by up to {-D.min():.0f} and the bed up by up to {D.max():.0f}")
             return 0
     elif not a.write or not (found or len(sharp) or len(thin)):
-        return int(stair > 0 or bool(len(sharp)) or bool(len(thin)) or bool(len(low)) or any(len(q) >= LEFT for q in found))
+        return int(bad > 0 or bool(len(sharp)) or bool(len(thin)) or bool(len(low)) or any(len(q) >= LEFT for q in found))
     else:
         D = settled(A, near, own)
     after = groups(A + D, near)[1]
-    print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
+    print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}, {int((D > 0).sum())} of the bed raised; {len(after)} steep groups left, the largest "
           f"{max(map(len, after), default=0)} squares, and {int((left := crests(A + D, near)[1]).sum())} crests")
     carried = set(held) | {(int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)) for p in places for r in K.rows_of(p)}
     cells, beyond = by_cell(D, x0, y0, carried)
     if beyond:
         print(f"{beyond} vertices left as they are: they lie on a cell none of these places stands in, which a bank alone never takes in")
-    rows = {p: [{"cell": list(c), "verts": [[r, k, d] for (r, k), d in sorted(v.items())], "by": "agent", "why": WHY}
+    rows = {p: [{"cell": list(c), "verts": [[r, k, d] for (r, k), d in sorted(v.items())], "by": "agent", "why": DRAWN if a.shore else WHY}
                 for c, v in sorted(cells.items()) if held.get(c, places[0]) == p] for p in places}
     files = {p: ROOT / "newworld" / "places" / p / "land.jsonl" for p in places}
     for p, mine in rows.items():            # every place judged before any is written
@@ -433,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
     other = sorted({p for c in cells if (p := held.get(c, places[0])) not in places})
     if other:
         print(f"not written: ground that {', '.join(other)} writes; name it in the run")
-    return int(stair > 0 or left.any() or len(low) > 0 or any(len(q) >= LEFT for q in after))
+    return int(bad > 0 or left.any() or len(low) > 0 or any(len(q) >= LEFT for q in after))
 
 
 if __name__ == "__main__":

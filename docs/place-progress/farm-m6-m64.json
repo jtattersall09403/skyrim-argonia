@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-25T21:33:34Z",
- "by": "people-and-talk",
+ "at": "2026-12-25T22:16:48Z",
+ "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
    "pct": 95,
@@ -44,9 +44,8 @@
   },
   "ground": {
    "pct": 100,
-   "why": "the land, the way in and the road are right: built land, streets and footing checks green; the plants at the wall feet are dressing and stand under Outside, 95",
-   "from": "newworld/places/farm-m6-m64/walk-faults.jsonl",
-   "at": "2026-12-25T19:58:46Z"
+   "why": "4 of 4 sides, the ash pit, the mill door and both fence corners looked at (25 December): no seam, posts on the ground",
+   "at": "2026-12-25T22:16:48Z"
   },
   "records": {
    "pct": 100,

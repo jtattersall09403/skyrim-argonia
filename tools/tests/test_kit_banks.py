@@ -254,44 +254,38 @@ def test_a_crossing_written_before_the_rule_is_owed_and_a_new_one_fails(tmp_path
     assert n == 0 and "owedlist drop p" in bad[0]
 
 
-def test_a_sheer_shore_is_laid_back_and_no_vertex_crosses_the_water():
-    j, i = np.mgrid[0:20, 0:20]
-    A = np.where(i + j < 18, -16.0, 112.0)                # a slanting lip: its water line is a stair
-    near = np.full(A.shape, 1000.0)
-    spot = j < 12
-    D = B.laid_back(A, near, spot)
+def slant():
+    """A sheer lip that runs aslant to the squares: its water line is a stair or a saw."""
+    j, i = np.mgrid[0:40, 0:40]
+    return np.where(i + 2 * j < 60, -16.0, 200.0), np.full((40, 40), 1000.0)
+
+
+def test_a_rough_shore_is_found_and_drawn_smooth_with_no_vertex_across_the_water():
+    A, near = slant()
+    assert B.rough(A, near)[1].any()
+    D = B.shored(A, near, near)
     C = A + D
-    assert ((A < 0) == (C < 0)).all() and (D[A < 0] == 0).all() and (D[~spot] == 0).all() and (D % 8 == 0).all()
-    lip = (i + j == 18) & spot
-    assert (C[lip] == B.LOW).all()                # as far over as the bed is under: the line runs mid-square
-    assert (C[(i + j > 24) & spot] == 112).all()          # the land behind stands
-    assert not B.laid_back(C, near, spot).any()   # a second run finds nothing
-    assert not B.laid_back(A, near * 0, spot).any()       # beside a wall nothing is taken
+    assert ((A < 0) == (C < 0)).all() and (D[A >= 0] <= 0).all() and (D % 8 == 0).all()
+    assert not B.rough(C, near)[1].any() and not B.shored(C, near, near).any()       # as smooth as Skyrim's, and a second run finds nothing
+    assert not B.crests(C, near)[1].any()
 
 
-def test_a_stair_at_the_waters_edge_is_found_and_a_laid_shore_is_none(tmp_path, monkeypatch):
-    j, i = np.mgrid[0:20, 0:20]
-    A, near = np.where(i + j < 18, -16.0, 112.0), np.full((20, 20), 1000.0)
-    q, = B.stairs(A, near)
-    assert len(q) == 17
-    assert not B.stairs(A + B.laid_back(A, near, np.ones(A.shape, bool)), near)
-    assert not B.stairs(np.where(i < 9, -16.0, 112.0), near)              # a shore along the squares has no corner
-    assert not B.stairs(A, near * 0) and not B.stairs(A, near + B.SEEN)   # a piece on it hides it; far off is the province's
+def test_a_shore_is_not_touched_beside_a_piece_and_a_far_one_is_the_provinces():
+    A, near = slant()
+    assert not B.shored(A, near, near * 0).any()
+    assert not B.rough(A, near + B.SEEN)[2].any() and not B.rough(A, near * 0)[2].any()    # far off; under a piece
+    straight = np.where(np.mgrid[0:40, 0:40][0] < 9, -16.0, 40.0)
+    assert not B.teeth(straight).any()
+
+
+def test_a_rough_stretch_is_told_until_a_place_accepts_it(tmp_path, monkeypatch, capsys):
+    A, near = slant()
+    A = np.where(A < 0, -8.0, 400.0)                       # the line clings to the wet side
     (tmp_path / "newworld/places/p").mkdir(parents=True)
     monkeypatch.setattr(B, "ROOT", tmp_path)
+    bad = B.told(A, near, 0, 0, ["p"])
+    assert bad and "runs in teeth or steps round" in capsys.readouterr().out
+    ids = [f"{x * 256},{y * 256}" for x in range(20) for y in range(20)]
     (tmp_path / "newworld/places/p/place.json").write_text(json.dumps(
-        {"draft": {"accepted_checks": [{"check": "shore", "ids": ["1000,1000"], "why": "looked at"}]}}))
-    assert B.seen((1100, 1000), ["p"]) and not B.seen((3000, 1000), ["p"])
-
-
-def test_a_saw_is_found_and_its_teeth_taken_out_with_no_vertex_across_the_water():
-    j, i = np.mgrid[0:30, 0:30]
-    d = j - i                                              # a slant the squares are not split along
-    A, near = np.where(d < 0, -16.0, np.where(d < 2, 40.0, 100.0)), np.full((30, 30), 1000.0)
-    assert B.teeth(A).max() >= B.TOOTH and B.stairs(A, near)
-    D = B.smoothed(A, near, np.ones(A.shape, bool))
-    assert ((A < 0) == (A + D < 0)).all() and (D <= 0).all() and D.min() >= -B.MOST and (D % 8 == 0).all()
-    assert B.teeth(A + D).sum() < B.teeth(A).sum() / 2 and not B.stairs(A + D, near)
-    assert not B.smoothed(A, near * 0, np.ones(A.shape, bool)).any()
-    flat = np.where(j < 9, -16.0, 40.0)
-    assert not B.teeth(flat).any()
+        {"draft": {"accepted_checks": [{"check": "shore", "ids": ids, "why": "looked at"}]}}))
+    assert B.told(A, near, 0, 0, ["p"]) == 0 and B.told(A, near * 0 + 128, 0, 0, []) == 0       # beside a wall the ground cannot move
