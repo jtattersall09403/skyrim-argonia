@@ -12,7 +12,7 @@ Keep each rule's findings as a row of its own through `rowcache`, so that a rule
 `tools/places/build.py` near line 2603: a source-carried place's outdoor walking mesh calls `srcnav.place_carry(pid, places)`, which reads the whole place, so at helstrom, jal-veesa, outpost-m13-m65 and proving-ground any change of the place makes the mesh again (about 124 of the 146.8 s of a build after one plant moved). Give the kept mesh row only what `place_carry` takes from the place: its one transform, its zones, the rows a walker meets. Where a field of a row is not read, it is not in the key.
 
 ## Files you own
-tools/places/draft/check.py, tools/places/srcnav.py, the mesh row's function in tools/places/build.py, their tests, docs/design/staleness.md (their rows), docs/briefs/cloud-place-row-per-rule-decisions.md.
+tools/places/draft/check.py, tools/places/draft/srcnav.py, the mesh row's function in tools/places/build.py, their tests, docs/design/staleness.md (their rows), docs/briefs/cloud-place-row-per-rule-decisions.md.
 
 ## Checks
 pytest on the test files of those modules; make land GATE_BASE=origin/main.

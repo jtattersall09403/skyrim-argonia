@@ -18,6 +18,7 @@ Read only from the source bundle under out/ (nothing extracted is committed).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -208,39 +209,39 @@ def carried_disc(place: dict) -> tuple[list, float, float]:
     return place["fit"]["anchor"], place["radius_m"] * 70, 512.0
 
 
-def place_carry(pid: str, places: Path | None = None) -> dict:
-    """The carried mesh of a wholesale place and the zones the build meshes again (carrynav): the source's triangles
-    (carried_tris), and a zone for every source piece deleted (its true outline at the source pose, grown), moved (both
-    outlines; its own triangles, those resting on its walked surface, move with it as a patch of their own), every
-    solid piece we added (its outline, grown), every triangle too steep after re-grounding (the triangle itself).
-    {tris, zones, moved: [(tri, flags, tag)], moved_on: [Posed now], ground, radius, centre, stats}."""
-    from tools.places import carrynav as cn
+def _shape(p: dict) -> dict:
+    """What a posed piece (shape.Posed) reads of a scene's piece: its model, its pose and its box."""
+    return {"model": p.get("model"), "m": np.asarray(p["m"], float).tolist(), "lo": [float(v) for v in p.get("lo") or ()],
+            "hi": [float(v) for v in p.get("hi") or ()]}
+
+
+def carry_inputs(pid: str, places: Path | None = None, bundles: Path | None = None) -> dict:
+    """What the carried mesh takes of the place, and nothing else of it (`carry_key` is its key, so a change of anything
+    left out here keeps the mesh): the one transform, our ground, where the mesh is carried, and the pieces a walker
+    meets: `changed`, each source piece taken out ([its shape in the source, None]) or moved ([its shape, ours]), in the
+    source's order; `added`, each solid piece of ours; `holds`, the source's solid pieces. A source piece that stands
+    where it was laid says nothing, and a plant, a light, a person or clutter is met by nobody."""
+    from tools.places import edits
     from tools.places.look.scene import Scene
     from tools.places.seat import Ground
-    from tools.places.shape import Posed
     root = Path(__file__).resolve().parents[3]
     places = places or root / "newworld" / "places"
-    sc = Scene(pid, places=places)
+    was, edits.PEOPLE_LAZY = edits.PEOPLE_LAZY, True      # no person is asked for here
+    try:
+        sc = Scene(pid, places=places)
+    finally:
+        edits.PEOPLE_LAZY = was
     place = sc.files["place"]
-    bdir = root / "out" / "places" / "bundles" / f"src.{place['source_id']}"
-    navs = [json.loads(ln) for ln in (bdir / "spaces/exterior/navmesh.jsonl").read_text().splitlines() if ln.strip()]
-    sg = Ground.load(bdir)
-    ours, off = _transform(place, sg.height, sc.ground.height)
+    bdir = (bundles or root / "out" / "places" / "bundles") / f"src.{place['source_id']}"
+    ours, _off = _transform(place, Ground.load(bdir).height, sc.ground.height)
     rot = math.radians(float(place["fit"].get("rot_deg", 0.0)))
     centre, radius, reach = carried_disc(place)
-    got = carried_tris(place, navs, sg.height, sc.ground.height, radius + reach)
     led = places / pid / "ledger.jsonl"
     dropped = {e.get("src") for e in (json.loads(ln) for ln in led.read_text().splitlines() if ln.strip())
                if e.get("status") == "dropped"} if led.exists() else set()
     rises = laid_rise(led)
     now = {r["src"]: sc.by_id[r["id"]] for r in sc.refs.values() if r.get("src") and r["id"] in sc.by_id}
-    zones, moved_pairs, holds = [], [], []
-    st = {"deleted": 0, "moved": 0, "added": 0}
-
-    def zone_of(p):
-        po = Posed(p)
-        h = po.outline()
-        return (cn.grow(h) if len(h) >= 3 else None), po
+    changed, added, holds = [], [], []
     for r in (json.loads(ln) for ln in (bdir / "spaces/exterior/refs.jsonl").read_text().splitlines() if ln.strip()):
         if r.get("kind") in SKIP_KINDS:
             continue
@@ -251,34 +252,80 @@ def place_carry(pid: str, places: Path | None = None) -> dict:
             continue
         rr = list(r.get("rot") or [0, 0, 0])
         rr = [rr[0], rr[1], float(rr[2]) + rot] if not (rr[0] or rr[1]) else xform.turn_rot(rr, rot)   # a tilted piece keeps its tilt
-        sp = sc.piece({"id": "src:" + r["id"], "base": r["base"], "kind": r.get("kind"), "pos": [X, Y, Z], "rot": rr,
-                       "scale": r.get("scale", 1)})
+        sp = _shape(sc.piece({"id": "src:" + r["id"], "base": r["base"], "kind": r.get("kind"), "pos": [X, Y, Z], "rot": rr,
+                              "scale": r.get("scale", 1)}))
         if r.get("kind") in SOLID:
-            h = Posed(sp).outline()
-            if len(h) >= 3:
-                holds.append(np.asarray(h, float))
+            holds.append(sp)
         p = now.get(r["id"])
         if p is None:
-            if r["id"] in dropped:      # never laid (wholesale's own drops: water, people, levelled)
-                continue
-            z, _ = zone_of(sp)
-            if z:
-                zones.append(z)
-                st["deleted"] += 1
+            if r["id"] not in dropped:      # a dropped one was never laid (wholesale's own drops: water, people, levelled)
+                changed.append([sp, None])
             continue
         A, B = np.asarray(p["m"], float), np.asarray(sp["m"], float)
         if np.abs(A[:3, 3] - B[:3, 3]).max() > 10 or np.abs(A[:3, :3] - B[:3, :3]).max() > 0.01:
-            z0, po0 = zone_of(sp)
-            z1, po1 = zone_of(p)
-            zones += [z for z in (z0, z1) if z]
-            moved_pairs.append((po0, po1, A @ np.linalg.inv(B)))
-            st["moved"] += 1
+            changed.append([sp, _shape(p)])
     for p in sc.pieces:
         r = sc.refs.get(p["id"]) or {}
         if r.get("src") or p.get("kind") not in SOLID or r.get("disabled"):
             continue
-        if math.dist((p["m"][0][3], p["m"][1][3]), centre) > radius + reach:
+        if math.dist((p["m"][0][3], p["m"][1][3]), centre) <= radius + reach:
+            added.append(_shape(p))
+    w = place.get("wholesale") or {}
+    return {"place": {"fit": {k: place["fit"][k] for k in ("pivot", "anchor", "rot_deg") if k in place["fit"]},
+                      "wholesale": {k: w[k] for k in ("offset", "districts") if k in w}},
+            "bundle": str(bdir), "centre": centre, "radius": radius, "reach": reach,
+            "changed": changed, "added": added, "holds": holds, "ground": sc.ground}
+
+
+def carry_key(given: dict) -> str:
+    """`carry_inputs` by content: each model by its converted mesh's key, the ground by its heights and water."""
+    from tools.places.look import piecekeep
+    pieces = [p for pair in given["changed"] for p in pair if p] + given["added"] + given["holds"]
+    models = {str(p["model"]).lower(): piecekeep.mesh_key(p) for p in pieces if p["model"]}
+    g = given["ground"]
+    h = hashlib.sha256(json.dumps([{k: v for k, v in given.items() if k not in ("ground", "bundle")}, sorted(models.items()),
+                                   Path(given["bundle"]).name, sorted([*c, w] for c, w in g.water_by_cell.items()),
+                                   g.default_water], sort_keys=True).encode())
+    for c in sorted(g.cells):
+        h.update(repr(c).encode() + np.asarray(g.cells[c], np.float64).tobytes())
+    return h.hexdigest()[:24]
+
+
+def place_carry(given: dict) -> dict:
+    """The carried mesh of a wholesale place and the zones the build meshes again (carrynav), from what it takes of the
+    place (`carry_inputs`) and the source's own mesh and terrain: the source's triangles
+    (carried_tris), and a zone for every source piece deleted (its true outline at the source pose, grown), moved (both
+    outlines; its own triangles, those resting on its walked surface, move with it as a patch of their own), every
+    solid piece we added (its outline, grown), every triangle too steep after re-grounding (the triangle itself).
+    {tris, zones, moved: [(tri, flags, tag)], moved_on: [Posed now], ground, radius, centre, stats}."""
+    from tools.places import carrynav as cn
+    from tools.places.seat import Ground
+    from tools.places.shape import Posed
+    bdir, ground = Path(given["bundle"]), given["ground"]
+    navs = [json.loads(ln) for ln in (bdir / "spaces/exterior/navmesh.jsonl").read_text().splitlines() if ln.strip()]
+    sg = Ground.load(bdir)
+    centre, radius = given["centre"], given["radius"]
+    got = carried_tris(given["place"], navs, sg.height, ground.height, radius + given["reach"])
+    zones, moved_pairs = [], []
+    st = {"deleted": 0, "moved": 0, "added": 0}
+    holds = [np.asarray(h, float) for h in (Posed(p).outline() for p in given["holds"]) if len(h) >= 3]
+
+    def zone_of(p):
+        po = Posed(p)
+        h = po.outline()
+        return (cn.grow(h) if len(h) >= 3 else None), po
+    for sp, p in given["changed"]:
+        z0, po0 = zone_of(sp)
+        if p is None:
+            if z0:
+                zones.append(z0)
+                st["deleted"] += 1
             continue
+        z1, po1 = zone_of(p)
+        zones += [z for z in (z0, z1) if z]
+        moved_pairs.append((po0, po1, np.asarray(p["m"], float) @ np.linalg.inv(np.asarray(sp["m"], float))))
+        st["moved"] += 1
+    for p in given["added"]:
         z, _ = zone_of(p)
         if z:
             zones.append(z)
@@ -302,7 +349,7 @@ def place_carry(pid: str, places: Path | None = None) -> dict:
     st["zones"] = len(zones)
     st["moved_tris"] = len(moved)
     return {"tris": keep, "zones": zones, "moved": moved, "moved_on": [po1 for _, po1, _ in moved_pairs],
-            "ground": sc.ground, "radius": radius, "centre": centre, "stats": {**got["stats"], **st}}
+            "ground": ground, "radius": radius, "centre": centre, "stats": {**got["stats"], **st}}
 
 
 def _inside(poly: np.ndarray, x: float, y: float) -> bool:
