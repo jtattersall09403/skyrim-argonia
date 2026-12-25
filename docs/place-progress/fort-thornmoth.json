@@ -1,7 +1,7 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T12:37:55Z",
- "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
+ "at": "2026-12-25T16:41:21Z",
+ "by": "place-drafter acbe",
  "items": {
   "furnishing": {
    "pct": 60,
@@ -44,14 +44,16 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "outside": {
-   "pct": 80,
-   "why": "the rebuilt fort's outside stands; its ground and street blocks run with Thorn's next, its dressing after",
-   "at": "2026-12-25T02:53:40Z"
+   "pct": 90,
+   "why": "on the branch, not on main yet: read by an inspector with no brief on 25 Dec, its plain faults cured (shrine and pot in the air), the river gate's gap filled; the whole draft check at 0 at 15:54Z",
+   "from": "docs/place-progress/fort-thornmoth.json",
+   "at": "2026-12-25T16:41:21Z"
   },
   "rooms": {
-   "pct": 85,
-   "why": "the kit's four new rooms in, nine doors paired; the jail stage after the furnishing",
-   "at": "2026-12-25T02:53:40Z"
+   "pct": 90,
+   "why": "on the branch, not on main yet: four rooms read by the same inspector; the stairs of all four cleared, every bed and seat reached on foot (kit walk)",
+   "from": "docs/place-progress/fort-thornmoth.json",
+   "at": "2026-12-25T16:41:21Z"
   },
   "stock": {
    "pct": 60,
