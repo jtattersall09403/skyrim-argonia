@@ -294,6 +294,7 @@ class Daemon:
         self.page.on("console", lambda m: (m.type == "error" or m.text.startswith("studio: mesh") or "Failed to parse" in m.text or (m.type == "info" and m.text.startswith("studio: ") and "texture" not in m.text)) and "Failed to load resource" not in m.text
                      and self.page_errors.append(f"console: {m.text}"[:300]))
         self.page.on("response", lambda r: r.status >= 400 and self.page_errors.append(f"{r.status}: {r.url}"[:300]))
+        self.draw_ready(place)
         from urllib.parse import quote
         self.page.goto(f"http://127.0.0.1:{PORT}/?place={place}&agent=1" + (f"&room={quote(room)}" if room else ""))
         try:
@@ -313,6 +314,18 @@ class Daemon:
         self.place, self.page_strokes, self.space, self.drew, self.room = place, [], "exterior", st, room
         self.timing["load_s"] = round(time.time() - t0, 1)
         self.timing["load_page_ms"] = info.get("ms")
+
+    def draw_ready(self, place: str):
+        """The place's draft bundle made here before the page asks its studio for it: this process holds the catalogue for
+        its own scene, and the studio, which then finds the bundle as it should be, never loads a second."""
+        from tools.places import draft_bundle
+        if not (draft_bundle.PLACES / place / "spaces").exists():
+            return
+        os.environ["PLACES_DRAFT_FROM"] = "worktree"      # as its studio reads it (start_server)
+        try:
+            draft_bundle.build(place, bundles=data_out() / "bundles")
+        except Exception as e:  # noqa: BLE001 - the studio makes it again and the page says why it could not
+            print(f"look daemon: the draft bundle of {place}: {e!r}", flush=True)
 
     def sync(self, strokes: list[list[dict]]):
         """Bring the page's edit log to these strokes: undo what differs, push what is new."""

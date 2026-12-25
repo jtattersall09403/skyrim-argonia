@@ -185,12 +185,30 @@ def read(place_dir: Path) -> list[dict]:
     return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
 
 
-def _catalogue_rows(path: Path | None) -> dict:
-    """The asset catalogue by base key ({} when this machine has none)."""
+def _catalogue_rows(path: Path | None, bases) -> dict:
+    """The asset catalogue's rows of these bases by the key each was asked by, its spelling's case aside ({} when this
+    machine has none): these alone are read, for the whole catalogue parsed is 0.3 GB and three seconds of each page."""
     from tools.places import draft_bundle as D
+    from tools.places.draft import io
+    from tools.places.own_bases import own_rows
     try:
         p = Path(path or os.environ.get("PLACES_CATALOGUE") or D.CATALOGUE)
-        return D.catalogue(p) if p.exists() else {}
+        if not p.exists():
+            return {}
+        own = {b["key"]: b for b in own_rows()}
+        known = [*io._catalogue_index(p), *own]
+        said = {b.lower(): [] for b in bases if isinstance(b, str)}
+        for k in known:
+            if (at := said.get(k.lower())) is not None:
+                at.append(k)
+        key = {}
+        for b in bases:
+            if isinstance(b, str):
+                # a plugin spelled in lower case beside its true name is the same base (draft_bundle.one_spelling)
+                true = [k for k in said[b.lower()] if k.split(":")[0] != k.split(":")[0].lower()] or said[b.lower()]
+                key[b] = b if b in true or not true else true[0]
+        got = io.catalogue_bases(set(key.values()), p)
+        return {b: own.get(k) or got[k] for b, k in key.items() if k in own or k in got}
     except (OSError, ValueError, KeyError):
         return {}
 
@@ -235,7 +253,11 @@ def payload(place_id: str, places: Path = PLACES, quests: Path = QUESTS, sources
     rec = variant.record_id(place_id)   # a variant's quests are its place's
     rooms, cast = _rooms(place_dir), _cast(rec, sources)
     spots = read(place_dir)
-    rows = _catalogue_rows(catalogue)
+
+    def base_of(r):       # a thing picked from a plant stands as the plant (the quest builder's copy of it)
+        return _catalogue_key(r.get("picked")) or r.get("base") or ref_base.get(r["ref"])
+    here = [r for q in recs for r in q.get("placements") or [] if r.get("ref") and isinstance(r.get("anchor"), dict) and r["anchor"].get("place") == rec]
+    rows = _catalogue_rows(catalogue, {MARKER_BASE, NOTE_LOOK} | {b.get("id") if isinstance(b, dict) else b for b in map(base_of, here)})
     have = {r["id"]: r for r in spots}
     items, seen = [], set()
     for q in recs:
@@ -269,8 +291,7 @@ def payload(place_id: str, places: Path = PLACES, quests: Path = QUESTS, sources
                 "name": name, "role": role, "stages": stages,
                 "about": about(name, r, q, a, role, stages),
                 "base": (r.get("base") or {}).get("id") if isinstance(r.get("base"), dict) else r.get("base"),
-                # a thing picked from a plant stands as the plant (the quest builder's copy of it)
-                "model": model_of(_catalogue_key(r.get("picked")) or r.get("base") or ref_base.get(r["ref"]), rows, r.get("kind")) if r.get("kind") in ("thing", "container", "door", "marker") else None,
+                "model": model_of(base_of(r), rows, r.get("kind")) if r.get("kind") in ("thing", "container", "door", "marker") else None,
                 "need": _one(a.get("need")), "room": room, "space": rooms.get(str(room).lower(), "exterior") if room else "exterior",
                 "rule": a.get("rule"), "hostile": bool(r.get("hostile")), "enabled": bool(r.get("enabled", True)),
                 "lock": r.get("lock"),

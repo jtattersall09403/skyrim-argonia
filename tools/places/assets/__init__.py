@@ -77,7 +77,7 @@ def swap_of(base_key: str | None) -> list[dict] | None:
     if base_key.endswith(WORLD_COPY):
         alt = json.loads(world_swaps_file().read_text()).get(base_key) if world_swaps_file().exists() else None
     else:
-        alt = own_bases.alt_tex(base_key, (draft_bundle.catalogue().get(base_key) or {}).get("alt_tex"))
+        alt = own_bases.alt_tex(base_key, draft_bundle.catalogue_row(base_key).get("alt_tex"))
     if not alt:
         return None
     return sorted(({"shape": a.get("shape") or "", "index": a.get("index"), "null": bool(a.get("null_set")),

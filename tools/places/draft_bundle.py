@@ -94,6 +94,28 @@ def catalogue(path: Path | None = None) -> dict:
     return _catalogue["rows"]
 
 
+def catalogue_row(key: str) -> dict:
+    """One base's row as `catalogue` has it ({} for none): out of the whole where this process holds it already, else read
+    alone (a studio that serves a look's meshes held the whole, 95 MB, for the few that wear other textures)."""
+    if _catalogue.get("rows"):
+        return catalogue().get(key) or {}
+    from tools.places.draft import io
+    path = Path(os.environ.get("PLACES_CATALOGUE") or CATALOGUE)
+    if not path.exists():
+        return {}
+    at = (str(path), path.stat().st_mtime_ns)
+    if _alone.get("at") != at:
+        from tools.places.own_bases import own_rows
+        _alone.clear()
+        _alone.update(at=at, rows={b["key"]: b for b in own_rows()})
+    if key not in _alone["rows"]:
+        _alone["rows"][key] = io.catalogue_bases({key}, path).get(key) or {}
+    return _alone["rows"][key]
+
+
+_alone: dict = {}      # the rows catalogue_row read alone, our own bases first, for one state of the catalogue
+
+
 def one_spelling(rows: dict) -> dict:
     """A base under one key: a plugin named in lower case in another's list of masters gave its bases a second row, and a
     row written with that spelling asks the build for a file no data folder holds."""

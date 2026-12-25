@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 import time
 from pathlib import Path
 
@@ -1050,12 +1051,33 @@ def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tupl
     stale = stale_ground(place_id)
     if stale:
         return stale, "fast"
-    fast = fast or (lambda p: _read_only(lambda: check(p) + round_trip(p)))
+    fast = fast or (_fast if no_build else _apart)
     built = built or build_check
     bad = fast(place_id)
     if bad or no_build:
         return bad, "fast"
     return built(place_id), "build"
+
+
+def _fast(place_id: str) -> list[str]:
+    return _read_only(lambda: check(place_id) + round_trip(place_id))
+
+
+def _fast_and_summary(place_id: str) -> tuple[list[str], dict]:
+    return _fast(place_id), dict(summary)
+
+
+def _apart(place_id: str) -> list[str]:
+    """The fast phase in a process that ends with it: its rules held 1.6 GB beside the whole of the build and the build's
+    checks that follow (a farm's check 1.6 to 3.4 GB once its fast phase was clean, 2026-12-25)."""
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+    sys.stdout.flush()
+    with ProcessPoolExecutor(1, mp_context=get_context("fork")) as one:
+        bad, said = one.submit(_fast_and_summary, place_id).result()
+    summary.clear()
+    summary.update(said)
+    return bad
 
 
 def _read_only(fn):

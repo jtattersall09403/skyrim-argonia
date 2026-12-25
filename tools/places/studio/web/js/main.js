@@ -184,7 +184,7 @@ class Studio {
     this.model.place = { ...(this.model.place || {}), agent_answers: this.place.agent_answers || [] };   // edits.rebaseOp, the Notes panel
     this.spaceInfo = Object.fromEntries(Object.entries(this.draft.spaces).map(([k, v]) => [k, v.info]));
     // what the stories need of the place: fetched beside the rest, never waited for
-    this.needs.load(id).then(() => { if (this.place?.place_id === id && this.panels.name === 'needs') this.needs.panel(); });
+    if (!AGENT) this.needs.load(id).then(() => { if (this.place?.place_id === id && this.panels.name === 'needs') this.needs.panel(); });
     if (this.terrain) this.terrain.override = this.model.land;
     this.people.invalidateRoutes(); this.people.setNav(null); this.walkLayer.setNav(null); this.walkLayer.state = null; this.walkTools.sel = null;
     // the built place's walking mesh, for people's routes and the Walking mesh view (which says its own age): fetched

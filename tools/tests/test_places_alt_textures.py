@@ -52,7 +52,7 @@ def test_the_converter_keeps_one_variant_per_swap(monkeypatch):
               "textures": {"diffuse": "textures/landscape/dirt01.dds", "normal": None}}]
     rows = {"A:1": {"model": HIST, "alt_tex": gone}, "B:1": {"model": HIST, "alt_tex": gone},
             "C:1": {"model": HIST, "alt_tex": other}, "D:1": {"model": HIST}}
-    monkeypatch.setattr(draft_bundle, "catalogue", lambda path=None: rows)
+    monkeypatch.setattr(draft_bundle, "catalogue_row", lambda k: rows.get(k) or {})
     plain, a, b, c, d = (assets.mesh_info(HIST, 1, None, k) for k in (None, "A:1", "B:1", "C:1", "D:1"))
     assert a["glb"] == b["glb"] != plain["glb"] != c["glb"] != a["glb"] and d["glb"] == plain["glb"]
     assert a["shapes"] == plain["shapes"] - 1 and c["shapes"] == plain["shapes"]
@@ -90,7 +90,7 @@ def test_our_plugin_clears_a_dead_hists_crown_and_the_studio_draws_it_so(monkeyp
     assert {t for _, _, t in st["swaps"]} == {rows[1]["fk"], rows[2]["fk"]}
     assert refs[0]["base"] == st["fk"]
     if CAT.exists() and assets.resolver().read(assets.norm(HIST, "meshes")):
-        monkeypatch.setattr(draft_bundle, "catalogue", lambda path=None: {DEAD: {"model": HIST, "alt_tex": gone}})
+        monkeypatch.setattr(draft_bundle, "catalogue_row", lambda k, rows={DEAD: {"model": HIST, "alt_tex": gone}}: rows.get(k) or {})
         cut = assets.mesh_info(HIST, 1, None, DEAD)
         assert "textures/sky/alpha.dds" in cut["textures"]
 
