@@ -130,6 +130,8 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
     """(heights, units to the nearest kit piece, first column, first row, cell -> its place) round the places."""
     from scipy import ndimage as nd
 
+    L = own_land()
+    W = None if L else Window(places)            # stops here, before any work, where there is no land to read
     table, geo, pts = load(), {}, []
     for r in (r for p in places for r in K.rows_of(p)):
         f = K.model_file(r, table)
@@ -139,12 +141,12 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
         pts.append(np.unique(np.round(q / STEP).astype(int), axis=0))
     P = np.concatenate(pts)
     lo, hi = P.min(0) - 60, P.max(0) + 60
-    if L := own_land():
+    if L:
         H, g = L.heights(), L.grid
         r0, c0 = g.cy_top * 32 + 32 - lo[1], lo[0] - g.cx0 * 32
         H = H[r0 - (hi[1] - lo[1]):r0 + 1, c0:c0 + hi[0] - lo[0] + 1]
     else:
-        H = Window(places).block(lo, hi)
+        H = W.block(lo, hi)
     A = np.array(H, float)[::-1]
     total, held = patched(places)
     for (x, y), d in total.items():

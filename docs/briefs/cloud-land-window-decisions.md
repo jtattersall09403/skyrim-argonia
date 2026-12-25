@@ -29,9 +29,10 @@ The models came from the kit repository's branches `export/ysan` (95860bf) and `
 | `kit_land thorn` | 3.9 s | ran to its end: land over the paving at 5 of 354,717 points, so its exit is 1 |
 | `kit_banks thorn` | 1.3 s | stopped: `ARGThoMooringPost.nif` and `ARGThoDress_2_m3a.nif`, which Thorn's rows use, are not on `export/thorn` |
 
-An exit of 1 is the tools' way of saying they found something. No place file was changed here.
+Exit 1 means that a fault was found in the place's ground. The real-place proof of `kit_land` is Thorn's run, since Ysan's asked for
+no height. No place file was changed here.
 
-**The old code against the new.** In three scratch copies of the repository each command was run with `--write`: main's code
+**Comparing the old code with the new.** In three scratch copies of the repository each command was run with `--write`: main's code
 over a land folder made from the place's window, the new code over the same folder, and the new code with the small file
 alone. The printed text and every place's `land.jsonl` were the same byte for byte in all three, for both commands on Ysan
 and for `kit_land` on Thorn. The whole province's land is not in this clone, so the build machine's comparison on Castle
