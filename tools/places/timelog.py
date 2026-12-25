@@ -9,7 +9,7 @@ anyone: the studio, a lead's landing commands and other agents' commands leave a
     end, secs, rc, queue (seconds a job_guard run waited between the ask and its start), depth (a verb run inside
     another one is depth 1 and never counted twice), counts (what the verb knew: views, checks...), pass (the pass id).
     The queue wait is inferred from the job_guard spool (the ask is the `.cmd` file's time, the start the `.started`
-    file's), matched to the job by its command line; it is not recorded by job_guard itself. The `studio` verb is never logged.
+    file's), matched to the job by its command line; it is not recorded by job_guard itself. The `studio` verb is never logged, nor is `finish`, whose steps are.
   - phase rows, by the agent:   timelog <place> phase "<name>" [--note "..."]
   - pass rows, by the agent:    timelog <place> pass start|end "<what the lead asked>" (start records id, worktree, branch)
 The log is read by its report, by the open-pass lookup and by the handover check's phase-marker test; the build, the
@@ -195,7 +195,7 @@ def begin(argv: list[str] | None = None) -> dict:
 
 def record(argv: list[str], st: dict, rc: int) -> None:
     try:
-        if not argv or argv[0] in ("timelog", "studio"):
+        if not argv or argv[0] in ("timelog", "studio", "finish"):   # finish: each of its steps is a row of its own
             return
         place = find_place(argv)
         op = open_pass(place) if place else None
