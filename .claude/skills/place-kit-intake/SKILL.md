@@ -193,7 +193,7 @@ steps of sections 2 to 7 that read them; a kit change never waits on a long run.
    pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>`
    finds three things. A piece under a walked point that has no collision: `--write` gives it the shape people see, as
    flat stone prisms, so the walking mesh is then cut on the paving. A floor nobody can see, where the walking mesh runs
-   over a kit solid with nothing drawn on it and no land of ours there (a doorway whose sill was never drawn): the piece
+   over a kit solid with neither a drawn piece nor our land within 0.6 m (a doorway whose sill was never drawn): the piece
    goes back to the kit agents with its spot, to draw the floor or take the solid back to its stone. A bank steeper than a
    stair that rises from where people walk: a town's ground meets a height with a wall or a stair, so it goes back too. The
    kit agents change the city's own code and export that change alone (`tools/changed.py` in the kit repository), taken in by

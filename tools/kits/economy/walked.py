@@ -24,7 +24,9 @@ from tools.places.kit_intake import load
 NEAR, DEEP, MOST, FEW, SKIN, BANK = .6, .25, 220, 8, .06, 2.5          # metres a foot may be off, a prism's depth, prisms a piece, the points that
 # make it walked, and what may lie on a floor without a solid of its own (an inlay, a joint), the square metres of a bank
 
-FINE, LEAST = .1, .25          # metres between the looks for a floor nobody can see, the square metres of one worth a word
+FINE, RIM, ACROSS, LEAST, OPEN = .1, .4, 2., .15, 3.    # metres: between the looks for a floor nobody can see; what a solid may stand out
+# from its stone, and the widest gap between two boards; the widest gap told from such a rim by the floor beyond it; the
+# square metres of one worth a word; under boards, where what they stand over is seen
 
 ROCK = re.compile(r"rock|boulder|crag|cliff", re.I)
 
@@ -98,40 +100,71 @@ def _under(sc, P: np.ndarray) -> np.ndarray:
     return np.where((q["geomID"] >= 0) & (q["tfar"] < 2 * NEAR), q["primID"].astype(int), -1)
 
 
+def _gap(see, P: np.ndarray, land=None) -> np.ndarray:
+    """Which of these undrawn points are no mere rim of a solid: nothing is drawn within RIM on any side, or the drawn
+    floor is on two opposite sides, as it is of a sill that was never drawn. A narrow gap with something to be seen under
+    it is one between two boards."""
+    near, wide = np.zeros(len(P), bool), np.full(len(P), np.inf)
+    for a in np.arange(4) * np.pi / 4:
+        way, side = np.array([np.cos(a), np.sin(a), 0]), np.full((2, len(P)), np.inf)
+        for i, w in enumerate((way, -way)):
+            for m in range(1, round(ACROSS / FINE) + 1):
+                side[i, np.isinf(side[i]) & (_under(see, P + w * m * FINE) >= 0)] = m * FINE
+            near |= side[i] <= RIM + .01
+        wide = np.minimum(wide, side.sum(0))
+    below = np.zeros(len(P), bool) if land is None else P[:, 2] - land(P) < OPEN
+    for z in np.arange(NEAR, OPEN, 2 * NEAR):
+        below |= _under(see, P - [0, 0, z]) >= 0
+    return ~near | np.isfinite(wide) & ((wide > RIM + .01) | ~below)
+
+
 def blind(ways: list, drawn: list, solids: list, land=None) -> list:
     """[(square metres, which piece, where in metres)] of the floors nobody can see. `ways`: the walking triangles, mesh by
     mesh; `drawn` and `solids`: each placed piece's triangles, its leaves and mats with the rest; `land(points)`: the
-    height of our land under each."""
+    height of our land under each. A floor is one hole however many pieces its solid is made of, and has the name of the
+    piece that has most of it."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
     if not sum(map(len, solids)):
         return []
     see, hold = _scene(drawn), _scene(solids)
     first = np.cumsum([0] + [len(t) for t in solids])
-    got: dict[int, list] = defaultdict(list)
+    cell = lambda P: np.round(P / [FINE, FINE, NEAR]).astype(int)   # noqa: E731
+    got, tri = [np.zeros((0, 3))], [np.zeros(0, int)]
     for T in ways:
         T = np.asarray(T, "f8")
         P, of = K.spread(T, NEAR / 2)
         if not (on := np.unique(of[_under(hold, P) >= 0])).size:          # open land
             continue
         P = K.spread(T[on], FINE)[0]
-        P = P[np.unique(np.round(P / [FINE, FINE, NEAR]).astype(int), axis=0, return_index=True)[1]]
+        P = P[np.unique(cell(P), axis=0, return_index=True)[1]]
         P = P[_under(see, P) < 0]
         t = _under(hold, P)
         P, t = P[t >= 0], t[t >= 0]
         if land is not None and len(P):
             k = np.abs(land(P) - P[:, 2]) > NEAR
             P, t = P[k], t[k]
-        for i in np.unique(which := np.searchsorted(first, t, "right") - 1):
-            got[int(i)].append(P[which == i])
-    out = []
-    for i, v in got.items():
-        P = np.concatenate(v)
-        cell = np.unique(np.round(P / [FINE, FINE, NEAR]).astype(int), axis=0)
-        # a foot's breadth: three looks by three with nothing drawn
-        wide = cKDTree(cell).query_ball_point(cell, 1.01, p=np.inf, return_length=True) >= 9
-        if wide.any() and len(cell) * FINE ** 2 > LEAST:
-            at = cell[wide] * [FINE, FINE, NEAR]
-            out.append((len(cell) * FINE ** 2, i, P[np.argmin(np.linalg.norm(P - at[len(at) // 2], axis=1))]))
+        got.append(P)
+        tri.append(t)
+    P, t = np.concatenate(got), np.concatenate(tri)
+    P, t = (v[np.unique(cell(P), axis=0, return_index=True)[1]] for v in (P, t))
+    k = _gap(see, P, land)
+    P, t = P[k], t[k]
+    if not len(P):
+        return []
+    # a foot's breadth, whichever way the floor is turned: a look with the four beside it, nothing drawn at any
+    q = cell(P) * [1, 1, .5]
+    tree = cKDTree(q)
+    foot = tree.query_ball_point(q, 1.2, return_length=True) >= 5
+    e = tree.query_pairs(1.5, output_type="ndarray")
+    part = connected_components(coo_matrix((np.ones(len(e)), e.T), (len(q),) * 2), directed=False)[1]
+    which, out = np.searchsorted(first, t, "right") - 1, []
+    for c in np.unique(part[foot]):
+        k = np.flatnonzero(part == c)
+        if len(k) * FINE ** 2 > LEAST:
+            mid = P[k][np.argmin(np.linalg.norm(P[k] - P[k].mean(0), axis=1))]
+            out.append((len(k) * FINE ** 2, int(np.bincount(which[k]).argmax()), mid))
     return sorted(out, key=lambda x: -x[0])
 
 
