@@ -1,0 +1,4944 @@
+{
+ "save_id": "agent-20261225T054817",
+ "place_id": "thorn",
+ "name": "furnished: goods lie on the shelves that take their spot",
+ "at": "2026-12-25T05:48:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY066B60C82DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY066B60C82DPLACE",
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     -3.73,
+     -10.05,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY0ABD5E59B4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0ABD5E59B4PLACE",
+    "base": "ArgoniaOwn.esp:0F27B9",
+    "kind": "furniture",
+    "pos": [
+     -21.07,
+     -130.55,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Ilvesa Marn sleeps here, away from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY2E33046554PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2E33046554PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -16.38,
+     -46.52,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.19529
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY3BC9E46A3APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3BC9E46A3APLACE",
+    "base": "ArgoniaOwn.esp:0F27C1",
+    "kind": "static",
+    "pos": [
+     -99.75,
+     -148.94,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hands first, then the goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY3BD12B27A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3BD12B27A7PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     33.39,
+     4.85,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77272
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY4B1EDB89F1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4B1EDB89F1PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -32.76,
+     -28.79,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.33005
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY4B75224BAAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4B75224BAAPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     34.35,
+     -19.58,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY597D63FF36PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY597D63FF36PLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -3.85,
+     -152.92,
+     92.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shell and rush",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY66DF7E2516PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY66DF7E2516PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     6.64,
+     -33.02,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY74EAD61A98PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY74EAD61A98PLACE",
+    "base": "ArgoniaOwn.esp:0F27D7",
+    "kind": "static",
+    "pos": [
+     -257.98,
+     -72.57,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's receipts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAY7ACA771E7EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7ACA771E7EPLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     -50.29,
+     -35.89,
+     69.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98133
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAYCBEBE10549PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCBEBE10549PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     -37.81,
+     -53.77,
+     69.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.17117
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal13",
+   "id": "LAYEB1018EE13PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEB1018EE13PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -136.19,
+     -123.79,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80004
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY597D63FF36PLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -3.85,
+     -155.72,
+     92.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shell and rush",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY74EAD61A98PLACE",
+    "base": "ArgoniaOwn.esp:0F27D7",
+    "kind": "static",
+    "pos": [
+     -257.62,
+     -73.33,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's receipts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0ABD5E59B4PLACE",
+    "base": "ArgoniaOwn.esp:0F27B9",
+    "kind": "furniture",
+    "pos": [
+     -28.63,
+     -130.41,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Ilvesa Marn sleeps here, away from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3BD12B27A7PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -6.74,
+     -26.29,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4B75224BAAPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     23.01,
+     -25.08,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY66DF7E2516PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -22.34,
+     -47.08,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.22375
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY066B60C82DPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -48.56,
+     -41.12,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.22294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY53C59E7676PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     3.52,
+     -5.75,
+     73.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41432
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY509EDB5A34PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -40.82,
+     -21.81,
+     70.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23962
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY37A867AD05PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     41.08,
+     -6.2,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87951
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2E33046554PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     29.81,
+     10.07,
+     69.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78741
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beads, buttons and shell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB1018EE13PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     57.81,
+     -146.03,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80004
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFEB52ED813PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     182.05,
+     108.33,
+     58.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.87195
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCDF9DD3F2DPLACE",
+    "base": "Skyrim.esm:063B45",
+    "kind": "clutter",
+    "pos": [
+     196.77,
+     105.03,
+     57.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.25381
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7362EC59B4PLACE",
+    "base": "Skyrim.esm:06BC02",
+    "kind": "clutter",
+    "pos": [
+     200.53,
+     94.07,
+     57.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87598
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY940BCD2DF0PLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     185.1,
+     90.33,
+     57.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.47932
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF467CBFA22PLACE",
+    "base": "Skyrim.esm:06BC02",
+    "kind": "clutter",
+    "pos": [
+     205.21,
+     110.86,
+     57.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY938864DA07PLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     210.74,
+     97.46,
+     57.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26499
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD91DB678EPLACE",
+    "base": "Skyrim.esm:063B45",
+    "kind": "clutter",
+    "pos": [
+     176.5,
+     86.1,
+     57.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.5704
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY57A2C65112PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     150.99,
+     -157.41,
+     20.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.42171
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY63D38151A5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     145.95,
+     -155.17,
+     22.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.22862
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9BFB6E2079PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     138.97,
+     -138.49,
+     21.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09464
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYACD4B9D0B9PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     139.44,
+     -158.61,
+     24.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.23704
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6ACCD1D382PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     149.05,
+     -139.95,
+     21.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.33938
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDD4900912FPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     118.37,
+     -142.18,
+     26.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.97298
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF68773A0BBPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     105.57,
+     -140.56,
+     23.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98737
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0CE58007C6PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     92.77,
+     -142.83,
+     26.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.32476
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1BC3C430BCPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     80.73,
+     -140.99,
+     22.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89912
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1115EBF21BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     70.97,
+     -146.01,
+     22.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37503
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3BEA7FB6AEPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     117.67,
+     -144.21,
+     50.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB11820A4DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     100.48,
+     -146.3,
+     51.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.27057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA3256DD54EPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     86.43,
+     -144.21,
+     51.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF0A79C3FA1PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     75.28,
+     -142.56,
+     55.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY57367E223DPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     112.77,
+     -141.46,
+     78.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.25045
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY56D6D30A68PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     93.78,
+     -146.2,
+     79.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.32152
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY057A7E66F7PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     77.06,
+     -141.67,
+     78.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0A5EC4698BPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     123.24,
+     -140.84,
+     107.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36115
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB423089BBCPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     112.68,
+     -140.61,
+     106.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31763
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY40C81995DBPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     101.26,
+     -140.83,
+     105.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36341
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD3CBC69D35PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     87.81,
+     -145.9,
+     106.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08778
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY40B4DD4170PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     71.71,
+     -141.37,
+     106.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04144
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2437766BF7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     47.98,
+     -152.81,
+     20.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.32105
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFA1FE92202PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     60.76,
+     -145.33,
+     3.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.61822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC3576324C2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     58.48,
+     -142.29,
+     5.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal13",
+   "call": "fault",
+   "ref": {
+    "id": "LAY85ABB6420CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     65.95,
+     -153.26,
+     20.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96322
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal13",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal16Stilt",
+   "id": "LAY13766768A9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY13766768A9PLACE",
+    "base": "ArgoniaOwn.esp:0F27B9",
+    "kind": "furniture",
+    "pos": [
+     -113.05,
+     -119.7,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "against the wall that keeps the day's warmth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal16Stilt",
+   "id": "LAY219B35CFAFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY219B35CFAFPLACE",
+    "base": "ArgoniaOwn.esp:0F27C3",
+    "kind": "furniture",
+    "pos": [
+     -4.0,
+     154.35,
+     0.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the noise of the lane is least",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY13766768A9PLACE",
+    "base": "ArgoniaOwn.esp:0F27B9",
+    "kind": "furniture",
+    "pos": [
+     -71.4,
+     -158.55,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "against the wall that keeps the day's warmth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY219B35CFAFPLACE",
+    "base": "ArgoniaOwn.esp:0F27C3",
+    "kind": "furniture",
+    "pos": [
+     -13.3,
+     151.55,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the noise of the lane is least",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8C7BE62D8PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     131.39,
+     -103.25,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "eel pots",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5B2110A20CPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     120.57,
+     -146.02,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "eels in brine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY82829CD80BPLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -26.48,
+     -3.51,
+     244.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in the smoke since dawn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5607CF06CBPLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -103.32,
+     -187.77,
+     93.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBE9EE831F7PLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -139.47,
+     -122.64,
+     93.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7EA6D30D43PLACE",
+    "base": "ArgoniaOwn.esp:0F2800",
+    "kind": "furniture",
+    "pos": [
+     -122.66,
+     27.58,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the last one up sits",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18FEDC225FPLACE",
+    "base": "ArgoniaOwn.esp:0F27C1",
+    "kind": "static",
+    "pos": [
+     -127.66,
+     66.92,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water is brought up at night for the morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY33816A8CDCPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     125.3,
+     99.4,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9CB9662549PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     79.8,
+     102.9,
+     87.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12817
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY43E2C13EFBPLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     92.79,
+     186.55,
+     118.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2707
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "strung up to dry where the smoke reaches it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8A6E33DDAPLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     -89.2,
+     186.57,
+     118.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01017
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung up so it is seen from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3600E5D296PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -124.82,
+     -107.81,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80004
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY24F4420A34PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -103.22,
+     165.79,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY846389AAA1PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     138.94,
+     -100.62,
+     20.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.35642
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9F5FB75244PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     121.45,
+     -104.25,
+     20.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13205
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD16C0DD39EPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     124.19,
+     -100.93,
+     22.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFBE9AEE454PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     137.62,
+     -97.7,
+     21.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3D562840FBPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     128.48,
+     -94.74,
+     22.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.63965
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6FFF9D838APLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     126.72,
+     -151.04,
+     66.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44562
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY69BD551FA6PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     112.84,
+     -152.32,
+     66.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84451
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY91BDDB03ECPLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     117.04,
+     -141.12,
+     66.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.00997
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8FC9E0F040PLACE",
+    "base": "Skyrim.esm:074A19",
+    "kind": "clutter",
+    "pos": [
+     -77.77,
+     -186.83,
+     117.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05524
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF824215E7DPLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     -95.27,
+     -191.03,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59114
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBCF44A7D2CPLACE",
+    "base": "Skyrim.esm:064B42",
+    "kind": "clutter",
+    "pos": [
+     -112.8,
+     -186.87,
+     117.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74526
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6D43D56497PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -132.37,
+     -188.93,
+     114.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.82105
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1615F3BF2FPLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     -115.55,
+     -181.33,
+     115.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.66278
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY37DB164564PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     -140.77,
+     -190.33,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.35395
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY396FB86E07PLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     -136.26,
+     -182.74,
+     115.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.96596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCECBD869F4PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -112.77,
+     -192.43,
+     114.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.9823
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2145A6EA24PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -65.17,
+     -187.53,
+     115.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.99204
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and jars the cook reaches for. Here: a crock of brine and salt, a mug of hot broth and a tomato and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5AC1EE6232PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -133.65,
+     -147.93,
+     116.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.42513
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY296A0EF5D4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -144.57,
+     -143.5,
+     116.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5A55FF4411PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -135.32,
+     -141.18,
+     116.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99119
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE358503C67PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -142.24,
+     -150.6,
+     116.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.90779
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB49795B6BDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -138.75,
+     -93.7,
+     115.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.75966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCA6F37B474PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -137.61,
+     -104.65,
+     115.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.82063
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3C50182CFDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -144.67,
+     -127.2,
+     116.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.04138
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the better wares, where a buyer cannot finger them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4E19327F24PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+    "kind": "clutter",
+    "pos": [
+     131.8,
+     104.0,
+     76.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.34048
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1DE3D02904PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     72.29,
+     112.28,
+     88.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.18082
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC5A3403114PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     80.8,
+     101.6,
+     71.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4FA1E47731PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     79.7,
+     102.58,
+     73.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.98868
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF3AA9E7FBFPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     82.27,
+     99.0,
+     76.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.93095
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY487AB570ACPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     86.65,
+     112.77,
+     88.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.12275
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB0DF96F7APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     81.43,
+     101.44,
+     78.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6452
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish, smoked or fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD57CC8F802PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -123.88,
+     -105.37,
+     4.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6113FB8300PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -121.88,
+     -102.67,
+     9.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24225
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBD4E110AF6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -133.49,
+     -114.22,
+     20.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.84064
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal16Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0647A981A8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -115.28,
+     -113.93,
+     20.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.43028
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal16Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 2,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal18Stilt",
+   "id": "LAYD776E58952PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD776E58952PLACE",
+    "base": "ArgoniaOwn.esp:0F27C2",
+    "kind": "furniture",
+    "pos": [
+     0.0,
+     154.35,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "close enough to hear the others",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal18Stilt",
+   "id": "LAYF1BF51957FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1BF51957FPLACE",
+    "base": "ArgoniaOwn.esp:0F27C3",
+    "kind": "furniture",
+    "pos": [
+     -113.05,
+     -119.7,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the morning light does not reach it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD776E58952PLACE",
+    "base": "ArgoniaOwn.esp:0F27C2",
+    "kind": "furniture",
+    "pos": [
+     3.5,
+     152.95,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "close enough to hear the others",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1BF51957FPLACE",
+    "base": "ArgoniaOwn.esp:0F27C3",
+    "kind": "furniture",
+    "pos": [
+     -111.65,
+     -119.7,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the morning light does not reach it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY83A7C3B45BPLACE",
+    "base": "ArgoniaOwn.esp:0F27D2",
+    "kind": "plant",
+    "pos": [
+     3.5,
+     85.63,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bare feet in the morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7C890D126FPLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     139.47,
+     134.05,
+     93.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things kept off the floor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY337E56EE5DPLACE",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "static",
+    "pos": [
+     -148.61,
+     105.2,
+     181.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "they are asked about old boundaries",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB7DFF9211EPLACE",
+    "base": "ArgoniaOwn.esp:0F27D7",
+    "kind": "static",
+    "pos": [
+     97.72,
+     -179.44,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "their good clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY53A7644A8EPLACE",
+    "base": "ArgoniaOwn.esp:0F27C1",
+    "kind": "static",
+    "pos": [
+     130.53,
+     154.28,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "filled from the canal each morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY69CE074FC1PLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -139.47,
+     -107.8,
+     86.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the bed, for what is wanted at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6673D028F7PLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -103.32,
+     -187.77,
+     93.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small tools and spare parts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7EB0EB0D5FPLACE",
+    "base": "ArgoniaOwn.esp:0F2800",
+    "kind": "furniture",
+    "pos": [
+     -121.19,
+     134.68,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for whoever is ill, near the others",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY41E9596374PLACE",
+    "base": "ArgoniaOwn.esp:0F27FA",
+    "kind": "furniture",
+    "pos": [
+     134.67,
+     -111.09,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "baskets are set down here on the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2600F6A54FPLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     145.22,
+     -121.17,
+     67.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung where the wall was bare",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA0F91196C1PLACE",
+    "base": "ArgoniaOwn.esp:0F27C0",
+    "kind": "static",
+    "pos": [
+     17.22,
+     -189.91,
+     117.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "keeps the damp of that wall off the bench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY47338DFFF2PLACE",
+    "base": "ArgoniaOwn.esp:0F27B7",
+    "kind": "container",
+    "pos": [
+     128.27,
+     89.74,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Dres overseer's ring he has never explained, a Novice lock",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0324965FCCPLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     -122.81,
+     186.55,
+     118.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2707
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each tool on its own peg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY73D1859954PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -86.42,
+     169.29,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64F3F10CD1PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -63.01,
+     -152.12,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22481
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7365EE9F03PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     138.53,
+     133.7,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.80656
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: old coins from three kings and one pillow, much mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY55BD69241FPLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     139.93,
+     168.7,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.34337
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: old coins from three kings and one pillow, much mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY108CB2B45BPLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     142.73,
+     156.8,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98494
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: old coins from three kings and one pillow, much mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0C4C5268FBPLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     140.54,
+     122.65,
+     114.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.26655
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: old coins from three kings and one pillow, much mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8846136DEBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     -138.12,
+     -133.5,
+     107.83
+    ],
+    "rot": [
+     1.83932,
+     6.27314,
+     2.48637
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7CE9A21ABBPLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     -142.03,
+     -115.15,
+     107.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.22721
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2D84458559PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081E",
+    "kind": "clutter",
+    "pos": [
+     -141.33,
+     -80.85,
+     107.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.31713
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1DB6C4EDF3PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     -136.43,
+     -94.15,
+     107.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92468
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1691FD12B0PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081E",
+    "kind": "clutter",
+    "pos": [
+     -142.03,
+     -106.05,
+     107.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.91833
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8EA97B00DEPLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     -144.13,
+     -94.85,
+     107.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.13213
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F66766501PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     -137.53,
+     -74.02,
+     107.83
+    ],
+    "rot": [
+     4.35401,
+     5.5701,
+     5.87102
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEBFC255608PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     -135.73,
+     -117.95,
+     107.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.94925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a cane, a spoon for him, a ladle for her and soap in a dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD3B6F96AB4PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     -121.17,
+     -191.03,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small tools and spare parts. Here: a cake cut in two, two cups that never leave the table and a bucket with a rope handle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA081057520PLACE",
+    "base": "Skyrim.esm:064B38",
+    "kind": "clutter",
+    "pos": [
+     -78.92,
+     -185.03,
+     118.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.21759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small tools and spare parts. Here: a cake cut in two, two cups that never leave the table and a bucket with a rope handle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY937EEE6A0APLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     -66.57,
+     -189.63,
+     114.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.37062
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small tools and spare parts. Here: a cake cut in two, two cups that never leave the table and a bucket with a rope handle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEC4A0A3875PLACE",
+    "base": "Skyrim.esm:064B38",
+    "kind": "clutter",
+    "pos": [
+     -102.04,
+     -183.85,
+     118.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6246
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small tools and spare parts. Here: a cake cut in two, two cups that never leave the table and a bucket with a rope handle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2EB874BED9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -62.29,
+     -153.49,
+     4.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31065
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2A7822A510PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -59.49,
+     -149.52,
+     8.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.83669
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7149B992FPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -62.18,
+     -154.9,
+     12.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal18Stilt",
+   "call": "fault",
+   "ref": {
+    "id": "LAY71DD8E3B54PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "kind": "clutter",
+    "pos": [
+     -59.8,
+     -145.54,
+     19.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7621
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal18Stilt",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 3,
+   "at": "2026-12-25T05:48:17Z"
+  }
+ ]
+}

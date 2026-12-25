@@ -1,12 +1,12 @@
 {
  "place": "thorn",
- "at": "2026-12-25T03:59:57Z",
- "by": "furnishing, Thorn",
+ "at": "2026-12-25T06:16:51Z",
+ "by": "furnishing",
  "items": {
   "outside": {
-   "pct": 88,
-   "why": "kit 3396abf1's outside taken in: 489 placements, 253 models, 23 pictures owed by the kit's session (14 cured there since); its ground, doors' ways and blocks follow",
-   "at": "2026-12-25T02:53:07Z"
+   "pct": 92,
+   "why": "at the kit's 8f77cb66, every picture cured, four looked at here",
+   "at": "2026-12-25T05:42:07Z"
   },
   "rooms": {
    "pct": 88,
@@ -14,9 +14,9 @@
    "at": "2026-12-25T01:23:53Z"
   },
   "furnishing": {
-   "pct": 40,
-   "why": "37 of 87 rooms furnished; the other 50 are written and wait for the kit's new shells to be taken in",
-   "at": "2026-12-25T03:59:57Z"
+   "pct": 43,
+   "why": "40 of 87 rooms and Canal13's shelves filled; the rest wait for the new shells",
+   "at": "2026-12-25T06:16:51Z"
   },
   "people": {
    "pct": 95,
@@ -44,8 +44,8 @@
   },
   "ground": {
    "pct": 95,
-   "why": "the heap and 81 spikes down; 38 left on open ground",
-   "at": "2026-12-25T01:23:53Z"
+   "why": "city and fort ground, their plants stood on it, 50 street blocks",
+   "at": "2026-12-25T05:42:07Z"
   },
   "records": {
    "pct": 95,

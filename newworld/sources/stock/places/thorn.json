@@ -3207,11 +3207,74 @@
     "fill:words",
     "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
    ]
+  },
+  {
+   "ref": "LAY5B2110A20CPLACE",
+   "space": "Canal16Stilt",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal16Stilt",
+   "why": "eels in brine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0TJSSMH7ZFKA0HKG7JS793TB20"
+   ]
+  },
+  {
+   "ref": "LAY47338DFFF2PLACE",
+   "space": "Canal18Stilt",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.Canal18Stilt",
+   "why": "a Dres overseer's ring he has never explained, a Novice lock: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.5X5AC9A0BJNK914XBG8ABQF6X8"
+   ]
+  },
+  {
+   "ref": "LAYB79EDDD379PLACE",
+   "space": "Canal17Stilt",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "linen to wrap goods in"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord to tie them"
+    }
+   ],
+   "owner_household": "thorn.household.Canal17Stilt",
+   "why": "the trade's stock, out of a buyer's reach: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.5VENT3WW5XP1R0CKNPRF6P6MZX"
+   ]
   }
  ],
  "loose": [
   {
-   "id": "LAY7ACA771E7EPLACE",
+   "id": "LAY2E33046554PLACE",
    "space": "Canal13",
    "item": "King of the Murkmire.esp:0B7A9B",
    "count": 1,
@@ -3219,12 +3282,20 @@
    "why": "laid out by the furnishing run: beads, buttons and shell"
   },
   {
-   "id": "LAYCBEBE10549PLACE",
+   "id": "LAYAD91DB678EPLACE",
    "space": "Canal13",
-   "item": "King of the Murkmire.esp:0B7A9B",
+   "item": "Skyrim.esm:063B45",
    "count": 1,
    "owner_person": "thorn.20880G3JB6HGDHWCNE758JY3X4",
-   "why": "laid out by the furnishing run: beads, buttons and shell"
+   "why": "laid out by the furnishing run: thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel"
+  },
+  {
+   "id": "LAYCDF9DD3F2DPLACE",
+   "space": "Canal13",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_person": "thorn.20880G3JB6HGDHWCNE758JY3X4",
+   "why": "laid out by the furnishing run: thread, a bow drill, a necklace half strung. Here: a gem of glass, a feather and a claw, strung and a chisel"
   },
   {
    "id": "LAYAF985EC246PLACE",
@@ -3259,6 +3330,14 @@
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
+   "id": "LAY460C689921PLACE",
+   "space": "Canal23Stilt",
+   "item": "Skyrim.esm:01B022",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
+  },
+  {
    "id": "LAYAA642BC19FPLACE",
    "space": "Canal23Stilt",
    "item": "King of the Murkmire.esp:19DFC9",
@@ -3281,14 +3360,6 @@
    "count": 1,
    "owner_faction": "thorn.household.Canal23Stilt",
    "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY460C689921PLACE",
-   "space": "Canal23Stilt",
-   "item": "Skyrim.esm:01B022",
-   "count": 1,
-   "owner_faction": "thorn.household.Canal23Stilt",
-   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
   },
   {
    "id": "LAY093FD834DDPLACE",
