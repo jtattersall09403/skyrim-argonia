@@ -278,25 +278,32 @@
    "give_seq": 0,
    "by": "record",
    "status": "delivered",
-   "why": "combat-foes 'drowned crew in the hold': quest 7's own placements at a fixed level: quest.main.mn07/npc.mn07.crew-1, quest.main.mn07/npc.mn07.crew-2, quest.main.mn07/npc.mn07.crew-3, quest.main.mn07/npc.mn07.crew-4"
+   "why": "four drowned sailors inside her, placed by quest 7 at a fixed level: quest.main.mn07/npc.mn07.crew-1, quest.main.mn07/npc.mn07.crew-2, quest.main.mn07/npc.mn07.crew-3 (the mate), quest.main.mn07/npc.mn07.crew-4"
   },
   {
    "give_seq": 1,
    "by": "record",
    "status": "delivered",
-   "why": "combat-creature 'slaughterfish in the shallows around the hull': quest 7's own placements at a fixed level: quest.main.mn07/npc.mn07.slaughterfish-1, quest.main.mn07/npc.mn07.slaughterfish-2, quest.main.mn07/npc.mn07.slaughterfish-3, quest.main.mn07/npc.mn07.slaughterfish-4"
+   "why": "four slaughterfish in the open water round her, placed by quest 7 at a fixed level: quest.main.mn07/npc.mn07.slaughterfish-1, quest.main.mn07/npc.mn07.slaughterfish-2, quest.main.mn07/npc.mn07.slaughterfish-3, quest.main.mn07/npc.mn07.slaughterfish-4"
   },
   {
    "give_seq": 2,
    "by": "record",
    "status": "delivered",
-   "why": "combat-boss 'the drowned captain beside the strongbox': quest 7's own placement at a fixed level: quest.main.mn07/npc.mn07.drowned-captain"
+   "why": "the captain in his cabin, placed by quest 7 at a fixed level with the key on him: quest.main.mn07/npc.mn07.drowned-captain"
   },
   {
    "give_seq": 3,
    "by": "record",
    "status": "delivered",
-   "why": "boss-chest 'captain's strongbox': quest 7's own strongbox with its coin and the keystone: quest.main.mn07/thing.mn07.strongbox"
+   "why": "quest 7's own strongbox in his cabin, with its coin and the keystone: quest.main.mn07/thing.mn07.strongbox"
+  },
+  {
+   "give_seq": 4,
+   "by": "ref",
+   "ref": "shipwreck-33-m67.2SAJMR6FASVXR65NP2FKK48C13",
+   "status": "delivered",
+   "why": "48 white saltrice plants to pick, 22 in rows on the banks of sacks in the lower hold and 26 that sprout from the sodden sacks about her; each gives White Saltrice, eaten raw for a minute of breath under water and of night eye"
   }
  ],
  "taken_out": [
