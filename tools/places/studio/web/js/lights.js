@@ -102,3 +102,9 @@ export const CLEAR_NOON = { ambient: { up: [112, 115, 120], down: [92, 88, 82], 
 export function noonOf(weatherNoon, clear = false) {
   return clear || !weatherNoon ? { ...CLEAR_NOON, plain: true } : weatherNoon;
 }
+// The simple flame's two crossed sheets, foot at z 0 and tip at z 1. The flame is painted on a canvas with its foot at
+// the canvas's bottom, and a canvas texture has v 0 at that bottom, so v is the height.
+export const FLAME_SHEETS = {
+  P: [-0.5, 0, 0, 0.5, 0, 0, 0.5, 0, 1, -0.5, 0, 1, 0, -0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1],
+  UV: [0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
+};

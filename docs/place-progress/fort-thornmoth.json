@@ -1,7 +1,7 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T18:44:38Z",
- "by": "place-drafter acbe",
+ "at": "2026-12-25T21:54:29Z",
+ "by": "fort drafter",
  "items": {
   "furnishing": {
    "pct": 90,
@@ -25,9 +25,9 @@
    "at": "2026-12-25T18:30:58Z"
   },
   "records": {
-   "pct": 100,
-   "why": "20 of 20 promises pass; ten people in the record's race mix (nine Argonians, one Dunmer); all six gives delivered",
-   "at": "2026-12-25T18:07:03Z"
+   "pct": 94,
+   "why": "164 of 174 of the owner's rulings the fort is held to are met: 9 are listed short, 1 waits on this fault list; the 20 promises pass",
+   "at": "2026-12-25T21:54:29Z"
   },
   "law": {
    "pct": 100,
@@ -40,9 +40,9 @@
    "at": "2026-12-25T18:30:58Z"
   },
   "outside": {
-   "pct": 90,
-   "why": "on main at 0bb1cad890: read by an inspector with no brief on 25 Dec, its plain faults cured, the river gate's gap filled; the Archwardens' banners at the west gate and the dressed lock-up door follow in the next landing",
-   "at": "2026-12-25T18:07:03Z"
+   "pct": 78,
+   "why": "66 of 84 outdoor pieces have no open fault; left: 8 whose solid is broader than drawn and 10 a cold reader found wrong on 25 Dec (booth at the east gate, slits in the gate stones, roofs that meet at the forge), all in the kit session's hands",
+   "at": "2026-12-25T21:54:29Z"
   },
   "rooms": {
    "pct": 90,

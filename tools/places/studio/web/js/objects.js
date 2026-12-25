@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three-0.170.0/addons/loaders/GLTFLoader.js';
 import { getMesh } from './api.js';
 import { refMatrix } from './xform.js';
-import { colourOf, isEffect, isLitFire } from './lights.js';
+import { colourOf, isEffect, isLitFire, FLAME_SHEETS } from './lights.js';
 import { DRAWN } from './markers.js';
 export { isEffect, isLitFire, FIRE_LIGHT } from './lights.js';
 import { halfExtents, hasPrim, isRound } from './prims.js';
@@ -335,9 +335,7 @@ const ringGeo = new THREE.RingGeometry(0.985, 1, 64);
 // two crossed sheets, each a flame's shape from a soft-edged gradient, drawn additively (never hides what is behind)
 const flameGeo = (() => {
   const g = new THREE.BufferGeometry();
-  const P = [-0.5, 0, 0, 0.5, 0, 0, 0.5, 0, 1, -0.5, 0, 1, 0, -0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1];
-  const UV = [0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0];
-  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  g.setAttribute('position', new THREE.Float32BufferAttribute(FLAME_SHEETS.P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(FLAME_SHEETS.UV, 2));
   g.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]); return g;
 })();
 let flameMatC = null;

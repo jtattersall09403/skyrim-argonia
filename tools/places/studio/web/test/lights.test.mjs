@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { colourOf, fixtureOf, isFixture, lightFacts, lightsOf, localOf, poseFor, isLitFire, withFires, refRadius, FIRE_LIGHT } from '../js/lights.js';
+import { colourOf, fixtureOf, isFixture, lightFacts, lightsOf, localOf, poseFor, isLitFire, withFires, refRadius, FIRE_LIGHT, FLAME_SHEETS } from '../js/lights.js';
 
 // a lit fire draws a flame and lights its hearth; an "Off" fire, smoke and the fire ring itself do not
 assert.ok(isLitFire({ edid: 'FXfireWithEmbersHeavy', model: 'effects/fxfirewithembers01.nif' }));
@@ -67,3 +67,7 @@ assert.ok(CLEAR_NOON.sky[2] > CLEAR_NOON.sky[0], 'a clear sky is blue');
 // the clear midday keeps a level face under full white, so pale ground is never clipped flat (2026-12-18, Helstrom:
 // sun 255 and sky 150 drew the carried sand and mud as one flat yellow)
 for (let i = 0; i < 3; i++) assert.ok(CLEAR_NOON.sun.colour[i] + CLEAR_NOON.ambient.up[i] <= 255, `channel ${i}`);
+
+// the simple flame stands foot down: v is 0 at each sheet's foot (the canvas's bottom, where the flame is wide and hot)
+// and 1 at its tip
+for (let i = 0; i < 8; i++) assert.equal(FLAME_SHEETS.UV[2 * i + 1], FLAME_SHEETS.P[3 * i + 2], `flame corner ${i}`);
