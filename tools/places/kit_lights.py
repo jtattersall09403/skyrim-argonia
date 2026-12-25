@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -91,6 +92,9 @@ GLASS = "amber"            # the picture a kit's lantern glass wears; a kit with
 STREET = {"base": "Skyrim.esm:0B735D", "emittance": "Skyrim.esm:08282B"}   # SLightCandleStreet01, by the street lights' region
 
 WINDOW = "quarry"          # the picture a kit's house windows wear (--window)
+# namespace -> (its lanterns' glass or None, its windows' glass): what glows by night in each kit, by its texture's or its shape's name
+NIGHT = {"gideon": (GLASS, WINDOW), "tsonac": (None, "glow"), "thorn": (None, "paneglass")}
+EVER = "ARGYsa"                   # Ysan's lamps wear Tsonac's glass and burn at every hour
 INSIDE = "Skyrim.esm:05ED99"   # FXLightRegionInvertWindowSolitude: nothing by day, full by night
 
 
@@ -160,6 +164,56 @@ def glows(model: Path, glass: str) -> bool:
     return b.count(f"\\{glass}.dds".encode()) >= 2 or f"\\{glass}_g.dds".encode() in b
 
 
+def unlit(models: list[Path], namespace: str) -> tuple[list[Path], list[Path]]:
+    """Of these models of a kit: those whose lantern glass is dark, and those whose window glass does not follow the hour."""
+    from tools.kits.economy import nifs
+    lamp, pane = NIGHT.get(namespace, (None, None))
+    models = [m for m in models if not m.name.startswith(EVER)]
+    text = {m: m.read_bytes().lower() for m in models} if lamp or pane else {}
+    held = [m for m, b in text.items() if pane and pane.encode() in b]
+    return ([m for m, b in text.items() if lamp and f"\\{lamp}.dds".encode() in b and not glows(m, lamp)],
+            [m for m, h in zip(held, nifs.nights(held, pane)) if h == 1])
+
+
+def relit(derived: Path, namespace: str) -> int:
+    """Every model of a kit that stands outdoors in some place, in a folder of made models, given its glow by night: the
+    last step of whatever writes them (kit_intake `data`, `changed`, `swap`), since a model comes from its kit dark. How
+    many were dark. A room's own windows are not touched: its light is the room's."""
+    from tools.kits.economy import nifs, textures
+    from tools.places.kit_intake import load
+    root, table = derived / f"argonia-{namespace}", load()
+    out = {m[1] for f in (ROOT / "newworld" / "places").glob("*/spaces/exterior/refs.jsonl") for m in re.finditer(r'"base": ?"([^"]+)"', f.read_text())}
+    near = [m for b in sorted(out & table.keys()) if table[b]["namespace"] == namespace and (m := root / "meshes" / table[b]["model"]).is_file()]
+    lamps, panes_ = unlit(near, namespace)
+    lamp, pane = NIGHT.get(namespace, (None, None))
+    if panes_:
+        for t in (root / "textures").rglob(f"{pane}.dds"):
+            if not t.with_name(f"{pane}_g.dds").exists():
+                textures.night(t, t.with_name(f"{pane}_g.dds"))
+        nifs.write_glow(panes_, pane, window=True)
+    if lamps:
+        nifs.write_glow(lamps, lamp)
+    return len(lamps) + len(panes_)
+
+
+def dark(rows: list[dict]) -> list[str]:
+    """The fault of the draft check: a kit's placed models whose lanterns or windows stay dark at night."""
+    from tools.kits.economy import blocks as K
+    from tools.places.kit_intake import load
+    table, by = load(), {}
+    for r in rows:
+        t = table.get(r.get("base"))
+        if t and t.get("namespace") in NIGHT and not r.get("removed") and (m := K.model_file(r, table)).is_file():
+            by.setdefault(t["namespace"], set()).add(m)
+    out = []
+    for ns, models in sorted(by.items()):
+        lamps, panes_ = unlit(sorted(models), ns)
+        if lamps or panes_:
+            out.append(f"{len(lamps)} lantern models and {len(panes_)} window models of the kit {ns} are dark at night, {(lamps + panes_)[0].stem} the first "
+                       f"(python -m tools.places.kit_lights <place> --relight {ns}, then the street blocks again, skill place-kit-intake 5a)")
+    return out
+
+
 def outside(place: str, glass: str = GLASS, write: bool = False) -> int:
     """Each lantern of the place outdoors given its light and its shine. Returns the lanterns left dark."""
     from tools.kits.economy import blocks as K
@@ -204,10 +258,17 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--rooms")
     a.add_argument("--write", action="store_true")
     a.add_argument("--outside", action="store_true")
+    a.add_argument("--relight", metavar="KIT", help="every made model of this kit given its glow by night")
     a.add_argument("--glass", default=GLASS)
     a.add_argument("--window", default=WINDOW)
     a.add_argument("--windows", action="store_true", help="its windows alone: a light kit's lamps are lit by its fires")
     q = a.parse_args(argv)
+    if q.relight:
+        from tools.places.assets.resolve import to_write
+        from tools.places.kit_intake import DERIVED
+        to_write(DERIVED)
+        print(f"{relit(DERIVED, q.relight)} models of {q.relight} were dark by night and glow now")
+        return 0
     if q.windows:
         return bool(windows(q.place, q.window, q.write))
     if q.outside:

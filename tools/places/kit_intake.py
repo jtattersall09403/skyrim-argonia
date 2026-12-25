@@ -103,6 +103,13 @@ def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
     return dest
 
 
+def lit(namespace: str) -> None:
+    """The glow by night of what was just written: a kit's models come dark."""
+    from tools.places.kit_lights import relit
+    if n := relit(DERIVED, namespace):
+        print(f"{n} models with lanterns or windows given their glow by night; the street blocks are drawn again from them (5a, 3e)")
+
+
 def unpainted(export: Path, *ours: Path) -> list[str]:
     """Each sheet of our own (textures\\argonia) that a model of the export names and no folder holds: a kit paints its
     sheets by a command of its own, and models taken in without them are drawn purple by the game."""
@@ -112,6 +119,25 @@ def unpainted(export: Path, *ours: Path) -> list[str]:
     held = {f"textures/argonia/{fam.name}/{f.relative_to(fam)}".lower() for root in (export, *ours)
             for fam in root.glob("[tT]extures/[aA]rgonia/*") if fam.name.lower() in families for f in fam.rglob("*.dds")}
     return sorted(want - held)
+
+
+def unpictured(rows: list[dict]) -> list[str]:
+    """The fault of the draft check: a placed model of our kits that asks for a sheet of ours which no folder of made
+    models holds; the game draws it purple. The folders go to the play machine whole, so what is here is there."""
+    from tools.kits.economy import blocks as K
+    table, want = load(), {}
+    for m in sorted({K.model_file(r, table) for r in rows if not r.get("removed") and (table.get(r.get("base")) or {}).get("namespace")}):
+        if m.is_file():
+            for x in set(re.findall(rb"textures\\argonia\\[\w\\ .-]+?\.dds", m.read_bytes(), re.I)):
+                want.setdefault(x.decode().lower().replace("\\", "/"), []).append(m.stem)
+    if not want:
+        return []
+    folders = sorted(DERIVED.glob("argonia-*"))
+    ours = {fam.name.lower() for d in folders for fam in d.glob("[tT]extures/[aA]rgonia/*")}
+    held = {str(f.relative_to(d)).lower() for d in folders for f in (d / "textures").rglob("*.dds")}
+    gone = {w: v for w, v in want.items() if w.split("/")[2] in ours and w not in held}
+    return [f"{len(v)} placed models ({v[0]} the first) ask for {w}, which no folder of made models holds, so the game draws them purple: "
+            "paint it by the kit's own command and take the export in again (skill place-kit-intake, The models)" for w, v in sorted(gone.items())]
 
 
 def painted(export: Path) -> None:
@@ -1246,6 +1272,7 @@ def _main(argv: list[str]) -> int:
         for key, *at in got["ours"]:
             print(f"  {key} at {at} is not in our rows as the kit set it: ours stands; look at it")
         print("\n".join(cost(a.work)))
+        lit(a.namespace)
         if not a.keep and not a.leave:
             print(f"{clear(a.work, a.namespace) / 2**20:,.0f} MB of the export deleted: ours hold every file")
         return 0
@@ -1270,6 +1297,9 @@ def _main(argv: list[str]) -> int:
         print(n, "door pairs given their ways through")
         return 0
     if a.cmd == "swap":
+        from tools.places.kit_lights import relit
+        for d in sorted(a.beside.glob("argonia-*")):
+            relit(a.beside, d.name.removeprefix("argonia-"))
         print(swap(a.beside), "files set over the made models: land the rows that go with them now")
         return 0
     if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):
@@ -1338,6 +1368,7 @@ def _main(argv: list[str]) -> int:
         print(len(statics(a.draft, a.namespace)), "kit statics")
     elif a.cmd == "data":
         print(data(a.draft, a.namespace))
+        lit(a.namespace)
         print("\n".join(cost(a.draft)))
     elif a.cmd == "sections":
         for s, n in sorted(Counter(r["section"] for r in kit_refs(a.draft)).items()):

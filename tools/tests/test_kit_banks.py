@@ -26,3 +26,15 @@ def test_the_apron_of_a_piece_is_never_moved():
     A, near = cliff()
     near[30:32] = 128.0
     assert (B.graded(A, B.groups(A, near)[0], near)[30:32] == 0).all()
+
+
+def test_a_spike_and_a_thin_dyke_at_the_water_are_worn_down_and_a_mound_is_left():
+    A, near = np.full((40, 40), -60.0), np.full((40, 40), 900.0)
+    A[10, 10] = 130.0                                    # one spike out of the water
+    A[20:30, 20] = 130.0                                 # a dyke one vertex wide
+    y, x = np.mgrid[:40, :40]
+    A = np.maximum(A, 110 - 50 * np.hypot(y - 10, x - 30) / 2)       # a round mound
+    assert B.crests(A, near)[1].any()
+    D = B.worn(A, near)
+    assert D.max() <= 0 and not B.crests(A + D, near)[1].any()
+    assert (A + D)[10, 10] < 20 and ((A + D)[21:29, 20] < 40).all() and D[10, 30] == 0

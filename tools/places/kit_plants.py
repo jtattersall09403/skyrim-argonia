@@ -3,6 +3,7 @@ kit's pot, bed or ground. The kit models no plant that grows from earth; its cli
 
     python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] [--write]
     python -m tools.places.kit_plants <place> --doorways       # after refs: no leaf hangs in a street door
+    python -m tools.places.kit_plants <place> --off-paving     # after any planting outdoors: what grows out of paving goes
 
 `kit_intake refs`, `room` and `rooms` run it for what they take in; by hand it plants a place again. --draft plants
 the outside's (`plants.json`, world units); each room's come from its room.json (metres).
@@ -15,7 +16,7 @@ found in the other mods. A kind or a size this table lacks stops the intake.
 
 A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
 (`fixture` `joint`, with `why`), never with its foot on paving or a floor: `footing`, which the draft check runs, reads
-what lies under each foot from the real triangles.
+what lies under each foot from the real triangles, of our own planting at a wall's or a road's foot too.
 A kit's root-tree that is a Hist is listed by its plant id in place.json's `kit.hists` and becomes the held Hist."""
 from __future__ import annotations
 
@@ -130,6 +131,40 @@ def rows(plants: list[dict], place: str, space: str, hists: set[str] | frozenset
 RING, RIM, SIDES = (.4, .8, 1.2, 1.6, 2.4), .04 * UNITS, 4     # how far out a bed's rim is looked for (m), how high it is, on how many sides of 8
 
 
+def paved(live: list[dict], bases: dict) -> list[tuple[dict, str]]:
+    """(plant, paving piece) for each tree, bush, fern or tuft of ours whose foot is under a road's, lane's or yard's own
+    paving or within a hand over it: it would stand in the unbroken stone. By the paving's real triangles."""
+    from tools.places.draft.fires import _world
+    from tools.places.kit_land import is_paving
+    from tools.places.own_bases import KIT_STATICS
+    plants = [r for r in live if r.get("kind") == "tree" and not (r.get("kit") or {}).get("plant") and r.get("base") not in KIT_STATICS and not r.get("removed")]
+    if not plants:
+        return []
+    F, on = np.array([r["pos"] for r in plants], float), {}
+    for q in live:
+        t = KIT_STATICS.get(q.get("base"))
+        if not t or q.get("removed") or not is_paving(t):
+            continue
+        reach = float(q.get("scale") or 1) * float(np.hypot(*np.abs(np.array(t["bounds"], float)[:, :2]).max(0)))
+        near = [i for i in np.flatnonzero(np.hypot(*(F[:, :2] - q["pos"][:2]).T) < reach) if i not in on]
+        W = _world(q, bases) if near else None
+        if W is None:
+            continue
+        n = np.cross(W[:, 1] - W[:, 0], W[:, 2] - W[:, 0])
+        W = W[n[:, 2] > .7 * np.linalg.norm(n, axis=1).clip(1e-9)]
+        lo, hi = W.min(1), W.max(1)
+        for i in near:
+            x, y, z = F[i]
+            a, b, c = W[(lo[:, 0] <= x) & (hi[:, 0] >= x) & (lo[:, 1] <= y) & (hi[:, 1] >= y)].transpose(1, 0, 2)
+            d = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+            u = ((b[:, 1] - c[:, 1]) * (x - c[:, 0]) + (c[:, 0] - b[:, 0]) * (y - c[:, 1])) / d
+            v = ((c[:, 1] - a[:, 1]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (y - c[:, 1])) / d
+            top = (u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2])[(u >= 0) & (v >= 0) & (u + v <= 1)]
+            if ((top > z - 14) & (top < z + 45)).any():
+                on[i] = t["kit"]
+    return [(plants[i], k) for i, k in sorted(on.items())]
+
+
 def footing(live: list[dict], bases: dict, where: str = "") -> list[str]:
     """Each kit plant whose foot is on paving or a floor, by the first real triangle under it: one in a pot has that pot
     under it, one in open earth has nothing the kit built, and one in a bed that is `built in` has a rim round it."""
@@ -180,7 +215,8 @@ def footing(live: list[dict], bases: dict, where: str = "") -> list[str]:
                            for d in RING) for c, s in ways)
             if rims < SIDES:
                 out.append(f"{who}: its foot is on the open floor of {on[1]}, with no bed's rim round it")
-    return out
+    return out + [f"plant {r['id']}{where}: it grows out of the paving of {k}: a plant at a road's foot stands on the earth beside it "
+                  f"(python -m tools.places.kit_plants <place> --off-paving)" for r, k in paved(live, bases)]
 
 
 def outside(draft: Path, place: str, prefixes: list[str] | None = None, exclude: list[str] | None = None) -> list[dict]:
@@ -246,8 +282,17 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--draft", type=Path)
     a.add_argument("--rooms")
     a.add_argument("--write", action="store_true")
+    a.add_argument("--off-paving", action="store_true", help="take out each tree, bush, fern or tuft of ours that grows out of paving")
     a.add_argument("--doorways", action="store_true", help="turn, shrink or take out each outside plant whose leaves hang in a door")
     q = a.parse_args(argv)
+    if q.off_paving:
+        from tools.places.draft import doors
+        refs, bases, _ = doors.place_inputs(q.place)
+        out = {r["id"]: k for r, k in paved(refs, bases)}
+        f = ROOT / "newworld" / "places" / q.place / "spaces" / "exterior" / "refs.jsonl"
+        write_rows(f, [r for r in (json.loads(line) for line in f.read_text().splitlines() if line.strip()) if r["id"] not in out])
+        print(f"{q.place}: {len(out)} plants that grew out of paving taken out: {' '.join(sorted(out))}")
+        return 0
     if q.doorways:
         n, gone = doorways(q.place)
         print(f"{q.place}: {n} plants turned or made smaller clear of the doors, {len(gone)} taken out: {' '.join(gone)}")

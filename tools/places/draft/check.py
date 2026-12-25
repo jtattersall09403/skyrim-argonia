@@ -544,8 +544,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     from tools.places import kit_plants
     for room, rrefs in {**built_spaces, "exterior": refs}.items():
         bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
-    from tools.places import kit_blocks
+    from tools.places import kit_blocks, kit_intake, kit_lights
     bad += kit_blocks.unseen(refs)
+    bad += kit_lights.dark(refs)                 # its lanterns and windows glow by night
+    bad += kit_intake.unpictured(refs)           # every sheet its models ask for is made
     from tools.newworld import place_designs
     bad += place_designs.unregistered(place_id, places=places)   # every kit it stands on is in the register of kits
     bad += kit_blocks.stale(pdir, refs)          # its street blocks, drawn from the pieces and models as they are now

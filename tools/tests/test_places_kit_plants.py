@@ -65,6 +65,17 @@ def test_a_plants_foot_is_never_on_paving(monkeypatch, fixture, model, words):
     assert not got if words is None else len(got) == 1 and words in got[0]
 
 
+def test_a_bush_of_ours_never_grows_out_of_a_road(monkeypatch):
+    from tools.places import own_bases
+    tris = {"Lane": np.concatenate([slab(35, 200)])}
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: tris.get(m))
+    monkeypatch.setattr(own_bases, "KIT_STATICS", {"Lane": {"kit": "ARGGidLaneE1S1", "bounds": [[-400, -400, 0], [400, 400, 35]]}})
+    road = {"id": "p.l", "base": "Lane", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    bush = [{"id": i, "base": "Skyrim.esm:0B73B8", "kind": "tree", "pos": p} for i, p in
+            (("in", [50, 50, 20.0]), ("beside", [250, 0, 20.0]), ("deep", [50, 50, -80.0]))]
+    assert [r["id"] for r, _ in kit_plants.paved([road, *bush], {"Lane": {"model": "Lane"}})] == ["in"]
+
+
 def test_a_joint_says_where_the_record_marks_it():
     with pytest.raises(SystemExit, match="record marks it"):
         kit_plants.rows([{**FERN, "fixture": "joint"}], "p", "exterior")

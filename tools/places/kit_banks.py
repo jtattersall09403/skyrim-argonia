@@ -7,8 +7,11 @@ reads as a cliff of bare land, taller than the walls. Skyrim's own land has such
 49 cells of Whiterun 35 of 8 squares or more, 18 of 16 or more, read from Skyrim.esm), with rock on them. This lists each group
 of GROUP or more land squares over STEEP degrees above the water, within REACH of the kit's pieces, and with `--write`
 adds to `land.jsonl` the rows that lower the hill to a bank rising from the shore at PITCH degrees, the pitch wandering
-as a bank's does: nothing under the water, nothing within APRON of a piece, and no land raised. Each cell goes to the
-place that writes it already, else to the first place named. Exit 1 while a group of LEFT or more stands."""
+as a bank's does: nothing under the water, nothing within APRON of a piece, and no land raised. A crest beside the water
+(land over CREST higher than both of two opposite neighbours) is one spike or a thin dyke, which a player sees as a shard
+with its paint drawn out in streaks: with `--write` it is worn down with the shore about it, to 128 units from a piece.
+Each cell goes to the place that writes it already, else to the first place named. Exit 1 while a group of LEFT or more
+or a crest stands."""
 from __future__ import annotations
 
 import argparse
@@ -24,6 +27,7 @@ from tools.places.kit_land import patched
 
 STEP, WATER = 128.0, -14.0
 STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
+CREST, SHORE = 48.0, 384.0
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
 
 
@@ -64,6 +68,37 @@ def graded(A: np.ndarray, pick: np.ndarray, near: np.ndarray, seed: int = 3) -> 
     C = np.where(d <= 256, np.minimum(C, B), C)
     C = np.where(wet, A, np.maximum(C, np.minimum(A, 16.0)))          # dry ground stays dry beside a channel that stands above the sea
     return np.round((C - A) / 8) * 8
+
+
+def crests(A: np.ndarray, near: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(how far each vertex stands over both of two opposite neighbours, which of them are crests at the water's edge)."""
+    from scipy import ndimage as nd
+    B = np.maximum(A, WATER)
+    P, (h, w), over = np.pad(B, 1, mode="edge"), B.shape, np.zeros(B.shape)
+    for (a, b), (c, d) in (((0, 1), (2, 1)), ((1, 0), (1, 2)), ((0, 0), (2, 2)), ((0, 2), (2, 0))):
+        over = np.maximum(over, B - np.maximum(P[a:a + h, b:b + w], P[c:c + h, d:d + w]))
+    wet = nd.distance_transform_edt(A >= WATER) * STEP if (A < WATER).any() else np.full(A.shape, 1e9)
+    return over, (over > CREST) & (near >= STEP) & (near < REACH) & (wet <= SHORE)
+
+
+def worn(A: np.ndarray, near: np.ndarray) -> np.ndarray:
+    """The change (0 or less, in steps of 8) that wears the crests down with the shore about them."""
+    from scipy import ndimage as nd
+    C = A
+    for _ in range(6):                     # where a worn shore ends beside high ground a new crest can stand: again
+        bad = crests(C, near)[1]
+        if not bad.any():
+            break
+        d = nd.distance_transform_edt(C >= WATER) * STEP
+        zone = nd.binary_dilation(bad, np.ones((3, 3)), 3) & (C >= WATER) & (near >= STEP) & (d <= SHORE + 2 * STEP)
+        bank = WATER + 30 + math.tan(math.radians(PITCH)) * np.maximum(d - STEP, 0)
+        C = np.where(zone & (near >= APRON), np.minimum(C, bank), C)
+        for _ in range(40):
+            over = crests(C, near)[0]
+            if not (hit := (over > CREST / 2) & zone & (C > 8)).any():
+                break
+            C = np.where(hit, np.maximum(C - np.clip(over - CREST / 3, 8, 40), 8.0), C)      # dry ground stays dry
+    return np.minimum(np.round((C - A) / 8) * 8, 0)
 
 
 def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
@@ -109,12 +144,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {len(q)} squares over {STEEP:.0f} degrees round {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}, up to "
               f"{max(s[i, j] for i, j in q):.0f}, land to {max(A[i, j] for i, j in q):.0f}")
     print(f"{len(found)} steep groups at the kit's foot, {sum(len(q) >= LEFT for q in found)} of them cliffs ({LEFT} squares or more)")
-    if not a.write or not found:
-            return int(any(len(q) >= LEFT for q in found))
-    D = graded(A, pick, near)
+    sharp = np.argwhere(crests(A, near)[1])
+    print(f"{len(sharp)} crests at the water's edge" + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in sharp[:6]))
+    if not a.write or not (found or len(sharp)):
+        return int(bool(len(sharp)) or any(len(q) >= LEFT for q in found))
+    D = graded(A, pick, near) if any(len(q) >= LEFT for q in found) else np.zeros(A.shape)
+    D += worn(A + D, near)
     after = groups(A + D, near)[1]
     print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
-          f"{max(map(len, after), default=0)} squares")
+          f"{max(map(len, after), default=0)} squares, and {int((left := crests(A + D, near)[1]).sum())} crests")
     cells: dict = defaultdict(dict)
     for j, i in np.argwhere(D):
         X, Y = int(i) + x0, int(j) + y0
@@ -131,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     other = sorted({p for c in cells if (p := held.get(c, places[0])) not in places})
     if other:
         print(f"not written: ground that {', '.join(other)} writes; name it in the run")
-    return int(any(len(q) >= LEFT for q in after))
+    return int(left.any() or any(len(q) >= LEFT for q in after))
 
 
 if __name__ == "__main__":

@@ -750,3 +750,19 @@ def test_a_dark_passage_opens_to_the_side_its_kit_arrives_on():
     turn = 1.0989
     assert open_side(turn + math.pi, (0, 0), (100, 17)) == pytest.approx(turn + 2 * math.pi)     # no leaf: its +y is open
     assert open_side(turn + math.pi, (0, 0), (-100, -17)) == turn + math.pi                      # a leaf: its -y
+
+
+def test_a_placed_model_that_asks_for_a_sheet_nobody_holds_is_named(tmp_path, monkeypatch):
+    """The draft check's rule: a model of ours that names a sheet of our own which no folder of made models holds is
+    drawn purple by the game; a sheet of a mod's own family is the mod's to bring."""
+    kit = tmp_path / "argonia-gideon"
+    (kit / "meshes/Argonia/Gideon").mkdir(parents=True), (kit / "textures/Argonia/Gideon").mkdir(parents=True)
+    (kit / "meshes/Argonia/Gideon/A.nif").write_bytes(b"textures\\Argonia\\Gideon\\leafcards.dds\0textures\\argonia\\eggs\\blue.dds")
+    monkeypatch.setattr(K, "DERIVED", tmp_path)
+    monkeypatch.setattr(K, "load", lambda *a, **k: {"o:1": {"namespace": "gideon", "kit": "A", "model": "Argonia/Gideon/A.nif"}})
+    from tools.kits.economy import blocks
+    monkeypatch.setattr(blocks, "DERIVED", tmp_path)
+    (bad,) = K.unpictured([{"base": "o:1"}])
+    assert "leafcards.dds" in bad
+    (kit / "textures/Argonia/Gideon/leafcards.dds").write_bytes(b"")
+    assert K.unpictured([{"base": "o:1"}]) == []

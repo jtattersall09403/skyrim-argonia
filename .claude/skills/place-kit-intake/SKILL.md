@@ -174,7 +174,8 @@ steps of sections 2 to 7 that read them; a kit change never waits on a long run.
    them), so a new kit needs no list extended. Models put into an export by hand come from the kit's own export, never
    from its `solids` folder, whose files are collision with nothing to see: the intake refuses those, and `draft check`
    lists every piece of the place that would stand unseen. A place's, a room's and a road's intake each stop at a sheet
-   that the models name and nobody has painted, and print its name: paint it by the kit's own command and run again. A kit folder made again after a build is built with again before it is
+   that the models name and nobody has painted, and print its name: paint it by the kit's own command and run again. The
+   draft check reads the placed models the same way against every folder of made models. A kit folder made again after a build is built with again before it is
    sent: the copy stops when the two differ.
 2. Give a new place its own block of keys first (`OWN_BLOCK` in `tools/places/kit_intake.py`, 0x1000 keys after the
    last), so two places taken in side by side never draw the same key; every tool reads the places' files as one table
@@ -249,7 +250,8 @@ the kit changes a row, plant a place again, alone:
 `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
 
 A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
-(`fixture` `joint`, with `why`). A plant in a tree ring, a planter or a bed names that piece as its `fixture` (with `bed` where the soil is open enough for a tree). The draft check fails a row whose foot is on paving or a floor. Flowers or grass all over
+(`fixture` `joint`, with `why`). A plant in a tree ring, a planter or a bed names that piece as its `fixture` (with `bed` where the soil is open enough for a tree). The draft check fails a row whose foot is on paving or a floor, and a bush or tree of ours out on a paved road
+(`kit_plants <place> --off-paving` takes those out; run it after every planting outdoors). Flowers or grass all over
 a square are not plant rows: they are grass growing up through the paving (section 5, "Under paving").
 
 `clear-ways` ends by easing the plants out of the doorways: it turns, makes smaller or takes out each plant
@@ -458,7 +460,11 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or
-   upwards; without `--write` it is the check (no group of 16 squares over 45 degrees). Run it before the walking mesh.
+   upwards, and wears down the crests at the water (one vertex or a thin dyke over its neighbours), which a player sees
+   as shards with their paint drawn out in streaks; without `--write` it is the check (no group of 16 squares over 45
+   degrees, no crest). Run it before the walking mesh, move the plants that stood on the lowered ground down with it, then
+   look at each bank a road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at
+   the edge and grass above it (`look <place> paint`, clear of the roads).
 6. Compare LAND.npz with our live ground before the run, corner to corner: a kit drawn on an older ground lacks a hill or a
    bank of ours, and its road can end in one. The patch falls from the kit's feet to our ground (`--band` widens the fall where
    it would be steep), and a road that ends short is carried on by `--feet` rows along a line the heights show is easy.
@@ -543,6 +549,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    `lite.faces.backs(triangles, eyes)`, and its previews draw one side), and only its model is taken again.
    The same run looks at each street door's leaf from the step before it and lists a door that stands behind its own
    wall (`lite.leaves.hidden` is the kit's check, before it exports): the house is refused the same way.
+   In the kit's checkout `python kits/core/lite/walked.py <city>` walks a light kit's export: a drawn step with nothing
+   solid under it, or a solid that hangs in clear air over a walk, breaks our walking mesh there and goes back with its
+   spot; only that model's solids are made again, its look untouched.
 2. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
    8.4 m or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a
@@ -551,7 +560,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    each piece with a window the region Solitude's houses name. A light kit's lamps are lit by its fires, so for it run
    `--windows` in place of `--outside`; its windows come with a picture of their own that glows at every hour until this
    step (Tsonac's glass is `glow`, Thorn's the shapes called `paneglass`). Run it for every place of the kit before the
-   streets are drawn (step 3): a street's joined model takes its glass from these.
+   streets are drawn (step 3): a street's joined model takes its glass from these. A new kit's glass has its row in
+   `kit_lights.NIGHT`; from then on every model `data`, `changed` or `swap` writes gets its glow as it is written, and the
+   draft check fails on a placed lantern or window that stays dark.
 3. Last, once every piece, floor and light above is right, the streets are drawn as one model for each 40 m of ground,
    each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand sees,
    so the cut is proved by glances first and looked at second:

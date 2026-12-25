@@ -98,3 +98,18 @@ def test_a_house_window_is_dark_by_day_and_glows_by_night(monkeypatch, tmp_path)
     assert [r.get("emittance") for r in got] == [K.INSIDE, None]
     glow = Image.open(tex / "quarry_g.dds").convert("RGB")
     assert max(glow.getpixel((256, 256))) < 20 < 90 < glow.getpixel((60, 256))[0]
+
+
+def test_a_model_that_a_kit_writes_dark_is_named_until_it_glows(tmp_path, monkeypatch):
+    from tools.kits.economy import nifs
+    a, b, c = (tmp_path / f"{n}.nif" for n in ("ARGGidLamp", "ARGGidHouse", "ARGYsaLamp"))
+    a.write_bytes(b"textures\\argonia\\gideon\\Amber.dds")
+    b.write_bytes(b"textures\\argonia\\gideon\\quarry.dds")
+    c.write_bytes(b"textures\\argonia\\gideon\\amber.dds")
+    monkeypatch.setattr(nifs, "nights", lambda models, glass, *_: [1] * len(models))
+    monkeypatch.setattr(K, "glows", lambda model, glass=None: False)
+    assert K.unlit([a, b, c], "gideon") == ([a], [b])
+    monkeypatch.setattr(nifs, "nights", lambda models, glass, *_: [2] * len(models))
+    monkeypatch.setattr(K, "glows", lambda model, glass=None: True)
+    assert K.unlit([a, b], "gideon") == ([], [])
+    assert K.unlit([a, b], "a kit with no glass of its own") == ([], [])
