@@ -517,7 +517,7 @@ def readings(now: float | None = None, ledger: Path = LEDGER, state: Path | None
             got[name] = {"run": False, "lines": [], "owed": [f"did not run: {type(e).__name__}: {e}: cure it this tick"], "assigned": []}
         got[name]["secs"] = round(time.time() - begun, 1)
     try:
-        mine = C.lead_duties(now, since)
+        mine = C.lead_duties(now, since, state)
     except Exception as e:  # noqa: BLE001
         mine = {"lanes": [f"did not run: {type(e).__name__}: {e}: cure it this tick"]}
     for name, owed in mine.items():
@@ -527,6 +527,8 @@ def readings(now: float | None = None, ledger: Path = LEDGER, state: Path | None
     missed = C.last_unclosed(before.get("t") if before.get("t") != tick["t"] else None, state)
     if prev and now - prev.get("t", now) > 2 * TICK_S:
         missed.append(f"no tick for {(now - prev['t']) / 60:.0f} minutes: at least one tick was skipped")
+    missed += C.lead_late(now, state)
+    missed += [f"{x['id']}  {x['state']}: {x['text']}" for x in sorted(tick["items"], key=lambda x: "URGENT" not in x["state"]) if x["state"].startswith("FOR THE LEAD")]
     missed += [f"{n}: did not run now" for n, d in got.items() if not d["run"]]
     opened = set(tick["open"])
     missed += [f"{x['id']}  {x['state']}, owed across two ticks: {x['text']}" for x in tick["items"]
@@ -580,18 +582,28 @@ def shown(names: list[str], state: Path) -> str:
 
 def act(argv: list[str], state: Path) -> int:
     ap = argparse.ArgumentParser(description=C.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=["assign", "done", "show", "close"])
+    ap.add_argument("verb", choices=["assign", "done", "show", "hand", "mine", "close"])
     ap.add_argument("ids", nargs="*")
     for w in ("--to", "--how", "--held", "--evidence"):
         ap.add_argument(w, default="")
     ap.add_argument("--cannot", action="append", default=[])
     ap.add_argument("--why", action="append", default=[])
+    ap.add_argument("--urgent", action="store_true", help="hand: the lead is woken now, not at his hour")
+    ap.add_argument("--lead", action="store_true", help="close: the lead's own tick")
     ap.add_argument("--check", action="store_true", help="only what is open: writes nothing")
     ap.add_argument("--hook", action="store_true", help="as the session's Stop hook: its payload on the input, one reminder a tick")
     a, now = ap.parse_args(argv), time.time()
     ids = [i for i in a.ids if "-" in i or a.verb == "show"]           # a duty written before its line's id is let through
     if a.verb == "show":
         print(shown(ids, state))
+        return 0
+    if a.verb == "mine":
+        print(C.mine(state, now))
+        return 0
+    if a.verb == "hand":
+        if not ids or len(a.why) != 1:
+            ap.error('hand <line id>... --why "<the judgement it needs>" [--urgent]')
+        print("handed to the lead: " + ", ".join(C.record(ids, state, now, ask=a.why[0], urgent=a.urgent)))
         return 0
     if a.verb in ("assign", "done"):
         if not ids or a.verb == "done" and not a.evidence or a.verb == "assign" and not (a.held or a.to and a.how):
@@ -602,22 +614,23 @@ def act(argv: list[str], state: Path) -> int:
     since = C._read(C.NOW, state).get("t", now) - TICK_S
     alive = lambda i: agent_alive(i, now)      # noqa: E731
     if a.hook:
-        why = C.stop_hook(json.loads(sys.stdin.read() or "{}"), alive, state, C.lead_duties(now, since))
+        why = C.stop_hook(json.loads(sys.stdin.read() or "{}"), alive, state, C.lead_duties(now, since, state))
         print(json.dumps({"decision": "block", "reason": why}) if why else "{}")
         return 0
     if len(a.cannot) != len(a.why):
         ap.error("each --cannot <line id> has its --why")
-    rc, body = C.close(alive, list(zip(a.cannot, a.why)), state, now, C.lead_duties(now, since), C.costs, a.check)
+    rc, body = C.close(alive, list(zip(a.cannot, a.why)), state, now, C.lead_duties(now, since, state), C.costs, a.check, a.lead)
     print(body)
     return rc
 
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if argv and argv[0] in ("assign", "done", "show", "close"):
+    if argv and argv[0] in ("assign", "done", "show", "hand", "mine", "close"):
         return act(argv, STATE)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--file", action="store_true", help="print only the path of the whole reading, for the clerk to read in parts")
     a = ap.parse_args(argv)
     r = readings()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -631,9 +644,10 @@ def main(argv=None) -> int:
                             "duties": {n: {"run": d["run"], "secs": d.get("secs"), "owed": [x["id"] for x in r["tick"]["items"] if x["duty"] == n and x["id"] in r["tick"]["open"]],
                                            "assigned": [x["id"] for x in r["tick"]["items"] if x["duty"] == n and x["id"] not in r["tick"]["open"]]}
                                        for n, d in r["duties"].items()}}) + "\n")
-    print(json.dumps(r, indent=1) if a.json else text(r))
+    if not a.file:
+        print(json.dumps(r, indent=1) if a.json else text(r))
     print(f"\n(whole: {path})")
-    print(f"{len(r['tick']['open'])} lines open. Assign, hold or do each, then: python3 tooling/tick_readings.py close")
+    print(f"{len(r['tick']['open'])} lines open. Assign, hold, do or hand each, then: python3 tooling/tick_readings.py close")
     return 1 if r["tick"]["open"] else 0
 
 

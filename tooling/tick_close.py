@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""What the lead did about each owed line of the tick, and whether the tick may end (tooling/tick.md).
+"""What was done about each owed line of the tick, and whether the tick may end (tooling/tick.md): the clerk's, every 20
+minutes, and the lead's, every hour.
 
     python3 tooling/tick_readings.py assign <line id>... --to <agent id|cloud:<session>|lead> --how "<what was sent or done>"
     python3 tooling/tick_readings.py assign <line id>... --held "<the measured dependency it waits for>"
     python3 tooling/tick_readings.py done <line id>... --evidence "<what was read, looked at or made>"
     python3 tooling/tick_readings.py show <line id|duty>...          lines whole
-    python3 tooling/tick_readings.py close [--cannot <line id> --why "<one sentence>"]...
+    python3 tooling/tick_readings.py hand <line id>... --why "<the judgement it needs>" [--urgent]     to the lead
+    python3 tooling/tick_readings.py close [--cannot <line id> --why "<one sentence>"]...              the clerk's tick
+    python3 tooling/tick_readings.py mine                            opens the lead's tick: what was handed to him, his own lines
+    python3 tooling/tick_readings.py close --lead [--cannot ..]      the lead's tick
 
 Every owed line has an id that stays while the thing is owed (`places-3f2a`: its duty and a hash of what it is about, never
 of its figures). An assignment stands until its line's cause changes, its agent ends, or its figures have not moved for
 STALE_TICKS ticks (TAKEN_OVER for a cloud session, LEAD_TICKS when the lead took it himself, HELD_TICKS when it is held); then the line is open again and says
 so. An assignment to an agent of this machine counts only when a message went to it, read from the lead's own transcript.
 
-`close` exits 0 only when no line is open. What it prints under REPLY is the lead's whole reply to the tick. A line that
-cannot be closed is said with --cannot and why; the tick then ends unclosed and the next one prints that first.
+The lines of LEAD_DUTIES are the lead's alone: `done` or `assign` on one is refused unless his tick is open (`mine`). They and
+the lines handed to him never hold the clerk's tick open; what the clerk's `close` prints is his return, the urgent first. A
+handed line is printed first at every tick until the lead answers it. The lead's `close` exits 0 only when those are answered
+as well. What it prints under REPLY is his whole reply. A line that cannot be closed is said with --cannot and why; the tick
+then ends unclosed and the next one prints that first.
 """
 from __future__ import annotations
 
@@ -31,6 +38,9 @@ STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")
 STORE, NOW, CLOSED, RIGHT = "tick-assignments.json", "tick-now.json", "tick-closed.jsonl", "tick-put-right.json"
 STALE_TICKS, LEAD_TICKS, HELD_TICKS, DONE_TICKS = 3, 1, 9, {"lanes": 3}
 TAKEN_OVER = {"cloud": 1}      # a cloud session woken and not moved by the next tick is taken over by a local agent
+LEAD_DUTIES = ("lanes", "broken", "ledger", "idle", "orders")   # his own conversations and acts
+LEAD = "tick-lead.json"        # {opened, closed}: when the lead's own tick was last opened and closed
+LEAD_S = 75 * 60               # his tick is hourly: past this without a close it is said first
 SAME_TICK_S = 10 * 60          # the readings run twice within this are one tick
 TOLD_S = 60 * 60               # a message to an agent this long ago still tells it (tick.md: never the same within the hour)
 AGE = re.compile(r"(,? ?flat for \d+ rows \([\d.]+ h\))|(started )?[\d.]+ ?(h|hours?|min|minutes?|s|seconds?)\b( old| ago| since started)?"
@@ -133,14 +143,14 @@ def agents(session: str | None, now: float) -> dict[str, dict]:
 
 
 HELPERS = ("find", "run", "research", "reader", "inspector", "rulings-reader", "trawl", "tally", "corpus-find", "web-fetch", "Explore",
-           "claude-code-guide", "paper-player", "rulings-scout")
+           "claude-code-guide", "paper-player", "rulings-scout", "tick-clerk")
 
 
 def lanes(who: dict, now: float) -> list[str]:
     """The lead's own running agents: each is a conversation this tick owes (tick.md), a helper that only reads is none."""
     return [f"lane {i} ({a['type']}, {a['description'][:50]}): talk with it about its approach and the quality of what it will "
             "deliver, and look at one piece of its evidence yourself (done --evidence: what you looked at and what you told it)"
-            for i, a in sorted(who.items()) if not a["parent"] and a["type"] not in HELPERS and now - a["last"] < 3600]
+            for i, a in sorted(who.items()) if not a["parent"] and a["type"] not in HELPERS and "tick clerk" not in a["description"].lower() and now - a["last"] < 3600]
 
 
 def unread_ledger(did: list[dict], name: str = "lead-rulings.md") -> list[str]:
@@ -189,8 +199,9 @@ def unread_orders(did: list[dict], since: float) -> list[str]:
             "send what it returns"] if out else []
 
 
-def lead_duties(now: float, since: float) -> dict[str, list[str]]:
-    """The tick's duties that only the lead's own acts can show."""
+def lead_duties(now: float, since: float, state: Path | None = None) -> dict[str, list[str]]:
+    """The tick's duties that only the lead's own acts can show, since his own last tick."""
+    since = _read(LEAD, state or STATE).get("closed", since)
     f = transcript()
     did, who = acts(f), agents(f[:-len(".jsonl")] + "/subagents" if f else None, now)
     return {"lanes": lanes(who, now), "ledger": unread_ledger(did), "idle": cold_sends(did, who, since), "orders": unread_orders(did, since)}
@@ -237,6 +248,8 @@ def settle(owed: dict[str, list[str]], now: float, alive, state: Path = STATE) -
     _write(STORE, store, state)
     for x in items:
         x["state"] = standing(x, store.get(x["id"]), alive)
+        if x["duty"] in LEAD_DUTIES and x["state"].split()[0] in ("OPEN", "STALE"):
+            x["state"] = "LEAD'S HOUR " + x["state"]
     tick["open"] = [x["id"] for x in items if x["state"].split()[0] in ("OPEN", "STALE")]
     _write(NOW, tick, state)
     return tick
@@ -250,6 +263,8 @@ def standing(x: dict, a: dict | None, alive) -> str:
     if "done" in a:
         n = DONE_TICKS.get(x["duty"], 1)
         return f"done: {a['done']}" if still < n else f"OPEN (said done {still} ticks ago, still owed: {a['done'][:80]})" if n == 1 else "OPEN"
+    if "ask" in a:
+        return f"FOR THE LEAD{' URGENT' * bool(a.get('urgent'))}: {a['ask']}"
     if "held" in a:
         return f"held: {a['held']}" if still < HELD_TICKS else f"STALE held {still} ticks: measure what it waits for again ({a['held'][:80]})"
     to = a["to"]
@@ -269,12 +284,16 @@ def _lint(words: str, what: str) -> str:
 
 
 def record(ids: list[str], state: Path = STATE, now: float | None = None, to: str = "", how: str = "", held: str = "",
-           evidence: str = "", told=None) -> list[str]:
+           evidence: str = "", told=None, ask: str = "", urgent: bool = False) -> list[str]:
     tick, store = _read(NOW, state), _read(STORE, state)
     lines = {x["id"]: x for x in tick.get("items", [])}
     if bad := [i for i in ids if i not in lines]:
         raise SystemExit(f"no owed line {', '.join(bad)} at this tick (tick_readings.py show <duty>)")
-    if held:
+    if his := [i for i in ids if lines[i]["duty"] in LEAD_DUTIES and not ask and not lead_open(state)]:
+        raise SystemExit(f"{', '.join(his)}: the lead's own line, answered in his tick (tick_readings.py mine opens it)")
+    if ask:
+        row = {"ask": _lint(ask, "--why"), "urgent": urgent}
+    elif held:
         row = {"held": _lint(held, "--held")}
     elif evidence:
         row = {"done": _lint(evidence, "--evidence")}
@@ -292,34 +311,69 @@ def record(ids: list[str], state: Path = STATE, now: float | None = None, to: st
     return ids
 
 
+def lead_open(state: Path = STATE) -> bool:
+    d = _read(LEAD, state)
+    return d.get("opened", 0) > d.get("closed", 0)
+
+
+def mine(state: Path = STATE, now: float | None = None) -> str:
+    """Opens the lead's tick and prints what is his: the lines handed to him, the urgent first, then his own duties'."""
+    now, d = now or time.time(), _read(LEAD, state)
+    if not lead_open(state):
+        _write(LEAD, {**d, "opened": now}, state)
+    tick, store = _read(NOW, state), _read(STORE, state)
+    handed = sorted((x for x in tick.get("items", []) if "ask" in store.get(x["id"], {})), key=lambda x: not store[x["id"]].get("urgent"))
+    own = [x for x in tick.get("items", []) if x["duty"] in LEAD_DUTIES and x not in handed and x["state"].startswith("LEAD'S HOUR")]
+    out = [f"HANDED TO YOU ({len(handed)}):"] + [f"  {x['id']}  {standing(x, store[x['id']], None)}\n      {x['text']}" for x in handed]
+    out += [f"YOURS ({len(own)}):"] + [f"  {x['id']}  {x['text']}" for x in own]
+    return "\n".join(out + ["Answer each (assign, hold, done), then: python3 tooling/tick_readings.py close --lead"])
+
+
 def told_lately(now: float | None = None):
-    """Whether the lead's transcript shows a message to an agent, or its launch, within TOLD_S."""
+    """Whether the lead's transcript, or a tick clerk's, shows a message to an agent, or its launch, within TOLD_S."""
     now, f = now or time.time(), transcript()
-    did = [a for a in acts(f) if a["t"] and now - a["t"] <= TOLD_S]
-    calls = {a.get("id") for a in did if a["tool"] == "Agent"}
     who = agents(f[:-len(".jsonl")] + "/subagents" if f else None, now)
+    clerks = [a["path"] for a in who.values() if a["type"] == "tick-clerk" or "tick clerk" in a["description"].lower()]
+    did = [a for p in (f, *clerks) for a in acts(p) if a["t"] and now - a["t"] <= TOLD_S]
+    calls = {a.get("id") for a in did if a["tool"] == "Agent"}
     return lambda i: any(a["tool"] == "SendMessage" and a["input"].get("to") == i for a in did) or who.get(i, {}).get("tool") in calls
 
 
-def fresh(tick: dict, alive, state: Path = STATE, live=None) -> list[dict]:
-    """The tick's lines still open now. `live`: the lead's own duties read again, as his later acts may have met them."""
+def fresh(tick: dict, alive, state: Path = STATE, live=None, lead: bool = False) -> list[dict]:
+    """The tick's lines still open now: the clerk's, or with `lead` the lead's and those handed to him. `live`: the lead's
+    own duties read again, as his later acts may have met them."""
     store = _read(STORE, state)
     met = {d for d in ("ledger", "idle", "orders") if live is not None and not live.get(d)}
     out = []
     for x in tick.get("items", []):
         s = standing(x, store.get(x["id"]), alive)
-        if s.split()[0] in ("OPEN", "STALE") and x["duty"] not in met:
+        his = s.startswith("FOR THE LEAD") or x["duty"] in LEAD_DUTIES
+        if his == lead and s.split()[0] in ("OPEN", "STALE", "FOR") and x["duty"] not in met:
             out.append({**x, "state": s})
     return out
 
 
-def reply(tick: dict, state: Path = STATE) -> list[str]:
-    """One line for each thing this tick assigned, held or did: what the lead answers, and all of it."""
+def reply(tick: dict, state: Path = STATE, since: float | None = None) -> list[str]:
+    """One line for each thing this tick assigned, held or did, or with `since` all done from then on: what the lead answers,
+    and all of it."""
     store, by = _read(STORE, state), {}
     for i, a in store.items():
-        if a.get("tick") == tick["t"]:
+        if "ask" not in a and (a.get("tick") == tick["t"] if since is None else a.get("at", 0) >= since):
             by.setdefault(f"{a['to']}: {a['how']}" if "to" in a else f"held: {a['held']}" if "held" in a else f"done: {a['done']}", []).append(i)
     return [f"{', '.join(ids)}: {what}" for what, ids in sorted(by.items(), key=lambda q: q[1])]
+
+
+def for_lead(tick: dict, state: Path = STATE) -> list[str]:
+    """What the clerk returns: each line handed to the lead, the urgent first."""
+    store = _read(STORE, state)
+    got = [(x, store[x["id"]]) for x in tick.get("items", []) if "ask" in store.get(x["id"], {})]
+    return [f"{'URGENT ' * bool(a.get('urgent'))}{x['id']}: {a['ask']}" for x, a in sorted(got, key=lambda q: not q[1].get("urgent"))]
+
+
+def lead_late(now: float, state: Path = STATE) -> list[str]:
+    d = _read(LEAD, state)
+    ago = now - d.get("closed", now)
+    return [f"THE LEAD'S HOUR IS OVERDUE: his tick was last closed {ago / 60:.0f} minutes ago"] if ago > LEAD_S else []
 
 
 def last_unclosed(t: float | None, state: Path = STATE) -> list[str]:
@@ -330,7 +384,7 @@ def last_unclosed(t: float | None, state: Path = STATE) -> list[str]:
         rows = [json.loads(x) for x in (state / CLOSED).read_text().splitlines() if x.strip()]
     except (OSError, ValueError):
         rows = []
-    mine = [r for r in rows if r["t"] == t]
+    mine = [r for r in rows if r["t"] == t and not r.get("lead")]
     if mine and mine[-1]["closed"]:
         return []
     when = time.strftime("%H:%MZ", time.gmtime(t))
@@ -341,11 +395,13 @@ def last_unclosed(t: float | None, state: Path = STATE) -> list[str]:
 
 
 def close(alive, cannot: list[tuple[str, str]] = (), state: Path = STATE, now: float | None = None, live=None, costs=None,
-          check: bool = False) -> tuple[int, str]:
-    tick = _read(NOW, state)
+          check: bool = False, lead: bool = False) -> tuple[int, str]:
+    tick, now = _read(NOW, state), now or time.time()
     if not tick:
         return 1, "no tick to close: python3 tooling/tick_readings.py first"
-    left = fresh(tick, alive, state, live)
+    if lead and not lead_open(state):
+        return 1, "the lead's tick is not open: python3 tooling/tick_readings.py mine first"
+    left = fresh(tick, alive, state, live, lead)
     said = dict(cannot)
     if bad := [i for i in said if i not in {x["id"] for x in left}]:
         raise SystemExit(f"--cannot {', '.join(bad)}: not an open line of this tick")
@@ -355,11 +411,14 @@ def close(alive, cannot: list[tuple[str, str]] = (), state: Path = STATE, now: f
     if check:
         return (1 if more else 0), "\n".join(out)
     with (state / CLOSED).open("a") as f:
-        f.write(json.dumps({"t": tick["t"], "at": now or time.time(), "closed": not left, "open": [x["id"] for x in more],
+        f.write(json.dumps({"t": tick["t"], "at": now, "lead": lead, "closed": not left, "open": [x["id"] for x in more],
                             "cannot": [{"id": i, "why": _lint(w, "--why")} for i, w in said.items()]}) + "\n")
     if not more:
-        out += ["REPLY (this and nothing else):", *reply(tick, state), *(f"cannot close {i}: {w}" for i, w in said.items()),
-                *([costs()] if costs else [])]
+        d = _read(LEAD, state)
+        if lead:
+            _write(LEAD, {**d, "closed": now}, state)
+        out += ["REPLY (this and nothing else):", *(reply(tick, state, d.get("opened")) if lead else for_lead(tick, state) or ["nothing for you"]), *(f"cannot close {i}: {w}" for i, w in said.items()),
+                *([costs()] if costs and lead else [])]
     return (1 if left else 0), "\n".join(out)
 
 
@@ -389,16 +448,14 @@ def costs(state: Path = STATE, now: float | None = None) -> str:
 
 
 def stop_hook(payload: dict, alive, state: Path = STATE, live=None) -> str | None:
-    """The reason fed back once when a tick's turn ends unclosed; None lets it end. Never twice for one tick, never for a
-    session that did not run the tick, never when a hook already kept the turn going."""
-    tick, told = _read(NOW, state), state / "tick-stop-told"
-    if payload.get("stop_hook_active") or not tick or told.exists() and told.read_text().strip() == str(tick["t"]):
+    """The reason fed back once when the turn of the lead's tick ends unclosed; None lets it end. Never twice for one tick,
+    never for a session that did not open it, never when a hook already kept the turn going."""
+    opened, told = _read(LEAD, state).get("opened", 0), state / "tick-stop-told"
+    if payload.get("stop_hook_active") or not lead_open(state) or told.exists() and told.read_text().strip() == str(opened):
         return None
-    if last_unclosed(tick["t"], state) == [] or any("COULD NOT" in x for x in last_unclosed(tick["t"], state)):
-        return None
-    if not any(a["t"] and a["t"] >= tick["t"] - 900 and "tick_readings.py" in str(a["input"].get("command", ""))
+    if not any(a["t"] and a["t"] >= opened - 900 and "tick_readings.py mine" in str(a["input"].get("command", ""))
                for a in acts(payload.get("transcript_path"), 8 << 20)):
         return None
-    told.write_text(str(tick["t"]))
-    rc, text = close(alive, state=state, live=live, check=True)
-    return (text + "\n" if rc else "") + "Close the tick: python3 tooling/tick_readings.py close"
+    told.write_text(str(opened))
+    rc, text = close(alive, state=state, live=live, check=True, lead=True)
+    return (text + "\n" if rc else "") + "Close the tick: python3 tooling/tick_readings.py close --lead"

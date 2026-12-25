@@ -4,6 +4,8 @@
     python3 tooling/skill_lessons.py report [--hours 3]   the reading; exit 1 while a lesson is lost and unassigned
     python3 tooling/skill_lessons.py gate BASE            the lane check: a Cures of a fault whose class was seen before
                                                           names a changed skill in its Skill line (exit 1 otherwise)
+    python3 tooling/skill_lessons.py changed [--mark]     the skills changed on main since the last review at the projection
+                                                          tick, with the lines added; --mark: they are reviewed
     python3 tooling/skill_lessons.py classes              the fault classes, their owning skills and verdicts
 
 The fault classes live in docs/fault-classes.jsonl (one row a class: its words, the skill and section that owns its
@@ -38,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -88,6 +91,22 @@ def skill_changed_since(skill: str, t: float, repo: Path = REPO) -> bool:
         f = f"docs/design/{skill}.md"   # a design page that holds a recipe (blocks, quests-on-a-world)
     out = _git("log", "-1", "--format=%ct", "--", f, repo=repo).strip()
     return bool(out) and float(out) > t
+
+
+REVIEWED = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "skills-reviewed.json"
+
+
+def changed(mark: bool = False, repo: Path = REPO, seen: Path | None = None) -> tuple[str, list[str]]:
+    """(the commit of the last review, each skill file changed on main since with its lines added and taken). Before the
+    first review, the last two hours'."""
+    seen = seen or REVIEWED
+    tip = _git("rev-parse", "origin/main", repo=repo).strip()
+    base = json.loads(seen.read_text())["commit"] if seen.exists() else _git("rev-list", "-1", "--before=2 hours ago", "origin/main", repo=repo).strip()
+    rows = [r.split("\t") for r in _git("diff", "--numstat", "--no-renames", base, tip, "--", ".claude/skills", repo=repo).splitlines()]
+    if mark:
+        seen.parent.mkdir(parents=True, exist_ok=True)
+        seen.write_text(json.dumps({"commit": tip}))
+    return base, [f"{f}: +{a} -{d}" for a, d, f in rows]
 
 
 NO_FAULT = ("not-a-fault", "accepted")
@@ -418,7 +437,7 @@ def unproven_note(cls_name: str, cls: dict | None = None) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "rename", "one-off", "proved", "unproved", "demand"))
+    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "changed", "rename", "one-off", "proved", "unproved", "demand"))
     ap.add_argument("--why", default="")
     ap.add_argument("--evidence", default="")
     ap.add_argument("--text", default="")
@@ -426,6 +445,7 @@ def main(argv=None) -> int:
     ap.add_argument("new", nargs="?")
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--mark", action="store_true")
     a = ap.parse_args(argv)
     if a.verb == "classes":
         for c, r in sorted(classes().items()):
@@ -451,6 +471,10 @@ def main(argv=None) -> int:
         if not a.base or not a.new:
             raise SystemExit("skill_lessons: rename OLD NEW")
         print(f"{a.base} -> {a.new}: {rename(a.base, a.new)} cure rows rewritten")
+        return 0
+    if a.verb == "changed":
+        base, got = changed(a.mark)
+        print("\n".join([f"skills changed on main since {base[:12]}: {len(got)}{' (marked reviewed)' * a.mark}", *got, *(f"not routed: {b}" for b in routes())]))
         return 0
     if a.verb == "routes":
         bad = routes()
