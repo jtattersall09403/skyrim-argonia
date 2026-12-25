@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-OFF = 0.35      # m: how far a piece's solids may reach past its old ones; more, and the two are not one piece in one frame
+OFF = 0.75      # m: how far a piece's solids may reach past its old ones, a board on a ledge outside among them; more, and the two are not one piece in one frame
 
 
 def reach(hulls: list) -> np.ndarray:
