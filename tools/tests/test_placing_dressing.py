@@ -53,3 +53,15 @@ def test_a_spot_has_no_more_lamps_on_it_than_skyrims_and_the_builders_stay(monke
     rows = [dict(v, id="p.LAY" + k.replace(".", ""), layout="R") for k, v in refs.items()]
     rows += [dict(id=r["id"] + "L", base="L", kind="light", pos=r["pos"]) for r in rows if r["base"] == "candle"]
     assert len(lamps.standing(rows)) == 9 - interiors.LIGHTS_MAX and not lamps.standing([dict(r, id=r["id"].replace("LAY", "HAND")) for r in rows])
+
+
+def test_the_rows_that_stand_in_a_room_are_read_from_the_places_look(monkeypatch):
+    from types import SimpleNamespace
+
+    from tools.places.placing import run, scene
+    refs = {"p.A": dict(id="p.A", space="Room", layout="Room"), "p.B": dict(id="p.B", space="Room"), "p.C": dict(id="p.C", space="Other", layout="Room")}
+    for held in (refs, list(refs.values())):
+        monkeypatch.setattr(scene, "look_of", lambda *a, held=held: SimpleNamespace(refs=held))
+        assert [r["id"] for r in run._rows("p", "Room", None)] == ["p.A", "p.B"]
+        assert [r["id"] for r in run._old("p", "Room", None, set(), "Room")] == ["p.A"]
+    assert "sc.refs" not in __import__("inspect").getsource(run.place_layout)       # the placing scene holds no rows

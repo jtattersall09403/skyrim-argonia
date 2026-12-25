@@ -366,7 +366,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     if not out_:
         up = {r["id"] for r in rows if r["result"] == PLACED}
         gone = {str(i).split(".")[-1] for i in without}
-        stand = [r for r in (sc.refs.values() if isinstance(sc.refs, dict) else sc.refs) if r["id"].split(".")[-1] not in gone]
+        stand = [r for r in _rows(place, room, session) if r["id"].split(".")[-1] not in gone]
         lit = {k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}
         dark = lamps.too_lit(lit, by_raw, stand)
         for r in rows:
@@ -443,12 +443,16 @@ def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
         row.update(result=PLACED, pose=p)
 
 
+def _rows(place: str, room: str, session) -> list:
+    """Every row of the room as it stands."""
+    refs = scene.look_of(place, room, session).refs
+    return [r for r in (refs.values() if isinstance(refs, dict) else refs) if r.get("space", room) == room]
+
+
 def _old(place: str, room: str, session, ids: set, owner: str, replaces=()) -> list:
     """The rows an earlier run of this layout left in the room, and the rows the layout says it replaces."""
-    sc = scene.look_of(place, room, session)
-    refs = sc.refs.values() if isinstance(sc.refs, dict) else sc.refs
     gone = set(replaces) | {str(r).split(".")[-1] for r in replaces}
-    return [r for r in refs if r.get("space", room) == room and (
+    return [r for r in _rows(place, room, session) if (
         r["id"].split(".")[-1] in ids or r["id"] in gone or r["id"].split(".")[-1] in gone
         or r.get("layout") == owner)]
 
