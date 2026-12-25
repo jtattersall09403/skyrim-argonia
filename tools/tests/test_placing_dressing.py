@@ -65,3 +65,46 @@ def test_the_rows_that_stand_in_a_room_are_read_from_the_places_look(monkeypatch
         assert [r["id"] for r in run._rows("p", "Room", None)] == ["p.A", "p.B"]
         assert [r["id"] for r in run._old("p", "Room", None, set(), "Room")] == ["p.A"]
     assert "sc.refs" not in __import__("inspect").getsource(run.place_layout)       # the placing scene holds no rows
+
+
+def test_a_letter_rack_holds_papers_and_never_supper(monkeypatch):
+    from types import SimpleNamespace as N
+
+    from tools.places.placing import furnish
+    monkeypatch.setattr(furnish, "size", lambda b: (0.1, 0.1, 0.1))
+    monkeypatch.setattr(furnish, "bases_of", lambda roles, of: list(of))
+    monkeypatch.setattr(furnish, "enough", lambda *a: False)       # as where too few shapes of paper fit
+    import numpy as np
+    top = dict(outline=np.array([[0, 0], [1, 0], [1, 0.3], [0, 0.3]]))
+    rack = N(record={}, parts={}, things={"rack": N(piece=dict(kind="shelf", tops=[top], size=[1, 0.3, 0.6]))})
+    row = dict(id="r", role="goods", put={"on": "rack"}, why="")
+    roles = {q: [q] for q in ("scrolls", "papers", "book", "shelf jar", "cup", "small food", "keepsake")}
+    of = {g: furnish.goods(dict(things=[dict(row, goods=g)]), rack, dict(roles))[0]["rack"][0]["of"] for g in ("papers", "household")}
+    assert "book" in of["papers"] and not {"cup", "small food"} & set(of["papers"]) and "cup" in of["household"]
+
+
+def test_a_builders_words_are_read_before_a_room_is_placed():
+    import json
+
+    from tools.places.placing import check_words as c
+    goods, story = (json.loads((c.HERE / f).read_text()) for f in ("goods.json", "story.json"))
+    pieces = {"table": dict(kind="table", tops=[1]), "household chest": dict(kind="container", tops=[1], lid=True)}
+    rows = [dict(id="t", piece="table", put={"against": "n", "in": "zone:A"}), dict(id="c", piece="houshold chest", put={"against": "wall"}), dict(id="k", piece="household chest", put={"middle": "zone:B"}),
+            dict(id="g", role="goods", goods="papers", put={"on": "t"}, why="a chart, twine, scissors"), dict(id="h", role="goods", goods="food", put={"on": "t"}, why="."), dict(id="i", role="goods", goods="household", put={"on": "k"}, why=".")]
+    said = "\n".join(c.room_words(dict(things=rows), {}, ["zone:A"], pieces, goods["roles"], goods, story))
+    for w in ("nearest: household chest", "`against: wall` is no side", "called 'zone:B'", "loose scissors", "'food' is no kind", "whose lid opens"):
+        assert w in said, w
+    assert "chart" not in said and "twine" not in said and "t:" not in said.split()
+
+
+def test_every_word_that_goods_stand_for_has_a_common_role_or_a_held_thing():
+    import json
+
+    from tools.places.placing import check_words as c
+    goods, story = (json.loads((c.HERE / f).read_text()) for f in ("goods.json", "story.json"))
+    assert not set(story["things"]) & set(story["none"])
+    for w in ("rope", "twine", "cord", "chart", "map", "scroll", "cloth", "dye", "dough", "oil", "resin", "board"):
+        assert any(":" in b or b in goods["roles"] for b in story["things"][w]), w
+    for kind in ("stores", "clothes", "fuel"):
+        for where, sets in goods["kinds"][kind].items():
+            assert any(q in goods["roles"] for s in sets for q in s), (kind, where)

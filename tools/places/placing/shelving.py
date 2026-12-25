@@ -34,10 +34,14 @@ def by_a_stair(at, ways) -> bool:
 OPEN_SHELF = (1.2, 2.15)       # m over its floor: a board with the open roof over it is a shelf here; lower it is a ledge or a rail, higher a lintel
 
 
-def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0) -> list:
+BORNE = 0.02         # m: how far under a drawn top its solid may be and still bear what lies there
+
+
+def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, solid=None) -> list:
     """[{at, t, f, wide, deep, head}]: each built shelf, `f` to its front. `floors`: [(z, the points a person stands at)];
     `ways`: the lines of the stairs, whose treads and strings are no shelves. `steps`: on a stall, whose wares stand on steps in
-    the open and whose roof timbers are no shelves, how high the uppermost is at most."""
+    the open and whose roof timbers are no shelves, how high the uppermost is at most. `solid`: the room's solid cast like
+    `cast`; a shelf is only as deep as what is solid under its drawn top, or what lies on its edge falls in the game."""
     from scipy import ndimage
 
     from .geom import in_parts, normals
@@ -63,6 +67,9 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0) ->
         z = float(np.median(p[:, 2]))
         flat = np.abs(p[:, 2] - z) < 0.035          # a counter with a grille's foot on it is still one counter
         cells = np.unique(ij[q][flat][:, :2], axis=0)
+        if solid is not None and len(cells):
+            at = np.column_stack((lo[:2] + (cells + 0.5) * STEP, np.full(len(cells), z + 0.1)))
+            cells = cells[np.abs(solid(at, [0.0, 0.0, -1.0], 1.0) - 0.1) < BORNE]
         if len(cells) * STEP * STEP < SMALL or flat.mean() < 0.6:
             continue
         xy = lo[:2] + (cells + 0.5) * STEP

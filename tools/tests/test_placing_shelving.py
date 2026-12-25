@@ -64,3 +64,18 @@ def test_goods_on_a_counter_stand_clear_of_its_grille_and_of_each_other():
 def test_sizes_of_one_thing_are_one_ware():
     from tools.places.placing.shelving import ware
     assert ware("SoulGemPetty") == ware("SoulGemLesserFilled") == "soulgem" != ware("WineBottle01A") and ware("x")
+
+
+def test_a_shelf_is_only_as_deep_as_what_is_solid_under_it():
+    from tools.places.placing.geom import Rays
+    from tools.places.placing.shelving import boards
+    drawn, short = Rays(room()), Rays(np.concatenate([_box(-3, -3, -0.1, 3, 3, 0), _box(-1, -0.12, 0, 1, 0.3, 1.0)]))      # the counter's front edge is drawn alone
+
+    def cast(rays):
+        def one(o, d, most=30.0):
+            got = rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)[0]
+            return np.where(np.isfinite(got), got, most)
+        return one
+    stood = np.array([[x, y] for x in np.arange(-2.8, 2.9, 0.2) for y in np.arange(-2.8, 2.5, 0.2) if abs(x) > 1.2 or abs(y) > 0.5])
+    got = boards(room(), cast(drawn), [(0.0, stood)], solid=cast(short))
+    assert [round(b["at"][2], 1) for b in got] == [1.0] and got[0]["at"][1] > 0.05 and got[0]["deep"] < 0.5

@@ -1,0 +1,104 @@
+"""What a builder wrote for a place's rooms, read in seconds before any room is placed: every piece, goods word, palette and part
+resolved, with the nearest there is offered. No shape is read and nothing is written.
+
+    python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
+"""
+from __future__ import annotations
+
+import difflib
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SIDES = ("n", "e", "s", "w")
+
+
+def nearest(word: str, among, n: int = 3) -> str:
+    """The words there are that say most nearly the same: those that share a word with it first, then those spelt like it."""
+    own = set(word.split())
+    share = sorted((w for w in among if own & set(w.split())), key=lambda w: (-len(own & set(w.split())), len(w)))
+    got = list(dict.fromkeys([*share, *difflib.get_close_matches(word, list(among), n, 0.5)]))[:n]
+    return f"; nearest: {', '.join(got)}" if got else ""
+
+
+def room_words(furnish: dict, record: dict, parts, pieces: dict, roles: dict, goods: dict, story: dict) -> list:
+    """[what is wrong with a line of furnish.json, and what to say instead], by the words alone."""
+    from .furnish import told
+    out, rows = [], furnish["things"]
+    ids = {r["id"] for r in rows}
+    places, walls = ids | set(parts), {q["use"] for q in record.get("walls") or []}
+    piece = {r["id"]: pieces.get(r.get("piece")) for r in rows}
+    trades = [goods["trades"].get(n) or {} for n in record.get("serves") or []]
+    for r in rows:
+        w = r.get("put") or {}
+        if r.get("role") != "goods" and r.get("piece") not in pieces and not r.get("made"):
+            out.append(f"{r['id']}: no piece is called '{r.get('piece')}'{nearest(str(r.get('piece')), pieces)}")
+        if not w:
+            out.append(f"{r['id']}: it has no `put`")
+        for k in ("against", "hung"):
+            if k in w and w[k] not in SIDES and w[k] not in walls:
+                out.append(f"{r['id']}: `{k}: {w[k]}` is no side (n, e, s, w)" + (f" and none of the walls {', '.join(sorted(walls))}" if walls else ""))
+            elif w.get(k) in SIDES and "in" not in w:
+                out.append(f"{r['id']}: `{k}: {w[k]}` wants `in`, the part of the room whose wall it is")
+        for k in ("in", "at", "on", "over", "middle", "fills", "beside"):
+            for n in w[k] if isinstance(w.get(k), list) else [w[k]] if isinstance(w.get(k), str) else []:
+                if n not in places:
+                    out.append(f"{r['id']}: the room has no part and no thing called '{n}'{nearest(n, places)}")
+        if r.get("role") != "goods":
+            continue
+        kind, on = goods["kinds"].get(r.get("goods")), piece.get(w.get("on"))
+        if kind is None:
+            out.append(f"{r['id']}: '{r.get('goods')}' is no kind of goods: {', '.join(goods['kinds'])}")
+            continue
+        if r.get("amount", "some") not in goods["amounts"]:
+            out.append(f"{r['id']}: '{r['amount']}' is no amount: {', '.join(goods['amounts'])}")
+        if on is not None and on.get("lid"):
+            out.append(f"{r['id']}: nothing lies on '{w['on']}', whose lid opens")
+        elif on is not None and not on.get("tops") and on.get("kind") != "shelf":
+            out.append(f"{r['id']}: '{w['on']}' has no flat top to lay things on")
+        _, none = told(r.get("why") or "", story, roles)
+        out += [f"{r['id']}: nobody holds a loose {n}: say what else lies there" for n in none]
+        where = "wall" if "hung" in w else "floor" if set(w) & {"against", "corner"} else "boards" if (on or {}).get("kind") == "shelf" else "top" if on else "counter"
+        said = dict(kind)
+        for t in trades:
+            said.update(t.get(r["goods"]) or {})
+        flat = [q for v in said.get(where) or said.get("boards") or [] for q in (v if isinstance(v, list) else [v])]
+        if not flat:
+            out.append(f"{r['id']}: {r['goods']} do not go {dict(wall='on a wall', floor='on the floor').get(where, 'on a top')}: "
+                       + f"those that do are {', '.join(k for k, v in goods['kinds'].items() if where in v)}")
+        elif not r.get("items") and not any(q in roles or q.startswith("trade ") for q in flat):
+            out.append(f"{r['id']}: this palette has no piece for {r['goods']} there")
+    return out
+
+
+def main(argv: list) -> int:
+    from . import compose, furnish, household
+    from . import table as shapes
+    if not argv or "--from" not in argv:
+        print(__doc__)
+        return 2
+    place, src = argv[0], Path(argv[argv.index("--from") + 1])
+    names = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else sorted(p.name for p in src.iterdir() if (p / "furnish.json").exists())
+    goods, story = (json.loads((HERE / f).read_text()) for f in ("goods.json", "story.json"))
+    said = 0
+    for n in names:
+        put = furnish.kit_put(src / n)
+        his, record = (json.loads((src / n / f).read_text()) for f in ("furnish.json", "room.json"))
+        pieces = {**{w: dict(p, tops=p.get("tops", True)) for w, p in shapes.words().items()}, **put.table()["pieces"]}
+        try:
+            house = household.describe(place, n, record)
+            roles = {**goods["roles"], **compose.palette(house["palette"]), **(house.get("cast") or {})}
+        except (SystemExit, Exception) as e:  # noqa: BLE001 - a room its place has no record of yet is read by the common roles
+            roles = goods["roles"]
+            print(f"{n}: read without its household ({str(e)[:90]})")
+        got = room_words(his, record, put.Room(record, None, {}).parts, pieces, roles, goods, story)
+        said += len(got)
+        if got:
+            print(f"{n}:\n" + "\n".join(f"  {g}" for g in got))
+    print(f"{place}: {len(names)} rooms read, {said} lines to cure")
+    return 1 if said else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

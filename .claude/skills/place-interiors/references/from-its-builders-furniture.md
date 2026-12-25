@@ -13,7 +13,12 @@ The builder chooses the loose things as it chooses the furniture: each goods row
 there, and the run lays those first. A room comes with its loose things chosen or it does not come. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
 
-**The run.**
+**The words, then the run.** The words are read first, in seconds, and every line it gives is cured before a room is queued:
+
+    python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
+
+It names each piece, part, wall, kind of goods and loose thing that does not resolve, with the nearest there is. A line left
+in costs a rerun or a thinner room.
 
     python -m tools.places.placing rooms <place> --from <folder of room folders> --write "<why>"
     python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B --held
@@ -47,8 +52,11 @@ and the people's beds are given again (`place-npcs`).
 - which held item each row of goods is, by the household's kind, trade, culture and wealth (`goods.json`,
   `palettes.json`, `trades.json`), or by the builder's own list (`items`). The things a row's `why` speaks of lie there
   first and in sight, with fewer of the general kind beside them (`story.json`: the words, and the held things that are
-  each); a word nobody holds a loose piece for is said back by row id, and the builder makes it as a fixed thing or
-  says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
+  each). What nobody holds under its own word stands as the nearest held thing: rope, cord, twine, thread and straps as
+  leather strips, cloth, sailcloth and blankets as a linen wrap, charts, maps and scrolls as a rolled paper, dough as a
+  sack of flour, oil as a jar, dye as a pot of colour, resin as a sap jar or amber, dice and beads as pebbles. A new such
+  word is added to that table, for every place at once; one with no near thing is said back by row id, and the builder
+  makes it as a fixed thing or says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
 - which make stands for a plain word: in a temple, a hall and a well-off house a chair, bench, table, bed or cupboard is
   the finer held make of the same size (`words.json`, `fine`); hill stone and reed lodges keep the plain one;
 - where it is drawn from: a market by a buyer's eyes before each counter, a room by the eyes that show most of it, a shop, workshop, temple, hall, court or inn from its door, where its customer stands, and then by

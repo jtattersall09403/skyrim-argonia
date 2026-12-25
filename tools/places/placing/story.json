@@ -1,5 +1,5 @@
 {
- "about": "What a builder's own words for a goods row (`why`) put on it. `things`: a word, one of it, and the roles of goods.json or the palette, or the held things, that are it: the first the room has is used. `none`: things his words may speak of that nobody holds loose, told back to him: to be made, or said otherwise. A word in neither is no thing. Only what the game or a mod we use lets a player take, nothing Nordic, nothing of one person's or one quest's.",
+ "about": "What a builder's own words for a goods row (`why`) put on it. `things`: a word, one of it, and the roles of goods.json or the palette, or the held things, that are it: the first the room has is used. `none`: things his words may speak of that nobody holds loose, told back to him: to be made, or said otherwise. A word in neither is no thing. A thing nobody holds under its own word stands as the nearest held one (rope as leather strips, cloth as a linen wrap, a chart as a rolled paper). Only what the game or a mod we use lets a player take, nothing Nordic, nothing of one person's or one quest's.",
  "things": {
   "ale": [
    "Skyrim.esm:034C5E"
@@ -29,6 +29,9 @@
    "Skyrim.esm:012FE8",
    "Skyrim.esm:012FE9"
   ],
+  "bead": [
+   "pebble"
+  ],
   "beaker": [
    "cup",
    "tankard"
@@ -36,9 +39,19 @@
   "beer": [
    "Skyrim.esm:034C5E"
   ],
+  "belt": [
+   "Skyrim.esm:0800E4"
+  ],
   "blade": [
    "Skyrim.esm:104B40",
    "Skyrim.esm:0AEBF7"
+  ],
+  "blanket": [
+   "Skyrim.esm:034CD6"
+  ],
+  "board": [
+   "dough board",
+   "Skyrim.esm:031941"
   ],
   "book": [
    "book",
@@ -60,6 +73,9 @@
   "bread": [
    "Skyrim.esm:065C97",
    "Skyrim.esm:065C98"
+  ],
+  "bridle": [
+   "Skyrim.esm:0800E4"
   ],
   "broom": [
    "Skyrim.esm:06717F"
@@ -100,7 +116,8 @@
    "Skyrim.esm:033760"
   ],
   "chart": [
-   "scrolls"
+   "scrolls",
+   "Skyrim.esm:033761"
   ],
   "cheese": [
    "Skyrim.esm:064B31",
@@ -114,6 +131,13 @@
   ],
   "clay": [
    "HearthFires.esm:003043"
+  ],
+  "cloak": [
+   "Skyrim.esm:10CFE4",
+   "Skyrim.esm:10CFEA"
+  ],
+  "cloth": [
+   "Skyrim.esm:034CD6"
   ],
   "clothes": [
    "Skyrim.esm:06C1D8",
@@ -131,12 +155,16 @@
   "coin": [
    "King of the Murkmire.esp:19DFC8"
   ],
+  "collar": [
+   "Skyrim.esm:0800E4"
+  ],
   "contract": [
    "papers",
    "Skyrim.esm:033761"
   ],
   "cord": [
-   "rope"
+   "rope",
+   "Skyrim.esm:0800E4"
   ],
   "crab": [
    "ccBGSSSE001-Fish.esm:000EFE"
@@ -172,6 +200,9 @@
    "book",
    "Skyrim.esm:01ACB9"
   ],
+  "dice": [
+   "pebble"
+  ],
   "dish": [
    "plate",
    "bowl"
@@ -179,12 +210,21 @@
   "doll": [
    "HearthFires.esm:00C1DE"
   ],
+  "dough": [
+   "HearthFires.esm:003538"
+  ],
   "drawing": [
    "papers",
    "Skyrim.esm:033761"
   ],
   "drum": [
    "Skyrim.esm:0DABA9"
+  ],
+  "dye": [
+   "Dwarfsphere.esp:501865",
+   "Dwarfsphere.esp:50186B",
+   "Dwarfsphere.esp:50186A",
+   "Dwarfsphere.esp:501866"
   ],
   "egg": [
    "Skyrim.esm:023D77",
@@ -229,7 +269,9 @@
    "Skyrim.esm:0AEBF4"
   ],
   "fowl": [
-   "fowl"
+   "fowl",
+   "Skyrim.esm:0F2011",
+   "Skyrim.esm:065C9D"
   ],
   "fruit": [
    "Skyrim.esm:064B2E",
@@ -263,6 +305,9 @@
   ],
   "hammer": [
    "Skyrim.esm:05CAE1"
+  ],
+  "harness": [
+   "Skyrim.esm:0800E4"
   ],
   "hat": [
    "Skyrim.esm:01BCA7"
@@ -397,7 +442,8 @@
    "Skyrim.esm:033761"
   ],
   "map": [
-   "scrolls"
+   "scrolls",
+   "Skyrim.esm:033761"
   ],
   "mead": [
    "Skyrim.esm:02C35A"
@@ -425,6 +471,9 @@
   "nail": [
    "HearthFires.esm:00300F"
   ],
+  "napkin": [
+   "Journey to Baan Malur.esp:07DC85"
+  ],
   "note": [
    "papers",
    "Skyrim.esm:033761"
@@ -435,6 +484,14 @@
   ],
   "oar": [
    "Skyrim.esm:050E77"
+  ],
+  "oil": [
+   "_ResourcePack.esl:000118",
+   "_ResourcePack.esl:000119",
+   "_ResourcePack.esl:00011A"
+  ],
+  "oilcloth": [
+   "Skyrim.esm:034CD6"
   ],
   "paddle": [
    "Skyrim.esm:050E77"
@@ -526,6 +583,15 @@
    "papers",
    "Skyrim.esm:033761"
   ],
+  "resin": [
+   "resin bowl",
+   "sap jar",
+   "ccBGSSSE025-AdvDSGS.esm:000BC6"
+  ],
+  "rice": [
+   "King of the Murkmire.esp:005C40",
+   "Journey to Baan Malur.esp:1E4816"
+  ],
   "rivet": [
    "HearthFires.esm:00300F"
   ],
@@ -538,7 +604,8 @@
    "Skyrim.esm:06ABCB"
   ],
   "rope": [
-   "rope"
+   "rope",
+   "Skyrim.esm:0800E4"
   ],
   "rubbing": [
    "papers",
@@ -547,6 +614,9 @@
   "ruling": [
    "papers",
    "Skyrim.esm:033761"
+  ],
+  "sailcloth": [
+   "Skyrim.esm:034CD6"
   ],
   "salt": [
    "Skyrim.esm:074A19"
@@ -562,7 +632,11 @@
    "Skyrim.esm:0319E5"
   ],
   "scroll": [
-   "scrolls"
+   "scrolls",
+   "Skyrim.esm:033761"
+  ],
+  "shawl": [
+   "Skyrim.esm:034CD6"
   ],
   "shell": [
    "King of the Murkmire.esp:0B7A9B",
@@ -638,6 +712,9 @@
    "Skyrim.esm:0800E4",
    "Skyrim.esm:0DB5D2"
   ],
+  "thread": [
+   "Skyrim.esm:0800E4"
+  ],
   "ticket": [
    "papers",
    "Skyrim.esm:033761"
@@ -650,6 +727,9 @@
   ],
   "tooth": [
    "Skyrim.esm:06BC04"
+  ],
+  "towel": [
+   "Journey to Baan Malur.esp:07DC85"
   ],
   "toy": [
    "HearthFires.esm:00C1DE"
@@ -666,7 +746,8 @@
    "Skyrim.esm:03AD68"
   ],
   "twine": [
-   "rope"
+   "rope",
+   "Skyrim.esm:0800E4"
   ],
   "volume": [
    "book",
@@ -678,6 +759,9 @@
   "wheat": [
    "Skyrim.esm:04B0BA"
   ],
+  "whip": [
+   "Skyrim.esm:0800E4"
+  ],
   "whistle": [
    "Skyrim.esm:105177",
    "King of the Murkmire.esp:098ECC"
@@ -688,36 +772,28 @@
   ],
   "wreath": [
    "Skyrim.esm:08895A"
+  ],
+  "yarn": [
+   "Skyrim.esm:0800E4"
   ]
  },
  "none": [
   "awl",
   "badge",
   "bag",
-  "bead",
   "bean",
   "bell",
-  "belt",
-  "blanket",
-  "board",
   "bodkin",
   "brick",
-  "bridle",
   "brush",
   "buckle",
   "cage",
   "chalk",
   "cinnamon",
-  "cloak",
-  "cloth",
   "clove",
-  "collar",
   "comb",
   "copal",
   "date",
-  "dice",
-  "dough",
-  "dye",
   "eel",
   "fan",
   "figurine",
@@ -727,7 +803,6 @@
   "gaff",
   "glasse",
   "goad",
-  "harness",
   "hook",
   "inkstone",
   "kite",
@@ -738,12 +813,9 @@
   "mast",
   "medal",
   "mirror",
-  "napkin",
   "needle",
   "net",
   "nut",
-  "oil",
-  "oilcloth",
   "onion",
   "pear",
   "pepper",
@@ -752,18 +824,14 @@
   "pulley",
   "purse",
   "rasp",
-  "resin",
   "ribbon",
-  "rice",
   "rosette",
   "ruler",
   "saddle",
-  "sailcloth",
   "sand",
   "scale",
   "scissors",
   "seal",
-  "shawl",
   "shears",
   "sieve",
   "slate",
@@ -775,18 +843,14 @@
   "strainer",
   "tack",
   "tag",
-  "thread",
   "tile",
   "toolroll",
-  "towel",
   "trace",
   "trap",
   "trowel",
   "weight",
   "wheel",
   "whetstone",
-  "whip",
-  "wool",
-  "yarn"
+  "wool"
  ]
 }

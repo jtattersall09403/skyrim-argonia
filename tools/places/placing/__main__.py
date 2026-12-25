@@ -32,6 +32,8 @@ the machine's admission tool.
         every outdoor space of the place's outdoors.json filled in one run (streets.py)
     python -m tools.places.placing dressing <pieces.json>
         the words of the city kit's dressing pieces, from its own table of them (dressing.py)
+    python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
+        every word a builder wrote for his rooms resolved in seconds, before a room is placed (check_words.py)
     python -m tools.places.placing lamps <place> [--rooms A,B] [--write "<why>"]
         the lamps a run laid that put more lights on a spot than Skyrim's rooms have (lamps.py)
     python -m tools.places.placing stall <place> <ref id> --person <seller> [--write "<why>"]
@@ -60,7 +62,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "hangs", "stills", "held"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "hangs", "stills", "held"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -69,6 +71,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "stills":
         from . import kit_stills
         return kit_stills.main(argv[1:])
+    if argv[0] == "check-words":
+        from . import check_words
+        return check_words.main(argv[1:])
     if argv[0] == "lamps":
         from . import lamps
         return lamps.main(argv[1:])

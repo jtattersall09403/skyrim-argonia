@@ -1,0 +1,1119 @@
+{
+ "save_id": "agent-20261225T030600",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "The rack over the week's casks carries fish and strings of resin; the letter rack holds papers",
+ "at": "2026-12-25T03:06:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY0FED61D9E1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0FED61D9E1PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     -1575.75,
+     160.09,
+     -4.82
+    ],
+    "rot": [
+     4.6978,
+     5.41447,
+     3.16251
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY212B9B4F13PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY212B9B4F13PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -815.58,
+     -211.42,
+     54.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.20781
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stores",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY4C5AB5D70APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4C5AB5D70APLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -827.48,
+     -212.11,
+     54.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.38595
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stores",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY5811800313PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5811800313PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -440.09,
+     154.35,
+     -70.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.23008
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pail, rope, a sack of salt",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY595AD9748FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY595AD9748FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -1523.22,
+     173.48,
+     65.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.64703
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters, receipts, a permit",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY5C27311E20PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5C27311E20PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -1181.78,
+     140.01,
+     -46.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.09733
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY634FE34C58PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY634FE34C58PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -474.52,
+     154.55,
+     -52.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08797
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pail, rope, a sack of salt",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY77FC3F04ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY77FC3F04ACPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -784.08,
+     -209.35,
+     54.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83633
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stores",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY86F76491B0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY86F76491B0PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -1551.22,
+     162.18,
+     -5.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.29338
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY8857BF1008PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8857BF1008PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -1538.04,
+     167.44,
+     64.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters, receipts, a permit",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY8B07E2A8C8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8B07E2A8C8PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -801.58,
+     -207.23,
+     54.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38603
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stores",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAY9A851574B7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9A851574B7PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -1560.44,
+     171.64,
+     64.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.86891
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters, receipts, a permit",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYA371021269PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA371021269PLACE",
+    "base": "ArgoniaOwn.esp:0F0034",
+    "kind": "static",
+    "pos": [
+     -785.43,
+     -208.68,
+     35.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00089
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYAABD2BF272PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAABD2BF272PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -1201.37,
+     139.82,
+     -3.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27842
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYBC941600CBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBC941600CBPLACE",
+    "base": "Skyrim.esm:0F2013",
+    "kind": "clutter",
+    "pos": [
+     -1224.65,
+     135.06,
+     -2.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00188
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYC026643F86PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC026643F86PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -1219.75,
+     139.36,
+     -46.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01879
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYCCE507FFCAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCCE507FFCAPLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -1538.67,
+     160.79,
+     -7.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34455
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYE1384DAC7CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE1384DAC7CPLACE",
+    "base": "ArgoniaOwn.esp:0F7065",
+    "kind": "static",
+    "pos": [
+     -176.78,
+     -122.53,
+     106.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71209
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYE25D53E03EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE25D53E03EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -770.07,
+     -204.46,
+     54.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.38062
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stores",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WatchCellar",
+   "id": "LAYEC3B5001C6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEC3B5001C6PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -1579.97,
+     158.69,
+     -7.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23941
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC1265E8DDPLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -1257.5,
+     169.53,
+     38.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung in front of what matters: nobody searches long beside it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3D8412F0B0PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -1225.79,
+     169.6,
+     37.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the same, a day older",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18D1D9F664PLACE",
+    "base": "ArgoniaOwn.esp:0F004C",
+    "kind": "static",
+    "pos": [
+     -1145.76,
+     170.48,
+     99.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "resin that never saw the weighing house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY04380F570DPLACE",
+    "base": "ArgoniaOwn.esp:0F004C",
+    "kind": "static",
+    "pos": [
+     -1115.52,
+     170.48,
+     99.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second of them, for the night boat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY634FE34C58PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -471.45,
+     152.62,
+     -70.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75944
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pail, rope, a sack of salt",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC026643F86PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -1219.75,
+     140.64,
+     -46.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19024
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5C27311E20PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -1185.81,
+     140.27,
+     -46.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0119
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBC941600CBPLACE",
+    "base": "Skyrim.esm:0F2014",
+    "kind": "clutter",
+    "pos": [
+     -1224.65,
+     133.52,
+     -3.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27842
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAABD2BF272PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -1201.41,
+     139.89,
+     -3.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.09211
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jars sealed with wax, bottles, a tusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0FED61D9E1PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     -1576.45,
+     157.99,
+     -4.82
+    ],
+    "rot": [
+     4.6978,
+     5.41447,
+     3.16251
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCCE507FFCAPLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -1544.97,
+     157.99,
+     -7.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34455
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9AC787A9C1PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -1538.67,
+     158.69,
+     -7.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72896
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ledger, a quill, coin in piles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WatchCellar",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8857BF1008PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     -1539.44,
+     167.44,
+     66.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WatchCellar",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters, receipts, a permit",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:00Z"
+  }
+ ]
+}

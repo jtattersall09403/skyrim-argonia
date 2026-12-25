@@ -161,13 +161,14 @@ STORY = json.loads((PLACING / "story.json").read_text())
 def test_what_the_builders_words_name_is_what_lies_there():
     from tools.places.placing.furnish import told
     got, none = told("harness laid open for mending: two knives, a boot, brass buckles in a dish", STORY, {"plate": ["a"], "bowl": ["b"]})
-    assert got == [STORY["things"]["knife"], STORY["things"]["boot"], ["plate", "bowl"]] and none == ["harness", "buckle"]
+    assert got == [STORY["things"]["harness"], STORY["things"]["knife"], STORY["things"]["boot"], ["plate", "bowl"]] and none == ["buckle"]
     assert told("what is left of the week", STORY, {}) == ([], [])
 
 
 def test_a_thing_whose_role_the_palette_lacks_is_said_to_be_lacking():
     from tools.places.placing.furnish import told
-    assert told("a rope", STORY, {}) == ([], ["rope"]) and told("a rope", STORY, {"rope": "ware:RopeCoil"}) == ([["rope"]], [])
+    assert told("a herb", STORY, {}) == ([], ["herb"]) and told("a herb", STORY, {"herbs": "Skyrim.esm:034D2D"}) == ([["herbs"]], [])
+    assert told("a rope", STORY, {}) == ([["Skyrim.esm:0800E4"]], [])        # nobody holds a loose rope: strips of leather lie there
 
 
 def test_the_story_table_says_a_word_once_and_no_piece_of_ours():

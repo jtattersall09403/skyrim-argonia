@@ -663,7 +663,7 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         """The roles this kind lies there with, the trade's own first, until there are enough shapes that no top is one
         thing over and over; only what the top has the depth for."""
         got: list = []
-        for q in [*(kind.get(where) or ()), *([table["own"]["any"]] if kind.get(where) and where in ("top", "boards", "counter") else ())]:
+        for q in [*(kind.get(where) or ()), *([table["own"]["any"]] if kind.get(where) and not kind.get("alone") and where in ("top", "boards", "counter") else ())]:
             n = len(dict.fromkeys(b for v in got for b in shapes[v]))
             if enough(n, kind is kinds["for sale"], got):
                 break
@@ -707,6 +707,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         run = room.things.get(r["id"])
         at = w.get("on") or w.get("in") if run is None else r["id"]
         kind, much = kinds.get(r.get("goods")), table["amounts"].get(r.get("amount", "some"))
+        if kind is not None and much is not None and at not in room.things and any(q["id"] == at for q in furnish["things"]):
+            odd.append(f"{r['id']}: '{at}', which it lies on, was left out")
+            continue
         if kind is None or much is None or (at not in room.things and at not in room.parts):
             odd.append(f"{r['id']}: goods are one of {', '.join(table['kinds'])}; few, some or full; on a thing or in a part")
             continue
@@ -916,7 +919,10 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
-    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list(scene.stairs(record).values()))
+    from .geom import Rays
+    bears = Rays(np.asarray(sp.scene.fabric_solid)) if sp.scene.fabric_solid is not None else None
+    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list(scene.stairs(record).values()),
+                           solid=bears and (lambda o, d, limit: bears.cast(o, d, limit)[0]))
     if sp.scene.panes is not None and len(sp.scene.panes):
         glass = np.asarray(sp.scene.fabric)[np.flatnonzero(sp.scene.panes)]
         tops = [b for b in tops if not shelving.in_a_window(b, glass)]
