@@ -1799,6 +1799,152 @@
     "fill:words",
     "person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
    ]
+  },
+  {
+   "ref": "LAYC760A5420APLACE",
+   "space": "ApothecaryStores",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "tsonac.household.QuarryBunks",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J"
+   ]
+  },
+  {
+   "ref": "LAY555BAFF087PLACE",
+   "space": "ListeningRoom",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.DreamLodgings",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
+   ]
+  },
+  {
+   "ref": "LAY3D90EA6E21PLACE",
+   "space": "MasonWest",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonWest",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
+   ]
+  },
+  {
+   "ref": "LAY8E29B542B5PLACE",
+   "space": "MasonWest",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonWest",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
+   ]
+  },
+  {
+   "ref": "LAY84520FBAF0PLACE",
+   "space": "Xanmeer",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonEast",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
+   ]
+  },
+  {
+   "ref": "LAY9A73487569PLACE",
+   "space": "Xanmeer",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonEast",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
+   ]
+  },
+  {
+   "ref": "LAYCC14835686PLACE",
+   "space": "Xanmeer",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonEast",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
+   ]
+  },
+  {
+   "ref": "LAYCEFDF8A72DPLACE",
+   "space": "Xanmeer",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonEast",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
+   ]
+  },
+  {
+   "ref": "LAYFBFB41129DPLACE",
+   "space": "Xanmeer",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MasonEast",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
+   ]
   }
  ],
  "loose": [

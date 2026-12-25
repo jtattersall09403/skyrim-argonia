@@ -956,7 +956,6 @@
    "room": "ListeningRoom",
    "use": "temple",
    "whose": "tsonac-elders",
-   "whose_owed": "a dream-reader's bone bowl and incense beside the mats, with the next furnishing of the room",
    "gives": [
     {
      "kind": "treasure",
