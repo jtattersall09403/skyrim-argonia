@@ -28,6 +28,8 @@ SAME = 2              # of one word in one room; STORES may be three
 STORES = ("store barrel", "crate", "sack", "tied sack", "deep basket")
 SHOW = ("painting", "tapestry", "small hanging", "mirror", "woven panel", "woven star", "feather hanging", "flat basket", "wall map")
 CELL = 0.05
+SHUT = 6                 # cells of a thing's ground on a way or in a doorway: more than the proof's own shift puts right
+SET_BACK = 0.35          # m: a wall over its dado stands no further back than this from the dado's face
 MARGIN = 0.03         # over the middle of its kind, as a share of floor and of wall: what the proof takes out again
 REACH = 0.45          # m from a wall: what is there uses it (density.NEAR)
 
@@ -37,20 +39,37 @@ class Ground:
     """The floor of each level, what is taken of it, and whether every spot people use is still come to when one more thing stands."""
 
     def __init__(self, sp, room):
-        from .space import _way_at, _ways
+        from .space import WAY, _way_at, _ways
         self.sp, self.ways, self.way_at = sp, _ways, _way_at
         sp.shuts_off([])          # reads the levels
         self.levels = []
         for g in sp._ground:
-            self.levels.append(dict(z=g["z"], org=g["org"], floor=g["m"], taken=np.zeros(g["m"].shape, bool), high=np.zeros(g["m"].shape, bool), no=np.zeros(g["m"].shape, bool), spots=dict(g["spots"])))
+            self.levels.append(dict(z=g["z"], org=g["org"], floor=g["m"], taken=np.zeros(g["m"].shape, bool), high=np.zeros(g["m"].shape, bool), no=np.zeros(g["m"].shape, bool), shut=np.zeros(g["m"].shape, bool), spots=dict(g["spots"])))
         for k in sp.kept:
             for lv in self.levels:
                 if k.kind != "reserve" and k.centre[2] - k.half[2] < lv["z"] + 1.0 and k.centre[2] + k.half[2] > lv["z"] + 0.1:
                     a = np.radians(k.yaw)
                     c, s = np.cos(a), np.sin(a)
-                    lv["no"] |= self.cells(lv, [[k.centre[0] + x * k.half[0] * c - y * k.half[1] * s, k.centre[1] + x * k.half[0] * s + y * k.half[1] * c] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+                    box = self.cells(lv, [[k.centre[0] + x * k.half[0] * c - y * k.half[1] * s, k.centre[1] + x * k.half[0] * s + y * k.half[1] * c] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+                    lv["no"] |= box
+                    if k.kind not in ("access", "view"):
+                        lv["shut"] |= box
+        for _label, a, b, z in sp.scene.ways:          # a stair's foot and head, a doorway: what the proof keeps clear of furniture (Space.in_way)
+            for lv in self.levels:
+                if abs(lv["z"] - z) < 0.4:
+                    way = self.near(lv, a, b, WAY)
+                    lv["no"] |= way
+                    lv["shut"] |= way
         for t in room.things.values():
             self.stand(t, person=True)
+
+    def near(self, lv, a, b, r: float) -> np.ndarray:
+        """The cells of a level within `r` of the line from a to b in plan."""
+        i, j = np.indices(lv["floor"].shape)
+        q = np.stack([i, j], -1) * CELL + CELL / 2 + (np.asarray(lv["org"]) * CELL + self.sp.survey.lo[:2])
+        a, d = np.asarray(a[:2], float), np.asarray(b[:2], float) - np.asarray(a[:2], float)
+        u = np.clip(((q - a) @ d) / max(float(d @ d), 1e-9), 0.0, 1.0)
+        return np.linalg.norm(q - a - u[..., None] * d, axis=-1) <= r
 
     def cells(self, lv, ring) -> np.ndarray:
         """The cells of a level under a plan outline."""
@@ -88,7 +107,10 @@ class Ground:
             lv["high"] |= self.under(lv, t, 0.05, 2.4)
         if lv is None or t.on is not None or t.piece["kind"] in ("hung", "over", "rug", "small") or abs(lv["z"] - t.pose[2]) > 0.4:
             return
-        lv["taken"] |= self.under(lv, t)
+        c = self.under(lv, t)
+        if person and int((c & lv["shut"]).sum()) >= SHUT:       # the proof will not leave it there: its ground is still to be filled
+            return
+        lv["taken"] |= c
         u = self.user(lv, t)
         if u is not None:
             lab = self.ways(lv["floor"] & ~lv["taken"])
@@ -127,6 +149,11 @@ class Ground:
             start = self.start(lab, lv)
             lv["open"] = ((now, len(lv["spots"])), [k for k, c in lv["spots"].items() if start and self.way_at(lab, c) == start])
         return lv["open"][1]
+
+    def in_the_way(self, t) -> bool:
+        """Whether a hung thing deep enough to walk into, a shelf, is over a way."""
+        lv = max((q for q in self.levels if q["z"] < t.pose[2]), key=lambda q: q["z"], default=None)
+        return lv is not None and min(t.piece["size"][:2]) > 0.12 and bool((self.under(lv, t) & lv["shut"]).any())
 
     def takes(self, t) -> bool:
         """Whether the thing stands on bare floor of the room, in nobody's place, with every spot still come to and its own user's too."""
@@ -197,6 +224,18 @@ def read(sp, face) -> list:
     return out
 
 
+def rises(sp, face) -> bool:
+    """Whether a wall goes on up over its foot to where things hang. The survey's height is that of the lowest flush part, so a
+    wall with a dado, set back over it, is read there as high as the dado."""
+    if face.height >= 1.6:
+        return True
+    a, t, n = np.asarray(face.a, float), np.asarray(face.tan, float), np.asarray(face.into, float)
+    us = np.arange(STEP / 2, face.length, STEP)
+    o = np.array([[*(a + t * u + n * BEFORE), face.floor + z] for u in us for z in (BAND[0], sum(BAND) / 2, BAND[1])])
+    far = sp.fab_rays.cast(o, (-n[0], -n[1], 0.0), 3.0)[0].reshape(len(us), 3) - BEFORE
+    return bool((far < SET_BACK).all(1).sum() * STEP >= LEAST)
+
+
 def windows(sp, face) -> list:
     """[(from, to, sill)] of the panes in a wall, along it and over its floor."""
     if sp.scene.panes is None or not sp.scene.panes.any():
@@ -251,7 +290,7 @@ class Composer:
         self.culture, self.wealth = culture, wealth
         self.stand_words, self.hang_words, self.over_words = words(kind, culture, wealth, trade)
         self.ground = Ground(sp, room)
-        faces = [f for f in sp.survey.faces if not f.low and f.length >= LEAST and f.height >= 1.6 and any(abs(f.floor - lv["z"]) < 0.4 for lv in self.ground.levels)]
+        faces = [f for f in sp.survey.faces if not f.low and f.length >= LEAST and any(abs(f.floor - lv["z"]) < 0.4 for lv in self.ground.levels) and rises(sp, f)]
         self.faces = faces
         self.bays = [b for f in faces for b in read(sp, f)]
         self.win = {id(f): windows(sp, f) for f in faces}
@@ -289,14 +328,23 @@ class Composer:
     def stand(self, covered: float, used: float) -> None:
         """Stores, shelves and small furniture at the foot of the walls until as much of the floor and of the walls is
         taken as in Skyrim's rooms of its kind, or nothing more has a place."""
-        turn, idle = 0, 0
-        while idle < len(self.stand_words):
+        turn = 0
+        while True:
             c, u = self.ground.full(self.faces)
             if c >= covered and u >= used:
                 return
-            word = self.stand_words[turn % len(self.stand_words)]
-            turn += 1
-            idle = 0 if self.foot(word) is not None else idle + 1
+            # the walls are lined and the floor still bare: what covers most of it first, not one more basket
+            said = self.stand_words if u < used else sorted(self.stand_words, key=lambda w: -self.covers(w))
+            order = [*said[turn % len(said):], *said[:turn % len(said)]] if u < used else said
+            got = next((n for n, w in enumerate(order) if self.foot(w) is not None), None)
+            if got is None:
+                return
+            turn += got + 1
+
+    def covers(self, word: str) -> float:
+        """How much floor a piece takes, in m2."""
+        q = self.room.pieces.get(word)
+        return q["size"][0] * q["size"][1] if q else 0.0
 
     def foot(self, word: str):
         piece = self.room.pieces.get(word)
@@ -467,7 +515,7 @@ class Composer:
             for _s, g in sorted(tried, key=lambda q: q[0]):
                 rows = [dict(id=f"more-{w.replace(' ', '-')}-{len(self.out) + i + 1}", piece=w, role="light" if w == "wall candle" else "dressing", why="on the wall", more=True, put={"hung": "wall"}) for i, w in enumerate(g)]
                 got = self.over(b, rows, WIDE[0] * 0.8, 0.18 if "wall candle" in g and len(g) == 3 else GAP)
-                if got and not any(self.meets(t) for t in got):
+                if got and not any(self.meets(t) or self.ground.in_the_way(t) for t in got):
                     for t, r in zip(got, rows):
                         self.keep(t, r)
                     lead = g[len(g) // 2]

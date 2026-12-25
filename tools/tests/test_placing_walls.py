@@ -30,7 +30,7 @@ def piece(w, d, h, kind):
 class Room:
     pass
 
-sp = Space(scene.synthetic(A['shell'], {}, {'arrival': [0.0, -2.0, 0.0]}))
+sp = Space(scene.synthetic(A['shell'], {}, {'arrival': [0.0, -2.0, 0.0]}, ways=[('the foot of stair s', [-2.0, 2.2], [-1.0, 2.2], 0.0)] if 'stair' in A else ()))
 r = Room()
 r.pieces = {'chest of drawers': piece(1.2, 0.5, 0.95, 'container'), 'tapestry': piece(1.38, 0.02, 1.2, 'hung'), 'small hanging': piece(0.62, 0.02, 1.0, 'hung'), 'store barrel': piece(0.6, 0.6, 0.9, 'container'), 'tied sack': piece(0.5, 0.4, 0.6, 'store')}
 first = dict(id='drawers', piece='chest of drawers', put={'against': 'n'})
@@ -44,7 +44,7 @@ c.floor = 30
 c.stand(0.14, 0.4)
 c.again()
 c.hang(2)
-out = dict(rows=[q['id'] for q in c.out], things={i: dict(at=t.pose, kind=t.piece['kind'], word=t.row['piece'], size=t.piece['size'], mid=[float(v) for v in t.middle()]) for i, t in r.things.items()}, bays=[[b.width, b.first] for b in c.bays])
+out = dict(rows=[q['id'] for q in c.out], things={i: dict(at=t.pose, kind=t.piece['kind'], word=t.row['piece'], size=t.piece['size'], mid=[float(v) for v in t.middle()]) for i, t in r.things.items()}, bays=[[b.width, b.first] for b in c.bays], walls=[f.height for f in c.faces])
 """
 
 
@@ -63,6 +63,25 @@ def test_the_foot_of_a_wall_is_filled_with_every_way_left_open(tmp_path):
         assert min(3 - abs(x), 2.5 - abs(y)) < 0.45, t            # against a wall
         assert np.hypot(x, y + 2.0) > 0.5, t                       # and never where a visitor comes in
     assert max(sum(t["word"] == w for t in stood.values()) for w in {t["word"] for t in stood.values()}) <= 3
+
+
+@needs_kit
+def test_a_wall_set_back_over_its_dado_is_a_wall(tmp_path):
+    """A closing shell's walls stand 6 cm behind the face of their dado: the survey gives them the dado's height."""
+    dado = np.concatenate([box(-3.0, 2.44, 0.0, 3.0, 2.5, 0.8), box(-3.0, -2.5, 0.0, -2.94, 2.5, 0.8), box(2.94, -2.5, 0.0, 3.0, 2.5, 0.8)])
+    got = kit_eval(tmp_path, CODE, shell=np.concatenate([room(6.0, 5.0), dado]), his=np.array(0))
+    assert min(got["walls"]) < 1.6 and len(got["walls"]) >= 4 and got["bays"], got["walls"]
+    assert any(t["kind"] in ("store", "container") and i != "drawers" for i, t in got["things"].items())
+
+
+@needs_kit
+def test_nothing_is_added_at_a_stairs_foot_nor_counted_there(tmp_path):
+    got = kit_eval(tmp_path, CODE, shell=shell(), his=np.array(0), stair=np.array(1))
+    added = [t for i, t in got["things"].items() if t["kind"] in ("store", "container") and i != "drawers"]
+    assert added
+    for t in added:
+        x, y = t["mid"]
+        assert np.hypot(max(-2.0 - x, x + 1.0, 0.0), y - 2.2) > 0.6 + min(t["size"][:2]) / 2 - 0.1, t
 
 
 @needs_kit

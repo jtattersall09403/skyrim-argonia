@@ -139,7 +139,10 @@ and the people's beds are given again (`place-npcs`).
 `newworld/sources/life/skyrim_rooms.json` (read from Skyrim's cells by `placing/density.py`). The builder stands the main
 furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
 house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
-two of a word, three of a barrel, crate or sack in a shop, a store or an inn, and leaves out what the proof refuses.
+two of a word, three of a barrel, crate or sack in a shop, a store or an inn. What stands on a way, in a doorway or at a
+stair's foot counts for nothing, since the proof leaves it out; once the walls are lined and the floor is still bare, what
+covers most floor comes first. The figures are read after the first two rooms of a batch, before the rest run: several of one
+kind short together are the run's own fault, cured there and never room by room.
 A place's rooms are held to the figures by one table; its first line is the place's per cent, written into its STATE.md:
 
     ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
@@ -152,7 +155,7 @@ and what is short; then run that room again. A cave, a mine, a ruin or a wreck i
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
 [wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in
 `newworld/sources/life/skyrim_walls.json`). A wall is read as bays: flat stretches between posts, windows, doors and
-corners. What stands at its foot carries it, as in Skyrim, where one bay in twenty has something hung:
+corners, at the height things hang, so a wall set back over its dado is one like any other. What stands at its foot carries it, as in Skyrim, where one bay in twenty has something hung:
 
 - *the foot*: a wide piece on the middle of a free stretch, a narrow one in a corner or beside what stands there, none
   across a window or in a way; the wall a visitor sees first is served first;
