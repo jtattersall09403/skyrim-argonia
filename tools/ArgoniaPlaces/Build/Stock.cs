@@ -23,7 +23,7 @@ static class Stock
         if (stock.TryGetProperty("keys", out var keys))
             foreach (var k in keys.EnumerateArray())
             {
-                var t = People.Cache.Resolve<IKeyGetter>(ctx.Link(k.GetProperty("from").GetString()!));
+                var t = Source<IKeyGetter>(ctx, ctx.Link(k.GetProperty("from").GetString()!), "a key");
                 var o = (Key)t.Duplicate(C.Fk(k.GetProperty("fk").GetString()!));
                 o.EditorID = k.GetProperty("edid").GetString();
                 o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, k.GetProperty("name").GetString()!);
@@ -35,7 +35,7 @@ static class Stock
         if (stock.TryGetProperty("notes", out var papers) && papers.ValueKind == JsonValueKind.Array)
             foreach (var k in papers.EnumerateArray().Where(k => k.ValueKind == JsonValueKind.Object))
             {
-                var o = (Book)People.Cache.Resolve<IBookGetter>(ctx.Link(k.GetProperty("from").GetString()!)).Duplicate(C.Fk(k.GetProperty("fk").GetString()!));
+                var o = (Book)Source<IBookGetter>(ctx, ctx.Link(k.GetProperty("from").GetString()!), "a book").Duplicate(C.Fk(k.GetProperty("fk").GetString()!));
                 o.EditorID = k.GetProperty("edid").GetString();
                 o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, k.GetProperty("name").GetString()!);
                 o.BookText = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, k.GetProperty("text").GetString()!);
@@ -46,9 +46,7 @@ static class Stock
         foreach (var c in stock.GetProperty("containers").EnumerateArray())
         {
             var from = ctx.Link(c.GetProperty("from").GetString()!);
-            IContainerGetter src = from.ModKey == ctx.Mod.ModKey
-                ? (ctx.Fc.Copies.TryGetValue(from, out var own) && own is IContainerGetter oc ? oc : throw new InvalidDataException($"stock: {C.Key(from)} is not a container"))
-                : People.Cache.Resolve<IContainerGetter>(from);
+            var src = Source<IContainerGetter>(ctx, from, "a container");
             if (src is Container copied && People.HoldsLevelled(copied.Items))
                 People.Flatten(copied.Items);  // our copy of a foreign container keeps no levelled list (0035)
             var o = (Container)src.Duplicate(C.Fk(c.GetProperty("fk").GetString()!));
@@ -65,9 +63,7 @@ static class Stock
             foreach (var d in named.EnumerateArray())
             {
                 var from = ctx.Link(d.GetProperty("from").GetString()!);
-                IDoorGetter src = from.ModKey == ctx.Mod.ModKey
-                    ? (ctx.Fc.Copies.TryGetValue(from, out var own) && own is IDoorGetter od ? od : throw new InvalidDataException($"stock: {C.Key(from)} is not a door"))
-                    : People.Cache.Resolve<IDoorGetter>(from);
+                var src = Source<IDoorGetter>(ctx, from, "a door");
                 var o = (Door)src.Duplicate(C.Fk(d.GetProperty("fk").GetString()!));
                 o.EditorID = d.GetProperty("edid").GetString();
                 o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, d.GetProperty("name").GetString()!);
@@ -79,7 +75,7 @@ static class Stock
         if (stock.TryGetProperty("named", out var things))
             foreach (var d in things.EnumerateArray())
             {
-                var o = (Armor)People.Cache.Resolve<IArmorGetter>(ctx.Link(d.GetProperty("from").GetString()!)).Duplicate(C.Fk(d.GetProperty("fk").GetString()!));
+                var o = (Armor)Source<IArmorGetter>(ctx, ctx.Link(d.GetProperty("from").GetString()!), "a piece of armour or jewellery").Duplicate(C.Fk(d.GetProperty("fk").GetString()!));
                 o.EditorID = d.GetProperty("edid").GetString();
                 o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, d.GetProperty("name").GetString()!);
                 o.VirtualMachineAdapter = null;
@@ -95,4 +91,11 @@ static class Stock
             ctx.Mod.Outfits.Add(ot);
         }
     }
+
+    // The record a copy of ours is made from: a piece of a mod that is no master of ours has been copied into this plugin
+    // first (ForeignCopy), and is read from there, since no file on disk holds that copy yet
+    static T Source<T>(Write.Ctx ctx, FormKey from, string kind) where T : class, Mutagen.Bethesda.Plugins.Records.IMajorRecordGetter =>
+        from.ModKey != ctx.Mod.ModKey ? People.Cache.Resolve<T>(from)
+        : ctx.Fc.Copies.TryGetValue(from, out var own) && own is T t ? t
+        : throw new InvalidDataException($"stock: {C.Key(from)} is not {kind}");
 }
