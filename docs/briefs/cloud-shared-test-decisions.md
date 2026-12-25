@@ -53,7 +53,9 @@ not by me: sections 4 to 9 and 12 of rulings-for-current-work and the skill plac
 
 `make land GATE_BASE=origin/main` stops at `tools/tests/test_places_variant.py`, which is red on main: it names
 `tools/places/kit_lights.py:187`, `tools/places/placing/streets.py:82` and `tooling/rulings_ledger.py:54`, none of them
-changed here. Every other test it picks was run by hand and passes.
+changed here. The other 457 tests of the files it picks were
+run by hand and pass: 124 s of processor here, of which about 18 are the slowest new test, now marked for the deploy check,
+so the set stays under the lane check's 120.
 
 ## Handed back
 
