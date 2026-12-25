@@ -1,0 +1,78 @@
+{
+ "save_id": "agent-20261225T040521",
+ "place_id": "giovesse",
+ "name": "Goods lie on what is solid",
+ "at": "2026-12-25T04:05:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "LAY12D8D9D492PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY12D8D9D492PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -23.72,
+     113.6,
+     40.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34886
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T04:05:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "LAYDBDE132B4FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDBDE132B4FPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -16.98,
+     114.8,
+     37.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.32046
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T04:05:21Z"
+  }
+ ]
+}

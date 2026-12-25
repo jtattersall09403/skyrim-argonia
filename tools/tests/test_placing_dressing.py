@@ -130,3 +130,20 @@ def test_a_hung_thing_whose_tie_is_off_the_beam_is_let_down_on_a_cord():
 def test_a_guards_widow_who_cooks_is_no_guard():
     cook = "cook of the market, a dead guard's widow"
     assert "weapon rack" not in fuller.words("inn", "", 2, cook)[0] and "weapon rack" in fuller.words("inn", "", 2, "guard of the market")[0]
+
+
+def test_a_loaf_on_a_shelf_that_is_only_drawn_falls(monkeypatch):
+    from tools.places import draft_bundle
+    from tools.places.placing import borne, hung
+    from tools.places.placing.geom import box
+
+    def slab(x0, y0, z0, x1, y1, z1):
+        return np.asarray(box(x0, y0, z0, x1, y1, z1), float).reshape(-1, 3, 3) * 70
+    shapes = {"loaf": slab(-.1, -.1, 0, .1, .1, .1), "shelf": np.concatenate([slab(-1, -.3, .97, 1, 0, 1)]), "floor": slab(-3, -3, -.1, 3, 3, 0)}
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: {k: dict(type="ALCH" if k == "loaf" else "STAT", edid=k) for k in shapes})
+    monkeypatch.setattr(borne, "solid", shapes.get)
+    monkeypatch.setattr(hung, "_reach", lambda b: 300.0)
+    stand = [dict(id="s", base="shelf", pos=[0, 0, 0]), dict(id="f", base="floor", pos=[0, 0, 0])]
+    refs = {"held": dict(base="loaf", pos=[0, -10, 70.2]), "off": dict(base="loaf", pos=[40, 12, 70.2]), "on it": dict(base="loaf", pos=[40, 12, 77.4])}
+    got = borne.falling(refs, stand)
+    assert set(got) == {"off", "on it"} and "100 cm" in got["off"]

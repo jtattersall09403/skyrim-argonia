@@ -1,0 +1,119 @@
+"""What a player can take lies on something solid: `placing borne <place> [--rooms A,B]`.
+
+A thing is drawn on what is drawn under it and the game holds it by what is solid there, and the two differ: a sill's stone is
+drawn to its front edge and is solid only from twelve units in, a basket's rim is drawn and its hollow is not solid. Nothing holds a loose thing up by
+its record either: of Skyrim's 58,089 loose things placed in Skyrim.esm, 2.1% carry Don't Havok Settle; the rest lie on
+what is solid. So each loose thing of a room is let down, by the real solid triangles, onto the solid of all else that stands there.
+"""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+DROP = 0.08        # m: a fall no player sees; a small model is solid to within this of what is drawn
+NEAR = 6.0         # m: another piece whose origin is farther off than its own reach and this bears nothing here
+GRID = 7           # rays a side over a thing's foot
+
+
+@lru_cache(maxsize=None)
+def solid(base: str):
+    """A base's solid triangles in its own units, or None."""
+    from tools.places.draft_bundle import catalogue
+    from tools.places.seat import _collision_tris
+    m = (catalogue().get(base) or {}).get("model")
+    try:
+        t = _collision_tris(m) if m else None
+    except (OSError, ValueError, KeyError, IndexError, AttributeError, SystemExit):
+        return None
+    return None if t is None or not len(t) else np.asarray(t, float).reshape(-1, 3, 3)
+
+
+def drop(thing: np.ndarray, under: np.ndarray) -> float:
+    """How far these triangles come down before they meet those (metres; inf when nothing is under them)."""
+    from .geom import Rays
+    p = thing.reshape(-1, 3)
+    lo, hi = p.min(0), p.max(0)
+    x, y = (np.linspace(lo[k] + (hi[k] - lo[k]) * 0.04, hi[k] - (hi[k] - lo[k]) * 0.04, GRID) for k in (0, 1))
+    at = np.array([[a, b] for a in x for b in y])
+    foot = Rays(thing).cast(np.column_stack((at, np.full(len(at), lo[2] - 0.05))), [0.0, 0.0, 1.0])[0] + lo[2] - 0.05
+    met = np.isfinite(foot)
+    if not met.any() or not len(under):
+        return np.inf
+    down = Rays(under).cast(np.column_stack((at[met], foot[met] + 0.05)), [0.0, 0.0, -1.0])[0] - 0.05
+    return float(down.min())
+
+
+def unborne(rows: list, only=None) -> list:
+    """[(row, how far it falls)] of the loose things of a space with nothing solid under them."""
+    from scipy.spatial import cKDTree
+
+    from tools.places import xform
+    from tools.places.draft_bundle import catalogue
+
+    from .hung import _reach
+    from .resting import LOOSE
+    cat = catalogue()
+    mine = [i for i, r in enumerate(rows) if (cat.get(r["base"]) or {}).get("type") in LOOSE and (r.get("layout") if only is None else r["id"] in only)]
+    if not mine:
+        return []
+
+    @lru_cache(maxsize=None)
+    def tris(i):
+        t = solid(rows[i]["base"])
+        if t is None:
+            return None
+        M = np.asarray(xform.matrix(rows[i]["pos"], rows[i].get("rot") or [0, 0, 0], rows[i].get("scale") or 1.0), float)
+        return ((t.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / 70).reshape(-1, 3, 3)
+    at = np.array([r["pos"] for r in rows], float) / 70
+    tree = cKDTree(at)
+    big = [i for i, r in enumerate(rows) if _reach(r["base"]) / 70 > NEAR / 2]
+    out = []
+    for i in mine:
+        t = tris(i)
+        if t is None:
+            continue
+        p = t.reshape(-1, 3)
+        lo, hi = p.min(0), p.max(0)
+        near = []
+        for k in {*tree.query_ball_point(at[i], NEAR), *big} - {i}:
+            q = tris(k)
+            if q is None:
+                continue
+            a, b = q.min(1), q.max(1)
+            q = q[((a[:, :2] < hi[:2]) & (b[:, :2] > lo[:2])).all(1) & (a[:, 2] < lo[2] + 0.1)]
+            if len(q):
+                near.append(q)
+        d = drop(t, np.concatenate(near) if near else np.zeros((0, 3, 3)))
+        if d > DROP:
+            out.append((rows[i], d))
+    return out
+
+
+def falling(refs: dict, stand: list) -> dict:
+    """{id: why} of the loose things of a run ({id: ref}) that would fall among what stands: what lay on one that goes is asked again."""
+    from tools.places.draft_bundle import catalogue
+    out: dict = {}
+    while True:
+        rows = [*(dict(r, id=f"new:{k}") for k, r in refs.items() if k not in out), *(r for r in stand if r.get("pos") and r.get("base") and not r.get("removed"))]
+        got = {r["id"][4:]: d for r, d in unborne(rows, {f"new:{k}" for k in refs})}
+        if not got:
+            return out
+        out.update({k: f"it would fall{f' {d * 100:.0f} cm' if np.isfinite(d) else ''} when the room loads: {(catalogue().get(refs[k]['base']) or {}).get('edid')} "
+                       "lies where its shelf is drawn and not solid" for k, d in got.items()})
+
+
+def main(argv: list[str]) -> int:
+    root, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", 0
+    rooms = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None
+    for f in sorted(root.glob("*/refs.jsonl")):
+        if f.parent.name == "exterior" or rooms and f.parent.name not in rooms:
+            continue
+        rows = [r for r in map(json.loads, f.read_text().splitlines()) if r.get("pos") and r.get("base") and not r.get("removed")]
+        for r, d in unborne(rows):
+            hits += 1
+            print(f"{f.parent.name} {r['id']} {r['base']} at {[round(v) for v in r['pos']]}: nothing solid is under it" + (f" for {d * 100:.0f} cm" if np.isfinite(d) else "") + f" ({r.get('why')})", flush=True)
+    print(f"{argv[0]}: {hits} loose things fall when their room loads")
+    return 1 if hits else 0
