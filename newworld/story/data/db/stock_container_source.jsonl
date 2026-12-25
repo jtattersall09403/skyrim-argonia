@@ -656,6 +656,8 @@
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E90","source_id":"cite-place-wealth-tribal-camp-m2-m68"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:09E12A","source_id":"cite-place-wealth-tribal-camp-m2-m68"}
 {"place_id":"tribal-camp-m2-m68","space_id":"exterior","ref_id":"tribal-camp-m2-m68.V59Z1SMNMX5M2Z46VTSTTTWK5Y","source_id":"cite-place-wealth-tribal-camp-m2-m68"}
+{"place_id":"tsonac","space_id":"ApothecaryStores","ref_id":"LAYCDDF012250PLACE","source_id":"cite-fill-words"}
+{"place_id":"tsonac","space_id":"ApothecaryStores","ref_id":"LAYCDDF012250PLACE","source_id":"cite-person-tsonac-b5hc6dkjqkdzefjx1f5ph6j13j"}
 {"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAY7CB55F5DACPLACE","source_id":"cite-person-tsonac-3trg2sygev16114wn2x99sbbma"}
 {"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAY7CB55F5DACPLACE","source_id":"cite-place-wealth-tsonac"}
 {"place_id":"tsonac","space_id":"CaravanHouse","ref_id":"LAYC5BFD15E58PLACE","source_id":"cite-person-tsonac-gnb2ad1retyefkrbxd73j884pf"}
@@ -705,6 +707,8 @@
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYB343BAA4ECPLACE","source_id":"cite-place-wealth-tsonac"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","source_id":"cite-person-tsonac-fdq1gd32sdqsgjxs55yn5svmfq"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","source_id":"cite-place-wealth-tsonac"}
+{"place_id":"tsonac","space_id":"ListeningRoom","ref_id":"LAY36674B57B9PLACE","source_id":"cite-fill-words"}
+{"place_id":"tsonac","space_id":"ListeningRoom","ref_id":"LAY36674B57B9PLACE","source_id":"cite-person-tsonac-4mdjgqhepg6ksbkm9pzq8ky7y3"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","source_id":"cite-place-wealth-tsonac"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","source_id":"cite-person-tsonac-x23n13jsscwtjbxff69mf81zjc"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","source_id":"cite-place-wealth-tsonac"}
@@ -755,6 +759,8 @@
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY0E8F3E65ACPLACE","source_id":"cite-place-wealth-tsonac"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY5EC7AB5CE2PLACE","source_id":"cite-person-tsonac-zhth9mtznnpp9v1372vhbe413t"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY5EC7AB5CE2PLACE","source_id":"cite-place-wealth-tsonac"}
+{"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY60EC44CEA0PLACE","source_id":"cite-fill-words"}
+{"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY60EC44CEA0PLACE","source_id":"cite-person-tsonac-exeyejmna5nj8q4pjg95e8sf2y"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAYC0AA9C2AA1PLACE","source_id":"cite-person-tsonac-zhth9mtznnpp9v1372vhbe413t"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAYC0AA9C2AA1PLACE","source_id":"cite-place-wealth-tsonac"}
 {"place_id":"tsonac","space_id":"Wheelwright","ref_id":"LAY12896832CCPLACE","source_id":"cite-person-tsonac-43ffc932henkvmtst38ger96p0"}
