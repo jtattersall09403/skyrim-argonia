@@ -31,5 +31,6 @@
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "rooms", "rows": "The mine"}]},
  {"id": "outpost-29-m66", "name": "Marshgate Watch", "owner": ["marshgate-coldbrine", "furnishing"], "kit": [
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "outside", "not": "The mine|pans|yard"}]},
- {"id": "imperial-ruin-m7-m61", "name": "Calvian Waystation", "owner": ["people", "furnishing"], "kit": []}
+ {"id": "imperial-ruin-m7-m61", "name": "Calvian Waystation", "owner": ["people", "furnishing"], "kit": []},
+ {"id": "helstrom", "name": "Helstrom", "owner": ["people", "furnishing"], "kit": []}
 ]

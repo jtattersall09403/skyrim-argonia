@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-25T18:04:46Z",
+ "at": "2026-12-25T21:18:27Z",
  "by": "the furnishing owner",
  "items": {
   "rooms": {
@@ -32,9 +32,10 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "ground": {
-   "pct": 90,
-   "why": "laid; 688 seams bare, two paving faults open (F005, F011)",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 98,
+   "why": "F005 and F011 cured, the built land check green; short: the ground beside the road to the South Watch, with the kit change. The bare wall feet are dressing, under Outside",
+   "from": "newworld/places/gideon/walk-faults.jsonl",
+   "at": "2026-12-25T19:58:46Z"
   },
   "records": {
    "pct": 100,
@@ -47,14 +48,15 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "build": {
-   "pct": 90,
-   "why": "436 spots stood on the built walking mesh; not built since its rooms were filled",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 98,
+   "why": "walking mesh green, 546 of 546 spots on it; short: the road to the South Watch (E6S6, E6S7), whose kit change is being taken in",
+   "from": "~/.argonia/jobs/pd25-chk3.log",
+   "at": "2026-12-25T19:41:24Z"
   },
   "furnishing": {
    "pct": 49,
-   "why": "30 of 61 rooms are as full as Skyrim's own rooms of their kind; the other 31 are being furnished again",
-   "at": "2026-12-25T18:04:46Z"
+   "why": "33 of 61 rooms at Skyrim's figure for their kind, in the lane's worktree; 28 left to place again, SmithyShop, Home34 and Home30 in work",
+   "at": "2026-12-25T21:18:27Z"
   },
   "routines": {
    "pct": 100,
@@ -74,9 +76,10 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "lights": {
-   "pct": 98,
-   "why": "one of 62 rooms owed: the Mansion hall, lit yellow at night and its chandelier dark (F021, F026)",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "F021 and F026 cured, the lights rule finds nothing",
+   "from": "~/.argonia/jobs/pd25-cmp.log",
+   "at": "2026-12-25T19:41:24Z"
   },
   "life": {
    "pct": 100,
@@ -84,9 +87,9 @@
    "at": "2026-12-25T14:35:23Z"
   },
   "outside": {
-   "pct": 90,
-   "why": "looked at with the real models at seven places by day (quay, arena, castle and coach gates, market, spice court, ruined garden): nothing broken; the kit log's 70 for cost and 80 for the owed second look were the only marks under 90",
-   "at": "2026-12-25T13:55:07Z"
+   "pct": 48,
+   "why": "7 of 104 streets and yards are dressed to Skyrim's figure (7); the buildings themselves are at 90; the figure is the mean of the two",
+   "at": "2026-12-25T21:17:33Z"
   }
  }
 }

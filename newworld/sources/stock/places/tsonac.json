@@ -2209,6 +2209,36 @@
     "fill:words",
     "person:tsonac.GNB2AD1RETYEFKRBXD73J884PF"
    ]
+  },
+  {
+   "ref": "LAY43B578DBB6PLACE",
+   "space": "SmokeHouse",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.HuntersHouse",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.K46QHX3HH2KB3P46H91BPPM0BA"
+   ]
+  },
+  {
+   "ref": "LAYB54D5AC08EPLACE",
+   "space": "SmokeHouse",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.HuntersHouse",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.K46QHX3HH2KB3P46H91BPPM0BA"
+   ]
   }
  ],
  "loose": [
@@ -2597,14 +2627,6 @@
    "why": "laid out by the furnishing run: the book this room gives whoever reads it"
   },
   {
-   "id": "LAY33CEC89D18PLACE",
-   "space": "MarketHomes",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_faction": "tsonac.household.MarketHomes2",
-   "why": "laid out by the furnishing run: household"
-  },
-  {
    "id": "LAY702619A9F1PLACE",
    "space": "MarketHomes",
    "item": "King of the Murkmire.esp:0B7A9B",
@@ -2613,7 +2635,47 @@
    "why": "laid out by the furnishing run: household"
   },
   {
+   "id": "LAY71EDD28FA0PLACE",
+   "space": "MarketHomes",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "tsonac.household.MarketHomes2",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY73AE0EC5B5PLACE",
+   "space": "MarketHomes",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "tsonac.household.MarketHomes2",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
    "id": "LAY812F261D66PLACE",
+   "space": "MarketHomes",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "tsonac.household.MarketHomes2",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAYAA2FF72BF1PLACE",
+   "space": "MarketHomes",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "tsonac.household.MarketHomes2",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAYB761C7C198PLACE",
+   "space": "MarketHomes",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "tsonac.household.MarketHomes2",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAYCD64A45649PLACE",
    "space": "MarketHomes",
    "item": "King of the Murkmire.esp:19DFC9",
    "count": 1,

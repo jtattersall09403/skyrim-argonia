@@ -1,22 +1,22 @@
 {
  "place": "thorn",
- "at": "2026-12-25T17:29:42Z",
+ "at": "2026-12-25T21:54:07Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 92,
-   "why": "at the kit's 8f77cb66 on main (d0b351b84c); the kit's 4939d1f4 being taken",
-   "at": "2026-12-25T07:38:23Z"
+   "why": "the cured outside (kit 4939d1f4) with its water, shores and dressing on the branch; read at 92 before the last cures, not read again",
+   "at": "2026-12-25T21:19:50Z"
   },
   "rooms": {
-   "pct": 88,
-   "why": "86 of 87 rooms at the kit's newest; 20 of them read as broken wait for their cure, Canal04_1 for its stair",
-   "at": "2026-12-25T01:23:53Z"
+   "pct": 89,
+   "why": "87 of 87 rooms on the kit's cured shells; 32 looked at since, none broken; 55 still to look at",
+   "at": "2026-12-25T21:19:50Z"
   },
   "furnishing": {
    "pct": 83,
-   "why": "81 of 87 rooms furnished, 65 of them placed again on the closing shells; the rest are running",
-   "at": "2026-12-25T17:29:42Z"
+   "why": "81 of 87 rooms at Skyrim's figure for their kind; TwoLanternsReturn1, Canal22, Canal23 and the granary to be filled; rooms not yet all read cold",
+   "at": "2026-12-25T21:54:07Z"
   },
   "people": {
    "pct": 100,
@@ -35,14 +35,13 @@
   },
   "quests": {
    "pct": 95,
-   "why": "the boatman and his bench for main quest 7",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:17",
-   "at": "2026-12-24T21:01:58Z"
+   "why": "main quest 7's boatman and bench stand, every quest promise passes; still to be read back in the game file",
+   "at": "2026-12-25T21:19:50Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "city ground on main; the thin strips at the water are cured with the fort's landing",
-   "at": "2026-12-25T15:16:45Z"
+   "pct": 99,
+   "why": "0 cliffs, 0 crests, no shore that runs as a stair or a saw but one looked at and accepted; seat and ways clean; one arrival turned",
+   "at": "2026-12-25T21:33:10Z"
   },
   "records": {
    "pct": 100,
@@ -55,19 +54,19 @@
    "at": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 80,
-   "why": "the plan builds; the game file is not written until the fort's shared ground lands",
-   "at": "2026-12-25T16:17:24Z"
+   "pct": 85,
+   "why": "the game file with its walking mesh was written 19:22Z for Thorn and the fort; the shores and idle spots since need one more; its built checks not read",
+   "at": "2026-12-25T21:19:50Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "every day and bed whole, starts staggered; no idle spots yet",
-   "at": "2026-12-25T16:17:24Z"
+   "pct": 95,
+   "why": "all 155 have day and bed; idle spots written: 131 of 131 out of doors, 271 of 302 in 76 rooms; 3 stilt rooms have no free floor for one",
+   "at": "2026-12-25T21:19:50Z"
   },
   "services": {
    "pct": 99,
-   "why": "all services stand; the Gallery House's sale is written and planned, not yet read back: the game file is not written until the fort's shared ground lands",
-   "at": "2026-12-25T16:17:12Z"
+   "why": "all stand; the Gallery House's sale still to be read back in the game file written 19:22Z",
+   "at": "2026-12-25T21:19:50Z"
   },
   "doors": {
    "pct": 100,
@@ -75,9 +74,14 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 0,
-   "why": "the idle spots and sounds are written after the first build that holds the fort's new ground; a trial run stood them on yesterday's mesh and was taken out",
-   "at": "2026-12-25T16:17:24Z"
+   "pct": 80,
+   "why": "0 faults by the life check; 12 sounds and the glow bugs at the Hist placed; not yet read in the game file",
+   "at": "2026-12-25T21:19:50Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "the whole check of 21:26Z: no light finding in any room or street",
+   "at": "2026-12-25T21:27:00Z"
   }
  }
 }

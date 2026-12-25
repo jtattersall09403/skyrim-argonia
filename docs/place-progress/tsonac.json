@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T21:17:37Z",
- "by": "Tsonac and farm rooms",
+ "at": "2026-12-25T21:50:36Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 97,
@@ -39,9 +39,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "ground": {
-   "pct": 100,
-   "why": "12 crests and 4 strips at the water worn down, plants laid again, 0 left (4a92ccd1d8)",
-   "at": "2026-12-25T14:16:59Z"
+   "pct": 95,
+   "why": "a cold reading of the shore stills (25 December) found small square steps left at the rope bridge and a rock that hangs over the water under the terrace; being cured",
+   "at": "2026-12-25T21:46:25Z"
   },
   "records": {
    "pct": 100,
@@ -61,9 +61,9 @@
    "at": "2026-12-25T21:17:37Z"
   },
   "furnishing": {
-   "pct": 78,
-   "why": "21 of 27 rooms are as full as Skyrim's own rooms of their kind; six are being placed again: the Xanmeer, the carvers' yard, the cart store, the market homes, the cook row and the smoke house",
-   "at": "2026-12-25T18:04:46Z"
+   "pct": 86,
+   "why": "26 of 27 rooms at Skyrim's figure for their kind; CarversYard, CookRow and the Xanmeer, all authored",
+   "at": "2026-12-25T21:50:36Z"
   },
   "routines": {
    "pct": 100,

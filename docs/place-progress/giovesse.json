@@ -1,6 +1,6 @@
 {
  "place": "giovesse",
- "at": "2026-12-25T18:04:46Z",
+ "at": "2026-12-25T21:18:27Z",
  "by": "the furnishing owner",
  "items": {
   "rooms": {
@@ -10,9 +10,9 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "furnishing": {
-   "pct": 50,
-   "why": "2 of 4 rooms are as full as Skyrim's own rooms of their kind; the old prison and one lean-to are to be furnished again",
-   "at": "2026-12-25T18:04:46Z"
+   "pct": 89,
+   "why": "4 of 4 rooms at Skyrim's figure, placed and proven in the lane's worktree; left: their stills read cold, one bed's fault, landing",
+   "at": "2026-12-25T21:18:27Z"
   },
   "people": {
    "pct": 100,
@@ -49,9 +49,10 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "build": {
-   "pct": 90,
-   "why": "its checks found no problem on 23 December; not built since its outshuts were furnished",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "walking mesh and built checks green: streets, parity, footing and people on build 13, the other 23 on build 12",
+   "from": "~/.argonia/jobs/pd25-chk3.log",
+   "at": "2026-12-25T19:41:24Z"
   },
   "law": {
    "none": true,

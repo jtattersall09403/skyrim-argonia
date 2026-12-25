@@ -2,21 +2,82 @@
  "place": "mine-28-m65",
  "items": {
   "people": {
-   "pct": 70,
-   "why": "nine people written in the people source; beds and days wait for its rooms' intake",
-   "at": "2026-12-25T05:01:14Z"
+   "pct": 95,
+   "why": "nine people whole, each with a bed, a day and a spot of their own; the spots are read on the walking mesh in the next build",
+   "at": "2026-12-25T16:10:56Z"
   },
   "talk": {
-   "pct": 85,
-   "why": "all nine and the shared answers, lints 0; lands with the people source, hours checked when their days are laid",
-   "at": "2026-12-25T05:01:14Z"
+   "pct": 100,
+   "why": "all nine and the shared answers, checks at 0",
+   "at": "2026-12-25T16:10:56Z"
   },
   "law": {
    "none": true,
-   "why": "nobody keeps the peace here: no guard who answers to a ruler, so no sentence",
-   "at": "2026-12-25T05:01:14Z"
+   "why": "nobody holds the peace here: no jail, a wrong is worked off in the pans",
+   "at": "2026-12-25T06:20:56Z"
+  },
+  "outside": {
+   "pct": 90,
+   "why": "kit's own count, taken in",
+   "at": "2026-12-25T12:51:14Z"
+  },
+  "rooms": {
+   "pct": 90,
+   "why": "four rooms, doors paired",
+   "at": "2026-12-25T12:51:14Z"
+  },
+  "furnishing": {
+   "pct": 95,
+   "why": "4 of 4 rooms at Skyrim's figure, stills read cold; left: reaching main with its place's lane",
+   "at": "2026-12-25T21:18:29Z"
+  },
+  "stock": {
+   "pct": 100,
+   "why": "stock.rules 0 breaks after the last placing, every container and loose thing in its refs has its row",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "quests": {
+   "pct": 100,
+   "why": "promises --check passes, needs tied to their lines",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "ground": {
+   "pct": 100,
+   "why": "seat and land rules of the fast draft check at 0 with the shaft's stair dug out; the shaft looked at whole",
+   "from": "newworld/places/mine-28-m65/STATE.md:1",
+   "at": "2026-12-25T19:15:54Z"
+  },
+  "records": {
+   "pct": 100,
+   "why": "promises --check passes, tables made again, room names given",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "build": {
+   "pct": 20,
+   "why": "planned; the whole built check waits on the processors",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "services": {
+   "none": true,
+   "why": "nobody gives a service here",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "12 load doors, every one leads to a door that leads back to it (counted on its rows); the thirteenth is a plain inner gate",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "the draft check's fast part named no light on 25 December",
+   "at": "2026-12-25T16:10:56Z"
+  },
+  "routines": {
+   "pct": 50,
+   "why": "nine whole days with beds; idle markers wait on the build; the two averaged",
+   "at": "2026-12-25T16:10:56Z"
   }
  },
- "at": "2026-12-25T05:01:14Z",
- "by": "people and talk"
+ "at": "2026-12-25T21:18:29Z",
+ "by": "the furnishing owner"
 }
