@@ -987,6 +987,33 @@ def test_no_small_job_takes_the_memory_a_waited_head_lacks_while_every_core_is_i
     assert HL.may_run(tmp_path, small, "build_db", entries, True, now)           # a brief one is gone before room is made
 
 
+def test_a_waited_job_that_fits_and_has_yet_to_look_keeps_its_room_from_a_daemon(tmp_path, monkeypatch):
+    """25 December 2026, 21:53: the check at the head fitted; the look daemons of two places that fitted too looked first
+    and took it, and it stood on."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 6.5)
+    old, new = (tmp_path / "queue" / f"1-{time.time_ns() - s * 10**9:020d}-{p}" for s, p in ((3500, 200), (1700, 201)))
+    old.write_text(json.dumps({"kind": "places draft check x", "pid": 200, "cwd": "/x", "fixed": 3.0 * HL.GB}))
+    new.write_text(json.dumps({"kind": "look daemon ysan", "pid": 201, "cwd": "/x", "fixed": 3.0 * HL.GB}))
+    monkeypatch.setattr(HL, "cpu_charged", lambda d: (8.2, []))
+    entries, now = HL._entries(tmp_path, "queue"), time.time()
+    free = HL.free_now(tmp_path, HL._entries(tmp_path, "running"))[0] / HL.GB
+    assert 3.0 < free < 6.0
+    assert HL.may_run(tmp_path, old, "places draft check x", entries, True, now)
+    assert not HL.may_run(tmp_path, new, "look daemon ysan", entries, True, now)
+    monkeypatch.setattr(HL, "mem_available", lambda: 11.0 * HL.GB)
+    assert HL.may_run(tmp_path, new, "look daemon ysan", entries, True, now)     # room for both
+
+
+def test_a_job_long_at_its_peak_is_owed_no_margin(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.0 * HL.GB)
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
+    e = {"kind": "x", "pid": 1, "est": 2.0 * HL.MARGIN * HL.GB, "held_peak": 2.0 * HL.GB, "t0": time.time() - 3000}
+    assert HL.owed({**e, "peak_at": time.time() - 60}, tmp_path) > 0.2 * HL.GB
+    assert HL.owed({**e, "peak_at": time.time() - 1200}, tmp_path) == 0.0
+    assert HL.owed({**e, "est": 5.0 * HL.GB, "peak_at": time.time() - 1200}, tmp_path) > 2.9 * HL.GB   # its kind grows further
+
+
 def test_a_never_measured_small_script_passes_a_draining_head(tmp_path, monkeypatch):
     """14:40: a 1.1 GB never-measured script waited 13 minutes behind a draining seed-forms head (its need read as
     infinite)."""

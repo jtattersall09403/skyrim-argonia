@@ -6,7 +6,7 @@ what its process tree holds, swap included), less RESERVE; and nothing starts wh
 job is charged its expected peak; a settled long-lived one (a look daemon, its scene loaded) its largest resident size
 of the last ten minutes and the margin. Waiters go by class (what the play machine waits on first), then arrival;
 when the head cannot fit, a job behind it that fits runs, the smallest first, until the head has been passed
-PASS_HEAD_S, after which freed memory is kept for it (from any job that is not brief, while every core is in use); for what the play machine waits on, and for a landing (a lane
+PASS_HEAD_S, after which freed memory is kept for it (while every core is in use, the longest waiter's from every job that is not brief); for what the play machine waits on, and for a landing (a lane
 check or a push of SMALL_GB at most), it is kept from the first second. A first-class
 job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
 memory (its whole process tree, what of it is in swap included, sampled every two seconds) is written to the kind's record when it ends.
@@ -677,6 +677,24 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # (2026-12-15 14:55: the shared test's seed, needing 3.6 GB with 7.0 free, waited 1,463 s behind a 7.6 GB head)
     if q[0][0] == ticket:
         return True
+    # while the running jobs already use every core, a start kept back idles nothing: the job that has waited its ten minutes
+    # longest has its room kept, whether it lacks memory or fits and has yet to look or to get its core. Whatever is behind it,
+    # small or a daemon, starts only in what it leaves (25 December 2026: a 2.2 GB check stood 73 minutes at the head with 1.5
+    # to 2.1 GB free; jobs under 1.5 GB passed it, and each time it fitted a daemon that fitted too was in first)
+    if not ticket.name.startswith("0-") and first_rank(me) is None and cpu_charged(d)[0] >= _cores():
+        running = _entries(d, "running")
+        ends = sum(tree_rss(e["pid"]) for _, e in running if not long_lived(e.get("kind")) and not holds_children(e))
+        for f, e in sorted(q, key=lambda fe: fe[0].name):
+            if f.name >= ticket.name:
+                break
+            if f.name[0] not in "12" or now - int(f.name.split("-")[1]) / 1e9 <= PASS_HEAD_S["1"] or long_lived(e.get("kind")) \
+                    or e.get("fixed") is None and brief(d, e["kind"]) or twin(d, e) or not world_free(d, f, e, q)[0]:
+                continue
+            want = max(0.0, _need(d, e) - tree_rss(int(e["pid"])))
+            if want <= mem_available() + ends - RESERVE:      # one that could never fit is not waited for
+                if max(0.0, _need(d, me) - tree_rss(int(me.get("pid") or 0))) + want > free_now(d, running)[0]:
+                    return False
+                break
     hp, ht = q[0][0].name.split("-")[:2]
     ranked = first_rank(q[0][1]) if not long_lived(q[0][1].get("kind")) else None
     hp = "0" if ranked is not None else hp
@@ -698,11 +716,7 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # second (2026-12-25: the update's 1.9 GB plan waited 837 s with 1.0 to 1.9 GB free while jobs under 1.5 GB passed
     # it), or that a landing lacks, where the landing is small itself: a large one waits its turn as other work does
     if ranked is None and not ticket.name.startswith("0-"):
-        # while the running jobs already use every core, a start kept back idles nothing: once the head has waited its time no
-        # job takes the memory it lacks, small or not, however long the running ones have still to run (25 December 2026: a
-        # 2.2 GB check stood 58 minutes at the head with 1.5 to 1.9 GB free while jobs under 1.5 GB went by it)
-        full = now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0) and cpu_charged(d)[0] >= _cores()
-        after = full or hp == "0" or hp == "1" and landing(head) and not landing(me) and _need(d, head) <= SMALL_GB * GB
+        after = hp == "0" or hp == "1" and landing(head) and not landing(me) and _need(d, head) <= SMALL_GB * GB
     if not long_lived(head.get("kind")) and (after or (_need(d, me) > SMALL_GB * GB
                                                        and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0))) and world_free(d, q[0][0], head, q)[0] \
             and not _admissible(d, q[0][0], head, q):
@@ -720,6 +734,7 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
 
 
 FELL = 0.9       # holding under this share of its own peak, a job has fallen from it
+PLATEAU_S = 600.0   # a job that has set no new peak for this long has no growth to come: the pass time of the head it would keep waiting
 YOUNG_S = 60.0   # a job of a kind with no measured time to peak counts as still growing this long
 
 
@@ -740,9 +755,10 @@ def owed(e: dict, d: Path | None = None) -> float:
     # reading grows to its known peak later (2026-12-15 21:50: eight jobs admitted with under 1 GB available, memory
     # pressure full 62% over ten minutes, the processors 36% busy); a job that peaked and fell is owed nothing more
     top = float(e.get("held_peak") or 0.0)
-    if held < FELL * top and due <= top * MARGIN * 1.01:
+    if due <= top * MARGIN * 1.01 and (held < FELL * top or time.time() - float(e.get("peak_at") or time.time()) > PLATEAU_S):
         return 0.0   # it peaked within the margin of its charge and let go of it: the margin is no growth to come (2026-12-23:
-                     # a kit shot that had peaked at 5.5 GB and held 2.9 was owed 1.1 GB)
+                     # a kit shot that had peaked at 5.5 GB and held 2.9 was owed 1.1 GB); or it has stood at its peak for
+                     # PLATEAU_S (2026-12-25: three jobs, each half an hour at its peak, were owed 0.8 GB of margin)
     return max(0.0, due - max(held, top))
 
 
@@ -1398,6 +1414,13 @@ def first_charge(d: Path, kind: str) -> float:
     return (statistics.median(top.values()) if top else 0.5) * GB
 
 
+def free_now(d: Path, running: list) -> tuple[float, float, float, float]:
+    """(what a new job may take, the available memory, the running jobs' own in swap, what is still owed to them)."""
+    with one_look(d):
+        owe, debt, avail = sum(owed(e, d) for _, e in running), swap_debt(running), mem_available()
+    return avail - debt - owe - RESERVE, avail, debt, owe
+
+
 def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
     if fixed is None and light(d, kind):
         return True, f"{kind} is light"
@@ -1430,9 +1453,7 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     # rows of 16 to 24 Dec with more in swap than available, 10 led to ten minutes of full pressure past 10%; of the 573
     # others, 14. (The state of 2026-12-16 03:30, for which swap was once left out of this sum, was itself a storm: sar
     # has full 42% and 60% over its two ten-minute rows.) A light job never comes here
-    with one_look(d):
-        owe, debt, avail = sum(owed(e, d) for _, e in running), swap_debt(running), mem_available()
-    free = avail - debt - owe - RESERVE
+    free, avail, debt, owe = free_now(d, running)
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, running "
                          f"jobs' own in swap {debt / GB:.1f}, still owed to them {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); "
                          f"running: {names}")
@@ -1574,7 +1595,7 @@ def regrow(d: Path) -> None:
     at 0.8 GB, reached 2.7, and its next run was charged 0.9)."""
     for f, e in _entries(d, "running"):
         if e.get("booked") and (held := own_held(e["pid"])) > float(e.get("held_peak") or 0.0) * 1.05 + 0.02 * GB:
-            e.update(held_peak=held, est=held * MARGIN)
+            e.update(held_peak=held, peak_at=time.time(), est=held * MARGIN)
             tmp = d / f"tmp-{f.name}"
             tmp.write_text(json.dumps(e))
             tmp.replace(f)
@@ -2059,7 +2080,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                         held_peak[0] = peak[0]
                         try:   # the peak it reached so far: what it is owed is its charge less this (owed)
                             e = json.loads(_held.read_text())
-                            e["held_peak"] = peak[0]
+                            e["held_peak"], e["peak_at"] = peak[0], time.time()
                             tmp = _held.parent.parent / f"tmp-{_held.name}"
                             tmp.write_text(json.dumps(e)); tmp.replace(_held)
                         except (OSError, ValueError):
