@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -275,14 +276,31 @@ def real_bounds(bases: dict[str, dict]) -> dict[str, dict]:
     return out
 
 
-def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]:
-    """Base rows of the asset catalogue (every source we hold) for keys a bundle lacks (replacements, additions)."""
+NOT_KEPT = "not in the kept table: judged on the build machine"
+_SAID: set[Path] = set()      # the kept tables this run has said it reads
+
+
+def catalogue_bases(keys: set[str], path: Path | None = None, kept: Path | None = None) -> dict[str, dict]:
+    """Base rows of the asset catalogue (every source we hold) for keys a bundle lacks (replacements, additions).
+    `kept`: the small table that stands in where this machine has no catalogue (a cloud session's clone), given only by
+    a reader that needs no field the table lacks (it has no model and no bounds). A key found nowhere then has a row that
+    says so (`unjudged`), as only the catalogue knows whether the base exists. A reader that gives no `kept` is never
+    answered from the table: it finds no row, as it always has without the catalogue."""
     path = path or CATALOGUE
     if not keys:
         return {}
     out: dict[str, dict] = {}
-    if path.exists():
+    here = path.exists()
+    if here:
         out = _catalogue_rows(path, _catalogue_index(path), keys)   # in the file's order, as a read of the whole file meets them
+    elif kept is not None:
+        if not kept.exists():
+            raise SystemExit(f"The asset catalogue {path} is missing and so is the small table that stands in for it, {kept}: "
+                             f"nothing can be judged. The build machine makes the table: python -m tools.cloud_inputs goods")
+        if kept not in _SAID:
+            _SAID.add(kept)
+            print(f"no asset catalogue on this machine: reading the kept table {kept}", file=sys.stderr)
+        out = _catalogue_rows(kept, _catalogue_index(kept), keys)
     missing = set(keys) - set(out)
     if missing:   # our own bases as the code has them now (a bed added since the catalogue was built), as the bundle knows them
         from tools.places.assets.catalogue import descriptor, kind
@@ -294,8 +312,10 @@ def catalogue_bases(keys: set[str], path: Path | None = None) -> dict[str, dict]
     world = {k for k in set(keys) - set(out) if k.startswith("ArgoniaNewWorld.esm:")}
     if world:   # the world file's copies of foreign bases, as their sources (draft_bundle.world_copies)
         from tools.places.draft_bundle import WORLD_FORMIDS, world_copies
-        srcs = catalogue_bases(_copy_sources(WORLD_FORMIDS), path)
+        srcs = {k: b for k, b in catalogue_bases(_copy_sources(WORLD_FORMIDS), path, kept).items() if not b.get("unjudged")}
         out.update({k: v for k, v in world_copies(srcs, WORLD_FORMIDS).items() if k in world})
+    if kept is not None and not here:
+        out.update({k: {"key": k, "unjudged": NOT_KEPT} for k in sorted(set(keys) - set(out))})
     return real_bounds(out)
 
 
