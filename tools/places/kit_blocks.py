@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -26,6 +27,11 @@ def solid_model(model: str) -> str:
     """Where a piece's collision-only copy stands: beside the kit's models, in `solids`."""
     head, _, name = model.rpartition("/")
     return f"{head}/solids/{name}"
+
+
+def drawn_model(model: str) -> str:
+    """The model a player sees of a built piece: a member's own base is its collision-only copy, which has nothing to see."""
+    return re.sub(r"(?i)/solids/(?=[^/]+$)", "/", model.replace("\\", "/"))
 
 
 def member(row: dict) -> bool:

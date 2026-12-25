@@ -137,3 +137,11 @@ def test_a_texture_the_bases_alternate_textures_replace_is_never_owed(tmp_path):
     text = "\n".join(C.check_parity(c))
     assert "t.arm:" not in text
     assert "t.bare: its model meshes/sign.nif names textures not laid" in text
+
+
+def test_a_piece_a_street_block_draws_still_holds_up_what_stands_on_it():
+    """Its built base is the collision-only copy in `solids`, with nothing to see: the shape read is the piece's own."""
+    from tools.places import kit_blocks
+    r = {"fk": k(1), "model": "meshes/Argonia/Fort/solids/Yard.nif", "bounds": [0, 0, 0, 1, 1, 1], "pos": [0, 0, 0]}
+    assert C._piece(r)["model"] == "Argonia/Fort/Yard.nif"
+    assert kit_blocks.drawn_model(kit_blocks.solid_model("Argonia/Fort/Yard.nif")) == "Argonia/Fort/Yard.nif"

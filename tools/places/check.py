@@ -2862,9 +2862,9 @@ def _parity_occlusion(ctx) -> list[str]:
 
 def _piece(r: dict) -> dict:
     """A built reference as the shape tools' piece: its model, its record box and its pose (tools/places/shape.py)."""
-    from tools.places import xform
+    from tools.places import kit_blocks, xform
     b = r["bounds"]
-    return {"id": r["fk"], "model": str(r.get("model") or "").removeprefix("meshes/") or None, "resolved": True,
+    return {"id": r["fk"], "model": kit_blocks.drawn_model(str(r.get("model") or "")).removeprefix("meshes/") or None, "resolved": True,
             "m": xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], float(r.get("scale") or 1.0)),
             "lo": list(b[:3]), "hi": list(b[3:])}
 
