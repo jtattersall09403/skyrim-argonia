@@ -24,7 +24,7 @@ def plan(sv, surface_ids=None, path=None, extra=None):
             c = col if st else tuple(int(v * 0.8) for v in col)
             d.rectangle([i * PX, (ny - 1 - j) * PX, i * PX + PX - 1, (ny - 1 - j) * PX + PX - 1], fill=c)
         a, b = int(sv.k(s.z + SHIN)), int(sv.k(s.z + HIP))
-        solid = sv.fab[:, :, a:b + 1].any(2)
+        solid = sv.fab.between(a, b)
         lo, hi = s.ij.min(0) - 6, s.ij.max(0) + 7
         for i, j in zip(*np.nonzero(solid[max(lo[0], 0):hi[0], max(lo[1], 0):hi[1]])):
             i, j = i + max(lo[0], 0), j + max(lo[1], 0)

@@ -371,7 +371,7 @@ class Space:
         sv = self.survey
         c = np.floor((core - sv.lo) / CELL).astype(int)
         ok = ((c >= 0) & (c < np.array(sv.shape))).all(1)
-        if ok.any() and sv.fab[c[ok, 0], c[ok, 1], c[ok, 2]].any():
+        if ok.any() and sv.fab.at(*c[ok].T).any():
             return "the room itself stands there"
         return None
 

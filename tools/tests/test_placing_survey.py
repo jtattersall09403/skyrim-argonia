@@ -86,3 +86,26 @@ def test_the_hollow_under_a_boxed_in_stair_is_no_floor_and_the_storey_it_leads_t
     assert [round(s["z"], 1) for s in res["surfaces"] if s["kind"] == "floor"] == [0.0, 2.8], res["surfaces"]
     assert "no floor of the room is seen" in res["under"] and res["beside"] is None, (res["under"], res["beside"])
     assert ["the head of 0.0 stair 1"] in res["spots"], res["spots"]
+
+
+def test_the_packed_grid_answers_as_a_cube_a_cell_does():
+    """The survey's grid a bit a cube (a cavern's was 836 MB a byte a cube): every question asked of it, against the plain one."""
+    from tools.places.placing.survey import Grid, Plan, parts_with
+    rng = np.random.default_rng(3)
+    shape = (9, 7, 75)
+    c = np.stack([rng.integers(0, n, 260) for n in shape], 1)
+    plain, got = np.zeros(shape, bool), Grid(shape)
+    plain[tuple(c.T)] = True
+    for part in np.array_split(np.concatenate((c, c[:9])), 3):     # a cube met twice, in one part and in two
+        got.fill(part)
+    i, j, k = (a.ravel() for a in np.indices(shape))
+    assert (got.at(i, j, k) == plain.ravel()).all()
+    for a, b in ((0, 0), (3, 17), (8, 15), (60, 74), (70, 90)):
+        assert (got.between(a, b) == plain[:, :, a:b + 1].any(2)).all()
+    over = got.over(i, j, k, 50)
+    want = [sum(1 << n for n in range(50) if z + n < shape[2] and plain[x, y, z + n]) for x, y, z in zip(i, j, k)]
+    assert over.tolist() == want
+    lab = np.array([[0, 1, 1], [2, 0, 3]])
+    m = parts_with(lab, 3, np.array([0, 1, 0]), np.array([1, 2, 0]))
+    assert m.tolist() == [[False, True, True], [False, False, True]]
+    assert (Plan(m).at(np.argwhere(np.ones_like(m))) == m.ravel()).all()

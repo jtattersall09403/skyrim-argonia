@@ -94,6 +94,57 @@ class Face:
                     else round(float(np.median(self.floor_depth)), 2))
 
 
+class Grid:
+    """Which of a room's grid cubes hold some of its fabric, a bit a cube, eight heights to a byte: a great cavern's 877
+    million cubes stand in 110 MB, and a band of heights is read a plane at a time."""
+
+    def __init__(self, shape: tuple):
+        nx, ny, nz = shape
+        self.shape = tuple(shape)
+        self.bits = np.zeros(((nz + 7) // 8, nx, ny), np.uint8)
+
+    def fill(self, c: np.ndarray):
+        np.bitwise_or.at(self.bits, (c[:, 2] >> 3, c[:, 0], c[:, 1]), (1 << (c[:, 2] & 7)).astype(np.uint8))
+
+    def at(self, i, j, k) -> np.ndarray:
+        return (self.bits[k >> 3, i, j] >> (k & 7) & 1).astype(bool)
+
+    def between(self, a: int, b: int) -> np.ndarray:
+        """(nx, ny) whether anything stands from height a to height b, both counted."""
+        out = np.zeros(self.shape[:2], bool)
+        for n in range(a >> 3, min(b, self.shape[2] - 1) + 8 >> 3):
+            m = sum(1 << q for q in range(8) if a <= n * 8 + q <= b)
+            out |= (self.bits[n] & np.uint8(m)) != 0
+        return out
+
+    def over(self, i, j, k, n: int) -> np.ndarray:
+        """The n cubes from height k up over each column, as the bits of one number, the lowest first (n up to 56)."""
+        got, first = np.zeros(len(k), np.uint64), k >> 3
+        for q in range(8):
+            at = first + q
+            ok = at < len(self.bits)
+            got[ok] |= self.bits[at[ok], i[ok], j[ok]].astype(np.uint64) << np.uint64(8 * q)
+        return got >> (k & 7).astype(np.uint64) & np.uint64((1 << n) - 1)
+
+
+class Plan:
+    """A yes or no for each plan cell, a bit each: a room keeps one for every level it is asked about."""
+
+    def __init__(self, m: np.ndarray):
+        self.bits = np.packbits(m, axis=1)
+
+    def at(self, ij: np.ndarray) -> np.ndarray:
+        return (self.bits[ij[:, 0], ij[:, 1] >> 3] >> (7 - (ij[:, 1] & 7)) & 1).astype(bool)
+
+
+def parts_with(lab: np.ndarray, n: int, i, j) -> np.ndarray:
+    """The numbered parts of a plan that hold any of these cells, as a yes or no a cell."""
+    has = np.zeros(n + 1, bool)
+    has[lab[i, j]] = True
+    has[0] = False
+    return has[lab]
+
+
 class Survey:
     """A room's fabric surveyed. `render` the fabric's drawn triangles, `collision` its solid ones where it has
     them, `marks` {name: [x, y, z]} the spots its people stand at (arrivals, the kit's stations)."""
@@ -108,16 +159,15 @@ class Survey:
         self.counts: dict = {}
         if not len(self.render):
             self.said.append("the room has no fabric to survey")
-            self.lo, self.shape, self.fab = np.zeros(3), (1, 1, 1), np.zeros((1, 1, 1), bool)
+            self.lo, self.shape, self.fab = np.zeros(3), (1, 1, 1), Grid((1, 1, 1))
             return
         every = self.render if self.collision is None else np.concatenate((self.render, self.collision))
         P = every.reshape(-1, 3)
         self.lo = P.min(0) - 0.5
         self.shape = tuple(int(v) for v in np.ceil((P.max(0) + 0.5 - self.lo) / CELL).astype(int) + 1)
-        self.fab = np.zeros(self.shape, bool)
+        self.fab = Grid(self.shape)
         for _, pts in in_parts(every):
-            c = np.floor((pts.reshape(-1, 3) - self.lo) / CELL).astype(int)
-            self.fab[c[:, 0], c[:, 1], c[:, 2]] = True
+            self.fab.fill(np.floor((pts.reshape(-1, 3) - self.lo) / CELL).astype(int))
         self.rays = Rays(every)
         self._surfaces()
         self._faces()
@@ -173,15 +223,15 @@ class Survey:
         k0 = self.k(z + 0.1)
         head = np.full(len(z), REACH)
         stood = np.ones(len(z), bool)
-        ks = np.arange(K)
+        b0, b1 = int(round((SHIN - 0.1) / CELL)), int(round((HIP - 0.1) / CELL))
+        body = np.uint64((1 << b1 + 1) - (1 << b0))
         for a in range(0, len(z), 200_000):
             s = slice(a, a + 200_000)
-            kk = np.minimum(k0[s, None] + ks[None, :], nz - 1)
-            over = self.fab[ci[s, None], cj[s, None], kk] & (k0[s, None] + ks[None, :] < nz)
-            first = np.where(over.any(1), over.argmax(1), K)
+            over = self.fab.over(ci[s], cj[s], k0[s], K)
+            low = over & (~over + np.uint64(1))         # the lowest thing over the cell, alone
+            first = np.where(over != 0, np.bitwise_count(low - np.uint64(1)), K)
             head[s] = np.minimum(0.1 + first * CELL, REACH)
-            b0, b1 = int(round((SHIN - 0.1) / CELL)), int(round((HIP - 0.1) / CELL))
-            stood[s] = ~over[:, b0:b1 + 1].any(1)
+            stood[s] = over & body == 0
         keep = head >= 0.15
         ci, cj, z, head, stood = ci[keep], cj[keep], z[keep], head[keep], stood[keep]
         N = len(z)
@@ -238,10 +288,10 @@ class Survey:
             key = round(lv / 0.25)
             if key not in outside_at:
                 a, b = int(self.k(lv + SHIN)), int(self.k(lv + HIP))
-                solid = self.fab[:, :, a:b + 1].any(2)
-                air, _ = ndimage.label(~solid)
-                rim = set(np.unique(np.concatenate([air[0], air[-1], air[:, 0], air[:, -1]])).tolist()) - {0}
-                outside_at[key] = np.isin(air, sorted(rim))
+                air, n = ndimage.label(~self.fab.between(a, b))
+                ei = np.r_[np.zeros(ny, int), np.full(ny, nx - 1), np.arange(nx), np.arange(nx)]
+                ej = np.r_[np.arange(ny), np.arange(ny), np.zeros(nx, int), np.full(nx, ny - 1)]
+                outside_at[key] = Plan(parts_with(air, n, ei, ej))
             return outside_at[key]
         # a ledge is one the room's air reaches: never the hollow of a wall or the top of a slab shut in above
         room_air_at: dict = {}
@@ -251,11 +301,10 @@ class Survey:
             key, roomy = (over, round(lv / 0.1)), (stood & (head >= 1.2)) if over == "roomy" else on_foot
             if key not in room_air_at:
                 a, b = int(self.k(lv + 0.1)), int(self.k(lv + 0.3))
-                lab, _ = ndimage.label(~self.fab[:, :, a:b + 1].any(2))
+                lab, n = ndimage.label(~self.fab.between(a, b))
                 m = roomy & (z <= lv + 0.1) & (z + head >= lv + 0.3)
-                room_air_at[key] = (lab, set(np.unique(lab[ci[m], cj[m]]).tolist()) - {0})
-            lab, comps = room_air_at[key]
-            return bool(np.isin(lab[ij[:, 0], ij[:, 1]], sorted(comps)).any())
+                room_air_at[key] = Plan(parts_with(lab, n, ci[m], cj[m]))
+            return bool(room_air_at[key].at(ij).any())
         found = []
         scrap = out = shut = 0
         sizes = np.bincount(sheet)
@@ -274,7 +323,7 @@ class Survey:
             lv = float(np.median(zz))
             if not is_reached:
                 o = outside(lv)
-                if o[ij[:, 0], ij[:, 1]].mean() > 0.5:
+                if o.at(ij).mean() > 0.5:
                     out += 1
                     continue
             hd = float(np.median(head[q]))
