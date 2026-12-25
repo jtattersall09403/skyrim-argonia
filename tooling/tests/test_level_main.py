@@ -280,6 +280,27 @@ def test_form_ids_a_failed_check_gave_never_block_what_landed(scene):
     assert (main / f).read_text() == "{\"a\": \"0x1\", \"b\": \"0x2\"}\n"
 
 
+def test_a_further_part_of_a_places_ids_a_stopped_run_left_is_taken_away(scene):
+    """Gideon, 2026-12-24: formids.1.json stayed beside the first part set back, and no update could read the place."""
+    env, main, other, tmp = scene
+    f, more, new = ("newworld/places/p1/formids.json", "newworld/places/p1/formids.1.json", "newworld/places/new/formids.1.json")
+    commit_in(env, other, {f: "{\"a\": 1, \"b\": 2}\n"}, "form ids")
+    g(env, main, "pull", "-q", "origin", "main")
+
+    def given():
+        for name, text in ((f, "{\"a\": 1}\n"), (more, "{\"b\": 2, \"c\": 3}\n"), (new, "{}\n")):
+            (main / name).parent.mkdir(parents=True, exist_ok=True)
+            (main / name).write_text(text)
+    given()
+    level(env, main)
+    assert (main / f).read_text() == "{\"a\": 1, \"b\": 2}\n" and not (main / more).exists()
+    assert (main / new).exists()          # a place no commit holds: somebody's work, never taken
+    given()                               # what a fast update runs as it stops, while its own job still stands
+    r = subprocess.run([sys.executable, str(main / "tooling/level_main.py"), "--ids-back", f, more], cwd=main, env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.count("set back") == 2, r.stdout + r.stderr
+    assert (main / f).read_text() == "{\"a\": 1, \"b\": 2}\n" and not (main / more).exists()
+
+
 def test_form_ids_a_running_job_gave_are_left_for_it_to_commit(scene, request):
     """2026-12-23: a level between an update's build and its commit took the ids of the plugin it had just written."""
     env, main, other, tmp = scene

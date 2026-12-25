@@ -763,6 +763,13 @@ def test_a_git_call_past_the_budget_is_cut(monkeypatch, tmp_path):
     assert time.monotonic() - t < 2
 
 
+def test_a_killed_merges_files_go_after_an_hour(tmp_path):
+    for n, age in ((".merge_file_old", 7200), (".merge_file_now", 60), ("kept", 7200)):
+        (tmp_path / n).write_text("x")
+        os.utime(tmp_path / n, (time.time() - age,) * 2)
+    assert [f.name for f, _ in tidy.merge_leftovers([tmp_path], time.time())] == [".merge_file_old"]
+
+
 def test_temp_leftovers_spare_young_and_held(tmp_path):
     """Our tools' temp folders go once untouched and held by no process; a young one and one a process stands in stay."""
     now = time.time()

@@ -1303,6 +1303,7 @@ def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str
         ("questform base index answers", False, items(lambda: unused_keyed(home / ".argonia/cache/baseindex", now, JOB_DAYS,
                                                                           "a base index answer of inputs since changed"))),
         ("job spools", False, lambda: job_spools(dry, log)),
+        ("merge leftovers", False, items(lambda: merge_leftovers([main, *lanes()], now))),
         ("temp leftovers", False, lambda: temp_step(now, dry, log)),
         ("look daemons", False, lambda: reap_looks(main, dry, log)),
         ("unnamed in-game stills", False, items(lambda: unnamed_stills(main, now))),
@@ -1310,6 +1311,13 @@ def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str
         # the real machine alone, never a test's home
         *([("system caches", False, lambda: system_caches(dry, log))] if home == Path(os.path.expanduser("~")) else ()),
     ]
+
+
+def merge_leftovers(trees: list[Path], now: float, hours: float = 1) -> list[tuple[Path, str]]:
+    """Git's own temporary files of a merge driver (`.merge_file_XXXXXX`, three a file), left in a tree where git was
+    killed inside a merge (this tool's time limit on `merge-tree` is one such: six in the main tree, 2026-12-24)."""
+    return [(f, "a merge's temporary file, its git gone") for t in trees for f in Path(t).glob(".merge_file_*")
+            if f.is_file() and now - f.lstat().st_mtime > hours * 3600]
 
 
 def temp_step(now: float, dry: bool, log) -> int:

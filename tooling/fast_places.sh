@@ -34,6 +34,15 @@ py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 CHECKS=${FAST_PLACE_CHECKS:-doors,plugin,parity}
 T=$SECONDS; tick() { echo "fast places: $1: $(( SECONDS - T )) s"; T=$SECONDS; }
 stop() { echo "fast places STOPPED: $1" >&2; exit 1; }
+# a run that ends before its form ids are committed puts back every one it gave (a place's further parts taken away), so
+# the next run finds the tree as this one did; the world's own registry is the world run's record, never touched
+gen0=$(tree_generated)
+ids_back() {
+  local f mine=()
+  while IFS= read -r f; do [ -z "$f" ] || [ "$f" = newworld/sources/world_formids.json ] || grep -qxF "$f" <<<"$gen0" || mine+=("$f"); done < <(tree_generated)
+  [ ${#mine[@]} = 0 ] || python3 tooling/level_main.py --ids-back "${mine[@]}" >&2
+}
+trap ids_back EXIT; trap 'exit 143' TERM INT HUP
 [ -n "${places// }" ] || [ $quests = 1 ] || stop "no place named and no --quests"
 [ "$places" = all ] && places=$(python3 -c 'from tools.places import variant; print(" ".join(variant.game_places()))')
 for p in $places; do [ -d "newworld/places/$p" ] || stop "no place $p (newworld/places/$p)"; done

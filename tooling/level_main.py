@@ -366,6 +366,27 @@ def _held_by(tree: Path, commit: str, target: str) -> bool:
 # 99f7bffbc)
 GENERATED = re.compile(r"^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json)$")
 
+PART = re.compile(r"^(newworld/places/[^/]+/)formids\.\d+\.json$")
+
+
+def ids_back(tree: Path, files: list[str]) -> list[str]:
+    """Each form id file a run gave and did not commit, as HEAD has it; a further part of a place's ids HEAD does not
+    have (formids.1.json, when the map grew past one file) is taken away, or its keys stand twice beside the first part
+    set back, and nothing reads the place again (Gideon, 2026-12-24)."""
+    done = []
+    for f in files:
+        in_head = git(tree, "rev-parse", f"HEAD:{f}", check=False).returncode == 0
+        if in_head:
+            (tree / f).write_bytes(git(tree, "show", f"HEAD:{f}", binary=True).stdout)
+        elif (m := PART.match(f)) and git(tree, "rev-parse", f"HEAD:{m.group(1)}formids.json", check=False).returncode == 0:
+            (tree / f).unlink(missing_ok=True)
+        else:
+            continue
+        git(tree, "reset", "-q", "--", f, check=False)
+        done.append(f"set back {f} (form ids a game-files check gave and did not commit)")
+    return done
+
+
 def drop_landed(tree: Path, target: str) -> list[str]:
     """Local commits whose change is already on origin (git cherry marks each "-": lane_commit.sh landed it through a
     scratch worktree) are dropped: the branch moves back past them, the files stay as they are (copies of origin's,
@@ -389,12 +410,10 @@ def drop_landed(tree: Path, target: str) -> list[str]:
     # from what is committed, so they never stand in the way of what landed. While a job runs from the tree they are
     # that job's, about to be committed: an update of the play machine lost the ids of the plugin it had just written
     # to a level made between its build and its commit (2026-12-23)
-    given = [] if running_jobs(tree) else out(tree, "diff", "--name-only", "HEAD").splitlines()
-    for f in given:
-        if GENERATED.match(f) and git(tree, "rev-parse", f"HEAD:{f}", check=False).returncode == 0:
-            (tree / f).write_bytes(git(tree, "show", f"HEAD:{f}", binary=True).stdout)
-            git(tree, "reset", "-q", "--", f)
-            done.append(f"set back {f} (form ids a game-files check gave and did not commit)")
+    if not running_jobs(tree):
+        given = out(tree, "diff", "--name-only", "HEAD").splitlines() + \
+            out(tree, "ls-files", "--others", "--exclude-standard", "--", "newworld/places/*/formids.*.json").splitlines()
+        done += ids_back(tree, [f for f in given if GENERATED.match(f)])
     for p in out(tree, "diff", "--cached", "--name-only").splitlines():
         idx = git(tree, "rev-parse", f":{p}", check=False).stdout.strip()
         org = git(tree, "rev-parse", f"{target}:{p}", check=False).stdout.strip()
@@ -539,6 +558,7 @@ def run(argv=None) -> int:
     g.add_argument("--report", action="store_true")
     g.add_argument("--check", action="store_true")
     g.add_argument("--line", action="store_true")
+    g.add_argument("--ids-back", nargs="+", metavar="FILE", help="a stopped run's form id files, as HEAD has them (fast_places.sh)")
     g.add_argument("--pending", action="store_true", help="job_guard at a job's end: level only if a level waits")
     ap.add_argument("--no-fetch", action="store_true")
     ap.add_argument("--auto", action="store_true")
@@ -553,6 +573,9 @@ def run(argv=None) -> int:
         a.auto = True
     else:
         tree = main_tree(Path(a.tree).resolve() if a.tree else HERE)
+    if a.ids_back:
+        print("\n".join(ids_back(tree, a.ids_back)))
+        return 0
     mode = "report" if a.report else "check" if a.check else ("line-nofetch" if a.no_fetch else "line") if a.line else "level"
     if a.check and os.environ.get("STUDIO_OWNER_SAVE") == "1":
         return 0   # the owner's save never waits on an agent's leftovers

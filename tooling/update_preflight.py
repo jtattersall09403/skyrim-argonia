@@ -59,9 +59,9 @@ def main(argv: list[str]) -> int:
         from tools.places.plugin_places import owed_plans
         owed = owed_plans(json.loads((Path(a.base) / "places/plugin/build.json").read_text()), a.places)
         lines.append((True, f"plans to make first: {' '.join(owed) or 'none'}"))
-    dirty = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", "HEAD", "--", "newworld/places/*/formids*.json",
-                            "newworld/places/copyids.json"],
-                           capture_output=True, text=True).stdout.split()
+    dirty = [ln[3:] for ln in subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--untracked-files=all", "--",
+                                              "newworld/places/*/formids*.json", "newworld/places/copyids.json"],
+                                             capture_output=True, text=True).stdout.splitlines()]
     lines.append(ids_line(dirty))
     doc = stack.manifest()
     owed = stack.fetch_owed(doc)

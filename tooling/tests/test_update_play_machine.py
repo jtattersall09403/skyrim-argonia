@@ -102,6 +102,34 @@ def test_fast_places_stops_on_an_unknown_place(tmp_path):
     assert r.returncode == 1 and "no place no-such-place" in r.stderr
 
 
+def test_a_fast_run_that_stops_puts_back_the_form_ids_it_gave(tmp_path):
+    """Two updates of 2026-12-24 left a place's second id part behind and the next refused it."""
+    import os
+    fp = (SH.parent / "fast_places.sh").read_text()
+    head = fp[fp.index("gen0=$(tree_generated)"):fp.index('[ -n "${places// }" ] || [ $quests = 1 ] ||')]
+    assert fp.index("trap ids_back EXIT") < fp.index("-m tools.places.plugin_places plan-owed")
+    ids = "newworld/places/p/formids.json"
+    env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", **{f"GIT_{w}_{k}": "t" for w in ("AUTHOR", "COMMITTER") for k in ("NAME", "EMAIL")}}
+
+    def git(*a):
+        subprocess.run(["git", *a], cwd=tmp_path, env=env, check=True, capture_output=True)
+    (tmp_path / ids).parent.mkdir(parents=True)
+    (tmp_path / "tooling").mkdir()
+    (tmp_path / "tooling/level_main.py").write_bytes((SH.parent / "level_main.py").read_bytes())
+    (tmp_path / ids).write_text('{"a": 1}')
+    (tmp_path / "newworld/places/q").mkdir()
+    (tmp_path / "newworld/places/q/formids.json").write_text("{}")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "x")
+    (tmp_path / "newworld/places/q/formids.json").write_text('{"another": 1}')      # there before the run: not its own
+    body = f"cd {tmp_path}; . {SH.parents[1]}/infra/gpu-box/deploy_keys.sh; {head}\necho '{{}}' > {ids}; echo '{{\"a\": 1}}' > newworld/places/p/formids.1.json; exit 1"
+    r = subprocess.run(["bash", "-uc", body], env=env, capture_output=True, text=True)
+    assert r.returncode == 1 and r.stderr.count("set back") == 2, r.stdout + r.stderr
+    assert (tmp_path / ids).read_text() == '{"a": 1}' and not (tmp_path / "newworld/places/p/formids.1.json").exists()
+    assert (tmp_path / "newworld/places/q/formids.json").read_text() == '{"another": 1}'
+
+
 def test_fast_quests_build_with_frozen_ids_and_only_the_chosen_checks():
     """#126: --fast --quests: the seed with every form id kept, the set check, round trip and read-back alone."""
     fp = (SH.parent / "fast_places.sh").read_text()
