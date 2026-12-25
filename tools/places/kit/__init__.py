@@ -385,6 +385,45 @@ def room_walk(place_id: str, space: str, points: list) -> dict:
             "one": len(set(where)) == 1 and None not in where}
 
 
+REACH, STOREY = 96.0, 64.0   # a person gets into a bed or seat from this near it in plan, on its own floor (people_mesh)
+
+
+def off_the_mesh(verts: list, tris: list, arrivals: list, stands: list[tuple[str, list]]) -> list[str]:
+    """The names in `stands` (name, point) with no triangle of the arrivals' own island within REACH in plan on their
+    floor: what a room's furniture has shut off from its ways in."""
+    V, T = np.asarray(verts, float), np.asarray(tris, int)
+    if not len(T):
+        return [n for n, _ in stands]
+    comp = np.asarray(_components(tris))
+    P = V[T]
+    def near(p, k):
+        """The least plan distance from p to the triangles `k`, over points spread on each."""
+        w = np.array([[i, j, 6 - i - j] for i in range(7) for j in range(7 - i)], float) / 6
+        Q = np.einsum("wk,tkc->twc", w, P[k]).reshape(-1, 3)
+        Q = Q[np.abs(Q[:, 2] - p[2]) <= STOREY]
+        return float(np.hypot(*(Q[:, :2] - np.asarray(p[:2], float)).T).min()) if len(Q) else np.inf
+    ids = sorted(set(comp.tolist()))
+    main = {min(ids, key=lambda c: near(p, comp == c)) for p in arrivals}
+    on = np.isin(comp, list(main))
+    return [n for n, p in stands if near(p, on) > REACH]
+
+
+def cut_off(place_id: str, space: str) -> list[str]:
+    """The beds and seats of a room that its ways in do not reach, before any build."""
+    import tempfile
+    from pathlib import Path
+    from tools.places import build
+    from tools.places.draft import io
+    (io.BUNDLES.parent / "tmp").mkdir(parents=True, exist_ok=True)
+    rows = room_rows(place_id, space)
+    arrivals = [d["door"]["to_pos"] for f in sorted((io.PLACES / place_id / "spaces").glob("*/refs.jsonl"))
+                for d in io.read_jsonl(f) if (d.get("door") or {}).get("to_space") == space and d["door"].get("to_pos")]
+    with tempfile.TemporaryDirectory(dir=io.BUNDLES.parent / "tmp") as work:
+        V, T = build.recast_refs(rows, Path(work), space, ground=True, ramps=True)
+    return [f"{n} is cut off from the room's ways in: a thing by the stair, a doorway or its foot is in the way"
+            for n in off_the_mesh(V, T, arrivals, [(r["id"], r["pos"]) for r in rows if r.get("kind") == "furniture"])]
+
+
 def _components(T: list) -> list:
     par = list(range(len(T)))
 
@@ -412,8 +451,13 @@ def main(argv: list[str] | None = None) -> int:
         ap.add_argument("_")
         ap.add_argument("place")
         ap.add_argument("room")
-        ap.add_argument("points", nargs="*", help="x,y,z: each arrival, and a point in each room of the plan")
+        ap.add_argument("points", nargs="*", help="x,y,z: each arrival, and a point in each room of the plan; none given: "
+                                                  "every bed and seat of the room is judged from its ways in")
         a = ap.parse_args(argv)
+        if not a.points:
+            off = cut_off(a.place, a.room)
+            print("\n".join(off + [f"{a.room}: " + (f"{len(off)} beds or seats cut off" if off else "every bed and seat reached")]))
+            return int(bool(off))
         got = room_walk(a.place, a.room, [[float(v) for v in p.split(",")] for p in a.points])
         print(f"{a.room}: {got['triangles']} triangles, {len(got['islands'])} islands: "
               + ", ".join(f"{g['tris']} ({g['lo'][:2]}..{g['hi'][:2]})" for g in got["islands"][:6]))
