@@ -85,7 +85,8 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   an agent this tick (people, routines, dialogue, services, stock, law, quests, walking, doors, lights, sounds, records),
   and only the play machine waits for the update. A line marked flat is explained this tick by measurement: its agent's
   last output, its kit branch, its job, its landing, or items done and not stated. Act on that cause now, and have the
-  agent state its items (`place_progress.py set`). An item not known is asked of its owner (owner, #131, 2026-12-25: "just
+  agent state its items (`place_progress.py set`). When a place's agent is succeeded, write the new id once in
+  `~/.argonia/state/roles.json`: every line and the chart name the holder from it. An item not known is asked of its owner (owner, #131, 2026-12-25: "just
   need to be delivered to my specifications with no known gaps or issues ... That needs to get to 100 for everywhere";
   chat, 2026-12-24: "Monitor it at every tick and if any place progress is flat then figure out why").
 - pages: a page owed is published this tick, by you, from the levelled main tree: `python3 tooling/pages.py owed`, publish

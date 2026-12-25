@@ -53,8 +53,8 @@ def test_a_work_log_gives_only_the_numbers_under_its_per_cent_column():
 
 
 def test_a_built_place_at_its_bar_is_left_alone_and_one_under_it_is_owed_once_it_stops_moving():
-    known = [{"id": "a", "name": "Aa", "owner": "agent x"}, {"id": "b", "name": "Bb", "owner": "y"},
-             {"id": "c", "name": "Cc", "owner": "z", "built_done": "owner"}]
+    known = [{"id": "a", "name": "Aa", "owner": ["agent x"]}, {"id": "b", "name": "Bb", "owner": ["y"]},
+             {"id": "c", "name": "Cc", "owner": ["z"], "built_done": "owner"}]
     done = {k: 100 for k, g in P.GROUP.items() if g == "rest"}
     at90 = dict(outside=90, rooms=90, furnishing=90)
     rows = [_row(k, **{**at90, "furnishing": 60 + k, **done}) for k in range(3)]
@@ -67,7 +67,7 @@ def test_a_built_place_at_its_bar_is_left_alone_and_one_under_it_is_owed_once_it
 
 
 def test_everything_else_under_a_hundred_is_owed_at_every_reading_with_its_short_items_by_name():
-    known = [{"id": "a", "name": "Aa", "owner": "x"}]
+    known = [{"id": "a", "name": "Aa", "owner": ["x"]}]
     full = dict.fromkeys(P.GROUP, 100)
     line, = P.flat([_row(0, **{**full, "routines": 33, "talk": None, "law": "none"})], known, now=NOW)
     assert line.startswith("place Aa, everything else: ") and "flat" not in line
@@ -136,3 +136,18 @@ def test_every_place_file_names_a_known_place_and_gives_each_item_its_reason():
 def test_a_run_of_one_reading_is_drawn_from_its_ends():
     pts = [{"t": i, "pct": p} for i, p in enumerate([1, 1, 1, 2, 2])]
     assert [q["t"] for q in P.thin(pts)] == [0, 2, 3, 4]
+
+
+def test_an_owner_is_a_role_and_the_lead_s_one_file_says_who_holds_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "ROLES", tmp_path / "roles.json")
+    monkeypatch.setattr(P, "TRANSCRIPTS", tmp_path)
+    assert "nobody" in P.owner_words(["people"])
+    a = "a0123456789abcdef"
+    P.ROLES.write_text(f'{{"people": "deliver {a}", "lead": "lead"}}')
+    assert P.owner_words(["people", "lead"]) == f"people (deliver {a}), lead"
+    d = tmp_path / "p" / "s" / "subagents"
+    d.mkdir(parents=True)
+    (d / f"agent-{a}.jsonl").write_text("{}")
+    at = (d / f"agent-{a}.jsonl").stat().st_mtime
+    assert "quiet" not in P.owner_words(["people"], at + 60)
+    assert "quiet 2.0 h" in P.owner_words(["people"], at + 7200)

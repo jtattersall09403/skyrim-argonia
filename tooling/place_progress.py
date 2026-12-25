@@ -14,7 +14,8 @@ The two figures (GROUPS), each the plain mean of its items, every item counting 
  rest   everything else a place needs: people, routines, talk, services, stock, law, quests, ground, walking, doors, lights,
         sounds, records, the main branch, the play machine. The bar is 100: no known gap.
 The places are docs/place-progress/places.json, one row a place (add new ones at the end: a place's colour is its
-position); `built_done` in a row is the owner's word that its building is finished whatever its figure says. What is
+position); `owner` in a row is the roles that own the place, and ~/.argonia/state/roles.json, which the lead edits when an
+agent is succeeded, says who holds each role now ({role: "<agent type> <agent id>"}); `built_done` in a row is the owner's word that its building is finished whatever its figure says. What is
 read for each:
  1. docs/place-progress/<place>.json, each item from the newest copy in any worktree, so nothing waits to land. It lies in
     docs/ and not in the place's folder because every file there enters the keys that rebuild and recheck a place.
@@ -66,6 +67,9 @@ LOG_BEHIND_H = 3
 FLAT_ROWS = 3
 MIN_GAP_S = 10 * 60          # two collects closer than this are one reading, so three rows are about an hour
 DEPLOYS = STATE / "places-deploys.jsonl"
+ROLES = STATE / "roles.json"
+TRANSCRIPTS = Path.home() / ".claude" / "projects"
+QUIET_H = 1.0                # an agent's stored context lasts an hour (agent_idle.py): past it a successor takes the role
 
 
 def git(repo: Path, *a: str, timeout: float = 60) -> str | None:
@@ -97,6 +101,35 @@ def ts(s: str) -> float:
 
 def places(root: Path = ROOT) -> list[dict]:
     return json.loads((root / "docs" / "place-progress" / "places.json").read_text())
+
+
+def roles() -> dict:
+    """{role: the agent that holds it today}: the one file the lead edits when an agent of a role is succeeded."""
+    try:
+        return json.loads(ROLES.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def last_wrote(agent: str) -> float | None:
+    """When an agent of this machine last wrote to its transcript; None when it has none here."""
+    got = [f.stat().st_mtime for f in TRANSCRIPTS.glob(f"*/*/subagents/agent-{agent}.jsonl")]
+    return max(got, default=None)
+
+
+def owner_words(names: list[str], now: float | None = None) -> str:
+    """A place's roles, each with who holds it now; one that nobody holds, or whose agent has gone quiet, says so."""
+    held, out = roles(), []
+    for n in names:
+        who = held.get(n)
+        if not who:
+            out.append(f"{n} (nobody: set it in {ROLES})")
+            continue
+        m = re.search(r"\ba[0-9a-f]{16}\b", who)
+        at = last_wrote(m.group()) if m else None
+        quiet = ((now or time.time()) - at) / 3600 if at else 0.0
+        out.append(who if who == n else f"{n} ({who}" + (f", quiet {quiet:.1f} h: a successor goes in {ROLES}" if quiet > QUIET_H else "") + ")")
+    return ", ".join(out)
 
 
 def trees() -> list[Path]:
@@ -221,7 +254,7 @@ def reading(p: dict, roots: list[Path]) -> dict:
             if items[k].get("pct") is None and not items[k].get("none"):
                 items[k] = {"pct": 0, "why": "not begun: the place has no files of its own in any copy of the project"}
     pushed = max((v["pushed"] for v in kit.values()), default=None)
-    return {"id": p["id"], "name": p["name"], "owner": p["owner"], "built_done": p.get("built_done"), "items": items,
+    return {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "built_done": p.get("built_done"), "items": items,
             **figures(plain(items)), "stated_at": own.get("at"), "kit_pushed": pushed}
 
 
@@ -292,7 +325,7 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
             continue
         its, d = row_items(mine[-1]), (details or {}).get(p["id"], {})
         fig = figures(its)
-        who = (f"; owner {p['owner']}; its agent last stated its items {ago(d.get('stated_at'), now)}"
+        who = (f"; owner {owner_words(p['owner'], now)}; its agent last stated its items {ago(d.get('stated_at'), now)}"
                + (f", its kit branch last moved {ago(d.get('kit_pushed'), now)}" if p.get("kit") else ""))
         for g, (name, bar) in GROUPS.items():
             if (fig[g] or 0) >= bar or g == "built" and p.get("built_done"):
