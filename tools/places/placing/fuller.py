@@ -28,9 +28,9 @@ def of_kind(kind: str, wealth: int, words: str = "") -> tuple[str, str]:
         return "books", said()["kinds"]["books"] if kind != "shop" else "general store"
     if kind == "office" and re.search(r"\b(hearing|court|council|audience)", words):      # where people sit before somebody, not where goods are kept
         kind = "hall"
-    if kind in ("home", "lodge", "hold") and wealth >= 4:
+    if kind in ("home", "lodge") and wealth >= 4:
         return "rich", said()["rich"]
-    ours = {"lodge": "home", "hold": "home", "market": "shop", "court": "hall", "ring": "hall"}.get(kind, kind)
+    ours = said()["same"].get(kind, kind)
     return ours if ours in said()["stand"] else "home", said()["kinds"].get(kind, "home")
 
 
@@ -44,7 +44,8 @@ def words(kind: str, culture: str, wealth: int, trade: str = "") -> tuple[list, 
     trade = KIN.sub("", trade)
     of, his = said()["stand"][kind], [t for t in said()["trades"] if trade and re.search(rf"\b({t['of']})", trade)][:2]
     stand = [w for t in his for w in t["stand"]]
-    hang = said()["hang"].get(culture) or said()["hang"]["rich" if wealth >= 3 else ""]
+    hangs = said()["hang"]
+    hang = hangs[kind] if kind in hangs and kind != "rich" else hangs.get(culture) or hangs["rich" if wealth >= 3 else ""]
     return (list(dict.fromkeys([*stand, *(of.get(culture) or of[""])])), list(dict.fromkeys([*(w for t in his for w in t.get("hang", ())), *hang])),
             [w for t in his for w in t.get("over", ())])
 

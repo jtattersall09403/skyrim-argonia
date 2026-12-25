@@ -185,7 +185,6 @@ def _along(row: dict, t) -> list | None:
     return [round(float(-v[1]), 4), round(float(v[0]), 4)]
 
 
-WILD = ("ruin", "cave", "mine", "lair", "wreck", "dungeon")       # nobody fits these out: their walls are left as they are
 GREAT = ("temple", "hall", "guard", "office", "inn", "shop", "works")      # a room about one thing, which its door looks at
 SHOPS = ("shop", "inn", "works")
 COUNTER = 1.25        # m: a top no higher than this is looked down on
@@ -942,8 +941,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     floor = sum(s.area for s in sp.survey.surfaces if s.kind == "floor" and s.area >= 3)
     wall = sum(f.length for f in sp.survey.faces if not f.low and f.length >= 0.4)
     aim = fuller.measured()[theirs]
-    if furnish.get("kind") not in WILD:
-        rows += walls_.compose(sp, laid, rows, like, people, who["wealth"], floor, wall, aim, room, trade)
+    rows += walls_.compose(sp, laid, rows, like, people, who["wealth"], floor, wall, aim, room, trade)
     rows += fuller.tops(laid, rows, like, {q.get("at") for q in furnish.get("left_free") or []})
     part('the walls')
     stand = things(record, dict(furnish, things=rows), laid, key)
@@ -1019,7 +1017,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sp = world = walls = tops = had = None          # the room is read again as the place files will hold it: never two at once
     much = density.of_run(place, room, out)
     under, thin = fuller.below(much, aim) if much else ([], [])
-    thin = [w for w in thin if "floor covered" in w or "walls used" in w] if furnish.get("kind") not in WILD else []
+    thin = [w for w in thin if "floor covered" in w or "walls used" in w]
     # the last backstop: what nothing solid bears is left out, each said; a room thinner than its kind for it is not done
     odd += [f"{i}: {w}" for i, w in (full.get("fell") or {}).items() if i not in back]
     if (under or thin) and len(full.get("fell") or {}) > max(2, FELL * sum(r["result"] == "PLACED" and "~" in r["id"] for r in full["things"])):

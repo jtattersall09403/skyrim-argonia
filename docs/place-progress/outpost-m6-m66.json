@@ -1,12 +1,12 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-25T11:42:34Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T18:04:47Z",
+ "by": "the furnishing owner",
  "items": {
   "furnishing": {
-   "pct": 85,
-   "why": "set again on the final models, bare ground under floors, fires and beds",
-   "at": "2026-12-25T00:49:15Z"
+   "pct": 50,
+   "why": "its outside is furnished; its one room, the room of hands, was passed as bare by its use and is to be furnished as full as Skyrim's own cave shrines",
+   "at": "2026-12-25T18:04:47Z"
   },
   "people": {
    "pct": 100,
@@ -54,15 +54,15 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "law": {
-   "pct": 95,
-   "why": "the Owing's work spot, mat, return and chest are laid and have their form ids; one guard, in the crime and guard factions",
-   "from": "newworld/places/outpost-m6-m66/place.json",
-   "at": "2026-12-25T03:24:50Z"
+   "pct": 100,
+   "why": "Owing's spot, mat, return and chest built and read back, one guard in both factions; built check 27 of 27",
+   "at": "2026-12-25T15:45:54Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "3 of 3 have a whole day; 3 of 3 sleepers tied to a bed; idle markers 0 of 3; the three averaged",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "every person a whole day and a bed, 9 idle markers where Skyrim's measure is 3; life check 0 faults",
+   "from": "newworld/places/outpost-m6-m66/people.jsonl:1",
+   "at": "2026-12-25T14:35:22Z"
   },
   "services": {
    "pct": 100,
@@ -75,9 +75,14 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "3 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:22Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "6 fittings, each lit and with its light (fittings)",
+   "at": "2026-12-25T13:06:41Z"
   }
  }
 }

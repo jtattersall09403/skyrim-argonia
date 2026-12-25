@@ -19,7 +19,8 @@ bandit and smuggler caves read with `look --source`.
 **Views that judge it.** The watch from the way in; the common part from where the player first sees it; the
 leader's corner; the store.
 
-**Full enough.** Crowded and rough where they live, the goods heaped and guarded; bare where they only pass.
+**Full enough.** The whole lair is as full as Skyrim's own rooms of its kind, by the table (`placing.density`, [How full a room is](from-its-builders-furniture.md)): crowded and rough
+where they live, the goods heaped and guarded; where they only pass, a lamp, a watch post, what they dropped.
 
 **Light.** Their own fires, torches and lamps where people sit and work; dark where they only pass.
 

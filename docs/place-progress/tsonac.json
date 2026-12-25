@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T14:16:59Z",
- "by": "Tsonac and farm rooms",
+ "at": "2026-12-25T18:04:46Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 97,
@@ -28,10 +28,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "services staffed; containers and spare keys left",
-   "from": "~/.argonia/state/people-dec24.md:9",
-   "at": "2026-12-24T12:50:00Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
+   "at": "2026-12-25T15:45:53Z"
   },
   "quests": {
    "pct": 100,
@@ -61,14 +60,15 @@
    "at": "2026-12-25T14:16:59Z"
   },
   "furnishing": {
-   "pct": 92,
-   "why": "23 of 27 rooms near Skyrim's middle by the count, nothing falls as a room loads; twelve rooms being placed once more",
-   "at": "2026-12-25T07:12:05Z"
+   "pct": 78,
+   "why": "21 of 27 rooms are as full as Skyrim's own rooms of their kind; six are being placed again: the Xanmeer, the carvers' yard, the cart store, the market homes, the cook row and the smoke house",
+   "at": "2026-12-25T18:04:46Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "57 of 57 have a whole day; 50 of 50 sleepers have their bed; idle markers 0 of 68; the three averaged",
-   "at": "2026-12-25T12:37:55Z"
+   "pct": 100,
+   "why": "every person a whole day and a bed, 181 idle markers where Skyrim's measure is 68; life check 0 faults",
+   "from": "newworld/places/tsonac/people.jsonl:1",
+   "at": "2026-12-25T14:35:21Z"
   },
   "services": {
    "pct": 100,
@@ -81,9 +81,9 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted; hall and tavern music wait on the world file",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "11 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:21Z"
   },
   "lights": {
    "pct": 100,

@@ -238,3 +238,10 @@ def test_a_palace_is_placed_by_a_process_of_its_own_kind_and_a_crash_is_said(tmp
     assert got["Hut"] == got["Inn"] == (1.0, "") and "Segmentation" in got["Palace"][1]
     assert [("--great" in c, "Palace" in c[c.index("--rooms") + 1]) for c in ran].count((True, True)) == 1
     assert not any(("--great" in c) != ("Palace" in c[c.index("--rooms") + 1]) for c in ran)
+
+
+def test_a_palace_has_more_pieces_than_the_ray_library_has_devices():
+    from tools.places.placing.geom import Rays
+    t = np.array([[(0, 0, 1), (1, 0, 1), (0, 1, 1)]], float)
+    held = [Rays(t) for _ in range(3000)]         # with a device each it crashed before the two thousandth
+    assert held[-1].cast([(0.2, 0.2, 0.0)], (0, 0, 1))[0][0] == 1.0

@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-25T12:37:55Z",
- "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
+ "at": "2026-12-25T18:04:46Z",
+ "by": "the furnishing owner",
  "items": {
   "rooms": {
    "pct": 98,
@@ -10,9 +10,9 @@
    "at": "2026-12-24T20:56:14Z"
   },
   "people": {
-   "pct": 99,
-   "why": "74 people, 22 guards; the relic dealer stands in a closed shell and not at his stall (F010)",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "74 people, 22 guards; the relic dealer at his stall; no spot off the mesh after the last cures",
+   "at": "2026-12-25T15:45:54Z"
   },
   "talk": {
    "pct": 100,
@@ -21,10 +21,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "services staffed; containers and spare keys left",
-   "from": "~/.argonia/state/people-dec24.md:9",
-   "at": "2026-12-24T12:50:00Z"
+   "pct": 100,
+   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
+   "at": "2026-12-25T15:45:54Z"
   },
   "quests": {
    "pct": 100,
@@ -53,14 +52,15 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "28 of 60 rooms at nine tenths of Skyrim's middle; the rest are placed once the shelf models are solid",
-   "at": "2026-12-25T07:06:56Z"
+   "pct": 49,
+   "why": "30 of 61 rooms are as full as Skyrim's own rooms of their kind; the other 31 are being furnished again",
+   "at": "2026-12-25T18:04:46Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "74 of 74 have a whole day; 62 of 62 sleepers have their bed; idle markers 0 of 78; the three averaged",
-   "at": "2026-12-25T12:37:55Z"
+   "pct": 100,
+   "why": "every person a whole day and a bed, 178 idle markers where Skyrim's measure is 78; life check 0 faults",
+   "from": "newworld/places/gideon/people.jsonl:1",
+   "at": "2026-12-25T14:35:23Z"
   },
   "services": {
    "pct": 100,
@@ -79,9 +79,14 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted; frogs and turtles stand on its cells",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "18 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
+   "at": "2026-12-25T14:35:23Z"
+  },
+  "outside": {
+   "pct": 90,
+   "why": "looked at with the real models at seven places by day (quay, arena, castle and coach gates, market, spice court, ruined garden): nothing broken; the kit log's 70 for cost and 80 for the owed second look were the only marks under 90",
+   "at": "2026-12-25T13:55:07Z"
   }
  }
 }

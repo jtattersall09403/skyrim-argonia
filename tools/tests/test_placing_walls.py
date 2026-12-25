@@ -110,7 +110,7 @@ def test_a_places_table_names_the_rooms_under_the_middle_of_their_kind():
     aim = fuller.measured()["home"]
     full = dict(floor_bare=aim["floor_bare"][1] - 0.02, wall_used=aim["wall_used"][1] + 0.02, furniture_10m2=3, small_10m2=5)
     text, short = density.table("nowhere", {"Mirrim": full, "Hessa": dict(full, floor_bare=0.95), "SeaCave": dict(full, floor_bare=1.0)}, {"Mirrim": "home"})
-    assert short == ["Hessa"] and "SeaCave" not in text and "near or over" in text and "1 of 2 rooms done" in text
+    assert short == ["Hessa", "SeaCave"] and "near or over" in text and "1 of 3 rooms done" in text
 
 
 def test_no_word_of_ours_is_a_piece_with_its_makers_script():
@@ -138,3 +138,22 @@ def test_an_office_is_read_against_the_rooms_its_own_words_say_it_is():
     assert fuller.of_kind("office", 2, "the hearing room") == ("hall", "hall")
     assert fuller.of_kind("office", 2, "the shipping desk")[1] == "store or works"
     assert fuller.of_kind("home", 2, "a court clerk")[1] == "home"
+
+
+def test_no_kind_of_room_is_passed_as_bare_by_its_use():
+    import json
+
+    from tools.places.placing import density, fuller
+    from tools.places.placing import table as shapes
+    said = fuller.said()
+    kinds = json.loads(density.OUT.read_text())["kinds"]
+    known = shapes.words()
+    for k, theirs in said["kinds"].items():
+        assert theirs in kinds, f"a {k} has no figures of Skyrim's to be held to"
+        ours = said["same"].get(k, k)
+        assert ours in said["goods"], k
+        assert said["stand"][ours][""], f"nothing is said to stand in a {k}"
+        assert not [w for of in said["stand"][ours].values() for w in of if w not in known], k
+    for name, kind in (("SaltHold", "ship's hold"), ("RuctionHall", "hall"), ("Gaol", "old prison"), ("WatchCellar", "cellar"), ("RoomOfHands", "cave shrine"),
+                       ("DrownedHall", "flooded ruin"), ("Katariah01", "ship's hold")):
+        assert next(k for k, w in density.GUESS if density.re.search(w, name, density.re.I)) == kind

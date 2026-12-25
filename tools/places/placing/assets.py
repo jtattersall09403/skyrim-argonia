@@ -159,7 +159,9 @@ class Rays:
             try:
                 from embreex.mesh_construction import TriangleMesh
                 from embreex.rtcore_scene import EmbreeScene
-                self.scene = EmbreeScene()
+
+                from tools.places.placing.geom import device
+                self.scene = EmbreeScene(device())
                 TriangleMesh(self.scene, self.T)
             except ImportError:
                 self.scene = None

@@ -1,7 +1,7 @@
 """How much stands in a room, read the same way of Skyrim's own rooms and of ours (decision 0034), so that a room of ours is never
 barer than Bethesda's of its kind.
 
-    ~/.argonia/bin/heavy python -m tools.places.placing.density skyrim            into newworld/sources/life/skyrim_rooms.json
+    ~/.argonia/bin/heavy python -m tools.places.placing.density skyrim [--only cellar,mine]   into newworld/sources/life/skyrim_rooms.json
     ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
         ours, each against its kind: the rooms under the middle, into ~/.argonia/state/furnish-density-<place>.md
 
@@ -45,7 +45,21 @@ SKYRIM = {
     "hall": r"TheWhiteHall|JarlsLonghouse|HighmoonHall|WhiterunDragonsreach$|MistveilKeep$|PalaceoftheKings|WhiterunJorrvaskr$",
     "store or works": r"RiftenWarehouse|WindhelmWarehouse|RiftenFishery|EastEmpireCompany|ClanShatterShieldOffice|DragonBridgeLumberCamp|SolitudeSawmill|WhiterunStables|RiftenStables|BlackBriarMeadery",
     "bunkhouse": r"HaelgasBunkhouse|MinersBarracks|ArgonianAssemblage|Honorhall",
+    # the kinds once passed as bare by their use: no kind of room is, till Skyrim's own are measured as bare (owner, 25 December)
+    "ship's hold": r"^(Brinehammer01|DaintySload01|Katariah01|Icerunner01|SolitudeRedWave)$",
+    "jail": r"^(WhiterunJail02|RiftenJail0[12]|WinterholdJail|MorthalGuardhouseJail|SolitudeJail01|DawnstarBarracksJail|FalkreathBarracksJail)$",
+    "old prison": r"^AbandonedPrison01$",
+    "fighting pit": r"^(CragslaneCavern01|BloodletThrone01)$",
+    "cellar": r"^(RiftenEsbernsVault|WhiterunDragonsreachBasement|WindhelmNiranyesHouseBasement|MorKhazgurCellar|NightgateInnCellar|MorthalAlvasHouseCellar|DushnikhYalCellar|WinterholdTheFrozenHearthCellar|LargashburBasement|NarzulburBasement)$",
+    "hut or shed": r"^(AbandonedShackInterior|HunterShack|LundsHut01|AnisesCabin01)$",
+    "cave shrine": r"^(MehrunesDagonShrine|GlenmorilCoven01|HagsEnd01)$",
+    "cave": r"^\w+(Cave|Cavern|Grotto|Hollow|Burrow|Den)01$",
+    "mine": r"^(?!Cidhna)\w+Mine(01)?$",
+    "fort": r"^(Fort\w+|\w+Keep|BrokenTowerRedoubt|DarklightTower)01$",
+    "tomb": r"HalloftheDead(Catacombs)?$|^(YsgramorsTomb01|FrostmereCrypt01|HillgrundsTomb01|RiftenMausoleum)$",
+    "flooded ruin": r"^IlinaltasDeep0[12]$",
 }
+UNDER = ("ship's hold", "jail", "old prison", "fighting pit", "cellar", "hut or shed", "cave shrine", "cave", "mine", "fort", "tomb", "flooded ruin")      # their own names say what the houses' must not
 
 
 def floors(shell: Rays, lo, hi) -> list:
@@ -235,7 +249,7 @@ def _top_area(tris: np.ndarray) -> float:
     return total * 0.0025
 
 
-def skyrim() -> dict:
+def skyrim(only: list | None = None) -> dict:
     from tools.places.draft_bundle import catalogue
 
     from . import markets
@@ -243,7 +257,9 @@ def skyrim() -> dict:
     cells = markets.insides(markets.ESM.read_bytes())
     out: dict = {}
     for kind, words in SKYRIM.items():
-        for cell in sorted(c for c in cells if re.search(words, c) and not re.search(r"Cellar|Basement|Jail|Catacomb", c)):
+        if only and kind not in only:
+            continue
+        for cell in sorted(c for c in cells if re.search(words, c) and (kind in UNDER or not re.search(r"Cellar|Basement|Jail|Catacomb", c))):
             tris, stands = pieces([(*r, None) for r in cells[cell]], cat, shell)
             if got := measure(tris, stands):
                 out.setdefault(kind, {})[cell] = got
@@ -315,22 +331,22 @@ def ours(place: str, only=None) -> dict:
     return out
 
 
-GUESS = (("inn", r"inn|tavern|eating|cookrow"), ("smith", r"smith|forge|wheelwright"), ("general store", r"shop|store$|market|seller|trader"), ("apothecary", r"herbal|apothec|physic"), ("temple", r"temple|shrine|chapel|sanct"),
-         ("guard room", r"guard|barrack|watch|custody|jail|gaol|levy"), ("hall", r"hall|council|court|keep|xanmeer"), ("store or works", r"store|warehouse|yard|works|mill|quay|bank"), ("bunkhouse", r"bunk|lodging"), ("books and learning", r"archive|librar|book|school"))
-WILD = re.compile(r"cave|mine|ruin|dungeon|lair|wreck|hold$|hull|cellar|sump|tunnel|crypt|tomb|drowned|flooded", re.I)
+GUESS = (("ship's hold", r"wreck|hold$|hull|katariah|barge"), ("flooded ruin", r"drowned|flooded|sunken"), ("cave shrine", r"hands|grotto shrine"), ("jail", r"custody|jail"),
+         ("old prison", r"gaol|prison"), ("cellar", r"cellar|sump|undercroft"), ("cave", r"cave|cavern|lair|tunnel"), ("mine", r"mine$|delve"), ("tomb", r"ruin|crypt|tomb"), ("inn", r"inn|tavern|eating|cookrow"), ("smith", r"smith|forge|wheelwright"), ("general store", r"shop|store$|market|seller|trader"), ("apothecary", r"herbal|apothec|physic"), ("temple", r"temple|shrine|chapel|sanct"),
+         ("guard room", r"guard|barrack|watch|levy"), ("hall", r"ruction|arena|ring$|hall|council|court|keep|xanmeer"), ("store or works", r"store|warehouse|yard|works|mill|quay|bank"), ("bunkhouse", r"bunk|lodging"), ("books and learning", r"archive|librar|book|school"))
 
 
 NEAR_MIDDLE = 0.9       # the owner's 90 per cent: a room this near the middle of its kind is done
 
 
-def like(place: str, room: str, said: dict) -> str | None:
-    """The kind of Skyrim's rooms one of ours is read against: said, or as its run took it, or by its name; None for a wild one."""
+def like(place: str, room: str, said: dict) -> str:
+    """The kind of Skyrim's rooms one of ours is read against: said, or as its run took it, or by its name. Every room has one."""
     if room in said:
         return said[room]
     f = Path.home() / ".argonia/scratch/furnish" / place / room / "taken.json"
     if f.exists() and (got := json.loads(f.read_text()).get("like")):
         return got
-    return None if WILD.search(room) else next((k for k, w in GUESS if re.search(w, room, re.I)), "home")
+    return next((k for k, w in GUESS if re.search(w, room, re.I)), "home")
 
 
 def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
@@ -339,8 +355,6 @@ def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
     done = []
     for n, r in sorted(rooms.items()):
         k = like(place, n, said)
-        if k is None:
-            continue
         cov, want, used, wall = 1 - r["floor_bare"], 1 - aim[k]["floor_bare"][1], r["wall_used"], aim[k]["wall_used"][1]
         under = [w for w, a, b in (("floor", cov, want), ("walls", used, wall)) if a < NEAR_MIDDLE * b]
         if under:
@@ -354,7 +368,8 @@ def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
 
 def main(argv: list) -> int:
     if argv[0] == "skyrim":
-        rooms = skyrim()
+        only = argv[argv.index("--only") + 1].split(",") if "--only" in argv else None
+        rooms = {**(json.loads(OUT.read_text())["rooms"] if only else {}), **skyrim(only)}
         said = spread(rooms)
         OUT.write_text(json.dumps(dict(source="Skyrim.esm, its models as our load order draws them", unit="see tools/places/placing/density.py", kinds=said, rooms=rooms), indent=1) + "\n")
         for k, v in said.items():

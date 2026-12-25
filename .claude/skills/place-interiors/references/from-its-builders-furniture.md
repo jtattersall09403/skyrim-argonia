@@ -137,8 +137,22 @@ and the people's beds are given again (`place-npcs`).
   hanging with no wall behind part of it.
 
 **How full a room is.** Every room is near the middle of Skyrim's own rooms of its kind for floor covered and walls used
-(done at nine tenths of it, and left alone from there), in things that serve the life lived there, never by one thing repeated. The figures by kind are in
-`newworld/sources/life/skyrim_rooms.json` (read from Skyrim's cells by `placing/density.py`). The builder stands the main
+(done at nine tenths of it, and left alone from there), in things that serve the life lived there, never by one thing
+repeated. Every kind has its figures, a ship's hold, a fighting pit, a gaol, a cellar, a lean-to, a mine, a cave and a ruin
+among them: `newworld/sources/life/skyrim_rooms.json`, read from Skyrim's cells by `placing/density.py`. A kind the table
+lacks is measured before its room is written: the cells of that kind go into `SKYRIM` in `density.py`, every one the game
+has and never a single one, then
+
+    ~/.argonia/bin/heavy python -m tools.places.placing.density skyrim --only "<kind>"
+
+and its row in `fuller.json` says what stands and hangs in such a room, from what those cells hold. Skyrim's abandoned
+prison has chairs, crates, straw, shelves and bedrolls in it, and its holds are stacked with crates, straw and casks: a room whose use is over is dressed with what
+was left behind, what fell apart and whoever came after. The open middle of a pit, a court or a passage is a way and stays
+one; the room round it is filled till the whole reaches the figure. `left_free` is for a wall or a spot and its reason,
+never for a room. A room may stay under the figure only where Skyrim's own of its kind are as bare: write both figures beside its row in
+`~/.argonia/state/furnish-density-others.md` and tell the lead.
+
+The builder stands the main
 furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
 house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
 two of a word, three of a barrel, crate or sack in a shop, a store or an inn. What stands on a way, in a doorway or at a
@@ -152,7 +166,7 @@ A place's rooms are held to the figures by one table; its first line is the plac
 It writes `~/.argonia/state/furnish-density-<place>.md`: each room's kind, its figures, and `Under` for what is short.
 `--kinds` sets the kind where the name misleads. A room still short after its run wants standing furniture: write it into
 its `furnish.json` (a second table, a bed's chest, a work bench, a rack of the trade's tools), or tell its builder by room
-and what is short; then run that room again. A cave, a mine, a ruin or a wreck is read by nobody's table.
+and what is short; then run that room again.
 
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
 [wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in

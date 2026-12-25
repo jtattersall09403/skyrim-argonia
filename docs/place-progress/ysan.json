@@ -1,7 +1,7 @@
 {
  "place": "ysan",
- "at": "2026-12-25T14:54:42Z",
- "by": "ysan-drafter",
+ "at": "2026-12-25T18:04:46Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 90,
@@ -14,9 +14,9 @@
    "at": "2026-12-25T12:38:40Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "a flooded ruin: bare walls and water with nothing loose are right as authored; every room and yard furnished",
-   "at": "2026-12-25T13:34:14Z"
+   "pct": 50,
+   "why": "its yards are furnished; its one room, the drowned hall, was passed as bare by its use and is to be furnished as full as Skyrim's own flooded ruins",
+   "at": "2026-12-25T18:04:46Z"
   },
   "people": {
    "pct": 100,

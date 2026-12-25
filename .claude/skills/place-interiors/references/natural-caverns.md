@@ -22,7 +22,8 @@ the mods we hold.
 **Views that judge it.** Each chamber from its mouth; the den from where the beast is met; the water from above and
 below its surface.
 
-**Full enough.** By what lives there, never by a room's count: a den full near its heart, bare passage between.
+**Full enough.** The whole cave is as full as Skyrim's own rooms of its kind, by the table (`placing.density`, [How full a room is](from-its-builders-furniture.md)): a den full near its
+heart; in the passages between, stone, growth, water and what was dropped or dragged there.
 
 **Light.** As the record's `interior_light` says (dark, bioluminescent, torchlit, mixed); shafts of day where the
 roof is open.

@@ -4,6 +4,7 @@ Lengths in metres, angles in degrees unless a name says radians; triangles are (
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import numpy as np
 
@@ -35,6 +36,14 @@ def in_parts(tri: np.ndarray, step: float = 0.03, part: int = 4000, most: int = 
                 yield a + idx, g[:, None, 0] * (1 - u - v) + g[:, None, 1] * u + g[:, None, 2] * v
 
 
+@lru_cache
+def device():
+    """The one ray device of a process. A scene made without it opens one of its own, and somewhere past a thousand open at once
+    the library crashes: a palace has more pieces than that."""
+    from embreex.rtcore import EmbreeDevice
+    return EmbreeDevice()
+
+
 class Rays:
     """Rays against a set of triangles (Embree, as the kit's ground_dress.reach casts them)."""
 
@@ -42,7 +51,7 @@ class Rays:
         from embreex.mesh_construction import TriangleMesh
         from embreex.rtcore_scene import EmbreeScene
         self.tri = np.ascontiguousarray(tri, "f")
-        self.scene = EmbreeScene()
+        self.scene = EmbreeScene(device())
         if len(self.tri):
             TriangleMesh(self.scene, self.tri)
 

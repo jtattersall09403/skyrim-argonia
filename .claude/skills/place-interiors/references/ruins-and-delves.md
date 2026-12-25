@@ -23,7 +23,8 @@ makers' layer from our kits' own pieces (Xanmeer stone, Kothringi stone, Imperia
 the present users' camp from the way they would be met.
 
 **Full enough.** The makers' layer sparse and grand; time's layer heavy where water and root reached; the users'
-layer only where they live and work. A ruin is never filled like a home.
+layer where they live and work. The whole is as full as Skyrim's own rooms of its kind, by the table (`placing.density`, [How full a room is](from-its-builders-furniture.md)), in
+what its makers, time and its users left, never in a home's things.
 
 **Light.** None of the makers' unless something still burns for a reason; daylight from shafts and breaks; the
 present users' fires and lamps where they are; root or water glow where the kit gives it.
