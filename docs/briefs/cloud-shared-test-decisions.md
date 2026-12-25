@@ -44,8 +44,20 @@ not by me: sections 4 to 9 and 12 of rulings-for-current-work and the skill plac
 8. **Two tests of the quest check were red on main before this work** because `check_my_quests.sh` had been rewritten; they
    are in a file the brief gives, so they now say what the script does.
 
+9. **My reader's findings.** It found no ordinary commit whose verdict stands wrongly. One contrived case (a pass stopped
+   half-way leaves newer records, and then a revert) is closed: a record newer than the verdict means a pass. Three
+   conditions had no test and now have one. Left as it is: a landing that only a place's plan reads does not stop a pass
+   at work; the next pass judges it.
+
+## Lane check here
+
+`make land GATE_BASE=origin/main` stops at `tools/tests/test_places_variant.py`, which is red on main: it names
+`tools/places/kit_lights.py:187`, `tools/places/placing/streets.py:82` and `tooling/rulings_ledger.py:54`, none of them
+changed here. Every other test it picks was run by hand and passes.
+
 ## Handed back
 
+- Main's own red above, for the lanes that own those three files.
 - `infra/gpu-box/places_deploy.sh` is not among the files given, and three of its keys are wider than what they read
   (docs/design/staleness.md, the last rows): the faces read the whole places plugin, so one piece of one place runs them;
   `quests-world` runs twice in a pass that makes a place again; the seeds read every people source whole. Until the first

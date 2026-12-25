@@ -544,7 +544,8 @@ ids = lambda: sorted(d.name for d in (NW / "places").iterdir() if d.is_dir())
 def files_of(p):
     own = sorted(f for f in (NW / "places" / p).rglob("*") if f.is_file())
     return own + [f for f in (NW / "sources/people" / f"{p}.json", NW / "sources/stock/places" / f"{p}.json") if f.exists()]
-plan = lambda p: {str(f.relative_to(NW)): read(f) for f in files_of(p)}
+# and the travel network, which no check opens: the place's own question is all that says it moved
+plan = lambda p: {str(f.relative_to(NW)): read(f) for f in [*files_of(p), NW / "sources/travel" / f"{p}.json"] if f.exists()}
 def ran(step):
     if os.environ.get("ARGONIA_STEPS_LOG"):
         with open(os.environ["ARGONIA_STEPS_LOG"], "a") as h: h.write(json.dumps({"step": step, "ran": True}) + "\n")
@@ -565,7 +566,7 @@ def main(mod, a):
             put(OUT / "shards" / p / "check.json", json.dumps({"results": {"stock": {"ok": True, "n": 0}}, "reads": {"stock": {
                 "files": {f"file:{f}": "x" for f in files_of(p)}}}}))
         esp = json.dumps({p: held(p) for p in ids()}); put(OUT / "plugin/ArgoniaNWPlaces.esp", esp)
-        put(OUT / "plugin/build.json", json.dumps({"esp_sha256": sha(esp.encode()), "all_places": ids()}))
+        put(OUT / "plugin" / "build.json", json.dumps({"esp_sha256": sha(esp.encode()), "all_places": ids()}))
         if os.environ.get("ARGONIA_REFRESH_AFTER_WRITE"): os.system(os.environ["ARGONIA_REFRESH_AFTER_WRITE"])
     elif mod == "faces":
         if a[0] == "inputs":
@@ -603,19 +604,20 @@ MODULES = {"tools/places/__main__.py": "places", "tools/places/faces.py": "faces
 # read by the script's own Python: every place green against the plugin in hand
 TABLES = {
     "tools/places/refresh.py": "def deploy_faults(o): return []\ndef current(*a): return True, ''\ndef stands(*a): return True\n",
+    "tools/places/promises_all.py": "def all_faults(): return []\n",
     "tools/places/worldparts.py": "def stale(*a): return []\n",
     "tools/places/variant.py": "def game_places(p): return sorted(d.name for d in p.iterdir() if d.is_dir())\n",
     "tools/places/build.py": "WORLD_ESM = ''\ndef built_files(*a): return {}\ndef checked_files(*a): return {}\ndef _build_tool(): pass\ndef tool(*a): pass\n",
     "tools/places/verdicts.py": "import hashlib, json\ndef table(out, commit):\n"
         "    h = hashlib.sha256((out / 'plugin/ArgoniaNWPlaces.esp').read_bytes()).hexdigest()[:16]\n"
         "    return {'game_files': h, 'places': [{'place': p, 'checked_against': h, 'checks': {'streets': 'green'}}\n"
-        "            for p in json.loads((out / 'plugin/build.json').read_text())['all_places']]}\n"
+        "            for p in json.loads((out / 'plugin' / 'build.json').read_text())['all_places']]}\n"
         "def lines(table, real): return True, []\n"}
 DATA = {
     "newworld/places/camp/place.json": '{"id": "camp"}', "newworld/places/camp/refs.jsonl": '{"base": "tent"}\n',
     "newworld/places/fen/place.json": '{"id": "fen"}', "newworld/places/fen/refs.jsonl": '{"base": "hut", "quest": 1}\n',
     "newworld/places/sources.jsonl": '{"id": "a"}\n', "newworld/places/sources_mined.jsonl": '{"id": "m"}\n',
-    "newworld/sources/people/camp.json": "[1]", "newworld/sources/stock/places/camp.json": "[1]",
+    "newworld/sources/travel/camp.json": "[1]", "newworld/sources/people/camp.json": "[1]", "newworld/sources/stock/places/camp.json": "[1]",
     "newworld/sources/magic/patch.json": "{}", "newworld/sources/research/fen.json": "{}",
     "newworld/sources/roads/levels/r1.json": "[1]", "newworld/sources/ecology/rows.jsonl": "{}\n",
     "newworld/sources/art/faction-banners.json": "{}", "newworld/sources/art/trade-marks.json": "{}",
@@ -629,7 +631,7 @@ DATA = {
 
 @pytest.fixture(scope="module")
 def main_judged(tmp_path_factory):
-    """Main judged green once by a whole pass of the real scripts; each test then works in its own copy."""
+    """Main judged green once by a whole pass of the real scripts. The tests share it, each landing its own commits on it."""
     tmp = tmp_path_factory.mktemp("kinds")
     w = Kinds(tmp)
     w.build()
@@ -710,8 +712,10 @@ class Kinds:
             self.put(path, text)
         git(self.repo, self.env, "git add -A && git commit -qm change && git push -q origin main")
 
-    def selects(self, *args):
+    def selects(self, *args, stand=True):
         """judged.py selects over the last commit, in the test's own tree: (exit code, {step})."""
+        if stand:
+            git(self.tmp / "ready", self.env, "git reset -q --hard main")    # as a pass stands before it asks
         r = subprocess.run(["python3", str(self.repo / "tooling/judged.py"), "selects", "main~1", "main", "--keys",
                             str(self.tmp / "ready/out/deploy-keys"), *args], cwd=self.tmp / "ready", env=self.env, capture_output=True, text=True)
         return r.returncode, {ln.split(": ")[1] for ln in r.stdout.splitlines()}
@@ -749,8 +753,12 @@ def test_a_data_source_costs_the_steps_that_read_it(main_judged):
     # read by the scenes' and the quests' seeds
     w.land(**{"newworld/sources/magic/patch.json": '{"a": 1}'})
     assert w.selects() == (1, {"scenes", "quests"})
+    # read by a place's plan and by no check: only the place's own question says so
+    w.land(**{"newworld/sources/travel/camp.json": "[2]"})
+    assert w.selects() == (0, set()) and w.selects("--places") == (1, {"place camp"})
     w.judge()
     assert w.ran() - WIDE_KEYS == {"place camp", "quests-world", "scenes", "quests"}
+    (w.state / "main-promise-faults.json").unlink()
     # read by none, with the table made of it: no pass, and the verdict is this commit's
     w.land(**{"newworld/places/sources_mined.jsonl": '{"id": "n"}\n', "newworld/sources/research/fen.json": '{"a": 1}',
               "newworld/sources/research/new/camp.json": "{}", "newworld/story/data/db/road.jsonl": '{"a": 1}\n'})
@@ -759,6 +767,7 @@ def test_a_data_source_costs_the_steps_that_read_it(main_judged):
     head = subprocess.run(["git", "rev-parse", "main"], cwd=w.repo, env=w.env, capture_output=True, text=True).stdout.strip()
     assert w.ran() is None and "no step reads what changed" in r.stdout and "is ready to copy" in r.stdout, r.stdout + r.stderr
     assert json.loads((w.state / "ready.json").read_text())["commit"] == head
+    assert (w.state / "main-promise-faults.json").exists()        # the promises read the travel network: asked again
 
 
 def test_a_world_source_costs_nothing_until_the_world_file_is_made_of_it(main_judged):
@@ -807,8 +816,35 @@ def test_what_is_not_known_to_be_unread_is_a_pass(main_judged):
     s = w.tmp / "ready/tools/places/__main__.py"
     was = s.read_text()
     s.write_text("raise SystemExit(1)\n")                                   # the places could not be asked
-    assert w.selects("--places")[0] == 2
+    assert w.selects("--places", stand=False)[0] == 2
     s.write_text(was)
+
+
+@pytest.mark.deploy   # two whole passes, 20 s of processor: the lane check gives twelve test files 120 s between them
+def test_a_verdict_is_carried_over_a_source_only_when_green_whole_and_newer_than_every_record(main_judged):
+    w = main_judged
+    w.judge()
+    k, jd = w.tmp / "ready/out/deploy-keys", w.state / "judged.json"
+
+    def red():
+        jd.write_text(json.dumps({**json.loads(jd.read_text()), "game": "red"}))
+
+    def broken_set():
+        d = w.state / "seals" / json.loads(jd.read_text())["build"]
+        (d / "Argonia.esp").write_text("rewritten")
+
+    for n, spoil in enumerate((red, broken_set)):
+        w.land(**{"newworld/sources/research/fen.json": f'{{"n": {n}}}'})
+        assert w.selects("--places", "--verdict", str(jd)) == (0, set())
+        spoil()
+        r = w.judge()
+        assert w.ran() == set() and "making main at" in r.stdout, (spoil.__name__, r.stdout + r.stderr)
+    # a pass that was stopped before its verdict left a step's record: of another commit than the one judged
+    t = jd.stat().st_mtime_ns + 10**9
+    os.utime(k / "signs.inputs", ns=(t, t))
+    assert w.selects("--places", "--verdict", str(jd))[0] == 2
+    assert '--places --verdict "$jd"' in SH.read_text()
+    os.utime(k / "signs.inputs", ns=(1, 1))
 
 
 def test_every_step_the_real_scripts_name_is_known_to_the_judge():
