@@ -82,14 +82,14 @@ def test_a_file_in_neither_folder_stops_the_command_and_is_named(folders):
 
 
 def test_every_file_the_build_reads_of_the_map_has_its_small_copy():
-    """Each name the build asks `made` for is committed, and the build opens nothing under OUT by itself."""
+    """Each name the build asks `made` for is committed, and the build loads travel through load_travel alone."""
     import re
 
     from tools.newworld import frame as f
     code = {n: (REPO / "tools/newworld" / n).read_text() for n in ("build_db.py", "water_db.py")}
     names = {n for s in code.values() for n in re.findall(r'f\.made\("([^"]+)"\)', s)}
     assert len(names) == 9 and all((f.SMALL / n).is_file() for n in names)
-    assert "f.OUT /" not in code["build_db.py"]
+    assert code["build_db.py"].count("travel.load(") == 1 and "    load_travel(w)\n" in code["build_db.py"]
 
 
 def test_travel_reads_its_water_in_the_folder_it_was_found_in(folders, monkeypatch):
@@ -98,19 +98,42 @@ def test_travel_reads_its_water_in_the_folder_it_was_found_in(folders, monkeypat
     out, small = folders
     seen = []
     monkeypatch.setattr(build_db.travel, "load", lambda w: seen.append(f.OUT))
-    for n in ("water_classified.png", "water_classified.json"):
+    for n in ("water_classified.png", "water_classified.json", "cell_region.json"):
         (small / n).write_text("x")
     build_db.load_travel(None)
     assert seen == [small] and f.OUT == out
     (out / "water_classified.json").write_text("x")      # half of the machine's own: its rows do not number the small raster
-    with pytest.raises(SystemExit, match="same folder"):
+    with pytest.raises(SystemExit, match="not all of it"):
         build_db.load_travel(None)
     (out / "water_classified.png").write_text("x")
     build_db.load_travel(None)
     assert seen == [small, out]
+    for n in ("water_classified.png", "water_classified.json"):      # its bodies alone: they number another raster
+        (out / n).unlink()
+    (out / "water_bodies.json").write_text("x")
+    with pytest.raises(SystemExit, match="not all of it"):
+        build_db.load_travel(None)
 
 
-def test_a_zero_is_written_without_a_sign_whatever_the_sqlite(tmp_path):
+def test_a_clone_knows_which_isle_a_place_is_on(tmp_path, monkeypatch):
+    """travel.homes reads the cells by region in a folder of its own naming, and answers nothing where they are not there."""
+    from types import SimpleNamespace
+
+    from tools.newworld import build_db, travel, worldspaces
+    from tools.newworld import frame as f
+    monkeypatch.setattr(f, "OUT", tmp_path)
+    monkeypatch.setattr(worldspaces, "ROOT", tmp_path)
+    rows = map(json.loads, (REPO / "newworld/story/data/db/place.jsonl").read_text().splitlines())
+    places = {r["id"]: SimpleNamespace(**r) for r in rows}
+    got = []
+    monkeypatch.setattr(travel, "load", lambda w: got.append(travel.homes(places)))
+    build_db.load_travel(None)
+    assert set(got[0]) == set(places) and len(set(got[0].values())) > 1
+    assert worldspaces.ROOT == f.OUT == tmp_path
+
+
+def test_a_zero_is_written_without_a_sign(tmp_path):
+    """Bites where SQLite gives a stored -0.0 back as it was (3.55); an older one drops the sign by itself."""
     from tools.argonia_world import db
     from tools.newworld import build_db
     root = tmp_path / "newworld"
