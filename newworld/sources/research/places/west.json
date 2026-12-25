@@ -593,6 +593,9 @@
       "title": "the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6",
       "locator": "newworld/places/giovesse"
      }
+    },
+    {
+     "rests": "Extrapolation: gideon.md has Castle Giovesse as \"haunted ruins\" \"just in arm's reach from the north gate\". That squatters live against its walls and grow yams in the lee of the towers is ours."
     }
    ],
    "gives": [

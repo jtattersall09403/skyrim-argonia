@@ -577,6 +577,9 @@
       "title": "the place's character, from its record, its programme (newworld/sources/programmes/thorn.json) and its cast",
       "locator": "docs/design/town-character.md"
      }
+    },
+    {
+     "rests": "Extrapolation: argonia-4e201-state.md has the Archwardens holding \"the old Imperial '-moth' forts on the trunk routes\" and living on \"tolls at crossings\". That the road into Thorn runs through this fort, under the captain's bedroom, is ours."
     }
    ],
    "gives": [

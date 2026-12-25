@@ -2345,22 +2345,22 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The white columns of this Barsaebic ruin on a mound south of Jal-Veesa once carried a ramp, and now they carry nothing. The tallest is hollow. Daylight goes down it to a welkynd stone in the flooded undercroft and comes back up blue after dark. Travellers on the northern road have camped by it and moved on in the night.",
+   "summary": "On a mound south of Jal-Veesa, white Barsaebic columns that once carried a ramp now carry nothing. The tallest is hollow. Daylight goes down it to a welkynd stone in the flooded undercroft and comes back blue after dark. Northern-road travellers have camped there and left in the night.",
    "under": "small",
    "notes": [
     {
      "aspect": "look",
-     "text": "Nenria is a spiral of white columns on a green mound, each a little taller than the last, winding up to one with nothing on it. The columns carried a ramp that has fallen. White stone arches and fallen drums lie half covered with vine below them. One blue stone lit at the top of a dark stair, and the sound of something long moving in shallow water.",
+     "text": "Nenria is a spiral of white columns on a green mound, each a little taller than the last, winding up to one with nothing on it. White stone arches and fallen drums lie half covered with vine below them. One blue stone lit at the top of a dark stair, and the sound of something long moving in shallow water.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "One dead looter lies in a pale hall. In the chapel beyond, a ghost-knight stands at the table where his armour is laid, with a lit blue stone on either side. A stair goes down to a crypt flooded to the thigh, where two giant snakes lie between the stone coffins and the reliquary sits in the far niche beside a self-lit stone. The hall at the top of the climb is roofless, with a door down.",
+     "text": "One dead looter lies in a pale hall. In the chapel, a ghost-knight stands by his laid-out armour, between two lit blue stones. A stair goes down to a crypt flooded to the thigh. Two giant snakes lie among its stone coffins, and the reliquary sits by a self-lit stone.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The ruin has no residents; a hermit scavenger sometimes lives there. The Veesa-Teeleel call it sick ground. Their grandmothers set the ring of stakes, and none of them will step inside it. Ayleid shrine fragments; the Veesa-Teeleel's ward-stakes ring the mound.",
+     "text": "The ruin has no residents; a hermit scavenger sometimes lives there. The Veesa-Teeleel call it sick ground. Their grandmothers set the ring of stakes, and none of them will step inside it. Ayleid shrine fragments lie on the mound.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2370,17 +2370,17 @@
     },
     {
      "aspect": "present",
-     "text": "An unknown person is pulling up the ward-stakes one at a time and a second has cut a fresh one to lay beside the gap. A Welkynd stone in the undercroft lights by itself and a Jal-Veesa youth has been seen near the mound at dusk.",
+     "text": "Someone pulls up the ward-stakes one by one, and another has cut a fresh one for a gap. A Welkynd stone in the undercroft lights by itself and a Jal-Veesa youth has been seen near the mound at dusk.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids settled this country after 1E 198 and were beaten by the Hist, by legend. Of this hall, the wardens know only that their grandmothers ringed it with stakes. The Ayleids climbed the ramp to look at one star, and the star is still there.",
+     "text": "Barsaebic Ayleids settled here after 1E 198. Legend says the Hist beat them. The Ayleids climbed the ramp to look at one star, and the star is still there.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The flooded undercroft is the danger. Giant snakes lie in the drowned cellar and Ayleid dead stand at the broken arch. The mound top is open ground, and the way in from the Urvyn Farm side is the dry one.",
+     "text": "Ayleid dead stand at the arch, and giant snakes lie in the flooded undercroft. The Urvyn Farm way is dry.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2453,7 +2453,7 @@
     "outline": "m0,50,5;q-20,2.2,7;q-14,2.2,10;q-8,2.2,13;q-2,2.2,16;q4,2.2,19;q10,2.2,22;q16,2.2,25;b-12,12,1.4,3",
     "materials": "White Ayleid stone, vine.",
     "source_note": "Its hall and undercroft come from a source place, as the owner allows for Nenria (#131, 2026-12-23): Ranmora (Nyhus), a small Ayleid ruin. Its round roofless hall, stair and broken arches stand on the mound, and its Lower Sanctum serves as the hall, the chapel and the flooded undercroft. The spiral of rising columns is made of Ranmora's own round white drums. A ring of Veesa-Teeleel ward-stakes stands round the mound.",
-    "brief": "Stance: Reed-ringed mound."
+    "brief": "Stance: Reed-ringed mound. The mound top is open ground."
    },
    "terrain_needs": [
     {

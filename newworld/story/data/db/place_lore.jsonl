@@ -202,6 +202,7 @@
 {"place_id":"fort-thornmoth","seq":3,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"fort-thornmoth","seq":4,"source_id":"dossier-story-lore-extrapolation-settlement-register-md"}
 {"place_id":"fort-thornmoth","seq":5,"source_id":"extrapolation-docs-design-town-character-md"}
+{"place_id":"fort-thornmoth","seq":6,"rests":"Extrapolation: argonia-4e201-state.md has the Archwardens holding \"the old Imperial '-moth' forts on the trunk routes\" and living on \"tolls at crossings\". That the road into Thorn runs through this fort, under the captain's bedroom, is ours."}
 {"place_id":"fort-willowmoth","seq":0,"source_id":"uesp-lore-bog-willow","rests":"the tree, large and of the swamps, and the oil that protects it from rot"}
 {"place_id":"fort-willowmoth","seq":1,"source_id":"dossier-story-lore-stormhold-md","locator":"History additions: 4E 48","rests":"Umbriel's dead, who overran the city beside the fort"}
 {"place_id":"fort-willowmoth","seq":2,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Bog blights","rests":"that an Argonian whose grave-stake has come loose rises as a bog blight"}
@@ -231,6 +232,7 @@
 {"place_id":"giovesse","seq":5,"source_id":"reasoning-castle-giovesse-is-haunted-ruin-an-arm-s-reach-from-gideon-s-north-gat"}
 {"place_id":"giovesse","seq":6,"source_id":"map-cell-25-83"}
 {"place_id":"giovesse","seq":7,"source_id":"extrapolation-newworld-places-giovesse"}
+{"place_id":"giovesse","seq":8,"rests":"Extrapolation: gideon.md has Castle Giovesse as \"haunted ruins\" \"just in arm's reach from the north gate\". That squatters live against its walls and grow yams in the lee of the towers is ours."}
 {"place_id":"gul-tej","seq":0,"rests":"Extrapolation of material-culture.md's coastal kit (\"wooden stilts, platforms 'sometimes extending high into the air'\") and of Naka-Desh traders (tribes.md: they \"don't care for cultural exchange - except riddles\"); the awning-roofed market deck is ours."}
 {"place_id":"gul-tej","seq":1,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-gul-tej-found-no-page-2026-11-08"}
 {"place_id":"gul-tej","seq":2,"source_id":"dossier-story-lore-regions-blackwood-and-gloommire-md"}
