@@ -701,6 +701,29 @@ def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monke
     assert door["door"]["to_ref"] == "p.A" and door["door"]["to_pos"] == [100.0, 84.0, 5.0] and door["door"]["to_rot"] == [0, 0, 0.0]
 
 
+def test_a_room_wears_the_leaf_its_maker_made_for_the_inside(tmp_path, monkeypatch):
+    """Thorn: a street leaf's back is left out, since nobody sees it from the street, and the stone market's is 3.4 m wide
+    outside and 2.2 m in the room."""
+    ext, room, exp = tmp_path / "newworld/places/p/spaces/exterior", tmp_path / "e/rooms/Hall", tmp_path / "e"
+    ext.mkdir(parents=True), room.mkdir(parents=True)
+    (ext / "refs.jsonl").write_text(json.dumps({"id": "p.A", "base": "o:1", "kind": "door", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0],
+                                                "kit": {"id": "leaf", "slot": "Hall.0"}}) + "\n")
+    (exp / "interactions.json").write_text(json.dumps([{"id": "leaf", "slot": "Hall.0", "key": "Great", "pos": [0, 0, 0]}]))
+    (room / "room.json").write_text(json.dumps({"shell": "Hall", "title": "Hall", "turns": "radians, metres", "doors": [
+        {"slot": "Hall.0", "position": [2, 0, 0, 0], "arrival": [2, 1, 0, 0]}],
+        "refs": [{"mesh": "Inside", "type": "DOOR", "slot": "Hall.0", "position": [2, 0.1, 0], "yaw": 0.0, "scale": 1}]}))
+    table = {"o:1": {"kit": "Great", "namespace": "n", "bounds": [[-119, 0, 0], [119, 7, 273]]},
+             "o:2": {"kit": "Inside", "namespace": "n", "bounds": [[-77, 0, 0], [77, 7, 210]]}}
+    monkeypatch.setattr(K, "ROOT", tmp_path)
+    monkeypatch.setattr(K, "data", lambda *a, **k: None)
+    monkeypatch.setattr(K, "load", lambda *a, **k: table)
+    monkeypatch.setattr(K, "room_statics", lambda *a, **k: table)
+    monkeypatch.setattr(K, "room_atlas", lambda *a, **k: [])
+    K.rooms_paired(exp, exp, "p", ["Hall"], {"*": {"copy_of": "x/y"}}, "n")
+    door = json.loads((tmp_path / "newworld/places/p/spaces/Hall/refs.jsonl").read_text())
+    assert (door["base"], door["pos"], door["door"]["to_ref"]) == ("o:2", [140.0, 7.0, 0.0], "p.A")
+
+
 def test_a_bed_the_placer_set_in_a_tent_stands_inside_nothing_and_a_loose_thing_does():
     from tools.places import check
     tent = {"id": "p.TENT", "kind": "static", "space": "exterior", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1, "bounds": [-200, -200, 0, 200, 200, 250]}

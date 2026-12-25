@@ -350,7 +350,7 @@ room of ours is furnished. The kit's street brings containers and goods on stall
 tools.places.stock.fill <place> --placed` writes each new container's row, and `python -m tools.places.stock.rules <place>` names
 each ware on a stall its seller does not sell (`place-stock`, section 5). Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
 kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
-(`place-doors`, rule 3). A light kit models its leaf from the hinge; `refs` hangs it by its own edge, and every door of
+(`place-doors`, rule 3). Inside, a room wears the leaf its kit made for that side: a street leaf's back is left out, and its opening may be wider. A light kit models its leaf from the hinge; `refs` hangs it by its own edge, and every door of
 a room is paired, the second and the third with the first.
 
 `python -m tools.places.kit_intake clear-ways <place>` then gives each door its way: what stands in the first steps out

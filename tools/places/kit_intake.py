@@ -790,9 +790,13 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
                          "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": p.get("slot")}})
         for d in rec["doors"]:
             outside = leaves[d["slot"]]
-            within = keys.get(d.get("base"))                           # a leaf made for the inside alone (a lid seen from below)
+            inner = [p for p in placed if p["type"] == "DOOR" and p.get("slot") == d["slot"] and p["mesh"] in keys]
+            if len(inner) != len(outside):
+                inner = []
+            # a leaf made for the inside alone (a lid seen from below, a street leaf whose back the kit left out as unseen)
+            within = keys.get(d.get("base")) or (keys[inner[0]["mesh"]] if inner else None)
             poses = hung(d, table[within or outside[0]["base"]]["bounds"], len(outside) == 2)
-            stood = [p for p in placed if p["type"] == "DOOR" and d["slot"] in step and p.get("slot") == d["slot"]]
+            stood = inner or [p for p in placed if p["type"] == "DOOR" and d["slot"] in step and p.get("slot") == d["slot"]]
             if stood:                                                 # the leaf's own row says how its maker hung it
                 poses = [([round(float(v), 3) for v in p["position"]], round(float(p["yaw"]) % (2 * math.pi), 5)) for p in stood]
             for i, (o, (pos, turn)) in enumerate(zip(outside, poses, strict=True)):
