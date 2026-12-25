@@ -236,3 +236,57 @@ lead's run with the catalogue settles it.
 - No hall gives the player a member's bed, chest or key, because the player can join no body that has a hall here.
 - `promises.jsonl` has a row for the Owing, its spots and the chest.
 - The fort's cell is the fort's and nothing in the city sends anyone to it.
+
+## 5. Records, promises and quests
+
+What disagreed, and what gave way. In each case the talk or the design page did, because they are the cheapest.
+
+| What was said | What stands | Settled |
+|---|---|---|
+| Shops, rooms and homes "on the canal" | The kit has an inlet, a quay and basins, and no canal. "Canal" is only in its room ids | Fourteen lines and three life stories name the inlet, the street or the door instead |
+| Shops by old names (the hide and salt store, the mill house, the fever house, the diggers' store, the lamp store, the cloth shop) | The names on the doors | The lines say the door's name |
+| The Vicecanons' office | Its door reads "The Evidence Room" | The directions say so |
+| Hours in people's own lines and their neighbours' (Tedryn, Ashti-Meel, Slow-Rain, Skuleez, Vexu, Never-Short, Rovo, Ervyn, Nerile, Jeer-Moza, Selvura, Ixmal, Quintus, Paalu, Mirise) | The day in `people.jsonl` | The lines follow the day |
+| "The stair to the claims room", "the mill alley" | The Claims Stair; the Cutters' House near the Coldbrine gate | The lines name those |
+| Boats to Archon and Seafalls | They sail one way until those cities are built | Faldren says that he cannot promise a boat home; `design.md` says why. Take his line out when both cities have boatmen |
+| `design.md`: 88 people, the Owing's mat at the Coldbrine gate, the public balance and the Hearing on the market square | 155 people; the mat at the paddies' edge by the south road; the Brokers' Hall on the square and the Hearing over the Vicecanons' office | `design.md` corrected |
+| `promises.jsonl`: homes and workplaces under old names | The door names and the new days | The rows point at the day itself, so they cannot fall behind it |
+| Main quest 7 at Thorn | The boatman at the bench at every hour, the landing, the bridge, the water gate, the grain scales, the carved stone, the left turn and the southern gate all stand | Nothing to change |
+| The place record's gives | See the hand-back list: four words in a file that is not this session's | Handed back |
+
+A reader who was given no reasons read every line of the city's talk against the days, the doors and the design. It found 23 rows; each was checked
+against the files and settled.
+
+## The rules checked again
+
+Every row of the table at the top was read again after the last change: no bed was filled for a count, nobody stands idle all day, no hour takes more than
+37 to bed, the main quest's boatman is there at all hours, nothing is levelled, there is no cell and no Jarl, no old line was changed except where it was
+false of the city, and no file outside the brief's list was touched.
+
+## Handed back
+
+**To run after the merge, in this order**
+
+1. `python3 -m tools.newworld.refresh`. The database tables were not mine to write. Until it runs, `promises thorn --check` reports the four new people and two
+   changed life stories. In a scratch copy with the tables loaded it passes with no fault.
+2. `python -m tools.places demographics recount thorn`: the record says 151 people, the cast is 155 (Argonian 113, Dunmer 39, Imperial 3).
+3. `formids.json` rows, faces and possessions for Teeleem, Salyne Drathi, Ushmeek and Geeth-Olan. `talk_check` names those four and nothing else.
+4. `stock.rules thorn` with the game's catalogue.
+5. The brief's own list (draft check, build, spots on the mesh, reach, talk in the plugin, idles). `life check` has one fault left, no idle markers.
+
+**Words in files that are not mine**
+
+- `newworld/sources/research/places/northeast.json`, thorn: the Speech trainer is "a Vicecanon's factor in the market" and works in the Vicecanons' office; the
+  grindstone and the armour workbench are "in the smith's yard" and the programme has them in the West Forge; "the watch's lamp store" is the Lamp Room.
+- `newworld/sources/programmes/thorn.json`: the Owing's let-go spot is given at the Hearing and stands on the south road.
+- `newworld/sources/ties/`: `thorn.stone-sold-to-thorn-builders` can name Geeth-Olan in `people`.
+- `tools/places/arrest_talk.json`: the native law's words speak of the elders. At Thorn the Vicecanons judge.
+- The traders' list notes in the stock source that give the population as 88 are outside the lists.
+
+**Not possible from here**
+
+- Pearls for Nakuma (`Skyrim.esm:0854FE`, `085500`) and salt for Skuleez (`Skyrim.esm:034CDF`): `items.json` lacks them, and `stockdb items` needs the game's files.
+- An evening at the Hist: the record says that the Argonians worship there, and no spot near it is in the people file.
+- Locks on the private rooms listed in `design.md`: they are rows in the rooms' own files.
+- 33 gives wait for their furniture (`serves thorn --owed`), and three point sounds and the idle markers wait for the rooms.
+- Faldren's bed is the one Tsleemu sleeps in. They never clash, because Faldren never lies down.
