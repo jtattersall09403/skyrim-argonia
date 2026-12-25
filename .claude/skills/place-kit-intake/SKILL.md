@@ -659,7 +659,7 @@ the place is first built, as the innkeeper's `room_bed`: the build stops without
 the heaviest view with everything in it: kit, dressing, plants, lamps. Run it when a kit is taken in and again when its dressing is in; `--check` fails over the
 budget: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out cards, no lamp
 that casts a shadow outdoors. That is what Jal-Veesa and Helstrom cost, which run at 60 frames a second, with the room
-they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). `--at=X,Y,Z,HEADING` counts one stand. It prints which things make the draws. Then, in this order:
+they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). `--at=X,Y,Z,HEADING` counts one stand. Gideon alone is over it, in triangles, by a reading (the asset methods say which); a new place is made inside it. It prints which things make the draws. Then, in this order:
 
 1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull
    request with the model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.

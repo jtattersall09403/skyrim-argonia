@@ -105,7 +105,8 @@ Helstrom's lamps (61 in one of its views) and leaves as they are. In its heavies
 
 Gideon's triangles are in its street blocks (1.59 M of that view), and 82 in 100 of them in parts over 35 cm across, so no
 cut that leaves the look alone brings it inside. At most 0.85 ms a million (the walk of 23 December) puts the excess
-under 0.8 ms; it stays as it is until the game is read again.
+under 0.8 ms. Gideon is the one known exception: it stays as it is until the main update's walk reads it, and its blocks
+are cut then if it runs slower than Helstrom and Jal-Veesa. Every new place is made inside 1.45 M.
 
 What a lamp costs in milliseconds is not in these readings; the budget is a count, and a place inside it is
 no dearer than the two in any figure but by the room said above.
