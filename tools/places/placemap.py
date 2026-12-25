@@ -1,6 +1,6 @@
 """A place's map, `out/places/maps/<place_id>.json`: what the studio's Map, its minimap, the Services tab and the
 Ways in list draw (docs/design/place-studio.md, Place maps). Built from the place's draft bundle (its committed files
-resolved) and the new world's database, keyed so it is rebuilt only when one of them changes, in a second or two.
+resolved) and the new world's database, keyed so it is rebuilt only when something it shows changes ("the key", below).
 
 What it holds, every position in game units:
 
@@ -27,6 +27,7 @@ import math
 import os
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -67,8 +68,10 @@ def tree_root(sub: str) -> Path:
 BUNDLES = Path(os.environ["PLACES_BUNDLES"]) if os.environ.get("PLACES_BUNDLES") else tree_root("bundles")
 MAPS = Path(os.environ["PLACES_MAPS"]) if os.environ.get("PLACES_MAPS") else tree_root("maps")
 DB = Path(os.environ.get("NEWWORLD_DB") or ROOT / "newworld" / "story" / "data" / "db")
-DB_FILES = ("place", "road", "road_vertex", "road_node", "travel_stop", "travel_route", "travel_operator")
 PLACES = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")
+# the code that draws a map, as this process loaded it: a studio left running draws by the code it began with, and its
+# maps must not pass for the edited code's
+_CODE = {f: (ROOT / f).read_bytes() for f in ("tools/places/placemap.py", "tools/places/bundle.py")}
 
 
 def jsonl(p: Path) -> list[dict]:
@@ -169,6 +172,8 @@ def footprint(model: str) -> dict | None:
             return json.loads(f.read_text())
         except (OSError, ValueError):
             pass
+    else:   # its file changed since this process read it, or it was never read: the shape held in memory may be the old one
+        shape._MODEL.pop(name, None)
     m = shape.model(name)
     if not m.mesh or not len(m.cols):
         return None
@@ -274,32 +279,235 @@ def seg_dist(p, a, b) -> float:
 
 # ---------- the key ---------------------------------------------------------------------------------------------------
 
+#
+# A map is drawn again only when something it shows has changed. The key is over what the drawing reads, by content:
+#
+# - the drawing code (`_CODE`), and the version of the footprints (FP_VERSION);
+# - the draft bundle's and the ground bundle's files that `build` opens, the place's own place.json, quests.jsonl and
+#   designed thresholds as they stand (the draft bundle holds the committed ones, `build` reads these beside it);
+# - of the world's tables, the rows it shows and no other: the place's own name and kind, its stops' routes and the
+#   places they reach, the words of the gives its people serve, the words of its quest things;
+# - what depends on where the place's structures stand, so is known once it is drawn: the roads within reach with the
+#   first place along each way, and each structure's mesh. Where to look for these (the centre, the extent, the models)
+#   is written beside the map (`seen/<place>.json`), and the key reads them there again.
+
 def code_hash() -> str:
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+    from tools.newworld import codekey
+    return hashlib.sha256(b"".join(codekey.code_digest(b, f) for f, b in _CODE.items())).hexdigest()[:16]
 
 
-def db_hash() -> str:
-    h = hashlib.sha256()
-    for n in DB_FILES:
-        p = DB / f"{n}.jsonl"
-        h.update(n.encode() + (str(p.stat().st_size).encode() + str(p.stat().st_mtime_ns).encode() if p.exists() else b"-"))
-    return h.hexdigest()[:16]
-
-
-def stock_hash(pid: str) -> str:
-    p = ROOT / "newworld" / "sources" / "stock" / "places" / f"{pid.split('@')[0]}.json"
-    return hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else "-"
-
-
-def key(pid: str, bundles: Path | None = None) -> str | None:
-    """The map's key: the draft bundle's own key (the place's committed files and its source and ground), the
-    database tables it reads, the stock source and this code. None when the place has no draft bundle."""
-    bj = (bundles or BUNDLES) / f"draft.{pid}" / "bundle.json"
+def _stat(p: Path) -> tuple:
     try:
-        dk = json.loads(bj.read_text())["stamp"]["key"]
-    except (OSError, ValueError, KeyError, TypeError):
+        st = p.stat()
+        return str(p), st.st_size, st.st_mtime_ns
+    except OSError:
+        return str(p), None, None
+
+
+_ONCE: dict = {}
+
+
+def once(name: str, sig, make):
+    """`make()`, made once for each state (`sig`) of the files it reads; the last state of each name stays in memory."""
+    got = _ONCE.get(name)
+    if got is None or got[0] != sig:
+        got = _ONCE[name] = (sig, make())
+    return got[1]
+
+
+def table(name: str) -> list[dict]:
+    """A world table's rows, read once for each state of its file; read them, never write them."""
+    p = DB / f"{name}.jsonl"
+    return once(name, _stat(p), lambda: jsonl(p))
+
+
+def place_rows() -> dict[str, dict]:
+    return once("place by id", _stat(DB / "place.jsonl"), lambda: {r["id"]: r for r in table("place")})
+
+
+def stop_of(rid: str, mode: str, named: list[str]) -> tuple[str | None, list[dict]]:
+    """A travel stop's operator and its destinations: the place's routes of that mode, then the places the service names."""
+    rows = place_rows()
+    stop = next((r for r in reversed(table("travel_stop")) if (r["place_id"], r["travel_mode_id"]) == (rid, mode)), {})
+    dests = []
+    for rt in table("travel_route"):
+        if rt["travel_mode_id"] != mode or rid not in (rt["from_place_id"], rt["to_place_id"]):
+            continue
+        other = rt["to_place_id"] if rt["from_place_id"] == rid else rt["from_place_id"]
+        if any(x["to"] == other for x in dests):
+            continue
+        o = rows.get(other, {})
+        dests.append({"to": other, "name": o.get("name") or other, "fare": rt.get("fare"),
+                      "hours": rt.get("hours"), "km": round((rt.get("distance_m") or 0) / 1000, 1),
+                      "at": [r1(o["world_x"]), r1(o["world_y"])] if "world_x" in o else None})
+    for name in named:
+        if not any(x["to"] == name for x in dests):
+            o = rows.get(name, {})
+            dests.append({"to": name, "name": o.get("name") or name, "fare": None, "hours": None, "km": None,
+                          "at": [r1(o["world_x"]), r1(o["world_y"])] if "world_x" in o else None})
+    return stop.get("travel_operator_id"), dests
+
+
+def service_words(pid: str, people: list[dict]) -> dict:
+    """{seq: the give's words} for the services of the place's people (a service refers to its give by seq)."""
+    seqs = {s.get("seq") for p in people for s in p.get("services") or []}
+    if not seqs:
+        return {}
+    from tools.places.draft.people import give_words
+    gives = ROOT / "newworld" / "story" / "data" / "db"   # the tables give_words reads
+    words = once(f"gives {pid}", (_stat(gives / "place_give.jsonl"), _stat(gives / "place.jsonl")), lambda: give_words(pid))
+    return {q: words.get(q) for q in seqs}
+
+
+def quest_words(pid: str) -> dict[str, dict]:
+    """{spot id: {name, about, hostile}} of the place's quest spots, in plain words from the quest records
+    (quest_spots.plain, about); {} where they cannot be read: a map is still drawn without the words."""
+    f = PLACES / pid / "quests.jsonl"
+    spots = {q["id"]: q for q in jsonl(f) if q.get("pos")}
+    if not spots:
+        return {}
+    from tools.places import quest_spots
+
+    def read():
+        try:
+            told = {i["id"]: i for i in quest_spots.payload(pid, PLACES, url="")["items"]}
+        except Exception:  # noqa: BLE001
+            told = {}
+        return {i: {"name": it.get("name") or quest_spots._words(q.get("ref") or ""), "about": it.get("about"), "hostile": bool(it.get("hostile"))}
+                for i, q in spots.items() for it in [told.get(i, {})]}
+    return once(f"quests {pid}", (_stat(f), *map(_stat, sorted(quest_spots.QUESTS.glob("*/*.yaml")))), read)
+
+
+def thresholds(pid: str) -> list:
+    """The thresholds of the place's designed ways in (approaches.json)."""
+    from tools.places import approach
+    return [w["threshold"] for w in (approach.load_file(pid) or {}).get("ways") or [] if w.get("threshold")]
+
+
+def road_lines(rid: str, centre, R: float) -> dict:
+    """All that a place's map takes of the world's roads: each road with a point within R of its centre, with the name
+    of the first place along the road graph beyond each end, and the place's own road node with the roads that meet there."""
+    nodes = {n["id"]: n for n in table("road_node")}
+    roads_db = {r["id"]: r for r in table("road")}
+    rows = place_rows()
+    adj: dict[str, list] = {}
+    for r in roads_db.values():
+        adj.setdefault(r["from_node_id"], []).append(r["to_node_id"])
+        adj.setdefault(r["to_node_id"], []).append(r["from_node_id"])
+
+    def named_from(node_id, seen):
+        """The name of the first place node along the road graph from node_id, away from the place (breadth first)."""
+        q, seen = [node_id], set(seen)
+        while q:
+            n = q.pop(0)
+            if n in seen:
+                continue
+            seen.add(n)
+            nd = nodes.get(n, {})
+            if nd.get("kind") == "place" and nd.get("place_id") != rid:
+                frm = nd.get("place_id")
+                return (rows.get(frm, {}).get("name") or frm) if frm else None
+            q += adj.get(n, [])
         return None
-    return hashlib.sha256(f"{VERSION}|{code_hash()}|{dk}|{db_hash()}|{stock_hash(pid)}".encode()).hexdigest()[:24]
+    verts: dict[str, list] = {}
+    for v in table("road_vertex"):
+        verts.setdefault(v["road_id"], []).append(v)
+    roads = []
+    for road_id, V in verts.items():
+        P = [(v["world_x"], v["world_y"]) for v in sorted(V, key=lambda v: v["seq"])]
+        keep = [i for i, p in enumerate(P) if math.hypot(p[0] - centre[0], p[1] - centre[1]) < R]
+        if not keep:
+            continue
+        P = P[max(0, keep[0] - 4):keep[-1] + 5]   # a way in looks back three points along its road; beyond, nothing is read
+        rd = roads_db.get(road_id, {})
+        a, b = rd.get("from_node_id"), rd.get("to_node_id")
+        roads.append({"id": road_id, "class": rd.get("road_class_id"), "pts": P,
+                      "beyond": [named_from(a, {b}), named_from(b, {a})]})
+    here = next((n for n in nodes.values() if n.get("kind") == "place" and n.get("place_id") == rid), None)
+    hub = None
+    if here is not None:
+        ends = [r for r in roads_db.values() if here["id"] in (r["from_node_id"], r["to_node_id"])]
+        hub = {"id": here["id"], "at": (here["world_x"], here["world_y"]),
+               "roads": [{"id": r["id"], "class": r.get("road_class_id"), "beyond": named_from(
+                   r["to_node_id"] if r["from_node_id"] == here["id"] else r["from_node_id"], {here["id"]})} for r in ends]}
+    return {"roads": roads, "hub": hub}
+
+
+def shown_lines(lines: dict, ends) -> dict:
+    """The part of `road_lines` a map shows: the name beyond a road's end only where a way in was made from that end
+    (`ends`: [road id, 0 or 1], or the hub's id and None), so another town's new name draws no map that lacks it."""
+    ends = {tuple(e) for e in ends}
+    hub = lines["hub"]
+    return {"roads": [{**r, "beyond": [n if (r["id"], i) in ends else None for i, n in enumerate(r["beyond"])]} for r in lines["roads"]],
+            "hub": hub and {**hub, "roads": hub["roads"] if (hub["id"], None) in ends else bool(hub["roads"])}}
+
+
+FAILED = re.compile(r"^\w*(Error|Exception|Expired|Timeout)\w*: ")   # how shape says that reading a mesh raised
+
+
+def mesh_failed(model: str) -> bool:
+    """Whether reading the model's mesh raised in this process, against a model that has none: it may read the next time."""
+    from tools.places import shape
+    return bool(FAILED.match(shape.unread().get(model) or ""))
+
+
+def mesh_id(model: str):
+    """What a structure's outline is traced from: its converted shape's key, or, for a model with no shape yet, the
+    file it would be read from."""
+    from tools.places import shape
+    return shape._index_key(model) or shape._made_from(model)
+
+
+def _sha(x) -> str:
+    return hashlib.sha256(json.dumps(x, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def _inputs(pid: str, bundles: Path | None = None) -> str | None:
+    """The digest of everything the map reads that is known before it is drawn. None with no draft bundle."""
+    root = bundles or BUNDLES
+    rid = pid.split("@")[0]
+    bdir, gdir = root / f"draft.{pid}", root / f"ground.{rid}"
+    try:
+        anchor = json.loads((bdir / "bundle.json").read_text(encoding="utf-8")).get("anchor")
+        spaces = sorted(d.name for d in (bdir / "spaces").iterdir())
+    except (OSError, ValueError, AttributeError):
+        return None
+    h = hashlib.sha256(f"{VERSION}|{FP_VERSION}|{code_hash()}|{pid}".encode())
+    files = [bdir / f for f in ("bases.jsonl", "people.jsonl", "paths.jsonl")]
+    files += [bdir / "spaces" / s / f for s in spaces for f in ("space.json", "refs.jsonl")]
+    files += [gdir / "bases.jsonl", *(gdir / "spaces" / "exterior" / f for f in ("terrain.json", "terrain.f32"))]
+    files += [PLACES / pid / f for f in ("place.json", "quests.jsonl")]
+    for f in files:
+        h.update(f"|{f.parent.name}/{f.name}:".encode() + (hashlib.sha256(f.read_bytes()).digest() if f.is_file() else b"-"))
+    people = jsonl(bdir / "people.jsonl")
+    own = place_rows().get(rid, {})
+    h.update(_sha([anchor, ground_terrain(gdir) is not None, [own.get(c) for c in ("name", "place_kind_id", "world_x", "world_y")],
+                   [stop_of(rid, s["kind"][:-5], s.get("destinations") or []) for p in people for s in p.get("services") or []
+                    if (s.get("kind") or "").endswith("-stop")],
+                   sorted(service_words(pid, people).items(), key=str), quest_words(pid), thresholds(pid)]).encode())
+    return h.hexdigest()
+
+
+def _key(inputs: str, meshes: dict, lines: dict | None) -> str:
+    return hashlib.sha256(f"{inputs}|{_sha([meshes, lines])}".encode()).hexdigest()[:24]
+
+
+def seen_of(pid: str, maps: Path | None = None) -> Path:
+    return (maps or MAPS) / "seen" / f"{pid}.json"
+
+
+def key(pid: str, bundles: Path | None = None, maps: Path | None = None) -> str | None:
+    """The key a map drawn now would have, given that nothing it was drawn from moved its structures. None when the
+    place has no draft bundle; one that no map holds when none was drawn yet."""
+    inputs = _inputs(pid, bundles)
+    if inputs is None:
+        return None
+    try:
+        seen = json.loads(seen_of(pid, maps).read_text())
+        lines = road_lines(pid.split("@")[0], seen["centre"], seen["extent"] + NEAR_ROAD)
+        return _key(inputs, {m: mesh_id(m) for m in seen["models"]}, shown_lines(lines, seen["ends"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        return _key(inputs, {}, None)
 
 
 def path_of(pid: str, maps: Path | None = None) -> Path:
@@ -319,18 +527,31 @@ def current_key(pid: str, maps: Path | None = None) -> str | None:
 def ensure(pid: str, bundles: Path | None = None, maps: Path | None = None, force: bool = False) -> dict:
     """Build the map when its key moved; {path, key, rebuilt, seconds}."""
     t0 = time.time()
-    k = key(pid, bundles)
-    if k is None:
-        return {"path": None, "key": None, "rebuilt": False, "why": "no draft bundle"}
     p = path_of(pid, maps)
-    if not force and current_key(pid, maps) == k and p.exists():
-        return {"path": str(p), "key": k, "rebuilt": False, "seconds": 0.0}
-    data = build(pid, k, bundles)
+    if not force and p.exists():
+        k = key(pid, bundles, maps)
+        if k is not None and current_key(pid, maps) == k:
+            return {"path": str(p), "key": k, "rebuilt": False, "seconds": 0.0}
+    inputs = _inputs(pid, bundles)   # before the drawing: a file saved while it runs leaves a map whose key does not stand
+    if inputs is None:
+        return {"path": None, "key": None, "rebuilt": False, "why": "no draft bundle"}
+    seen: dict = {}
+    data = build(pid, "", bundles, seen)
+    k = data["key"] = _key(inputs, seen["meshes"], shown_lines(seen["lines"], seen["ends"]))
+    if any(mesh_failed(m) for m in seen["meshes"]):   # drawn without a structure that may read the next time: drawn again
+        seen_of(pid, maps).unlink(missing_ok=True)
+    else:
+        _write(seen_of(pid, maps), {"centre": seen["centre"], "extent": seen["extent"], "models": sorted(seen["meshes"]),
+                                    "ends": seen["ends"]})
+    _write(p, data)
+    return {"path": str(p), "key": k, "rebuilt": True, "seconds": round(time.time() - t0, 2)}
+
+
+def _write(p: Path, data) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(f".{p.name}.{os.getpid()}.tmp")
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     os.replace(tmp, p)
-    return {"path": str(p), "key": k, "rebuilt": True, "seconds": round(time.time() - t0, 2)}
 
 
 # ---------- the map -------------------------------------------------------------------------------------------------
@@ -340,7 +561,11 @@ def jail_space(crime: dict) -> str | None:
     return (crime.get("jail") or {}).get("space")
 
 
-def build(pid: str, k: str, bundles: Path | None = None) -> dict:
+def build(pid: str, k: str, bundles: Path | None = None, seen: dict | None = None) -> dict:
+    """The map. `seen`, when given, is filled with what the key reads and only the drawing knows: the centre and the
+    extent of what is built, each structure's mesh, the roads in reach and the ends a way in was made from."""
+    seen = {} if seen is None else seen
+    meshes = seen["meshes"] = {}
     bdir = (bundles or BUNDLES) / f"draft.{pid}"
     meta = json.loads((bdir / "bundle.json").read_text(encoding="utf-8"))
     bases = {b["key"]: b for b in jsonl(bdir / "bases.jsonl")}
@@ -354,9 +579,8 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
         spaces[sd.name] = {"info": info, "refs": jsonl(sd / "refs.jsonl")}
     ext = spaces.get("exterior", {"refs": []})["refs"]
     byid = {r["id"]: (sid, r) for sid, s in spaces.items() for r in s["refs"]}
-    place_rows = {r["id"]: r for r in jsonl(DB / "place.jsonl")}
     rid = pid.split("@")[0]
-    rec = place_rows.get(rid, {})
+    rec = place_rows().get(rid, {})
     people = jsonl(bdir / "people.jsonl")
     pj = PLACES / pid / "place.json"
     place = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
@@ -366,9 +590,11 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
     for r in ext:
         b = bases.get(r.get("base")) or {}
         kind = r.get("kind")
-        if kind not in STRUCT_KINDS or not b.get("model"):
+        if kind not in STRUCT_KINDS or not b.get("model") or MIN_AREA.get(kind, 1e12) >= 1e12:   # a door, a container: no outline
             continue
         fp = footprint(b["model"])
+        if b["model"].lower() not in meshes:
+            meshes[b["model"].lower()] = mesh_id(b["model"].lower())
         if not fp or not fp["rings"]:
             continue
         sc = float(r.get("scale") or 1)
@@ -465,11 +691,8 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
                      "services": [s.get("kind") for s in p.get("services") or []]})
 
     # services
-    stops = {(r["place_id"], r["travel_mode_id"]): r for r in jsonl(DB / "travel_stop.jsonl")}
-    routes = jsonl(DB / "travel_route.jsonl")
     services = []
-    from tools.places.draft.people import give_words   # a service refers to its give by seq; its words are the record's
-    words = give_words(pid) if any(p.get("services") for p in people) else {}
+    words = service_words(pid, people)
     for p, po in zip(people, pout):
         for s in p.get("services") or []:
             kind = s.get("kind") or ""
@@ -479,26 +702,7 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
                    "door": outside_door(po["work_space"]) if po["work_space"] not in (None, "exterior") else None,
                    "hours": po["hours"]}
             if kind.endswith("-stop"):
-                mode = kind[:-5]
-                stop = stops.get((rid, mode)) or {}
-                row["operator"] = stop.get("travel_operator_id")
-                dests = []
-                for rt in routes:
-                    if rt["travel_mode_id"] != mode or rid not in (rt["from_place_id"], rt["to_place_id"]):
-                        continue
-                    other = rt["to_place_id"] if rt["from_place_id"] == rid else rt["from_place_id"]
-                    if any(x["to"] == other for x in dests):
-                        continue
-                    o = place_rows.get(other, {})
-                    dests.append({"to": other, "name": o.get("name") or other, "fare": rt.get("fare"),
-                                  "hours": rt.get("hours"), "km": round((rt.get("distance_m") or 0) / 1000, 1),
-                                  "at": [r1(o["world_x"]), r1(o["world_y"])] if "world_x" in o else None})
-                for name in s.get("destinations") or []:
-                    if not any(x["to"] == name for x in dests):
-                        o = place_rows.get(name, {})
-                        dests.append({"to": name, "name": o.get("name") or name, "fare": None, "hours": None, "km": None,
-                                      "at": [r1(o["world_x"]), r1(o["world_y"])] if "world_x" in o else None})
-                row["destinations"] = dests
+                row["operator"], row["destinations"] = stop_of(rid, kind[:-5], s.get("destinations") or [])
             services.append(row)
     for kind, ids in ((place.get("stations") or {}).get("found") or {}).items():
         for i in ids:
@@ -554,18 +758,14 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
 
     # quest spots
     quests = []
-    from tools.places import quest_spots
-    try:   # what each is and is for, in plain words, from the quest records (quest_spots.plain, about)
-        told = {i["id"]: i for i in quest_spots.payload(pid, PLACES, url="")["items"]}
-    except Exception:  # noqa: BLE001 - a map is still drawn without the words
-        told = {}
+    told = quest_words(pid)
     for q in jsonl(PLACES / pid / "quests.jsonl"):
         if not q.get("pos"):
             continue
         sp = q.get("space") or "exterior"
         it = told.get(q["id"], {})
         quests.append({"id": q["id"], "quest": q.get("quest"), "thing": q.get("ref"), "space": sp,
-                       "name": it.get("name") or quest_spots._words(q.get("ref") or ""),
+                       "name": it.get("name"),
                        "about": it.get("about"), "hostile": bool(it.get("hostile")),
                        "pos": [r1(v) for v in q["pos"]], "why": q.get("why"),
                        "door": outside_door(sp) if sp != "exterior" else None,
@@ -599,10 +799,11 @@ def build(pid: str, k: str, bundles: Path | None = None) -> dict:
     centre = [float(np.mean([p[0] for p in pts])), float(np.mean([p[1] for p in pts]))] if pts else [rec.get("world_x", 0), rec.get("world_y", 0)]
     corners = [(x, y) for _, g, _ in posed for x in (g.box[0], g.box[2]) for y in (g.box[1], g.box[3])] or pts
     extent = max(1000.0, max((math.hypot(p[0] - centre[0], p[1] - centre[1]) for p in corners), default=2000.0))
-    roads, ways = roads_near(centre, extent, posed, place_rows, rid)
-    from tools.places import approach as approach_mod
-    at_thresholds(ways, roads, [w["threshold"] for w in ((approach_mod.load_file(pid) or {}).get("ways") or [])
-                                if w.get("threshold")])
+    lines = road_lines(rid, centre, extent + NEAR_ROAD)
+    ends = []
+    seen.update(centre=centre, extent=extent, lines=lines, ends=ends)
+    roads, ways = roads_near(centre, extent, posed, lines, ends)
+    at_thresholds(ways, roads, thresholds(pid))
     streets = jsonl(bdir / "paths.jsonl")
     for w in ways:
         meet = None
@@ -696,15 +897,22 @@ def porches(posed, doors: list[dict], model_of: dict) -> list[dict]:
     return out
 
 
+def ground_terrain(gdir: Path):
+    """The ground bundle's terrain, or None where it cannot be read: the reader draws plain land."""
+    try:
+        from tools.places.bundle import Bundle
+        return Bundle(gdir).space("exterior").terrain
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def ground_grid(gdir: Path, centre, extent, n: int = 128) -> dict | None:
     """The ground round the place as a small grid for a reader with no terrain of its own (the Atlas): heights and
     water levels in game units, int16 little-endian, base64, rows from the south. The place's own land patches are
     not in it."""
     import base64
-    try:
-        from tools.places.bundle import Bundle
-        t = Bundle(gdir).space("exterior").terrain
-    except Exception:  # noqa: BLE001 - no ground bundle: the reader draws plain land
+    t = ground_terrain(gdir)
+    if t is None:
         return None
     half = 2 * extent + 4000.0
     x0, y0, step = centre[0] - half, centre[1] - half, 2 * half / n
@@ -764,16 +972,11 @@ def at_thresholds(ways: list[dict], roads: list[dict], thresholds: list) -> None
             w["at"] = [r1(t[0]), r1(t[1])]
 
 
-def roads_near(centre, extent, posed, place_rows, rid):
-    """The world's roads within NEAR_ROAD of the built extent, and the points where each comes into the place: walking
-    a road from its far end inward, the first point within REACH of a structure, looking along the road inward;
-    named for the first place along the road outward."""
+def roads_near(centre, extent, posed, lines: dict, ends: list):
+    """The world's roads within NEAR_ROAD of the built extent (`road_lines`), and the points where each comes into the
+    place: walking a road from its far end inward, the first point within REACH of a structure, looking along the road
+    inward; named for the first place along the road outward. Each end a way is made from is added to `ends`."""
     R = extent + NEAR_ROAD
-    nodes = {n["id"]: n for n in jsonl(DB / "road_node.jsonl")}
-    verts: dict[str, list] = {}
-    for v in jsonl(DB / "road_vertex.jsonl"):
-        verts.setdefault(v["road_id"], []).append(v)
-    roads_db = {r["id"]: r for r in jsonl(DB / "road.jsonl")}
     struct_pts = [(r, g) for r, g, a in posed if r["kind"] in ("building", "static")]
     out, ways = [], []
 
@@ -781,34 +984,13 @@ def roads_near(centre, extent, posed, place_rows, rid):
         if math.hypot(p[0] - centre[0], p[1] - centre[1]) > extent + REACH:
             return False
         return any(ring_dist(p, g, REACH) < REACH for _, g in struct_pts)
-    adj: dict[str, list] = {}
-    for r in roads_db.values():
-        adj.setdefault(r["from_node_id"], []).append((r["to_node_id"], r))
-        adj.setdefault(r["to_node_id"], []).append((r["from_node_id"], r))
-
-    def named_from(node_id, seen):
-        """The first place node along the road graph from node_id, away from the place (breadth first)."""
-        q, seen = [node_id], set(seen)
-        while q:
-            n = q.pop(0)
-            if n in seen:
-                continue
-            seen.add(n)
-            nd = nodes.get(n, {})
-            if nd.get("kind") == "place" and nd.get("place_id") != rid:
-                return nd.get("place_id")
-            q += [m for m, _ in adj.get(n, [])]
-        return None
-    for rid_, V in verts.items():
-        V.sort(key=lambda v: v["seq"])
-        P = [(v["world_x"], v["world_y"]) for v in V]
-        if not any(math.hypot(p[0] - centre[0], p[1] - centre[1]) < R for p in P):
-            continue
-        rd = roads_db.get(rid_, {})
+    for rd in lines["roads"]:
+        P = rd["pts"]
         keep = [i for i, p in enumerate(P) if math.hypot(p[0] - centre[0], p[1] - centre[1]) < R]
         a, b = max(0, keep[0] - 1), min(len(P), keep[-1] + 2)
-        out.append({"id": rid_, "class": rd.get("road_class_id"), "pts": [[r1(x), r1(y)] for x, y in P[a:b]]})
-        for seq, far in ((P, rd.get("from_node_id")), (P[::-1], rd.get("to_node_id"))):
+        out.append({"id": rd["id"], "class": rd["class"], "pts": [[r1(x), r1(y)] for x, y in P[a:b]]})
+        for end, seq in enumerate((P, P[::-1])):
+            frm = rd["beyond"][end]
             if near_struct(seq[0]):
                 continue
             for k in range(1, len(seq)):
@@ -816,27 +998,20 @@ def roads_near(centre, extent, posed, place_rows, rid):
                     at = seq[k]
                     back = seq[max(0, k - 3)]
                     look = unit([at[0] - back[0], at[1] - back[1]])
-                    frm = named_from(far, {rd.get("to_node_id") if far == rd.get("from_node_id") else rd.get("from_node_id")})
-                    ways.append({"id": f"road:{rid_}:{len(ways)}", "kind": "road", "class": rd.get("road_class_id"),
-                                 "at": [r1(at[0]), r1(at[1])], "look": look, "road": rid_,
-                                 "from": [place_rows.get(frm, {}).get("name") or frm] if frm else [],
-                                 "label": f"The {rd.get('road_class_id') or 'world'} road" + (f" from {place_rows.get(frm, {}).get('name') or frm}" if frm else "")})
+                    ends.append([rd["id"], end])
+                    ways.append({"id": f"road:{rd['id']}:{len(ways)}", "kind": "road", "class": rd["class"],
+                                 "at": [r1(at[0]), r1(at[1])], "look": look, "road": rd["id"],
+                                 "from": [frm] if frm else [],
+                                 "label": f"The {rd['class'] or 'world'} road" + (f" from {frm}" if frm else "")})
                     break
     # the place's own road node (where the world's roads say they reach it), when no structure stands near it: the
     # roads ending there come into the place at the node, one way in for all of them, looking toward the place
-    here = next((n for n in nodes.values() if n.get("kind") == "place" and n.get("place_id") == rid), None)
-    if here is not None:
-        hp = (here["world_x"], here["world_y"])
-        hub = [r for r in roads_db.values() if here["id"] in (r["from_node_id"], r["to_node_id"])]
+    if lines["hub"] is not None:
+        hp, hub = lines["hub"]["at"], lines["hub"]["roads"]
         if hub and not near_struct(hp) and math.hypot(hp[0] - centre[0], hp[1] - centre[1]) < R:
-            names = []
-            for r in hub:
-                far = r["to_node_id"] if r["from_node_id"] == here["id"] else r["from_node_id"]
-                frm = named_from(far, {here["id"]})
-                nm = (place_rows.get(frm, {}).get("name") or frm) if frm else None
-                if nm and nm not in names:
-                    names.append(nm)
-            ways.append({"id": f"road-hub:{here['id']}", "kind": "road", "class": hub[0].get("road_class_id"),
+            ends.append([lines["hub"]["id"], None])
+            names = list(dict.fromkeys(r["beyond"] for r in hub if r["beyond"]))
+            ways.append({"id": f"road-hub:{lines['hub']['id']}", "kind": "road", "class": hub[0]["class"],
                          "at": [r1(hp[0]), r1(hp[1])], "look": unit([centre[0] - hp[0], centre[1] - hp[1]]),
                          "road": ",".join(sorted(r["id"] for r in hub)), "from": names,
                          "label": "The road hub where the roads" + (" from " + ", ".join(names) if names else "")

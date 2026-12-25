@@ -210,3 +210,108 @@ def test_a_landing_is_stopped_by_what_the_build_stops_on_and_never_by_mains(tmp_
     monkeypatch.setattr(lanecheck, "merge_base", lambda base: "m")
     monkeypatch.setattr(lanecheck, "export_base", lambda pid, mb, tmp: tmp / "newworld/places")
     assert rules.stops("p", "origin/main", W()) == [rules.say(now)] and rules.STOPS <= set(rules.RULES)
+
+
+@pytest.fixture
+def machine(tmp_path, monkeypatch):
+    """A machine's two files of what the bases are: `catalogue(rows)` and `table(rows)` write each; at first it has neither."""
+    from tools.places.draft import io
+    from tools.places.stock import useful
+    monkeypatch.setattr(io, "_SAID", set())
+    monkeypatch.setattr(io, "CATALOGUE", tmp_path / "bases.jsonl")
+    monkeypatch.setattr(useful, "KEPT", tmp_path / "goods.jsonl")
+
+    def writes(f):
+        return lambda bases: f.write_text("".join(json.dumps({"key": k, **b}) + "\n" for k, b in bases.items()))
+    return NS(catalogue=writes(io.CATALOGUE), table=writes(useful.KEPT), kept=useful.KEPT)
+
+
+def read_here(tmp_path, items, kind="trader-general"):
+    """The place as this machine reads it: its bases asked for, none handed in."""
+    doc, bases = place(tmp_path, items, kind)
+    return rules.Place("p", tmp_path / "newworld/places", W(), doc), bases
+
+
+def test_the_catalogue_is_read_and_the_kept_table_never_opened_where_both_are(tmp_path, machine, capsys):
+    P, bases = read_here(tmp_path, [BONE, POTION, STEW])
+    machine.catalogue({k: b for k, b in bases.items() if k != STEW})
+    machine.kept.write_text("not a table\n")
+    assert rules.judge(P, {"useful"}) and P.unjudged == [], "a base the catalogue lacks is of no use there, as it always was"
+    assert P.bases.keys() == {BONE, POTION} and capsys.readouterr().err == ""
+
+
+def test_the_kept_table_alone_gives_the_catalogues_findings_and_is_said_once(tmp_path, machine, capsys):
+    P, bases = read_here(tmp_path, [STEW] * 7 + [POTION], "trader-innkeeper")
+    machine.table(bases)
+    got = rules.judge(P, rules.BY_BASE)
+    assert got == rules.judge(rules.Place("p", P.dir.parent, W(), P.doc, bases), rules.BY_BASE) and {"food", "offered"} <= {f[0] for f in got}
+    rules.judge(rules.Place("p", P.dir.parent, W(), P.doc), rules.BY_BASE)
+    assert P.unjudged == [] and capsys.readouterr().err.count(str(machine.kept)) == 1
+
+
+def test_a_base_in_neither_is_not_judged_and_never_of_no_use(tmp_path, machine, monkeypatch):
+    P, bases = read_here(tmp_path, [BONE, POTION, STEW, LEGION])
+    machine.table({k: bases[k] for k in (BONE, POTION)})
+    assert rules.judge(P, {"useful", "food", "offered"}) == []
+    assert [(h, b) for h, b, _ in P.unjudged] == [("trader p.a", STEW), ("trader p.a", LEGION)]
+    assert all("not in the kept table: judged on the build machine" in why for _, _, why in P.unjudged)
+    (P.dir / rules.OWED).write_text(json.dumps({"rule": "useful", "holder": "trader p.a", "item": "", "why": "w"}) + "\n")
+    monkeypatch.setattr(rules, "judge", lambda P, only=None: [])
+    _, _, gone, waits = rules.settled(P)
+    assert gone == [] and len(waits) == 1, "an owed row is not cured by a base nobody could read"
+
+
+def test_a_list_short_even_with_every_unread_ware_of_use_is_still_said(tmp_path, machine):
+    P, _ = read_here(tmp_path, [BONE, GRAND, LEGION, STEW])
+    machine.table({k: {"type": "MISC"} for k in (BONE, GRAND, LEGION)})
+    assert "0 of 4 rows of use" in rules.judge(P, {"useful"})[0][3]
+
+
+def test_with_neither_file_the_rules_stop_and_say_which(tmp_path, machine):
+    P, _ = read_here(tmp_path, [BONE])
+    with pytest.raises(SystemExit, match="goods.jsonl"):
+        rules.judge(P, {"useful"})
+
+
+def test_a_reader_that_does_not_ask_for_the_table_is_never_answered_from_it(tmp_path, machine):
+    from tools.places.draft import io
+    machine.table({BONE: {"type": "WEAP"}})
+    assert io.catalogue_bases({BONE}) == {} and io.catalogue_bases({BONE}, kept=machine.kept)[BONE]["type"] == "WEAP"
+
+
+def test_the_command_says_what_it_could_not_judge_and_does_not_fail_on_it(tmp_path, machine, monkeypatch, capsys):
+    P, bases = read_here(tmp_path, [BONE, POTION, STEW])
+    machine.table({k: bases[k] for k in (BONE, POTION)})
+    monkeypatch.setattr(rules, "Place", lambda *a: P)
+    monkeypatch.setattr(rules, "judge", lambda P, only=None: [])
+    monkeypatch.setattr(rules, "_world", lambda: P.w)
+    assert not rules.main(["p"])
+    out = capsys.readouterr().out.splitlines()
+    assert out[0].startswith("NOT JUDGED p: trader p.a: ") and out[-1] == "p: 0 break(s), 1 not judged here"
+
+
+def test_a_rule_this_machine_cannot_judge_is_said_and_never_passed(tmp_path, machine, monkeypatch):
+    """The table has no models and a clone has no plugins: a display model on a stand, a book's script, a thing worth taking."""
+    from tools.places.placing import loose
+    from tools.places.stock.records import Records
+
+    def absent(*a):
+        raise FileNotFoundError("Skyrim.esm")
+    monkeypatch.setattr(loose, "judge", absent)
+    monkeypatch.setattr(Records, "load", absent)
+    book = next(i["id"] for i in ITEMS.values() if i.get("item_kind_id") == "book")
+    P, bases = read_here(tmp_path, [BONE, book])
+    P.folk["p.a"]["work"] = {"space": "exterior", "pos": [0, 0, 0]}
+    (P.dir / "place.json").write_text("{}")
+    (P.dir / "spaces/exterior/refs.jsonl").write_text(json.dumps({"id": "NEW", "base": BONE, "layer": "place", "kind": "clutter"}) + "\n")
+    machine.table({**bases, book: {"type": "BOOK"}})
+    only = {"show", "laid", "script"}
+    assert rules.judge(P, only) == [] and set(P.unread) == only and len(P.not_judged) == 3
+    monkeypatch.setattr(rules, "judge", lambda P, only=None: [])
+    (P.dir / rules.OWED).write_text(json.dumps({"rule": "script", "holder": "trader p.a", "item": book, "why": "w"}) + "\n")
+    assert [len(x) for x in rules.settled(P)] == [0, 0, 0, 1]
+    machine.catalogue(bases)
+    Q = rules.Place("p", P.dir.parent, W(), P.doc)
+    Q.folk["p.a"]["work"] = {"space": "exterior", "pos": [0, 0, 0]}
+    rules.show(Q)
+    assert "show" not in Q.unread

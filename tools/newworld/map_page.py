@@ -438,8 +438,8 @@ def shape_faults(shapes: dict, w: float, h: float) -> list:
 
 
 def place_maps() -> dict:
-    """Each drafted place's map, drawn afresh from the place's committed files (tools/places/placemap.py) and the studio's code that
-    draws it, copied beside the page: places/<id>.json, js/placemap.js, css/placemap.css. The page loads a map only
+    """Each drafted place's map (tools/places/placemap.py: drawn again only where something it shows has changed) and the
+    studio's code that draws it, copied beside the page: places/<id>.json, js/placemap.js, css/placemap.css. The page loads a map only
     when it is opened. {place_id: {file, built, key}}."""
     import shutil
     from tools.places import draft_bundle, placemap
@@ -460,7 +460,7 @@ def place_maps() -> dict:
         if "@" in pid:
             continue
         draft_bundle.build(pid)   # the draft bundle of the place as committed (keyed on its committed tree)
-        got = placemap.ensure(pid, force=True)   # drawn afresh from it, never whatever out/ held
+        got = placemap.ensure(pid)   # the map out/ holds only while its key stands: the key reads all the map is drawn from
         if not got.get("path"):
             continue
         m = json.loads(Path(got["path"]).read_text())

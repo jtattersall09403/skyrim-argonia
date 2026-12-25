@@ -9,6 +9,10 @@ the built stock check all read the one answer.
 A finding opens with its rule's name. `<place>/stock_owed.jsonl` ({"key", "rule", "holder", "item", "why"}) holds what the place
 owes: said, never failed, its row deleted with its cure. An item row's `exception` and a container's `owner_exception`
 {ruling, why} are a rule's only ways round, each with its reason in words.
+
+A machine with no asset catalogue (a cloud session's clone) reads the kept table of goods instead (useful.KEPT). A base
+that is not in it is a row of its own, NOT JUDGED: neither a break nor a pass, and counted in the place's last line. So is
+a rule that needs what the machine lacks (a piece's model, the plugins' records).
 """
 from __future__ import annotations
 
@@ -97,6 +101,7 @@ class Place:
         p = self.sources / "stock" / "places" / f"{pid}.json"
         self.doc = doc if doc is not None else (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
         self._w, self._bases = w, bases
+        self.unread: dict[str, str] = {}      # a rule this machine could not judge whole: what it lacks (set as the rule runs)
 
     @cached_property
     def w(self):
@@ -140,7 +145,24 @@ class Place:
         if self._bases is not None:
             return self._bases
         from tools.places.draft import io
-        return io.catalogue_bases({i["item"] for _, i in self.held} | {r["base"] for r in self.refs.values() if r.get("base")})
+        from tools.places.stock.useful import KEPT
+        return io.catalogue_bases({i["item"] for _, i in self.held} | {r["base"] for r in self.refs.values() if r.get("base")}, kept=KEPT)
+
+    @cached_property
+    def unjudged(self) -> list[tuple[str, str, str]]:
+        """(who or what first holds it, the base, why) for each base only the build machine's catalogue can answer for."""
+        if not self.doc:
+            return []
+        first: dict[str, str] = {}
+        for h, base in [(h, i["item"]) for h, i in self.held] + [(f"{r['id']} in {space}", r.get("base")) for (space, _), r in self.refs.items()]:
+            if (self.bases.get(base) or {}).get("unjudged"):
+                first.setdefault(base, h)
+        return [(h, base, f"{self.name(base)} is {self.bases[base]['unjudged']}") for base, h in first.items()]
+
+    @property
+    def not_judged(self) -> list[tuple[str, str]]:
+        """(what, why) for each base and each rule left to the build machine; asked after the rules have run."""
+        return [(h, why) for h, _, why in self.unjudged] + [(f"rule {n}", f"{why}: judged on the build machine") for n, why in self.unread.items()]
 
     @cached_property
     def items(self) -> dict[str, dict]:
@@ -200,11 +222,11 @@ def food(P: Place) -> list[Found]:
     from tools.places.stock import useful as U
     out = []
     for t, s in zip(P.doc.get("traders") or [], U.shares(P.doc, P.bases)):
-        kind = P.service(t).get("kind")
-        if s["rows"] and s["beyond_food"] < min(MIN_BEYOND, s["rows"]) and s["beyond_food"]:
+        kind, most = P.service(t).get("kind"), s["beyond_food"] + s["unjudged"]
+        if s["rows"] and most < min(MIN_BEYOND, s["rows"]) and most:
             out.append((f"trader {t['person']}", "", f"{s['beyond_food']} row beyond food and plain wares, where a list has "
                         f"{MIN_BEYOND}: goods for the road that fit the seller"))
-        elif s["rows"] and s["beyond_food"] and kind not in FOOD_TRADES and s["beyond_food"] < BEYOND_FOOD * s["rows"]:
+        elif s["rows"] and most and kind not in FOOD_TRADES and most < BEYOND_FOOD * s["rows"]:
             out.append((f"trader {t['person']}", "", f"a {kind} with {s['beyond_food']} of {s['rows']} rows beyond food: half "
                         f"the list or more is something else the player uses"))
     return out
@@ -240,7 +262,7 @@ def offered(P: Place) -> list[Found]:
         if s.get("kind") in TRADE:
             out += [(f"trader {t['person']}", i["item"], f"{P.name(i['item'])} is never offered by a {s.get('deals') or s['kind']}: "
                      f"swap the ware, or give the service `deals` with the trade whose list covers all they sell")
-                    for i in t.get("items") or [] if (b := P.bases.get(i["item"])) and not seen(vendor_list(s), b.get("keywords"))]
+                    for i in t.get("items") or [] if (b := P.bases.get(i["item"])) and not b.get("unjudged") and not seen(vendor_list(s), b.get("keywords"))]
     return out
 
 
@@ -299,6 +321,9 @@ def show(P: Place) -> list[Found]:
     traders = [(p.get("name") or p["id"], (p.get("work") or {}).get("space") or "exterior", p["work"]["pos"], lists[p["id"]])
                for p in P.folk.values() if p["id"] in lists and (p.get("work") or {}).get("pos")]
     out = []
+    from tools.places.draft import io
+    if traders and P._bases is None and not io.CATALOGUE.exists():
+        P.unread["show"] = "a display model on a stand is told by its model, which the kept table does not have"
     for f in displays.faults(spaces, P.bases, traders):
         space, rest = f.split(": ", 1)
         out.append((f"show {rest.split(' ', 1)[0]} in {space}", "", rest))
@@ -498,6 +523,7 @@ def laid(P: Place) -> list[Found]:
     try:
         worth_it = loose.judge({r["base"] for _, r in lie})
     except FileNotFoundError:      # a machine without the game's files: the built stock check still says it
+        P.unread["laid"] = f"{len(lie)} thing(s) with no row lie there, and what is worth taking is read from the plugins"
         return []
     return [(f"laid {r['id']} in {space}", r["base"], f"{P.name(r['base'])} ({r.get('why')}) has no `loose` row, so the build takes it out of the game: "
              f"python -m tools.places.placing loose {P.pid} --every --write, or a row with its owner and reason") for space, r in lie if worth_it(r["base"])]
@@ -524,6 +550,7 @@ def script(P: Place) -> list[Found]:
     try:
         rec = Records.load(plugins_of(keys))
     except FileNotFoundError:      # a machine without the game's files: the plan's own split still takes it out
+        P.unread["script"] = f"the scripts on its {len(keys)} book(s), note(s) and wares are read from the plugins"
         return []
     fine = split.rules().get("harmless_scripts", ())
     return [(h, i["item"], f"{P.name(i['item'])} carries its maker's story script {s[0]}") for h, i in P.held if i["item"] in keys
@@ -534,6 +561,8 @@ RULES = {f.__name__: f for f in (useful, food, province, offered, arms, worth, a
                                  alike, ceiling, budget, people, held, locks, owned, stands, empty, laid, reward, script)}
 
 
+# the rules that read a thing's base: where a base is not judged, an owed row of theirs with no finding is not yet cured
+BY_BASE = {"useful", "food", "offered", "show", "levelled", "stands", "empty", "laid"}
 # the two rules the place's build itself stops on (plan.py): asked of a changed place at every landing, on trial or not
 STOPS = {"owned", "stands"}
 
@@ -555,6 +584,17 @@ def split_owed(found: list, rows: list[dict]) -> tuple[list, list, list[dict]]:
         [r for r in rows if (r["rule"], r["holder"], r.get("item") or "") not in now]
 
 
+def settled(P: Place) -> tuple[list, list, list[dict], list[dict]]:
+    """split_owed of the place as it stands, and apart the owed rows that wait for the build machine."""
+    bad, owed, gone = split_owed(judge(P), owed_rows(P.dir))
+    waits = [r for r in gone if r["rule"] in P.unread or P.unjudged and r["rule"] in BY_BASE]
+    return bad, owed, [r for r in gone if r not in waits], waits
+
+
+def left(P: Place) -> str:
+    return f"stock: {len(P.not_judged)} thing(s) of {P.pid} left to the build machine to judge (each: python -m tools.places.stock.rules {P.pid})"
+
+
 def say(f: tuple) -> str:
     return f"stock {f[0]}: {f[1]}: {f[3]}"
 
@@ -565,10 +605,13 @@ def owed_key(r: dict | tuple) -> str:
 
 
 def faults(pid: str, places: Path = PLACES, w=None, notes: list[str] | None = None) -> list[str]:
-    """Each break the place does not owe, in words, and each owed row whose break is gone; `notes` takes the owed ones."""
+    """Each break the place does not owe, in words, and each owed row whose break is gone; `notes` takes the owed ones.
+    What this machine could not judge is said on stderr, never failed."""
     from tools.places import owedlist
     P = Place(pid, places, w)
-    bad, owed, gone = split_owed(judge(P), owed_rows(P.dir))
+    bad, owed, gone, _ = settled(P)
+    if P.not_judged:
+        print(left(P), file=sys.stderr)
     if notes is not None:
         notes += [f"stock owed ({OWED}): {say(f)}" for f in owed]
     return [say(f) for f in bad] + ["stock " + x for x in owedlist.stale(pid, OWED, [owed_key(r) for r in gone])]
@@ -601,7 +644,10 @@ def stops(pid: str, base: str, w=None) -> list[str]:
     import tempfile
 
     from tools.places import lanecheck
-    now = judge(Place(pid, PLACES, w), STOPS)
+    P = Place(pid, PLACES, w)
+    now = judge(P, STOPS)
+    if P.not_judged:
+        print(left(P), file=sys.stderr)
     if not now:
         return []
     with tempfile.TemporaryDirectory(prefix="stock-stops-") as tmp:
@@ -628,18 +674,20 @@ def main(argv: list[str]) -> int:
     w, rc = _world(), 0
     for pid in pids:
         P = Place(pid, PLACES, w)
-        bad, owed, gone = split_owed(judge(P), owed_rows(P.dir))
+        bad, owed, gone, waits = settled(P)
         if owe and P.dir.is_dir():
             (P.dir / OWED).write_text("".join(json.dumps({"key": owed_key(f), "rule": f[0], "holder": f[1], "item": f[2], "why": f[3]}, ensure_ascii=False) + "\n"
-                                              for f in bad + owed))
+                                              for f in bad + owed) + "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in waits))
             print(f"{pid}: {len(bad) + len(owed)} owed")
             continue
         for f in bad:
             print(f"FAIL {pid}: {say(f)}")
         for r in gone:
             print(f"FAIL {pid}: its break is cured: python -m tools.places.owedlist drop {pid} {OWED} {json.dumps(owed_key(r))}")
+        for h, why in P.not_judged:
+            print(f"NOT JUDGED {pid}: {h}: {why}")
         print(f"{pid}: {len(bad)} break(s){' (' + ', '.join(f'{k} {n}' for k, n in Counter(f[0] for f in bad).items()) + ')' if bad else ''}"
-              + (f", {len(owed)} owed" if owed else ""))
+              + (f", {len(owed)} owed" if owed else "") + (f", {len(P.not_judged)} not judged here" if P.not_judged else ""))
         rc |= bool(bad or gone)
     return rc
 

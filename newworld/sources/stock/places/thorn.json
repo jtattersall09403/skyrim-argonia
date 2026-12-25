@@ -9984,6 +9984,114 @@
     }
    ],
    "why": "Dayna Ulvarys: resident, niece of the counting-house, W2; best tier T1"
+  },
+  {
+   "person": "thorn.27VKS4D6R2XTW0T64A5ZB87E94",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "mason of the city wall: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "mason of the city wall: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "mason of the city wall: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Geeth-Olan: resident, mason of the city wall, W2; best tier T1"
+  },
+  {
+   "person": "thorn.3JZJB0Y43NKE7NK8PZKGA94K2H",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "cook at the Tear House: a dagger of T1, bone (a kitchen knife, kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "cook at the Tear House: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Salyne Drathi: resident, cook at the Tear House, W2; best tier T1"
+  },
+  {
+   "person": "thorn.65GAKA5PG0TWT5FCCHSPWCX0BW",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "a weaver's adopted son: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "a weaver's adopted son: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "a weaver's adopted son: Sandals (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    }
+   ],
+   "why": "Teeleem: resident, a weaver's adopted son, W1; best tier T1"
+  },
+  {
+   "person": "thorn.7QDTGDB1VG7ARKKZ6SA9578K4F",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "cook of Thorn Palace: a dagger of T1, bone (a kitchen knife, kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "cook of Thorn Palace: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "cook of Thorn Palace: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ushmeek: resident, cook of Thorn Palace, W2; best tier T1"
   }
  ],
  "traders": [
@@ -10071,6 +10179,11 @@
      "item": "King of the Murkmire.esp:005C43",
      "count": 8,
      "why": "saltrice flatbread from the house's own grain"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 8,
+     "why": "raw saltrice of this year's harvest, from the house's own store"
     },
     {
      "item": "Dragonborn.esm:01CD72",
@@ -10360,6 +10473,16 @@
      "item": "Skyrim.esm:06BC00",
      "count": 5,
      "why": "mudcrab chitin from the ditches"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 8,
+     "why": "raw saltrice, which he buys at the granary for his draughts"
+    },
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 5,
+     "why": "clear tree resin, bought from the hamlet of Guxal"
     }
    ],
    "why": "an apothecary selling saltrice, Hist-sap resin and swamp ingredients: vanilla's trader-apothecary gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
@@ -11697,6 +11820,11 @@
      "item": "King of the Murkmire.esp:0AD638",
      "count": 3,
      "why": "sandals"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036DB",
+     "count": 2,
+     "why": "a red hood left behind by a Tear trader"
     }
    ],
    "why": "the laundress, who sells clothes, boots and hoods that nobody came back for (give 31): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
@@ -12253,6 +12381,11 @@
      "item": "King of the Murkmire.esp:005C40",
      "count": 8,
      "why": "saltrice noodles by the bundle"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 20,
+     "why": "raw saltrice out of the sack, what the granary is for"
     },
     {
      "item": "Journey to Baan Malur.esp:1E4816",

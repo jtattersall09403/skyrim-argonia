@@ -1,52 +1,56 @@
 talk.place	Thorn is a rich city beside the border with Morrowind. We grow saltrice, a grain that stands in flooded fields.
 talk.place	The Dunmer slavers of House Dres ruled here once. When they were driven out, the fields went to the people who were standing in them. So a slave's family lives beside the family that owned it.
 talk.place	There are two trading houses, Cardruhn and Ulvarys. They don't speak to each other. Two Vicecanons, chosen from the city's own people, judge our disputes.
-talk.services	Ervyn Cardruhn sells arms and potions in the market, eight until eight. Nerile Vedas has tools there until seven.
+talk.services	Ervyn Cardruhn sells arms and potions in the market, eight until five. Nerile Vedas has tools there until one.
 talk.services	Bends-the-Bar sells blades and armour by the west gate until eight. Varis Dreloth has old bronze under the west gallery until seven.
 talk.services	Mathyn Oril sells potions until eight. Felisa Arethan sells spells in the Conclave of the One, nine until eight. The shrine of Saint Roris cures disease.
 talk.services	There are beds to let at the dock tavern, the Tear House and House Dravel.
 talk.services	Quen-Sulei teaches Speech at the Vicecanons' office. Never-Short teaches quick fingers at the dock tavern.
-talk.workshops	There are small shops all along the canal. Most of them open at one and shut at six.
+talk.workshops	There are small shops all over the city. Most of them open at one and shut at six.
 talk.workshops	You can buy bows, old books, herbs, jewellery from the wrecks, clothes, dyes and digging tools there.
-talk.workshops	For hides and leather, go to the hide and salt store. For axes and iron, try the boat builder's workshop on the punt lane.
-talk.workshops	There's food at the mill house and the granary. The lodging house by the chapel has food and beds. The Tear people's house has the best dinner.
+talk.workshops	For hides and leather, go to the Salt House in the morning. After one, go to the Hide Yard House on the quay. For axes and iron, try the boat builder's workshop on the punt lane.
+talk.workshops	There's food at the Mill Shop and the granary. The lodging house by the chapel has food and beds. The Tear people's house has the best dinner.
 talk.workshops	You can pay for lessons too. The watch teaches the sword, the shield and walking quietly.
-talk.workshops	The healer teaches at the fever house, smithing is taught on the punt lane, and lockpicking at the diggers' store.
+talk.workshops	The healer teaches at the Sick-House. You can learn smithing on the punt lane and lockpicking at the Diggers' Room.
 talk.services	Jaseen-Lu cooks in the grain yard until three. Faldren Othril's boat is at the ferry landing at all hours.
 talk.news	There's plenty of talk about the fields and none of it is new. If you want the latest news, try the tavern on the quay after dark.
 talk.news	I haven't heard anything today that I would swear to. The people on the quay usually know a thing before the rest of us.
 talk.news	I've been working all day. The city could have burned down and I'd have been told tomorrow.
 talk.directions	The Claims Stair, the wide one with the fire bowls, begins in the market. Thorn Palace is at the top of it.
-talk.directions	The Vicecanons' office is near the top of the stair, on the left as you climb.
+talk.directions	The Vicecanons' office is near the top of the stair, on the left as you climb. Its door is marked as the Evidence Room.
 talk.directions	For the boats, go east from the market and through the weigh yard. The Water Gate and the bridge are beyond it.
 talk.directions	The Great Gate is in the west, beside the Old Keep. That is the way to Tsonac. You go through Fort Thornmoth first.
 talk.directions	The Coldbrine gate is south of the market. That road goes to the salt mine at Coldbrine, to Marshgate and to Ysan.
 talk.directions	The Hist, our great sacred tree, grows outside the walls. It's on your left as you go out by the Great Gate.
 talk.name:thorn.00Q5H521934VCD0D1ZGN94EVSQ	Never-Short is a ferry hand. She's in the dock tavern from ten until four, and again after dark, by the door.
-talk.name:thorn.06RR9JQ3N1CXVE0YBVC16NR8Z7	You'll know Tekka-Zhu by the spear. She guards the market in the morning. After noon she's on the stair to the claims room.
+talk.name:thorn.06RR9JQ3N1CXVE0YBVC16NR8Z7	You'll know Tekka-Zhu by the spear. She guards the market in the morning. After noon she's on the Claims Stair.
 talk.name:thorn.0R2RRMNEVAYS2AKVX5Z1JET325	Selvura Hlaren buys goods for a company in Tear. In the morning she's in the brokers' hall. From two until seven she serves Tear wine and dinner at her lodging house.
-talk.name:thorn.0TJSSMH7ZFKA0HKG7JS793TB20	Setzu catches eels. He's on the dock lane from first light with his traps. He lives over the canal, in one of the stilt homes.
+talk.name:thorn.0TJSSMH7ZFKA0HKG7JS793TB20	Setzu catches eels. He's on the dock lane from first light with his traps. He lives over the inlet, in one of the stilt homes.
 talk.name:thorn.0X56SB6JNRMY7GXPVJGQ3D1AZK	If your boat leaks, you want Weema-Sul. She's in the workshop on the punt lane in the morning, and out on the hulls after one. She teaches smithing for a fee.
-talk.name:thorn.1RJ227HEYE8DRCBD8B8QAJ8GS4	Quen-Sulei does business for one of the Vicecanons and teaches people to argue. She works in the Vicecanons' office until four, then in her rooms by the canal. In the evening she's wherever there is company.
+talk.name:thorn.1RJ227HEYE8DRCBD8B8QAJ8GS4	Quen-Sulei does business for one of the Vicecanons and teaches people to argue. She works in the Vicecanons' office until four, then in the Pleader's Room by the shrine court. In the evening she's wherever there is company.
 talk.name:thorn.1WVP60FNYJ8T3HHVNXTFFCSQ8D	Publius Voren is an old toll clerk. He has retired, but he still stands at the toll arch all day to look at the carts.
+talk.name:thorn.27VKS4D6R2XTW0T64A5ZB87E94	Geeth-Olan mends the city wall. Look along the west side until about five. He'll be the one covered in white dust.
 talk.name:thorn.3DE9M3T495PH070JRP8ASX3M1W	Vexu is one of the watch. You'll meet him on the fort road in the evening. After midnight it's the toll arch, and either way you'll be asked for something.
 talk.name:thorn.3EM1J1REVEACSD7E6G3NGPX9FS	Faldren Othril is the boatman. He's at the ferry landing whatever the hour, so go when it suits you.
 talk.name:thorn.3GFG30RKB100K3JQMP8FDA867J	Nevena Xal-Tuun is one of our two Vicecanons. She's at their office in the morning. She sits to hear cases from three.
-talk.name:thorn.3PATRPH4W4J4KMJNXXRQF6HJ0T	Nuleesh walks the upper lanes with a lamp at night. She's of the watch. From two until six in the afternoon she sells torches at the lamp store, and teaches people to walk quietly.
+talk.name:thorn.3JZJB0Y43NKE7NK8PZKGA94K2H	Salyne Drathi cooks for the Dunmer traders at the Tear House. You may see her early beside the fish seller, pressing a crab with her thumb. She's in her kitchen from nine.
+talk.name:thorn.3PATRPH4W4J4KMJNXXRQF6HJ0T	Nuleesh walks the upper lanes with a lamp at night. She's of the watch. From two until six in the afternoon she sells torches at the Lamp Room, and teaches people to walk quietly.
 talk.name:thorn.4ZFAXGBYVM73Q811M0Y78BYGM0	If you see a sack with legs, it's Mere-Toh. He brings the rice in for weighing. In the evening he's usually lying down.
 talk.name:thorn.51BSQM4Y40PMFQERGNWBN1A9JJ	Neeshi is the weavers' little girl. She plays outside their door. If you see a blue cat, she's near it.
 talk.name:thorn.5H37K776D5RZFRERECWMV7M6Y8	Cuts-Her-Own-Row is a Vicecanon who used to cut rice. In the morning she's at the hearing recess. She's at the Vicecanons' office from two.
-talk.name:thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW	Shalku does the washing for the watch. In the morning she's in the yard cut with her arms in a tub. From one until six she sells unclaimed clothes in the loft over the canal.
+talk.name:thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW	Shalku does the washing for the watch. In the morning she's in the yard cut with her arms in a tub. From one until six she sells unclaimed clothes on the upper floor of the Wash-House.
 talk.name:thorn.5VENT3WW5XP1R0CKNPRF6P6MZX	Slow-Rain weaves mats. She sits on the rush walk in the morning. From one until six she sells hats and shoes at her stilt house. You can buy from her if she likes your trade.
 talk.name:thorn.5X5AC9A0BJNK914XBG8ABQF6X8	Sheelith carried baskets when she was young. Now she sits on the dock lane and rests her hip. She's married to old Tarreth.
+talk.name:thorn.65GAKA5PG0TWT5FCCHSPWCX0BW	Teeleem is the weavers' boy. Look near their front door. He'll have a thread tied to him somewhere.
 talk.name:thorn.73F517J6PARPDHGFF4BQ59MMZJ	Arvyn Telothri runs the rooms at Thorn Palace. He's there from morning until late. Wipe your boots before you ask for him.
 talk.name:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15	Ralyne Seloth makes lampwicks. She works at home, in the back house behind her uncle's. She doesn't open the door quickly.
-talk.name:thorn.9F58CWZ7E2BXRM4419B842SNJ0	Follow the smoke and you'll find Marassa. She's on the drying lane in the morning, smoking eels. From one until six she sells them at her stilt house over the canal.
-talk.name:thorn.9WV59VNMFY5SR0Y6WZSZHYC6RK	Vaxi is the Vaxeels' daughter. She's on the stair to the claims room most days, playing when she ought to be learning.
+talk.name:thorn.7QDTGDB1VG7ARKKZ6SA9578K4F	Ushmeek is the cook up at Thorn Palace. About ten he comes down to the market with a basket. The rest of the day he's at his stove.
+talk.name:thorn.9F58CWZ7E2BXRM4419B842SNJ0	Follow the smoke and you'll find Marassa. She's on the drying lane in the morning, smoking eels. From one until six she sells them at her stilt house over the inlet.
+talk.name:thorn.9WV59VNMFY5SR0Y6WZSZHYC6RK	Vaxi is the Vaxeels' daughter. She's on the Claims Stair most days, playing when she ought to be learning.
 talk.name:thorn.9ZJ7D56KK4XRFVKH22G9ERZA5C	Tumbles-In carries the plates for Ashti-Meel. He starts at noon and it's midnight before he sits down.
 talk.name:thorn.A3ZYK8TTNB71A884ABSJH5XYDT	Jaseen-Lu feeds the saltrice gangs. Look for the steam. She's beside her pots until three, and she sells what's left at her house until six.
 talk.name:thorn.A7XYCWHJS9R1Y4F1VJ8PACVH2H	Stands-To-Noon is foreman of a saltrice gang. He's in the paddies outside the walls until dusk.
-talk.name:thorn.BF3MA62V2XQM3GV005N9QWD5BK	Bralsa Hlerith buys pots and dye. In the morning she's in the brokers' hall. From two until six she sells dyes and glazed ware at her shop. In the evening the priest of the Nine has her for a lodger.
+talk.name:thorn.BF3MA62V2XQM3GV005N9QWD5BK	Bralsa Hlerith buys pots and dye. In the morning she's in the brokers' hall. From two until six she sells dyes and glazed ware at Glaze and Clay. In the evening the priest of the Nine has her for a lodger.
 talk.name:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5	Kevur-Tano is the cook of the Saltrice Queen. While she's in port he's on the quay beside her. By five he's out eating somebody else's food.
 talk.name:thorn.C6FXR9WDE4KQ8ZVARTBN6NVADB	Asheema makes baskets. In the morning she sits near the boats, watching the ships. From one until six she sells straw hats and marsh herbs at her house.
 talk.name:thorn.CDES8JMPF8PND8YVMZE8EN20JD	Idreen Sar-Vaya commands the Saltrice Queen. She stays aboard. I'd leave her alone until the harbour fee is settled.
@@ -55,7 +59,7 @@ talk.name:thorn.EEK3SB4R72F989BA402HZ5RW2T	Galdres Andas is the priest of Saint 
 talk.name:thorn.EV082AMKXSGPEBTDV2FY6YTCSS	Sarayn Vaxeel owns part of a field and is at law for the rest. You can speak to her where the sacks are counted.
 talk.name:thorn.EZ3MCSBWWBZSRA0F19P4HPEB1K	Ondres Vanel guards the Water Gate in the morning. By afternoon he's among the boats. He'll tell you about his grandfather.
 talk.name:thorn.F9JER7PCVY0W06RQRCZZ7GGW4E	Cassia Voren writes and reads the city's papers. From eight until six she sells copied books and recipes at the clerk's office. Take your contract with you. She lives there as well.
-talk.name:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9	Ixmal dyes cloth at the grain bend. You can't mistake him, he's blue. From one until six he sells robes and tunics in the cloth shop there. He lives on the gable row.
+talk.name:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9	Ixmal dyes cloth at the grain bend. You can't mistake him, he's blue. From one until six he sells robes and tunics at the Blue Door, near the Coldbrine gate. He lives on the gable row.
 talk.name:thorn.FMBJMT2QD1DY7FRVW129J98S7P	Quintus Marel is priest to the few people here who still pray to the Nine. In the morning he's in their chapel. From one until six he serves bread and soup at the lodging house next door.
 talk.name:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N	Kavos-Jee guards the Ulvarys counting-house at night. He has a hooked pole. In the late afternoon he has a drink before work.
 talk.name:thorn.FZMJ32EATW1P585ZZY4TK0FB2C	Shaleen Threeth runs her family's fields. She's in the paddies all day. Their stone house is high on the upper pass.
@@ -64,18 +68,18 @@ talk.name:thorn.GGZDF7HKQC43PYXT52WTQQ8KGD	Hixu-Tal is a fisherman. He's by the 
 talk.name:thorn.H62TAXPWKM64RVDGBKR2AEX3M8	Ashti-Meel owns the dock tavern. She's behind the bar at every hour. She'll know you by your second visit.
 talk.name:thorn.H7P4350X2BH4N9019VGTXX3FDX	Teel-Asha counts the sacks in the grain yard. She'll be the one with a cat on each side.
 talk.name:thorn.J4DD66Q6TFW4DY5PN2EDF534TH	Dezhal is of the watch. In the morning he's up on the west rim. After noon he's at the west post, looking down the fort road.
-talk.name:thorn.J5XEMGFMA8NRQ2E9D5Y99FHQD6	Olm-Kazu is the miller. He sells saltrice bread at the mill house in the morning. In the afternoon he's at the old mill. You'll have to shout over the stone.
+talk.name:thorn.J5XEMGFMA8NRQ2E9D5Y99FHQD6	Olm-Kazu is the miller. He sells saltrice bread at the Mill Shop in the morning. In the afternoon he's at the old mill. You'll have to shout over the stone.
 talk.name:thorn.JYB6C4N742B5PJM5D3S1Q6KZ1W	Luzeen guards the hide yard after dark. Later in the night he's down by the ships. He won't want to talk.
 talk.name:thorn.KDGRSJHZTF5SNZBPZ99VMR4G1W	Ruuma mends the ditch gates. She's in the paddies, up to her waist. Her house on the drying lane is a wide one.
 talk.name:thorn.KV1D6PRTEV517129G2KHWYWJ6S	Old Tarreth says that he's a hundred and nine. He sits by the water until four. Take him something soft to eat.
 talk.name:thorn.M686B2DB75MPPA096N5HKNS8YR	Ottil is a dockhand's boy who knows all the boats. He's on the arrival quay by day. Before supper he goes to sit with the boatman.
 talk.name:thorn.MJED5K3792JKBY9KM4JVK33CZS	Weeds-By-Hand cuts saltrice. She's out in the paddies all day. She's kind and she doesn't say much.
 talk.name:thorn.MPS0N5DTQWZF1GA9NA2G5YR2AN	Mudreen watches the Ulvarys door by day. He's a decent man. He'd sooner be doing something else.
-talk.name:thorn.MPZ0QMSYWAYAM8N2G3JW1BVMK1	Nerile Vedas has the stall for iron and tools in the market in the morning. After noon she sells from her house, above the same square.
+talk.name:thorn.MPZ0QMSYWAYAM8N2G3JW1BVMK1	Nerile Vedas has the stall for iron and tools in the market in the morning. After noon she sells from her house, a little way south of it.
 talk.name:thorn.MY47JQGPC7TZNKS8ZT2H6JY331	Dumak-Ta is boatswain of the Saltrice Queen. He's on her deck from six in the morning and he sleeps aboard.
 talk.name:thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9	Weighs-Twice looks after the public scales in the old Tsonac stone hall. He buys and sells metal and gems there from eight until six. Then he goes home to the salt court.
 talk.name:thorn.N5WFNQZG8VCCCN4AXSBHFS32NV	Ildrene Moril sells candles, incense and torches from eight until seven. She lives where she sells them. You'll smell the house before you see it.
-talk.name:thorn.PJF46QWHC3847RYT5XQCQ31G5P	Mehz-Ra digs in old ruins, but she's hurt her arm. In the morning she's in the market, asking for people for a rescue. From one until six she sells picks and torches at the diggers' store.
+talk.name:thorn.PJF46QWHC3847RYT5XQCQ31G5P	Mehz-Ra digs in old ruins, but she's hurt her arm. In the morning she's in the market, asking for people for a rescue. From one until six she sells picks and torches at the Diggers' Room.
 talk.name:thorn.PYNT23XZCME2XY2CYMACMQCXBB	Falura Nethan weaves cloth from saltrice straw. She sells robes and hoods at home, on the gable row, from seven until six. She likes company.
 talk.name:thorn.Q6VXTCHKJC1F5D6DYHARW1512Z	Galyn Threeth owns five fields. By day he's in the weigh yard. In the evening he dines at Thorn Palace.
 talk.name:thorn.QF2A0BXNGZNZS1DRNV2CFKW406	Paleek cuts rice for the Threeths. He's always in the same corner of the same field, making jokes.
@@ -85,27 +89,27 @@ talk.name:thorn.RYZ6R3BKS60CVGR02T8BD2XP1H	Tuleema sells fish. You won't need di
 talk.name:thorn.SBKAPNHJBHKRE92HH8WZEH4PMK	Long-Under is a diver. He's at the public berth by day, offering bets. He'll be the one who's dripping.
 talk.name:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0	Varis Dreloth sells things out of old tombs. His shop is under the west gallery and he lives in it.
 talk.name:thorn.SPP7A4X38DGEMCVCHT9C5PHAPP	Sathis Ulvarys buys debts. He's in his family's counting-house on the ship quay. Read anything he gives you before you sign it.
-talk.name:thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG	Jeer-Moza brokers stone and timber. He works beside the public balance in the morning. From one until six he sells bows and arrows at his shop by the canal.
+talk.name:thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG	Jeer-Moza brokers stone and timber. He works beside the public balance in the morning. From one until six he sells bows and arrows at the timber yard office on the west side.
 talk.name:thorn.SXYA920DEY4P5PR7C7SENKHQTA	Ozi sells brass buttons to anyone who'll stop. She's the diver's daughter. She drives a hard bargain for her size.
 talk.name:thorn.SY83GHKF378SVHTS480XYT5N6G	Zish is a deckhand on the Saltrice Queen. She's beside the ship until five. After that she goes looking for someone to talk to.
-talk.name:thorn.TDCBBWKM5GKF8VPGJ55YZFVG0C	Paalu grows herbs in tubs on the upper pass, and sells them in the garden shop from one until six. A Vicecanon is his partner, but he won't talk about it.
+talk.name:thorn.TDCBBWKM5GKF8VPGJ55YZFVG0C	Paalu grows herbs in tubs on the upper pass, and sells them at Herbs and Seed from one until six. A Vicecanon is his partner, but he won't talk about it.
 talk.name:thorn.TE26CDJC1M284XE29FHC5C1AK5	Bezul-Kar is the tall one of the watch. He stands outside the hearings in the morning. He's on the palace walk after that.
 talk.name:thorn.TEPTK58NQ72ST6TH296ZKXEA2W	Ajeela guards the Coldbrine gate, out on the field road. In the afternoon she's in the wagon yard.
 talk.name:thorn.TK8NG0JHHPA486Y6B81GQ0KTZW	Dram Kezu builds punts on the punt lane. From one until six he sells axes and iron in his workshop there. He lives there too. Allow plenty of time.
 talk.name:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE	Bends-the-Bar is our smith. His yard and his shop are by the west gate. After eight in the evening he goes for a drink and he's earned it.
 talk.name:thorn.VKHK1G29BW6N8CJ9KPZAA2RCEZ	Llandris Omaryn is a very old Dunmer lady. She spends her mornings among the tombs of her family. She sits on the east steps later on. Stand up straight.
 talk.name:thorn.VMDC12AH547B79N5QNP63S6BSR	Hloris Dravel lets rooms. She comes from one of the old Dunmer families. You'll find her in the blue arcade by day.
-talk.name:thorn.VYZPYP57KBJDQN6G6DTKR18X47	Skuleez buys hides and salt. She's at the hide and salt store in the morning. From one until six she sells leather and hide armour at her own house. She'll bet with you about anything.
+talk.name:thorn.VYZPYP57KBJDQN6G6DTKR18X47	Skuleez buys hides and salt. She's at the Salt House in the morning. From one until six she sells leather and hide armour at her own house. She'll bet with you about anything.
 talk.name:thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M	Ervyn Cardruhn trades for House Cardruhn. His stall is in the market until five. After that he sells at the house, until eight.
-talk.name:thorn.W8X536EFRXQQT2C34JBW5ZBNMT	Tedryn Dravel collects his wife's family papers. He's in the reading room from ten until one. In the afternoon he sells old books and scrolls at his paper shop on the canal.
+talk.name:thorn.W8X536EFRXQQT2C34JBW5ZBNMT	Tedryn Dravel collects his wife's family papers. He's in the reading room from ten until one. In the afternoon he sells old books and scrolls at his paper shop inside the Great Gate.
 talk.name:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB	Rovo Drinith lives over the hide store. I couldn't tell you his trade. He's in the store most afternoons, and out in the hide yard very late.
 talk.name:thorn.WVJMFDC7CTJ89XF710628KAN2E	Ruxeel Peeza buys and sells rice at the old Mages Guild hall, from seven until six. He'll tell you that there's plenty.
-talk.name:thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61	Nakuma mends nets on the dock steps in the morning, facing the water. She used to dive. From one until six she sells jewellery from the wrecks at her workshop on the canal.
+talk.name:thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61	Nakuma mends nets on the dock steps in the morning, facing the water. She used to dive. From one until six she sells jewellery from the wrecks at a shop called Beads and Buttons.
 talk.name:thorn.Y2NSV6RCW59B2ZHFVS58RQ395A	Felisa Arethan sells spells under the small dome in the Conclave of the One. In the evening she walks on Crown Lane.
 talk.name:thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ	Llaros Seloth mends rope in the rope lane. In the afternoon he sells cord and torches indoors, until six. He lives in the house with the two lanterns.
 talk.name:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ	Savren Dulo sweeps the shrine court. He's the young one with the broom. He eats and sleeps with the priests.
 talk.name:thorn.YY3HWEX2468D9XJTQ4GCJRM2VJ	Meekus-Ra writes labels for House Cardruhn, at the shipping desk. He has a drink on his own after six.
-talk.name:thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN	Mirise Oren is the healer. She's in the priests' house at the shrine in the morning. From one until seven she's at the fever house. She'll see you even if you don't pray.
+talk.name:thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN	Mirise Oren is the healer. She's in the priests' house at the shrine in the morning. From one until seven she's at the Sick-House. She'll see you even if you don't pray.
 talk.name:thorn.ZDDNRHVVA7ZV4GE2YPJK4WJRE5	Mathyn Oril is the apothecary. He's in the resin seller's shop until eight. Later he goes for a walk by the shrine.
-talk.name:thorn.ZHT5YGCYZNZY1FZC6DB03K3NXK	Hoxhi is from Seafalls. He's working off a debt in the paddies until seven at night. His bunk is in the mill alley.
+talk.name:thorn.ZHT5YGCYZNZY1FZC6DB03K3NXK	Hoxhi is from Seafalls. He's working off a debt in the paddies until seven at night. His bunk is in the Cutters' House, near the Coldbrine gate.
 talk.name:thorn.ZSDREN88WAQ3E6BG9J39GM1AE1	Wise-In-Winter is the reader in charge at the Conclave of Riana. He's there all day and most of the evening.

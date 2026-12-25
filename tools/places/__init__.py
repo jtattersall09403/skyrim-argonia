@@ -14,6 +14,10 @@ import os as _os
 MEMORY_VERSION = 6
 from pathlib import Path as _Path
 
+from tools.places import started as _started
+
+_started.watch()                     # before any module of ours whose functions a kept row may read (rowcache)
+
 if "PLACES_OUT" not in _os.environ:  # a lane's worktree shares the main tree's out/ (outlink.py)
     from tools.places import outlink as _outlink
     _outlink.ensure(_Path(__file__).resolve().parents[2])
