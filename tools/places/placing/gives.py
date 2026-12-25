@@ -212,10 +212,12 @@ def signed(place: str, name: str, room, rows: list, taken=()) -> tuple[dict, lis
                and all(v <= m for v, m in zip((*sorted(map(float, size(b)[:2])), float(size(b)[2])), LIES))]
         if fit:
             kinds.append(fit)
+    if not kinds:
+        return {}, [f"whose: nothing that shows {row['whose']} lies on a table: a stand, a rack or a hanging of theirs is written into the room"]
     at = room.record.get("arrival") or [0, 0, 0]
     tops = [(i, t) for i, t in room.things.items() if t.piece.get("tops") and not t.piece.get("lid") and i not in taken and t.piece["kind"] in ("table", "shelf")]
     tops.sort(key=lambda q: (q[1].piece["kind"] != "table", float(np.linalg.norm(np.array(q[1].middle()) - at[:2])) + 4 * abs(q[1].pose[2] - at[2])))
-    if kinds and not tops:
+    if not tops:
         return {}, [f"whose: the room has no top for what shows {row['whose']}"]
     out: dict = {}
     for n, of in enumerate(kinds[:SHOWN]):
