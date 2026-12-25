@@ -572,13 +572,13 @@ EVENING_WHERE = ("inn", "home", "other-home", "outdoors")
 # busiest inn at its busiest hour (the Bannered Mare, 7 guests and 4 of its own on 28 seats and 12 markers) is under
 # a third full, and no inn of the ten is over half (town-life.md section 10, "Seats").
 VENUE_FILL = 0.5
-SEAT_RE = re.compile(r"chair|bench|stool|throne|seat|sit|lean", re.I)
-BENCH_RE = re.compile(r"bench", re.I)
+SEAT_RE = re.compile(r"chair|bench|settle|stool|throne|seat|sit|lean", re.I)
+BENCH_RE = re.compile(r"bench|settle", re.I)
 
 
 def venue_holds(refs: list[dict], bases: dict, door: list[float] | None = None, reach: float = 2400.0) -> dict:
     """What a venue's room holds, counted from its own pieces: seats (one per chair, stool or sitting marker, two per
-    bench) and idle markers (a standing spot each), as the engine puts one person on each. Only the pieces within
+    bench or settle) and idle markers (a standing spot each), as the engine puts one person on each. Only the pieces within
     `reach` units across and 600 up or down of its way in (`door`) count, so a copied cell holding several rooms (a
     ship's cell with other ships) counts the room its door opens on."""
     seats = idles = 0
@@ -590,7 +590,7 @@ def venue_holds(refs: list[dict], bases: dict, door: list[float] | None = None, 
             continue
         b = bases.get(r.get("base")) or {}
         t, e = str(b.get("type") or b.get("kind") or ""), str(b.get("edid") or "")
-        if t in ("IdleMarker", "idle"):
+        if t in ("IdleMarker", "idle", "IDLM"):
             idles += 1
         elif t.lower() in ("furniture", "furn") and SEAT_RE.search(e) and "bed" not in e.lower():
             seats += 2 if BENCH_RE.search(e) else 1

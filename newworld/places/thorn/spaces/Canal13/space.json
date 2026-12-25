@@ -5,11 +5,6 @@
  },
  "name": "Beads and Buttons",
  "kit": {
-  "room": "Canal13",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "basic",
-   "says": "A shop with a counter, a rack and a hearth, but what is sold cannot be told. Left rack and counter: the stock is the same plain grey-brown ball again and again, with no neck, stem, tie or label; a finished store shows jars, sacks, tools and cloth. Counter right: bare top but for two of the same balls, no scales, ledger or coin box. Right wall and middle of left wall: bare painted plaster. Upper middle: the star hanging lies over the foot of the corbel."
-  }
+  "room": "Canal13"
  }
 }

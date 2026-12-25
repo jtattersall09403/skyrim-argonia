@@ -399,9 +399,10 @@ def spread(room, name: str, much: dict, seed: str, items: list, most=None, vesse
     cast = room.world.cast
     boards, z = [], at[2] + tall + 0.15
     probe = np.array([at[:2] + t * w * u + f * d * v for u in (-0.3, 0.0, 0.3) for v in (-0.2, 0.0, 0.2)])
-    while z > at[2] + 0.3:        # each level below the last, down to what is no longer a top
+    low = at[2] - 0.1 if p.get("role") == "top" else at[2] + 0.25      # a `top` says its board's own height, any other part the floor it stands on
+    while z > low + 0.05:        # each level below the last, down to what is no longer a top
         top = z - float(np.median(cast(np.column_stack((probe, np.full(len(probe), z))), [0.0, 0.0, -1.0])))
-        if top < at[2] + 0.25:
+        if top < low:
             break
         if float(np.median(cast(np.column_stack((probe, np.full(len(probe), top + 0.01))), [0.0, 0.0, 1.0]))) > SLAB:      # else the underside of a thick slab, met from within it
             boards.append(top)

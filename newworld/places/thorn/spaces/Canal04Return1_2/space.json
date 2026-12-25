@@ -5,6 +5,11 @@
  },
  "name": "The Digger's Room",
  "kit": {
-  "room": "Canal04Return1.2"
+  "room": "Canal04Return1.2",
+  "provisional": {
+   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
+   "reading": "broken",
+   "says": "A one-room home with a work bench, a cot and a wall shrine or oven niche. Left view, left: the stone niche block is built over the window, burying the left half of its stone surround and part of the glass. Left view, above the bench: a vault rib ends on the timber wall band with no corbel under it, while the ribs beside it have one. Both views: the hanging baskets are on cords that end on the bare vault, with no hook or beam to be seen. Right view: the long green wall behind the table is bare from the corner lamp to the shelf rack."
+  }
  }
 }

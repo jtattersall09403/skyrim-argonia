@@ -5,11 +5,6 @@
  },
  "name": "The Diggers' Room",
  "kit": {
-  "room": "Canal02Return1",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A trader's store with a map table, bales and bottles, and bedrooms above. (1) Top view, arch right of the middle: the crown of the arch runs up through the cornice and a ceiling joist comes down into its point, so the keystone is cut away; a loose stub of stone also shows inside the top of the opening. (2) Bottom left view: the fringe of the big woven wall mat is a row of separate teeth lying on the painted band, with a gap between them and the bottom rod; it is not joined to the mat. (3) Bottom left view: the point of the door arch also cuts through the cornice with no joint. (4) Middle right view: a very wide wall has one thin shelf with one upright gourd on it; the big rack on the left holds a few plain balls and its upper shelf is bare. (5) Middle right view: the crates are the same box in the same pose, in a row."
-  }
+  "room": "Canal02Return1"
  }
 }

@@ -1,0 +1,7232 @@
+{
+ "save_id": "agent-20261225T172421",
+ "place_id": "thorn",
+ "name": "Thorn's rooms furnished on their final shells",
+ "at": "2026-12-25T17:24:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY07A50F623BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY07A50F623BPLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -62.63,
+     -21.91,
+     338.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55161
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY0858315880PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0858315880PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -66.1,
+     63.17,
+     295.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24941
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY08DF4AEB46PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY08DF4AEB46PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     -159.35,
+     14.06,
+     235.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18712
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY0C8829ECD0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0C8829ECD0PLACE",
+    "base": "Dragonborn.esm:01CD8C",
+    "kind": "clutter",
+    "pos": [
+     401.86,
+     -45.25,
+     73.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.51443
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY0C90E0F347PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0C90E0F347PLACE",
+    "base": "ArgoniaOwn.esp:0F27DA",
+    "kind": "static",
+    "pos": [
+     -150.93,
+     225.27,
+     231.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "this month's stuff to work with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY0C93CB5E0CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0C93CB5E0CPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -50.48,
+     49.63,
+     300.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74371
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY134B5679CCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY134B5679CCPLACE",
+    "base": "Skyrim.esm:10E886",
+    "kind": "container",
+    "pos": [
+     -227.27,
+     76.1,
+     259.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY13B15E653APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY13B15E653APLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     -129.45,
+     -31.29,
+     69.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.08097
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY14D958BEC7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY14D958BEC7PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -95.74,
+     -78.23,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smaller one, for pouring",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY173CB9B089PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY173CB9B089PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     386.35,
+     -60.18,
+     75.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.63903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY1960C9B6CBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1960C9B6CBPLACE",
+    "base": "Dragonborn.esm:01CD82",
+    "kind": "clutter",
+    "pos": [
+     -133.12,
+     -8.57,
+     69.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.10509
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY1C2106229BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1C2106229BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -131.25,
+     197.47,
+     570.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27987
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY1E794D297FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1E794D297FPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -313.08,
+     157.41,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY21B8E0666EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY21B8E0666EPLACE",
+    "base": "ArgoniaOwn.esp:0F27B7",
+    "kind": "container",
+    "pos": [
+     -314.33,
+     37.88,
+     462.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "their own clothes and small things",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY221F2B0D30PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY221F2B0D30PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     -177.74,
+     22.09,
+     71.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.0725
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY22FD9E8525PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY22FD9E8525PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -131.25,
+     153.37,
+     574.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83144
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY24E64A8E88PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY24E64A8E88PLACE",
+    "base": "Valenwood.esp:227525",
+    "kind": "clutter",
+    "pos": [
+     -263.28,
+     158.28,
+     1.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY2636D3E595PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2636D3E595PLACE",
+    "base": "Skyrim.esm:05AD93",
+    "kind": "clutter",
+    "pos": [
+     388.51,
+     -96.44,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY2739C50406PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2739C50406PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -331.82,
+     225.71,
+     569.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.61529
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY2ACAF2286CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2ACAF2286CPLACE",
+    "base": "Skyrim.esm:0C5348",
+    "kind": "clutter",
+    "pos": [
+     -65.11,
+     105.99,
+     295.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.38175
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY2ACD6FDC1DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2ACD6FDC1DPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -129.85,
+     228.97,
+     574.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.17906
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY2EC0F07464PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2EC0F07464PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -71.21,
+     91.58,
+     295.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9572
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY30253C5865PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY30253C5865PLACE",
+    "base": "Skyrim.esm:0C5348",
+    "kind": "clutter",
+    "pos": [
+     -60.45,
+     81.99,
+     295.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.8506
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY370BCD327CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY370BCD327CPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     128.24,
+     122.01,
+     112.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.66486
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY3DA5508B84PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3DA5508B84PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -123.55,
+     177.87,
+     570.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62982
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY3E464DEDFEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3E464DEDFEPLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -25.94,
+     -93.13,
+     107.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22572
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY3F3E42F43CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3F3E42F43CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     137.34,
+     124.81,
+     109.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY42AB5789B8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY42AB5789B8PLACE",
+    "base": "ArgoniaOwn.esp:0F27B7",
+    "kind": "container",
+    "pos": [
+     -353.25,
+     52.02,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "money, papers and the good cloth, where the household sleeps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY4AD0F2D11BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4AD0F2D11BPLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -19.33,
+     -79.54,
+     107.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.14644
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY4CAA2669B9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4CAA2669B9PLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -67.9,
+     127.79,
+     88.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to cover a bare wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY5336A65490PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5336A65490PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     118.44,
+     129.01,
+     109.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY5B8A681778PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5B8A681778PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -67.65,
+     -31.55,
+     338.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.73494
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY5F8AC815A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5F8AC815A7PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -104.06,
+     -115.47,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "kept cool against the stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY64037C301DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY64037C301DPLACE",
+    "base": "Skyrim.esm:105177",
+    "kind": "clutter",
+    "pos": [
+     -125.11,
+     204.48,
+     571.31
+    ],
+    "rot": [
+     0.01768,
+     6.03848,
+     6.16222
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY6D7FDAF882PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6D7FDAF882PLACE",
+    "base": "HearthFires.esm:003011",
+    "kind": "clutter",
+    "pos": [
+     -317.65,
+     229.85,
+     569.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY6FBC61EDFDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6FBC61EDFDPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -488.04,
+     194.95,
+     462.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water for the night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY7378450B34PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7378450B34PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     401.95,
+     -28.82,
+     75.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12394
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY78B1A87E51PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY78B1A87E51PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -68.84,
+     -4.75,
+     343.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.00082
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY79DFF52A00PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY79DFF52A00PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     -194.59,
+     25.98,
+     69.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.60934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY7AB04427E6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7AB04427E6PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     -151.37,
+     -29.87,
+     69.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.60352
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY7C5ED8DE37PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7C5ED8DE37PLACE",
+    "base": "Dragonborn.esm:01CD8C",
+    "kind": "clutter",
+    "pos": [
+     357.15,
+     -77.84,
+     66.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.69358
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY7EB5F5BE99PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7EB5F5BE99PLACE",
+    "base": "HearthFires.esm:003011",
+    "kind": "clutter",
+    "pos": [
+     -289.44,
+     229.47,
+     569.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.746
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY839B9FF955PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY839B9FF955PLACE",
+    "base": "Skyrim.esm:01397F",
+    "kind": "clutter",
+    "pos": [
+     -212.31,
+     20.94,
+     72.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY8529063CDAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8529063CDAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -65.2,
+     -14.16,
+     339.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2111
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY866C37CFB3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY866C37CFB3PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     368.74,
+     -102.92,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.09786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY86763C497APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY86763C497APLACE",
+    "base": "SolsthDungeonPack.esp:165CD5",
+    "kind": "clutter",
+    "pos": [
+     -207.12,
+     169.1,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY895BA85A3BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY895BA85A3BPLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     152.04,
+     126.91,
+     108.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38235
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY8B85EEE3D9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8B85EEE3D9PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     419.7,
+     -78.2,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.94566
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY8EB99FAB2FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8EB99FAB2FPLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     405.08,
+     -73.18,
+     75.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.13339
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY8FF9FCE62APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8FF9FCE62APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -45.0,
+     61.32,
+     296.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.81733
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY9266F6F13FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9266F6F13FPLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     403.67,
+     -113.97,
+     65.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0242
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY93F3320456PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY93F3320456PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -119.42,
+     160.72,
+     343.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.18722
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY95936D365CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY95936D365CPLACE",
+    "base": "ArgoniaOwn.esp:0F27D3",
+    "kind": "plant",
+    "pos": [
+     -421.05,
+     84.56,
+     0.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wares a buyer sees first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY96722A8633PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY96722A8633PLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -76.37,
+     113.93,
+     554.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the only soft thing in the house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY97626B931FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY97626B931FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -124.1,
+     201.18,
+     339.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00969
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY9AF7438D87PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9AF7438D87PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     380.54,
+     -11.55,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3257
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAY9B9E142854PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9B9E142854PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -123.61,
+     212.55,
+     340.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.5891
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYA0F17A9D18PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA0F17A9D18PLACE",
+    "base": "Skyrim.esm:0AEBF4",
+    "kind": "clutter",
+    "pos": [
+     133.14,
+     130.41,
+     108.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12866
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYA16C44B9E0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA16C44B9E0PLACE",
+    "base": "King of the Murkmire.esp:098EC6",
+    "kind": "clutter",
+    "pos": [
+     431.62,
+     18.31,
+     67.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.74676
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYA55E9A4D95PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA55E9A4D95PLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -66.94,
+     -13.42,
+     317.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one shelf of the room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYA5E2887D4CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA5E2887D4CPLACE",
+    "base": "Skyrim.esm:01397F",
+    "kind": "clutter",
+    "pos": [
+     408.06,
+     11.36,
+     68.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2929
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYAA0754A4ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAA0754A4ACPLACE",
+    "base": "King of the Murkmire.esp:098ECC",
+    "kind": "clutter",
+    "pos": [
+     -129.07,
+     172.94,
+     571.39
+    ],
+    "rot": [
+     6.18283,
+     0.28173,
+     2.827
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYAB9DEDF5F1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAB9DEDF5F1PLACE",
+    "base": "ArgoniaOwn.esp:0F27C1",
+    "kind": "static",
+    "pos": [
+     -138.55,
+     143.64,
+     462.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "filled from the canal each morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYADA558CCA6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYADA558CCA6PLACE",
+    "base": "Skyrim.esm:06E9C2",
+    "kind": "furniture",
+    "pos": [
+     241.13,
+     -145.02,
+     0.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a grindstone for the day's work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYAFFFC3B6DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAFFFC3B6DAPLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     399.58,
+     -10.25,
+     75.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.04568
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYB3CDE1D338PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB3CDE1D338PLACE",
+    "base": "ArgoniaOwn.esp:0F27D7",
+    "kind": "static",
+    "pos": [
+     381.11,
+     -149.32,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's receipts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYB730EC4567PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB730EC4567PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -506.82,
+     201.31,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hinges to be fetched",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYB8E2261720PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB8E2261720PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -288.91,
+     216.89,
+     462.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.54784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYB8F84188ADPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB8F84188ADPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -276.22,
+     237.28,
+     570.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYBE21B48081PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBE21B48081PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -71.84,
+     -16.08,
+     338.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.29865
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYC0C1BC5EFBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC0C1BC5EFBPLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -315.79,
+     228.9,
+     548.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the bed, for what is wanted at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYC4CF604700PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC4CF604700PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -130.46,
+     159.12,
+     231.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "food for the week",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYC7020AA58EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC7020AA58EPLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -120.58,
+     196.07,
+     317.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "within reach of the cook",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYC7B0DEFBF8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC7B0DEFBF8PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -450.74,
+     212.6,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYC9098C800FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC9098C800FPLACE",
+    "base": "ArgoniaOwn.esp:0F27B9",
+    "kind": "furniture",
+    "pos": [
+     -197.96,
+     212.66,
+     462.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the morning light does not reach it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYCB07368AD3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCB07368AD3PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -43.68,
+     118.41,
+     295.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.78035
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYCC8FA89F48PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCC8FA89F48PLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -28.47,
+     -113.0,
+     86.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one shelf of the room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYD294A13703PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD294A13703PLACE",
+    "base": "Skyrim.esm:05AD93",
+    "kind": "clutter",
+    "pos": [
+     422.56,
+     -27.32,
+     75.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.96452
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYD2F48B8C93PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD2F48B8C93PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -51.15,
+     104.3,
+     301.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.1273
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYD46E44A993PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD46E44A993PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -160.45,
+     13.97,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYD64176C071PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD64176C071PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -125.0,
+     221.64,
+     340.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11272
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYD896115B9BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD896115B9BPLACE",
+    "base": "ArgoniaOwn.esp:0F27D4",
+    "kind": "plant",
+    "pos": [
+     -362.49,
+     198.58,
+     462.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where he eats, away from the soot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYDA21DA3529PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDA21DA3529PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     367.08,
+     122.71,
+     117.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to cover a bare wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYDA67E3A2BBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDA67E3A2BBPLACE",
+    "base": "Dragonborn.esm:01CD8C",
+    "kind": "clutter",
+    "pos": [
+     -155.26,
+     2.75,
+     69.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13274
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYDBA689746CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDBA689746CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -73.8,
+     -36.63,
+     339.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.16534
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYDCCA3D214EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDCCA3D214EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -339.61,
+     224.6,
+     570.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.55936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYE25E9D7A75PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE25E9D7A75PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -120.82,
+     185.22,
+     339.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.052
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYE55A652CB1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE55A652CB1PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -64.37,
+     3.36,
+     338.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27518
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYEDD58158A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEDD58158A7PLACE",
+    "base": "ArgoniaOwn.esp:0F27DA",
+    "kind": "static",
+    "pos": [
+     -462.19,
+     144.36,
+     0.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "this month's stuff to work with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYF06223C94BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF06223C94BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -36.12,
+     100.93,
+     296.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69077
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYF28A253AF4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF28A253AF4PLACE",
+    "base": "Skyrim.esm:0D932F",
+    "kind": "furniture",
+    "pos": [
+     195.02,
+     -242.0,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an armour workbench for the day's work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYF449767569PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF449767569PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -332.05,
+     220.93,
+     569.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.84326
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYF9E9768E1FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF9E9768E1FPLACE",
+    "base": "Skyrim.esm:05AD93",
+    "kind": "clutter",
+    "pos": [
+     453.79,
+     4.71,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95579
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "WestForge",
+   "id": "LAYFD9BEFD5F6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFD9BEFD5F6PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     103.74,
+     121.31,
+     110.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20206
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a horseshoe's ingot, a spoon and a leather strap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC9098C800FPLACE",
+    "base": "ArgoniaOwn.esp:0F27B9",
+    "kind": "furniture",
+    "pos": [
+     -195.23,
+     212.94,
+     462.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the morning light does not reach it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY42AB5789B8PLACE",
+    "base": "ArgoniaOwn.esp:0F27B7",
+    "kind": "container",
+    "pos": [
+     -163.1,
+     239.93,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "money, papers and the good cloth, where the household sleeps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYADA558CCA6PLACE",
+    "base": "Skyrim.esm:06E9C2",
+    "kind": "furniture",
+    "pos": [
+     237.91,
+     -143.62,
+     0.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a grindstone for the day's work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY95936D365CPLACE",
+    "base": "ArgoniaOwn.esp:0F27D3",
+    "kind": "plant",
+    "pos": [
+     -411.32,
+     86.05,
+     0.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wares a buyer sees first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3873D0B8EAPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -147.3,
+     -95.9,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to be collected",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88AF39589APLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -113.82,
+     -118.72,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beside it, the same",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4CAA2669B9PLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -67.9,
+     130.59,
+     88.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to cover a bare wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5F8AC815A7PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -54.36,
+     107.55,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "kept cool against the stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7020AA58EPLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -66.54,
+     -13.87,
+     317.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "within reach of the cook",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY96722A8633PLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -302.66,
+     7.73,
+     554.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the only thing up here that was not made for work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6FBC61EDFDPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -485.03,
+     165.55,
+     462.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water for the night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC0C1BC5EFBPLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -315.49,
+     229.42,
+     548.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the bed, for what is wanted at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6CD6472084PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     472.08,
+     58.38,
+     19.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "scrap to be drawn out again",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC8FA89F48PLACE",
+    "base": "ArgoniaOwn.esp:0F27BA",
+    "kind": "plant",
+    "pos": [
+     -26.0,
+     -102.47,
+     86.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one shelf of the room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA21DA3529PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     428.07,
+     -78.88,
+     117.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to cover a bare wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1E10787C7PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     313.89,
+     -246.1,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "kept cool against the stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46FA455901PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     273.44,
+     -249.51,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smaller one, for pouring",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY008C68F372PLACE",
+    "base": "ArgoniaOwn.esp:0F27DA",
+    "kind": "static",
+    "pos": [
+     -485.44,
+     192.7,
+     0.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "this month's stuff to work with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEDD58158A7PLACE",
+    "base": "ArgoniaOwn.esp:0F27D6",
+    "kind": "static",
+    "pos": [
+     -104.33,
+     -48.01,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water in two and rice wine in the third",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0C90E0F347PLACE",
+    "base": "ArgoniaOwn.esp:0F27D8",
+    "kind": "static",
+    "pos": [
+     426.08,
+     103.25,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1B988C8F34PLACE",
+    "base": "ArgoniaOwn.esp:0F27D7",
+    "kind": "static",
+    "pos": [
+     112.28,
+     -254.06,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's receipts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18C3E377C2PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -14.17,
+     -107.94,
+     1.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.97239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil for the quench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9720BB7863PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     379.04,
+     -146.79,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "broken Velothi bronze, waiting to be melted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA07805DD16PLACE",
+    "base": "ArgoniaOwn.esp:0F27C3",
+    "kind": "furniture",
+    "pos": [
+     -375.97,
+     192.85,
+     462.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46019
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "away from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD896115B9BPLACE",
+    "base": "ArgoniaOwn.esp:0F27D4",
+    "kind": "plant",
+    "pos": [
+     177.8,
+     -237.4,
+     1.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the smiths eat at noon, out of the way of the sparks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY86763C497APLACE",
+    "base": "SolsthDungeonPack.esp:165CD5",
+    "kind": "clutter",
+    "pos": [
+     -368.32,
+     56.97,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY24E64A8E88PLACE",
+    "base": "Valenwood.esp:227525",
+    "kind": "clutter",
+    "pos": [
+     -312.99,
+     41.43,
+     463.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY174947094CPLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     202.61,
+     111.21,
+     1.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1E794D297FPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -33.76,
+     -150.7,
+     0.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD46E44A993PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     229.93,
+     -249.58,
+     0.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12369
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY134B5679CCPLACE",
+    "base": "Skyrim.esm:10E886",
+    "kind": "container",
+    "pos": [
+     49.17,
+     -215.67,
+     29.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74719
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD9FDDD7123PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     -473.85,
+     203.66,
+     462.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDE48D32756PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     -444.57,
+     115.73,
+     231.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB27822380CPLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -459.84,
+     135.6,
+     462.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74129
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY839B9FF955PLACE",
+    "base": "Skyrim.esm:01397F",
+    "kind": "clutter",
+    "pos": [
+     -203.83,
+     32.1,
+     72.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA67E3A2BBPLACE",
+    "base": "Skyrim.esm:01397F",
+    "kind": "clutter",
+    "pos": [
+     -211.33,
+     20.33,
+     72.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.51702
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1960C9B6CBPLACE",
+    "base": "Dragonborn.esm:01CD8C",
+    "kind": "clutter",
+    "pos": [
+     -133.76,
+     -17.89,
+     69.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13274
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY13B15E653APLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     -150.22,
+     1.57,
+     71.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.0725
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7AB04427E6PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     -160.01,
+     -21.42,
+     69.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.60934
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8B85EEE3D9PLACE",
+    "base": "Skyrim.esm:05AD93",
+    "kind": "clutter",
+    "pos": [
+     404.34,
+     -112.73,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34729
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8EB99FAB2FPLACE",
+    "base": "Skyrim.esm:05AD93",
+    "kind": "clutter",
+    "pos": [
+     393.98,
+     -105.03,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28384
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1E0683B8DAPLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     357.05,
+     -91.59,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62585
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY173CB9B089PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     355.83,
+     -63.45,
+     68.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.45332
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA5E2887D4CPLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     380.79,
+     -89.94,
+     65.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85009
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF9E9768E1FPLACE",
+    "base": "King of the Murkmire.esp:098EC6",
+    "kind": "clutter",
+    "pos": [
+     443.6,
+     -20.48,
+     67.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.47859
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA16C44B9E0PLACE",
+    "base": "PrvtI_HeavyArmory.esp:000D6F",
+    "kind": "clutter",
+    "pos": [
+     450.17,
+     -8.5,
+     66.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3761
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7C5ED8DE37PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     450.36,
+     10.85,
+     68.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20375
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9266F6F13FPLACE",
+    "base": "King of the Murkmire.esp:098EC6",
+    "kind": "clutter",
+    "pos": [
+     372.95,
+     -41.41,
+     67.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB8E2261720PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -136.54,
+     168.41,
+     480.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.54784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY20A4B3928EPLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -288.18,
+     216.93,
+     462.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40181
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1C00A517B4PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     -392.55,
+     76.53,
+     24.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68884
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD10EC53991PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     -411.87,
+     91.98,
+     24.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71518
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFA9833BE2EPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -429.45,
+     101.58,
+     21.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY361214AAF1PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     -390.23,
+     74.96,
+     54.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74201
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE7BA7F7171PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -404.8,
+     86.43,
+     50.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.52187
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6753A17CABPLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     -423.18,
+     99.05,
+     53.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.87661
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3D9C07DAD6PLACE",
+    "base": "Skyrim.esm:05AD93",
+    "kind": "clutter",
+    "pos": [
+     -391.69,
+     76.55,
+     81.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.75487
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 151,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC98E978781PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     -410.98,
+     91.56,
+     81.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.73489
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 152,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD1DDD0352EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -424.62,
+     102.58,
+     78.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54713
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 153,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88D457B112PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     -392.55,
+     77.78,
+     108.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.53108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 154,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY74ABF17D72PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -412.31,
+     90.14,
+     105.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92718
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 155,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB9485A1657PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D4A",
+    "kind": "clutter",
+    "pos": [
+     -430.47,
+     99.02,
+     105.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.9826
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "in daily use",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 156,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF0FB030C6FPLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     -115.78,
+     -125.37,
+     21.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.66898
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 157,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY97626B931FPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -63.71,
+     2.78,
+     338.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.24041
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 158,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B9E142854PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -67.24,
+     -32.0,
+     338.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.60441
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 159,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE25E9D7A75PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -71.64,
+     -8.66,
+     338.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.22909
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 160,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD64176C071PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -66.62,
+     -9.9,
+     338.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8085
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 161,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY93F3320456PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -70.58,
+     -4.22,
+     338.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2714
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 162,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8F85480C4CPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -71.33,
+     -18.18,
+     343.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04893
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 163,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1875752E37PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     -72.27,
+     -48.09,
+     338.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.40662
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a leather apron, an order for forty pegs and a coin or two",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 164,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA0754A4ACPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -126.56,
+     206.92,
+     570.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.66512
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 165,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64037C301DPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -127.26,
+     186.62,
+     569.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.17906
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 166,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2ACD6FDC1DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -130.06,
+     220.31,
+     570.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27987
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 167,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1C2106229BPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -128.66,
+     158.62,
+     569.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.26064
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a burnt glove, a hammer with a new handle and a bowl of nothing much",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 168,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2739C50406PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     -333.13,
+     226.51,
+     571.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 169,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6D7FDAF882PLACE",
+    "base": "Skyrim.esm:105177",
+    "kind": "clutter",
+    "pos": [
+     -309.76,
+     231.08,
+     571.31
+    ],
+    "rot": [
+     0.23829,
+     6.22424,
+     4.90222
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 170,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDCCA3D214EPLACE",
+    "base": "King of the Murkmire.esp:098ECC",
+    "kind": "clutter",
+    "pos": [
+     -302.07,
+     232.83,
+     571.39
+    ],
+    "rot": [
+     5.98857,
+     0.04943,
+     1.76511
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 171,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7EB5F5BE99PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -278.32,
+     234.01,
+     574.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.5314
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 172,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF449767569PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -352.07,
+     219.48,
+     570.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a letter in two languages, a bucket with a crack and a whistle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 173,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY75E849FC33PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     45.01,
+     99.61,
+     72.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.18996
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 174,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD4EE6A7875PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     37.31,
+     99.61,
+     69.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36237
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 175,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB508467AC4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     48.51,
+     109.41,
+     68.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.41648
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 176,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C23AAEB30PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     38.71,
+     115.01,
+     72.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68125
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 177,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY33198CBC4DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     31.71,
+     107.31,
+     69.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49689
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 178,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88D8592892PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -28.39,
+     -118.86,
+     108.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18268
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 179,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY95DB3E2CBFPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -33.66,
+     -130.36,
+     108.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.39863
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 180,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5943141249PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -35.28,
+     -138.77,
+     112.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22572
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 181,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY340813333DPLACE",
+    "base": "HearthFires.esm:003011",
+    "kind": "clutter",
+    "pos": [
+     -28.42,
+     -101.57,
+     107.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.02878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 182,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E464DEDFEPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -29.22,
+     -131.1,
+     108.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.3608
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 183,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE4F73AE5B9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -18.77,
+     -87.23,
+     109.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.14644
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a jar of nails by size, a hinge, still blue and a hat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 184,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY895BA85A3BPLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     110.22,
+     122.81,
+     110.37
+    ],
+    "rot": [
+     1.37917,
+     1.14817,
+     0.18714
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 185,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFD9BEFD5F6PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     125.95,
+     128.21,
+     107.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38235
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 186,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5336A65490PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     143.08,
+     123.9,
+     107.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.79637
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 187,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY370BCD327CPLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     99.38,
+     123.82,
+     110.3
+    ],
+    "rot": [
+     4.79062,
+     0.03078,
+     3.50627
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 188,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA0F17A9D18PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     112.28,
+     129.5,
+     109.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 189,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3F3E42F43CPLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     148.17,
+     126.95,
+     110.4
+    ],
+    "rot": [
+     1.47284,
+     0.64561,
+     0.3032
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 190,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64B875AB07PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     134.22,
+     120.97,
+     107.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12866
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 191,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA84A125CD5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     154.28,
+     129.5,
+     109.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small things in daily use. Here: a flower somebody left for Huzei, a mug of beer, warm and a feather",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 192,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY07A38178FFPLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     437.36,
+     108.85,
+     42.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50392
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 193,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8FAB089A95PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     456.96,
+     99.75,
+     42.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.4757
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 194,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY742F89A01FPLACE",
+    "base": "Skyrim.esm:01397E",
+    "kind": "clutter",
+    "pos": [
+     448.76,
+     118.02,
+     41.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.48747
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 195,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY908F1C7F7CPLACE",
+    "base": "Skyrim.esm:05CAE0",
+    "kind": "clutter",
+    "pos": [
+     402.79,
+     105.34,
+     40.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.77241
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 196,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDC8879BDBAPLACE",
+    "base": "Skyrim.esm:01397E",
+    "kind": "clutter",
+    "pos": [
+     418.02,
+     104.86,
+     40.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66559
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 197,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY518999EAF7PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     391.86,
+     92.05,
+     42.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02454
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 198,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4B61001C46PLACE",
+    "base": "Skyrim.esm:05CAE0",
+    "kind": "clutter",
+    "pos": [
+     367.99,
+     101.92,
+     40.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71674
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 199,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFE272BABB3PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     391.86,
+     110.25,
+     42.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48862
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 200,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4BA1DC88BPLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     485.66,
+     97.65,
+     42.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5397
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "long goods: poles, rolled mats and oars. Here: a horseshoe's ingot and a coil of cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 201,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8EA2CE8162PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     -16.62,
+     -103.66,
+     70.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59742
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 202,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY99F65E4FB6PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -10.66,
+     -113.93,
+     72.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19023
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 203,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCACB1FC225PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -4.71,
+     -113.35,
+     69.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 204,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1C8AEF534FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -19.05,
+     -118.22,
+     68.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28848
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 205,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY58D6CAC08FPLACE",
+    "base": "Skyrim.esm:064B41",
+    "kind": "clutter",
+    "pos": [
+     193.43,
+     -231.14,
+     62.75
+    ],
+    "rot": [
+     4.71239,
+     0.63988,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is left of their noon meal. Here: two potatoes in their skins and a jug of ale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 206,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF0FFFAE563PLACE",
+    "base": "Skyrim.esm:0C5348",
+    "kind": "clutter",
+    "pos": [
+     177.1,
+     -245.84,
+     57.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.02872
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is left of their noon meal. Here: two potatoes in their skins and a jug of ale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 207,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY42A2898898PLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     170.8,
+     -231.14,
+     56.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.74445
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is left of their noon meal. Here: two potatoes in their skins and a jug of ale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 208,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D036C2EFEPLACE",
+    "base": "Skyrim.esm:034C5E",
+    "kind": "clutter",
+    "pos": [
+     180.6,
+     -224.14,
+     57.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61614
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is left of their noon meal. Here: two potatoes in their skins and a jug of ale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 209,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY14F6E2D803PLACE",
+    "base": "Skyrim.esm:0C5348",
+    "kind": "clutter",
+    "pos": [
+     191.8,
+     -246.54,
+     57.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.67003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is left of their noon meal. Here: two potatoes in their skins and a jug of ale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 210,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE00B38EE1BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     191.38,
+     -216.27,
+     58.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98118
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is left of their noon meal. Here: two potatoes in their skins and a jug of ale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 211,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY08DF4AEB46PLACE",
+    "base": "Mercenary Light Iron Armor.esp:000D49",
+    "kind": "clutter",
+    "pos": [
+     230.78,
+     -248.86,
+     5.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.56942
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 212,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD9BA473840PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -138.46,
+     169.08,
+     465.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.21799
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 213,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1D3D0BD5A9PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -132.78,
+     169.97,
+     469.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 214,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF58C84CF20PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -137.39,
+     168.44,
+     476.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.32861
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 215,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "WestForge",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD84EB624CEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -137.37,
+     174.67,
+     475.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.16735
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "WestForge",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 216,
+   "stroke": 1,
+   "at": "2026-12-25T17:24:21Z"
+  }
+ ]
+}

@@ -87,7 +87,7 @@ def _save(img, path: str, cam: dict | None = None, extra: dict | None = None) ->
     return path
 
 
-CLEAN_VERBS = ("at", "view", "arrival")   # the single stills; a sheet's tiles are told apart only by their captions
+CLEAN_VERBS = ("at", "view")   # the single stills, and a room's `overview --arrival`; a sheet's tiles are told apart only by their captions
 CLEAN_DRAWS = ("--sheet", "--mesh", "--grid", "--helpers")
 
 
@@ -95,8 +95,9 @@ def check_clean(verb: str, args: list[str]) -> None:
     """`--clean` only where the still is one picture with nothing asked to be drawn on it."""
     inner = args[1] if verb == "in" and len(args) > 1 else verb
     drawn_ = [a for a in args if a in CLEAN_DRAWS]
-    if inner not in CLEAN_VERBS or drawn_:
-        raise ValueError(f"--clean is for one still with nothing drawn on it: at, or in <room> at|view|arrival"
+    one = inner in CLEAN_VERBS or (verb == "in" and inner == "overview" and "--arrival" in args)
+    if not one or drawn_:
+        raise ValueError(f"--clean is for one still with nothing drawn on it: at, or in <room> at|view|overview --arrival door"
                          f"{', without ' + ' '.join(drawn_) if drawn_ else ''} (not {inner})")
 
 

@@ -86,6 +86,13 @@ class Rest(unittest.TestCase):
         from tools.places.placing.resting import rest_of
         self.assertLess(self.lies(self.hammer, rest_of(self.hammer, np.array([[0, 0, -1.0]] * 6)))[2], 0.13)
 
+    def test_a_feather_its_makers_stood_on_its_edge_lies_flat(self):
+        from tools.places.placing.resting import flat_down, tip_of
+        feather, edge = block(0.25, 0.23, 0.05), tip_of((1, 0, 0))
+        self.assertGreater(self.lies(feather, edge)[2], 0.2)
+        self.assertLess(self.lies(feather, flat_down(feather, edge, "HawkFeathers"))[2], 0.06)
+        self.assertEqual(flat_down(feather, edge, "WallPlate"), edge)       # a plate in a rack stands as it is used
+
     def test_a_jug_stands(self):
         from tools.places.placing.resting import rest_of
         jug = block(0.14, 0.14, 0.3)

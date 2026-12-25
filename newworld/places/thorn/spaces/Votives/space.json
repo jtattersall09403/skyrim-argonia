@@ -5,6 +5,10 @@
  },
  "name": "Oil and Offerings",
  "kit": {
-  "room": "Votives"
+  "room": "Votives",
+  "provisional": {
+   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
+   "reading": "unread"
+  }
  }
 }

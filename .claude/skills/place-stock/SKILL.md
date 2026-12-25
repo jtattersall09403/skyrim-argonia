@@ -136,8 +136,9 @@ a trader sells first what the place itself makes, and each household keeps the t
 - Each person's gear follows their trade kit and their region (section 4).
 - No two people of a place wear the same clothes, unless the place record or its people source says why a group
   shares a piece (a uniform, a local style, a trade's sign), the reason written on each of their stock rows. A place
-  has more people than there are garments, so the stock tool gives each further wearer of a garment plain footwear,
-  gloves or a hat made for their race, no two sets alike. Count each race's people against its garments first; where a race
+  has more people than there are garments, so once every person has a row, `python -m tools.places.stock.apart <place>
+  --write` gives each further wearer of a set the least worn garment of their station, footwear, gloves or a hat made for
+  their race, no two sets alike; run it again after any change of a person's clothes. Count each race's people against its garments first; where a race
   is short, add to `item_material.json` `gear` what Bethesda or a mod we depend on (a row in `mods/dependencies.json`)
   dresses that people in, with its race, `disenchant` where the record carries an enchantment, `office` where it is a
   vestment, nothing Nordic, and each piece past `wornmesh.piece_verdict` for a man and a woman. Otherwise each person's headgear is their own, and headgear that hides the crest and horns is on at most half of
@@ -197,6 +198,9 @@ a trader sells first what the place itself makes, and each household keeps the t
 - A spare of a key, for the player to find and use, is a container ref's `spare_key` on its row in the place's
   `refs.jsonl`: {"space", "ref"} of the locked container or hand-keyed door it opens, or {"room"} whose way-in doors it opens. The build
   puts a second copy of that key in the container; the keeper's own copy stays with the keeper.
+- A house the player can buy is a row of the place's `homes.jsonl`: the empty room, the seller, the price, the key's name
+  and three lines (`tools/places/homes.py` lists the fields). The build locks its street doors to the key and gives the
+  seller the talk that takes the gold and hands the key over. Nobody of the place lives in the room.
 - A written paper that lies in a container (a looter's note, a list) is the container ref's `note` {name, text} on its
   row in the place's `refs.jsonl`, added with the ref; the build makes the paper and puts it in.
 - The owner is a person, a household or a faction, so that taking it is stealing. Only bodies, the wild and the

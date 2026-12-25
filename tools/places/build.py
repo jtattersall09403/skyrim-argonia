@@ -3450,6 +3450,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     STEP_TIMES['people'] = round(time.time() - t0, 1)
     from tools.places.stock import plan as stockplan  # the place's stock (place-studio.md, Stock), before the navmesh reads the refs
     stock = stockplan.plan(P, S, people, ids, problem, notes)
+    from tools.places import homes as houses
+    homes = houses.plan(pid, pdir, P["people"], people, S["refs"], stock, ids, problem)   # a house the player can buy
     STEP_TIMES['stock'] = round(time.time() - t0, 1)
     # land rows: heights and path layers merged per cell
     by_cell = {(r["x"], r["y"]): r for r in land}
@@ -3598,6 +3600,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
                     **({"group": {"store": str(group_store)}} if group_store else {})},
         "_navinputs": NAV_INPUTS[0],
         "people": people, "foes": foes, "boats": boats, "travel_waiting": waiting, "shrines": shrines, "own": own, "stock": stock, "notes": notes,
+        **({"homes": homes} if homes else {}),
         "stats": {"plan_s": round(time.time() - t0, 1), "nav": nav_info},
     }
     return plan

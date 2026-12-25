@@ -88,3 +88,18 @@ def test_nobody_stands_in_a_cell_the_place_does_not_carry():
     f.cells = {(0, 0)}
     p = f.points(np.array([-200.0, -200.0]), np.array([200.0, 200.0]))
     assert len(p) and (p[:, :2] >= 0).all()
+
+
+def test_two_floors_of_one_spot_get_two_ids_and_a_shared_id_is_a_fault(tmp_path):
+    import json
+
+    from tools.places.draft import check
+    made = [{"space": "Hut", "base": "Skyrim.esm:0A2BBF", "pos": (4.0, 8.0, z), "face": 0.0, "why": "x"} for z in (0.0, 210.0)]
+    rows = [r["row"] for r in idles.rows_of("p", made, "IDLE")]
+    assert rows[0]["id"] != rows[1]["id"]
+    d = tmp_path / "p" / "spaces" / "Hut"
+    d.mkdir(parents=True)
+    (d / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert check.same_ids("p", tmp_path) == []
+    (d / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [rows[0], rows[0]]))
+    assert len(check.same_ids("p", tmp_path)) == 1

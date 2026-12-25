@@ -5,11 +5,6 @@
  },
  "name": "Slow-Rain's Mats",
  "kit": {
-  "room": "Canal17Stilt",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "basic",
-   "says": "A weaver's room with a loom, a chest and a counter. Centre right, cloth pile on the counter: the sheets stand apart with air between them and jut past the edge; folded cloth would lie close and sag. Left of the loom, striped hanging: it hangs across the wooden rail and boarded panel behind it. Counter: a plain plank box with that one pile on it, no shears, measure or yarn. Walls: a shop with no shelf of goods, the reed wall bare over the chest and between the windows."
-  }
+  "room": "Canal17Stilt"
  }
 }

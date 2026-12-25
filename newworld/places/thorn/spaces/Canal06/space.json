@@ -5,11 +5,6 @@
  },
  "name": "House Peeza",
  "kit": {
-  "room": "Canal06",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A large house: a store kitchen, living rooms and bedrooms; furnished like a plain home, not a rich one. (1) Bottom right view, middle: the hanging of coloured threads hangs across the stone arch, the cornice and a bracket, not on free wall; the threads are flat spikes, some cut off square half way with a sharp change of colour. (2) Top right view, left front: the balustrade corner posts are thin broken slivers of stone, with a dark slot in one and loose blocks that do not meet the rail. (3) Middle left view, right front table: two long loaves or gourds stand on their points side by side with nothing to hold them. (4) Middle right view: the wide wall behind the table and the wall right of the arch are bare. (5) Bottom left view: one basket, one small jar and one chest stand along a long bare wall. (6) Top left view: the round table has a coarse many-sided plate and two plain egg shapes on it."
-  }
+  "room": "Canal06"
  }
 }

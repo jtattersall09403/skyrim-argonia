@@ -5,11 +5,6 @@
  },
  "name": "The Mill Shop",
  "kit": {
-  "room": "Canal03",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A workshop and store with a stair and an upper room. (1) Top view, right of the front bench: a large open jar leans over and its side goes into the end of the bench top. (2) Bottom right view: the coloured hanks hang below their rod with a gap; the thread ends fade out on the wall and touch nothing. (3) Bottom right view, barrel stack: black three-cornered gaps and slivers break the staves on the upper and lower barrels, as if two surfaces cut through each other. (4) Middle right view, under the stair landing: the landing is a bare plaster slab without trim, and a short dark block end stands loose at the corner where stair and landing meet; it needs a bracket, beam or moulding. (5) Top view, front bench: the tool is a plain orange block on two wedge shapes, one flat colour, and cannot be named. (6) Middle left view: the wall over the stone seat has one shelf with a gourd and a stick, otherwise bare. (7) Bottom left view: the left wall and the stairwell are bare plaster."
-  }
+  "room": "Canal03"
  }
 }

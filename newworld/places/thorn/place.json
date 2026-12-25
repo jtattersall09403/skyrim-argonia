@@ -6,7 +6,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/thorn-exterior",
-  "commit": "8f77cb66",
+  "commit": "4939d1f4",
   "rooms": {
    "branch": "build/thorn-interior",
    "commit": "c79cb0e0",
@@ -1266,6 +1266,20 @@
      "thorn.4ATHB5R258D6C278Z9KTENZDE5"
     ],
     "why": "the Owing's mat on dry ground inside the outline of the paddy piece, whose nearest triangle is over 150 units away"
+   },
+   {
+    "check": "streets",
+    "ids": [
+     "thorn.CRA4CXBRH4361YA28Q34MX3G54"
+    ],
+    "why": "the kit's own corner tower, kept as built: seen from above, what is left of the world's road there is a faint grassy strip on the sand spit under the wall, and nobody walks into the city by it"
+   },
+   {
+    "check": "shore",
+    "ids": [
+     "211456,173696"
+    ],
+    "why": "looked at from the water 25 Dec: a long straight slant with two small kinks, no steps"
    }
   ]
  },
@@ -1325,6 +1339,31 @@
   "agent-20261225T020824",
   "agent-20261225T031626",
   "agent-20261225T054817",
-  "agent-20261225T061608"
+  "agent-20261225T061608",
+  "agent-20261225T130122",
+  "agent-20261225T135038",
+  "agent-20261225T135054",
+  "agent-20261225T135107",
+  "agent-20261225T135503",
+  "agent-20261225T143936",
+  "agent-20261225T143945",
+  "agent-20261225T145856",
+  "agent-20261225T145906",
+  "agent-20261225T154628",
+  "agent-20261225T154643",
+  "agent-20261225T154703",
+  "agent-20261225T161047",
+  "agent-20261225T161055",
+  "agent-20261225T161103",
+  "agent-20261225T161113",
+  "agent-20261225T161123",
+  "agent-20261225T161132",
+  "agent-20261225T172357",
+  "agent-20261225T172405",
+  "agent-20261225T172413",
+  "agent-20261225T172421",
+  "agent-20261225T175624",
+  "agent-20261225T175640",
+  "agent-20261225T181914"
  ]
 }

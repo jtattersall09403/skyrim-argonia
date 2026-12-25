@@ -7,8 +7,9 @@
  "kit": {
   "room": "ConclaveOne",
   "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "unread"
+   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
+   "reading": "basic",
+   "says": "A clerk's or archivist's bedroom with a scroll rack; not a general store. Not itself: no counter, goods or scales, only scrolls, a chest and a bed. Basic form: the scrolls are six-sided bars with a six-sided hole and hard edges, dozens of them in full view; finished ones would be round, with wound paper edges, ties or seals. Empty: the large pale block walls at right have nothing hung and no shelf or lamp. Basic material: the wall blocks are near one cream tone with thin drawn joints, and little damp or wear."
   }
  }
 }

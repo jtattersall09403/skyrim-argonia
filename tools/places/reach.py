@@ -271,6 +271,13 @@ def built_out(place: str, given: Path | None, own: Path, ready: Path | None = No
     checked ones (the shared test's), said so; else none, said why."""
     def built(d: Path) -> bool:
         return (d / "shards" / place / "plan.json").is_file() and (d / "plugin" / "ArgoniaNWPlaces.esp").is_file()
+
+    def behind(d: Path) -> bool:   # planned again and the plugin never written of it (--no-write, or a write refused)
+        return (d / "shards" / place / "plan.json").stat().st_mtime > (d / "plugin" / "ArgoniaNWPlaces.esp").stat().st_mtime
+    for d in (given or own,):
+        if built(d) and behind(d):
+            return None, (f"the plugin in {d} was written before {place}'s plan: the last build wrote none (its log's `write:` lines say "
+                          "why), so its walking mesh and people are the older ones: build again")
     if given is not None:
         return (given, "") if built(given) else (None, f"{given} holds no built {place} (shards/{place}/plan.json and the plugin)")
     if built(own):

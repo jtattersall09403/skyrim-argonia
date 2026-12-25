@@ -988,6 +988,19 @@ def nordic_in_copies(pdir: Path, src, bases: dict, bundles: Path = io.BUNDLES) -
     return bad
 
 
+def same_ids(place_id: str, places: Path = io.PLACES) -> list[str]:
+    """No two placed things of a place share an id: the build gives an id one record, and the writer refuses a second."""
+    first, bad = {}, []
+    for f in sorted((places / place_id / "spaces").glob("*/refs.jsonl")):
+        for line in f.read_text().splitlines():
+            i = json.loads(line)["id"] if line.strip() else None
+            if i in first:
+                bad.append(f"{i} is the id of two things ({first[i]} and {f.parent.name}): give one an id of its own")
+            elif i:
+                first[i] = f.parent.name
+    return bad
+
+
 def round_trip(place_id: str, places: Path = io.PLACES) -> list[str]:
     """The place files are in the contract's canonical order and text: the studio's load then write is byte-equal."""
     import tempfile
@@ -1072,7 +1085,7 @@ def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tupl
 
 
 def _fast(place_id: str) -> list[str]:
-    return _read_only(lambda: check(place_id) + round_trip(place_id))
+    return _read_only(lambda: check(place_id) + same_ids(place_id) + round_trip(place_id))
 
 
 def _fast_and_summary(place_id: str) -> tuple[list[str], dict]:
@@ -1206,24 +1219,36 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     return out
 
 
+def misasked(argv: list[str]) -> str | None:
+    """What is wrong with the words of a `draft check` call, read before the call waits for its turn on the machine."""
+    rest = [a for a in argv if a != "--no-build"]
+    if "--only" in rest:
+        i = rest.index("--only")
+        names = {n for n in rest[i + 1].split(",") if n} if i + 1 < len(rest) else set()
+        rest = rest[:i] + rest[i + 2:]
+        if not names or names - set(SCOPES):
+            odd = f": no rule is called {', '.join(sorted(names - set(SCOPES)))}" if names - set(SCOPES) else ""
+            return f"usage: python -m tools.places draft check <place_id> --only {','.join(SCOPES)} (any of them){odd}"
+    if len(rest) != 1 or rest[0].startswith("-"):
+        return "usage: python -m tools.places draft check <place_id> [--no-build] [--only <rules>]"
+    return None
+
+
 def main(argv: list[str]) -> int:
+    if wrong := misasked(argv):
+        print(wrong)
+        return 2
     no_build = "--no-build" in argv
     argv = [a for a in argv if a != "--no-build"]
     if "--only" in argv:
         i = argv.index("--only")
-        names = {n for n in argv[i + 1].split(",") if n} if i + 1 < len(argv) else set()
+        names = {n for n in argv[i + 1].split(",") if n}
         argv = argv[:i] + argv[i + 2:]
-        if not names or names - set(SCOPES) or len(argv) != 1:
-            print(f"usage: python -m tools.places draft check <place_id> --only {','.join(SCOPES)} (any of them)")
-            return 2
         bad = scoped(argv[0], names)
         for b in bad:
             print("FAIL", b)
         print(f"draft check {argv[0]} --only {','.join(sorted(names))}: {'PASS' if not bad else f'{len(bad)} problems'}")
         return 0 if not bad else 1
-    if len(argv) != 1:
-        print("usage: python -m tools.places draft check <place_id> [--no-build]")
-        return 2
     bad, phase = phases(argv[0], no_build)
     if phase == "fast" and bad and not no_build:
         print("the build is not run until the fast phase is clean")

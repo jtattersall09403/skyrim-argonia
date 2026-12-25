@@ -5,11 +5,6 @@
  },
  "name": "The Wash-House",
  "kit": {
-  "room": "Canal04Return1",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "basic",
-   "says": "The corner of a store with a table, a barrel and a basket; what is made or kept here does not show. (1) Middle of the table: a thick smooth disc stands on its edge beside the rolls with nothing to hold it, one flat tan colour, and cannot be named. (2) Table: the rolls are identical eight-sided bars with the same weave printed on side and cut end; round rolls with a layered end and a tie are wanted. (3) Middle and right: the wall is one wide sheet of plaster with only three round plaques; no rack, tools, hooks or goods. (4) Left: the high stool is empty and the floor round it bare."
-  }
+  "room": "Canal04Return1"
  }
 }

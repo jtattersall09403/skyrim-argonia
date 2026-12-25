@@ -1,29 +1,30 @@
 # Thorn: state
+**Bar (the owner, 25 Dec):** the built place (outside, inside, dressing, furnishing) at 90; everything else at 100 with no known gap; main's findings at none; the ledger settled. Worked to by this lane without returning short of it.
 
-**What it is.** The saltrice city, built whole by the city kit and taken in with Fort Thornmoth from one draft: outside
-`build/thorn-exterior` 9f3da1ce, rooms `build/thorn-interior` c79cb0e0. Water 0. `kit_stage` parts the draft into Thorn and
-the fort; the ground's cells are shared out by `--pin thorn 204000 162500 --pin fort-thornmoth 194500 171000`.
+**What it is.** The saltrice city, built whole by the city kit: outside at kit 4939d1f4 (export 59e752d5), 87 rooms at kit
+90025c62 (export 7271143a). Water 0. Fort Thornmoth is a kit and a place of its own; the ground cells 46,41 46,42 47,42 and
+47,43 are the fort's.
 
-**Done.** The outside with water in its four basins; 87 rooms with every street door paired; the ground and the country up
-to the walls; the roads of the fort, Coldbrine and the toll gate; 151 people with homes, days, a spot each and, for all who
-sleep, a bed; the watch of 38, day and night; 37 rooms furnished; quest 7's boatman and bench; the one Hist (the held
-model) with its sap pool; the Owing by the south paddies.
+**Done.** The outside with water in its four basins; every street door paired with its room; the ground up to the walls, its
+banks at 0 cliffs and 0 crests; the toll road painted up to the world's road; 155 people with homes, days and beds, all dressed
+apart; the watch of 38; quest 7's boatman and bench; the one Hist with its sap pool; the Owing by the south paddies; the goods
+and small things of 33 streets, courts and quays; 87 rooms furnished, the furnisher's batches 1 to 7 on the closing shells.
 
-**Last checks (24 December).** The lane check passes on every changed row; promises and stock have no fault. The build of
-f21076b34 went through. On its mesh every person stands on walkable ground, apart from the three sleepers of Canal 23: one
-of their beds was moved and the two stairs joined by `walk.jsonl` after that build, so the next build is their proof.
+**One model of the kit is cut here.** `ARGThoDress_m2_m2a.nif`: jars stood on the ritual pool's water. The kit's own source
+is cured (b8f0bc56), but its export is not made again: a new `kit_intake data` from 59e752d5 brings the jars back.
 
-**Next.** Each hand-over is taken only when the kit's `tools/handover.py check` passes, by changed pieces:
-1. the outside, `build/thorn-exterior` (its draft no longer holds the fort: leave the fort's rows on main alone);
-2. the rooms, `build/thorn-interior` (its newest commit, not ea263cf3);
-3. the fort as a kit of its own, `build/fort-thornmoth` (namespace `thornmoth`, keys 0F6000 on).
-Then blocks, windows, the build, `people_mesh`, `kit_backs` and clean stills. Look then at the heap of ground against the
-palace wall near 207800, 168190, which half fills a blind arch. Furnishing is the furnishing agent's.
+**Checks, 25 Dec.** Whole draft check 17:44Z: 69 problems; 65 cured since, each by its own rule (saltrice, beds, the way, the
+tavern's seats, sixteen things on edge, three door arrivals, the palace's lights, the let room's bed). Four are left for the
+furnisher: Canal13_1, HideStore, SaintRoris and SaintRorisReturn1 show nothing of their owners.
 
-**Furnishing: 40 per cent.** 37 of the 87 rooms are furnished, stocked and in these files. The other 50 are written and
-wait for the kit's new shells to be taken in; they are placed on those, with every furnished room whose shell changed.
+**Next.** One build (job thorn-b5, with the fort); then `idles thorn --write`, `check thorn`, the whole draft check at 0, one
+landing. The furnisher (a5d2c59012bd934c6) lands batch 8 (OldKeep, TwoLanterns, TwoLanternsReturn1, Ulvarys, OldKeepReturn1_1,
+ThornPalace) and the four rooms above after it.
 
 **Decisions.** `design.md`. The kit's 35 street lights are its own, so `kit_lights --outside --write` is not run here.
-Beds stand where the kit poses them, moved only to clear a wall, a stair or a walk. Two bunks of the Old Keep and one bed each
-of Canal 18 and the West Forge are left out until those rooms are furnished; four guards sleep in the Practice Hall and
-Mudreen in the Rented Room meanwhile. Seven guards stand their posts at all hours, with no bed.
+Beds stand where the kit poses them, moved only to clear a wall, a stair or a walk. The room Hloris Dravel lets is the floor over her own (Canal11_1); the Gallery House is the
+home for sale, its beds free on purpose. No stew pot stands away from a fire. Seven guards stand their posts at all hours, with no bed.
+
+**Tool fault, for a tool lane.** The studio and `look` load a neighbour's land heights (`neighbour_land`) but none of its paint, so where Thorn's ground meets the fort's (196608,167936) the picture has a hard line the game file has not.
+
+**Kit exports waiting (21:55Z), taken after the landing:** rooms `aa85b62e` (kit e8addbaf, 2 new house lists, 105 models; the fort's four rooms are the fort export's), outside `77324882` (kit 2d736e6e, 197 models only, no pose changed; it ends the cut of ARGThoDress_m2_m2a).

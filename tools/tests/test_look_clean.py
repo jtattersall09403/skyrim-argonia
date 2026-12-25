@@ -24,8 +24,8 @@ def test_the_stamp_and_the_clean_mark_are_what_the_gallery_reads(tmp_path):
 
 
 def test_clean_is_only_for_one_still_with_nothing_asked_to_be_drawn():
-    for verb, args in (("at", ["x"]), ("in", ["room", "view", "door"]), ("arrival", [])):
+    for verb, args in (("at", ["x"]), ("in", ["room", "view", "door"]), ("in", ["room", "overview", "--arrival", "door"])):
         verbs.check_clean(verb, args)
-    for verb, args in (("overview", []), ("at", ["x", "--mesh"]), ("in", ["room", "strip", "x"])):
+    for verb, args in (("overview", []), ("at", ["x", "--mesh"]), ("in", ["room", "strip", "x"]), ("in", ["room", "overview"])):
         with pytest.raises(ValueError, match="--clean"):
             verbs.check_clean(verb, args)

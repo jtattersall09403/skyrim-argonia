@@ -5,11 +5,6 @@
  },
  "name": "The Practice Hall",
  "kit": {
-  "room": "Canal01Return1",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A bunkhouse with a common room, hall and bedrooms. (1) Middle right view, far right by the chests: a clothes or armour stand has its cap floating in the air above the torso with clear wall between; the neck or pole is missing. The torso is a few flat, hard-edged facets in single colours. (2) Bottom right view, left shelf: a dark leaf bundle hangs in the air above the shelf with no nail or cord. (3) Top view, right bookcase: the round grey object is a coarse many-sided ball with visible flat faces and no feature to say what it is. (4) Top view, middle: the bunk bed has no ladder and no guard board on the upper bed. (5) Middle right view: the whole long blue and ochre wall is bare from end to end, only two jars at its foot. (6) Bottom left and right views: the long wall shelves are all but empty."
-  }
+  "room": "Canal01Return1"
  }
 }

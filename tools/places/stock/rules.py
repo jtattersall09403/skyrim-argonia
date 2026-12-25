@@ -61,7 +61,7 @@ TABLE = [
     (15, "stolen-goods-sold-to-anyone", "the test tools/tests/test_stock_rules.py (every trader's faction buys stolen goods)"),
     (16, "every-spell-obtainable", "python -m tools.newworld.spell_ways check"),
     (17, "S-stock-line-varied-per-person", "python -m tools.places.services_match (fare-short lines)"),
-    (18, "P-same-headgear-authored", "the built faces check (same_dress): the source base's own pieces are part of the outfit"),
+    (18, "P-same-headgear-authored", "clothes, before the build; the built faces check (same_dress)"),
     (19, "P-stall-wares-move-with-it", "the draft check's seat and rooms rules: a ware left behind stands on nothing"),
     (20, "F-held-or-made-pieces", "held"),
     (21, "C-room-goods-and-lights", "none: whether a room's dressing fits its people's culture is a look; docs/design/room-goods.md"),
@@ -372,6 +372,19 @@ def alike(P: Place) -> list[Found]:
     return out
 
 
+def clothes(P: Place) -> list[Found]:
+    """No two people of the place wear the same clothes (its guards in their issue apart)."""
+    from tools.places.stock import apart, split
+    rows = P.doc.get("possessions") or []
+    try:
+        items = apart.load_items({i["item"] for r in rows for i in r.get("items") or [] if i.get("worn")} | set(split.item_materials()["gear"]))
+    except FileNotFoundError:      # a machine without the game's files: the built faces check still reads it
+        return []
+    guards = {k for k, r in P.folk.items() if r.get("role") == "guard"}
+    return [(who[-1], "", f"{len(who)} people wear one set of clothes ({', '.join((P.folk.get(x) or {}).get('name') or x for x in who)}): "
+                      f"python -m tools.places.stock.apart {P.pid} --write") for who in apart.sames(rows, items, guards)]
+
+
 def _cap(P: Place, holder: str) -> int:
     """The highest tier a holder may have: the place's, and a person's own band's."""
     top = RANK[P.wealth.ceiling_tier_id]
@@ -560,7 +573,7 @@ def script(P: Place) -> list[Found]:
 
 
 RULES = {f.__name__: f for f in (useful, food, province, offered, arms, worth, armour, reason, show, levelled, make, never, region,
-                                 alike, ceiling, budget, people, held, locks, owned, stands, empty, laid, reward, script)}
+                                 alike, ceiling, budget, people, held, locks, owned, stands, empty, laid, reward, script, clothes)}
 
 
 # the rules that read a thing's base: where a base is not judged, an owed row of theirs with no finding is not yet cured

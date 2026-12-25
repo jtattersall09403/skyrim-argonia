@@ -5,11 +5,6 @@
  },
  "name": "The Case Room",
  "kit": {
-  "room": "Canal22.1",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "basic",
-   "says": "A corner with a cabinet and a chest; that it is for books cannot be told. Right, cabinet: a single book lies on top, the open shelf in the middle is empty and the lattice shows only black behind it. Left half: bare plaster from corner to window, no shelf, desk, chart or seat. A finished study would have rows of books, papers, a desk with ink and a lamp."
-  }
+  "room": "Canal22.1"
  }
 }

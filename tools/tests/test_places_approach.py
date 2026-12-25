@@ -150,6 +150,16 @@ def test_landmark_hidden_from_every_station_and_inside_fails_a4_but_one_station_
     assert any("first view inside" in g for g in A.faults("t", ctx, sight=True))
 
 
+def test_an_arrival_by_boat_is_judged_from_where_it_lands():
+    f = designed()
+    f["ways"][0].update(kind="boat")
+    f["ways"][0].pop("route", None)
+    ctx = base_ctx(file=f, paths=[street("s1", [[0, 0], [0, 100 * M]])], refs=lamps(20, 100),
+                   people=[{"role": "guard", "work": {"pos": [0, 0]}}], field=flat_field(wall_at=-100 * M),
+                   landmark_points={"pyramid": [[0, 1000, 600]]})
+    assert not any("shorter than its stations" in g for g in A.faults("t", ctx, sight=True))
+
+
 def test_the_first_view_inside_a_raised_walk_stands_on_its_deck():
     """A walk line carrying its deck's height puts the first view's eye on the deck, over a wall that hides the
     landmark from the ground under it."""

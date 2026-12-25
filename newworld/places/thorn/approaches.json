@@ -88,7 +88,11 @@
      201836,
      166562
     ]
-   ]
+   ],
+   "wall": {
+    "left": "the city's own wall, one unbroken ring: north from the Great Gate (thorn.EE85NFQ4J81MRJ6EC0KCJWFJAH, the curtain beside it), round the city and back to the other side of this gate, so nothing walks round it",
+    "right": "the city's own wall, one unbroken ring: south from the Great Gate to the Coldbrine gate, round the city and back to the other side of this gate, so nothing walks round it"
+   }
   },
   {
    "id": "south",
@@ -126,7 +130,11 @@
      207996,
      159702
     ]
-   ]
+   ],
+   "wall": {
+    "left": "the city's own wall, one unbroken ring: west from the Coldbrine gate to the Great Gate, round the city and back to the other side of this gate, so nothing walks round it",
+    "right": "the city's own wall, one unbroken ring: east from the Coldbrine gate to the water gate, round the city and back to the other side of this gate, so nothing walks round it"
+   }
   },
   {
    "id": "boat",
@@ -137,7 +145,10 @@
     164182
    ],
    "why": "where the raft from Tsonac and the boats of Archon and Seafalls set their passengers down, a few steps from the boatman's bench",
-   "landmark": "quay"
+   "landmark": "quay",
+   "seen_from": [
+    0
+   ]
   }
  ]
 }

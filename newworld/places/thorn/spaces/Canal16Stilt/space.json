@@ -5,11 +5,6 @@
  },
  "name": "Smoked Eels",
  "kit": {
-  "room": "Canal16Stilt",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A one-room reed house with a hearth and two beds. Right, back corner under the small shelf: a slatted rack has come apart, its side boards standing at odd angles off the slats, and it runs into the corner and behind the hanging gourds. Left and middle, long wall shelf: empty but for a flat strip. Bottom right, hearth: a smooth sharp-edged box kerb with no stones, joints or soot. Middle: bare floor and wall from the bed to the jars."
-  }
+  "room": "Canal16Stilt"
  }
 }

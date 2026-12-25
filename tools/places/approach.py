@@ -400,7 +400,7 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True, blockers: di
                     out.append(f"A4 landmark: way {w['id']} has no route from 300 m out to its threshold")
                     continue
                 route = [w["threshold"], w["threshold"]]   # an arrival by travel: judged from where it lands
-            stations = w.get("seen_from") if w.get("seen_from") is not None else STATIONS
+            stations = w.get("seen_from") if w.get("seen_from") is not None else STATIONS if len(set(map(tuple, route))) > 1 else (0,)
             name = lm.get("name", lm["id"])
 
             stood: dict = {}    # what stands in the lines looked along, for `blockers` when the look is a finding

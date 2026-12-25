@@ -433,6 +433,8 @@ static class Write
                 Foes.Build(ctx, foes, interiors);
             if (plan.TryGetProperty("boats", out var boats) && boats.ValueKind == JsonValueKind.Array)
                 Boat.Build(ctx, boats);
+            if (plan.TryGetProperty("homes", out var homes) && homes.ValueKind == JsonValueKind.Object)
+                Homes.Build(ctx, homes);
             if (plan.TryGetProperty("shrines", out var shrines) && shrines.ValueKind == JsonValueKind.Array)
                 Shrine.Build(ctx, shrines);
             if (plan.TryGetProperty("own", out var own) && own.ValueKind == JsonValueKind.Array)

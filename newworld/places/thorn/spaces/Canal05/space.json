@@ -5,11 +5,6 @@
  },
  "name": "Mehz-Ra's House",
  "kit": {
-  "room": "Canal05",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "basic",
-   "says": "The kitchen and a store corner of a home. (1) Left view: two wall shelves are all but empty, one or two flat sticks on each, and the big wall under and over them is bare. (2) Left view: the workbench has a few pegs and a plank on it and no work, food or tools that say what it is for. (3) Right view, front table: the rolls are plain eight-sided bars in one pale colour, end and side alike. (4) Right view: the wall right of the hearth is bare from the band to the cornice. (5) Right view: the hearth hood is a large smooth plaster shape without soot above the fire. (6) No pots, hooks or irons at the hearth."
-  }
+  "room": "Canal05"
  }
 }

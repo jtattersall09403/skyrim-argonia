@@ -5,7 +5,11 @@
  },
  "name": "The Evidence Room",
  "kit": {
-  "room": "Vicecanons"
+  "room": "Vicecanons",
+  "provisional": {
+   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
+   "reading": "unread"
+  }
  },
  "music": "hall",
  "music_why": "the evidence room of the Vicecanons, who rule Thorn, beside the chamber of their Hearing: it plays Thorn's hall music (ANW_MUSHall_thorn), as Skyrim's jarls' halls play their own hall type (MUSCastle) while their city's houses play the town's (docs/research/skyrim/hall-music.md)"

@@ -5,11 +5,6 @@
  },
  "name": "The Dock Steps",
  "kit": {
-  "room": "Canal18",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A home with a hearth room, kitchen, side room and hall. Top view right, wall over the bench: a row of loose upright boards is stuck to the wall above the band, cut off from the bench below, with no purpose or fixing to be seen. Lower left view, ceiling corner: of three vault ribs only one has a stone under it, the others end on the wooden band. Lower left view, table: a black leaf bunch made to hang lies flat and stiff on the table. Lower left view, right wall and bottom right view: large bare plaster. Top view, barrel: flat faces with a hard light and dark edge instead of round staves and hoops."
-  }
+  "room": "Canal18"
  }
 }

@@ -207,10 +207,13 @@ def test_the_venue_check_fails_an_overfull_room():
 
 def test_venue_holds_counts_seats_and_spots_round_its_door():
     bases = {"c": {"type": "Furniture", "edid": "CommonChair01L"}, "b": {"type": "FURN", "edid": "ALPARusticBench02"},
-             "bed": {"type": "FURN", "edid": "ArgoniaBedBench"}, "i": {"type": "IdleMarker", "edid": "PatrolIdleMarker"}}
+             "bed": {"type": "FURN", "edid": "ArgoniaBedBench"}, "i": {"type": "IdleMarker", "edid": "PatrolIdleMarker"},
+             "s": {"type": "FURN", "edid": "ArgoniaKitThorn_FurnitureWatchSettle"}, "m": {"type": "IDLM", "edid": "DrinkMarker"}}
     refs = [{"base": "c", "pos": [0, 0, 0]}, {"base": "b", "pos": [100, 0, 0]}, {"base": "bed", "pos": [0, 50, 0]},
             {"base": "i", "pos": [0, 90, 0]}, {"base": "c", "pos": [5000, 0, 0]}, {"base": "c", "pos": [0, 0, 0], "removed": True}]
     assert dpeople.venue_holds(refs, bases, [0, 0, 0]) == {"seats": 3, "idles": 1}
+    refs += [{"base": "s", "pos": [0, 0, 0]}, {"base": "m", "pos": [0, 0, 0]}]     # a kit's settle seats two, as its model's markers do
+    assert dpeople.venue_holds(refs, bases, [0, 0, 0]) == {"seats": 5, "idles": 2}
 
 
 def test_day_and_evening_are_stable_and_skip_hand_set_and_trades():

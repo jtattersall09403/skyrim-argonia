@@ -5,11 +5,6 @@
  },
  "name": "The Weigher's House",
  "kit": {
-  "room": "Canal09",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A home, kitchen and eating room with a bed in the next room. Left view, ceiling upper left: a square brown stub of timber pokes through the vault and cuts the rib in two. Left view, ceiling: the ribs end on the thin nailed wall band with no corbel or stone under them. Left view, arch at left: the round woven tray hangs over the edge of the arch stones. Right view, long green wall: bare from the window to the far shelf, where a home would have hangings or tools."
-  }
+  "room": "Canal09"
  }
 }

@@ -5,6 +5,11 @@
  },
  "name": "The Hide Store",
  "kit": {
-  "room": "HideStore"
+  "room": "HideStore",
+  "provisional": {
+   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
+   "reading": "basic",
+   "says": "A hide and cloth store with a work bench, bales and a store room. Roof, middle right and bottom right: the boards sweep in a curve towards the gable and their grain bends and smears with them; a finished roof has straight boards on straight rafters, with a board or batten where they meet the gable. Hides: only one stretched skin (top right) and a few pale strips (bottom right) say hide; the bales, cloths, barrels and jars could be any store, and hide stacks, scraping tools and a counter are missing. Bottom left and middle left: the upper walls are bare plaster over the barrels and rack."
+  }
  }
 }

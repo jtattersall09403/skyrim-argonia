@@ -39,3 +39,19 @@ def test_the_check_fails_only_on_a_finding_the_place_does_not_owe(tmp_path):
     (tmp_path / edges.OWED).write_text('{"key": "edge s left"}\n')
     assert edges.ratchet(bare, tmp_path) == [bare[1]] and "on its right" in bare[1]
     assert edges.key_of("door d: an undressed apron, 0 piece(s)") == "apron d"
+
+
+def test_each_thing_of_a_kits_joined_dressing_counts_where_it_stands(monkeypatch):
+    import numpy as np
+    from tools.places.draft import io
+    from tools.places.look import outline
+
+    def jar(x, y):
+        a, b, c, d = np.array([[0, 0, 0], [30, 0, 0], [0, 30, 0], [0, 0, 60]], float) + [x, y, 0]
+        return [(a, b, d), (b, c, d), (c, a, d)]
+    monkeypatch.setattr(io, "catalogue_bases", lambda b: {"D": {"model": "m"}})
+    monkeypatch.setattr(outline, "model_tris", lambda m: np.array(jar(-900, 0) + jar(-1000, 80)))
+    row = {"id": "k", "kind": "static", "base": "D", "pos": [4500, 600, 0], "kit": {"section": "Thorn/dressing"}}
+    assert len(edges.parts(outline.model_tris("m"))) == 2
+    assert edges.undressed_aprons([door()] + edges.joined_things([row]), []) == []
+    assert len(edges.undressed_aprons([door()] + edges.joined_things([{**row, "pos": [4500, 600, 900]}]), [])) == 1

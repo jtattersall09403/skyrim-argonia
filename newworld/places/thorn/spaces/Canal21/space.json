@@ -5,11 +5,6 @@
  },
  "name": "House Omaryn",
  "kit": {
-  "room": "Canal21",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A stone-walled home with a hearth, table, bed and folding screens. Right view, left edge: a wooden shelf is fixed across the window opening and sill. Right view, right: the screen stands in the side of the bed, its foot lost in the covers. Left view, top: the long leaf bunch hangs down in front of the corbel from the bare vault with no hook seen. Right view, table: a leaf bunch made to hang lies on the table top. Right view: the large stone wall above the screen and chest is bare."
-  }
+  "room": "Canal21"
  }
 }

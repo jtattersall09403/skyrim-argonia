@@ -26,5 +26,13 @@
  "proposal.py": [
   "d91defac6b7e6539674d69adcf83ef065a8177bd",
   "17366ac31d0cb271abfe49f7c5e02f4efc1b60f9"
+ ],
+ "resting.py": [
+  "a5fd261f67fd107fe4fff4647c16ae67f97d936d",
+  "b3b7640f2e5a6fd68eae75ce0b00dd15f6925331"
+ ],
+ "resting.json": [
+  "2b6d00711a3939aa4adb7d4a97babd588344957c",
+  "341d8e6589f94d6ddfebc3e9a1c247736a9ce0ac"
  ]
 }

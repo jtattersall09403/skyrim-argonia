@@ -519,9 +519,13 @@ def _sound_bases() -> dict:
 
 
 def rows_of(pid: str, made: list[dict], what: str) -> list[dict]:
-    out = []
+    out, used = [], set()
     for m in made:
-        key = hashlib.md5(f"{m['space']}|{m['base']}|{round(m['pos'][0] / 4)}|{round(m['pos'][1] / 4)}".encode()).hexdigest()[:10].upper()
+        at = f"{m['space']}|{m['base']}|{round(m['pos'][0] / 4)}|{round(m['pos'][1] / 4)}"
+        key = hashlib.md5(at.encode()).hexdigest()[:10].upper()
+        if key in used:     # the same spot of another floor: its height tells it apart
+            key = hashlib.md5(f"{at}|{round(m['pos'][2] / 4)}".encode()).hexdigest()[:10].upper()
+        used.add(key)
         why = m.get("why") or f"someone here {SAYS[m['kind']].format(m['thing'].lower() if m['thing'] in ('room', 'street') else m['thing'])}"
         out.append({"space": m["space"], "row": {
             "id": m.get("id") or f"{pid}.{what}{key}", "base": m["base"], "kind": {"SOUND": "sound", "SWARM": "activator"}.get(what, "marker"),

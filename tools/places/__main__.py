@@ -78,6 +78,11 @@ def main(argv: list[str]) -> int:
             raise
         print(f"unknown verb {argv[0]!r}; verbs: " + " ".join(verbs), file=sys.stderr)
         return 2
+    if argv[:2] == ["draft", "check"]:      # a call that cannot run says so now, not after its wait for the machine
+        from tools.places.draft.check import misasked
+        if wrong := misasked(argv[2:]):
+            print(wrong)
+            return 2
     from tools.places import timelog
     st, rc = timelog.begin(argv), 1
     try:

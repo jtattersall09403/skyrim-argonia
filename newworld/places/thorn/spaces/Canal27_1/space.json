@@ -5,10 +5,6 @@
  },
  "name": "The Sick-House, Upper Room",
  "kit": {
-  "room": "Canal27.1",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "unread"
-  }
+  "room": "Canal27.1"
  }
 }

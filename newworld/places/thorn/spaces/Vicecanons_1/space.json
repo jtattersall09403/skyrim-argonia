@@ -5,7 +5,11 @@
  },
  "name": "The Hearing",
  "kit": {
-  "room": "Vicecanons.1"
+  "room": "Vicecanons.1",
+  "provisional": {
+   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
+   "reading": "unread"
+  }
  },
  "music": "hall",
  "music_why": "the chamber where the Vicecanons who rule Thorn hold their open Hearing: it plays Thorn's hall music (ANW_MUSHall_thorn), as Skyrim's jarls' halls play their own hall type (MUSCastle) while their city's houses play the town's (docs/research/skyrim/hall-music.md)"

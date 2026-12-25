@@ -13,6 +13,8 @@ their rows.
   Where the band lies on another path (a junction, a square's mouth) it is not an edge.
 - An undressed door apron: within APRON_M of an outside door stand APRON_MIN or more placed pieces (not plants, not
   the building itself). Skyrim's village doors have 1 to 2 small clutter, a barrel or two and a wood pile within 6 m.
+  A light kit draws the jars, crates and benches of a 30 m square as one model (its section `<Place>/dressing`): each
+  thing in it counts where its own triangles stand (`joined_things`), never the model once at its origin.
 Nothing counted stands on the walking surface: a thing on the street is the streets check's fault, never dressing.
 """
 from __future__ import annotations
@@ -31,6 +33,7 @@ NEAR_M = 2.5                 # a thing this near a side's sample point (2 m past
 BUILDING_NEAR_M = 8.0        # a building's wall: its centre this near
 APRON_M = 6.0
 APRON_MIN = 2
+LEVEL = 280.0                # a thing of a joined model a storey over or under the door's sill (4 m) dresses another floor
 EDGE_STYLES = {"street", "path", "dirt", "track"}
 SKIP_KINDS = {"walkway", "boardwalk"}
 DRESS_KINDS = {"clutter", "tree", "plant", "groundcover", "rock", "static", "furniture", "container", "light",
@@ -119,15 +122,52 @@ def undressed_aprons(refs: list[dict], paths: list[dict]) -> list[str]:
     # a brazier a kit built beside its door is part of the building's model: its flame, a row of its own, says it stands there
     pieces = [r for r in refs if (r.get("kind") in APRON_KINDS or r.get("kind") == "other" and (r.get("kit") or {}).get("fire")) and r.get("pos")]
     P = np.asarray([r["pos"][:2] for r in pieces], float).reshape(-1, 2)
+    Z = np.asarray([r["pos"][2] if r.get("joined") else np.nan for r in pieces], float)
     out = []
     for d in doors:
         at = np.asarray(d["pos"][:2], float)
-        k = np.hypot(*(P - at).T) <= APRON_M * UPM if len(P) else np.zeros(0, bool)
+        k = (np.hypot(*(P - at).T) <= APRON_M * UPM) & ~(np.abs(Z - d["pos"][2]) >= LEVEL) if len(P) else np.zeros(0, bool)
         idx = np.flatnonzero(k)
         on = idx[_past_edge(P[idx], _segs(paths)) > 0] if len(idx) and paths else idx
         if len(on) < APRON_MIN:
             out.append(f"door {d['id']}: an undressed apron, {len(on)} piece(s) within {APRON_M:.0f} m of the door "
                        f"(Skyrim: {APRON_MIN} to 4: clutter, a barrel or crate, a wood pile, a bench or a lamp beside it)")
+    return out
+
+
+def parts(T: np.ndarray, gap: float = 20.0) -> np.ndarray:
+    """[N, 3] where each separate thing of a model stands: its triangles joined by shared corners, then what stands within
+    `gap` units of another on the plan is one thing (a jar and its lid); the middle on the plan, the lowest point in height."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    V, at = np.unique(np.round(np.asarray(T, float).reshape(-1, 3), 1), axis=0, return_inverse=True)
+    F = at.reshape(-1, 3)
+    e = np.concatenate([F[:, :2], F[:, 1:]])
+    near = cKDTree(V[:, :2]).query_pairs(gap, output_type="ndarray") if gap else np.zeros((0, 2), int)
+    near = near[np.abs(V[near[:, 0], 2] - V[near[:, 1], 2]) < 2 * gap]
+    e = np.concatenate([e, near])
+    _, which = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(V), len(V))), directed=False)
+    return np.array([[*(V[which == k][:, :2].min(0) + V[which == k][:, :2].max(0)) / 2, V[which == k][:, 2].min()]
+                     for k in range(which.max() + 1)]) if len(V) else np.zeros((0, 3))
+
+
+def joined_things(refs: list[dict]) -> list[dict]:
+    """The things a light kit joined into its dressing models, each a piece of its own at its own spot."""
+    rows = [r for r in refs if str((r.get("kit") or {}).get("section", "")).endswith("/dressing") and r.get("pos")]
+    if not rows:
+        return []
+    from tools.places import xform
+    from tools.places.draft import io
+    from tools.places.look.outline import model_tris
+    bases, out = io.catalogue_bases({r["base"] for r in rows}), []
+    for r in rows:
+        T = model_tris((bases.get(r["base"]) or {}).get("model"))
+        if T is None:
+            continue
+        M = np.asarray(xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], float(r.get("scale") or 1.0)), float)
+        out += [{"id": f"{r['id']}#{i}", "kind": "clutter", "joined": True, "pos": [float(v) for v in p]}
+                for i, p in enumerate(parts(T.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]))]
     return out
 
 
@@ -145,7 +185,8 @@ def faults(refs: list[dict], paths: list[dict], world: list[dict] = (), cleared:
             if len(things) else things
     builds = [r["pos"][:2] for r in refs if r.get("kind") == "building" and r.get("pos")]
     return bare_edges(paths, things, np.asarray(builds, float).reshape(-1, 2)) + \
-        undressed_aprons(refs, ground)
+        undressed_aprons([r for r in refs if not str((r.get("kit") or {}).get("section", "")).endswith("/dressing")]
+                         + joined_things(refs), ground)
 
 
 OWED = "edges_owed.jsonl"   # a place's findings owed when the row came in (--baseline); its agent deletes rows as it cures them

@@ -1,0 +1,77 @@
+{
+ "save_id": "agent-20261225T181914",
+ "place_id": "thorn",
+ "name": "no more than six lights reach one spot, as in Skyrim's rooms",
+ "at": "2026-12-25T18:19:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY8481F3B032PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8481F3B032PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     219.85,
+     29.46,
+     390.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung low enough to read by",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T18:19:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY8481F3B032PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY8481F3B032PLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     241.05,
+     22.66,
+     410.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T18:19:14Z"
+  }
+ ]
+}

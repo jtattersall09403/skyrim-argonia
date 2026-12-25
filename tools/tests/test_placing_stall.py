@@ -26,6 +26,28 @@ def test_the_steps_are_filled_and_the_roof_beam_is_not():
     assert high == {0.4, 0.6, 0.9}, high
 
 
+def test_a_top_says_its_boards_own_height_and_goods_stand_on_it():
+    """A stall's counter is handed over as a `top` whose height is the board itself, 0.812 m up, with an awning over it."""
+    from tools.places.placing import furnish
+    from tools.places.placing.geom import Rays
+
+    class World:
+        rays = Rays(np.concatenate((_box((-1.5, -0.35, 0.76), (1.5, 0.35, 0.812)), _box((-1.6, -1.0, 2.2), (1.6, 1.0, 2.25)), _box((-6, -6, -0.1), (6, 6, 0.0)))))
+        solid = None
+
+        def cast(self, o, d, most=30.0):
+            t = self.rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)[0]
+            return np.where(np.isfinite(t), t, most)
+
+    class Room:
+        world = World()
+
+        def part(self, _name):
+            return dict(at=[0.0, 0.0, 0.812], size=[3.0, 0.7], turn=0.0, extent=[3.0, 0.7, 0.5], role="top")
+    got = furnish.spread(Room(), "stall-1", dict(metre=6, least=2, table=8, cover=0.4), "t", [("pot", _pot("pot"))], None)
+    assert got and {round(g[1][2], 2) for g in got} == {0.81}
+
+
 def test_an_open_rack_off_the_wall_is_a_shelf_and_a_top_with_nothing_solid_under_it_is_none():
     # Gideon's relic stall, 2026-12-25: the rack stands 0.7 m off the wall by its middle; its counter was solid 20 cm lower
     rack = _box((-1.1, -0.32, 1.38), (1.1, 0.32, 1.41))

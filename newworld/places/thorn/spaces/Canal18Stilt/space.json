@@ -5,11 +5,6 @@
  },
  "name": "Old Tarreth's House",
  "kit": {
-  "room": "Canal18Stilt",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A reed-walled home with a hearth and two beds. Left, wall shelf: a stick with two pale rolls floats above the board and touches nothing. Middle, right of the window: the row of feathers hangs a hand below its rod with no strings between. Bottom middle, hearth: a smooth box kerb with straight sharp edges, no stones or soot, set down over the floor mat."
-  }
+  "room": "Canal18Stilt"
  }
 }

@@ -5,11 +5,6 @@
  },
  "name": "Herbs and Seed",
  "kit": {
-  "room": "Canal10",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A herb seller's house, known only by a few leaf bunches; no scales, jars or labelled drawers seen. Top right view, wall shelf: four leaf bunches hang in the air above the board from short strings tied to nothing. Same shelf, right end: the board runs into the round woven tray. Top right view, door opening: a black open slot runs the full height between the wall trim and the wooden lining. Bottom left view: long wall nearly bare, one shelf with two flat things, baskets on the floor with no stock in sight. Bottom right view: wide bare wall over the work table."
-  }
+  "room": "Canal10"
  }
 }

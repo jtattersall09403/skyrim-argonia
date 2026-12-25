@@ -131,6 +131,22 @@ def rest_of(tris, ways=None) -> list | None:
     return tip_of(flats[0][0])
 
 
+def flat_down(tris, got: list | None, edid: str) -> list | None:
+    """`got`, or the steadiest side of a flat thing a household lays on its side (rest.LIES: a feather, a cut of meat, a bow)
+    that `got` would stand on its edge: its makers lean it in a basket or hang it on a rack, put down it lies."""
+    from tools.places import rest
+
+    from .body import rot
+
+    def stood(t):
+        P = np.asarray(tris, float).reshape(-1, 3) @ (rot(tuple(t)) if t else np.eye(3)).T
+        return rest.judge(P.reshape(-1, 3, 3) * 70.0, edid)
+    if "on its edge" not in (stood(got) or "") or not (flats := sides(tris)):
+        return got
+    down = tip_of(flats[0][0])
+    return got if stood(down) else down
+
+
 def tip(base: str) -> tuple | None:
     """How this base lies, as the `tip` of a layout row; None for one that stands as it is modelled."""
     if not _TABLE:
@@ -192,7 +208,8 @@ def measure(data: Path) -> dict:
             continue
         w = np.array(w[:2000])
         try:
-            tips[b] = rest_of(layout.shape_of(layout.measure(b)), w)
+            tris = layout.shape_of(layout.measure(b))
+            tips[b] = flat_down(tris, rest_of(tris, w), cat[b].get("edid") or "")
         except (SystemExit, Exception):  # noqa: BLE001 - a model no file holds is laid by nobody
             continue
         if tips[b]:

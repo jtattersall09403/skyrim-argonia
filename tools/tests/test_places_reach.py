@@ -140,3 +140,20 @@ def test_two_checks_of_one_place_never_share_a_scratch_folder(tmp_path):
     a, b = C.own_tmp(tmp_path, "x"), C.own_tmp(tmp_path, "x")
     a.rmdir()
     assert a != b and b.is_dir()
+
+
+def test_a_plugin_older_than_its_plan_is_not_read(tmp_path):
+    """A build whose write was refused leaves a new plan beside the plugin of the build before."""
+    import os
+
+    from tools.places import reach as Rch
+    plan, esp = tmp_path / "shards" / "p" / "plan.json", tmp_path / "plugin" / "ArgoniaNWPlaces.esp"
+    for f in (plan, esp):
+        f.parent.mkdir(parents=True)
+        f.write_text("{}")
+    os.utime(esp, (1000, 1000))
+    os.utime(plan, (900, 900))
+    assert Rch.built_out("p", tmp_path, tmp_path)[0] == tmp_path
+    os.utime(plan, (1100, 1100))
+    out, said = Rch.built_out("p", tmp_path, tmp_path)
+    assert out is None and "before p's plan" in said

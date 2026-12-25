@@ -2047,6 +2047,9 @@ def check_services(ctx) -> list[str]:
     bad += vendor_day_problems(ctx["dump"], npcs) + market_owner_problems(ctx["dump"]) + barter_line_problems(ctx["dump"], npcs)
     bad += work_stop_problems(ctx, npcs)
     bad += said_hours_problems(ctx, npcs)
+    from tools.places import homes
+    for s in ((ctx.get("plan") or {}).get("homes") or {}).get("sales", []):   # a house for sale, read back
+        bad += [f"{homes.FILE} {s['space']}: {x}" for x in homes.dump_problems(s["space"], ctx["plan"]["homes"], ctx["dump"])]
     for g in ctx["gives"]:
         k = g["give_kind_id"]
         if k in NOT_A_PLACE_SERVICE:

@@ -5,6 +5,7 @@
   "why": "2026-12-20 (6): a place's LAND overrides carry the other places' land rows in the cells they share (plan_land), so two places' overrides of one cell no longer tear; 2026-12-16 (5): a texture brushed in a quadrant ranks with the paths by weight again; 2026-12-16: a painted land texture is kept first in a quadrant only where it was brushed there, not wherever the place paints it (owner #128 item 25); 2026-12-15: plan_travel gives a rootworm destination its journey (build.py); a person whose give newworld/story/data/service_gates.json lists is no longer in our barter or trainer faction (owner #128 item 23); the stock split takes out every carried item whose maker attached a story script (owner #128); 1: the plan keys by version from 2026-12-14",
   "code": [
    "tools/places/build.py",
+   "tools/places/homes.py",
    "tools/places/stock/plan.py",
    "tools/places/stock/owners.py",
    "tools/places/stock/split.py",

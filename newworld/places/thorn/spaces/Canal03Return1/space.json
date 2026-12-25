@@ -5,11 +5,6 @@
  },
  "name": "The Salt House",
  "kit": {
-  "room": "Canal03Return1",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A warehouse or work hall with an oven, and living space above. (1) Top left view, right front: the round woven table is pushed into the stair foot; its rim runs into the stone newel and the balustrade. (2) Top left view, middle right: the wall beside the stair is one bare plaster sheet from floor to ceiling, with a cut-off piece of patterned stair band showing at its top corner and two loose thin strips at its foot. (3) Bottom right view, middle shelf: a dark leaf bundle floats above the shelf with no string or nail. (4) Bottom right view: two long shelves carry two or three small sticks, and the green wall is otherwise bare. (5) The same sack pile, in the same order and pose, stands twice in the bottom left view and again in the top right one. (6) Top right view: a wide floor is empty between the wall benches and the one barrel group."
-  }
+  "room": "Canal03Return1"
  }
 }

@@ -5,11 +5,6 @@
  },
  "name": "Glaze and Clay",
  "kit": {
-  "room": "Canal19",
-  "provisional": {
-   "commit": "fcfd6958b25638e03557cbd4d483d8166c50f2aa",
-   "reading": "broken",
-   "says": "A cup seller's shop with dressers of cups. Middle, back window: two of the hung plates sit over the window stones and the opening, one hanging across the glass. All three dressers: the same three cups over and over in the same upright pose, no plates, jugs or bowls. Middle of the floor: bare, with no counter, scales or place to pay. Back wall under the window: bare."
-  }
+  "room": "Canal19"
  }
 }
