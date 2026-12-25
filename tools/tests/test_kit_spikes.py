@@ -51,3 +51,41 @@ def test_land_inside_a_tall_wall_is_brought_down_and_under_a_high_roof_it_is_not
     roof = ((5.6 * 128, -2000, 1500), (3000, 4000, 1600))
     change, left, n = S.lowered(Z, 0, 0, solid(WALL, roof))
     assert n and left and not change
+
+
+def test_no_step_is_made_steeper_than_the_land_record_holds_and_one_that_is_steeper_is_graded(monkeypatch):
+    """Thorn's palace hill: land brought down 1,232 units beside its neighbour stopped every build beside the city."""
+    Z = ground()
+    Z[:, 6:] = 1400.
+    s = solid(((5.6 * 128, -2000, -100), (5.7 * 128, 4000, 1500)), ((5.6 * 128, -2000, 1410), (3000, 4000, 1420)))
+    change, _, _ = S.lowered(Z, 0, 0, s)
+    new = Z.copy()
+    for (x, y), d in change.items():
+        new[y, x] += d
+    assert change and max(np.abs(np.diff(new, axis=0)).max(), np.abs(np.diff(new, axis=1)).max()) <= S.L.MOST
+    deep = np.zeros((8, 8))
+    deep[:, 4:] = 1232.
+    assert np.abs(np.diff(S.graded(deep), axis=1)).max() <= S.L.MOST
+
+
+def test_a_step_the_land_record_cannot_hold_is_never_written(tmp_path, monkeypatch):
+    import pytest
+    monkeypatch.setattr(S.L, "ROOT", tmp_path)
+    (tmp_path / "newworld/places/p").mkdir(parents=True)
+    with pytest.raises(SystemExit, match="over the 1016 units"):
+        S.L.record(["p"], {(4, 4): -1100.0}, {}, {}, "why", height=lambda x, y: 1200.0)
+    assert not (tmp_path / "newworld/places/p/land.jsonl").exists()
+    S.L.record(["p"], {(4, 4): -800.0}, {}, {}, "why", height=lambda x, y: 1200.0)
+    assert (tmp_path / "newworld/places/p/land.jsonl").exists()
+
+
+def test_the_lane_check_finds_a_step_too_steep_beside_the_places_own_ground(tmp_path, monkeypatch):
+    import json
+    from tools.places import lanecheck
+    (tmp_path / "p").mkdir()
+    row = lambda dz: json.dumps({"cell": [0, 0], "verts": [[4, 4, dz]], "by": "agent", "why": "w"}) + "\n"   # noqa: E731
+    monkeypatch.setattr(S.L, "ground", lambda total: lambda x, y: total.get((x, y), 0.0))
+    for dz, n in ((-1024.0, 4), (-1016.0, 0)):
+        (tmp_path / "p" / "land.jsonl").write_text(row(dz))
+        assert len(S.L.place_faults("p", tmp_path)) == n
+    assert "land" in lanecheck.rules_reached(["land.jsonl"])

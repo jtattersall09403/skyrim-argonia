@@ -31,6 +31,7 @@ OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d"),
           # Highwater has no street: its people walk on the tops of its leaves and on the planks between them
           "highwater": re.compile(r"^ARGHig(Leaf|Planks)\d")}
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
+MOST = 1016.0          # units: the land record keeps a step between two points in a signed byte of 8 units
 LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet (python -m tools.places.kit_land --level)"
 
 
@@ -99,14 +100,14 @@ def lowered(P: np.ndarray, height, clear: float = CLEAR) -> tuple[dict, int]:
     return {tuple(map(int, k)): float(x) for k, x in zip(keys, d) if x < 0}, int(over.sum())
 
 
-def patched(places: list[str]) -> tuple[dict, dict]:
+def patched(places: list[str], root: Path | None = None) -> tuple[dict, dict]:
     """({vertex: every place's change there, the first place named speaking first}, {cell: (the place that writes it, its
     rows' changes)}): a cell's ground is written by one place alone (draft check, landshare)"""
     from tools.places.build import jsonl, summed_land
-    total, cells = {}, {}
-    names = [d.name for d in sorted((ROOT / "newworld" / "places").iterdir())]
+    total, cells, root = {}, {}, root or ROOT / "newworld" / "places"
+    names = [d.name for d in sorted(root.iterdir())]
     for p in [*places, *(n for n in names if n not in places)]:
-        for (cx, cy), verts in summed_land(jsonl(ROOT / "newworld" / "places" / p / "land.jsonl")).items():
+        for (cx, cy), verts in summed_land(jsonl(root / p / "land.jsonl")).items():
             cells.setdefault((cx, cy), (p, verts))
             for (row, col), dz in verts.items():
                 total.setdefault((cx * 32 + col, cy * 32 + row), dz)
@@ -141,8 +142,39 @@ def levelled(box: tuple[float, float, float, float], X, Y, Z, W, height) -> dict
     return out
 
 
-def record(places: list[str], change: dict, total: dict, held: dict, why: str) -> None:
-    """`change` ({vertex: units}) added to land.jsonl, each cell in the file of the place that writes it already."""
+def too_steep(height, vertices) -> list[tuple]:
+    """[(units, vertex, its neighbour)] of the steps at these vertices that the game's land record cannot hold (MOST)."""
+    out = set()
+    for x, y in vertices:
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if (d := abs(height(x, y) - height(*n))) > MOST:
+                out.add((d, *sorted([(x, y), n])))
+    return sorted(out, reverse=True)
+
+
+def place_faults(place: str, root: Path | None = None) -> list[str]:
+    """The steps at this place's own ground changes that the land record cannot hold: they stop the build of every place there."""
+    total, _ = patched([place], root)
+    mine = patched_alone(place, root)
+    return [f"land step of {d:.0f} units from {a[0] * STEP}, {a[1] * STEP} to {b[0] * STEP}, {b[1] * STEP}: the land record holds "
+            f"{MOST:.0f}: grade it over more points (tools.places.kit_spikes --write)" for d, a, b in too_steep(ground(total), mine)]
+
+
+def patched_alone(place: str, root: Path | None = None) -> set:
+    """The vertices the place's own land.jsonl changes."""
+    from tools.places.build import jsonl, summed_land
+    return {(cx * 32 + col, cy * 32 + row) for (cx, cy), verts in
+            summed_land(jsonl((root or ROOT / "newworld" / "places") / place / "land.jsonl")).items() for row, col in verts}
+
+
+def record(places: list[str], change: dict, total: dict, held: dict, why: str, height=None) -> None:
+    """`change` ({vertex: units}) added to land.jsonl, each cell in the file of the place that writes it already. Nothing
+    is written while a vertex it moves stands steeper to a neighbour than the land record holds: that stops every build."""
+    at = height or ground(total)
+    if bad := too_steep(lambda x, y: at(x, y) + change.get((x, y), 0.0), change):
+        raise SystemExit(f"nothing written: {len(bad)} steps of land over the {MOST:.0f} units the land record holds, so no place "
+                         "beside them would build. Grade them over more points: "
+                         + "; ".join(f"{d:.0f} units from {a[0] * STEP}, {a[1] * STEP} to {b[0] * STEP}, {b[1] * STEP}" for d, a, b in bad[:10]))
     cells: dict = defaultdict(lambda: defaultdict(list))
     for (x, y), d in change.items():
         for cx in {x // 32, (x - 1) // 32}:

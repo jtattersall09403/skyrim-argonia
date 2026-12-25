@@ -35,7 +35,7 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits", "links", "stock")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits", "links", "stock", "land")
 PROGRAMMES = "newworld/sources/programmes"
 STOCK = "stock.json"           # and here a change to its stock source, or to its people source (who holds and sells it)
 PROGRAMME = "programme.json"   # the name a change to the place's programme goes by here
@@ -51,7 +51,7 @@ REACH = (
     (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits", "links", "stock"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
-    (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
+    (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways", "land"}),
     (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways"}),
     (re.compile(r"^paths\.jsonl$|^approaches\.json$"), {"ways", "doors"}),
     (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises", "serves", "cast", "stock"}),
@@ -247,7 +247,7 @@ def last_main_commit(pid: str, mb: str, repo: Path = ROOT) -> str:
 
 
 # the code each rule judges by: a rule changed after the place's last commit found what that commit could not have
-RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/hang.py"],
+RULE_SRC = {"land": ["tools/places/kit_land.py"], "seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/hang.py"],
             "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
             "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
             "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py", "tools/places/whose.py"],

@@ -441,6 +441,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    climbs through the wall between two vertices 128 units apart, and what is on the near side shows as a row of brown
    spikes; the run lowers the vertex behind it wherever the kit's own floor or road covers it, and lists the rest, where
    the high ground is open: look at each over 60 units, and bring it down with the yard's own ground (`--level`) or a bank.
+   No step of land between two vertices is over 1,016 units: the game's land record holds no more, and one steeper stops the
+   build of every place beside it. A drop that deep is graded over more vertices. The ground tools stay inside it and refuse
+   to write past it; after ground written any other way, `python -m tools.places draft check <place> --only land` finds none.
    The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or

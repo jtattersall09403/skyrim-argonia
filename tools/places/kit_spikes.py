@@ -7,7 +7,8 @@ from the one vertex to the other through the wall, and the part of the climb on 
 against the stone. Every step between two neighbouring vertices that a kit model stops is measured: how high the land
 has climbed where it meets the model. Over LIMIT it is a spike. --write lowers the vertex behind the wall, by the least
 that brings the climb under LIMIT, where the ground round it is all covered by the kit (a road's bed, a floor) and nobody
-can see it go; where it is open ground it is left and listed, for the wall's own ground to be drawn right. Exit 1 while a spike is left."""
+can see it go; where it is open ground it is left and listed, for the wall's own ground to be drawn right. No step is made
+steeper than the game's land record holds, 1,016 units between two vertices, and one that is steeper is graded. Exit 1 while a spike is left."""
 from __future__ import annotations
 
 import argparse
@@ -103,9 +104,23 @@ def hidden(v: tuple[int, int], new: float, height, solid) -> bool:
     return True
 
 
+def beside(Z: np.ndarray) -> np.ndarray:
+    """Each vertex's highest neighbour along the grid."""
+    P = np.pad(Z, 1, mode="edge")
+    return np.max([P[:-2, 1:-1], P[2:, 1:-1], P[1:-1, :-2], P[1:-1, 2:]], 0)
+
+
+def graded(Z: np.ndarray) -> np.ndarray:
+    """The land with every vertex raised that stands lower under a neighbour than the land record holds (kit_land.MOST)."""
+    while (low := np.ceil((beside(Z) - L.MOST) / 8) * 8 > Z).any():
+        Z = np.where(low, np.ceil((beside(Z) - L.MOST) / 8) * 8, Z)
+    return Z
+
+
 def lowered(Z: np.ndarray, x0: int, y0: int, solid, water: float = -1e9) -> tuple[dict, list, int]:
     """({vertex: units down, in the land's 8-unit steps}, the spikes that stay, how many there were)"""
-    Z, was, memo, first = Z.copy(), Z, {}, 0
+    was, memo, first = Z, {}, 0
+    Z = graded(Z.copy())
     for turn in range(12):
         got = spikes(Z, x0, y0, solid, water)
         first = first or len(got)
@@ -114,7 +129,11 @@ def lowered(Z: np.ndarray, x0: int, y0: int, solid, water: float = -1e9) -> tupl
             zu, zv = Z[u[1] - y0, u[0] - x0], Z[v[1] - y0, v[0] - x0]
             if t * (zv - zu) <= LIMIT:
                 continue
-            new = float(np.floor((zu + LIMIT * .6 / t) / 8) * 8)
+            y, x = v[1] - y0, v[0] - x0
+            most = beside(Z[max(y - 1, 0):y + 2, max(x - 1, 0):x + 2])[min(y, 1), min(x, 1)] - L.MOST       # no lower than the land record holds
+            new = float(max(np.floor((zu + LIMIT * .6 / t) / 8), np.ceil(most / 8)) * 8)
+            if new >= zv:
+                continue
             if (v, new) not in memo:
                 memo[v, new] = hidden(v, new, lambda x, y: float(Z[min(max(y - y0, 0), len(Z) - 1), min(max(x - x0, 0), len(Z[0]) - 1)]), solid)
             if memo[v, new]:
@@ -139,8 +158,10 @@ def main(argv: list[str] | None = None) -> int:
     (x0, y0), (x1, y1) = ((np.floor(b[:2] / STEP).astype(int) + d).tolist() for b, d in zip(solid.box, (-1, 2)))
     Z = np.array([[at(x, y) for x in range(x0, x1 + 1)] for y in range(y0, y1 + 1)])
     change, left, n = lowered(Z, x0, y0, solid, L.water())
-    print(f"{n} steps of land stand in spikes before a wall; {len(change)} vertices under the kit to lower, "
-          f"by up to {-min(change.values(), default=0):.0f} units; {len(left)} left on open ground")
+    up = [d for d in change.values() if d > 0]
+    print(f"{n} steps of land stand in spikes before a wall; {len(change) - len(up)} vertices under the kit to lower, by up to "
+          f"{-min([*change.values(), 0]):.0f} units; {len(up)} to raise, by up to {max([*up, 0]):.0f}, where the step down was "
+          f"steeper than the land record holds; {len(left)} left")
     for h, u, v, _ in left:
         print(f"  {h:.0f} units at {u[0] * STEP}, {u[1] * STEP}, from {v[0] * STEP}, {v[1] * STEP}")
     if a.write and change:

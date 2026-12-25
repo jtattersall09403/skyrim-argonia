@@ -1040,7 +1040,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "links", "stock")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "links", "stock", "land")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1127,6 +1127,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "blocks" in names:          # a kit city's streets drawn as they stand (tools/places/kit_blocks.py)
         from tools.places import kit_blocks
         out += kit_blocks.unseen(refs) + kit_blocks.stale(pdir, refs)
+    if "land" in names:            # no step of land the game's record cannot hold: it stops every build beside it
+        from tools.places import kit_land
+        out += kit_land.place_faults(place_id, places)
     if "links" in names:
         from tools.places import links
         out += links.problems(place_id, places)
