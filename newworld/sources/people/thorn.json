@@ -125,6 +125,11 @@
    "name": null
   },
   {
+   "id": "thorn.household.NineReturn1c",
+   "home_space": "NineReturn1_1",
+   "name": null
+  },
+  {
    "id": "thorn.household.Canal20",
    "home_space": "Canal20",
    "name": null
@@ -2335,6 +2340,10 @@
     },
     {
      "to": "thorn.51BSQM4Y40PMFQERGNWBN1A9JJ",
+     "kind": "parent-of"
+    },
+    {
+     "to": "thorn.65GAKA5PG0TWT5FCCHSPWCX0BW",
      "kind": "parent-of"
     }
    ],
@@ -5664,7 +5673,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He tests every rope that the shop sells by climbing down the canal wall on it.",
+     "text": "He tests every rope that the shop sells by climbing down the edge of the rope lane on it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
@@ -5676,7 +5685,7 @@
    "age_band": "young",
    "age_band_why": "the trade says a young hand",
    "personality": {
-    "situation": "He tests every rope that the shop sells by climbing down the canal wall on it.",
+    "situation": "He tests every rope that the shop sells by climbing down the edge of the rope lane on it.",
     "attitude": "civil",
     "cares": "the work of a rope and tackle hand, and the street it is done in",
     "register": "plain",
@@ -6006,7 +6015,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She sweeps the granary floor and feeds the fallen rice to the canal birds.",
+     "text": "She sweeps the granary floor and feeds the fallen rice to the birds in the yard.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
@@ -6018,7 +6027,7 @@
    "age_band": "old",
    "age_band_why": "the backstory makes them old",
    "personality": {
-    "situation": "She sweeps the granary floor and feeds the fallen rice to the canal birds.",
+    "situation": "She sweeps the granary floor and feeds the fallen rice to the birds in the yard.",
     "attitude": "warm",
     "cares": "the work of a grain sweeper, and the street it is done in",
     "register": "plain",
@@ -6196,7 +6205,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He grows the shop's herbs in sunken boats along the canal.",
+     "text": "He grows the shop's herbs in sunken boats by the dock lane.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
@@ -6208,7 +6217,7 @@
    "age_band": "old",
    "age_band_why": "the backstory makes them old",
    "personality": {
-    "situation": "He grows the shop's herbs in sunken boats along the canal.",
+    "situation": "He grows the shop's herbs in sunken boats by the dock lane.",
     "attitude": "civil",
     "cares": "the work of a gardener, and the street it is done in",
     "register": "plain",
@@ -6821,6 +6830,182 @@
     "cares": "the work of a niece of the counting-house, and the street it is done in",
     "register": "plain",
     "why": "follows from the trade and the story"
+   }
+  },
+  {
+   "id": "thorn.65GAKA5PG0TWT5FCCHSPWCX0BW",
+   "name": "Teeleem",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal26",
+    "role": "child"
+   },
+   "role": "resident",
+   "trade": "a weaver's adopted son",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His parents left him with the weavers for an afternoon while they took a rice barge down the coast, and the barge was lost. He holds the thread for his great-aunt when she spins.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/people",
+      "place_note:thorn/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.PYNT23XZCME2XY2CYMACMQCXBB",
+     "kind": "kin-of"
+    },
+    {
+     "to": "thorn.51BSQM4Y40PMFQERGNWBN1A9JJ",
+     "kind": "kin-of"
+    }
+   ],
+   "age_band": "child",
+   "age_band_why": "the backstory makes them a hatchling",
+   "personality": {
+    "situation": "his great-aunt has read in a knot that he will grow, and he measures himself against the loom every day",
+    "attitude": "warm",
+    "cares": "the thread; his sister; boats that come back",
+    "register": "plain",
+    "why": "he lost one family young and is sure of the second"
+   }
+  },
+  {
+   "id": "thorn.3JZJB0Y43NKE7NK8PZKGA94K2H",
+   "name": "Salyne Drathi",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.Canal26",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "cook at the Tear House",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She cooked on a ship out of Tear until Selvura Hlaren ate at the master's table and hired her before the plates were cleared. She sleeps at the weavers' because the lodging house lets every bed that it has.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_give:thorn/47",
+      "place_note:thorn/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.0R2RRMNEVAYS2AKVX5Z1JET325",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the ash yams come by ship and this month's are late",
+    "attitude": "civil",
+    "cares": "crab; ash yams; guests who come to the table on time",
+    "register": "brisk",
+    "why": "she learned to cook in a galley, where dinner had an hour"
+   }
+  },
+  {
+   "id": "thorn.7QDTGDB1VG7ARKKZ6SA9578K4F",
+   "name": "Ushmeek",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.ThornPalace",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "cook of Thorn Palace",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He cooks the council dinners at the palace, always for two more guests than the steward tells him. He buys in the market himself, since he once sent a boy for onions and was brought lily bulbs.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:thorn/present",
+      "place_note:fort-thornmoth/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.73F517J6PARPDHGFF4BQ59MMZJ",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the field-owners dine at the palace every evening while their case is heard, and he is running out of dishes",
+    "attitude": "civil",
+    "cares": "good stock; how many are coming to dinner; the state of his pans",
+    "register": "plain",
+    "why": "he hears what people say at table and thinks mostly about the soup"
+   }
+  },
+  {
+   "id": "thorn.27VKS4D6R2XTW0T64A5ZB87E94",
+   "name": "Geeth-Olan",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.NineReturn1c",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "mason of the city wall",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He mends the city wall for the Vicecanons and has made it one course higher on the west side without telling them. On some days he walks up to a quarry to buy chips of a stone that shines, and he will not say who buys them from him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-25-m68/economy",
+      "place_note:thorn/look"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "the wall needs more stone than the broker can bring him this season",
+    "attitude": "civil",
+    "cares": "a straight course; good chalk; nobody asking about the chips",
+    "register": "plain",
+    "why": "he is an open man with one secret, and it shows"
    }
   }
  ]
