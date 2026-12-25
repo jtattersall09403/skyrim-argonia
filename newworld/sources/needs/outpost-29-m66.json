@@ -1,0 +1,55 @@
+{
+ "place_id": "outpost-29-m66",
+ "needs": [
+  {
+   "seq": 0,
+   "from": [
+    "4a88e7a819"
+   ],
+   "thing": "the sergeant at the gap, and his letter in a chest with an easy lock in the wardens' house above it",
+   "line": "cardruhn",
+   "rests": {
+    "space": "exterior",
+    "ref": "LAY321D8F78E5PLACE"
+   },
+   "signs": [
+    {
+     "sign": "person",
+     "detail": "Tarneeth stands on the bridge in the gap by day, the one warden with a helmet"
+    },
+    {
+     "sign": "look",
+     "detail": "one small locked chest against the back wall of the reed house over the road"
+    }
+   ],
+   "met": true,
+   "why": "Tarneeth is on the bridge from seven to seven and asleep in the house by night. The chest is the only one in the house, with an Apprentice lock, and his letter is in it.",
+   "tier": "AGENT_INVENTED"
+  },
+  {
+   "seq": 1,
+   "from": [
+    "5cbb867e04"
+   ],
+   "thing": "a warden at the bar who speaks first, the sergeant and two more wardens",
+   "line": "brethren",
+   "rests": {
+    "space": "exterior",
+    "ref": "outpost-29-m66.H6B55MJA32MM0FHPJSYGMW8M1E"
+   },
+   "signs": [
+    {
+     "sign": "person",
+     "detail": "one warden always stands beside the open bar, where the road goes into the hedge"
+    },
+    {
+     "sign": "look",
+     "detail": "a long bar on a post, standing open, with a basket of fire beside it"
+    }
+   ],
+   "met": true,
+   "why": "Jaxeel is at the bar from noon to midnight and Chuna-Lei from midnight to noon, so the watch changes at noon and at midnight. The sergeant is on the bridge behind them and Dezeem in the house or the channel.",
+   "tier": "AGENT_INVENTED"
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "place_id": "outpost-29-m66",
+ "about": "Marshgate Watch's stock (place-stock skill), read against the place's record of 25 December 2026: four wardens with their fort's issue, one household chest, one man's hidden pay, and a dead smuggler's pack by the lake.",
+ "facts": {
+  "wealth": "P1",
+  "ceiling": "T1",
+  "open": "T1",
+  "danger": "D2",
+  "why": "place_wealth: P1 Poor, ceiling T1 (friendly: its people's own goods); reward band D2",
+  "mix_why": "the four wardens have what Fort Thornmoth sends them and what the hedge gives them"
+ },
+ "goods": [
+  {
+   "good": "river-fish",
+   "relation": "needs",
+   "why": "dried fish from Arorha, since the channel gives crabs and little else",
+   "cites": [
+    "place_note:outpost-29-m66/economy"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "outpost-29-m66.BRIBEBOXPLACE",
+   "space": "exterior",
+   "kind": "strongbox",
+   "lock": "Apprentice",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 40,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "why": "healing draughts that came with the money"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 1,
+     "why": "a small draught for stamina, given him to stay awake on"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 1,
+     "why": "a small draught for magicka, which he has no use for"
+    }
+   ],
+   "why": "what the smugglers have paid Jaxeel, sunk among the roots at the foot of the knotted rope (give 0): coin and potions, none of it spent",
+   "cites": [
+    "place_give:outpost-29-m66/0"
+   ],
+   "owner_person": "outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C"
+  },
+  {
+   "ref": "outpost-29-m66.SMUGGLERPACKPLACE",
+   "space": "exterior",
+   "kind": "satchel",
+   "lock": null,
+   "security": "S0",
+   "tier": "T3",
+   "gold": 130,
+   "items": [
+    {
+     "item": "Skyrim.esm:0A26E6",
+     "count": 1,
+     "why": "a spell tome of Waterbreathing, for a man who goes under hedges and hulls"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 2,
+     "why": "healing potions"
+    },
+    {
+     "item": "Skyrim.esm:065A64",
+     "count": 1,
+     "why": "a cure for poison, against the snakes"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 4,
+     "why": "lockpicks"
+    }
+   ],
+   "why": "the pack of the smuggler whom the crocodile caught on the lake shore (give 4), at the band of the fight beside it (D3, T3); nobody's",
+   "cites": [
+    "place_give:outpost-29-m66/4",
+    "place_encounter:outpost-29-m66/3"
+   ]
+  },
+  {
+   "ref": "LAY321D8F78E5PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "lock": "Apprentice",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 14,
+   "owner_household": "outpost-29-m66.household.exterior",
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "clean linen for cuts"
+    }
+   ],
+   "key": {
+    "name": "Sergeant's Key",
+    "person": "outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA",
+    "why": "the sergeant locked his letter in here and carries the key"
+   },
+   "why": "the one chest of the wardens' house, with the sergeant's letter in it",
+   "cites": [
+    "place_note:outpost-29-m66/present"
+   ]
+  }
+ ],
+ "loose": [],
+ "possessions": [
+  {
+   "person": "outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "a Saxhleel sword, the issue's blade (T2)"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB8",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue): the helmet is the sergeant's alone here"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch, as every guard carries one"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 14,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Tarneeth: sergeant of the wardens, W3; best tier T2"
+  },
+  {
+   "person": "outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:27504F",
+     "count": 1,
+     "worn": true,
+     "why": "a Saxhleel sword, the issue's blade (T2)"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB1",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue): the lighter cuirass of the same hide"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch, as every guard carries one"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Jaxeel: warden at the bar, W2, who spends nothing so that nobody asks; best tier T2"
+  },
+  {
+   "person": "outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00080D",
+     "count": 1,
+     "worn": true,
+     "why": "an Argonian spear (T1), for a long night on her feet"
+    },
+    {
+     "item": "King of the Murkmire.esp:0CC279",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "King of the Murkmire.esp:00ADB4",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue)"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch, as every guard carries one"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Chuna-Lei: warden at the bar by night, W2; best tier T2"
+  },
+  {
+   "person": "outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000826",
+     "count": 1,
+     "worn": true,
+     "why": "an Argonian fishing knife (T1), for the crabs"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "a plain short brown tunic (T1): she is in the water half the day and leaves the issue on its peg"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: the wardens wear the Saxhleel bone-and-leather issue of Fort Thornmoth, which sends them (saxhleel-issue): the bracers, against claws"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch, as every guard carries one"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Dezeem: warden, cook and crab-catcher, W2; best tier T1"
+  }
+ ],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "container",
+   "ref": "outpost-29-m66.BRIBEBOXPLACE",
+   "status": "delivered",
+   "why": "the small box sunk among the roots at the foot of the knotted rope"
+  },
+  {
+   "give_seq": 1,
+   "by": "ref",
+   "ref": "LAY399CCD6578PLACE",
+   "status": "delivered",
+   "why": "the fifth mat of the wardens' house, nobody's own"
+  },
+  {
+   "give_seq": 2,
+   "by": "ref",
+   "ref": "outpost-29-m66.POTPLACE",
+   "status": "delivered",
+   "why": "the stew pot on the clay hearth, an open cooking station"
+  },
+  {
+   "give_seq": 3,
+   "by": "record",
+   "status": "delivered",
+   "why": "foes.jsonl: a crocodile at the lake's edge and two giant snakes in the long grass, each at one fixed level"
+  },
+  {
+   "give_seq": 4,
+   "by": "container",
+   "ref": "outpost-29-m66.SMUGGLERPACKPLACE",
+   "status": "delivered",
+   "why": "the pack beside the dead smuggler on the shore, by the crocodile"
+  }
+ ],
+ "taken_out": [],
+ "owner_kept": []
+}
