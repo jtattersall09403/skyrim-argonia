@@ -132,3 +132,11 @@ def test_a_storey_above_does_not_narrow_the_floor():
     low = nav("m", np.vstack([m.verts, [[20, -15, 40], [50, -15, 40], [35, 15, 40]]]), loft.tri, loft.edge)
     assert not R.solve({"m": low}, {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
     assert 119 < R.BODY_HEIGHT < 120
+
+
+def test_two_checks_of_one_place_never_share_a_scratch_folder(tmp_path):
+    """One run's end deletes its own folder only: a second run of the same place still has its own."""
+    from tools.places import check as C
+    a, b = C.own_tmp(tmp_path, "x"), C.own_tmp(tmp_path, "x")
+    a.rmdir()
+    assert a != b and b.is_dir()

@@ -25,6 +25,7 @@ import math
 import os
 import re
 import struct
+import tempfile
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -401,14 +402,19 @@ def world_nav_rows(box) -> dict:
     return rows
 
 
+def own_tmp(out: Path, place_id: str) -> Path:
+    """A scratch folder of this run's own: two checks of one place at once never share, or delete, each other's."""
+    (out / "tmp").mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=f"check_{place_id}_", dir=out / "tmp"))
+
+
 def load(place_id: str, out: Path, shared: dict | None = None) -> dict:
     """`shared` is one dict kept across the places of a call: it holds what does not depend on the place (the plugin's
     dump, its decoded navmeshes), read at the first place and reused for the rest."""
     shared = {} if shared is None else shared
     plan = json.loads((out / "shards" / place_id / "plan.json").read_text())
     esp = out / "plugin" / B.PLUGIN
-    tmp = out / "tmp" / f"check_{place_id}"
-    tmp.mkdir(parents=True, exist_ok=True)
+    tmp = own_tmp(out, place_id)
     B.build_tool()
     # the dump is a function of the plugin, the world file and the tool: kept by their sha256
     kept = B.tool_cache("dump", [B.file_sha(esp), B.file_sha(B.WORLD_ESM)])
