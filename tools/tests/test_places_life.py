@@ -93,6 +93,8 @@ def test_bedroll_by_the_hist_and_a_marker_with_no_fire():
     x["bases"]["b:hist"]["type"] = "INGR"            # a fish of the Hist's sap on a stone is no Hist
     assert not life.bedroll_faults(x)
     x["bases"]["b:hist"]["type"] = "STAT"
+    refs[0]["why"] = "the p crime faction's Owing (the worker's mat)"     # the Owing is served where its mat lies
+    assert not life.bedroll_faults(x)
     refs[2]["pos"] = [100, 0, 0]                     # a tent nearer than the Hist
     x["refs"].append({"id": "spit", "base": "b:spit", "space": "exterior", "pos": [3100, 0, 0]})
     assert not life.bedroll_faults(x) and not life.marker_faults(x)

@@ -23,6 +23,8 @@ council's watch (its captain, nineteen on the gates and rounds, two warders at t
 - Seven spare keys lie in containers of the people the locks belong to. The jail's two evidence chests are locked and start
   empty, because the game fills them.
 - The temple has an altar with Skyrim's shrine of Dibella; the smithy has its grindstone; Lodge6 has the roper's locked chest.
+- Every one of its 61 door pairs says where one stands on each side, clear of plants, posts and counters
+  (`kit_intake ways`, then `clear-ways`). The road to the South Watch is drawn whole, its ground under it.
 
 **Decisions.**
 - The kit's pieces stay where the kit built them. A built thing is staffed first; nobody is added to reach a count.
@@ -31,10 +33,6 @@ council's watch (its captain, nineteen on the gates and rounds, two warders at t
   that would rise is under water, and 25 of 48 would turn to dry land. The roads lane cures them by spans or piers.
 
 **Owed (building work only).**
-1. The street blocks made again from the present models (the street-blocks tool's owner).
-2. Furnishing: 28 of 60 rooms measure nine tenths of Skyrim's middle room or over; the rest are left at 90. The Salt
-   Lighter's Hold stays short, because its hull leaves no more floor.
-3. Bare seams where wall and paving meet the ground, and the faults still open in `walk-faults.jsonl`.
-4. Two lanes on the Watch Track side have paving that is solid but not drawn: E6S6 (4.2 m2 at -232472,-9785) and E6S7
-   (three patches of about 2 m2 from -232424,-10742 to -232443,-10909). The kit draws it or takes the solid out; its next
-   export stops on it. Measurements: `docs/briefs/cloud-walked-doorway-decisions.md`.
+1. Furnishing and street dressing to Skyrim's amounts, room by room and street by street, by the furnishing owner; no room
+   is left bare for its use, the Salt Lighter's Hold among them.
+2. Bare seams where wall and paving meet the ground, and the faults still open in `walk-faults.jsonl`.

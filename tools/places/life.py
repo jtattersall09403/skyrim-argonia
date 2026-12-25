@@ -295,7 +295,7 @@ def bedroll_faults(P: dict, reach: float = 1500.0) -> list[str]:
     near = [(r, k) for r, k in near if k]
     bad = []
     for b in live:
-        if not is_bedroll(P, b):
+        if not is_bedroll(P, b) or "Owing" in str(b.get("why") or ""):     # the Owing's mat is its sentence's, where that is served
             continue
         d = sorted(((math.dist(_xy(b), _xy(r)), k, r) for r, k in near if r is not b), key=lambda t: t[0])
         d = [t for t in d if t[0] <= reach]
