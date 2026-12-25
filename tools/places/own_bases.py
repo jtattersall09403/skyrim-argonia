@@ -281,6 +281,17 @@ STATICS[f"{PLUGIN}:000C01"] = {"edid": "ArgoniaAyleidWallExitNarrow", "copy": "N
                                "swaps": [["Object001:5", 4, AYLEID_DIRTY]]}
 STATICS[f"{PLUGIN}:000C02"] = {"edid": "ArgoniaAyleidWallCornerRight", "copy": "Nyhus.esp:073A5C",
                                "swaps": [["Object001:6", 6, AYLEID_DIRTY]]}
+# The held one-masted boat (Ships and Boats of Tamriel's Rennen boat, a pack static) with its side's band of carved knotwork
+# planed off: the band is a shape of its own, and takes the picture of the plain side planks beside it. Nothing we add is
+# Nordic (decision 0006); the pack's other hulls with a mast have the Empire's oars and ferry deck, or are ships.
+BOAT_SIDE, PLAIN_BOAT = f"{PLUGIN}:000C20", f"{PLUGIN}:000C21"
+TEXTURE_SETS[BOAT_SIDE] = {"edid": "ArgoniaBoatSidePlain",
+                           "diffuse": "textures/bstamriel/dungeons/ships/breticships/shipbreticwoodside01.dds",
+                           "normal": "textures/bstamriel/dungeons/ships/breticships/shipbreticwoodside01_n.dds"}
+STATICS[PLAIN_BOAT] = {"edid": "ArgoniaPlainBoat", "copy": "Black Marsh.esm:1CE8D8", "own": True,
+                       "model": "BSTamriel/dungeons/ships/Breticships/shipbreticRennenboat01.nif",
+                       "bounds": [[-127, -351, -45], [175, 351, 523]],
+                       "swaps": [["Shipwoodside-carved", 0, BOAT_SIDE]]}
 # The same for every other carried base whose swaps land on another shape in the shipped mesh: one copy each, its
 # `reindex` read from the shipped mesh by `python -m tools.places.own_bases moved --write` into reindex.json (the
 # draft check fails a place with a moved swap and names this command).

@@ -1,0 +1,39 @@
+{
+ "buildings": [
+  {
+   "section": "Highwater",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGHigBoatBed": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "streets",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "hist": 1,
+    "creature": 5,
+    "held": 4
+   },
+   "doors": 0
+  }
+ ],
+ "stations": [
+  {
+   "id": "outpost-m11-m63.M346NCQEJK5G3WCVS4CPP73MV0",
+   "section": "Highwater",
+   "model": "ARGHigBoatBed",
+   "pos": [
+    -113379.0,
+    165079.0,
+    448.0
+   ]
+  }
+ ],
+ "signs": []
+}

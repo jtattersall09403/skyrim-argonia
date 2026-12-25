@@ -1,0 +1,55 @@
+{
+ "save_id": "agent-20261225T053120",
+ "place_id": "outpost-m11-m63",
+ "name": "bare mud on the floor of the hole",
+ "at": "2026-12-25T05:31:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "paint.add",
+   "paint": {
+    "id": "paint.0001",
+    "brush": "soft",
+    "by": "agent",
+    "why": "bare wet mud where the flood drains into the hole: no reed grows up through its stone floor",
+    "texture": "ArgoniaNewWorld.esm:0100C9",
+    "size": 160.0,
+    "softness": 0.3,
+    "strength": 1.0,
+    "polygon": [
+     [
+      -111370.0,
+      167440.0
+     ],
+     [
+      -110960.0,
+      167400.0
+     ],
+     [
+      -110660.0,
+      167220.0
+     ],
+     [
+      -110690.0,
+      166940.0
+     ],
+     [
+      -111080.0,
+      166900.0
+     ],
+     [
+      -111440.0,
+      167120.0
+     ]
+    ]
+   },
+   "call": "fault",
+   "note": "bare wet mud where the flood drains into the hole: no reed grows up through its stone floor",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:31:20Z"
+  }
+ ]
+}

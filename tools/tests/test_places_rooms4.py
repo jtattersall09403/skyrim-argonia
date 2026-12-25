@@ -105,6 +105,22 @@ def test_the_eye_in_a_root_tunnel_whose_floor_is_another_piece_is_in_its_air():
     assert framing.inside_mesh(_tunnel(), [0, 0, 112]) is None
 
 
+def test_a_height_given_in_a_room_stands_on_that_level_not_the_lowest():
+    """Highwater's floating house: the lake's bed lies 260 under its boards, and a stand at the boards' height is on them."""
+    from tools.places.look import framing
+
+    class Walk:
+        def height(self, x, y):
+            return 30.0
+
+        def lowest(self, x, y):
+            return -260.0
+    c = framing.stand_camera([], None, [0, 0, 100], [0, 300, 0], [50, 350, 200], 400, 300, walk=Walk())
+    assert abs(c["pos"][2] - 30.0 - framing.STAND_EYE) < 1
+    c = framing.stand_camera([], None, [0, 0], [0, 300, 0], [50, 350, 200], 400, 300, walk=Walk())
+    assert abs(c["pos"][2] + 260.0 - framing.STAND_EYE) < 1
+
+
 def test_a_room_stand_takes_its_walking_floor_not_a_cavity_under_a_ramp():
     """The Singing House: under the root hall's ramp a root's top lies 210 below the floor a player walks."""
     from tools.places.look import framing

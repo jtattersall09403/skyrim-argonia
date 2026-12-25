@@ -64,6 +64,7 @@ MARKER_TYPE = {"city": "City", "town": "Town", "village": "Settlement", "hamlet"
 # A place whose record says it is another sort than its kind's usual one takes that sort's type (the why beside it).
 MARKER_TYPE_OF = {
     "outpost-2-m68": "Docks",          # Ranor Landing: a ferry stage and wayhouse
+    "outpost-m11-m63": "Settlement",   # Highwater: three wardens' home on the lotus leaves, no tent in it
     "outpost-m14-m89": "Docks",        # Gar Pens: a marsh landing, the fishers' trading station
     "imperial-ruin-14-m109": "Fort",   # Fort Halfwall: a ruined Imperial fort, not a tower
     "imperial-ruin-22-m105": "Fort",   # Fort Blackdoor: a burnt Imperial fort

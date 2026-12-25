@@ -186,6 +186,7 @@ class Measure:
     quest: int           # quest people placed there at the start who are not rows (hostile ones only at a hostile place)
     interiors: int       # the place's interior spaces
     outdoors: float      # people outdoors by day (the sum of each person's share of the day outside)
+    open_beds: int = 0   # of its own people, those whose bed is out of doors (a boat, an open flower): they crowd no room
 
     @property
     def count(self) -> int:
@@ -193,7 +194,7 @@ class Measure:
 
     @property
     def per_interior(self) -> float | None:
-        return self.count / self.interiors if self.interiors else None
+        return (self.count - self.open_beds) / self.interiors if self.interiors else None
 
 
 def measure(place_id: str, rec: dict | None = None, places: Path = PLACES, quests: Path = QUESTS,
@@ -207,7 +208,8 @@ def measure(place_id: str, rec: dict | None = None, places: Path = PLACES, quest
     spaces = [s.name for s in (pdir / "spaces").iterdir() if s.is_dir() and s.name != "exterior"] \
         if (pdir / "spaces").is_dir() else []
     outdoors = sum(_outdoor_share(r) for r in rows) + sum(1.0 for _ in q)  # quest people stand where placed: outside
-    return Measure(place_id, rec.get("rule"), len(rows), len(q), len(spaces), round(outdoors, 1))
+    opened = sum(1 for r in rows if isinstance(r.get("bed"), dict) and r["bed"].get("space") == "exterior")
+    return Measure(place_id, rec.get("rule"), len(rows), len(q), len(spaces), round(outdoors, 1), opened)
 
 
 # The drafted places whose people are over their kind's usual range and owed a cut by their place agents, by the

@@ -595,7 +595,10 @@ seconds, `python -m tools.kits.economy.blocks <place> --write`, run and landed a
 
 A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
 so `kit_lights --outside --write` is not run for it. Its windows still take their night glow
-(`kit_lights <place> --windows --window <the kit's glass> --write`).
+(`kit_lights <place> --windows --window <the kit's glass> --write`); a sheet the kit made glow because the day
+shines through it from above (a great leaf's under side) takes the sun's hours by the same command with `--sun`. Under a
+roof of rock no day shines through anything: a room's model with such a sheet at its daylight strength reads as fire, and
+goes back to the kit.
 
 4. A round basin the kit built (a well, a cistern, a court's pool) and left dry is filled with `ArgoniaBasinWater`
    (`own_bases.BASIN`), one ref at the basin's middle and its water's height, its scale the basin's radius over 512.

@@ -4,13 +4,13 @@
   {
    "seq": 0,
    "from": [
-    "85c8a7cfe9"
+    "114dd1ace8"
    ],
    "thing": "Sithis' beard, warm to the hand, in the satchel of the moss-cutter Wades-in-Late, on a floating leaf behind the old woman's house in the cave",
    "line": "main",
    "rests": {
     "space": "Cavern",
-    "ref": "outpost-m11-m63.LOOK023PLACE"
+    "ref": "outpost-m11-m63.HWCUTTERSEAT"
    },
    "signs": [
     {

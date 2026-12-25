@@ -90,6 +90,9 @@ def test_bedroll_by_the_hist_and_a_marker_with_no_fire():
             {"id": "light", "base": "b:fire", "space": "exterior", "pos": [3050, 0, 0]}]
     x = P([], refs)
     assert life.bedroll_faults(x) and life.marker_faults(x)
+    x["bases"]["b:hist"]["type"] = "INGR"            # a fish of the Hist's sap on a stone is no Hist
+    assert not life.bedroll_faults(x)
+    x["bases"]["b:hist"]["type"] = "STAT"
     refs[2]["pos"] = [100, 0, 0]                     # a tent nearer than the Hist
     x["refs"].append({"id": "spit", "base": "b:spit", "space": "exterior", "pos": [3100, 0, 0]})
     assert not life.bedroll_faults(x) and not life.marker_faults(x)

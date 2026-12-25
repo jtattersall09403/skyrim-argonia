@@ -96,6 +96,8 @@ def test_a_house_window_is_dark_by_day_and_glows_by_night(monkeypatch, tmp_path)
     assert K.windows("p", write=True) == 0 and K.windows("p") == 0
     got = [json.loads(r) for r in (ext / "refs.jsonl").read_text().splitlines()]
     assert [r.get("emittance") for r in got] == [K.INSIDE, None]
+    assert K.windows("p", hour=K.SUN["warm"]) == 1 and K.windows("p", write=True, hour=K.SUN["warm"]) == 0       # a leaf the day shines through
+    assert [json.loads(r).get("emittance") for r in (ext / "refs.jsonl").read_text().splitlines()] == [K.SUN["warm"], None]
     glow = Image.open(tex / "quarry_g.dds").convert("RGB")
     assert max(glow.getpixel((256, 256))) < 20 < 90 < glow.getpixel((60, 256))[0]
 

@@ -33,6 +33,7 @@ TENT = re.compile(r"^(?!.*(walkway|platform|bridge|dock|stair|ramp)).*(tent|lean
 SACRED_REACH = 700.0      # 10 m: a bedroll this near a Hist, shrine or altar, with no shelter nearer, lies beside it
 FIRE = re.compile(r"campfire|firepit|fire(?!wood)|spit|brazier|cookingpot", re.I)
 SACRED = re.compile(r"hist|shrine|altar|wayshrine", re.I)
+LOOSE = ("MiscItem", "MISC", "Ingestible", "ALCH", "Ingredient", "INGR", "Weapon", "WEAP", "Book", "BOOK")
 SEAT = re.compile(r"chair|bench|stool|throne|seat|sit|lean", re.I)
 WORK = re.compile(r"workbench|crafting", re.I)      # a smith's or alchemist's bench is work furniture, never a seat
 PATROL = re.compile(r"patrol", re.I)
@@ -288,6 +289,7 @@ def bedroll_faults(P: dict, reach: float = 1500.0) -> list[str]:
     """Rule 30: a bedroll outdoors whose nearest of tent or hut, fire, and sacred thing is the sacred thing."""
     live = [r for r in _live(P["refs"]) if r["space"] == "exterior" and r.get("pos")]
     live = [r for r in live if btype(P, r) not in ("Light", "LIGH")]     # a light alone is no fire
+    live = [r for r in live if is_bedroll(P, r) or btype(P, r) not in LOOSE]     # a sap fish on the gutting stone is no Hist
     near = [(r, "sacred" if SACRED.search(edid(P, r)) else "fire" if FIRE.search(edid(P, r))
              else "shelter" if TENT.search(edid(P, r)) else None) for r in live]
     near = [(r, k) for r, k in near if k]

@@ -1,12 +1,12 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-25T02:14:56Z",
+ "at": "2026-12-25T04:25:42Z",
  "by": "a367b2599458e6546",
  "items": {
   "outside": {
-   "pct": 90,
-   "why": "rooms=92",
-   "at": "2026-12-25T02:14:56Z"
+   "pct": 92,
+   "why": "rooms=95",
+   "at": "2026-12-25T04:25:42Z"
   },
   "rooms": {
    "pct": 90,
@@ -15,8 +15,8 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "people=90",
-   "at": "2026-12-25T02:14:56Z"
+   "why": "people=92",
+   "at": "2026-12-25T04:25:42Z"
   },
   "people": {
    "pct": 90,
@@ -26,7 +26,7 @@
   "talk": {
    "pct": 100,
    "why": "stock=95",
-   "at": "2026-12-25T02:14:56Z"
+   "at": "2026-12-25T04:25:42Z"
   },
   "stock": {
    "pct": 95,
@@ -34,9 +34,9 @@
    "at": "2026-12-24T23:23:18Z"
   },
   "quests": {
-   "pct": 90,
-   "why": "ground=88",
-   "at": "2026-12-25T02:14:56Z"
+   "pct": 95,
+   "why": "ground=90",
+   "at": "2026-12-25T04:25:42Z"
   },
   "ground": {
    "pct": 85,
@@ -49,14 +49,14 @@
    "at": "2026-12-24T23:23:18Z"
   },
   "law": {
-   "pct": 0,
-   "why": "the Owing is laid last, after the models",
-   "at": "2026-12-24T23:23:18Z"
+   "pct": 30,
+   "why": "the Owing's spots are written; its chest and the jail step come next",
+   "at": "2026-12-25T04:25:42Z"
   },
   "build": {
-   "pct": 40,
+   "pct": 80,
    "why": "records=100",
-   "at": "2026-12-25T02:14:56Z"
+   "at": "2026-12-25T04:25:42Z"
   }
  }
 }

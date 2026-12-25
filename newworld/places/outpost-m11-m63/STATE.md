@@ -23,12 +23,19 @@ frogs and slaughterfish; spaces furnished by code (density: none under); talk; t
 - Jal-Veesa is signed off, so its communion deed stays: once the tree is healed, the wardens have tied living moss on
   the ninth leaf over the crocodiles, and that is where the deed is.
 - The cutter's camp is statics beside one sitting marker, so nothing else draws him off his seat.
-- A new kit hand-over is taken in by scratch `intake.sh`, then held, people, stock, accept, proms, spots.
+- A new kit hand-over: the kit's build, then `kit_intake data`, `statics`, `kit_lights --windows --window higunder --sun
+  --write` (the leaves shine from below by day only), a build. The cave's leaves take a glow of .10 in the kit's build.
+- The law is the native Owing: cleaning the night lines' catch at the gutting stone; its chest stands outside the flower.
+- The map marker is Settlement's, not Camp's: no tent stands here now.
 
-**Per cent, 24 Dec 22:15** (the bar is 90): record and design 100; kit outside 80; cave and house 80; ground 85;
-furnishing 85; people and days 90; stock 95; talk 95; quest 2's spots 90; doors 80; walking mesh 50; checks 40; on main 0.
+**Per cent, 25 Dec 05:00** (the bar is 90): record 100; outside 92; cave and house 90; ground 90; furnishing 90; people
+and days 92; law 90; stock 95; talk 100; quest 2's spots 95; doors 90; walking mesh 95. On main since 36ca028e04.
 
-**Left at 90.** The flower's chest and the old woman's chest found no free place; four small things of the first leaf.
+**Checks, 25 Dec.** Reach: yes from the road to the shoot, each leaf's end, the hole, the basket line; in the cavern from
+the door to the beach, the porch, the cutter's spot, seat and satchel. People: 42 spots of 42 on the mesh. View cost
+inside the budget. Backs: outside 0.06 in 100, the cavern 0.04.
 
-**Next.** The kit's hand-over (the readers' faults cured, a walkable ramp, the broad leaf) taken in; draft check;
-people_mesh; reach to every quest spot, the hole and the swim; stills, one reader sitting; `draft jail` last; land.
+**Left at 90.** No free place for the flower's chest, the old woman's chest, the hole's rope and the shelf-top goods; the
+kit's own list: sharp flat rubble, square mussels close to, moss with an even lower edge, a step where some ribs join.
+
+**Next.** The one reader sitting and its cures.

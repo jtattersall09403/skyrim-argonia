@@ -5,7 +5,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/highwater",
-  "commit": "74a02b80",
+  "commit": "e4df730bfa551aa6caeae8b67927c8048894499d",
   "namespace": "highwater",
   "sections": [
    "Highwater"
@@ -20,7 +20,14 @@
    "name": "Highwater",
    "jail": null,
    "law": "native",
-   "law_why": "Argonian law, no cell: wardens of the Veesa-Teeleel"
+   "law_why": "Argonian law, no cell: The Veesa-Teeleel elders: Jal-Veesa's elders send wardens out to work the flood hollow for the town, and buy their eels and moss",
+   "owing": {
+    "work": "outpost-m11-m63.X814J4J3ABFVNB7519XA537RE6",
+    "return": "outpost-m11-m63.AW2NMB2EAE0FK55MB7PXGARXQZ",
+    "bed": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
+    "stolen": "outpost-m11-m63.0VYNGFTVFKDYP5KXRFQTWNVXGB",
+    "work_at": "at the gutting stone, where the wardens put a debtor to cleaning the night lines' catch"
+   }
   },
   {
    "id": "outpost-m11-m63.guard",
@@ -221,13 +228,6 @@
     "why": "the net hangs on the stand the kit built for it"
    },
    {
-    "check": "doors",
-    "ids": [
-     "outpost-m11-m63.F4A0G7RZ100GQGD8ADCNR618WS"
-    ],
-    "why": "the way out is the mouth of a natural hole: the player climbs its own stone floor, a slope the walking mesh is laid on and reach walks from the road to the door"
-   },
-   {
     "check": "overlap",
     "ids": [
      "outpost-m11-m63.39ZQ90AT0S162ENZ9X1BMVTD9G",
@@ -282,6 +282,77 @@
      "outpost-m11-m63.PVM95MPC0VMP14BMKWQRR36X4Q"
     ],
     "why": "the boat rests on the bed of reeds and under the tilt that the kit built for it"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "outpost-m11-m63.F4A0G7RZ100GQGD8ADCNR618WS"
+    ],
+    "why": "The way out is the mouth of a natural hole: the player climbs its own sloping stone floor, 84 units (1.2 m) over 3 m, and reach walks it from the road to the door.",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/f000643f97c43fb9.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.VZ3NZ9P26EHDRJE6HEZSMZDE5M"
+    ],
+    "why": "the leaf stands on its own stalk, a piece apart whose foot is in the ground; seen from below, what the check takes for feet are the ribs of its under side, meant to hang clear",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/491bda97c71e1149.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.PVM95MPC0VMP14BMKWQRR36X4Q"
+    ],
+    "why": "the leaf stands on its own stalk, a piece apart whose foot is in the ground; seen from below, what the check takes for feet are the ribs of its under side, meant to hang clear",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/3243fd91e5b1215a.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.QXVXSAZ05R7EZ4GEG0DEF278DA"
+    ],
+    "why": "the leaf stands on its own stalk, a piece apart whose foot is in the ground; seen from below, what the check takes for feet are the ribs of its under side, meant to hang clear",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/cbef5689b56d8152.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.BSXATWGN93CEH31TEWAGS7VSKS"
+    ],
+    "why": "the leaf stands on its own stalk, a piece apart whose foot is in the ground; seen from below, what the check takes for feet are the ribs of its under side, meant to hang clear",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/dbc3fdca88907bf4.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.G4NVHP37244GMF2T4WFKWYEJK2"
+    ],
+    "why": "the leaf stands on its own stalk, a piece apart whose foot is in the ground; seen from below, what the check takes for feet are the ribs of its under side, meant to hang clear",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/dbc3fdca88907bf4.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.9DVFDX1C2PKC4XA0DTNSWSXV0V"
+    ],
+    "why": "the leaf stands on its own stalk, a piece apart whose foot is in the ground; seen from below, what the check takes for feet are the ribs of its under side, meant to hang clear",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/15279dcf8994f8b4.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m11-m63.B1W0N2X0B18YR6K6A6PNSFZVYC"
+    ],
+    "why": "dead moss that hangs from the low rim of the ninth leaf over the pool, with nothing under it by design",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m11-m63/1a687c15baf3f712.png"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "outpost-m11-m63.F4A0G7RZ100GQGD8ADCNR618WS"
+    ],
+    "why": "the way out sets the player down inside the mouth of the hole, on its own stone floor: the rule reads the hollow stone as solid, and reach walks from the road to this door"
    }
   ],
   "owing": {
@@ -301,6 +372,16 @@
     84.0
    ],
    "work_at": "at the gutting stone, where the wardens put a debtor to cleaning the night lines' catch"
+  },
+  "owing_chest": {
+   "space": "exterior",
+   "pos": [
+    -115420.0,
+    165300.0,
+    450.0
+   ],
+   "rz": 3.4,
+   "why": "on the first leaf against the outside of the flower, in sight of the wardens' beds: the three wardens are the only law here, and the flower is their house"
   }
  },
  "agent_saves_applied": [
@@ -309,7 +390,8 @@
   "agent-20261224T173356",
   "agent-20261225T010555",
   "agent-20261225T012846",
-  "agent-20261225T014023"
+  "agent-20261225T014023",
+  "agent-20261225T053120"
  ],
  "sap": {
   "none": [

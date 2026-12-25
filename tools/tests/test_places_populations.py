@@ -27,3 +27,10 @@ def test_place_faults():
     assert any("per interior" in x for x in P.place_faults(dense))
     camp = P.Measure("a", P.RULES["hostile-camp"], 8, 4, 2, 7.0)
     assert any("over 3" in x for x in P.place_faults(camp))
+
+
+def test_who_sleeps_under_the_open_sky_crowds_no_room():
+    """Highwater: three of five sleep in an open flower; the one house is the old woman's."""
+    r = next(r for r in P.RULES.values() if r.per_interior)
+    assert P.Measure("a", r, 4, 1, 1, 0.0).per_interior == 5
+    assert P.Measure("a", r, 4, 1, 1, 0.0, 3).per_interior == 2

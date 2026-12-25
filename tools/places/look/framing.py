@@ -221,10 +221,11 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
     subject box's middle; with `face` (compass degrees, 0 north, 90 east, as the game's setangle z) looking level
     along that heading instead, as a player standing there faces. Refused (ValueError) inside a piece's mesh."""
     x, y = float(point[0]), float(point[1])
+    level = None                              # the walking floor a z in a room picked out
     if len(point) > 2 and walk is not None:   # in a room a z names the level: a person stands on its walking floor
         wh = walk.height(x, y)
         if wh is not None and float(wh) <= float(point[2]) + 16.0 and float(point[2]) - float(wh) < 2 * STAND_EYE:
-            point = [x, y]
+            point, level = [x, y], float(wh)
         else:
             eye_over = True
     if len(point) > 2:   # with --eye z names the level (a split-level room): the eye stands over the floor truly there
@@ -234,7 +235,7 @@ def stand_camera(pieces: list[dict], ground, point, lo, hi, w: int, h: int, fov:
         else:
             eye, on = [x, y, float(point[2]) + (STAND_EYE if eye_over else 0.0)], "asked"
     elif walk is not None and walk.height(x, y) is not None:   # a room: the lowest floor its walking mesh lies on there
-        fh = float(walk.lowest(x, y) if hasattr(walk, "lowest") else walk.height(x, y))
+        fh = level if level is not None else float(walk.lowest(x, y) if hasattr(walk, "lowest") else walk.height(x, y))
         f, fid = floor_under(pieces, None, x, y, fh)
         eye, on = [x, y, (f if f is not None and abs(f - fh) <= 16.0 else fh) + STAND_EYE], fid or "the walking floor"
     else:
