@@ -224,20 +224,6 @@
    ]
   },
   {
-   "ref": "LAY8520C5AED0PLACE",
-   "space": "Gaol",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "giovesse.town",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY072A2A310EPLACE",
    "space": "Gaol",
    "kind": "chest",

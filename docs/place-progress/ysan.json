@@ -1,12 +1,12 @@
 {
  "place": "ysan",
- "at": "2026-12-25T22:34:11Z",
+ "at": "2026-12-25T22:48:08Z",
  "by": "placing-tool a5636608ed3ae020b",
  "items": {
   "outside": {
-   "pct": 79,
-   "why": "41 of 52 counted cures done (29 seams, 2 floating edges, haulway and yard paint, seats, logs, crates); left: jaw's gap, a boulder, a notch in the bank, fish through a jar, a bare beach, no boat at the berth, and five small ones of the kit's head and haulway end",
-   "at": "2026-12-25T21:55:01Z"
+   "pct": 88,
+   "why": "46 of 52 counted cures done; left: beach stones and grass, the boat's last shift, the head's joints and mat (the kit's), haulway end; yards measured over Skyrim's in amount",
+   "at": "2026-12-25T22:35:54Z"
   },
   "rooms": {
    "pct": 75,
@@ -14,9 +14,9 @@
    "at": "2026-12-25T21:55:03Z"
   },
   "furnishing": {
-   "pct": 89,
-   "why": "1 of 1 rooms at the figure, the closing sheet's read is left",
-   "at": "2026-12-25T22:34:11Z"
+   "pct": 90,
+   "why": "1 of 1 rooms at the figure by the count, the checks passed",
+   "at": "2026-12-25T22:48:08Z"
   },
   "people": {
    "pct": 100,

@@ -1,12 +1,12 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-25T22:34:11Z",
+ "at": "2026-12-25T22:48:08Z",
  "by": "placing-tool a5636608ed3ae020b",
  "items": {
   "furnishing": {
-   "pct": 89,
-   "why": "1 of 1 rooms at the figure, the closing sheet's read is left",
-   "at": "2026-12-25T22:34:11Z"
+   "pct": 90,
+   "why": "1 of 1 rooms at the figure by the count, the checks passed",
+   "at": "2026-12-25T22:48:08Z"
   },
   "people": {
    "pct": 100,

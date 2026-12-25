@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261225T224358",
+ "place_id": "giovesse",
+ "name": "a small chest stood against the leaf of Tavia's new cell door and could not be opened",
+ "at": "2026-12-25T22:43:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Gaol","id":"LAY8520C5AED0PLACE","before":{"id":"LAY8520C5AED0PLACE","base":"ArgoniaOwn.esp:0F0055","kind":"container","pos":[1045.89,863.75,-200.97],"rot":[0.0,0.0,4.70769],"scale":1.0,"layer":"place","flags":[],"layout":"Gaol","seat":{"mode":"free","dz":0.0},"why":"as Skyrim's rooms of its kind have","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-25T22:43:58Z"}
+ ]
+}
