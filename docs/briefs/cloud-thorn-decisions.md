@@ -33,15 +33,15 @@ All 151 days were gone through one by one. No spot or piece was added: every pla
 - **The seven at all hours.** Six standing guards and the innkeeper stay as they were.
 - **Faldren Othril** also stays at the bench at every hour. Main quest 7 sends the player to him and tells no hour. He now has three meals at the
   bench. He has the bed the brief gives him. It is the bed Tsleemu sleeps in, and they do not clash because Faldren never lies down.
-- **The nine with no work.** The seven children have a task or a lesson beside their play. Sheelith makes the day's soup, Old Tarreth tells his story on the dock
+- **The nine with no work.** The six children have a task or a lesson beside their play. Sheelith makes the day's soup, Old Tarreth tells his story on the dock
   steps, and Publius Voren tidies the old toll papers before he goes out to look at carts.
 - **The townspeople who stood half the day in a street that had nothing to do with them** (a paper maker in the shrine court, a gardener at
   the boat sheds) now work where their trade is.
 - **Meals.** A guard whose post is far from the barracks eats at the post. The walk to the dock and back takes two hours, and the post stood
   empty for it.
-- **Bedtimes.** 56 people went to bed at ten. No hour now has more than 36 of the 143 sleepers.
+- **Bedtimes.** 56 people went to bed at ten. No hour now has more than 37 of the sleepers, who are 147 with the four people of item 2.
 - **Walks.** Each walk between stops was measured from door to door (240 units a game minute, 1.3 times the straight line). Nobody reaches their work
-  more than 30 minutes late. Before, Jeer-Moza opened 54 minutes late and Shalku 50.
+  more than 30 minutes late. Before, 57 arrivals were later than that: Jeer-Moza opened 54 minutes late and Shalku 51.
 - **Three beds.** Taneesh, Skeleeth and Alvura Senn slept in the Chainbreakers' hidden back house. Their own houses each have a free bed now, so they sleep at home.
 
 | Person | Why the day is as it is |
@@ -74,7 +74,7 @@ All 151 days were gone through one by one. No spot or piece was added: every pla
 | Telvor Vethan | He presses what his wife cuts and tries to sell hats in the market. |
 | Ree-Nakeel | She embroiders hems at the cloth shop and eats her noon meal by the water to rest her eyes. |
 | Weighs-Twice | He weighs for the city at the public balance from eight until six. |
-| Jeelus-Mei | He waters his herb boats on the canal before the sun is high and pots plants in the garden shop after noon. |
+| Jeelus-Mei | He waters his herb boats by the dock lane before the sun is high and pots plants in the garden shop after noon. |
 | Taneesh | She hangs and turns the herbs at the garden shop, and hears the singing in the speaking hall. |
 | Hloris Dravel | She lets rooms and meets her tenants in the blue arcade by day. |
 | Tedryn Dravel | He reads family papers in the reading room until one and sells books from two until six. |
@@ -197,3 +197,42 @@ All 151 days were gone through one by one. No spot or piece was added: every pla
 | Kud-Rasha | A standing post on the harbour at all hours, as half of Skyrim's city guards have. |
 | Gam-Joosk | A standing post in the wagon yard at all hours, as half of Skyrim's city guards have. |
 | Mirelu Thenim | A standing post in the market at all hours, as half of Skyrim's city guards have. |
+| Teeleem | The weavers' son: he holds the thread for his great-aunt in the morning and plays in the gable row after his dinner. |
+| Salyne Drathi | She cooks at the Tear House: she buys crab in the weigh yard and has dinner on the table from two. |
+| Ushmeek | The palace cook: he buys in the market at ten and has dinner ready for the guests at six. |
+| Geeth-Olan | He mends the west wall, one stretch in the morning and the next after noon, and looks over the broker's stone when he stops. |
+
+## 2. People and services
+
+Four people were added, each because something already written asks for them. No bed was filled for the sake of a count.
+
+| Person | Asked for by | Bed |
+|---|---|---|
+| Teeleem, the weavers' adopted son | Falura and Ixmal speak of their children, and the house had one child | Canal26 |
+| Salyne Drathi, cook at the Tear House | Selvura Hlaren speaks of her cook, and her lodging house sells a good dinner | Canal26 |
+| Ushmeek, cook of Thorn Palace | The Vicecanons and the field-owners dine there every evening | Thorn Palace |
+| Geeth-Olan, mason of the city wall | The planning note `thorn.stone-sold-to-thorn-builders` owes a mason who speaks of the stone | Chapel Lodgings, upper floor |
+
+- **Beds.** The brief counts three free beds in Canal26 and one in Canal28. Measured against the rooms' own files, Canal26 had two free and Canal28 none.
+  One bed at the Chapel Lodgings stays free, because Quintus Marel lets it.
+- **Services.** Each of the 57 gives has one giver at work in its hours, but for the saltrice in the paddies, which is a harvest.
+- **Talk owed by planning notes and never said** is written: Nuleesh (the lodger over her lamps and the buyer's gold), Ildrene Moril (the families who walk
+  out to Kharraluhl), Jeer-Moza (chalk), Varis Dreloth (the steward's ring).
+
+## 3. Traders' stock
+
+Every trader's list was read against the seller. These goods were promised by the record or by the seller's own words and were missing: raw saltrice at
+Ervyn Cardruhn's, Mathyn Oril's and Ruxeel Peeza's, resin at Mathyn's, hoods at Shalku's.
+
+`stock.rules thorn` does not run fairly without the game's catalogue: its three rules on use and food find no item at all here and report 36 breaks.
+With the base rows taken from `items.json` instead, every list passes. The one line left is the pickaxe Weighs-Twice sells, which the rule's word list calls a tool; the
+lead's run with the catalogue settles it.
+
+## 4. Law
+
+- The sentence, its three spots and the chest stand as the skill asks: work spot to release 432 units (at least 384), mat 134 from the work (96 to 256).
+- The watch's shared talk now says whom the captain answers to, where an Owing is worked and where stolen goods are kept.
+- `design.md` has the section "The law and the watch": who judges and when, the officers' rooms, the sentence, and each hall's open and private rooms.
+- No hall gives the player a member's bed, chest or key, because the player can join no body that has a hall here.
+- `promises.jsonl` has a row for the Owing, its spots and the chest.
+- The fort's cell is the fort's and nothing in the city sends anyone to it.
