@@ -107,7 +107,7 @@ def test_a_fast_run_that_stops_puts_back_the_form_ids_it_gave(tmp_path):
     import os
     fp = (SH.parent / "fast_places.sh").read_text()
     head = fp[fp.index("gen0=$(tree_generated)"):fp.index('[ -n "${places// }" ] || [ $quests = 1 ] ||')]
-    assert fp.index("trap ids_back EXIT") < fp.index("-m tools.places.plugin_places plan-owed")
+    assert fp.index("ids_back' EXIT") < fp.index("-m tools.places.plugin_places plan-owed")
     ids = "newworld/places/p/formids.json"
     env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", **{f"GIT_{w}_{k}": "t" for w in ("AUTHOR", "COMMITTER") for k in ("NAME", "EMAIL")}}
 
@@ -174,3 +174,31 @@ def test_the_preflight_stops_on_a_full_disk_lost_ids_and_the_owner_watching():
     assert U.mods_line([], gb, 10 * gb)[0]
     assert not U.ids_line(["newworld/places/gideon/formids.json"])[0] and U.ids_line([])[0]
     assert not U.machine_line("streaming")[0] and U.machine_line("stopped")[0]
+
+
+def test_a_fast_update_stands_on_the_commit_it_took(tmp_path):
+    """A landing during the run reaches neither its tree nor its set: the form ids go to main from a tree of their own."""
+    import os
+    s = (SH.parent / "fast_places.sh").read_text()
+    u = SH.read_text()
+    fast = u[u.index('if [ $fast = 1 ]; then\n  T=$SECONDS'):u.index("# 1b. the staged mods whole")]
+    assert "tip=$(git rev-parse HEAD)" not in s + fast and fast.count("tip=") == 1      # read once, never again
+    assert "export ARGONIA_COPY_COMMIT=$tip" in fast and fast.count("stack.py stage --ready") == 2 == fast.count("stack.py stage")
+    fn = s[s.index("land_ids() {"):s.index("\nlanded=0")]
+    env = {**os.environ, "HOME": str(tmp_path), "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    (tmp_path / ".argonia/wt").mkdir(parents=True)
+
+    def sh(cmd, cwd):
+        return subprocess.run(["bash", "-c", cmd], cwd=cwd, env=env, capture_output=True, text=True)
+    sh("git init -q --bare o.git -b main && git clone -q o.git main && cd main && git checkout -q -b main; echo 1 > a; echo 1 > ids; git add -A;"
+       "git commit -qm base; git push -q origin main; git clone -q ../o.git ../lane", tmp_path)
+    main, lane = tmp_path / "main", tmp_path / "lane"
+    tip = sh("git rev-parse HEAD", main).stdout.strip()
+    sh("echo 2 > a; git commit -qam later; git push -q origin main", lane)
+    sh("echo 2 > ids; echo 2 > ids.1", main)
+    run = f"tip={tip}; places=p; {fn}\nland_ids ids ids.1; echo rc $?"
+    assert "rc 0" in (got := sh(run, main)).stdout, got.stderr
+    assert sh("git rev-parse HEAD", main).stdout.strip() == tip and (main / "a").read_text() == "1\n"
+    assert sh("git show origin/main:a origin/main:ids origin/main:ids.1", main).stdout == "2\n2\n2\n"
+    assert "rc 1" in (got := sh(run, main)).stdout and "another build gave form ids" in got.stderr
+    assert not list((tmp_path / ".argonia/wt").iterdir())

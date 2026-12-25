@@ -480,6 +480,18 @@ def update_lays() -> int:
     return pid
 
 
+LOUD_S = 180.0   # an update of the play machine held this long by a reader says so out loud, and again each time as long
+
+
+def loud_wait(ticket: str, kind: str, why: str, waited: float) -> str:
+    """The line a step of a running update of the play machine says, its machine up and paid for, when a reader of the
+    world holds it past LOUD_S; empty otherwise. `job_guard.sh status` shows it beside the job."""
+    state = Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia/state")
+    if waited < LOUD_S or not ticket.startswith("0-") or not why.startswith("the world is read by") or not (state / "play-machine-updating").exists():
+        return ""
+    return f"heavy: LOUD: the play machine is up and idle: {kind} has waited {waited / 60:.0f} minutes, {why.split('; ')[0]}"
+
+
 def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
     """Whether the world is free for this waiter now: a writer when no reader or writer runs; a reader when no writer
     runs and no older writer waits that fits for memory, unless a holder of many steps (the shared test's pass, a
@@ -1563,7 +1575,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
           **({"stray": True} if stray else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
-    t0, said, cycled, waited_for = time.time(), "", False, ""
+    t0, said, cycled, waited_for, loud_at = time.time(), "", False, "", 0.0
     _brake_since = [0.0]
     need = estimate(d, kind) if fixed is None else fixed
     if need is not None and need > mem_available() - RESERVE:   # (each running job's memory read only where it can matter)
@@ -1648,6 +1660,9 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             if head != said:
                 print(f"heavy: waiting: {line}", flush=True)
                 said = head
+            if hasattr(rules, "loud_wait") and time.time() - loud_at >= LOUD_S and (cry := rules.loud_wait(ticket.name, kind, why, time.time() - t0)):
+                loud_at = time.time()
+                print(cry, file=sys.stderr, flush=True)
             _look(d)
             time.sleep(2.0)
     finally:

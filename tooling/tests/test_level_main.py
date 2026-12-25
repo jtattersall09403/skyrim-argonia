@@ -192,8 +192,8 @@ def test_a_landing_while_a_job_runs_from_the_main_tree_is_levelled_when_the_job_
     for _ in range(100):
         if subprocess.run([jg, "wait", "build"], env=env, capture_output=True).returncode != 3:
             break
-    end = time.time() + 20
-    while time.time() < end and g(env, main, "rev-parse", "HEAD") != g(env, main, "rev-parse", "origin/main"):
+    end = time.time() + 20   # the level's last act is to take its mark away
+    while time.time() < end and (tmp / "home/.argonia/jobs/level-pending").exists():
         time.sleep(0.1)
     assert g(env, main, "rev-parse", "HEAD") == g(env, main, "rev-parse", "origin/main")
     assert (main / "b.txt").read_text() == "b from lane x\n" and (main / "a.txt").read_text() == "a2\n"

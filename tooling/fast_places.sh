@@ -42,7 +42,23 @@ ids_back() {
   while IFS= read -r f; do [ -z "$f" ] || [ "$f" = newworld/sources/world_formids.json ] || grep -qxF "$f" <<<"$gen0" || mine+=("$f"); done < <(tree_generated)
   [ ${#mine[@]} = 0 ] || python3 tooling/level_main.py --ids-back "${mine[@]}" >&2
 }
-trap ids_back EXIT; trap 'exit 143' TERM INT HUP
+# the form ids go to main from a tree of their own: lane_commit.sh levels the main tree with origin/main after its push,
+# and this run stands on the one commit it took at its start, whatever lands meanwhile (its quests, faces and set)
+land_ids() {
+  local w rc=1
+  for _ in 1 2 3; do
+    git fetch -q origin || return 1
+    git diff --quiet "$tip" origin/main -- "$@" || { echo "another build gave form ids to these files since ${tip:0:9}: $*" >&2; return 1; }
+    w=$(mktemp -d "$HOME/.argonia/wt/ids.XXXXXX") && rmdir "$w" && git worktree add -q --detach "$w" origin/main || return 1
+    tar -cf - -- "$@" | tar -xf - -C "$w" && git -C "$w" add -- "$@" \
+      && git -C "$w" commit -q -m "fast update: the form ids the build of $places gave" -- "$@" && git -C "$w" push -q origin HEAD:main; rc=$?
+    git worktree remove --force "$w"
+    [ $rc != 0 ] || { landed=1; return 0; }
+  done
+  return $rc
+}
+landed=0
+trap '[ $landed = 1 ] || ids_back' EXIT; trap 'exit 143' TERM INT HUP
 [ -n "${places// }" ] || [ $quests = 1 ] || stop "no place named and no --quests"
 [ "$places" = all ] && places=$(python3 -c 'from tools.places import variant; print(" ".join(variant.game_places()))')
 for p in $places; do [ -d "newworld/places/$p" ] || stop "no place $p (newworld/places/$p)"; done
@@ -85,8 +101,7 @@ if [ -n "$places" ]; then
 fi
 gen=$(tree_generated)
 if [ -n "$gen" ]; then
-  tooling/lane_commit.sh -m "fast update: the form ids the build of $places gave" -- $gen || stop "the form ids could not be committed"
-  tip=$(git rev-parse HEAD)
+  land_ids $gen || stop "the form ids could not be committed"
 fi
 # the plugin's ids are the ones main now holds, or the next build gives its new things other ids than the game has
 for p in $places; do

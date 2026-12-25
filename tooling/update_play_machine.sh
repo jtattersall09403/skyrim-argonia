@@ -151,7 +151,6 @@ if [ $fast = 1 ]; then
       bash "$(dirname "$self")/fast_places.sh" "$tip" "${places:--}" "${qarg[@]}" 2>&1 | tee "$log"
       [ "${PIPESTATUS[0]}" = 0 ] || { say "Nothing changed on the play machine: ${carry} stopped at a chosen check or their build (above)."; finish 1; }
       build=$(sed -n 's/^fast set: //p' "$log" | tail -1); seal=1
-      git fetch -q origin 2>/dev/null; tip=$(git rev-parse HEAD)
       while IFS= read -r l; do times+=("$l"); done < <(sed -n 's/^fast places: \(.*: [0-9]* s\)$/\1/p' "$log")
     fi
     times+=("the carried places and the set, all the steps above from \"plans\" to \"new set\": $(( SECONDS - T )) s"); T=$SECONDS
@@ -190,8 +189,10 @@ PY
     finish 0
   fi
   touch "$state/play-machine-updating"
-  # mods to lay: lanes' runs that read them wait from here until they are laid, never the update behind one of them
-  { [ -n "$stale" ] || [ "$(python3 "$gpu/stack.py" plan 2>/dev/null | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["restage"]))' 2>/dev/null)" != 0 ]; } && echo $$ > "$state/update-lays"
+  # mods to lay that are read here (stack.py plan's `read`; what the game alone reads bars nobody): lanes' runs that
+  # read them wait from here until they are laid, never the update behind one of them
+  lays_read() { [ "$(python3 "$1/infra/gpu-box/stack.py" plan 2>/dev/null | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["read"]))' 2>/dev/null)" != 0 ]; }
+  { [ -n "$stale" ] || lays_read "$repo"; } && echo $$ > "$state/update-lays"
   rt=$(mktemp -d "$HOME/.argonia/wt/upd-fast.XXXXXX"); rmdir "$rt"
   fail() { git worktree remove --force "$rt" 2>/dev/null; for t in "${times[@]}"; do say "  $t"; done; say "$1"; finish 1; }
   git worktree add -q --detach "$rt" "$tip" && "$gpu/run.sh" up >/dev/null || fail "The play machine could not be started; nothing was copied."
@@ -211,14 +212,16 @@ PY
       || fail "Our SKSE plugins were not packed ($pk); nothing was copied."
     tick "SKSE pack"
   else say "SKSE plugins: the recorded pack is of this source: nothing compiled."; fi
-  # staged from a tree at main's newest commit (never behind main), not the ready one: stage without --ready
+  # staged from the one commit this run took at its start (ARGONIA_COPY_COMMIT): a landing since is the next update's
+  export ARGONIA_COPY_COMMIT=$tip
   if [ "$rows" = skse ]; then
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --only argonia-skse && python3 infra/gpu-box/stack.py stage \
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --only argonia-skse && python3 infra/gpu-box/stack.py stage --ready \
       && python3 infra/gpu-box/stack.py push --only argonia-skse) || fail "argonia-skse could not be copied (above)."
     say "Mods: argonia-skse alone fetched, staged and pushed; the other rows not checked."
   else
-    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed && python3 infra/gpu-box/stack.py stage \
-      && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed) || fail "The mods could not be copied (above)."
+    lays_read "$rt" || rm -f "$state/update-lays"   # the archives are here now, and what they hold is known
+    (cd "$rt" && python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
     say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
     includes_said
   fi

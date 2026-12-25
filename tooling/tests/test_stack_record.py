@@ -72,6 +72,7 @@ def test_a_stage_with_no_row_to_lay_asks_for_no_part_of_the_world(tmp_path, monk
     sys.path.insert(0, str(ROOT / "infra" / "gpu-box"))
     import stack as S
     row = {"id": "a", "group": "g"}
+    monkeypatch.setattr(S, "archive_path", lambda m: tmp_path / "no-archive")
     monkeypatch.setattr(S, "MO2", tmp_path)
     monkeypatch.setattr(S, "manifest", lambda: {})
     monkeypatch.setattr(S, "chosen", lambda doc, dev: [row])
@@ -85,6 +86,43 @@ def test_a_stage_with_no_row_to_lay_asks_for_no_part_of_the_world(tmp_path, monk
     monkeypatch.setattr(S, "staged_ok", lambda *x: True)
     (tmp_path / "mods" / "gone").mkdir()
     assert S.lays(a)
+
+
+def test_a_row_only_the_game_reads_is_laid_beside_the_readers(tmp_path, monkeypatch):
+    """2026-12-25: a soundtrack and one shader include waited 590 s on a lane's furnishing run, the play machine up."""
+    import argparse
+    import json as J
+    import sys
+    import tarfile
+    import zipfile
+    sys.path.insert(0, str(ROOT / "infra" / "gpu-box"))
+    import stack as S
+    rows = [{"id": "songs", "source": {"built": "songs"}}, {"id": "shader", "source": {}, "pick": ["Shaders/Sky/Sky.hlsli"]}]
+    monkeypatch.setattr(S, "MO2", tmp_path / "mo2")
+    monkeypatch.setattr(S, "STACK", tmp_path)
+    monkeypatch.setattr(S, "manifest", lambda: {})
+    monkeypatch.setattr(S, "chosen", lambda doc, dev: rows)
+    monkeypatch.setattr(S, "archive_path", lambda m: tmp_path / m["id"])
+    monkeypatch.setattr(S, "staged_ok", lambda *x: False)
+    a = argparse.Namespace(dev=False, again=None, into=None)
+    assert S.lays(a)                                       # the archives not here: it cannot be told
+    (tmp_path / "x.wav").write_text("x")
+    with tarfile.open(tmp_path / "songs", "w") as t:
+        t.add(tmp_path / "x.wav", "music/argonia/x.wav")
+    with zipfile.ZipFile(tmp_path / "shader", "w") as z:
+        z.writestr("Shaders/Sky/Sky.hlsli", "x")
+        z.writestr("Shaders/Features/Sky.ini", "not picked")
+    assert not S.lays(a)
+    rows[1]["pick"] = ["Shaders/*"]
+    assert S.lays(a)                                       # the ini is one of the files a tool here reads
+    rows[1]["pick"] = ["Shaders/Sky/Sky.hlsli"]
+    old = tmp_path / "mo2/mods/songs/meshes/a.nif"
+    old.parent.mkdir(parents=True)
+    old.write_text("x")
+    assert S.lays(a)                                       # a model of its earlier copy goes
+    assert J.dumps(sorted(m["id"] for m in rows if S.holds_what_is_read(m, tmp_path / "mo2/mods"))) == '["songs"]'
+    sh = (ROOT / "tooling/update_play_machine.sh").read_text()
+    assert '["read"]' in sh and sh.index("stack.py fetch --owed") < sh.index('lays_read "$rt" || rm -f "$state/update-lays"')
 
 
 def test_the_update_says_it_has_mods_to_lay_until_they_are_laid():

@@ -1737,3 +1737,13 @@ def test_a_lane_check_and_a_job_of_no_measure_wait_for_memory_alone(tmp_path, mo
     assert not turn("script b long.py thorn")                              # its runs elsewhere were long
     monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "1.2")
     assert not HL._fits(d, "places lanecheck tsonac")[0] and not HL._fits(d, "script b new.py")[0]
+
+
+def test_an_update_held_by_a_reader_says_so_out_loud(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as H
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path))
+    ask = lambda t="0-1", why="the world is read by rooms tsonac pid 7; queue head x", s=600: H.loud_wait(t, "mod stage", why, s)  # noqa: E731
+    assert ask() == ""                                     # no update runs
+    (tmp_path / "play-machine-updating").write_text("")
+    assert ask() == "heavy: LOUD: the play machine is up and idle: mod stage has waited 10 minutes, the world is read by rooms tsonac pid 7"
+    assert ask(s=60) == ask(t="1-1") == ask(why="memory pressure") == ""

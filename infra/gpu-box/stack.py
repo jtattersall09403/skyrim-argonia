@@ -934,7 +934,8 @@ def cmd_plan(a):
     STACK, MO2 = stack_dirs(a)  # noqa: N806
     todo = [m for m in rows if not staged_ok(m, stage_key(m), STACK / "staged", MO2 / "mods", MO2 / "tools")]
     need = sum(stage_need(m, archive_path(m).stat().st_size) if archive_path(m).exists() else 0 for m in todo)
-    print(json.dumps({"restage": [m["id"] for m in todo], "need_bytes": need}))
+    print(json.dumps({"restage": [m["id"] for m in todo], "need_bytes": need,
+                      "read": [m["id"] for m in todo if holds_what_is_read(m, MO2 / "mods")]}))   # what readers here wait for
     return todo, need
 
 
@@ -969,10 +970,11 @@ def ready_tree(a):
 
 
 def cmd_stage(a):
-    """A stage of the build VM's own stack that has a row to lay holds the world for writing (tools/places/heavy_lock.py;
+    """A stage of the build VM's own stack that has a row to lay whose files are read here (lays) holds the world for writing (tools/places/heavy_lock.py;
     it never touches the world file: the lock keeps readers off a half-laid row); one with none asks for no part of it
     and waits on nobody (2026-12-23: the owner's update waited four minutes on a lane's reader for a three-second stage
-    that laid nothing). The profile's lists are swapped in whole either way. The shared test
+    that laid nothing), and so does one that lays only what the game alone reads (2026-12-25: a soundtrack and one shader
+    include waited 590 s, the play machine up, on a lane's furnishing run). The profile's lists are swapped in whole either way. The shared test
     reads the staged plugins and models whole, and a pass that ran while a row was half laid went red on a plugin that
     was not there (red-626dcc: bmv restaged under it). Inside a job that already holds the world (the shared test's
     own SKSE stage) its grant covers this one; a scratch stage (--into) touches nothing the test reads."""
@@ -984,13 +986,44 @@ def cmd_stage(a):
         return _stage(a)
 
 
+# what the game alone reads, no tool of this machine: a row of nothing else is laid beside the readers of the stack
+GAME_ONLY = re.compile(r"^(?:.*/)?(?:music/.+\.(?:wav|xwm)|shaders/.+\.(?:hlsl|hlsli)|skse/plugins/[^/]+\.(?:dll|pdb))$", re.I)
+
+
+def archive_names(p) -> list[str] | None:
+    """The files in an archive, "/" between folders; None when it is not held or its list cannot be read."""
+    import tarfile
+    import zipfile
+    try:
+        if tarfile.is_tarfile(p):
+            with tarfile.open(p) as t:
+                return [m.name for m in t.getmembers() if not m.isdir()]
+        with zipfile.ZipFile(p) as z:
+            return [n.replace("\\", "/") for n in z.namelist() if not n.endswith(("/", "\\"))]
+    except (OSError, zipfile.BadZipFile, tarfile.TarError):
+        return None
+
+
+def holds_what_is_read(m, mods) -> bool:
+    """Whether laying this row moves a file a tool of this machine may be reading (a plugin, a model, a sheet, a sound a
+    record names): its staged copy, which goes, or what its archive or its picked files bring. Yes where it cannot be told."""
+    was = [f.relative_to(mods / m["id"]).as_posix() for f in (mods / m["id"]).rglob("*") if f.is_file()]
+    brings = archive_names(archive_path(m))
+    if brings and m.get("pick"):
+        want = [str(x).replace("\\", "/").lower().strip("/") for x in m["pick"]]
+        brings = [n for n in brings if any(fnmatch.fnmatch("/" + n.lower(), "*/" + w) or f"/{w}/" in f"/{n.lower()}" for w in want)]
+    laid_apart = any(m.get(k) for k in ("nested", "inner_rars", "fomod", "vanilla_files", "files", "ini", "convert_le", "install"))
+    return not brings or laid_apart or any(not GAME_ONLY.match(n) for n in was + brings)
+
+
 def lays(a) -> bool:
-    """Whether this stage has a row to lay, or an old one to take away."""
+    """Whether this stage has a row to lay whose files are read here, or an old one to take away."""
     rows = chosen(manifest(), a.dev)
     ids = {m["id"] for m in rows} | {"pandora-output", LODS, ALIASES, RECOLOURS}
     gone = (MO2 / "mods").is_dir() and any(d.name not in ids for d in (MO2 / "mods").iterdir())
     return bool(getattr(a, "again", None)) or gone or any(
-        not staged_ok(m, stage_key(m), STACK / "staged", MO2 / "mods", MO2 / "tools") for m in rows)
+        not staged_ok(m, stage_key(m), STACK / "staged", MO2 / "mods", MO2 / "tools") and holds_what_is_read(m, MO2 / "mods")
+        for m in rows)
 
 
 def _stage(a):
