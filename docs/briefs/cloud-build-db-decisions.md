@@ -14,7 +14,7 @@
 
 ## Decisions
 
-1. **`frame.made(name)` makes the choice.** It returns the file under `frame.OUT` when it is there, else the small copy,
+1. **`made(name)` (tools/newworld/made.py) makes the choice.** It returns the file under `frame.OUT` when it is there, else the small copy,
    said once a file on stderr. With neither it stops with exit code 1.
 2. **`travel.py` is not among the files given, and it opens three of the nine files by itself**: the classified water's
    raster and rows under `frame.OUT`, and `cell_region.json` under `worldspaces.ROOT`, where a missing file read as "every
@@ -42,12 +42,9 @@
 
 ## Handed back
 
-- **The edit to `frame.py` makes 28 of the 41 stages of the world rebuild read as stale**, since each lists that file
-  whole among its reads. No function a stage calls has changed. The cure is outside the files given: one row a stage in
-  `newworld/sources/rebuild_same_output.jsonl` with `"read": "src:tools/newworld/frame.py"` and
-  `"was": "750e0c776556c663555c"` (the file's digest on main before this change), then `rebuild rekey` on the build
-  machine. Nothing is run or lost until then: a world rebuild runs only when the owner asks.
-- `tools/newworld/travel.py`: its four reads of `f.OUT / "water_classified..."` become `f.made(...)`, as does
+- At the merge the function went into `tools/newworld/made.py`, a file no stage of the world rebuild reads, so `frame.py`
+  is as it was and no stage reads as stale for it.
+- `tools/newworld/travel.py`: its four reads of `f.OUT / "water_classified..."` become `made(...)`, as does
   the read of `cell_region.json` in `homes`, and `build_db.load_travel` goes.
 - `tools/argonia_world/db.py`, `write_table`: the sign of a zero is better dropped there, for every writer of a table.
   The loaders that `refresh` runs alone do not pass through `build_db.save_whole`.

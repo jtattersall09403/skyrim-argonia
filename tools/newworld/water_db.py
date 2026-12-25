@@ -8,19 +8,20 @@ import json
 
 from tools.argonia_world import db
 from tools.newworld import frame as f
+from tools.newworld.made import made
 
 
 def terrain_and_water(w: db.World) -> None:
     """The terrain build's record and the water bodies (tools/newworld/terrain.py's outputs), with the owner's
     overrides of a body's kind, name and flow (newworld/sources/water_overrides.json) on top."""
-    b = json.loads(f.made("terrain/build.json").read_text())
+    b = json.loads(made("terrain/build.json").read_text())
     w.insert("terrain_build", **{k: b[k] for k in ("id", "water_level_units", "sample_units", "width", "height",
                                                   "origin_world_x", "origin_world_y", "files", "sha256", "about")})
     # this machine's own water, classified (tools/newworld/water_kinds.py: kinds, flow, owner edits applied) or, before
     # that step has run, the terrain build's bodies; the small copy only where it has neither
     wb = f.OUT / "water_bodies.json"
     if (f.OUT / "water_classified.json").exists() or not wb.exists():
-        for r in json.loads(f.made("water_classified.json").read_text()):
+        for r in json.loads(made("water_classified.json").read_text()):
             w.insert("water_body", id=r["id"], water_kind_id=r["water_kind_id"], name=r.get("name"),
                      area_m2=r["area_m2"], label_px=r["label_px"], label_py=r["label_py"], flows=bool(r["flows"]),
                      flow_toward_deg=r.get("flow_deg"), speed=r.get("speed"), downstream_id=r.get("downstream_id"),

@@ -2855,6 +2855,12 @@ def let_go() -> None:
     for o in gc.get_objects():
         if isinstance(o, functools._lru_cache_wrapper) and (getattr(o, "__module__", None) or "").startswith("tools."):
             o.cache_clear()
+    from tools.places import draft_bundle, neighbour_land
+    from tools.places.assets import resolve
+    draft_bundle._catalogue.clear()
+    neighbour_land._cache.clear()
+    meshes._RESOLVERS.clear()
+    resolve._default = None
     meshes.let_go()
 
 

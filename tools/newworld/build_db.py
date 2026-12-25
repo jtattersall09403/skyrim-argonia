@@ -4,7 +4,7 @@ Sources (all committed):
 - `newworld/sources/key.json` — the map key and the lookups;
 - the extraction: `out/newworld/symbols.json` (tools/newworld/consolidate.py), `out/newworld/cell_region.json`
   (regions.py), the rasters (raster.py), `out/newworld/roads.json` and `borders.json` (roads.py), the terrain build and
-  the classified water; in a clone with no `out/newworld`, their small copies (frame.made);
+  the classified water; in a clone with no `out/newworld`, their small copies (tools/newworld/made.py);
 - the research: `newworld/sources/research/cultures.json`, `regions/*.json` and `places/*.json`
   (written by the research passes; each record names the id it fills);
 - the danger bands, derived by tools/newworld/danger.py (cells) and place_danger.py (places, with the owner's
@@ -41,6 +41,7 @@ from tools.newworld import atmosphere
 from tools.newworld import build_keep
 from tools.newworld import danger
 from tools.newworld import discovery
+from tools.newworld.made import made
 from tools.newworld import flora
 from tools.newworld import needsdb
 from tools.newworld import frame as f
@@ -266,9 +267,9 @@ def build(derive_wealth: bool = False) -> db.World:
     """`derive_wealth`: each place's wealth derived and written (place_wealth.json) before the tables that read it, so
     one pass leaves tables and wealth level (tools/newworld/refresh.py)."""
     key = json.loads((SRC / "key.json").read_text())
-    syms = json.loads(f.made("symbols.json").read_text())
-    cell_region = {tuple(map(int, k.split(","))): v for k, v in json.loads(f.made("cell_region.json").read_text()).items()}
-    water = np.asarray(Image.open(f.made("raster/water.png")).convert("L")) > 127
+    syms = json.loads(made("symbols.json").read_text())
+    cell_region = {tuple(map(int, k.split(","))): v for k, v in json.loads(made("cell_region.json").read_text()).items()}
+    water = np.asarray(Image.open(made("raster/water.png")).convert("L")) > 127
 
     root = f.ROOT
     dbdir = root / "story" / "data" / "db"
@@ -344,7 +345,7 @@ def build(derive_wealth: bool = False) -> db.World:
         write_notes(w, "region", rid, r, source)
 
     # cells (their danger bands are set by danger.py once places and roads are in); margin cells are border scenery
-    margin = {tuple(c) for c in json.loads(f.made("margin_cells.json").read_text())}
+    margin = {tuple(c) for c in json.loads(made("margin_cells.json").read_text())}
     # land share on the map carried past its edge (terrain_beyond), so a cell past the picture reads what the
     # terrain build lays there
     cells = sorted(cell_region.items())
@@ -607,7 +608,7 @@ def load_travel(w: db.World) -> None:
     and the cells by region (which isle a place is on) under `worldspaces.ROOT`, so for this one call each is the folder
     `made` finds them in. The rows and the database's bodies number the raster: all are of one making or none is read."""
     from tools.newworld import worldspaces      # read here alone, as travel reads it
-    png, rows, cells = f.made("water_classified.png"), f.made("water_classified.json"), f.made("cell_region.json")
+    png, rows, cells = made("water_classified.png"), made("water_classified.json"), made("cell_region.json")
     if png.parent != rows.parent or (png.parent != f.OUT and (f.OUT / "water_bodies.json").exists()):
         raise SystemExit(f"{f.OUT} holds a part of this machine's water and not all of it (water_bodies.json, "
                          "water_classified.png, water_classified.json): the travel routes are never measured on a small "
@@ -622,10 +623,10 @@ def load_travel(w: db.World) -> None:
 
 def roads_and_borders(w: db.World) -> None:
     """Roads and borders from roads.py's output."""
-    water = np.asarray(Image.open(f.made("raster/water.png")).convert("L")) > 127
-    rd = json.loads(f.made("roads.json").read_text())
+    water = np.asarray(Image.open(made("raster/water.png")).convert("L")) > 127
+    rd = json.loads(made("roads.json").read_text())
     places = {(round(r.px), round(r.py)): r.id for r in w.rows("place")}
-    syms = json.loads(f.made("symbols.json").read_text())
+    syms = json.loads(made("symbols.json").read_text())
     join_dead_ends(w, rd, syms)
     links(w, rd, syms)
     for n in rd["nodes"]:
@@ -649,7 +650,7 @@ def roads_and_borders(w: db.World) -> None:
             wx, wy = f.px_to_world(x, y)
             w.insert("road_vertex", road_id=str(e["id"]), seq=i, px=round(x, 2), py=round(y, 2),
                      world_x=round(wx, 1), world_y=round(wy, 1), on_water=wet[i])
-    bd = json.loads(f.made("borders.json").read_text())
+    bd = json.loads(made("borders.json").read_text())
     w.insert("border", id="province", kind="province", about="The province border: the map's thick red dash-dot line.")
     w.insert("border", id="regions", kind="region", about="The region borders: the map's navy dash-dot lines.")
     for bid, parts in (("province", bd.get("province", [])), ("regions", bd.get("region", []))):

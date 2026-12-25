@@ -31,6 +31,7 @@ def test_water_only_rewrites_its_two_tables_and_nothing_else(tmp_path, monkeypat
 def test_the_machines_own_bodies_are_read_before_the_small_classified_water(tmp_path, monkeypatch):
     """Before this machine's water is classified, its terrain build's own bodies stand, never the small copy."""
     from tools.newworld import frame as f
+    from tools.newworld import made as M
     from tools.newworld import water_db
     out, small, rows = tmp_path / "out", tmp_path / "small", []
     tb = json.loads((REPO / "newworld/story/data/db/terrain_build.jsonl").read_text().splitlines()[0])
@@ -41,7 +42,7 @@ def test_the_machines_own_bodies_are_read_before_the_small_classified_water(tmp_
     (small / "water_classified.json").write_text(json.dumps([dict(body, id="small")]))
     monkeypatch.setattr(f, "ROOT", tmp_path)
     monkeypatch.setattr(f, "OUT", out)
-    monkeypatch.setattr(f, "SMALL", small)
+    monkeypatch.setattr(M, "SMALL", small)
 
     class Tables:
         def insert(self, table, **row):
