@@ -5,7 +5,7 @@ A fire is a base that reads as a hearth (a ring of stones, the burner ALPAFurnWo
 Campfire01LandBurning, which carries its own rocks, logs and flame); on a base with no flame of its own, the flame
 effect FXfireWithEmbersLogs01 FLAME_UP above the base; the light at the measured pair offset from the flame
 (light_pairs.json); the embers' sound at the flame. What cooks is laid the Skyrim way (`cook_fire`): the pot on its
-spit, the cooking stand, whose own ring of stones lies under the pot's bowl, with a small flame in that ring under the
+spit, the cooking stand, with Skyrim's flat cooking stone between its legs and a small flame on it under the
 bowl (Skyrim's own: CookingSpitSm01 over CookingStone01 with FXfireWithEmbersLight at 0.6, 24 over the stones, under
 the bowl of 37 of its pots), indoors and out, the cook at the pot's own furniture marker on its origin. Aboard a ship
 or a barge nothing burns, so nothing cooks there: no pot or spit of ours aboard (no ship of Skyrim's cooks below deck;
@@ -44,7 +44,7 @@ AIR = 24.0            # a fire's base this far over whatever is under it stands 
 FLAME_UP = 46.0       # the flame effect over a base with none (measured on the held cook fires: burner 58, flame 104)
 # the pot's bowl in its own frame: small cooking pots hang their bowl 46 ahead of the origin, where the cook's furniture
 # marker stands (smallcookingpot.nif, smallcookingpotnohandle.nif, largecookingpot.nif); Skyrim's cooking stones lie
-# under it (pot frame (5, 44), median of 96) and the KotM stands' stones at (5, 46)
+# under it (pot frame (5, 44), median of 96); neither KotM stand has any stone of its own, whatever its editor id says
 BOWL = (5.0, 46.0)
 BOWL_FIRE = 20.0      # a pot's flame within this of its bowl, in plan
 BOWL_UP = (5.0, 45.0) # and this far over the pot's origin (Skyrim's: 23 over it)
@@ -70,11 +70,13 @@ STAND_CLEAR = 56.0    # a person's stand (a marker, a patrol point, a work or qu
 BURNER = "King of the Murkmire.esp:1AD5CF"      # ALPAFurnWoodBurner01: argonia/clutter/burner01.nif
 FIRE = "Skyrim.esm:04318B"                      # FXfireWithEmbersLogs01
 COOK_FLAME = "Skyrim.esm:033DA9"                # FXfireWithEmbersLight: the small flame Skyrim sets in a cooking ring
-COOK_FLAME_SCALE = 0.6                          # Skyrim's, on 37 of 43 cooking stones
-COOK_FLAME_UP = 14.0                            # over the stand's origin: its ember bed 2 to 4 over the stones (12 to 15 lie within BED_GAP)
+STONES_SCALE = 0.68                             # the stone between the legs of our stand, which stand 21 and 15 out
+COOK_FLAME_SCALE = 0.41                         # Skyrim's 0.6 (37 of 43 cooking stones), as much smaller as the stone
+COOK_FLAME_UP = 16.5                            # over the stones' origin: Skyrim's 24, by the same
 EMBERS = "Skyrim.esm:0355A4"                    # FXFireEmbers02LP (sound)
-STAND = "King of the Murkmire.esp:1AD604"       # CookingStand01WithStoneArgonian: clutter/woodfires/cookingstand02.nif
-RING = re.compile(r"cookingstand01withstone|cookingstandargonian|cookingstand0[12]\.nif|cookingstone", re.I)
+STAND = "King of the Murkmire.esp:1AD604"       # CookingStand01WithStoneArgonian (cookingstand02.nif): the narrow one, iron alone
+STONES = "Skyrim.esm:1018E2"                    # CookingStone01: a flat round stone, 53 across and 24 high
+RING = re.compile(r"cookingstone", re.I)
 OPEN = re.compile(r"campfire|burner|firepit|fire ?pit", re.I)   # an open fire: never aboard
 PAIRS = Path(__file__).resolve().parents[1] / "light_pairs.json"
 
@@ -373,24 +375,25 @@ def kit_fire_faults(f: dict, live: list[dict], bases: dict, where: str = "") -> 
 
 
 def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, bases: dict, pot_base: str) -> list[dict]:
-    """The rows of one cook fire laid the Skyrim way: the cooking stand (its ring of stones under the pot's bowl) and the
+    """The rows of one cook fire laid the Skyrim way: the cooking stand and the
     pot on the same origin at `at` (x, y) on the floor `ground_z`, facing `heading` (radians, the game's Z angle), where
-    the cook stands at the pot's own furniture marker; the small flame (COOK_FLAME at COOK_FLAME_SCALE) in the ring
-    under the bowl, its light at the pair offset and the embers' sound. The pot's row comes last."""
+    the cook stands at the pot's own furniture marker; the cooking stone under the bowl and the small flame
+    (COOK_FLAME at COOK_FLAME_SCALE) on it, its light at the pair offset and the embers' sound. The pot's row comes last."""
     x, y = float(at[0]), float(at[1])
 
     def row(part: str, base: str, kind: str, pos, rot=(0.0, 0.0, 0.0)) -> dict:
         return {"id": f"{place_id}.COOKFIRE{tag}{part}", "base": base, "kind": kind,
                 "pos": [round(float(v), 2) for v in pos], "rot": [round(float(a) % (2 * math.pi), 5) for a in rot],
                 "scale": 1.0, "layer": "place", "flags": [], "seat": {"mode": "free", "dz": 0.0},
-                "why": "the cook fire, the Skyrim way: the pot on its stand over a small fire in the stand's stones",
+                "why": "the cook fire, the Skyrim way: the pot on its stand over a small fire on its cooking stone",
                 "tier": "AGENT_INVENTED"}
     pot = row("POT", pot_base, "furniture", (x, y, ground_z), (0.0, 0.0, heading))
     fx, fy = bowl(pot)
     fz = ground_z + COOK_FLAME_UP
     rows = [row("STAND", STAND, "clutter", (x, y, ground_z), (0.0, 0.0, heading)),
+            row("STONES", STONES, "static", (fx, fy, ground_z)),
             row("FIRE", COOK_FLAME, "other", (fx, fy, fz))]   # an effect, no solid: it burns under the pot
-    rows[-1]["scale"] = COOK_FLAME_SCALE
+    rows[-1]["scale"], rows[-2]["scale"] = COOK_FLAME_SCALE, STONES_SCALE
     pair = light_pair(COOK_FLAME) or light_pair(FIRE)
     if pair:
         rows.append(row("LIGHT", pair[0], "light", (fx + pair[1][0], fy + pair[1][1], fz + pair[1][2])))

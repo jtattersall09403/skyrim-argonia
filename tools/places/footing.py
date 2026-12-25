@@ -175,6 +175,25 @@ def _seamed(x: float, y: float, z: float, posed: list) -> str | None:
     return None
 
 
+PAVED = 48.0        # how far under a kit's paving a foot may end and be hidden by it: the paving's own stone and a tread
+
+
+def _paved(x: float, y: float, z: float, own: tuple, posed: list) -> bool:
+    """Whether a foot at (x, y, z) ends under floor on every side: at each of eight spots about it a surface of its own
+    piece or of the kit's others lies over it within PAVED, three of the eight or more the others' (a house set into its
+    terrace's paving, whose skirt no eye reaches; a house over the open has none beyond its own edge)."""
+    theirs = 0
+    for a, b in ((24, 0), (-24, 0), (0, 24), (0, -24), (24, 24), (24, -24), (-24, 24), (-24, -24)):
+        t = _below(x + a, y + b, z + PAVED, posed)[0]
+        if t is not None and t > z:
+            theirs += 1
+            continue
+        m = _below(x + a, y + b, z + PAVED, [own])[0]
+        if m is None or m <= z:
+            return False
+    return theirs >= 3
+
+
 def _of_kit(p: dict) -> bool:
     from tools.places import kit_intake
     global _KIT
@@ -257,7 +276,8 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                 by = _held(x, y, z, near)   # each leg on its own: on or in a standing mesh
                 by = by if standing(by) else None
                 if by is None and _of_kit(p):
-                    by = _seamed(x, y, z, [(i, o) for i, o in others(x, y, z, p["id"], SEAM) if _of_kit(at[i])])
+                    kits = [(i, o) for i, o in others(x, y, z, p["id"], SEAM) if _of_kit(at[i])]
+                    by = _seamed(x, y, z, kits) or ("paving" if _paved(x, y, z, (p["id"], S), kits) else None)
                 if raw:
                     out.append(dict(row, sample="float", held_by=by))
                 elif by is None:

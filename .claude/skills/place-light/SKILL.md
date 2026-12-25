@@ -161,11 +161,11 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
 - **What cooks, the Skyrim way.** A pot hangs over its own fire, never beside one: Skyrim hangs it on its spit over a
-  small fire in a ring of stones under the pot's bowl (CookingSpitSm01 over CookingStone01, `FXfireWithEmbersLight` at
+  small fire on a flat stone under the pot's bowl (CookingSpitSm01 over CookingStone01, `FXfireWithEmbersLight` at
   0.6, 24 over the stones, under the bowl of 37 of its pots), indoors and out, often beside the camp's big fire or a
-  hall's fireplace; a fire spit stands over its camp fire. Ours is the same with the Argonian stand, whose own stones lie
-  under the bowl: `fires.cook_fire` lays the stand and the pot on one origin, the spot where the cook stands (the pot's
-  furniture marker is its origin, facing the bowl 46 ahead, entered from behind), and the small flame in the stones
+  hall's fireplace; a fire spit stands over its camp fire. Ours is the same with the narrow Argonian stand over the same CookingStone01, at
+  0.68 so that the stone lies between the stand's legs (the stand is iron alone, whatever its editor id says): `fires.cook_fire` lays the stand and the pot on one origin, the spot where the cook stands (the pot's
+  furniture marker is its origin, facing the bowl 46 ahead, entered from behind), and the small flame on the stone
   under the bowl with its light and embers. A cook's work stop is the pot itself (`at.ref`), so she stands at its
   marker and stirs. A pot with nothing burning under its bowl is wrong everywhere: stood by a burner, an oven or a
   camp fire, or with no fire at all.

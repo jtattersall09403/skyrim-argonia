@@ -15,6 +15,7 @@ BASES = {fires.BURNER: {"edid": "ALPAFurnWoodBurner01", "model": "burner.nif",
          "Skyrim.esm:0AF8BA": {"edid": "LightCampFire01"},
          fires.STAND: {"edid": "CookingStand01WithStoneArgonian", "model": "stand.nif",
                        "bounds": [[-16.2, 28.7, 0.0], [26.1, 64.0, 67.2]]},
+         fires.STONES: {"edid": "CookingStone01", "model": "stones.nif", "bounds": [[-26, -25, 0], [27, 27, 24]]},
          "pot": {"edid": "CraftingCookingPotSmNoHandleArgonian", "model": "pot.nif",
                  "bounds": [[-13.2, 28.0, 42.4], [22.7, 64.5, 59.0]]},
          "deck": {"edid": "MurkmirePlatformBase03", "model": "deck.nif"}}
@@ -30,18 +31,20 @@ def row(rid, base, pos, kind="clutter", rot=(0, 0, 0)):
 
 
 def test_the_cook_fire_is_laid_whole_and_passes_its_own_check(monkeypatch):
-    """The Skyrim way: the stand and the pot on one origin, where the cook stands, the small flame in the stand's stones
-    under the pot's bowl."""
+    """The Skyrim way: the stand and the pot on one origin, where the cook stands, the small flame on its cooking stone
+    under the pot's bowl; without the stone it burns on the bare floor and fails."""
     monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: None)
     rows = fires.cook_fire("p", "1", (1000.0, 2000.0), 0.0, 0.7, BASES, "pot")
     by = {r["id"].split("COOKFIRE1")[1]: r for r in rows}
-    assert set(by) == {"FIRE", "EMBERS", "STAND", "POT"} | ({"LIGHT"} if "LIGHT" in by else set())
+    assert set(by) == {"FIRE", "EMBERS", "STAND", "STONES", "POT"} | ({"LIGHT"} if "LIGHT" in by else set())
     assert rows[-1] is by["POT"]
     assert by["POT"]["pos"] == by["STAND"]["pos"] == [1000.0, 2000.0, 0.0] and by["POT"]["rot"] == by["STAND"]["rot"]
     assert math.dist(by["FIRE"]["pos"][:2], fires.bowl(by["POT"])) < 0.01               # under the bowl
     assert (by["FIRE"]["pos"][2], by["FIRE"]["scale"]) == (fires.COOK_FLAME_UP, fires.COOK_FLAME_SCALE)
     assert fires.faults(rows, BASES, Flat()) == []
     assert fires.faults(rows, BASES, None, room="R") == []                             # indoors the same
+    assert by["STONES"]["pos"][:2] == by["FIRE"]["pos"][:2]
+    assert any("a flame with no hearth" in f for f in fires.faults([r for r in rows if r is not by["STONES"]], BASES, Flat()))
 
 
 def test_the_check_fails_each_way_a_fire_goes_wrong(monkeypatch):
@@ -73,7 +76,7 @@ def test_an_added_cook_pot_lays_its_own_fire_where_it_was_put(monkeypatch):
     pot = row("p.POT", "pot", (150, 0, 0), "furniture", rot=(0, 0, 1.2))
     st = SimpleNamespace(place_id="p", ext=[pot], bases=dict(BASES), G=Flat())
     laid = stages.cook_fire_under(st, pot, {"id": "p.cook"})
-    assert all(any(i == f"p.COOKFIRECOOK{part}" for i in laid) for part in ("STAND", "FIRE", "EMBERS"))
+    assert all(any(i == f"p.COOKFIRECOOK{part}" for i in laid) for part in ("STAND", "STONES", "FIRE", "EMBERS"))
     assert pot["pos"] == [150.0, 0.0, 0.0] and abs(pot["rot"][2] - 1.2) < 1e-4
     assert fires.faults(st.ext, st.bases, st.G) == []
 

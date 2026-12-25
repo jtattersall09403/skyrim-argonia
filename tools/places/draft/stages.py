@@ -859,10 +859,10 @@ def stations(st: Standing, log=print) -> None:
 
 def cook_fire_under(st: Standing, pot: dict, owner: dict) -> list[str]:
     """An added cook pot outdoors is laid the Skyrim way where it was put (tools/places/draft/fires.py): on its stand,
-    over a small fire in the stand's stones under its bowl, facing as it was given. Returns the ids of the rows laid
+    over a small fire on its cooking stone under its bowl, facing as it was given. Returns the ids of the rows laid
     beside the pot."""
     from tools.places.draft import fires
-    st.bases.update(io.catalogue_bases({fires.COOK_FLAME, fires.EMBERS, fires.STAND} - set(st.bases)))
+    st.bases.update(io.catalogue_bases({fires.COOK_FLAME, fires.EMBERS, fires.STAND, fires.STONES} - set(st.bases)))
     heading = float((pot.get("rot") or [0, 0, 0])[2])
     g = st.G.height(pot["pos"][0], pot["pos"][1])
     rows = fires.cook_fire(st.place_id, owner["id"].split(".")[-1].upper(), pot["pos"],

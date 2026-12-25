@@ -477,6 +477,21 @@ def test_a_kits_skirt_behind_its_terrace_wall_is_held(monkeypatch):
     assert footing._seamed(52, 0, 333, [("w", Wall())]) == "w" and footing._seamed(-60, 0, 333, [("w", Wall())]) is None
 
 
+def test_a_kits_foot_under_paving_on_every_side_is_hidden_and_one_at_an_open_edge_is_not(monkeypatch):
+    from tools.places import footing
+    floors = {"terrace": lambda x, y: 368.0 if y < 10 else None, "house": lambda x, y: 368.0 if y > -10 else None}
+
+    def below(x, y, z, posed):
+        got = [f(x, y) for _i, f in posed if f(x, y) is not None and f(x, y) <= z]
+        return (max(got), "it") if got else (None, None)
+    monkeypatch.setattr(footing, "_below", below)
+    house, terrace = ("house", floors["house"]), ("terrace", floors["terrace"])
+    assert footing._paved(0, 0, 333, house, [terrace])
+    assert not footing._paved(0, 0, 333, house, [])            # over the open beyond its own edge
+    assert not footing._paved(0, 100, 333, house, [terrace])   # under its own floor alone
+    assert not footing._paved(0, 0, 200, house, [terrace])     # far under the paving
+
+
 def test_a_stalls_hours_run_from_its_first_stop_to_its_last():
     from tools.places import people
     day = [{"start": 7, "hours": 5, "kind": "work"}, {"start": 12, "hours": 1, "kind": "eat"}, {"start": 13, "hours": 6, "kind": "work"}]
