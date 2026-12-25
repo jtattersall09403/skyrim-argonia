@@ -1417,3 +1417,4 @@
 {"item": "ask:chat-1224-hanging-pot:landed", "state": "done", "evidence": "620c59769: Placing: a pot on the bar of a kit's own hearth is held", "at": "2026-12-25T13:33:24Z"}
 {"item": "ask:i131-roads-kit-method:landed", "state": "start", "by": "lead 062e8110: the one world run, after Thorn and Fort Thornmoth land (roads-131-stale.md line 143)", "evidence": "lead 062e8110: the one world run, after Thorn and Fort Thornmoth land (roads-131-stale.md line 143)", "at": "2026-12-25T15:30:31Z"}
 {"item": "ask:i131-7:landed", "state": "start", "by": "lead 062e8110: walk steps, waits on a walk session he asks for", "evidence": "lead 062e8110: walk steps, waits on a walk session he asks for", "at": "2026-12-25T15:30:43Z"}
+{"item": "ask:i131-24:landed", "state": "start", "by": "lead 062e8110: in-game grass trial, waits on a walk session he asks for", "evidence": "lead 062e8110: in-game grass trial, waits on a walk session he asks for", "at": "2026-12-25T15:30:59Z"}
