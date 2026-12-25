@@ -281,6 +281,20 @@ def test_a_spare_key_lies_in_a_container_beside_its_keeper_s():
         assert lies == (not bad) and len(out.get("spares", [])) == (not bad)
 
 
+def test_a_spare_key_opens_a_door_the_place_keys_by_hand():
+    P, S, people, st = place()
+    door = {"id": "gate", "fk": "X.esm:0000D0", "base": "X.esm:0000D1", "space": "house", "lock": {"level": "Adept"},
+            "key": {"name": "Store Key", "person": "t.head"}}
+    S["refs"].append(door)
+    S["by_id"]["X.esm:000009"]["spare_key"] = {"space": "house", "ref": "gate"}
+    rec, problems = Rec(), []
+    sig = rec.sig
+    rec.sig = lambda b: "DOOR" if b == "X.esm:0000D1" else sig(b)
+    out = stockplan.plan(P, S, people, Ids(), problems.append, [], st=st, rec=rec)
+    assert not [p for p in problems if "spare key" in p], problems
+    assert {"item": door["lock"]["key"], "count": 1} in out["containers"][0]["items"]
+
+
 def test_a_key_with_an_unknown_holder_is_a_problem():
     _out, _S, _people, problems = _keyed(holder_person_id="t.nobody", space_id=None)
     assert problems and "no person" in problems[0]

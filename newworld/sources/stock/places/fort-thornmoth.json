@@ -1,6 +1,6 @@
 {
  "place_id": "fort-thornmoth",
- "about": "fort-thornmoth's stock: the possessions derived by `python -m tools.places stock derive fort-thornmoth` from the cast, the sellers' lists authored by hand to their gives, their trades and where the goods come from; the containers' contents wait for the kit's intake.",
+ "about": "fort-thornmoth's stock: the possessions derived by `python -m tools.places stock derive fort-thornmoth` from the cast; the seller's list, the soldiers' chests, the captain's chest and the locked store authored by hand to the gives, the trades and what the people source says of each; the other containers from the furnishing's own words.",
  "facts": {
   "wealth": "P2",
   "ceiling": "T2",
@@ -46,16 +46,25 @@
    "gold": 0,
    "items": [
     {
+     "item": "Skyrim.esm:0318EC",
+     "count": 1,
+     "why": "the lamp for the window"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches, dipped in the oil"
+    },
+    {
      "item": "Skyrim.esm:03EAE4",
      "count": 1,
-     "why": "a mage's draught"
+     "why": "a strong draught bought from a passing mage"
     }
    ],
    "lock": "Apprentice",
    "owner_household": "fort-thornmoth.household.MothCaptain",
    "why": "a lamp for the window, oil, and a key that is not on the list: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9"
    ],
    "key": {
@@ -160,25 +169,35 @@
    "kind": "chest",
    "security": "S3",
    "tier": "T2",
-   "gold": 40,
+   "gold": 20,
    "items": [
     {
      "item": "Skyrim.esm:0D8E3F",
-     "count": 3,
+     "count": 2,
      "why": "moon sugar taken from smugglers on the toll road"
     },
     {
-     "item": "Skyrim.esm:013790",
+     "item": "Skyrim.esm:057A7A",
+     "count": 2,
+     "why": "skooma from the same cart"
+    },
+    {
+     "item": "Skyrim.esm:05ACE3",
      "count": 1,
-     "why": "taken off somebody"
+     "why": "a bar of silver found under the sugar"
     }
    ],
    "lock": "Adept",
    "owner_faction": "fort-thornmoth.town",
    "why": "what was taken from smugglers on the toll road: moon sugar and silver: best tier T2, behind an Adept lock (S3)",
    "cites": [
-    "fill:words"
-   ]
+    "place_give:fort-thornmoth/5"
+   ],
+   "key": {
+    "name": "Evidence Chest Key",
+    "person": "fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ",
+    "why": "the keys of the locked store are his"
+   }
   },
   {
    "ref": "LAY4BA86641D7PLACE",
@@ -208,11 +227,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:57AA3C",
+     "count": 1,
+     "why": "the knife he carves with"
+    },
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 1,
+     "why": "the wood for the next carving"
+    }
+   ],
    "owner_household": "fort-thornmoth.household.MothBarracks",
    "why": "Kaz-Deeh's: a carving of the hive tower, half done, and the knife: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.CCDE8EJK71FSYXB78XCTBYKKJH"
    ]
   },
@@ -220,16 +249,28 @@
    "ref": "LAY646CF044EAPLACE",
    "space": "MothBarracks",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
+   "security": "S2",
+   "tier": "T2",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:01243C",
+     "count": 1,
+     "why": "a grandparent's Legion helmet, oiled",
+     "exception": "an heirloom from the Legion's years at this fort, worn by a grandparent: the ref's own words"
+    }
+   ],
    "owner_household": "fort-thornmoth.household.MothBarracks",
-   "why": "Marcella Neeth's: a grandparent's Legion helmet, oiled: best tier T1, owned and unlocked (S1)",
+   "why": "Marcella Neeth's: a grandparent's Legion helmet, oiled: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X"
-   ]
+   ],
+   "lock": "Apprentice",
+   "key": {
+    "name": "Chest Key",
+    "person": "fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X",
+    "why": "she keeps her grandparent's helmet locked up"
+   }
   },
   {
    "ref": "LAYFBE59761E2PLACE",
@@ -240,20 +281,14 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:034D22",
+     "item": "Skyrim.esm:034CDF",
      "count": 3,
-     "why": "garlic, kept dry"
-    },
-    {
-     "item": "Skyrim.esm:0669A5",
-     "count": 2,
-     "why": "leeks"
+     "why": "salt in twists, each from a different boat"
     }
    ],
    "owner_household": "fort-thornmoth.household.MothBarracks",
    "why": "Ozrik-Jei's: salt samples in twists, each from a different boat: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.K4AE3KR8KAG210JNQQWN5VT303"
    ]
   },
@@ -285,11 +320,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "line for the hooks"
+    },
+    {
+     "item": "King of the Murkmire.esp:9849BB",
+     "count": 1,
+     "why": "the book nobody has seen her read"
+    }
+   ],
    "owner_household": "fort-thornmoth.household.MothBarracks",
    "why": "Ulu-Meesh's: fish hooks and a line, and a book nobody has seen read: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.5XVFTKQV2JEJM8FW9M984QAAWH"
    ]
   },
@@ -387,11 +432,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 2,
+     "why": "iron put by for mending"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "leather strips for straps"
+    }
+   ],
    "owner_household": "fort-thornmoth.household.MothArms",
    "why": "it shows whose room this is: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ"
    ]
   },
@@ -425,20 +480,15 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:0669A5",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
+     "item": "Skyrim.esm:04B0BA",
+     "count": 4,
+     "why": "grain for the gaoler's ducks"
     }
    ],
    "owner_faction": "fort-thornmoth.town",
    "why": "duck feed: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:fort-thornmoth/people"
    ]
   },
   {
@@ -490,20 +540,14 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:0669A5",
+     "item": "Skyrim.esm:0B08C5",
      "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
+     "why": "wax for the candles"
     }
    ],
    "owner_household": "fort-thornmoth.household.MothCaptain",
    "why": "candles, under the stair: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9"
    ]
   },
@@ -514,22 +558,10 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
+   "items": [],
    "owner_household": "fort-thornmoth.household.MothCaptain",
    "why": "stones for the slot over the gate: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9"
    ]
   },
@@ -540,11 +572,21 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 3,
+     "why": "taken off a thief"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "bread for the prisoner's supper"
+    }
+   ],
    "owner_household": "fort-thornmoth.household.MothBarracks",
    "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
     "person:fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH"
    ]
   },

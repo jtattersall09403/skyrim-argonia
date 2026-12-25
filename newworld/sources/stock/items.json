@@ -18488,6 +18488,24 @@
    "never": false
   },
   {
+   "id": "Skyrim.esm:034CDF",
+   "form_key": "034CDF:Skyrim.esm",
+   "plugin": "Skyrim.esm",
+   "edid": "SaltPile",
+   "name": null,
+   "record": "INGR",
+   "item_kind_id": "ingredient",
+   "value": 2,
+   "material": null,
+   "material_id": null,
+   "power_kind": null,
+   "power": null,
+   "stock_tier_id": "T1",
+   "enchanted": false,
+   "significant": false,
+   "never": false
+  },
+  {
    "id": "Skyrim.esm:034D22",
    "form_key": "034D22:Skyrim.esm",
    "plugin": "Skyrim.esm",
