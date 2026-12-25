@@ -30,6 +30,8 @@ def room_words(furnish: dict, record: dict, parts, pieces: dict, roles: dict, go
     places, walls = ids | set(parts), {q["use"] for q in record.get("walls") or []}
     piece = {r["id"]: pieces.get(r.get("piece")) for r in rows}
     trades = [goods["trades"].get(n) or {} for n in record.get("serves") or []]
+    if record.get("outdoors"):          # the run stops at the first of them
+        out += [f"{q.get('who', '?')}: no place is said for him: give `at` or `spot` in room.json" for q in record.get("people") or [] if not (q.get("at") or q.get("spot"))]
     for r in rows:
         w = r.get("put") or {}
         if r.get("role") != "goods" and r.get("piece") not in pieces and not r.get("made"):

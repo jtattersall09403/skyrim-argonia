@@ -1,0 +1,4003 @@
+{
+ "save_id": "agent-20261225T033835",
+ "place_id": "fort-thornmoth",
+ "name": "the kit builder's own furniture for the rebuilt fort's rooms",
+ "at": "2026-12-25T03:38:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5559C39D79PLACE",
+    "base": "ArgoniaOwn.esp:0F60C9",
+    "kind": "static",
+    "pos": [
+     -140.7,
+     -182.0,
+     0.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Legion short swords behind a locked bar; an empty notch is one sold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY71A2C4DBB4PLACE",
+    "base": "ArgoniaOwn.esp:0F60C9",
+    "kind": "static",
+    "pos": [
+     -264.6,
+     -188.3,
+     0.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second rack, not so well kept",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA3DA36CB89PLACE",
+    "base": "ArgoniaOwn.esp:0F60B1",
+    "kind": "static",
+    "pos": [
+     -341.6,
+     -183.4,
+     -0.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the best coat left, set where the lamp falls on it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY20D5BE6B46PLACE",
+    "base": "ArgoniaOwn.esp:0F60C1",
+    "kind": "static",
+    "pos": [
+     -376.07,
+     -90.0,
+     0.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "helmets, straps and arrow heads by number",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8BA1001CA9PLACE",
+    "base": "ArgoniaOwn.esp:0F60BF",
+    "kind": "static",
+    "pos": [
+     -338.09,
+     157.35,
+     0.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Legion rope, still in the coils it was sent in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBF9A563156PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -91.0,
+     -38.47,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil for the blades",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2AD15031FEPLACE",
+    "base": "ArgoniaOwn.esp:0F60C4",
+    "kind": "furniture",
+    "pos": [
+     -94.51,
+     24.5,
+     0.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for whoever waits to be served",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8367C2138EPLACE",
+    "base": "ArgoniaOwn.esp:0F60C0",
+    "kind": "static",
+    "pos": [
+     -217.01,
+     55.3,
+     -0.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "buyers stand on it; the flags are cold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA43D9B2B8PLACE",
+    "base": "ArgoniaOwn.esp:0F60C6",
+    "kind": "static",
+    "pos": [
+     106.85,
+     173.15,
+     1.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "straps cut and hilts bound, under the window",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEDF8305514PLACE",
+    "base": "ArgoniaOwn.esp:0F60C1",
+    "kind": "static",
+    "pos": [
+     100.5,
+     -187.07,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stores counted in the Legion's day and never since",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY91699F55C8PLACE",
+    "base": "ArgoniaOwn.esp:0F60C8",
+    "kind": "static",
+    "pos": [
+     210.0,
+     -187.72,
+     0.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "spears that have been mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBDCA29576CPLACE",
+    "base": "ArgoniaOwn.esp:0F60C8",
+    "kind": "static",
+    "pos": [
+     303.8,
+     -187.72,
+     0.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the long ones are for boar",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4EC362B897PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     178.52,
+     -79.72,
+     0.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "arrow shafts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA344C88490PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     176.42,
+     -31.42,
+     0.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "arrow shafts, a second crate the book does not show",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAB04AD016FPLACE",
+    "base": "ArgoniaOwn.esp:0F60BF",
+    "kind": "static",
+    "pos": [
+     234.65,
+     -51.79,
+     0.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "more of the rope",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE2721835E5PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     359.83,
+     -66.5,
+     0.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lamp oil, under the stair",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8CF6157BAPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     357.01,
+     -107.71,
+     0.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "rags for the blades",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY19EAFAB499PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     364.01,
+     -146.21,
+     0.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "more rags",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY664811210APLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     373.1,
+     -182.0,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "broken buckles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD95DBF4D5DPLACE",
+    "base": "ArgoniaOwn.esp:0F60C2",
+    "kind": "static",
+    "pos": [
+     40.71,
+     -0.77,
+     33.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "halters and belts, on hooks made good with bone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCF51AEF83CPLACE",
+    "base": "Skyrim.esm:06E9C2",
+    "kind": "furniture",
+    "pos": [
+     207.5,
+     103.25,
+     231.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a grindstone by the light: whoever buys a blade may put an edge on it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4F0D42F2E6PLACE",
+    "base": "ArgoniaOwn.esp:0F60B5",
+    "kind": "furniture",
+    "pos": [
+     77.0,
+     -114.67,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Legion bunk, made as if it were inspected",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3D5E54898DPLACE",
+    "base": "ArgoniaOwn.esp:0F60B6",
+    "kind": "container",
+    "pos": [
+     206.5,
+     -175.69,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "coin and clothes; the lock is new, and the quartermaster has the one key",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8F8E741421PLACE",
+    "base": "ArgoniaOwn.esp:0F60B7",
+    "kind": "static",
+    "pos": [
+     248.05,
+     175.0,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the issue book, ten years back: the numbers do not agree with the racks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC1029B0D73PLACE",
+    "base": "ArgoniaOwn.esp:0F60C0",
+    "kind": "static",
+    "pos": [
+     160.3,
+     -102.91,
+     229.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beside the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY584C7A6871PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     293.87,
+     -174.91,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ash from the east, kept shut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4DA0E20585PLACE",
+    "base": "ArgoniaOwn.esp:0F60B8",
+    "kind": "static",
+    "pos": [
+     391.51,
+     -3.57,
+     271.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a length of green over the draught",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB4377ABE0PLACE",
+    "base": "ArgoniaOwn.esp:0F60C5",
+    "kind": "static",
+    "pos": [
+     45.78,
+     70.91,
+     321.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what he brought with him",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64F6A45396PLACE",
+    "base": "Dragonborn.esm:03A609",
+    "kind": "container",
+    "pos": [
+     -94.71,
+     172.29,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFC9C1434DBPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -374.43,
+     96.45,
+     0.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY13047A62BBPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -375.02,
+     52.01,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY768607EBA2PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     56.23,
+     15.55,
+     0.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46F0964774PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     56.17,
+     -20.48,
+     0.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY84A8533567PLACE",
+    "base": "ArgoniaOwn.esp:0F70A3",
+    "kind": "static",
+    "pos": [
+     -111.02,
+     205.03,
+     89.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY601B540CAAPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -387.87,
+     -184.3,
+     102.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.66942
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC019C2EC90PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -379.47,
+     -177.3,
+     102.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF54B0B4E15PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -387.87,
+     185.3,
+     102.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.66195
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY645F34CB7FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:113E11",
+    "kind": "clutter",
+    "pos": [
+     -371.66,
+     183.06,
+     102.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.64079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBD78FD36F6PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -40.67,
+     -184.3,
+     102.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96589
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED913E6BB6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:113E11",
+    "kind": "clutter",
+    "pos": [
+     -54.51,
+     -187.35,
+     102.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY501D294CFBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:113E11",
+    "kind": "clutter",
+    "pos": [
+     -46.47,
+     180.98,
+     102.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58904
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8C5AB39BEPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     -58.87,
+     193.7,
+     102.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.52904
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAC2A925148PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     59.42,
+     -21.01,
+     249.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15521
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E0C8073FDPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -366.88,
+     -93.65,
+     124.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.89837
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "gloves, a belt, a hinge and nails sorted into jars",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32801EE6AAPLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     104.51,
+     175.84,
+     62.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44974
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hammer, a knife and thongs of hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY296361EFB6PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     77.91,
+     176.54,
+     62.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.21943
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hammer, a knife and thongs of hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAF0998B693PLACE",
+    "base": "Skyrim.esm:05CAE0",
+    "kind": "clutter",
+    "pos": [
+     155.4,
+     180.69,
+     62.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8494
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hammer, a knife and thongs of hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY06B017C3BFPLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     163.03,
+     169.65,
+     62.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hammer, a knife and thongs of hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY01965DEB9FPLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     100.07,
+     175.51,
+     62.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06962
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hammer, a knife and thongs of hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE7A67067ADPLACE",
+    "base": "Skyrim.esm:05CAE0",
+    "kind": "clutter",
+    "pos": [
+     117.03,
+     190.42,
+     61.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a hammer, a knife and thongs of hide",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY80DFAFFCE4PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     249.69,
+     191.1,
+     314.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33282
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the issue book, an invoice with a name scratched out, a quill",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE66D62D297PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     239.18,
+     188.99,
+     314.34
+    ],
+    "rot": [
+     1.61534,
+     1.35753,
+     0.05331
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the issue book, an invoice with a name scratched out, a quill",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC2BFF464D5PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     276.3,
+     195.32,
+     314.3
+    ],
+    "rot": [
+     1.61632,
+     4.92101,
+     6.24843
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the issue book, an invoice with a name scratched out, a quill",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY799633F581PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     42.03,
+     66.14,
+     345.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.12815
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, an urn no bigger than a fist, a book of the east",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD64E24BEEFPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     45.5,
+     53.55,
+     343.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.24207
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, an urn no bigger than a fist, a book of the east",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7734F447FEPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     43.4,
+     77.35,
+     348.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.77984
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, an urn no bigger than a fist, a book of the east",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2854C048CFPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     52.19,
+     16.45,
+     1.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.1655
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA0766AB189PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     55.73,
+     23.2,
+     4.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29935
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4A17A25374PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     52.72,
+     16.41,
+     17.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.64615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5A82926519PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     49.94,
+     -23.16,
+     1.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.31272
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY33784F62CAPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     51.27,
+     -22.43,
+     17.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.08884
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY459A44218FPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     61.29,
+     -20.43,
+     1.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00102
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY969EC3FE39PLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     60.51,
+     -19.51,
+     18.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48815
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7B4B4E67C6PLACE",
+    "base": "Skyrim.esm:05ACE4",
+    "kind": "clutter",
+    "pos": [
+     -121.52,
+     197.19,
+     109.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37155
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for sale",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8144922E76PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     57.1,
+     -19.98,
+     234.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.54724
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA78DE7261PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     57.12,
+     -16.11,
+     237.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10287
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY76F3FE585BPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     55.53,
+     -21.77,
+     241.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.17522
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothArms",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4F36BB0DB8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     56.65,
+     -20.63,
+     247.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.39822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothArms",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY82B4DC1B09PLACE",
+    "base": "Skyrim.esm:0AAA35",
+    "kind": "clutter",
+    "pos": [
+     -271.9,
+     57.73,
+     32.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the shield is learnt against it before it is learnt against a person",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1B9F2B8A65PLACE",
+    "base": "ArgoniaOwn.esp:0F60C9",
+    "kind": "static",
+    "pos": [
+     -143.5,
+     184.1,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "blunt swords for the lesson",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32EDC9EFD1PLACE",
+    "base": "ArgoniaOwn.esp:0F60B1",
+    "kind": "static",
+    "pos": [
+     -365.4,
+     91.0,
+     -0.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the captain's own coat, from when it fitted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY157FEBBC20PLACE",
+    "base": "ArgoniaOwn.esp:0F60B2",
+    "kind": "furniture",
+    "pos": [
+     -376.6,
+     -100.8,
+     1.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for whoever has been knocked down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3F4F5CD75APLACE",
+    "base": "ArgoniaOwn.esp:0F60C8",
+    "kind": "static",
+    "pos": [
+     -290.5,
+     187.72,
+     0.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "staves, not spears: the points are off",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC05196C785PLACE",
+    "base": "ArgoniaOwn.esp:0F60B7",
+    "kind": "static",
+    "pos": [
+     208.15,
+     175.0,
+     0.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the roster, the pay book and an old handbook, open at the shield",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBABCBDA218PLACE",
+    "base": "ArgoniaOwn.esp:0F60B6",
+    "kind": "container",
+    "pos": [
+     302.4,
+     183.39,
+     0.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the pay of nine; the captain has the one key, and counts it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4F975275CPLACE",
+    "base": "ArgoniaOwn.esp:0F60C1",
+    "kind": "static",
+    "pos": [
+     96.2,
+     186.37,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "books of drill and of law, a helmet, a jug",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEAED775216PLACE",
+    "base": "ArgoniaOwn.esp:0F60C3",
+    "kind": "static",
+    "pos": [
+     61.6,
+     0.68,
+     0.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "supper for one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3C8F8ADAFBPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     94.5,
+     -175.03,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92A152693BPLACE",
+    "base": "ArgoniaOwn.esp:0F60C0",
+    "kind": "static",
+    "pos": [
+     202.31,
+     94.5,
+     -0.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "under the desk, worn by pacing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY524593A81EPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     362.63,
+     66.5,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "candles, under the stair",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6EDD87213APLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     355.6,
+     112.0,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shirts to be mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8FEF729AD7PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     360.52,
+     164.58,
+     0.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his books that never had a shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCAD32F2F61PLACE",
+    "base": "ArgoniaOwn.esp:0F60B4",
+    "kind": "furniture",
+    "pos": [
+     78.4,
+     -117.47,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "made, and not slept in this year",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY239C167D4CPLACE",
+    "base": "ArgoniaOwn.esp:0F60B6",
+    "kind": "container",
+    "pos": [
+     178.5,
+     -177.79,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small clothes, folded, with bog myrtle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8D3EFE14BEPLACE",
+    "base": "ArgoniaOwn.esp:0F60C3",
+    "kind": "static",
+    "pos": [
+     242.18,
+     170.8,
+     231.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters from Thorn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F4BA85AAAPLACE",
+    "base": "ArgoniaOwn.esp:0F60B8",
+    "kind": "static",
+    "pos": [
+     38.36,
+     -36.47,
+     271.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a coverlet hung to keep it from the damp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY981BC1CFEDPLACE",
+    "base": "ArgoniaOwn.esp:0F60C5",
+    "kind": "static",
+    "pos": [
+     45.78,
+     64.54,
+     318.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a child's things",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCCF8DDA47FPLACE",
+    "base": "ArgoniaOwn.esp:0F60C0",
+    "kind": "static",
+    "pos": [
+     177.8,
+     -84.71,
+     229.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "beside the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY65644E4EE6PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     255.37,
+     -174.91,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dried reed flowers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32A7B15E69PLACE",
+    "base": "ArgoniaOwn.esp:0F60C2",
+    "kind": "static",
+    "pos": [
+     37.84,
+     175.77,
+     264.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a halter, and a hood too small for anyone here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY84BE0AEBC7PLACE",
+    "base": "ArgoniaOwn.esp:0F60BB",
+    "kind": "container",
+    "pos": [
+     58.25,
+     120.4,
+     231.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a child's clothes, outgrown",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0E6D6E3E4EPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     64.4,
+     66.5,
+     249.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "mending never taken up again",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYACB6E9E2C6PLACE",
+    "base": "ArgoniaOwn.esp:0F60C3",
+    "kind": "static",
+    "pos": [
+     165.18,
+     174.3,
+     231.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a basin and a jug, filled every morning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY111E5B6532PLACE",
+    "base": "ArgoniaOwn.esp:0F60C3",
+    "kind": "static",
+    "pos": [
+     214.18,
+     52.5,
+     231.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where mending is done, in the light of both windows",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY68B42D01B1PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     278.6,
+     43.4,
+     249.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "mending, with the needle in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89AC638E43PLACE",
+    "base": "ArgoniaOwn.esp:0F60B3",
+    "kind": "furniture",
+    "pos": [
+     686.0,
+     -88.33,
+     346.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the captain lies here and hears the carts under the floor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY616E85E11CPLACE",
+    "base": "ArgoniaOwn.esp:0F60BB",
+    "kind": "container",
+    "pos": [
+     694.95,
+     15.4,
+     346.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lamp for the window, oil, and a key that is not on the list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY25A74C7874PLACE",
+    "base": "ArgoniaOwn.esp:0F60C3",
+    "kind": "static",
+    "pos": [
+     700.0,
+     177.82,
+     347.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tally of carts by the hour, scratched in the wood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88C9353E70PLACE",
+    "base": "ArgoniaOwn.esp:0F60C4",
+    "kind": "furniture",
+    "pos": [
+     665.14,
+     237.31,
+     347.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with its back to the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY95A4AB55E7PLACE",
+    "base": "ArgoniaOwn.esp:0F60C0",
+    "kind": "static",
+    "pos": [
+     574.0,
+     69.99,
+     345.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the worst of the draught",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBB2517BB3DPLACE",
+    "base": "ArgoniaOwn.esp:0F60C8",
+    "kind": "static",
+    "pos": [
+     512.98,
+     112.0,
+     347.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to hand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A9AB65E40PLACE",
+    "base": "ArgoniaOwn.esp:0F60B1",
+    "kind": "static",
+    "pos": [
+     679.0,
+     318.5,
+     346.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the coat that is worn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9E72CA3769PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     692.91,
+     -206.63,
+     346.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lamp oil",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY76F0E706E2PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     609.0,
+     315.03,
+     347.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stones for the slot over the gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFF57FCFC6CPLACE",
+    "base": "Valenwood.esp:227525",
+    "kind": "clutter",
+    "pos": [
+     361.9,
+     -165.76,
+     1.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6C71D51278PLACE",
+    "base": "SolsthDungeonPack.esp:165CD5",
+    "kind": "clutter",
+    "pos": [
+     -374.74,
+     136.11,
+     0.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8568B9325EPLACE",
+    "base": "ArgoniaOwn.esp:0F703B",
+    "kind": "static",
+    "pos": [
+     -323.82,
+     -198.0,
+     0.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY662DC98006PLACE",
+    "base": "ArgoniaOwn.esp:0F702D",
+    "kind": "static",
+    "pos": [
+     -107.87,
+     -198.06,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCF16666EFEPLACE",
+    "base": "ArgoniaOwn.esp:0F7050",
+    "kind": "static",
+    "pos": [
+     -107.87,
+     -205.03,
+     88.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32EDEEE63CPLACE",
+    "base": "ArgoniaOwn.esp:0F7012",
+    "kind": "static",
+    "pos": [
+     -332.22,
+     -205.03,
+     108.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY62BF73D0F1PLACE",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "static",
+    "pos": [
+     392.97,
+     125.45,
+     174.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY966953C9B9PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     62.2,
+     -22.44,
+     231.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.14218
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF0CF35BE8DPLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     669.8,
+     -183.37,
+     346.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01363
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA7D8FDFE84PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     207.69,
+     190.4,
+     83.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01395
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the handbook of the shield, a letter to Thorn not yet sent",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY69CBB109D0PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     60.2,
+     14.35,
+     56.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62663
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF081B53533PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     253.75,
+     158.2,
+     290.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03917
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "letters in a round hand that ask when the captain is coming",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E1134D50CPLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     227.85,
+     53.9,
+     287.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.52847
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5CF454EC06PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     197.92,
+     55.03,
+     288.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.18359
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4A12A120F0PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     -313.87,
+     -186.77,
+     86.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC15D7A8FD6PLACE",
+    "base": "King of the Murkmire.esp:0F26C3",
+    "kind": "clutter",
+    "pos": [
+     -92.62,
+     -176.9,
+     60.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18333
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE384BFE83FPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -122.54,
+     -171.98,
+     62.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12268
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothCaptain",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 2,
+   "at": "2026-12-25T03:38:35Z"
+  }
+ ]
+}

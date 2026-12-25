@@ -2157,11 +2157,11 @@
     },
     {
      "kind": "skill-book",
-     "what": "a skill book, Lockpicking: taken from a prisoner",
+     "what": "a skill book, Lockpicking: taken from a prisoner, on the gaoler's desk",
      "item": "Skyrim.esm:01B01A"
     }
    ],
-   "beds": 2
+   "beds": 0
   },
   {
    "room": "MothCaptain",

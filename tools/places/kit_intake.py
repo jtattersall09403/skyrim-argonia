@@ -800,10 +800,22 @@ def room_files(folder: Path) -> list:
                    "position": [v * UNITS for v in p.get("pos") or p["position"]], "scale": p.get("scale", 1)}
                   for kind, rows in (("STAT", placed), ("DOOR", rec["doors"])) for p in rows]
     elif "metres" in rec.get("turns", ""):     # in metres, with the furniture beside the shell and the leaves of its cells:
-        street = {d["slot"] for d in rec["doors"]}          # the furnishing is placed from furnish.json, an inner opening stays open
+        street = {d["slot"] for d in rec["doors"]}          # the furnishing is placed from furnish.json, an inner opening stays open, a cell's gate is hung
         placed = [{**p, "position": [v * UNITS for v in p["position"]]} for p in placed
-                  if not p.get("thing") and (p["type"] != "DOOR" or p.get("slot") in street)]
+                  if not p.get("thing") and (p["type"] != "DOOR" or p.get("slot") in street or ".gate-" in (p.get("slot") or ""))]
     return [rec, placed]
+
+
+GATE_LOCK = {"level": "Adept", "key": None, "flags": "0"}   # a cell or a store's cage stands shut, picked or opened by its keeper
+
+
+def gates(rec: dict, placed: list, keys: dict, place_id: str, name: str) -> list:
+    """The rows of a room's cell gates, each hung where its maker hung it: a gaol whose cells stand open holds nobody."""
+    from tools.places.draft.io import mint
+    return [{"id": mint(place_id, "kit-room", name, "gate", p["slot"]), "edid": None, "base": keys[p["mesh"]], "kind": "door",
+             "pos": [round(float(v), 3) for v in p["position"]], "rot": [0, 0, round(float(p["yaw"]) % (2 * math.pi), 5)], "scale": 1, "layer": "place",
+             "flags": [], "seat": {"mode": "free"}, "lock": dict(GATE_LOCK), "kit": {"room": rec["shell"], "slot": p["slot"]}}
+            for p in placed if p["type"] == "DOOR" and ".gate-" in (p.get("slot") or "") and p["mesh"] in keys]
 
 
 def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], heads: dict, namespace: str) -> dict[str, dict]:
@@ -839,6 +851,7 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
             rows.append({"id": mint(place_id, "kit-room", name, *what, str(seen[what])), "edid": None, "base": keys[p["mesh"]],
                          "kind": "static", "pos": at, "rot": [0, 0, float(p["yaw"])], "scale": p["scale"], "layer": "place",
                          "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": p.get("slot")}})
+        rows += gates(rec, placed, keys, place_id, name)
         for d in rec["doors"]:
             outside = leaves[d["slot"]]
             inner = [p for p in placed if p["type"] == "DOOR" and p.get("slot") == d["slot"] and p["mesh"] in keys]

@@ -1,0 +1,769 @@
+{
+ "save_id": "agent-20261225T071332",
+ "place_id": "fort-thornmoth",
+ "name": "the fort's outdoor work spots as its builder set them out",
+ "at": "2026-12-25T07:13:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY58BBCF8B25PLACE",
+    "base": "King of the Murkmire.esp:08EADB",
+    "kind": "container",
+    "pos": [
+     199526.3,
+     168613.41,
+     136.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the night's catch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0E411FEDE4PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     198798.3,
+     168711.2,
+     100.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lines and hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA58369B50PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     199414.36,
+     169033.12,
+     101.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the boat hand mends nets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD2F666BF48PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     199526.3,
+     169992.23,
+     101.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water and hard bread for the boat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4893BD32C9PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     199525.55,
+     168621.78,
+     172.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.768
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0390E6969EPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     199507.8,
+     168610.52,
+     168.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98080F5867PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     199538.75,
+     168615.06,
+     171.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57377
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92F4605F8EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     199510.22,
+     168599.63,
+     171.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55012
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6EB5E469F7PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     198794.1,
+     168724.21,
+     108.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.76109
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with net-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY24D0C9E8C0PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     198796.61,
+     168727.02,
+     112.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.01384
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with net-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7FFA9FCBA6PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     198799.32,
+     168721.68,
+     114.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.655
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with net-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE58B547F7BPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     198797.39,
+     168723.55,
+     117.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87234
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortJetty",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with net-basket-1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2A05148B40PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     198283.04,
+     168347.82,
+     710.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortToll",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he sits to count, never to search",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY902274B96BPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     194388.9,
+     168758.67,
+     720.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the night guard sits facing the trees",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 3,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2E1F49DF4EPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     194388.33,
+     167899.2,
+     720.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his supper is kept in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 3,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY331C25C539PLACE",
+    "base": "Skyrim.esm:0D932F",
+    "kind": "furniture",
+    "pos": [
+     196013.77,
+     167299.92,
+     721.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the garrison's armour is mended here, and nobody is shown the rust",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA07252A3FEPLACE",
+    "base": "Skyrim.esm:06E9C2",
+    "kind": "furniture",
+    "pos": [
+     196104.1,
+     167470.65,
+     721.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "edges are kept here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4E13BB2214PLACE",
+    "base": "Skyrim.esm:0AAA35",
+    "kind": "clutter",
+    "pos": [
+     196427.03,
+     168129.1,
+     761.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the captain's straw man for beginners",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3EC7CD33BDPLACE",
+    "base": "Valenwood.esp:227525",
+    "kind": "clutter",
+    "pos": [
+     194783.09,
+     168900.2,
+     722.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drill spears, taken up on the way to the square",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF36E40B9CAPLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     194822.3,
+     168529.2,
+     720.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the bench in the shade, for whoever is off watch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC236D48179PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     195129.88,
+     169025.32,
+     722.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt fish for the week",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC01FA73396PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     196124.43,
+     169068.11,
+     721.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil for the lamps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY86E003BA55PLACE",
+    "base": "Skyrim.esm:02F590",
+    "kind": "clutter",
+    "pos": [
+     196484.9,
+     167643.8,
+     721.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.88319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "FortYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wood for the brazier is split here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 4,
+   "at": "2026-12-25T07:13:32Z"
+  }
+ ]
+}

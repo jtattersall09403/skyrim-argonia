@@ -1,0 +1,1349 @@
+{
+ "save_id": "agent-20261225T051203",
+ "place_id": "fort-thornmoth",
+ "name": "the kit builder's own furniture for the rebuilt fort's rooms, with what lies on it",
+ "at": "2026-12-25T05:12:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY088F3FB7D1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY088F3FB7D1PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -103.88,
+     -185.25,
+     11.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY0CC7DAC778PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0CC7DAC778PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     -169.66,
+     15.37,
+     288.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY1273608A4FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1273608A4FPLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -142.33,
+     11.49,
+     288.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.5772
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY2369EF8826PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2369EF8826PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -65.62,
+     -186.26,
+     123.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14194
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY25F5C11BEDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY25F5C11BEDPLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     -123.7,
+     167.63,
+     62.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.40729
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a knife for opening sacks, a stub of sealing wax",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY2B31B527F0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2B31B527F0PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -110.17,
+     -181.89,
+     48.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY2DE28E5226PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2DE28E5226PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -68.42,
+     -185.34,
+     48.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.06073
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY4ADF3CC892PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4ADF3CC892PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -69.13,
+     -181.86,
+     11.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23588
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY575F627CE7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY575F627CE7PLACE",
+    "base": "ccBGSSSE037-Curios.esl:000827",
+    "kind": "clutter",
+    "pos": [
+     -147.0,
+     184.8,
+     61.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.38844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a knife for opening sacks, a stub of sealing wax",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY580DB45C2APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY580DB45C2APLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     -109.2,
+     177.8,
+     63.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18131
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a knife for opening sacks, a stub of sealing wax",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY6067660DA6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6067660DA6PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -113.44,
+     2.13,
+     306.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21417
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it shows whose room this is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY7801975ABAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7801975ABAPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -87.45,
+     -2.12,
+     291.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59043
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY8F2754DC93PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8F2754DC93PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -105.77,
+     -181.19,
+     123.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33832
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAY976E3C61ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY976E3C61ACPLACE",
+    "base": "Skyrim.esm:0F2014",
+    "kind": "clutter",
+    "pos": [
+     -88.18,
+     -179.24,
+     123.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.01488
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAYC186D63F1EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC186D63F1EPLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -76.77,
+     10.36,
+     288.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.98784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAYD09FA7AE21PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD09FA7AE21PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     -194.69,
+     6.88,
+     288.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.88143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAYDDDE33C890PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDDDE33C890PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -214.85,
+     -9.81,
+     290.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37417
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAYF8379C1C4DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF8379C1C4DPLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -90.23,
+     -182.5,
+     51.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2595
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MothBond",
+   "id": "LAYFE810CB2F8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFE810CB2F8PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -170.5,
+     -12.84,
+     287.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCD2F192B60PLACE",
+    "base": "Skyrim.esm:0D8E3F",
+    "kind": "clutter",
+    "pos": [
+     -62.81,
+     -182.38,
+     14.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31068
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD7BD1C3AF1PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -84.97,
+     -185.35,
+     11.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96386
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFBF4544BFFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -104.45,
+     -179.08,
+     11.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4F2F894062PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -64.93,
+     -178.91,
+     48.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2866
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY69577DFDEBPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -85.71,
+     -185.33,
+     48.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.92482
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY624F116483PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -116.31,
+     -181.9,
+     48.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF7AAD13868PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -64.22,
+     -186.21,
+     123.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03333
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2690F2600EPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -93.15,
+     -185.51,
+     123.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3345
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY746F24FD2DPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     -117.33,
+     -181.85,
+     123.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "moon sugar in twists and jars, skooma in its bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0DFDEE1367PLACE",
+    "base": "Skyrim.esm:0D8E7F",
+    "kind": "plant",
+    "pos": [
+     -132.59,
+     178.11,
+     61.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05233
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it shows whose room this is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY25F5C11BEDPLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     -134.9,
+     167.63,
+     63.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.40729
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a knife for opening sacks, a stub of sealing wax",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY575F627CE7PLACE",
+    "base": "ccBGSSSE037-Curios.esl:000827",
+    "kind": "clutter",
+    "pos": [
+     -144.9,
+     184.8,
+     61.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.38844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a knife for opening sacks, a stub of sealing wax",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY580DB45C2APLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     -105.7,
+     183.4,
+     63.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18131
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a knife for opening sacks, a stub of sealing wax",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6067660DA6PLACE",
+    "base": "Black Marsh.esm:16B748",
+    "kind": "static",
+    "pos": [
+     -113.38,
+     2.32,
+     288.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.21417
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it shows whose room this is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1273608A4FPLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -143.73,
+     11.49,
+     288.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.5772
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7801975ABAPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -86.75,
+     -5.62,
+     291.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59043
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFE810CB2F8PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -171.9,
+     -12.84,
+     287.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD09FA7AE21PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     -196.09,
+     6.88,
+     288.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.88143
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDDDE33C890PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -217.71,
+     -7.05,
+     290.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.94497
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0CC7DAC778PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     -115.06,
+     -14.03,
+     288.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothBond",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC186D63F1EPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -172.9,
+     12.65,
+     290.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.50977
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MothBond",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "entries for a cart let through untouched, one every few days, always the same house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T05:12:03Z"
+  }
+ ]
+}

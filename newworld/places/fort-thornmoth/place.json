@@ -5,11 +5,11 @@
  "similar": [],
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
-  "branch": "build/thorn-exterior",
-  "commit": "9f3da1ce",
+  "branch": "build/fort-thornmoth",
+  "commit": "7a2c6ab3",
   "rooms": {
-   "branch": "build/thorn-interior",
-   "commit": "c79cb0e0",
+   "branch": "build/fort-thornmoth",
+   "commit": "7a2c6ab3",
    "heads": {
     "*": {
      "copy_of": "Skyrim.esm/WhiterunAmrensHouse"
@@ -32,29 +32,146 @@
     }
    }
   },
-  "namespace": "thorn",
+  "namespace": "thornmoth",
   "sections": [
    "Fort/"
   ],
-  "why": "built whole by the owner's city kit (owner, #131), the city and its fort on one plan; taken in by place-kit-intake",
-  "built_beds": [
-   {
-    "form": "thorn:ARGThoInBunk2_w2",
-    "lie": {
-     "z": 0.46,
-     "head": "+x",
-     "pillow": [
-      0.74,
-      0.5
-     ]
-    },
-    "enter": [
-     {
-      "side": "+y"
-     }
-    ],
-    "why": "the kit's bunk of two tiers: its lower berth is slept in"
-   }
+  "why": "built whole by the owner's city kit as a kit of its own (owner, #131), on one plan with Thorn; taken in by place-kit-intake",
+  "plants_out": [
+   "ftm-plant-003",
+   "ftm-plant-021",
+   "ftm-plant-048",
+   "ftm-plant-058",
+   "ftm-plant-060",
+   "ftm-plant-138",
+   "ftm-plant-156",
+   "ftm-plant-209",
+   "ftm-plant-210",
+   "ftm-plant-211",
+   "ftm-plant-212",
+   "ftm-plant-231",
+   "ftm-plant-241",
+   "ftm-plant-245",
+   "ftm-plant-246",
+   "ftm-plant-247",
+   "ftm-plant-255",
+   "ftm-plant-309",
+   "ftm-plant-311",
+   "ftm-plant-349",
+   "ftm-plant-568",
+   "ftm-plant-569",
+   "ftm-plant-574",
+   "ftm-plant-595",
+   "ftm-plant-597",
+   "ftm-plant-598",
+   "ftm-plant-632",
+   "ftm-plant-633",
+   "ftm-plant-634",
+   "ftm-plant-636",
+   "ftm-plant-637",
+   "ftm-plant-638",
+   "ftm-plant-639",
+   "ftm-plant-640",
+   "ftm-plant-642",
+   "ftm-plant-644",
+   "ftm-plant-646",
+   "ftm-plant-647",
+   "ftm-plant-653",
+   "ftm-plant-655",
+   "ftm-plant-656",
+   "ftm-plant-657",
+   "ftm-plant-658",
+   "ftm-plant-659",
+   "ftm-plant-660",
+   "ftm-plant-661",
+   "ftm-plant-662",
+   "ftm-plant-663",
+   "ftm-plant-664",
+   "ftm-plant-665",
+   "ftm-plant-668",
+   "ftm-plant-670",
+   "ftm-plant-673",
+   "ftm-plant-677",
+   "ftm-plant-678",
+   "ftm-plant-679",
+   "ftm-plant-681",
+   "ftm-plant-682",
+   "ftm-plant-684",
+   "ftm-plant-686",
+   "ftm-plant-688",
+   "ftm-plant-689",
+   "ftm-plant-691",
+   "ftm-plant-692",
+   "ftm-plant-694",
+   "ftm-plant-695",
+   "ftm-plant-696",
+   "ftm-plant-697",
+   "ftm-plant-698",
+   "ftm-plant-699",
+   "ftm-plant-700",
+   "ftm-plant-701",
+   "ftm-plant-702",
+   "ftm-plant-703",
+   "ftm-plant-704",
+   "ftm-plant-705",
+   "ftm-plant-707",
+   "ftm-plant-708",
+   "ftm-plant-709",
+   "ftm-plant-711",
+   "ftm-plant-712",
+   "ftm-plant-713",
+   "ftm-plant-715",
+   "ftm-plant-716",
+   "ftm-plant-718",
+   "ftm-plant-719",
+   "ftm-plant-721",
+   "ftm-plant-722",
+   "ftm-plant-724",
+   "ftm-plant-725",
+   "ftm-plant-726",
+   "ftm-plant-727",
+   "ftm-plant-729",
+   "ftm-plant-731",
+   "ftm-plant-733",
+   "ftm-plant-734",
+   "ftm-plant-738",
+   "ftm-plant-739",
+   "ftm-plant-740",
+   "ftm-plant-741",
+   "ftm-plant-742",
+   "ftm-plant-743",
+   "ftm-plant-744",
+   "ftm-plant-745",
+   "ftm-plant-747",
+   "ftm-plant-750",
+   "ftm-plant-751",
+   "ftm-plant-752",
+   "ftm-plant-753",
+   "ftm-plant-754",
+   "ftm-plant-755",
+   "ftm-plant-758",
+   "ftm-plant-759",
+   "ftm-plant-762",
+   "ftm-plant-763",
+   "ftm-plant-766",
+   "ftm-plant-768",
+   "ftm-plant-782",
+   "ftm-plant-803",
+   "ftm-plant-804",
+   "ftm-plant-812",
+   "ftm-plant-817",
+   "ftm-plant-818",
+   "ftm-plant-819",
+   "ftm-plant-820",
+   "ftm-plant-821",
+   "ftm-plant-859",
+   "ftm-plant-861",
+   "ftm-plant-862",
+   "ftm-plant-863",
+   "ftm-plant-864",
+   "ftm-plant-866",
+   "ftm-plant-867",
+   "ftm-plant-875"
   ]
  },
  "ground": {
@@ -141,37 +258,37 @@
    },
    "hostiles": []
   },
-  "accepted_faults": [
-   {
-    "id": "fort-thornmoth.1X0HPJRKCD2WX7DZ2QYMTZDPJR",
-    "fault": "floats",
-    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
-   },
-   {
-    "id": "fort-thornmoth.2VEKT9QNPS0PDAFYN2HQX3F5SC",
-    "fault": "floats",
-    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
-   },
-   {
-    "id": "fort-thornmoth.DF8KRGF4SAXCAC3D8YE4E7T5XE",
-    "fault": "floats",
-    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
-   },
-   {
-    "id": "fort-thornmoth.PJ5N8VVWH3ZJ7S5N7CE8SKQ6Z9",
-    "fault": "floats",
-    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
-   },
-   {
-    "id": "fort-thornmoth.PTPQYYGCN055HK0ET33DV4MHAB",
-    "fault": "floats",
-    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
-   },
-   {
-    "id": "fort-thornmoth.ZAN1YYJPSG794JTQZ6CVPSZRKZ",
-    "fault": "floats",
-    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
-   }
+  "accepted_faults": [],
+  "jail": {
+   "space": "MothBond",
+   "bed": "LAYE30CE4DBE9PLACE",
+   "marker": [
+    378.0,
+    -77.0,
+    0.43
+   ],
+   "chests": [
+    [
+     175.0,
+     22.4,
+     0.43
+    ],
+    [
+     122.5,
+     182.0,
+     0.43
+    ]
+   ],
+   "rz": 3.14159,
+   "release": [
+    195617.24,
+    167702.0,
+    721.7
+   ],
+   "why": "the kit's gaol: the sentence in the dry cell; the stolen goods chest with its back to the bars between the cells, the belongings on the back wall by the way out, both where the gaoler at his desk sees them (room.json checks); out by its street door into the yard"
+  },
+  "free_beds": [
+   "LAY84586AB652PLACE"
   ]
  },
  "factions": [
@@ -180,8 +297,18 @@
    "kind": "crime",
    "name": "Fort Thornmoth",
    "law": "foreign",
-   "law_why": "kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison of ex-Archein families; its own cell (fort)",
-   "jail": null,
+   "law_why": "kept by an office inherited from the Empire ('Archwarden'): The Archwardens: the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name; its own cell (fort)",
+   "jail": {
+    "space": "MothBond",
+    "known": "the kit's gaol: the sentence in the dry cell; the stolen goods chest with its back to the bars between the cells, the belongings on the back wall by the way out, both where the gaoler at his desk sees them (room.json checks); out by its street door into the yard",
+    "cell": "the kit's gaol: the sentence in the dry cell; the stolen goods chest with its back to the bars between the cells, the belongings on the back wall by the way out, both where the gaoler at his desk sees them (room.json checks); out by its street door into the yard",
+    "bed": "LAYE30CE4DBE9PLACE",
+    "door": null,
+    "marker": "fort-thornmoth.V234J3RKAS98TB4K8E8GWP80AV",
+    "exterior": "fort-thornmoth.M67S1JK49X1H4AZN27DCPNC2JG",
+    "stolen": "fort-thornmoth.DZDMGKQDVRYVKYE0QAEXJTWCPY",
+    "inventory": "fort-thornmoth.5HBM5SE2WWVHJC0FF5NQXYC076"
+   },
    "owing": null
   },
   {
@@ -194,5 +321,43 @@
    "kind": "town",
    "crime": "fort-thornmoth.crime"
   }
+ ],
+ "stations": {
+  "added": [
+   {
+    "station": "shrine",
+    "id": "fort-thornmoth.6Y22AEXFN50KH8NASACGP49FFM",
+    "base": "Skyrim.esm:0D987B",
+    "space": "exterior"
+   },
+   {
+    "station": "armour-workbench",
+    "id": "LAY331C25C539PLACE",
+    "base": "Skyrim.esm:0D932F",
+    "space": "exterior"
+   },
+   {
+    "station": "grindstone",
+    "id": "LAYA07252A3FEPLACE",
+    "base": "Skyrim.esm:06E9C2",
+    "space": "exterior"
+   }
+  ],
+  "found": {
+   "shrine": [
+    "fort-thornmoth.6Y22AEXFN50KH8NASACGP49FFM"
+   ]
+  },
+  "missing": []
+ },
+ "agent_saves_applied": [
+  "agent-20261225T033835",
+  "agent-20261225T041551",
+  "agent-20261225T042857",
+  "agent-20261225T050340",
+  "agent-20261225T051203",
+  "agent-20261225T051808",
+  "agent-20261225T064115",
+  "agent-20261225T071332"
  ]
 }

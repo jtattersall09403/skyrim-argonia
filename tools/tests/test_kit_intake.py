@@ -805,3 +805,15 @@ def test_a_placed_model_that_asks_for_a_sheet_nobody_holds_is_named(tmp_path, mo
     assert "leafcards.dds" in bad
     (kit / "textures/Argonia/Gideon/leafcards.dds").write_bytes(b"")
     assert K.unpictured([{"base": "o:1"}]) == []
+
+
+def test_a_cells_gate_is_hung_shut_and_an_inner_opening_stays_open(tmp_path):
+    rec = {"shell": "Bond", "turns": "metres", "doors": [{"slot": "Bond.door"}], "refs": [
+        {"mesh": "Leaf", "type": "DOOR", "slot": "Bond.door", "position": [0, 1, 0], "yaw": 0},
+        {"mesh": "Leaf", "type": "DOOR", "slot": "Bond.inner", "position": [0, 2, 0], "yaw": 0},
+        {"mesh": "CellGate", "type": "DOOR", "slot": "Bond.gate-0", "position": [2, 0, 0], "yaw": 3.14159}]}
+    (tmp_path / "room.json").write_text(json.dumps(rec))
+    rec, placed = K.room_files(tmp_path)
+    assert [p["slot"] for p in placed] == ["Bond.door", "Bond.gate-0"]
+    row, = K.gates(rec, placed, {"CellGate": "base", "Leaf": "other"}, "fort", "Bond")
+    assert row["base"] == "base" and row["pos"] == [140.0, 0.0, 0.0] and row["lock"]["level"] == "Adept" and "door" not in row
