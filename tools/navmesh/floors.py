@@ -43,7 +43,7 @@ def floors(refs_dir: Path, data: Path, box=None, resolver=None) -> np.ndarray:
     rows = []
     for f in sorted(Path(refs_dir).glob("*/cy*.jsonl")):
         for ln in f.read_text(encoding="utf-8").splitlines():
-            if ln.strip():
+            if '"floor"' in ln:      # 700,000 rows a province, a few thousand of them decks
                 x = json.loads(ln)
                 if x.get("floor") and not x.get("disabled"):
                     c = (math.floor(x["x"] / CELL), math.floor(x["y"] / CELL))

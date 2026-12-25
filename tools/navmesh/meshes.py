@@ -61,6 +61,16 @@ def let_go() -> None:
         pass
 
 
+def _nifs(root: Path):
+    """(its name from "meshes/", lower case; the file) of every mesh under a "meshes" folder. By os.walk: 45,000 loose
+    files a run, a Path made for each cost most of a small build."""
+    for d, _, names in os.walk(root):
+        rel = os.path.relpath(d, root.parent).replace("\\", "/").lower()
+        for n in names:
+            if n.lower().endswith(".nif"):
+                yield f"{rel}/{n.lower()}", Path(d) / n
+
+
 class Resolver:
     def __init__(self, data: Path, stack: Path = STACK):
         self.data = data
@@ -73,9 +83,7 @@ class Resolver:
         self._loose: dict[str, tuple[str, Path]] = {}
         for m in reversed(self.mods):  # the highest mod is written last and wins
             for root in (p for p in m.iterdir() if p.is_dir() and p.name.lower() == "meshes"):
-                for f in root.rglob("*"):
-                    if f.is_file() and f.suffix.lower() == ".nif":
-                        self._loose[str(f.relative_to(m)).replace("\\", "/").lower()] = (m.name, f)
+                self._loose.update((k, (m.name, f)) for k, f in _nifs(root))
         # our derived folders lie over every mod, as stack.ps1 lays them in game (tools/places/assets/resolve.py)
         derived = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
         if derived.is_dir() and stack == STACK:
@@ -86,8 +94,7 @@ class Resolver:
                 pass
             for d in sorted(p for p in derived.iterdir() if p.is_dir()):
                 for root in (p for p in d.iterdir() if p.is_dir() and p.name.lower() == "meshes"):
-                    for f in root.rglob("*.nif"):
-                        self._loose[str(f.relative_to(d)).replace("\\", "/").lower()] = (f"derived:{d.name}", f)
+                    self._loose.update((k, (f"derived:{d.name}", f)) for k, f in _nifs(root))
         archives = [p for m in self.mods for p in sorted(m.glob("*.bsa"))]
         archives += sorted(p for p in data.glob("*.bsa") if "mesh" in p.name.lower() or "-" not in p.stem)
         self.archives: list[bsa.Archive] = []

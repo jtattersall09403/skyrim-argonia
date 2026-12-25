@@ -18,9 +18,10 @@
         exit 0 when DIR/build.json's key is the key of today's inputs (build_key): the navmesh need not be rebuilt
     python -m tools.navmesh against [--cells x0,y0,x1,y1]
         the test of a change to code that reads or makes the mesh (nif.py, meshes.py, placed.py, solid.py, stitch.py):
-        a block of a hundred cells made by today's code, each cell three or more in from its edge set beside the world's own.
-        Every place's mesh is joined to the world's, so a change that moves the world's cells stops every place in an
-        update. Exit 1 when one differs. About three minutes, through the admission.
+        a block of the world, beside an outpost, made by today's code, each cell three or more in
+        from its block's edge set beside the world's own. Every place's mesh is joined to the world's, so a change that
+        moves the world's cells stops every place in an update. Exit 1 when one differs. `make land` runs it for such a
+        change, on trial or not; about 40 s of processor, through the admission.
 
 Default DIR: out/newworld/plugin/navmesh, which `tools/newworld/world/world.sh` hands to the ESM write
 (tools/ArgoniaPlugin NewWorldNavmesh.cs). Interrupt-proof: both per-cell caches are keyed on each cell's own inputs,
@@ -29,12 +30,14 @@ so a rerun after a stop redoes only the cells not yet written.
 from __future__ import annotations
 
 import argparse
+import base64
 import contextlib
 import fcntl
 import hashlib
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -319,10 +322,12 @@ def count(plugin: Path, out: Path) -> dict:
             "recast, stitched and checked only where their own inputs moved)", "rows": got["stale_rows"]}
 
 
-AGAINST = (-44, 26, -35, 35)      # wood, marsh and road with no place of ours: 1,549 solid things in a hundred cells
+# the world beside outpost-m13-m65 (wood, marsh, a road): its four middle cells, three from the cut, all came out unlike the
+# world's under the reader of 2026-12-24 (a block beside Helstrom showed none, so it is not made)
+AGAINST = (-44, 28, -37, 35)
 
 
-def against(box=AGAINST) -> dict:
+def against(box) -> dict:
     """Today's code against the world's standing mesh over `box`: the cells three or more in from its edge that differ (nearer, the
     cut itself shows)."""
     import gzip
@@ -347,7 +352,23 @@ def against(box=AGAINST) -> dict:
         stitch.STACKED, meshes.PROFILE = was
     then = rows(OUT)
     inner = [(x, y) for x in range(box[0] + 3, box[2] - 2) for y in range(box[1] + 3, box[3] - 2)]
-    return {"cells": len(inner), "differ": [c for c in inner if now.get(c) != then.get(c)]}
+    own = {form(now[c]) for c in inner if c in now}
+    return {"cells": len(inner), "differ": [c for c in inner if (c in now) != (c in then)
+                                            or c in now and now[c] != then[c] and plain(now[c], own) != plain(then[c], own)]}
+
+
+def form(navm: str) -> int:
+    return struct.unpack_from("<I", base64.b64decode(navm), 12)[0]
+
+
+def plain(navm: str, own: set[int]) -> bytes:
+    """A cell's record with the triangle numbers of its links to cells outside `own` blank: those stand beside the cut, which
+    numbers their triangles its own way ((-33, 18) differed from the world's by one such number, 2026-12-25)."""
+    from tools.navmesh import nvnm, stitch
+    rec = base64.b64decode(navm)
+    n = nvnm.decode(dict(stitch.subrecords(rec[24:]))[b"NVNM"])
+    n.links["tri"][[int(m) not in own for m in n.links["navm"]]] = -1
+    return nvnm.encode(n)
 
 
 def game_data() -> Path:
@@ -379,12 +400,15 @@ def main(argv=None) -> int:
     k.add_argument("--plugin", default=str(world.PLUGIN))
     k.add_argument("--out")
     ag = sub.add_parser("against", help="today's code against the world's own cells, over one block")
-    ag.add_argument("--cells", default=",".join(map(str, AGAINST)))
+    ag.add_argument("--cells", help="one block of your own, x0,y0,x1,y1 (default: AGAINST)")
     a = ap.parse_args(argv)
     if a.cmd == "against":
-        got = against(tuple(int(v) for v in a.cells.split(",")))
-        print(f"navmesh: {len(got['differ'])} of {got['cells']} cells unlike the world's: {got['differ'][:12]}")
-        return int(bool(got["differ"]))
+        bad = 0
+        for box in [tuple(int(v) for v in a.cells.split(",")) if a.cells else AGAINST]:
+            got = against(box)
+            bad += len(got["differ"])
+            print(f"navmesh: block {box}: {len(got['differ'])} of {got['cells']} cells unlike the world's: {got['differ'][:12]}", flush=True)
+        return int(bool(bad))
     if a.cmd == "current":
         try:
             stored, now = current(Path(a.plugin), Path(a.out or Path(a.plugin) / "navmesh"))

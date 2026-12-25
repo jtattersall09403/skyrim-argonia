@@ -57,3 +57,22 @@ def test_only_our_kits_models_are_read_whole():
         assert not meshes.own_kit(m)
     p = slab(30, 0.36)
     assert not nif.shut(nif._hull_tris(p))
+
+
+def test_a_link_into_a_cell_beside_the_cut_is_not_a_difference():
+    """`against`: a neighbour at the cut numbers its triangles its own way; the cell that links to it is unmoved."""
+    import base64
+    import struct
+
+    import numpy as np
+
+    from tools.navmesh import __main__ as M, nvnm
+
+    def navm(tri, x=1.0):
+        n = nvnm.Nvnm(60, (18, -33), None, np.array([[0, 0, 0], [x, 0, 0], [0, 1, 0]], "<f4"),
+                      np.array([((0, 1, 2), (0, 1, -1), 3, 0)], nvnm.TRI), np.array([(0, 7, tri[0]), (0, 8, tri[1])], nvnm.LINK))
+        body = nvnm.encode(n)
+        return base64.b64encode(b"NAVM" + struct.pack("<IIIII", len(body) + 6, 0, 7, 0, 0) + b"NVNM" + struct.pack("<H", len(body)) + body).decode()
+    assert M.form(navm((1, 2))) == 7
+    assert M.plain(navm((1, 2)), {7}) == M.plain(navm((1, 5)), {7})       # 8 stands beside the cut
+    assert M.plain(navm((1, 2)), {7}) != M.plain(navm((4, 2)), {7}) and M.plain(navm((1, 2)), {7}) != M.plain(navm((1, 2), 2.0), {7})
