@@ -3127,12 +3127,44 @@
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
   },
   {
+   "id": "LAY10F92FEC38PLACE",
+   "space": "Xanmeer",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3775E0318APLACE",
+   "space": "Xanmeer",
+   "item": "Skyrim.esm:063B45",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: a gem in a cup"
+  },
+  {
    "id": "LAY7172F3C6E2PLACE",
    "space": "Xanmeer",
    "item": "King of the Murkmire.esp:0B7A9B",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: what the masons turned up: they put it back at night"
+  },
+  {
+   "id": "LAY8FEB8A3A81PLACE",
+   "space": "Xanmeer",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: the day's business"
+  },
+  {
+   "id": "LAYF28D19A88APLACE",
+   "space": "Xanmeer",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAY07784B076DPLACE",
