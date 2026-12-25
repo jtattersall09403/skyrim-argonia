@@ -63,7 +63,7 @@ def state(place_id: str, places: Path | None = None) -> dict:
             h.update(str(p.relative_to(pdir)).encode() + b"\0" + p.read_bytes())
 
     def git(*a):
-        return subprocess.run(["git", "-C", str(pdir), *a], capture_output=True, text=True, timeout=30)
+        return subprocess.run(["git", "--no-optional-locks", "-C", str(pdir), *a], capture_output=True, text=True, timeout=30)      # a read stopped at its limit leaves no index.lock
     head = git("rev-parse", "--short=12", "HEAD")
     dirty = git("status", "--porcelain", "--", ".") if head.returncode == 0 else None
     out, bundles = data_out(), {}

@@ -160,7 +160,82 @@
    "plain plate": "Skyrim.esm:031941",
    "hammer": "Skyrim.esm:05CAE1",
    "iron pail": "Skyrim.esm:03E4AD",
-   "cheese": "Skyrim.esm:064B31"
+   "cheese": "Skyrim.esm:064B31",
+   "planted tall pot": "ArgoniaOwn.esp:0E0527",
+   "planted round pot": "ArgoniaOwn.esp:0E0526",
+   "planted tub": "ArgoniaOwn.esp:0E0528",
+   "planted trough": "ArgoniaOwn.esp:0E057D"
+  },
+  "growth": {
+   "about": "what grows here (growth.py): the kit's own climbers, the marsh's held plants for the walls' feet [base, least scale, most], each of one material and joined with the street (tools/places/joined.py), and trees of few materials",
+   "climbers": [
+    "ArgoniaOwn.esp:0E0029",
+    "ArgoniaOwn.esp:0E002A",
+    "ArgoniaOwn.esp:0E002B",
+    "ArgoniaOwn.esp:0E002C",
+    "ArgoniaOwn.esp:0E04EA",
+    "ArgoniaOwn.esp:0E04EE",
+    "ArgoniaOwn.esp:0E04F1",
+    "ArgoniaOwn.esp:0E04F3",
+    "ArgoniaOwn.esp:0E04F6",
+    "ArgoniaOwn.esp:0E04FE",
+    "ArgoniaOwn.esp:0E0513",
+    "ArgoniaOwn.esp:0E0516",
+    "ArgoniaOwn.esp:0E0519",
+    "ArgoniaOwn.esp:0E051A",
+    "ArgoniaOwn.esp:0E0500",
+    "ArgoniaOwn.esp:0E0506",
+    "ArgoniaOwn.esp:0E050B"
+   ],
+   "foot": [
+    [
+     "Skyrim.esm:0B73B8",
+     0.45,
+     0.85
+    ],
+    [
+     "Skyrim.esm:0B73BC",
+     0.6,
+     1.0
+    ],
+    [
+     "Skyrim.esm:0B73BE",
+     0.5,
+     0.9
+    ],
+    [
+     "King of the Murkmire.esp:03A57A",
+     0.54,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:03A57D",
+     0.55,
+     0.95
+    ]
+   ],
+   "trees": [
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.56,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.6,
+     0.7
+    ],
+    [
+     "King of the Murkmire.esp:7FD0F4",
+     0.32,
+     0.5
+    ],
+    [
+     "King of the Murkmire.esp:0EB91B",
+     0.39,
+     0.42
+    ]
+   ]
   }
  }
 }

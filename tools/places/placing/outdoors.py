@@ -46,11 +46,13 @@ RING = 48             # units a seller moves about their spot: Skyrim's stall se
 BUYER = 2.0           # the least open ground before a stall, so its buyers stand there
 YARD = 10.0           # how far behind a zone its own yard may reach
 EDGE = 2.5            # and at its other sides
+SIDE = 5.5            # how far past its cartway a street's own ground reaches: its pavement and an arcade behind that
 READ = "1"               # raised when `gather` takes its fabric another way: every space is then read again
 PART = 24.0              # the longest side of a part surveyed at once
 MERGED = re.compile(r"^(Fixed|Watch|Delta)")       # laid ground in one model with its steps, kerbs or walls: known by its shape alone
 FALL = 0.06             # the kit's own: a stall or a cart tolerates a 6% fall (ground_dress)
 CLEAR = 0.6              # half the clear way a pavement keeps past what stands on it (1.2 m)
+SPOT = 64 / UNITS        # m about where a person stands or walks that nothing new takes
 PERSON = 0.46            # half a person's own width
 BED, PAVEMENT, KEPT, WATER, NONE = 1, 2, 3, 4, 0
 WORDS = {BED: "bed", PAVEMENT: "pavement", KEPT: "kept", WATER: "water", NONE: "no ground"}
@@ -234,9 +236,33 @@ def role_of(name: str, prefix: str) -> str:
     return re.sub(r"_[0-9a-f]{6,}$", "", name[len(prefix):]) if name.startswith(prefix) else name
 
 
-def zones_of(site_dir: Path) -> dict:
-    import json
-    return {z["name"]: z for z in json.loads((site_dir / "survey" / "spaces.json").read_text())["zones"]}
+class Zones(dict):
+    """The kit's zones by name, and `roads`: its streets, each {line, width}, in the kit's metres."""
+    roads: dict = {}
+
+
+def zones_of(site_dir: Path) -> Zones:
+    got = Zones({z["name"]: z for z in json.loads((site_dir / "survey" / "spaces.json").read_text())["zones"]})
+    got.roads = streets_in(site_dir)
+    return got
+
+
+def streets_in(site_dir: Path) -> dict:
+    """The city's streets: {name: {line [[x, y, z]], width of the cartway}}. The kit's `land.width` says how wide each is."""
+    from . import scene as scene_mod
+    lines = json.loads((site_dir / "survey" / "district.json").read_text())["roads"]
+    scene_mod.kit(site_dir)
+    from land import width
+    return {k: dict(line=[[float(v) for v in p[:3]] for p in line], width=float(width(k))) for k, line in lines.items()}
+
+
+def stretch(road: dict, a: float, b: float, side: float):
+    """The street from `a` to `b` metres along it, out to `side` past its cartway: its two pavements and what opens on
+    them, the space under an arcade among them."""
+    import shapely as sh
+    from shapely.ops import substring
+    line = substring(sh.LineString([p[:2] for p in road["line"]]), a, b)
+    return line.buffer(road["width"] / 2 + side, cap_style="flat", join_style="mitre", mitre_limit=2.0)
 
 
 def walked_by(site_dir: Path, area, step: float = 1.5) -> np.ndarray:
@@ -341,6 +367,14 @@ def outline_of(row: dict, zones: dict):
             raise SystemExit(f"outdoors: no zone '{n}': {', '.join(sorted(zones))}")
         parts.append(sh.geometry.shape(zones[n]["geometry"]).buffer(0))
     parts += [sh.Polygon(o) for o in row.get("outlines_kit") or []]
+    if row.get("street"):
+        if row["street"] not in zones.roads:
+            raise SystemExit(f"outdoors: no street '{row['street']}': {', '.join(sorted(zones.roads))}")
+        road = zones.roads[row["street"]]
+        g = stretch(road, *(row.get("between") or (0.0, 1e4)), SIDE)
+        g = g.difference(sh.union_all([sh.geometry.shape(z["geometry"]).buffer(0.3) for z in zones.values()]))    # a zone's ground is its own row's
+        line = sh.LineString([p[:2] for p in road["line"]])
+        parts += [q for q in getattr(g, "geoms", [g]) if q.distance(line) < 0.5]
     if not parts:
         raise SystemExit(f"outdoors: the space '{row.get('space')}' names no zone")
     g = sh.union_all(parts).buffer(0.4).buffer(-0.4)
@@ -351,15 +385,16 @@ def outline_of(row: dict, zones: dict):
 
 
 def with_fronts(lay: dict, place: str) -> dict:
-    """The description with the fronts of its houses, where it asks for them (fronts.py)."""
+    """The description with the fronts of its houses, where it asks for them (fronts.py), and the goods it is short of (goods.py)."""
+    from . import goods
     if not lay.get("fronts"):
-        return lay
+        return goods.add(lay, place)
     from tools.places import layout
 
     from . import compose, fronts
     homes = homes_in(lay, place, layout.kit_site(place))
     homes.sort(key=lambda h: (h[1][0] + h[1][1], h[0]))       # along the lane, so that neighbours come one after another
-    return fronts.add(lay, place, list(dict.fromkeys(r for r, _ in homes)), compose.sets())
+    return goods.add(fronts.add(lay, place, list(dict.fromkeys(r for r, _ in homes)), compose.sets()), place)
 
 
 def homes_in(row: dict, place: str, site: dict) -> list:
@@ -371,10 +406,14 @@ def homes_in(row: dict, place: str, site: dict) -> list:
     zones = zones_of(work)
     area = outline_of(row, zones).buffer(3.2)
     z = [zones[n]["centre"][2] for n in row.get("zones") or []]
+    if row.get("street"):
+        z = [p[2] for p in zones.roads[row["street"]]["line"]]
     out = [(r, p, (np.array(p) - p0) / UNITS) for r, p in fronts.doors_of(place, work)]
     ground = {n: sh.geometry.shape(v["geometry"]) for n, v in zones.items()}
 
     def its(q):        # a house at the meeting of two spaces is dressed once, with the one its door is nearest to
+        if row.get("street"):          # a zone's houses are the zone's; what is left opens on the street
+            return min(v.distance(sh.Point(q[:2])) for v in ground.values()) > 3.2 if ground else True
         return min(ground, key=lambda n: (round(ground[n].distance(sh.Point(q[:2])), 2), n)) in (row.get("zones") or [])
     return [(r, p) for r, p, q in out if area.contains(sh.Point(q[:2])) and r not in (row.get("not_fronts") or []) and its(q)
             and (not z or min(abs(q[2] - v) for v in z) < 2.5)]
@@ -440,6 +479,24 @@ def _standing(lay: dict, place: str, asked: set) -> tuple[dict, dict]:
                              for t in lay.get("things") or []]), shapes
 
 
+def spots_of(people: list, refs) -> np.ndarray:
+    """Where the place's people stand and walk out of doors, in the world's units: each stop of a day, a work place or a
+    patrol, and each spot marked for whoever idles there."""
+    out = [r["pos"] for r in refs if ".IDLE" in r["id"] and r.get("kind") == "marker" and not r.get("removed")]
+
+    def walk(v):
+        if isinstance(v, dict):
+            if v.get("space") == "exterior" and v.get("pos"):
+                out.append(v["pos"])
+            for q in v.values():
+                walk(q)
+        elif isinstance(v, list):
+            for q in v:
+                walk(q)
+    walk(people)
+    return np.unique(np.asarray(out, float).reshape(-1, 3), axis=0)
+
+
 def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     """The space `row` says, as it stands. `look`: the place's scene already read, where many spaces are filled."""
     import shapely as sh
@@ -479,7 +536,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         trod = np.array([draft.m(w["at"]) for r in rows for w in r.get("ways_in") or []]).reshape(-1, 3)
         heights = [float(draft.m([0, 0, r["ground"]])[2]) for r in rows]
     else:
-        sc = look or Look(place, ops or None, space="exterior")
+        sc = look or scene_mod.look_of(place, "exterior", ops)          # the one reading of the city a run makes
         trod = walked_by(work, area_kit)
         zones = [z["centre"] for n, z in zones_of(work).items() if n in (row.get("zones") or [])]
         heights = [z[2] for z in zones] or [p[2] for p in trod]
@@ -608,6 +665,14 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     out.homes = [] if draft else [(r, [float(v) for v in (np.array(p) - origin) / UNITS]) for r, p in fronts.doors_of(place, work)]
     out.draft = [str(r.get("use") or "") for r in rows] if draft else None
     out.prefix, out.water = "" if draft else site["prefix"], lambda x, y: sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1])
+    f = Path(__file__).parents[3] / "newworld" / "places" / place / "people.jsonl"
+    spots = (spots_of([json.loads(q) for q in f.read_text().splitlines() if q.strip()] if f.exists() else [], refs.values()) - origin) / UNITS
+    out.spots = spots[((spots >= lo) & (spots <= hi)).all(1)]
+    mine = np.array([r["pos"][:2] for r in refs.values() if r.get("layout") == row.get("space") and r.get("pos")], float).reshape(-1, 2)
+    mine = (mine - origin[:2]) / UNITS
+    for p in out.spots:       # a spot at a bench or a stall of this space is that thing's own user
+        if not len(mine) or np.linalg.norm(mine - p[:2], axis=1).min() > 1.5:
+            s.kept.append(("spot/where someone stands", sh.Point(p[:2]), SPOT))
     out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
         < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there
     out.water_z = (float(sc.ground.water(*origin[:2]) or 0.0) - origin[2]) / UNITS
@@ -679,6 +744,7 @@ def read(sc: Scene):
         g.name[f.ij[:, 0], f.ij[:, 1]] = names
     here = np.argwhere(g.kind > 0)
     c = g.lo + (here + 0.5) * CELL
+    g.beyond = g.kind.copy()             # what is underfoot outside the space too: its street's walls stand there (growth.py)
     out = ~sh.contains_xy(sc.area.buffer(0.05), c[:, 0], c[:, 1])
     g.kind[here[out, 0], here[out, 1]] = np.where(g.kind[here[out, 0], here[out, 1]] == WATER, WATER, KEPT)
     g.name[here[out, 0], here[out, 1]] = 0
@@ -794,6 +860,7 @@ def _square(sp):
 def with_stock(lay: dict, place: str) -> dict:
     """The description with each stall's goods cast from what its own seller sells (the role `stock`): the holder's
     rows of the traders' list. A holder with no row has no goods, and a set that needs them says so."""
+    from .gives import for_show
     rows = None
     out = []
     for t in lay.get("things") or []:
@@ -802,7 +869,7 @@ def with_stock(lay: dict, place: str) -> dict:
             if rows is None:
                 f = Path(__file__).parents[3] / "newworld" / "story" / "data" / "db" / "trader_item.jsonl"
                 rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
-            stock = [r["item_id"] for r in rows if r["person_id"] == who]
+            stock = for_show([r["item_id"] for r in rows if r["person_id"] == who])
             if not stock:
                 raise SystemExit(f"layout: {who} holds a stall in '{lay.get('space')}' and the traders' list of {place} gives them nothing")
             t = dict(t, cast={**(t.get("cast") or {}), "stock": stock,

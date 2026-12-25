@@ -50,14 +50,61 @@ def _subs(b: bytes):
         i += size
 
 
-def worlds(blob: bytes, names: dict = WORLDS, keep=None) -> dict:
-    """`keep`: which bases to read, all without it. {city: [(base form id, pos, rot, scale, leads inside)]} of every reference placed in the walled cities' own worldspaces."""
+def masters(blob: bytes, own: str) -> list:
+    """The files a plugin's form ids count through: its masters in order, then itself."""
+    size = struct.unpack_from("<I", blob, 4)[0]
+    return [v[:-1].decode() for s, v in _subs(blob[24:24 + size]) if s == b"MAST"] + [own]
+
+
+def _body(blob: bytes, at: int) -> bytes:
+    size, flags = struct.unpack_from("<II", blob, at + 4)
+    b = blob[at + 24:at + 24 + size]
+    return zlib.decompress(b[4:]) if flags & 0x40000 else b
+
+
+def switched_off(blob: bytes, asked: dict) -> set:
+    """Which of `asked` {form id: (its enable parent's form id, whether it shows when that is off)} are not there when a
+    game starts: a barricade of the civil war stands in the city's street with no word of its own that it is off."""
+    link, off, want = dict(asked), {}, {p for p, _ in asked.values()}
+    while want:
+        found, at, end = {}, 24 + struct.unpack_from("<I", blob, 4)[0], len(blob)
+        while at < end:
+            if blob[at:at + 4] == b"GRUP":
+                top = struct.unpack_from("<i", blob, at + 12)[0] == 0
+                at += struct.unpack_from("<I", blob, at + 4)[0] if top and blob[at + 8:at + 12] not in (b"CELL", b"WRLD") else 24
+                continue
+            size, flags, form = struct.unpack_from("<III", blob, at + 4)
+            if form in want and blob[at:at + 4] in (b"REFR", b"ACHR"):
+                found[form] = at, bool(flags & 0x820)
+            at += 24 + size
+        for form in want:
+            at, was = found.get(form, (None, False))
+            off[form] = was
+            up = next((struct.unpack_from("<IB", v) for s, v in _subs(_body(blob, at)) if s == b"XESP"), None) if at is not None else None
+            if up:
+                link[form] = (up[0], bool(up[1] & 1))
+        want = {link[f][0] for f in want if f in link} - set(off)
+
+    def hidden(form: int, deep: int = 0) -> bool:
+        if off.get(form) or form not in link or deep > 20:
+            return bool(off.get(form))
+        parent, turned = link[form]
+        return hidden(parent, deep + 1) != turned
+    return {f for f in asked if hidden(f)}
+
+
+def worlds(blob: bytes, names: dict = WORLDS, keep=None, own: str = "Skyrim.esm", ids: bool = False) -> dict:
+    """`keep`: which bases to read, all without it. `own`: the plugin's file. `ids`: each row carries its own form id last,
+    and one deleted or disabled is given with no base, so a mod's rows can be laid over the game's. {city: [(base form id, pos, rot, scale, leads inside)]} of every reference placed in the walled cities' own worldspaces."""
     out: dict = {}
+    tied: dict = {}
+    files = masters(blob, own)
+
+    def key(form: int) -> str:
+        return f"{files[min(form >> 24, len(files) - 1)]}:{form & 0xFFFFFF:06X}"
 
     def body(at: int):
-        size, flags = struct.unpack_from("<II", blob, at + 4)
-        b = blob[at + 24:at + 24 + size]
-        return zlib.decompress(b[4:]) if flags & 0x40000 else b
+        return _body(blob, at)
 
     def walk(a: int, end: int, city):
         while a < end:
@@ -71,10 +118,14 @@ def worlds(blob: bytes, names: dict = WORLDS, keep=None) -> dict:
             if sig == b"WRLD":
                 name = next((v[:-1].decode() for s, v in _subs(body(a)) if s == b"EDID"), "")
                 city = names.get(name)
-            elif sig == b"REFR" and city and not struct.unpack_from("<I", blob, a + 8)[0] & 0x820:     # deleted, or disabled at the start
-                base = pose = None
+            elif sig == b"REFR" and city and struct.unpack_from("<I", blob, a + 8)[0] & 0x820:     # deleted, or disabled at the start
+                if ids:
+                    out.setdefault(city, []).append((None, None, None, 1.0, False, key(struct.unpack_from("<I", blob, a + 12)[0])))
+            elif sig == b"REFR" and city:
+                base = pose = up = None
                 leads = False
                 scale = 1.0
+                me = struct.unpack_from("<I", blob, a + 12)[0]
                 for s, v in _subs(body(a)):
                     if s == b"NAME":
                         base = struct.unpack("<I", v)[0]
@@ -82,13 +133,26 @@ def worlds(blob: bytes, names: dict = WORLDS, keep=None) -> dict:
                         scale = struct.unpack("<f", v)[0]
                     elif s == b"XTEL":
                         leads = True
+                    elif s == b"XESP":
+                        up = struct.unpack_from("<IB", v)
                     elif s == b"DATA":
                         pose = struct.unpack("<6f", v)
                 if base and pose and (keep is None or leads or base & 0xFFFFFF in keep):
-                    out.setdefault(city, []).append((f"Skyrim.esm:{base & 0xFFFFFF:06X}", pose[:3], pose[3:], scale, leads))
+                    row = (key(base), pose[:3], pose[3:], scale, leads)
+                    out.setdefault(city, []).append((*row, me))
+                    if up:
+                        tied[me] = (up[0], bool(up[1] & 1))
             a += 24 + size
     walk(0, len(blob), None)
-    return out
+    off = switched_off(blob, tied)
+
+    def last(r):       # its own form id last, where it is asked for
+        if not isinstance(r[5], int):
+            return r
+        return (None, None, None, 1.0, False, key(r[5])) if r[5] in off else (*r[:5], key(r[5]))
+    if ids:
+        return {c: [last(r) for r in rows] for c, rows in out.items()}
+    return {c: [r[:5] for r in rows if r[5] not in off] for c, rows in out.items()}
 
 
 def measure() -> dict:
@@ -259,11 +323,8 @@ COUNTER = re.compile(r"/(counter(straight|left|right|cornerin|cornerout)|commonc
 def insides(blob: bytes) -> dict:
     """{room's editor id: [(base, pos, rot, scale)]} of every reference placed indoors."""
     out: dict = {}
+    tied: dict = {}
 
-    def body(at: int):
-        size, flags = struct.unpack_from("<II", blob, at + 4)
-        b = blob[at + 24:at + 24 + size]
-        return zlib.decompress(b[4:]) if flags & 0x40000 else b
     at, end, cell = 24 + struct.unpack_from("<I", blob, 4)[0], len(blob), None
     while at < end:
         if blob[at:at + 4] == b"GRUP":
@@ -271,15 +332,19 @@ def insides(blob: bytes) -> dict:
             continue
         size, flags = struct.unpack_from("<II", blob, at + 4)
         if blob[at:at + 4] == b"CELL":
-            cell = next((v[:-1].decode("cp1252") for s, v in _subs(body(at)) if s == b"EDID"), None)
+            cell = next((v[:-1].decode("cp1252") for s, v in _subs(_body(blob, at)) if s == b"EDID"), None)
         elif blob[at:at + 4] == b"REFR" and cell and not flags & 0x820:
-            q = dict((s, v) for s, v in _subs(body(at)) if s in (b"NAME", b"XSCL", b"DATA"))
+            q = dict((s, v) for s, v in _subs(_body(blob, at)) if s in (b"NAME", b"XSCL", b"DATA", b"XESP"))
             if b"NAME" in q and b"DATA" in q:
                 pose = struct.unpack("<6f", q[b"DATA"])
                 out.setdefault(cell, []).append((f"Skyrim.esm:{struct.unpack('<I', q[b'NAME'])[0] & 0xFFFFFF:06X}", pose[:3], pose[3:],
-                                                 struct.unpack("<f", q[b"XSCL"])[0] if b"XSCL" in q else 1.0))
+                                                 struct.unpack("<f", q[b"XSCL"])[0] if b"XSCL" in q else 1.0, (me := struct.unpack_from("<I", blob, at + 12)[0])))
+                if b"XESP" in q:
+                    p, turned = struct.unpack_from("<IB", q[b"XESP"])
+                    tied[me] = (p, bool(turned & 1))
         at += 24 + size
-    return out
+    off = switched_off(blob, tied)
+    return {c: [r[:4] for r in rows if r[4] not in off] for c, rows in out.items()}
 
 
 def counters() -> dict:

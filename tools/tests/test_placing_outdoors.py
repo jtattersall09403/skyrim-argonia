@@ -322,3 +322,11 @@ def test_a_kits_own_flame_is_no_body_for_the_pot_that_hangs_in_it():
         sc = SimpleNamespace(pieces=P, world=[], refs={p["id"]: dict(kit=dict(id="k")) for p in P}, ground=SimpleNamespace(height=lambda x, y: 0.0))
         return outdoors.Stored("p", dict(space="s"), sc, np.zeros(3), np.full(3, -5.0), np.full(3, 5.0), sh.box(-1, -1, 1, 1)).key
     assert key(["ARGHearth", "FXfireWithEmbersLight"]) == key(["ARGHearth"]) != key([])
+
+
+def test_every_place_a_person_stands_out_of_doors_is_a_spot():
+    from tools.places.placing.outdoors import spots_of
+    people = [{"id": "a", "work": {"space": "exterior", "pos": [1, 2, 3]}, "routine": [{"at": {"space": "Home1", "pos": [9, 9, 9]}},
+               {"at": {"space": "exterior", "pos": [4, 5, 6]}}]}]
+    refs = [{"id": "p.IDLE01", "kind": "marker", "pos": [7, 8, 9]}, {"id": "p.IDLE02", "kind": "marker", "pos": [0, 0, 0], "removed": True}]
+    assert spots_of(people, refs).tolist() == [[1, 2, 3], [4, 5, 6], [7, 8, 9]]

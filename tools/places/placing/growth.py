@@ -1,0 +1,355 @@
+"""What grows in an outdoor space: climbers on its blank walls and plants in the joints at the walls' feet.
+
+Skyrim's city streets are dressed first by what grows in them (newworld/sources/life/skyrim_streets.json: seven to nine
+tenths of the dressing in a walker's view), so a street of ours grows its own marsh flora before it is given goods.
+
+The room is found first, from the real triangles. Rays read each wall from a metre out: where it lies flat and nothing
+stands before it, a climber's own leaves are laid over it as a mask, and it grows only where the whole of that mask is
+blank wall: never over a door, a window, a lamp or a post. A plant at a wall's foot takes ground a thing may stand on
+that nothing stands on, off every door's arrival and the cartway.
+
+A space's row in outdoors.json (or its `defaults`) says how much, and why its joints are planted (kit_plants.py: a plant
+stands in paving only where the space's record says so):
+
+    "growth": {"climb": 0.3, "foot": 0.5, "trees": 1.5, "why": "nobody weeds the wall's foot in a marsh city"}
+
+`climb` is the share of its blank wall's length under climbers, `foot` the share of the walls' feet planted, `trees`
+how many to a hundred square metres of open ground. A tree stands where a person can pass on every side of its trunk and
+where its crown has air on every side. The pieces are the palette's own (palettes_outdoors.json, `growth`): `climbers`,
+`foot` and `trees` [base, least scale, most].
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+
+import numpy as np
+
+from .geom import Rays, in_parts
+
+STEP = 0.15        # m between the rays that read a wall
+OUT = 1.0          # m: they start this far before it, so what stands against it is met first
+FLAT = 0.08        # m a wall may wander under a climber's leaves
+PLINTH = (1.4, 0.4)        # m: a wall's plinth, up to so high and so far out; what grows behind it shows over its ledge
+BLANK = 0.96       # of a climber's mask that must lie on blank wall
+DOOR = 1.1         # m either side of a door's middle that stays bare
+PASS = 1.3         # m of walked ground on every side of a trunk: two people pass it, on whichever side they come
+BESIDE = 3.0       # m past a space's own ground whose walls are its street's: between two spaces they are nobody's else
+HEAD, LIMB = 2.1, 0.8      # m: below a head's height nothing of a tree but its trunk, so far out from its middle
+UP = 5.5           # m of a wall that are read
+
+
+def number(*words) -> float:
+    return int(hashlib.sha1("/".join(map(str, words)).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+
+
+def drift(seed: str, u: float, period: float = 5.0) -> float:
+    """A slow 0 to 1 along a wall: growth comes in runs with bare lengths between, never evenly."""
+    k = math.floor(u / period)
+    t = u / period - k
+    t = t * t * (3 - 2 * t)
+    return number(seed, k) * (1 - t) + number(seed, k + 1) * t
+
+
+def mask_of(tri: np.ndarray, step: float = STEP) -> tuple[np.ndarray, float]:
+    """A climber's leaves as the cells of the wall they cover ((along, up), from its origin), and how far its back is
+    behind that origin. It is modelled with its back to +y."""
+    p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(np.asarray(tri, "f"), step=step / 2)])
+    return np.unique(np.round(p[:, [0, 2]] / step).astype(int), axis=0), float(np.percentile(p[:, 1], 97))
+
+
+def climber(base: str, tri: np.ndarray) -> tuple:
+    """What a wall is asked for a climber: (base, the mask of its leaves, how far its back is behind its origin, how long it
+    hangs, how high its top is). Read once a space, whatever the number of its walls."""
+    mask, back = mask_of(tri)
+    return base, mask, back, float(np.ptp(mask[:, 1])) * STEP, float(np.asarray(tri, float).reshape(-1, 3)[:, 2].max())
+
+
+class Wall:
+    """One face read from before it: how deep each cell of it lies, with everything that stands against it."""
+
+    def __init__(self, face, rays: Rays, floor):
+        self.f, self.n, self.rays = face, np.array([*face.into[:2], 0.0]), rays
+        self.t = np.array([*face.tan, 0.0])
+        self.us = np.arange(STEP / 2, face.length, STEP)
+        self.zs = np.arange(STEP / 2, UP, STEP)
+        self.a = np.array([*face.a[:2], 0.0])
+        self.foot = np.array([floor(self.a + self.t * u + self.n * 0.25, face.floor) for u in self.us])
+        U, Z = np.meshgrid(self.us, self.zs, indexing="ij")
+        o = self.a + self.t * U[..., None] + self.n * OUT + np.array([0.0, 0.0, 1.0]) * (face.floor + Z)[..., None]
+        t, _p, nn = rays.cast(o.reshape(-1, 3), -self.n, OUT + 0.6)
+        self.d = (OUT - t).reshape(U.shape)          # how far the surface stands before the face's own line
+        self.d[~np.isfinite(self.d)] = -9.0
+        face = np.median(self.d[:, self.zs > PLINTH[0]], axis=1)[:, None]
+        out = (self.d >= face + FLAT) & (self.d < face + PLINTH[1]) & (self.zs < PLINTH[0])
+        self.ledge = np.logical_and.accumulate(out, axis=1)          # forward of the wall all the way from the ground
+        self.square = (nn @ self.n).reshape(U.shape) > 0.9
+
+    def stands(self) -> bool:
+        """Whether a wall rises here: what the survey reads at the foot may be its plinth, or only a kerb or a bench."""
+        up = (self.zs > PLINTH[0]) & (self.zs < PLINTH[0] + 1.0)
+        return bool((self.d[:, up] > -0.6).mean() > 0.5)
+
+    def ledges(self, u: float, least: float = 1.6) -> list:
+        """The heights something could hang from here: under what stands out of the wall or roofs it, and the wall's own top."""
+        i = min(int(u / STEP), len(self.us) - 1)
+        d = np.median(self.d[max(0, i - 2):i + 3], axis=0)          # wider than a lamp or its bracket: nothing hangs from those
+        face = float(np.median(d[(self.zs > PLINTH[0]) & (self.zs < 2.6)]))
+        flat = np.abs(d - face) < FLAT
+        return [float(self.f.floor + self.zs[k] + STEP / 2) for k in range(5, len(d) - 1)
+                if flat[k - 4:k + 1].all() and not flat[k + 1] and self.zs[k] >= least]
+
+    def under(self, u: float, d: float, top: float) -> float:
+        """The ledge's own height: what is really met going up the wall just before it, the grid only being near it."""
+        o = self.a + self.t * u + self.n * (d + 0.04) + np.array([0.0, 0.0, top - 0.3])
+        t = float(self.rays.cast(o[None], (0.0, 0.0, 1.0), 0.6)[0][0])
+        return top - 0.3 + t if np.isfinite(t) else top
+
+    def room_for(self, mask: np.ndarray, u: float, z: float, scale: float):
+        """How far out the wall lies under a climber set here, or None when any of it is not blank wall."""
+        i = np.floor((u + mask[:, 0] * STEP * scale) / STEP).astype(int)
+        k = np.floor((z - self.f.floor + mask[:, 1] * STEP * scale) / STEP).astype(int)
+        low = k < 0
+        i, k = i[~low], k[~low]
+        if not len(i) or i.min() < 0 or i.max() >= len(self.us) or k.max() >= len(self.zs):
+            return None
+        d, sq = self.d[i, k], self.square[i, k]
+        ledge = self.ledge[i, k]
+        if ledge.mean() > 0.5:
+            return None
+        d, sq = d[~ledge], sq[~ledge]
+        mid = float(np.median(d))
+        ok = (np.abs(d - mid) < FLAT) & sq
+        if ok.mean() < BLANK or (d > mid + FLAT).mean() > 0.01:
+            return None
+        return mid
+
+
+def pieces_of(name: str) -> dict:
+    """A palette's growth: its own, else that of the palettes it takes from."""
+    from .compose import palettes
+    table = palettes()
+    p = table[name]
+    if p.get("growth"):
+        return p["growth"]
+    return next((g for q in p.get("takes") or [] if (g := pieces_of(q))), {})
+
+
+def sizes() -> dict:
+    from tools.places.kit_plants import KINDS
+    return {k["base"]: k for ks in KINDS.values() for k in ks}
+
+
+def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
+    """[{id, base, at (m), yaw (degrees counter-clockwise), scale, plant, why}]: what grows here, in the space's own metres.
+    `placed`: what this run has stood in it already. `shapes`: base -> its triangles in metres, from its own origin."""
+    import shapely as sh
+
+    from .outdoors import BED, KEPT, PAVEMENT, SPOT
+    ask = lay.get("growth")
+    if not ask:
+        return []
+    if (ask.get("foot") or ask.get("trees")) and not ask.get("why"):
+        raise SystemExit(f"layout: '{lay.get('space')}' plants in its paving and its `growth` has no `why`")
+    kinds, seed, g = pieces_of(lay["palette"]), str((lay.get("household") or {}).get("seed") or lay.get("space")), sp.ground
+    shapes = shapes or raw_shape
+    stand = [np.asarray(p.render, "f") for p in sp.scene.pieces] + [np.asarray(p.tris(), "f") for p in placed.values()]
+    rays = Rays(np.concatenate([np.asarray(sp.scene.fabric, "f"), *stand]))
+    under = Rays(np.asarray(sp.scene.fabric, "f"))
+    taken = _taken(stand, g)
+    for p in getattr(sp.scene, "spots", ()):        # where a person stands or passes nothing grows
+        at = g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell
+        taken |= np.linalg.norm(at - p[:2], axis=2) < SPOT
+    doors = np.array([p[:2] for p in sp.scene.features.get("door", [])] + [p[:2] for _r, p in getattr(sp.scene, "homes", [])], float).reshape(-1, 2)
+
+    def floor(p, z):
+        t = under.cast(np.array([[p[0], p[1], z + 0.8]]), (0.0, 0.0, -1.0), 2.0)[0][0]
+        return z + 0.8 - float(t) if np.isfinite(t) else float(z)
+
+    climbers = [climber(b, shapes(b)) for b in kinds.get("climbers") or []] if ask.get("climb") else []
+    area, out, grown = sp.scene.area.buffer(BESIDE), [], []
+    kind = np.where((g.kind == KEPT) & (g.name == 0) & ~g.cart, g.beyond, g.kind)      # past the edge, by what lies there
+    arch = [n for n, w in enumerate(g.names) if w.startswith("arch of ")]
+    kind = np.where((kind == KEPT) & np.isin(g.name, arch), PAVEMENT, kind)          # an arcade is kept for walkers, who pass a fern at a pier's foot
+    lie = np.argwhere(kind != g.kind)
+    far = lie[~sh.contains_xy(area, *(g.lo + (lie + 0.5) * g.cell).T)]
+    kind[far[:, 0], far[:, 1]] = KEPT
+    for f in sorted(sp.survey.faces, key=lambda q: q.id):
+        mid = np.array(f.mid[:2]) + np.array(f.into[:2]) * 0.6
+        if f.length < 0.6 or f.height < 0.45 or not sh.contains_xy(area, *mid):
+            continue
+        w = Wall(f, rays, floor)
+        near = np.full(len(w.us), np.inf)
+        if len(doors):
+            line = (w.a + w.t * w.us[:, None])[:, :2]
+            near = np.linalg.norm(line[:, None] - doors, axis=2).min(1)
+        if not w.stands():
+            continue
+        out += _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
+        out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"))
+    return _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays, (BED, PAVEMENT), shapes, ask.get("why")) + out
+
+
+def leaves(tri: np.ndarray, most: int = 240) -> np.ndarray:
+    """Points of a tree over a person's head, spread over all of it, its highest among them."""
+    p = np.unique(np.round(np.asarray(tri, float).reshape(-1, 3), 2), axis=0)
+    top = p[np.argmax(p[:, 2])][None]
+    p = p[p[:, 2] > 2.0]
+    return np.concatenate([top, p[np.linspace(0, len(p) - 1, min(most, len(p))).astype(int)]]) if len(p) else top
+
+
+def headroom(tri: np.ndarray, scale: float) -> bool:
+    """Whether a person walks under it: at a head's height and below, only its trunk."""
+    p = np.asarray(tri, float).reshape(-1, 3) * scale
+    low = p[(p[:, 2] > 0.5) & (p[:, 2] < HEAD)]
+    return not len(low) or float(np.percentile(np.hypot(low[:, 0], low[:, 1]), 97)) <= LIMB
+
+
+def _trees(each: float, rows: list, seed: str, sp, kind, taken, doors, rays, may, shapes, why) -> list:
+    """The trees come first of what grows: the open ground whose every side can be walked is found, then the tree that has
+    air for its crown there."""
+    from scipy import ndimage
+    g = sp.ground
+    ok = np.isin(kind, may) & ~taken
+    if each <= 0 or not rows or not ok.any():
+        return []
+    want = max(1, round(each * ok.sum() * g.cell ** 2 / 100))
+    free = ndimage.distance_transform_edt(np.pad(sp.walked & ~taken, 1))[1:-1, 1:-1] * g.cell
+    at = np.argwhere(ok & (free >= PASS) & (ndimage.distance_transform_edt(np.pad(ok, 1))[1:-1, 1:-1] * g.cell >= 0.4))
+    out, stood = [], []
+    for i, j in sorted(at.tolist(), key=lambda q: free[q[0], q[1]] + 1.5 * number(seed, "tree", *q)):     # the pavement's side before its middle
+        if len(out) >= want:
+            break
+        p = np.array([*(g.lo + (np.array([i, j]) + 0.5) * g.cell), g.z[i, j]])
+        if any(np.linalg.norm(p[:2] - q) < 6.0 for q in stood) or len(doors) and np.linalg.norm(doors - p[:2], axis=1).min() < 2 * DOOR:
+            continue
+        n = int(number(seed, "kind", i, j) * len(rows))
+        for base, lo, hi in rows[n:] + rows[:n]:
+            s = lo + (hi - lo) * number(seed, "tall", i, j)
+            yaw = 360 * number(seed, "lean", i, j)
+            while s >= lo and not (headroom(shapes(base), s) and _air(rays, p, leaves(shapes(base)) * s, yaw)):
+                s -= 0.08
+            if s < lo:
+                continue
+            tid = f"tree{len(out) + 1}"
+            out.append(dict(id=tid, base=base, at=[float(v) for v in p - [0, 0, 0.05 + sizes().get(base, {}).get("low", 0) * s]],
+                            yaw=yaw, scale=round(s, 3), role="tree", why="a tree of the street",
+                            kit={"plant": tid, "in": "joint", "why": why}))
+            stood.append(p[:2])
+            k = np.linalg.norm(g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell - p[:2], axis=2) < 0.6
+            taken |= k
+            break
+    return out
+
+
+def _air(rays: Rays, p, pts: np.ndarray, yaw: float) -> bool:
+    """Whether a tree has open air to its top, and its leaves all round it touch no wall, eave or ceiling."""
+    if np.isfinite(rays.cast((np.asarray(p) + [0, 0, 1.8])[None], (0.0, 0.0, 1.0), float(pts[:, 2].max()) - 1.6)[0]).any():
+        return False
+    c, n = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    q = np.column_stack((pts[:, 0] * c - pts[:, 1] * n, pts[:, 0] * n + pts[:, 1] * c))
+    r = np.linalg.norm(q, axis=1)
+    far = r > 0.3
+    o = np.column_stack((np.tile(p[:2], (len(q), 1)), p[2] + pts[:, 2]))
+    d = np.column_stack((q / np.maximum(r, 1e-6)[:, None], np.zeros(len(q))))
+    return not (rays.cast(o[far], d[far])[0] < r[far] + 0.1).mean() > 0.01
+
+
+def _climb(w: Wall, near, share: float, climbers: list, seed: str, grown: list) -> list:
+    if share <= 0 or not climbers:
+        return []
+    yaw = math.degrees(math.atan2(w.n[0], -w.n[1]))
+    want, got, held, out = share * w.f.length, 0.0, [], []
+    order = sorted(range(0, len(w.us), 2), key=lambda i: number(seed, "at", i) - 1.5 * drift(seed + "/run", w.us[i]))
+    for i in order:
+        if got >= want:
+            break
+        u = float(w.us[i])
+        tries = [(top, c) for top in w.ledges(u) for c in climbers]
+        tries.sort(key=lambda q: number(seed, "piece", i, q[1][0], round(q[0], 1)) - q[1][3] / 3)        # the longer ones first: a wall is grown over, not dotted
+        for top, (base, m, back, long, high) in tries:
+            scale = min(0.8 + 0.35 * number(seed, "scale", i, base), (top - float(w.foot[i]) - 0.1) / long)
+            if scale < 0.7:
+                continue
+            half = np.array([m[:, 0].min(), m[:, 0].max()]) * STEP * scale
+            if any(u + half[0] < b and u + half[1] > a for a, b in held):
+                continue
+            z = top - m[:, 1].max() * STEP * scale - 0.03
+            d = w.room_for(m, u, z, scale)
+            if d is None or near[max(0, i - 3):i + 4].min() < DOOR:
+                continue
+            z = w.under(u, d, top) - high * scale + 0.02           # its top leaves in under the ledge, never a hand below it
+            at = w.a + w.t * u + w.n * (d + back * scale - 0.015)
+            wide = float(half[1] - half[0])
+            if any(np.dot(w.n, n) > 0.7 and np.linalg.norm(at[:2] - q) < (wide + b) * 0.4 for q, b, n in grown):      # a wall and its plinth are two faces of one
+                continue
+            grown.append((at[:2], wide, w.n))
+            out.append(dict(id=f"climb{len(out) + 1}.{w.f.id}", base=base, at=[float(at[0]), float(at[1]), z], yaw=yaw, scale=round(scale, 3),
+                            role="climber", why="hangs down the wall"))
+            held.append((u + half[0] * 0.8, u + half[1] * 0.8))
+            got += float(half[1] - half[0])
+            break
+    return out
+
+
+def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, may, why) -> list:
+    if share <= 0 or not rows:
+        return []
+    size, out, u = sizes(), [], 0.2
+    while u < w.f.length - 0.2:
+        i = min(int(u / STEP), len(w.us) - 1)
+        base, lo, hi = rows[int(number(seed, "plant", i) * len(rows)) % len(rows)]
+        k, s = size[base], lo + (hi - lo) * number(seed, "size", i) ** 1.5
+        r = k["across"] * s / 2
+        run = 0.65 * drift(seed + "/foot", u, 3.5) + 0.35 * number(seed, "gap", i)
+        d = w.d[i, :3]
+        at = w.a + w.t * u + w.n * (float(np.median(d)) + 0.62 * r)
+        ij = np.floor((at[:2] - g.lo) / g.cell).astype(int)
+        inside = ((ij >= 0) & (ij < g.kind.shape)).all()
+        if run > 1 - (0.25 + 0.5 * share) and inside and near[i] >= DOOR + r and np.ptp(d) < 0.15 and d.min() > -0.3 \
+                and kind[tuple(ij)] in may and _clear(taken, ij, 0.7 * r / g.cell):
+            z = float(g.z[tuple(ij)]) - k.get("low", 0) * s
+            n = f"foot{len(out) + 1}.{w.f.id}"
+            out.append(dict(id=n, base=base, at=[float(at[0]), float(at[1]), z - 0.02], yaw=360 * number(seed, "turn", i), scale=round(s, 3),
+                            role="foot plant", why="grows at the wall's foot", kit={"plant": n, "in": "joint", "why": why}))
+            taken |= np.linalg.norm(g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell - at[:2], axis=2) < 0.6 * r
+            u += r * (1.2 + number(seed, "step", i))
+        else:
+            u += 0.3
+    return out
+
+
+def _taken(stand: list, g) -> np.ndarray:
+    """The cells something stands over, from its foot to a person's hip."""
+    out = np.zeros(g.kind.shape, bool)
+    for t in stand:
+        for _, pts in in_parts(t, step=g.cell):
+            q = pts.reshape(-1, 3)
+            ij = np.floor((q[:, :2] - g.lo) / g.cell).astype(int)
+            ok = ((ij >= 0) & (ij < g.kind.shape)).all(1)
+            ij, q = ij[ok], q[ok]
+            up = q[:, 2] - g.z[ij[:, 0], ij[:, 1]]
+            m = (up > -0.1) & (up < 1.0)
+            out[ij[m, 0], ij[m, 1]] = True
+    return out
+
+
+def _clear(taken, ij, r: float) -> bool:
+    k = int(math.ceil(r))
+    lo, hi = np.maximum(ij - k, 0), np.minimum(ij + k + 1, taken.shape)
+    return not taken[lo[0]:hi[0], lo[1]:hi[1]].any()
+
+
+def raw_shape(base: str) -> np.ndarray:
+    """A held piece's drawn triangles in metres about its own origin."""
+    from tools.places import layout
+    m = layout.measure(base)
+    return np.asarray(m["tris"], float).reshape(-1, 3, 3) / layout.UNITS
+
+
+def ref_of(p: dict, origin, kind: str) -> dict:
+    from tools.places import layout
+    at = np.asarray(p["at"], float) * layout.UNITS + np.asarray(origin, float)
+    return {"base": p["base"], "kind": kind, "pos": [round(float(v), 2) for v in at],
+            "rot": [0.0, 0.0, round(math.radians(-p["yaw"]) % (2 * math.pi), 5)], "scale": p["scale"], **({"kit": p["kit"]} if p.get("kit") else {}),
+            **({"still": True} if p.get("role") == "foot plant" else {})}        # joined with the street's fixed things: no draw of its own

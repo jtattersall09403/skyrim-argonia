@@ -78,11 +78,44 @@ def key_of(place: str, row: dict) -> str:
 
 
 def unlisted(place: str, zones: dict, table: dict) -> list:
-    """The kit's zones no row names, filled or bare: a space nobody decided on."""
+    """The kit's zones no row names, and the lengths of street no row holds, filled or bare: ground no one decided on."""
     from tools.places import variant
     other = [json.loads(f.read_text()) for d in variant.place_folders() if d.name != place and (f := d / "outdoors.json").exists()]
     named = {z for t in [table, *other] for r in t["spaces"] for z in r.get("zones") or []}      # one survey may hold several places
-    return sorted(set(zones) - named)
+    return sorted(set(zones) - named) + unlisted_streets(getattr(zones, "roads", {}), zones, [r for t in [table, *other] for r in t["spaces"]])
+
+
+PIECE = 5.0        # metres of a street judged at once
+BELT = 2.5         # its pavement each side, past the cartway
+CITY = 10.0        # a road this far from every zone is a road through the country, which has no pavement to dress
+
+
+def unlisted_streets(roads: dict, zones: dict, rows: list) -> list:
+    """Each length of the city's streets whose pavements are, by more than half, in no row's ground, as
+    `<street> <from>-<to> m`."""
+    import shapely as sh
+
+    from .outdoors import stretch
+    ground = {n: sh.geometry.shape(z["geometry"]).buffer(0.3) for n, z in zones.items()}
+    held = [ground[z] for r in rows for z in r.get("zones") or [] if z in ground] + [sh.Polygon(o) for r in rows for o in r.get("outlines_kit") or []]
+    held += [stretch(roads[r["street"]], *(r.get("between") or (0.0, 1e4)), BELT) for r in rows if r.get("street") in roads]
+    held, near, out = sh.union_all(held), sh.union_all(list(ground.values())).buffer(CITY), []
+    for name, road in roads.items():
+        long = sh.LineString([p[:2] for p in road["line"]]).length
+        run = None
+        for a in [*(PIECE * k for k in range(int(-(-long // PIECE)))), None]:
+            bad = False
+            if a is not None:
+                b = min(a + PIECE, long)
+                belt = stretch(road, a, b, BELT).difference(stretch(road, a, b, 0.0))
+                bad = belt.intersects(near) and belt.intersection(held).area < belt.area / 2
+            if bad:
+                run = (run[0] if run else a, b)
+            elif run:
+                if run[1] - run[0] >= 2.0:       # a tail shorter than a step or two is its neighbour's
+                    out.append(f"{name} {run[0]:.0f}-{run[1]:.0f} m")
+                run = None
+    return out
 
 
 def repeated(table: dict, most: float = 0.2) -> dict:
@@ -105,6 +138,15 @@ def stamp(d: Path, key: str, answered: bool) -> None:
         (d / "key").unlink(missing_ok=True)
 
 
+def asked(rows: list, words: list) -> list:
+    """The rows these words ask for, all of them for no word; a word that is no space of the list stops the run, never fills nothing."""
+    by = {r["space"].lower(): r for r in rows}
+    lost = [w for w in words if w.lower() not in by]
+    if lost:
+        raise SystemExit(f"streets: no space called {lost}; the list has {sorted(by)}")
+    return [by[w.lower()] for w in words] or rows
+
+
 def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
     from tools.places import layout
 
@@ -112,7 +154,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
     table = json.loads((ROOT / "newworld/places" / place / "outdoors.json").read_text())
     zones = outdoors.zones_of(Path(layout.kit_site(place)["dir"]))
     left = unlisted(place, zones, table)
-    rows = [r for r in spaces(place, table) if not only or r["space"] in only]
+    rows = asked(spaces(place, table), only)
     out.mkdir(parents=True, exist_ok=True)
     area = {r["space"]: outdoors.outline_of(r, zones) for r in rows}
     todo, running, done, t0 = [], {}, {}, time.time()
@@ -135,7 +177,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
             d.mkdir(exist_ok=True)
             (d / "layout.json").write_text(json.dumps(r, indent=1))
             by = [str(out / slug(k) / "ops.json") for k in done if area[k].distance(area[r["space"]]) < 2 * NEAR and (out / slug(k) / "ops.json").exists()]
-            cmd = [str(Path.home() / ".argonia/bin/heavy"), sys.executable, "-m", "tools.places.placing.run", place, "exterior", str(d / "layout.json"), str(d),
+            cmd = [sys.executable, "-m", "tools.places.placing.run", place, "exterior", str(d / "layout.json"), str(d),
                    f"--beside={','.join(by)}"]
             running[r["space"]] = (subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=(d / "log.txt").open("w"),
                                                     stderr=subprocess.STDOUT), time.time())
@@ -188,19 +230,18 @@ def picture(place: str, row: dict, f: Path) -> dict:
 def main(argv: list) -> int:
     def of(k, d):
         return argv[argv.index(k) + 1] if k in argv else d
-    out, jobs = Path(of("--out", str(ROOT / "out/places/outdoors"))), int(of("--jobs", "3"))
+    out, jobs = Path(of("--out", str(ROOT / "out/places/outdoors"))), int(of("--jobs", "2"))
     words = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--jobs"))]
     if "--ground" in argv:
-        for r in spaces(words[0]):
-            if r["space"] in words[1:]:
-                f = out / words[0] / slug(r["space"]) / "ground.png"
-                print(r["space"], json.dumps(picture(words[0], r, f)), f)
+        for r in asked(spaces(words[0]), words[1:]):
+            f = out / words[0] / slug(r["space"]) / "ground.png"
+            print(r["space"], json.dumps(picture(words[0], r, f)), f)
         return 0
     got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv, "--again" in argv)
     bad = [k for k, v in got["spaces"].items() if v["verdict"] != "clear"]
-    print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; zones no row names: {got['unlisted'] or 'none'}; "
+    print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; ground no row holds: {got['unlisted'] or 'none'}; "
           f"the same set in over a fifth of the spaces: {got['repeated'] or 'none'}")
-    return 1 if bad else 0
+    return 1 if bad or got["unlisted"] else 0
 
 
 if __name__ == "__main__":

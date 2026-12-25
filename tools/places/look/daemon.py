@@ -609,7 +609,7 @@ def uncommitted(place: str, places=None) -> bool:
     import subprocess
     from tools.places.seat import PLACES
     pdir = (places or PLACES) / place
-    t = subprocess.run(["git", "-C", str(pdir), "status", "--porcelain", "--", "."], capture_output=True, text=True)
+    t = subprocess.run(["git", "--no-optional-locks", "-C", str(pdir), "status", "--porcelain", "--", "."], capture_output=True, text=True)
     return t.returncode == 0 and any(ln and "agent-edits" not in ln and "timelog" not in ln.rsplit("/", 1)[-1]
                                      for ln in t.stdout.splitlines())
 

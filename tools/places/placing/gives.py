@@ -34,6 +34,21 @@ LOCKS = ("chest", "strongbox", "box", "locker", "cupboard", "wardrobe")     # wh
 DEAR = 250            # worth more than this, a thing is behind a lock and never out on a counter (scale.json, T2)
 
 
+def for_show(bases: list) -> list:
+    """What of a seller's list may lie on a counter or a stall: nothing that looks Nordic, whatever its name says, by the
+    place check's own rule. It may still be sold."""
+    from tools.places import check
+    from tools.places.draft import io
+    from tools.places.draft_bundle import catalogue
+    held, review = catalogue(), io.nordic_review()
+
+    def nordic(b):
+        r = held.get(b) or {}
+        v = io.reviewed(b, r, review)
+        return v["verdict"] == "nordic" if v else check.is_nordic(r.get("model"), r.get("edid"))
+    return [b for b in bases if not nordic(b)]
+
+
 def sold(place: str, name: str) -> list:
     """What the room's own seller sells, from his list in the place's stock source: what stands on his counter is what he has. Only
     what a shop leaves out: no enchanted thing and none worth more than DEAR."""
@@ -48,7 +63,7 @@ def sold(place: str, name: str) -> list:
            if p["name"] in named or ((p.get("home") == name if trade and not named else False) or (p.get("work") or {}).get("space") == name) and any(s["kind"].startswith("trader-") for s in p.get("services") or [])}
     known = {i["id"]: i for i in json.loads((stock / "items.json").read_text())["items"]}
     got = [i["item"] for t in json.loads(f.read_text()).get("traders") or [] if t["person"] in who for i in t["items"]]
-    return [b for b in dict.fromkeys(got) if (k := known.get(b)) and not k["enchanted"] and not k["never"] and (k["value"] or 0) <= DEAR]
+    return [b for b in for_show(list(dict.fromkeys(got))) if (k := known.get(b)) and not k["enchanted"] and not k["never"] and (k["value"] or 0) <= DEAR]
 
 
 def is_chest(row: dict) -> bool:

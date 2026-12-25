@@ -5087,5 +5087,122 @@
     "optional": true
    }
   ]
+ },
+ "planted pots": {
+  "about": "plants grown in pots by whoever lives above",
+  "anchor": {
+   "role": "planted tall pot",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "round",
+    "role": "planted round pot",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "tub",
+    "role": "planted tub",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.2
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "planted trough": {
+  "about": "a stone trough of flowers the city's gardeners look after",
+  "anchor": {
+   "role": "planted trough",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "end",
+    "role": "planted tall pot",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.15
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true,
+    "chance": 0.6
+   }
+  ]
+ },
+ "tub garden": {
+  "about": "kitchen plants grown in tubs",
+  "anchor": {
+   "role": "planted tub",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "house wall": 0.4,
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "second",
+    "role": "planted tub",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "can",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
  }
 }

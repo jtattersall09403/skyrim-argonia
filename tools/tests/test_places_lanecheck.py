@@ -34,6 +34,7 @@ def test_rules_reached():
     assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "lights", "signs", "ways", "doors", "blocks", "kits", "links", "stock"}
     assert L.rules_reached(["kit_blocks.json"]) == {"blocks"}
     assert L.rules_reached(["promises.jsonl"]) == {"promises"}
+    assert L.rules_reached(["outdoors.json"]) == set()
     assert L.rules_reached(["place.json"]) == set(L.ALL)
 
 
@@ -171,6 +172,18 @@ def test_a_change_of_the_stock_source_alone_reaches_the_stock_rules_and_no_other
     assert L.run("p", "base", r, scoped) == 1
     out = capsys.readouterr().out
     assert "FAIL stock never: trader p.a: new" in out and "main's: stock ceiling" in out and "FAIL stock ceiling" not in out
+
+
+def test_a_street_whose_row_changed_is_held_to_the_bar(tmp_path, monkeypatch):
+    calls = []
+
+    def fake(cmd, **k):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 1, "BARE quayside 1   street 80 m2  dressed 1.0%\n     quayside 2  street 90 m2\n", "")
+    monkeypatch.setattr(L.subprocess, "run", fake)
+    assert L.bare_streets("p", "abc", ["people.jsonl"], tmp_path) == [] and not calls
+    assert L.bare_streets("p", "abc", ["outdoors.json"], tmp_path) == ["BARE quayside 1 street 80 m2 dressed 1.0%"]
+    assert calls[0][-2:] == ["--changed", "abc"]
 
 
 def test_a_room_not_changed_since_is_not_judged_again_and_each_is_judged_alone(tmp_path, monkeypatch):

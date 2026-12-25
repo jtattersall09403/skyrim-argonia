@@ -30,6 +30,10 @@ the machine's admission tool.
         the layout placed whole and proved; ops.json only when every required thing stands
     python -m tools.places.placing streets <place> [<space> ...] [--jobs N] [--again] [--people] [--ground]
         every outdoor space of the place's outdoors.json filled in one run (streets.py)
+    python -m tools.places.placing stretches <place>
+        what each stretch of the place's streets is, for whoever writes its rows: whose doors, what it passes (stretches.py)
+    python -m tools.places.placing bare <place> [--ops ops.json]
+        what a walker sees standing along each street and open space, barest first, and the bar it is judged by (street_life.py)
     python -m tools.places.placing dressing <pieces.json>
         the words of the city kit's dressing pieces, from its own table of them (dressing.py)
     python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
@@ -68,7 +72,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "stills", "held"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "stills", "held", "stretches", "bare"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -112,13 +116,19 @@ def main(argv: list[str]) -> int:
             print(f"the kit's interpreter is not at {KIT_PY}: the placing tool runs in it (ARGONIA_KIT says where)")
             return 2
         cmd = [str(KIT_PY), "-m", "tools.places.placing", *argv]
-        if HEAVY.exists() and argv[0] not in ("place", "sizes", "describe") and (argv[0] != "streets" or "--ground" in argv):   # streets asks for each space itself
+        if HEAVY.exists() and argv[0] not in ("place", "sizes", "describe", "stretches"):   # `streets` comes through admission once for all its spaces
             cmd = [str(HEAVY), *cmd]
         os.execvpe(cmd[0], cmd, dict(os.environ, PLACING_IN_KIT="1"))
     verb, rest = argv[0], argv[1:]
     if verb == "streets":
         from . import streets
         return streets.main(rest)
+    if verb == "stretches":
+        from . import stretches
+        return stretches.main(rest)
+    if verb == "bare":
+        from . import street_life
+        return street_life.place_main(rest)
     if verb == "dressing":
         from . import dressing
         return dressing.main(rest)

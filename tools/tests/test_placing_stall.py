@@ -56,3 +56,15 @@ def test_an_open_rack_off_the_wall_is_a_shelf_and_a_top_with_nothing_solid_under
     near = np.concatenate((wall, ground))
     assert stall.stocked(rack, near, ["pot"], [], "t", _pot, rack)
     assert stall.stocked(rack, near, ["pot"], [], "t", _pot, rack - [0.0, 0.0, 0.2]) == []
+
+
+def test_nothing_that_looks_nordic_lies_on_show(monkeypatch):
+    from tools.places import draft_bundle
+    from tools.places.draft import io
+    from tools.places.placing import gives
+    held = {"a": {"edid": "SaxhleelAmulet03", "model": "armor/amuletsandrings/ancientnord/brokenamulet.nif"},
+            "b": {"edid": "SaxhleelAmulet01", "model": "kotm/armor/amulet.nif"},
+            "c": {"edid": "Ring", "model": "armor/ancientnord/ring.nif"}}
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: held)
+    monkeypatch.setattr(io, "nordic_review", lambda: {"c": {"verdict": "neutral"}})
+    assert gives.for_show(["a", "b", "c"]) == ["b", "c"]

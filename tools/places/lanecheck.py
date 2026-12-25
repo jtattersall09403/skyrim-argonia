@@ -51,6 +51,7 @@ REACH = (
     (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits", "links", "stock"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
+    (re.compile(r"^outdoors\.json$"), set()),      # what it placed is judged by its own rows, and its spaces by `bare_streets`
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways", "land"}),
     (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways"}),
     (re.compile(r"^paths\.jsonl$|^approaches\.json$"), {"ways", "doors"}),
@@ -383,6 +384,16 @@ def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str
     return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways", "signs", "seat") else {}
 
 
+def bare_streets(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list[str]:
+    """Each street or open space whose row in outdoors.json this branch changed and which is still barer than Skyrim's
+    own streets (tools/places/placing/street_life.py): a space is filled to the bar in the branch that fills it."""
+    if "outdoors.json" not in files:
+        return []
+    r = subprocess.run([sys.executable, "-m", "tools.places.placing", "bare", pid, "--changed", mb], cwd=repo, capture_output=True, text=True)
+    got = [" ".join(x.split()) for x in r.stdout.splitlines() if x.startswith("BARE ")]
+    return got if got or r.returncode == 0 else [f"streets {pid}: the look measure did not run: {(r.stderr or r.stdout).strip()[-300:]}"]
+
+
 START = "forkserver"     # never a plain fork: the admission's sampling thread runs here, and a lock it holds would stay shut in the copy
 
 
@@ -466,6 +477,11 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
                 took.append(f"merge base ({','.join(sorted(red))}) {time.time() - t:.0f}s")
     mine, mains = attribute(rest, base_found)
     mine = ours + mine
+    t = time.time()
+    bare = bare_streets(pid, mb, files, repo)
+    if "outdoors.json" in files:
+        took.append(f"bare {time.time() - t:.0f}s")
+    mine += bare
     print(f"lanecheck {pid}: {len(files)} changed files, {len(ids)} changed rows; rules {', '.join(took)}")
     for f in mine:
         print(f"FAIL {f}")

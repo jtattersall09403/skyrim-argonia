@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-25T22:23:41Z",
- "by": "furnishing",
+ "at": "2026-12-25T22:44:39Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
    "pct": 98,
@@ -87,9 +87,14 @@
    "at": "2026-12-25T14:35:23Z"
   },
   "outside": {
-   "pct": 57,
-   "why": "26 of 104 outdoor spaces at Skyrim's figure in the dressing under way, about half of the city placed (7 before); buildings 90",
-   "at": "2026-12-25T22:13:31Z"
+   "pct": 90,
+   "why": "the buildings' own figure, street dressing taken out of it by the owner's word of 2026-12-25: looked at with the real models at seven places by day (quay, arena, castle and coach gates, market, spice court, ruined garden), nothing broken",
+   "at": "2026-12-25T22:36:25Z"
+  },
+  "dressing": {
+   "pct": 25,
+   "why": "26 of 104 streets, yards and open spaces at Skyrim's figure in the dressing under way, about half of the city placed",
+   "at": "2026-12-25T22:44:39Z"
   }
  }
 }

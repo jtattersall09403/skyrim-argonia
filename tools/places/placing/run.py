@@ -389,6 +389,17 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         for r in rows:
             if r["id"] in fell:
                 r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", fell[r["id"]]).to_json()])
+    if out_:        # what grows here takes the walls and the walls' feet that the goods left free
+        from . import growth, openable
+        for p in growth.grow(sp, res["ctx"].placed, lay):
+            tid = p["id"]
+            by_raw[tid], rid[tid] = dict(id=tid, base=p["base"], role=p["role"], why=p["why"]), layout.ref_id(tag, tid)
+            refs[tid] = growth.ref_of(p, sc.origin, {"tree": "tree", "foot plant": "plant"}.get(p["role"], "static"))
+            rows.append(dict(id=tid, role=p["role"], base=p["base"], result=PLACED, reasons=[]))
+        up = {r["id"] for r in rows if r["result"] == PLACED}
+        opened, short = openable.of(sc, {k: v for k, v in refs.items() if k in up}, lay, owner)
+        for tid, base in opened.items():
+            refs[tid] = {**refs[tid], "base": base, "kind": "container"}
     counts: dict = {}
     for r in rows:
         counts[r["result"]] = counts.get(r["result"], 0) + 1
@@ -404,6 +415,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                              solve_and_proof=round(t4 - t3, 1)),
                 peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))
     if out_:
+        full["openable"] = dict(given=len(opened), short=short)
         full["posts"] = outdoors.posts_of(sp, res["ctx"].placed, list(by_raw.values()), sc.origin)
     full["fell"] = fell
     full["fullness"] = fullness.read(sp, res["ctx"].placed, rows)
@@ -484,7 +496,7 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
     was = {r["id"].split(".")[-1]: r for r in old}
     for tid, n in refs.items():
         w = was.get(rid[tid])
-        if w and w.get("base") == n["base"] and max(abs(a - b) for a, b in zip(w["pos"], n["pos"])) <= 0.5 \
+        if w and w.get("base") == n["base"] and abs(float(w.get("scale") or 1) - n["scale"]) < 0.002 and max(abs(a - b) for a, b in zip(w["pos"], n["pos"])) <= 0.5 \
                 and all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) <= 0.002 for a, b in zip(w["rot"], n["rot"])):
             same.add(tid)
     kept = {rid[i] + e for i in same for e in ("", "L")}

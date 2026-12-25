@@ -185,3 +185,14 @@ class Draft(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_space_asked_for_by_a_name_the_list_lacks_stops_the_run():
+    import pytest
+
+    from tools.places.placing import streets
+    rows = [{"space": "grille passage"}, {"space": "toll court"}]
+    assert streets.asked(rows, ["Toll Court"]) == rows[1:]
+    assert streets.asked(rows, []) == rows
+    with pytest.raises(SystemExit, match="toll lane"):
+        streets.asked(rows, ["toll lane"])
