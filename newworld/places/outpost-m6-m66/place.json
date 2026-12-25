@@ -168,7 +168,7 @@
    "name": "Hist-Deek Fen",
    "jail": null,
    "law": "native",
-   "law_why": "Argonian law, no cell: Heem-Jasa, minder of the tree",
+   "law_why": "Argonian law, no cell: The Veesa-Teeleel elders: the home of three of Jal-Veesa's wardens, beside a young Hist grown from the roots of Jal-Veesa's tree; Jal-Veesa's elders send its wardens",
    "owing": {
     "work": "outpost-m6-m66.FGJW9RNA2DP6V3RT3FGVEA2MR0",
     "return": "outpost-m6-m66.AK1GWM5MSAQRNZ6SGRY4J1M0NT",
@@ -204,7 +204,8 @@
  ],
  "agent_saves_applied": [
   "agent-20261224T163724",
-  "agent-20261224T164938"
+  "agent-20261224T164938",
+  "agent-20261224T234508"
  ],
  "ground": {
   "sha": "8f94e7ee5be11964cb7e5bf959900ab3b894a51697960082a89e6af66cc0d581"

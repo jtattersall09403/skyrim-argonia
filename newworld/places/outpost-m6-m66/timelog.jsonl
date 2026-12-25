@@ -619,3 +619,12 @@
 {"t": "pass", "at": 1798152651.96, "edge": "end", "what": "Teel-Fen overhauled: from its record to its hand-over, kit build/teel-fen taken in", "pass": "p1798120404"}
 {"t": "pass", "at": 1798153686.87, "edge": "start", "what": "kit push b2ecad3e: level the records, then intake when the export is up", "id": "p1798153686", "tree": "/home/ubuntu/argonia-wt/teel-fen", "branch": "teel-fen"}
 {"t": "phase", "at": 1798153789.53, "name": "kit intake", "note": "", "pass": "p1798153686"}
+{"t": "phase", "at": 1798154271.13, "name": "tool fix: parity check", "note": "", "pass": "p1798153686"}
+{"t": "phase", "at": 1798154339.43, "name": "kit intake", "note": "", "pass": "p1798153686"}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "seat", "sub": "", "kind": "editing", "start": 1798155701.5, "end": 1798155701.62, "secs": 0.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "outpost-m6-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1798155701.82, "end": 1798155710.55, "secs": 8.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "jail outpost-m6-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "seat", "sub": "", "kind": "editing", "start": 1798155959.26, "end": 1798155959.61, "secs": 0.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "outpost-m6-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1798155960.0, "end": 1798155967.33, "secs": 7.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "jail outpost-m6-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1798157074.01, "end": 1798157082.53, "secs": 8.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "lights outpost-m6-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "seat", "sub": "", "kind": "editing", "start": 1798157083.64, "end": 1798157084.04, "secs": 0.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "outpost-m6-m66", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "draft", "sub": "", "kind": "editing", "start": 1798157084.61, "end": 1798157093.76, "secs": 9.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798153686", "args": "jail outpost-m6-m66", "counts": {}}

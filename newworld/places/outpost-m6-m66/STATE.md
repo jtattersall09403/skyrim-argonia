@@ -11,8 +11,14 @@ tools.newart.posed`), base in `kit_statics/bodies.json`. The camp carried from H
 **What stands.** The kit outside and in; the held Hist with its sick and dead twins, pool, eggs; held things (`…PLACE`
 rows); furnishing of six outdoor spaces; people with beds and days; stock, needs, programme; the quests' seven spots.
 
-**After a new kit push:** build the kit, `kit_intake data, statics, refs`, `kit_ground --land`, `rooms`, `planes`, then
-the held things and spots are read again from its `spots.json`.
+**After a new kit push:** in the kit checkout merge its main and `python tools/export.py take teel-fen <commit>`, then
+`kit_intake data, statics, refs`, `kit_ground --land`, `rooms`, `planes`; the held things and spots are read again from
+its `spots.json`. The models are the export of b5a31c24.
+
+**Left at 90** (the lead, 24 December, after looking):
+- The inner wall of the crocodile has a thin black slit high on its right side (picture t11).
+- Some roots of the hand wall end in flat points between the others (t19).
+- A vein of sap on the left wall of the root room stops short in view (t21).
 
 **Decisions.**
 - The dead man is one of the four who cut the tree, killed by Hulzeeth's spear: Argonians do not fall ill, so sickness

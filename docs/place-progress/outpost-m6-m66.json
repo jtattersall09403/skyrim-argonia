@@ -1,12 +1,12 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-25T03:24:50Z",
- "by": "people and talk",
+ "at": "2026-12-24T23:37:44Z",
+ "by": "place-drafter, Teel-Fen",
  "items": {
   "furnishing": {
-   "pct": 85,
-   "why": "set again on the final models, bare ground under floors, fires and beds",
-   "at": "2026-12-25T00:49:15Z"
+   "pct": 80,
+   "why": "being set again on the final models",
+   "at": "2026-12-24T23:37:44Z"
   },
   "people": {
    "pct": 90,
@@ -33,13 +33,13 @@
   },
   "outside": {
    "pct": 88,
-   "why": "final models in",
-   "at": "2026-12-25T01:44:07Z"
+   "why": "the final models (export b5a31c24) are placed; no still of them read in our own scene yet",
+   "at": "2026-12-24T23:37:44Z"
   },
   "rooms": {
-   "pct": 90,
-   "why": "the root room in on its final model",
-   "at": "2026-12-25T00:49:15Z"
+   "pct": 88,
+   "why": "the root room and its door are taken in; the final mesh's reach is not measured yet",
+   "at": "2026-12-24T23:37:44Z"
   },
   "ground": {
    "pct": 80,
@@ -47,20 +47,19 @@
    "at": "2026-12-24T23:37:44Z"
   },
   "build": {
-   "pct": 80,
-   "why": "built; every quest spot reached on the final models; four check findings cured, second build running",
-   "at": "2026-12-25T01:44:07Z"
+   "pct": 60,
+   "why": "21 of 27 checks green on the earlier models; the reds are cured in the files, not built again",
+   "at": "2026-12-24T23:37:44Z"
   },
   "records": {
-   "pct": 90,
-   "why": "the new name is on main",
-   "at": "2026-12-25T00:49:15Z"
+   "pct": 85,
+   "why": "the record is on main in the new form; the name Hist-Deek Fen is not in it yet",
+   "at": "2026-12-24T23:37:44Z"
   },
   "law": {
-   "pct": 95,
-   "why": "the Owing's work spot, mat, return and chest are laid and have their form ids; one guard, in the crime and guard factions",
-   "from": "newworld/places/outpost-m6-m66/place.json",
-   "at": "2026-12-25T03:24:50Z"
+   "pct": 85,
+   "why": "the Owing and its chest are in the files; not built yet",
+   "at": "2026-12-24T23:37:44Z"
   }
  }
 }
