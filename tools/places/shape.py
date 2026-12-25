@@ -188,13 +188,45 @@ def _index() -> dict:
     return _INDEX
 
 
+_LEARNT: dict = {}          # what this program looked up and has not yet written
+
+
 def _save_index() -> None:
+    """What this program looked up is written once, as it ends, beside what others wrote meanwhile (a run of a city's rooms
+    looks up some hundreds of models, and the whole file was written again for each)."""
     import json
+    if not _LEARNT:
+        return
     f = cache_dir() / "index.json"
     f.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        now = json.loads(f.read_text())
+    except (OSError, ValueError):
+        now = {}
+    now.update(_LEARNT)
+    _LEARNT.clear()
     tmp = f.with_suffix(f".{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(_index()))
+    tmp.write_text(json.dumps(now))
     os.replace(tmp, f)
+
+
+def _learn(model: str, row: dict) -> None:
+    import atexit
+    if not _LEARNT:
+        atexit.unregister(_save_index)
+        atexit.register(_save_index)
+    _index()[model] = _LEARNT[model] = row
+    if len(_LEARNT) >= 200:         # a long run stopped short loses no more than these
+        _save_index()
+
+
+def _same_source(a: list, b: list | None) -> bool:
+    """Whether a model was made from the file it has now: a loose file by its name under meshes, its size and its time, so that
+    two folders holding the same file (one linked into the other) are one source."""
+    def said(v):
+        (kind, *rest), *more = v
+        return [kind, *([rest[0].replace("\\", "/").lower().rpartition("/meshes/")[2], *rest[1:]] if kind == "loose" else rest)], more
+    return a == b or bool(a and b) and said(a) == said(b)
 
 
 def _made_from(model: str) -> list | None:
@@ -215,7 +247,7 @@ def _made_from(model: str) -> list | None:
 def _index_key(model: str) -> str | None:
     """The indexed key, served only while the source and converter it was made from are unchanged."""
     e = _index().get(model)
-    if not isinstance(e, dict) or not e.get("from") or e["from"] != _made_from(model):
+    if not isinstance(e, dict) or not e.get("from") or not _same_source(e["from"], _made_from(model)):
         return None
     return e.get("key")
 
@@ -226,8 +258,7 @@ def _glb_key(model: str) -> tuple[str | None, str | None]:
         return k, None
     got = _glb_key_fresh(model)
     if got[0]:
-        _index()[model] = {"key": got[0], "from": _made_from(model)}
-        _save_index()
+        _learn(model, {"key": got[0], "from": _made_from(model)})
     return got
 
 
@@ -719,12 +750,13 @@ _HULL_CODE: list = []
 
 
 def kept_hull(pts: np.ndarray) -> list[list[float]]:
-    """The rounded convex hull of plan points (_hull), kept on disk by the points' bytes and this file's code: a
+    """The rounded convex hull of plan points (_hull), kept on disk by the points' bytes and `_hull`'s own code: a
     place's outlines are measured again on every build, nearly all of them unchanged."""
     import hashlib
     import json
     if not _HULL_CODE:
-        _HULL_CODE.append(hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12])
+        import inspect
+        _HULL_CODE.append(hashlib.sha256((inspect.getsource(_hull) + inspect.getsource(kept_hull)).encode()).hexdigest()[:12])
         import shutil
         import time
         for d in HULL_CACHE.iterdir() if HULL_CACHE.is_dir() else []:   # other code's hulls, a day unused, go

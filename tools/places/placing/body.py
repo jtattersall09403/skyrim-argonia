@@ -14,7 +14,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .geom import Rays, in_parts, normals
+from . import fast
+from .geom import Rays, normals
 from .kept import kept
 
 GRID = 0.02
@@ -75,6 +76,20 @@ class Body:
         return b
 
     @staticmethod
+    def where_it_stands(name: str, tris) -> "Body":
+        """The same of what stands in a room already, measured where it stands and once for as long as it stands there."""
+        from .kept import of_shell
+
+        def make():
+            b = Body.measure(name, tris)
+            b.tris = b._rays = None
+            return b
+        t = np.asarray(tris)
+        b = of_shell("body", (name, t), ("body.py", "geom.py", "fast.py", "fast.c"), make)
+        b.tris = np.asarray(t, float).reshape(-1, 3, 3)
+        return b
+
+    @staticmethod
     def of(base: str, tip=None) -> tuple:
         """(a held piece's row, its shape), read and measured once however many rooms it stands in. The shape is the
         asker's own to give a front to; its triangles and tops are shared and never written."""
@@ -90,7 +105,7 @@ class Body:
                 lay.boards(b)
                 b._rays = b.tris = b.bears = None         # both follow from the piece's own triangles
                 return m, b
-            m, b = kept("shape", base, key[1], ("body.py", "lay.py", "geom.py", "../layout.py", "../look/outline.py"), made)
+            m, b = kept("shape", base, key[1], ("body.py", "lay.py:boards", "geom.py", "fast.py", "fast.c", "../layout.py", "../look/outline.py"), made)
             b.tris = np.asarray(layout.shape_of(m, key[1]), float).reshape(-1, 3, 3)
             b.rays()
             _KNOWN[key] = (m, b)
@@ -114,7 +129,7 @@ class Body:
 
     def points(self) -> np.ndarray:
         if self._pts is None:
-            p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(self.tris, step=0.04)])
+            p = fast.points(self.tris, 0.04)
             self._pts = p if len(p) <= 4000 else p[np.linspace(0, len(p) - 1, 4000).astype(int)]
         return self._pts
 
@@ -123,14 +138,13 @@ class Body:
         return tuple(float(v) for v in self.hi - self.lo)
 
     def _cells(self, pts):
-        return np.unique(np.floor((pts[:, :2] - self.lo[:2]) / GRID).astype(int), axis=0)
+        return fast.cells(np.floor((pts[:, :2] - self.lo[:2]) / GRID).astype(int))
 
     def _feet(self):
         from scipy import ndimage
         band = min(0.02, max(0.004, (self.hi[2] - self.lo[2]) * 0.5))
         low = self.tris[self.tris[:, :, 2].min(1) <= self.lo[2] + band]
-        pts = [p.reshape(-1, 3) for _, p in in_parts(low, step=GRID / 2)]
-        pts = np.concatenate(pts) if pts else np.zeros((0, 3))
+        pts = fast.points(low, GRID / 2)
         pts = pts[pts[:, 2] <= self.lo[2] + band]
         if not len(pts):
             pts = self.tris.reshape(-1, 3)[[int(np.argmin(self.tris.reshape(-1, 3)[:, 2]))]]
@@ -156,7 +170,7 @@ class Body:
         up = self.tris[n[:, 2] > 0.82]
         if not len(up):
             return
-        pts = np.concatenate([p.reshape(-1, 3) for _, p in in_parts(up, step=GRID / 2)])
+        pts = fast.points(up, GRID / 2)
         pts = pts[pts[:, 2] > self.lo[2] + 0.02] if self.hi[2] - self.lo[2] > 0.05 else pts
         if not len(pts):
             return
@@ -181,7 +195,7 @@ class Body:
                     continue
                 xy = self.lo[:2] + (ij + 0.5) * GRID
                 # the clear air over it, asked of its own cells: a post or a brace over a few of them is no roof
-                up_, _, _ = self.rays().cast(np.column_stack((xy, np.full(len(xy), z + 0.03))), (0.0, 0.0, 1.0), 1e3)
+                up_ = self.rays().reach(np.column_stack((xy, np.full(len(xy), z + 0.03))), (0.0, 0.0, 1.0), 1e3)
                 hit = up_[np.isfinite(up_)]
                 head = float(np.percentile(hit, 10)) + 0.03 if len(hit) > 0.15 * len(xy) else math.inf
                 low = up_ < 0.2
@@ -212,6 +226,10 @@ class PosedRays:
         d = np.asarray(directions, float) @ p.R
         t, prim, n = p.body.rays().cast(o, d, limit)
         return t, prim, n @ p.R.T
+
+    def reach(self, origins, directions, limit: float = 1e9):
+        p = self.p
+        return p.body.rays().reach(p.local(np.asarray(origins, float).reshape(-1, 3)), np.asarray(directions, float) @ p.R, limit)
 
 
 def rot(turn) -> np.ndarray:

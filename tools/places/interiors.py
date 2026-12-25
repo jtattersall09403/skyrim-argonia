@@ -1192,6 +1192,22 @@ def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None, walked: bool = 
     return ways
 
 
+_WALLS: dict = {}
+
+
+def _walls_in(t, reach) -> tuple:
+    """(whether a piece has an upright face at all, those of them that come within `reach`: its low corner, its high)."""
+    import numpy as np
+    got = []
+    for v in (t[i:i + 50_000] for i in range(0, 0 if t is None else len(t), 50_000)):       # a room's shell is half a million triangles
+        N = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+        n = np.linalg.norm(N, axis=1)
+        v = v[(n > 1e-6) & (np.abs(N[:, 2]) / np.maximum(n, 1e-9) < 0.5)]
+        if len(v):
+            got.append(v[((v.max(1) >= reach[0]) & (v.min(1) <= reach[1])).all(1)])
+    return bool(got), np.concatenate(got) if got else np.zeros((0, 3, 3))
+
+
 def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None, hearths=(), walked: bool = False) -> list[dict]:
     """Furniture that stands where a walker must go, and a bed standing free of every wall, from the pieces' real
     triangles (a box of bounds only decides what is worth reading). Furniture (furniture, containers and the
@@ -1255,16 +1271,17 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     for p in solid if beds else ():
         if WALL_NOT.search(name(p)) or bed(p) or furniture_like(p):
             continue
-        t = T(p)
-        if t is None:
-            continue
-        for v in (t[i:i + 50_000] for i in range(0, len(t), 50_000)):       # a room's shell is half a million triangles
-            N = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
-            n = np.linalg.norm(N, axis=1)
-            v = v[(n > 1e-6) & (np.abs(N[:, 2]) / np.maximum(n, 1e-9) < 0.5)]
-            if len(v):
-                stands = True
-                walls.append(v[((v.max(1) >= reach[0]) & (v.min(1) <= reach[1])).all(1)])
+        key = (p["model"], np.asarray(p["m"], float).tobytes(), np.asarray(reach).tobytes()) if tris is _solid_tris else None
+        got = _WALLS.get(key) if key else None
+        if got is None:
+            got = _walls_in(T(p), reach)
+            if key:         # a room is judged some times over, its shell the same each time
+                if len(_WALLS) > 4000:
+                    _WALLS.clear()
+                _WALLS[key] = got
+        if got[0]:
+            stands = True
+            walls.append(got[1])
     W = np.concatenate(walls) if stands else None
     for p in beds:
         t = T(p)
@@ -1285,7 +1302,9 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
             a = np.stack([A[r, ij[c][0]] for r, c in enumerate(k)])
             b = np.stack([A[r, ij[c][1]] for r, c in enumerate(k)])
             ab = np.unique(np.concatenate((a, b), 1), axis=0)       # a wall's many faces stand on few lines, and a corner is many triangles' own
-            best = _seg_dist_min(np.unique(S, axis=0), ab[:, :2], ab[:, 2:])
+            best = _seg_dist_min(S[::max(1, len(S) // 200)], ab[:, :2], ab[:, 2:])      # a bed at its wall is told from a few of its points
+            if best > BED_WALL:
+                best = _seg_dist_min(np.unique(S, axis=0), ab[:, :2], ab[:, 2:])
         if best > BED_WALL:
             out.append({"id": p["id"], "edid": p.get("edid"), "rule": "free", "blocks": "no wall within " + _say(BED_WALL) + " of its sides or ends",
                         "dist": None if best == math.inf else round(best, 1),

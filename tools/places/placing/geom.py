@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import math
 from functools import lru_cache
+from hashlib import blake2b
 
 import numpy as np
 
@@ -44,6 +45,9 @@ def device():
     return EmbreeDevice()
 
 
+_TREES: dict = {}
+
+
 class Rays:
     """Rays against a set of triangles (Embree, as the kit's ground_dress.reach casts them)."""
 
@@ -55,15 +59,50 @@ class Rays:
         if len(self.tri):
             TriangleMesh(self.scene, self.tri)
 
+    @classmethod
+    def of(cls, tri: np.ndarray) -> "Rays":
+        """The same, made once in a process for the shell of the room in hand: its survey, its walk and its measure ask one tree."""
+        tri = np.ascontiguousarray(tri, "f")
+        key = blake2b(tri.tobytes(), digest_size=16).digest()
+        got = _TREES.pop(key, None) or cls(tri)
+        _TREES[key] = got
+        while len(_TREES) > 4:
+            del _TREES[next(iter(_TREES))]
+        return got
+
+    def _run(self, o, d, limit) -> dict:
+        """The caster's answer, the search ended just past `limit` (a number, or one a ray): a short ray asks a few faces, not the room's."""
+        if np.ndim(limit) == 0 and not limit < 1e6:
+            return self.scene.run(o, d, output=1)
+        ends = np.full(len(o), 0.0, "f")
+        ends[:] = np.asarray(limit) * 1.0001 + 1e-4
+        return self.scene.run(o, d, ends, output=1)
+
+    def far(self, origins, directions, limit: float = np.inf) -> np.ndarray:
+        """`cast`'s first answer alone, for one way: how far to the first face, `limit` where none is nearer."""
+        o = np.ascontiguousarray(origins, "f").reshape(-1, 3)
+        if not len(self.tri) or not len(o):
+            return np.full(len(o), float(limit))
+        h = self._run(o, np.ascontiguousarray(np.broadcast_to(np.asarray(directions, "f"), o.shape), "f"), limit)
+        return np.where((h["geomID"] >= 0) & (h["tfar"] <= limit), h["tfar"], limit)
+
+    def reach(self, origins, directions, limit: float = np.inf) -> np.ndarray:
+        """`cast`'s first answer alone: how far to the first face, inf where none is within the limit."""
+        o = np.ascontiguousarray(origins, "f").reshape(-1, 3)
+        if not len(self.tri) or not len(o):
+            return np.full(len(o), np.inf)
+        h = self._run(o, np.ascontiguousarray(np.broadcast_to(np.asarray(directions, "f"), o.shape), "f"), limit)
+        return np.where((h["geomID"] >= 0) & (h["tfar"] <= limit), h["tfar"], np.inf)
+
     def cast(self, origins, directions, limit: float = np.inf):
-        """For each ray: how far to the first face (inf when none within the limit), which triangle (-1 when
+        """For each ray: how far to the first face (inf when none within the limit, a number or one a ray), which triangle (-1 when
         none) and that face's unit normal turned to face the ray."""
         o = np.ascontiguousarray(origins, "f").reshape(-1, 3)
         d = np.asarray(directions, "f")
         d = np.ascontiguousarray(np.tile(d, (len(o), 1)) if d.ndim == 1 else d, "f")
         if not len(self.tri) or not len(o):
             return np.full(len(o), np.inf), np.full(len(o), -1), np.zeros((len(o), 3))
-        h = self.scene.run(o, d, output=1)
+        h = self._run(o, d, limit)
         hit = (h["geomID"] >= 0) & (h["tfar"] <= limit)
         t = np.where(hit, h["tfar"], np.inf)
         prim = np.where(hit, h["primID"], -1)

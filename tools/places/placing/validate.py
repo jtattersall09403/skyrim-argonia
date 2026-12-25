@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .walker import Walker
+
 CACHE = Path.home() / ".argonia" / "cache" / "placing"
 MOST_RUNS = 9   # how many times the walk is made again to find what cuts a way
 
@@ -100,14 +102,13 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         for k in furnished_over({k: v for k, v in marks.items() if k not in {u.id for u in ctx.users}}, his):
             gone = marks.pop(k)
             lines = {n: v for n, v in lines.items() if min(float(np.hypot(*np.subtract(v[e][:2], gone[:2]))) for e in (0, -1)) > 0.05}
-        room = np.concatenate(room)
-        swept = space.swept = getattr(space, "swept", None) or {}
-        _key, driver = nav.recast(_recast_dir(nav))
+        walker = getattr(space, "walker", None)      # the room read once, whatever stands in it
+        if walker is None:
+            base = _recast_dir(nav)
+            walker = space.walker = Walker(nav, nav.recast(base)[1], base, np.ascontiguousarray(np.concatenate(room), "f"))
 
         def run(ids):
-            _near_direct(nav, room, {i: ctx.placed[i] for i in ids}, swept)
-            mesh = np.ascontiguousarray(np.concatenate([room] + [ctx.placed[i].tris().astype("f") for i in ids]), "f")
-            got = nav.validate(mesh, driver, 4, marks, lines, sc.room)
+            got = walker({i: ctx.placed[i] for i in ids}, marks, lines, sc.room)
             got["issues"] = [i for i in got["issues"] if not _brush(i, got["direct"]) and i.partition("/")[2] not in narrow]
             return got
         scan = run(floor)
@@ -147,81 +148,6 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         return dict(status="not run", why=f"{type(e).__name__}: {e}"[:400])
     finally:
         os.chdir(here)
-
-
-REACHED = 0.55   # m: the body is 0.46 m about its line; what of the room lies farther from it in plan it never meets
-CELL = 0.25
-
-
-def bounds(tri: np.ndarray) -> tuple:
-    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
-    return np.minimum(np.minimum(a, b), c), np.maximum(np.maximum(a, b), c)
-
-
-UNDER, OVER, SLAB = 0.6, 2.3, 1.0    # m: what lies lower or higher than this from a walked line neither bears the body nor meets it
-
-
-def near_lines(tri: np.ndarray, lines: dict, held: tuple | None = None) -> np.ndarray:
-    """The triangles that come within REACHED in plan of any of the lines (a cell of the grid over), between UNDER below that
-    line and OVER above it. `held`: their bounds, where they are known."""
-    pts = []
-    for line in lines.values():
-        q = np.asarray(line, float).reshape(-1, 3)
-        pts.append(q)
-        for a, b in zip(q, q[1:]):
-            pts.append(np.linspace(a, b, int(np.hypot(*(b - a)[:2]) / CELL) + 2))
-    if not pts or not len(tri):
-        return tri
-    from scipy import ndimage
-    P = np.concatenate(pts)
-    low, high = held if held is not None else bounds(tri)
-    lo = P[:, :2].min(0) - REACHED - CELL
-    n = np.ceil((P[:, :2].max(0) + REACHED + CELL - lo) / CELL).astype(int) + 1
-    r = int(np.ceil(REACHED / CELL)) + 1
-    keep = np.zeros(len(tri), bool)
-    slab = np.floor(P[:, 2] / SLAB).astype(int)
-    for s in np.unique(slab):                    # the lines of one storey, or of one step of a stair, at a time
-        Q = P[slab == s]
-        ids = np.flatnonzero(~keep & (high[:, 2] > Q[:, 2].min() - UNDER) & (low[:, 2] < Q[:, 2].max() + OVER))
-        on = np.zeros(tuple(n), bool)
-        k = np.floor((Q[:, :2] - lo) / CELL).astype(int)
-        on[k[:, 0], k[:, 1]] = True
-        total = np.zeros(tuple(n + 1), int)      # how many marked cells lie before each corner: a box's count is four of them
-        total[1:, 1:] = ndimage.maximum_filter(on, 2 * r + 1).cumsum(0).cumsum(1)
-        a = np.clip(np.floor((low[ids, :2] - lo) / CELL).astype(int), 0, n)
-        b = np.clip(np.floor((high[ids, :2] - lo) / CELL).astype(int) + 1, 0, n)
-        keep[ids[(total[b[:, 0], b[:, 1]] - total[a[:, 0], b[:, 1]] - total[b[:, 0], a[:, 1]] + total[a[:, 0], a[:, 1]]) > 0]] = True
-    return tri[keep]
-
-
-def _near_direct(nav, room: np.ndarray, stands: dict, swept: dict) -> None:
-    """The kit's own sweep of a body along each line, given only what lies by the lines: it sorts every triangle it is given
-    by size and place, and is asked again for each thing that may be what cuts a way. The room's triangles, `room`, come
-    first each time, so their bounds are taken once; and as the room never changes in a run, a line's answer is the same until
-    a thing comes to it, leaves it or moves beside it (`swept` keeps one room's answers)."""
-    whole = getattr(nav.direct, "whole", nav.direct)
-    boxes = [(i, tuple(np.round(p.at, 4)), round(p.yaw, 3), *p.box()) for i, p in stands.items()]
-
-    def by(line) -> tuple:
-        q = np.asarray(line, float).reshape(-1, 3)
-        lo, hi = q.min(0) - [REACHED + 2 * CELL, REACHED + 2 * CELL, UNDER + SLAB], q.max(0) + [REACHED + 2 * CELL, REACHED + 2 * CELL, OVER + SLAB]
-        return (q.tobytes(), *sorted(b[:3] for b in boxes if (b[3] <= hi).all() and (b[4] >= lo).all()))
-
-    def direct(tri, lines):
-        keys = {k: by(v) for k, v in lines.items()}
-        ask = {k: v for k, v in lines.items() if keys[k] not in swept}
-        if ask:
-            tri = np.asarray(tri)
-            if "bounds" not in swept:
-                swept["bounds"] = bounds(room)
-            more = bounds(tri[len(room):])
-            got = whole(near_lines(tri, ask, tuple(np.concatenate(q) for q in zip(swept["bounds"], more))), ask)
-            if not got:                      # nothing at all lies by these lines: said as the kit says it, and not kept
-                return got
-            swept.update((keys[k], v) for k, v in got.items())
-        return {k: swept[keys[k]] for k in lines}
-    direct.whole = whole
-    nav.direct = direct
 
 
 BRUSH = 0.06     # m: a walked route is drawn on cells of 0.057 m, so it is that near to what it goes round

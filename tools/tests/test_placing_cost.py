@@ -115,46 +115,6 @@ def test_a_bed_is_judged_the_same_with_the_near_part_of_its_room(monkeypatch):
             assert use_space.faults(bed, [bed, room]) == got
 
 
-def test_what_lies_by_a_walked_line_is_all_that_is_kept():
-    rng = np.random.default_rng(3)
-    at = rng.uniform(-20, 20, (4000, 1, 3))
-    tri = at + rng.uniform(-0.6, 0.6, (4000, 3, 3))
-    tri = np.concatenate([tri, [[[-30, -30, 0], [30, -30, 0], [30, 30, 0]]]])      # a floor of one great triangle
-    line = {"way": [[-5, -5, 0], [3, 4, 0], [3, 9, 1]], "spot": [[12, 12, 0]]}
-    got = validate.near_lines(tri, line)
-    kept_ = {t.tobytes() for t in got}
-    pts = np.concatenate([np.linspace(a, b, 200) for a, b in zip(line["way"], line["way"][1:])] + [line["spot"]])
-    lo, hi = tri.min(1), tri.max(1)
-    by = np.hypot(*np.maximum(np.maximum(lo[:, None, :2] - pts[:, :2], pts[:, :2] - hi[:, None, :2]), 0).transpose(2, 0, 1)) < validate.REACHED
-    level = (hi[:, None, 2] > pts[:, 2] - validate.UNDER) & (lo[:, None, 2] < pts[:, 2] + validate.OVER)
-    assert all(t.tobytes() in kept_ for t in tri[(by & level).any(1)])
-    assert len(got) < len(tri) / 10
-
-
-def test_a_line_is_swept_again_only_when_what_stands_by_it_changes():
-    from types import SimpleNamespace
-    asked = []
-
-    def whole(tri, lines):
-        asked.append(sorted(lines))
-        return {k: len(tri) for k in lines}
-    nav, swept = SimpleNamespace(direct=whole), {}
-    lines = {"west": [[0, 0, 0], [2, 0, 0]], "east": [[20, 0, 0], [22, 0, 0]]}
-    room = np.array([[[x, 0, 0], [x + 0.1, 0, 0], [x, 0.1, 0]] for x in (0, 1, 20, 21, 60)], float)
-
-    def run(**things):
-        asked.clear()
-        stands = {k: SimpleNamespace(at=np.array([x, 0, 0]), yaw=0.0, box=lambda x=x: (np.array([x - 0.3, -0.3, 0]), np.array([x + 0.3, 0.3, 1]))) for k, x in things.items()}
-        validate._near_direct(nav, room, stands, swept)
-        assert set(nav.direct(np.concatenate([room, *(room[:1] + [x, 0, 0] for x in things.values())]), lines)) == set(lines)
-        return list(asked)
-    assert run(chair=1.0) == [["east", "west"]]
-    assert run(chair=1.0) == []
-    assert run() == [["west"]]
-    assert run(chair=1.0, table=21.0) == [["east"]]
-    assert run(chair=1.1) == [["west"]]                   # moved beside it
-
-
 def test_a_room_done_is_let_go():
     from tools.places import use_space
     from tools.places.placing import rooms, scene
@@ -183,7 +143,7 @@ def test_a_room_read_again_with_other_things_in_it_keeps_its_walls(monkeypatch):
     chest = shape.box_tris([0, 0, 0], [1, 0.5, 0.5])
     was = space.Space(scene.synthetic(shell, {"chest": chest}))
     again = space.Space(scene.synthetic(shell.copy()), was=was)
-    assert again.survey is was.survey and again.fab is was.fab and again._cells is was._cells and not again.standing and was.standing
+    assert again.survey is was.survey and again.fab is was.fab and again.by is was.by and not again.standing and was.standing
     fresh = space.Space(scene.synthetic(shell))
     assert len(fresh.near([2, 2, 0], [3, 3, 1])) == len(again.near([2, 2, 0], [3, 3, 1]))
     assert space.Space(scene.synthetic(shell + 0.01), was=was).survey is not was.survey
@@ -245,3 +205,88 @@ def test_a_palace_has_more_pieces_than_the_ray_library_has_devices():
     t = np.array([[(0, 0, 1), (1, 0, 1), (0, 1, 1)]], float)
     held = [Rays(t) for _ in range(3000)]         # with a device each it crashed before the two thousandth
     assert held[-1].cast([(0.2, 0.2, 0.0)], (0, 0, 1))[0][0] == 1.0
+
+
+def test_a_form_is_cast_only_once_it_may_fit_and_once_a_turn():
+    from tools.places.placing import lay
+    from tools.places.placing.body import Body
+    board, jar, chest = Body.box("board", 0.5, 0.3, 0.02), Body.box("jar", 0.1, 0.1, 0.2), Body.box("chest", 0.9, 0.5, 0.5)
+    g = lay.Ground(board, 0.02, np.inf, board.lo[:2], board.hi[:2])
+    big, small = lay.form(chest, 10.0), lay.form(jar, 10.0)
+    assert not len(g.free(big)) and "mask" not in vars(big)
+    assert len(g.free(small)) and lay.form(jar, 10.0) is small and lay.form(jar, 20.0) is not small
+    assert small.mask.shape == tuple(small.n) and small.under[small.mask].max() < 1e-3 and abs(small.over[small.mask].min() - 0.2) < 1e-3
+
+
+def test_a_measure_is_kept_through_a_change_of_what_it_does_not_use(tmp_path, monkeypatch):
+    monkeypatch.setattr(kept, "HERE", tmp_path)
+    f = tmp_path / "a.py"
+    f.write_text("N = 1\ndef used(): return N\ndef asked(): return used()\ndef other(): return 2\n")
+    was = kept._used("a.py", "asked")
+    f.write_text("N = 1\ndef used(): return N  # said better\ndef asked(): return used()\ndef other(): return 3\n")
+    assert kept._used("a.py", "asked") == was
+    f.write_text("N = 4\ndef used(): return N\ndef asked(): return used()\ndef other(): return 3\n")
+    assert kept._used("a.py", "asked") != was
+
+
+def test_a_shell_is_surveyed_once_and_read_back_the_same(tmp_path, monkeypatch):
+    from tools.places.placing.body import Body
+    from tools.places.placing.survey import Survey
+    monkeypatch.setenv("PLACING_CACHE", str(tmp_path))
+    room = np.concatenate([grid(0, 0, 4, 4, 0.0, 0.5), grid(0, 0, 4, 4, 3.0, 0.5)[:, ::-1], wall(0, 0, 4, 0, 3, 0.5), wall(4, 0, 4, 0, 3, 0.5)])
+    marks = {"arrival": [2.0, 2.0, 0.0]}
+    one, first, again = Survey(room, None, marks), Survey.of(room, None, marks), Survey.of(room, None, marks)
+    assert len(list((tmp_path / "shell").iterdir())) == 1 and one.surfaces
+    for got in (first, again):
+        assert vars(got).keys() == vars(one).keys() and got.shape == one.shape and np.array_equal(got.fab.bits, one.fab.bits)
+        assert [(s.kind, s.z, s.area) for s in got.surfaces] == [(s.kind, s.z, s.area) for s in one.surfaces]
+        assert [(f.id, f.length) for f in got.faces] == [(f.id, f.length) for f in one.faces]
+        assert np.array_equal(got.rays.cast([[2, 2, 1.0]], [0, 0, -1.0])[0], one.rays.cast([[2, 2, 1.0]], [0, 0, -1.0])[0])
+    monkeypatch.setattr(Survey, "_surfaces", None)          # read back, never made again
+    assert Survey.of(room, None, marks).surfaces
+    t = grid(1, 1, 2, 2, 0.8, 0.25)
+    a, b, c = Body.measure("top", t), Body.where_it_stands("top", t), Body.where_it_stands("top", t)
+    assert all(len(x.tops) == 1 and x.tops[0].z == a.tops[0].z and np.array_equal(x.tris, a.tris) and np.array_equal(x.feet, a.feet) for x in (b, c))
+
+
+def test_a_floors_triangles_about_a_point_are_those_whose_box_holds_it():
+    from tools.places.look.room import Floor
+    t = np.concatenate([grid(-300, -200, 300, 200, 0.0), grid(-100, -100, 100, 100, 150.0), [[(-900, -900, 5), (900, -900, 5), (0, 900, 5)]]])
+    f = Floor(t.reshape(-1, 3), np.arange(3 * len(t)).reshape(-1, 3))
+    lo, hi = t.min(1), t.max(1)
+    for x, y in [*np.random.default_rng(3).uniform(-320, 320, (60, 2)), (64.0, 64.0), (-128.0, 0.0), (0.0, 0.0), (5000.0, 0.0)]:
+        want = np.nonzero((lo[:, 0] <= x) & (x <= hi[:, 0]) & (lo[:, 1] <= y) & (y <= hi[:, 1]))[0]
+        assert np.array_equal(f.at(x, y), want)
+    assert f.height_below(10.0, 10.0, 20.0) == 5.0 and f.height_below(10.0, 10.0, 160.0) == 150.0
+
+
+def test_our_convolution_is_scipys_own_number_for_number():
+    from scipy.signal import fftconvolve
+
+    from tools.places.placing import shelving
+    r = np.random.default_rng(5)
+    for a, b in (((60, 41), (17, 9)), ((30, 30), (30, 12)), ((12, 1), (5, 1)), ((9, 14), (1, 6)), ((4, 5), (1, 1))):
+        x, y = (r.random(a) > 0.6).astype(np.float32), (r.random(b) > 0.4).astype(np.float32)
+        assert np.array_equal(shelving.fftconvolve(x > 0, y.astype(float), mode="valid"), fftconvolve(x > 0, y.astype(float), mode="valid"))
+        assert np.array_equal(shelving.fftconvolve(x, y, mode="valid"), fftconvolve(x, y, mode="valid")), (a, b)
+
+
+def test_a_model_looked_up_is_written_once_beside_what_others_wrote(tmp_path, monkeypatch):
+    import json
+
+    from tools.places import shape
+    monkeypatch.setattr(shape, "cache_dir", lambda: tmp_path)
+    monkeypatch.setattr(shape, "_INDEX", None)
+    monkeypatch.setattr(shape, "_LEARNT", {})
+    f = tmp_path / "index.json"
+    f.write_text(json.dumps({"a.nif": {"key": "1", "from": [["bsa", "x", 1, 2], 12]}}))
+    shape._index()
+    f.write_text(json.dumps({"b.nif": {"key": "2", "from": [["bsa", "x", 3, 4], 12]}}))       # another run's, meanwhile
+    shape._learn("c.nif", {"key": "3", "from": [["loose", "/one/meshes/c.nif", 5, 6], 12]})
+    assert set(json.loads(f.read_text())) == {"b.nif"}
+    shape._save_index()
+    assert set(json.loads(f.read_text())) == {"b.nif", "c.nif"}
+    monkeypatch.setattr(shape, "_made_from", lambda m: [["loose", "/two/Meshes/C.nif", 5, 6], 12])
+    assert shape._index_key("c.nif") == "3"           # the same file, reached by another folder
+    monkeypatch.setattr(shape, "_made_from", lambda m: [["loose", "/two/meshes/c.nif", 5, 7], 12])
+    assert shape._index_key("c.nif") is None

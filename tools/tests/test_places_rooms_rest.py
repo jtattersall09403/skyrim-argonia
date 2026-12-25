@@ -109,3 +109,11 @@ def test_a_pot_on_the_frame_it_hangs_from_is_no_cut():
     pot, stand = {"base": "King of the Murkmire.esp:1AD601"}, {"base": "King of the Murkmire.esp:1AD604"}
     assert on_its_frame(pot, stand) and on_its_frame(stand, pot)
     assert not on_its_frame(pot, {"base": "Skyrim.esm:000001"}) and not on_its_frame(None, stand)
+
+
+def test_a_rooms_pieces_after_strokes_stand_in_the_strokes_order():
+    from types import SimpleNamespace
+    ids = [f"t{k}" for k in range(40)]
+    sc = SimpleNamespace(refs={}, pieces=[], piece=lambda r: dict(id=r["id"]))
+    v = rooms_rest.after(sc, [{"op": "ref.add", "ref": {"id": i, "pos": [0, 0, 0]}} for i in ids])
+    assert [p["id"] for p in v.pieces] == ids

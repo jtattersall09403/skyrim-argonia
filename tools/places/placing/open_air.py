@@ -29,8 +29,8 @@ class Shifted:
     def __init__(self, rays, by):
         self.rays, self.by = rays, np.asarray(by, float)
 
-    def cast(self, o, d, most=30.0):
-        return self.rays.cast(np.asarray(o, float).reshape(-1, 3) + self.by, d, most)
+    def far(self, o, d, most=30.0):
+        return self.rays.far(np.asarray(o, float).reshape(-1, 3) + self.by, d, most)
 
 
 def moved(rows: list, by) -> list:

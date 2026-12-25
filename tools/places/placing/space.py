@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import clash
+from . import clash, fast
 from .body import Body, Posed
 from .geom import Rays, tris_in_box
 from .survey import CELL, Survey
@@ -78,17 +78,16 @@ class Space:
         self.stair_ends = {f"the {w} of {k}": [float(x) for x in v[n][:3]] for k, v in stairs(scene.programme).items() for w, n in (("foot", 0), ("head", -1))}
         marks = {**scene.marks, **self.stair_ends}
         if was is not None and survey is None and self._same_walls(was, marks):
-            for k in ("survey", "fab", "fab_lo", "fab_hi", "fab_rays", "_cell", "_org", "_big", "_cells"):
+            for k in ("survey", "fab", "by", "fab_rays"):
                 setattr(self, k, getattr(was, k))
             scene.fabric, scene.fabric_solid = was.scene.fabric, was.scene.fabric_solid
         else:
-            self.survey = survey or Survey(scene.fabric, scene.fabric_solid, marks)
+            self.survey = survey or Survey.of(scene.fabric, scene.fabric_solid, marks)
             fab = scene.fabric if scene.fabric_solid is None else np.concatenate((scene.fabric, scene.fabric_solid))
             self.fab = np.asarray(fab, float)
-            self.fab_lo, self.fab_hi = (self.fab.min(1), self.fab.max(1)) if len(self.fab) else (np.zeros((0, 3)),) * 2
-            self._buckets()
+            self.by = fast.Near(self.fab)
             self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
-        self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
+        self.standing = {p.id: Posed(Body.where_it_stands(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
         self._reached = self._ground = None
         self._panes = None
         self.fall = 0.0         # how steep a fall a thing may stand on, sunk to its lowest foot: none in a room
@@ -109,47 +108,9 @@ class Space:
         return {k: [float(x) for x in v[:3]] for k, v in marks.items()} == was.survey.marks \
             and same(self.scene.fabric, was.scene.fabric) and same(self.scene.fabric_solid, was.scene.fabric_solid)
 
-    def _buckets(self, cell: float = 1.0):
-        """The fabric's triangles by the metre cells they reach into, so a thing asks only of those near it."""
-        self._cell, self._org = cell, self.fab_lo.min(0) if len(self.fab) else np.zeros(3)
-        i0 = np.floor((self.fab_lo - self._org) / cell).astype(int)
-        i1 = np.floor((self.fab_hi - self._org) / cell).astype(int)
-        big = (i1 - i0 + 1).prod(1) > 27
-        self._big = np.flatnonzero(big)
-        keys, idx = [], []
-        small = np.flatnonzero(~big)
-        for dx in range(3):
-            for dy in range(3):
-                for dz in range(3):
-                    c = i0[small] + (dx, dy, dz)
-                    ok = (c <= i1[small]).all(1)
-                    keys.append(c[ok])
-                    idx.append(small[ok])
-        keys, idx = (np.concatenate(keys), np.concatenate(idx)) if keys else (np.zeros((0, 3), int), np.zeros(0, int))
-        self._cells: dict = {}
-        if len(keys):
-            order = np.lexsort(keys.T[::-1])
-            keys, idx = keys[order], idx[order]
-            cut = np.flatnonzero((np.diff(keys, axis=0) != 0).any(1)) + 1
-            for k, part in zip(keys[np.r_[0, cut]], np.split(idx, cut)):
-                self._cells[tuple(int(v) for v in k)] = part
-
     def near(self, lo, hi) -> np.ndarray:
         """The fabric's triangles whose own boxes reach into the box lo..hi."""
-        if not len(self.fab):
-            return self.fab
-        a = np.floor((np.asarray(lo) - self._org) / self._cell).astype(int)
-        b = np.floor((np.asarray(hi) - self._org) / self._cell).astype(int)
-        parts = [self._big]
-        for i in range(a[0], b[0] + 1):
-            for j in range(a[1], b[1] + 1):
-                for k in range(a[2], b[2] + 1):
-                    got = self._cells.get((i, j, k))
-                    if got is not None:
-                        parts.append(got)
-        idx = np.unique(np.concatenate(parts))
-        idx = idx[((self.fab_hi[idx] >= lo) & (self.fab_lo[idx] <= hi)).all(1)]
-        return self.fab[idx]
+        return self.fab[self.by.ask(lo, hi)] if len(self.fab) else self.fab
 
     # ---- the boxes kept clear ----
     def _people(self):
@@ -264,7 +225,7 @@ class Space:
         xy = np.asarray(xy, float).reshape(-1, 2)
         zz = np.broadcast_to(np.asarray(z, float), (len(xy),))
         o = np.column_stack((xy, zz + up))
-        t, _, _ = (on.rays() if on is not None else self.fab_rays).cast(o, (0.0, 0.0, -1.0), up + down)
+        t = (on.rays() if on is not None else self.fab_rays).reach(o, (0.0, 0.0, -1.0), up + down)
         return np.where(np.isfinite(t), zz + up - t, np.nan)
 
     def rest(self, p: Posed, z: float, on: Posed | None = None, up: float = REACH_UP, down: float = REACH_DOWN):
@@ -394,7 +355,7 @@ class Space:
         ln = np.linalg.norm(d, axis=1)
         if (ln < 0.03).any():
             return True
-        t, _, _ = self.fab_rays.cast(np.tile(c, (len(to), 1)), d / ln[:, None], 1e9)
+        t = self.fab_rays.reach(np.tile(c, (len(to), 1)), d / ln[:, None], 1e9)
         return bool((t >= ln - 0.01).any())
 
     def low_over_way(self, p: Posed, placed: dict) -> str | None:

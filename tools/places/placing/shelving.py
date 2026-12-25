@@ -46,7 +46,8 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
     `cast`; a shelf is only as deep as what is solid under its drawn top, or what lies on its edge falls in the game."""
     from scipy import ndimage
 
-    from .geom import in_parts, normals
+    from . import fast
+    from .geom import normals
     if not floors:
         return []
     n = normals(tris)
@@ -55,7 +56,7 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
     up = up[np.any([(zs > z + LOW) & (zs < z + HIGH) for z, _p in floors], axis=0)]
     if not len(up):
         return []
-    pts = np.concatenate([p.reshape(-1, 3) for _, p in in_parts(up, step=STEP / 2)])
+    pts = fast.points(up, STEP / 2)
     lo = pts.min(0) - STEP
     ij = np.floor((pts - lo) / STEP).astype(int)
     grid = np.zeros(tuple(ij.max(0) + 2), bool)
@@ -68,7 +69,7 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
         p = pts[q]
         z = float(np.median(p[:, 2]))
         flat = np.abs(p[:, 2] - z) < 0.035          # a counter with a grille's foot on it is still one counter
-        cells = np.unique(ij[q][flat][:, :2], axis=0)
+        cells = fast.cells(ij[q][flat][:, :2])
         if solid is not None and len(cells):
             at = np.column_stack((lo[:2] + (cells + 0.5) * STEP, np.full(len(cells), z + 0.1)))
             cells = cells[np.abs(solid(at, [0.0, 0.0, -1.0], 1.0) - 0.1) < BORNE]
@@ -135,13 +136,28 @@ GRID = 0.02                 # m: the cells a board's free room is read in
 SHIFT = 0.45                # m: how far a thing is moved along a board to where it has room
 
 
+def fftconvolve(a: np.ndarray, b: np.ndarray, mode: str = "valid") -> np.ndarray:
+    """scipy.signal's own where the second grid lies whole in the first ("valid", the one we use), by the same steps: that package takes over a processor second to load, and this is all we ask of it."""
+    from scipy import fft
+    if mode != "valid" or any(np.less(a.shape, b.shape)):
+        raise ValueError("the second grid lies whole in the first")
+    ways = [k for k in range(a.ndim) if a.shape[k] != 1 and b.shape[k] != 1]
+    if not ways:
+        whole = a * b
+    else:
+        full = [a.shape[k] + b.shape[k] - 1 if k in ways else max(a.shape[k], b.shape[k]) for k in range(a.ndim)]
+        fast = [fft.next_fast_len(full[k], True) for k in ways]
+        whole = fft.irfftn(fft.rfftn(a, fast, axes=ways) * fft.rfftn(b, fast, axes=ways), fast, axes=ways)[tuple(slice(n) for n in full)]
+    left = [a.shape[k] - b.shape[k] + 1 if k in ways else whole.shape[k] for k in range(a.ndim)]
+    return whole[tuple(slice((m - n) // 2, (m - n) // 2 + n) for m, n in zip(whole.shape, left))].copy()
+
+
 def settled(got: list, shapes: dict, at, t, f, near: np.ndarray, wide: float, deep: float) -> list:
     """What was laid out on a board as if nothing stood round it, each thing moved to the nearest spot where its own shape has room among
     the shell's real triangles (`near`: a jamb, an arch, a grille on the counter) and what lies there already; what has none is left off."""
     from scipy import ndimage
-    from scipy.signal import fftconvolve
 
-    from .geom import in_parts
+    from . import fast
     if not got:
         return got
     edge = 0.25
@@ -153,8 +169,8 @@ def settled(got: list, shapes: dict, at, t, f, near: np.ndarray, wide: float, de
         return ij[((ij >= 0) & (ij < n)).all(1)]
     low = np.full(tuple(n), np.inf)          # how high over the board the lowest of the shell is, cell by cell
     board = np.zeros(tuple(n), bool)
-    for _i, p in in_parts(near, step=GRID * 0.8) if len(near) else ():
-        q = p.reshape(-1, 3) - at
+    if len(near):
+        q = fast.points(near, GRID * 0.8) - at
         uv, h = np.column_stack((q[:, :2] @ t, q[:, :2] @ f)), q[:, 2]
         ij = cells(uv[np.abs(h) < 0.02])
         board[ij[:, 0], ij[:, 1]] = True

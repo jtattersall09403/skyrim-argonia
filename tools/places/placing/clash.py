@@ -95,7 +95,7 @@ def through(tri, rays, tol=TOL, floor=None, box=None) -> int:
     for _ in range(4):   # a graze first and a true crossing after it: the ray goes on past the graze
         if not len(live):
             break
-        t, _p, n = rays.cast(e0[live] + d[live] * start[live, None], d[live], 1e9)
+        t, _p, n = rays.cast(e0[live] + d[live] * start[live, None], d[live], ln[live] - start[live])      # no further than the edge goes
         hit = np.isfinite(t) & (t + start[live] < ln[live] - 1e-6)
         t = np.where(hit, t + start[live], 0.0)
         slope = np.abs(np.einsum("ij,ij->i", n, d[live]))
@@ -141,7 +141,7 @@ def within(points, rays, reach: float = 6.0) -> int:
         return 0
     hit = np.zeros(len(p), int)
     for d in SIX:
-        t, _, _ = rays.cast(p, d, reach)
+        t = rays.reach(p, d, reach)
         hit += np.isfinite(t)
     return int((hit >= 5).sum())
 
@@ -163,7 +163,7 @@ def shadow(a, b, most: int = 240) -> float:
     for x, y in ((a, b), (b, a)):
         p = x.points()
         p = p[np.linspace(0, len(p) - 1, min(len(p), most)).astype(int)]
-        t, _, _ = y.rays().cast(p, (0.0, 0.0, 1.0), 6.0)
+        t = y.rays().reach(p, (0.0, 0.0, 1.0), 6.0)
         out = max(out, float(np.isfinite(t).mean()))
     return out
 
@@ -178,7 +178,7 @@ def overhead(a, b, most: int = 120) -> float:
     for x, y in ((a, b), (b, a)):
         p = x.points()
         p = p[np.linspace(0, len(p) - 1, min(len(p), most)).astype(int)]
-        t, _, _ = y.rays().cast(p, (0.0, 0.0, 1.0), 6.0)
+        t = y.rays().reach(p, (0.0, 0.0, 1.0), 6.0)
         k = np.isfinite(t)
         if k.any():
             out = min(out, float((p[k, 2] + t[k]).min() - min(x.box()[0][2], y.box()[0][2])))

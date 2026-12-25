@@ -32,6 +32,11 @@ there, and the run lays those first. A piece the table lacks is measured and add
 its city is taken in: `placing space <place> <space> --from <its folder> --draft <ProjectDraft>` (`<ProjectDraft>` is the kit's output, `place-kit-intake`, 1);
 all of a draft's spaces: `placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> --write "<why>"`.
 
+**A room is placed once for what it is laid by**: its builder's three files, what it gives, its shell, who lives there, the pieces it asks for, what else stands
+in it, and the placing code. Every other room is passed over in a tenth of a second and its last result said again, `--again` or not, so the same line is run each
+time over the whole city: a trial is the line without `--write`, the same line with `--write` puts what the trial placed into the place files and places nothing twice, and a run
+that was stopped is run again from its start. `--keep` passes over a change of the placing code alone.
+
 **When the code changes.** A change to the placing code that lays every room as before is written in `placing/as_before.json` (each file's git blob now and
 the blob it lays rooms like), proved by one room's `ops.json` before and after, so no city is placed again for it; the rooms a cure does
 reach are taken by name (`placing rooms <place> --from <folder> --rooms A,B --again --write "<why>"`). The run's measure is processor seconds a room, in each room's

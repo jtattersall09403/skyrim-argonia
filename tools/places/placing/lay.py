@@ -41,23 +41,45 @@ class Form:
         q = np.column_stack((P[:, 0] * c - P[:, 1] * s, P[:, 0] * s + P[:, 1] * c))
         self.lo = np.floor(q.min(0) / CELL).astype(int)
         n = np.ceil(q.max(0) / CELL).astype(int) - self.lo
+        self.n, self.size, self.tall = n, np.asarray(n) * CELL, float(body.hi[2] - body.lo[2])
+        self._of = body, c, s
+
+    def __getattr__(self, name):
+        """The height maps, cast when first asked for: most things tried on a top are seen by their size alone not to go there."""
+        if name not in ("under", "over", "mask", "mid"):
+            raise AttributeError(name)
+        (body, c, s), n = self._of, self.n
         i, j = np.meshgrid(np.arange(n[0]), np.arange(n[1]), indexing="ij")
         w = (np.stack([i, j], -1).reshape(-1, 2) + self.lo + 0.5) * CELL
         own = np.column_stack((w[:, 0] * c + w[:, 1] * s, -w[:, 0] * s + w[:, 1] * c))
-        up, _, _ = body.rays().cast(np.column_stack((own, np.full(len(own), body.lo[2] - 0.1))), (0.0, 0.0, 1.0), 1e3)
-        dn, _, _ = body.rays().cast(np.column_stack((own, np.full(len(own), body.hi[2] + 0.1))), (0.0, 0.0, -1.0), 1e3)
+        up = body.rays().reach(np.column_stack((own, np.full(len(own), body.lo[2] - 0.1))), (0.0, 0.0, 1.0), 1e3)
+        dn = body.rays().reach(np.column_stack((own, np.full(len(own), body.hi[2] + 0.1))), (0.0, 0.0, -1.0), 1e3)
         ok = np.isfinite(up) & np.isfinite(dn)
         self.under = np.where(ok, body.lo[2] - 0.1 + up, np.inf).reshape(n)
         self.over = np.where(ok, body.hi[2] + 0.1 - dn, -np.inf).reshape(n)
         self.mask = ok.reshape(n)
         ij = np.argwhere(self.mask)
         self.mid = ij.mean(0) if len(ij) else np.asarray(n) / 2
-        self.size = np.asarray(n) * CELL
-        self.tall = float(body.hi[2] - body.lo[2])
+        return getattr(self, name)
+
+
+_FORMS: dict = {}
+
+
+def form(body: Body, yaw: float) -> Form:
+    """A body turned one way, read once however many tops it is tried on. A form is never written to."""
+    got = _FORMS.get(key := (id(body.tris), yaw))
+    if got is None or got._of[0].tris is not body.tris:
+        if len(_FORMS) > 3000:
+            _FORMS.clear()
+        got = _FORMS[key] = Form(body, yaw)
+    return got
 
 
 class Ground:
     """What one surface of a supporter offers: heights a centimetre apart over it, and the height nothing may pass."""
+
+    flat = None          # `free`'s reading of the bare board, kept while the board is the same
 
     def __init__(self, body: Body, z: float | None, head: float, lo, hi, pad: float = 0.0):
         self.zone = np.asarray(lo, float), np.asarray(hi, float)     # what is laid on; past it things may only hang over
@@ -72,16 +94,12 @@ class Ground:
         ceil = np.full(tuple(n), self.roof)       # what hangs or reaches over each cell: a hook, a rail, a brace
         post = np.zeros(tuple(n), bool)
         if math.isfinite(self.roof):
-            from .geom import in_parts
+            from . import fast
             T = body.tris
             lo_, hi_ = np.minimum(np.minimum(T[:, 0], T[:, 1]), T[:, 2]), np.maximum(np.maximum(T[:, 0], T[:, 1]), T[:, 2])
             a, b = self.lo * CELL, (self.lo + n) * CELL
             T = T[(lo_[:, 2] < self.roof - 0.02) & (hi_[:, 2] > z + 0.02) & (lo_[:, :2] < b).all(1) & (hi_[:, :2] >= a).all(1)]
-            q = np.concatenate([np.zeros((0, 3)), *(p.reshape(-1, 3) for _, p in in_parts(T, step=CELL / 2))])
-            q = q[(q[:, 2] > z + 0.02) & (q[:, 2] < self.roof - 0.02)]
-            ij = np.floor(q[:, :2] / CELL).astype(int) - self.lo
-            ok = ((ij >= 0) & (ij < n)).all(1)
-            np.minimum.at(ceil, tuple(ij[ok].T), q[ok, 2])
+            fast.lowest(T, CELL / 2, z + 0.02, self.roof - 0.02, CELL, self.lo, ceil)
             post = ceil < z + 0.06        # it stands on the board: its skin, for a ray let down inside it meets nothing
             from scipy import ndimage
             ceil = np.where(post, ceil, ndimage.minimum_filter(np.where(post, np.inf, ceil), 3))      # a thin brace misses a cell here and there
@@ -136,7 +154,7 @@ class Ground:
         if not len(i):
             return
         xy = (np.stack([i, j], -1) + self.lo + 0.5) * CELL
-        fall = body.bears.cast(np.column_stack((xy, self.h[i, j] + 0.05)), (0.0, 0.0, -1.0), 10.0)[0] - 0.05
+        fall = body.bears.reach(np.column_stack((xy, self.h[i, j] + 0.05)), (0.0, 0.0, -1.0), 10.0) - 0.05
         off = ~(fall < DROP)
         self.h[i[off], j[off]] = -np.inf
         self.first = self.h.copy()
@@ -163,21 +181,28 @@ class Ground:
     def free(self, f: Form) -> np.ndarray:
         """Every point of the surface the form can stand at, flat on the board and clear of all that is on it, a
         finger's breadth round it: found at once for the whole surface, before anything is put there."""
-        from scipy import ndimage, signal
-        z = self.z if self.z is not None else float(np.median(self.h[np.isfinite(self.h)]))
-        whole = ndimage.binary_closing(np.pad(np.abs(self.first - z) < 0.012, 4), iterations=2)[4:-4, 4:-4]      # the joint between two planks is no hole
-        bad = ~whole | (self.h > self.first + 0.002) | (self.ceil < z + f.tall + 0.005)
-        m = ndimage.binary_fill_holes(f.mask)
-        if (np.array(m.shape) > self.shape).any() or not m.any():
+        from scipy import ndimage
+
+        from . import fast
+        if (np.array(f.n) > self.shape).any():
             return np.zeros((0, 2))
-        hit = signal.fftconvolve(ndimage.binary_dilation(bad & np.isfinite(self.h)) | bad, m[::-1, ::-1].astype(float), mode="valid")
-        return (np.argwhere(hit < 0.5) + self.lo - f.lo) * CELL
+        z = self.z if self.z is not None else float(np.median(self.h[np.isfinite(self.h)]))
+        if self.flat is None or self.flat[0] != z or self.flat[1] is not self.first:
+            self.flat = (z, self.first, ndimage.binary_closing(np.pad(np.abs(self.first - z) < 0.012, 4), iterations=2)[4:-4, 4:-4])      # the joint between two planks is no hole
+        whole = self.flat[2]
+        bad = ~whole | (self.h > self.first + 0.002) | (self.ceil < z + f.tall + 0.005)
+        if bad.all():
+            return np.zeros((0, 2))
+        m = ndimage.binary_fill_holes(f.mask)
+        if not m.any():
+            return np.zeros((0, 2))
+        return (fast.fits(ndimage.binary_dilation(bad & np.isfinite(self.h)) | bad, m) + self.lo - f.lo) * CELL
 
     def drop(self, f: Form, at):
         """Where the form comes to rest with its origin at that plan point: (z, share of it borne, whether it
         stays), or None where it leaves the surface or meets what is over it."""
         o = np.floor(np.asarray(at) / CELL + 0.5).astype(int) + f.lo - self.lo
-        e = o + f.mask.shape
+        e = o + f.n
         if (o < 0).any() or (e > self.shape).any():
             return None
         H = self.h[o[0]:e[0], o[1]:e[1]]
@@ -193,7 +218,7 @@ class Ground:
 
     def put(self, f: Form, at, z: float):
         o = np.floor(np.asarray(at) / CELL + 0.5).astype(int) + f.lo - self.lo
-        e = o + f.mask.shape
+        e = o + f.n
         H = self.h[o[0]:e[0], o[1]:e[1]]
         H[f.mask] = np.maximum(H[f.mask], f.over[f.mask] + z)
 
@@ -202,7 +227,7 @@ def nearest(g: Ground, body: Body, at, yaws, far: float = math.inf):
     """One thing at the free point of the surface nearest where it is wanted, turned the first of the ways it fits:
     [x, y, z, yaw], or None where the surface has no room for it."""
     for yaw in yaws:
-        f = Form(body, yaw)
+        f = form(body, yaw)
         P = g.free(f)
         if not len(P):
             continue
@@ -389,7 +414,7 @@ def _zone(g: Ground, zone):
 
 def one(g: Ground, body: Body, at, yaw: float, flat: bool = True):
     """One thing at one plan point of the surface: [x, y, z, yaw], or None."""
-    f = Form(body, yaw)
+    f = form(body, yaw)
     got = g.drop(f, at)
     if got is None or not got[2] or (flat and got[1] < 0.55):
         return None
@@ -426,15 +451,15 @@ def row(g: Ground, items: list, tag, zone=None, fill: float = 1.0, turn: float =
                 k += 1
                 for key, b in [*pick[first:], *pick[:first], *(q for q in left if q not in pick)]:        # another where this one is too tall, too deep or too long
                     yaw = turn + (90.0 if ax else 0.0) + (number(tag, layer, lane, k, "turn") - 0.5) * 50 * untidy
-                    f = Form(b, yaw)
+                    f = form(b, yaw)
                     c = np.zeros(2)
                     c[ax] = along - f.lo[ax] * CELL
-                    if c[ax] + (f.lo[ax] + f.mask.shape[ax]) * CELL > hi[ax] - RIM:
+                    if c[ax] + (f.lo[ax] + f.n[ax]) * CELL > hi[ax] - RIM:
                         continue
                     back = side - f.lo[1 - ax] * CELL + number(tag, layer, lane, k, "in") * 0.02 * untidy
                     for on in PUSH:                  # off whatever stands along the back: a panel's rail, a string of beads
                         c[1 - ax] = back + on
-                        if c[1 - ax] + (f.lo[1 - ax] + f.mask.shape[1 - ax]) * CELL > hi[1 - ax] + 0.004:
+                        if c[1 - ax] + (f.lo[1 - ax] + f.n[1 - ax]) * CELL > hi[1 - ax] + 0.004:
                             break
                         q = g.drop(f, c)
                         if q is not None and q[2] and (layer or (q[1] >= 0.6 and (g.z is None or q[0] + b.lo[2] <= g.z + 0.03))):
@@ -484,9 +509,9 @@ def heap(g: Ground, items: list, tag, n: int, zone=None, tries: int = 26, over: 
             for q in range(tries):
                 if q % 4 == 0:
                     yaw = number(tag, k, q, "turn") * 360
-                    f = Form(b, yaw)
+                    f = form(b, yaw)
                 c = lo + (hi - lo) * [number(tag, k, q, "x"), number(tag, k, q, "y")]
-                if (c + f.lo * CELL < lo - 0.02).any() or (c + (f.lo + f.mask.shape) * CELL > hi + 0.02).any():
+                if (c + f.lo * CELL < lo - 0.02).any() or (c + (f.lo + f.n) * CELL > hi + 0.02).any():
                     continue        # it would hang out over the side
                 got = g.drop(f, c)
                 if got is None or not got[2]:

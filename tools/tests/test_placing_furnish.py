@@ -133,6 +133,40 @@ def test_a_room_is_done_again_only_when_what_it_follows_from_changed(tmp_path):
     assert rooms.due([a, b], last) == [a, b] and rooms.due([a, b], last, keep=True) == []      # a cure of the code leaves what is placed
 
 
+def test_a_room_nothing_changed_for_is_passed_over_whatever_is_asked(tmp_path, monkeypatch):
+    src, base = tmp_path / "src", tmp_path / "base"
+    for n in "AB":
+        (src / n).mkdir(parents=True)
+        (base / n).mkdir(parents=True)
+        (src / n / "furnish.json").write_text("{}")
+        (base / n / "taken.json").write_text("{}")
+    around, now = {"A": "1", "B": "1"}, {"A": ["a", "b", "c"], "B": ["d"]}
+    monkeypatch.setattr(rooms.roomkey, "round_about", lambda _p, f: around[f.name])
+    monkeypatch.setattr(rooms.roomkey, "laid", lambda _p, n: now[n])
+    monkeypatch.setattr(rooms.gives, "of", lambda *_: [])
+    folders = [src / "A", src / "B"]
+    last = {n: dict(stamp=rooms.stamp(src / n, "town"), verdict=v, written=False) for n, v in (("A", "clear"), ("B", "to mend"))}
+
+    def names(**k):
+        return [f.name for f in rooms.due(folders, last, place="town", base=base, **k)]
+    assert names() == names(again=True) == names(keep=True) == names(again=True, keep=True) == []
+    around["A"] = "2"                                   # its shell, its people or the code changed
+    assert names() == names(again=True, keep=True) == ["A"] and names(keep=True) == []
+    around["A"] = "1"
+    (base / "A" / "laid.json").write_text('["a", "b", "z"]')
+    assert names() == ["A"]                             # its strokes were made against other rows than stand there
+    last["A"]["written"] = True
+    assert names() == []                                # a hand moved one since: left as it put it
+    now["A"] = []
+    assert names() == ["A"]                             # written into another checkout, not this one
+    now["A"], last["A"]["stamp"] = ["a", "b", "z"], last["A"]["stamp"].rpartition(".")[0]
+    assert names() == []                                # placed before the rest was told: good for what its stamp says
+    last["B"]["verdict"] = "broke"
+    assert names() == ["B"]
+    (base / "A" / "taken.json").unlink()
+    assert names() == ["A", "B"]
+
+
 def test_a_caption_says_what_the_picture_shows_and_no_more():
     seen = [rooms.counted(dict(shown=["bed", "table", "table~0.0.1", "goods.2"]), ["table~0.0.1", "goods.2", "goods.3"])]
     title, note = rooms.caption("gideon", dict(title="The guide's lodge"), "Lodge1", seen)
@@ -493,7 +527,7 @@ def test_what_lies_on_a_shelf_may_be_where_its_shelf_may():
     space = N(kept=[spot], reserves=[dict(role="spot", kept=spot)])
     t = {i: N(id=i, raw=raw, takes=takes, parent=None) for i, raw, takes in (
         ("shelf", {}, ["spot"]), ("jar", {"on": "shelf"}, []), ("pip", {"on": "jar"}, []), ("stool", {"at": "shelf"}, []), ("crumb", {"on": "room"}, []))}
-    me = N(space=space, things=t)
+    me = Placer(space, t)
     assert [i for i in t if "kit:spot" in Placer._allow(me, t[i], N(on={}))] == ["shelf", "jar", "pip"]
 
 

@@ -63,6 +63,7 @@ def reach(p: Posed, d) -> float:
 class Placer:
     def __init__(self, space: Space, things: dict):
         self.space, self.things = space, things
+        self._shared: dict = {}     # the reserves a thing stands for -> what it may share space with
         self.tried: dict = {}   # thing id -> {reason words: how many places}, for what a refusal says
         self.blockers: dict = {}   # thing id -> ids of placed things that stood in its way
         self.last: dict = {}       # thing id -> the Why its own words could not be met by
@@ -147,6 +148,14 @@ class Placer:
             seen.add(under.id)
             roles += [r for r in ([under.raw["fills"]] if under.raw.get("fills") else []) + list(under.takes) if r not in roles]
             under = self.things.get(str(ctx.on.get(under.id) or under.raw.get("on")))
+        got = self._shared.get(key := tuple(roles))
+        if got is None:
+            got = self._shared[key] = self._shares(roles)
+        return ok | got
+
+    def _shares(self, roles: list) -> set:
+        """What a thing that stands for these reserves may share space with: they and the room are the same all through a run."""
+        ok = set()
         if roles:   # a check point by a reserve: whether a person still stands there is the walk's test to make
             ok |= {k.id for k in self.space.kept if k.id.startswith("kit: check ")}
         for role in roles:

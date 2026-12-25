@@ -10,6 +10,7 @@ builder (`back.txt`): a relation, a piece or the room is his to change, never th
 """
 from __future__ import annotations
 
+import functools
 import importlib.util
 import json
 import re
@@ -19,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import fast, quicker
 from .lay import number
 
 HERE = Path(__file__).parent
@@ -42,7 +44,7 @@ def kit_put(folder: Path):
     spec = importlib.util.spec_from_file_location("kit_furnish_put", f)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    return m
+    return quicker.quicken(m)
 
 
 def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None) -> dict:
@@ -55,6 +57,7 @@ def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces
         spec = importlib.util.spec_from_file_location("kit_furnish_check", f)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
+        quicker.quicken(sys.modules[m.Boxes.__module__])
         faults = m.check(copy.deepcopy(record), copy.deepcopy(furnish), solids, dict(pieces=pieces, digest=furnish.get("table")), **({} if drawn is None or "drawn" not in m.check.__code__.co_varnames else {"drawn": drawn}))[0]
     finally:
         sys.path.remove(str(f.parents[1]))
@@ -66,27 +69,18 @@ class Drawn:
 
     def __init__(self, rays, solids):
         self.solid = None      # the game's own solid of the room, asked as `cast` is; none where the room has none
-        self.rays, self.solids, self.memo = rays, solids, {}      # what the kit's put.py has asked it already
+        self.rays, self.solids = rays, solids
         self.reach = np.einsum("nij,nj->ni", np.abs(solids.R), solids.h) + 1e-6 if hasattr(solids, "R") and len(solids.R) else None
 
     def cast(self, o, d, most=30.0):
-        t, _prim, _n = self.rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)
-        return np.where(np.isfinite(t), t, most)
+        return self.rays.far(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)
 
     def inside(self, p, skin=0.0):
         """As the solids' own, asked only of those that reach the points: a room has some thousands."""
         if self.reach is None:
             return self.solids.inside(p, skin)
-        p = np.asarray(p, float).reshape(-1, 3)
-        out = np.zeros(len(p), bool)
-        if not len(p):
-            return out
         s = self.solids
-        for n in np.flatnonzero(((s.c - self.reach <= p.max(0)) & (s.c + self.reach >= p.min(0))).all(1)):
-            k = np.flatnonzero(~out & (np.abs(p[:, 0] - s.c[n, 0]) <= self.reach[n, 0]) & (np.abs(p[:, 1] - s.c[n, 1]) <= self.reach[n, 1]))
-            if len(k):
-                out[k] = (np.abs((p[k] - s.c[n]) @ s.R[n]) <= s.h[n] - skin).all(1)
-        return out
+        return fast.inside(np.asarray(p, float), s.c, s.h, s.R, self.reach, skin)
 
 
 def real(words: list, table: dict) -> tuple[dict, list]:
@@ -864,17 +858,24 @@ def varied(rows: list, room: str) -> None:
 SHARE = 6       # a hanging or a rug of one word stands in no more than one room in six of a city
 
 
+@functools.lru_cache(maxsize=4)
+def _asked(files: tuple) -> dict:
+    """{word: the rooms that ask for it} of a city's rooms: ((file, its size, its time), ...)."""
+    asked: dict = {}
+    for f, _size, _at in files:
+        for w in {r.get("piece") for r in json.loads(f.read_text())["things"]}:
+            asked.setdefault(w, []).append(f.parent.name)
+    return asked
+
+
 def shared_out(rows: list, room: str, folder: Path, culture: str, wealth: int) -> list:
     """The rows with no hanging or rug that would be the mark of our hand on the city: where a word with an `else` (words.json)
     is asked for by more than its share of the city's rooms, those have it and each other room has one of its others, by the
     culture and the wealth of who lives there, or a bare wall."""
     from . import table as shapes
     known = shapes.words()
-    asked: dict = {}
     folders = sorted(folder.resolve().parent.glob("*/furnish.json"))
-    for f in folders:
-        for w in {r.get("piece") for r in json.loads(f.read_text())["things"]}:
-            asked.setdefault(w, []).append(f.parent.name)
+    asked = _asked(tuple((f, f.stat().st_size, f.stat().st_mtime_ns) for f in folders))
     out = []
     for r in rows:
         w = r.get("piece")
@@ -891,13 +892,13 @@ def shared_out(rows: list, room: str, folder: Path, culture: str, wealth: int) -
     return out
 
 
-def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eyes: bool = True, every: bool = False, had: tuple | None = None) -> dict:
+def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eyes: bool = True, every: bool = False, had: dict | None = None) -> dict:
     """The room placed, proved and drawn from its builder's furnish.json. What is said back is in `back`. `every`: each piece it
     cannot do without is given the other wall places too (gives.elsewhere), which is asked for only where one did not stand; `had` is what was read of the room the first time."""
     from tools.places import kit_intake, layout
     from tools.places.ware import key_of
 
-    from . import compose, density, fuller, gives, household, run, scene, shelving
+    from . import compose, density, fuller, gives, household, kept, run, scene, shelving
     from . import walls as walls_
     from . import table as shapes
     from .space import Space
@@ -908,7 +909,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
         now = [time.time(), time.process_time()]
         parts[name] = [round(now[0] - last[0], 1), round(now[1] - last[1], 1)]
         last[:] = now
-    put = kit_put(folder)
+    first, had = not had, had or {}
+    put = had.get("put") or kit_put(folder)
     furnish = json.loads((folder / "furnish.json").read_text())
     record = json.loads((folder / "room.json").read_text())
     rd = kit_intake.room_dir(place, room)
@@ -935,17 +937,17 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     back = {i: w for i, w in back.items() if not i.startswith("may ")}
     part('pieces')
     solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
-    sp = had[0] if had else Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"]), his=True))
+    sp = had.get("sp") or Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"]), his=True))
     part('the room read')
     walls = np.asarray(sp.scene.fabric, "f")          # the drawn walls, as his own check reads them: a box round a carved wall is thicker than the wall
-    unused = dict(had[1]) if had else out_of_reach(folder, record, furnish, solids, table, walls)
+    unused = dict(had["unused"]) if not first else out_of_reach(folder, record, furnish, solids, table, walls)
     unused_first = dict(unused)
     if clear := stood_in_the_way(unused, rows):
         rows = [r for r in rows if r["id"] not in clear]
         back.update({i: f"left out: it stood where people use {at}" for i, at in clear.items()})
-        unused = {} if had else out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in clear]), solids, table, walls)
-    world = Drawn(sp.fab_rays, put.Boxes(solids))
-    if sp.scene.fabric_solid is not None:
+        unused = {} if not first else out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in clear]), solids, table, walls)
+    world = had.get("world") or Drawn(sp.fab_rays, put.Boxes(solids))
+    if first and sp.scene.fabric_solid is not None:
         from .geom import Rays
         bears = Rays(np.asarray(sp.scene.fabric_solid))
         world.solid = lambda o, d, limit: bears.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), limit)[0]
@@ -974,8 +976,12 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
-    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list(scene.stairs(record).values()),
-                           solid=world.solid)
+    tops = had.get("tops")
+    if tops is None:
+        steps, solid = list(scene.stairs(record).values()), sp.scene.fabric_solid
+        tops = kept.of_shell("boards", (np.asarray(sp.scene.fabric), np.asarray(sp.fab), [] if solid is None else np.asarray(solid), [[z, p.tolist()] for z, p in walked], steps),
+                             ("shelving.py", "geom.py", "fast.py", "fast.c"), lambda: shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, steps, solid=world.solid))
+    found = tops
     if sp.scene.panes is not None and len(sp.scene.panes):
         glass = np.asarray(sp.scene.fabric)[np.flatnonzero(sp.scene.panes)]
         tops = [b for b in tops if not shelving.in_a_window(b, glass)]
@@ -1014,7 +1020,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     full = run.place_layout(place, room, asked, out, after=after, read=(sp, set(house["replaces"])))
     part("eyes")
     if not every and any(r["result"] != "PLACED" and gives.may_move(q) for q in rows for r in full["things"] if r["id"] == q["id"]):
-        return take(place, room, folder, out, sheet, eyes, every=True, had=(sp, unused_first))
+        return take(place, room, folder, out, sheet, eyes, every=True, had=dict(sp=sp, unused=unused_first, put=put, world=world, tops=found))
     by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows if not r.get("more")}
     odd += [f"give-book: {b} found no place on '{at}'" for at, b in books.items()
             if by.get(f"{at}~0.0.0", {}).get("result") != "PLACED"]
@@ -1035,7 +1041,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     holds = {r["id"]: dict(ref=layout.ref_id(room, r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")}, give=r["id"] == "give-chest")
              for r in rows if r.get("role") == "container" and by.get(r["id"], {}).get("result") == "PLACED"}
     holds.update({f"{at}~0.0.0": dict(ref=layout.ref_id(room, f"{at}~0.0.0"), item=b, on=at, give=True) for at, b in books.items() if by.get(f"{at}~0.0.0", {}).get("result") == "PLACED"})
-    sp = world = walls = tops = had = None          # the room is read again as the place files will hold it: never two at once
+    sp = world = walls = tops = found = had = None          # the room is read again as the place files will hold it: never two at once
     much = density.of_run(place, room, out)
     under, thin = fuller.below(much, aim) if much else ([], [])
     thin = [w for w in thin if "floor covered" in w or "walls used" in w]

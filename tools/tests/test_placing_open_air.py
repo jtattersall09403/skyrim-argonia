@@ -25,7 +25,7 @@ class Space(unittest.TestCase):
         from tools.places.placing.geom import Rays
         from tools.places.placing.open_air import Shifted
         rays = Shifted(Rays(block(2, 2, 1, (10, 20, 0))), (10.0, 20.0, 0.0))
-        t, _, _ = rays.cast([[0.0, 0.0, 3.0]], (0.0, 0.0, -1.0))
+        t = rays.far([[0.0, 0.0, 3.0]], (0.0, 0.0, -1.0))
         self.assertAlmostEqual(float(t[0]), 2.0, places=4)
 
     def test_his_ground_is_his_zones_and_a_pace_about_what_he_stood(self):

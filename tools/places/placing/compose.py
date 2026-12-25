@@ -289,7 +289,7 @@ class Room:
         for d in (0.0, 0.04, 0.08, 0.13, 0.19):        # as near as it stands to where it is wanted, clear of what is there
             for a in range(1 if not d else 8):
                 q = at + d * np.array([np.cos(a * np.pi / 4), np.sin(a * np.pi / 4)])
-                f = lay.Form(self.body(piece), turn)
+                f = lay.form(self.body(piece), turn)
                 got = g.drop(f, q)
                 if got and got[2] and got[1] >= 0.55 and (g.z is None or w.get("over") or got[0] <= g.z + 0.03):
                     g.put(f, q, got[0])

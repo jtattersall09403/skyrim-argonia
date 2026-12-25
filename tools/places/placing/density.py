@@ -17,7 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .geom import Rays, in_parts, normals
+from . import fast
+from .geom import Rays, normals
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "newworld/sources/life/skyrim_rooms.json"
@@ -188,7 +189,7 @@ def measure(tris: np.ndarray, stands: list, ways=()) -> dict | None:
     from scipy import ndimage
     if not len(tris) or not stands:
         return None
-    rays = Rays(tris)
+    rays = Rays.of(tris)
     rays.normal = normals(tris)[:, 2]
     here = np.array([(s["lo"] + s["hi"]) / 2 for s in stands])
     lo, hi = np.percentile(here, 1, axis=0) - [6, 6, 5], np.percentile(here, 99, axis=0) + [6, 6, 6]
@@ -205,7 +206,7 @@ def measure(tris: np.ndarray, stands: list, ways=()) -> dict | None:
     bare = 0
     thin = []
     for s in stands:
-        thin.append(np.concatenate([p.reshape(-1, 3) for _i, p in in_parts(s["tris"], step=0.06)]) if s["tris"] is not None else (s["lo"] + s["hi"])[None] / 2)
+        thin.append(fast.points(s["tris"], 0.06) if s["tris"] is not None else (s["lo"] + s["hi"])[None] / 2)
     for z, m in levels:
         pts = np.concatenate([p[(p[:, 2] > z + 0.05) & (p[:, 2] < z + 2.4)] for p in thin])
         ij = np.floor((pts[:, :2] - lo[:2]) / CELL).astype(int)
@@ -286,8 +287,8 @@ def _top_area(tris: np.ndarray) -> float:
     up = tris[(n[:, 2] > 0.95) & (mid[:, 2] > z0 + 0.25) & (mid[:, 2] < z0 + 2.1)]
     if not len(up):
         return 0.0
-    p = np.concatenate([q.reshape(-1, 3) for _i, q in in_parts(up, step=0.04)])
-    k = np.unique(np.floor(p / [0.05, 0.05, 0.12]).astype(int), axis=0)
+    p = fast.points(up, 0.04)
+    k = fast.cells(np.floor(p / [0.05, 0.05, 0.12]).astype(int))
     from scipy import ndimage
     total = 0
     for z in np.unique(k[:, 2]):

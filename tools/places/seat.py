@@ -261,14 +261,19 @@ def top_at(tris, px: float = 0.0, py: float = 0.0) -> float | None:
 def _collision_tris(model: str):
     """The model's solid collision triangles (what the navmesh generator and the game walk on), or None."""
     from tools.navmesh import nif
-    from tools.navmesh.meshes import own_kit
+    from tools.navmesh.meshes import cached_collision, own_kit, store_collision
     from tools.places import assets
     raw = assets.resolver().read(assets.norm(model, "meshes"))
     if raw is None:
         return None
-    c = nif.collision(raw, whole=own_kit(model))
-    keep = [i for i, layer in enumerate(c.layers) if layer in nif.SOLID_LAYERS]
-    return c.tris[keep] if len(keep) else None
+    whole = own_kit(model)
+    got = cached_collision(raw, whole)       # one store with the walking mesh's reader: a mesh's hull is worked out once
+    if got is None:
+        c = nif.collision(raw, whole=whole)
+        keep = [i for i, layer in enumerate(c.layers) if layer in nif.SOLID_LAYERS]
+        got = nif.Collision(c.tris[keep] if len(c.tris) else c.tris, c.layers[keep], c.skipped)
+        store_collision(raw, got, whole)
+    return got.tris if got.tris is not None and len(got.tris) else None
 
 
 SOLID_GRID = 24          # a model's vertical profile: this many cells a side over its collision's plan

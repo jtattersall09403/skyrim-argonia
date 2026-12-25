@@ -308,6 +308,7 @@ class Composer:
     def __init__(self, sp, room, rows: list, kind: str, culture: str, wealth: int, seed: str, trade: str = ""):
         self.sp, self.room, self.rows, self.kind, self.seed = sp, room, rows, kind, seed
         self.culture, self.wealth = culture, wealth
+        self.seen: dict = {}
         self.stand_words, self.hang_words, self.over_words = words(kind, culture, wealth, trade)
         self.ground = Ground(sp, room)
         faces = [f for f in sp.survey.faces if not f.low and f.length >= LEAST and any(abs(f.floor - lv["z"]) < 0.4 for lv in self.ground.levels) and rises(sp, f)]
@@ -343,7 +344,17 @@ class Composer:
             b.first = clear * max(0.0, float(-(to[:2] / d) @ n)) * min(b.width, 3.0) / 3.0 + 0.2 * (abs(b.face.floor - here[2]) < 0.4)
 
     def before(self, face) -> list:
-        return [(i, t, w) for i, t in self.room.things.items() if t.on is None and t.piece["kind"] not in ("over", "rug") and (w := on_face(t, face))]
+        """What stands before a wall: each thing and wall asked of once for as long as the thing stands as it does."""
+        out = []
+        for i, t in self.room.things.items():
+            if t.on is None and t.piece["kind"] not in ("over", "rug"):
+                key = (i, face.id)
+                got = self.seen.get(key)
+                if got is None or got[0] is not t or got[1] is not face or got[2] != t.pose:
+                    got = self.seen[key] = (t, face, list(t.pose), on_face(t, face))
+                if got[3]:
+                    out.append((i, t, got[3]))
+        return out
 
     # ---- the foot
     def stand(self, covered: float, used: float) -> None:

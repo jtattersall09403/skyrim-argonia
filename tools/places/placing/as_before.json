@@ -1,11 +1,11 @@
 {
  "furnish.py": [
-  "900c1c659a57ba0040ea2da3c3160d485c5b4d62",
-  "8092af9293733484999c8de6a7fd170200f82e7e"
+  "65fd66c5966afb240aaea175a7a5f2325c398191",
+  "11d83171f74a8116994e71e5cb5d78e51942b610"
  ],
  "space.py": [
-  "5de3082bfc12899fff8d5f341bc881b56db5ba4e",
-  "127ba49db02827806daac8116d79f063eab8f417"
+  "549de292174672546409549a1ddefbae8677de9e",
+  "a1fdede8ade2efa5d601423da1901d12cd5742ea"
  ],
  "geom.py": [
   "20979cacf4cda6c87f7ef75316804c2b9b24c84c",
@@ -24,15 +24,35 @@
   "9e510a8869d689f5a1aa4bbba83346618200c974"
  ],
  "proposal.py": [
-  "d91defac6b7e6539674d69adcf83ef065a8177bd",
-  "17366ac31d0cb271abfe49f7c5e02f4efc1b60f9"
+  "a29c503caf2ba080d8383857fc0f3d1b83b3f625",
+  "7c40591f47aac07c4051c08a4ee60c99582c080f"
  ],
  "resting.py": [
-  "a5fd261f67fd107fe4fff4647c16ae67f97d936d",
+  "b93f7730c8dcb8ed1a65d43fface0aea66fdb5bd",
   "b3b7640f2e5a6fd68eae75ce0b00dd15f6925331"
  ],
  "resting.json": [
   "2b6d00711a3939aa4adb7d4a97babd588344957c",
   "341d8e6589f94d6ddfebc3e9a1c247736a9ce0ac"
+ ],
+ "shelving.py": [
+  "5da94d57ee179ffc1e3d1a431afe0c00236b68a4",
+  "d11c3561d8249fc82eb934e092c414fc8a90bcc6"
+ ],
+ "open_air.py": [
+  "a66de743ccf1c96a3f8e99acf26cebbf7bce4b24",
+  "791819fcb23dca4c6a2f0a99e1840b760edf38db"
+ ],
+ "validate.py": [
+  "35360ad28991f12ec49c1ec1295fdb63cd9c513c",
+  "3e9213b9b286cb14ca155bb963d9ea28d5bb7a9c"
+ ],
+ "lay.py": [
+  "c1e5f73f1e934e79115b9fb7ce302235b4d7257d",
+  "3a0e98d807981f94223279883a55ce0edcf64164"
+ ],
+ "compose.py": [
+  "3cede18e3a7c7dfd175cf5d01056516ae7874fa2",
+  "3826281b1d53d4dff12891c8dc7a036b12d0d553"
  ]
 }

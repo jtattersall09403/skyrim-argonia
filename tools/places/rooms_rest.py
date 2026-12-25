@@ -98,7 +98,7 @@ def after(sc, ops: list[dict]):
     from tools.places import xform
     v = copy.copy(sc)
     v.refs = dict(sc.refs)
-    touched = set()
+    touched: dict = {}       # in the strokes' order, so two runs name the same thing first
     for op in ops:
         if op.get("op") == "ref.add" and (op.get("ref") or {}).get("pos"):
             v.refs[op["ref"]["id"]] = op["ref"]
@@ -108,7 +108,7 @@ def after(sc, ops: list[dict]):
             v.refs.pop(op.get("id"), None)
         else:
             continue
-        touched.add(op.get("id") or op["ref"]["id"])
+        touched[op.get("id") or op["ref"]["id"]] = True
     have = {p["id"]: p for p in sc.pieces}
     pieces = [p for p in sc.pieces if p["id"] not in touched]
     for i in touched:

@@ -1,0 +1,52 @@
+"""The kit's put.py answers the same with its slow lines done quicker (tools/places/placing/quicker.py)."""
+import importlib.util
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from tools.places.placing import quicker
+from tools.tests.test_placing_fast import boxes
+
+KIT = Path.home() / "codex-city-kit-builder"
+
+
+def load(f, name):
+    spec = importlib.util.spec_from_file_location(name, f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_the_kits_own_answers(tmp_path):
+    got = subprocess.run(["git", "-C", str(KIT), "show", "origin/main:kits/core/furnish/put.py"], capture_output=True) if KIT.exists() else None
+    if got is None or got.returncode:
+        pytest.skip("the kit's furnishing code is not here")
+    f = tmp_path / "put.py"
+    f.write_bytes(got.stdout)
+    was, now = load(f, "put_was"), quicker.quicken(load(f, "put_now"))
+    assert now.Boxes.inside is quicker._inside, "put.py's Boxes.inside has changed: write quicker.py from it again"
+    assert now.Thing.layers is not was.Thing.layers and now.Thing.layers.__module__ == quicker.__name__, "put.py's Thing has changed: write quicker.py from it again"
+    assert all(quicker.reads_the_shell_alone(was.Room, n) for n in quicker.WALLS) and not quicker.reads_the_shell_alone(was.Room, "spot")
+    c, h, R = boxes()
+    p = np.random.default_rng(6).random((3000, 3)) * 6
+    a, b = (m.Boxes([(x, 2 * y, z) for x, y, z in zip(c, h, R)]) for m in (was, now))
+    assert a.inside(p, 0.02).any() and np.array_equal(a.inside(p, 0.02), b.inside(p, 0.02))
+    piece = dict(middle=[0.1, 0.0], layers=[dict(z=[0, 0.4], outlines=[[[-0.5, -0.2], [0.5, -0.2], [0.5, 0.2]]]), dict(z=[0.4, 1], outlines=[[[-0.5, 0], [0.1, 0], [0, 0.2]]])])
+    a, b = (m.Thing(dict(id="t"), piece, [1.0, 2.0, 0.5, 0.7]) for m in (was, now))
+    for _ in range(2):
+        for (l0, h0, o0), (l1, h1, o1) in zip(a.layers(), b.layers()):
+            assert (l0, h0) == (l1, h1) and all(np.array_equal(x, y) for x, y in zip(o0, o1))
+        assert np.array_equal(a.middle(), b.middle()) and a.half((0.6, 0.8)) == b.half((0.6, 0.8))
+        for t in (a, b):
+            t.pose[3] = 1.9            # moved: said anew
+    walls = [((x, y, 1.25), (a, b, 2.5), np.eye(3)) for x, y, a, b in ((0, 3.1, 6, 0.2), (0, -3.1, 6, 0.2), (3.1, 0, 0.2, 6), (-3.1, 0, 0.2, 6), (1, 2.8, 0.4, 0.4))]
+    a, b = (object.__new__(m.Room) for m in (was, now))
+    a.world, b.world = was.Boxes(walls), now.Boxes(walls)
+    d, spot, half, us = np.array([0.0, 1.0]), np.array([0.0, 0.0, 0.0]), np.array([3.0, 3.0]), np.arange(-2.9, 2.9, 0.1)
+    for _ in range(2):
+        q = b.stands(d, spot, half, np.linspace(0.5, 1.7, 5), us)
+        assert np.array_equal(q, a.stands(d, spot, half, np.linspace(0.5, 1.7, 5), us)) and np.ptp(q) > 0.2
+        q[:] = 0                       # the asker's own to write on
+        assert np.array_equal(a.true(d, spot, half), b.true(d, spot, half)) and a.run(d, spot, half, [0.5, 1.0]) == b.run(d, spot, half, [0.5, 1.0])

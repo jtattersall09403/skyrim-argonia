@@ -17,7 +17,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .geom import Rays, gaps, in_parts, normals
+from . import fast
+from .geom import Rays, gaps, normals
 
 CELL = 0.05
 SAME = 0.04          # two neighbouring cells of one surface differ in height by no more than this
@@ -166,11 +167,29 @@ class Survey:
         self.lo = P.min(0) - 0.5
         self.shape = tuple(int(v) for v in np.ceil((P.max(0) + 0.5 - self.lo) / CELL).astype(int) + 1)
         self.fab = Grid(self.shape)
-        for _, pts in in_parts(every):
-            self.fab.fill(np.floor((pts.reshape(-1, 3) - self.lo) / CELL).astype(int))
-        self.rays = Rays(every)
+        fast.fill(self.fab, every, self.lo, CELL)
+        self.rays = Rays.of(every)
         self._surfaces()
         self._faces()
+
+    @classmethod
+    def of(cls, render, collision=None, marks: dict | None = None) -> "Survey":
+        """The survey of a shell, made once for as long as the shell and its people's spots are as they were."""
+        from .kept import of_shell
+        render = np.asarray(render, "f").reshape(-1, 3, 3)
+        if not len(render):
+            return cls(render, collision, marks)
+        solid = None if collision is None or not len(collision) else np.asarray(collision, "f").reshape(-1, 3, 3)
+        rays = []
+
+        def make():
+            got = cls(render, solid, marks)
+            rays.append(got.rays)
+            return {k: v for k, v in vars(got).items() if k not in ("render", "collision", "rays")}
+        said = of_shell("survey", (render, solid if solid is not None else [], marks or {}), ("survey.py", "geom.py", "fast.py", "fast.c"), make)
+        got = cls.__new__(cls)
+        vars(got).update(said, render=render, collision=solid, rays=rays[0] if rays else Rays.of(render if solid is None else np.concatenate((render, solid))))
+        return got
 
     # ---- the grid ----
     def cell(self, xy) -> np.ndarray:
@@ -196,22 +215,10 @@ class Survey:
             self.said.append("the fabric's faces are not wound one way: a surface is told from an underside by the "
                              "room over it alone")
         nx, ny, nz = self.shape
-        lins, zs = [], []
-        for _, pts in in_parts(t[level]):
-            p = pts.reshape(-1, 3)
-            c = np.floor((p - self.lo) / CELL).astype(np.int64)
-            lin = (c[:, 0] * ny + c[:, 1]) * nz + c[:, 2]
-            order = np.lexsort((p[:, 2], lin))
-            lin, z = lin[order], p[order, 2]
-            last = np.r_[lin[1:] != lin[:-1], True]   # the highest point in each grid cube
-            lins.append(lin[last])
-            zs.append(z[last])
-        if not lins:
+        lin, z = fast.tops(t[level], self.lo, CELL, self.shape)
+        if not len(lin):
             self.said.append("the room's fabric has no level surface")
             return
-        lin, z = np.concatenate(lins), np.concatenate(zs)
-        order = np.lexsort((z, lin))
-        lin, z = lin[order], z[order]
         col = lin // nz
         new = np.r_[True, (col[1:] != col[:-1]) | (np.diff(z) > 0.2)]   # in one column, 0.2 m apart is another sheet
         grp = np.cumsum(new) - 1

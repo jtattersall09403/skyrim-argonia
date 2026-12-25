@@ -211,7 +211,7 @@ _FLOOR: dict = {}
 
 def _floor_tris(q: dict) -> tuple:
     """The piece's drawn triangles that lie flat (their normal's z past FLAT, either winding), in the world, and each
-    one's reach (lo, hi); kept per piece and pose, as the fit search asks of the same room many times. Its triangles, never its surface cloud: a
+    one's reach (lo, hi), with an index of them where they are many; kept per piece and pose, as the fit search asks of the same room many times. Its triangles, never its surface cloud: a
     room shell's cloud is sampled 60 to 90 units apart, too sparse to say what lies under a bed."""
     from tools.places import interiors
     key = (q["id"], str(q.get("model")), np.asarray(q["m"], float).tobytes())
@@ -227,6 +227,9 @@ def _floor_tris(q: dict) -> tuple:
                 flat.append(t[np.abs(n[:, 2]) > FLAT * np.maximum(np.linalg.norm(n, axis=1), 1e-9)])
             got = np.concatenate(flat)
         got = (got, got.min(1), got.max(1)) if len(got) else (got, np.zeros((0, 3)), np.zeros((0, 3)))
+        if len(got[0]) > 2000:       # a shell is asked under every bed and seat tried: found by where it lies
+            from tools.places.placing.fast import Near
+            got = (*got, Near(got[0], 70.0))
         if len(_FLOOR) > 5000:
             _FLOOR.clear()
         _FLOOR[key] = got
@@ -252,7 +255,7 @@ def held(p: dict, pieces: list[dict]) -> float:
     w = g @ M[:3, :3].T + M[:3, 3]
     z0 = S.low()
     a, b = np.array([*(S.lo[:2] - REACH), z0 - LEVEL]), np.array([*(S.hi[:2] + REACH), z0 + LEVEL])
-    T = [t[((tlo <= b) & (thi >= a)).all(1)] for t, tlo, thi in (_floor_tris(q) for q, _ in _others(p, pieces))]
+    T = [t[by[0].ask(a, b) if by else ((tlo <= b) & (thi >= a)).all(1)] for t, tlo, thi, *by in (_floor_tris(q) for q, _ in _others(p, pieces))]
     T = np.concatenate([np.zeros((0, 3, 3)), *T])
     got = np.zeros(len(w), bool)
     offs = [(0.0, 0.0)] + [(REACH * math.cos(t), REACH * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 8, endpoint=False)]

@@ -155,8 +155,9 @@ def tip(base: str) -> tuple | None:
         from tools.places.draft_bundle import catalogue
 
         from .body import Body
+        from .kept import kept
         b = (catalogue().get(base) or {})
-        _TABLE[base] = rest_of(Body.of(base)[1].tris) if b.get("type") in LOOSE else None
+        _TABLE[base] = kept("tip", base, None, ("resting.py:rest_of", "body.py:rot"), lambda: rest_of(Body.of(base)[1].tris)) if b.get("type") in LOOSE else None
     return tuple(_TABLE[base]) if _TABLE[base] else None
 
 

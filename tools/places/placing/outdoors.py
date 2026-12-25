@@ -32,6 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import fast
 from . import survey as survey_mod
 from .body import Body
 from .geom import Rays, in_parts
@@ -173,9 +174,9 @@ def outline_points(body) -> np.ndarray:
     own frame: measured once, turned and moved for every place it is asked about."""
     got = getattr(body, "_outline", None)
     if got is None:
-        p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(np.asarray(body.tris, "f"), step=0.04)])
+        p = fast.points(np.asarray(body.tris, "f"), 0.04)
         p = p[p[:, 2] < body.lo[2] + 1.9]
-        got = body._outline = (np.unique(np.floor(p[:, :2] / 0.04).astype(int), axis=0) + 0.5) * 0.04
+        got = body._outline = (fast.cells(np.floor(p[:, :2] / 0.04).astype(int)) + 0.5) * 0.04
     return got
 
 

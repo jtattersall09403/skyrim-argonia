@@ -160,7 +160,8 @@ def measure() -> dict:
     from tools.places.draft_bundle import catalogue
     from tools.places.look import outline
 
-    from .geom import Rays, in_parts
+    from . import fast
+    from .geom import Rays
     cat = catalogue()
     rows = []
     for city, refs in worlds(ESM.read_bytes()).items():
@@ -182,7 +183,7 @@ def measure() -> dict:
         stalls = [x for x in things if x["stall"]]
 
         def plan(x, lo, hi):
-            p = np.concatenate([q.reshape(-1, 3) for _, q in in_parts(x["t"].astype("f"), step=0.08)])
+            p = fast.points(x["t"].astype("f"), 0.08)
             p = p[(p[:, 2] > lo) & (p[:, 2] < hi)]
             return np.unique(np.round(p[:, :2] / 0.08), axis=0) * 0.08
         for s in stalls:

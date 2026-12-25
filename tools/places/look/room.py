@@ -44,15 +44,27 @@ class Floor:
         self.T = np.asarray(tris, int).reshape(-1, 3)
         a, b, c = (self.V[self.T[:, k]] for k in range(3)) if len(self.T) else (np.zeros((0, 3)),) * 3
         self.a, self.b, self.c = a, b, c
+        self.near: dict = {}
         self.lo = np.minimum(np.minimum(a, b), c)
         self.hi = np.maximum(np.maximum(a, b), c)
         self.floor = float(np.median(self.V[self.T].reshape(-1, 3)[:, 2])) if len(self.T) else 0.0
         self.zmin = float(self.V[self.T].reshape(-1, 3)[:, 2].min()) if len(self.T) else 0.0
 
+    def at(self, x: float, y: float) -> np.ndarray:
+        """The triangles whose plan box holds a point, asked first of those about its own square: a hall's floor has tens of
+        thousands, and a thing is asked at every few centimetres of its foot."""
+        key = (int(x // SQUARE), int(y // SQUARE))
+        near = self.near.get(key)
+        if near is None:
+            q = np.array(key, float) * SQUARE
+            near = self.near[key] = np.nonzero(((self.lo[:, :2] <= q + SQUARE) & (self.hi[:, :2] >= q)).all(1))[0]
+        lo, hi = self.lo[near], self.hi[near]
+        return near[(lo[:, 0] <= x) & (x <= hi[:, 0]) & (lo[:, 1] <= y) & (y <= hi[:, 1])]
+
     def height(self, x: float, y: float):
         if not len(self.T):
             return None
-        m = np.nonzero((self.lo[:, 0] <= x) & (x <= self.hi[:, 0]) & (self.lo[:, 1] <= y) & (y <= self.hi[:, 1]))[0]
+        m = self.at(x, y)
         best = None
         for i in m:
             h = _height_in(self.a[i], self.b[i], self.c[i], x, y)
@@ -65,7 +77,7 @@ class Floor:
         given no height stands a person there, never on the loft)."""
         if not len(self.T):
             return None
-        m = np.nonzero((self.lo[:, 0] <= x) & (x <= self.hi[:, 0]) & (self.lo[:, 1] <= y) & (y <= self.hi[:, 1]))[0]
+        m = self.at(x, y)
         hs = [h for h in (_height_in(self.a[i], self.b[i], self.c[i], x, y) for i in m) if h is not None]
         return min(hs) if hs else None
 
@@ -76,7 +88,7 @@ class Floor:
         stands among, on a lower deck) has no floor to judge by: None."""
         if not len(self.T):
             return None
-        m = np.nonzero((self.lo[:, 0] <= x) & (x <= self.hi[:, 0]) & (self.lo[:, 1] <= y) & (y <= self.hi[:, 1]))[0]
+        m = self.at(x, y)
         hs = [h for h in (_height_in(self.a[i], self.b[i], self.c[i], x, y) for i in m) if h is not None]
         if not hs:
             return None
@@ -233,6 +245,7 @@ def stand_inside(floor: Floor, target, toward, want: float, step: float = 24.0, 
     return max(last - 32.0, min(want, 120.0) if last == 0 else 0.0)
 
 
+SQUARE = 64.0       # units: how a floor's triangles are found about a point
 KIT_FLOOR = re.compile(r"int.*(floor|wall)|(floor|wall).*int|interior", re.I)   # a kit room's own floor or wall piece
 
 
