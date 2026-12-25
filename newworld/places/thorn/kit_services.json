@@ -1,0 +1,992 @@
+{
+ "buildings": [
+  {
+   "section": "Canal01",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal01Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal02",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal02Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal03",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal03Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal04",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal04Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 4
+  },
+  {
+   "section": "Canal05",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal05Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal06",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal07",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal08",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal08Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal09",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal10",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal11",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal12",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal13",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal14",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal15",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal16",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal16Stilt",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal17",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal17Stilt",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal18",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 4
+  },
+  {
+   "section": "Canal18Stilt",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal19",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal20",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal21",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal22",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal23",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal23Stilt",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal24",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal24Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal25",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal25Return1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Canal25Return2",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal26",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal27",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Canal28",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Cardruhn",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "ConclaveOne",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "DockTavern",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "GatePier",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "GuildGranary",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 3
+  },
+  {
+   "section": "HideStore",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "MerchantHall",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Nine",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "NineReturn1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 3
+  },
+  {
+   "section": "OldKeep",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "OldKeepReturn1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 3
+  },
+  {
+   "section": "ResinShop",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "ResinShopReturn1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Riana",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "SaintRoris",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "SaintRorisReturn1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "SaltriceQueen",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "StoneMarket",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "TearFactors",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Thorn/cardruhn-stall",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallIndigo": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/square",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallOchre": 3,
+    "ARGThoStallWine": 2
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:Cistern",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 1,
+    "ARGThoStallIndigo": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:Coldbrine",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:GableRow",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:GrainYard",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 1,
+    "ARGThoStallIndigo": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:Hearing",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 2,
+    "ARGThoStallOchre": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:RushWalk",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 1,
+    "ARGThoStallOchre": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:TempleWalk",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallIndigo": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/stall:WeighYard",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallWine": 2,
+    "ARGThoStallRust": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/street",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGThoStallOchre": 3,
+    "ARGThoStallIndigo": 2,
+    "ARGThoStallWine": 2,
+    "ARGThoStallRust": 2
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Thorn/streets",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "hist": 1,
+    "berth": 2,
+    "sign": 6,
+    "banner": 1,
+    "water": 4
+   },
+   "doors": 0
+  },
+  {
+   "section": "ThornPalace",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "TollClerk",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "TollClerkReturn1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "TwoLanterns",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "TwoLanternsReturn1",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 3
+  },
+  {
+   "section": "Ulvarys",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 3
+  },
+  {
+   "section": "Vicecanons",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "Votives",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "WestForge",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  }
+ ],
+ "stations": [
+  {
+   "id": "thorn.18AKJ7ZSXC1WDVBFCX0W0BX4VE",
+   "section": "Thorn/street",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    217194.3,
+    167472.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.2AM0WH00C3CA4MNAESZ1T2FSR6",
+   "section": "Thorn/cardruhn-stall",
+   "model": "ARGThoStallIndigo",
+   "pos": [
+    209396.3,
+    163482.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.47STWFDY2C8KC3DESHXJ1758MQ",
+   "section": "Thorn/stall:Cistern",
+   "model": "ARGThoStallWine",
+   "pos": [
+    206361.27,
+    162500.3,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.58F1JC034VG5XRM3R21BWHK7RJ",
+   "section": "Thorn/square",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    207845.8,
+    163321.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.72VW79B7NDMG34WX4ZS6BT6H80",
+   "section": "Thorn/stall:Coldbrine",
+   "model": "ARGThoStallWine",
+   "pos": [
+    209845.1,
+    162087.02,
+    168.12
+   ]
+  },
+  {
+   "id": "thorn.8NXPPQS6S9NH4ZES7SXVHZP1YJ",
+   "section": "Thorn/square",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    209641.3,
+    162852.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.CRFPYAV3NMBJJDFE14CN0Q8W06",
+   "section": "Thorn/square",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    208675.3,
+    162313.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.CXNTYFSJKP1MFJYQTJB4DV457H",
+   "section": "Thorn/stall:GrainYard",
+   "model": "ARGThoStallWine",
+   "pos": [
+    211974.86,
+    165831.44,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.D78X0MZ77PBKF6BTHEQBPPA6JF",
+   "section": "Thorn/stall:GableRow",
+   "model": "ARGThoStallWine",
+   "pos": [
+    206908.54,
+    162806.03,
+    174.89
+   ]
+  },
+  {
+   "id": "thorn.DW11V6E0E37P5ANAQE5EW8VPWE",
+   "section": "Thorn/stall:RushWalk",
+   "model": "ARGThoStallWine",
+   "pos": [
+    208890.78,
+    161052.41,
+    170.57
+   ]
+  },
+  {
+   "id": "thorn.EJ4ZADYEWZ3C06K20FR2ND38SP",
+   "section": "Thorn/stall:GrainYard",
+   "model": "ARGThoStallIndigo",
+   "pos": [
+    211988.65,
+    165098.48,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.EPJ7EGBB335V0Y7SPP4TAD9R71",
+   "section": "Thorn/street",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    213596.3,
+    162677.2,
+    112.0
+   ]
+  },
+  {
+   "id": "thorn.H2AFZV8HE6DAJWS3K8R7FVEY4Y",
+   "section": "Thorn/stall:TempleWalk",
+   "model": "ARGThoStallIndigo",
+   "pos": [
+    209568.92,
+    167602.18,
+    1344.0
+   ]
+  },
+  {
+   "id": "thorn.JAEYYYN513S4T7G59572HRWJE2",
+   "section": "Thorn/stall:Cistern",
+   "model": "ARGThoStallIndigo",
+   "pos": [
+    206423.26,
+    162959.76,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.JR1TTSVJDWWBSD7WDKRG8TSEWC",
+   "section": "Thorn/street",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    216466.3,
+    164182.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.K2HY43MV9K4NAX4CSP3QRQVS4V",
+   "section": "Thorn/stall:Hearing",
+   "model": "ARGThoStallWine",
+   "pos": [
+    208210.2,
+    167021.44,
+    1344.0
+   ]
+  },
+  {
+   "id": "thorn.KDSAZMEWVWEMWQ05PNQX60FVQG",
+   "section": "Thorn/stall:Hearing",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    209105.76,
+    167005.06,
+    1344.0
+   ]
+  },
+  {
+   "id": "thorn.KQVDCK0PZT7KRFH8GZ6Z93Z27T",
+   "section": "Thorn/street",
+   "model": "ARGThoStallIndigo",
+   "pos": [
+    213417.8,
+    162222.2,
+    112.0
+   ]
+  },
+  {
+   "id": "thorn.M7QYZ1Z8NX7JZJH1833PTF4GPT",
+   "section": "Thorn/stall:WeighYard",
+   "model": "ARGThoStallWine",
+   "pos": [
+    210583.94,
+    163849.26,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.MYQHX28ZC79SYBJ9M38H8E4QTJ",
+   "section": "Thorn/street",
+   "model": "ARGThoStallWine",
+   "pos": [
+    213596.3,
+    163272.2,
+    112.0
+   ]
+  },
+  {
+   "id": "thorn.NTJV1C8BZWC0YE31AQ7AGNF8DJ",
+   "section": "Thorn/street",
+   "model": "ARGThoStallRust",
+   "pos": [
+    212626.8,
+    162292.2,
+    112.0
+   ]
+  },
+  {
+   "id": "thorn.PQ3BCJKKQ1QZXVRSKYXTGKM245",
+   "section": "Thorn/street",
+   "model": "ARGThoStallRust",
+   "pos": [
+    217222.3,
+    166982.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.PREEWYH0T5C2351Y1SZ3JVBRT1",
+   "section": "Thorn/stall:Hearing",
+   "model": "ARGThoStallWine",
+   "pos": [
+    209813.65,
+    166699.03,
+    1334.76
+   ]
+  },
+  {
+   "id": "thorn.RYN2QSM3XB71S50K7B2GTAH4F9",
+   "section": "Thorn/street",
+   "model": "ARGThoStallWine",
+   "pos": [
+    217208.3,
+    165232.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.SWB5AJNB1X5T56B1W9F9Z17QSM",
+   "section": "Thorn/stall:RushWalk",
+   "model": "ARGThoStallOchre",
+   "pos": [
+    207614.57,
+    160935.84,
+    171.41
+   ]
+  },
+  {
+   "id": "thorn.V3ZPA33YRJDGV21ZNZ5XWE025G",
+   "section": "Thorn/stall:WeighYard",
+   "model": "ARGThoStallRust",
+   "pos": [
+    211076.93,
+    164412.82,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.XNKJHZ1D92EFT11ZD6GWP592M2",
+   "section": "Thorn/square",
+   "model": "ARGThoStallWine",
+   "pos": [
+    209711.3,
+    163097.2,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.YJYJSRZ6B53CJR6KV91T350W70",
+   "section": "Thorn/street",
+   "model": "ARGThoStallIndigo",
+   "pos": [
+    217187.34,
+    165739.72,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.YXV9T3G31BZ3TMSB99XHCAWCKN",
+   "section": "Thorn/stall:WeighYard",
+   "model": "ARGThoStallWine",
+   "pos": [
+    211397.41,
+    163765.58,
+    168.0
+   ]
+  },
+  {
+   "id": "thorn.Z1WJ8WEJHYAYMPF7MPZBVHE4DH",
+   "section": "Thorn/square",
+   "model": "ARGThoStallWine",
+   "pos": [
+    208241.3,
+    162502.2,
+    168.0
+   ]
+  }
+ ],
+ "signs": []
+}

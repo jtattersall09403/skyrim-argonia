@@ -29,6 +29,7 @@ STEP, WATER = 128.0, -14.0
 STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
 CREST, SHORE = 48.0, 384.0
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
+HILL = "the hill beside the fort cut back to a slope no steeper than its own"      # the country's hill where a kit's cut ends in it
 
 
 def slopes(A: np.ndarray) -> np.ndarray:

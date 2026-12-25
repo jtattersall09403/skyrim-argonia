@@ -84,7 +84,7 @@ def table(place: str, draft: Path | None = None, places: Path = PLACES, kit_file
             if sec in secs and x.get("role") == "entry":
                 bld[sec]["doors"] += 1
             elif x.get("role") == "entry" and sec not in secs:
-                bld[x["slot"].split("/", 1)[1].split(".")[0]]["doors"] += 1
+                bld[x["slot"].split("/", 1)[-1].split(".")[0]]["doors"] += 1
     out = {"buildings": [{"section": s, "signs": v["signs"], "banners": v["banners"], "stations": dict(v["stations"]), "roles": dict(v["roles"]),
                           "doors": v["doors"]} for s, v in sorted(bld.items())
                          if v["signs"] or v["banners"] or v["stations"] or v["roles"] or v["doors"]],

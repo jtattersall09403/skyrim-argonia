@@ -234,7 +234,8 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
                     "length_m": round(L / UPM, 1), "painted": round(float(painted.mean()), 3), "grassless": round(float(grassless.mean()), 3),
                     "unpainted_at": [[round(x), round(y)] for x, y in S[~painted][:3]],
                     "grassy_at": [[round(x), round(y)] for x, y in S[painted & ~grassless][:3]], "grassy_from": grassy_why,
-                    "plants": len(on_line), "plants_at": [[round(x), round(y), c, s] for x, y, c, s in on_line[:3]]})
+                    "plants": len(on_line), "plants_at": [[round(x), round(y), c, s] for x, y, c, s in on_line[:3]],
+                    "own_plants_at": [[round(x), round(y)] for x, y, _, s in on_line if s == "place"]})
     return {"place": place_id, "ways": out}
 
 

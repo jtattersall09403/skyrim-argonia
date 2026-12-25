@@ -966,9 +966,10 @@ def room_spot(mid, look: float, at, tris) -> tuple[list[float], float] | None:
     return stand(mid, look, pts, floor, lambda eye: True)
 
 
-def clear_ways(place: str) -> list[str]:
+def clear_ways(place: str, rooms: set[str] | None = None) -> list[str]:
     """Each street door's way out set where a body stands free of what the kit built before the door (a counter, a post),
-    and each arrival into a room turned to where the room opens. Every other arrival is left. Returns what no spot serves."""
+    and each arrival into a room turned to where the room opens. Every other arrival is left; with `rooms`, only the doors of
+    those rooms are looked at. Returns what no spot serves."""
     import numpy as np
 
     from tools.places import signhang
@@ -982,20 +983,26 @@ def clear_ways(place: str) -> list[str]:
     ext = [json.loads(x) for x in ext_f.read_text().splitlines() if x.strip()]
     solid = [r for r in refs if r.get("kind") not in ("marker", "light", "actor", "plant", "tree", "door", "activator", "other") and not r.get("removed")]
     short, moved = [], 0
+    pts: dict = {}                                                           # each piece's points as it stands, read once for every door
+
+    def posed(r):
+        if r["id"] not in pts:
+            pts[r["id"]] = D._pose_pts(r, bases.get(r["base"]) or {})
+        return pts[r["id"]]
     for e in ext:
         d = e.get("door") or {}
-        if not (e.get("kit") and d.get("to_space") and d["to_space"] != "exterior" and d.get("arrival")):
+        if not (e.get("kit") and d.get("to_space") and d["to_space"] != "exterior" and d.get("arrival")) or rooms and d["to_space"] not in rooms:
             continue
         f = pdir / "spaces" / d["to_space"] / "refs.jsonl"
         rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
         back = next(r for r in rows if r["id"] == d["to_ref"])
         cloud = D._pose_pts(e, bases[e["base"]])[0]
-        near = [r for r in solid if (P := D._pose_pts(r, bases.get(r["base"]) or {})) is not None and len(P[0])
+        near = [r for r in solid if (P := posed(r)) is not None and len(P[0])
                 and (np.linalg.norm(P[0][:, :2] - e["pos"][:2], axis=1) < 500).any()]
         T = [np.asarray(t).reshape(-1, 3, 3) for r in near if (t := signhang._mesh(r, bases)) is not None]
         T = np.concatenate(T) if T else np.zeros((0, 3, 3))
         T = T[(np.abs(T.mean(1)[:, :2] - e["pos"][:2]) < 600).all(1)]
-        P = np.concatenate([D._pose_pts(r, bases[r["base"]])[0] for r in near]) if near else np.zeros((0, 3))
+        P = np.concatenate([posed(r)[0] for r in near]) if near else np.zeros((0, 3))
         P = P[np.linalg.norm(P[:, :2] - e["pos"][:2], axis=1) < 500]
         yaw = float(back["door"]["to_rot"][2])
         look = float((e.get("rot") or [0, 0, 0])[2]) + math.pi               # the open side of a kit leaf is its -y
@@ -1252,6 +1259,7 @@ def _main(argv: list[str]) -> int:
     p.add_argument("draft", type=Path); p.add_argument("place")
     p = sub.add_parser("clear-ways", help="every way out set clear of what stands before its door, every way in turned to the open room, every plant eased out of a doorway")
     p.add_argument("place")
+    p.add_argument("--rooms", default="", help="Room1,Room2: only the doors of these rooms, after a taking of some rooms alone")
     a = ap.parse_args(argv)
     if a.cmd == "planes":
         from tools.places.hands import write_rows
@@ -1264,9 +1272,9 @@ def _main(argv: list[str]) -> int:
         return
     if a.cmd == "clear-ways":
         from tools.places.kit_plants import doorways
-        short = clear_ways(a.place)
+        short = clear_ways(a.place, set(filter(None, a.rooms.split(","))))
         print("\n".join(short))
-        n, gone = doorways(a.place)      # the ways set, the kit's plants are eased out of them: one step, never a second to remember
+        n, gone = (0, []) if a.rooms else doorways(a.place)      # the ways set, the kit's plants are eased out of them: one step, never a second to remember
         print(f"{n} plants turned or made smaller clear of the doors, {len(gone)} taken out: {' '.join(gone)}")
         return bool(short)
     if a.cmd in ("data", "changed", "room", "rooms"):

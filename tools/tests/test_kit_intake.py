@@ -399,10 +399,10 @@ def test_a_sign_of_ours_is_no_part_of_a_street_block():
 
 
 def test_the_banks_and_the_paving_of_a_kit_place_keep_the_kits_own_bound():
-    from tools.places import kit_banks, kit_land
+    from tools.places import kit_banks, kit_land, kit_spikes
     from tools.places.draft import check
     kit = {"kit": {"commit": "x"}}
-    for why in (kit_banks.WHY, kit_land.WHY):
+    for why in (kit_banks.WHY, kit_banks.HILL, kit_land.WHY, kit_land.LEVEL, kit_spikes.WHY):
         assert check.land_bound({"why": why}, kit) == check.KIT_CAP
         assert check.land_bound({"why": why}, {}) != check.KIT_CAP
 

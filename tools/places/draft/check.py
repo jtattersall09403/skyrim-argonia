@@ -836,9 +836,9 @@ def land_bound(row: dict, place: dict) -> float:
     if row.get("by") == "ground":
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
-    from tools.places import kit_banks, kit_ends, kit_land
+    from tools.places import kit_banks, kit_ends, kit_land, kit_spikes
     # the owner's city kit's terrain (kit_ground.py) and what lowers it to its paving and banks: the kit's own cap
-    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_ends.WHY, kit_land.WHY)):
+    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_banks.HILL, kit_ends.WHY, kit_land.WHY, kit_land.LEVEL, kit_spikes.WHY)):
         return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
 

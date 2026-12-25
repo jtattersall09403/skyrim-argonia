@@ -254,6 +254,13 @@ A plant stands only on bare earth, in a pot or a bed, or in a joint of the pavin
 (`kit_plants <place> --off-paving` takes those out; run it after every planting outdoors). Flowers or grass all over
 a square are not plant rows: they are grass growing up through the paving (section 5, "Under paving").
 
+A kit stands its plants on the ground it drew; past its own patch ours is another, with a hill or a hollow the kit never saw. So
+after every change of the ground, once the ground's own steps have run (section 5), `python -m tools.places.kit_plants <place> --ground`
+(12 s) stands each plant that grows from open earth on our ground, and takes out for good the ones that would come on or under
+a piece of the kit or on a way in; then `python -m tools.places draft clearance <place> --whole` takes the world's own
+plants out of the pieces. A kit piece moved by hand after that (a fallen rock our hill had buried) sends its street square
+back through `blocks --write` (section 5a, step 3) before the landing.
+
 `clear-ways` ends by easing the plants out of the doorways: it turns, makes smaller or takes out each plant
 whose real leaves stand in a street door's way (`kit_plants <place> --doorways` is that step alone); what it takes out is listed in place.json `kit.plants_out`, so the next
 taking-in leaves it out. Add there, with a line to the kit agents, a plant the kit stood on bare paving.

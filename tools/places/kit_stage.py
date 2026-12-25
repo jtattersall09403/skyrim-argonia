@@ -1,10 +1,10 @@
 """A light-kit city's own hand-over (`cities/<city>/draft` and its built `Data`) laid out as the folders the intake reads
-(tools.places.kit_intake), with each piece given to the place it stands in. The kit's own files are never changed.
+(tools.places.kit_intake), with each piece given to the place it stands in. The kit's records are never changed.
 
     python -m tools.places.kit_stage <draft> <Data> <rooms export> <out> --place Thorn --part Fort X0 Y0 X1 Y1 --own Fort Moth
 
 writes `<out>/ProjectDraft` (bases, refs, doors, spots, fires, plants, LAND.npz, each row's `section` begun by its place's
-name) and `<out>/rooms` (`Data` and `rooms/<Room>`). A part's pieces are those whose section begins with one of `--own`'s
+name) and `<out>/rooms` (`Data` and `rooms/<Room>`; models exported in a `rooms` folder are moved up beside the outside's). A part's pieces are those whose section begins with one of `--own`'s
 names and those standing in its box (world units); every other piece is the city's. A room's `.` becomes `_`: a room's
 name is a folder and an editor id of ours. The Hist a kit reserves (`reservations.json`, role `hist`) becomes the
 stand-in the intake puts the held Hist in place of."""
@@ -56,6 +56,8 @@ def stage(draft: Path, data: Path, rooms: Path | None, out: Path, of) -> dict[st
     shutil.rmtree(out, ignore_errors=True)
     pd.mkdir(parents=True)
     (pd / "Data").symlink_to(data.resolve())
+    for f in list(data.glob("meshes/[aA]rgonia/*/rooms/*.nif")):          # a small place's rooms lie a folder down: the intake reads one folder
+        f.replace(f.parent.parent / f.name)
     bases, refs = read(draft / "bases.json"), read(draft / "refs.jsonl")
     more, trees = hist_rows(read(draft / "reservations.json"), set(bases))
     n: dict[str, int] = {}

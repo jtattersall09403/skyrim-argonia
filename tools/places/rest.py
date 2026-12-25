@@ -19,7 +19,7 @@ TILT = 35.0         # degrees: a flat thing's thinnest axis within this of uprig
 CONTACT = 1.5       # units over its lowest point: the points a thing stands on
 LIES = ("fish", "salmon", "eel", "meat", "food", "sword", "dagger", "axe", "knife", "blade", "hammer", "tongs", "saw",
         "chisel", "pick", "ladle", "spoon", "fork", "arrow", "bow", "feather", "pelt", "hide", "ingot", "bone")
-SET_AS_USED = ("rope", "stake", "fence", "shelf", "rack")   # tied, planted, stood or hung as it is used
+SET_AS_USED = ("rope", "stake", "fence", "shelf", "rack", "practicedummy")   # tied, planted, stood or hung as it is used
 # things a household lays on their side; a flat thing of another kind (a woven panel, a grave stake, a book on a
 # shelf, a plate in a rack) is set as it is used and judged only by its footing
 

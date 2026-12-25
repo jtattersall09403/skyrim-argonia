@@ -117,3 +117,27 @@ def test_a_plant_in_a_doorway_is_turned_first_then_made_smaller():
     assert eased(p, lambda q: q["rot"][2] < 1)["scale"] == 1.0
     assert eased(p, lambda q: q["scale"] > .8)["scale"] == .7
     assert eased(p, lambda q: True) is None
+
+
+def test_a_plant_of_open_earth_stands_on_our_ground(tmp_path, monkeypatch):
+    """The kit stood it on the ground it drew; ours has a hill there (Fort Thornmoth: 290 plants buried or in the air)."""
+    from types import SimpleNamespace
+
+    from tools.places.draft import doors, roadway
+    d = tmp_path / "newworld/places/p/spaces/exterior"
+    d.mkdir(parents=True)
+    (d.parents[1] / "place.json").write_text('{"kit": {}}')
+    base = kit_plants.KINDS["leafy"][0]["base"]
+    row = lambda i, x, inn="earth": {"id": i, "base": base, "pos": [x, 0.0, 100.0], "rot": [0, 0, 0], "scale": 1.0,      # noqa: E731
+                                     "kind": "plant", "kit": {"plant": f"k-{i}", "grows": "leafy", "in": inn}}
+    refs = [row("hill", 0.0), row("road", 500.0), row("pot", 900.0, "Pot")]
+    (d / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in refs))
+    monkeypatch.setattr(kit_plants, "ROOT", tmp_path)
+    monkeypatch.setattr(doors, "place_inputs", lambda p: (refs, {}, SimpleNamespace(height=lambda x, y: 640.0)))
+    monkeypatch.setattr(roadway, "approach", lambda p: {"ways": [{"own_plants_at": [[500, 0]]}]})
+    monkeypatch.setattr(kit_plants, "footing", lambda live, bases: [])
+    assert kit_plants.on_ground("p") == (1, ["road"])
+    now = {r["id"]: r["pos"][2] for r in map(json.loads, (d / "refs.jsonl").read_text().splitlines())}
+    low = kit_plants.KINDS["leafy"][0].get("low", 0) * kit_plants.UNITS
+    assert now == {"hill": pytest.approx(640.0 - low, abs=.01), "pot": 100.0}
+    assert json.loads((d.parents[1] / "place.json").read_text())["kit"]["plants_out"] == ["k-road"]

@@ -35,3 +35,9 @@ def test_the_rest_pose_lays_a_fish_on_its_side():
     T = box(60, 6, 20)
     pos, rot = rest.rest_pose(T, [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], "FoodSalmon")
     assert abs(abs(rot[0]) - np.pi / 2) < 0.05 or abs(abs(rot[1]) - np.pi / 2) < 0.05
+
+
+def test_a_practice_dummy_stands_as_it_is_used():
+    """Its post is planted in the floor: the cross-piece's weight is off the post's foot, and it is no fault."""
+    post = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 0, 100], [40, 0, 100], [40, 9, 120]], [[0, 0, 0], [0, 0, 100], [1, 0, 100]]], float)
+    assert rest.judge(post, "SomeThing") and rest.judge(post, "PracticeDummy01") is None

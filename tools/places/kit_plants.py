@@ -266,12 +266,68 @@ def doorways(place: str) -> tuple[int, list[str]]:
     f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
     there = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
     write_rows(f, [new.get(r["id"], r) for r in there if new.get(r["id"], r) is not None])
-    if out:
-        pf = f.parents[2] / "place.json"
-        d = json.loads(pf.read_text())
-        d["kit"]["plants_out"] = sorted({*(d["kit"].get("plants_out") or []), *(by_id[i]["kit"]["plant"] for i in out)})
-        pf.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    _stay_out(place, [by_id[i]["kit"]["plant"] for i in out])
     return len(new) - len(out), sorted(out)
+
+
+HAND = 10.0      # units: a foot this near the ground stands on it
+
+
+def on_ground(place: str) -> tuple[int, list[str]]:
+    """Every kit plant that grows from open earth stood on OUR ground: the kit stands it on the ground it drew, and beyond the
+    kit's own patch ours is another (a hill, a hollow). One whose spot on our ground is on or under a piece of the kit, or on a
+    way in, is taken out and stays out (place.json `kit.plants_out`). (how many were moved, the ids taken out)"""
+    from tools.places.draft import doors, roadway
+    from tools.places.hands import write_rows
+    from tools.places.own_bases import KIT_STATICS
+    from tools.places.signhang import _ray_mesh
+    from tools.places.draft.fires import _world
+    refs, bases, land = doors.place_inputs(place)
+    low = {k["base"]: k.get("low", 0) for ks in KINDS.values() for k in ks}
+    roads = {tuple(at) for w in roadway.approach(place)["ways"] for at in w.get("own_plants_at") or []}
+    held = [r for r in refs if r.get("base") in KIT_STATICS and not r.get("removed")]
+    world: dict = {}
+
+    def covered(foot) -> bool:
+        for q in held:
+            b = KIT_STATICS[q["base"]]["bounds"]
+            if math.dist(q["pos"][:2], foot[:2]) > float(q.get("scale") or 1) * max(math.hypot(x, y) for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])):
+                continue
+            if q["id"] not in world:
+                world[q["id"]] = _world(q, bases)
+            W = world[q["id"]]
+            if W is not None and _ray_mesh(np.array([foot[0], foot[1], foot[2] - 1.0]), np.array([0.0, 0.0, 1.0]), W) is not None:
+                return True
+        return False
+    moved, out = {}, set()
+    for r in refs:
+        k = r.get("kit") or {}
+        if not k.get("plant") or r.get("removed") or (k.get("in") or "earth") != "earth":
+            continue
+        dip = low.get(r["base"], 0) * float(r.get("scale") or 1) * UNITS
+        z = float(land.height(*r["pos"][:2]))
+        if tuple(round(v) for v in r["pos"][:2]) in roads:
+            out.add(r["id"])
+        elif abs(r["pos"][2] + dip - z) > HAND:
+            if covered((*r["pos"][:2], z)):
+                out.add(r["id"])
+            else:
+                moved[r["id"]] = {**r, "pos": [*r["pos"][:2], round(z - dip, 2)]}
+    stood = [moved.get(r["id"], r) for r in refs if r["id"] not in out]
+    out |= {line.split()[1].rstrip(":") for line in footing(stood, bases) if "which the kit built" in line}
+    by_id = {r["id"]: r for r in refs}
+    f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
+    write_rows(f, [moved.get(r["id"], r) for r in map(json.loads, filter(str.strip, f.read_text().splitlines())) if r["id"] not in out])
+    _stay_out(place, [by_id[i]["kit"]["plant"] for i in out])
+    return len(set(moved) - out), sorted(out)
+
+
+def _stay_out(place: str, plants: list[str]) -> None:
+    if plants:
+        pf = ROOT / "newworld" / "places" / place / "place.json"
+        d = json.loads(pf.read_text())
+        d["kit"]["plants_out"] = sorted({*(d["kit"].get("plants_out") or []), *plants})
+        pf.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -284,6 +340,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--write", action="store_true")
     a.add_argument("--off-paving", action="store_true", help="take out each tree, bush, fern or tuft of ours that grows out of paving")
     a.add_argument("--doorways", action="store_true", help="turn, shrink or take out each outside plant whose leaves hang in a door")
+    a.add_argument("--ground", action="store_true", help="stand each outside plant that grows from open earth on our ground, after every change of it")
     q = a.parse_args(argv)
     if q.off_paving:
         from tools.places.draft import doors
@@ -292,6 +349,10 @@ def main(argv: list[str] | None = None) -> int:
         f = ROOT / "newworld" / "places" / q.place / "spaces" / "exterior" / "refs.jsonl"
         write_rows(f, [r for r in (json.loads(line) for line in f.read_text().splitlines() if line.strip()) if r["id"] not in out])
         print(f"{q.place}: {len(out)} plants that grew out of paving taken out: {' '.join(sorted(out))}")
+        return 0
+    if q.ground:
+        n, gone = on_ground(q.place)
+        print(f"{q.place}: {n} plants stood on our ground, {len(gone)} taken out (on or under the kit's pieces, or on a way in): {' '.join(gone)}")
         return 0
     if q.doorways:
         n, gone = doorways(q.place)

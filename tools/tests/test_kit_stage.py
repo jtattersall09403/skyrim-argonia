@@ -20,7 +20,8 @@ def test_each_piece_goes_to_the_place_it_stands_in(tmp_path):
     for f in ("interactions.json", "spots.json", "spaces.json", "ground-intent.json"):
         dump(f, [])
     np.savez(d / "land.npz", z=0)
-    (tmp_path / "Data").mkdir()
+    (tmp_path / "Data/meshes/Argonia/Fort/rooms").mkdir(parents=True)
+    (tmp_path / "Data/meshes/Argonia/Fort/rooms/Hall.nif").write_bytes(b"")
     room = tmp_path / "int" / "Canal04.1"
     room.mkdir(parents=True)
     (room / "room.json").write_text("{}")
@@ -34,6 +35,7 @@ def test_each_piece_goes_to_the_place_it_stands_in(tmp_path):
     grown = json.loads((tmp_path / "out/ProjectDraft/plants.json").read_text())
     assert [(p.get("fixture"), p.get("bed")) for p in grown] == [("ThoTreeRing", True), (None, None)]          # the square's tree stands in its ring's soil
     assert (tmp_path / "out/rooms/rooms/Canal04_1/room.json").exists()
+    assert (tmp_path / "out/rooms/Data/meshes/Argonia/Fort/Hall.nif").exists()          # a room's models beside the outside's
 
 
 def test_a_draft_of_two_places_gives_each_its_own_leaves():

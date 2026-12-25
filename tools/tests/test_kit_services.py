@@ -50,3 +50,11 @@ def test_a_kit_banner_may_be_swapped_or_taken_down(tmp_path):
     (places / "p" / K.TABLE).write_text(json.dumps(t))
     (places / "p" / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(SIGN) + "\n")
     assert K.faults("p", places, kit) == []
+
+
+def test_a_small_places_door_slot_without_a_section_counts_for_its_building(tmp_path):
+    places, kit = _place(tmp_path, [BOAT])
+    (tmp_path / "reservations.json").write_text("[]")
+    (tmp_path / "interactions.json").write_text(json.dumps([{"slot": "Arms.0.door", "role": "entry"}]))
+    got = K.table("p", tmp_path, places, kit)["buildings"]
+    assert {b["section"]: b["doors"] for b in got}["Arms"] == 1
