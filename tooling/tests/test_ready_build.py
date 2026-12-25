@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 SH = Path(__file__).resolve().parents[1] / "ready_build.sh"
 ROOT = SH.parents[1]
 
@@ -147,7 +149,7 @@ def test_the_agents_commands_parse_and_print_their_use():
     assert "newworld/story/quests/formids.json" in q and "exit $rc" in q and "not committed" in q
     # every places build of the quest check goes through the admission, and never plans a place whose plan stands
     assert "-m tools.places build" not in q
-    assert q.count('"${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh') == 2
+    assert q.count('"${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh') == 1
 
 
 def test_help_prints_help_and_starts_nothing(tmp_path):
@@ -215,7 +217,9 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
     (repo / "newworld/story").mkdir(parents=True); (repo / "newworld/story/q.yaml").write_text("a\n")
     (repo / "tools/places").mkdir(parents=True)
     (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
-    (repo / "tools/places/variant.py").write_text("def game_places(p):\n    return ['helstrom', 'p1']\n")
+    # what a quest check asks of the quests: none of this change, and the built ones stand in these two places
+    (repo / "tooling").mkdir()
+    (repo / "tooling/quest_places.py").write_text("import sys\nif '--used' in sys.argv: print('helstrom p1')\n")
     (repo / "tools/places/__main__.py").write_text(
         "import pathlib, sys\nd = pathlib.Path('out/places/shards')\n"
         "print('VERB', sys.argv[1], sys.argv[2:], sorted(p.name for p in d.iterdir()), file=sys.stderr)\nsys.exit(1)\n")
@@ -229,7 +233,7 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
     r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
     out = r.stdout + r.stderr
     assert "VERB refresh ['--no-level', 'helstrom', 'p1'] ['helstrom', 'p1']" in out, out
-    assert "could not be written for this commit" in out and str(tmp_path / "main") not in out
+    assert "the places the quests stand in could not be made" in out and str(tmp_path / "main") not in out
 
 
 def test_the_shared_test_queues_in_turn_with_the_lanes_and_first_only_for_the_update():
@@ -522,3 +526,305 @@ def test_a_tools_source_is_not_what_a_pass_reads_but_its_version_and_the_judge_a
                  "plugin/Argonia/RecordData.yaml", "papyrus/ARG_Settings.psc", "newworld/story/data/db/person.jsonl",
                  "mods/dependencies.json", "newworld/sources/roads.json", "infra/gpu-box/stack.ps1"):
         assert judged.reads(read), read
+
+
+# ---- what each kind of commit costs: the real scripts over a small repository --------------------------------------
+
+# The stand-in for every tool the pass calls, by its module's name. Each reads what the tool it stands for reads, so
+# which steps run is decided by the real scripts alone (ready_build.sh, judged.py, places_deploy.sh, deploy_keys.sh,
+# steps.py). A place's plan is keyed by its files, its people and its stock, as tools/places/build.py place_key does.
+STUB = r'''
+import hashlib, json, os, sys
+from pathlib import Path
+R = Path(os.environ.get("STUB_ROOT") or Path.cwd()); NW = R / "newworld"; OUT = R / "out/places"
+sha = lambda b: hashlib.sha256(b).hexdigest()
+read = lambda p: open(p).read()
+put = lambda p, t: (Path(p).parent.mkdir(parents=True, exist_ok=True), Path(p).write_text(t))
+ids = lambda: sorted(d.name for d in (NW / "places").iterdir() if d.is_dir())
+def files_of(p):
+    own = sorted(f for f in (NW / "places" / p).rglob("*") if f.is_file())
+    return own + [f for f in (NW / "sources/people" / f"{p}.json", NW / "sources/stock/places" / f"{p}.json") if f.exists()]
+plan = lambda p: {str(f.relative_to(NW)): read(f) for f in files_of(p)}
+def ran(step):
+    if os.environ.get("ARGONIA_STEPS_LOG"):
+        with open(os.environ["ARGONIA_STEPS_LOG"], "a") as h: h.write(json.dumps({"step": step, "ran": True}) + "\n")
+def held(p):
+    f = OUT / "shards" / p / "plan.json"
+    return json.loads(read(f)) if f.exists() else None
+stale = lambda: [p for p in ids() if held(p) != plan(p)]
+def forms(kind, *out):
+    recs = {f.name: read(f) for f in sorted((NW / "story" / kind).glob("*.yaml"))}
+    for o in out: put(Path(o) / "all.json", json.dumps(recs))
+def main(mod, a):
+    if mod == "places":            # refresh
+        if "--dry-run" in a:
+            for p in ids(): print(f"{p}: {'to refresh: moved' if p in stale() else 'current'}")
+            return
+        for p in [x for x in a[1:] if x in ids()] or stale():
+            ran(f"place {p}"); put(OUT / "shards" / p / "plan.json", json.dumps(plan(p)))
+            put(OUT / "shards" / p / "check.json", json.dumps({"results": {"stock": {"ok": True, "n": 0}}, "reads": {"stock": {
+                "files": {f"file:{f}": "x" for f in files_of(p)}}}}))
+        esp = json.dumps({p: held(p) for p in ids()}); put(OUT / "plugin/ArgoniaNWPlaces.esp", esp)
+        put(OUT / "plugin/build.json", json.dumps({"esp_sha256": sha(esp.encode()), "all_places": ids()}))
+        if os.environ.get("ARGONIA_REFRESH_AFTER_WRITE"): os.system(os.environ["ARGONIA_REFRESH_AFTER_WRITE"])
+    elif mod == "faces":
+        if a[0] == "inputs":
+            for p in ids(): print(p, sha(json.dumps([v for k, v in held(p).items() if "people" in k]).encode()))
+        elif a[0] == "whole": print("{}")
+    elif mod == "places_view":     # of the places plugin, the rows a quest's records name
+        if a[0] != "--moved":
+            put(a[a.index("--per-quest") + 1], "{}")
+            print(sha("".join(v for p in json.loads(read(a[0])).values() for k, v in p.items() if "quest" in v).encode()))
+    elif mod == "ids_used": print("none") if a[0] == "of" else None
+    elif mod == "argonia_view": print(sha(read(a[0]).encode()))
+    elif mod == "plugin_parts": print(a[0])
+    elif mod == "banners": read(NW / "sources/art/faction-banners.json")
+    elif mod == "signs": read(NW / "sources/art/trade-marks.json")
+    elif mod == "still": read(NW / "sources/own/still_models.json")
+    elif mod == "doors": read(NW / "places/sources.jsonl")      # the door readings, kept by what they open
+    elif mod == "plugin_places": put(a[3], "{}")
+    elif mod == "plugin.sh":
+        v = a[0]
+        if v == "build": put("out/Argonia.esp", read("plugin/Argonia/RecordData.yaml"))
+        elif v == "markers-esp": put("out/ArgoniaMapMarkers.esp", "m")
+        elif v == "markers":       # the map data: each place's record in the tables
+            read(NW / "story/data/db/place.jsonl"); [read(NW / "places" / p / "place.json") for p in ids()]
+        elif v == "scenes-forms": forms("scenes", a[1], a[2])
+        elif v == "quests-forms": forms("quests", "out/questform-nw")
+        elif v == "scenes": put("out/ArgoniaScenes.esp", "s"); put("out/SEQ/ArgoniaScenes.seq", "s")
+        elif v == "quests": put("out/ArgoniaQuests.esp", "q"); put("out/SEQ/ArgoniaQuests.seq", "q"); put("out/questform-nw-verdicts.jsonl", "{}\n")
+        elif v == "quests-world": [read(OUT / "shards" / p / "plan.json") for p in ids()]; put("out/questform-nw-verdicts-world.jsonl", "{}\n")
+'''
+MODULES = {"tools/places/__main__.py": "places", "tools/places/faces.py": "faces", "tools/places/plugin_parts.py": "plugin_parts",
+           "tools/places/hist_states.py": "hist", "tools/places/draft/doors.py": "doors", "tools/questform/places_view.py": "places_view",
+           "tools/questform/ids_used.py": "ids_used", "tools/questform/argonia_view.py": "argonia_view", "tools/questform/__main__.py": "proven",
+           "tools/newworld/world/vmad.py": "vmad", "tools/plugin_stub.py": "plugin.sh",
+           **{f"tools/newart/{m}.py": m for m in ("loading_check", "banners", "signs", "still", "eye", "menus", "mapmarkers")}}
+# read by the script's own Python: every place green against the plugin in hand
+TABLES = {
+    "tools/places/refresh.py": "def deploy_faults(o): return []\ndef current(*a): return True, ''\ndef stands(*a): return True\n",
+    "tools/places/worldparts.py": "def stale(*a): return []\n",
+    "tools/places/variant.py": "def game_places(p): return sorted(d.name for d in p.iterdir() if d.is_dir())\n",
+    "tools/places/build.py": "WORLD_ESM = ''\ndef built_files(*a): return {}\ndef checked_files(*a): return {}\ndef _build_tool(): pass\ndef tool(*a): pass\n",
+    "tools/places/verdicts.py": "import hashlib, json\ndef table(out, commit):\n"
+        "    h = hashlib.sha256((out / 'plugin/ArgoniaNWPlaces.esp').read_bytes()).hexdigest()[:16]\n"
+        "    return {'game_files': h, 'places': [{'place': p, 'checked_against': h, 'checks': {'streets': 'green'}}\n"
+        "            for p in json.loads((out / 'plugin/build.json').read_text())['all_places']]}\n"
+        "def lines(table, real): return True, []\n"}
+DATA = {
+    "newworld/places/camp/place.json": '{"id": "camp"}', "newworld/places/camp/refs.jsonl": '{"base": "tent"}\n',
+    "newworld/places/fen/place.json": '{"id": "fen"}', "newworld/places/fen/refs.jsonl": '{"base": "hut", "quest": 1}\n',
+    "newworld/places/sources.jsonl": '{"id": "a"}\n', "newworld/places/sources_mined.jsonl": '{"id": "m"}\n',
+    "newworld/sources/people/camp.json": "[1]", "newworld/sources/stock/places/camp.json": "[1]",
+    "newworld/sources/magic/patch.json": "{}", "newworld/sources/research/fen.json": "{}",
+    "newworld/sources/roads/levels/r1.json": "[1]", "newworld/sources/ecology/rows.jsonl": "{}\n",
+    "newworld/sources/art/faction-banners.json": "{}", "newworld/sources/art/trade-marks.json": "{}",
+    "newworld/sources/art/menus.json": "{}", "newworld/sources/own/still_models.json": "{}",
+    "newworld/story/data/db/place.jsonl": '{"id": "camp"}\n', "newworld/story/data/db/road.jsonl": "{}\n",
+    "newworld/story/scenes/s.yaml": "a", "newworld/story/quests/q.yaml": "a", "newworld/story/talk/camp/t.tsv": "a",
+    "newworld/art/map-markers/m.json": "{}", "mods/dependencies.json": '{"mods": [{"id": "argonia-skse", "sha256": "aaaaaaaaaaaa"}]}',
+    "mcm/config.json": "{}", "papyrus/A.psc": "s", "plugin/Argonia/RecordData.yaml": "a", "plugin/ArgoniaMapMarkers/RecordData.yaml": "a",
+    ".gitignore": "out/\n__pycache__/\n"}
+
+
+@pytest.fixture(scope="module")
+def main_judged(tmp_path_factory):
+    """Main judged green once by a whole pass of the real scripts; each test then works in its own copy."""
+    tmp = tmp_path_factory.mktemp("kinds")
+    w = Kinds(tmp)
+    w.build()
+    r = w.judge()
+    assert "is ready to copy" in r.stdout, (r.stdout + r.stderr)[-6000:]
+    return w
+
+
+class Kinds:
+    """A small repository with the real scripts in it, its shared test's tree, and what a pass of a commit ran."""
+
+    def __init__(self, tmp):
+        self.tmp, self.repo, self.state = tmp, tmp / "repo", tmp / "state"
+        self.world = self.repo / "out/newworld/plugin/ArgoniaNewWorld.esm"
+        self.env = {**ENV(tmp, self.state, self.repo), "ARGONIA_DERIVED": str(tmp / "derived"),
+                    "GIT_AUTHOR_NAME": "a", "GIT_AUTHOR_EMAIL": "a@b", "GIT_COMMITTER_NAME": "a", "GIT_COMMITTER_EMAIL": "a@b"}
+
+    def put(self, path, text):
+        p = self.repo / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+
+    def build(self):
+        for f in ("infra/gpu-box/places_deploy.sh", "infra/gpu-box/deploy_keys.sh", "tools/output_versions.py", "tools/output_versions.json",
+                  "tools/places/heavy_lock.py", *(f"tooling/{n}" for n in ("ready_build.sh", "judged.py", "steps.py", "sums.py", "seal_whole.py",
+                                                                          "ready_table.py", "importlog/sitecustomize.py"))):
+            self.put(f, (ROOT / f).read_text())
+        for f, text in {**DATA, **TABLES}.items():
+            self.put(f, text)
+        self.put("tools/stub.py", STUB)
+        for f, name in MODULES.items():
+            self.put(f, f"import sys\nfrom tools import stub\nif __name__ == '__main__': stub.main({name!r}, sys.argv[1:])\n")
+        self.put("tools/places/plugin_places.py", "import sys\nfrom tools import stub\ndef all_places(b): return b['all_places']\n"
+                 "if __name__ == '__main__': stub.main('plugin_places', sys.argv[1:])\n")
+        self.put("tools/ArgoniaPlugin/plugin.sh", 'exec python3 -m tools.plugin_stub "$@"\n')
+        self.put("tools/ArgoniaPlugin/bin.sh", "echo out/bin\n")
+        for f in ("infra/gpu-box/stack.py", "tooling/update_base.py"):
+            self.put(f, "")
+        self.put("tooling/argonia_seed_files.py", "print('tools/ArgoniaPlugin/Seq.cs')\n")     # the tool's own files, never content
+        self.put("tools/ArgoniaPlugin/Seq.cs", "x")
+        self.put("tooling/map_check.sh", 'cd "$1" && python3 -m tools.plugin_stub markers\n')
+        for d in {Path(f).parent for f in (*MODULES, *TABLES)} | {Path("tools")}:
+            self.put(d / "__init__.py", "")
+        home = self.tmp
+        for f in (".argonia/venv/bin/python", ".dotnet/dotnet"):
+            (home / f).parent.mkdir(parents=True, exist_ok=True)
+            (home / f).write_text('#!/bin/bash\n' + ('exec python3 "$@"\n' if "venv" in f else "exit 0\n"))
+            (home / f).chmod(0o755)
+        (home / ".argonia/mods").mkdir(); (home / ".argonia/mods/built-argonia-skse-aaaaaaaaaaaa.tar").write_text("t")
+        (home / "derived/argonia-faces").mkdir(parents=True)
+        (home / "derived/argonia-faces/stamps.json").write_text('{"bake:a": 1}')
+        self.state.mkdir()
+        git(self.repo, self.env, "git init -q -b main && git add -A && git commit -qm one && git init -q --bare ../origin.git && "
+                                 "git remote add origin ../origin.git && git push -q origin main && git fetch -q origin && "
+                                 "git worktree add -q --detach ../ready origin/main")
+        self.world.parent.mkdir(parents=True); self.world.write_text("world")
+        ready = self.tmp / "ready"
+        (ready / "out/gpu/papyrus").mkdir(parents=True); (ready / "out/gpu/papyrus/A.pex").write_text("p")
+        (ready / "out/newworld").symlink_to(self.repo / "out/newworld")
+
+    def judge(self, commit="HEAD"):
+        """The verdict of main's newest commit, by the real command."""
+        (self.state / "ready-build.steps.jsonl").unlink(missing_ok=True)
+        return again(self.tmp, self.env)
+
+    def ran(self):
+        """The steps the last judgement ran; None when no pass was made at all."""
+        log = self.state / "ready-build.steps.jsonl"
+        rows = [json.loads(ln) for ln in log.read_text().splitlines()] if log.exists() else []
+        if not any("ran" in r for r in rows if r["step"] == "scenes"):
+            return None
+        return {r["step"] for r in rows if r["ran"]}
+
+
+    def land(self, **files):
+        """One commit onto main, the files given by path."""
+        for path, text in files.items():
+            self.put(path, text)
+        git(self.repo, self.env, "git add -A && git commit -qm change && git push -q origin main")
+
+    def selects(self, *args):
+        """judged.py selects over the last commit, in the test's own tree: (exit code, {step})."""
+        r = subprocess.run(["python3", str(self.repo / "tooling/judged.py"), "selects", "main~1", "main", "--keys",
+                            str(self.tmp / "ready/out/deploy-keys"), *args], cwd=self.tmp / "ready", env=self.env, capture_output=True, text=True)
+        return r.returncode, {ln.split(": ")[1] for ln in r.stdout.splitlines()}
+
+
+# steps the pass still runs for any change of the places plugin's bytes though no person of it moved: their key in
+# places_deploy.sh (`faces_in`) holds the whole plugin. Left out of what is asserted, and empty once that key is narrow
+WIDE_KEYS = {"faces"}
+
+
+def test_one_places_change_costs_that_place_and_what_reads_it(main_judged):
+    """Owner, #131, 2026-12-19: "automated builds, tests and checks and CI/CD must always be as narrowly scoped as
+    possible". A piece added to one place of two: the other place, the scenes, the quests' seed, the map and every made
+    file are kept (the faces apart: WIDE_KEYS)."""
+    w = main_judged
+    w.land(**{"newworld/places/camp/refs.jsonl": '{"base": "tent"}\n{"base": "pot"}\n'})
+    code, steps = w.selects()
+    assert code == 1 and "place camp" in steps and "place fen" not in steps and not steps & {"scenes", "quests", "faces", "map-check", "signs"}
+    r = w.judge()
+    # quests-world: the quests' reach and hostiles are judged on the built plans of the places
+    assert w.ran() - WIDE_KEYS == {"place camp", "quests-world"}, r.stdout + r.stderr
+
+
+def test_a_data_source_costs_the_steps_that_read_it(main_judged):
+    """2026-12-14: a row of the mined sources with its tables cost 1,226 s (c88ba319a)."""
+    w = main_judged
+    # read by one step: that step alone
+    w.land(**{"newworld/sources/art/trade-marks.json": '{"a": 1}'})
+    assert "signs" in w.selects()[1]
+    r = w.judge()
+    assert w.ran() == {"signs"}, r.stdout + r.stderr
+    # read by a place's plan alone: that place, its check and no other
+    w.land(**{"newworld/sources/stock/places/camp.json": "[2]"})
+    assert w.selects("--places") == (1, {"check camp stock"})
+    # read by the scenes' and the quests' seeds
+    w.land(**{"newworld/sources/magic/patch.json": '{"a": 1}'})
+    assert w.selects() == (1, {"scenes", "quests"})
+    w.judge()
+    assert w.ran() - WIDE_KEYS == {"place camp", "quests-world", "scenes", "quests"}
+    # read by none, with the table made of it: no pass, and the verdict is this commit's
+    w.land(**{"newworld/places/sources_mined.jsonl": '{"id": "n"}\n', "newworld/sources/research/fen.json": '{"a": 1}',
+              "newworld/sources/research/new/camp.json": "{}", "newworld/story/data/db/road.jsonl": '{"a": 1}\n'})
+    assert w.selects("--places") == (0, set())
+    r = w.judge()
+    head = subprocess.run(["git", "rev-parse", "main"], cwd=w.repo, env=w.env, capture_output=True, text=True).stdout.strip()
+    assert w.ran() is None and "no step reads what changed" in r.stdout and "is ready to copy" in r.stdout, r.stdout + r.stderr
+    assert json.loads((w.state / "ready.json").read_text())["commit"] == head
+
+
+def test_a_world_source_costs_nothing_until_the_world_file_is_made_of_it(main_judged):
+    """2026-12-15: a world source and its places cost 10,824 s (e204c71ef). The pass reads the world as the world file,
+    never the sources a world rebuild makes it from."""
+    w = main_judged
+    w.judge()
+    w.land(**{"newworld/sources/roads/levels/r1.json": "[2]", "newworld/sources/roads/levels/r2.json": "[1]",
+              "newworld/sources/ecology/rows.jsonl": '{"a": 1}\n'})
+    # a pass at work on the commit before is not stopped for it, and is for a file a step reads
+    at = subprocess.run(["python3", "tooling/judged.py", "digest", "main~1", "--world", str(w.world)], cwd=w.repo, env=w.env,
+                        capture_output=True, text=True).stdout.strip()
+    old = subprocess.run(["git", "rev-parse", "main~1"], cwd=w.repo, env=w.env, capture_output=True, text=True).stdout.strip()
+    f = w.state / "at-work"
+    f.write_text(f"{at} {old}\n")
+    stale = ["python3", "tooling/judged.py", "stale", str(f), "main", "--world", str(w.world)]
+    keys = ["--keys", str(w.tmp / "ready/out/deploy-keys")]
+    assert subprocess.run([*stale, *keys], cwd=w.repo, env=w.env).returncode == 1
+    assert subprocess.run(stale, cwd=w.repo, env=w.env).returncode == 0                 # nothing to ask: stopped, as before
+    r = w.judge()
+    assert w.ran() is None and "no step reads what changed" in r.stdout, r.stdout + r.stderr
+    # the world file made again of it: the steps that read the world file (Argonia.esp's build among them), and
+    # no place, form, banner or sign
+    w.world.write_text("world two")
+    assert subprocess.run([*stale, *keys], cwd=w.repo, env=w.env).returncode == 0
+    r = w.judge()
+    assert w.ran() == {"argonia", "markers-check", "map-check", "scenes", "quests", "borders", "vmad", "faces"}, r.stdout + r.stderr
+
+
+def test_what_is_not_known_to_be_unread_is_a_pass(main_judged):
+    w = main_judged
+    k = w.tmp / "ready/out/deploy-keys"
+    for path, text in (("mods/dependencies.json", DATA["mods/dependencies.json"] + "\n"), ("mcm/config.json", '{"a": 1}'),
+                       ("newworld/sources/own/still_models.json", '{"a": 1}'), ("newworld/story/notes.json", "{}"),
+                       ("newworld/sources/people/fen.json", "[1]")):        # a new file beside ones that are read
+        w.land(**{path: text})
+        code, steps = w.selects()
+        assert code == 1 and steps, path
+    w.land(**{"newworld/sources/research/fen.json": '{"a": 2}'})
+    assert w.selects() == (0, set())
+    for rec in ("map-check.step.json", "borders.inputs", "quests.reads"):   # a step that left no record: not known
+        was = (k / rec).read_text()
+        (k / rec).unlink()
+        assert w.selects()[0] == 2, rec
+        (k / rec).write_text(was)
+    s = w.tmp / "ready/tools/places/__main__.py"
+    was = s.read_text()
+    s.write_text("raise SystemExit(1)\n")                                   # the places could not be asked
+    assert w.selects("--places")[0] == 2
+    s.write_text(was)
+
+
+def test_every_step_the_real_scripts_name_is_known_to_the_judge():
+    """A step added to the pass is read by `selects` from the scripts themselves; the made files' builds that keep no
+    record are covered by UNRECORDED."""
+    import re
+    sys.path.insert(0, str(SH.parent))
+    import judged
+    kept, marked, seeds = judged.steps_declared(ROOT)
+    deploy = [ln for ln in (ROOT / "infra/gpu-box/places_deploy.sh").read_text().splitlines() if not ln.lstrip().startswith("#")]
+    assert {"markers-check", "scenes-forms", "quests-world", "doors-cache", "map-check"} <= kept
+    assert {"argonia", "scenes", "quests", "borders", "vmad", "seq", "faces", "banners", "signs", "menus", "papyrus"} <= marked
+    assert seeds == {"scenes", "quests"}
+    assert len(kept) == sum(bool(re.search(r"\bkeyed [a-z]", ln)) for ln in deploy) + 1      # and the map check's own
+    # a build that runs every pass and keeps no record: what it names of the sources is UNRECORDED
+    for mod in {m for ln in deploy if "keyed" not in ln for m in re.findall(r"-m (tools\.newart\.\w+|tools\.places\.hist_states) build", ln)}:
+        text = (ROOT / (mod.replace(".", "/") + ".py")).read_text()
+        for d in re.findall(r'"sources" / "(\w+)"|newworld/sources/(\w+)', text):
+            assert judged.UNRECORDED.search(f"newworld/sources/{d[0] or d[1]}/x"), (mod, d)

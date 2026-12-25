@@ -120,7 +120,11 @@ command that puts work on the play machine is `tooling/update_play_machine.sh`; 
 
 Main has one verdict after landing: the shared test's table (`tooling/ready_build.sh`, started by `land.sh`; one
 pass at a time, the newest main judged at each pass's end; a commit that moves nothing a pass reads takes the last
-verdict with no pass; [shared-test](shared-test.md) is its recipe). It makes the game files for what changed and runs every step whatever an earlier
+verdict with no pass; [shared-test](shared-test.md) is its recipe). A commit to the world's or the data's sources, or to
+the tables made of them, takes the last green verdict too when no step reads the files it changed: the steps' own
+records of what they read say so (`python3 tooling/judged.py selects <old> <new> --keys <the pass's step keys>
+--places` prints each step with the files it reads), and every place must answer that it is current. The run's log names
+the steps a change selects before the pass starts. A world source costs nothing until the world file is made of it. It makes the game files for what changed and runs every step whatever an earlier
 step found: every place's checks, the scenes, the quests and the made files, each red in one table
 (`infra/gpu-box/places_deploy.sh --preflight`). Green on every row, main is marked ready for the play machine; red,
 one notice and one wake name the red rows and the commits since the last ready version. It also writes main's own
