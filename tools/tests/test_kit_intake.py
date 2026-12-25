@@ -614,6 +614,22 @@ def test_a_hand_over_with_a_part_no_stranger_has_read_is_refused(tmp_path, capsy
     assert K._main(["data", str(draft), "--namespace", "x"]) == 1 and "fort" in capsys.readouterr().out
 
 
+def test_a_staged_outside_is_judged_by_the_readings_of_the_draft_it_was_staged_from(tmp_path):
+    root = tmp_path / "kit"
+    for city, one in (("x", "a"), ("y", "b")):
+        (root / "cities" / city / "draft").mkdir(parents=True)
+        (root / "cities" / city / "draft" / "refs.jsonl").write_text(json.dumps({"id": one, "key": "Wall", "pos": [0, 0, 0], "turn": 0}) + "\n")
+    (root / "tools").mkdir()
+    (root / "tools" / "register.py").write_text("")
+    (root / "tools" / "handover.py").write_text("import sys; print(sys.argv[2]); raise SystemExit(1)")
+    (root / "work" / "X" / "Data").mkdir(parents=True)
+    staged = tmp_path / "elsewhere"
+    staged.mkdir()
+    (staged / "Data").symlink_to(root / "work" / "X" / "Data")
+    (staged / "refs.jsonl").write_text((root / "cities" / "x" / "draft" / "refs.jsonl").read_text())
+    assert K.unseen_by_a_stranger(staged) == [str(root / "cities" / "x" / "draft")]
+
+
 def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_outsides_words_is_read(tmp_path):
     """Teel-Fen's room of hands: a dark gap between two roots is no piece of the building, and its room's record is
     written as the outside's placements are."""
@@ -628,6 +644,16 @@ def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_o
     assert [(p["mesh"], p["type"], p["position"][0], p["yaw"]) for p in placed] == [("Wall", "STAT", 70, 0), ("Gap", "DOOR", 0, 3.1416)]
     (tmp_path / "Data/meshes/Argonia/TeelFen").mkdir(parents=True)
     assert K.models_folder(tmp_path, "teelfen").name == "TeelFen"
+
+
+def test_a_room_whose_record_holds_its_shell_and_furniture_in_metres_gives_the_shell_alone(tmp_path):
+    """Fort Thornmoth's rooms: the furniture is placed by the furnishing, and a cell's inner opening is left as an opening."""
+    row = {"type": "STAT", "slot": None, "position": [1, 0, 2], "yaw": 0.5, "scale": 1}
+    (tmp_path / "room.json").write_text(json.dumps({"turns": "radians, metres", "doors": [{"slot": "in"}], "refs": [
+        {**row, "mesh": "Wall"}, {**row, "mesh": "Bed", "thing": "bed-1"}, {**row, "mesh": "Leaf", "type": "DOOR", "slot": "in"},
+        {**row, "mesh": "CellGate", "type": "DOOR", "slot": "gate-0"}]}))
+    placed = K.room_files(tmp_path)[1]
+    assert [(p["mesh"], p["position"]) for p in placed] == [("Wall", [70, 0, 140]), ("Leaf", [70, 0, 140])]
 
 
 def test_a_small_place_with_no_occlusion_planes_hands_over_a_bare_list(tmp_path):

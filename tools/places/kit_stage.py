@@ -84,7 +84,7 @@ def stage(draft: Path, data: Path, rooms: Path | None, out: Path, of) -> dict[st
     if rooms:
         rd = out / "rooms"
         (rd / "rooms").mkdir(parents=True)
-        (rd / "Data").symlink_to((rooms / "Data").resolve())
+        (rd / "Data").symlink_to(((rooms / "Data") if (rooms / "Data").exists() else data).resolve())          # a small place has one Data
         for d in sorted(p for p in rooms.iterdir() if (p / "room.json").exists()):
             (rd / "rooms" / re.sub(r"\W", "_", d.name)).symlink_to(d.resolve())
             n["rooms"] = n.get("rooms", 0) + 1
@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kit_stage")
     ap.add_argument("draft", type=Path)
     ap.add_argument("data", type=Path, help="the outside's built Data folder")
-    ap.add_argument("rooms", type=Path, help="the rooms' export (Data/ and a folder a room)")
+    ap.add_argument("rooms", type=Path, help="the rooms' export (Data/, where they have one of their own, and a folder a room)")
     ap.add_argument("out", type=Path)
     ap.add_argument("--place", required=True, help="the city's section name")
     ap.add_argument("--part", nargs=5, action="append", default=[], metavar=("NAME", "X0", "Y0", "X1", "Y1"))
