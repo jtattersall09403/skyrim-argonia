@@ -3,6 +3,7 @@
 on this room's own floor and walls. No shape is read: it answers in under a second, and `placing rooms` asks it of every room first.
 
     python -m tools.places.placing enough <place> --from <folder of room folders> [--rooms A,B] [--told]
+    python -m tools.places.placing why <place> <room> [<room> ...]      why a placed room is under the mark, read from its last run
 
 `--told` gives each room's counts and kinds for whoever writes it. A kind of thing the room truly does without is said in furnish.json:
 "without": {"bed": "he sleeps over the shop"}."""
@@ -152,6 +153,22 @@ def short(much: dict, kind: str) -> str:
     return " and ".join(f"{v * OVER:.1f} {of}" for v, of in ((f, "m2 of floor under furniture"), (w, "m of wall used")) if v > 0.05)
 
 
+def why(place: str, room: str, base: Path | None = None) -> str:
+    """A room's last run in one look: how full it came out, all it wants still, and each thing left out with the reason."""
+    out = (base or Path.home() / ".argonia/scratch/furnish") / place / room
+    if not (out / "taken.json").exists():
+        return f"{room}: " + ((out / "broke.txt").read_text().strip().splitlines()[-1] if (out / "broke.txt").exists() else "no run of it")
+    got = json.loads((out / "taken.json").read_text())
+    said = [f"{room}: {got['verdict']}, {got.get('like')}"]
+    if (much := got.get("much")) and got.get("like"):
+        c = counts(got["like"], much["floor_m2"], much["wall_m"])
+        said[0] += (f": {(1 - much['floor_bare']) * much['floor_m2']:.1f} m2 of floor under furniture (Skyrim's middle {c['covered']:.1f}), {much['wall_used'] * much['wall_m']:.1f} m of wall used ({c['walls']:.1f}), "
+                    f"{got.get('added', 0)} pieces of the run's own")
+        said.append(f"  SHORT: add {more}" if (more := short(much, got["like"])) else "  at the mark")
+    said += [f"  {i}: {w}" for i, w in (got.get("back") or {}).items()]
+    return "\n".join([*said, *(f"  {w}" for w in [*(got.get("walking") or []), *(got.get("goods_said") or [])])])
+
+
 def told(kind: str, floor: float, wall: float, record: dict, furnish: dict) -> str:
     c = counts(kind, floor, wall)
     return (f"{kind}, {floor:.0f} m2 of floor, {wall:.0f} m of wall: write {OVER * c['covered']:.1f} m2 of floor under furniture, {OVER * c['walls']:.1f} m of wall used, {OVER * c['furniture']:.0f} pieces of furniture or more, "
@@ -178,6 +195,9 @@ def of(place: str, src: Path, names: list) -> dict:
 
 
 def main(argv: list) -> int:
+    if argv[:1] == ["why"]:
+        print("\n".join(why(argv[1], n) for n in argv[2:]))
+        return 0
     if not argv or "--from" not in argv:
         print(__doc__)
         return 2

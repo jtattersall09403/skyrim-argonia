@@ -36,6 +36,8 @@ the machine's admission tool.
         every word a builder wrote for his rooms resolved in seconds, before a room is placed (check_words.py)
     python -m tools.places.placing enough <place> --from <folder of room folders> [--rooms A,B] [--told]
         what each room wants, as counts and kinds of thing, before it is written (--told); and whether what is written is enough (enough.py)
+    python -m tools.places.placing why <place> <room> [<room> ...]
+        why a placed room is under the mark: its figures, what to add, and each thing left out with the reason (enough.py)
     python -m tools.places.placing contents [<kind>]
         which kinds of thing Skyrim's rooms of each kind hold, how many, and beside what (contents.py)
     python -m tools.places.placing lamps <place> [--rooms A,B] [--write "<why>"]
@@ -66,7 +68,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "contents", "hangs", "borne", "stills", "held"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "stills", "held"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -81,6 +83,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "enough":
         from . import enough
         return enough.main(argv[1:])
+    if argv[0] == "why":
+        from . import enough
+        return enough.main(argv)
     if argv[0] == "contents":
         from . import contents
         return contents.main(argv[1:])

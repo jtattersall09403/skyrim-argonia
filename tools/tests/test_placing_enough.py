@@ -65,3 +65,13 @@ def test_a_room_whose_last_run_came_to_the_mark_is_not_asked_again(tmp_path):
     assert rooms.at_mark(tmp_path)
     (tmp_path / "taken.json").write_text(json.dumps(dict(verdict="clear", much=dict(much, wall_used=0.3), like="home")))
     assert not rooms.at_mark(tmp_path)
+
+
+def test_why_a_room_is_under_is_read_from_its_last_run(tmp_path):
+    out = tmp_path / "town" / "Hut"
+    out.mkdir(parents=True)
+    assert "no run of it" in enough.why("town", "Hut", tmp_path)
+    much = dict(floor_m2=50.0, wall_m=40.0, floor_bare=0.9, wall_used=0.4)
+    (out / "taken.json").write_text(json.dumps(dict(verdict="clear", like="home", much=much, back={"bed-a": "left out: a stair"}, added=2)))
+    got = enough.why("town", "Hut", tmp_path)
+    assert "SHORT: add" in got and "bed-a: left out: a stair" in got

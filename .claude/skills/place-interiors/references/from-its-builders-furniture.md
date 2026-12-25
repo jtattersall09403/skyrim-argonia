@@ -180,7 +180,7 @@ A place's rooms are held to the figures by one table; its first line is the plac
 
 It writes `~/.argonia/state/furnish-density-<place>.md`: each room's kind, its figures, and `Under` for what is short.
 `--kinds` sets the kind where the name misleads. A room the run left short says so with its verdict: `SHORT ... add 3.2 m2 of floor
-under furniture and 2 m of wall used`, beside each row it left out and why. Write all of it at once (standing furniture: a second table, a work bench, a rack of the trade's tools), on walls and floor
+under furniture and 2 m of wall used`, beside each row it left out and why (`placing why <place> <room>` says it again later). Write all of it at once (standing furniture: a second table, a work bench, a rack of the trade's tools), on walls and floor
 the refusals show to be free, and run that room once more. Stills and the reading come when the whole place is at the figure.
 
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
@@ -203,7 +203,8 @@ wall (pegs, racks, a lamp by its bench) stands where he wrote it.
 **A banner taller than the wall** (a faction's is 2.9 m) is no row: hang it after the run at its scale with `signhang ...
 --kind flat --rod --space <room> --on <the shell's ref>` (`place-signs`), on a stretch of wall seen from the door.
 
-**Stills.** `--held` draws a room's stills and hangs none; `--hang` puts them in the gallery once a reader with no brief has
+**Stills.** None is taken of a room before its whole place is at the figure by the density table; then one call for all its rooms on one daemon, one sheet and one
+cold read: `python -m tools.places look <place> stills <Room> <Room> .. --sheet <out.jpg>`. `--held` draws a room's stills and hangs none; `--hang` puts them in the gallery once a reader with no brief has
 passed them for how the walls are composed and how full the room is.
 
 **Reading it.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
