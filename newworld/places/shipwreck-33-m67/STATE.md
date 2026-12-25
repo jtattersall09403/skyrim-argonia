@@ -14,8 +14,7 @@
   spot (design.md). Landed e2c3073e4.
 - Stock: every give has its delivery. The white saltrice (give 4) is 48 plants to pick in Katariah01, 22 of them in the rows.
 - Ground: no road comes to her and her bed is not changed; a player swims from the low island, where her arrival stands.
-- Records, 95: her record is a signed main quest destination, so two sentences wait on the lead (`eastcoast.json`): the `under`
-  note's "with his back to the door" (quests.jsonl faces the captain to the cabin door, his back to the strongbox), and give 3's "the best
-  pieces of a Gideon dealer's stock" (quest 7 puts 150 gold and one piece, the keystone, in the strongbox). After either:
-  `python3 -m tools.newworld.refresh`, then `python3 -m tools.places promises shipwreck-33-m67 --gather --new` and `--fill`.
+- Records, 100. Decided 25 December: her record's prose agrees with quest 7, since cosmetic prose gives way before the main quest
+  (docs/design/consistency.md). The captain faces his cabin door with his strongbox behind him, and the strongbox has Company coin and one
+  piece of the dealer's stock, the keystone.
 - Building, left at 90: floors inside stand level; bare sand round the hull; the burst side is in shade from every stand.

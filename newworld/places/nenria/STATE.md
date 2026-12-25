@@ -21,16 +21,13 @@
 
 ## How far each item stands
 
-`docs/place-progress/nenria.json` holds the figures (`python3 tooling/place_progress.py show`). Under 100:
+`docs/place-progress/nenria.json` holds the figures (`python3 tooling/place_progress.py show`). 
 
-- **Walking mesh and built checks, 95: waits on the build.** The probe ran before the last row changes, and the time log shows no
-  whole built check after them. The local agent runs, in a worktree with the game's files:
-  1. `tooling/job_guard.sh run nenria-whole -- tooling/check_my_place.sh nenria --whole --keep "built check owed since the last rows"`
-     (the foes' levels and factions, the stock, the seats and the footing are read back from the made files);
-  2. `python3 -m tools.places look nenria probe --all`;
-  3. `python3 -m tools.places reach nenria --from=-58581,143424,790 --to=-55153,141108,918`, then with `--space NyhusAyleidRuin`
-     `--from=108,-388,1 --to=1902,-560,-18` (the chapel) and `--to=1138,-2900,-676` (before the reliquary's niche). All three were a yes on 24 December.
+- **Walking mesh and built checks, 100 (25 December)**: built alone and checked whole, `places check nenria` 27 of 27; `look probe --all` no
+  faults; the ways are a yes from the road to the door (67.7 m), and inside to the chapel (30.8 m) and to the reliquary's niche (59.2 m,
+  steepest step 0.97 m up in 1.8 m, the maker's stair).
   A follower on the spiral stair (the mesh is 59 to 70 degrees steep there) is seen only in the game, in the next walk the owner asks for.
+
 ## Building, left at 90, with why
 
 

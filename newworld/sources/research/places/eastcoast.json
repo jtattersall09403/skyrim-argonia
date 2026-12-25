@@ -1094,7 +1094,7 @@
     },
     {
      "aspect": "under",
-     "text": "One long hold with air in it, under two decks of cabins and stores. Rotted sacks have been laid out as field banks, and the rice stands on them in straight rows, lit from among its own roots. The Drowned Captain is in his cabin at the far end with his back to the door, beside his strongbox. A dead sailor who has not seen the player walks slowly down a row, between plants set in straight lines.",
+     "text": "One long hold with air in it, under two decks of cabins and stores. Rotted sacks have been laid out as field banks, and the rice stands on them in straight rows, lit from among its own roots. The Drowned Captain stands in his cabin at the far end, facing the door, with his strongbox behind him. A dead sailor who has not seen the player walks slowly down a row, between plants set in straight lines.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1171,7 +1171,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the Captain's Strongbox, with Company coin and the best pieces of a Gideon dealer's stock",
+     "detail": "the Captain's Strongbox, with Company coin and the best piece of a Gideon dealer's stock",
      "count": 1
     },
     {

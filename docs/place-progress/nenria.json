@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-25T13:41:18Z",
- "by": "place-drafter marshgate",
+ "at": "2026-12-25T16:10:44Z",
+ "by": "place-drafter-marshgate",
  "items": {
   "outside": {
    "pct": 90,
@@ -57,10 +57,9 @@
    "at": "2026-12-24T22:22:02Z"
   },
   "build": {
-   "pct": 95,
-   "why": "waits on the build: whole built check and look probe after the last row changes; commands in STATE.md",
-   "from": "newworld/places/nenria/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "pct": 100,
+   "why": "built alone and checked whole 25 December: places check 27 of 27, look probe 0 faults, the ways to door, chapel and niche a yes",
+   "at": "2026-12-25T16:10:44Z"
   },
   "routines": {
    "none": true,

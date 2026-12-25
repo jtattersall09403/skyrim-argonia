@@ -2,9 +2,9 @@
  "place": "outpost-29-m66",
  "items": {
   "people": {
-   "pct": 100,
-   "why": "four wardens, beds, days, every spot on the walking mesh",
-   "at": "2026-12-25T12:44:40Z"
+   "pct": 95,
+   "why": "four wardens whole; Dezeem's two moved spots are read again on the build now running",
+   "at": "2026-12-25T16:10:44Z"
   },
   "talk": {
    "pct": 100,
@@ -55,8 +55,28 @@
    "pct": 100,
    "why": "whole draft check PASS with the game files made",
    "at": "2026-12-25T12:44:40Z"
+  },
+  "services": {
+   "none": true,
+   "why": "nobody gives a service here",
+   "at": "2026-12-25T16:10:44Z"
+  },
+  "doors": {
+   "none": true,
+   "why": "an open house: no leaf, no load door in its rows",
+   "at": "2026-12-25T16:10:44Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "the whole draft check passed at its landing, lights among it",
+   "at": "2026-12-25T16:10:44Z"
+  },
+  "routines": {
+   "pct": 50,
+   "why": "four whole days with beds; idle markers wait on the build now running; the two averaged",
+   "at": "2026-12-25T16:10:44Z"
   }
  },
- "at": "2026-12-25T12:44:40Z",
- "by": "place-drafter marshgate"
+ "at": "2026-12-25T16:10:44Z",
+ "by": "place-drafter-marshgate"
 }

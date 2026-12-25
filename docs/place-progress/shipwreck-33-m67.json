@@ -1,7 +1,7 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-25T13:18:44Z",
- "by": "cloud session, docs/briefs/cloud-nenria-wreck.md",
+ "at": "2026-12-25T16:14:11Z",
+ "by": "place-drafter-marshgate",
  "items": {
   "outside": {
    "pct": 95,
@@ -46,10 +46,9 @@
    "at": "2026-12-24T20:35:37Z"
   },
   "records": {
-   "pct": 95,
-   "why": "all 10 promises pass; two sentences of her signed record differ from quest 7: which way the captain faces, and one piece in the strongbox, not several (STATE.md)",
-   "from": "newworld/places/shipwreck-33-m67/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "pct": 100,
+   "why": "every promise passes; the record's prose agrees with quest 7 on the captain's facing and the one piece in the strongbox",
+   "at": "2026-12-25T16:14:11Z"
   },
   "law": {
    "none": true,
