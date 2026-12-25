@@ -98,7 +98,8 @@ class Stored:
         h.update(repr((place, np.round(origin, 2).tolist(), area.wkt, np.round(lo, 2).tolist(), np.round(hi, 2).tolist())).encode())
         from tools.places import assets
         for p in sorted((p for p in sc.pieces if p.get("m") is not None and p.get("model")
-                         and (p.get("kit") or (refs.get(p["id"]) or {}).get("kit"))), key=lambda p: p["id"]):
+                         and (p.get("kit") or (refs.get(p["id"]) or {}).get("kit"))
+                         and not FX.search(str(p.get("edid") or ""))), key=lambda p: p["id"]):
             M = np.asarray(p["m"], float)
             at = (M[:3, 3] - origin) / UNITS
             if (at >= lo - 34).all() and (at <= hi + 34).all():
@@ -522,11 +523,11 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         if b is not None and (((np.asarray(b[1]) - origin) / UNITS < lo).any() or ((np.asarray(b[0]) - origin) / UNITS > hi).any()):
             continue
         built = bool(p.get("kit") or (refs.get(p["id"]) or {}).get("kit"))
+        if FX.search(str(p.get("edid") or "")):       # a mist, a smoke or a flame is no body, a kit's own fire least of all: its pot hangs in it
+            continue
         if built and held is not None:
             if p.get("kind") == "door" and (at > lo).all() and (at < hi).all():
                 doors.append(dict(id=p["id"], at=[float(v) for v in at], name=stem(p)))
-            continue
-        if not built and FX.search(str(p.get("edid") or "")):       # a mist or a smoke is no body
             continue
         t = drafted.tris_of(p["file"]) if p.get("file") else outline.model_tris(p["model"])
         if t is None or not len(t):

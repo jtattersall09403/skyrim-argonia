@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-29-m66",
- "about": "Marshgate Watch's stock (place-stock skill), read against the place's record of 25 December 2026: four wardens with their fort's issue, one household chest, one man's hidden pay, and a dead smuggler's pack by the lake.",
+ "about": "Marshgate Watch's stock (place-stock skill), read against the place's record of 25 December 2026: four wardens with their fort's issue, one household chest, one man's hidden pay, and a smuggler's pack by the lake.",
  "facts": {
   "wealth": "P1",
   "ceiling": "T1",
@@ -298,7 +298,7 @@
   {
    "give_seq": 2,
    "by": "ref",
-   "ref": "outpost-29-m66.POTPLACE",
+   "ref": "LAY5BAFFA9072PLACE",
    "status": "delivered",
    "why": "the stew pot on the clay hearth, an open cooking station"
   },
@@ -313,7 +313,7 @@
    "by": "container",
    "ref": "outpost-29-m66.SMUGGLERPACKPLACE",
    "status": "delivered",
-   "why": "the pack beside the dead smuggler on the shore, by the crocodile"
+   "why": "the smuggler's pack on the shore, by the crocodile"
   }
  ],
  "taken_out": [],

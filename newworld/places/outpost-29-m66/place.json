@@ -5,7 +5,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/coldbrine-marshgate",
-  "commit": "ad51bcdc",
+  "commit": "4f749799",
   "namespace": "marshgate",
   "sections": [
    "marshgate"
@@ -123,7 +123,8 @@
  ],
  "agent_saves_applied": [
   "agent-20261225T014552",
-  "agent-20261225T030433"
+  "agent-20261225T030433",
+  "agent-20261225T060004"
  ],
  "lights": {
   "added": []
