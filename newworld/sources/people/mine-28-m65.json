@@ -1,0 +1,514 @@
+{
+ "place_id": "mine-28-m65",
+ "about": "Coldbrine Mine's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/mine-28-m65/people.jsonl under the same ids. Huzei is the Chainbreakers' 1; the overseer is asked for by that quest and by the Sisei-Xul's 3.",
+ "cast_from": "",
+ "households": [
+  {
+   "id": "mine-28-m65.household.Hut",
+   "home_space": "Hut",
+   "name": null
+  },
+  {
+   "id": "mine-28-m65.household.PanHouse",
+   "home_space": "PanHouse",
+   "name": null
+  },
+  {
+   "id": "mine-28-m65.household.Shed",
+   "home_space": "Shed",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1",
+   "name": "Nevos Ulvarys",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Hut",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "overseer of the salt works for House Ulvarys",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He is a cousin that the family in Thorn did not want in the counting-house. He had the older shaft dug wider to please them, and it fell on nine people. He walled up the end of it that night and has never told Thorn.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/under",
+      "place_note:mine-28-m65/present"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Less salt goes up the road each month, and the counting-house has written twice to ask why. He has blamed the weather both times.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "factions": [],
+   "age_band": "grown",
+   "age_band_why": "a man with a post and a bad year behind him",
+   "personality": {
+    "situation": "he cannot explain the lost brine to his family without telling them about the wall",
+    "attitude": "curt",
+    "cares": "that nobody goes near the older shaft; the opinion of his cousin Sathis in Thorn",
+    "register": "careful",
+    "why": "he talks like the counting-house he was kept out of",
+    "ties": []
+   }
+  },
+  {
+   "id": "mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA",
+   "name": "Geemal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.PanHouse",
+    "role": "lodger"
+   },
+   "role": "guard",
+   "trade": "hired hand at the salt works, who guards the shed",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He worked off an Owing of his own in these pans. When it was done he had nowhere to go, and the overseer offered him a wage to stay.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "The people in the shed used to eat with him. Now they stop talking when he sits down.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC",
+     "kind": "friend-of"
+    },
+    {
+     "to": "mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [],
+   "age_band": "grown",
+   "age_band_why": "a digger once, now on a wage",
+   "personality": {
+    "situation": "he bars the door at night on people he used to sleep beside",
+    "attitude": "civil",
+    "cares": "his wage; being asked to sit down at the fire again",
+    "register": "plain",
+    "why": "he is ashamed of the bar on the door",
+    "ties": [
+     {
+      "who": "Silum",
+      "how": "she shares the loft with him and does not mind him"
+     },
+     {
+      "who": "Nevos Ulvarys",
+      "how": "pays him, and has never asked what he thinks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC",
+   "name": "Silum",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.PanHouse",
+    "role": "lodger"
+   },
+   "role": "guard",
+   "trade": "hired hand at the salt works, who loads the cart",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She came down from Thorn for one season and a warm bed over the pans. She drives the salt up to the city, and her chest in the loft has a better lock than the shed has.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "She swears that the marks on the white pan are new since yesterday, and wide enough apart to be a cart's. She knows where the cart was.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "young",
+   "age_band_why": "one season out of the city",
+   "personality": {
+    "situation": "she has seen the marks on the pan and means to be gone before whatever made them comes back",
+    "attitude": "warm",
+    "cares": "her chest; her pay; getting home to Thorn",
+    "register": "brisk",
+    "why": "she makes a joke of whatever frightens her",
+    "ties": [
+     {
+      "who": "Geemal",
+      "how": "the other hired hand, who worries too much"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P",
+   "name": "Huzei",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Shed",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "salt digger, born into an Owing",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His father owed the days and died in the older shaft with them unpaid. The overseer read the rest of them out to Huzei the next morning, and they were his. He was still a boy.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people",
+      "place_note:mine-28-m65/under"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "His father is behind the overseer's wall, or was. Something has been dragging things about in there.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.W9KN3HDM7PXR5TBV2QCJ8YEA4G",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "young",
+   "age_band_why": "a boy when the shaft fell",
+   "personality": {
+    "situation": "he could be over the wall of the pans in one night and will not go while his father lies unstaked",
+    "attitude": "curt",
+    "cares": "his father's bones; a smith's trade, if he ever gets to choose one",
+    "register": "plain",
+    "why": "he has said it all to the overseer already",
+    "ties": [
+     {
+      "who": "Weelum",
+      "how": "the old man who knew his father"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.V5JA8KRD3TQX7MNW2HBC9EYP4Z",
+   "name": "Ooja",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Shed",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "salt digger, who cooks for the shed",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A storm drove her ferry onto a rice barge and sank them both. The elders set her two hundred days for the barge. She has worked a hundred and ninety, by her own knots, and the overseer says that it is a hundred and twelve.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people"
+     ]
+    },
+    {
+     "aspect": "work",
+     "text": "She salts nothing she cooks. There is salt in the air, the water and the beds, she says, and people come from Fort Thornmoth for her stew.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.T2MH6XBQ9WKN4DRV8JYC1EZG7S",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "grown",
+   "age_band_why": "a ferrywoman with her own boat, before",
+   "personality": {
+    "situation": "her days are nearly done and the overseer has begun to count them differently",
+    "attitude": "warm",
+    "cares": "the knotted cord that she keeps her days on; who has eaten and who has not",
+    "register": "plain",
+    "why": "she feeds everyone and is exact about her days",
+    "ties": [
+     {
+      "who": "Tameesh",
+      "how": "the thief, whom she feeds first"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.T2MH6XBQ9WKN4DRV8JYC1EZG7S",
+   "name": "Tameesh",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Shed",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "salt digger, who boils the pans",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He stole a trader's guar, sold it, and was caught because he went back to say goodbye to it. He thinks that his Owing is fair and says so, which the others find hard to forgive.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.V5JA8KRD3TQX7MNW2HBC9EYP4Z",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "grown",
+   "age_band_why": "a thief with one theft behind him",
+   "personality": {
+    "situation": "he owes a fair debt among people who do not",
+    "attitude": "warm",
+    "cares": "the guar, which he asks every carter about; the fires, which are his",
+    "register": "plain",
+    "why": "he has nothing left to hide",
+    "ties": [
+     {
+      "who": "Ooja",
+      "how": "the cook, who listens about the guar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.W9KN3HDM7PXR5TBV2QCJ8YEA4G",
+   "name": "Weelum",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Shed",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "salt digger, who works the face",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was in the older shaft on the day it fell and had gone up for lamp oil. He is the only one left who knew all nine, and he says their names each night after the bar goes down.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/under",
+      "place_note:mine-28-m65/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "elder",
+   "age_band_why": "the longest here, since before the fall",
+   "personality": {
+    "situation": "he is the last who can say who is behind the wall",
+    "attitude": "civil",
+    "cares": "the nine names; Huzei, who is one of them's son",
+    "register": "plain",
+    "why": "he has carried nine names for years",
+    "ties": [
+     {
+      "who": "Huzei",
+      "how": "the son of one of the nine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.P6TB1RYV4HNK9XWM3DQJ7CEZ5S",
+   "name": "Peemat",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Shed",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "salt digger, who rakes the white pan",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "The Owing was her sister's. Her sister had eggs to sit on, so Peemat came in her place and gave her sister's name at the gate. The overseer has never noticed.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.J1HE5VNX8CKQ2MTD6RBW4YPZ9G",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "young",
+   "age_band_why": "young enough to have come for somebody else",
+   "personality": {
+    "situation": "she answers to her sister's name whenever the overseer is near",
+    "attitude": "warm",
+    "cares": "news from her sister; the pans, which she thinks are the loveliest thing that she has ever seen",
+    "register": "plain",
+    "why": "she likes the place in spite of the lock",
+    "ties": [
+     {
+      "who": "Hajei",
+      "how": "she walks the walls while Peemat rakes, and they talk across the pan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mine-28-m65.J1HE5VNX8CKQ2MTD6RBW4YPZ9G",
+   "name": "Hajei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "mine-28-m65.household.Shed",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "salt digger, who stops the walls of the pans with clay",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her hut burned at the edge of a Thorn field and took a strip of saltrice with it. She has been charged for the rice, and since then for her food, her mat and her rake.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "She found shell in the hollow under the last pan, as thick as a door. She put it back where it was.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:mine-28-m65/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "mine-28-m65.P6TB1RYV4HNK9XWM3DQJ7CEZ5S",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [],
+   "age_band": "grown",
+   "age_band_why": "a householder before the fire",
+   "personality": {
+    "situation": "she walks the walls all day and has seen where the brine goes",
+    "attitude": "curt",
+    "cares": "the walls holding; not being charged for one more thing",
+    "register": "plain",
+    "why": "everything here has been charged to her",
+    "ties": [
+     {
+      "who": "Peemat",
+      "how": "the girl on the white pan, whose real name she knows"
+     }
+    ]
+   }
+  }
+ ]
+}
