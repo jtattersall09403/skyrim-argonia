@@ -2469,14 +2469,16 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
             return [c for c in sorted(cells) if (c in built or c in world_rows)
                     and built.get(c, {}).get("navm") != world_rows.get(c, {}).get("navm")]
         inner = set().union(*R[2:reach])          # rings 2 .. reach-1: built far enough from the cut to be trusted
-        last = R[reach - 1]
-        if not differ(last) or reach >= NAV_RING + 3:
+        # what differs through to the last ring by a chain of seams from the place's own cells; a cell unlike the world's
+        # apart from them (a road laid since the world's mesh was made) is none of the place's doing and keeps the world's
+        last = sorted(R[reach - 1] & shipped_differ(R[0] | R[1], set(differ(inner))))
+        if not last or reach >= NAV_RING + 3:
             break
         reach += 1
     nav.drop_inputs(out)
     ring1 = R[0] | R[1]
     seam = {"reach": reach, "placed": {k: pl.get(k) for k in ("refs", "collidable", "fed", "cleared")}, "trusted_cells": sum(1 for c in inner if c in built or c in world_rows),
-            "differ": [list(c) for c in differ(inner)], "last_ring_differ": [list(c) for c in differ(last)]}
+            "differ": [list(c) for c in differ(inner)], "last_ring_differ": [list(c) for c in last]}
     if seam["last_ring_differ"]:
         problem(f"navmesh: {reach} rings out from the place its cells still come out unlike the world's "
                 f"({seam['last_ring_differ'][:6]}): the place's navmesh cannot be joined to the world's edge for edge")

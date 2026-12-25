@@ -417,7 +417,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
     # or {name, people}): the key made, a copy carried by each keeper, and set as the lock's key
     for r in S["refs"]:
         kd = r.get("key") if isinstance(r.get("key"), dict) else None
-        if not kd or rec.sig(r.get("stock_base_from") or r.get("base") or "") != "DOOR":
+        if not kd or not is_door(r, rec):
             continue
         where = f"door {stock_ref(r)} in {r['space']}"
         lk = r.get("lock")
@@ -474,6 +474,12 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                      "outfits": len(out["outfits"]), "keys": len(out["keys"]), "kept_loose": len(out["kept_loose"]),
                      "placed_loose": len(out["placed_loose"]), "taken_out": len(out["taken_out"])}
     return out
+
+
+def is_door(r: dict, rec) -> bool:
+    """Whether a row is a door: by its own word (a kit's gate is a base of ours, in none of the records read) or by
+    its base's record."""
+    return r.get("kind") == "door" or rec.sig(r.get("stock_base_from") or r.get("base") or "") == "DOOR"
 
 
 def spare_keys(S: dict, stock_ref, cont_of: dict, ids, out: dict, problem) -> None:
