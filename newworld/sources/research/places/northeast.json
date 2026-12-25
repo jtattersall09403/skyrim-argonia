@@ -478,7 +478,7 @@
   {
    "id": "fort-thornmoth",
    "name": "Fort Thornmoth",
-   "what": "toll fort built as an archway",
+   "what": "gate fort the road runs through",
    "status": "garrisoned",
    "footprint_radius_m": 60,
    "siting": "coast",
@@ -501,12 +501,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Tolls on carts, boats and travellers from the jungle and south, shared between the Archwardens and the fort.",
+     "text": "The quartermaster sells the Legion's leftover steel to travellers, and the soldiers take bribes from smugglers who want a cart let through.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A dozen at most man this toll station and river watch, drilling in the Legion's way. The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned.",
+     "text": "A dozen at most guard the gate and watch the river, drilling in the Legion's way. The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -521,7 +521,7 @@
     },
     {
      "aspect": "idea",
-     "text": "An Imperial fort without legionaries. Its Argonian soldiers drill from an old handbook, take the toll and sell the gate for bribes and their captain has begun to notice.",
+     "text": "An Imperial fort without legionaries. Its Argonian soldiers drill from an old handbook, sell the gate for bribes, and their captain has begun to notice.",
      "tier": "AGENT_INVENTED"
     },
     {
@@ -531,7 +531,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "The road climbs to a gate in the fort's wall and crosses the yard inside. At the gate on Thorn's side Gaius-Tee reads out the toll from a board that he will not turn round. The captain is shouting the drill, and ducks walk about between the soldiers.",
+     "text": "The road climbs to a gate in the fort's wall and crosses the yard inside. At the gate on Thorn's side Gaius-Tee shouts a price from a board that he will not turn round. The captain is shouting the drill, and ducks walk about between the soldiers.",
      "tier": "AGENT_INVENTED"
     }
    ],
@@ -611,7 +611,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the locked store room: confiscated moon sugar and a few smugglers' purses",
+     "detail": "the locked store room: confiscated moon sugar and some silver taken from smugglers",
      "count": 1
     }
    ],

@@ -358,7 +358,7 @@
 {"place_id":"fort-thornmoth","give_seq":2,"seq":0,"by":"person","person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","status":"delivered","why":"Dulvas Raviel (smith) gives it (people.jsonl services)"}
 {"place_id":"fort-thornmoth","give_seq":3,"seq":0,"by":"person","person_id":"fort-thornmoth.ZDZ7Z9PQQRS5YPVC7Q78QVTEW9","status":"delivered","why":"Captain Tullus Xoth-Mar (guard) gives it (people.jsonl services)"}
 {"place_id":"fort-thornmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the barracks once the captain trusts the player)"}
-{"place_id":"fort-thornmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the locked store room: confiscated moon sugar and a few smugglers' purses)"}
+{"place_id":"fort-thornmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the locked store room: confiscated moon sugar and some silver taken from smugglers)"}
 {"place_id":"fort-willowmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Willow Shield, split from a living post of the stockade, which gives its bearer more health and lies in the captain's grave in the last cell)"}
 {"place_id":"fort-willowmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: bog blights, the buried wardens of 4E 48, in the old cells)"}
 {"place_id":"fort-willowmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the captain of 4E 48, a bog blight, in the last cell)"}

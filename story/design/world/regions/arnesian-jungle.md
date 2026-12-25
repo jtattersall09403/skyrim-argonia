@@ -78,13 +78,13 @@ It is to be built from Ixtaxh-Thtithil-Meht in King of the Murkmire.esp (a ruin 
 
 A fort, about 120 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens: the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name; 10 people live there. It is drafted: its place files are in newworld/places/fort-thornmoth. <!-- place:fort-thornmoth -->
 
-A dozen at most man this toll station and river watch, drilling in the Legion's way. The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned. <!-- place_note:fort-thornmoth/present --> Argonian families of old Archein lines, under a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. Having no Hist, they hatch and bury in their home village. <!-- place_note:fort-thornmoth/people --> Built by the Empire to protect Thorn's saltrice trade, it passed to an ex-Archein family when the Legion left (4E 5-10). Every cart from the jungle must cross its court. <!-- place_note:fort-thornmoth/history -->
+A dozen at most guard the gate and watch the river, drilling in the Legion's way. The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned. <!-- place_note:fort-thornmoth/present --> Argonian families of old Archein lines, under a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. Having no Hist, they hatch and bury in their home village. <!-- place_note:fort-thornmoth/people --> Built by the Empire to protect Thorn's saltrice trade, it passed to an ex-Archein family when the Legion left (4E 5-10). Every cart from the jungle must cross its court. <!-- place_note:fort-thornmoth/history -->
 
-A small square fort on a hill west of Thorn, with battlemented walls and tiled towers that show over the trees. The road passes through two gates. Barracks, captain's quarters, arms store and bond house with cells surround a paved court, which has a shrine, grindstone and armour workbench. A steep way descends to the watch boat's jetty. <!-- place_note:fort-thornmoth/look --> Tolls on carts, boats and travellers from the jungle and south, shared between the Archwardens and the fort. <!-- place_note:fort-thornmoth/economy -->
+A small square fort on a hill west of Thorn, with battlemented walls and tiled towers that show over the trees. The road passes through two gates. Barracks, captain's quarters, arms store and bond house with cells surround a paved court, which has a shrine, grindstone and armour workbench. A steep way descends to the watch boat's jetty. <!-- place_note:fort-thornmoth/look --> The quartermaster sells the Legion's leftover steel to travellers, and the soldiers take bribes from smugglers who want a cart let through. <!-- place_note:fort-thornmoth/economy -->
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Imperial Workings. <!-- place_design:fort-thornmoth -->
 
-It promises the player: Blacksmith trader: the Dunmer quartermaster, selling iron and steel arms and Imperial-pattern armour left from the Legion; Grindstone: in the yard; Workbench: in the yard; Skill trainer: Block, Journeyman, the watch captain; Free bed: a bunk in the barracks once the captain trusts the player; Lesser treasure: the locked store room: confiscated moon sugar and a few smugglers' purses. <!-- place_give:fort-thornmoth/0; place_give:fort-thornmoth/1; place_give:fort-thornmoth/2; place_give:fort-thornmoth/3; place_give:fort-thornmoth/4; place_give:fort-thornmoth/5 -->
+It promises the player: Blacksmith trader: the Dunmer quartermaster, selling iron and steel arms and Imperial-pattern armour left from the Legion; Grindstone: in the yard; Workbench: in the yard; Skill trainer: Block, Journeyman, the watch captain; Free bed: a bunk in the barracks once the captain trusts the player; Lesser treasure: the locked store room: confiscated moon sugar and some silver taken from smugglers. <!-- place_give:fort-thornmoth/0; place_give:fort-thornmoth/1; place_give:fort-thornmoth/2; place_give:fort-thornmoth/3; place_give:fort-thornmoth/4; place_give:fort-thornmoth/5 -->
 
 Law: foreign law, with cells at Fort Thornmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. The gate is guarded. Bribes and smugglers make a traveller's money more at risk than their life. <!-- place_note:fort-thornmoth/dangers --> <!-- place_law:fort-thornmoth; place_danger:fort-thornmoth -->
 
@@ -255,8 +255,9 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Fort Thornmoth.**
 
-- A dozen at most man this toll station and river watch, drilling in the Legion's way. <!-- place_note:fort-thornmoth/present -->
+- A dozen at most guard the gate and watch the river, drilling in the Legion's way. <!-- place_note:fort-thornmoth/present -->
 - The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned. <!-- place_note:fort-thornmoth/present -->
+- The quartermaster sells the Legion's leftover steel to travellers, and the soldiers take bribes from smugglers who want a cart let through. <!-- place_note:fort-thornmoth/economy -->
 
 **Ovezza.**
 

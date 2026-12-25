@@ -111,7 +111,7 @@ The nearest stop is the boat stop at Gideon, 580 m away across the marsh on foot
 
 A hamlet, about 120 m across, sited on inland, of The Gideon Frontier. In 4E 201 it is inhabited, held by Gideon's poorer families and ghost-hunters, who squat below the ruined Castle Giovesse; 3 people live there. It is drafted: its place files are in newworld/places/giovesse. <!-- place:giovesse -->
 
-The squatters pay Gideon a toll for the shelter of its guards. The ruin has Empress Tavia's cell behind a rusted door, a ghost wanting its name carved on a grave-stake and digging crews who do not all come out. <!-- place_note:giovesse/present --> A Lukiul widow who grows yams and digs stone, a Nibenese ghost-hunter lodger and the old keykeeper who has the ruin's door-keys. They leave Dibella offerings on the castle stair and call on Sithis when the rise stirs. <!-- place_note:giovesse/people --> Calvus Vanin was the first lord of this Imperial ducal seat. Empress Tavia was imprisoned here from 1E 2899. It fell to ruin and is now called haunted. <!-- place_note:giovesse/history -->
+The squatters can call on Gideon's guards at the Castle Gate. The ruin has Empress Tavia's cell behind a rusted door, a ghost wanting its name carved on a grave-stake and digging crews who do not all come out. <!-- place_note:giovesse/present --> A Lukiul widow who grows yams and digs stone, a Nibenese ghost-hunter lodger and the old keykeeper who has the ruin's door-keys. They leave Dibella offerings on the castle stair and call on Sithis when the rise stirs. <!-- place_note:giovesse/people --> Calvus Vanin was the first lord of this Imperial ducal seat. Empress Tavia was imprisoned here from 1E 2899. It fell to ruin and is now called haunted. <!-- place_note:giovesse/history -->
 
 Grey, root-split walls on an old stone podium rise north-east of Gideon, with four broken corner towers and the ducal gate at the head of a stair. Below, three plank-and-reed huts stand round a common with yam beds on Castle Road, the one road from Gideon's Castle Gate. Lamps burn all night. <!-- place_note:giovesse/look --> Guiding visitors, scavenged stone and iron and eels and herbs sold at Gideon's gate. <!-- place_note:giovesse/economy -->
 
@@ -249,7 +249,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Giovesse.**
 
-- The squatters pay Gideon a toll for the shelter of its guards. <!-- place_note:giovesse/present -->
+- The squatters can call on Gideon's guards at the Castle Gate. <!-- place_note:giovesse/present -->
 - The ruin has Empress Tavia's cell behind a rusted door, a ghost wanting its name carved on a grave-stake and digging crews who do not all come out. <!-- place_note:giovesse/present -->
 - It fell to ruin and is now called haunted. <!-- place_note:giovesse/history -->
 
