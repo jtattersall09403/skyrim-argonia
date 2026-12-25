@@ -1,0 +1,7 @@
+{
+ "chat-1224-fort-thornmoth-look": {"places": ["fort-thornmoth"], "items": ["outside", "rooms", "furnishing", "main"]},
+ "chat-1224-coldbrine-marshgate": {"places": ["mine-28-m65", "outpost-29-m66"], "items": ["outside", "rooms", "furnishing", "records", "main"]},
+ "chat-1224-sparse-interiors": {"places": "all", "items": ["furnishing"]},
+ "i131-62": {"places": ["tsonac", "farm-m6-m64", "imperial-ruin-m7-m61", "gideon", "outpost-m11-m63", "outpost-m6-m66", "giovesse", "imperial-ruin-m25-m85"],
+             "items": ["people", "routines", "talk", "services", "stock", "law", "quests", "ground", "build", "doors", "lights", "life", "records", "main"]}
+}

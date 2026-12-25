@@ -320,3 +320,26 @@ def test_a_range_of_items_or_another_number_is_no_card(tmp_path):
     r = repo(tmp_path)
     sh(r, f"echo a > a && git add -A && {G} commit -qm 'Rulings on #131 items 47-56 and #131 reconciled; 131 items checked'")
     assert CM.mentioned("origin/main", r) == {}
+
+
+def test_an_ask_met_by_places_at_their_bar_is_marked_by_the_landing_that_brings_them_there(tmp_path, monkeypatch):
+    sys.path.insert(0, str(CM.ROOT / "tooling"))
+    import place_progress as P
+    monkeypatch.setattr(P, "STATE", tmp_path / "state")
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [f"{card}:landed"])
+    d = tmp_path / "docs" / "place-progress"
+    d.mkdir(parents=True)
+    (tmp_path / "docs" / "work-status.jsonl").write_text("")
+    (d / "places.json").write_text('[{"id": "a", "name": "A", "owner": [], "kit": []}, {"id": "b", "name": "B", "owner": [], "kit": []}]')
+    (tmp_path / "docs" / "place-cards.json").write_text('{"both": {"places": ["a", "b"], "items": ["rooms", "main"]}, "rooms": {"places": "all", "items": ["rooms"]}}')
+    say = lambda p, v: (d / f"{p}.json").write_text(json.dumps({"place": p, "items": {"rooms": {**v, "at": "2026-12-25T00:00:00Z"}}}))   # noqa: E731
+    say("a", {"pct": 90})
+    say("b", {"pct": 89})
+    assert CM.at_the_bar(tmp_path, "now") == []
+    say("b", {"none": True})
+    assert CM.at_the_bar(tmp_path, "now") == ["ask:rooms"]                 # neither place is on main yet
+    for p in "ab":
+        (tmp_path / "newworld" / "places" / p).mkdir(parents=True)
+        (tmp_path / "newworld" / "places" / p / "place.json").write_text("{}")
+    assert CM.at_the_bar(tmp_path, "now") == ["ask:both"] and CM.at_the_bar(tmp_path, "now") == []   # once
+    assert "a rooms 90 main 100" in (tmp_path / "docs" / "work-status.jsonl").read_text()

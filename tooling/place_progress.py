@@ -7,6 +7,7 @@ tick's reading.
     python3 tooling/place_progress.py collect [--board --out DIR]  fetch, add one row a place to the history
     python3 tooling/place_progress.py board --out DIR     write place-progress.json for the page; no row, no fetch
     python3 tooling/place_progress.py flat                what each place owes, and which figure has not moved in three rows
+    python3 tooling/place_progress.py cards               each card that is met by places reaching their bar, and what it lacks
     python3 tooling/place_progress.py show                each place's two figures and its items now
 
 The two figures (GROUPS), each the plain mean of its items, every item counting the same:
@@ -515,9 +516,26 @@ def set_items(place: str, words: list[str], by: str, src: str, now: float, root:
     return d
 
 
+def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, list[str]]]:
+    """{ask: (what shows it met, what it still lacks)} for the cards of docs/place-cards.json ({ask: {places, items}}),
+    from this copy's own figures and files alone: each named item of each place at its bar, or one the place does not have."""
+    f, out = root / "docs" / "place-cards.json", {}
+    known = {p["id"]: p for p in places(root)}
+    for ask, c in (json.loads(f.read_text()) if f.exists() else {}).items():
+        said, lacks = [], []
+        for pid in known if c["places"] == "all" else c["places"]:
+            on = {"pct": 100 if (root / (known[pid].get("stands") or f"newworld/places/{pid}/place.json")).exists() else 0}
+            its = plain(items_of(stated(pid, [root]), {}, {"main": on, "machine": {"pct": None}}, False, rooms_at_fault(pid, root, state)))
+            lacks += [f"{pid} {k} {'not known' if its[k] is None else its[k]} of {BAR[k]}" for k in c["items"]
+                      if its[k] != "none" and (its[k] is None or its[k] < BAR[k])]
+            said.append(f"{pid} " + " ".join(f"{k} {its[k]}" for k in c["items"]))
+        out[ask] = ("; ".join(said), lacks)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=["set", "collect", "board", "flat", "show"])
+    ap.add_argument("verb", choices=["set", "collect", "board", "flat", "show", "cards"])
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--by", default="")
     ap.add_argument("--from", dest="src", default="")
@@ -529,6 +547,10 @@ def main(argv=None) -> int:
             ap.error('set <place> <item>=<per cent|done|none> "<why>" ... --by "<agent>"')
         set_items(a.rest[0], a.rest[1:], a.by, a.src, now)
         print(f"docs/place-progress/{a.rest[0]}.json written; the chart reads it from this worktree at once; commit it with your work")
+        return 0
+    if a.verb == "cards":
+        for ask, (said, lacks) in cards().items():
+            print(f"ask:{ask}: " + (f"lacks {'; '.join(lacks)}" if lacks else f"met: {said}"))
         return 0
     if a.verb == "flat":
         got = read_all()

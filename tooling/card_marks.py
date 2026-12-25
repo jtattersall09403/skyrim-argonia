@@ -15,6 +15,9 @@ marked fixed the moment its fix is on main. Only the cards named are marked: nev
 `make land` refuses a change from a branch that has started cards (`work_status.py start` there, or with the branch
 as its lane) and names neither `Cures:` nor `Open:` for each that is still unfixed.
 
+An ask that is met by places reaching their bar needs no name: docs/place-cards.json says which places and items,
+and the landing that brings them there marks it with their figures (at_the_bar).
+
 A `Cards:` line only says `none - <why>`: a card on one is marked being worked on, never fixed, and land says so.
 
     card_marks.py check BASE     the lane check's rule; exit 1 with one line a card to name
@@ -402,6 +405,29 @@ def _fix_steps(card: str, cwd: Path) -> list[str]:
     return [i["id"] for i in pile["items"] if i.get("card") == card and not i.get("check")]
 
 
+def at_the_bar(cwd: Path, now: str) -> list[str]:
+    """The asks that are met by places reaching their bar (docs/place-cards.json), their fix step marked with the
+    figures as this landing puts them on main: no lane has to name them."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import place_progress
+    got = []
+    try:
+        met = {f"ask:{a}": said for a, (said, lacks) in place_progress.cards(cwd).items() if not lacks}
+    except (OSError, ValueError, KeyError) as e:
+        print(f"card marks: NOT MARKED the cards met by place figures: {type(e).__name__}: {e}", file=sys.stderr)
+        return []
+    for card, said in met.items():
+        last = {}
+        for r in _status(cwd):
+            last[r["item"]] = r.get("state")
+        steps = [s for s in _fix_steps(card, cwd) if last.get(s) != "done"]
+        with (cwd / "docs" / "work-status.jsonl").open("a") as h:
+            for s in steps:
+                h.write(json.dumps({"item": s, "state": "done", "evidence": f"the places' figures on main: {said}", "at": now}) + "\n")
+        got += [card] if steps else []
+    return got
+
+
 def ledger_rows(base: str, cwd: Path = ROOT) -> list[str]:
     """Each cure of base..HEAD into the one ledger (docs/red-lessons.jsonl, never rotated): card, cure sha, guard,
     skill, came from; a red of the shared test is closed there by its skill line (as red_lesson.py close)."""
@@ -522,6 +548,7 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
                 for s in steps:
                     h.write(json.dumps({"item": s, "state": "done", "evidence": ev, "at": now}) + "\n")
             done.append(card)
+    done += [c for c in at_the_bar(cwd, now) if c not in done]
     done += [c for c in ledger_rows(base, cwd) if c not in done]
     done += [c for c in born_fixed(base, opens, cwd) if c not in done]
     return done
