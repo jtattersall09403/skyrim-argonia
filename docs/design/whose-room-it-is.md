@@ -721,7 +721,7 @@ Sources: story/lore/topics/history-timeline.md:66; story/lore/loading-facts.json
 
 | Signature thing | Where it is seen | Held pieces |
 |---|---|---|
-| the divine's shrine or statue | any room | `StatueDibella`, `StatueDibellaFlower`, `StatueDibellaGold`, `BYOHHouseInteriorPart206ShrineDibella`, `ShrineOfZenithar`, `BYOHHouseInteriorPart191ShrineArkay`, `BYOHHouseInteriorPart193ShrineMara`, `BYOHHouseInteriorPart195ShrineZenithar` |
+| the divine's shrine or statue | any room | `StatueDibella`, `StatueDibellaFlower`, `StatueDibellaGold`, `LoadScreenShrineDibella`, `ShrineOfZenithar` |
 | banks of candles | any room | `GlazedCandles01`, `GlazedCandlesStatic`, `ImpCandelabraCandle01`, `ImpCandelabraCandle02`, `SilverCandleStick01` |
 | a lute in Dibella's house | any room | `Lute` |
 

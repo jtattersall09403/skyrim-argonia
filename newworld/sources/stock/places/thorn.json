@@ -2069,6 +2069,325 @@
     "fill:words",
     "person:thorn.0R2RRMNEVAYS2AKVX5Z1JET325"
    ]
+  },
+  {
+   "ref": "LAY85B4EA83DEPLACE",
+   "space": "Canal04",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9DC91ADA56PLACE",
+   "space": "Canal16",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal16",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.MJED5K3792JKBY9KM4JVK33CZS"
+   ]
+  },
+  {
+   "ref": "LAYAA4E44E357PLACE",
+   "space": "Canal25",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal25",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAYF7592487DBPLACE",
+   "space": "Canal25",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal25",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0"
+   ]
+  },
+  {
+   "ref": "LAY2AA84B9B87PLACE",
+   "space": "DockTavern",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAYEB7183D4AFPLACE",
+   "space": "DockTavern",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAY059C44CF38PLACE",
+   "space": "HideStore",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAY7CF986FF8EPLACE",
+   "space": "HideStore",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.HideStore",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
+   ]
+  },
+  {
+   "ref": "LAY2A9D01FFFBPLACE",
+   "space": "NineReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "thorn.household.NineReturn1b",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG"
+   ]
+  },
+  {
+   "ref": "LAY4849B0CD93PLACE",
+   "space": "NineReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.NineReturn1b",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG"
+   ]
+  },
+  {
+   "ref": "LAY630226672DPLACE",
+   "space": "SaintRorisReturn1",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
+   ]
+  },
+  {
+   "ref": "LAY6C94A10257PLACE",
+   "space": "ThornPalace",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYD0DA0151B8PLACE",
+   "space": "ThornPalace",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYD990C45C69PLACE",
+   "space": "ThornPalace",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAYE74298A672PLACE",
+   "space": "ThornPalace",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.ThornPalace",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
+   ]
+  },
+  {
+   "ref": "LAY26E3416A3EPLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY84B4E27E77PLACE",
+   "space": "TwoLanternsReturn1",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.TwoLanternsReturn1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.7EWS0SXZMTG0TMDCC5WXKXKA15"
+   ]
+  },
+  {
+   "ref": "LAY134B5679CCPLACE",
+   "space": "WestForge",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.WestForge",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ]
   }
  ],
  "loose": [
@@ -2347,7 +2666,7 @@
   {
    "id": "LAYE750347FB2PLACE",
    "space": "Nine_1",
-   "item": "HearthFires.esm:000B57",
+   "item": "Skyrim.esm:1091DA",
    "count": 1,
    "owner_faction": "thorn.household.Nine",
    "why": "laid out by the furnishing run: it shows whose room this is"

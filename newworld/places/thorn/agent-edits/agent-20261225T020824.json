@@ -1,0 +1,2690 @@
+{
+ "save_id": "agent-20261225T020824",
+ "place_id": "thorn",
+ "name": "no spot has more lights on it than Skyrim's rooms",
+ "at": "2026-12-25T02:08:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY54006D487APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY54006D487APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     -58.84,
+     85.3,
+     67.35
+    ],
+    "rot": [
+     0.04993,
+     0.0244,
+     0.13936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples of cloth, rice and dye",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY54006D487APLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY54006D487APLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     -59.64,
+     85.42,
+     67.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY3CC89A41A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3CC89A41A7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     -39.03,
+     -131.46,
+     70.66
+    ],
+    "rot": [
+     6.23868,
+     0.03328,
+     4.37688
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples of cloth, rice and dye",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY3CC89A41A7PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3CC89A41A7PLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     -38.78,
+     -132.23,
+     70.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAYA70AC001D6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA70AC001D6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     -170.99,
+     369.98,
+     47.74
+    ],
+    "rot": [
+     6.27361,
+     0.05473,
+     5.13258
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the week's best, at the height of a hand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAYA70AC001D6PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYA70AC001D6PLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     -171.33,
+     369.25,
+     48.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY1E2B6709E2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1E2B6709E2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     553.67,
+     198.31,
+     73.62
+    ],
+    "rot": [
+     0.03992,
+     6.24452,
+     1.36257
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples, a shelf to a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY1E2B6709E2PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY1E2B6709E2PLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     553.52,
+     199.1,
+     73.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY1C6565D4F8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1C6565D4F8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     -80.21,
+     372.27,
+     22.64
+    ],
+    "rot": [
+     0.04996,
+     6.25885,
+     1.04648
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the week's best, at the height of a hand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY1C6565D4F8PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY1C6565D4F8PLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     -80.6,
+     372.98,
+     22.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY120ACC662DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY120ACC662DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     -19.94,
+     -126.76,
+     70.86
+    ],
+    "rot": [
+     6.25798,
+     6.23366,
+     2.63542
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples of cloth, rice and dye",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY120ACC662DPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY120ACC662DPLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     -19.23,
+     -126.38,
+     71.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY47B329F3E3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY47B329F3E3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     564.7,
+     182.74,
+     73.72
+    ],
+    "rot": [
+     0.00493,
+     6.22784,
+     2.07542
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples, a shelf to a house",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY47B329F3E3PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY47B329F3E3PLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     565.1,
+     183.44,
+     73.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY5433173C71PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5433173C71PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "kind": "clutter",
+    "pos": [
+     -72.05,
+     -104.38,
+     67.33
+    ],
+    "rot": [
+     0.04589,
+     6.25184,
+     1.19245
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples of cloth, rice and dye",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY5433173C71PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY5433173C71PLACEL",
+    "base": "evgSIRENROOT.esm:014BB7",
+    "kind": "light",
+    "pos": [
+     -72.34,
+     -103.62,
+     67.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Here There Be Monsters - Curse of Cipactli.esp:0FA8E1 carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY64447E99C8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY64447E99C8PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     539.77,
+     -38.95,
+     276.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.81804
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MerchantHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "mending, and the lamp for it. Here: a knife, a jar with a stopper and a glove",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MerchantHall",
+   "id": "LAY64447E99C8PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY64447E99C8PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     533.69,
+     12.1,
+     273.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "MerchantHall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAYD01827F8CBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD01827F8CBPLACE",
+    "base": "Skyrim.esm:07EE01",
+    "kind": "clutter",
+    "pos": [
+     -109.75,
+     -64.02,
+     60.9
+    ],
+    "rot": [
+     5.15294,
+     5.52348,
+     3.22474
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeep",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough at the stone end, fish at the other. Here: a dish of mushrooms, a plate wiped clean with bread and flour in a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAYD01827F8CBPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYD01827F8CBPLACEL",
+    "base": "HearthFires.esm:000BC6",
+    "kind": "light",
+    "pos": [
+     -142.84,
+     -123.76,
+     44.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:07EE01 carries where the game places it",
+    "layout": "OldKeep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY2F0D0B8074PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2F0D0B8074PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     -248.15,
+     68.25,
+     57.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.81157
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeep",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the watch book is written up here. Here: a ledger, a folded map and a candle for late work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY2F0D0B8074PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY2F0D0B8074PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     -242.24,
+     66.37,
+     115.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "OldKeep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY38C32130C3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY38C32130C3PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     135.08,
+     -299.29,
+     519.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeep",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the watch, up to ten. Here: a cane taken from a thief, a candle burnt at both ends and a contract",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY38C32130C3PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY38C32130C3PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     137.53,
+     -304.99,
+     577.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "OldKeep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY3AEA76BCC2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3AEA76BCC2PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -244.48,
+     105.78,
+     57.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91647
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeep",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the watch book is written up here. Here: a ledger, a folded map and a candle for late work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY3AEA76BCC2PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3AEA76BCC2PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -244.48,
+     105.78,
+     67.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "OldKeep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY68725799EAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY68725799EAPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     119.64,
+     -324.47,
+     519.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeep",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the watch, up to ten. Here: a cane taken from a thief, a candle burnt at both ends and a contract",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeep",
+   "id": "LAY68725799EAPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY68725799EAPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     119.64,
+     -324.47,
+     529.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "OldKeep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShop",
+   "id": "LAY098C50B065PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY098C50B065PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     93.08,
+     71.95,
+     152.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ResinShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lit at dusk by whoever is last in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShop",
+   "id": "LAY098C50B065PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY098C50B065PLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     114.28,
+     65.15,
+     172.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it",
+    "layout": "ResinShop",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShop",
+   "id": "LAYB25A746AF5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB25A746AF5PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -307.33,
+     -52.73,
+     301.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.87661
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ResinShop",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ash, a candle and something the dead liked. Here: amber, a feather and a flower",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShop",
+   "id": "LAYB25A746AF5PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYB25A746AF5PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -307.33,
+     -52.73,
+     311.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ResinShop",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShopReturn1",
+   "id": "LAY4A25D677A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4A25D677A7PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     342.15,
+     -323.71,
+     14.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.16059
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ResinShopReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work, waiting to be fetched. Here: a leather strap, a candle to work by and a broken hinge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShopReturn1",
+   "id": "LAY4A25D677A7PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY4A25D677A7PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     347.99,
+     -321.62,
+     72.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "ResinShopReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShopReturn1",
+   "id": "LAY0DD48D9E06PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0DD48D9E06PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     359.56,
+     -321.68,
+     14.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93787
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ResinShopReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work, waiting to be fetched. Here: a leather strap, a candle to work by and a broken hinge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShopReturn1",
+   "id": "LAY0DD48D9E06PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY0DD48D9E06PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     359.56,
+     -321.68,
+     24.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ResinShopReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShopReturn1",
+   "id": "LAY3063DB35C8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3063DB35C8PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     313.26,
+     -322.36,
+     14.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.25871
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ResinShopReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "finished work, waiting to be fetched. Here: a leather strap, a candle to work by and a broken hinge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ResinShopReturn1",
+   "id": "LAY3063DB35C8PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3063DB35C8PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     313.26,
+     -322.36,
+     24.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ResinShopReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAY03F8A47C38PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY03F8A47C38PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     174.9,
+     -53.35,
+     56.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.44367
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Riana",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two readers, or one with a large book. Here: a reader's candle, a volume in Jel and a contract",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAY03F8A47C38PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY03F8A47C38PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     174.9,
+     -53.35,
+     66.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Riana",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAY05075CD459PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY05075CD459PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     144.06,
+     -64.52,
+     56.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.27465
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Riana",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two readers, or one with a large book. Here: a reader's candle, a volume in Jel and a contract",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAY05075CD459PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY05075CD459PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     142.83,
+     -70.6,
+     114.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "Riana",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAY1846F2A932PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1846F2A932PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     183.79,
+     -62.74,
+     56.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11952
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Riana",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two readers, or one with a large book. Here: a reader's candle, a volume in Jel and a contract",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAY1846F2A932PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY1846F2A932PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     183.79,
+     -62.74,
+     66.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Riana",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SaintRoris",
+   "id": "LAY311E09D5E6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY311E09D5E6PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     256.66,
+     -530.0,
+     21.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SaintRoris",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what visitors leave: candles, fruit, a coin. Here: a knife that was theirs, a feather and ash in a silver bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SaintRoris",
+   "id": "LAY311E09D5E6PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY311E09D5E6PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     255.35,
+     -536.06,
+     79.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "SaintRoris",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SaintRoris",
+   "id": "LAY316988D4FBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY316988D4FBPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     276.27,
+     -466.01,
+     21.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.35672
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SaintRoris",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what visitors leave: candles, fruit, a coin. Here: a knife that was theirs, a feather and ash in a silver bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SaintRoris",
+   "id": "LAY316988D4FBPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY316988D4FBPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     276.27,
+     -466.01,
+     31.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "SaintRoris",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SaintRoris",
+   "id": "LAY047B7E92FAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY047B7E92FAPLACE",
+    "base": "Skyrim.esm:05F222",
+    "kind": "clutter",
+    "pos": [
+     273.13,
+     -353.51,
+     0.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51819
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "SaintRoris",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lit at either hand of the altar",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "SaintRoris",
+   "id": "LAY047B7E92FAPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY047B7E92FAPLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     278.67,
+     -354.22,
+     83.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05F222 carries where the game places it",
+    "layout": "SaintRoris",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY51DCD28EE9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY51DCD28EE9PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     687.17,
+     249.64,
+     302.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.09174
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a clerk takes the names here. Here: a list with things struck out, a folio tied with cord and a candle for late work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY51DCD28EE9PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY51DCD28EE9PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     688.15,
+     255.77,
+     360.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY3614C47623PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3614C47623PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     728.71,
+     269.42,
+     302.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37747
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a clerk takes the names here. Here: a list with things struck out, a folio tied with cord and a candle for late work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY3614C47623PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3614C47623PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     734.86,
+     270.2,
+     360.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY15DAE2BBB6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY15DAE2BBB6PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     749.68,
+     496.22,
+     416.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung low enough to read by",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY15DAE2BBB6PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY15DAE2BBB6PLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     770.88,
+     489.42,
+     436.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY779D32758BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY779D32758BPLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     65.71,
+     -73.16,
+     416.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung low enough to read by",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY779D32758BPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY779D32758BPLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     86.91,
+     -79.96,
+     436.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY2C7E94A219PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2C7E94A219PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     698.28,
+     264.96,
+     302.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.92808
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a clerk takes the names here. Here: a list with things struck out, a folio tied with cord and a candle for late work",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY2C7E94A219PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY2C7E94A219PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     698.28,
+     264.96,
+     312.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY54F5BAD444PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY54F5BAD444PLACE",
+    "base": "King of the Murkmire.esp:0CC2AD",
+    "kind": "clutter",
+    "pos": [
+     -737.4,
+     -818.17,
+     661.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung low enough to read by",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY54F5BAD444PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY54F5BAD444PLACEL",
+    "base": "Skyrim.esm:075C32",
+    "kind": "light",
+    "pos": [
+     -716.2,
+     -824.97,
+     681.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:0CC2AD carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY681A732593PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY681A732593PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     97.44,
+     -439.73,
+     59.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08382
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ThornPalace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "families write out their claims before they are heard. Here: a contract for the lamps, a feast list and a report",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ThornPalace",
+   "id": "LAY681A732593PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY681A732593PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     104.98,
+     -388.88,
+     56.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "ThornPalace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY05F9E9E8A9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY05F9E9E8A9PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -68.85,
+     -121.7,
+     73.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47958
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "documents are received here. Here: a ledger, a candle for late work and a register",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY05F9E9E8A9PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY05F9E9E8A9PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -68.85,
+     -121.7,
+     83.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "TollClerk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY56F0CB5A3APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY56F0CB5A3APLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     -76.7,
+     -133.86,
+     73.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.45728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "documents are received here. Here: a ledger, a candle for late work and a register",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY56F0CB5A3APLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY56F0CB5A3APLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     -73.6,
+     -128.49,
+     131.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "TollClerk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY743040CE93PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY743040CE93PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -41.38,
+     -124.38,
+     73.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.42434
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "documents are received here. Here: a ledger, a candle for late work and a register",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY743040CE93PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY743040CE93PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -41.38,
+     -124.38,
+     83.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "TollClerk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYA779EA8AE4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA779EA8AE4PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     -48.68,
+     -50.23,
+     73.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.91101
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "documents are received here. Here: a ledger, a candle for late work and a register",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYA779EA8AE4PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYA779EA8AE4PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     -42.98,
+     -52.68,
+     131.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "TollClerk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerkReturn1",
+   "id": "LAY553383220FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY553383220FPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     390.68,
+     -381.4,
+     39.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69435
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerkReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tolls by year. Here: a receipt, a candle for late work and a small knife for quills",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerkReturn1",
+   "id": "LAY553383220FPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY553383220FPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     390.68,
+     -381.4,
+     49.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "TollClerkReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerkReturn1",
+   "id": "LAY5D20B75267PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5D20B75267PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     396.42,
+     -317.37,
+     14.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41796
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerkReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tolls by year. Here: a receipt, a candle for late work and a small knife for quills",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerkReturn1",
+   "id": "LAY5D20B75267PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY5D20B75267PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     396.42,
+     -317.37,
+     24.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "TollClerkReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerkReturn1",
+   "id": "LAY5F0935CC18PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5F0935CC18PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     393.83,
+     -337.47,
+     65.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.54784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerkReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tolls by year. Here: a receipt, a candle for late work and a small knife for quills",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerkReturn1",
+   "id": "LAY5F0935CC18PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY5F0935CC18PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     391.5,
+     -331.72,
+     123.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "TollClerkReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TwoLanternsReturn1",
+   "id": "LAY33C99E3A16PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY33C99E3A16PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -389.65,
+     138.67,
+     276.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6042
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanternsReturn1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sewing is done here while there is light. Here: a small lamp, a candle end and a cushion",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TwoLanternsReturn1",
+   "id": "LAY33C99E3A16PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY33C99E3A16PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -389.65,
+     138.67,
+     286.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "TwoLanternsReturn1",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T02:08:24Z"
+  }
+ ]
+}

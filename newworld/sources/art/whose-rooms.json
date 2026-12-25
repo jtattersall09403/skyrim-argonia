@@ -1599,11 +1599,8 @@
       "StatueDibella": "Skyrim.esm:08F965",
       "StatueDibellaFlower": "Skyrim.esm:092DE5",
       "StatueDibellaGold": "Skyrim.esm:08F997",
-      "BYOHHouseInteriorPart206ShrineDibella": "HearthFires.esm:000B57",
-      "ShrineOfZenithar": "Skyrim.esm:0D987B",
-      "BYOHHouseInteriorPart191ShrineArkay": "HearthFires.esm:00F3A5",
-      "BYOHHouseInteriorPart193ShrineMara": "HearthFires.esm:00F3A7",
-      "BYOHHouseInteriorPart195ShrineZenithar": "HearthFires.esm:00F3A9"
+      "LoadScreenShrineDibella": "Skyrim.esm:1091DA",
+      "ShrineOfZenithar": "Skyrim.esm:0D987B"
      }
     },
     {
