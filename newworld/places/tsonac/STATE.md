@@ -14,11 +14,13 @@ city's cells. 48 people with days, spots on the walking mesh and four patrols. Q
 **Checks.** The built place: 25 of 26 green; `plugin` waits for the world file to hold its hall and tavern music types (owed
 in `~/.argonia/state/roads-131-stale.md`). Every walked piece carries collision; windows are dark by day, lit by night.
 
-**Furnishing and dressing: 90 per cent.** 25 of 27 rooms are furnished to Skyrim's middle for their kind. Still to come: CookRow,
-the Listening Room (with its enchanting table and its Alteration book), and the market's heaviest view, 1,634 draws of 1,520
-(the stalls' knives and bowls).
-Left as it is: ElderWest's and CookRow's cooking pots, because the kit's frame over those fires has a ring and no hook; the kit
-owes a pot in it. MasonWest's grindstone, where no spot leaves room to stand.
+**Furnishing and dressing: 95 per cent.** All 27 rooms are furnished near Skyrim's middle for their kind, and the heaviest view
+outdoors is 1,634 draws, inside the budget of 1,750.
+Left as it is:
+- ElderWest and CookRow have no cooking pot over the fire: the kit's frame there has a ring and no hook, and the kit owes a pot in it.
+- The Listening Room has no enchanting table: the alcove kept for one is 1.1 m wide with cords hung on its wall, and the smallest
+  held one is 1.18 m wide.
+- Low Watch and the Wheelwright are the barest of the rooms' shells, which the kit's builder has still to bring up.
 
 **Next.** The streets' loose things, by the furnishing run; the rooms' containers' stock rows (place-stock).
 

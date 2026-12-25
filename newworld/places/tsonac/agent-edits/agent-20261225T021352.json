@@ -1,0 +1,3280 @@
+{
+ "save_id": "agent-20261225T021352",
+ "place_id": "tsonac",
+ "name": "the cook row furnished",
+ "at": "2026-12-25T02:13:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY0B75189FBDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0B75189FBDPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     549.54,
+     22.38,
+     57.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65497
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY0EF6C3C65BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0EF6C3C65BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     576.8,
+     21.85,
+     58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14044
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY0FDC73BF72PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0FDC73BF72PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     535.07,
+     41.83,
+     57.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03703
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY16BEF85E42PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY16BEF85E42PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     18.56,
+     126.88,
+     22.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.77345
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY17C87B0249PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY17C87B0249PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     602.91,
+     37.8,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06693
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY1CD0631547PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1CD0631547PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     532.91,
+     51.1,
+     58.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32285
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY21A608E593PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY21A608E593PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     533.61,
+     18.2,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67303
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY2A99A48703PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2A99A48703PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     10.19,
+     127.64,
+     20.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY3259AF2619PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3259AF2619PLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     596.0,
+     17.97,
+     57.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.49508
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY38A45EAD0BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY38A45EAD0BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     570.01,
+     56.0,
+     59.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2331
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY3D0B402876PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3D0B402876PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     481.32,
+     250.88,
+     119.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second household's tray",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY46B7A8DFC3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY46B7A8DFC3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     824.37,
+     80.3,
+     20.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.88811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY52C077DD2BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY52C077DD2BPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     582.86,
+     36.73,
+     57.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.25027
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY555BD43411PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY555BD43411PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     581.38,
+     9.11,
+     58.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.75964
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY55E2725327PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY55E2725327PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     807.19,
+     75.61,
+     20.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.37301
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY5909388406PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5909388406PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     21.95,
+     120.43,
+     20.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.01917
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY59ADDCA9E6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY59ADDCA9E6PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     563.01,
+     46.2,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.18401
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY5E97187240PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E97187240PLACE",
+    "base": "King of the Murkmire.esp:0C1E68",
+    "kind": "static",
+    "pos": [
+     804.16,
+     254.31,
+     126.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "keeps milk from turning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY601EA2DF01PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY601EA2DF01PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     810.2,
+     66.95,
+     21.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.04892
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY73A7BB877FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY73A7BB877FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     542.71,
+     35.0,
+     58.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56996
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY7468F39EB8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7468F39EB8PLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     813.28,
+     77.27,
+     20.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.60265
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY7A0CEF28CCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7A0CEF28CCPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     544.81,
+     15.4,
+     58.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35296
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY8935086AFEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8935086AFEPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     9.3,
+     135.37,
+     18.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.06042
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY8CF0121DB1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8CF0121DB1PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     615.3,
+     5.11,
+     119.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bread trays",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY8E867EF7C2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8E867EF7C2PLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     311.25,
+     8.08,
+     55.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "three aprons, never mixed up",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAY96DAEECF32PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY96DAEECF32PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     560.02,
+     28.55,
+     57.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32409
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYAD6F806942PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAD6F806942PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     534.17,
+     29.16,
+     57.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39527
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYBA01883585PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBA01883585PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     565.11,
+     17.5,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.80489
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYBBE81C5C78PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBBE81C5C78PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     594.51,
+     46.2,
+     58.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.18187
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYC093A9D352PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC093A9D352PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     7.87,
+     120.98,
+     21.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.33113
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYD05DBD0240PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD05DBD0240PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     549.71,
+     49.0,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.37743
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYE4A7CFEA95PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE4A7CFEA95PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     595.75,
+     29.56,
+     57.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.86365
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYE806AB2038PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE806AB2038PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     553.91,
+     37.1,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.08064
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYEE7EF5503BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEE7EF5503BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     818.23,
+     75.79,
+     3.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.31211
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYEF3ECE1C1BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEF3ECE1C1BPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     580.2,
+     50.48,
+     57.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.43096
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dough and a rolling stone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "CookRow",
+   "id": "LAYFEA3B84EA8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFEA3B84EA8PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     27.72,
+     250.67,
+     119.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the third household's tray",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8CF0121DB1PLACE",
+    "base": "King of the Murkmire.esp:0259F4",
+    "kind": "static",
+    "pos": [
+     608.86,
+     10.83,
+     -22.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bread trays",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3D0B402876PLACE",
+    "base": "King of the Murkmire.esp:0259F4",
+    "kind": "static",
+    "pos": [
+     487.76,
+     245.16,
+     -22.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second household's tray",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY172D06119BPLACE",
+    "base": "ArgoniaOwn.esp:0F0034",
+    "kind": "static",
+    "pos": [
+     486.1,
+     16.83,
+     99.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "spice, bought by the pinch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E97187240PLACE",
+    "base": "King of the Murkmire.esp:0C1E68",
+    "kind": "static",
+    "pos": [
+     830.86,
+     31.22,
+     115.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "keeps milk from turning",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5542E36DFPLACE",
+    "base": "Valenwood.esp:227525",
+    "kind": "clutter",
+    "pos": [
+     805.05,
+     201.01,
+     1.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB7319D56D8PLACE",
+    "base": "SolsthDungeonPack.esp:165CD5",
+    "kind": "clutter",
+    "pos": [
+     475.12,
+     238.94,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9629390C0CPLACE",
+    "base": "Skyrim.esm:0AAA35",
+    "kind": "clutter",
+    "pos": [
+     701.53,
+     243.39,
+     32.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD41D1A736BPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     646.53,
+     239.56,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY13CE763F61PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     488.88,
+     164.85,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.73535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBBC067AB84PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     476.28,
+     152.25,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.50986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY924E9E5B80PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     488.18,
+     180.25,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44689
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE921195040PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     444.08,
+     171.15,
+     71.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03919
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4D880C4259PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     457.38,
+     183.75,
+     71.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.35613
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD470A64586PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     430.08,
+     180.95,
+     71.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82237
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7FBDE7329PLACE",
+    "base": "ArgoniaOwn.esp:0F0048",
+    "kind": "static",
+    "pos": [
+     399.98,
+     168.36,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3981
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY505CB9D176PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+    "kind": "clutter",
+    "pos": [
+     454.05,
+     154.84,
+     80.17
+    ],
+    "rot": [
+     1.2241,
+     6.0389,
+     6.08298
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF03BF41BBEPLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     434.28,
+     157.85,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.68461
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE7250895D2PLACE",
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     424.48,
+     151.55,
+     71.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.53055
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7A1CE375BEPLACE",
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     472.78,
+     169.05,
+     71.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.78841
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE3AC30E454PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     245.7,
+     237.3,
+     94.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.45125
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD6F806942PLACE",
+    "base": "HearthFires.esm:003538",
+    "kind": "clutter",
+    "pos": [
+     591.02,
+     35.71,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.51687
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY21A608E593PLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     567.91,
+     22.4,
+     62.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.34017
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0FDC73BF72PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     541.31,
+     38.5,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.01316
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE806AB2038PLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     550.33,
+     24.38,
+     57.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39527
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY96DAEECF32PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     561.61,
+     35.7,
+     58.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67303
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY59ADDCA9E6PLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     556.71,
+     16.8,
+     62.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03703
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B75189FBDPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     563.59,
+     52.41,
+     57.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBA01883585PLACE",
+    "base": "Skyrim.esm:023D77",
+    "kind": "clutter",
+    "pos": [
+     571.41,
+     44.8,
+     62.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32409
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0EF6C3C65BPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     598.92,
+     19.87,
+     58.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.8964
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY52C077DD2BPLACE",
+    "base": "Skyrim.esm:023D77",
+    "kind": "clutter",
+    "pos": [
+     534.31,
+     18.2,
+     62.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65497
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY555BD43411PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     584.01,
+     48.3,
+     57.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.80489
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3259AF2619PLACE",
+    "base": "Skyrim.esm:023D77",
+    "kind": "clutter",
+    "pos": [
+     576.31,
+     14.0,
+     62.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14044
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEF3ECE1C1BPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     579.81,
+     56.7,
+     58.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.75964
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "flour, eggs and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE5C3CC6279PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     802.13,
+     29.82,
+     69.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.39864
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA9265712DDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     811.83,
+     26.45,
+     69.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.03559
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY59F41536ECPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     790.23,
+     25.62,
+     71.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC8EFE8C40PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     810.53,
+     36.82,
+     68.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.36357
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY17D08B8E28PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     789.53,
+     37.52,
+     68.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.61856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8995D0474EPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     31.99,
+     20.72,
+     72.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36717
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B763F791BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     24.38,
+     25.06,
+     69.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.02407
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA653FDA5B3PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     41.79,
+     29.12,
+     66.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27819
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA140BB4958PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     30.59,
+     30.52,
+     68.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8EBB380A63PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     24.29,
+     35.42,
+     68.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.07356
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8935086AFEPLACE",
+    "base": "Skyrim.esm:03EADD",
+    "kind": "clutter",
+    "pos": [
+     16.13,
+     127.13,
+     1.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.44905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2A99A48703PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "kind": "clutter",
+    "pos": [
+     15.46,
+     129.23,
+     19.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.78025
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5909388406PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     24.11,
+     125.96,
+     20.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12387
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16BEF85E42PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     6.24,
+     134.37,
+     22.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21205
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC093A9D352PLACE",
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     21.64,
+     135.38,
+     22.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.80687
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEE7EF5503BPLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     818.23,
+     75.79,
+     4.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.31211
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY55E2725327PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "kind": "clutter",
+    "pos": [
+     808.09,
+     74.67,
+     20.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.37301
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46B7A8DFC3PLACE",
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     824.37,
+     80.3,
+     22.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.88811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7468F39EB8PLACE",
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     824.71,
+     66.02,
+     22.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.38186
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY601EA2DF01PLACE",
+    "base": "King of the Murkmire.esp:1C1C86",
+    "kind": "clutter",
+    "pos": [
+     811.74,
+     64.57,
+     22.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.95583
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFBB7D94290PLACE",
+    "base": "Journey to Baan Malur.esp:0A91A4",
+    "kind": "clutter",
+    "pos": [
+     485.88,
+     18.14,
+     119.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.36218
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCA8407CAD5PLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     512.3,
+     15.77,
+     119.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.23482
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1B36C4FE3BPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     526.75,
+     17.5,
+     119.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.9011
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9DCAC7FC31PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     474.25,
+     13.3,
+     119.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.48272
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAY887DAF4F1FPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     460.95,
+     21.7,
+     119.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.94967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5B6AD06E1PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     460.25,
+     13.3,
+     119.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.41724
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF078C81191PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     447.65,
+     15.4,
+     119.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0864
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD3D4FBFD05PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     495.25,
+     16.1,
+     119.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.56789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, pots and a pestle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CookRow",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC217A38BE9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+    "kind": "clutter",
+    "pos": [
+     402.48,
+     163.81,
+     83.56
+    ],
+    "rot": [
+     1.21174,
+     0.35317,
+     5.86673
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookRow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "soup, bread and pie, hot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-25T02:13:52Z"
+  }
+ ]
+}

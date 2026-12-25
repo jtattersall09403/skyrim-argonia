@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T01:58:34Z",
+ "at": "2026-12-25T03:07:14Z",
  "by": "furnishing, Tsonac",
  "items": {
   "outside": {
@@ -64,9 +64,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "25 of 27 rooms at Skyrim's middle; CookRow and the Listening Room, then the market stalls",
-   "at": "2026-12-25T01:58:34Z"
+   "pct": 95,
+   "why": "all 27 rooms at Skyrim's middle and the outdoors inside its budget; two pots and an enchanting table left out",
+   "at": "2026-12-25T03:07:14Z"
   }
  }
 }

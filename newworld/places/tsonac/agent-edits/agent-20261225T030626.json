@@ -1,0 +1,2172 @@
+{
+ "save_id": "agent-20261225T030626",
+ "place_id": "tsonac",
+ "name": "the Listening Room and the mason's west house furnished",
+ "at": "2026-12-25T03:06:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY0360CF3499PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0360CF3499PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     16.1,
+     102.27,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.45995
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and folded cloths",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY0AA4743243PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0AA4743243PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     548.96,
+     279.57,
+     100.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.42749
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY16235DF9BBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY16235DF9BBPLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     543.89,
+     289.36,
+     25.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.59628
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY263EA40A9EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY263EA40A9EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     16.1,
+     121.17,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31515
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and folded cloths",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY671ABB3D2EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY671ABB3D2EPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     161.29,
+     362.84,
+     24.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.03122
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a thank gift",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY671ABB3D2EPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY671ABB3D2EPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     161.29,
+     362.84,
+     34.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ListeningRoom",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAY7103A1F054PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7103A1F054PLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     564.2,
+     144.34,
+     126.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dream cords, a knot for each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYA2300B5268PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA2300B5268PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     544.29,
+     296.46,
+     74.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.52269
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYBEF7148B60PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBEF7148B60PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     16.1,
+     84.07,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07631
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and folded cloths",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYCF293E0B56PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCF293E0B56PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     173.43,
+     362.93,
+     24.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08427
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a thank gift",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYCF293E0B56PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYCF293E0B56PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     173.43,
+     362.93,
+     34.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ListeningRoom",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYD963BBBB7BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD963BBBB7BPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     548.67,
+     304.49,
+     98.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYDD9CEE1884PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDD9CEE1884PLACE",
+    "base": "King of the Murkmire.esp:198D13",
+    "kind": "clutter",
+    "pos": [
+     63.98,
+     367.51,
+     185.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "rung softly to bring a dreamer back",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYE1ABEE5D9EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE1ABEE5D9EPLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     547.22,
+     295.46,
+     50.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74601
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYF067F22943PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF067F22943PLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     564.2,
+     56.14,
+     126.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream somebody could not say, woven",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYF649B270EDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF649B270EDPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     25.9,
+     77.07,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44736
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and folded cloths",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ListeningRoom",
+   "id": "LAYFF7805870BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFF7805870BPLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     216.96,
+     5.07,
+     55.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wet cloaks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY36674B57B9PLACE",
+    "base": "ArgoniaOwn.esp:0F0024",
+    "kind": "container",
+    "pos": [
+     407.37,
+     28.63,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "gifts left for the tree, more than the plinths can carry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7103A1F054PLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     564.2,
+     144.34,
+     163.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dream cords, a knot for each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDD9CEE1884PLACE",
+    "base": "King of the Murkmire.esp:198D13",
+    "kind": "clutter",
+    "pos": [
+     63.98,
+     367.51,
+     174.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "rung softly to bring a dreamer back",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY41D841F499PLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "static",
+    "pos": [
+     373.66,
+     346.08,
+     29.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream is written down here while it is fresh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY618326A828PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     425.79,
+     346.17,
+     0.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5AE727389CPLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     281.75,
+     355.88,
+     -0.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for those who come only to listen",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF067F22943PLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     564.2,
+     49.84,
+     135.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream somebody could not say, woven",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0002539BFFPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     550.11,
+     180.54,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil: a light is kept all night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE40E8BB4A7PLACE",
+    "base": "ArgoniaOwn.esp:0F702A",
+    "kind": "static",
+    "pos": [
+     48.76,
+     154.16,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY947009B225PLACE",
+    "base": "Skyrim.esm:05F222",
+    "kind": "clutter",
+    "pos": [
+     156.69,
+     302.4,
+     0.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY947009B225PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     151.19,
+     303.4,
+     84.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05F222 carries where the game places it",
+    "layout": "ListeningRoom",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4FD7471D46PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     99.18,
+     276.65,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY555BAFF087PLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     91.55,
+     324.11,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY49054B82C3PLACE",
+    "base": "King of the Murkmire.esp:0A3262",
+    "kind": "clutter",
+    "pos": [
+     36.75,
+     168.17,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBEF7148B60PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     16.1,
+     84.07,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07631
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and folded robes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0360CF3499PLACE",
+    "base": "ArgonianLakeHouse.esl:00000C",
+    "kind": "clutter",
+    "pos": [
+     16.1,
+     112.07,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.95774
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls and folded robes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C6F38C582PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     491.51,
+     355.91,
+     24.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.186
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a thank gift",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C6F38C582PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     491.51,
+     355.91,
+     34.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "ListeningRoom",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16235DF9BBPLACE",
+    "base": "Skyrim.esm:01AFCC",
+    "kind": "clutter",
+    "pos": [
+     545.95,
+     300.75,
+     75.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77331
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the book this room gives whoever reads it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY031407767EPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     547.01,
+     301.73,
+     26.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season, and a book on Alteration",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF86236AF62PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     548.5,
+     303.13,
+     52.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79113
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season, and a book on Alteration",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7415C6A8A2PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     547.17,
+     281.44,
+     75.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71024
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season, and a book on Alteration",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAFD3AE177BPLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     547.46,
+     298.19,
+     99.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.80215
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dreams by season, and a book on Alteration",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5CA3B99D90PLACE",
+    "base": "King of the Murkmire.esp:080CB0",
+    "kind": "clutter",
+    "pos": [
+     360.56,
+     343.12,
+     53.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19481
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it shows whose room this is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY67D4C0ECFFPLACE",
+    "base": "King of the Murkmire.esp:198D15",
+    "kind": "clutter",
+    "pos": [
+     387.74,
+     345.77,
+     57.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.28699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it shows whose room this is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFF73C2E928PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     370.16,
+     329.3,
+     61.73
+    ],
+    "rot": [
+     1.58539,
+     5.41433,
+     6.28181
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream half written, a quill and an inkwell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY73DE13E494PLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     386.96,
+     357.98,
+     58.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.49094
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream half written, a quill and an inkwell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY22CF291E14PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     382.76,
+     330.7,
+     61.39
+    ],
+    "rot": [
+     1.60556,
+     4.98699,
+     6.2595
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream half written, a quill and an inkwell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA95F65C3F6PLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     389.76,
+     327.88,
+     58.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.59568
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream half written, a quill and an inkwell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B485515D4PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     370.15,
+     358.67,
+     61.2
+    ],
+    "rot": [
+     1.60293,
+     1.27305,
+     0.04049
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream half written, a quill and an inkwell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "ListeningRoom",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF00D317BE1PLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     377.86,
+     324.38,
+     60.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02617
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ListeningRoom",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a dream half written, a quill and an inkwell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MasonWest",
+   "id": "LAY2C15BE36A9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2C15BE36A9PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     513.01,
+     366.61,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MasonWest",
+   "id": "LAY3C0AA71C9DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3C0AA71C9DPLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     50.35,
+     366.76,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MasonWest",
+   "id": "LAY8E29B542B5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8E29B542B5PLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     222.41,
+     351.16,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "MasonWest",
+   "id": "LAYBA7192BE43PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBA7192BE43PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:468B26",
+    "kind": "container",
+    "pos": [
+     318.46,
+     349.11,
+     0.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA70E0AC7A7PLACE",
+    "base": "Skyrim.esm:06E9C2",
+    "kind": "furniture",
+    "pos": [
+     319.13,
+     283.1,
+     0.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "chisels are ground here all day, and a visitor may use it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFF52D41031PLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     257.13,
+     356.89,
+     56.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C15BE36A9PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     423.28,
+     366.65,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8E29B542B5PLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     358.96,
+     356.49,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89E6904D65PLACE",
+    "base": "King of the Murkmire.esp:19DFC9",
+    "kind": "clutter",
+    "pos": [
+     237.52,
+     355.75,
+     24.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24914
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCD4947E083PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     256.38,
+     352.35,
+     24.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.06357
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8EC98E0A68PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     236.77,
+     350.0,
+     49.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.16164
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8681A805ABPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "kind": "clutter",
+    "pos": [
+     259.64,
+     356.55,
+     52.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13698
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY642D78F333PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     241.18,
+     352.3,
+     73.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10964
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY82167057DBPLACE",
+    "base": "King of the Murkmire.esp:19DFC9",
+    "kind": "clutter",
+    "pos": [
+     262.97,
+     355.83,
+     73.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.11845
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64E6017F67PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     232.58,
+     350.19,
+     99.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2338
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAY303712A52EPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     249.39,
+     353.37,
+     98.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15847
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MasonWest",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE24F9B5732PLACE",
+    "base": "King of the Murkmire.esp:0B7A9B",
+    "kind": "clutter",
+    "pos": [
+     268.09,
+     354.12,
+     98.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08923
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "MasonWest",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 2,
+   "at": "2026-12-25T03:06:26Z"
+  }
+ ]
+}

@@ -1767,6 +1767,38 @@
     "fill:words",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
+  },
+  {
+   "ref": "LAY36674B57B9PLACE",
+   "space": "ListeningRoom",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "linen to wrap goods in"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "cord to tie them"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "tsonac.household.DreamLodgings",
+   "why": "gifts left for the tree, more than the plinths can carry: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
+   ]
   }
  ],
  "loose": [
@@ -2083,6 +2115,14 @@
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
+   "id": "LAY8935086AFEPLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "why": "laid out by the furnishing run: what the basket is for"
+  },
+  {
    "id": "LAY0DC5D3776APLACE",
    "space": "ElderWest",
    "item": "King of the Murkmire.esp:0B7A9B",
@@ -2128,6 +2168,14 @@
    "item": "Skyrim.esm:01B26D",
    "count": 1,
    "owner_faction": "tsonac.household.HuntersHouse",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAY16235DF9BBPLACE",
+   "space": "ListeningRoom",
+   "item": "Skyrim.esm:01AFCC",
+   "count": 1,
+   "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: the book this room gives whoever reads it"
   },
   {
@@ -2203,9 +2251,49 @@
    "why": "laid out by the furnishing run: household"
   },
   {
+   "id": "LAY642D78F333PLACE",
+   "space": "MasonWest",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
    "id": "LAY66726971E6PLACE",
    "space": "MasonWest",
    "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY82167057DBPLACE",
+   "space": "MasonWest",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAY89E6904D65PLACE",
+   "space": "MasonWest",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAYCD4947E083PLACE",
+   "space": "MasonWest",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+   "why": "laid out by the furnishing run: household"
+  },
+  {
+   "id": "LAYE24F9B5732PLACE",
+   "space": "MasonWest",
+   "item": "King of the Murkmire.esp:0B7A9B",
    "count": 1,
    "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
    "why": "laid out by the furnishing run: household"
