@@ -86,3 +86,31 @@ def test_a_flight_of_steps_is_known_by_its_treads_not_its_name():
     """Gideon's kit names its stair flights by a hash (ARGGidFixed2fdce...): a stair is told by its treads' levels."""
     flight = np.concatenate([_box([0, i * 30, 0], [200, i * 30 + 30, 12 * (i + 1)]) for i in range(6)])
     assert seams.stepped(flight) and not seams.stepped(_box([0, 0, -20], [400, 400, 24]))
+
+
+def test_a_seam_in_deep_water_is_no_ground_seam():
+    shallow = seams.ground_line(_slab(), land, step=70, water=lambda x, y: 30.0)
+    assert len(shallow) == len(seams.ground_line(_slab(), land, step=70))   # at most 30 over the bed: reeds still dress it
+    deep = seams.ground_line(_slab(), land, step=70, water=lambda x, y: 50.0)   # over 40 only where the bed is under 10
+    assert deep and all(p[0] >= 199 for p, _, _ in deep) and len(deep) < len(shallow)
+
+
+def test_a_block_somebody_works_on_is_no_walked_edge():
+    flat = lambda x, y: 0.0   # noqa: E731
+    for size, walked in ((150, False), (400, True)):
+        T = _box([0, 0, -20], [size, size, 80])
+        assert bool(seams.edge_heights(T, seams.ground_line(T, flat, step=50), flat)) is walked
+
+
+def test_a_kits_loose_stone_is_dressing():
+    assert seams.natural("argonia/tsonac/argysaspoil.nif") and seams.natural("landscape/rocks/rock.nif")
+    assert not seams.natural("argonia/tsonac/argysapilegreat.nif")
+
+
+def test_a_wide_scatter_dresses_what_its_stones_lie_beside():
+    big = [{"id": "s", "base": "B", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}]
+    M = {"refs": big, "base_models": {"B": "t/wall.nif"}, "models": {"t/wall.nif": {"area": 1e6}}}
+    line = [((float(x), 0.0), 100.0, (0.0, 1.0)) for x in range(0, 1000, 100)]
+    assert seams.measure(M, {"s": line})[0]["share"] == 1.0
+    M["strewn"] = np.array([[x, 30.0] for x in range(0, 500, 50)])
+    assert seams.measure(M, {"s": line})[0]["share"] == 0.4   # the stones end at 450; the point at 500 is within reach

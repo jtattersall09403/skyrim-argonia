@@ -31,6 +31,8 @@ STRUCT_AREA = 4 * 4900.0   # a footprint of 4 m2 or more is a structure, smaller
 MIN_SEAM = 7 * 70.0   # a seam under 7 m is not judged
 MAX_BARE = 0.25       # the share of a seam left bare that fails (place-grounds; set again from a proved stretch)
 NATURAL = ("landscape/", "plants/", "clutter/", "trees/")   # a model of the land itself (rock piles, boulders, plants, logs) is dressing at any size
+LOOSE = ("chips", "spoil", "litter")   # a kit's own heaps and scatters of broken stone: dressing too, by the word in the model's file
+DEEP = 40.0           # a seam under more water than this has no ground a player sees meet it (place-grounds, The seams)
 
 
 def structures(M: dict) -> set[str]:
@@ -42,11 +44,16 @@ def structures(M: dict) -> set[str]:
         if r.get("kind") in ("marker", "light", "door"):
             continue
         name = (bm.get(r.get("base")) or "").replace("\\", "/").lower()
-        if name.startswith(NATURAL) or any(f"/{n}" in name for n in NATURAL):
+        if natural(name):
             continue
         if float((models.get(bm.get(r.get("base")) or "") or {}).get("area") or 0) >= STRUCT_AREA:
             out.add(r["id"])
     return out
+
+
+def natural(name: str) -> bool:
+    """A model (its path, lower case, forward slashes) that is dressing whatever its size: of the land, or loose stone."""
+    return name.startswith(NATURAL) or any(f"/{n}" in name for n in NATURAL) or loose(name)
 
 
 def _seg(p, a, b) -> float:
@@ -114,12 +121,14 @@ def _top_over(T: np.ndarray, Q: np.ndarray) -> np.ndarray:
     return out
 
 
-def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | None = None) -> list:
+def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | None = None,
+                water=None) -> list:
     """Where a piece's mesh (world triangles T) meets the land (ground: x, y -> height or None), as Bethesda's and
     the kit's slabs, stairs and aprons carry on under the ground past it: the line each triangle crosses the land on,
     kept where the land lies open half a metre and a metre and a half out from it, cut in lengths of at most `step`, ordered round the
     piece. `others`: the world triangles of the built pieces round it; a stretch where one of them shows over the land
-    within REACH out of the line butts on that piece, with no land to dress, and is left out. Rows (point, its length,
+    within REACH out of the line butts on that piece, with no land to dress, and is left out; `water` (x, y -> level or None): so is one
+    under more than DEEP of water. Rows (point, its length,
     the outward normal in plan), as `walk` gives for an outline."""
     T = np.asarray(T, float).reshape(-1, 3, 3)
     if not len(T):
@@ -169,6 +178,8 @@ def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | 
             keep &= np.isnan(top) | (top <= g + SHOWS)
     out = [((float(P[k, 0]), float(P[k, 1])), rows[k][1], tuple(float(v) for v in (N[k] if outs[0][k] else -N[k])))
            for k in np.nonzero(keep)[0]]
+    if water is not None:
+        out = [r for r in out if not _under(water(*r[0]), ground(*r[0]))]
     out.sort(key=lambda r: math.atan2(r[0][1] - centre[1], r[0][0] - centre[0]))
     return out
 
@@ -176,8 +187,26 @@ def ground_line(T: np.ndarray, ground, step: float = STEP, others: np.ndarray | 
 PROUD = 16.0          # a walked edge standing more than this over the land is a step nobody built: the kit's own stair
                       # rises 12.4 a tread (Giovesse's treads at 1100.5 and 1112.9), and its court stood 24 proud
 WALL_FACE = 120.0     # a top higher than this over the land is a wall or a plinth, not a walked edge
+BLOCK = (210.0, 64.0)   # a piece under 3 m across that stands higher than this is a block somebody works on, never a floor
 INSET = 6.0           # the piece's top read this far inside its seam, the land this far outside it
 STAIRS = ("stair", "step", "tread", "ramp", "scarp", "scree", "bank", "rubble", "mound")   # risers and banks are meant
+
+
+def _under(level, bed) -> bool:
+    return level is not None and bed is not None and level - bed > DEEP
+
+
+def loose(name: str | None) -> bool:
+    """A kit's own heap or scatter of broken stone, by its model's file name."""
+    return any(w in str(name or "").replace("\\", "/").lower().rsplit("/", 1)[-1] for w in LOOSE)
+
+
+def strewn(pieces: list[dict]) -> np.ndarray:
+    """The points in plan where a kit's loose stone lies (every corner of its real triangles): a scatter tens of metres
+    wide dresses what its stones lie beside, never its middle."""
+    from tools.places.look import rays
+    got = [rays.world_tris(p).reshape(-1, 3)[:, :2] for p in pieces if p.get("model") and loose(p["model"])]
+    return np.concatenate(got) if got else np.zeros((0, 2))
 
 
 def edge_heights(T: np.ndarray, rows: list, ground) -> list[float]:
@@ -189,7 +218,8 @@ def edge_heights(T: np.ndarray, rows: list, ground) -> list[float]:
     if not len(V) or not rows:
         return []
     mid = ground(*(float(v) for v in V[:, :2].mean(0)))
-    if mid is None or V[:, 2].max() - mid > WALL_FACE or stepped(T):
+    if mid is None or V[:, 2].max() - mid > WALL_FACE or stepped(T) or \
+            (float(np.ptp(V[:, :2], 0).min()) < BLOCK[0] and V[:, 2].max() - mid > BLOCK[1]):
         return []
     out = []
     for p, _L, n in rows:
@@ -280,6 +310,13 @@ def measure(M: dict, lines: dict | None = None) -> list[dict]:
     dressing = [(r["pos"][:2], half_width(fp[r["id"]], r)) for r in refs if r["id"] not in big and r.get("kind") != "door"]
     doors = [r["pos"][:2] for r in refs if r.get("kind") == "door"]
     walks = [p.get("points") or [] for p in M.get("paths") or []]
+    stones = M.get("strewn")
+    if stones is not None and len(stones):
+        from scipy.spatial import cKDTree
+        near = cKDTree(stones)
+        lies = lambda p: near.query(p[:2], distance_upper_bound=REACH)[0] <= REACH   # noqa: E731
+    else:
+        lies = lambda p: False   # noqa: E731
     out = []
     for r in refs:
         if r["id"] not in big or r.get("kind") == "door":
@@ -295,7 +332,7 @@ def measure(M: dict, lines: dict | None = None) -> list[dict]:
                 pts += list(walk(W, doors, walks))
         for p, seg, _n in pts:
             seam += seg
-            if not any(math.dist(p, d) <= REACH + w for d, w in dressing):
+            if not any(math.dist(p, d) <= REACH + w for d, w in dressing) and not lies(p):
                 bare += seg
         if seam >= MIN_SEAM:
             out.append({"ref": r["id"], "model": bm.get(r.get("base")), "seam_m": round(seam / 70, 1),
@@ -346,9 +383,10 @@ def lines_and_heights(pid: str, M: dict) -> tuple[dict, dict]:
     built = [p for p in sc.pieces if p["id"] in big and p.get("model")]
     walls = [p for p in built if p.get("kind") in ("static", "building")]
     lines, heights = {}, {}
+    M["strewn"] = strewn(sc.pieces)   # for measure
     for p in built:
         T = rays.world_tris(p)
-        lines[p["id"]] = ground_line(T, sc.ground.height, others=neighbours(p, walls))
+        lines[p["id"]] = ground_line(T, sc.ground.height, others=neighbours(p, walls), water=sc.ground.water)
         heights[p["id"]] = edge_heights(T, lines[p["id"]], sc.ground.height)
     return lines, heights
 

@@ -2699,7 +2699,7 @@ def _source_scale(base: str) -> float:
 def _edge(sc, pos, o, sess) -> list[dict]:
     """`edge <structure> --side n|e|s|w | --from x,y --to x,y --palette <groups|form keys> --every <m> --why "<why>"`:
     one run of dressing along one stretch of the structure's seam (tools/places/look/edge.py)."""
-    from tools.places import settle
+    from tools.places import seams, settle
     from tools.places.look import edge
     if sc.space != "exterior":
         raise ValueError("edge dresses a structure's foot on the ground: outside only")
@@ -2710,7 +2710,8 @@ def _edge(sc, pos, o, sess) -> list[dict]:
             sc.walks = [p.get("points") or [] for p in _j.loads((placemap.MAPS / f"{sc.place_id}.json").read_text()).get("paths") or []]
         except (OSError, ValueError):
             sc.walks = []
-    hard = [p for p in sc.pieces if p.get("model") and p.get("kind") not in ("light", "marker", "other", "actor")]
+    hard = [p for p in sc.pieces if p.get("model") and p.get("kind") not in ("light", "marker", "other", "actor")
+            and not seams.loose(p["model"])]   # a stone or a tuft among strewn chips cuts nothing a player sees
 
     def place_one(base, x, y, rot, scale):
         return _place(sc, [base, f"{x:.2f},{y:.2f}"], {"above": 0, "on": "ground", "rot": rot, "scale": scale,

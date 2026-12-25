@@ -167,7 +167,10 @@ def unseen_by_a_stranger(export: Path) -> list[str]:
             return [f"staged from {len(drafts)} of its checkout's drafts: its readings cannot be found"]
         export = drafts[0]
     got = subprocess.run([sys.executable, str(root / "tools" / "handover.py"), "check", str(export.resolve())], capture_output=True, text=True)
-    return [] if got.returncode == 0 else (got.stdout or got.stderr).strip().splitlines()
+    from tools.places.kit_provisional import without_the_walk
+    stops, walk = without_the_walk((got.stdout or got.stderr).strip().splitlines())
+    print("\n".join(walk))
+    return [] if got.returncode == 0 else stops or walk or ["the kit's own check failed and said nothing"]
 
 
 def rooms_unsound(export: Path, draft: Path | None, names: list[str], namespace: str) -> list[str]:

@@ -107,6 +107,19 @@ OUTSIDE = "exterior"
 PICTURE = r"\S+\.(jpg|png): (broken|basic|no stranger has read it)|in no picture: "     # what the lead's order can take in as owed
 
 
+STOPS = PICTURE + r"|room in no picture: |no pictures: |material: |bare: |cost: |no \S+ cost\.json"     # every line of the kit's check that stops it
+
+
+def without_the_walk(lines: list[str]) -> tuple[list[str], list[str]]:
+    """(what stops a hand-over, the walk's own lines) of the kit's `handover.py check`, which prints its walk first, to
+    look at and never a gate (the kit's `handover.walk`), and then what stops it, a line each."""
+    import re
+    if not lines or not lines[0].startswith("the walk"):
+        return lines, []
+    n = next((i for i, x in enumerate(lines) if re.match(STOPS, x)), len(lines))
+    return lines[n:], lines[:n]
+
+
 def owed(bad: list[str], order: str) -> tuple[list[str], list[str]]:
     """(the pictures an outside may be taken in with, owed; what stops it still) under the lead's dated order. Its cost,
     collision, doors, sheets and spaces are never owed: a picture alone is."""

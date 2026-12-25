@@ -94,7 +94,7 @@ def foot_points(sc, rid: str, step: float, walks) -> list:
         from tools.places.look import rays
         built = [q for q in sc.pieces if q.get("model") and q.get("kind") in ("static", "building") and not small(q)]
         got = seams.clear_of(seams.thin(seams.ground_line(rays.world_tris(p), sc.ground.height, step,
-                                                          others=seams.neighbours(p, built)), step), doors, walks)
+                                                          others=seams.neighbours(p, built), water=getattr(sc.ground, "water", None)), step), doors, walks)
         if got:
             return got
     out = []
@@ -125,10 +125,12 @@ def run(sc, pos, o, sess, place_one, clear) -> list[dict]:
             if q["id"] not in big and q.get("kind") not in ("door", "marker", "light") and small(q)]
     width = {pt: half(q) for q in sc.pieces if q["id"] not in big and q.get("kind") not in ("door", "marker", "light")
              and small(q) for pt in [tuple(q["m"][i][3] for i in (0, 1))]}
+    stones = seams.strewn([q for q in sc.pieces if q["id"] != rid])
     laid, refused, skipped, ops = [], [], 0, []
     for p, _seg, n in pts:
         x, y = p[0] + n[0] * OFFSET, p[1] + n[1] * OFFSET
-        if any(math.dist(p, q) <= seams.REACH + width.get(q, 0.0) or math.dist((x, y), q) < SPACING / 2 for q in near):
+        if any(math.dist(p, q) <= seams.REACH + width.get(q, 0.0) or math.dist((x, y), q) < SPACING / 2 for q in near) or \
+                (len(stones) and float(((stones - p[:2]) ** 2).sum(1).min()) <= seams.REACH ** 2):
             skipped += 1   # dressed as the seams check counts it (a piece within its reach of the seam), or taken
             continue
         why, done = "", False
@@ -170,7 +172,7 @@ def small(q) -> bool:
     """Dressing: a rock pile, boulder or plant at any size (as the seams check counts it), else a piece under 4 m2."""
     from tools.places import shape
     name = str(q.get("model") or "").replace("\\", "/").lower()
-    if name.startswith(seams.NATURAL) or any(f"/{n}" in name for n in seams.NATURAL):
+    if seams.natural(name):
         return True
     S = shape.posed(q)
     return float((S.hi[0] - S.lo[0]) * (S.hi[1] - S.lo[1])) < seams.STRUCT_AREA

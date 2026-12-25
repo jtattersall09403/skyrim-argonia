@@ -75,6 +75,14 @@ def test_an_outside_goes_in_with_pictures_owed_by_the_leads_dated_order_alone(tm
         raise AssertionError(order)
 
 
+def test_the_kits_walk_is_looked_at_and_never_stops_an_intake():
+    walk = ["the walk, each line to look at: cure what a player meets, and leave what is meant", "a solid hangs in the way: X, 14 walked points",
+            "98,450 walked points from 14 standing points and doors, 1 faults", "in Hall: 818 walked points from 10 standing points and doors, 0 faults"]
+    stops = ["a/p04.jpg: broken: a slit", "cost: triangles over"]
+    assert P.without_the_walk(walk + stops) == (stops, walk)
+    assert P.without_the_walk(stops) == (stops, []) and P.without_the_walk(walk) == ([], walk)
+
+
 def test_an_outsides_mark_stands_in_its_place_file_and_stops_an_update(tmp_path):
     f = tmp_path / "newworld/places/x/place.json"
     f.parent.mkdir(parents=True)
