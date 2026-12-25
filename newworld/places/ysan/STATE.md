@@ -13,11 +13,12 @@
   sleepers are the furniture; from straight behind, the head is a spiked round mass; few joints show inside its mouth;
   the haulway's bed wants paint to its edge; the store's basket of nets was left out.
   From the one inspector sitting of rooms and yards (2026-12-25), cured: the hall's doorway had no floor drawn (since kit b2235483), the mason's mat
-  cut by the stone under it, the cook fire had no logs. Left: sand over the edge of the head's boards, the kit's mat under the stones of its
+  cut by the stone under it. Left: the cook fire shows no logs (Skyrim's own small cooking flame: the log fire is taller than its pot); sand over the edge of the head's boards, the kit's mat under the stones of its
   mouth, two empty crates alike on the jetty, the haulway's end short of the pier.
 - **Quest 7**: marker.mn07.ysan-jetty at the jetty's end, npc.mn07.ysan-diver by the cords, zone.mn07.ysan at the shore end; all in.
 - **Walking mesh**: with the kit's three cured solids (b2235483) all 54 spots of the seven people are on the mesh the arrival reaches; the road reaches the jetty's shore end, its outer end, the palm and the lid; the hall is walked from its street door to under the hatch.
 - **Idles and sounds**: 13 idle markers (Skyrim's measure for seven people is 11) and three point sounds: embers in the kiln, water at the jetty's steps and end.
+- **Country** (25 Dec): no creature, critter or harvest plant of the world stands on its cells; the three road boulders on lowered ground stay sunk 36 units or more; no openpad row, since the bare circle's open country is the boats' water (680 of 684 samples).
 - **Next**: the owner's studio look. Talk is written, linted and on main.
 - **For quests not yet written**: Oleeta is the Chainbreakers' keeper; the buyer stands on the jetty from 15:00 to 18:00.
 - **Decisions**: no signs, no guard; the shop's list has T1 goods at the place's band P1; the reward band is D2 T2.
