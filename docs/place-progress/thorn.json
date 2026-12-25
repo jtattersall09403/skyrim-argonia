@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-25T23:13:51Z",
+ "at": "2026-12-25T23:46:20Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -14,9 +14,9 @@
    "at": "2026-12-25T22:45:28Z"
   },
   "furnishing": {
-   "pct": 85,
-   "why": "83 of 87 rooms at Skyrim's figure for their kind; batch 13: 6 of its 12 rooms run, 5 clear; Canal23 to place",
-   "at": "2026-12-25T23:13:51Z"
+   "pct": 87,
+   "why": "85 of 87 rooms at Skyrim's figure for their kind; TwoLanternsReturn1 and TearFactors_1 being placed again, the divers' house and the house for sale at their first placing",
+   "at": "2026-12-25T23:46:20Z"
   },
   "people": {
    "pct": 100,
