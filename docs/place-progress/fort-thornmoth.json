@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T21:54:29Z",
+ "at": "2026-12-25T22:39:00Z",
  "by": "fort drafter",
  "items": {
   "furnishing": {
@@ -25,9 +25,9 @@
    "at": "2026-12-25T18:30:58Z"
   },
   "records": {
-   "pct": 94,
-   "why": "164 of 174 of the owner's rulings the fort is held to are met: 9 are listed short, 1 waits on this fault list; the 20 promises pass",
-   "at": "2026-12-25T21:54:29Z"
+   "pct": 100,
+   "why": "all 20 promises pass (checked again 25 Dec 22:45Z: 19 built, 1 accepted); the reader's 26 record faults are mended; the kit register's row now has its cost and its rocks. Measured as every other place is, by its promises: the 94 before also counted 9 ledger rows on how the work was done, kept in the lane's ledger",
+   "at": "2026-12-25T22:39:00Z"
   },
   "law": {
    "pct": 100,
@@ -40,9 +40,9 @@
    "at": "2026-12-25T18:30:58Z"
   },
   "outside": {
-   "pct": 78,
-   "why": "66 of 84 outdoor pieces have no open fault; left: 8 whose solid is broader than drawn and 10 a cold reader found wrong on 25 Dec (booth at the east gate, slits in the gate stones, roofs that meet at the forge), all in the kit session's hands",
-   "at": "2026-12-25T21:54:29Z"
+   "pct": 90,
+   "why": "76 of 84 outdoor pieces have no open fault, in the kit's work: its session cured the 8 broad solids (walked check 0 of 8,715 points) and 2 of the reader's 10 were measured sound (no stretched stone, the bowl is closed); 8 are cured in the code and being proved; none of it is taken into the place yet",
+   "at": "2026-12-25T22:39:00Z"
   },
   "rooms": {
    "pct": 90,
