@@ -39,9 +39,8 @@ def test_stack_lays_quest_markers_off():
 
 def test_cities_are_the_major_cities():
     cities = json.loads((REPO / "newworld" / "sources" / "map" / "cities_on_map.json").read_text())["cities"]
-    rows = [r for f in (REPO / "newworld" / "sources" / "research" / "places").glob("*.json")
-            for r in json.loads(f.read_text())["records"]]
-    major = {r["id"] for r in rows if r.get("importance") == 5 and (r.get("population") or 0) >= 60}
+    from tools.newworld import place_record
+    major = {i for i, r in place_record.records().items() if r.get("importance") == 5 and (place_record.population(r) or 0) >= 60}
     assert sorted(cities) == sorted(major) and len(cities) == 8
 
 

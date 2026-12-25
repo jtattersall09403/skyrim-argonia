@@ -58,3 +58,5 @@ tools/register.py
 tools/terrain_delta.py
 # the folder a region's rewrite session writes on its own branch (docs/briefs/minor-places-rewrite.md), never on main
 newworld/rewrite/
+# the kit repository's own export tool, run in its checkout (place-kit-intake)
+tools/export.py

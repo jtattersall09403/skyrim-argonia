@@ -126,6 +126,8 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
                "ecology-patch stage's" for f in ("tools/newworld/rebuild.py", "tools/newworld/ecology/waylay.py")},
             ("readback", "tools/places/worldparts.py"): "the read-back's places group alone calls it, and the stage's "
             "read-back leaves that group out",
+            **{(n, "tools/places/kit_intake.py"): "roadkit.lay calls painted alone, which refuses an export with an unpainted sheet "
+               "and shapes no row" for n in ("road-levels", "road-kit", "road-verge")},
             **{(n, "tools/newworld/looks.py"): "the stage calls atmosphere.py's classes and database rows; the looks are built by its "
                "build_spec alone, which the atmosphere stage runs" for n in ("db", "db-water", "mist")},
             **{(n, "tools/newworld/keyed.py"): "it ends the tool's key with the build key and changes nothing the tool writes"
