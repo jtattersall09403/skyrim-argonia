@@ -41,7 +41,7 @@ row is owed.
 1. **A row for all of the ground.** `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
    trades on it; the kit's zones are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
    No ground is bare by its use: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
-2. **`why`**: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
+2. **`why`**, from [how Skyrim's streets are dressed](references/skyrims-streets.md) and its people: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
 3. **`defaults`**: the `palette` (the city's own pieces by word, `tools/places/placing/palettes_outdoors.json`), `"fronts": true` and the `growth`.
 4. **`growth` fills the view.** Most of the dressing seen in a Skyrim street is plants: trees in courts and at a pavement's edge, creepers on blank walls and piers, ferns
    at a wall's foot. It is said for the whole place and changed in a row where a space differs: `climb` (share of blank wall

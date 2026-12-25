@@ -66,7 +66,7 @@ source's display pieces.
    build meshes the room afresh from its collision, which can drop the maker's stair to a loft and leave the loft's
    sleepers on an island. The build's note names each piece off it (`the source's navmesh misses ...`); move it back
    on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. Stair heads and feet,
-   doorways, arrivals, a door's swing, a bed's or seat's use and a chest's lid and opening side are kept clear by the
+   doorways, arrivals, a door's swing, a bed's pillow end, a bed's or seat's use and a chest's lid and opening side are kept clear by the
    placing verbs themselves (`place-look`, Placing a thing).
 8. **Check.** `python -m tools.places interiors <place> check --space <room> [--session]` says every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through

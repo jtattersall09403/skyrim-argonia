@@ -200,9 +200,6 @@ a trader sells first what the place itself makes, and each household keeps the t
 - A spare of a key, for the player to find and use, is a container ref's `spare_key` on its row in the place's
   `refs.jsonl`: {"space", "ref"} of the locked container or hand-keyed door it opens, or {"room"} whose way-in doors it opens. The build
   puts a second copy of that key in the container; the keeper's own copy stays with the keeper.
-- A house the player can buy is a row of the place's `homes.jsonl`: the empty room, the seller, the price, the key's name
-  and three lines (`tools/places/homes.py` lists the fields). The build locks its street doors to the key and gives the
-  seller the talk that takes the gold and hands the key over. Nobody of the place lives in the room.
 - A written paper that lies in a container (a looter's note, a list) is the container ref's `note` {name, text} on its
   row in the place's `refs.jsonl`, added with the ref; the build makes the paper and puts it in.
 - The owner is a person, a household or a faction, so that taking it is stealing. Only bodies, the wild and the

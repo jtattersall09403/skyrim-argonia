@@ -11,7 +11,7 @@ the call and its last line says the one thing to do; the same call then goes on 
     place     every room in one run, by relation, into the place files (--dry: worked out and measured, nothing written)
     follow    what follows every written run: stock rows, lamps, things that would fall or hang on nothing, empty shelves, beds, the programme
     count     the rooms measured again: each at nine tenths of Skyrim's middle, or named with what to add; the place's figure stated
-    ground    every street and space has a row in newworld/places/<place>/outdoors.json that a run can fill, none bare by its use
+    ground    every street and space has a row in newworld/places/<place>/outdoors.json, none bare by its use; a thin row stops here beside Skyrim's number for it
     streets   every space filled in one run, and what follows it: written, its casks and chests stocked, its sellers behind their stalls
     view      a walker's look along each street and space against Skyrim's own; the figure stated
     check     the place's own check, and each list kept where the next run will find it
@@ -416,12 +416,58 @@ def grounds_wrong(table: dict) -> list:
     return out
 
 
+def grounds_thin(table: dict, space: dict) -> list:
+    """What the outdoor list asks for too little of, before anything is placed. `space`: {a row's name: {want: the things Skyrim sets down on so much ground
+    of its kind, stands: those there already, asked: those its own sets and things come to, homes: how many houses open on it}}."""
+    out, usual = [], table.get("defaults") or {}
+    for r in table.get("spaces") or []:
+        name = r.get("space") or "/".join(r.get("zones") or ["?"])
+        if r.get("bare"):
+            continue
+        q = space.get(name) or {}
+        grown = r.get("growth", usual.get("growth")) or {}
+        if not (grown.get("climb") and grown.get("foot")):
+            out.append(f"{name}: `growth` says no `climb` or no `foot`; plants are most of what is seen in a street of Skyrim's")
+        if not (r.get("sets") or r.get("things") or q.get("homes") and r.get("fronts", usual.get("fronts"))):
+            out.append(f"{name}: nothing in it says whose it is; ask for a set of the people who use it")
+        short = q.get("want", 0) - q.get("stands", 0) - q.get("asked", 0)
+        if short > 1 and not r.get("goods", usual.get("goods")):
+            out.append(f"{name}: thin by about {round(short)} things of the {round(q['want'])} such ground of Skyrim's has; ask for more sets, or give the place its common `goods`")
+    return out
+
+
+def grounds_measured(place: str, table: dict) -> dict:
+    """Each row's ground beside Skyrim's, for `grounds_thin` and its author."""
+    from tools.places import layout
+    from tools.places.placing import compose, goods, outdoors
+    from tools.places.placing.street_life import STOOD
+    site, sets, out = layout.kit_site(place), compose.sets(), {}
+    zones = outdoors.zones_of(Path(site["dir"]))
+    for r in table.get("spaces") or []:
+        if r.get("bare"):
+            continue
+        name = r.get("space") or "/".join(r.get("zones") or ["?"])
+        area, rate = outdoors.outline_of(r, zones), STOOD["street" if r.get("street") else "space"]
+        asked = [q if isinstance(q, str) else q.get("set") for q in [*(r.get("sets") or []), *(r.get("things") or [])]]
+        out[name] = dict(area=round(area.area), want=rate["things"] * area.area / 100, opens=rate["opens"] * area.area / 100, stands=goods.standing(place, area, name),
+                         asked=sum(goods.size(sets[k]) for k in (str(q).split("@")[0] for q in asked) if k in sets), homes=len(list(outdoors.homes_in(r, place, site))))
+    return out
+
+
 def do_ground(a) -> int:
     f = ROOT / "newworld/places" / a.place / "outdoors.json"
     if not f.exists():
         tool("tools.places.placing", "stretches", a.place)
         return said("ground", f"write {f}: a row for each street stretch told above and each of the kit's zones (skill place-grounds, Placing)")
-    if bad := grounds_wrong(json.loads(f.read_text())):
+    table = json.loads(f.read_text())
+    bad = grounds_wrong(table)
+    if not bad:
+        space = grounds_measured(a.place, table)
+        for name, q in space.items():
+            print(f"  {name}: {q['area']} m2, {q['homes']} doors; such ground of Skyrim's has {q['want']:.0f} things set down, {q['opens']:.0f} of them open; "
+                  f"{q['stands']} stand there, its own sets ask for {q['asked']:.0f}")
+        bad = grounds_thin(table, space)
+    if bad:
         print("\n".join(f"  {q}" for q in bad))
         return said("ground", f"cure the {len(bad)} rows told above in {f}")
     return 0

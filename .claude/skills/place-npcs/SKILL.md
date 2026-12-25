@@ -348,6 +348,10 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    In the game the walk speaks to each at their hours, from the door, and opens the menu five times: the sale or
    service topic shows every time (`place-walk`).
 
+**A house for sale** is a service of its seller's: a row of the place's `homes.jsonl` with the empty room, the seller, the price, the key's name
+and three lines (`tools/places/homes.py` lists the fields). The build locks its street doors to the key and gives the
+seller the talk that takes the gold and hands the key over. Nobody of the place lives in the room.
+
 ## Indoors by kind of place
 
 Buildings are worth entering because people work and live in them. Skyrim's measure is in

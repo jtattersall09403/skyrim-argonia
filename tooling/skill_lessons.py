@@ -363,6 +363,11 @@ def routes(skills: Path | None = None) -> list[str]:
         for ref, sec in re.findall(r"`?((?:place|quest|world|owner)-[a-z-]+)`?, ([A-Z][A-Za-z' ]{3,60}?)(?=[).;:]|,| \()", t):
             if ref in heads and not any(h.lstrip("0123456789. ").startswith(sec.strip().lower()) for h in heads[ref]):
                 bad.append(f"{n}: routes to {ref}, '{sec.strip()}', which has no such section")
+    ledger = skills.parent.parent / "docs/fault-classes.jsonl"      # a fault class says the page and the part its cure stands in
+    for r in (json.loads(x) for x in ledger.read_text().splitlines() if x.strip()) if ledger.exists() else ():
+        for page, sec in re.findall(r"(references/[\w-]+\.md), ([A-Z][\w' ,]+)", r.get("section") or ""):
+            if not any(sec.strip().lower() in f.read_text().lower() for f in skills.glob(f"*/{page}")):
+                bad.append(f"fault class '{r['class']}': {page} has no part '{sec.strip()}'")
     return sorted(set(bad))
 
 

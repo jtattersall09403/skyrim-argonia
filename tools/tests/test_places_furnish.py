@@ -61,6 +61,17 @@ def test_no_ground_is_bare_by_its_use():
     assert not N.grounds_wrong({"defaults": {"growth": {"foot": 0.3}}, "spaces": [dict(space="lane", why="the potters' way home")]})
 
 
+def test_a_thin_street_is_refused_before_it_is_placed():
+    grown = dict(climb=0.4, foot=0.8)
+    space = dict(lane=dict(want=20, stands=2, asked=6, homes=0))
+    thin = lambda row, **usual: N.grounds_thin(dict(defaults=usual, spaces=[dict(space="lane", **row)]), space)   # noqa: E731
+    assert "thin by about 12 things of the 20" in thin(dict(sets=["cargo"]), growth=grown)[0]
+    assert thin(dict(sets=["cargo"]), growth=grown, goods=dict(casks=1)) == []
+    assert "whose it is" in thin({}, growth=grown, goods=dict(casks=1))[0]
+    assert "climb" in thin(dict(sets=["cargo"]), goods=dict(casks=1))[0]
+    assert thin(dict(bare=True, of="another")) == []
+
+
 def test_the_sample_is_one_in_eight_and_three_at_the_least_and_the_same_each_time():
     rooms = [f"r{k}" for k in range(61)]
     assert len(N.sample_of("gideon", rooms)) == 8 and N.sample_of("gideon", rooms) == N.sample_of("gideon", rooms[::-1])

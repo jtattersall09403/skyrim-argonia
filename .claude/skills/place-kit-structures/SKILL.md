@@ -155,7 +155,7 @@ Take a still after each course from one fixed three-quarter camera (`look <place
 --clear`). Stills shown to people are lit `--clear` (a clear midday: blue sky, high sun), never stretched; it is the
 studio's presentation light, and the game's light is judged in the game. The studio draws no shadows (its lighting,
 "No shadows"), so a doorway recess shows as lit stone, not dark: say so beside the still, never darken it by hand.
-A still that goes to anyone is shot `--clean` (`place-look`, Stills for the owner).
+A still that goes to anyone is shot `--clean` (`place-look`, A still the owner may see).
 
 The stills of one pass are taken in one call, on one sheet (`place-look`, Many stills and one sheet).
 

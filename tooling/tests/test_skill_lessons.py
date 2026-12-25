@@ -55,7 +55,12 @@ def test_the_skills_are_one_routed_system(tmp_path):
         (sk / n).mkdir(parents=True)
         (sk / n / "SKILL.md").write_text(body)
     (sk / "README.md").write_text("`place-system` `place-rooms` `world-build` `world-roads` `world-orphan`")
+    (sk / "place-rooms/references").mkdir()
+    (sk / "place-rooms/references/a.md").write_text("**Goods lie solid.**")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/fault-classes.jsonl").write_text('{"class": "x", "section": "references/a.md, Goods lie solid"}\n{"class": "y", "section": "references/a.md, A part renamed"}\n')
     bad = S.routes(sk)
+    assert [b for b in bad if b.startswith("fault class")] == ["fault class 'y': references/a.md has no part 'A part renamed'"]
     assert "place-orphan: no entry in the index (.claude/skills/README.md)" in bad
     assert "place-orphan: its map (place-system) does not route to it" in bad
     assert "world-orphan: its map (world-build) does not route to it" in bad and not any(b.startswith("world-roads") for b in bad)

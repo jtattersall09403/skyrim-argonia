@@ -345,8 +345,7 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 
 ### The hand-over look: a room
 
-Each furnished room is judged by eye from its way in, from the far side and close to each surface, before and
-after the pass: first the cold look, then the reviewer's sheet's questions for a room, then these lines (the tools
+Each room of the end sample (`place-interiors`, step 9) and each room judged by itself is looked at from its way in, from the far side and close to each surface: first the cold look, then the reviewer's sheet's questions for a room, then these lines (the tools
 cannot see them):
 
 1. Who lives here reads at once: their trade, how many, their wealth and their culture, and one or two things that
@@ -371,7 +370,7 @@ What a place must show before it is handed over is the hand-over bar (`place-sys
 1. **The materials**: `look materials <place>` lists nothing, or only what no held texture can mend.
 2. **The structures**: `survey <place>` and `survey <place> --all` (every unit, one sheet each, in one call), every tile good or
    struck through with its reason.
-3. **The rooms**: for each room a story needs, its `in <room> overview` and `probe --all`; each furnished room passes The hand-over look:
+3. **The rooms**: for each room a story needs, its `in <room> overview` and `probe --all`; the furnishing's end sample passes The hand-over look:
    a room (above).
 4. **The walk**: `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print
    first) and `playwalk --rooms`. Read the forward filmstrip of the tour at full size, then its strips. A red struck tile is the camera's: judge
@@ -380,11 +379,9 @@ What a place must show before it is handed over is the hand-over bar (`place-sys
    `strip` sheets, which draw it, and in the game (`place-walk`).
 5. **The inspector**: the stills go to an `inspector` agent first, the work's one sitting (the stills, one line naming the kind of place, a
    path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per tile of every thing, what it rests on and
-   its fault. Its tables go with the hand-over; a room without them is not handed over.
+   its fault. Its tables go with the hand-over.
 6. **The whole**, by the cold look and then the reviewer's sheet's questions for a building, a street, a way in and a whole town: does it
    read as the record's place sitting naturally on our land? If not, go back to the skill that owns what is wrong.
-7. **The owner captures**, saved in one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --clean`: the
-   eye where you put it, nothing drawn over the image; its verdict stays in the JSON, and you judge the picture.
 
 ## Many stills and one sheet
 
@@ -401,9 +398,9 @@ not the staged kit's own; `--tag before` and `--tag after` keep the two sets apa
 puts them all on one captioned contact sheet, in the order named: the sheet is the index, each still is read at its
 own size. It is for studio stills; a walk in the game is taken by hand (`place-walk`).
 
-## Stills for the owner
+## A still the owner may see
 
-A still anyone else sees (the owner's gallery, a hand-over, a post) is shot `--clean`: `look <place> at <thing>
+None is taken for him. One the work took anyway goes to his gallery, shot `--clean`: `look <place> at <thing>
 [--stand x,y,z] --clean --clear`, or `look <place> in <room> at|view <name> --clean --clear`. It carries no commit
 stamp, caption, label, marker or box. A furnished room or a dressed space is shown only with its real pieces drawn: a still
 with a stand-in or a missing piece is taken again once they load. Add the png the answer names to your lane's gallery, saying in the words what

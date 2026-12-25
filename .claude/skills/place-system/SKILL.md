@@ -144,6 +144,7 @@ Which skill for a common job:
 | A form id clash, a rebase stopped on a ledger, a job that waits for the machine | `place-lane` |
 | An arcade, an open-sided hall, a porch, a market stall | `place-grounds` (Covered and open-sided spaces) |
 | "Furnish and dress <place>", any room or space of it, its tableware, soft goods, books and hangings | `place-interiors` (Furnish a place); what containers hold, `place-stock` |
+| A house the player can buy | `place-npcs` (A house for sale); its room, `place-rooms` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
 | A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |
 | A sap pool, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
@@ -210,7 +211,9 @@ only when they are right (`place-research`, A minor place is a discovery).
 
 A piece of the built place reaches 90 so:
 
-- **One reader sitting** (of furnishing and dressing, the end sample: `place-interiors`, step 9) with no brief (an `inspector` or a `reader`), which returns every finding.
+- **Rooms and streets are finished by their counts and the checks in code**, with no still taken. At the place's end one sample drawn by code (one room in eight, one street or
+  space in eight, at least three of each) is read cold, and a fault seen in it becomes a check over every room and street (`place-interiors`, step 9).
+- **The buildings have one reader sitting** with no brief (an `inspector` or a `reader`), which returns every finding.
 - **Cured from it:** what is plainly broken (a thing floating, sunk, through a wall, on the floor when it is made to
   hang, a hole, a door walled over), what stops a player, what breaks a ruling of the owner's, and what makes a room or
   place not read as what it is. Each is cured once, at the tool or kit that made it, for every place.
@@ -219,7 +222,7 @@ A piece of the built place reaches 90 so:
 - **One check** of the views that showed the cured faults, that each cure took. Then hand over and start the next owed
   item.
 
-A reader's mark is a guide, never a gate. The tool checks pass as each skill says, and each still is read tile by tile all the same.
+A reader's mark is a guide, never a gate. The tool checks pass as each skill says, and a still that is taken is read tile by tile.
 
 ## The hand-over bar
 
@@ -249,7 +252,7 @@ with builds and checks run beside his editing:
 2. `draft check` PASS, `needs check` PASS, `seat` 0 refs moved, the build's checks green (footing: every leg on the ground, every door clear of it) with accepted
    findings named, `units` and `units --joints` read and every flag mended or accepted (`place-check`).
 3. The hand-over look taken and read (`place-look`): `look materials`, the survey of the place and of every structure, the
-   playwalk tour and every room's entering view, each furnished room judged; no PLACE tile and no "cannot be walked to" left. A place that passes its
+   playwalk tour and the furnishing's end sample; no PLACE tile and no "cannot be walked to" left. A place that passes its
    checks but has not been walked is not done: one full walk, the faults the 90 per cent bar cures fixed and their views recaptured
    (`place-check`), the inspector's tables kept.
 4. Every sentence of the record's `look` matched to an image that shows it; a line not yet met named.
@@ -258,7 +261,7 @@ with builds and checks run beside his editing:
 6. A place sharing its source with a place laid earlier passes `look <place> versus <other>` read whole (the same
    views of both on one sheet), confirming what its plan's `differs` fixed.
 7. The place walked in the game and a walk clean of what the 90 per cent bar cures (`place-walk`), its sheet and the inspector's tables kept.
-8. The owner captures taken (each side at eye level, each structure the record names, each room a story needs).
+8. The place furnished and dressed: `furnish <place>` ends with nothing left to do (`place-interiors`).
 9. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
    handover <place_id>` says "built check current" (the consistency stage's rule, `edits/` aside).
 10. Every note the owner submitted is answered and closed (`notes done`), its change landed on main over his open
