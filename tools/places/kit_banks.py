@@ -191,7 +191,7 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
     P = np.concatenate(pts)
     lo, hi = P.min(0) - 60, P.max(0) + 60
     if L:
-        H, g = L.heights(), L.grid
+        H, g = L.finished(), L.grid
         r0, c0 = g.cy_top * 32 + 32 - lo[1], lo[0] - g.cx0 * 32
         H = H[r0 - (hi[1] - lo[1]):r0 + 1, c0:c0 + hi[0] - lo[0] + 1]
     else:

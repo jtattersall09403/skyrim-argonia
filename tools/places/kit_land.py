@@ -186,7 +186,7 @@ def ground(total: dict, places: list[str] | None = None):
     if L is None:
         W = Window(places)
         return lambda x, y: float(W.block((x, y), (x, y))[0, 0]) + total.get((x, y), 0.0)
-    H, g = L.heights(), L.grid
+    H, g = L.finished(), L.grid
     return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
 
 

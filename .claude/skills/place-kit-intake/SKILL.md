@@ -436,8 +436,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    ground falls away under a terrace and what stands on it sinks off the walking mesh.
 4. The change at each vertex of the region (`tools.places.kit_ground.land_change`): LAND's height blended by its
    weight, `w * z + (1 - w) * ours`, at the feet, falling linearly to our untouched ground over 8 vertices from the
-   nearest foot, rounded to the 8-unit step; `ours` is our live ground
-   (`tools.newworld.world.relief_read.path(out, "heightmap")`, never the base heightmap). On the top edge of a raised
+   nearest foot, rounded to the 8-unit step; `ours` is the world file's
+   ground with its road beds in it (`tools.navmesh.world.Land.finished()`): the build lays our rows over that file, so a
+   height read before the road beds were laid (`Land.heights()`) leaves a hill or a hollow wherever a road crosses. On the top edge of a raised
    piece (a podium, a quay, a terrace whose wall runs down to the ground below) the kit's height is not the top's: a
    foot whose LAND stands more than 128 units (`FACE`) over a grid neighbour's takes the lowest of those neighbours'
    heights (`tools.places.kit_ground.faces`), so the raised ground stays inside the wall. The top's height at the
@@ -457,6 +458,7 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    No walled yard lies in a hollow: the patch gives the kit's heights at its pieces' feet and falls to our ground between
    them, so look down each open yard, and where ours lies under the kit's, `python -m tools.places.kit_land <places>
    --level <two corners> --land <ProjectDraft>/LAND.npz --write` raises it before anything is furnished there.
+   Then walk the main way through each court in pictures (`look <place> walk <gate> <gate>`): the paving runs unbroken from gate to gate.
    No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
    meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
    is the check (nought points). Where the province's ground is dry it lowers the land no further than the water, so
