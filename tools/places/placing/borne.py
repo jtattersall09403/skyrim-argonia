@@ -124,6 +124,18 @@ def falling(refs: dict, stand: list) -> dict:
                        "lies where its shelf is drawn and not solid" for k, d in got.items()})
 
 
+def stood(f: Path) -> list:
+    """All that stands in the space of this refs.jsonl: its own rows and, where the room is a copy of a source's, the source's under them
+    (draft_bundle.copy_space, as the game files are made): a table the source left there is what a thing of ours lies on."""
+    from tools.places import draft_bundle as D
+    rows, s = [r for r in map(json.loads, f.read_text().splitlines()) if r], f.parent / "space.json"
+    info = json.loads(s.read_text()) if s.exists() else {}
+    if f.parent.name != "exterior" and info.get("copy_of"):
+        place = json.loads((f.parents[2] / "place.json").read_text())
+        rows = D.copy_space(info, rows, D.BUNDLES / f"src.{place['source_id']}")
+    return [r for r in rows if r.get("pos") and r.get("base") and not r.get("removed")]
+
+
 def settle(rows: list) -> tuple[dict, list]:
     """({id: how far down it is laid}, [the rows left as they are]): the lowest first, since what stands on one comes down with it.
     `rows` are moved where they lie."""
@@ -174,7 +186,7 @@ def main(argv: list[str]) -> int:
     for f in sorted(root.glob("*/refs.jsonl")):
         if f.parent.name == "exterior" or rooms and f.parent.name not in rooms:
             continue
-        rows = [r for r in map(json.loads, f.read_text().splitlines()) if r.get("pos") and r.get("base") and not r.get("removed")]
+        rows = stood(f)
         if "--settle" in argv:
             down, _ = settle(rows)
             if down:

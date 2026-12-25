@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from tools.places.placing import hung
+from tools.places.placing.geom import box
 
 POT, KPOT = "Skyrim.esm:1010B3", "King of the Murkmire.esp:1AD601"
 SPIT = "Skyrim.esm:1018E3"
@@ -131,3 +132,32 @@ def test_a_pot_on_the_bar_of_a_kits_own_hearth_is_held(monkeypatch):
     pot, bar = dict(id="p", base=POT, pos=[0, 0, 35.0]), dict(id="h", base="hearth", pos=[0, 0, 0])
     assert hung.faults([pot, bar], [[0, 0, 5]]) == []
     assert hung.faults([pot], [[0, 0, 5]]) == [("p", "it is made to hang and nothing it hangs from is over it")]
+
+
+def test_a_copied_room_is_read_with_what_its_source_left_there(monkeypatch, tmp_path):
+    from tools.places import draft_bundle, leftovers
+    from tools.places.placing import borne
+    monkeypatch.setattr(draft_bundle, "BUNDLES", tmp_path)
+    monkeypatch.setattr(leftovers, "split", lambda srows, rows, bases: (srows, []))
+    monkeypatch.setattr(leftovers, "bases_of", lambda src: {})
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: {})
+    src, at = tmp_path / "src.s" / "spaces/Barn", tmp_path / "p/spaces/Barn"
+    src.mkdir(parents=True)
+    at.mkdir(parents=True)
+    (src / "refs.jsonl").write_text("\n".join(json.dumps(dict(id=i, base="T", pos=[0, 0, 0])) for i in ("table", "gone")))
+    (tmp_path / "p/place.json").write_text(json.dumps({"source_id": "s"}))
+    (at / "space.json").write_text(json.dumps({"copy_of": "s/Barn"}))
+    (at / "refs.jsonl").write_text("\n".join(map(json.dumps, (dict(id="gone", src="gone", removed=True), dict(id="fish", base="F", pos=[0, 0, 9])))))
+    assert {r["id"] for r in borne.stood(at / "refs.jsonl")} == {"table", "fish"}
+
+
+def test_a_loop_over_a_beam_is_held_and_one_with_no_beam_is_not(monkeypatch):
+    from tools.places import layout
+    shape = {"fish": np.asarray(box(-.05, -.05, 0, .05, .05, 1.0), float).reshape(-1, 3, 3), "beam": np.asarray(box(-2, -.02, .72, 2, .02, .78), float).reshape(-1, 3, 3)}
+    monkeypatch.setattr(hung, "hanging", lambda: {"fish": "hanging fish"})
+    monkeypatch.setattr(hung, "measured", lambda b: b)
+    monkeypatch.setattr(hung, "_reach", lambda b: 150)
+    monkeypatch.setattr(layout, "world_tris", lambda r, m: shape[m] + np.asarray(r["pos"], float) / 70)
+    fish, beam = dict(id="f", base="fish", pos=[0, 0, 0]), dict(id="b", base="beam", pos=[0, 0, 0])
+    assert hung.untied([fish, beam]) == []
+    assert hung.untied([fish, dict(beam, pos=[0, 0, -40])])
