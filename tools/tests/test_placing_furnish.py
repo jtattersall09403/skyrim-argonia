@@ -548,3 +548,18 @@ def test_an_owner_whose_things_lie_on_no_table_is_said_never_passed_over(monkeyp
     monkeypatch.setattr(F, "size", lambda b: (3.0, 2.0, 2.0))
     at, owed = gives.signed("p", "Shed", N(record={}, things={}), [])
     assert at == {} and len(owed) == 1 and "smugglers" in owed[0]
+
+
+def test_a_shelf_built_into_the_wall_gets_what_a_shelf_that_deep_takes(monkeypatch):
+    from types import SimpleNamespace as N
+    from tools.places.placing import furnish as F
+    wide, small, seen = "X.esp:00WIDE", "X.esp:0SMALL", {}
+    monkeypatch.setattr(F, "size", lambda b: (0.38, 0.38, 0.43) if b == wide else (0.15, 0.15, 0.2))
+    monkeypatch.setattr(F, "_body", lambda b: b)
+    monkeypatch.setattr(F, "spread", lambda room, at, much, seed, items, *a: seen.setdefault(at, items) and [])
+    table = json.loads((Path(F.__file__).parent / "goods.json").read_text())
+    roles = {w: [wide] if w in ("work bowl", "meal pot") else [small] for k in table["kinds"].values() for of in k.values() if isinstance(of, list) for q in of for w in ([q] if isinstance(q, str) else q)}
+    room = N(record={}, things={}, parts={"shelf-1": dict(size=[1.5, 0.32], extent=[1.5, 0.32, 1.6]), "counter-1": dict(size=[1.8, 0.7], extent=[1.8, 0.7, 0.98])})
+    F.goods(dict(kind="works", things=[dict(id=f"on-{at}", role="goods", put={"on": at}, goods="kitchen", amount="full", why="supper") for at in room.parts]), room, roles)
+    assert seen["shelf-1"] and all(b == small for b, _ in seen["shelf-1"])
+    assert any(b == wide for b, _ in seen["counter-1"])

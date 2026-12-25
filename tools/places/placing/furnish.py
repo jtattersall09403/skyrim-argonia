@@ -188,6 +188,7 @@ def _along(row: dict, t) -> list | None:
 GREAT = ("temple", "hall", "guard", "office", "inn", "shop", "works")      # a room about one thing, which its door looks at
 SHOPS = ("shop", "inn", "works")
 COUNTER = 1.25        # m: a top no higher than this is looked down on
+SHELF = 0.45         # m: a top built into the wall no deeper than this is a shelf
 STOCKED = 0.3         # m: a ware lower than this is sold off a shelf or a counter, never off the floor
 STANDS = 0.12         # m: a thing lower than this is put on a top, not stood on the floor along a wall
 OVER_FIRE = 0.45      # m: a pot, a spit or a grate this near a fire's middle is that fire's own
@@ -783,7 +784,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
                         row["wants"] = along_top(room.things[at], [[q] for q in of if q in mine])
                 lay.setdefault(at, []).append(row)
         else:
-            of = own or [*(with_his(pick(kind, "counter")) or []), *more]
+            deep = min((room.parts[at].get("extent") or room.parts[at]["size"])[:2])
+            narrow = deep < SHELF and r["goods"] != "for sale"        # shelves built into the wall, not a counter: what goes on them is what a shelf that deep takes
+            of = own or [*(with_his(pick(kind, "boards" if narrow and "boards" in kind else "counter", deep if narrow else None), deep if narrow else None) or []), *more]
             laid_out = spread(room, at, much, r["id"], [(b, _body(b)) for q in of or [] for b in shapes[q]], kind.get("most", much["most"]),
                               [(b, _body(b)) for b in shapes["show bowl"]] if r["goods"] == "for sale" else None) if of else []
             if of and not laid_out:

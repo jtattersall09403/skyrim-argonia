@@ -2194,6 +2194,21 @@
     "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
+  },
+  {
+   "ref": "LAYF2FB725657PLACE",
+   "space": "CookRow",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.CaravanHouse2",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.GNB2AD1RETYEFKRBXD73J884PF"
+   ]
   }
  ],
  "loose": [
@@ -2326,25 +2341,9 @@
    "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
-   "id": "LAY03AD758928PLACE",
-   "space": "CarversYard",
-   "item": "Skyrim.esm:063B46",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY050DE9E974PLACE",
-   "space": "CarversYard",
-   "item": "King of the Murkmire.esp:0F7AE8",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: small carved figures and bowls"
-  },
-  {
    "id": "LAY1286D330B5PLACE",
    "space": "CarversYard",
-   "item": "King of the Murkmire.esp:0F7AE7",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: small carved figures and bowls"
@@ -2352,21 +2351,13 @@
   {
    "id": "LAY18309330D6PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877A7",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY2F6A4387A5PLACE",
-   "space": "CarversYard",
    "item": "Skyrim.esm:0877AB",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAY354BDFB991PLACE",
+   "id": "LAY2189933105PLACE",
    "space": "CarversYard",
    "item": "King of the Murkmire.esp:0F7AE7",
    "count": 1,
@@ -2374,25 +2365,65 @@
    "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
-   "id": "LAY4AA13B86B0PLACE",
+   "id": "LAY290E49D173PLACE",
    "space": "CarversYard",
    "item": "Skyrim.esm:0877A7",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
+  },
+  {
+   "id": "LAY354BDFB991PLACE",
+   "space": "CarversYard",
+   "item": "King of the Murkmire.esp:0F7AE8",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
+  },
+  {
+   "id": "LAY4AA13B86B0PLACE",
+   "space": "CarversYard",
+   "item": "Skyrim.esm:063B46",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAY4EBA282D9APLACE",
+   "id": "LAY5C30227AF2PLACE",
+   "space": "CarversYard",
+   "item": "King of the Murkmire.esp:0F7AE8",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
+  },
+  {
+   "id": "LAY6221AB22EBPLACE",
    "space": "CarversYard",
    "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
+   "why": "laid out by the furnishing run: small carved figures and bowls"
+  },
+  {
+   "id": "LAY7046DE4656PLACE",
+   "space": "CarversYard",
+   "item": "Skyrim.esm:0877A7",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
+  },
+  {
+   "id": "LAY716E0609C0PLACE",
+   "space": "CarversYard",
+   "item": "Skyrim.esm:0877A7",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
    "id": "LAY7EAD407C06PLACE",
    "space": "CarversYard",
-   "item": "King of the Murkmire.esp:0F7AE7",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: small carved figures and bowls"
@@ -2408,21 +2439,21 @@
   {
    "id": "LAY899ED5096CPLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877AB",
+   "item": "Skyrim.esm:063B45",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAY8F0C19FB2DPLACE",
+   "id": "LAY8CDA0CB9F3PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:068521",
+   "item": "King of the Murkmire.esp:0F7AE7",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
+   "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
-   "id": "LAY952FFF1FF1PLACE",
+   "id": "LAY9708936BCDPLACE",
    "space": "CarversYard",
    "item": "King of the Murkmire.esp:090C07",
    "count": 1,
@@ -2430,17 +2461,17 @@
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAY9708936BCDPLACE",
+   "id": "LAYA81F815037PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877A7",
+   "item": "King of the Murkmire.esp:0F7AE7",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
+   "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
    "id": "LAYA9791F1AC9PLACE",
    "space": "CarversYard",
-   "item": "King of the Murkmire.esp:0F7AE8",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: small carved figures and bowls"
@@ -2448,15 +2479,7 @@
   {
    "id": "LAYAB4BED7FA4PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:068521",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAYB0BC530BE8PLACE",
-   "space": "CarversYard",
-   "item": "Skyrim.esm:063B46",
+   "item": "Skyrim.esm:0877AB",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2470,68 +2493,36 @@
    "why": "laid out by the furnishing run: carved figures, and the chisels they were cut with"
   },
   {
-   "id": "LAYC10BF27BD4PLACE",
-   "space": "CarversYard",
-   "item": "King of the Murkmire.esp:0F7AE7",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: carved figures, and the chisels they were cut with"
-  },
-  {
    "id": "LAYC22490D49APLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877A7",
+   "item": "King of the Murkmire.esp:090C07",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAYC55F1DE00EPLACE",
+   "space": "CarversYard",
+   "item": "King of the Murkmire.esp:0F7AE8",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
    "id": "LAYD1F7F1C9DAPLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877AB",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAYF2B1CC0943PLACE",
-   "space": "CarversYard",
    "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAY17BABAA8ACPLACE",
-   "space": "CookRow",
-   "item": "Skyrim.esm:03EADD",
+   "id": "LAYEDD0C08CFEPLACE",
+   "space": "CarversYard",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
-   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY256FBEEDD1PLACE",
-   "space": "CookRow",
-   "item": "Skyrim.esm:03EADD",
-   "count": 1,
-   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY302F1B4D27PLACE",
-   "space": "CookRow",
-   "item": "Skyrim.esm:03EADD",
-   "count": 1,
-   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY6C0944388FPLACE",
-   "space": "CookRow",
-   "item": "Skyrim.esm:03EADD",
-   "count": 1,
-   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
-   "why": "laid out by the furnishing run: on the room's own shelves"
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: small carved figures and bowls"
   },
   {
    "id": "LAY7468F39EB8PLACE",
@@ -2548,14 +2539,6 @@
    "count": 1,
    "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
    "why": "laid out by the furnishing run: what the basket is for"
-  },
-  {
-   "id": "LAYBDA9F745D3PLACE",
-   "space": "CookRow",
-   "item": "Skyrim.esm:03EADD",
-   "count": 1,
-   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
-   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAY0DC5D3776APLACE",
