@@ -334,13 +334,15 @@
     "station": "armour-workbench",
     "id": "LAY331C25C539PLACE",
     "base": "Skyrim.esm:0D932F",
-    "space": "exterior"
+    "space": "exterior",
+    "by": "fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X"
    },
    {
     "station": "grindstone",
     "id": "LAYA07252A3FEPLACE",
     "base": "Skyrim.esm:06E9C2",
-    "space": "exterior"
+    "space": "exterior",
+    "by": "fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X"
    }
   ],
   "found": {
