@@ -1842,36 +1842,6 @@
    ]
   },
   {
-   "ref": "LAY3D90EA6E21PLACE",
-   "space": "MasonWest",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "tsonac.household.MasonWest",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
-   ]
-  },
-  {
-   "ref": "LAY8E29B542B5PLACE",
-   "space": "MasonWest",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "tsonac.household.MasonWest",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
-   ]
-  },
-  {
    "ref": "LAY84520FBAF0PLACE",
    "space": "Xanmeer",
    "kind": "urn",
@@ -2061,14 +2031,6 @@
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
   },
   {
-   "id": "LAYE003CEA12BPLACE",
-   "space": "CaravanHouse",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_faction": "tsonac.household.CaravanHouse2",
-   "why": "laid out by the furnishing run: papers"
-  },
-  {
    "id": "LAY733B507D18PLACE",
    "space": "CarversHomes",
    "item": "King of the Murkmire.esp:0B7A9B",
@@ -2087,7 +2049,7 @@
   {
    "id": "LAY03AD758928PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:063B45",
+   "item": "Skyrim.esm:063B46",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2111,7 +2073,7 @@
   {
    "id": "LAY18309330D6PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877AB",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2119,7 +2081,7 @@
   {
    "id": "LAY2F6A4387A5PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:068521",
+   "item": "Skyrim.esm:0877AB",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2135,7 +2097,7 @@
   {
    "id": "LAY4AA13B86B0PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:063B46",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2143,7 +2105,7 @@
   {
    "id": "LAY4EBA282D9APLACE",
    "space": "CarversYard",
-   "item": "King of the Murkmire.esp:090C07",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2167,7 +2129,7 @@
   {
    "id": "LAY899ED5096CPLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:063B45",
+   "item": "Skyrim.esm:0877AB",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2175,7 +2137,7 @@
   {
    "id": "LAY8F0C19FB2DPLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877A7",
+   "item": "Skyrim.esm:068521",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2183,7 +2145,7 @@
   {
    "id": "LAY952FFF1FF1PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:063B46",
+   "item": "King of the Murkmire.esp:090C07",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2191,7 +2153,7 @@
   {
    "id": "LAY9708936BCDPLACE",
    "space": "CarversYard",
-   "item": "King of the Murkmire.esp:090C07",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2207,7 +2169,7 @@
   {
    "id": "LAYAB4BED7FA4PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877A7",
+   "item": "Skyrim.esm:068521",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
@@ -2215,13 +2177,21 @@
   {
    "id": "LAYB0BC530BE8PLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:0877A7",
+   "item": "Skyrim.esm:063B46",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAYB5937CA729PLACE",
+   "space": "CarversYard",
+   "item": "Skyrim.esm:068521",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: carved figures, and the chisels they were cut with"
+  },
+  {
+   "id": "LAYC10BF27BD4PLACE",
    "space": "CarversYard",
    "item": "King of the Murkmire.esp:0F7AE7",
    "count": 1,
@@ -2231,21 +2201,21 @@
   {
    "id": "LAYC22490D49APLACE",
    "space": "CarversYard",
-   "item": "King of the Murkmire.esp:090C07",
+   "item": "Skyrim.esm:0877A7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAYCFB35408EBPLACE",
+   "id": "LAYD1F7F1C9DAPLACE",
    "space": "CarversYard",
-   "item": "Skyrim.esm:068521",
+   "item": "Skyrim.esm:0877AB",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: carved figures, and the chisels they were cut with"
+   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAYD1F7F1C9DAPLACE",
+   "id": "LAYF2B1CC0943PLACE",
    "space": "CarversYard",
    "item": "Skyrim.esm:0877A7",
    "count": 1,
@@ -2253,12 +2223,44 @@
    "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAYF54D479985PLACE",
-   "space": "CarversYard",
-   "item": "Skyrim.esm:063B45",
+   "id": "LAY17BABAA8ACPLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
    "count": 1,
-   "owner_faction": "tsonac.town",
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
    "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY256FBEEDD1PLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY302F1B4D27PLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY6C0944388FPLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY7468F39EB8PLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "why": "laid out by the furnishing run: what the basket is for"
   },
   {
    "id": "LAY8935086AFEPLACE",
@@ -2267,6 +2269,14 @@
    "count": 1,
    "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
    "why": "laid out by the furnishing run: what the basket is for"
+  },
+  {
+   "id": "LAYBDA9F745D3PLACE",
+   "space": "CookRow",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAY0DC5D3776APLACE",
@@ -2397,49 +2407,9 @@
    "why": "laid out by the furnishing run: household"
   },
   {
-   "id": "LAY642D78F333PLACE",
-   "space": "MasonWest",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
-   "why": "laid out by the furnishing run: household"
-  },
-  {
    "id": "LAY66726971E6PLACE",
    "space": "MasonWest",
    "item": "King of the Murkmire.esp:19DFC9",
-   "count": 1,
-   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
-   "why": "laid out by the furnishing run: household"
-  },
-  {
-   "id": "LAY82167057DBPLACE",
-   "space": "MasonWest",
-   "item": "King of the Murkmire.esp:19DFC9",
-   "count": 1,
-   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
-   "why": "laid out by the furnishing run: household"
-  },
-  {
-   "id": "LAY89E6904D65PLACE",
-   "space": "MasonWest",
-   "item": "King of the Murkmire.esp:19DFC9",
-   "count": 1,
-   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
-   "why": "laid out by the furnishing run: household"
-  },
-  {
-   "id": "LAYCD4947E083PLACE",
-   "space": "MasonWest",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
-   "why": "laid out by the furnishing run: household"
-  },
-  {
-   "id": "LAYE24F9B5732PLACE",
-   "space": "MasonWest",
-   "item": "King of the Murkmire.esp:0B7A9B",
    "count": 1,
    "owner_person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
    "why": "laid out by the furnishing run: household"
@@ -3055,7 +3025,7 @@
   {
    "id": "LAY069F798818PLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:02E4E4",
+   "item": "Skyrim.esm:0F4997",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: scrolls, dust and two staves"
@@ -3063,23 +3033,23 @@
   {
    "id": "LAY11FB7A014DPLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:02E4E4",
+   "item": "Skyrim.esm:09659C",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
   },
   {
-   "id": "LAY14B8EDF53EPLACE",
+   "id": "LAY270C24F709PLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:09E2A8",
+   "item": "Skyrim.esm:02E4E4",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
+   "why": "laid out by the furnishing run: scrolls, dust and two staves"
   },
   {
    "id": "LAY307ACD1B47PLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:02E4E4",
+   "item": "Skyrim.esm:09659C",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
@@ -3087,7 +3057,7 @@
   {
    "id": "LAY32241667C7PLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:09659C",
+   "item": "Skyrim.esm:02E4E4",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
@@ -3095,93 +3065,21 @@
   {
    "id": "LAY3550B75201PLACE",
    "space": "TreeMindersHall",
+   "item": "Skyrim.esm:02E4E4",
+   "count": 1,
+   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+   "why": "laid out by the furnishing run: scrolls, dust and two staves"
+  },
+  {
+   "id": "LAY3C10D763A6PLACE",
+   "space": "TreeMindersHall",
    "item": "Skyrim.esm:09E2A7",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: scrolls, dust and two staves"
   },
   {
-   "id": "LAY4C86F31076PLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY50CAE9063BPLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:02E4E6",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY533EEEEC62PLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:09E2A7",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY5B928DBA80PLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY624E04AD9FPLACE",
-   "space": "TreeMindersHall",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: a teaching being copied"
-  },
-  {
-   "id": "LAY690C332122PLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:09659C",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
-  },
-  {
-   "id": "LAY72A5C2C4D6PLACE",
-   "space": "TreeMindersHall",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: a teaching being copied"
-  },
-  {
-   "id": "LAY81236AE9D8PLACE",
-   "space": "TreeMindersHall",
-   "item": "King of the Murkmire.esp:19DFC9",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: a teaching being copied"
-  },
-  {
-   "id": "LAY8777D7A5B6PLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:09659C",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY94EA749698PLACE",
-   "space": "TreeMindersHall",
-   "item": "King of the Murkmire.esp:090C07",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY9F7D4C2797PLACE",
+   "id": "LAY6EFFF5CD94PLACE",
    "space": "TreeMindersHall",
    "item": "Skyrim.esm:02E4E4",
    "count": 1,
@@ -3189,9 +3087,17 @@
    "why": "laid out by the furnishing run: scrolls, dust and two staves"
   },
   {
-   "id": "LAYA0B910DB6FPLACE",
+   "id": "LAY7578CFA1A2PLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:02E4E4",
+   "item": "Skyrim.esm:0F4997",
+   "count": 1,
+   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+   "why": "laid out by the furnishing run: scrolls, dust and two staves"
+  },
+  {
+   "id": "LAY87D3512563PLACE",
+   "space": "TreeMindersHall",
+   "item": "Skyrim.esm:0A271E",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
@@ -3203,14 +3109,6 @@
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: scrolls, dust and two staves"
-  },
-  {
-   "id": "LAYC5640DD96APLACE",
-   "space": "TreeMindersHall",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
-   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAYC853833416PLACE",
@@ -3231,7 +3129,7 @@
   {
    "id": "LAYF92204CE64PLACE",
    "space": "TreeMindersHall",
-   "item": "Skyrim.esm:0A271E",
+   "item": "Skyrim.esm:02E4E4",
    "count": 1,
    "owner_person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
