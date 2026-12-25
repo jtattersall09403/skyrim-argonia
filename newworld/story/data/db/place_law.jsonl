@@ -148,7 +148,7 @@
 {"place_id":"outpost-23-m64","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): a sergeant and four soldiers of the Archwardens' garrison at Fort Thornmoth; the cell at Fort Thornmoth, the same keeper's nearest fort"}
 {"place_id":"outpost-25-m71","law_id":"native","why":"Argonian law, no cell: a family of Root-Folk"}
 {"place_id":"outpost-28-m86","law_id":"native","why":"Argonian law, no cell: the spear-watch of Renhu and Khiar"}
-{"place_id":"outpost-29-m66","law_id":"native","why":"Argonian law, no cell: an honest sergeant of the wardens"}
+{"place_id":"outpost-29-m66","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens: four wardens from Fort Thornmoth live at the post and watch the road for them; the cell at Fort Thornmoth, the same keeper's nearest fort"}
 {"place_id":"outpost-6-m65","law_id":"native","why":"Argonian law, no cell: the elder of its Root-Folk"}
 {"place_id":"outpost-6-m77","law_id":"none","why":"no one keeps law: abandoned, abandoned"}
 {"place_id":"outpost-7-m69","law_id":"native","why":"Argonian law, no cell: its elder, for Jal-Veesa"}

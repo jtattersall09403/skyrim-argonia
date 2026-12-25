@@ -1140,10 +1140,10 @@
 {"place_id":"outpost-28-m86","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: a grindstone beside the spear rack)"}
 {"place_id":"outpost-28-m86","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a mat in the scale-hide tent)"}
 {"place_id":"outpost-29-m66","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the bribed warden's pay, coin and potions in a box sunk in the channel under the hedge, at the foot of his rope)"}
-{"place_id":"outpost-29-m66","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hammock in the wardens' house)"}
+{"place_id":"outpost-29-m66","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a spare mat in the wardens' house, for whoever climbs up)"}
 {"place_id":"outpost-29-m66","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the wardens' stew pot, over a clay hearth in the same house)"}
-{"place_id":"outpost-29-m66","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the ditch and giant snakes in the grass)"}
-{"place_id":"outpost-29-m66","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the pack of a smuggler whom the crocodiles caught)"}
+{"place_id":"outpost-29-m66","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a crocodile where the ditch meets the lake and two giant snakes in the grass near it)"}
+{"place_id":"outpost-29-m66","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the pack of a smuggler whom the crocodile caught)"}
 {"place_id":"outpost-6-m65","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Brace, a carved ring that strengthens blocking, on the hand of the elder's dead son)"}
 {"place_id":"outpost-6-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: megalania in the hollow behind the roots)"}
 {"place_id":"outpost-6-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the son's bow and the packs of two hunters in the lizards' bedding)"}
