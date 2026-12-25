@@ -1397,3 +1397,4 @@
 {"item": "ask:chat-1224-hanging-pot:landed", "state": "done", "evidence": "249b2d356: Tsonac: its fourteen hanging herbs, baskets and chimes lifted to the ceiling they hang from", "at": "2026-12-25T03:21:19Z"}
 {"item": "ask:chat-1224-hanging-pot:landed", "state": "open", "evidence": "marked by Tsonac's landing 249b2d356 alone; Gideon, Helstrom, Giovesse, Jal-Veesa and Ysan still have hangings with nothing over them (placing hangs <place>)", "at": "2026-12-25T03:32:43Z"}
 {"item": "ask:i131-56:landed", "state": "done", "evidence": "b8d169422: Every hung thing reaches what is over it; Giovesse furnished to 90; Gideon's four outdoor studies", "at": "2026-12-25T03:36:04Z"}
+{"item": "ask:i131-58", "state": "start", "by": "the lead: successors started 25 Dec", "evidence": "the lead: successors started 25 Dec", "at": "2026-12-25T11:50:42Z"}
