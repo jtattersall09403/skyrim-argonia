@@ -26,8 +26,10 @@ OPTIMISED = REPO / "tools" / "places" / "memory_optimised.json"
 GB = 2**30
 OVER = 0.5 * GB          # the lane rules' line: a job over half a gigabyte runs through the admission
 # A kind has grown when its two newest peaks are over every earlier one it holds by both: against the one reading before, a kind
-# that measures 0.05 GB when it ends early and 2 GB when it does not grew at every tick (24 ticks of 25 December 2026).
-GROWTH, GROWTH_GB = 1.3, 0.3
+# that measures 0.05 GB when it ends early and 2 GB when it does not grew at every tick (24 ticks of 25 December 2026). And only a
+# kind with three earlier peaks or more has a size to grow from, a command counted as one kind however it was started (KIND).
+GROWTH, GROWTH_GB, EARLIER = 1.3, 0.3, 3
+KIND = re.compile(r"^tools\.|^time python (?:tools\.)?")
 ONE_OFF = re.compile(r"^(script |[\w-]+\.(py|sh)\b)|\bscript \S+ \S+\.(py|sh)\b|^PYTHONPATH=|^time |^(stdin|heavy)$")      # a lane's own trial, no tool
 OWNER_STUDIO = "tools.places studio --port 8765"   # the owner's own studio (systemd): never queued for him
 EXEMPT = re.compile(r"(^|/)(claude|node|sshd|systemd|containerd|dockerd|amazon-ssm-agent)( |$)")
@@ -133,9 +135,14 @@ def memory(est: dict | None = None, optimised: dict | None = None, last: dict | 
         state = ("NOT YET OPTIMISED" if not done else f"measured, no cut found {done.get('date', '')}"
                  if done.get("cut") is False else f"optimised {done.get('date', '')}")
         lines.append(f"{rank:2d}. {name}: {f['score']:.1f} GB-runs over {f['runs']} runs, {state}; largest {f['top'][1]}")
-    grown = []
+    grown, same = [], {}
+    for k in newest:
+        same.setdefault(KIND.sub("", k), []).append(k)
     for k, v in sorted(newest.items()):
-        before, two = max(est[k][:-2], default=0), min(est[k][-2:])      # both of its last two runs: one alone is what it had to make afresh
+        early = est[k][:-2] + [x for o in same[KIND.sub("", k)] if o != k for x in est[o]]
+        if len(early) < EARLIER:
+            continue
+        before, two = max(early), min(est[k][-2:])      # both of its last two runs: one alone is what it had to make afresh
         if last and k in last and time.time() - (est.get("_at") or {}).get(k, time.time()) < 6 * 3600 and before > 0.1 and two > before * GROWTH and two - before > GROWTH_GB and not ONE_OFF.search(k):
             grown.append(f"grew since the last reading: {k} {before:.2f} -> {v:.2f} GB")
     return lines, grown, newest

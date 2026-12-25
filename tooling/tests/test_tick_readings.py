@@ -310,8 +310,9 @@ def test_a_kill_for_memory_and_a_tree_left_behind_are_owed_by_their_own_lines(tm
 
 def test_a_kind_has_grown_only_past_every_peak_it_held_by_a_third_and_a_third_of_a_gb():
     import machine_memory as M
-    last = {"look draw": 0.25, "export": 0.08, "batch": 1.4, "cold once": 0.57, "early": 0.05, "w.py x": 1.0}
-    est = {"look draw": [2.5, 0.25, 1.7], "export": [0.08, 0.17], "batch": [1.2, 1.4, 4.0, 4.2], "cold once": [0.5, 0.57, 3.6], "early": [0.05, 2.0], "w.py x": [1.0, 5.0]}
+    last = {"look draw": 0.25, "export": 0.08, "batch": 1.4, "cold once": 0.57, "early": 0.05, "w.py x": 1.0, "places build a": 0.6, "tools.places draft check a": 0.9}
+    est = {"look draw": [2.5, 0.25, 1.7], "export": [0.08, 0.17], "batch": [1.2, 1.4, 1.4, 4.0, 4.2], "cold once": [0.5, 0.57, 3.6], "early": [0.05, 2.0], "w.py x": [1.0, 5.0],
+           "places build a": [0.6, 2.7, 2.6], "tools.places draft check a": [0.8, 0.4, 0.9, 1.8, 1.4], "places draft check a": [1.5, 2.1]}
     assert [g.split(": ")[1].split()[0] for g in M.memory(est, {}, last=last)[1]] == ["batch"]
 
 

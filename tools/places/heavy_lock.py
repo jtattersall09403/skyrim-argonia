@@ -1145,6 +1145,12 @@ def in_order(q: list) -> list:
     return sorted(q, key=key)
 
 
+def poll_s(q: list, ticket: Path) -> float:
+    """How long a waiter sleeps before it asks again: the three the queue serves next every two seconds, those behind them every
+    six. Each asking reads every running job and the queue: eighteen waiters took 0.4 of a core between them (25 December 2026)."""
+    return 2.0 if any(f == ticket for f, _ in in_order(q)[:3]) else 6.0
+
+
 BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits for cores. Of the 4,332 kinds
                       # measured by 2026-12-25, 3,271 are of this size (middle run 5 s; nine in ten never took over
                       # 42 s; memory 0.24 GB in the middle, 1.29 GB at nine in ten) and do 10.4% of the processor
@@ -1866,7 +1872,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 loud_at = time.time()
                 print(cry, file=sys.stderr, flush=True)
             _look(d)
-            time.sleep(2.0)
+            time.sleep(rules.poll_s(q, ticket) if hasattr(rules, "poll_s") else 2.0)
     finally:
         ticket.unlink(missing_ok=True)
 

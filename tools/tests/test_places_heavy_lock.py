@@ -2013,3 +2013,9 @@ def test_reading_a_folders_files_never_locks_its_index(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assert heavy_lock._files_mark()
     assert (tmp_path / ".git" / "index").read_bytes() == was
+
+
+def test_the_next_three_ask_often_and_those_behind_them_seldom():
+    from tools.places import heavy_lock as HL
+    q = [(Path(f"1-0{i}-{i}"), {"kind": f"places check p{i}", "pid": i}) for i in range(5)]
+    assert [HL.poll_s(q, f) for f, _ in q] == [2.0, 2.0, 2.0, 6.0, 6.0]
