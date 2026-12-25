@@ -115,7 +115,7 @@
    "space": "exterior",
    "item": "PrvtI_ArgonianWeapons.esp:00080D",
    "count": 1,
-   "owner_faction": "outpost-29-m66.town",
+   "owner_faction": "outpost-29-m66.guard",
    "why": "one of the wardens' spears, stood in the corner by the stair"
   },
   {
@@ -123,7 +123,7 @@
    "space": "exterior",
    "item": "PrvtI_ArgonianWeapons.esp:00080D",
    "count": 1,
-   "owner_faction": "outpost-29-m66.town",
+   "owner_faction": "outpost-29-m66.guard",
    "why": "one of the wardens' spears, stood in the corner by the stair"
   },
   {
@@ -131,7 +131,7 @@
    "space": "exterior",
    "item": "PrvtI_ArgonianWeapons.esp:00080D",
    "count": 1,
-   "owner_faction": "outpost-29-m66.town",
+   "owner_faction": "outpost-29-m66.guard",
    "why": "one of the wardens' spears, stood in the corner by the stair"
   }
  ],
