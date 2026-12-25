@@ -268,6 +268,19 @@ def test_a_key_lies_at_its_spot_or_in_a_container():
     assert not problems and {"item": out["keys"][0]["fk"], "count": 1} in out["containers"][0]["items"]
 
 
+def test_a_spare_key_lies_in_a_container_beside_its_keeper_s():
+    for opens, bad in (({"space": "house", "ref": "X.esm:000009"}, 0), ({"room": "nowhere"}, 1)):
+        P, S, people, st = place()
+        st.keys = {("house", "X.esm:000009"): NS(ref_id="X.esm:000009", name="Chest Key", holder_person_id="t.head",
+                                                 holder_ref_id=None, space_id=None, x=None, y=None, z=None, why="")}
+        S["by_id"]["X.esm:000009"]["spare_key"] = opens
+        problems = []
+        out = stockplan.plan(P, S, people, Ids(), problems.append, [], st=st, rec=Rec())
+        assert len([p for p in problems if "spare key" in p]) == bad, problems
+        lies = {"item": out["keys"][0]["fk"], "count": 1} in out["containers"][0]["items"]
+        assert lies == (not bad) and len(out.get("spares", [])) == (not bad)
+
+
 def test_a_key_with_an_unknown_holder_is_a_problem():
     _out, _S, _people, problems = _keyed(holder_person_id="t.nobody", space_id=None)
     assert problems and "no person" in problems[0]

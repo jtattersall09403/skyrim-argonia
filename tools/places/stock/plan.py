@@ -455,6 +455,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
 
     # rooms: owner, public flag, the way-in door's lock and its key with every member (stock/doors.py)
     lock_doors(P, S, people, st, ids, out, npc_of, households_used)
+    spare_keys(S, stock_ref, cont_of, ids, out, problem)
     for who, space in doors.strangers(P.get("people") or [], _rooms(P, st)):
         problem(f"stock: {who} works in {space}, a private room not on its lock list: a player sent to them there trespasses")
 
@@ -473,6 +474,26 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                      "outfits": len(out["outfits"]), "keys": len(out["keys"]), "kept_loose": len(out["kept_loose"]),
                      "placed_loose": len(out["placed_loose"]), "taken_out": len(out["taken_out"])}
     return out
+
+
+def spare_keys(S: dict, stock_ref, cont_of: dict, ids, out: dict, problem) -> None:
+    """A second copy of a key of the place, lying in a container for the player to find: the container's row has
+    `spare_key` {"space", "ref"} (the locked container it opens) or {"room"} (the room whose way-in doors it opens)."""
+    made = {k["fk"] for k in out["keys"]}
+    for r in S["refs"]:
+        sk = r.get("spare_key")
+        if not sk:
+            continue
+        where = f"stock: {stock_ref(r)} in {r['space']}: spare key {sk}"
+        c = cont_of.get(r["fk"])
+        fk = ids(f"keym:door:{sk['room']}" if "room" in sk else f"keym:stock:{sk['space']}:{sk['ref']}")
+        if c is None:
+            problem(f"{where}: lies in no stocked container")
+        elif fk not in made:
+            problem(f"{where}: no key of the place opens that")
+        else:
+            c["items"].append({"item": fk, "count": 1})
+            out.setdefault("spares", []).append({"fk": fk, "space": r["space"], "ref": stock_ref(r)})
 
 
 def _rooms(P: dict, st) -> dict:

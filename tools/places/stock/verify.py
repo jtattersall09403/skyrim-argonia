@@ -144,8 +144,11 @@ def load(place_id: str, plan: dict, dump: dict, esp: Path) -> dict | None:
     held = defaultdict(list)
     for who, n in built["npcs"].items():
         held.update({a: held[a] + [("person", who)] for a, _ in n["inventory"] if a in key_fks})
-    for k, c in built["containers"].items():
-        held.update({a: held[a] + [("container", k)] for a, _ in c["contents"] if a in key_fks})
+    spare = {(s["fk"], (s["space"], s["ref"])) for s in (plan.get("stock") or {}).get("spares", [])}
+    for k, c in built["containers"].items():   # a spare copy (a container row's `spare_key`) is not its keeper's
+        held.update({a: held[a] + [("container", k)] for a, _ in c["contents"] if a in key_fks and (a, k) not in spare})
+    built["spares_missing"] = [f"{fk} in {ref} in {space}" for fk, (space, ref) in sorted(spare)
+                               if fk not in {a for a, _ in built["containers"].get((space, ref), {}).get("contents", [])}]
     for d in dump["refs"]:
         if d.get("base") in key_fks:
             held[d["base"]].append(("spot", d["fk"]))
@@ -369,6 +372,7 @@ def check_stock(ctx) -> list[str]:
 
     # keys: every keyed lock has its key, placed with its row's holder alone; every placed key of ours opens a lock
     lock_keys, key_held = B.get("lock_keys", {}), B.get("key_held", {})
+    bad += [f"keys: the spare key {x} is not in the built container" for x in B.get("spares_missing", [])]
     for k in X.get("keys", []):
         holder = f"container {k['lock'][1]} in {k['lock'][0]}"
         fk = lock_keys.get(k["lock"])
