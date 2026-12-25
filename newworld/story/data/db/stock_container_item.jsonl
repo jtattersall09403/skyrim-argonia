@@ -17,6 +17,7 @@
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY0B48C91881PLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY57B87B054DPLACE","item_id":"Skyrim.esm:03133C","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY57B87B054DPLACE","item_id":"Skyrim.esm:03EADF","count":1,"why":"a strong draught, against need"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY8861560B38PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYC44442928CPLACE","item_id":"Skyrim.esm:03EADF","count":1,"why":"a strong draught, against need"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYEFFA212FB1PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:00000A","count":4,"why":"taken off a thief"}
@@ -31,12 +32,16 @@
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYB6D3CEFF49PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYBB26F8846EPLACE","item_id":"Skyrim.esm:05ACE3","count":1,"why":"a bar of silver"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYBB26F8846EPLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY25B897CFDEPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY25B897CFDEPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"wax to go with it"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY58B3C68C89PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY58B3C68C89PLACE","item_id":"Skyrim.esm:0B08C5","count":1,"why":"wax to go with it"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY4840CEC343PLACE","item_id":"King of the Murkmire.esp:005C43","count":1,"why":"bread for the way"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY4840CEC343PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught against the road"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"wax to go with it"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAYDE67EDB1D7PLACE","item_id":"King of the Murkmire.esp:005C43","count":1,"why":"bread for the way"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAYDE67EDB1D7PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught against the road"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAYB886C5D7E4PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAYDA40D60E05PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAYDA40D60E05PLACE","item_id":"Skyrim.esm:0B08C5","count":1,"why":"wax to go with it"}
@@ -46,7 +51,10 @@
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAY3D9D9DF14CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAY3D9D9DF14CPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAY85AA7B46E4PLACE","item_id":"Skyrim.esm:0A449B","count":1,"why":"a scroll that hardens the skin"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAY03A5B7C307PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAY03A5B7C307PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYAFC334121FPLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYB1EE6DAB39PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYD6C67EB726PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYD6C67EB726PLACE","item_id":"Skyrim.esm:077E1C","count":3,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYDB40221846PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
@@ -56,16 +64,22 @@
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY626812AF60PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:065C97","count":2,"why":"bread"}
+{"place_id":"gideon","space_id":"Home18","ref_id":"LAYF4DB3DE105PLACE","item_id":"Skyrim.esm:03133C","count":2,"why":"a bottle put by"}
+{"place_id":"gideon","space_id":"Home19","ref_id":"LAY4BA822F130PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home19","ref_id":"LAY4BA822F130PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"Home19","ref_id":"LAY6DF77C65CEPLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY061C86FC60PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY061C86FC60PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY46CB6A7AD7PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
-{"place_id":"gideon","space_id":"Home21","ref_id":"LAY2471902180PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
-{"place_id":"gideon","space_id":"Home21","ref_id":"LAY2FF6FC6723PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
-{"place_id":"gideon","space_id":"Home21","ref_id":"LAY2FF6FC6723PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY2624E1398EPLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY2624E1398EPLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY355D29A563PLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY355D29A563PLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"Home21","ref_id":"LAYC3780FB2F5PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"Home21","ref_id":"LAYC3780FB2F5PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
 {"place_id":"gideon","space_id":"Home21","ref_id":"LAYC3780FB2F5PLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAYC834242C94PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAYC834242C94PLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
 {"place_id":"gideon","space_id":"Home22","ref_id":"LAY5D96EC471APLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
 {"place_id":"gideon","space_id":"Home22","ref_id":"LAY5D96EC471APLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"Home24","ref_id":"LAY3F0F6BD674PLACE","item_id":"Skyrim.esm:01BE1A","count":1,"why":"clean, and folded away"}
@@ -73,6 +87,7 @@
 {"place_id":"gideon","space_id":"Home25","ref_id":"LAY0BED42FC79PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"Home25","ref_id":"LAY3638FFFE88PLACE","item_id":"Skyrim.esm:0209A5","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home25","ref_id":"LAY46CDA9BE1CPLACE","item_id":"Skyrim.esm:063B47","count":1,"why":"a diamond"}
+{"place_id":"gideon","space_id":"Home25","ref_id":"LAYE644F99988PLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home26","ref_id":"LAY18A79F309FPLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home26","ref_id":"LAY79D0037BB9PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
 {"place_id":"gideon","space_id":"Home26","ref_id":"LAY79D0037BB9PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
@@ -143,8 +158,11 @@
 {"place_id":"gideon","space_id":"HomeCompany","ref_id":"LAYEB06832BD1PLACE","item_id":"Skyrim.esm:063B44","count":1,"why":"a sapphire"}
 {"place_id":"gideon","space_id":"HomeCompany","ref_id":"LAYEB06832BD1PLACE","item_id":"Skyrim.esm:077E1E","count":3,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"HomeDyer","ref_id":"LAY6DE3BCCD01PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
+{"place_id":"gideon","space_id":"HomeHerbalist","ref_id":"LAY4451B1306BPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"HomeHerbalist","ref_id":"LAY4451B1306BPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"HomeHerbalist","ref_id":"LAY759759F20APLACE","item_id":"King of the Murkmire.esp:08666F","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"HomeHerbalist","ref_id":"LAYFAB856E728PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"gideon","space_id":"HomeUpperGateEelSeller","ref_id":"LAY13846E7836PLACE","item_id":"Skyrim.esm:065C9F","count":2,"why":"the catch"}
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYA95AA068F5PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYA95AA068F5PLACE","item_id":"Skyrim.esm:077E1E","count":2,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYD8ABB17C13PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
@@ -156,9 +174,9 @@
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAY36EA219886PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAYF7D1A82297PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAYF7D1A82297PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
-{"place_id":"gideon","space_id":"Lodge6","ref_id":"LAYC658FE0D6APLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
 {"place_id":"gideon","space_id":"Lodge8","ref_id":"LAY19598889CBPLACE","item_id":"Skyrim.esm:065C9F","count":2,"why":"the catch"}
 {"place_id":"gideon","space_id":"Lodge9","ref_id":"LAY35796027EBPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"the catch"}
+{"place_id":"gideon","space_id":"Retreat","ref_id":"LAY5BD79B9035PLACE","item_id":"Skyrim.esm:01B014","count":1,"why":"a skill book, Restoration: among her eleven"}
 {"place_id":"gideon","space_id":"RiverCabin","ref_id":"LAY8068619DD4PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY4D3FE2B4C5PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5A6670D8B9PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"clean linen"}
