@@ -154,22 +154,6 @@
    {
     "check": "overlap",
     "ids": [
-     "ysan.27W6Z1WYW7AWJCBD407ZTFA4XB",
-     "ysan.TENTMASONPLACE"
-    ],
-    "why": "the tent stands in the giant's lap, on the top of the stone legs, which lie under the whole of its floor"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "ysan.8THHJKQZF3FYH3S6EXJP1FTJNZ",
-     "ysan.TENTMASONPLACE"
-    ],
-    "why": "the tent stands in the giant's lap, on the top of the stone legs, which lie under the whole of its floor"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "ysan.4HQ8ZC1VWN5TBX9RDKPM6GJ2SC",
      "ysan.T4KDW13G92ZWJYXTF3QG5RESDV"
     ],
