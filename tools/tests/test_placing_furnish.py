@@ -569,3 +569,24 @@ def test_a_shelf_built_into_the_wall_gets_what_a_shelf_that_deep_takes(monkeypat
     F.goods(dict(kind="works", things=[dict(id=f"on-{at}", role="goods", put={"on": at}, goods="kitchen", amount="full", why="supper") for at in room.parts]), room, roles)
     assert seen["shelf-1"] and all(b == small for b, _ in seen["shelf-1"])
     assert any(b == wide for b, _ in seen["counter-1"])
+
+
+def test_a_front_room_never_shows_what_its_owner_hides(monkeypatch):
+    from types import SimpleNamespace as N
+    from tools.places import serves
+    from tools.places.placing import furnish as F
+    from tools.places.placing import gives
+    roll = "Skyrim.esm:033761"
+    monkeypatch.setattr(serves, "rows", lambda place: [dict(room="Shop", whose="house-cardruhn", side="front"), dict(room="Vault", whose="house-cardruhn", side="inner")])
+    from tools.places import whose
+    monkeypatch.setattr(whose, "owners", lambda: {"house-cardruhn": dict(signature=[dict(side="inner", pieces={"PaperRoll": roll}), dict(side="front", pieces={"Cup": "S:1"})])})
+    assert gives.hidden("p", "Shop") == {roll} and gives.hidden("p", "Vault") == set()
+    assert F.seen_there({"paper": [roll, "S:2"], "roll": roll, "cup": {"base": "S:1"}}, {roll}) == {"paper": ["S:2"], "cup": {"base": "S:1"}}
+    # and none is chosen for a top there, whatever the builder's words speak of
+    asked = {}
+    monkeypatch.setattr(F, "size", lambda b: (0.1, 0.1, 0.1))
+    monkeypatch.setattr(F, "_body", lambda b: b)
+    monkeypatch.setattr(F, "spread", lambda room, at, much, seed, items, *a: asked.setdefault(at, items) and [])
+    room = N(record={}, things={}, parts={"desk-top": dict(size=[1.5, 0.7], extent=[1.5, 0.7, 0.8])})
+    F.goods(dict(kind="home", hidden={roll}, things=[dict(id="p", role="goods", put={"on": "desk-top"}, goods="papers", amount="full", why="papers, a scroll and a roll of paper")]), room, {})
+    assert asked["desk-top"] and roll not in [b for b, _ in asked["desk-top"]]

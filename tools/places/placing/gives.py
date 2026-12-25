@@ -225,6 +225,16 @@ def signed(place: str, name: str, room, rows: list, taken=()) -> tuple[dict, lis
     return out, []
 
 
+def hidden(place: str, name: str) -> set:
+    """The held pieces that show what this room's owner hides, where the room is a front of theirs: they stand in the inner rooms only."""
+    from tools.places import serves, whose
+    row = next((r for r in serves.rows(place) or [] if r["room"] == name), {})
+    if row.get("side") != "front" or row.get("whose") not in whose.owners():
+        return set()
+    inner, front = ({b for t in whose.owners()[row["whose"]]["signature"] if (t.get("side") == "inner") is s for b in t["pieces"].values()} for s in (True, False))
+    return inner - front
+
+
 def shows(top, role: str, n: int) -> dict:
     """One of the owner's things, lying where the last one put on this top does not."""
     return dict(laid(top, role), where=[(0.3, 0.45), (0.72, 0.5), (0.5, 0.3)][n % 3], why="it shows whose room this is")

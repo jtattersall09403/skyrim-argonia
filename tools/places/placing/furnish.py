@@ -663,6 +663,14 @@ def told(words: str, story: dict, roles: dict) -> tuple[list, list]:
     return [list(q) for q in got], list(dict.fromkeys(none))
 
 
+def seen_there(roles: dict, hidden: set) -> dict:
+    """The roles without what this room's owner hides from whoever comes in at the front; a role of nothing else is not there."""
+    if not hidden:
+        return roles
+    left = {k: [b for b in (v if isinstance(v, list) else [v]) if (b["base"] if isinstance(b, dict) else b) not in hidden] for k, v in roles.items()}
+    return {k: v if isinstance(roles[k], list) else v[0] for k, v in left.items() if v}
+
+
 def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[dict, list, list]:
     """What lies on the furniture and on the room's own tops: ({thing: lay rows}, layout things for a built top, what
     could not be understood)."""
@@ -671,13 +679,14 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
     for n in room.record.get("serves") or []:
         for k, v in (table["trades"].get(n) or {}).items():
             kinds[k] = {**kinds.get(k, {}), **v}
-    given, roles = roles, {**table["roles"], **roles}
+    given, roles = roles, {**seen_there(table["roles"], furnish.get("hidden") or set()), **roles}
     held = list(dict.fromkeys(q["role"] for q in room.record.get("reserves") or [] if q["role"] != "light"))
     lay, built, odd = {}, [], []
     story, his = json.loads((HERE / "story.json").read_text()), {}
     for r in furnish["things"]:       # what the builder's own words name lies there before anything of its kind
         if r.get("role") == "goods" and f"{r['id']} items" not in roles:
             things_, none = told(r.get("why") or "", story, roles)
+            things_ = [q for of in things_ if (q := [b for b in of if b not in (furnish.get("hidden") or ())])]
             for n, of in enumerate(things_):
                 given[f"{r['id']} told {n + 1}"] = roles[f"{r['id']} told {n + 1}"] = [b for q in of for b in ([q] if ":" in q else roles[q] if isinstance(roles[q], list) else [roles[q]])]
                 his.setdefault(r["id"], []).append(f"{r['id']} told {n + 1}")
@@ -959,6 +968,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     roles = {**json.loads((HERE / "goods.json").read_text())["roles"], **roles}
     named, lost = asked_for(rows)
     roles.update(named)
+    hidden = gives.hidden(place, room)
+    roles = seen_there(roles, hidden)
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
@@ -969,7 +980,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
         tops = [b for b in tops if not shelving.in_a_window(b, glass)]
     if not shelves_built(furnish):
         tops = []
-    lay, built, odd = goods(dict(furnish, things=rows, sold=sold, tops=tops, fabric=np.asarray(sp.scene.fabric), bases={t["id"]: t["base"] for t in stand}), laid, roles)
+    lay, built, odd = goods(dict(furnish, things=rows, sold=sold, hidden=hidden, tops=tops, fabric=np.asarray(sp.scene.fabric), bases={t["id"]: t["base"] for t in stand}), laid, roles)
     odd += [*lost, *ungiven]
     part('filling')
     for at, book in books.items():
