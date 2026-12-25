@@ -1306,9 +1306,12 @@ def _main(argv: list[str]) -> int:
         print(n, "door pairs given their ways through")
         return 0
     if a.cmd == "swap":
+        from tools.places import kit_baked
         from tools.places.kit_lights import relit
         for d in sorted(a.beside.glob("argonia-*")):
-            relit(a.beside, d.name.removeprefix("argonia-"))
+            relit(a.beside, name := d.name.removeprefix("argonia-"))
+            got, off = kit_baked.solids(d / "meshes", KIT_REPO / "work" / name.title() / "atlas" / "rooms")
+            print(f"{name}: the solids of {len(got)} rooms the kit baked taken again" + (f"; not in the piece's own frame: {', '.join(off)}" if off else ""))
         print(swap(a.beside), "files set over the made models: land the rows that go with them now")
         return 0
     if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):

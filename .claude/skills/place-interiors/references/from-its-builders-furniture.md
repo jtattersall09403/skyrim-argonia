@@ -47,6 +47,12 @@ taken from another tree. Four things follow every written run, before it lands, 
     python -m tools.places.placing borne <place>             to 0: each loose thing lies on what the game makes solid
     tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
 
+A thing that still falls lies on a shelf, a sill or a tray that is drawn and not solid. The goods stay; the piece is made solid
+there: `python -m tools.places.kit_baked spots <place> <points.json>` lists the spots by model, and the kit's
+`kits/core/lite/goods_solids.py <meshes> <folder> --at <points.json>` writes those models with boards at them, their drawn
+faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in and gives the rooms' own files the new solids.
+The kit's own writer does it for each shelf, tray and niche of a new city as it writes it.
+
 and the people's beds are given again (`place-npcs`).
 
 **What the run settles, so nobody writes it:**
