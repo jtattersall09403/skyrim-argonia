@@ -187,7 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["proven"]:      # the proven set's check (tools/questform/proven.py), beside the C# questcheck
         from tools.questform import proven
-        return proven.main(argv[1:])
+        rc = proven.main(argv[1:])
+        say_left()
+        return rc
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check")
