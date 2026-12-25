@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-25T11:43:34Z",
- "by": "the process role, #131 items 59 to 61",
+ "at": "2026-12-25T14:16:59Z",
+ "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
    "pct": 95,
@@ -17,8 +17,8 @@
   },
   "furnishing": {
    "pct": 95,
-   "why": "both rooms filled and drawn; nothing owed",
-   "at": "2026-12-25T03:49:12Z"
+   "why": "borne 0, hangs 0; the 3 ditch fish lie on the barn's own table (4a92ccd1d8)",
+   "at": "2026-12-25T14:16:59Z"
   },
   "people": {
    "pct": 100,
@@ -61,10 +61,9 @@
    "at": "2026-12-24T17:40:00Z"
   },
   "build": {
-   "pct": 100,
-   "why": "built check 26 of 26",
-   "from": "~/.argonia/state/urvyn-farm-dec24.md:11",
-   "at": "2026-12-24T17:40:00Z"
+   "pct": 90,
+   "why": "draft check: its walking mesh and Jal-Veesa's both change cell 606D04, differently; a new road at cell -19,38 is newer than the world's mesh",
+   "at": "2026-12-25T14:16:59Z"
   },
   "routines": {
    "pct": 100,
@@ -85,6 +84,11 @@
    "pct": 67,
    "why": "2 point sounds of 3",
    "at": "2026-12-25T11:42:34Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "its rooms and yard are lit as Skyrim's own farm lights them; every added lamp has its light (draft check)",
+   "at": "2026-12-25T13:06:42Z"
   }
  }
 }

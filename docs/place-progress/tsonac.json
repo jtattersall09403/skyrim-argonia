@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T12:37:55Z",
- "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
+ "at": "2026-12-25T14:16:59Z",
+ "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
    "pct": 97,
@@ -40,10 +40,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "roads and ways measured as walkable",
-   "from": "~/.argonia/state/tsonac-intake-dec24.md:17",
-   "at": "2026-12-24T09:12:49Z"
+   "pct": 100,
+   "why": "12 crests and 4 strips at the water worn down, plants laid again, 0 left (4a92ccd1d8)",
+   "at": "2026-12-25T14:16:59Z"
   },
   "records": {
    "pct": 100,
@@ -57,9 +56,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "build": {
-   "pct": 96,
-   "why": "25 of 26 built checks; the last waits on the world file holding its music",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 97,
+   "why": "draft check 193 to 3, the 3 are people rows (grindstone and tanning-rack stops, Zeem-Kolai's cast); built phase waits on them",
+   "at": "2026-12-25T14:16:59Z"
   },
   "furnishing": {
    "pct": 92,
@@ -85,6 +84,11 @@
    "pct": 0,
    "why": "no point sound placed; at least 3 wanted; hall and tavern music wait on the world file",
    "at": "2026-12-25T11:42:33Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "every room and street fitting is lit; 24 share a neighbour's light, by the rule of no more lights on a spot than Skyrim's rooms have",
+   "at": "2026-12-25T13:06:42Z"
   }
  }
 }
