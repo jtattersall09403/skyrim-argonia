@@ -40,6 +40,7 @@
   "back bench": {"base": "King of the Murkmire.esp:08EAC9", "kind": "seat", "for": "Saxhleel; seats two, its back to a wall"},
   "alchemy set": {"base": "Skyrim.esm:0D54FF", "kind": "station", "for": "whoever makes potions; it stands on a small table or a ledge"},
   "xanmeer runner": {"base": "Here There Be Monsters - Curse of Cipactli.esp:4B57E6", "or": ["Here There Be Monsters - Curse of Cipactli.esp:4B57E9"], "kind": "rug", "culture": "saxhleel", "wealth": [3, 4], "for": "a council or a temple of the stone cities; a runner 7.3 by 1.95"},
+  "rustic square table": {"base": "King of the Murkmire.esp:08EAC8", "kind": "table", "culture": "saxhleel", "for": "a workroom or a school; 1.26 by 1.23, what a set for the top stands on"},
   "enchanting set": {"base": "Skyrim.esm:0D5501", "kind": "station", "for": "whoever puts magic into things; it stands on a square table, 1.5 m or more each way"},
   "still": {"base": "King of the Murkmire.esp:080C70", "kind": "small", "front": "-y", "for": "Saxhleel apothecary; dressing, not a station"},
   "cooking pot": {"base": "King of the Murkmire.esp:1AD601", "kind": "station", "for": "Saxhleel; the usable pot, over a hearth or a floor fire"},
