@@ -5,7 +5,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/tsonac-exterior",
-  "commit": "4f70706",
+  "commit": "c8364907",
   "rooms": {
    "branch": "build/tsonac-interior",
    "commit": "e74501b2",
@@ -79,7 +79,7 @@
   "hists": [
    "tsonac/2e8df066802b924f"
   ],
-  "glass": "lantern"
+  "glass": "small"
  },
  "similar": [],
  "ground": {

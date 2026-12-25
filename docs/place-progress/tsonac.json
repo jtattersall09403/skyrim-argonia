@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-24T23:41:52Z",
+ "at": "2026-12-25T00:28:14Z",
  "by": "furnishing, Tsonac",
  "items": {
   "outside": {
@@ -64,9 +64,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "furnishing": {
-   "pct": 85,
-   "why": "the kit's new room shells are taken in; the furnishing run of all 27 rooms is going",
-   "at": "2026-12-24T23:41:52Z"
+   "pct": 86,
+   "why": "both kit takes landing; furnishing run at room 9 of 27, slowed by the shared processors; CookRow and ElderWest need a pot that hangs from a spit",
+   "at": "2026-12-25T00:28:14Z"
   }
  }
 }

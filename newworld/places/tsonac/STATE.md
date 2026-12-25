@@ -1,7 +1,7 @@
 # Tsonac: state
 
 **What it is.** The Stone-Sleepers' one city, built whole by the city kit and taken in from its branches
-`build/tsonac-exterior` (hand-over 4, 7064c617) and `build/tsonac-interior` (e74501b2; Wheelwright's shell still 011748e8, its picture read as basic at the kit's
+`build/tsonac-exterior` (c8364907) and `build/tsonac-interior` (e74501b2; Wheelwright's shell still 011748e8, its picture read as basic at the kit's
 hand-over and not cured there). 0,0 of the kit is the
 place's pin; water 0.
 
@@ -13,6 +13,9 @@ city's cells. 48 people with days, spots on the walking mesh and four patrols. Q
 
 **Checks.** The built place: 25 of 26 green; `plugin` waits for the world file to hold its hall and tavern music types (owed
 in `~/.argonia/state/roads-131-stale.md`). Every walked piece carries collision; windows are dark by day, lit by night.
+
+**Furnishing and dressing: 86 per cent.** What stops 90: the 27 rooms' run to Skyrim's middle is not finished, and the
+market's heaviest view is 1,634 draws of 1,520 (the stalls' knives and bowls).
 
 **Next.** The streets' loose things, by the furnishing run; the rooms' containers' stock rows (place-stock).
 
