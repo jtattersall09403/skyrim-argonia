@@ -4,6 +4,9 @@ piece's shape in the cut. A flight's treads seen edge-on render as nothing in an
 outline is drawn from the triangles, never from the box. A piece with no readable model keeps its box."""
 from __future__ import annotations
 
+import functools
+import re
+
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -35,8 +38,23 @@ def model_tris(model: str | None, wood: bool = False) -> np.ndarray | None:
     return _TRIS[k]
 
 
-def drawn(j: dict, b: bytes, wood: bool = False) -> np.ndarray | None:
-    """A converted model's drawn triangles in its own frame (`wood`: its solid part alone)."""
+EARTH = re.compile(r"soil|earth|mud|dirt", re.I)
+
+
+@functools.lru_cache(maxsize=None)
+def earth_tris(model: str) -> np.ndarray | None:
+    """The triangles of a model its maker drew as bare earth (the shapes of its soil), in its own frame; None where it has none."""
+    from tools.places import assets
+    from tools.places.assets import glb
+    try:
+        info = assets.mesh_info(model.lower())
+        return None if info.get("placeholder") else drawn(*glb.read(open(info["glb"], "rb").read()), only=EARTH)
+    except Exception:  # noqa: BLE001  an unreadable model shows no earth
+        return None
+
+
+def drawn(j: dict, b: bytes, wood: bool = False, only: re.Pattern | None = None) -> np.ndarray | None:
+    """A converted model's drawn triangles in its own frame (`wood`: its solid part alone; `only`: the shapes of these materials)."""
     from tools.places.assets import glb
     parts = []
     nodes = [n for n in j.get("nodes", []) if "mesh" in n]
@@ -44,6 +62,8 @@ def drawn(j: dict, b: bytes, wood: bool = False) -> np.ndarray | None:
         m = np.array(n.get("matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), float).reshape(4, 4).T
         for p in j["meshes"][n["mesh"]]["primitives"]:
             if wood and j["materials"][p["material"]].get("alphaMode") in ("MASK", "BLEND"):
+                continue
+            if only and not only.search(str(j["materials"][p["material"]].get("name") if "material" in p else "")):
                 continue
             P = glb.accessor(j, b, p["attributes"]["POSITION"]) @ m[:3, :3].T + m[:3, 3]
             parts.append(P[glb.accessor(j, b, p["indices"]).reshape(-1, 3)])

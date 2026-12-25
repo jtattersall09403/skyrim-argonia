@@ -116,7 +116,8 @@ def bare_edges(paths: list[dict], things: np.ndarray, buildings: np.ndarray) -> 
 
 def undressed_aprons(refs: list[dict], paths: list[dict]) -> list[str]:
     doors = [r for r in refs if r.get("kind") == "door" and (r.get("door") or {}).get("to_space") not in (None, "exterior")]
-    pieces = [r for r in refs if r.get("kind") in APRON_KINDS and r.get("pos")]
+    # a brazier a kit built beside its door is part of the building's model: its flame, a row of its own, says it stands there
+    pieces = [r for r in refs if (r.get("kind") in APRON_KINDS or r.get("kind") == "other" and (r.get("kit") or {}).get("fire")) and r.get("pos")]
     P = np.asarray([r["pos"][:2] for r in pieces], float).reshape(-1, 2)
     out = []
     for d in doors:

@@ -253,7 +253,7 @@ the kit changes a row, plant a place again, alone:
 `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
 
 A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
-(`fixture` `joint`, with `why`). A plant in a tree ring, a planter or a bed names that piece as its `fixture` (with `bed` where the soil is open enough for a tree). The draft check fails a row whose foot is on paving or a floor, and a bush or tree of ours out on a paved road
+(`fixture` `joint`, with `why`). A plant in a tree ring, a planter or a bed names that piece as its `fixture` (with `bed` where the soil is open enough for a tree). The draft check fails a row whose foot is on paving or a floor (the soil of a terrace or a bed, drawn as its own shape called soil or earth, is bare earth), and a bush or tree of ours out on a paved road
 (`kit_plants <place> --off-paving` takes those out; run it after every planting outdoors). Flowers or grass all over
 a square are not plant rows: they are grass growing up through the paving (section 5, "Under paving").
 

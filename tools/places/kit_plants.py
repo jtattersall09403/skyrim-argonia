@@ -167,8 +167,10 @@ def paved(live: list[dict], bases: dict) -> list[tuple[dict, str]]:
 
 def footing(live: list[dict], bases: dict, where: str = "") -> list[str]:
     """Each kit plant whose foot is on paving or a floor, by the first real triangle under it: one in a pot has that pot
-    under it, one in open earth has nothing the kit built, and one in a bed that is `built in` has a rim round it."""
+    under it, one in open earth has nothing the kit built but its own soil, and one in a bed that is `built in` has a rim round it."""
+    from tools.places import xform
     from tools.places.draft.fires import _world
+    from tools.places.look.outline import earth_tris
     from tools.places.own_bases import KIT_STATICS
     from tools.places.signhang import _ray_mesh
     out, down, world = [], np.array([0.0, 0.0, -1.0]), {}
@@ -194,13 +196,22 @@ def footing(live: list[dict], bases: dict, where: str = "") -> list[str]:
                 if len(W):
                     near.append((KIT_STATICS[q["base"]]["kit"], W))
 
+        def soils(at, wide: float):
+            """The bare earth of the kit's own ground about a foot: a bed's or a terrace's soil is a shape of the piece itself."""
+            for q in held:
+                T = earth_tris(str((bases.get(q["base"]) or {}).get("model"))) if q["id"] in world and math.dist(q["pos"][:2], at[:2]) < 3000 else None
+                if T is not None:
+                    m = np.asarray(xform.matrix(q["pos"], q.get("rot") or [0, 0, 0], q.get("scale", 1.0)), float)
+                    W = (T.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]).reshape(-1, 3, 3)
+                    yield W[((W.min(1)[:, :2] <= at[:2] + wide) & (W.max(1)[:, :2] >= at[:2] - wide)).all(1)]
+
         def under(x: float, y: float, up: float) -> tuple[float, str] | None:
             hits = [(d, key) for key, W in near if (d := _ray_mesh(np.array([x, y, foot[2] + up]), down, W)) is not None]
             return (foot[2] + up - min(hits)[0], min(hits)[1]) if hits else None
         at = under(foot[0], foot[1], 14.0)
         on = at if at and at[0] >= foot[2] - 14.0 else None       # what it stands on, within a hand of its foot
         if inn == "earth":
-            if on:
+            if on and not any(abs(foot[2] + 14.0 - d - on[0]) < 1.0 for W in soils(foot, span) if (d := _ray_mesh(np.array([*foot[:2], foot[2] + 14.0]), down, W)) is not None):
                 out.append(f"{who}: its foot is on {on[1]}, which the kit built: a plant stands on bare earth, in a pot or a bed, "
                            f"never on paving or a floor")
         elif not on:

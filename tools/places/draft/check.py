@@ -327,8 +327,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     G0 = Ground.load(grd.path)
     G0.apply_patches([p for p in land if p.get("by") == "kit"])      # a row of ours is laid on the ground the kit's own rows made
     points = 0
-    from tools.places import kit_ends, kit_land
-    paved = (kit_ends.WHY, kit_land.WHY) if place.get("kit") else ()          # the ground brought to the kit's own paving
+    from tools.places import kit_banks, kit_ends, kit_land
+    paved = (kit_ends.WHY, kit_land.WHY, kit_banks.WHY) if place.get("kit") else ()   # brought to the kit's paving; a shard at the shore taken under
     for p in land:
         cx, cy = p["cell"]
         bound = land_bound(p, place)

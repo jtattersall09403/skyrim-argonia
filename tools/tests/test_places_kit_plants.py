@@ -65,6 +65,16 @@ def test_a_plants_foot_is_never_on_paving(monkeypatch, fixture, model, words):
     assert not got if words is None else len(got) == 1 and words in got[0]
 
 
+def test_a_kits_own_soil_is_bare_earth_and_the_flags_beside_it_are_not(monkeypatch):
+    from tools.places import own_bases
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: np.concatenate([slab(35, 60), slab(35, 400) + [0, 0, 0]]))
+    monkeypatch.setattr("tools.places.look.outline.earth_tris", lambda m: slab(35, 60))
+    monkeypatch.setattr(own_bases, "KIT_STATICS", {"Terrace": {"kit": "Terrace", "bounds": [[-400, -400, 0], [400, 400, 35]]}})
+    rows = kit_plants.rows([{**FERN, "id": i, "fixture": None, "at": [x, 0, .5]} for i, x in (("in", 0), ("out", 3.0))], "p", "Inn")
+    got = kit_plants.footing([*rows, {"id": "p.m", "base": "Terrace", "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}], {"Terrace": {"model": "Terrace"}})
+    assert len(got) == 1 and rows[1]["id"] in got[0]
+
+
 def test_a_bush_of_ours_never_grows_out_of_a_road(monkeypatch):
     from tools.places import own_bases
     tris = {"Lane": np.concatenate([slab(35, 200)])}

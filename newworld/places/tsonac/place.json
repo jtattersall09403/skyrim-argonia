@@ -3,6 +3,9 @@
  "source_id": "kit.tsonac",
  "kind": "kit",
  "kit": {
+  "plants_out": [
+   "tsonac/f1e5f62943046510"
+  ],
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/tsonac-exterior",
   "commit": "c8364907",

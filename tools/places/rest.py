@@ -167,7 +167,8 @@ def faults(place: str, space: str | None = None) -> list[str]:
     from tools.places import surfaces
     from tools.places.draft import io
     from tools.places.look.scene import Scene
-    pdir = io.PLACES / place
+    from tools.places.placing.hung import hanging
+    pdir, hung = io.PLACES / place, hanging()
     out = []
     spaces = [space] if space else sorted(p.name for p in (pdir / "spaces").iterdir() if p.is_dir())
     for sp in spaces:
@@ -180,7 +181,7 @@ def faults(place: str, space: str | None = None) -> list[str]:
         posed = {p["id"]: [t for _, t in surfaces._shapes(p, sc.bases)] for p in sc.pieces
                  if p.get("model") and p.get("m") and p.get("kind") not in ("light", "actor")}
         for p in sc.pieces:
-            if p["id"] not in rows or not posed.get(p["id"]):
+            if p["id"] not in rows or not posed.get(p["id"]) or rows[p["id"]]["base"] in hung:     # `placing hangs` judges what hangs
                 continue
             T = np.concatenate(posed[p["id"]])
             if not laid(T, p["id"], posed):

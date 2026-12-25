@@ -29,6 +29,8 @@ def test_a_door_needs_two_pieces_beside_it_off_the_street():
     assert len(got) == 1 and "undressed apron" in got[0]
     two = one + [{"id": "c", "kind": "clutter", "pos": [3400, 750, 0]}]
     assert edges.faults(side + [door()] + two, [STREET]) == []
+    lit = one + [{"id": "f", "kind": "other", "kit": {"fire": "brazier-1"}, "pos": [3400, 750, 0]}]      # a kit's brazier, modelled in its building
+    assert edges.faults(side + [door()] + lit, [STREET]) == []
 
 
 def test_the_check_fails_only_on_a_finding_the_place_does_not_owe(tmp_path):
