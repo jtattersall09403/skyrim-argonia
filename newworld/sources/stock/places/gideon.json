@@ -5237,6 +5237,167 @@
     "fill:words",
     "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
    ]
+  },
+  {
+   "ref": "LAY2D65151D96PLACE",
+   "space": "Home26",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home26",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
+   ]
+  },
+  {
+   "ref": "LAYFADD8B3AC0PLACE",
+   "space": "Home26",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_household": "gideon.household.Home26",
+   "why": "the garden ward's seed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HRWPX92WFG2X0N8QWG6B03MM5E"
+   ]
+  },
+  {
+   "ref": "LAYCD051E53C7PLACE",
+   "space": "Home28",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "gideon.household.Home28",
+   "why": "saltrice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G"
+   ]
+  },
+  {
+   "ref": "LAY614DD109B9PLACE",
+   "space": "Home35",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "a catch basket, dry for years: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAY6FF8592B25PLACE",
+   "space": "Home35",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAYC09FACAEEEPLACE",
+   "space": "Home35",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home35",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.R76VGAAE893Z6S21RM1YF73GSA"
+   ]
+  },
+  {
+   "ref": "LAY430831322FPLACE",
+   "space": "Home38",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "gideon.household.Home38",
+   "why": "tomorrow's load: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
+   ]
   }
  ],
  "loose": [
@@ -5393,14 +5554,6 @@
    "why": "laid out by the furnishing run: wine, a jug, silver goblets and one cup that does not match"
   },
   {
-   "id": "LAY0C53CAC193PLACE",
-   "space": "Home16",
-   "item": "Skyrim.esm:0877AB",
-   "count": 1,
-   "owner_faction": "gideon.household.Home16",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
    "id": "LAY118216F795PLACE",
    "space": "Home16",
    "item": "Skyrim.esm:03B97C",
@@ -5431,14 +5584,6 @@
    "count": 1,
    "owner_faction": "gideon.household.Home16",
    "why": "laid out by the furnishing run: carved heads, one plainly new"
-  },
-  {
-   "id": "LAY3375488736PLACE",
-   "space": "Home16",
-   "item": "Skyrim.esm:03B97C",
-   "count": 1,
-   "owner_faction": "gideon.household.Home16",
-   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAY3567D6CBAFPLACE",
@@ -5481,25 +5626,9 @@
    "why": "laid out by the furnishing run: a silver bowl, a clay jar and a carved tusk, well apart"
   },
   {
-   "id": "LAY74F1EA881BPLACE",
-   "space": "Home16",
-   "item": "Skyrim.esm:0877AB",
-   "count": 1,
-   "owner_faction": "gideon.household.Home16",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
    "id": "LAY88EDEDDCFEPLACE",
    "space": "Home16",
    "item": "Skyrim.esm:0877AB",
-   "count": 1,
-   "owner_faction": "gideon.household.Home16",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY8D2B89A828PLACE",
-   "space": "Home16",
-   "item": "Skyrim.esm:03B97C",
    "count": 1,
    "owner_faction": "gideon.household.Home16",
    "why": "laid out by the furnishing run: on the room's own shelves"

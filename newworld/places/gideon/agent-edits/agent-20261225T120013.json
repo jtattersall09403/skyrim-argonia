@@ -1,0 +1,144 @@
+{
+ "save_id": "agent-20261225T120013",
+ "place_id": "gideon",
+ "name": "no spot has more lights on it than Skyrim's rooms",
+ "at": "2026-12-25T12:00:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "LAY5E5A3E8496PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E5A3E8496PLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     41.92,
+     -34.76,
+     175.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home28",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "smoky",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T12:00:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "LAY5E5A3E8496PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E5A3E8496PLACEL",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     44.52,
+     -33.96,
+     158.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it",
+    "layout": "Home28",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T12:00:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "LAY2D4BBE0D25PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2D4BBE0D25PLACE",
+    "base": "Skyrim.esm:05D6E4",
+    "kind": "static",
+    "pos": [
+     276.41,
+     -95.76,
+     362.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HomeWeaver",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "so that this place can be used after dark",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T12:00:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HomeWeaver",
+   "id": "LAY2D4BBE0D25PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY2D4BBE0D25PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     343.21,
+     -103.16,
+     323.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6E4 carries where the game places it",
+    "layout": "HomeWeaver",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T12:00:13Z"
+  }
+ ]
+}

@@ -1,7 +1,9 @@
-"""What a player can take lies on something solid: `placing borne <place> [--rooms A,B] [--settle]`.
+"""What a player can take lies on something solid: `placing borne <place> [--rooms A,B] [--settle] [--take-up]`.
 
 `--settle` lays each thing that would come down SETTLE or less, on a shelf made again since it was laid, where it comes to rest, and
 writes only those rows; one that would sink into what is drawn there, or falls farther, is said and stays for its room's next run.
+`--take-up` is for a room that gets no other run: what still falls after settling is taken out of its rows, unless a row of the place speaks of it
+(`placing loose <place> --every --write` then takes its stock row).
 
 A thing is drawn on what is drawn under it and the game holds it by what is solid there, and the two differ: a sill's stone is
 drawn to its front edge and is solid only from twelve units in, a basket's rim is drawn and its hollow is not solid. Nothing holds a loose thing up by
@@ -151,9 +153,24 @@ def _written(f: Path, rows: list, down: dict) -> None:
     f.write_text("\n".join(out) + "\n")
 
 
+def spoken_of(folder: Path, stock: Path) -> str:
+    """All that a place's own files say outside its rooms' rows and its saved edits: a thing whose id is in it is promised to somebody."""
+    from .loose import WHY
+    said = [f.read_text() for f in folder.glob("*.json*") if not f.name.startswith("formids")]      # every thing has a form id
+    doc = json.loads(stock.read_text()) if stock.exists() else {}
+    doc["loose"] = [q for q in doc.get("loose") or [] if not str(q.get("why")).startswith(WHY)]     # what `placing loose` writes of each thing laid
+    return "\n".join([*said, json.dumps(doc)])
+
+
+def take_up(f: Path, gone: set) -> None:
+    """The rows without these, each line else as it stands."""
+    f.write_text("".join(x for x in f.read_text().splitlines(True) if not x.strip() or json.loads(x).get("id") not in gone))
+
+
 def main(argv: list[str]) -> int:
     root, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", 0
     rooms = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None
+    said = spoken_of(root.parent, root.parents[2] / "sources/stock/places" / f"{argv[0]}.json") if "--take-up" in argv else ""
     for f in sorted(root.glob("*/refs.jsonl")):
         if f.parent.name == "exterior" or rooms and f.parent.name not in rooms:
             continue
@@ -163,7 +180,13 @@ def main(argv: list[str]) -> int:
             if down:
                 _written(f, rows, down)
                 print(f"{f.parent.name}: {len(down)} laid down where they come to rest", flush=True)
-        for r, d in unborne(rows):
+        fall = unborne(rows)
+        while "--take-up" in argv and (gone := {r["id"] for r, _d in fall if r["id"].split(".")[-1] not in said}):
+            take_up(f, gone)
+            print(f"{f.parent.name}: {len(gone)} taken up: {', '.join(sorted(gone))}", flush=True)
+            rows = [r for r in rows if r["id"] not in gone]
+            fall = unborne(rows)           # what lay on one of them is asked again
+        for r, d in fall:
             hits += 1
             print(f"{f.parent.name} {r['id']} {r['base']} at {[round(v) for v in r['pos']]}: nothing solid is under it" + (f" for {d * 100:.0f} cm" if np.isfinite(d) else "") + f" ({r.get('why')})", flush=True)
     print(f"{argv[0]}: {hits} loose things fall when their room loads")

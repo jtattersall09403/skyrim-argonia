@@ -45,10 +45,12 @@ taken from another tree. Four things follow every written run, before it lands, 
     python -m tools.places.stock.fill <place> --placed       a row for every chest that opens and has none; the rows of chests that are gone go
     python -m tools.places.stock.rules <place>               to 0 breaks: the same reading stops the place's build
     python -m tools.places.placing borne <place>             to 0: each loose thing lies on what the game makes solid
-                                                             (--settle lays small drops down after a shelf's model changed)
+                                                             (--settle lays small drops down after a shelf's model changed;
+                                                             --take-up takes away the rest in a room that gets no other run)
     tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
 
-A thing that still falls lies on a shelf, a sill or a tray that is drawn and not solid. The goods stay; the piece is made solid
+Goods lie where the shelf is solid, never where it is only drawn: the run asks this of every sill, board, tray and basket before
+it lays a thing, by the piece's own collision. A thing that still falls lies on one that is drawn and not solid. The goods stay; the piece is made solid
 there: `python -m tools.places.kit_baked spots <place> <points.json>` lists the spots by model, and the kit's
 `kits/core/lite/goods_solids.py <meshes> <folder> --at <points.json>` writes those models with boards at them, their drawn
 faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in and gives the rooms' own files the new solids.

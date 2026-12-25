@@ -204,3 +204,20 @@ def test_a_jar_over_its_new_shelf_is_laid_down_and_never_into_what_is_drawn(monk
     got = rows()
     down, left = borne.settle(got)
     assert not down and got[1]["pos"][2] == 70 and len(left) == 1
+
+
+def test_what_falls_far_is_taken_up_and_a_promised_thing_never(monkeypatch, tmp_path):
+    import json
+
+    from tools.places.placing import borne, loose
+    folder, stock = tmp_path / "gideon", tmp_path / "gideon.json"
+    folder.mkdir()
+    (folder / "formids.json").write_text('{"LAY1": 1, "LAY2": 2, "LAY3": 3}')
+    (folder / "promises.jsonl").write_text('{"refs": ["LAY2"]}\n')
+    stock.write_text(json.dumps({"loose": [{"id": "LAY1", "why": loose.WHY + "goods"}, {"id": "LAY3", "why": "the key he dropped"}]}))
+    said = borne.spoken_of(folder, stock)
+    assert "LAY1" not in said and "LAY2" in said and "LAY3" in said
+    refs = tmp_path / "refs.jsonl"
+    refs.write_text('{"id": "a.LAY1"}\n{"id":"a.LAY2"}\n')
+    borne.take_up(refs, {"a.LAY1"})
+    assert refs.read_text() == '{"id":"a.LAY2"}\n'
