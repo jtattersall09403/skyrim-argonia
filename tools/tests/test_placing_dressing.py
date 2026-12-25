@@ -1,4 +1,7 @@
 """The city kit's dressing pieces as words: every list names a word there is, and a word stands in the make of whose house it is."""
+import numpy as np
+import pytest
+
 from tools.places import kit_table
 from tools.places.placing import dressing, fuller, table
 
@@ -108,3 +111,22 @@ def test_every_word_that_goods_stand_for_has_a_common_role_or_a_held_thing():
     for kind in ("stores", "clothes", "fuel"):
         for where, sets in goods["kinds"][kind].items():
             assert any(q in goods["roles"] for s in sets for q in s), (kind, where)
+
+
+def test_a_hung_thing_whose_tie_is_off_the_beam_is_let_down_on_a_cord():
+    from types import SimpleNamespace as N
+
+    from tools.places.placing.furnish import let_down
+    t = N(world=lambda p: np.array([[p[0], p[1]]]), pose=[0.0, 0.0, 1.8, 0.0])
+
+    def under(gap):       # the roof is this far over the thing's highest point
+        return N(world=N(cast=lambda o, d: np.array([gap + 0.02])))
+    assert let_down(under(0.05), t, 1.8, (0, 0, 0.7), foot=False) == {}
+    got = let_down(under(0.6), t, 1.8, (0, 0, 0.7), foot=False)
+    assert got["cord"][0] == 75 and got["pose"][2] == pytest.approx(1.8 - 0.15, abs=0.01)         # lower by what the cord is over, never up into the beam
+    assert let_down(under(0.6), t, 1.8, (0, 0, 0.7))["cord"][0] == 50                             # a lantern at a wanted height hangs no lower
+
+
+def test_a_guards_widow_who_cooks_is_no_guard():
+    cook = "cook of the market, a dead guard's widow"
+    assert "weapon rack" not in fuller.words("inn", "", 2, cook)[0] and "weapon rack" in fuller.words("inn", "", 2, "guard of the market")[0]

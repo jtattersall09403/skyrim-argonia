@@ -35,14 +35,15 @@ Nordic), ImpBrazier01, a satchel and the Murkmire fish basket.
 - Stock rows flagged 0, promises PASS. LOD: every kit model placed here that has a LOD mesh is in lod_models.json;
   the five creeper and ivy models have none.
 
-**Furnishing: 80 per cent.** The Gaol is dressed by its layout; the three outshuts are furnished to their keepers
-(2026-12-25): food, water and work along the walls, herbs hung to dry, the built benches and shelves filled. Every
-station is reached on foot and every container has its stock row. What stops 90:
-1. The Gaol is short of the middle of Skyrim's rooms: its guard post and court have no desk or bench.
-2. Seats, idle markers and three point sounds in the outshuts.
-3. No still of the four rooms has been read since they were dressed.
-4. The stair, the ward and the ducal gate dressed; the seams looked at again.
-5. Small life: a day insect or bird spawner within 20.5 m of the arrival and of the road's threshold (-235308,3278),
+**Furnishing: 90 per cent.** The Gaol is dressed by its layout and stays sparse on purpose: its plan is a prison emptied
+by scavengers centuries ago, so it is not held to the fullness of a guard room in use. The three outshuts are furnished to
+their keepers (2026-12-25): food, water and work along the walls, herbs hung to dry from the roof on cords, the built
+benches and shelves filled. Every station is reached on foot, every container has its stock row, nothing made to hang
+stands loose (`placing hangs giovesse` 0). Left out: the frost mirriam beside the elves ear (a kit view's eye is there).
+Beyond 90:
+1. Seats, idle markers and three point sounds in the outshuts.
+2. The stair, the ward and the ducal gate dressed; the seams looked at again.
+3. Small life: a day insect or bird spawner within 20.5 m of the arrival and of the road's threshold (-235308,3278),
    and along 15 of 96 walk points; set by hand or laid by the world's next ecology patch. No calm animals.
-6. The gate leaf of Tavia's cell (p08): the kit designs it and ships no mesh.
-7. The refresh with every built check, then the walk of the fewest new shapes.
+4. The gate leaf of Tavia's cell (p08): the kit designs it and ships no mesh.
+5. The refresh with every built check, then the walk of the fewest new shapes.

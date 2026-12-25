@@ -244,14 +244,20 @@ def tip(base: str) -> tuple:
     return (*map(float, q[q[:, 2] > b.hi[2] - 0.02][:, :2].mean(0)), float(b.hi[2]))
 
 
-def let_down(room, t, z: float, top: tuple) -> dict:
+def let_down(room, t, z: float, top: tuple, foot: bool = True) -> dict:
     """The cord that lets a hung thing down, and its place under it: cords are made in quarters of a metre, so the thing hangs
-    as near under the wanted height as one of them reaches, never lower. top: where its own highest point is, over its foot."""
+    as near under the wanted height as one of them reaches, never lower. top: where its own highest point is, over its foot. Without a wanted `foot` it hangs by its shape's nearest beam:
+    where its own tie is not at that beam (a sloping roof, a beam beside it) a cord reaches it, and it hangs lower by what the cord is over."""
+    from .hung import TIED
     from .proposal import CORDS
     x, y = np.asarray(t.world(top[:2])).reshape(-1)[:2]
     head = z + top[2]
     gap = float(room.world.cast(np.array([[x, y, head - 0.02]]), [0.0, 0.0, 1.0])[0]) - 0.02
-    cm = max((c for c in CORDS if c / 100 <= gap), default=0)
+    if not foot and gap + 0.02 <= TIED:
+        return {}
+    cm = max((c for c in CORDS if c / 100 <= gap), default=0) if foot else min((c for c in CORDS if c / 100 >= gap), default=0)
+    if not foot and not cm:
+        return {}
     up = gap - cm / 100 + 0.006
     pose = [*t.pose[:2], z + up, float(np.degrees(t.pose[3]))]
     return dict(pose=pose, **({"cord": [cm, [float(x), float(y), head + up - 0.006]]} if cm else {}))
@@ -350,8 +356,8 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
             row["users"] = ["reach" if t.piece["kind"] in ("container", "shelf") else "front"]
         if held:             # the reserves are the builder's own notes: his furniture stands where he put it, and the walk is proved
             row["takes"] = held
-        if k == "over" and w.get("foot") is not None:      # let down on a cord of its own from what is over it
-            row["put_at"].update(let_down(room, t, z, tip(row["base"])))
+        if k == "over":      # let down on a cord of its own from what is over it
+            row["put_at"].update(let_down(room, t, z, tip(row["base"]), foot=w.get("foot") is not None))
         out += [row, *on_frame(row)]
     return [r for r in out if r["id"] not in spare]
 

@@ -146,3 +146,17 @@ the city's coin at home. The kit's rooms, spots and signs are as built; a shop w
 - The sellers' pitches in the fish court, the Castle Gate court, the Spice market and by the arena, with their goods.
 - The seams where the walls and paving meet the ground, the bare banks by the gates, and the streets' own things.
 - Seats, idle spots and the sounds of the city's working places.
+
+## The four outdoor studies
+
+Four generated pictures, each made over a still of the city as it is built, cover the city's outdoors. They are the
+benchmark of detail for every space of their kind that has no picture; they show how much stands there and how it is
+set, and are never a list to copy. Files on the build machine, `~/.argonia/studies/gideon/outdoors/`, the bare still
+beside each (`<view>.built.jpg`); a study is never committed or shipped. Made 25 December 2026, 0.214 dollars.
+
+| Study | It is the benchmark for | What to take from it |
+|---|---|---|
+| `approach.jpg` | the bridges, the causeway, the roads to the gates, the banks under the walls | reeds and dark earth at the waterline, grass in the parapet's joints, one tree leaning clear of the road, no bare cliff |
+| `street.jpg` | the main street, the lanes, the house fronts, the workshop yards, the Coach Gate's yard | things kept to the walls: planks and bales under the hoist, a tipped handcart, a bench and basket by a door, a bucket and a wet patch by the trough, washing on a balcony; the roadway clear |
+| `court.jpg` | the Castle Gate court, the fish court, the Spice market, the Pilgrim court, the temple entry, the arena's yards | two small pitches backed against walls, each a table or a frame with its own goods, a jar, a bucket and a stool; the gate's way clear |
+| `quay.jpg` | the quay, the jetties, the lodges' landings, the boats' decks | goods in groups at the edges with a clear walk between, coiled rope at the posts, a net frame, lilies and reeds against the piles |

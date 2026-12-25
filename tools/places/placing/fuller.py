@@ -32,9 +32,14 @@ def of_kind(kind: str, wealth: int, words: str = "") -> tuple[str, str]:
     return ours if ours in said()["stand"] else "home", said()["kinds"].get(kind, "home")
 
 
+KIN = re.compile(r"\b[\w-]+(?:'s|s')\s+(?=(?:widow(?:er)?|wife|husband|son|daughter|child|children|mother|father|sister|brother|partner|orphan|heir)\b)")
+
+
 def words(kind: str, culture: str, wealth: int, trade: str = "") -> tuple[list, list, list]:
     """(what may stand there, what may hang on the walls, what may hang from the roof over a table), the most fitting first: what
-    the work done there needs, by the trade of whoever lives or works there, before what any room of its kind has."""
+    the work done there needs, by the trade of whoever lives or works there, before what any room of its kind has. A guard's
+    widow is no guard: the trade of whoever a person is kin to is not theirs."""
+    trade = KIN.sub("", trade)
     of, his = said()["stand"][kind], [t for t in said()["trades"] if trade and re.search(rf"\b({t['of']})", trade)][:2]
     stand = [w for t in his for w in t["stand"]]
     hang = said()["hang"].get(culture) or said()["hang"]["rich" if wealth >= 3 else ""]

@@ -31,6 +31,11 @@ A place's outdoors is dressed by the loop of `place-interiors` (whole place, eac
 where they serve, design, place as one layout, inspect, loop, pictures to the lead), with the same rules for how a
 thing is set (its setting-things reference). What differs outside:
 
+- **The studies.** The fewest pictures that cover the outdoors, one for each kind of space the place has (its way in, a
+  street, a selling court, the water's edge: seldom more than four), each generated over a still of the place as it is
+  built, so that walls and ground stay and only what people leave there is added. The place's `design.md` says which spaces
+  each picture is the benchmark for and what to take from it; a space with no picture is brought to the detail of its
+  kind's. A picture that adds nothing beyond the kit's own studies is not made. Gideon's `design.md` is the model.
 - **The spaces.** The whole-place plan splits the outdoors into its spaces (a square, a market, a court, a yard, a
   lane, a landing, a gate's mouth, the ground before each door) and asks of each what it is for, who uses it and
   when, what stands there for that (stalls, benches, a well, crates of a trade, a cart, a boat), and what frames it

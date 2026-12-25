@@ -1,0 +1,1218 @@
+{
+ "save_id": "agent-20261225T032508",
+ "place_id": "giovesse",
+ "name": "Every hung thing tied to the roof over it",
+ "at": "2026-12-25T03:25:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "LAY50557316EAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY50557316EAPLACE",
+    "base": "ArgoniaOwn.esp:0F0016",
+    "kind": "static",
+    "pos": [
+     150.63,
+     -16.87,
+     202.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dried and stored overhead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "LAY7FCFB32456PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7FCFB32456PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     -23.68,
+     106.13,
+     154.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7FCFB32456PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     -23.68,
+     106.13,
+     137.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY50557316EAPLACE",
+    "base": "ArgoniaOwn.esp:0F0016",
+    "kind": "static",
+    "pos": [
+     150.63,
+     -16.87,
+     201.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dried and stored overhead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD2FE9EDFCDPLACE",
+    "base": "ArgoniaOwn.esp:0F003B",
+    "kind": "static",
+    "pos": [
+     -23.94,
+     103.43,
+     152.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lets dry-elves-ear down from the roof",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5C72F747ABPLACE",
+    "base": "ArgoniaOwn.esp:0F0045",
+    "kind": "static",
+    "pos": [
+     150.75,
+     -16.89,
+     201.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lets more-hanging-basket-1 down from the roof",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAY14E7BF7D37PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY14E7BF7D37PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -55.51,
+     64.17,
+     63.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAY1A0E9F7F30PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1A0E9F7F30PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     32.08,
+     83.37,
+     63.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91097
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAY4A97A5B502PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4A97A5B502PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -24.1,
+     44.43,
+     62.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.54134
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAY66F5C30217PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY66F5C30217PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     22.26,
+     77.81,
+     67.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.06505
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAY86199B68E0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY86199B68E0PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     10.95,
+     52.69,
+     65.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.66968
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYAAA5ECBBF1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAAA5ECBBF1PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     49.54,
+     66.45,
+     64.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.95985
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYADF9B3CF3FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYADF9B3CF3FPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -50.68,
+     48.75,
+     62.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44836
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYB511C8A56FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB511C8A56FPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -45.01,
+     64.13,
+     62.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.62789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYBEF5527D37PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBEF5527D37PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -40.74,
+     78.11,
+     62.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15031
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYCC6905758CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCC6905758CPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     22.14,
+     52.61,
+     63.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85886
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYE86AF177ACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE86AF177ACPLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     113.77,
+     -88.14,
+     154.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "somebody gave her these",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYF046853119PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF046853119PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     23.6,
+     65.2,
+     62.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06065
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut2",
+   "id": "LAYF81F5C289CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF81F5C289CPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     6.84,
+     73.68,
+     63.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.14699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE86AF177ACPLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     113.77,
+     -88.14,
+     142.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "somebody gave her these",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF046853119PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     38.52,
+     70.01,
+     62.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC6905758CPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     42.36,
+     43.97,
+     64.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85417
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBEF5527D37PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     21.37,
+     76.27,
+     64.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57483
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAYADF9B3CF3FPLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -47.69,
+     40.57,
+     62.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.72193
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAY007817AA8FPLACE",
+    "base": "ArgoniaOwn.esp:0F0045",
+    "kind": "static",
+    "pos": [
+     114.11,
+     -85.45,
+     156.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lets dry-ear down from the roof",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "LAY6370F30D51PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6370F30D51PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     18.83,
+     69.82,
+     112.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.97753
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "LAY83C4E4AE40PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY83C4E4AE40PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     -142.88,
+     -38.52,
+     154.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "LAYB86F49AF7APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB86F49AF7APLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     -144.39,
+     3.21,
+     152.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "LAYBBC0125C29PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBBC0125C29PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     30.02,
+     68.3,
+     116.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99243
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut3",
+   "id": "LAYE8FE828686PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE8FE828686PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     -44.33,
+     76.45,
+     154.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAY83C4E4AE40PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     -142.88,
+     -38.52,
+     145.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB86F49AF7APLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     -144.39,
+     3.21,
+     138.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8FE828686PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     -44.33,
+     76.45,
+     147.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA453D25F86PLACE",
+    "base": "ArgoniaOwn.esp:0F0036",
+    "kind": "static",
+    "pos": [
+     -140.21,
+     -38.94,
+     160.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lets dry-elves-ear down from the roof",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0A54C825C8PLACE",
+    "base": "ArgoniaOwn.esp:0F0038",
+    "kind": "static",
+    "pos": [
+     -142.17,
+     3.83,
+     146.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lets dry-frost down from the roof",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB4C04FD384PLACE",
+    "base": "ArgoniaOwn.esp:0F0039",
+    "kind": "static",
+    "pos": [
+     -44.7,
+     73.64,
+     162.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lets dry-ear-2 down from the roof",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 3,
+   "at": "2026-12-25T03:25:08Z"
+  }
+ ]
+}

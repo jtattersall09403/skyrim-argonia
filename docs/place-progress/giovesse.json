@@ -1,7 +1,7 @@
 {
  "place": "giovesse",
- "at": "2026-12-25T03:24:49Z",
- "by": "people and talk",
+ "at": "2026-12-25T03:25:48Z",
+ "by": "furnishing",
  "items": {
   "rooms": {
    "pct": 90,
@@ -10,10 +10,10 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "furnishing": {
-   "pct": 80,
-   "why": "the three huts furnished; the Gaol short of the middle of Skyrim's rooms",
+   "pct": 90,
+   "why": "three outshuts furnished, every hung thing tied to its roof; the Gaol stays sparse by its plan, a prison emptied long ago",
    "from": "newworld/places/giovesse/STATE.md",
-   "at": "2026-12-25T02:29:43Z"
+   "at": "2026-12-25T03:25:48Z"
   },
   "people": {
    "pct": 100,
