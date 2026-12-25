@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261225T191752",
+ "place_id": "giovesse",
+ "name": "the guest hut's free bed stood where nobody could get into it: moved to the nearest floor with a side to get in from",
+ "at": "2026-12-25T19:17:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Outshut1",
+   "id": "giovesse.CA5006CTEERFRBB44ZQ46YYS5J",
+   "before": {
+    "pos": [
+     59.38,
+     32.16,
+     2.85
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "after": {
+    "pos": [
+     53.38,
+     32.16,
+     2.85
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T19:17:52Z"
+  }
+ ]
+}
