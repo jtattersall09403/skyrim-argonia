@@ -62,6 +62,28 @@ local archive or the bucket, and `push` sends only rows whose record changed. Me
 under 1 GB together (the packs' 26 GB of their own bytes is 18.6 GB BM&V, a place source), so the cut works at the
 grain of files, not rows.
 
+### The disk's own limit
+
+The volume (`vol-0bb0d876067d6de46`, gp3, 200 GB) is provisioned 3,000 operations and 125 MB a second; the machine
+(m7i-flex.xlarge) sustains 3,600 and 78 MB, with bursts above. Operations are what runs out, and swap is what spends
+them: over the ten-minute rows of 16 to 25 Dec with load, the 19 at 2,900 operations or more had 4,100 pages a second swapped, 27%
+of the processors' time waiting on the disk and 71% busy (84 to 86% under 2,000 operations), and no row with under 1,000 swapped pages passed
+2,000 operations.
+
+So swap goes to memory first: zswap (zstd, a pool of at most 20% of memory) is on, set at every boot by
+`/etc/tmpfiles.d/argonia-zswap.conf`, which `infra/build-vm/install.sh` writes. Measured 25 Dec, the same lanes running:
+
+| | Before (00:40Z, 290 s) | With zswap (00:56Z, 180 s) |
+|---|---|---|
+| Swap read from the disk, pages/s | 1,540 | 50 |
+| Swap written to the disk, pages/s | 2,119 | 139 |
+| Ten-second samples at 2,900 operations or more | 4 of 28 | 0 of 18 |
+
+4.1 GB of swapped pages stood in 1.5 GB. `grep -E '^(zswp|pswp)' /proc/vmstat` counts pages kept in memory against
+pages that reached the disk. The volume's limit was not raised: with swap off the disk nothing measured reaches it. If
+rows of `sar -d` stand at 3,000 again with `pswpin` low, `aws ec2 modify-volume --iops 4000` does it with no downtime, once
+in six hours, for $5.80 a month ($0.0058 an operation; throughput $0.046 a MB/s; London).
+
 ## Tidying is automatic
 
 `tooling/disk.sh tidy` is the one tidy of the disk, the lane worktrees and the bucket (the rules are
@@ -86,7 +108,9 @@ free; `TIDY_BUDGET_S=600` before it gives a hand run longer. Nobody has to ask f
 | Every session start | the SessionStart hook in `.claude/settings.json` | all of it under the floor, quietly; the bucket once a day |
 | A deliberate stop | `tooling/agent_stop.sh`, before the marker | all of it |
 | A lane lands | `tooling/land.sh <worktree>` (every lane, a place lane too) | that lane's worktree and branch |
-| Free disk under a tenth of the disk (DISK_FLOOR_GB) | `tooling/job_guard.sh run`, before the job starts | worktrees and disk, never the bucket |
+| Free disk under a tenth of the disk (DISK_FLOOR_GB) | `tooling/job_guard.sh run`, before the job starts | worktrees and disk, never the bucket; at most every 20 minutes (`TIDY_AGAIN_MIN`), sooner once 1.5 GB more is gone or under 5 GB is free |
+
+Every deletion writes its line, with its time, to `~/.argonia/state/tidy.log`, however quietly the tidy ran.
 
 **The main tree is kept level by itself.** The main tree is the one the studio serves; `tooling/level_main.sh`
 brings it level with `origin/main`, clearing only provably stale leftovers (copies of committed work) and never the
@@ -96,6 +120,10 @@ for it, and from the studio (start, every minute, before serving a place); sessi
 the only sanctioned way to level the main tree: `git restore`, `checkout <path>`, `stash` and `reset --hard` stay
 refused (`tooling/shell_guard.py` names it). How the studio uses it: docs/design/place-studio.md, "The studio serves
 the latest".
+
+**Ended lanes.** A lane in `~/argonia-wt` goes half an hour after its last change (`TIDY_ENDED_H`), not three hours, once
+no warm agent's own tool calls name it (`lanes_worked`; warm is a transcript written within the hour) and everything in it is on main.
+A worktree a running command names on its line is in use, as one a process stands in is.
 
 **Lane worktrees.** A lane worktree goes, with its branch, when nothing works in it (its session's lock is dead, no
 process stands in it, no job was started from it), nothing in it changed for 3 hours, and all its content is on

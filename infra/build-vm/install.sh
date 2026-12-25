@@ -14,6 +14,11 @@ if ! swapon --show | grep -q /swapfile; then
   sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile && sudo mkswap -q /swapfile && sudo swapon /swapfile
   grep -q /swapfile /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
 fi
+# Swapped pages are compressed in memory and only the coldest reach the disk (docs/machine-moves.md, "The disk's own limit").
+echo zstd | sudo tee /etc/modules-load.d/argonia-zswap.conf >/dev/null
+printf 'w /sys/module/zswap/parameters/compressor - - - - zstd\nw /sys/module/zswap/parameters/enabled - - - - Y\n' |
+  sudo tee /etc/tmpfiles.d/argonia-zswap.conf >/dev/null
+sudo modprobe zstd && sudo systemd-tmpfiles --create /etc/tmpfiles.d/argonia-zswap.conf
 systemctl --user daemon-reload
 systemctl --user enable argonia-resume.service
 systemctl --user enable --now argonia-idle-stop.timer

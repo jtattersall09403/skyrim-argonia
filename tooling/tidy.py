@@ -26,6 +26,7 @@ HOME = Path(os.environ.get("HOME", "/home/ubuntu"))
 BUCKET = os.environ.get("ARGONIA_BUCKET", "argonia-private-050977237313")
 REF = os.environ.get("TIDY_REF", "origin/main")
 IDLE_H = float(os.environ.get("IDLE_H", "3"))          # a worktree untouched this long is idle
+ENDED_H = float(os.environ.get("TIDY_ENDED_H", "0.5"))  # the same for a named lane whose agent has ended (lanes_worked)
 LOUD_H = float(os.environ.get("TIDY_LOUD_H", "24"))    # a kept worktree older than this is shouted at session start
 JOB_DAYS = float(os.environ.get("TIDY_JOB_DAYS", "2"))  # job logs and scratch older than this go
 LOCK_IDLE_H = float(os.environ.get("TIDY_LOCK_IDLE_H", "6"))  # a locked worktree untouched this long, with no process or
@@ -41,9 +42,14 @@ FLOOR_GB = float(os.environ.get("DISK_FLOOR_GB") or round(shutil.disk_usage("/")
 # disk (19 GB of 193), over three times the worst growth measured between two tidies (6 GB in two hours on
 # 2026-12-05, nine lanes building navmeshes): job_guard.sh run tidies the disk first under this
 BUCKET_EVERY_H = float(os.environ.get("TIDY_BUCKET_EVERY_H", "24"))
+AGAIN_MIN = float(os.environ.get("TIDY_AGAIN_MIN", "20"))  # under the floor a job's start runs a pass at most this often: a
+# pass walks every worktree and cache (24,500 of the disk's 38,600 file reads in 90 s, 25 Dec) and most free nothing
+AGAIN_GB = float(os.environ.get("TIDY_AGAIN_GB", "1.5"))   # sooner once the disk has lost this much since the last pass
+LOW_GB = float(os.environ.get("TIDY_LOW_GB", "5"))         # and always under this
 STATE = Path(os.environ.get("TIDY_STATE", HOME / ".argonia/state"))
 JOBS = Path(os.environ.get("JOBS_DIR", HOME / ".argonia/jobs"))
 
+LANES = "argonia-wt"         # the folder the named lanes' worktrees stand in
 LANE_BRANCH = "worktree-"  # the Agent tool names a lane's branch worktree-<its worktree>
 
 # Trees a tool writes whole from its sources (record YAML whose file names carry form ids, the read-back list, the
@@ -357,15 +363,39 @@ def _inside(p: Path, root: Path) -> bool:
     return p == root or root in p.parents
 
 
+def _own_line() -> set[int]:
+    """This process and those it was started by: a landing's own commands name the worktree they remove."""
+    pid, out = os.getpid(), set()
+    while pid > 1 and pid not in out:
+        out.add(pid)
+        try:
+            pid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError):
+            break
+    return out
+
+
+def _names(proc: Path, wt: Path) -> bool:
+    """Whether a process's command line names the folder or anything in it."""
+    try:
+        cmd = (proc / "cmdline").read_bytes()
+    except OSError:
+        return False
+    return re.search(re.escape(str(wt).encode()) + rb"(?![\w.+-])", cmd) is not None
+
+
 def busy(wt: Path, lock: str | None = None) -> str | None:
     """Why a worktree is in use: a process standing in it, a job started from it, or its session's lock (which
     tidy_worktrees overrides once the worktree has been idle LOCK_IDLE_H with everything in it on main)."""
+    own = _own_line()
     for p in Path("/proc").glob("[0-9]*"):
         try:
             if _inside(Path(os.readlink(p / "cwd")), wt):
                 return f"process {p.name} works in it"
         except OSError:
             continue
+        if int(p.name) not in own and _names(p, wt):
+            return f"process {p.name} was given it"
     for name, cwd in job_cwds():
         if _inside(cwd, wt):
             return f"job {name} runs from it"
@@ -397,6 +427,43 @@ def agent_warm(wt: Path, root: Path | None = None, now: float | None = None) -> 
         if age <= EXPIRY_MIN:
             return f"its agent is warm (written {age:.0f} min ago)"
     return None
+
+
+LANE_NAMED = re.compile(rb"/(?:argonia-wt|kit-lanes|wt|worktrees)/([\w.+-]+)")
+
+
+def lanes_worked(root: Path | None = None, now: float | None = None) -> set[str]:
+    """The names of the lane folders any warm agent's own tool calls name (warm: its transcript written within
+    agent_idle.EXPIRY_MIN minutes). A transcript only grows, so what was read of one is kept (tidy-lane-calls.json) and
+    the next pass reads on from there."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from agent_idle import EXPIRY_MIN
+    now, kept_at = time.time() if now is None else now, STATE / "tidy-lane-calls.json"
+    try:
+        kept = json.loads(kept_at.read_text())
+    except (OSError, ValueError):
+        kept = {}
+    out = set()
+    try:
+        for t in (root or AGENTS).glob("*/*/subagents/agent-*.jsonl"):
+            if now - t.stat().st_mtime > EXPIRY_MIN * 60:
+                kept.pop(str(t), None)
+                continue
+            row = kept.setdefault(str(t), [0, []])
+            with open(t, "rb") as f:
+                f.seek(row[0])
+                for ln in f:
+                    tick()
+                    if not ln.endswith(b"\n"):   # still being written: the next pass reads it whole
+                        break
+                    row[0] += len(ln)
+                    if b'"tool_use"' in ln:
+                        row[1] = sorted({*row[1], *(n.decode() for n in LANE_NAMED.findall(ln))})
+            out.update(row[1])
+    finally:
+        STATE.mkdir(parents=True, exist_ok=True)
+        kept_at.write_text(json.dumps(kept))
+    return out
 
 
 def idle_hours(wt: Path, enough: float = 0) -> float:
@@ -456,6 +523,7 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
     lanes, at = worktrees(main), STATE / "tidy-worktree-at"   # the last one judged: a pass cut short is taken up after it
     last = at.read_text().strip() if at.is_file() else ""
     names = [str(w["path"]) for w in lanes]
+    worked = lanes_worked()
     k = names.index(last) + 1 if last in names else 0
     for w in lanes[k:] + lanes[:k]:
         tick()
@@ -478,10 +546,12 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
         if why and not (idle is not None and idle >= LOCK_IDLE_H):
             say(f"keep {wt.name}: in use ({why})", always=False)
             continue
+        # a named lane that no warm agent's calls name has ended: an agent gone cold is never woken again
+        need = min(ENDED_H, IDLE_H) if wt.parent.name == LANES and wt.name not in worked else IDLE_H
         if idle is None:
-            idle = idle_hours(wt, IDLE_H)
-        if idle < IDLE_H:
-            say(f"keep {wt.name}: changed {idle:.1f} h ago (idle after {IDLE_H:g} h)", always=False)
+            idle = idle_hours(wt, need)
+        if idle < need:
+            say(f"keep {wt.name}: changed {idle:.1f} h ago (idle after {need:g} h)", always=False)
             continue
         try:
             left = unlanded(main, wt, ref)
@@ -1558,13 +1628,26 @@ def main(argv=None) -> int:
             if why:
                 print(f"{wt.name}: everything is on main, but it is in use ({why}); kept", file=sys.stderr)
                 return 1
-            remove_worktree(root, w, print)
+            remove_worktree(root, w, lambda s: (note(s), print(s)))
         else:
             print(f"{wt.name}: everything in it is on main")
         return 0
 
     return tidy(a.dry_run, a.quiet, a.disk_only, a.bucket, root,
                 only={x.strip() for x in a.only.split(",")} if a.only else None)
+
+
+def note(s: str) -> None:
+    """Every deletion's line with its time, however quietly the tidy ran: <state>/tidy.log, its newest half kept past 2 MB."""
+    if s.startswith("keep "):
+        return
+    p = STATE / "tidy.log"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    if p.exists() and p.stat().st_size > 2 << 20:
+        b = p.read_bytes()
+        p.write_bytes(b[b.index(b"\n", len(b) // 2) + 1:])
+    with open(p, "a") as f:
+        f.write(f"{time.strftime('%FT%TZ', time.gmtime())} {s}\n")
 
 
 def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budget: float = None,
@@ -1596,12 +1679,28 @@ def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budg
             for p, _ in items:
                 n += _size(p)
                 _rm(p)
+                note(f"deleted {p} ({what} over a week old)")
         print(f"tidy: {before:.1f} GB free, above the floor of {FLOOR_GB:g} GB; "
               f"{n / 2**20:.0f} MB of week-old transcripts deleted ({time.monotonic() - t0:.1f} s)", flush=True)
         return 0
+    last_at = STATE / "tidy-last.json"
+    if disk_only and quiet and not (dry or bucket or only) and before >= LOW_GB:   # a job's start waits on this pass
+        try:
+            last = json.loads(last_at.read_text())
+        except (OSError, ValueError):
+            last = {"at": 0, "free": 0}
+        ago = (time.time() - last["at"]) / 60
+        if 0 <= ago < AGAIN_MIN and last["free"] - before < AGAIN_GB:
+            print(f"tidy: {before:.1f} GB free; a pass ended {ago:.0f} min ago, the next is due {AGAIN_MIN:g} min after it "
+                  f"or {AGAIN_GB:g} GB down", flush=True)
+            return 0
     _deadline = t0 + (BUDGET_S if budget is None else budget)
     said: list[str] = []
-    out = (lambda s: said.append(s)) if quiet else (lambda s: print(f"tidy: {s}", flush=True))
+
+    def out(s):
+        if not dry:
+            note(s)
+        said.append(s) if quiet else print(f"tidy: {s}", flush=True)
     stopped = ""
     try:
         git(root, "fetch", "-q", "origin", check=False)
@@ -1622,6 +1721,8 @@ def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budg
     finally:
         _deadline = float("inf")
     after = free_gb()
+    if not (dry or only):
+        last_at.write_text(json.dumps({"at": time.time(), "free": after}))
     line = (f"{after:.1f} GB free" + (f" ({after - before:.1f} GB freed)" if after - before > 0.05 else "")
             + f", {time.monotonic() - t0:.0f} s; " + stopped)
     if quiet:

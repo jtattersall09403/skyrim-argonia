@@ -32,6 +32,7 @@ def repo(tmp_path, monkeypatch):
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(tidy, "JOBS", tmp_path / "jobs")
     monkeypatch.setattr(tidy, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tidy, "AGENTS", tmp_path / "claude")   # never the machine's own transcripts (a gigabyte)
     (tmp_path / "jobs").mkdir()
     origin, main = tmp_path / "o.git", tmp_path / "main"
     g(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
@@ -868,7 +869,7 @@ def test_a_step_past_its_share_never_keeps_the_budget_from_the_rest(tmp_path, mo
     kept, ran = tmp_path / "steps.json", []
     steps = [("big slow", True, _slow), ("big", True, lambda: ran.append("big")), ("small slow", False, _slow),
              ("small", False, lambda: ran.append("small")), ("broken", False, lambda: 1 / 0), ("last", False, lambda: ran.append("last"))]
-    monkeypatch.setattr(tidy, "_deadline", time.monotonic() + 0.4)
+    monkeypatch.setattr(tidy, "_deadline", time.monotonic() + 3)
     left = tidy.run_steps(steps, lambda s: None, kept)
     assert ran == ["big", "small", "last"] and left == ["big slow cut", "small slow cut", "broken failed"]
 
@@ -973,3 +974,76 @@ def test_a_place_tools_unread_pieces_go(tmp_path, monkeypatch):
     write(tmp_path / "home/.argonia/plugin-bin/src-old/x.dll", "x")
     os.utime(tmp_path / "home/.argonia/plugin-bin/src-old", (now - 5 * 86400,) * 2)
     assert sorted(f.name for f, _ in tidy.unread_place_caches(tmp_path, now, 2)) == ["a.npz", "c.glb", "d.json", "src-old", "survey-1.pickle.gz"]
+
+
+# ------------------------------------------------------------------ the disk's own time (2026-12-25)
+
+def test_a_jobs_start_runs_no_second_pass_soon_after_one(bare, monkeypatch, capsys):
+    """25 Dec: under the floor every job's start walked every worktree again, up to 90 s each, and 18 of 25 freed nothing."""
+    monkeypatch.setattr(tidy, "FLOOR_GB", 1e9)
+    monkeypatch.setattr(tidy, "git", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    ran, free = [], [13.0]
+    monkeypatch.setattr(tidy, "free_gb", lambda: free[0])
+    monkeypatch.setattr(tidy, "tidy_disk", lambda *a, **k: ran.append(1) or [])
+    go = lambda **k: tidy.tidy(False, True, True, False, bare, **k)  # noqa: E731
+    go()
+    go()
+    assert len(ran) == 1 and "a pass ended 0 min ago" in capsys.readouterr().out
+    free[0] = 11.4          # the disk lost more than AGAIN_GB
+    go()
+    assert len(ran) == 2
+    free[0] = 4.9           # nearly full: always
+    go()
+    go()
+    assert len(ran) == 4
+    go(only={"worktrees"})  # asked for by name: always
+    assert len(ran) == 5
+    free[0] = 13.0
+    (bare / "state/tidy-last.json").write_text('{"at": %f, "free": 13.0}' % (time.time() - 21 * 60))
+    go()
+    assert len(ran) == 6
+
+
+def test_an_ended_lanes_landed_worktree_goes_after_half_an_hour(repo, tmp_path, monkeypatch):
+    (tmp_path / "state").mkdir(exist_ok=True)
+    agents = tmp_path / "claude"
+    t = agents / "repo" / "sess" / "subagents" / "agent-a1.jsonl"
+    write(t, '{"type":"tool_use","input":{"command":"cd ~/argonia-wt/warm && ls"}}\n'
+             '{"type":"text","text":"~/argonia-wt/ended was landed"}\n')
+    monkeypatch.setattr(tidy, "AGENTS", agents)
+    monkeypatch.setattr(tidy, "idle_hours", lambda wt, enough=0: 0.6)
+    monkeypatch.setattr(tidy, "MAIN", repo)
+    lanes = {}
+    for n in ("warm", "ended", "unlanded"):
+        lanes[n] = tmp_path / "argonia-wt" / n
+        g(repo, "worktree", "add", "-q", "-b", n, str(lanes[n]), "origin/main")
+    write(lanes["unlanded"] / "new.py", "x = 1\n")
+    tidy.tidy_worktrees(repo, False, True, lambda s: None)
+    assert {n for n, p in lanes.items() if p.is_dir()} == {"warm", "unlanded"}
+    with open(t, "a") as f:   # read on from where the last pass ended
+        f.write('{"type":"tool_use","input":{"file_path":"/home/u/argonia-wt/later/x.py"}}\n{"type":"tool_use" "/argonia-wt/half')
+    assert tidy.lanes_worked() == {"warm", "later"}
+    os.utime(t, (time.time() - 61 * 60,) * 2)
+    assert tidy.lanes_worked() == set()
+
+
+def test_a_worktree_a_running_command_names_is_in_use(tmp_path):
+    wt = tmp_path / "argonia-wt" / "x"
+    wt.mkdir(parents=True)
+    assert tidy.busy(wt) is None
+    p = subprocess.Popen([sys.executable, "-c", "input()", f"--places-dir={wt}/newworld/places"], stdin=subprocess.PIPE, cwd="/")
+    try:
+        assert "was given it" in tidy.busy(wt)
+        assert tidy.busy(wt.parent / "x2") is None
+    finally:
+        p.communicate(b"\n")
+
+
+def test_every_deletion_leaves_its_line_however_quiet(bare, monkeypatch, capsys):
+    monkeypatch.setattr(tidy, "FLOOR_GB", 1e9)
+    monkeypatch.setattr(tidy, "git", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(tidy, "tidy_disk", lambda main, dry, log, *a: [log("deleted 3 (x)"), log("keep y: in use")] and [])
+    tidy.tidy(False, True, True, False, bare)
+    assert "deleted 3" not in capsys.readouterr().out
+    lines = (bare / "state/tidy.log").read_text().splitlines()
+    assert len(lines) == 1 and lines[0].endswith("Z deleted 3 (x)")
