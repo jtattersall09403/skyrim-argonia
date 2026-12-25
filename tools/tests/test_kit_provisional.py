@@ -20,14 +20,12 @@ def test_a_room_is_stopped_by_its_files_cost_collision_and_doors_alone(tmp_path,
     got = P.unsound({"Whole": room("Floor"), "File": room("Floor", "Gone"), "Cost": room("Floor", "Dear"), "Air": room("Floor", at=(10, 0, 3, 0)),
                      "Shut": room("Floor", slot=""), "Lost": room("Floor", slot="z")}, tmp_path, {"a"}, lambda fs: {"Floor": 2, "Dear": 6001})
     assert [g.split(":")[0].split()[1] + g.split(":")[1] for g in got] == ["File files", "Cost cost", "Air collision", "Shut doors", "Lost doors"]
-    one = lambda n: P.unsound({"Cave": room("Floor", "Dear")}, tmp_path, {"a"}, lambda fs: {"Floor": 2, "Dear": n}, frozenset({"Dear"}))  # noqa: E731
-    assert one(38530) == [] and "over 40,000" in one(40001)[0]      # what the kit's cost.json marks `big`: a cave's walls
-
-
-def test_the_worst_picture_speaks_for_a_room_and_a_ruled_mark_passes():
-    rows = [{"read": "broken", "left": "lead"}, {"read": "basic", "was": [1]}, {"read": "good"}]
-    assert P.reading(P.worst(rows))[0] == "passed" and P.worst([]) is None
-    assert P.reading(P.worst([*rows, {"read": "broken", "says": "a hole"}, {"read": "good"}])) == ("broken", "a hole")
+    # what the kit's cost record marks big (a cave's walls) may take GREAT, never more
+    (tmp_path / "cost.json").write_text(json.dumps({"Dear": {"triangles": 6001, "big": True}, "Floor": {"triangles": 2}}))
+    big, one = P.great(tmp_path), {"Cost": room("Floor", "Dear")}
+    assert big == {"Dear"} and P.great(None) == P.great(tmp_path / "none") == set()
+    assert "cost" not in str(P.unsound(one, tmp_path, {"a"}, lambda fs: {"Dear": P.GREAT}, big))
+    assert "cost" in str(P.unsound(one, tmp_path, {"a"}, lambda fs: {"Dear": P.GREAT + 1}, big))
 
 
 def test_the_mark_goes_when_the_reading_passes_and_only_a_broken_reading_stops_an_update(tmp_path, monkeypatch, capsys):
@@ -85,3 +83,9 @@ def test_an_outsides_mark_stands_in_its_place_file_and_stops_an_update(tmp_path)
     assert [(p, n, m["reading"]) for p, n, m in P.marked(root=tmp_path)] == [("x", "exterior", "broken")]
     P.mark("x", P.OUTSIDE, "abc", {"read": "broken", "left": "lead, 2026-12-25: small"}, tmp_path)
     assert P.marked(root=tmp_path) == [] and json.loads(f.read_text()) == {"kit": {"commit": "a"}}
+
+
+def test_the_worst_picture_speaks_for_a_room_and_a_ruled_mark_passes():
+    rows = [{"read": "broken", "left": "lead"}, {"read": "basic", "was": [1]}, {"read": "good"}]
+    assert P.reading(P.worst(rows))[0] == "passed" and P.worst([]) is None
+    assert P.reading(P.worst([*rows, {"read": "broken", "says": "a hole"}, {"read": "good"}])) == ("broken", "a hole")

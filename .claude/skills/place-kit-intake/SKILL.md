@@ -294,9 +294,8 @@ model. Those place files stay on the furnishing lane's branch: a `place.json` on
 so it goes there with the city's own intake.
 
 **Rooms before their reading.** Furnishing never waits for a picture. `rooms` takes each room whose files, cost, collision
-and doors pass, and prints what stops one that does not: a piece with no model or over 6,000 triangles (40,000 for the few
-great things that the kit's `cost.json` marks `big`, a cave's walls among them), a standing point
-with nothing solid under it, a door the outside has no leaf for. Leave out a room with a fault that would stop a player (a
+and doors pass, and prints what stops one that does not: a piece with no model, or over 6,000 triangles
+(40,000 for one the kit's `cost.json` marks `big`: a cave's walls, a house), a standing point with nothing solid under it, a door the outside has no leaf for. Leave out a room with a fault that would stop a player (a
 stair through a vault) until the kit's session has cured it. A room with any picture unread, broken or basic and uncured is
 marked by the run in its `space.json`, `kit.provisional` with the kit's commit and the reading. Then:
 

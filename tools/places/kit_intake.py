@@ -148,10 +148,9 @@ def rooms_unsound(export: Path, draft: Path | None, names: list[str], namespace:
     from tools.kits import budgets
     from tools.places.kit_provisional import great, unsound
     slots = None if draft is None else {s for d in json.loads((draft / "interactions.json").read_text()) for s in (d["slot"], d.get("partner")) if s}
-    said = export / "cost.json"
-    great = frozenset(k for k, v in json.loads(said.read_text()).items() if v.get("big")) if said.is_file() else frozenset()
     return unsound({n: room_files(export / "rooms" / n) for n in names}, models_folder(export, namespace), slots,
-                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])}, great)
+                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])},
+                   great(draft or export))
 
 
 def provisional(export: Path, place: str, names: list[str]) -> None:
