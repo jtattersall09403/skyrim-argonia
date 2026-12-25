@@ -204,7 +204,8 @@ def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:
 def main(argv: list[str]) -> int:
     idx = new_world()
     for k in argv:
-        print(k, idx.get(k))
+        kept_lacks = isinstance(idx, Kept) and k not in idx
+        print(k, "is not in the kept table: judged on the build machine" if kept_lacks else idx.get(k))
     return 0
 
 

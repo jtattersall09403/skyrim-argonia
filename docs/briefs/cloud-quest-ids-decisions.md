@@ -17,8 +17,10 @@ The brief is [cloud-quest-ids](cloud-quest-ids.md). Measured in a clone with no 
    One the table has is not judged by `form_faults`, which passes over it on the build machine too; the seed judges it.
 5. **`gate` looks the index up before anything else.** The stations' check passes over a machine with no records, which
    would be an empty pass where the table is missing too. `check` stops in the same case.
-6. **`gate`, `check` and `compile` end on the count** when the table was read, whether they pass or fail. With the game
+6. **`gate`, `check`, `compile` and `proven` end on the count** when the table was read, whether they pass or fail. With the game
    present their output is the same as before.
+7. **A key written wrongly** (`Skyrim.esm:034CDF`, reversed) is said as left too. Only the load order can call it a
+   fault, and the build machine does.
 
 ## The quest tests (`pytest tools/tests -k quest`)
 
@@ -56,5 +58,7 @@ drafted, apart from `quest.local.gg01`, whose stage 100 ends the quest and does 
 - The four tests above: their files are not this brief's.
 - `python -m tools.cloud_inputs ids` in a clone would now rewrite the table from itself, and so drop rows and add none.
   It should refuse when `new_world()` returns a `baseindex.Kept`; `tools/cloud_inputs.py` is not this brief's.
+- `python -m tools.questform.provingground.stations check`, run on its own in a clone, does not print the keys left to
+  the build machine. `gate` prints them for the same forms. The cure is a line in `stations.py`, not this brief's file.
 - The table is written by hand on the build machine, so a record first named after that is counted as left until `ids`
   is run there again.

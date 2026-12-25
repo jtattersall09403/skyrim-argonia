@@ -108,3 +108,13 @@ def test_the_table_in_the_tree_is_whole():
     rows = [json.loads(ln) for ln in (Path(baseindex.__file__).parents[1] / "cloud_data/ids.jsonl").read_text(encoding="utf-8").splitlines()]
     assert len({r["key"] for r in rows}) == len(rows) > 2000
     assert all(set(r) == {"key", "sig", "edid", "name"} and r["sig"] in baseindex.BASE_SIGS for r in rows)
+
+
+def test_the_look_up_and_the_proven_check_say_a_key_the_table_lacks(clone, monkeypatch, capsys):
+    baseindex.main(["0F8E9C:Skyrim.esm", SALT["key"]])
+    first, second = capsys.readouterr().out.splitlines()
+    assert first == "0F8E9C:Skyrim.esm is not in the kept table: judged on the build machine" and "SaltPile" in second
+    from tools.questform import proven
+    monkeypatch.setattr(proven, "main", lambda argv: baseindex.new_world().get("0F8E9C:Skyrim.esm") and 1 or 0)
+    assert qf.main(["proven"]) == 0
+    assert capsys.readouterr().out.splitlines()[-1].startswith("questform: 1 record keys not in the kept table")
