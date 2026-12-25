@@ -357,6 +357,51 @@
      "cloak rail"
     ]
    ]
+  },
+  "left behind": {
+   "alone": true,
+   "boards": [
+    [
+     "ruined book",
+     "ruined book",
+     "old cup"
+    ],
+    [
+     "ruined book",
+     "empty bottle"
+    ]
+   ],
+   "top": [
+    [
+     "old cup",
+     "ruined book",
+     "old dish",
+     "empty bottle"
+    ],
+    [
+     "dead lantern",
+     "old knife",
+     "skull"
+    ]
+   ],
+   "counter": [
+    [
+     "old cup",
+     "old dish",
+     "empty bottle",
+     "ruined book"
+    ],
+    [
+     "dead lantern",
+     "skull"
+    ]
+   ],
+   "floor": [
+    [
+     "bucket",
+     "crate"
+    ]
+   ]
   }
  },
  "roles": {
@@ -431,6 +476,29 @@
   "wall basket": [
    "King of the Murkmire.esp:0157E5",
    "King of the Murkmire.esp:0157E8"
+  ],
+  "ruined book": [
+   "Skyrim.esm:0E4897",
+   "Skyrim.esm:0CE70B"
+  ],
+  "old cup": [
+   "Skyrim.esm:0319E3"
+  ],
+  "old dish": [
+   "Skyrim.esm:031941",
+   "Skyrim.esm:03199A"
+  ],
+  "empty bottle": [
+   "Skyrim.esm:0F2012"
+  ],
+  "dead lantern": [
+   "Skyrim.esm:0318EC"
+  ],
+  "skull": [
+   "Skyrim.esm:0AF5FD"
+  ],
+  "old knife": [
+   "Skyrim.esm:104B40"
   ]
  },
  "trades": {

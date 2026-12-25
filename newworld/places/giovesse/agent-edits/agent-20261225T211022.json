@@ -1,0 +1,5817 @@
+{
+ "save_id": "agent-20261225T211022",
+ "place_id": "giovesse",
+ "name": "The gaol: what an emptied Imperial prison holds, no whole crockery, brick and stone for the fallen arch",
+ "at": "2026-12-25T21:10:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY0106853195PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0106853195PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1296.54,
+     49.06,
+     -176.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79674
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY0322A20116PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0322A20116PLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     931.55,
+     97.8,
+     -102.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5286
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY043916B762PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY043916B762PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     1255.5,
+     159.52,
+     -88.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24889
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY072A2A310EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY072A2A310EPLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     -6.22,
+     38.49,
+     0.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY093161BF09PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY093161BF09PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -74.87,
+     910.13,
+     -150.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19017
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY0A0CB0B04APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0A0CB0B04APLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     1299.19,
+     48.36,
+     -101.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74693
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY0B881CB086PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0B881CB086PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     697.48,
+     -68.95,
+     -129.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15137
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY0D024B90DBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0D024B90DBPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -8.97,
+     -142.57,
+     24.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.39108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY10B81ABA0APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY10B81ABA0APLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1295.24,
+     49.06,
+     -127.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY14DCB24AB5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY14DCB24AB5PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -100.65,
+     925.26,
+     -149.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19464
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY17E8EEE61BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY17E8EEE61BPLACE",
+    "base": "ArgoniaOwn.esp:0F70BF",
+    "kind": "static",
+    "pos": [
+     147.46,
+     214.56,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY2AFCE3B262PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2AFCE3B262PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1118.04,
+     631.05,
+     -137.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20719
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY2CB66BB994PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2CB66BB994PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     1237.78,
+     142.22,
+     -135.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.20023
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY3009C8006CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3009C8006CPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     1078.43,
+     651.73,
+     -137.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10454
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY31A3CBCF0APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY31A3CBCF0APLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1209.45,
+     155.16,
+     -86.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.15187
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY3526B971E6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3526B971E6PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -29.32,
+     -148.79,
+     74.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.90106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY355DB6A58DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY355DB6A58DPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     153.23,
+     122.99,
+     0.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY35BF8D2B15PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY35BF8D2B15PLACE",
+    "base": "King of the Murkmire.esp:0F26C3",
+    "kind": "clutter",
+    "pos": [
+     1296.3,
+     -28.41,
+     -88.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35712
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY3608A82FFFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3608A82FFFPLACE",
+    "base": "Skyrim.esm:0C2C13",
+    "kind": "clutter",
+    "pos": [
+     -341.32,
+     905.99,
+     -179.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "floated in, and stayed when the water went",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY373BC1BBE1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY373BC1BBE1PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -8.97,
+     -142.56,
+     74.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.09904
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY3AFB53492APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3AFB53492APLACE",
+    "base": "Skyrim.esm:0E80A8",
+    "kind": "clutter",
+    "pos": [
+     -71.62,
+     920.05,
+     -175.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10154
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY3E6A36655BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3E6A36655BPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     1102.33,
+     622.91,
+     -139.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.90495
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY450B4AD657PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY450B4AD657PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     1300.92,
+     28.87,
+     -176.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.33647
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY4DEDD3A7DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4DEDD3A7DAPLACE",
+    "base": "ArgoniaOwn.esp:0F70BF",
+    "kind": "static",
+    "pos": [
+     -147.4,
+     247.84,
+     -2.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY4F5160AA38PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4F5160AA38PLACE",
+    "base": "Skyrim.esm:0C2C15",
+    "kind": "clutter",
+    "pos": [
+     715.68,
+     666.18,
+     -176.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the next one, not yet nailed shut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY515C4A7A63PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY515C4A7A63PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     1290.81,
+     -59.6,
+     -86.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40396
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY5482E5771EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5482E5771EPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -282.45,
+     922.46,
+     -129.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.60734
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY5D40D79F6FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5D40D79F6FPLACE",
+    "base": "Skyrim.esm:0C2C05",
+    "kind": "clutter",
+    "pos": [
+     110.04,
+     916.22,
+     -176.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "broken into since",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY5E6EF88CC1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E6EF88CC1PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1099.72,
+     659.72,
+     -138.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36714
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY5F7D369894PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5F7D369894PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     1134.44,
+     623.69,
+     -139.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1817
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY706BB5139BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY706BB5139BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -266.35,
+     932.96,
+     -133.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.02599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY70DA22ED20PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY70DA22ED20PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     1078.78,
+     624.57,
+     -138.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37555
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY748771F797PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY748771F797PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     686.98,
+     -66.15,
+     -129.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37322
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY7B5FA686BFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7B5FA686BFPLACE",
+    "base": "King of the Murkmire.esp:0F26C3",
+    "kind": "clutter",
+    "pos": [
+     1205.97,
+     150.21,
+     -138.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04094
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY8520C5AED0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8520C5AED0PLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     62.03,
+     -156.51,
+     0.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY8D65EE8B6CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8D65EE8B6CPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     826.32,
+     -153.13,
+     -200.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY9D5F6283A8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9D5F6283A8PLACE",
+    "base": "Skyrim.esm:104B40",
+    "kind": "clutter",
+    "pos": [
+     692.78,
+     872.3,
+     -141.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.4451
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY9EC9A251C4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9EC9A251C4PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     -32.98,
+     -151.36,
+     52.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07153
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYA1EA58D95DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA1EA58D95DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -276.15,
+     937.16,
+     -132.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82896
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYA22C3CE540PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA22C3CE540PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     694.2,
+     900.27,
+     -144.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.80728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYA22C3CE540PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYA22C3CE540PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     694.2,
+     900.27,
+     -134.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Gaol",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYA43B561C6FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA43B561C6FPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     -13.87,
+     -152.18,
+     98.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33654
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYA488A594F5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA488A594F5PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -8.27,
+     -148.51,
+     50.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.94471
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYA5A1564CEAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA5A1564CEAPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -28.57,
+     -148.92,
+     24.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03165
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYAA9360D486PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAA9360D486PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1128.15,
+     651.29,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYAAF117D37APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAAF117D37APLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     -30.72,
+     -151.19,
+     57.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYAD9E4E1264PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAD9E4E1264PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     1256.79,
+     139.88,
+     -88.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYB47124ACEDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB47124ACEDPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -92.24,
+     912.53,
+     -151.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05252
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYB51FCC4DB3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB51FCC4DB3PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     1301.05,
+     29.73,
+     -127.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4024
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYB9AB64B0EEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB9AB64B0EEPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -92.44,
+     910.67,
+     -176.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.18848
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYBA44A9A791PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBA44A9A791PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     1102.64,
+     644.23,
+     -181.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18474
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYC32FBCEDBFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC32FBCEDBFPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     694.65,
+     -59.85,
+     -200.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its lid is gone",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYC88D55456DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC88D55456DPLACE",
+    "base": "King of the Murkmire.esp:015691",
+    "kind": "static",
+    "pos": [
+     -410.57,
+     735.65,
+     -208.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the arch over the sluice gave way",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYCCAC58F3A5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCCAC58F3A5PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1283.35,
+     -100.58,
+     -86.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.43107
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYD34039EF64PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD34039EF64PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     698.18,
+     -57.05,
+     -133.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYD5CD23DDEBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD5CD23DDEBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     700.28,
+     -51.45,
+     -132.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.26363
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYD7F85226A6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD7F85226A6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -276.85,
+     929.46,
+     -133.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.01911
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYD8DD295E4EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD8DD295E4EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1095.94,
+     626.04,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36518
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYDA027B6674PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDA027B6674PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     927.0,
+     116.54,
+     -124.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78233
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE15BC4E498PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE15BC4E498PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     726.17,
+     237.56,
+     -201.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "meal, long since gone to dust",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE29B6278A6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE29B6278A6PLACE",
+    "base": "Skyrim.esm:0C2C1A",
+    "kind": "clutter",
+    "pos": [
+     824.18,
+     868.55,
+     -176.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the diggers were packing the iron they had pulled out of the walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE350B55831PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE350B55831PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     1124.65,
+     653.42,
+     -135.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.24728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE3A22C0F90PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE3A22C0F90PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     929.41,
+     98.13,
+     -151.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE5AD65C663PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE5AD65C663PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     1301.93,
+     27.57,
+     -151.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.31206
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE62C56664EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE62C56664EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -273.35,
+     940.66,
+     -133.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE90E414753PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE90E414753PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -123.04,
+     153.23,
+     0.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28119
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYE91FAA4EE7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE91FAA4EE7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     687.68,
+     -54.95,
+     -132.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.90235
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYEB7F5CA280PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEB7F5CA280PLACE",
+    "base": "ArgoniaOwn.esp:0F70BF",
+    "kind": "static",
+    "pos": [
+     19.52,
+     -173.6,
+     0.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYECB77C3A8BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYECB77C3A8BPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -42.85,
+     -151.43,
+     98.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04306
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAYF723EDC5EEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF723EDC5EEPLACE",
+    "base": "_ResourcePack.esl:000119",
+    "kind": "clutter",
+    "pos": [
+     1303.55,
+     24.18,
+     -102.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72084
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY640BEA2443PLACE",
+    "base": "Skyrim.esm:0C2C1A",
+    "kind": "clutter",
+    "pos": [
+     127.68,
+     102.05,
+     25.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "their picks came down in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEBAAF157D7PLACE",
+    "base": "Skyrim.esm:0C2C1A",
+    "kind": "clutter",
+    "pos": [
+     830.48,
+     494.05,
+     -175.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "blankets for the cells, eaten through",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89356BF986PLACE",
+    "base": "Skyrim.esm:0C2C15",
+    "kind": "clutter",
+    "pos": [
+     845.18,
+     304.02,
+     -176.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the bowls the prisoners ate from",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE15BC4E498PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     677.17,
+     251.56,
+     -198.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "meal, long since gone to dust",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE29B6278A6PLACE",
+    "base": "Skyrim.esm:0C2C05",
+    "kind": "clutter",
+    "pos": [
+     824.18,
+     868.55,
+     -176.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the diggers were packing the iron they had pulled out of the walls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4F5160AA38PLACE",
+    "base": "Skyrim.esm:0C2C13",
+    "kind": "clutter",
+    "pos": [
+     715.68,
+     666.21,
+     -179.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the next one, not yet nailed shut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D40D79F6FPLACE",
+    "base": "Skyrim.esm:0C2C1A",
+    "kind": "clutter",
+    "pos": [
+     110.04,
+     916.22,
+     -176.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "broken into since",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD828C6125DPLACE",
+    "base": "Skyrim.esm:0F5EB6",
+    "kind": "rock",
+    "pos": [
+     -421.82,
+     770.35,
+     -181.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the arch over the sluice gave way, and the diggers piled what fell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY24FF576656PLACE",
+    "base": "King of the Murkmire.esp:777BA0",
+    "kind": "rock",
+    "pos": [
+     -495.11,
+     925.02,
+     -200.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "more of the arch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5A01A2F80CPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -39.58,
+     -147.33,
+     0.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAAF117D37APLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     50.39,
+     -151.22,
+     57.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8520C5AED0PLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     1045.89,
+     863.75,
+     -200.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.70769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY072A2A310EPLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     843.08,
+     588.92,
+     -200.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57379
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY355DB6A58DPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     153.28,
+     -121.32,
+     0.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56919
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE90E414753PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -13.58,
+     39.88,
+     0.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8D65EE8B6CPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -123.04,
+     153.23,
+     0.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28119
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB7F5CA280PLACE",
+    "base": "ArgoniaOwn.esp:0F70BF",
+    "kind": "static",
+    "pos": [
+     1.81,
+     -173.58,
+     0.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4DEDD3A7DAPLACE",
+    "base": "ArgoniaOwn.esp:0F70BF",
+    "kind": "static",
+    "pos": [
+     100.64,
+     -173.54,
+     0.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14149
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY17E8EEE61BPLACE",
+    "base": "ArgoniaOwn.esp:0F70BF",
+    "kind": "static",
+    "pos": [
+     -147.4,
+     247.84,
+     -2.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C20926F7EPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     753.01,
+     -142.96,
+     -144.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.17098
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined ledger, a candle, a cup and a bottle the diggers emptied",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C20926F7EPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     753.01,
+     -142.96,
+     -134.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Gaol",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY87D5B20B1CPLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     752.15,
+     -121.94,
+     -143.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4101
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined ledger, a candle, a cup and a bottle the diggers emptied",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY87D5B20B1CPLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     749.05,
+     -116.57,
+     -85.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "Gaol",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEE72446A70PLACE",
+    "base": "Skyrim.esm:0F2014",
+    "kind": "clutter",
+    "pos": [
+     741.65,
+     -154.84,
+     -144.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03427
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined ledger, a candle, a cup and a bottle the diggers emptied",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7E3CF137BFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     738.15,
+     -142.24,
+     -144.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.6
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined ledger, a candle, a cup and a bottle the diggers emptied",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD1C9677A6APLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     731.15,
+     -126.84,
+     -144.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.50911
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined ledger, a candle, a cup and a bottle the diggers emptied",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE3A22C0F90PLACE",
+    "base": "Skyrim.esm:0CE70B",
+    "kind": "clutter",
+    "pos": [
+     929.27,
+     101.15,
+     -149.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA027B6674PLACE",
+    "base": "Skyrim.esm:0CE70B",
+    "kind": "clutter",
+    "pos": [
+     930.39,
+     123.64,
+     -125.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78233
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE24F226808PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     928.02,
+     99.33,
+     -127.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55094
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0322A20116PLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     929.58,
+     101.74,
+     -100.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5286
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a bucket, a rope and an iron dish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY35BF8D2B15PLACE",
+    "base": "Skyrim.esm:0CE70B",
+    "kind": "clutter",
+    "pos": [
+     1290.78,
+     -22.4,
+     -86.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35712
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY515C4A7A63PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     1289.45,
+     -52.8,
+     -88.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40396
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCCAC58F3A5PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1283.35,
+     -99.88,
+     -86.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.43107
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6C0FF85D20PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1310.92,
+     -38.84,
+     -86.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41496
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFCDFA08EDCPLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1310.34,
+     -96.52,
+     -86.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.42359
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, registers and a scroll",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0C229513B5PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     1268.85,
+     142.34,
+     -186.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10118
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7B5FA686BFPLACE",
+    "base": "Skyrim.esm:0CE70B",
+    "kind": "clutter",
+    "pos": [
+     1198.75,
+     146.7,
+     -136.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.04094
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2CB66BB994PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     1222.38,
+     142.22,
+     -135.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.20023
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA4F9D6EBCBPLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1262.83,
+     133.45,
+     -135.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.09584
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA68B38F40DPLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1228.35,
+     163.0,
+     -135.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0373
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD9E4E1264PLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     1251.18,
+     140.71,
+     -86.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY31A3CBCF0APLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     1286.64,
+     153.74,
+     -88.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.06593
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY043916B762PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     1238.15,
+     168.1,
+     -86.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24798
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ruined books, a ledger and a list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9D5F6283A8PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     675.08,
+     907.55,
+     -142.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2305
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA22C3CE540PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     669.06,
+     909.98,
+     -143.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.80728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY019A85EE0DPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     694.83,
+     895.86,
+     -144.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.48987
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY019A85EE0DPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     694.83,
+     895.86,
+     -134.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Gaol",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA98C31CA61PLACE",
+    "base": "King of the Murkmire.esp:19DFC8",
+    "kind": "clutter",
+    "pos": [
+     665.28,
+     876.05,
+     -143.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.08128
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB5907D8CDEPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     704.9,
+     879.02,
+     -144.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8749
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a candle, a coin and a knife",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB5907D8CDEPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     704.9,
+     879.02,
+     -134.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Gaol",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD492FB349DPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     1109.26,
+     908.76,
+     -144.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a quill, an inkwell and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY242C429F6APLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     1118.88,
+     926.52,
+     -144.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.74974
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a quill, an inkwell and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY23E2AD7674PLACE",
+    "base": "Skyrim.esm:04C3C8",
+    "kind": "clutter",
+    "pos": [
+     1110.47,
+     938.41,
+     -141.5
+    ],
+    "rot": [
+     4.65969,
+     1.3909,
+     3.09952
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a quill, an inkwell and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1E7250271BPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     1109.52,
+     929.5,
+     -144.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.66682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a quill, an inkwell and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD876843758PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     1085.26,
+     937.71,
+     -144.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined book, a quill, an inkwell and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB9AB64B0EEPLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -86.99,
+     908.71,
+     -175.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.18848
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3AFB53492APLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -105.55,
+     924.54,
+     -176.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.06041
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC517373EABPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -92.66,
+     923.93,
+     -176.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4B6C475DD6PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -73.98,
+     921.76,
+     -175.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.19527
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB47124ACEDPLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -86.56,
+     909.87,
+     -150.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05252
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY093161BF09PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -107.65,
+     925.44,
+     -151.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12308
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY14DCB24AB5PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -95.5,
+     925.82,
+     -151.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19464
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFCB54ACA73PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -77.94,
+     920.96,
+     -150.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05927
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY15FBAD5D56PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -71.25,
+     931.46,
+     -127.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.10211
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a boot, a belt, a cup and a knife nobody came for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA1EA58D95DPLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     -279.87,
+     933.46,
+     -132.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82896
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY42FA272D9CPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -38.18,
+     -150.8,
+     67.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74212
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D024B90DBPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     72.15,
+     -142.59,
+     24.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.39108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA5A1564CEAPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     52.55,
+     -148.95,
+     24.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03165
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA488A594F5PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     65.85,
+     -150.64,
+     50.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.94471
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9EC9A251C4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     47.43,
+     -143.69,
+     51.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07153
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY373BC1BBE1PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     65.85,
+     -142.59,
+     74.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.09904
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3526B971E6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     46.9,
+     -141.82,
+     75.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.90106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY96EB598B0BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     70.75,
+     -156.18,
+     74.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.17984
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD11CB4E0D2PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     50.92,
+     -155.61,
+     74.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11292
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA43B561C6FPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     72.15,
+     -147.31,
+     99.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33654
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYECB77C3A8BPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     55.62,
+     -143.62,
+     99.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04306
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCCBA1F2889PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     42.33,
+     -148.54,
+     100.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.09615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA9360D486PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     1121.15,
+     649.89,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBA44A9A791PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     1103.34,
+     648.43,
+     -182.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18474
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD8DD295E4EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1091.87,
+     646.9,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31929
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY71041CDB47PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     1128.34,
+     635.44,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.27003
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 151,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY908697D257PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     1113.13,
+     631.1,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.39481
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 152,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6805850E43PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1096.94,
+     635.04,
+     -184.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91341
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 153,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0DC93215BEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     1084.82,
+     635.03,
+     -182.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00651
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 154,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE350B55831PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     1139.36,
+     660.42,
+     -137.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.24728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 155,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E6EF88CC1PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     1129.1,
+     660.39,
+     -136.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36714
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 156,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3009C8006CPLACE",
+    "base": "Skyrim.esm:0CE70B",
+    "kind": "clutter",
+    "pos": [
+     1112.28,
+     653.26,
+     -135.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10454
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 157,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5F7D369894PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     1087.02,
+     652.27,
+     -137.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.92058
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 158,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2AFCE3B262PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     1138.01,
+     632.94,
+     -137.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1817
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 159,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E6A36655BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     1125.04,
+     632.44,
+     -137.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20719
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 160,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY70DA22ED20PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     1112.83,
+     631.3,
+     -132.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.90495
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 161,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6876BCD267PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     1100.48,
+     633.66,
+     -136.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37555
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 162,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8DB7BBEE81PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     1085.96,
+     624.24,
+     -139.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93462
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 163,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0106853195PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     1300.74,
+     42.06,
+     -176.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79674
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 164,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY450B4AD657PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     1297.68,
+     20.35,
+     -175.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.33647
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 165,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE5AD65C663PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     1294.25,
+     35.25,
+     -148.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.31206
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 166,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3471A04880PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     1298.61,
+     21.8,
+     -150.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78085
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 167,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C8978BBF8PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     1313.33,
+     48.34,
+     -148.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 168,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA1C0A2E44PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     1313.89,
+     38.06,
+     -150.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 169,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9BD3CB1D05PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     1313.24,
+     20.58,
+     -148.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.7151
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 170,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY10B81ABA0APLACE",
+    "base": "Skyrim.esm:0CE70B",
+    "kind": "clutter",
+    "pos": [
+     1304.15,
+     43.09,
+     -125.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 171,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB51FCC4DB3PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     1293.37,
+     24.81,
+     -124.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4024
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 172,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0A0CB0B04APLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     1302.69,
+     44.86,
+     -102.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74693
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 173,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF723EDC5EEPLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     1301.53,
+     19.7,
+     -100.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72084
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left behind",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 174,
+   "stroke": 1,
+   "at": "2026-12-25T21:10:22Z"
+  }
+ ]
+}

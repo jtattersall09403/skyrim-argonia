@@ -1,0 +1,1952 @@
+{
+ "save_id": "agent-20261225T205620",
+ "place_id": "outpost-m6-m66",
+ "name": "The growers' room under Hist-Deek Fen furnished: where they pare the hands, and what people leave there",
+ "at": "2026-12-25T20:56:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2884820CEBPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -81.16,
+     154.05,
+     0.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water to wash the hands before going in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA199C23F8PLACE",
+    "base": "ArgoniaOwn.esp:0F70F7",
+    "kind": "static",
+    "pos": [
+     -116.2,
+     104.97,
+     0.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for what a visitor would rather not carry past here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY025DA37EF6PLACE",
+    "base": "ArgoniaOwn.esp:0F70D8",
+    "kind": "static",
+    "pos": [
+     76.61,
+     203.0,
+     0.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the first place to leave a thing, for those who go no further",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCEC893C388PLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     -35.7,
+     287.0,
+     0.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fen water from the pool, to keep the roots drinking",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBC93A63EB2PLACE",
+    "base": "King of the Murkmire.esp:0A3263",
+    "kind": "clutter",
+    "pos": [
+     20.3,
+     413.0,
+     1.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "and the ladle jar beside it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0BD05AFCAAPLACE",
+    "base": "ArgoniaOwn.esp:0F70D1",
+    "kind": "static",
+    "pos": [
+     184.8,
+     392.0,
+     0.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dried moss, for packing a seed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3018C4D699PLACE",
+    "base": "ArgoniaOwn.esp:0F70D8",
+    "kind": "static",
+    "pos": [
+     209.61,
+     574.0,
+     0.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left since the hands on that wall grew shut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA62F13234PLACE",
+    "base": "ArgoniaOwn.esp:0F70E2",
+    "kind": "static",
+    "pos": [
+     164.16,
+     868.04,
+     0.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "root pared this year, under the one light from above",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98E0F7AD0CPLACE",
+    "base": "ArgoniaOwn.esp:0F70D7",
+    "kind": "static",
+    "pos": [
+     195.49,
+     783.56,
+     0.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fingers that went wrong",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA76D8F7F9EPLACE",
+    "base": "King of the Murkmire.esp:08EACA",
+    "kind": "furniture",
+    "pos": [
+     -233.32,
+     1242.78,
+     1.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ones who are taught sit in a row and look at the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA20C935CB3PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -89.18,
+     1226.28,
+     0.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62039
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "seeds that did not take",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDB9C485B17PLACE",
+    "base": "ArgoniaOwn.esp:0F70D1",
+    "kind": "static",
+    "pos": [
+     -77.08,
+     1256.89,
+     0.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62039
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "and the ones that may",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5BBA4BECB4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     -242.2,
+     1365.0,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "carried here from Jal-Veesa, with the first seed in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7EF6E5D66FPLACE",
+    "base": "ArgoniaOwn.esp:0F70D8",
+    "kind": "static",
+    "pos": [
+     -49.39,
+     1442.0,
+     0.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "before the best made hands of all",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA50FBD8FCPLACE",
+    "base": "ArgoniaOwn.esp:0F70CF",
+    "kind": "static",
+    "pos": [
+     -264.11,
+     1441.73,
+     0.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the wardens bring down for whoever is working",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY422018928EPLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     -133.7,
+     1620.5,
+     0.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the tree, that none of this is theirs without",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY08AAE8C652PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     202.21,
+     717.37,
+     0.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fen water for the seeds",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY602780A1C9PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     62.3,
+     644.0,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "from another weir, by its weave",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY86E704BBF1PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -186.13,
+     1088.55,
+     1.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "parings to be carried out and burned",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY10A72255E1PLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     -150.51,
+     1469.97,
+     0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a mat to kneel on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD78473E3AAPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -22.84,
+     333.74,
+     0.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.19549
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA7FDFE11CPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -67.89,
+     251.71,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.19549
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBA138B072DPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     63.27,
+     36.15,
+     18.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79099
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY051994121EPLACE",
+    "base": "ArgoniaOwn.esp:0F70D0",
+    "kind": "static",
+    "pos": [
+     108.39,
+     56.72,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79099
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2546097D8PLACE",
+    "base": "ArgoniaOwn.esp:0F70D0",
+    "kind": "static",
+    "pos": [
+     114.43,
+     83.7,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79099
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6C10E81386PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     56.5,
+     221.06,
+     26.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.66195
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0551B0CC91PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     68.83,
+     221.06,
+     25.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70186
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA8ED09D731PLACE",
+    "base": "Skyrim.esm:023D77",
+    "kind": "clutter",
+    "pos": [
+     64.02,
+     221.06,
+     56.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.63298
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY066CB2CB45PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     62.15,
+     204.46,
+     52.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98E13FB954PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     68.26,
+     223.33,
+     72.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35576
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98E13FB954PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     68.26,
+     223.33,
+     82.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "RoomOfHands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1DA7997E53PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     68.17,
+     206.1,
+     74.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.35106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB2ED2C4C36PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     69.0,
+     191.53,
+     72.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6516
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a shell, a bead, a feather and an egg",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB2ED2C4C36PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     69.0,
+     191.53,
+     82.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "RoomOfHands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY14B1D07211PLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     190.98,
+     593.15,
+     26.9
+    ],
+    "rot": [
+     5.24791,
+     4.86608,
+     2.97353
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3540AE153BPLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     190.95,
+     578.77,
+     26.77
+    ],
+    "rot": [
+     1.20791,
+     4.93427,
+     0.717
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY956CCC57D9PLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     190.32,
+     569.58,
+     26.81
+    ],
+    "rot": [
+     5.86322,
+     4.79805,
+     2.3544
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7E6CB1E4FFPLACE",
+    "base": "Skyrim.esm:077E1C",
+    "kind": "clutter",
+    "pos": [
+     197.44,
+     593.17,
+     53.45
+    ],
+    "rot": [
+     0.48932,
+     4.80101,
+     1.44211
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY068C1684E2PLACE",
+    "base": "Skyrim.esm:077E1D",
+    "kind": "clutter",
+    "pos": [
+     197.84,
+     575.92,
+     53.35
+    ],
+    "rot": [
+     5.0688,
+     4.93819,
+     3.15578
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7AF80ECA6PLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     201.91,
+     594.38,
+     71.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67799
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7AF80ECA6PLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     201.91,
+     594.38,
+     81.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "RoomOfHands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC0EBFBDDAPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     202.14,
+     576.96,
+     72.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6538
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, amber, a flower and a bowl",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC0EBFBDDAPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     202.14,
+     576.96,
+     82.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "RoomOfHands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF20B644B2BPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -91.92,
+     1222.54,
+     2.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.48165
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E4060509FPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -86.46,
+     1228.7,
+     2.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.24698
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCFEF85558EPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -85.87,
+     1224.45,
+     6.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.06789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6A783A5661PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -89.38,
+     1230.28,
+     6.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.74752
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1E45974684PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -68.21,
+     1460.06,
+     26.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71066
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY39859541A6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -70.98,
+     1447.53,
+     25.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.82047
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC705BA7147PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -70.38,
+     1436.09,
+     25.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55886
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB89136275PLACE",
+    "base": "Skyrim.esm:06BC02",
+    "kind": "clutter",
+    "pos": [
+     -61.99,
+     1456.32,
+     52.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5742
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC1BCE0A5B5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -63.88,
+     1444.37,
+     52.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6504
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY003818F8AEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -58.25,
+     1463.56,
+     73.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.36463
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY31E9BC88BEPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -56.87,
+     1451.97,
+     72.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.72646
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY31E9BC88BEPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -56.87,
+     1451.97,
+     82.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "RoomOfHands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA3D3D9FD4BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -58.5,
+     1437.29,
+     73.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74492
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a shell, a claw and a bead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY408494749EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -187.1,
+     1082.25,
+     5.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17136
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY469FFB69A4PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -182.41,
+     1092.01,
+     6.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.29812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "RoomOfHands",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4E7E37B12CPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -188.7,
+     1090.19,
+     7.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "RoomOfHands",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T20:56:20Z"
+  }
+ ]
+}
