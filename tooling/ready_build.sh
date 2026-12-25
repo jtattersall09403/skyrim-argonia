@@ -47,9 +47,12 @@ if [ "${1:-}" = --start ]; then
     # new one".)
     if [ -f "$state/ready-build.final" ] && kill -0 "$(cat "$state/ready-build.final")" 2>/dev/null; then exit 0; fi
     git -C "$repo" fetch -q origin main 2>/dev/null || true
-    ( cd "$repo" && python3 tooling/judged.py stale "$state/ready-build.pass" origin/main --world "$repo/out/newworld/plugin/ArgoniaNewWorld.esm" ) || exit 0
+    ( cd "$repo" && python3 tooling/judged.py stale "$state/ready-build.pass" origin/main --world "$repo/out/newworld/plugin/ArgoniaNewWorld.esm" --keys "$tree/out/deploy-keys" ) || exit 0
     echo "ready-build: the pass at work judges what main no longer holds: stopped, a pass of the newest main starts"
+    old=$(cat "$HOME/.argonia/jobs/ready-build.pid" 2>/dev/null)
     "$repo/tooling/job_guard.sh" stop ready-build --keep-machine >/dev/null 2>&1 || true
+    # gone before the new one is asked for: a job still ending is refused as "already running", and then no pass ran at all
+    [ -z "$old" ] || timeout 10 tail -s 0.1 --pid="$old" -f /dev/null || true
   fi
   # a start made from inside a pass (its own commits, the update's handover) is a new job: it takes the lock itself
   # started from the state folder, never the main tree: a job whose folder is the main tree stops that tree being
@@ -206,6 +209,22 @@ while :; do
       jgame=$(jget "$jd" game); key=$(jget "$jd" build)
       if [ "$jgame" = red ] || { [ "$jgame" = green ] && seal_ok "$key"; }; then carried=$(jget "$jd" commit); fi
     fi
+    # the digest has moved: which steps read what changed (tooling/judged.py selects, from what each step recorded of its
+    # own reads). None, and every place current: every step of a pass would be kept, so the green verdict stands. Asked
+    # only of a green verdict whose world file has not moved: a step that ended red keeps no whole record of its reads
+    narrow=""
+    if [ -z "$carried" ] && [ -n "$digest" ] && [ "$(jget "$jd" game)" = green ]; then
+      jc=$(jget "$jd" commit); key=$(jget "$jd" build)
+      if [ -n "$jc" ] && [ "$(python3 tooling/judged.py digest "$jc" --world "$world" 2>/dev/null)" = "$(jget "$jd" digest)" ] && seal_ok "$key"; then
+        sel=$("$upy" tooling/judged.py selects "$jc" HEAD --keys "$DEPLOY_KEY_DIR" --places 2>/dev/null); src=$?
+        [ -z "$sel" ] || echo "$sel" | sed 's/^/ready-build: /'
+        if [ $src = 0 ]; then
+          carried=$jc; jgame=green; narrow=1
+          echo "ready-build: no step reads what changed since ${jc:0:9}: $(git diff --name-only "$jc" HEAD | head -4 | tr '\n' ' ')"
+        fi
+      fi
+      [ -n "$carried" ] || key=""
+    fi
     if [ -n "$carried" ]; then
       echo "ready-build: nothing a pass reads moved since ${carried:0:9} (judged $jgame): its verdict stands for ${head:0:9}, no pass" | tee "$log"
       if [ "$jgame" = green ]; then rc=0; else rc=1; fi
@@ -257,7 +276,8 @@ PY
     fi
     # every red of the run is a lesson owed to a skill (tooling/red_lesson.py): recorded, and a red gone green marked
     # main's own promise faults, so a lane's check holds back only the faults the lane brings (land_gate.py)
-    if [ -z "$carried" ]; then
+    # (a verdict that stands over a changed source asks again: seconds, and the promises read the travel routes)
+    if [ -z "$carried" ] || [ -n "$narrow" ]; then
       "$upy" -c 'import json; from tools.places import promises_all; print(json.dumps(promises_all.all_faults()))' \
         > "$state/main-promise-faults.json.new" 2>/dev/null && mv "$state/main-promise-faults.json.new" "$state/main-promise-faults.json" \
         || rm -f "$state/main-promise-faults.json.new"
