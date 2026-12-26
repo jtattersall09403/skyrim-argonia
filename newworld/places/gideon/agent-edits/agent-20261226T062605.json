@@ -1,0 +1,16 @@
+{
+ "save_id": "agent-20261226T062605",
+ "place_id": "gideon",
+ "name": "no more lamps on a spot than Skyrim's rooms have",
+ "at": "2026-12-26T06:26:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Home27","id":"LAY8299657302PLACE","call":"fault","before":{"id":"LAY8299657302PLACE","base":"Skyrim.esm:05F222","kind":"clutter","pos":[295.18,152.57,238.38],"rot":[0.0,0.0,1.57089],"scale":1.0,"layer":"place","flags":[],"layout":"Home27","seat":{"mode":"free","dz":0.0},"why":"as Skyrim's rooms of its kind have","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T06:26:05Z"},
+  {"op":"ref.remove","space":"Home27","id":"LAY8299657302PLACEL","call":"fault","before":{"id":"LAY8299657302PLACEL","base":"Skyrim.esm:088241","kind":"light","pos":[300.68,151.57,321.88],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light Skyrim.esm:05F222 carries where the game places it","layout":"Home27","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T06:26:05Z"},
+  {"op":"ref.remove","space":"Home35","id":"LAY166E13CCDCPLACE","call":"fault","before":{"id":"LAY166E13CCDCPLACE","base":"Skyrim.esm:05D6E4","kind":"static","pos":[-207.76,-45.41,362.32],"rot":[0.0,0.0,4.71239],"scale":1.0,"layer":"place","flags":[],"layout":"Home35","seat":{"mode":"free","dz":0.0},"why":"pierced brass, from Sentinel","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T06:26:05Z"},
+  {"op":"ref.remove","space":"Home35","id":"LAY166E13CCDCPLACEL","call":"fault","before":{"id":"LAY166E13CCDCPLACEL","base":"Skyrim.esm:088241","kind":"light","pos":[-215.16,-112.21,323.32],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light Skyrim.esm:05D6E4 carries where the game places it","layout":"Home35","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T06:26:05Z"},
+  {"op":"ref.remove","space":"Home37","id":"LAY3AE47B51C6PLACE","call":"fault","before":{"id":"LAY3AE47B51C6PLACE","base":"Skyrim.esm:0C56C4","kind":"clutter","pos":[81.55,65.38,29.42],"rot":[0.0,0.0,4.71239],"scale":1.0,"layer":"place","flags":[],"layout":"Home37","seat":{"mode":"free","dz":0.0},"why":"smoky","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T06:26:05Z"},
+  {"op":"ref.remove","space":"Home37","id":"LAY3AE47B51C6PLACEL","call":"fault","before":{"id":"LAY3AE47B51C6PLACEL","base":"Skyrim.esm:03611F","kind":"light","pos":[87.95,85.98,40.12],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light Skyrim.esm:0C56C4 carries where the game places it","layout":"Home37","tier":"AGENT_INVENTED"},"n":6,"stroke":1,"at":"2026-12-26T06:26:05Z"}
+ ]
+}

@@ -67,7 +67,7 @@ def tops(room, rows: list, kind: str, empty: set) -> list:
     for i, t in room.things.items():
         r = by.get(i)
         lid = t.piece["kind"] == "container" and not any(w in str(r and r.get("piece")) for w in ("drawers", "cupboard", "dresser", "barrel"))
-        if r is None or i in said_of | empty or lid or not t.piece.get("tops") or t.piece["kind"] not in ("table", "shelf", "container", "hung") or t.piece["size"][0] < (0.25 if t.piece["kind"] == "shelf" else 0.5):
+        if r is None or i in said_of | empty or lid or not t.piece.get("tops") or t.piece["kind"] not in ("table", "shelf", "container", "hung") or t.piece["size"][0] < 0.5:
             continue
         what = said()["goods"][kind]
         if what == "for sale" and not r.get("more"):

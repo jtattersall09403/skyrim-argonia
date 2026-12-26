@@ -56,8 +56,8 @@
   "3826281b1d53d4dff12891c8dc7a036b12d0d553"
  ],
  "hung.py": [
-  "85df175ab8f7eaccd5b5ad11ff9d5f489aa7c0ea",
-  "658c7db920afe2caf66a757e60b31a32a32d77a4"
+  "79c4faf55647075ae94e2681625fb47bfd418fc2",
+  "ef4e7abb497cc8abb697119f3eb9f1ad5de40d41"
  ],
  "body.py": [
   "7f0dd315504751b0682a47fe798c3d533e738d82",
@@ -76,8 +76,8 @@
   "6f163ffb3d93299309648dfa781fc760b04b9da7"
  ],
  "run.py": [
-  "b2db004c43ee3b34155e4219fad4eab31965445e",
-  "d42aa9b32374ffe405a45c1e332a1a45fa52b273"
+  "5bd3d962067e3ff288bb1fd4d2719c78a111561f",
+  "8552c455b51de4e9923a8cf634cd0f475c2d6ae8"
  ],
  "walker.py": [
   "f922b27d97a58278843007c75a5048db9c9ec3e1",
@@ -102,13 +102,5 @@
  "stands.py": [
   "1f91e39339c8cd549a6d0b4c3330a3f274f3c9c8",
   "8e49f14417d3c2ed698cb7383b9c5ccf94f98b0a"
- ],
- "household.py": [
-  "3f7a5fe67a764b29eaf20eb12f256679f5de5c79",
-  "3e843fc2d7e390a3ad9913e891b0548b9c7a73b5"
- ],
- "fuller.py": [
-  "9086d0c6081eb87f600e8d7b8b71ce62be5ab8d9",
-  "52edaac893c94412237cb06a38725a7638bb36cb"
  ]
 }

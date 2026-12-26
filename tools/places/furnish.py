@@ -337,7 +337,7 @@ def made_full(word: str, said: dict) -> bool:
     """A rack or shelf that is never bare: its own model has its goods in it (a shelf of folded cloth, a weapon rack with fixed weapons), or it has nowhere to lay
     any (a cloth rack, the end piece of a run of shelves)."""
     from tools.places.placing.table import kept
-    if re.search(r"\bof (folded cloth|cloth bolts)", word) or "fixed" in str(said.get("for") or ""):
+    if re.search(r"\bof (folded cloth|cloth bolts)|open sack stand", word) or "fixed" in str(said.get("for") or ""):
         return True
     try:
         return said.get("kind") != "over" and not kept(word, said)["tops"]

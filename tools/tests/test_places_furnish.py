@@ -113,10 +113,12 @@ def test_an_empty_shelf_a_bed_over_a_flame_and_an_urn_under_water_are_told(town,
     assert {k: [q.split()[1] for q in v] for k, v in got.items()} == {"shelves with nothing on them": ["S1"], "beds over a flame": ["B"], "things under water": ["U"]}
 
 
-def test_a_rack_modelled_with_its_goods_is_never_bare():
+def test_a_rack_modelled_with_its_goods_is_never_bare(monkeypatch):
+    from tools.places.placing import table
     from tools.places.placing.table import words
+    monkeypatch.setattr(table, "kept", lambda w, _d: {"tops": [] if w == "cloth rack" else [1]})
     full = {w for w, d in words().items() if N.made_full(w, d)}
-    assert {"shelf of folded cloth", "rack of cloth bolts", "weapon rack"} <= full and not full & {"wall shelf", "low shelf", "scroll rack", "cup rack"}
+    assert {"shelf of folded cloth", "rack of cloth bolts", "weapon rack", "open sack stand", "cloth rack"} <= full and not full & {"wall shelf", "low shelf", "scroll rack", "cup rack"}
 
 
 def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, tmp_path):
