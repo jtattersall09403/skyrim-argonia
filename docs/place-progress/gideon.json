@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-26T08:09:30Z",
+ "at": "2026-12-26T08:30:34Z",
  "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
@@ -102,9 +102,9 @@
   },
   "dressing": {
    "pct": 96,
-   "why": "98 of 102 streets and spaces at Skyrim's figure, after trees in whole paving and creepers hanging from nothing were cured; heaviest view 2,795 draws (3,728 before; Skyrim's heaviest walled city 2,890)",
-   "at": "2026-12-26T08:09:30Z",
-   "since": "2026-12-26T08:09:30Z"
+   "why": "98 of 102 streets and spaces at Skyrim's figure, trees bedded and creepers hung; heaviest view by view_cost: Gideon 2,795 draws (3,728 before), Thorn 2,563 (3,159), Tsonac 1,533 (2,213), Skyrim's heaviest walled city 2,890",
+   "at": "2026-12-26T08:30:34Z",
+   "since": "2026-12-26T08:30:34Z"
   }
  }
 }
