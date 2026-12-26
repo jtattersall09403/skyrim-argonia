@@ -2587,3 +2587,6 @@ On the call put to him (approve the ground cut under roads near 15 places, or pu
 
 
 The same day, widened beyond the world: "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated." and "LOD - presumably some of this can be the same shape too, like we just edit the files or distant models that need to be edited?" The rule covers places, furnishing, walking meshes, street blocks, the taking in of a kit, faces and the far landscape. The redesign, with the rules that stop a drift back, is the next session's first work (`~/.argonia/state/redesign-built-stays-built.md`).
+
+
+"Right and after this world run we won't have to do another one again ever because the redesign will happen first right? That's what I want". The world run of 26 December is the last of its kind; none is started again before the redesign is done.
