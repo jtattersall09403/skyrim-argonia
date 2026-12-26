@@ -1,101 +1,117 @@
 {
  "place": "nenria",
- "at": "2026-12-26T00:56:08Z",
- "by": "the outdoor dressing owner",
+ "at": "2026-12-26T03:07:00Z",
+ "by": "the furnishing owner, from the outdoor lane's landing",
  "items": {
   "outside": {
    "pct": 90,
    "why": "the spiral of columns and the stakes",
    "from": "newworld/places/nenria/STATE.md (branch nenria):22",
-   "at": "2026-12-24T22:22:02Z"
+   "at": "2026-12-24T22:22:02Z",
+   "since": "2026-12-24T22:22:02Z"
   },
   "rooms": {
    "pct": 90,
    "why": "hall, chapel and crypt",
    "from": "newworld/places/nenria/STATE.md (branch nenria):23",
-   "at": "2026-12-24T22:22:02Z"
+   "at": "2026-12-24T22:22:02Z",
+   "since": "2026-12-24T22:22:02Z"
   },
   "furnishing": {
    "pct": 90,
-   "why": "counted with the inside",
-   "from": "newworld/places/nenria/STATE.md (branch nenria):23",
-   "at": "2026-12-24T22:22:02Z"
+   "why": "stands: main 8473831fe6 and 9ad11e9b4c changed the outdoors alone, no room",
+   "at": "2026-12-26T03:06:59Z",
+   "since": "2026-12-26T03:06:59Z"
   },
   "people": {
    "none": true,
    "why": "nobody lives there: people.jsonl is empty and the record's population is 0; its seven foes are rows of foes.jsonl, read back by the built checks",
    "from": "newworld/places/nenria/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "at": "2026-12-25T13:18:44Z",
+   "since": "2026-12-25T13:18:44Z"
   },
   "talk": {
    "none": true,
    "why": "nobody there speaks",
    "from": "newworld/places/nenria/STATE.md (branch nenria):3",
-   "at": "2026-12-24T22:22:02Z"
+   "at": "2026-12-24T22:22:02Z",
+   "since": "2026-12-24T22:22:02Z"
   },
   "stock": {
    "pct": 100,
    "why": "stock.rules 0 breaks, stock reach 0 flagged, all four gives delivered, every container and loose thing in its refs has its row",
    "from": "newworld/places/nenria/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "at": "2026-12-25T13:18:44Z",
+   "since": "2026-12-25T13:18:44Z"
   },
   "ground": {
    "pct": 100,
    "why": "reach from the arrival to the hall's door was a yes on the last build (24 December, 101 m); map marker and arrival stand",
    "from": "newworld/places/nenria/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "at": "2026-12-25T13:18:44Z",
+   "since": "2026-12-25T13:18:44Z"
   },
   "records": {
    "pct": 100,
    "why": "every sentence true of the build, tables made again",
-   "at": "2026-12-25T13:41:18Z"
+   "at": "2026-12-25T13:41:18Z",
+   "since": "2026-12-25T13:41:18Z"
   },
   "law": {
    "none": true,
    "why": "a ruin with no people",
    "from": "newworld/places/nenria/STATE.md (branch nenria):3",
-   "at": "2026-12-24T22:22:02Z"
+   "at": "2026-12-24T22:22:02Z",
+   "since": "2026-12-24T22:22:02Z"
   },
   "build": {
    "pct": 100,
    "why": "built alone and checked whole 25 December: places check 27 of 27, look probe 0 faults, the ways to door, chapel and niche a yes",
-   "at": "2026-12-25T16:10:44Z"
+   "at": "2026-12-25T16:10:44Z",
+   "since": "2026-12-25T16:10:44Z"
   },
   "routines": {
    "none": true,
    "why": "nobody lives there",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "doors": {
    "pct": 100,
    "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "life": {
    "pct": 100,
    "why": "the life check asks for no point sound here",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "lights": {
    "pct": 100,
    "why": "the whole draft check passed on 24 December",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "quests": {
    "none": true,
    "why": "no quest places anything there: main quest 4 only passes it (mn04.yaml 453, 454, 683, 684)",
    "from": "newworld/places/nenria/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "at": "2026-12-25T13:18:44Z",
+   "since": "2026-12-25T13:18:44Z"
   },
   "dressing": {
    "pct": 100,
-   "why": "3 of 3 spaces at Skyrim's figure in the dressed run (.199 to .254 dressed, 8 to 9% blank), written on branch outdoor-next, not on main; being run once more so its jars are not all one urn",
-   "at": "2026-12-26T00:56:08Z"
+   "why": "3 of 3 spaces at Skyrim's figure, on main since 8473831fe6 (71 rows outside)",
+   "at": "2026-12-26T03:07:00Z",
+   "since": "2026-12-26T03:07:00Z"
   }
  }
 }
