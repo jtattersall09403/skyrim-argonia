@@ -29,8 +29,11 @@ lore's, and only the leaves' size is changed.
 - The map marker is Settlement's: no tent stands here.
 - The boat is the held Rennen boat as our own base `PLAIN_BOAT`: its carved side band takes the hull's own plain planks,
   because nothing we add is Nordic.
-- After a new kit hand-over: the kit's build, then `kit_intake data`, `statics`, `kit_lights --windows --window higunder
-  --sun --write` (the leaves shine from below by day only), a build. The cave's leaves take a glow of .10 in the kit's build.
+- The kit stands at 196cbeb1 (its export 85159746). After a new hand-over: `tools/export.py take highwater <commit>` in the kit,
+  then on a copy of the models `kit_intake data`, `statics`, `kit_lights --windows --window higunder --sun --write` (the leaves
+  shine from below by day only), the checks, `kit_intake swap`, land. `refs` and the rest only when the kit's refs changed.
+- Its 38 kit pieces are drawn each alone: under fifty, the join is not asked for.
+- The three wardens first stand beside their beds (`placed_at`), on the flower's floor.
 
 **Left at 90 (building work only).** No free place for the flower's chest, the old woman's chest, the hole's rope and the
 shelf-top goods. Sharp flat rubble, square mussels close to, moss with an even lower edge, a step where some ribs join, the

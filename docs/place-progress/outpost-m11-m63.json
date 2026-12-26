@@ -1,13 +1,13 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-26T09:07:16Z",
+ "at": "2026-12-26T09:36:19Z",
  "by": "highwater-dec26",
  "items": {
   "outside": {
-   "pct": 92,
-   "why": "the kit's finished models (85159746) taken in here, 29 of 29 by hash and its 17 newer sheets; the place's checks running",
-   "at": "2026-12-26T09:07:16Z",
-   "since": "2026-12-26T09:07:16Z"
+   "pct": 93,
+   "why": "the kit's finished models in here, 29 of 29 changed; built check 27 of 27, no finding on them",
+   "at": "2026-12-26T09:36:19Z",
+   "since": "2026-12-26T09:36:19Z"
   },
   "rooms": {
    "pct": 90,
@@ -16,10 +16,10 @@
    "since": "2026-12-25T00:11:48Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "people=92",
-   "at": "2026-12-25T04:25:42Z",
-   "since": "2026-12-25T04:25:42Z"
+   "pct": 89,
+   "why": "its one cave counts 0% of floor against 2% and 0% of walls against 8% in Skyrim's caves; what moves it: the flood's driftwood, a broken boat and stores, being written now, placed after Gideon's landing",
+   "at": "2026-12-26T09:33:48Z",
+   "since": "2026-12-26T09:33:48Z"
   },
   "people": {
    "pct": 100,
@@ -65,9 +65,9 @@
   },
   "build": {
    "pct": 100,
-   "why": "game files built from this tree, build check every rule 0, 42 spots of 42 on the walking mesh (job hw-f4)",
-   "at": "2026-12-26T07:19:36Z",
-   "since": "2026-12-25T11:38:54Z"
+   "why": "built from this tree with the new models: 27 checks of 27 green, 42 spots of 42 on the mesh",
+   "at": "2026-12-26T09:36:19Z",
+   "since": "2026-12-26T09:36:19Z"
   },
   "routines": {
    "pct": 100,
