@@ -14009,27 +14009,6 @@
    ]
   },
   {
-   "ref": "LAYE0D8DE9435PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:034CDF",
-     "count": 2,
-     "why": "put by in a jar to keep it dry"
-    }
-   ],
-   "owner_household": "thorn.household.Canal26",
-   "why": "with votivecorner: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9"
-   ]
-  },
-  {
    "ref": "LAYE5841DB964PLACE",
    "space": "exterior",
    "kind": "sack",
@@ -14263,6 +14242,72 @@
    "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY462CD4C2B6PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with petitionersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY74D4DE1ECDPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYFF55671BFAPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_household": "thorn.household.Canal26",
+   "why": "with twojarsandabench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9"
    ]
   }
  ],

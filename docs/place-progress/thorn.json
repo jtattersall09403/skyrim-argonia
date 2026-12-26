@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T07:02:04Z",
+ "at": "2026-12-26T07:25:32Z",
  "by": "a95e9752acf36737c",
  "items": {
   "outside": {
@@ -100,10 +100,10 @@
    "since": "2026-12-25T21:27:00Z"
   },
   "dressing": {
-   "pct": 81,
-   "why": "47 of 58 written; stairs' treads now read as floor, the last eleven being laid again",
-   "at": "2026-12-26T07:02:04Z",
-   "since": "2026-12-26T07:02:04Z"
+   "pct": 90,
+   "why": "52 of 58 streets and spaces at Skyrim's figure, measured on the written rows (thorn-wr13.log)",
+   "at": "2026-12-26T07:25:32Z",
+   "since": "2026-12-26T07:25:32Z"
   }
  }
 }
