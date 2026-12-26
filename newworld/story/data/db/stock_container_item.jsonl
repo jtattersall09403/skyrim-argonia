@@ -131,9 +131,13 @@
 {"place_id":"gideon","space_id":"BathInn","ref_id":"LAYCCE4DD6F33PLACE","item_id":"King of the Murkmire.esp:1C6F52","count":1,"why":"her own cup's worth, for when the last guest has gone up"}
 {"place_id":"gideon","space_id":"BathInn","ref_id":"LAYCCE4DD6F33PLACE","item_id":"Skyrim.esm:0F431E","count":2,"why":"covered bowls kept back for a guest who comes down late from the baths"}
 {"place_id":"gideon","space_id":"BathInn","ref_id":"LAYD3C1512297PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY081C57D70CPLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY081C57D70CPLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
 {"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY0AF3976DE7PLACE","item_id":"Skyrim.esm:068521","count":2,"why":"flawless garnets"}
 {"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY1A3D0D0F18PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
 {"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY1A3D0D0F18PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY616A3056A7PLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
+{"place_id":"gideon","space_id":"CoastHold","ref_id":"LAY616A3056A7PLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"CoastHold","ref_id":"LAYDC2E6AD678PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"CoastHold","ref_id":"LAYE24A4FA92FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5AB","count":5,"why":"smoked eelfin, put by"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY01A81E247CPLACE","item_id":"Skyrim.esm:063B44","count":1,"why":"a sapphire"}
@@ -177,24 +181,20 @@
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYB6D3CEFF49PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYBB26F8846EPLACE","item_id":"Skyrim.esm:05ACE3","count":1,"why":"a bar of silver"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYBB26F8846EPLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY08C2A4F7DFPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDF","count":1,"why":"cooked crocodile, which lasts four days"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY08C2A4F7DFPLACE","item_id":"Skyrim.esm:01D4EC","count":3,"why":"light for a night beside the road"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY08C2A4F7DFPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"a blanket's worth of cloth"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY25B897CFDEPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY25B897CFDEPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"wax to go with it"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"strips cut for stitching"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:0DB5D2","count":1,"why":"a hide for new straps"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4840CEC343PLACE","item_id":"Skyrim.esm:05ACE4","count":2,"why":"iron for rivets"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4F2D3753C5PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A8E","count":4,"why":"sweet cane from Soulrest"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4F2D3753C5PLACE","item_id":"Skyrim.esm:064B3B","count":1,"why":"cooked salmon from Slough Point"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4F2D3753C5PLACE","item_id":"Skyrim.esm:0B08C5","count":2,"why":"honeycomb from Gul-Tej"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"wax to go with it"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDF","count":1,"why":"cooked crocodile, which lasts four days"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:01D4EC","count":3,"why":"light for a night beside the road"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"a blanket's worth of cloth"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY8A60A3F13FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A9A","count":4,"why":"hackle-lo, which she chews at home and not at the reins"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY8A60A3F13FPLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"her clothes for days off the road"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY8A60A3F13FPLACE","item_id":"Skyrim.esm:03133C","count":1,"why":"a bottle she has not yet found the evening for"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAYB096CB017FPLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"strips cut for stitching"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAYB096CB017FPLACE","item_id":"Skyrim.esm:0DB5D2","count":1,"why":"a hide for new straps"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAYDE67EDB1D7PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:81A1F3","count":1,"why":"a lump of bog iron for the next batch of rivets"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAYDE67EDB1D7PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"harness ends waiting to be riveted"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAY2F6F6A5CD6PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender he is trying in the temple's wax"}
@@ -232,7 +232,6 @@
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYDB40221846PLACE","item_id":"Skyrim.esm:077E1C","count":3,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYE617ECEB68PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY4AD6D51D46PLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"clean, and folded away"}
-{"place_id":"gideon","space_id":"Home18","ref_id":"LAY626812AF60PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:065C97","count":2,"why":"bread"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAYF4DB3DE105PLACE","item_id":"Skyrim.esm:03133C","count":2,"why":"a bottle put by"}
@@ -267,6 +266,8 @@
 {"place_id":"gideon","space_id":"Home22","ref_id":"LAY5D96EC471APLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"Home22","ref_id":"LAYB7CBD81CC4PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"a book she bought to learn what Argonians will pay for"}
 {"place_id":"gideon","space_id":"Home22","ref_id":"LAYB7CBD81CC4PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"ties for the tags"}
+{"place_id":"gideon","space_id":"Home23","ref_id":"LAY1FB14678C1PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home23","ref_id":"LAY1FB14678C1PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"Home23","ref_id":"LAYA1C9230EF8PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:43AECE","count":2,"why":"cooked boar for the road, since a Bosmer of the old way eats nothing from a plant"}
 {"place_id":"gideon","space_id":"Home23","ref_id":"LAYA1C9230EF8PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"ties for the letter bundle"}
 {"place_id":"gideon","space_id":"Home23","ref_id":"LAYC4626421E0PLACE","item_id":"Skyrim.esm:01BE1B","count":1,"why":"his other boots, resoled twice"}
@@ -381,8 +382,7 @@
 {"place_id":"gideon","space_id":"Home39","ref_id":"LAYE7E304904EPLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"Home40","ref_id":"LAY6EB4827149PLACE","item_id":"Skyrim.esm:02E4F3","count":1,"why":"a filled soul gem"}
 {"place_id":"gideon","space_id":"Home40","ref_id":"LAY6EB4827149PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
-{"place_id":"gideon","space_id":"Home41","ref_id":"LAY6CCF0726FDPLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught for her bruises"}
-{"place_id":"gideon","space_id":"Home41","ref_id":"LAY8F3E416D89PLACE","item_id":"Skyrim.esm:03452E","count":1,"why":"clean, and folded away"}
+{"place_id":"gideon","space_id":"Home41","ref_id":"LAY8F3E416D89PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught for her bruises"}
 {"place_id":"gideon","space_id":"Home41","ref_id":"LAYF3B568E33DPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:36F366","count":1,"why":"the shell, from her first day in the marsh"}
 {"place_id":"gideon","space_id":"Home41","ref_id":"LAYF3B568E33DPLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"what the braid of horse hair is tied with"}
 {"place_id":"gideon","space_id":"HomeCastleBankFactors","ref_id":"LAY5795622A07PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby, seized by the customs at the quay"}
@@ -477,6 +477,8 @@
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYBE771BF9A0PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"clean linen"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYBE771BF9A0PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for whoever lost"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYCC074FC8D5PLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
+{"place_id":"gideon","space_id":"SaltHold","ref_id":"LAY0722BCD15CPLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
+{"place_id":"gideon","space_id":"SaltHold","ref_id":"LAY0722BCD15CPLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"Shopfloor","ref_id":"LAY09B0767BD1PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"Shopfloor","ref_id":"LAY20454A2C3EPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
 {"place_id":"gideon","space_id":"Shopfloor","ref_id":"LAY20454A2C3EPLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}

@@ -183,7 +183,7 @@ def entries(p: dict, pieces: list[dict]) -> list[dict]:
                 L = _local(Q.P, p)
                 half = (STAND / 2, WIDE) if abs(wx) >= abs(wy) else (WIDE, STAND / 2)
                 k = ((np.abs(L[:, 0] - spot[0]) < half[0]) & (np.abs(L[:, 1] - spot[1]) < half[1])
-                     & (L[:, 2] > lo[2] + KNEE) & (L[:, 2] < lo[2] + HEAD))
+                     & (L[:, 2] > lo[2] + KNEE) & (L[:, 2] < min(lo[2], mz) + HEAD))      # a pot hangs well over the floor its cook stands on
                 if q.get("kind") == "door" and _swings_over(q, Q, p, spot, half):
                     by = q["id"]
                     break

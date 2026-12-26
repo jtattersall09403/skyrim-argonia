@@ -155,3 +155,14 @@ def test_a_flame_is_in_nobodys_way_and_a_hung_pot_needs_no_floor():
     use_space.register("test/use/pot10.nif", [(0, 60, 0, 0, use_space.SIT, 1)])
     assert any("floor under it" in f for f in use_space.faults(dict(pot, edid="Bench"), []))
     assert not any("floor under it" in f for f in use_space.faults(pot, []))
+
+
+def test_a_hood_over_the_heads_of_who_cooks_leaves_the_pot_its_way_in():
+    # Gideon's Lodge5, 2026-12-26: a pot on a raised hearth, its cook's marker on the floor; the smoke hood 1.9 m over that floor was
+    # read as in the cook's way, the standing height being counted from the pot's own foot
+    pot = dict(_reg("test/use/pot11.nif", [([-20, 29, 42], [20, 64, 70])], "furniture"), edid="CraftingCookingPotSm")
+    use_space.register("test/use/pot11.nif", [(0, 0, 0, 0, use_space.SIT, 2)])
+    hood = _reg("test/use/hood11.nif", [([-40, 0, 135], [40, 90, 170])])
+    assert use_space.faults(pot, [hood]) == []
+    low = _reg("test/use/hood12.nif", [([-40, 0, 100], [40, 90, 170])])
+    assert any("no way in" in f for f in use_space.faults(pot, [low]))
