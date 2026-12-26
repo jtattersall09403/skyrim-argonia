@@ -412,3 +412,4 @@
 {"t": "pass", "at": 1798243618.62, "edge": "end", "what": "Cure the 40 short ledger rows", "pass": "p1798223300"}
 {"t": "pass", "at": 1798248185.33, "edge": "start", "what": "take kit export e88925db in by the lead's order of 26 Dec; clear overlaps; restate rooms; land", "id": "p1798248185", "tree": "/home/ubuntu/argonia-wt/ysan-cures", "branch": "ysan-cures"}
 {"t": "cmd", "place": "ysan", "verb": "seams", "sub": "", "kind": "other", "start": 1798248316.63, "end": 1798248359.83, "secs": 43.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798248185", "args": "ysan", "counts": {}}
+{"t": "pass", "at": 1798248802.41, "edge": "end", "what": "take kit export e88925db in by the lead's order of 26 Dec; clear overlaps; restate rooms; land", "pass": "p1798248185"}
