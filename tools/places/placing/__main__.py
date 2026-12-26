@@ -74,7 +74,7 @@ HEAVY = Path.home() / ".argonia" / "bin" / "heavy"
 
 
 # the verbs that do their own work in this process: each held 0.6 to 1.3 GB at a city (its own measured charge says how much)
-HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "rooted", "cell")
+HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "rooted", "walled", "cell")
 
 
 def _opt(rest: list, name: str, many: bool = False):
