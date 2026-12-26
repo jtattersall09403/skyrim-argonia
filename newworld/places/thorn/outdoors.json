@@ -22,8 +22,18 @@
     "clay urns",
     "two jars and a bench",
     "planted pots",
-    "pilgrims' bench"
-   ]
+    "pilgrims' bench",
+    "planted trough",
+    "planted trough",
+    "planted pots"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 3.0,
+    "bank": 8,
+    "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
+   }
   },
   {
    "zones": [
@@ -163,8 +173,17 @@
    "sets": [
     "fire buckets",
     "traps and rope",
-    "watch's stores"
-   ]
+    "watch's stores",
+    "nets on a rack",
+    "eel tubs",
+    "rain cask"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -191,7 +210,10 @@
     "split logs",
     "household wash",
     "broom at the door",
-    "spinning at the door"
+    "spinning at the door",
+    "herbs on the wall",
+    "planted trough",
+    "eating outside"
    ]
   },
   {
@@ -204,8 +226,17 @@
     "carters' bench",
     "counted goods",
     "cargo",
-    "sweeper's corner"
-   ]
+    "sweeper's corner",
+    "unpacked crates",
+    "casks",
+    "water cask"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -246,8 +277,18 @@
     "broom at the door",
     "herb racks",
     "pots by the door",
-    "split logs"
-   ]
+    "split logs",
+    "planted trough",
+    "herbs on the wall",
+    "cloth drying",
+    "planted pots"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -261,8 +302,17 @@
     "clerks' bench",
     "planted pots",
     "jars by the wall",
-    "planted trough"
-   ]
+    "planted trough",
+    "planted trough",
+    "planted pots",
+    "clay urns"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -279,8 +329,19 @@
     "wall bench",
     "jars in the shade",
     "sweeper's corner",
-    "household wash"
-   ]
+    "household wash",
+    "tub garden",
+    "herbs on the wall",
+    "planted pots",
+    "planted trough"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 3.0,
+    "bank": 8,
+    "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
+   }
   },
   {
    "zones": [
@@ -331,8 +392,18 @@
     "pilgrims' bench",
     "hung herbs",
     "clay urns",
-    "jars by the wall"
-   ]
+    "jars by the wall",
+    "planted trough",
+    "offering seller",
+    "planted pots",
+    "two jars and a bench"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -353,8 +424,16 @@
    "sets": [
     "planted trough",
     "two jars and a bench",
-    "clay urns"
-   ]
+    "clay urns",
+    "planted pots",
+    "planted trough"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -367,8 +446,17 @@
     "pilgrims' bench",
     "votive corner",
     "clay urns",
-    "two jars and a bench"
-   ]
+    "two jars and a bench",
+    "planted pots",
+    "hung herbs",
+    "planted trough"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -511,7 +599,13 @@
     "fire buckets",
     "watch's bench",
     "watch's stores"
-   ]
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -521,8 +615,16 @@
    "sets": [
     "tub garden",
     "split logs",
-    "rain cask"
-   ]
+    "rain cask",
+    "planted pots",
+    "clay urns"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -544,8 +646,18 @@
     "planted trough",
     "clay urns",
     "planted pots",
-    "readers' bench"
-   ]
+    "readers' bench",
+    "planted trough",
+    "herbs on the wall",
+    "planted pots"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 3.0,
+    "bank": 8,
+    "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
+   }
   },
   {
    "zones": [
@@ -554,8 +666,16 @@
    "why": "a few steps of walk above the canal",
    "sets": [
     "planted pots",
-    "jars by the wall"
-   ]
+    "jars by the wall",
+    "planted trough",
+    "clay urns"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -609,7 +729,10 @@
    "sets": [
     "carter's things",
     "cart mending",
-    "feed"
+    "feed",
+    "barrow",
+    "mucking out",
+    "water cask"
    ]
   },
   {
@@ -631,8 +754,17 @@
    "sets": [
     "household wash",
     "jars in the shade",
-    "rain cask"
-   ]
+    "rain cask",
+    "planted pots",
+    "herbs on the wall",
+    "planted trough"
+   ],
+   "growth": {
+    "climb": 1.3,
+    "foot": 0.95,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -667,7 +799,11 @@
     "fire buckets",
     "net mending",
     "fish frame",
-    "casks"
+    "casks",
+    "waiting bench",
+    "planted trough",
+    "empty crates",
+    "planted trough"
    ]
   },
   {
@@ -734,7 +870,10 @@
    "sets": [
     "drying net",
     "empty casks",
-    "waiting bench"
+    "waiting bench",
+    "nets on a rack",
+    "traps and rope",
+    "cargo"
    ]
   },
   {

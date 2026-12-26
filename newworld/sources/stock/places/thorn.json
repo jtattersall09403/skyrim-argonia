@@ -12256,34 +12256,6 @@
    ]
   },
   {
-   "ref": "LAY511422306EPLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY51557AD9ADPLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "water the watch has ready against fire: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY54A60BF200PLACE",
    "space": "exterior",
    "kind": "sack",
@@ -13709,32 +13681,6 @@
    ]
   },
   {
-   "ref": "LAY60B1D3ED39PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "thorn.household.Canal15",
-   "why": "empties stood by the wall till the boats take them back: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.GGZDF7HKQC43PYXT52WTQQ8KGD"
-   ]
-  },
-  {
    "ref": "LAY64950B5D0EPLACE",
    "space": "exterior",
    "kind": "chest",
@@ -13750,31 +13696,6 @@
    ],
    "owner_faction": "thorn.town",
    "why": "with pilgrimsbench: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY74D4DE1ECDPLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "thorn.town",
-   "why": "with casks: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -13800,31 +13721,6 @@
    ],
    "owner_faction": "thorn.town",
    "why": "with drinkersbench: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY80D876976BPLACE",
-   "space": "exterior",
-   "kind": "sack",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:0669A5",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "thorn.town",
-   "why": "with cargo: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -13889,32 +13785,6 @@
    ]
   },
   {
-   "ref": "LAY9699FD121DPLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "thorn.household.Canal24",
-   "why": "empties stood by the wall till the boats take them back: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.3EM1J1REVEACSD7E6G3NGPX9FS"
-   ]
-  },
-  {
    "ref": "LAY96EF3EA147PLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -13935,31 +13805,6 @@
    ],
    "owner_faction": "thorn.town",
    "why": "with winecomein: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY9783D251C0PLACE",
-   "space": "exterior",
-   "kind": "sack",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "thorn.town",
-   "why": "with countedgoods: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -14321,6 +14166,110 @@
     "person": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
     "why": "it is their own chest"
    }
+  },
+  {
+   "ref": "LAY3C037FF8D3PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with waitingbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3DFB2D7DFCPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal23",
+   "why": "with cargo: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.SBKAPNHJBHKRE92HH8WZEH4PMK"
+   ]
+  },
+  {
+   "ref": "LAY767AE77D4APLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with countedgoods: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAB9F0CE25APLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "jars of flower water by the temple people's door: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYB7F6682D6DPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "the house's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [
@@ -15293,6 +15242,14 @@
    "why": "laid out by the furnishing run: household"
   },
   {
+   "id": "LAY460C689921PLACE",
+   "space": "Canal23Stilt",
+   "item": "Skyrim.esm:01B022",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
+  },
+  {
    "id": "LAY50E0B100CEPLACE",
    "space": "Canal23Stilt",
    "item": "Skyrim.esm:0CF8B1",
@@ -15315,14 +15272,6 @@
    "count": 1,
    "owner_faction": "thorn.household.Canal23Stilt",
    "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
-   "id": "LAY460C689921PLACE",
-   "space": "Canal23Stilt",
-   "item": "Skyrim.esm:01B022",
-   "count": 1,
-   "owner_faction": "thorn.household.Canal23Stilt",
-   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
   },
   {
    "id": "LAY0194149C3CPLACE",
@@ -15749,12 +15698,28 @@
    "why": "laid out by the furnishing run: House Cardruhn. Here: a letter closed with the house's wax, a silver jug from the old country and an invoice"
   },
   {
+   "id": "LAY3BF2D56293PLACE",
+   "space": "ConclaveOne",
+   "item": "Skyrim.esm:0965A3",
+   "count": 1,
+   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
+   "why": "laid out by the furnishing run: samples for a buyer to look at"
+  },
+  {
    "id": "LAY8486BEE421PLACE",
    "space": "ConclaveOne",
    "item": "Skyrim.esm:0A26FD",
    "count": 1,
    "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
    "why": "laid out by the furnishing run: scrolls and gems"
+  },
+  {
+   "id": "LAY9083796DAAPLACE",
+   "space": "ConclaveOne",
+   "item": "Skyrim.esm:0965A3",
+   "count": 1,
+   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
+   "why": "laid out by the furnishing run: samples for a buyer to look at"
   },
   {
    "id": "LAY9D0D88D458PLACE",
@@ -15845,20 +15810,20 @@
    "why": "laid out by the furnishing run: tools below, work begun on top. Here: a ledger that skips a week, a silver spoon wrapped in leather and a bucket with a rope handle"
   },
   {
-   "id": "LAYF0B2BB468DPLACE",
-   "space": "HideStore",
-   "item": "Skyrim.esm:05ACE3",
-   "count": 1,
-   "owner_faction": "thorn.household.HideStore",
-   "why": "laid out by the furnishing run: tools below, work begun on top. Here: a ledger that skips a week, a silver spoon wrapped in leather and a bucket with a rope handle"
-  },
-  {
    "id": "LAYDFFC67208EPLACE",
    "space": "HideStore",
    "item": "King of the Murkmire.esp:0B7A9B",
    "count": 1,
    "owner_faction": "thorn.household.HideStore",
    "why": "laid out by the furnishing run: stores"
+  },
+  {
+   "id": "LAYF0B2BB468DPLACE",
+   "space": "HideStore",
+   "item": "Skyrim.esm:05ACE3",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: tools below, work begun on top. Here: a ledger that skips a week, a silver spoon wrapped in leather and a bucket with a rope handle"
   },
   {
    "id": "LAY03BEA5254CPLACE",
@@ -15981,20 +15946,20 @@
    "why": "laid out by the furnishing run: letters are written here when the house is quiet. Here: a small lamp, a glove and an amber drop"
   },
   {
-   "id": "LAYD7C85A8A76PLACE",
-   "space": "OldKeep",
-   "item": "Skyrim.esm:01397E",
-   "count": 1,
-   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
-   "why": "laid out by the furnishing run: bounties are paid here. Here: a report with a boot print on it, a dagger marked as evidence and a register"
-  },
-  {
    "id": "LAYC2548A90B1PLACE",
    "space": "OldKeep",
    "item": "Skyrim.esm:0CF8B1",
    "count": 1,
    "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
    "why": "laid out by the furnishing run: bottles in straw. Here: a saw and gloves"
+  },
+  {
+   "id": "LAYD7C85A8A76PLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: bounties are paid here. Here: a report with a boot print on it, a dagger marked as evidence and a register"
   },
   {
    "id": "LAY27A2A40FA4PLACE",
@@ -18075,22 +18040,6 @@
    "count": 1,
    "owner_person": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
    "why": "laid out by the furnishing run: with stall-6-goods"
-  },
-  {
-   "id": "LAY3BF2D56293PLACE",
-   "space": "ConclaveOne",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
-   "why": "laid out by the furnishing run: samples for a buyer to look at"
-  },
-  {
-   "id": "LAY9083796DAAPLACE",
-   "space": "ConclaveOne",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
-   "why": "laid out by the furnishing run: samples for a buyer to look at"
   }
  ],
  "possessions": [

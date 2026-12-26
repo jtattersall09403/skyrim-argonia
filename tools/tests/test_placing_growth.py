@@ -202,3 +202,9 @@ def test_a_climber_wider_than_a_short_face_grows_where_the_wall_goes_on():
 def test_a_climber_never_passes_through_a_wall_that_comes_out_of_its_own():
     grown = [p for k, w in enumerate(faces(box(4.0, -3, 0, 5.0, 0, 4))) if k != 4 for p in climb(w)]          # the survey reads no face behind it
     assert grown and all(b < 4.05 or a > 4.95 for a, b in spans(grown))
+
+
+def test_a_parapet_is_planted_at_its_foot_and_a_kerb_is_not():
+    f = NS(id="k", a=(0.0, -3.0), into=(0.0, -1.0), tan=(1.0, 0.0), length=10.0, floor=0.0)
+    low, side = (growth.Wall(f, Rays(box(0, -3, 0, 10, -2.7, h)), lambda p, z: 0.0) for h in (.7, 1.1))
+    assert side.parapet() and not side.stands() and not low.parapet()

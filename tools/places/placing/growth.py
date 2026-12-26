@@ -43,6 +43,7 @@ DOOR = 1.6         # m either side of a door's middle that stays bare, twice it 
 PASS = 1.3         # m of walked ground on every side of a trunk: two people pass it, on whichever side they come
 BESIDE = 3.0       # m past a space's own ground whose walls are its street's: between two spaces they are nobody's else
 HEAD, LIMB = 2.1, 0.8      # m: below a head's height nothing of a tree but its trunk, so far out from its middle
+PARAPET = 0.95     # m up to which a low wall must stand to be a street's side, and no kerb or bench
 UP = 5.5           # m of a wall that are read
 
 
@@ -103,6 +104,11 @@ class Wall:
         """Whether a wall rises here: what the survey reads at the foot may be its plinth, or only a kerb or a bench."""
         up = (self.zs > PLINTH[0]) & (self.zs < PLINTH[0] + 1.0)
         return bool((self.d[:, up] > -0.6).mean() > 0.5)
+
+    def parapet(self) -> bool:
+        """Whether what stops a person stands here, if no wall does: a bridge's or a stair's side, planted at its foot and never climbed over."""
+        up = (self.zs > 0.6) & (self.zs < PARAPET)
+        return bool((self.d[:, up] > -0.3).mean() > 0.5)
 
     def ledges(self, u: float, least: float = 1.6) -> list:
         """The heights something could hang from here: under what stands out of the wall or roofs it, and the wall's own top."""
@@ -199,9 +205,10 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
         if len(doors):
             line = (w.a + w.t * w.us[:, None])[:, :2]
             near = np.linalg.norm(line[:, None] - doors, axis=2).min(1)
-        if not w.stands():
+        wall = w.stands()
+        if not wall and not w.parapet():
             continue
-        out += _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
+        out += [] if not wall else _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
         out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"))
     trees = _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays, (BED, PAVEMENT), shapes, ask.get("why"))
     if getattr(sp.scene, "verge", None) is not None:
