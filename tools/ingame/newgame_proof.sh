@@ -10,7 +10,8 @@ set -uo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); gpu=$here/infra/gpu-box; run="${HAND_RUN:-$gpu/run.sh}"
 py=${HAND_PY:-$HOME/.argonia/venv/bin/python}
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-quit() { "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null 2>&1; }
+# the crash logger opens its log in Notepad, which then takes the keys meant for the game: closed with the game, before every start
+quit() { "$run" ps 'Get-Process SkyrimSE, skse64_loader, notepad -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null 2>&1; }
 hand() { "$here/tools/ingame/hand.sh" "$@" 2>/dev/null | tail -1; }
 state_of() { local still; still=$(hand "$1" -Settle "$2"); echo "${still%.jpg}.json"; }
 

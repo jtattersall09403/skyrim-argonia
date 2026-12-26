@@ -138,6 +138,10 @@ esm=out/newworld/plugin/ArgoniaNewWorld.esm
 "$py" -m tools.places.plugin_places links-into "$d.part/places/plugin/ArgoniaNWPlaces.esp" "$SEAL_DIR/$base" "$d.part/links.json" \
   "$d.part/ArgoniaScenes.esp" "$d.part/ArgoniaQuests.esp" "$d.part/Argonia.esp" "$d.part/ArgoniaMapMarkers.esp" \
   || stop "a plugin of the last checked set names a record this places plugin does not hold as it was (above): nothing copied"
+# nor with a placed thing a list of ours names that lacks the persistent flag: every new game crashed on one (2026-12-26)
+"$py" -m tools.places.placed_links "$esm" "$d.part/Argonia.esp" "$d.part/ArgoniaMapMarkers.esp" \
+  "$d.part/places/plugin/ArgoniaNWPlaces.esp" "$d.part/ArgoniaScenes.esp" "$d.part/ArgoniaQuests.esp" \
+  || stop "a placed thing is not flagged as its group and our lists need it (above): a new game would crash; nothing copied"
 tick "links between the plugins"
 if [ -n "$places" ]; then
   # the faces of the people this plugin holds and the base's did not (the rest are made already: seconds)

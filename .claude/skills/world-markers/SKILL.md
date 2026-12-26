@@ -11,7 +11,7 @@ plugin laid after the world file, as Dawnguard and Dragonborn add markers to Tam
 YAML in `plugin/ArgoniaMapMarkers`.
 
 **What the plugin holds** is what the built world file lacks and nothing else: a new marker as a reference of its own, a changed
-type as an override of the world file's reference by its form id, each in an override of its worldspace and persistent cell copied
+type or a missing persistent flag as an override of the world file's reference by its form id, each in an override of its worldspace and persistent cell copied
 from the world file. Its description carries the world file's sha256, so it stands over that file alone.
 
 ## Change a marker
@@ -38,6 +38,11 @@ leaves the plugin with no record.
   its markers afresh: the settings page's lists, the FormLists ARG_CitiesOnMap and ARG_MapMarkersRetired
   (`python3 -m tools.newworld.settings_cities fix`, then `check`). Any other such record is added to the stage the same way, never
   left to a seed run by hand.
+- Every placed thing a list or a script of ours names carries the persistent record flag (0x400) in its last record, as each of the
+  71 that Skyrim's own form lists name and each of its map markers does; standing in the persistent group is not enough, and a list
+  read by `GetAt` crashes a new game on one without it. The marker writers set it (`NewWorldMarkers.Persistent`). After adding a
+  list, or a thing to one, run `python3 -m tools.places.placed_links <world file> <Argonia.esp> <the marker plugin> <the places
+  plugin> <the scenes> <the quests>`: 0 faults, or no set of game files is made.
 - A script never takes a list of world markers as a property: a save keeps the values a property was first given, so a game already
   running would keep an old list. The script reads the list as a FormList record by `Game.GetFormFromFile(<id>, "Argonia.esp")`
   each time it runs.

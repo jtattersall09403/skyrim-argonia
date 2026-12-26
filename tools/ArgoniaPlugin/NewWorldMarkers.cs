@@ -4,8 +4,8 @@
 // and its persistent cell (copies of the winner's, no references) and adds its own map marker references there; a
 // marker it changes is an override of the master's reference by its form id.
 //   nwmarkers write <esm> <mapdir> <out.esp> <formids.json>   the markers of <mapdir>/markers.json the world file lacks
-//                      (new references) or holds with another type (overrides of its references), nothing else; with
-//                      none the plugin holds no record. Its description carries the world file's sha256, the key the
+//                      (new references) or holds with another type or without the persistent flag (overrides of its
+//                      references), nothing else; with none the plugin holds no record. Its description carries the world file's sha256, the key the
 //                      check and the update hold it to. New references keep their form id by place (<formids.json>,
 //                      an entry never edited or removed).
 //   nwmarkers selftest <scratch dir>   a small world file: the plugin carries the one new and the one retyped marker,
@@ -27,6 +27,10 @@ static class NewWorldMarkers
     const string KeyWord = "world file sha256 ";
     const uint FirstId = 0x800;
     static readonly FormKey MapMarkerBase = FormKey.Factory("000010:Skyrim.esm");
+    // Every one of Skyrim.esm's 397 map markers carries this record flag. Standing in the persistent cell's persistent
+    // group is not enough: with the flag missing, FormList.GetAt on a list naming a marker crashed every new game (2026-12-26).
+    public const int Persistent = 0x400;
+    public static bool IsPersistent(IMajorRecordGetter r) => (r.MajorRecordFlagsRaw & Persistent) != 0;
 
     public static int Run(string[] a) => a[0] switch
     {
@@ -79,7 +83,7 @@ static class NewWorldMarkers
             mod.Worldspaces.Add(o);
             return over[w.EditorID!] = o;
         }
-        int added = 0, retyped = 0;
+        int added = 0, retyped = 0, flagged = 0;
         foreach (var m in want)
         {
             var place = m.GetProperty("place").GetString()!;
@@ -87,11 +91,12 @@ static class NewWorldMarkers
             var type = Enum.Parse<MapMarker.MarkerType>(m.GetProperty("type").GetString()!);
             if (held.TryGetValue(id, out var h))
             {
-                if (h.r.MapMarker!.Type == type) continue;
-                var c = h.r.DeepCopy();   // the world file's own reference, by its form id: its type alone changed
-                c.MapMarker!.Type = type;
+                if (h.r.MapMarker!.Type == type && IsPersistent(h.r)) continue;
+                var c = h.r.DeepCopy();   // the world file's own reference, by its form id: its type and its flag alone changed
+                if (c.MapMarker!.Type != type) retyped++; else flagged++;
+                c.MapMarker.Type = type;
+                c.MajorRecordFlagsRaw |= Persistent;
                 Over(h.ws).TopCell!.Persistent.Add(c);
-                retyped++;
                 continue;
             }
             double x = m.GetProperty("x").GetDouble(), y = m.GetProperty("y").GetDouble();
@@ -102,6 +107,7 @@ static class NewWorldMarkers
             var disc = m.GetProperty("discovered").GetBoolean();
             Over(ws).TopCell!.Persistent.Add(new PlacedObject(new FormKey(mod.ModKey, fid), Rel)
             {
+                MajorRecordFlagsRaw = Persistent,
                 EditorID = id,
                 Base = new FormLinkNullable<IPlaceableObjectGetter>(MapMarkerBase),
                 Placement = new Placement
@@ -118,8 +124,8 @@ static class NewWorldMarkers
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outEsp))!);
         mod.BeginWrite.ToPath(outEsp).WithLoadOrder(order).WithNoDataFolder().WithExtraIncludedMasters([world.ModKey]).Write();
         File.WriteAllText(idsPath, JsonSerializer.Serialize(ids, new JsonSerializerOptions { WriteIndented = true }) + "\n");
-        Console.WriteLine($"nwmarkers write: {added} new markers, {retyped} retyped, in {over.Count} worldspace overrides; " +
-                          $"{want.Count - added - retyped} the world file holds as they are");
+        Console.WriteLine($"nwmarkers write: {added} new markers, {retyped} retyped, {flagged} given the persistent flag, in {over.Count} worldspace overrides; " +
+                          $"{want.Count - added - retyped - flagged} the world file holds as they are");
         return 0;
     }
 
@@ -173,7 +179,8 @@ static class NewWorldMarkers
         new SkyrimMod(sk, Rel).BeginWrite.ToPath(Path.Combine(data, sk.FileName)).WithNoLoadOrder().Write();
         var esm = Path.Combine(plug, "ArgoniaNewWorld.esm");
         var nwKey = ModKey.FromFileName("ArgoniaNewWorld.esm");
-        void Make(params (string place, uint id, MapMarker.MarkerType type)[] ms)
+        void Make(params (string place, uint id, MapMarker.MarkerType type)[] ms) => MakeAs(Persistent, ms);
+        void MakeAs(int flags, params (string place, uint id, MapMarker.MarkerType type)[] ms)
         {
             var ours = new SkyrimMod(nwKey, Rel);
             var ws = new Worldspace(new FormKey(nwKey, 0x800), Rel) { EditorID = World };
@@ -181,7 +188,7 @@ static class NewWorldMarkers
             foreach (var (place, id, type) in ms)
                 ws.TopCell.Persistent.Add(new PlacedObject(new FormKey(nwKey, id), Rel)
                 {
-                    EditorID = Id(place), Base = new FormLinkNullable<IPlaceableObjectGetter>(MapMarkerBase),
+                    MajorRecordFlagsRaw = flags, EditorID = Id(place), Base = new FormLinkNullable<IPlaceableObjectGetter>(MapMarkerBase),
                     Placement = new Placement { Position = new P3Float(id, 2, 3) },
                     MapMarker = new MapMarker { Name = new TranslatedString(Language.English, place), Type = type },
                 });
@@ -206,6 +213,7 @@ static class NewWorldMarkers
             foreach (var (place, type) in new[] { ("held", MapMarker.MarkerType.City), ("retyped", MapMarker.MarkerType.Docks), ("new-one", MapMarker.MarkerType.Shack) })
                 if (!refs.TryGetValue(Id(place), out var r)) f.Add($"{Id(place)} missing");
                 else if (r.r.MapMarker!.Type != type) f.Add($"{Id(place)} type {r.r.MapMarker.Type}");
+                else if (!IsPersistent(r.r)) f.Add($"{Id(place)} not persistent");
             return f;
         }
         // the world file as built: "held" as wanted, "retyped" a camp, no "new-one"
@@ -243,6 +251,11 @@ static class NewWorldMarkers
             if (e.EnumerateMajorRecords().Any()) fails.Add($"the plugin over a world file that holds every marker is not empty: {e.EnumerateMajorRecords().Count()} records");
         foreach (var f in Check(esp)) fails.Add("after the rebuild: " + f);
         if (JsonSerializer.Deserialize<Dictionary<string, uint>>(File.ReadAllText(ids))!["new-one"] != firstId) fails.Add("a form id entry was changed");
+        // a world file whose markers lack the persistent flag: each is overridden with it, nothing else of it changed
+        MakeAs(0, ("held", 0xFF0000, MapMarker.MarkerType.City), ("retyped", 0xFF0001, MapMarker.MarkerType.Docks), ("new-one", 0xFF0002, MapMarker.MarkerType.Shack));
+        if (Check(null).Count != 3) fails.Add("markers without the persistent flag pass the check");
+        Quiet(() => Write(esm, map, esp, ids));
+        foreach (var f in Check(esp)) fails.Add("over markers without the flag: " + f);
         foreach (var f in fails) Console.WriteLine("  FAIL " + f);
         Console.WriteLine(fails.Count == 0 ? "nwmarkers selftest: PASS" : $"nwmarkers selftest: {fails.Count} FAIL");
         return fails.Count == 0 ? 0 : 1;

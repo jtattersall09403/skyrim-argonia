@@ -666,6 +666,10 @@ if [ $preflight = 1 ]; then
     || { echo "places game-files check: the kits' folders could not be read" >&2; exit 1; }
   "$hs_py" -m tools.places.plugin_places links-into "$esp" - "$stg/links.json" "$argonia" "$markers" "$scenes" "$quests" \
     || { echo "places game-files check: a plugin names a record of the places plugin that is another thing (above)" >&2; exit 1; }
+  # a placed thing a list of ours names, or one of a persistent group, without the persistent flag crashes a new game
+  # (2026-12-26): no set is made with one, the blackout trial included
+  "$hs_py" -m tools.places.placed_links "$esm" "$argonia" "$markers" "$esp" "$scenes" "$quests" \
+    || { echo "places game-files check: a placed thing is not flagged as its group and our lists need it (above): a new game would crash" >&2; exit 1; }
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
   # the files the game files check wrote (form ids) committed by path, so the checked game files' commit is exactly what was built
   gen=$(tree_generated)

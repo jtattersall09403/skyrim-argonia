@@ -667,6 +667,8 @@ class Kinds:
             self.put(f, f"import sys\nfrom tools import stub\nif __name__ == '__main__': stub.main({name!r}, sys.argv[1:])\n")
         self.put("tools/places/plugin_places.py", "import sys\nfrom tools import stub\ndef all_places(b): return b['all_places']\n"
                  "if __name__ == '__main__': stub.main('plugin_places', sys.argv[1:])\n")
+        self.put("tools/places/placed_links.py", "import sys\nfrom tools import stub\n"
+                 "if __name__ == '__main__': stub.main('placed_links', sys.argv[1:])\n")
         self.put("tools/ArgoniaPlugin/plugin.sh", 'exec python3 -m tools.plugin_stub "$@"\n')
         self.put("tools/ArgoniaPlugin/bin.sh", "echo out/bin\n")
         for f in ("infra/gpu-box/stack.py", "tooling/update_base.py"):

@@ -156,6 +156,7 @@ static class NewWorldMap
             var disc = m.GetProperty("discovered").GetBoolean();
             top.Persistent.Add(new PlacedObject(new FormKey(mod.ModKey, IdMarkers + k++), Rel)
             {
+                MajorRecordFlagsRaw = NewWorldMarkers.Persistent,
                 EditorID = "ANW_MapMarker_" + m.GetProperty("place").GetString()!.Replace("-", "_"),
                 Base = new FormLinkNullable<IPlaceableObjectGetter>(MapMarkerBase),
                 // a built place's marker stands at its way in, facing into it: fast travel lands on the marker
@@ -519,6 +520,7 @@ static class NewWorldMap
             if (r.MapMarker.Type.ToString() != m.GetProperty("type").GetString()) fails.Add($"{id} type {r.MapMarker.Type}");
             var d = r.MapMarker.Flags.HasFlag(MapMarker.Flag.CanTravelTo);
             if (d != m.GetProperty("discovered").GetBoolean()) fails.Add($"{id} discovered={d}");
+            if (!NewWorldMarkers.IsPersistent(r)) fails.Add($"{id} not flagged persistent: a list or script of ours that names it reads a freed record, and a new game crashes");
             if (d) disc++;
         }
         if (mp.TryGetProperty("camera", out var cam) && (md.CameraMaxHeight != (float)cam.GetProperty("max_height").GetDouble() || md.CameraMinHeight != (float)cam.GetProperty("min_height").GetDouble()))
