@@ -409,6 +409,7 @@ def put_back(name: str, out: Path, frm: Path, area: Area) -> None:
 
 
 def _atomic(p: Path, data: bytes) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_name(p.name + ".tmp")
     tmp.write_bytes(data)
     os.replace(tmp, p)

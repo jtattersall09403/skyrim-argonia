@@ -1,4 +1,90 @@
 {
  "about": "The world as built: the digest of each built layer's record (tools/newworld/built.py) and the edit that last changed it. Written only by tools/newworld/edit.py.",
- "layers": {}
+ "layers": {
+  "caches": {
+   "digest": "ab3fecfbeff8134b",
+   "units": 96,
+   "edit": "first"
+  },
+  "dressing": {
+   "digest": "c2d9f985a48b9f68",
+   "units": 575,
+   "edit": "first"
+  },
+  "ecology-patch": {
+   "digest": "2aed73264b2980ed",
+   "units": 22846,
+   "edit": "first"
+  },
+  "edits": {
+   "digest": "b0dda81049adf5fa",
+   "units": 18462,
+   "edit": "first"
+  },
+  "flora-patch": {
+   "digest": "d0caa077e1ed116d",
+   "units": 18479,
+   "edit": "first"
+  },
+  "ground-patch": {
+   "digest": "06cb25f510c281b0",
+   "units": 31672,
+   "edit": "first"
+  },
+  "mist": {
+   "digest": "ddef0360f87945a3",
+   "units": 11161,
+   "edit": "first"
+  },
+  "navmesh": {
+   "digest": "962d9122413d2705",
+   "units": 12375,
+   "edit": "first"
+  },
+  "relief-layer": {
+   "digest": "9a16cc6e6f0078f5",
+   "units": 9567,
+   "edit": "first"
+  },
+  "relief-paint": {
+   "digest": "95759e5379307acb",
+   "units": 31672,
+   "edit": "first"
+  },
+  "road-kit": {
+   "digest": "c3bb8752937c1377",
+   "units": 447,
+   "edit": "first"
+  },
+  "road-levels": {
+   "digest": "e8ee25b89fcf47bd",
+   "units": 584,
+   "edit": "first"
+  },
+  "road-lines": {
+   "digest": "166371b3eb0696dc",
+   "units": 78363,
+   "edit": "first"
+  },
+  "road-paint": {
+   "digest": "2ca55bf398c5e6e1",
+   "units": 31672,
+   "edit": "first"
+  },
+  "road-pieces": {
+   "digest": "6daa74f248201609",
+   "units": 102,
+   "edit": "first"
+  },
+  "road-verge": {
+   "digest": "aaaa55d83c305050",
+   "units": 271,
+   "edit": "first"
+  },
+  "signposts": {
+   "digest": "8e0a885ba0350651",
+   "units": 90,
+   "edit": "first"
+  }
+ }
 }

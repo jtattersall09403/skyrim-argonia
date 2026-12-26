@@ -483,3 +483,18 @@ def test_a_track_goes_through_no_step_of_the_imperial_roads(tree, world):
     (world / "out/newworld/roadkit/3").mkdir(parents=True, exist_ok=True)
     (world / "out/newworld/roadkit/3/done.json").write_text("{}")
     assert E.kit_roads(tree, {"2", "3"}) == {"3"}                # laid by the kit once: its pieces are the kit's to take up
+
+
+def test_the_first_record_of_a_world_makes_its_own_folder(world):
+    out = world / "out/newworld"
+    (out / "landcover").mkdir()
+    for n in ("road", "roadcls", "flags"):
+        np.save(out / f"landcover/{n}.npy", np.ones((97, 129), np.uint8))
+    db = world / "newworld/story/data/db"
+    db.mkdir(parents=True)
+    (db / "road.jsonl").write_text('{"id":"1","road_class_id":"minor"}\n')
+    (db / "road_vertex.jsonl").write_text('{"road_id":"1","seq":0,"world_x":1,"world_y":2,"on_water":false}\n')
+    assert not (out / "built").exists()
+    names = ["road-lines", "ground-patch", "edits"]
+    assert B.main(["accept", "--first", "--out", str(out), "--repo", str(world), *names]) == 0
+    assert B.check(out, world, names, log=lambda *_: None) == [] and (out / B.LAID_EDITS).exists()
