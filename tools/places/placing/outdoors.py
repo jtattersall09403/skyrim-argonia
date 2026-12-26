@@ -681,6 +681,11 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     for p in out.spots:       # a spot at a bench or a stall of this space is that thing's own user
         if not len(mine) or np.linalg.norm(mine - p[:2], axis=1).min() > 1.5:
             s.kept.append(("spot/where someone stands", sh.Point(p[:2]), SPOT))
+    if row.get("country") and row.get("street"):       # the land a road through open country is seen against, on both its sides (growth.py)
+        road, ends = zones_of(work).roads[row["street"]], row.get("between") or (0.0, 1e4)
+        wide_, core = (affinity.translate(stretch(road, *ends, q), -mid[0], -mid[1]) for q in (SIDE + MARGIN - 0.2, 0.8))
+        out.verge = wide_.difference(core)
+        out.land = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) - origin[2]) / UNITS
     out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
         < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there
     out.water_z = (float(sc.ground.water(*origin[:2]) or 0.0) - origin[2]) / UNITS

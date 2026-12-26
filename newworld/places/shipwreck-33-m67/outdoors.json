@@ -1,0 +1,32 @@
+{
+ "defaults": {
+  "palette": "saltrice port",
+  "growth": {
+   "climb": 0,
+   "foot": 0.6,
+   "trees": 0.6,
+   "why": "the island has nobody on it but the divers, a few days in the year",
+   "bank": 9
+  },
+  "goods": {
+   "casks": 1,
+   "cargo": 1,
+   "traps and rope": 1
+  }
+ },
+ "spaces": [
+  {
+   "space": "the cord shore",
+   "zones": [
+    "cord-shore"
+   ],
+   "why": "the divers from Ysan leave their lines, baskets and water here before they go down, beside crates of the Company's that the sea has brought ashore",
+   "sets": [
+    "traps and rope",
+    "water cask",
+    "cargo",
+    "cloth drying"
+   ]
+  }
+ ]
+}

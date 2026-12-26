@@ -1,0 +1,75 @@
+{
+ "about": "The Pale Harvest's one piece of walked ground, in the form of docs/design/spaces-for-dressing.md. Her deck lies about 10 m under the water and is swum, never walked, so it is no space to dress; the island's east shore is where a player lands and where the divers stand",
+ "spaces": [
+  {
+   "id": "cord-shore",
+   "name": "The shore of the knotted cords",
+   "use": "yard",
+   "for": "divers from Ysan knot a cord here for the crew before they go down to the ship",
+   "outline": [
+    [
+     240950,
+     130500
+    ],
+    [
+     241420,
+     130500
+    ],
+    [
+     241480,
+     131000
+    ],
+    [
+     241460,
+     131560
+    ],
+    [
+     241000,
+     131560
+    ]
+   ],
+   "ground": 115,
+   "ways": [
+    {
+     "line": [
+      [
+       241000,
+       130650,
+       120
+      ],
+      [
+       241300,
+       130900,
+       110
+      ],
+      [
+       241300,
+       131450,
+       105
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      241000,
+      130650,
+      120
+     ],
+     "from": "over the island from the west"
+    },
+    {
+     "at": [
+      241440,
+      130900,
+      70
+     ],
+     "from": "the water"
+    }
+   ]
+  }
+ ]
+}

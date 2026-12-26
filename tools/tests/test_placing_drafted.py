@@ -44,5 +44,5 @@ def test_a_places_own_way_and_the_worlds_road_are_kept_clear(tmp_path):
     m = lambda p: np.asarray(p, float) / U - [0.0, 5.0]          # noqa: E731
     got = {n: g for n, g, _pad in drafted.walks_of("p", sh.box(-6, -4, 6, 4), m, tmp_path, road)}
     assert set(got) == {"walk/p.WAY", "walk/the world's road"}
-    assert got["walk/p.WAY"].contains(sh.Point(0.8, 0)) and not got["walk/p.WAY"].contains(sh.Point(1.5, 0))
+    assert got["walk/p.WAY"].contains(sh.Point(1.4, 0)) and not got["walk/p.WAY"].contains(sh.Point(1.5, 0))
     assert got["walk/the world's road"].contains(sh.Point(4, 0)) and not got["walk/the world's road"].contains(sh.Point(2, 0))

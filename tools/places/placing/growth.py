@@ -189,6 +189,8 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
         out += _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
         out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"))
     trees = _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays, (BED, PAVEMENT), shapes, ask.get("why"))
+    if getattr(sp.scene, "verge", None) is not None:
+        out += _verge(ask.get("trees", 0.0), ask.get("bank", 0.0), kinds, seed, sp.scene, rays, shapes)
     return trees + out + _bank(ask.get("bank", 0.0), kinds.get("foot") or [], seed, g, kind == BED, taken, doors,
                                sh.contains_xy(sp.scene.area, *(g.lo + (np.indices(kind.shape).transpose(1, 2, 0) + 0.5) * g.cell).transpose(2, 0, 1)))
 
@@ -224,6 +226,58 @@ def _bank(each: float, rows: list, seed: str, g, earth, taken, doors, inside) ->
                             yaw=360 * number(seed, "turn", i, j, n), scale=round(scale, 3), role="foot plant", why="grows at the edge of the trodden ground",
                             kit={"plant": tid, "in": "earth"}))
             taken |= np.linalg.norm(g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell - at, axis=2) < 0.45 * r
+    return out
+
+
+def _verge(trees: float, bank: float, kinds: dict, seed: str, sc, rays, shapes) -> list:
+    """What grows beside a road through open country: the land falls away from its kerb, so it is no ground the survey walks, and it is all a
+    traveller sees. Trees and groups of plants stand on the land itself, never in water, on a wall of the road, or under anything built."""
+    import shapely as sh
+    x0, y0, x1, y1 = sc.verge.bounds
+    at = np.stack(np.meshgrid(np.arange(x0, x1, 0.8), np.arange(y0, y1, 0.8), indexing="ij"), -1).reshape(-1, 2)
+    at = at + 0.6 * np.array([[number(seed, "x", k) - 0.5, number(seed, "y", k) - 0.5] for k in range(len(at))]).reshape(-1, 2)
+    at = at[sh.contains_xy(sc.verge, at[:, 0], at[:, 1])]
+    good = []
+    for x, y in at:
+        if sc.deep(x, y):
+            continue
+        z = float(sc.land(x, y))
+        if max(abs(float(sc.land(x + a, y + b)) - z) for a, b in ((.5, 0), (-.5, 0), (0, .5), (0, -.5))) < 0.5:
+            good.append((x, y, z))
+    if not good:
+        return []
+    p = np.array(good)
+    down = rays.cast(p + [0, 0, 5.0], (0.0, 0.0, -1.0), 9.0)[0]
+    p = p[~np.isfinite(down) | (np.abs(down - 5.0) < 0.25)]          # nothing stands or lies over it
+    m2, out, stood, size = len(p) * 0.64, [], [], sizes()
+    rows = kinds.get("trees") or []
+    for q in sorted(p.tolist(), key=lambda q: number(seed, "tree", *q)):
+        if not rows or len(stood) >= round(trees * m2 / 100):
+            break
+        if any(np.hypot(q[0] - s[0], q[1] - s[1]) < 3.5 for s in stood):
+            continue
+        n = int(number(seed, "kind", *q) * len(rows))
+        for base, lo, hi in rows[n:] + rows[:n]:
+            s, yaw = lo + (hi - lo) * number(seed, "tall", *q), 360 * number(seed, "lean", *q)
+            while s >= lo and not (headroom(shapes(base), s) and _air(rays, q, leaves(shapes(base)) * s, yaw)):
+                s -= 0.08
+            if s >= lo:
+                out.append(dict(id=f"verge{len(out) + 1}", base=base, at=[q[0], q[1], q[2] - 0.05 - size.get(base, {}).get("low", 0) * s], yaw=yaw,
+                                scale=round(s, 3), role="tree", why="a tree beside the road", kit={"plant": f"verge{len(out) + 1}", "in": "earth"}))
+                stood.append(q)
+                break
+    rows, mids = kinds.get("foot") or [], []
+    for q in sorted(p[p[:, 2] > -1.5].tolist(), key=lambda q: number(seed, "group", *q)):        # lower than that the kerb hides them
+        if not rows or len(mids) >= round(bank * m2 / 100):
+            break
+        if any(np.hypot(q[0] - s[0], q[1] - s[1]) < 2.2 for s in mids):
+            continue
+        mids.append(q)
+        for w in p[np.hypot(p[:, 0] - q[0], p[:, 1] - q[1]) < 1.3].tolist():
+            base, lo, hi = rows[int(number(seed, "plant", *w) * len(rows)) % len(rows)]
+            s = lo + (hi - lo) * number(seed, "size", *w)
+            out.append(dict(id=f"verge{len(out) + 1}", base=base, at=[w[0], w[1], w[2] - size[base].get("low", 0) * s - 0.02], yaw=360 * number(seed, "turn", *w),
+                            scale=round(s, 3), role="foot plant", why="grows beside the road", kit={"plant": f"verge{len(out) + 1}", "in": "earth"}))
     return out
 
 

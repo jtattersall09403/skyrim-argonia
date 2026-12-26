@@ -268,6 +268,62 @@
     "place_wealth:shipwreck-33-m67",
     "place_note:shipwreck-33-m67/history"
    ]
+  },
+  {
+   "ref": "LAY03F0E2ECE7PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with cargo: best tier T1, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY78C80FACCDPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the house's water: best tier T1, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDEF61FACFAPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S0",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "why": "with trapsandrope: best tier T1, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [],

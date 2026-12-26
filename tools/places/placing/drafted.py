@@ -136,7 +136,7 @@ def walks_of(place: str, area, m, folder: Path | None = None, paint=None) -> lis
         if len(p.get("points") or []) >= 2:
             line = sh.LineString(np.array([m(q[:2])[:2] for q in p["points"]]))
             if line.intersects(area):
-                out.append((f"walk/{p['id']}", line.buffer(float(p.get("width") or 160.0) / UNITS / 2, cap_style="flat"), 0.0))
+                out.append((f"walk/{p['id']}", line.buffer((float(p.get("width") or 160.0) / 2 + ways.SHOULDER) / UNITS), 0.0))
     paint = paint or ways.road_paint(place)
     step, (x0, y0, x1, y1), (cx, cy) = 0.25, area.bounds, m([0.0, 0.0])[:2]
     X, Y = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step))

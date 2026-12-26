@@ -164,3 +164,16 @@ def test_a_shore_grows_in_groups_round_its_edge_and_leaves_its_middle():
 
 def test_a_shore_group_takes_only_open_earth():
     assert bank(kind=2) == [] and bank(kind=3) == [] and bank(taken=np.ones((120, 120), bool)) == [] and bank(each=0) == []
+
+
+def test_the_land_beside_a_country_road_is_planted_and_its_water_and_walls_are_not():
+    """Gideon's east road stands on a bank: the land beside it is no walked ground, and thirty metres of it took one tree."""
+    import shapely as sh
+    wall = np.array([[[-9, 0, 2], [-5, 0, 2], [-5, 10, 2]], [[-9, 0, 2], [-5, 10, 2], [-9, 10, 2]]], "f")             # a built slab over the first metres
+    sc = NS(verge=sh.box(-9, 0, 9, 10).difference(sh.box(-3, 0, 3, 10)), deep=lambda x, y: x > 6, land=lambda x, y: -1.0)
+    kinds = growth.pieces_of("imperial street")
+    blade = lambda base: np.array([[[-.1, 0, 0], [.1, 0, 0], [0, 0, 5]]], float)          # noqa: E731
+    got = growth._verge(6.0, 10.0, kinds, "seed", sc, growth.Rays(wall), blade)
+    at = np.array([p["at"] for p in got])
+    assert {"tree", "foot plant"} == {p["role"] for p in got} and (np.abs(at[:, 0]) >= 3).all()
+    assert (at[:, 0] <= 6).all() and not ((at[:, 0] > -9) & (at[:, 0] < -5)).any() and (at[:, 2] < -1.0).all()
