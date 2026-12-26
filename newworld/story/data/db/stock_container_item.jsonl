@@ -184,6 +184,11 @@
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYB6D3CEFF49PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYFA8BA7998BPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"HearingHall","ref_id":"LAYFBB366250EPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"put by in a jar to keep it dry"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY02EBF07BBAPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY02EBF07BBAPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY21FDC94AA4PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A9A","count":4,"why":"hackle-lo, which she chews at home and not at the reins"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY21FDC94AA4PLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"her clothes for days off the road"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY21FDC94AA4PLACE","item_id":"Skyrim.esm:03133C","count":1,"why":"a bottle she has not yet found the evening for"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY25B897CFDEPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY25B897CFDEPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY329CF98184PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"strips cut for stitching"}
@@ -192,16 +197,14 @@
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4F2D3753C5PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A8E","count":4,"why":"sweet cane from Soulrest"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4F2D3753C5PLACE","item_id":"Skyrim.esm:064B3B","count":1,"why":"cooked salmon from Slough Point"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY4F2D3753C5PLACE","item_id":"Skyrim.esm:0B08C5","count":2,"why":"honeycomb from Gul-Tej"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY4FCA490104PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY4FCA490104PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home14","ref_id":"LAY77787115ABPLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDF","count":1,"why":"cooked crocodile, which lasts four days"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:01D4EC","count":3,"why":"light for a night beside the road"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAY7BE7DC901APLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"a blanket's worth of cloth"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY8A60A3F13FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:632A9A","count":4,"why":"hackle-lo, which she chews at home and not at the reins"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY8A60A3F13FPLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"her clothes for days off the road"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAY8A60A3F13FPLACE","item_id":"Skyrim.esm:03133C","count":1,"why":"a bottle she has not yet found the evening for"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAYDE67EDB1D7PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:81A1F3","count":1,"why":"a lump of bog iron for the next batch of rivets"}
 {"place_id":"gideon","space_id":"Home14","ref_id":"LAYDE67EDB1D7PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"harness ends waiting to be riveted"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAYF9A607670EPLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread"}
-{"place_id":"gideon","space_id":"Home14","ref_id":"LAYF9A607670EPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAY2F6F6A5CD6PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender he is trying in the temple's wax"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAY2F6F6A5CD6PLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"the ends of old candles, to be melted again"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAY4DD5082C5EPLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"ties to hold the halves of a mould together"}
@@ -211,14 +214,11 @@
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAYDA40D60E05PLACE","item_id":"Skyrim.esm:0B08C5","count":1,"why":"wax to go with it"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAYE02E9680AFPLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"husk, to be melted down last"}
 {"place_id":"gideon","space_id":"Home15","ref_id":"LAYE02E9680AFPLACE","item_id":"Skyrim.esm:0B08C5","count":3,"why":"comb with the wax still in it"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY117FD6B9B1PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY3D9D9DF14CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY3D9D9DF14CPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home16","ref_id":"LAY117FD6B9B1PLACE","item_id":"Skyrim.esm:00000A","count":3,"why":"for boxes whose keys were lost long ago"}
+{"place_id":"gideon","space_id":"Home16","ref_id":"LAY117FD6B9B1PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the chambers with no light"}
+{"place_id":"gideon","space_id":"Home16","ref_id":"LAY117FD6B9B1PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"cloth to wrap what comes out of the ground"}
+{"place_id":"gideon","space_id":"Home16","ref_id":"LAY117FD6B9B1PLACE","item_id":"Skyrim.esm:080699","count":1,"why":"boots he does not mind losing to the mud"}
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAY85AA7B46E4PLACE","item_id":"Skyrim.esm:0A449B","count":1,"why":"a scroll that hardens the skin"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY8B332BD5F3PLACE","item_id":"Skyrim.esm:00000A","count":3,"why":"for boxes whose keys were lost long ago"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY8B332BD5F3PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the chambers with no light"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY8B332BD5F3PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"cloth to wrap what comes out of the ground"}
-{"place_id":"gideon","space_id":"Home16","ref_id":"LAY8B332BD5F3PLACE","item_id":"Skyrim.esm:080699","count":1,"why":"boots he does not mind losing to the mud"}
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAYA72BEDEEE7PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":4,"why":"old Legion coins he has not priced yet"}
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAYA72BEDEEE7PLACE","item_id":"Skyrim.esm:01AFFC","count":1,"why":"a book on Black Marsh the letter writer left behind"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAY03A5B7C307PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:516174","count":2,"why":"the moss that grew on them"}
@@ -508,6 +508,7 @@
 {"place_id":"gideon","space_id":"Shopfloor","ref_id":"LAY6CB582A78CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"Shopfloor","ref_id":"LAY6CB582A78CPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"SmithyShop","ref_id":"LAY1EC13077E3PLACE","item_id":"Skyrim.esm:01397D","count":12,"why":"arrows, points down"}
+{"place_id":"gideon","space_id":"SmithyShop","ref_id":"LAY45F43BCCF8PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
 {"place_id":"gideon","space_id":"Vesting","ref_id":"LAY29EEF9A579PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"Vesting","ref_id":"LAYD12A05C89APLACE","item_id":"Skyrim.esm:0877A7","count":1,"why":"a silver ring set with an amethyst"}
 {"place_id":"gideon","space_id":"exterior","ref_id":"LAY064402C3B5PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
