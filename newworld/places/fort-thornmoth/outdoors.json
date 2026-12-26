@@ -1,0 +1,96 @@
+{
+ "defaults": {
+  "palette": "imperial street",
+  "fronts": false,
+  "growth": {
+   "climb": 0.4,
+   "foot": 0.7,
+   "trees": 0.8,
+   "why": "the jungle comes over the wall faster than ten soldiers can cut it"
+  },
+  "goods": {
+   "casks": 3,
+   "cargo": 2,
+   "empty crates": 2,
+   "wood store": 2,
+   "rain cask": 1
+  }
+ },
+ "spaces": [
+  {
+   "space": "the yard",
+   "zones": [
+    "FortYard"
+   ],
+   "why": "ten soldiers drill, work and eat in it: the captain teaches at the straw men by day, the quartermaster hands stores out at the bond house, prisoners cut wood, and the watch coming off sits down to its supper here",
+   "sets": [
+    "archery butts",
+    "practice post",
+    "fighters' bench",
+    "watch's stores",
+    "grinding",
+    "cargo",
+    "cart stood by",
+    "smith's yard goods",
+    "feed",
+    "oven wood",
+    "fire buckets",
+    "sawing",
+    "eating outside"
+   ]
+  },
+  {
+   "space": "the toll",
+   "zones": [
+    "FortToll"
+   ],
+   "why": "every cart to Thorn stops here: its baskets are opened, the clerk knots the toll, and the carter eats while he waits",
+   "sets": [
+    "counted goods",
+    "clerk's table",
+    "hand cart",
+    "carters' bench",
+    "unpacked crates"
+   ]
+  },
+  {
+   "space": "the jetty",
+   "zones": [
+    "FortJetty"
+   ],
+   "why": "the watch boat ties up, the boat hand mends his nets, and the stores that come by water wait for the climb to the fort",
+   "sets": [
+    "cargo",
+    "brine casks",
+    "net mending",
+    "traps and rope",
+    "hand cart",
+    "counted goods"
+   ]
+  },
+  {
+   "space": "the west gate",
+   "zones": [
+    "FortWest"
+   ],
+   "why": "the older gate, on the road to the jungle: two men watch it by day and one all night, with a fire's wood and water by them",
+   "sets": [
+    "watch's bench",
+    "fire buckets",
+    "wood store",
+    "watch's stores"
+   ]
+  },
+  {
+   "space": "the wall walk",
+   "zones": [
+    "FortWalk"
+   ],
+   "why": "the watch walks it all round, by night too; what it needs in a fight or a fire stands ready where the walk is wide",
+   "sets": [
+    "watch's bench",
+    "fire buckets"
+   ]
+  }
+ ]
+}

@@ -203,5 +203,9 @@
 "ArgoniaOwn.esp:0F60C9":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomIssueSwordRack","model":"Argonia/Thornmoth/ARGFtmRoomIssueSwordRack.nif","bounds":[[-63,-11,0],[63,10,135]],"sig":"STAT","kit":"ARGFtmRoomIssueSwordRack","namespace":"thornmoth"},
 "ArgoniaOwn.esp:0F60CA":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomShieldBoard","model":"Argonia/Thornmoth/ARGFtmRoomShieldBoard.nif","bounds":[[-60,-12,8],[60,5,62]],"sig":"STAT","kit":"ARGFtmRoomShieldBoard","namespace":"thornmoth"},
 "ArgoniaOwn.esp:0F60CB":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomCellGate","model":"Argonia/Thornmoth/ARGFtmRoomCellGate.nif","bounds":[[-3,-5,2],[71,3,139]],"sig":"DOOR","kit":"ARGFtmRoomCellGate","namespace":"thornmoth"},
-"ArgoniaOwn.esp:0F60CC":{"edid":"ArgoniaKitThornmoth_ARGFtmFlue","model":"Argonia/Thornmoth/ARGFtmFlue.nif","bounds":[[-33,-28,0],[35,28,152]],"sig":"STAT","kit":"ARGFtmFlue","namespace":"thornmoth"}
+"ArgoniaOwn.esp:0F60CC":{"edid":"ArgoniaKitThornmoth_ARGFtmFlue","model":"Argonia/Thornmoth/ARGFtmFlue.nif","bounds":[[-33,-28,0],[35,28,152]],"sig":"STAT","kit":"ARGFtmFlue","namespace":"thornmoth"},
+"ArgoniaOwn.esp:0F60CD":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomFortCaskRack","model":"Argonia/Thornmoth/ARGFtmRoomFortCaskRack.nif","bounds":[[-54,-26,0],[54,22,103]],"sig":"STAT","kit":"ARGFtmRoomFortCaskRack","namespace":"thornmoth"},
+"ArgoniaOwn.esp:0F60CE":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomFortHearth","model":"Argonia/Thornmoth/ARGFtmRoomFortHearth.nif","bounds":[[-56,-26,0],[56,25,157]],"sig":"STAT","kit":"ARGFtmRoomFortHearth","namespace":"thornmoth"},
+"ArgoniaOwn.esp:0F60CF":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomFortNarrowHearth","model":"Argonia/Thornmoth/ARGFtmRoomFortNarrowHearth.nif","bounds":[[-48,-24,0],[48,23,157]],"sig":"STAT","kit":"ARGFtmRoomFortNarrowHearth","namespace":"thornmoth"},
+"ArgoniaOwn.esp:0F60D0":{"edid":"ArgoniaKitThornmoth_ARGFtmRoomFortShieldStand","model":"Argonia/Thornmoth/ARGFtmRoomFortShieldStand.nif","bounds":[[-48,-15,0],[48,15,56]],"sig":"STAT","kit":"ARGFtmRoomFortShieldStand","namespace":"thornmoth"}
 }

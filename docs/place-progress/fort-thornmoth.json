@@ -1,12 +1,12 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T01:58:36Z",
+ "at": "2026-12-26T03:05:09Z",
  "by": "fort drafter",
  "items": {
   "furnishing": {
    "pct": 90,
-   "why": "all four rooms measured by the furnishing agent over Skyrim's middle for their kinds; no loose thing falls, nothing hangs on air, 4 buildings each give the player something; yard: 27 pieces of dressing in the court's circle, against 30 in the densest such circle at Fort Sungard and 48 at Fort Neugrad",
-   "at": "2026-12-25T18:07:03Z"
+   "why": "4 of 4 rooms over Skyrim's middle; 9 new things from the builder's list",
+   "at": "2026-12-26T03:05:09Z"
   },
   "people": {
    "pct": 100,
@@ -41,13 +41,13 @@
   },
   "outside": {
    "pct": 100,
-   "why": "84 of 84 pieces cured; in the copy the ground, plants, chimneys, windows, doors and fires are level with them; left: walked check, joined models, the lane check, landing (26 Dec 02:00Z)",
-   "at": "2026-12-26T01:58:36Z"
+   "why": "on the branch: 11 of the 14 faults of the taking-in cured, 3 left; then it goes to main",
+   "at": "2026-12-26T03:05:09Z"
   },
   "rooms": {
    "pct": 90,
-   "why": "on main at 0bb1cad890: four rooms read by the same inspector; the stairs of all four cleared, every bed and seat reached on foot (kit walk)",
-   "at": "2026-12-25T18:07:03Z"
+   "why": "4 of 4 rooms; the new hearths stand and each room's beds and seats are reached",
+   "at": "2026-12-26T03:05:09Z"
   },
   "stock": {
    "pct": 100,
@@ -86,8 +86,8 @@
   },
   "dressing": {
    "pct": 20,
-   "why": "0 of 5 outdoor spaces placed yet (list written: yard, toll, jetty, west gate, wall walk); placed by code once the cured buildings have landed",
-   "at": "2026-12-26T01:58:36Z"
+   "why": "0 of 5 spaces placed; the jetty's 190 things are worked out in a trial, the other four are being worked out",
+   "at": "2026-12-26T03:05:09Z"
   }
  }
 }
