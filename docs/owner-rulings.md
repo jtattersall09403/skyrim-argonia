@@ -2551,3 +2551,7 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 
 - The agents finish the last short items; then one update of the play machine with everything; the lead checks the update worked, the game loads and starts; the machine-type steps go on issue 131; the lead stops itself.
 - No agent walks the game this session. He walks this round himself, from one clear, easy checklist the lead writes for him.
+
+## 2026-12-26: the planner session runs Opus 5.6 at medium effort (chat)
+
+"Change the planner session default agent to opus 5.6 medium". Done the same hour: the user settings' model, `tooling/next_session.sh` and `infra/build-vm/resume.sh` start the planner session on `claude-opus-5-6` at medium effort, compacting at 400k.
