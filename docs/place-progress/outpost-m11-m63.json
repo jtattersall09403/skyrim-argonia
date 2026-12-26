@@ -1,13 +1,13 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-26T09:36:19Z",
+ "at": "2026-12-26T09:59:33Z",
  "by": "highwater-dec26",
  "items": {
   "outside": {
    "pct": 93,
-   "why": "the kit's finished models in here, 29 of 29 changed; built check 27 of 27, no finding on them",
-   "at": "2026-12-26T09:36:19Z",
-   "since": "2026-12-26T09:36:19Z"
+   "why": "the kit's 85159746 on main at 3fa5b81ee1, 29 of 29 changed models and 17 sheets; the cold sample's one plain fault, a fern through the second leaf, cured",
+   "at": "2026-12-26T09:59:33Z",
+   "since": "2026-12-26T09:59:33Z"
   },
   "rooms": {
    "pct": 90,
@@ -47,9 +47,9 @@
   },
   "ground": {
    "pct": 100,
-   "why": "reach yes from the road to every leaf, the hole and the basket line; streets, clear, land and footing rules 0",
-   "at": "2026-12-26T07:19:36Z",
-   "since": "2026-12-25T11:38:54Z"
+   "why": "reach yes from the road to the door, the basket, the first and sixth leaf; every built ground rule 0; no plant through a leaf",
+   "at": "2026-12-26T09:59:33Z",
+   "since": "2026-12-26T09:59:33Z"
   },
   "records": {
    "pct": 100,
@@ -65,9 +65,9 @@
   },
   "build": {
    "pct": 100,
-   "why": "built from this tree with the new models: 27 checks of 27 green, 42 spots of 42 on the mesh",
-   "at": "2026-12-26T09:36:19Z",
-   "since": "2026-12-26T09:36:19Z"
+   "why": "27 built checks of 27 green on the new models, 42 spots of 42 on the mesh",
+   "at": "2026-12-26T09:59:33Z",
+   "since": "2026-12-26T09:59:33Z"
   },
   "routines": {
    "pct": 100,

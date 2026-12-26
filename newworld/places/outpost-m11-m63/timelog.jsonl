@@ -954,3 +954,5 @@
 {"t": "cmd", "place": "outpost-m11-m63", "verb": "look", "sub": "at", "kind": "looking", "start": 1798278222.44, "end": 1798278329.82, "secs": 107.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798275528", "args": "outpost-m11-m63 at outpost-m11-m63.9J6ZDFHBC6B6B060HBQ7XNNFFD --high --clean", "counts": {}}
 {"t": "cmd", "place": "outpost-m11-m63", "verb": "look", "sub": "at", "kind": "looking", "start": 1798278331.08, "end": 1798278442.63, "secs": 111.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798275528", "args": "outpost-m11-m63 at outpost-m11-m63.B1W0N2X0B18YR6K6A6PNSFZVYC --clean", "counts": {}}
 {"t": "phase", "at": 1798278520.78, "name": "check", "note": "", "pass": "p1798275528"}
+{"t": "cmd", "place": "outpost-m11-m63", "verb": "draft", "sub": "", "kind": "editing", "start": 1798279145.27, "end": 1798279161.64, "secs": 16.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798275528", "args": "clearance outpost-m11-m63 --whole", "counts": {}}
+{"t": "pass", "at": 1798279172.97, "edge": "end", "what": "take in kit 85159746 (29 changed models)", "pass": "p1798275528"}
