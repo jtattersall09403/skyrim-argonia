@@ -149,13 +149,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   `python -m tools.places.kit walk <place> <room> -- x,y,z ...` meshes the room the same way and says whether one
   island holds every point given (the way in's arrival and a point in each room of the plan). Furnishing that
   splits it is moved or swapped for a smaller piece; a room is built only when it says "walkable end to end".
-- **Furnishing** for its purpose, each room from its list (`place-interiors`, Furnish a place): urns and
-  sarcophagi in a burial room, an altar and offerings in a shrine; and along the passages what the ruin holds (the
-  kit's fallen stone, tiles and silt, its mossy rubble in a sunken one, a dragged-out jar), enough that no stretch
-  of a walk is bare wall and floor, and no more. Choose interior pieces by their size (the catalogue's `bounds`):
-  the exterior heaps (`AYLDRubble0N`, `...Moss`) and tile piles are hundreds of units across and fill a hall.
-  Set each on the floor the piece gives there (`kit.floor_points`); a kit hall's floor is not always its openings'
-  floor. Break any symmetry a fall would not make.
+- **Furnishing**: from the room's list (`place-interiors`, Furnish a place; what a ruin's rooms and passages hold is its [ruins and delves](../place-interiors/references/ruins-and-delves.md)).
 - People, things and quest spots follow the usual steps.
 
 ## Look inside each room

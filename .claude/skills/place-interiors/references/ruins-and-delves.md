@@ -26,6 +26,10 @@ the present users' camp from the way they would be met.
 layer where they live and work. The whole is as full as Skyrim's own rooms of its kind, by the table (`placing.density`, [How full a room is](../SKILL.md)), in
 what its makers, time and its users left, never in a home's things.
 
+**Along the passages** lies what the ruin holds: the kit's fallen stone, tiles and silt, its mossy rubble in a sunken one, a dragged-out jar, till no stretch of a walk is bare wall and
+floor. Interior pieces are chosen by their size (the catalogue's `bounds`): the exterior heaps (`AYLDRubble0N`, `...Moss`) and tile piles are hundreds of units across and fill a hall. Each
+is set on the floor the piece gives there (`kit.floor_points`), since a kit hall's floor is not always its openings' floor, and breaks any symmetry a fall would not make.
+
 **A tomb** holds the dead and their offerings: urns on its altars, banners of its own people rather than tapestries, and no rugs, shelves, crates, barrels or planters
 except where a story places them. A haunted room carries its sound (the source's acoustic space and sound markers, kept by the copy).
 

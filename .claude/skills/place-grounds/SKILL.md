@@ -1,13 +1,13 @@
 ---
 name: place-grounds
-description: A place's outdoors beyond its buildings - the one list its streets, squares, yards and stalls are dressed from (placed, stocked and measured by the command of place-interiors), bare ground at the feet of what stands on it, each living Hist's sap pool and its torchbugs, the stations a trade works at and a promised shrine's Hist, and the things that stand outdoors. Use when an outdoor space is dressed, or a sap pool, a station, a shrine, bare ground or an outdoor thing is placed, judged or missing.
+description: A place's outdoors beyond its buildings - the one list its streets, squares, yards and stalls are dressed from (placed, stocked and measured by the command of place-interiors), bare ground at the feet of what stands on it, each living Hist's sap pool, the place's small life (insects and birds by day, torchbugs by night), the stations a trade works at and a promised shrine's Hist, and the things that stand outdoors. Use when an outdoor space is dressed, or a sap pool, small life, a station, a shrine, bare ground or an outdoor thing is placed, judged or missing.
 ---
 
-# The grounds: sap, stations and things outdoors
+# The grounds: sap, small life, stations and things outdoors
 
 Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands.
 
-Every thing is put in position as the owner's city kit places: said by its relation to what is there, its place computed from the real triangles, the space judged whole.
+Relies on `place-look` (Placing a thing) for whatever is put in by hand.
 
 ## Dressing the outdoors
 
@@ -167,7 +167,26 @@ probed: one over the pool's deeper middle is sunk until its feet are in the sap.
 the people rows name are the eggs' keepers (`place-people`), and an ending that kills the Hist takes the eggs with
 it (the quest's dead-tree state).
 
-Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
+**A pool that is no Hist's** (black mud, a still pond the record promises) is the same puddle outline with the
+water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an
+exterior row seated `stilts` on a flat low spot between roots, clear of streets, houses and the water line.
+
+## Small life
+
+A place's small life is insects and birds, by day and by night, all of it critter spawners set as exterior rows. Calm animals are the countryside's between places, never a
+place's (`world-creatures`).
+
+**By day.** Each way in (its arrival and each road's threshold) has a day spawner within 20.5 m, Skyrim's median round its villages
+(`newworld/sources/ecology/skyrim_villages.json`), and each point of the place's walks has day life within 78 m, the place's own rows or the world's.
+
+1. `python -m tools.places idles <place> --write` sets the ones a way in or a walk lacks (dragonflies by water, bees elsewhere), with the idle markers and point sounds.
+2. What belongs to one spot goes in by hand (`look <place> place <base> x,y --above 60`, a bird `--above 900`): flies by fish and meat, frogs and mudskippers at water, a pond's
+   fish, Skyrim's circling bird. The kinds are the region's own (`bindings.json`, `critter_kinds`). Each stands on open ground or over water, in a walker's view, never in a doorway
+   or on the way.
+3. `python -m tools.places check <place>` fails a walk point or a way in with none and says the first; a spawner of the night counts for nothing. A way in listed in the place's
+   `critters_owed.jsonl` waits for its agent.
+
+**By night.** Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
 (Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three each), as a swarm: torchbugs come in large-ish
 groups, never a couple. A Hist or its sap pool has five spawners (fifteen insects, Skyrim's largest firefly gathering
 within 21 m), placed by hand as exterior rows 4 to 12 m from the trunk and spread round it a few metres apart, over the
@@ -182,21 +201,6 @@ plants), and builds every critter spawner as the world file's copy of it that sp
 nothing in rain or snow, and Black Marsh rains a third of the time); the row names Skyrim's spawner, the writer does the
 rest, and the place's `wildlife` check fails a spawner left on Skyrim's. So a spawner row needs nothing more. Each Hist and pool given torchbugs goes on the place's `STATE.md`
 in-game list, seen at night as `place-walk` says for night critters.
-
-A place's small life by day is insects and birds: Skyrim's own critter spawners of the region's day kinds (bees,
-dragonflies, flesh flies by fish and meat, Skyrim's circling bird; frogs and mudskippers at water), set as exterior
-spawner rows on open ground or over water, never in a doorway, seated by their rule (60 over the ground, or over a
-deck; a bird 900 over it). `python -m tools.places idles <place> --write` sets the ones a way in or a walk lacks (dragonflies by water, bees
-elsewhere), with the idle markers and point sounds; flies by meat, a bird and a pond's fish go in by hand. Calm animals are not a place's: they are the countryside's between places, laid by the
-world's ecology (`world-creatures`). Each point of the place's walks has day life within 78 m, and each way in (its arrival
-and each road's threshold) a day critter spawner within 20.5 m (Skyrim's median round its villages), the place's own
-rows or the world's; `python -m tools.places check <place>`'s wildlife check fails a walk point or a way in without,
-names the first, and counts night-only spawners for nothing by day; a way in the place's `critters_owed.jsonl` holds
-waits for its agent.
-
-A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the
-water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an
-exterior row seated `stilts` on a flat low spot between roots, clear of streets, houses and the water line.
 
 ## Stations and a shrine
 
@@ -227,12 +231,6 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
   meeting the lane. The world's road stages lay no jetty inside a place: its jetties are the place's.
 - A tree, palm or plant stands clear of every wall and rim by its trunk's width, read from the wall's real
   triangles, and one through a wall is moved clear.
-- Every way in shows harmless life by day within Skyrim's median nearest critter to a village (20.5 m,
-  `newworld/sources/ecology/skyrim_villages.json`), as Skyrim's villages do: the region's day kinds as the ecology
-  binds them (`bindings.json` `critter_kinds`: bees for cicada-chorus, dragonflies for reed-borer, Skyrim's circling
-  bird for crow or kingfisher), each placed by hand on dry open ground in a walker's view of the arrival, clear of the
-  way and of what the place built (`look <place> place <base> x,y --above 60`, the bird `--above 900`). A place's
-  night torchbugs do not count by day. Measure the nearest of each kind from `arrival.json` before and after.
 - A porch or vestibule before a door is dressed as its maker dresses that entrance, read from the maker's own uses of
   it (every source bundle that places the piece): Black Marsh leaves its mud dwelling's entrance bare but for its
   door and, in some, a light. Nothing stands on the way from the porch's mouth to the door.

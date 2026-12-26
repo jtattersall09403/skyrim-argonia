@@ -20,8 +20,9 @@ not only the counts).
 **Views that judge it.** Down the hold from the hatch; the master's cabin from its door; a wreck from where the
 player comes in, and along its tilt; a flooded hold from above and below the water line.
 
-**Full enough.** Afloat: the hold full, cabins tight. A wreck: emptier than it sailed, the heavy things where they
-slid, the light things gone or floated.
+**Full enough.** Afloat: the hold full, cabins tight. A wreck: as full as a ship's hold of Skyrim's
+([How full a room is](../SKILL.md)), in what the sea left: the heavy things where they slid, the light things gone or floated. Skyrim's own two wrecks in the table have 13% and 36% of their
+floor covered and 35% and 64% of their walls used (`Brinehammer01`, `Icerunner01`); its three ships afloat 30 to 36% and 53 to 70%.
 
 **How it lies.** A wreck has no tapestries or rugs, and its shelves are not tidy: plates and bottles fallen and scattered. Only what a script holds afloat floats; everything
 else lies where it fell, on the hull's real surfaces. Afloat, bulk goods are secured on shelves along the hull's posts, never in loose stacks on the deck. A ship at sea creaks (its sound marker).
