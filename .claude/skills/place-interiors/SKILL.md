@@ -97,8 +97,23 @@ worktree is not rebased: the step then says `changed while it ran` and is run ag
 | the place finished: rooms and streets, tables, game files, checks | `python -m tools.places finish <place> --rooms-from <folder> --write "<why>"` (`place-check`), which calls this |
 
 **What it may cost.** At most 1.3 placings a room, the place through. Rooms waiting for a third placing, or the same words written into many lists by hand,
-are a fault of this recipe or of the tool: say it in `~/.argonia/state/furnish-recipe-lessons.md` and cure it the same day, as a refusal of the command with
-its test, or in the step above that owns it.
+are a fault of this recipe or of the tool. It is cured the same day, as a refusal of the command with its test or by rewriting the step above that owns it; a
+lesson is learnt when the next place cannot meet the fault, never when it is written down.
+
+## How full a room is
+
+The brief says it. Its figures are the middle of Skyrim's own rooms of the kind (`newworld/sources/life/skyrim_rooms.json`, read by `placing/density.py`), and every
+kind has them: a ship's hold, a fighting pit, a gaol, a mine and a cave among them. A room whose use is over is dressed with what was left behind, what fell apart and
+whoever came after, as Skyrim's abandoned prison is with chairs, crates, straw and bedrolls. The open middle of a pit, a court or a passage is a way and stays one; the
+room round it is filled till the whole reaches the figure. Where Skyrim's own rooms of the kind are as bare, `without` says so (`"floor"` or `"walls"`, with the reason and both figures).
+
+The author writes what the room is known by; the run and `--fill` add what a household or a trade has more of (`fuller.json`: `trades`, `stand`, `hang`), never more than two of a word,
+three of a barrel, crate or sack, and more of each in a great room. A store or a hold gets its goods before its clerk's shelves. What stands on a way, in a doorway or at a
+stair's foot counts for nothing: the proof leaves it out. Several rooms of one kind short together are the run's fault, cured there and never room by room.
+
+A kind the table lacks is measured before its room is written: every cell of that kind the game has goes into `SKYRIM` in `density.py`, then
+`~/.argonia/bin/heavy python -m tools.places.placing.density skyrim --only "<kind>"`, and its row in `fuller.json` says what stands and hangs in such a room, from what those cells hold.
+Each room's kind and figures, with `Under` for what is short, are in `~/.argonia/state/furnish-density-<place>.md`, which `count` writes. A room's kind is its list's; where it misleads, the list is mended.
 
 ## The families
 

@@ -248,12 +248,6 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   in front of it and a lamp whose light falls on the face the walker sees, its lantern beside the board, never in
   front. The size: the held piece's own scale, measured against Skyrim's sign at the same distance. At 20 m a sign
   reads as a sign at a door; its picture reads as the walker comes closer.
-- Every shop and hall carries, beside its sign, the largest true thing of its trade at its door, judged the same way
-  (a rack of smoked fish, nets on their frame, a hide on its frame, a pot rack or kiln, a nest mound, a boat drawn
-  up): a small thing (a pot, an egg basket, a jar) does not say a trade from the street. A thing Skyrim builds of
-  parts is laid whole, as Bethesda lays it (a log on its sawhorse, a hide on its frame): read the part's own mesh
-  before choosing it, since a cut log alone is a plank on the ground. It stands where the walker on the approach sees
-  it whole, in front of the porch, never behind the entrance's walls (`look <place> at <piece> --eye --stand=x,y`
-  from the approach).
+- The large thing of its trade that stands at a shop's or hall's door beside its sign is street dressing ([place-grounds](../place-grounds/SKILL.md), Placing, 6).
 - A hung sign's model is a fixed body: a model with loose physics is dropped by the game at cell load and lies on the
   ground. Choose a fixed piece, and see it hanging in the game on the walk (`place-walk`).

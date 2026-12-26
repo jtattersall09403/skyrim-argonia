@@ -23,6 +23,9 @@ player comes in, and along its tilt; a flooded hold from above and below the wat
 **Full enough.** Afloat: the hold full, cabins tight. A wreck: emptier than it sailed, the heavy things where they
 slid, the light things gone or floated.
 
+**How it lies.** A wreck has no tapestries or rugs, and its shelves are not tidy: plates and bottles fallen and scattered. Only what a script holds afloat floats; everything
+else lies where it fell, on the hull's real surfaces. Afloat, bulk goods are secured on shelves along the hull's posts, never in loose stacks on the deck. A ship at sea creaks (its sound marker).
+
 **Light.** Lanterns hung below, no open flame; a wreck dark but for what comes through the hull or what the
 present users bring.
 

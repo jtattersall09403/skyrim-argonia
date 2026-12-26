@@ -70,7 +70,8 @@ source's display pieces.
    placing verbs themselves (`place-look`, Placing a thing).
 8. **Check.** `python -m tools.places interiors <place> check --space <room> [--session]` says every
    floater, every hard thing cut into another or into a wall, every piece of ours whose real triangles pass through
-   another's (`crosses`: a blade through a candle), every loose thing alone, every ruled row, every
+   another's (`crosses`: a blade through a candle), every loose thing alone, every ruled row, every picked-up thing sunk into a
+   table, shelf or wall (the game throws it to the floor as the cell loads, though the studio draws it in place: lift it clear), every
    piece scaled against the rule of 5, every furniture piece half on a rug, two copies of one book or more than
    three books in a home, more than two tapestry designs, a kit's shell piece off its grid, and a light whose spot too many lights reach;
    mend each. It also
@@ -143,9 +144,7 @@ a post.
 **Then the doors and the look.** `python -m tools.places.draft.doors <place>` reads every door again. A door it
 now reads proud of its wall or sunk in it is judged against a facing piece near it (a board on the next wall can be
 taken for the wall round the door): take the pieces near it out one at a time until the reading clears, and set
-that one back or leave it out. Look at every door of every faced room from the room at eye height, straight on and
-from a slant (`look <place> in <room> at <door> --eye --stand x,y --face deg --lit`), and at the room from its far
-corners; read each still for bare plaster before calling the room faced.
+that one back or leave it out. A room is faced when `surfaces` lists no patch in a door's surround and none over 1.5 m2, and every door reads flush.
 
 The draft check holds every room of ours to this: a patch of open glaze over 1.5 m2 fails it (a faced wall leaves
 only edge patches under that), and so does any open glaze in a door's surround, however small. A glazed room

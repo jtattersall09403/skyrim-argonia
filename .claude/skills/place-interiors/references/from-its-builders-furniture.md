@@ -115,37 +115,12 @@ faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in a
 - a narrow piece, a fixed set or a trade's own rack is one of the dressing kit's 83 shapes (`words_dressing.json`: shop and
   book shelves that run on, barrel, herb and spice stands, tool boards, rails, chests of drawers), said by its word; the
   run stands it in the make of whose house it is (Argonian, marsh Imperial, Dunmer, patched), so no session makes one again;
-- how full the room is and how its walls are composed (below);
+- how full the room is ([How full a room is](../SKILL.md)) and how its walls are composed (below);
 - how many lamps burn: every candle and lantern laid down brings its light, and no spot has more on it than Skyrim's rooms let
   reach one (six, four of them casting shadows). The run leaves out its own lamps past that and never the builder's;
   `placing lamps <place> [--write "<why>"]` does the same for rooms already written;
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
-
-**How full a room is** is the brief's to say. Its figures are the middle of Skyrim's own rooms of the kind (`newworld/sources/life/skyrim_rooms.json`, read by
-`placing/density.py`), and every kind has them, a ship's hold, a fighting pit, a gaol, a mine and a cave among them. A kind the table
-lacks is measured before its room is written: the cells of that kind go into `SKYRIM` in `density.py`, every one the game
-has and never a single one, then
-
-    ~/.argonia/bin/heavy python -m tools.places.placing.density skyrim --only "<kind>"
-
-and its row in `fuller.json` says what stands and hangs in such a room, from what those cells hold. Skyrim's abandoned
-prison has chairs, crates, straw, shelves and bedrolls in it, and its holds are stacked with crates, straw and casks: a room whose use is over is dressed with what
-was left behind, what fell apart and whoever came after. The open middle of a pit, a court or a passage is a way and stays
-one; the room round it is filled till the whole reaches the figure. A room may stay under the figure only where Skyrim's own of its kind are as bare, and both figures are written beside its row in
-`~/.argonia/state/furnish-density-others.md`.
-
-The builder stands the main
-furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
-house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
-two of a word, three of a barrel, crate or sack where goods are kept, and more of each in a great room
-(`walls.most`). A store or a hold
-gets its goods before its clerk's shelves, and a shelf stands only where a person has room before it. What stands on a way, in a doorway or at a
-stair's foot counts for nothing, since the proof leaves it out; once the walls are lined and the floor is still bare, what
-covers most floor comes first. Several rooms of one
-kind short together are the run's own fault, cured there and never room by room.
-The rooms are held to the figures by one table, `~/.argonia/state/furnish-density-<place>.md`, which the command's `count` writes: each room's kind, its
-figures, and `Under` for what is short. A room's kind is its list's; where a list's kind misleads, the list is what is mended.
 
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
 [wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in

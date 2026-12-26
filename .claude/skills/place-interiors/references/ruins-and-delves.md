@@ -23,8 +23,11 @@ makers' layer from our kits' own pieces (Xanmeer stone, Kothringi stone, Imperia
 the present users' camp from the way they would be met.
 
 **Full enough.** The makers' layer sparse and grand; time's layer heavy where water and root reached; the users'
-layer where they live and work. The whole is as full as Skyrim's own rooms of its kind, by the table (`placing.density`, [How full a room is](from-its-builders-furniture.md)), in
+layer where they live and work. The whole is as full as Skyrim's own rooms of its kind, by the table (`placing.density`, [How full a room is](../SKILL.md)), in
 what its makers, time and its users left, never in a home's things.
+
+**A tomb** holds the dead and their offerings: urns on its altars, banners of its own people rather than tapestries, and no rugs, shelves, crates, barrels or planters
+except where a story places them. A haunted room carries its sound (the source's acoustic space and sound markers, kept by the copy).
 
 **Light.** None of the makers' unless something still burns for a reason; daylight from shafts and breaks; the
 present users' fires and lamps where they are; root or water glow where the kit gives it.

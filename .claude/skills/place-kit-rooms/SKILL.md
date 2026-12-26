@@ -118,18 +118,13 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 
 - A tomb or barrow descends from its way in (a stair down at the entrance) and keeps working downwards; a medium or
   large one ends in its great chamber.
-- A tomb holds the dead and their offerings: urns on its altars, banners of its own people rather than tapestries,
-  no rugs, shelves, crates, barrels or planters except where a story places them.
-- A haunted room carries its sound (the source's acoustic space and sound markers, kept by the copy).
+- What a tomb holds and how it sounds is [ruins and delves](../place-interiors/references/ruins-and-delves.md).
 
 ## Wrecks and flooded rooms
 
-- A wreck holds no tapestries or rugs, and its shelves are not tidy: plates and bottles fallen and scattered.
-  Only what a script holds afloat floats; everything else lies where it fell, on the hull's real surfaces.
+- What a wreck or a ship holds, and how it lies, is [ships and wrecks](../place-interiors/references/ships-and-wrecks.md).
 - A flooded room's water height is the cell's (`place-rooms`, Cell settings), set to the same height against its
   door as the water outside; plants that grow to the surface break it, those that grow under it stay under.
-- Bulk goods on a ship are secured: on shelves along the hull's posts, never loose stacks on the deck; a ship at
-  sea creaks (its sound marker).
 - A room laid at a tilt to match a wreck outside is tilted last, after it is furnished and its mesh walked.
 
 ## Make it a room

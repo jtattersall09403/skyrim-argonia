@@ -59,7 +59,9 @@ row is owed.
 6. **House fronts are not listed.** `fronts` finds each house whose door opens on the space and who lives there,
    and `fronts.json` gives what a trade leaves at its door; about half of the other houses have one set and half
    have none, as in Skyrim's own cities (`newworld/sources/life/skyrim_fronts.json`). A trade it does not know
-   gets a row there, once, for every place.
+   gets a row there, once, for every place. A shop's or a hall's front has the largest true thing of its trade (a rack of smoked fish, nets on their frame, a hide on its frame, a pot
+   rack or kiln, a nest mound, a boat drawn up), since a pot, an egg basket or a jar does not say a trade from the street. A thing Skyrim builds of parts is laid whole (a log on its
+   sawhorse, a hide on its frame): a cut log alone is a plank on the ground. It stands in front of the porch, where a walker on the approach sees all of it.
 7. **Goods to Skyrim's number.** Where a row's sets and fronts leave a space short, the run draws from the place's common goods (`goods` in `defaults`: a set and its share, as `{"casks": 3, "wood store": 2}`; a row of another kind says its own) until as many things are set down to 100 m2 as in
    Skyrim's streets and yards, and as many that open. Casks, sacks and crates nearest the doors open: each has its owner and its stock row, written after the run.
 8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there and what the kit keeps clear; it uses a pavement only
@@ -99,8 +101,7 @@ kit-built and carried places alike: at a kit place, the outside of its curtain w
 edge of its kit roads.
 Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
 palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
-fern and stone elsewhere); then look at the run from eye height; where it reads as a row or a piece stands
-wrong, change the palette or the run's settings and lay that stretch again; then the next stretch. `python -m tools.places seams <place> --all` walks
+fern and stone elsewhere), its seed its own so that no two runs repeat; then the next stretch. What `seams` still finds bare is laid again with another palette or setting. `python -m tools.places seams <place> --all` walks
 each structure's seam where its mesh comes out of the land (a kit slab, stair or apron runs on under the ground past
 its plan outline; the seam is the line its triangles cross the land on), leaves out what is kept clear before doors
 and along walks and every stretch where another built piece stands over the land within a metre of it (a seat

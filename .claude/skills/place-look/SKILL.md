@@ -78,8 +78,8 @@ and a dish floating in an oven's mouth were all in one still that had been read 
 that is judged, from the studio or from the game, into six enlarged tiles (a 3 by 2 grid, 40 px of overlap,
 enlarged three times, `python -m tools.places look tiles <image>`) and read each tile on its own. For each tile write the list of every thing in it, and for
 each thing what it rests on and whether a person would have put it there. A thing on a seat, on the floor of a
-walkway, in the air, through another thing, or twice over is a fault until it is proven otherwise. The lists go
-with the stills at hand-over; a room or a view without them is not handed over. A room is read from at least three
+walkway, in the air, through another thing, or twice over is a fault until it is proven otherwise. Rooms and
+streets are read so in the place's end sample (`place-interiors`, step 9) and where one named fault is being looked into, never one by one as they are dressed. A room is read from at least three
 views: from its door, from the opposite corner, and close on its hearth, counter or other centre. A thing with depth
 that is judged is seen from at least two directions about 90 degrees apart (and once from low or above where height
 matters) before it is called a fault or called fine.
@@ -171,9 +171,8 @@ everything there and writes that, or writes nothing. A pose is never typed and t
    down again (`place-change`, after a world run). A thing whose support you delete or move by `--piece` is moved or
    deleted with it in the same stroke.
 4. **How a thing is held.**
-   - A thing is held as its kind is: a standing piece on a surface; a hung piece (made to hang, its hook or ring at
-     its top, its body fixed) from a rope, hook or beam, its hook meeting the rope's or beam's end; a moveable static
-     with a loose body (a torchbug jar, a woven disc) only ever on a surface, since the game drops a hung one at cell
+   - What a thing stands by, hangs from, gives to and may be scaled to is [setting things](../place-interiors/references/setting-things.md), rules 2 to 5, outdoors as in. A moveable static
+     with a loose body (a torchbug jar, a woven disc) stands only on a surface, since the game drops a hung one at cell
      load (`draft check`, falls). A swapped-in piece is held as the original was (`probe <piece>` first) and set to
      its maker's scale (`scale <piece> 1` unless its maker places it otherwise).
    - Nothing stands on its rim or through a wall: a disc, shield or dish stands against something or lies flat; a
@@ -335,12 +334,8 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
    caption and the answer's `light`: the fill is for seeing the thing's shape, never for judging how dark the room
    is. `--high` and `--top` look down on it with the ceiling cut. `in <room> walk door <thing>` from the way in.
 5. The hands work there as outside; a copy keeps its height.
-6. `python -m tools.places interiors <place> check --space <room> --session` (it loads that room alone): floaters, hard things cut into
-   another or into a wall, loose things alone, ruled rows, scale against the rule, picked-up things sunk into a
-   table, shelf or wall's collision (thrown: the game pushes them out to the floor at cell load, though the studio
-   draws them in place; lift them clear), furniture half on a rug, books
-   doubled or too many, more than two tapestry designs and kit pieces off the grid, of what the hands placed, moved
-   or swapped (`--all` reads the source's own too); `interiors <place> alike` for rooms that are near copies
+6. `python -m tools.places interiors <place> check --space <room> --session` loads that room alone and reads what the hands placed, moved or swapped (`--all` the
+   source's own too); what it finds and how each is mended is [setting things](../place-interiors/references/setting-things.md), rule 8. `interiors <place> alike` lists near copies
    (`place-rooms`).
 
 ### The hand-over look: a room
