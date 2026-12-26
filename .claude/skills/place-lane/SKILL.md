@@ -86,9 +86,7 @@ reads by path (the check refuses a changed file not yet committed, by its name):
   ids) and then lands nothing. Else it removes the worktree once the change is on main, and main is judged
   after, by the shared test's table.
 
-**Before a places deploy, what is stale is refreshed once** (`place-check`): `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh`
-builds and checks each stale place once, so each check reads the plugin the deploy sends (the deploy refuses any other);
-never a loop of build and check place by place, which rewrites the plugin at each build.
+**Before a places deploy, what is stale is refreshed once**, all in one pass (`place-check`, step 4).
 
 ## Two lanes on one place
 
@@ -116,9 +114,9 @@ two form id keys on one id (`python3 tooling/ledgers.py check`, under a second).
 
 ## Heavy jobs beside other lanes'
 
-The heavy steps, and the look daemon that opens a place's scene, are admitted machine-wide by measured memory and cores
-(`tools/places/heavy_lock.py`): each starts when what is free covers what its kind was measured to take, so as many places are worked at
-once as the machine holds, never a fixed count of agents. `~/.argonia/bin/heavy --list` shows what runs, what waits and each kind's need.
+The heavy steps, and the look daemon that opens a place's scene, are admitted machine-wide by measured memory
+(`tools/places/heavy_lock.py`); the processors are shared, never waited for. Each starts when the memory free covers
+what its kind was measured to take, so as many places are worked at once as the machine holds, never a fixed count of agents. `~/.argonia/bin/heavy --list` shows what runs, what waits and each kind's need.
 
 - Send every other job that may pass 0.5 GB (a script, a render, a browser) as `~/.argonia/bin/heavy <command>`, and the first run of a
   new one with the memory you expect of it in front, `HEAVY_NEED_MB=2000 ~/.argonia/bin/heavy <command>`: until it is measured it is

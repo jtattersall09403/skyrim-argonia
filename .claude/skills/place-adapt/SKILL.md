@@ -18,9 +18,15 @@ Write the reason per group in the place's notes.
 Work from the promise list (`promises.jsonl`, made by `place-plan`): each row shown `kept`, `relabelled` or
 `added` is delivered here, and its `verdict` turns `built` with the refs that show it.
 
-## First: the swap pass
+## Whose use of a piece is followed
 
-Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece. A carried building keeps the doors and pieces it ships with or is designed for, in the place they belong.
+Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture, a building's rooms) is used in more than
+one mod, how and where it is used (its leaf, offset, scale, setting, rooms, what stands with it) is read from a mod
+other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod
+uses that piece. A carried building keeps the doors and pieces it ships with or is designed for, in the place they
+belong.
+
+## First: the swap pass
 
 The first thing done to a carried source, outside and in every room, before any other verdict: pieces that plainly
 belong to another culture than this place's (Nordic, Imperial, Orcish, Dwemer: fur beds and fur-covered bedrolls,

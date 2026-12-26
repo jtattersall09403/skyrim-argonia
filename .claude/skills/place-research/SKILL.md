@@ -233,3 +233,12 @@ A record that is already built on (a drafted or stocked place) is edited fact by
 or give, with the reason in the commit, and rebuild. A promise the place's builders cannot deliver is dropped or
 changed only here, case by case, as the owner rules, never to avoid the work. After a change, the skills that
 read the fact apply it by their own narrow step (`place-change`, `place-people`, `place-stock`).
+
+**Hooks of who runs it.** The place's `the_state` entries carry the Xeech-Leel's and the Toh-Reel-Ka's hooks there
+(place-design, The state here). Where the design's call shows hooks (place-design, Who runs it), a few of the place's
+hooks come from the people of the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble
+at the hall, a rival body's scheme against it, a critic's grievance. They are written now, for when the place's minor
+quests are written: one or two sentences each in the record's `present` note, naming the office and the hall, never a
+quest, a stage or a new tie to the main quest. Nothing is built for them now; `quest-write` takes a minor quest's
+premise from them later (A new premise). A place whose stories the owner has parked keeps its hooks as parked drafts,
+never a promise.

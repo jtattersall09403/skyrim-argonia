@@ -53,7 +53,7 @@ building's seat on the ground leaves part of the door's foot underground, as its
    walk reaches beside an activated door into the same room, and one that no walk reaches with no other door into
    its room (the Boatmen's Lodge, Helstrom's rulings `lodge-ship-door`).
 
-Which maker: a mod's own use of a piece is the model; Black Marsh & Valenwood's only where no other held mod uses it.
+Which maker: as [place-adapt](../place-adapt/SKILL.md) (Whose use of a piece is followed) settles it.
 A maker's own room behind its door is kept as its maker built it, even where it reads odd for its outside (a plank
 shed for a ship's hold).
 

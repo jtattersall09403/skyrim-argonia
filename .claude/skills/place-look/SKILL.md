@@ -343,23 +343,21 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 
 ### The hand-over look: a room
 
-Each room of the end sample (`place-interiors`, step 9), and a room with a named fault, is looked at from its way in, from the far side and close to each surface: first the cold look, then the reviewer's sheet's questions for a room, then these lines (the tools
-cannot see them):
+Each room of the end sample (`place-interiors`, step 9), and a room with a named fault, is looked at from its way in,
+from the far side and close to each surface: first the cold look, then the reviewer's sheet's questions for a room,
+then what only a look tells:
 
 1. Who lives here reads at once: their trade, how many, their wealth and their culture, and one or two things that
    tell their story.
-2. One culture's set and one wealth band, or the household's reason for the exception; tableware and soft goods of
-   that culture and band (`docs/design/room-goods.md`).
-3. Enough clutter for the household and no more, against a comparable room of Skyrim's or the source's: a poor
-   hut sparse, a trader's house full; nothing laid out by arithmetic.
-4. Every small thing rests on its surface: from close by on two sides its lower edge meets the surface, no light
-   under it and nothing of it hidden; soft things sag where they lie and show no untextured underside.
-5. Books shelved as if read; hangings one design or two; rugs with the furniture wholly on or off them.
-6. Light: every piece of furniture lit by one of the room's lights, nothing pressed to a flame; how warm or dark it reads is a walk row.
-7. The room fits its building outside and its door faces the way the outside door does (`place-rooms`, Fitting the
+2. The room fits its building outside, and its door faces the way the outside door does (`place-rooms`, Fitting the
    building outside).
-8. It can be walked: from the door to every bed, seat and work spot, round every piece, up every stair.
-9. It is no copy of another room, of this place or its source.
+3. Every small thing rests on its surface, seen from close by on two sides (Laying a thing on a surface, above).
+4. Every piece of furniture reads as lit by one of the room's lights; how warm or dark it reads is a walk row.
+
+A fault against the rules of what a room holds goes to their owner: one set and wealth band, soft things, books,
+hangings, rugs and the ways through it ([setting things](../place-interiors/references/setting-things.md)); how full
+it is (`place-interiors`, How full a room is); its lights (`place-light`, A room's light); a near copy of another room
+(`place-rooms`, Each household its own room).
 
 ## The hand-over look
 

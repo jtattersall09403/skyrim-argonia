@@ -59,28 +59,8 @@ company) gets one made by the skill `banner-make`; a piece is never taken over f
 
 Street name signs are a choice the design makes from what the place should feel like: an ordered city (Gideon,
 Archon) may name its streets on posts; an organic one (Helstrom) names none. No written guide to a place is hung or
-handed out. Junction signposts on the world's roads stand whatever the place.
-
-**Direction posts in a town.** A direction post stands at every fork where a stranger must choose between ways, and
-along every named way between them, each next post seen from the last: measure, along each way, how far a post's
-boards (175 up) are seen from eye height (120 up) by lines of sight against the real triangles and the ground, and
-set the next post at the farthest point seen from the last, never further on than that way's median sight distance;
-a way shorter than one and a half of its intervals takes none between its forks. It is the world's signpost (palette
-kind `direction-post`: Black Marsh's timber post, Journey to Baan Malur's pointed boards in the post's plain wood),
-each board naming a place a newcomer seeks (the landing, the market, the Hist, the lodge, the halls, the gates and
-roads out), never a street. Every post carries a board to the place's heart where the main quest sends the player
-back (Helstrom's Xanmeer); between forks the others name the square or landing and the nearest place each way along
-the way. At most four boards a post, the main place highest; each points the shortest way along the drawn streets
-and reads true from every way into the fork. The
-upright stands on the corner off every way (its corridor plus 60), its crossbar out over the verge; the boards sit on
-the pole from 175 down, 25 apart at most, turned `(pi - heading) mod 2pi` (`tools/newworld/signposts.py`
-`arm_rz`, the post's origin from `POST_POLE_X`). Each piece is placed by hand with `look <place> place <base> x,y
---above 190.7|175.. --on ground --rot <deg> --shown "To the Hist Square"` (the post `--shown "Signpost"`); the build
-makes one named activator a name. The `above` seat reads the ground at the post's origin, 48 units off its pole: where
-the ground there and under the pole differ by more than a few units (a bank, a ditch's edge), the post is set at the
-pole's ground plus 190.7 and seated `free`, the boards still `on` it, and `draft check`'s sign check then finds the
-pole in the ground. Design them with the place's lights (`place-light`, A fork by night), from a
-plan of the place's forks, and look at each from every way in.
+handed out. Junction signposts on the world's roads stand whatever the place. A town's direction posts are wayfinding:
+[place-streets](../place-streets/SKILL.md) (Direction posts in a town).
 
 **Finding them.** `python -m tools.places search palette [--kind K]` lists every piece by kind with what it shows,
 read whole to choose one (the list is short; no word search). The palette's records are

@@ -35,9 +35,9 @@ about 8 MiB each), with a chapter for each card begun in it. Every place and que
 (`walkfilm index`): one film per place and per quest, always the most recent; only a place the stills alone found the
 walker passing through keeps its older film. The cut's log warns of each place with a card in the walk and no chapter
 begun or marked, with the command that keeps its film (`walkfilm cut <session> --only <place>`), run before
-`inspected`, or the film its footage is in, when an earlier mark still stood. A walk the lead asks for is a card on the list like any other (a card
-of a `seen` step alone needs no update first), so every check is begun with `walklist begin`. Each film is copied into the progress dashboard's film folder with the date it was
-filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
+`inspected`, or the film its footage is in, when an earlier mark still stood. Each film is copied into the progress
+dashboard's film folder with the date it was filmed (a quest's, `quest-<code>`, shows in the "Quest walks" group and
+on the Atlas page of the place the quest starts in), and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
 four seconds, nine to a sheet: `walkfilm sheets <film>`). The lead gives each place's sheets to an `inspector` with
 no brief but the kind of place; its findings, with their film times, go to the owners of the cards they belong to,
 never new cards by themselves, and onto the later list where no card holds them and no player is stopped. A session left uncut (a crash, a stop cut off) is
@@ -46,6 +46,13 @@ with no film from it (exit 1 while any; the tick's readings print it); `walkfilm
 inspectors' read, deletes the raw recording only when nothing is owed, or with `--discard "<why>"` (an uncut session
 too, when it was at no place and no quest, as one that crashed at the menu), written to the session's log, and a session with that reason in its log owes no film (`owed` prints the reason and exits 0): run
 `inspected` before the raw recording goes, so a film that can never be cut is never left owed. Nothing about the films is left for the walker to remember.
+
+## Faults and forcings on the film
+
+- A fault that does not block: `python3 -m tools.ingame.walkfilm fault "<what>"`, and the walk goes on.
+- A fault that blocks: `walkfilm fault "<what>" --blocking`; then each console line that passes it is written down
+  with the state it set (`walkfilm forced "<line>" --why "<the block>" --state "<the state>"`).
+- At a quest's last stage: `walkfilm end`.
 
 ## A film the owner can follow
 
@@ -87,8 +94,6 @@ viewer who knows nothing of the project:
   their metres beside them.
 - The free camera is never used. A wide or high view is reached on foot, or by a console move to a spot a player
   can stand on, and taken in first person.
-- God mode is turned on by `hand.sh god` once the new game is in the world; the walker types `tgm` only for that, as
-  a second `tgm` turns it off.
 - A showcase for the owner (`walkfilm start <id> --showcase`, 1080p at 30 fps) follows the same rules. Its shot list
   gives each shot's place, hour and weather (set by console inside a cut-out), what is played in it (a conversation
   whole, a trade with its wares on screen, walking, sneaking, a fight), and each caption sits beside the line of the

@@ -69,17 +69,29 @@ tables (`Survey.Placed`, `Navs`, `Records`) shared with the other checks, so a c
 
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
-  them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares
-  it with the forms to zero and runs the quest and placement checks and the proven set; a change to this step first runs `pytest tooling/tests/test_update_play_machine.py`, since the fast update (`QUESTS_FAST=1`) leaves after the read-back and a check added or moved belongs after that exit. A place's own ref (a cast
-  person, door, key, or a thing the place already has, such as a Hist in a state) is written `<place>:<its formids key>` and not placed again. An item or a creature is given by its form key in the new world's load order, found
-  in the base index (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm`
-  carries (an asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and
-  level. A new person takes as its template a base the load order contains (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
-  race, sex and kit fit), set at the form's fixed `level` and given the form's name; it takes no packages from its
-  template; a template described in words is refused by the dry seed. Where the template's kit is wrong for the person,
-  the placement gives its own `outfit` (an outfit the load order contains; a place's people wear `<place>:otft:stock:<person
-  id>`, so a hired blade of Helstrom can wear what Helstrom's people wear) and `weapons`, set on the built NPC and read back. `outfit: none` gives no outfit and none of the template's inventory, only the `weapons`: every bare skeleton has it. Which body the walking dead of each people have is [ecology](../../../docs/design/ecology.md) "The walking dead"; no draugr is ever placed. Where only the hands are wrong, `weapons` alone leaves the template's outfit and inventory as they are and adds the weapons given (and a bow's arrows, given as ammunition) beside them. Where the template has the looks and another has the fight, `fightsAs: <form key>` takes that other person's class, combat style, spells and perks. A key is written `ID:Plugin` or `Plugin:ID`; the compiler reads both. The quest that opens the game gives its
-  start ref as `opening`. A cast person stands where the built places plugin has them, indoors or out.
+  them all, then run again), seeds `out/ArgoniaQuests.esp` over the new world's load order, reads it back, compares it
+  with the forms to zero and runs the quest and placement checks and the proven set.
+  A change to this step first runs `pytest tooling/tests/test_update_play_machine.py`, since the fast update
+  (`QUESTS_FAST=1`) leaves after the read-back and a check added or moved belongs after that exit.
+  - A place's own ref (a cast person, door, key, or a thing the place already has, such as a Hist in a state) is
+    written `<place>:<its formids key>` and not placed again. The quest that opens the game gives its start ref as
+    `opening`. A cast person stands where the built places plugin has them, indoors or out.
+  - An item or a creature is given by its form key in the new world's load order, found in the base index
+    (`tools/questform/baseindex.py`): a mod's weapon or creature is the copy `ArgoniaNewWorld.esm` carries (an
+    asset-only mod's own plugin is never in the load order), a creature the ecology's base for that kind and level.
+    Which body the walking dead of each people have is [ecology](../../../docs/design/ecology.md) "The walking dead";
+    no draugr is ever placed.
+  - A new person takes as its template a base the load order contains (a Skyrim.esm or ArgoniaNewWorld.esm NPC whose
+    race, sex and kit fit), set at the form's fixed `level` and given the form's name; it takes no packages from its
+    template; a template described in words is refused by the dry seed.
+  - Where the template's kit is wrong for the person, the placement gives its own `outfit` (an outfit the load order
+    contains; a place's people wear `<place>:otft:stock:<person id>`, so a hired blade of Helstrom can wear what
+    Helstrom's people wear) and `weapons`, set on the built NPC and read back. `outfit: none` gives no outfit and none
+    of the template's inventory, only the `weapons`: every bare skeleton has it. Where only the hands are wrong,
+    `weapons` alone leaves the template's outfit and inventory as they are and adds the weapons given (and a bow's
+    arrows, given as ammunition) beside them. Where the template has the looks and another has the fight, `fightsAs:
+    <form key>` takes that other person's class, combat style, spells and perks. A key is written `ID:Plugin` or
+    `Plugin:ID`; the compiler reads both.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
   `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to
@@ -184,6 +196,44 @@ explain.
 [quest-playtest](../quest-playtest/SKILL.md) moment 2: a fresh player on the read-back forms (`--source built`), graded milestone by milestone.
 Commit `plugin/Argonia`, the records and the runs together, by path.
 
+## 5a. Finishing a change
+
+A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when these
+hold. The tests by kind of change are in [what your change is tested on](../../../docs/design/what-your-change-is-tested-on.md).
+
+1. **Run the checks** in your own worktree: `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh` shows
+   every row ok, each quest read back and matching its design and every check of the set green. A change of the quest
+   builder runs the whole set.
+2. **Read the whole table.** Past the seed every check runs and marks its row, a red one included, so one run lists
+   every red.
+   - The run starts with the form of each changed quest. A quest that waits on a place not made yet is in no game file,
+     so its row says how many spots and doors wait and at which places, and where nothing else the game files read is
+     changed the run ends there, in under a minute; it is built, and read back, by the change that sets its last spot.
+     A quest that is in the game files and loses a spot is red.
+   - The places the change uses (quest spots, people, a room's references, stock) and those the built quests stand in
+     are planned through the machine's admission, only where no plan (your tree's, the shared test's, the main tree's)
+     is of your tree's files. A plan that stops prints its problem: it is cured at that place, or its agent is told.
+     A place's own checks are `tooling/check_my_place.sh`'s.
+3. **Work on one commit from start to end**: a run is never started again because main moved. Each quest that reads
+   back to its design is recorded by its compiled form, whatever the other quests did. After main has moved,
+   `tooling/check_my_quests.sh --owed` says which quests' own inputs moved, and `tooling/check_my_quests.sh <quest id>
+   ...` reads back those alone, over their own places. The places file and the scenes file stand between two runs in
+   one worktree while nothing they are made of moved, so make a second run in the worktree of the first.
+4. **Keep the new form ids.** The run writes them (`newworld/story/quests/formids.json`,
+   `newworld/story/scenes/formids.json`, a place's `formids*.json`): leave them in the worktree as the run wrote them,
+   never discarded, and run `make land`, which commits them by path when they are the only changes left (`land.sh`
+   does the same), so the ids a change made land with it. The run reads Argonia.esp made from your tree's `plugin/`
+   (it makes it when your tree has none or an older one): an Argonia.esp from before a change to `plugin/` would show
+   quests it holds off as still starting with the game.
+5. **A topic added to a person the quests also use** (a name topic, a place's talk) leaves their openings and their
+   links to the answers untouched: give it no fragment on an opening, or the speaks-first check goes red.
+6. **A change to a quest's text** (a journal, an objective, a topic, a cast line, a placement's words) is finished
+   only when every place whose promise rows say that text still says it: `python -m tools.places promises
+   --quest-text` names each row the change left behind, and you write each such row again in its place's
+   `promises.jsonl` in the same change (place-story, promises), whatever the lane check skips; the place's lane then
+   meets nothing of yours.
+7. **Commit.** The commit message names the cards the change fixes ([the gates](../../../docs/design/gate.md), What a commit names).
+
 ## 6. Onto the play machine
 
 A quest lane deploys nothing. The built quests, their SEQ and their scripts go with the next full update of the play
@@ -208,10 +258,9 @@ exchange in its order. Whether a way to it exists is settled in the studio with 
 the walk, and the directions a giver tells were checked on paper against the world's data (quest-write §4 step 8,
 quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead runs the update and, where the owner has asked for it, the walk; the lane never walks. A quest
 waiting for its walk is a card of the session's one list (`python3 -m tools.ingame.walklist`, agent-walks "One
-session checks everything"): the walker begins it with `walklist begin quest:<CODE>`, which marks the session's film,
-so the quest's part is cut as its own film, filed as quest-<code>; the film reaches the progress dashboard's "Quest
-walks" group and the Atlas page of the place the quest starts in when the session's film is cut. The cards of the
-places on its route are on the same list and are judged as the walker passes them.
+session checks everything"): the walker begins it with `walklist begin quest:<CODE>`. The session is filmed by
+[walk-film](../walk-film/SKILL.md), read whole before the first move. The cards of the places on its route are on the
+same list and are judged as the walker passes them.
 
 **What is walked.** A quest walk walks the quest's main line once, by hand. A route or ending other than the main line (a fight in place of a pickpocket, a failed ending) is walked only where it uses a block not yet seen working in the game; one made only of blocks already seen working counts as done by its blocks and is struck from the walk list before it is written. Before the walk plan is written, each other route's blocks are checked against what has been seen working (`python3 -m tools.questform proven` and the walked quests' records), and only a route with an unseen block gets rows.
 
@@ -225,11 +274,10 @@ is never walked to reach a later one. A walk again after a cure goes by console 
 
 The walk is taken in first person (place-walk, "The camera"), and goes through the whole quest, start to end, as a place walk goes past its blocks (place-walk, "A block on the way"):
 
-1. A fault that does not block is listed (`python3 -m tools.ingame.walkfilm fault "<what>"`) and the walk goes on.
-2. A fault that blocks is listed (`fault "<what>" --blocking`), then passed by console (`setstage`, `startquest`,
-   `additem`, `moveto`), each forcing written down with the state it set (`walkfilm forced "<line>" --why "<the
-   block>" --state "<the state>"`), and the walk goes on from that state.
-3. At the quest's last stage the walker records `walkfilm end`.
+1. A fault that does not block is listed on the film (walk-film, Faults and forcings on the film) and the walk goes on.
+2. A fault that blocks is listed, then passed by console (`setstage`, `startquest`, `additem`, `moveto`), each forcing
+   written down with the state it set, and the walk goes on from that state.
+3. The quest's last stage is recorded on the film (walk-film, the same section).
 4. Each stage is judged in the session's record in its order (`walklist seen|reopen quest:<CODE> --stage N`); the
    quest's verdict goes to its card with its last stage, and a forced stage proves nothing it forced past. The
    faults are fixed and the stages not seen are walked again in a later session, each from its own start state by
@@ -272,39 +320,3 @@ the issue it comes from, who posts it (`tooling/owner_inbox.py --post check --on
 context: that it is something an agent cannot judge; whether a new game is needed; where to go (the place by the name
 the game shows), whom to talk to and what to do; what to judge (every quoted word copied from the read-back forms); and
 how to reply. A quest with no such point sends him nothing.
-
-## Finishing a change
-
-A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The run
-starts with the form of each changed quest. A quest that waits on a place not made yet is in no game file, so its row
-says how many spots and doors wait and at which places, and where nothing else the game files read is changed the run
-ends there, in under a minute; it is built, and read back, by the change that sets its last spot. A quest that is in
-the game files and loses a spot is red. For any other change the places the change uses (quest spots,
-people, a room's references, stock) and the places that the built quests stand in are planned through the machine's
-admission, only where no plan (your tree's, the shared test's, the main tree's) is of your tree's files. A plan that
-stops prints its problem: it is cured at that place, or its agent is told. A place's own checks are
-`tooling/check_my_place.sh`'s.
-
-Work on one commit from start to end: a run is never started again because main moved. When it ends, each quest that
-reads back to its design is recorded by its compiled form, whatever the other quests did, and lands on its own row.
-Later, `tooling/check_my_quests.sh --owed` on the new main says which quests' own inputs moved, and
-`tooling/check_my_quests.sh <quest id> ...` reads back those alone, over their own places. The places file and the
-scenes file stand between two runs in one worktree while nothing they are made of moved, so make a second run in the
-worktree of the first. A change of the quest
-builder runs the whole set.
-
-The run gives
-new form ids (`newworld/story/quests/formids.json`, `newworld/story/scenes/formids.json`, a place's `formids*.json`):
-leave them in the worktree as the run wrote them, never discarded, and run `make land`, which commits them by path
-when they are the only changes left (`land.sh` does the same), so the ids a change made land with it. It reads Argonia.esp made from your tree's `plugin/` (it makes it
-when your tree has none or an older one): an Argonia.esp from before a change to `plugin/` would show quests it holds off
-as still starting with the game. Past the seed every check runs and marks its row, a red one included, so one run
-lists every red; read the whole table, never only its first red. A topic added to a person the quests also use (a
-name topic, a place's talk) leaves their openings and their links to the answers untouched: give it no fragment on
-an opening, or the speaks-first check goes red. A change to a quest's text (a journal, an objective, a topic, a
-cast line, a placement's words) is finished only when every place whose promise rows say that text still says it:
-`python -m tools.places promises --quest-text` names each row the change left behind, and you write each such row
-again in its place's `promises.jsonl` in the same change (place-story, promises), whatever the lane check skips;
-the place's lane then meets nothing of yours. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
-
-The commit message names the cards the change fixes ([the gates](../../../docs/design/gate.md), What a commit names).

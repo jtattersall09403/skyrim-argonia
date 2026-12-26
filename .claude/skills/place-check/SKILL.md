@@ -14,7 +14,7 @@ Once steps 1 to 3 below are done, and again after the last edit (step 13), one c
 whole `draft check`, makes the game files and runs `check`, in that order. It skips a step that has passed when nothing
 the step reads has changed since. It waits once for the machine-wide admission by measured memory
 (`tools/places/heavy_lock.py`), so it is never put behind `heavy`. It is for one place: several places, or every place
-after a change of code, go through `refresh` (step 4), never `finish` one after another.
+after a change of code, go through `refresh` (step 4).
 
 1. Commit the place files by path, in the lane's own worktree.
 2. Run it in the background, then `tooling/job_guard.sh wait fin-<place_id>` (exit 3: still running, wait again):
@@ -66,34 +66,13 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    (`python3 -m tools.newworld.refresh`); the story explorer and the Atlas are published after the landing (`owner-pages`), never here.
 4. Build and check more than one place, or every place after a change of code, in one pass:
    `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh [<place_id> ...]` (default
-   every place; the admission `heavy` measures memory before it starts, as every job over 0.5 GB must) builds them
-   all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
-   a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
-   checks again, or one check alone) and why. A place is built again only when a file the game files reads changed, or
-   its form ids did (a key renumbered by `python -m tools.places.formids renumber` plans the place again by itself;
-   never clear a stored plan by hand). Each check runs again only when something it read moved: a full check
-   records, check by check, every part of the plan and the read-back it read (`plan/refs`, `dump/npcs`) and every
-   file it opened, with their digests, in the shard's check.json (`reads`), and the next check of the place runs
-   only the checks whose reads or code version moved, the rest keeping their findings (before the accepted rows,
-   `check_failures/<check>.raw.txt`, so the place's accepted rows are applied afresh to every check); it prints
-   `n of 25 checks read what moved` and why. `check <place_id> --whole` runs every check and is the proof
-   (`python -m tools.places.check_replay <place_id> --tree <worktree> --out <out>` replays the place's last changes
-   from git and compares the two finding by finding). A value one check leaves in the context for another (a
-   navmesh index) carries its maker's reads; a check that reads something through a cache of its own notes the files
-   it stands on (`draft/rowcache.note`). A check edited to read a new file needs nothing listed: its next run
-   records it. Straight after a
-   refresh, `refresh --dry-run` reads every place it made as current. A place a refresh still calls out of date after
-   checking it again is a fault of a tool, never of the place: find its own block in the run's log (each place's check
-   prints whole, in the order named). A check that printed no `check <place>: n/24` row died before it ran: its
-   traceback names the tool, which is cured with a test that fails on the fault, alone and in the whole suite (a
-   module global it reads, such as `shape.REAL`, set in the test by `monkeypatch`, since other test files set it at
-   import); a check that ran green but stays
-   stale is a fault of the test of what stands, cured the same way. The costly steps of a build, the collision and the
-   outside walking mesh, are kept by what they were given and what they read, so a people change re-plans the
-   people and reuses them whole. Never build and check places one after another: each build rewrites the plugin, the
-   earlier places' checks then read an older one, and the places deploy refuses them. A built check stale only
-   because code or shared records changed (the place's own files as checked) is listed by the consistency stage as
-   owed, not failed; `refresh` clears it before a deploy. For one place:
+   every place). It builds them all once (one write of the plugin) and checks them all once, so every check reads the
+   plugin the deploy sends; a rerun skips what is current. Never build and check places one after another, by `build`,
+   `check` or `finish`: each build rewrites the plugin, the earlier places' checks then read an older one, and the
+   places deploy refuses them. `refresh --dry-run` says for each place what a refresh would run and why. Never clear a
+   stored plan by hand. A place still out of date after a refresh, or a check that printed no row, is a fault of a tool,
+   never of the place, read and cured as [staleness](../../../docs/design/staleness.md) (A place's built check) says.
+   For one place:
    `python3 -m tools.places build <place_id> --plan` (lists every problem), then `finish` makes the game files: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by the deploy's game files check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked game files to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of

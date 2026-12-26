@@ -39,6 +39,8 @@ main menu; it presses no menu key. Every menu is the walker's, by hand through `
 3. Never Continue or Load, unless the card needs a save.
 4. A new game reads under 1 day passed in the state note. A loaded save reads more: quit to the menu and start
    again.
+5. Turn god mode on by `hand.sh god` once the new game is in the world; the walker types `tgm` only for that, as a
+   second `tgm` turns it off.
 
 ## Plan the route
 
@@ -62,6 +64,8 @@ artifact.
 The play machine is started for a full update and then one session that checks every card on it; it is off between.
 `python3 -m tools.ingame.walklist` prints the session's list: every new-shape card whose fix is in the game files the machine
 holds (cured fault rows, owner items, asks, a place's talk, quests), each with where to stand and what to look for.
+A walk the lead asks for is a card on the list like any other (a card of a `seen` step alone needs
+no update first), so every check is begun with `walklist begin`.
 Its order is a suggestion: every card that needs a fresh new game first, together, in one new game; then place by
 place; then each quest whole, start to end, from its own console start state, laid on a new game with
 `python3 -m tools.questform.startstate <quest> --apply` and used only once it reads back whole (every stage, item and
@@ -125,13 +129,8 @@ carries has changed, before it loads or lists anything (`infra/gpu-box/saves-syn
 
 ## Filming
 
-The session is filmed whole, by [walk-film](../walk-film/SKILL.md), read whole before the first move. The walker's
-calls in the walk itself:
-
-- `python3 -m tools.ingame.walkfilm start --session --hours N` once the game is loaded, before the first move;
-- `walkfilm mark <place>` as each place with no card begun is entered;
-- `python3 -m tools.ingame.walkfilm note "<text>"` at each stand and each verdict;
-- `walkfilm stop` at the end.
+The session is filmed whole, by [walk-film](../walk-film/SKILL.md), read whole before the first move; it owns every
+`walkfilm` call: the start, the chapter marks, the captions, a fault or a forcing on the film, the stop.
 
 ## The camera
 
@@ -409,8 +408,8 @@ card for one of these is judged by looking at it in the game:
   in turn, the camera on the tree and its pool, and takes three stills some seconds apart from each side, each read
   enlarged. Where none is seen, the walker selects the spawner in the console and reads its script variables
   (`sv`): `iCurrentCritterCount` 3 with `bLooping` false means they were made; 0 with the loop still running means
-  a condition is unmet. Still none with them made, the walker films a slow full orbit of about a minute round the
-  tree, the camera on it, under the walk's film name, so the owner can look himself, and says so in the row.
+  a condition is unmet. Still none with them made, the row stays open with the readings and stills, for the agent
+  that owns the place.
 
 ## Reading them
 
@@ -521,9 +520,12 @@ game can show.
 Keep it honestly on the walk sheet: machine minutes, minutes per fault found and per fault closed, stills taken and
 retaken, tool faults, what waited on what, and what was looked at twice. A place's walk stops
 at 45 minutes of machine time; what is left goes to the next round or, where the tools are the fault, to a tool lane.
-When walks stop settling items, the lead stops them and hands the remaining checks to the owner, said plainly.
-What goes to the owner is only what an agent cannot judge (how it feels to play, sound balance) or could not make
-work on a walk, each named with its reason.
+Where walks stop settling items, the lead changes the method (a check in code, a studio measure, a tool lane) and
+the items stay open.
+
+What goes to the owner is only what an agent cannot judge (how it feels to play, sound balance, taste), said plainly.
+
+## Proving a recipe section
 
 A recipe section is proved only by a walk of the class it owns. When `faults state ... seen` prints that the row's class is
 still unproven, read the class's demand (`python3 tooling/skill_lessons.py report` lists each with its newest seen row); if

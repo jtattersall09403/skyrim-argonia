@@ -36,8 +36,8 @@ fails the plugin's parity check, and `restoredoor` refuses to put a load leaf ba
 
 ## A building's rooms from one other source
 
-A building's rooms and its door pairs come from a mod other than Black Marsh & Valenwood first where that mod uses
-the same building; Black Marsh & Valenwood's own rooms only where no other mod uses it.
+A building's rooms and its door pairs come from the source `place-adapt` (Whose use of a piece is followed) picks
+for that building.
 
 The building is placed by `place-adapt`. Its door row carries `room`: `copy_of` `<source_id>/<cell>`, `door` (the
 cell's way out), `space` (our space id), `arrival` (in front of the door, on the walk it is reached by: `[x, y]` on the ground, `[x, y, z]` on a deck or a

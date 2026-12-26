@@ -275,7 +275,7 @@ branch a head and a member or two; a presence, one or two or an agent under cove
    guilds give; a city's services, streets and ordinary doors are never barred by faction, and a body nobody can join
    (the Xeech-Leel) gives none (`place-law`, Who runs it).
 7. **Hooks**: a few of the place's hooks from its runners' people, for when its minor quests are written
-   (`place-story`, Hooks of who runs it).
+   (`place-research`, Hooks of who runs it).
 
 `python -m tools.places runner <place>` checks the call is recorded and that each thing it shows is there, and
 nothing more; the `owners` check judges the banners. Both run in the draft check.
@@ -307,7 +307,7 @@ Empire and the Dunmer):
   the licensed foreigner's papers at a port) or an office extrapolated from them, its tier marked; never an office
   of rolls and counts;
 - how the place's people and its other factions treat them;
-- hooks, for when its minor quests are written (place-story, Hooks of who runs it).
+- hooks, for when its minor quests are written (place-research, Hooks of who runs it).
 
 **The Toh-Reel-Ka here.** From the lore (§2.5: handlers in quiet houses in the cities, local people who pass things
 on without asking, members who wear no mark, the dreamers in the forts' cellars), the main quest's line

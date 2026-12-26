@@ -73,3 +73,29 @@ Classes: **A** stale for an input that cannot change its output; **B** stale rig
 | the scenes' and quests' seeds under a change of one person (`people_of`) | both seeds, with their checks | the id and shown name of each person whose name is said in that seed's own texts (the scenes: their forms and the places' talk; the quests: their forms) or who has a topic there; every source's bytes when one cannot be read. The listing `judged.py` asks still gives the folder, so a changed source is a pass whose steps are then chosen by their keys | whole seed; key by person named | 2026-12-25, the same tests: a backstory, a name that no line says and a new person run neither; a name said in a quest's line runs the quests alone, in a scene or the talk the scenes alone. Held `newworld/sources/people` whole before | A, cured |
 | a place's finish (`python -m tools.places finish`, `tools/places/finish.py`) | a step of the chain a place ends with (furnish, tables, draft check, build, check, stills), never the chain | a step that passed is kept under what it reads, each part by name: placing its rooms as handed over, what the place's record says each gives, and the laying code (`rooms.stamp`), none of the place's other files; the tables their own key (`refresh.tables_key`), their code and the `story/design/world` pages; the build its plan's key (`build.place_key`), the writer's version, the world file, and the plan and plugin as they stand on disk; the check its stamp's files and versions and whether that check still stands (`handover.built_check_current`); the draft check the place's files less those no check reads (`land_gate.UNREAD`) and the form ids, the plan's key, its bundles, the world under its ground bundle, the checks' versions, and its code by syntax (`codekey`); the draft check and the check also the rows of the world tables and the quest records that name the place; the stills the place's files, the draft bundle, the viewer's code and the sheet. Nothing is kept of a step that failed, was stopped, or had a file changed under it | per step of one place, in this tree's `out/places/finish/` | 2026-12-25: tried on stand-in steps and a real place's files (`test_places_finish.py`): one input moved runs its readers alone. Wide on purpose: an edit of any module the draft check runs asks it again, its own kept rows then answering. Seconds on a real place: the build machine's to take | C |
 | a place's furnishing and dressing (`python -m tools.places furnish`, `tools/places/furnish.py` `reads`) | a step of its chain (targets, lists, place, follow, count, ground, streets, view, check, sample, read), never the chain | each step by name: the rooms' own files for what measures them; the lists, each room's kind and size and the placing code's syntax for what places them; the outdoor list, the outdoors' files for the streets and their measure; the names in the sample and the answers for the reading. Inside `targets` and `count` a room is measured again only when its own file changed; inside `place` a room is placed again when its own list changed or it is short, never because another's did | per step of one place, per room inside it, in this tree's `out/places/furnish/` | 2026-12-25: tried on a made-up place's files (`test_places_furnish.py`): a list changed while the rooms were placed is not kept as placed | C |
+
+## A place's built check
+
+What `python -m tools.places refresh` and `check` redo, and how a check that will not stay current is read. A place is
+built again only when a file the game files read changed, or its form ids did (a key renumbered by `python -m
+tools.places.formids renumber` plans the place again by itself). Each check runs again only when something it read
+moved: a full check records, check by check, every part of the plan and the read-back it read (`plan/refs`,
+`dump/npcs`) and every file it opened, with their digests, in the shard's check.json (`reads`), and the next check of
+the place runs only the checks whose reads or code version moved, the rest keeping their findings (before the accepted
+rows, `check_failures/<check>.raw.txt`, so the place's accepted rows are applied afresh to every check); it prints how
+many checks read what moved and why. A value one check leaves in the context for another (a navmesh index) carries its
+maker's reads; a check that reads something through a cache of its own notes the files it stands on
+(`draft/rowcache.note`). A check edited to read a new file needs nothing listed: its next run records it. `check
+<place_id> --whole` runs every check and is the proof (`python -m tools.places.check_replay <place_id> --tree
+<worktree> --out <out>` replays the place's last changes from git and compares the two finding by finding). The costly
+steps of a build, the collision and the outside walking mesh, are kept by what they were given and what they read, so a
+people change re-plans the people and reuses them whole.
+
+Straight after a refresh, `refresh --dry-run` reads every place it made as current. A place a refresh still calls out
+of date after checking it again is a fault of a tool: find its own block in the run's log (each place's check prints
+whole, in the order named). A check that printed no `check <place>` row died before it ran: its traceback names the
+tool, which is cured with a test that fails on the fault, alone and in the whole suite (a module global it reads, such
+as `shape.REAL`, set in the test by `monkeypatch`, since other test files set it at import). A check that ran green but
+stays stale is a fault of the test of what stands, cured the same way. A built check stale only because code or shared
+records changed (the place's own files as checked) is listed by the consistency stage as owed, not failed; `refresh`
+clears it before a deploy.

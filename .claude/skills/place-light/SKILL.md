@@ -76,7 +76,7 @@ them the light, or the wall between them burns white.
 
 1. Measure the place's ways the same way: the gaps from light to light along each named way, a fixture within 8 m
    of the way counting as lit. Light only the dark runs.
-2. At a fork where a stranger must choose, stand a fire beside its direction post (`place-signs`), clear of the
+2. At a fork where a stranger must choose, stand a fire beside its direction post (`place-streets`, Direction posts in a town), clear of the
    post's boards and of every door, so its light falls on the boards. The fire marks "choose here" and nothing else.
 3. Along a lane's dark run, set a smaller light of the town's own kind, unlike the fork's fire, so a walker reads
    "the way goes on" against "choose here". Each stands at the lane's edge on the verge, off the walk (its corridor

@@ -149,6 +149,7 @@ Which skill for a common job:
 | A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |
 | A sap pool, small life, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
+| A direction post at a town's fork | `place-streets` (Direction posts in a town) |
 | A streets, doors or people check failing | `place-streets` or `place-npcs`, as `place-check`'s table says |
 | A place's world map marker: that it has one, its type, its name, where it stands (at its arrival) | `world-markers`; every new place has one |
 | A quest thing with no spot | `place-story` |

@@ -51,7 +51,7 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
   reused (look again just before the commit, since other lanes take codes too); the title and every name the
   quest adds are checked against
   `story/design/quests/86-never-reuse-names.md`. Where a place's design shows hooks of the bodies that run it, some of
-  its minor quests start from them (place-story, Hooks of who runs it), given by their people, as a jarl's steward and
+  its minor quests start from them (place-research, Hooks of who runs it), given by their people, as a jarl's steward and
   court give Skyrim's hold errands.
 - **Shapes**: the primary shape is what the player's central act is (a cure to find is CONTAMINATION, a quarrel to
   settle is DISPUTE); up to two more are secondary, from the sixteen in `story/design/quests/index/README.md`.

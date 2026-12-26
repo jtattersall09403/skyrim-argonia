@@ -109,7 +109,7 @@ every landing.
 | 5 | The quest's dialogue and journal text, written once from the briefs | [dialogue-write](../dialogue-write/SKILL.md), one `dialogue-writer` per person | lines in `story/data/quest_lines/`; the writer's own checks (section 6: a row per topic, intent delivered yes) and the code checks at zero |
 | 6 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
 | 7 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
-| 8 | Onto the play machine with the next full update; the agent's walk of a new shape, in a walk session the owner has asked for; to the owner only what an agent cannot judge | quest-build sections 6 to 8 | on the play machine at the next full update; a walk sheet; an owner check only where something is his to judge |
+| 8 | Onto the play machine with the next full update; the agent's walk of a new shape, in a walk session the owner has asked for; to the owner only what an agent cannot judge | quest-build sections 6 to 8; the walk's film, [walk-film](../walk-film/SKILL.md) | on the play machine at the next full update; a walk sheet; an owner check only where something is his to judge |
 
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 8 are the same.
 - **A whole line** runs step 1 once, then steps 2 to 7 per quest in the line's order, so each later quest is played
@@ -193,10 +193,13 @@ Each step of a main quest is marked in the work pile the dashboard reads, `start
 as it finishes: `python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
 change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
 `dialogue` (written by dialogue-write, its writers' own checks passed), `built` (quest-build's
-read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed game, judged by eye with captures on a
-walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing`, the builder's own run on the
-new world. A station of the block proof is done when `python3 -m tools.questform proven --hand` records it. A step found broken again is marked
-`open` the same way. `python3 tooling/work_status.py list quest` shows where each stands.
+read-back at zero), `deployed` and `walked`; and `quest:plumbing`, the builder's own run on the
+new world. `walked` is an agent's hand walk in the deployed game, judged by eye with captures on a walk sheet; a quest
+or change made only of blocks already seen working is not walked, and `walked` is marked done with those blocks as its
+evidence (quest-build, The agent's walk). The owner's confirmation is no step of the quest: it is the one closing
+comment on the issue the work came from, which the lead posts. A station of the block proof is done when `python3 -m
+tools.questform proven --hand` records it. A step found broken again is marked `open` the same way. `python3
+tooling/work_status.py list quest` shows where each stands.
 
 ## Tested on
 
