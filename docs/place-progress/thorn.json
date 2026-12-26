@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T10:27:03Z",
+ "at": "2026-12-26T10:34:52Z",
  "by": "a95e9752acf36737c",
  "items": {
   "outside": {
@@ -22,10 +22,10 @@
    "since": "2026-12-26T09:33:47Z"
   },
   "people": {
-   "pct": 99,
-   "why": "155 people; two rooms' walks and one stilt deck joined in the files, read again on thorn-b14",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "pct": 100,
+   "why": "155 people, all 1529 spots on the mesh: 19 off on thorn-b13 cured by three joins, proved on their own meshes",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "talk": {
    "pct": 100,
@@ -41,15 +41,15 @@
   },
   "quests": {
    "pct": 100,
-   "why": "ferry boatman, bench and arrival on the mesh, promises pass",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "why": "quest 7's boatman and bench on the mesh; promises pass",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "ground": {
    "pct": 100,
-   "why": "0 cliffs, seat and land pass; no land changed since",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "why": "0 cliffs; land, seat and floating 0",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "records": {
    "pct": 100,
@@ -64,34 +64,34 @@
    "since": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 99,
-   "why": "thorn-b13 written, 2 walks still to be joined in thorn-b14",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "pct": 100,
+   "why": "thorn-b13 written; the last joins proved on its mesh, taken by the next build",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "routines": {
-   "pct": 99,
-   "why": "1510 of 1529 spots reached on thorn-b13's mesh, the other 19 cured in the files, read again on thorn-b14",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "pct": 100,
+   "why": "every bed, seat, work and meal spot reached; hours staggered; draft check life 0",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "services": {
    "pct": 100,
-   "why": "every service stands at what the kit built and is reached: people_mesh, serves 0 faults of 87",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "why": "serves: 87 buildings, 0 faults, 0 owed; the house for sale in the game file",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "doors": {
    "pct": 100,
-   "why": "draft check doors, ways, floating, seat, blocks, life, rooms, lights: 0 left",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "why": "draft check doors and ways 0; every room reached",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "life": {
-   "pct": 97,
-   "why": "419 idle markers for 117 residents, 12 sounds, 3 day swarms; two rooms still without theirs",
-   "at": "2026-12-26T10:27:03Z",
-   "since": "2026-12-26T10:27:03Z"
+   "pct": 100,
+   "why": "424 idle markers for 117 residents (measure 176), none without in any lived-in room, 12 sounds, 3 day swarms",
+   "at": "2026-12-26T10:34:52Z",
+   "since": "2026-12-26T10:34:52Z"
   },
   "lights": {
    "pct": 100,
