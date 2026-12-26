@@ -2600,3 +2600,8 @@ The same day, widened beyond the world: "What I want is that stuff that's been b
 ## 2026-12-26: no requirement of a daytime insect or bird near an arrival spot or a way in (chat)
 
 "8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. Clarified the same evening: "No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test." So the small life is still laid, by the tool and the skills' steps as before; only the test that fails a place or the world for lacking it is gone.
+
+
+## 2026-12-26: the test of the mods' AI-clause evidence is removed (chat)
+
+"A test on the mods' AI-use evidence: not looked into; it is in the handover." Get rid of this test too The test that failed main where a mod's entry lacked evidence on its AI clause (`test_dependencies_have_ai_clause_evidence`) is deleted. The evidence already recorded and the tool that reads it stay.

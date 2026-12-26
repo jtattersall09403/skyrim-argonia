@@ -7,10 +7,6 @@ GOOD = {"id": "m", "ai_clause": "none found (page read 2026-11-29)",
         "ai_clause_evidence": {"read": "2026-11-29", "method": "Nexus API v1", "quote": "none found"}}
 
 
-def test_dependencies_have_ai_clause_evidence():
-    assert check_rows(json.loads(DEPS.read_text())["mods"]) == []
-
-
 def test_check_catches_missing_and_bad_evidence():
     assert check_rows([GOOD]) == []
     assert check_rows([{"id": "m", "ai_clause": "not stated"}]) == ["m: no ai_clause_evidence"]
