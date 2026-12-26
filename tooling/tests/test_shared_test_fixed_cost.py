@@ -98,6 +98,8 @@ def test_the_scenes_and_quests_seeds_are_keyed_on_their_compiled_forms_never_on_
     assert DEPLOY.index("keyed scenes-forms ") < DEPLOY.index("scenes_key=$(scenes_in)")
     assert DEPLOY.index("keyed quests-forms ") < DEPLOY.index("quests_key=$(quests_in)") < DEPLOY.index("keyed quests-world ")
     assert "SCENES_FORMS=" in DEPLOY and "QUESTS_FORMS_READY=1" in DEPLOY and "QUESTS_WORLD_APART=1" in DEPLOY
+    for step in ("scenes-forms", "quests-forms"):      # over the plugin just built, never the main tree's older one
+        assert f"ARGONIA_PLACES_DIR=$forms_over keyed {step} " in DEPLOY
     for cmd in ("scenes-forms)", "quests-forms)", "quests-world)"):
         assert f"\n  {cmd}" in PLUGIN, cmd
     # what the C# seed reads beside the forms is declared (Talk.cs, ServiceGate.cs, QuestForm.cs)

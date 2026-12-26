@@ -200,9 +200,15 @@ PY
 # the seed reads of them is in the key by people_of, and tooling/judged.py, which asks the listing which files a step
 # reads, still finds each of them there, one added since the seed last ran among them
 people_listed() { local k; k=$(cat); echo "digested newworld/sources/people/" >> "$KEY_DIR/inputs/$k.txt"; echo "$k"; }
+# the places plugin by its content alone: the early run reads it where it was built and the run in turn as its staged copy,
+# and `--in` of the file holds that path (2026-12-25: every pass that made a place ran this check twice on the same bytes)
+plugin_sum() { file_sum "$esp" > "$KEY_DIR/places-plugin.sum"; echo "$KEY_DIR/places-plugin.sum"; }
 ls "$forms_dir"/scenes/*.json >/dev/null 2>&1 || rm -f "$KEY_DIR/scenes-forms.step.json"   # the forms gone: compiled again
 scenes_forms_ok=1
-keyed scenes-forms --version scenes --names newworld/story --names newworld/places --reads -- \
+# compiled over the very places plugin the scenes and quests are built over: a form states where a place's person stands,
+# and one read from the main tree's older plugin differs from its read-back (2026-12-26)
+forms_over=$(cd "$(dirname "$esp")" 2>/dev/null && pwd)
+ARGONIA_PLACES_DIR=$forms_over keyed scenes-forms --version scenes --in "$(plugin_sum)" --names newworld/story --names newworld/places --reads -- \
   bash tools/ArgoniaPlugin/plugin.sh scenes-forms "$forms_dir/scenes" "$forms_dir/rumours" || scenes_forms_ok=""
 scenes_in() { input_key @scenes "$(view)" "$esm" "$(argonia_view)" out/questform-windows.json "$scenes" "$(forms_of "$forms_dir" scenes scenes rumours)" "$(reads_of scenes)" "$(ids_of scenes)" "$(people_of scenes "$forms_dir/scenes" newworld/story/talk)" \
   -- newworld/story/scenes/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" | people_listed; }
@@ -224,7 +230,7 @@ quests_forms_ok=1; quests_ready=(); quests_named=()
 [ -z "${DEPLOY_QUESTS:-}" ] || quests_named=(newworld/story newworld/places newworld/sources/people)   # its own compile reads the records, and makes the forms people_of would read
 if [ -z "${DEPLOY_QUESTS:-}" ]; then
   ls out/questform-nw/*.json >/dev/null 2>&1 || rm -f "$KEY_DIR/quests-forms.step.json"
-  keyed quests-forms --version quests --names newworld/story --names newworld/places --reads -- \
+  ARGONIA_PLACES_DIR=$forms_over keyed quests-forms --version quests --in "$(plugin_sum)" --names newworld/story --names newworld/places --reads -- \
     bash tools/ArgoniaPlugin/plugin.sh quests-forms || quests_forms_ok=""
   quests_ready=(QUESTS_FORMS_READY=1)
 fi
@@ -252,9 +258,6 @@ fi
 # they read: a story row that moves no form runs these checks alone, never the seed (2026-12-15)
 qw=out/questform-nw-verdicts-world.jsonl
 [ -s "$qw" ] || rm -f "$KEY_DIR/quests-world.step.json" "$KEY_DIR/quests-world.red.json"
-# the places plugin by its content alone: the early run reads it where it was built and the run in turn as its staged copy,
-# and `--in` of the file holds that path (2026-12-25: every pass that made a place ran this check twice on the same bytes)
-plugin_sum() { file_sum "$esp" > "$KEY_DIR/places-plugin.sum"; echo "$KEY_DIR/places-plugin.sum"; }
 if [ -n "$bonly" ]; then skip "quests against the built places (hostiles, reach, start states)" "bash tools/ArgoniaPlugin/plugin.sh quests-world"
 elif ls out/questform-nw/*.json >/dev/null 2>&1; then
   ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" keyed quests-world --version quests --in "$(forms_of out/questform-nw quests)" --in "$(plugin_sum)" \
