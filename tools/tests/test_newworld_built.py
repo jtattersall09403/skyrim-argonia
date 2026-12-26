@@ -400,3 +400,11 @@ def test_an_edit_says_how_many_things_it_took_out_put_in_and_changed(world):
     before(out, "edits", B.Area({(0, 0)}))
     f.write_text("".join(json.dumps({"id": i, "cell": [0, 0], "x": x, "y": 1, "fid": i}) + "\n" for i, x in (("b", 1), ("c", 2), ("d", 1), ("e", 1))))
     assert B.things_changed("edits", out, out / "before") == "1 taken out, 2 put in, 1 changed"
+
+
+def test_a_road_laid_as_it_was_reads_as_unchanged_where_another_shares_its_cells():
+    old = [json.dumps({"road": r, "cell": [c, 0], "n": n}) for c in (0, 1) for n, r in enumerate("7878")]
+    other = [ln.replace('"n"', '"m"') if '"8"' in ln else ln for ln in old]            # the tool lays the other road otherwise
+    got = B._mix_road_lines(old, other, {"7"})
+    assert got == old
+    assert B._mix_road_lines([], [old[0]], {"7"}) == [old[0]] and B._mix_road_lines(old[:4], [], {"7"}) == [old[1], old[3]]

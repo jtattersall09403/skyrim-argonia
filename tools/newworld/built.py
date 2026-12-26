@@ -412,7 +412,22 @@ def mix_lines(old: list[str], new: list[str], inside) -> list[str]:
 
 
 def _mix_road_lines(old: list[str], new: list[str], roads: set) -> list[str]:
-    return [ln for ln in old if ln.strip() and _road_of(ln) not in roads] + [ln for ln in new if ln.strip() and _road_of(ln) in roads]
+    """The rows of one file of roads: every other road's as they were and where they were, an edited road's own as made, in
+    the places its rows there had, any more of them at the end."""
+    fresh: dict[tuple, list[str]] = {}
+    for ln in new:
+        if ln.strip() and _road_of(ln) in roads:
+            fresh.setdefault((_road_of(ln), cell_of(ln)), []).append(ln)
+    got = []
+    for ln in old:
+        if not ln.strip():
+            continue
+        if _road_of(ln) not in roads:
+            got.append(ln)
+        else:
+            mine = fresh.get((_road_of(ln), cell_of(ln)))
+            got += [mine.pop(0)] if mine else []
+    return got + [ln for ls in fresh.values() for ln in ls]
 
 
 _ID = ("ref", "key", "name", "edid", "id")
