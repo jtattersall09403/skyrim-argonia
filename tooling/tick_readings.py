@@ -186,10 +186,20 @@ def agent_alive(aid: str, now: float) -> bool:
     return False
 
 
-def ended_cards(cards: list[dict], marks: list[dict], alive, now: float) -> list[str]:
+def running_session() -> str:
+    """The lead's session: the project's transcript written last."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import agent_idle as AI
+    common = os.popen(f"git -C '{REPO}' rev-parse --path-format=absolute --git-common-dir 2>/dev/null").read().strip()
+    logs = list(Path(AI.st.project_dir(os.path.dirname(common) if common else str(REPO))).glob("*.jsonl"))
+    return max(logs, key=lambda p: p.stat().st_mtime).stem if logs else ""
+
+
+def ended_cards(cards: list[dict], marks: list[dict], alive, now: float, running: str = "") -> list[str]:
     """Cards being fixed (the board's "fixing" column) whose latest `by` names agent ids none of which is running or
     warm, or names none and was started over LEAD_HOLD_H hours ago (held by the lead). An ask of the owner's the lead holds himself
-    ("continue all work") stands to the work's close and is none of these. `alive(id)` says an agent is."""
+    ("continue all work") stands to the work's close and is none of these, nor is any card the lead of the running session (`running`,
+    its id) started. `alive(id)` says an agent is."""
     import calendar
     out = []
     for c in cards:
@@ -204,7 +214,7 @@ def ended_cards(cards: list[dict], marks: list[dict], alive, now: float) -> list
         ids = AGENT_ID.findall(by)
         if ids and not any(alive(i) for i in ids):
             pass
-        elif not ids and str(c["id"]).startswith("ask:") and "the lead" in by.lower():
+        elif not ids and (running and running[:8] in by or str(c["id"]).startswith("ask:") and "the lead" in by.lower()):
             continue
         elif not ids and hours > LEAD_HOLD_H:
             by = f"by the lead, started {hours:.0f} h ago: {by}"
@@ -218,7 +228,7 @@ def duty_ended() -> tuple[list[str], list[str], list[str]]:
     sys.path.insert(0, str(REPO / "tooling"))
     import projection as P
     now = time.time()
-    rows = ended_cards(P.state(now)["cards"], P.load_marks(P.ROOT), lambda i: agent_alive(i, now), now)
+    rows = ended_cards(P.state(now)["cards"], P.load_marks(P.ROOT), lambda i: agent_alive(i, now), now, running_session())
     if not rows:
         return ["cards whose agent has ended: 0"], [], []
     return [f"cards whose agent has ended: {len(rows)}"] + [f"  {r}" for r in rows], \

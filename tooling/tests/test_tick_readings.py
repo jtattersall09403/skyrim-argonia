@@ -145,6 +145,15 @@ def test_an_ask_the_lead_holds_himself_stands_to_the_works_close():
     assert [x.split()[0] for x in T.ended_cards(cards, marks, lambda i: False, NOW)] == ["F010"]
 
 
+def test_no_card_of_the_running_leads_is_said_to_have_ended():
+    """The six of 05:47Z, 26 December 2026, each started by the session that was reading them; a dead session's fault is still said."""
+    ids = ["ask:i131-7", "ask:i131-24", "ask:i131-gideon-walk-film", "ask:i131-roads-kit-method", "ask:i131-47", "ask:chat-1224-frame-rates"]
+    marks = [_start(i, by, 7) for i in ids for by in ("the lead (session 062e8110, running, unattended 25 December)",)]
+    marks += [_start("F011", "lead 062e8110: waits on the update", 7), _start("F012", "lead d3742bf1: waits on the update", 7)]
+    got = T.ended_cards([_card(i) for i in [*ids, "F011", "F012"]], marks, lambda i: False, NOW, "062e8110-48d2-4b9d-98fa-08d4472d8c77")
+    assert [x.split()[0] for x in got] == ["F012"]
+
+
 def test_duty_ended_says_zero(monkeypatch):
     import projection as P
     monkeypatch.setattr(P, "state", lambda now: {"cards": []})
