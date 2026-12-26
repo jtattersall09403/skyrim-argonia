@@ -13,7 +13,7 @@ import numpy as np
 
 from tools.places.kit_intake import UNITS, load, pose_key
 
-WAY = "u1"        # how it is looked at: a new way takes a new word, and every square is looked at anew
+WAY = "u2"        # how it is looked at: a new way takes a new word, and every square is looked at anew
 REACH = 30.0      # metres round a square: what hides it, and who sees it
 STOOD_ON = 2.0    # metres: a joined thing of this size or more (a loggia, a stair) is stood on, and seen from
 GLANCES = 60_000  # at a square, each time it is asked
@@ -97,7 +97,7 @@ class Town:
             return stay
         mid = np.array([*(lo + hi) / 2, 0], "f4")
         B, G, D, E = B - mid, G - mid, D - mid, (E - mid).astype("f4")
-        d = self.E.seen(np.concatenate([D, B, G]), np.arange(len(D)), np.concatenate([two, leafy, np.zeros(len(G), bool)]), E, True)
+        d = self.E.seen(np.concatenate([D, B, G]), np.arange(len(D)), np.concatenate([two, leafy, np.zeros(len(G), bool)]), E)
         level = np.zeros(len(names), int)
         rng = np.random.default_rng(0)
         for _ in range(12):

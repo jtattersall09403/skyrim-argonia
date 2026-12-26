@@ -55,6 +55,7 @@ CLOTH = {"brocade", "madder"}                            # hung cloth, two sides
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
 SEEN_FROM: dict = {}                             # the eyes a light kit's blocks were judged from: `leave` hands them to the hole check
+AIMED = 48                                       # eyes a face is asked from once more, of each of three crowds, before it goes
 TOUCH = "~"                                      # after a material's name in leaks.json: that piece keeps each face that touches a seen one
 SET = dict(px=.003, low=.012, high=.16, small=.1, drop=.012, least=.03, near=2.)
 
@@ -246,9 +247,9 @@ def struck(scene, o, d, far=None):
     return hit
 
 
-def seen(T, mine, leafy, E, rim: bool = False) -> np.ndarray:
+def seen(T, mine, leafy, E) -> np.ndarray:
     """For the triangles `mine` of the scene T: metres to the nearest eye that sees each; 60 where only a far watcher or
-    the sky does; infinite where nothing does. `rim`: every face is asked at its rim too, corners and the middles of its sides. What stands outside the scene hides nothing, so a face is only ever kept
+    the sky does; infinite where nothing does. Every face is asked at its rim too, corners and the middles of its sides. What stands outside the scene hides nothing, so a face is only ever kept
     that could have gone."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
@@ -264,11 +265,10 @@ def seen(T, mine, leafy, E, rim: bool = False) -> np.ndarray:
     for k in range(3):
         X.append((c + .8 * (W[:, k] - c))[big])
         I.append(np.flatnonzero(big))
-    if rim:
-        for k in range(3):
-            for to in (W[:, k], (W[:, k] + W[:, k - 1]) / 2):
-                X.append(c + .96 * (to - c))
-                I.append(np.arange(len(W)))
+    for k in range(3):
+        for to in (W[:, k], (W[:, k] + W[:, k - 1]) / 2):
+            X.append(c + .96 * (to - c))
+            I.append(np.arange(len(W)))
     big = a / 2 > 2
     if big.any():
         p, i = spread(W[big], .8)
@@ -310,6 +310,36 @@ def seen(T, mine, leafy, E, rim: bool = False) -> np.ndarray:
         best[s[~struck(scene, X[s] + U * .004 + n[I[s]] * (np.sign(f) * .004)[:, None], U)]] = 60
     out = np.full(len(W), np.inf, "f4")
     np.minimum.at(out, I, best)
+    return aimed(scene, W, n, leafy[mine], out, E)
+
+
+def aimed(scene, W, n, both, out, E) -> np.ndarray:
+    """The faces nothing has seen are asked once more before they go: each AIMED times over from other eyes, near and far, at
+    another of its points each time. So a face is judged once, and no hole has to be found after the cut."""
+    from scipy.spatial import cKDTree
+    rng = np.random.default_rng(2)
+    for eye in (E, E[rng.random(len(E)) < .15], E[rng.random(len(E)) < .02]):
+        if not len(eye):
+            continue
+        tree, eye, every = cKDTree(eye), eye.astype("f4"), np.flatnonzero(~np.isfinite(out))
+        for q in range(0, len(every), 200_000):
+            todo = every[q:q + 200_000]
+            d, j = tree.query(W[todo].mean(1), k=AIMED, distance_upper_bound=60.)
+            for r in range(AIMED):
+                w = np.flatnonzero(np.isfinite(d[:, r]) & ~np.isfinite(out[todo]))
+                s = todo[w]
+                if not len(s):
+                    continue
+                b = np.sort(rng.random((len(s), 2)).astype("f4"), 1)
+                x = np.einsum("nk,nkd->nd", np.column_stack([b[:, 0], b[:, 1] - b[:, 0], 1 - b[:, 1]]), W[s])
+                v = eye[j[w, r]] - x
+                l = np.linalg.norm(v, axis=1)
+                u = v / l[:, None]
+                f = np.einsum("ij,ij->i", u, n[s])
+                ok = (f > 0) | both[s]
+                s, x, u, l, f = s[ok], x[ok], u[ok], l[ok], f[ok]
+                free = ~struck(scene, x + u * .004 + n[s] * (np.sign(f) * .001)[:, None], u, l - .05)
+                out[s[free]] = l[free]
     return out
 
 
@@ -536,14 +566,14 @@ def earth(places: list[str], org, box, under: float) -> np.ndarray:
 def light_seen(places: list[str], org, rows: list, memo: dict) -> tuple[list, np.ndarray]:
     """(for each placed copy (file, place in metres, turn), its shapes' faces' metres to an eye, a list a copy; the eyes). Kept by
     what stands there."""
-    f = CACHE / "light-{}.npy".format(short("l6", places, *((x[0].name, x[0].stat().st_mtime_ns, x[1].round(3).tobytes(), x[2].round(4).tobytes()) for x in rows)))
+    f = CACHE / "light-{}.npy".format(short("l7", places, *((x[0].name, x[0].stat().st_mtime_ns, x[1].round(3).tobytes(), x[2].round(4).tobytes()) for x in rows)))
     if not f.exists():
         T = np.concatenate([(P @ R.T + p)[I] for x, p, R in rows for _, _, P, _, _, I, _ in memo[x]]).astype("f4")
         two = np.concatenate([np.full(len(s[5]), c) for x, *_ in rows for s, c in zip(memo[x], cards(x), strict=True)])
         g = earth(places, org, (T[..., :2].min((0, 1)) - 60, T[..., :2].max((0, 1)) + 60), .5)
         E = stands(T, g + np.array([0, 0, .5], "f4"))
         scene, two = np.concatenate([T, g]), np.concatenate([two, np.zeros(len(g), bool)])
-        np.save(f, seen(scene, np.arange(len(T)), two, E, True))
+        np.save(f, seen(scene, np.arange(len(T)), two, E))
         np.save(f.with_suffix(".eyes.npy"), E)
         print(f"seen from {len(E):,} eyes", flush=True)
     d, at, out = np.load(f), 0, []
@@ -628,7 +658,7 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
             own = set(mine)
             use = mine + [i for i in range(len(rows)) if i not in own and (box[i, 0, :2] < hi).all() and (box[i, 1, :2] > lo).all()]
             near = E[((E[:, :2] > lo) & (E[:, :2] < hi)).all(1)]
-            f = CACHE / "seen-{}.npy".format(short("s4", near.round(1).tobytes(), *(
+            f = CACHE / "seen-{}.npy".format(short("s5", near.round(1).tobytes(), *(
                 (A[rows[i][2].name].name, at[i][0].round(3).tobytes(), at[i][1].round(4).tobytes()) for i in use)))
             if not f.exists():
                 later.append((f, len(mine), [(A[rows[i][2].name], *at[i]) for i in use], near))
