@@ -290,6 +290,9 @@ fi
 mark_read() { [ -f "$state/copyable.json" ] && mark=$state/copyable.json; ready=$(ready_field commit); build=$(ready_field build); }
 mark_read
 git fetch -q origin 2>/dev/null; tip=$(git rev-parse origin/main 2>/dev/null)
+# read before anything is built, of the commit that would be copied; an older version copied in its place is read below
+stranded() { say "Nothing changed on the play machine: a place has a fault that strands or drops a player (above); once it is cured its agent takes the word off (skill place-kit-intake, A fault that strands a player)."; finish 1; }
+[ -z "$tip" ] || provisional_rooms "$tip" || stranded
 if [ -n "$bo" ] && { [ $dry = 0 ] || [ $bonly = 1 ]; } && [ -n "$tip" ]; then
   # every game file of the set (the places, Argonia.esp with its loading screens and menus' records, the map markers,
   # the scenes, the quests, the scripts compiled, the faces, the made textures and meshes, the settings page) built
@@ -327,7 +330,7 @@ elif [ $dry = 1 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
 fi
 # what the checks of the copied version owe, said first
 while IFS= read -r l; do [ -n "$l" ] && owed+=("$l"); done < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("owed", [])))' "$mark" 2>/dev/null)
-[ -z "$ready" ] || provisional_rooms "$ready" || { say "Nothing changed on the play machine: a place has a fault that strands or drops a player (above); once it is cured its agent takes the word off (skill place-kit-intake, A fault that strands a player)."; finish 1; }
+[ -z "$ready" ] || [ "$ready" = "$tip" ] || [ $dry = 1 ] || provisional_rooms "$ready" || stranded
 if [ -z "$bo" ] && { [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; }; then
   if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else
