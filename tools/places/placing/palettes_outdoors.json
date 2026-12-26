@@ -248,7 +248,47 @@
  "saltrice port": {
   "takes": [
    "imperial street"
-  ]
+  ],
+  "growth": {
+   "about": "the delta's own growth at the walls' feet, waist high and over where a lane has the room: a street's view is filled by leaves, not by many small things; climbers and trees are the street's it takes from",
+   "foot": [
+    [
+     "Skyrim.esm:0B73B8",
+     0.6,
+     1.15
+    ],
+    [
+     "Skyrim.esm:0B73BE",
+     0.6,
+     1.2
+    ],
+    [
+     "King of the Murkmire.esp:03A57A",
+     0.6,
+     1.2
+    ],
+    [
+     "King of the Murkmire.esp:03A57D",
+     0.6,
+     1.3
+    ],
+    [
+     "King of the Murkmire.esp:03A583",
+     0.6,
+     1.05
+    ],
+    [
+     "King of the Murkmire.esp:03A582",
+     0.6,
+     1.2
+    ],
+    [
+     "King of the Murkmire.esp:03A57B",
+     0.55,
+     0.9
+    ]
+   ]
+  }
  },
  "fen hamlet": {
   "takes": [

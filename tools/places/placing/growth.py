@@ -145,13 +145,11 @@ class Wall:
 
 
 def pieces_of(name: str) -> dict:
-    """A palette's growth: its own, else that of the palettes it takes from."""
+    """A palette's growth: that of the palettes it takes from, with what it says of its own in its place."""
     from .compose import palettes
     table = palettes()
     p = table[name]
-    if p.get("growth"):
-        return p["growth"]
-    return next((g for q in p.get("takes") or [] if (g := pieces_of(q))), {})
+    return {**next((g for q in p.get("takes") or [] if (g := pieces_of(q))), {}), **(p.get("growth") or {})}
 
 
 def sizes() -> dict:
@@ -411,16 +409,20 @@ def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, ma
     size, out, u = sizes(), [], 0.2
     while u < w.f.length - 0.2:
         i = min(int(u / STEP), len(w.us) - 1)
-        base, lo, hi = rows[int(number(seed, "plant", i) * len(rows)) % len(rows)]
-        k, s = size[base], lo + (hi - lo) * number(seed, "size", i) ** 1.5
-        r = k["across"] * s / 2
         run = 0.65 * drift(seed + "/foot", u, 3.5) + 0.35 * number(seed, "gap", i)
         d = w.d[i, :3]
-        at = w.a + w.t * u + w.n * (float(np.median(d)) + 0.62 * r)
-        ij = np.floor((at[:2] - g.lo) / g.cell).astype(int)
-        inside = ((ij >= 0) & (ij < g.kind.shape)).all()
-        if run > 1 - (0.25 + 0.5 * share) and inside and near[i] >= DOOR + r and np.ptp(d) < 0.15 and d.min() > -0.3 \
-                and kind[tuple(ij)] in may and _clear(taken, ij, 0.7 * r / g.cell):
+        fits = None
+        first = int(number(seed, "plant", i) * len(rows)) % len(rows)
+        tries = [rows[first], *sorted(rows, key=lambda q: -size[q[0]]["across"] * q[1])]          # where the one meant has no room, the widest that has
+        for base, lo, hi in tries if run > 1 - (0.25 + 0.5 * share) and np.ptp(d) < 0.15 and d.min() > -0.3 else []:
+            k, s = size[base], lo + (hi - lo) * number(seed, "size", i) ** 1.5
+            r = k["across"] * s / 2
+            at = w.a + w.t * u + w.n * (float(np.median(d)) + 0.62 * r)
+            ij = np.floor((at[:2] - g.lo) / g.cell).astype(int)
+            if ((ij >= 0) & (ij < g.kind.shape)).all() and near[i] >= DOOR + r and kind[tuple(ij)] in may and _clear(taken, ij, 0.7 * r / g.cell):
+                fits = True
+                break
+        if fits:
             z = float(g.z[tuple(ij)]) - k.get("low", 0) * s
             n = f"foot{len(out) + 1}.{w.f.id}"
             out.append(dict(id=n, base=base, at=[float(at[0]), float(at[1]), z - 0.02], yaw=360 * number(seed, "turn", i), scale=round(s, 3),

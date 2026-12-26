@@ -743,6 +743,19 @@ def test_a_stand_is_where_a_person_fits_on_ground_they_can_walk_about_on():
     assert len(at) >= 15                                  # the whole street is stood on, two metres a step
 
 
+def test_a_stair_is_stood_on_from_its_foot_to_its_head():
+    """Thorn's Claims Stair climbs nineteen metres: at one height for all of it, over half its stands were in its steps or the air."""
+    import shapely as sh
+
+    from tools.places.placing import street_life
+    from tools.places.placing.geom import Rays
+    a, b, c, d = [0, 0, 0], [30, 0, 18], [30, 4, 18], [0, 4, 0]
+    rays = Rays(np.array([[a, b, c], [a, c, d]], "f"))
+    line = np.array([[0, 2, 0], [30, 2, 18]], float)
+    at = street_life.walked(sh.box(0, 0, 30, 4), line, rays, rays)
+    assert at[:, 2].max() > 15 and at[:, 2].min() < 3 and np.abs(at[:, 2] - at[:, 0] * 0.6).max() < 0.1
+
+
 def test_a_road_through_open_country_is_left_out_of_the_goods_a_city_is_counted_by():
     from tools.places.placing import street_life
     got = street_life.country("gideon")

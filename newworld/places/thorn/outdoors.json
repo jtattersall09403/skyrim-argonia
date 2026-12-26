@@ -29,7 +29,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 3.0,
     "bank": 8,
     "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
@@ -163,7 +163,13 @@
     "carter's things",
     "casks",
     "sweeper's corner"
-   ]
+   ],
+   "growth": {
+    "climb": 1.0,
+    "foot": 1.0,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -180,7 +186,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -214,7 +220,13 @@
     "herbs on the wall",
     "planted trough",
     "eating outside"
-   ]
+   ],
+   "growth": {
+    "climb": 1.0,
+    "foot": 1.0,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -233,7 +245,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -285,7 +297,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -309,7 +321,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -337,7 +349,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 3.0,
     "bank": 8,
     "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
@@ -354,7 +366,13 @@
     "nets on a rack",
     "casks",
     "wall bench"
-   ]
+   ],
+   "growth": {
+    "climb": 1.0,
+    "foot": 1.0,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -378,7 +396,13 @@
     "readers' bench",
     "clay urns",
     "clerks' bench"
-   ]
+   ],
+   "growth": {
+    "climb": 1.0,
+    "foot": 1.0,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -400,7 +424,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -430,7 +454,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -453,7 +477,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -482,7 +506,13 @@
     "clerks' bench",
     "jars by the wall",
     "broom at the door"
-   ]
+   ],
+   "growth": {
+    "climb": 1.0,
+    "foot": 1.0,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -602,7 +632,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -621,7 +651,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -653,7 +683,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 3.0,
     "bank": 8,
     "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
@@ -672,7 +702,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }
@@ -733,7 +763,13 @@
     "barrow",
     "mucking out",
     "water cask"
-   ]
+   ],
+   "growth": {
+    "climb": 1.0,
+    "foot": 1.0,
+    "trees": 1.0,
+    "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
+   }
   },
   {
    "zones": [
@@ -761,7 +797,7 @@
    ],
    "growth": {
     "climb": 1.3,
-    "foot": 0.95,
+    "foot": 1.0,
     "trees": 1.0,
     "why": "a back lane nobody weeds: it is grown over from the wall's foot to its ledges"
    }

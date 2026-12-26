@@ -315,9 +315,9 @@ def skyrim(villages: bool = False, over: str = "") -> list:
 
 
 # ---------------------------------------------------------------- a place of ours
-def grounds(place: str) -> dict:
+def grounds(place: str, lines: dict | None = None) -> dict:
     """{name: (what kind, its outline in the world's metres, its height)}: a place's streets, stretch by stretch with their
-    pavements, and every open space its builder names."""
+    pavements, and every open space its builder names. `lines`: filled with each street's own line, for one that climbs."""
     import shapely as sh
 
     from tools.places import layout
@@ -337,6 +337,8 @@ def grounds(place: str) -> dict:
             for row in stretches.cut(name, road):
                 g = outdoors.stretch(road, *row["between"], PAVED)
                 line = np.asarray(road["line"], float)
+                if lines is not None:
+                    lines[row["space"]] = line[:, :3] + p0
                 mid = g.centroid
                 out[row["space"]] = ("street", world(g), float(line[np.argmin(np.linalg.norm(line[:, :2] - [mid.x, mid.y], axis=1)), 2] + p0[2]))
         out = on_own(out, mine, _beside(place))
@@ -522,10 +524,23 @@ def rates(rows: list) -> dict:
 BODY, FINE, ROOM = 0.3, 0.5, 6.0     # metres: a person's half width, the steps free ground is looked for by, the least ground (m2) one walks about on
 
 
-def walked(area, z: float, rays, goods) -> np.ndarray:
+def level(line: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """How high a street is beside each of these points: its line's height at the nearest of it. A stair of twelve metres
+    has no one height, and a stand put at its middle's was inside the steps above or over the air below."""
+    a, b = line[:-1], line[1:]
+    p = np.column_stack((x, y))[:, None]
+    along = b[:, :2] - a[:, :2]
+    t = np.clip(((p - a[:, :2]) * along).sum(2) / np.maximum((along ** 2).sum(1), 1e-9), 0, 1)
+    k = np.linalg.norm(a[:, :2] + t[..., None] * along - p, axis=2).argmin(1)
+    n = np.arange(len(k))
+    return a[k, 2] + t[n, k] * (b[k, 2] - a[k, 2])
+
+
+def walked(area, z, rays, goods) -> np.ndarray:
     """The stands of a ground, as a walking mesh has them (which is where Skyrim's are read from): where a person fits
     between the walls and goods, on ground joined to enough more of it to walk about on. The hollow of a wall, a parapet's
-    top and the gap behind a stack are nobody's stand. The ground's height is what is built there, or its land."""
+    top and the gap behind a stack are nobody's stand. The ground's height is what is built there, or its land. `z`: the
+    ground's height, or the line of a street (level)."""
     import shapely as sh
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
@@ -533,7 +548,8 @@ def walked(area, z: float, rays, goods) -> np.ndarray:
     x0, y0, x1, y1 = area.bounds
     x, y = (v.ravel() for v in np.meshgrid(np.arange(x0 + FINE / 2, x1, FINE), np.arange(y0 + FINE / 2, y1, FINE)))
     m = sh.contains_xy(area, x, y)
-    o = np.column_stack((x[m], y[m], np.full(int(m.sum()), z + 1.9)))
+    z = level(z, x[m], y[m]) if np.ndim(z) else np.full(int(m.sum()), float(z))
+    o = np.column_stack((x[m], y[m], z + 1.9))
     if not len(o):
         return o
     d = rays.cast(o, (0.0, 0.0, -1.0), 7.0)[0]
@@ -563,14 +579,15 @@ def measured(place: str, ops=None, only=None) -> list:
     from tools.places.look import outline
 
     from .geom import Rays
-    got = {k: v for k, v in grounds(place).items() if only is None or k in only}
+    lines: dict = {}
+    got = {k: v for k, v in grounds(place, lines).items() if only is None or k in only}
     if not got:
         return []
     things, tri, mark, pieces = stood(place, sh.union_all([g for _k, g, _z in got.values()]), ops)
     outline._TRIS.clear()       # what stands is in `tri` now: the models themselves are read no more
     rays, goods, first, rows = Rays(tri[mark == 0]), Rays(tri[mark > 1]), [], []
     for name, (kind, g, z) in got.items():
-        at = walked(g, z, rays, goods)
+        at = walked(g, lines.get(name, z), rays, goods)
         first.append((name, kind, g, at, judge(at, things, rays)))
     del rays, goods         # one tree of the place at a time: the two together were half of a city's memory
     all_ = Rays(tri)

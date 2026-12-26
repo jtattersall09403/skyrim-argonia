@@ -208,3 +208,19 @@ def test_a_parapet_is_planted_at_its_foot_and_a_kerb_is_not():
     f = NS(id="k", a=(0.0, -3.0), into=(0.0, -1.0), tan=(1.0, 0.0), length=10.0, floor=0.0)
     low, side = (growth.Wall(f, Rays(box(0, -3, 0, 10, -2.7, h)), lambda p, z: 0.0) for h in (.7, 1.1))
     assert side.parapet() and not side.stands() and not low.parapet()
+
+
+def test_a_palette_says_its_own_foot_plants_and_takes_the_climbers_of_the_street_it_is():
+    port, street = growth.pieces_of("saltrice port"), growth.pieces_of("imperial street")
+    assert port["climbers"] == street["climbers"] and port["trees"] == street["trees"] and port["foot"] != street["foot"]
+
+
+def test_where_the_plant_meant_has_no_room_a_smaller_one_grows():
+    f = NS(id="w", a=(0.0, 0.0), into=(0.0, -1.0), tan=(1.0, 0.0), length=10.0, floor=0.0)
+    w = growth.Wall(f, Rays(box(0, 0, 0, 10, .5, 4)), lambda p, z: 0.0)
+    g = NS(lo=np.array([-1.0, -3.0]), cell=0.1, kind=np.ones((120, 31), int), z=np.zeros((120, 31)))
+    taken = np.zeros((120, 31), bool)
+    taken[:, :25] = True                                              # half a metre of free ground before the wall
+    wide, small = ["King of the Murkmire.esp:03A57B", .9, .9], ["King of the Murkmire.esp:03A57A", .54, .54]
+    ask = lambda rows: growth._foot(w, np.full(len(w.us), 9.0), 1.0, rows, "seed", g, g.kind, taken.copy(), (1, 2), "why")          # noqa: E731
+    assert ask([wide]) == [] and {p["base"] for p in ask([wide, small])} == {small[0]}
