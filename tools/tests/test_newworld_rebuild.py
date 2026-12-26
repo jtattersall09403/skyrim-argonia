@@ -1458,6 +1458,21 @@ def test_a_green_run_in_the_main_tree_commits_its_tracked_outputs_itself(monkeyp
     assert not (tmp_path / "args").exists()
 
 
+def test_a_part_run_commits_what_its_green_stages_wrote(monkeypatch, tmp_path):
+    """2026-12-26: a run stopped before the world file left its menu and fog rows uncommitted, and the next one waited on
+    them, its own output, for origin/main to hold them."""
+    (tmp_path / "tooling").mkdir()
+    (tmp_path / "tooling/lane_commit.sh").write_text(f'echo "$@" > {tmp_path}/args\n')
+    monkeypatch.setattr(R, "not_main", lambda t: False)
+    tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
+    menu = next(w[4:] for s in R.STAGES if s.name == "map" for w in s.writes if w.startswith("src:"))
+    doc = {"ran": ["height-fog", "map"], "red": ["navmesh"], "tracked_changes": ["M mods/dependencies.json", f"M {menu}"]}
+    assert R.world_moved(tree, doc) == 0
+    assert (tmp_path / "args").read_text().strip().endswith(f"-- mods/dependencies.json {menu}")
+    R.world_moved(tree, dict(doc, ran=["height-fog"], red=["map"]))      # a red stage's own file is its curer's
+    assert (tmp_path / "args").read_text().strip().endswith("-- mods/dependencies.json")
+
+
 def test_the_read_back_and_upload_hold_the_world_as_readers():
     """2026-12-10 20:06: a patch run's read-back held the world as a writer for 19 minutes while the walk's steps waited."""
     assert R.split_world(["tools", "border", "readback", "upload"]) == (["tools", "border"], ["readback", "upload"])

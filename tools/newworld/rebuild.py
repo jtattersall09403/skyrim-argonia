@@ -2357,14 +2357,32 @@ def level_places(tree: Tree, skip=()) -> tuple[int, list[str]]:
     return r.returncode, done
 
 
+def commit_part(tree: Tree, doc: dict) -> int:
+    """A run that ended before the world file (`--to`, or a red stage) commits the tracked files its green stages wrote:
+    the next run waits until every file it reads is origin/main's (wait_turn), and would wait on this one's own output
+    for ever. A red stage's own files stay for whoever cures it."""
+    red = {w[4:].partition("#")[0] for n in doc["red"] for w in tree.by_name[n].writes if w.startswith("src:")}
+    paths = [q for q in (c.split(None, 1)[-1] for c in doc.get("tracked_changes") or []) if q not in red]
+    tool = tree.repo / "tooling/lane_commit.sh"
+    if not paths or not tool.exists() or trial(tree) or not_main(tree):
+        return 0
+    r = subprocess.run(["bash", str(tool), "-m", f"world run, a part of it: the tracked files its stages rewrote ({', '.join(doc['ran'][-6:])})"
+                        "\n\nCards: none - the world run's own output", "--", *paths], cwd=tree.repo, capture_output=True, text=True)
+    print(f"this part's tracked files committed ({', '.join(paths)})" if r.returncode == 0 else
+          f"NOT COMMITTED, commit them before the next run: {(r.stdout + r.stderr).strip()[-300:]}", flush=True)
+    return 0 if r.returncode == 0 else 1
+
+
 def world_moved(tree: Tree, doc: dict) -> int:
     """A run that wrote the world file starts the shared test at once: main's ready mark is of the checked game files,
     which hold the world file they read, so the pass sees it rewritten and checks main again, and the play machine's
     update never first learns it at the copy (2026-12-10: a patch run rewrote it while main read ready, and the update
     sent it, then refused the places)."""
     wrote = [n for n in (*doc["ran"], *doc["red"]) if ESM in tree.by_name[n].writes]
-    if not wrote or tree.stages is not STAGES:
+    if tree.stages is not STAGES:
         return 0
+    if not wrote:
+        return commit_part(tree, doc)
     if doc.get("tracked_changes"):
         # the game files hold tracked outputs not yet on main (the marker plugin over the new world file): a pass now
         # judges main's old copies against the new file and goes red (2026-12-12, ready-build-1459466bb); their

@@ -287,8 +287,9 @@ what the run's summary lists as stale beyond this build. The order keeps every l
 1. The tracked files the summary lists (every stage's tracked output: the marker plugin's YAML and form ids,
    `mods/dependencies.json`, tables under `newworld/story/data/db/`, `newworld/sources/world_formids.json`) are
    committed the moment the run ends: a green run in the main tree commits them itself with `tooling/lane_commit.sh`
-   and says so; after a red run, or where it prints `NOT COMMITTED`, commit them by path at once, before anything
-   else. That commit starts the shared test, so no pass judges main's old copies against the new world file.
+   and says so, and a run that ends before the world file (`--to`, a red stage) commits what its green stages wrote.
+   After a red run that wrote the world file, or where it prints `NOT COMMITTED`, commit them by path at once, before
+   anything else: the next run waits until every file it reads is `origin/main`'s. That commit starts the shared test, so no pass judges main's old copies against the new world file.
 2. Prove the world file settled: `tools/newworld/rebuild.sh settled` exits 0 when the main tree is level with
    `origin/main`, no stage is stale, no rebuild runs and no lane's worktree holds a change to a source of the
    world file (of a built place's files, a change to the fields the world reads: [changes.md](changes.md)).
