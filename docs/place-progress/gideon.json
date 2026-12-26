@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T03:27:00Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T03:28:51Z",
+ "by": "furnishing",
  "items": {
   "rooms": {
    "pct": 98,
@@ -60,9 +60,9 @@
   },
   "furnishing": {
    "pct": 95,
-   "why": "58 of 61: the lodge and Home16 passed; the fighting ring being placed, the council hall and the temple left; books on every case",
-   "at": "2026-12-26T03:27:00Z",
-   "since": "2026-12-26T03:27:00Z"
+   "why": "58 of 61, CouncilSeat, Dibellaseum and RuctionHall left",
+   "at": "2026-12-26T03:28:51Z",
+   "since": "2026-12-26T03:28:51Z"
   },
   "routines": {
    "pct": 100,
