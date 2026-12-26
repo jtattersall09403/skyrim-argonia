@@ -128,6 +128,9 @@ back to the kit). No picture of a game's piece goes into the kit repository.
   looks at its streets drawn at eye height (`tools.kits.shot`): at least one stand in each street, at each gate and at the foot of
   each stair and terrace. Such a fault looks like:
   - a face of one plain colour with no joints; one mark or bay repeated along a wall; courses that do not meet at a seam;
+  - scales or carving cut or changing size at each stone's joint, a picture drawn out into streaks on a stone's returns, or grain
+    that runs round a pole: each is a mapping, cured by the rows of the kit's `docs/materials-and-methods.md`;
+  - a lantern or a cord whose top meets nothing, measured on the made roof above it;
   - a pier or a post that ends in the air; a kerb that stops at nothing; stones that stand up through the paving, or a paving edge
     that ends in points;
   - a hole, looked for above all behind a cut-out sheet (fallen plaster, lattice, leaves), which hides nothing of the wall it lies on;
