@@ -53,6 +53,19 @@ def load(path: Path = KIT_FILE) -> dict:
     return kit_table.read(path)
 
 
+# what Skyrim shuts with a door or a lid opens there: of its wardrobes, cupboards, dressers and strongboxes 24 are containers
+# (Skyrim.esm, read 25 December 2026); a reed cupboard is open shelves. The held record a made one copies, and what the crosshair says over it.
+SHUTS = ((r"Wardrobe$|LinenPress$|WatchPress$|ClothesPress$", "Skyrim.esm:024CA7", "Wardrobe"), (r"(?<!Reed)Cupboard$|Cabinet$", "Skyrim.esm:024CA4", "Cupboard"),
+         (r"Coffer$|Strongbox$|(?<!Bench)Locker$|Chest$", "Skyrim.esm:09AF19", "Chest"))
+
+
+def opens(row: dict) -> dict:
+    """{sig, copy, name} of the container a kit's own static with a door or a lid is, by its model's own word; {} for anything else."""
+    if row["sig"] != "STAT":
+        return {}
+    return next((dict(sig="CONT", copy=c, name=n) for word, c, n in SHUTS if re.search(word, row["kit"])), {})
+
+
 def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path | None = None) -> dict:
     """Every kit base as a row of the kit table (kit_table): keys kept from the file, a new model given the next free key."""
     bases = json.loads((bases_file or draft / "bases.json").read_text())
@@ -70,6 +83,7 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
                "bounds": [lo, hi], "sig": b["sig"], "kit": kit_key, "namespace": namespace}
         # a usable thing: the held record it copies, whose every field but its model it keeps
         row.update({f: b[f] for f in ("copy", "name") if b.get(f)})
+        row.update(opens(row))
         if kit_key in told_of:        # what it is and which rooms want it, for the piece index
             row["about"] = f"{told_of[kit_key]['word']}: {told_of[kit_key]['rooms']}"
         k = by_kit.get((namespace, kit_key))

@@ -74,6 +74,19 @@ def test_no_level_floor_for_its_feet_is_no_place():
     assert hung.over(room(floor=lambda x, y: 0.4 * x), POT, FIRE, 0.0) is None
 
 
+def test_a_frame_stands_on_the_stones_among_a_hearths_own_logs():
+    """Thorn's dock tavern: the hearth is built with its logs, and one foot of the frame was over them."""
+    flat = room(floor=lambda x, y: .06)
+
+    def cast(o, d, most=30.0):
+        t = flat(o, d, most)
+        if d[2] < -.99 and len(t) == 8:        # the frame's feet: the first is over a log
+            t[:2] -= .12
+        return t
+    assert hung.over(cast, POT, FIRE, 0.0) is None
+    assert hung.over(cast, POT, dict(FIRE, own_logs=True), 0.0) is not None
+
+
 def test_the_fire_meant_is_the_nearest_open_one():
     fires = [dict(kind="candle", at=[0, 0, 1]), dict(kind="forge", at=[0, .1, 1]), dict(kind="cook", at=[5, 0, 0]), FIRE]
     assert hung.fire_of(fires, 0, 0) is FIRE

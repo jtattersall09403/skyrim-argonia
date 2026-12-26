@@ -171,7 +171,7 @@ def elsewhere(room, rows: list, why: dict, every: bool = False) -> list:
         if t is not None and not every:
             out.append(r)
             continue
-        part = room.parts.get(w.get("in") or w.get("middle"))
+        part = next((room.parts[p] for p in (w.get("in"), w.get("middle")) if isinstance(p, str) and p in room.parts), None)
         at = [*t.middle(), t.pose[2]] if t is not None else [*part["at"][:3]] if part else None
         good = wall_places(room, r, [at]) if at is not None else []
         if t is None and good:

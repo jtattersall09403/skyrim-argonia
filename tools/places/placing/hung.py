@@ -25,6 +25,7 @@ TALL = 1.7          # m: over the cook's feet
 OVER = 0.606        # m: the bowl's foot over the floor its cook stands on, in the pot's own model
 GIVE = (-0.11, 0.04)     # m: Skyrim's pots off that height: 134 of them over the floor walked there, all but the outer 5 in 100 each way
 SUNK = 0.2          # m: how deep a frame's legs may be set in a hearth's stones; never off them
+LOGS = 0.2          # m: a hearth built with its own logs: a frame's legs stand on its stones among them, this far up at most
 SKIN = 0.03         # m: a leg meets the floor it stands on this far from its foot
 
 
@@ -95,7 +96,8 @@ def over(cast, base: str, fire: dict, yaw: float) -> dict | None:
             spot = _world([[*f["at"][:2], 0.0]], (fx, fy, 0.0), a)[0]
             q = _world(np.column_stack([feet, np.zeros(len(feet))]), (spot[0], spot[1], fz + 0.45), a)
             z = q[:, 2] - cast(q, [0.0, 0.0, -1.0], 2.0)
-            if z.max() - z.min() > LEVEL:
+            among = LOGS if fire.get("own_logs") and (z < z.min() + LEVEL).mean() >= 0.5 else 0.0
+            if z.max() - z.min() > max(LEVEL, among):
                 continue
             cook = _world([[0.0, -COOK, 0.0]], (fx, fy, fz + 0.6), a)
             down = float(cast(cook, [0.0, 0.0, -1.0], 3.0)[0])
@@ -107,7 +109,7 @@ def over(cast, base: str, fire: dict, yaw: float) -> dict | None:
             up = foot - f["at"][2]
             if not -SUNK <= foot - stone <= 0.02 or not FLAME[0] <= up - fz <= FLAME[1]:
                 continue
-            if _crosses(cast, f["base"], (spot[0], spot[1], foot - lo), a, stone) or _crosses(cast, base, (fx, fy, up), a):
+            if _crosses(cast, f["base"], (spot[0], spot[1], foot - lo), a, stone + among) or _crosses(cast, base, (fx, fy, up), a):
                 continue
             got.append([float(fx), float(fy), up, float(np.degrees(a))])
         if got:

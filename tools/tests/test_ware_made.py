@@ -67,3 +67,13 @@ def test_the_things_on_the_cloak_rail_hang_beside_each_other(monkeypatch):
     pieces.cloak_rail(N(box=box, beam=lambda *a, **k: None, turn=lambda *a: None))
     cloak, shirt, *bag = spans
     assert cloak[1] < shirt[0] and shirt[1] < min(a for a, _ in bag) and len(bag) == 3
+
+
+def test_what_shuts_with_a_door_or_a_lid_opens():
+    """His ruling: every chest opens. Thorn's coffers were statics, and nothing came up over them."""
+    from tools.places import kit_intake, kit_table
+    says = lambda kit: kit_intake.opens(dict(sig="STAT", kit=kit)).get("name")  # noqa: E731
+    assert [says(k) for k in ("ARGThoFurnitureThornCoffer", "ARGThoFurnitureThornWardrobe", "ARGDreDunLowCupboard", "ARGGidFurnDrawerCabinet")] == \
+        ["Chest", "Wardrobe", "Cupboard", "Cupboard"]
+    assert not any(says(k) for k in ("ARGThoWinePress", "ARGTowChestLid", "ARGThoFurnitureReedCupboard", "ARGThoWardrobeDoor"))
+    assert not [k for k, r in kit_table.read().items() if kit_intake.opens(r)]

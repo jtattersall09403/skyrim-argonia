@@ -101,8 +101,10 @@ place of `export.py take`: [first-kit-rebuild.md](first-kit-rebuild.md).
    - A kit folder made again after a build is built with again before it is sent: the copy stops when the two differ.
 3. `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
    `newworld/sources/own/kit_statics/<namespace>.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is
-   never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a static of ours and
-   a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial "Wooden Door"
+   never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a static of ours,
+   a CONT row as a container that opens (every piece that shuts with a door or a lid: a coffer, a chest, a wardrobe, a cupboard, a
+   cabinet, a press, known by its model's last word in `kit_intake.SHUTS`; a kit's new word for one is added there before `statics`
+   runs, and each one placed gets its row by `stock.fill`), and a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial "Wooden Door"
    (`own_bases.KIT_DOOR_COPY`, as the load order's winner has it).
 
 **Everything a person walks on is solid**, the paving with the rest: the game stands a person on what is solid, so over paving without
