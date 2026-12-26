@@ -1,161 +1,160 @@
-{"base":"ArgoniaNewWorld.esm:0023A8","pos":[193351.2,176074.3,1235.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:262374"}
-{"base":"ArgoniaNewWorld.esm:0023A8","pos":[199163.1,177478.8,330.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5FFF4F"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[193438.6,166823.4,270.9],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:742126"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[194409.5,166407.4,348.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E8"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[194528.4,167061.7,383.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:62349E"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[194893.8,166671.1,418.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E1"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[195162.2,167481.8,493.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74210C"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[195341.5,166937,485.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420DA"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[195409.9,166939.2,494.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D9"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[195429.5,167633.6,533.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742108"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[195613.4,167069.1,520.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D6"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[196328.7,168073.6,425],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2E"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[196407.6,167453,472.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CC"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[196578.1,168214.3,409.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2A"}
-{"base":"ArgoniaNewWorld.esm:0023CC","pos":[196958.6,167697.5,400.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742138"}
-{"base":"ArgoniaNewWorld.esm:0023CD","pos":[195177.2,167416.7,571.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6611B9"}
+{"base":"ArgoniaNewWorld.esm:0023A8","pos":[193454.4,169262.5,480.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:519145"}
+{"base":"ArgoniaNewWorld.esm:0023A8","pos":[196387.5,169558.2,409],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:26108C"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[191708.8,167093.3,124],"by":"agent","ref":"ArgoniaNewWorld.esm:299109","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[191837.4,168356.4,310.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2AAA72"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[193085.2,166221.5,150.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F64"}
+{"base":"ArgoniaNewWorld.esm:0023CC","pos":[194528.4,167061.7,208.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:62349E"}
+{"base":"ArgoniaNewWorld.esm:0023CD","pos":[195177.2,167416.7,255.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6611B9"}
 {"base":"ArgoniaNewWorld.esm:0023D7","pos":[192209.3,166976.6,244.2],"by":"agent","why":"street","ref":"ArgoniaNewWorld.esm:3C7E40"}
-{"base":"ArgoniaNewWorld.esm:0023D7","pos":[194270.9,166963.5,336.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:34F161"}
-{"base":"ArgoniaNewWorld.esm:0023D7","pos":[194381.2,166415.1,182.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4FB1EE"}
-{"base":"ArgoniaNewWorld.esm:0023D7","pos":[196529.1,168245.9,393.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2424C1"}
-{"base":"ArgoniaNewWorld.esm:0023D7","pos":[196705.7,167582.5,407.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:341DF1"}
-{"base":"ArgoniaNewWorld.esm:0023DE","pos":[195401.3,167515.3,626.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5D53A1"}
-{"base":"ArgoniaNewWorld.esm:0023DE","pos":[198818.1,177792.3,351.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:45A634"}
-{"base":"ArgoniaNewWorld.esm:0023E0","pos":[193392.4,176552.2,1290.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:47FC6E"}
-{"base":"ArgoniaNewWorld.esm:0023E0","pos":[193594.1,176959.4,1159],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:441AC3"}
-{"base":"ArgoniaNewWorld.esm:0023E0","pos":[199289.9,177443,315.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5D8246"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[192989.2,166169,212.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420F9"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[194202.2,166967.7,353.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:74211A"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[194624,167174.1,417.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742114"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[195035.5,166722.3,438.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420DF"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[195260.2,167527.9,506.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74210B"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[195415.3,167016.9,553.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:39F6CC"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[195709.5,167758,524.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742104"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[196383.6,168076,424],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2D"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[196474.2,168123.7,426.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2C"}
-{"base":"ArgoniaNewWorld.esm:0023F8","pos":[196653.8,168246.4,400.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F35"}
-{"base":"ArgoniaNewWorld.esm:0023FC","pos":[192405.1,169639.7,1768.2],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:294BB1"}
-{"base":"ArgoniaNewWorld.esm:0023FC","pos":[193726.8,170006.4,1709.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:55C1C7"}
-{"base":"ArgoniaNewWorld.esm:0023FC","pos":[198438.2,176625.3,307.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5A5FCE"}
-{"base":"ArgoniaNewWorld.esm:002404","pos":[196773.5,167522.5,379.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:35D1C9"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[192628.4,166215,194.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420FD"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[194269.7,167024.9,339.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:742119"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[194457.3,166483.6,359.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E7"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[194944.5,167376.6,462.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74210F"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[194955.2,166728.1,427],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E0"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[195045.1,167390.9,476.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74210E"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[195288.2,166871.7,474.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420DB"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[195581.3,166991.6,514.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D7"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[195638.6,167721.9,540],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742105"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[195821.8,167839.1,522.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742102"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[196065.1,167258.5,521.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D0"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[196521,168162.3,419.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2B"}
-{"base":"ArgoniaNewWorld.esm:00240C","pos":[196756.5,167611.4,426.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213B"}
-{"base":"ArgoniaNewWorld.esm:002417","pos":[196121.2,166938.5,575.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:66E2ED"}
-{"base":"ArgoniaNewWorld.esm:002417","pos":[196675.2,174723.5,275.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:284E16"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[194270.9,166963.5,193.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:34F161"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[194381.2,166415.1,174.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4FB1EE"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[194824.6,166712.8,213.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:645665"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[195647.3,167156.1,274.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4705D0"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[196529.1,168245.9,343.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2424C1"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[196705.7,167582.5,326.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:341DF1"}
+{"base":"ArgoniaNewWorld.esm:0023DC","pos":[195760,167099.9,290.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:323CE5"}
+{"base":"ArgoniaNewWorld.esm:0023DE","pos":[199438.8,178241.7,318.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5E3DD2"}
+{"base":"ArgoniaNewWorld.esm:0023E0","pos":[196310.6,169627.9,391.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3F41FB"}
+{"base":"ArgoniaNewWorld.esm:0023E4","pos":[191984.1,168329.7,329],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3D9706"}
+{"base":"ArgoniaNewWorld.esm:0023E4","pos":[194732.7,167134.5,235.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:331F92"}
+{"base":"ArgoniaNewWorld.esm:0023E4","pos":[195420.6,168256.7,407.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3FF531"}
+{"base":"ArgoniaNewWorld.esm:0023E4","pos":[195700.6,167020.5,275.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3E1D96"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[191776.9,168417.2,310.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5D4E8B"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[192297.3,166899.3,125.1],"by":"agent","ref":"ArgoniaNewWorld.esm:741F3D","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[192335.5,166963.7,132.8],"by":"agent","ref":"ArgoniaNewWorld.esm:52FF55","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[192344.6,166882.5,125.8],"by":"agent","ref":"ArgoniaNewWorld.esm:741F3C","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[192722.8,170455.8,639],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:23BA6B"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[192747.3,170613.9,641.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4B95BC"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[193006.4,166221.3,147.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F65"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[193175,166152.6,152.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F63"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[195415.3,167016.9,249.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:39F6CC"}
+{"base":"ArgoniaNewWorld.esm:0023F8","pos":[195680.2,167092.9,268],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:45D2FE"}
+{"base":"ArgoniaNewWorld.esm:0023FC","pos":[192720.5,169772.3,533.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4AFEB2"}
+{"base":"ArgoniaNewWorld.esm:002401","pos":[196220.8,169596,414.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5E824B"}
+{"base":"ArgoniaNewWorld.esm:002404","pos":[196773.5,167522.5,313.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:35D1C9"}
+{"base":"ArgoniaNewWorld.esm:00240C","pos":[192494.1,166252.1,136.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F01"}
 {"base":"ArgoniaNewWorld.esm:002417","pos":[198921.5,178535.7,228.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:48C552"}
-{"base":"ArgoniaNewWorld.esm:00241D","pos":[195569.4,166496.5,438.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:49E388"}
+{"base":"ArgoniaNewWorld.esm:00241E","pos":[192314.6,169310.9,560],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:20A314"}
 {"base":"ArgoniaNewWorld.esm:002429","pos":[197370,166822.9,219.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5105B2"}
-{"base":"ArgoniaNewWorld.esm:002435","pos":[193299,166812.9,193.4],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:33D9EC"}
-{"base":"ArgoniaNewWorld.esm:002436","pos":[193614.5,170075.6,1785.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4AB666"}
-{"base":"ArgoniaNewWorld.esm:002452","pos":[195199.4,166960,393.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2F4A8F"}
-{"base":"ArgoniaNewWorld.esm:002459","pos":[197723,175044.2,269.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:59316B"}
-{"base":"ArgoniaNewWorld.esm:00245A","pos":[192886.8,169443.4,1772.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:38B9C3"}
-{"base":"ArgoniaNewWorld.esm:00245A","pos":[193526.7,171448.6,1836.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:41A48C"}
-{"base":"ArgoniaNewWorld.esm:00245B","pos":[192319,170283.7,1864.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:68FABE"}
-{"base":"ArgoniaNewWorld.esm:00245B","pos":[193880.9,169543,1614.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:528480"}
+{"base":"ArgoniaNewWorld.esm:00242F","pos":[192547.6,166949,117.7],"by":"agent","ref":"ArgoniaNewWorld.esm:6DF2D8","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:00242F","pos":[193191.9,169552.4,503.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4866AF"}
+{"base":"ArgoniaNewWorld.esm:00242F","pos":[193261.5,169272.4,466],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6DADFB"}
+{"base":"ArgoniaNewWorld.esm:002435","pos":[193299,166812.9,132.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:33D9EC"}
+{"base":"ArgoniaNewWorld.esm:002436","pos":[191788.3,169038.6,406.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2974C4"}
+{"base":"ArgoniaNewWorld.esm:002436","pos":[191909.3,168973.2,395.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6C6CFB"}
+{"base":"ArgoniaNewWorld.esm:002436","pos":[192778.8,169874.5,578.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6489A4"}
+{"base":"ArgoniaNewWorld.esm:002436","pos":[195353.1,168177.2,377.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:30E288"}
+{"base":"ArgoniaNewWorld.esm:002436","pos":[196383.6,171994.7,367.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3CA8B8"}
+{"base":"ArgoniaNewWorld.esm:002436","pos":[199418.4,177946.2,325.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:39587B"}
+{"base":"ArgoniaNewWorld.esm:00243C","pos":[193696.2,176258.3,509.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2EBC12"}
+{"base":"ArgoniaNewWorld.esm:00243C","pos":[193706,167679,309],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2B8171"}
+{"base":"ArgoniaNewWorld.esm:00243C","pos":[193766.6,167615,302.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4C556F"}
+{"base":"ArgoniaNewWorld.esm:00243F","pos":[193570.6,167586.3,254.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:313FAC"}
+{"base":"ArgoniaNewWorld.esm:002446","pos":[192912.4,174663.9,554.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5617D0"}
+{"base":"ArgoniaNewWorld.esm:002446","pos":[193985.9,167526.4,204.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:44096A"}
+{"base":"ArgoniaNewWorld.esm:002446","pos":[198562.5,176092.1,343],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3DD190"}
+{"base":"ArgoniaNewWorld.esm:002447","pos":[192318.3,169106.6,529],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:579C2E"}
+{"base":"ArgoniaNewWorld.esm:002447","pos":[192888.9,174500.5,679.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4B234C"}
+{"base":"ArgoniaNewWorld.esm:002447","pos":[192892.4,175823.4,737.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2067A9"}
+{"base":"ArgoniaNewWorld.esm:002452","pos":[192035,166991.7,103],"by":"agent","ref":"ArgoniaNewWorld.esm:391488","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002452","pos":[192866.2,169357.9,405.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5BAD8A"}
+{"base":"ArgoniaNewWorld.esm:002452","pos":[192965.9,169249.5,447.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6D5FC6"}
+{"base":"ArgoniaNewWorld.esm:002452","pos":[195199.4,166960,107.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2F4A8F"}
+{"base":"ArgoniaNewWorld.esm:002452","pos":[195799.9,167202.2,246.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:60DA59"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[193261.1,170167.6,629.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:557319"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[193442.5,167835.7,312.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2EE141"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[198175,177586.2,364.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:494C51"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[198870.7,177170.4,391],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4DA0A7"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[199357.8,178160.3,304.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3683A4"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[199463.5,177886.2,336.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:24FD58"}
+{"base":"ArgoniaNewWorld.esm:002459","pos":[207235.6,177706.9,145.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:38FA82"}
+{"base":"ArgoniaNewWorld.esm:00245A","pos":[195242.3,170464.2,545.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6F9D97"}
+{"base":"ArgoniaNewWorld.esm:00245B","pos":[195299.5,167691.3,282.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5B1A7B"}
+{"base":"ArgoniaNewWorld.esm:00245B","pos":[198449.7,175981.3,364.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:20A518"}
+{"base":"ArgoniaNewWorld.esm:00245B","pos":[198668.7,176503,334.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:22D030"}
+{"base":"ArgoniaNewWorld.esm:00245C","pos":[193356.2,168086.3,560.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2BE71B"}
 {"base":"ArgoniaNewWorld.esm:00245C","pos":[197252.4,166433.9,432.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:278CD9"}
-{"base":"ArgoniaNewWorld.esm:00245D","pos":[193570.8,170562.3,1833.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2ACF8B"}
-{"base":"ArgoniaNewWorld.esm:00245E","pos":[196882.9,166819.6,285.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5BEB26"}
-{"base":"ArgoniaNewWorld.esm:002460","pos":[197829.2,174518.1,250.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:62E0EA"}
-{"base":"ArgoniaNewWorld.esm:002461","pos":[195730,166509.9,367.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:42D45F"}
-{"base":"ArgoniaNewWorld.esm:002463","pos":[193927,169959.7,1674.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:49A7F3"}
-{"base":"ArgoniaNewWorld.esm:002463","pos":[196310.2,166866.2,508.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:442A77"}
-{"base":"ArgoniaNewWorld.esm:002463","pos":[198007.8,177243.4,343.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2A8C48"}
-{"base":"ArgoniaNewWorld.esm:002463","pos":[198091.4,177038,326.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:663FE5"}
-{"base":"ArgoniaNewWorld.esm:002470","pos":[192932.4,168877.3,1745.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:36AA13"}
-{"base":"ArgoniaNewWorld.esm:002470","pos":[194520.4,168667,1432.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:365DA9"}
-{"base":"ArgoniaNewWorld.esm:002474","pos":[193435.8,177090.4,1387.2],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:26EC71"}
-{"base":"ArgoniaNewWorld.esm:002474","pos":[193696.1,175924.3,834],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2BF298"}
-{"base":"ArgoniaNewWorld.esm:002475","pos":[193044.4,169710.3,1765.2],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4AD2F6"}
-{"base":"ArgoniaNewWorld.esm:002475","pos":[193062.5,170298.5,1841.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:30685E"}
-{"base":"ArgoniaNewWorld.esm:002478","pos":[195374.6,166684.5,304.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:46F77F"}
-{"base":"ArgoniaNewWorld.esm:00247E","pos":[192547.4,170693.1,1875],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4A40F4"}
-{"base":"ArgoniaNewWorld.esm:00247E","pos":[193542,176261.4,1061.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6C85DB"}
-{"base":"ArgoniaNewWorld.esm:00247E","pos":[195023.9,167423.6,527.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:245CA3"}
-{"base":"ArgoniaNewWorld.esm:002485","pos":[192269.9,170452.4,1904.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2A0A6C"}
-{"base":"Black Marsh.esm:089DB5","pos":[192898.5,169266.8,1696.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4E1B8B"}
-{"base":"Black Marsh.esm:089DB5","pos":[196541.4,166424.3,276.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4A839B"}
-{"base":"Black Marsh.esm:089DB5","pos":[196966.9,167506.6,271.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3E9CD3"}
-{"base":"Black Marsh.esm:089DB5","pos":[198529,176665.1,285.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:31588E"}
+{"base":"ArgoniaNewWorld.esm:00245C","pos":[198502.9,175103.3,544.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:38ECED"}
+{"base":"ArgoniaNewWorld.esm:00245D","pos":[192969.9,168561.7,402.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4AE9C3"}
+{"base":"ArgoniaNewWorld.esm:00245D","pos":[193468.9,176730.9,571.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:49F2BE"}
+{"base":"ArgoniaNewWorld.esm:00245D","pos":[194723.5,166460.4,194.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:52CB62"}
+{"base":"ArgoniaNewWorld.esm:00245D","pos":[198728.2,175947,425.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4FE879"}
+{"base":"ArgoniaNewWorld.esm:00245E","pos":[192689.3,170307.4,603.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:35F3C3"}
+{"base":"ArgoniaNewWorld.esm:00245E","pos":[193653.1,168535.9,359.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5635F3"}
+{"base":"ArgoniaNewWorld.esm:00245E","pos":[195995.3,166744.5,215.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5CCB3F"}
+{"base":"ArgoniaNewWorld.esm:00245E","pos":[196882.9,166819.6,243.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5BEB26"}
+{"base":"ArgoniaNewWorld.esm:002460","pos":[192673.4,167671.3,219.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5E8B56"}
+{"base":"ArgoniaNewWorld.esm:002460","pos":[193648.9,167791.4,267.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:38D40D"}
+{"base":"ArgoniaNewWorld.esm:002460","pos":[198085.2,175385.6,314.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:64179B"}
+{"base":"ArgoniaNewWorld.esm:002462","pos":[191896.8,169058.9,461.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4391E0"}
+{"base":"ArgoniaNewWorld.esm:002462","pos":[192073,169200.1,505.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:339487"}
+{"base":"ArgoniaNewWorld.esm:002462","pos":[192225.6,168369.9,366.2],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:47F7A3"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[192047.7,168409.9,346.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6752DB"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[192775,169959.7,607.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2C1FE6"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[192778.9,169338.1,513.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:398FBE"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[195416.2,168141.2,390.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6B4EE9"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[196258.9,171933.2,402.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3C3CD6"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[196447,171815.5,403.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:29458F"}
+{"base":"ArgoniaNewWorld.esm:002463","pos":[199304.6,178100.1,318.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:669D3A"}
+{"base":"ArgoniaNewWorld.esm:002466","pos":[192757.3,169153.1,472.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3D729F"}
+{"base":"ArgoniaNewWorld.esm:002466","pos":[196181.6,169156.9,417.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2C13A0"}
+{"base":"ArgoniaNewWorld.esm:002468","pos":[194816.7,171807,495.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2B1536"}
+{"base":"ArgoniaNewWorld.esm:002469","pos":[192552.4,170924.3,650.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2BBBD4"}
+{"base":"ArgoniaNewWorld.esm:002469","pos":[194815.7,166610.8,178],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:37AD56"}
+{"base":"ArgoniaNewWorld.esm:002469","pos":[195332.9,169256.3,467.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:387123"}
+{"base":"ArgoniaNewWorld.esm:002469","pos":[196135.2,169356.3,416.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6AD9FE"}
+{"base":"ArgoniaNewWorld.esm:00246B","pos":[192682.5,169459,505.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:213921"}
+{"base":"ArgoniaNewWorld.esm:00246B","pos":[194902.3,171824.2,494.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:65C580"}
+{"base":"ArgoniaNewWorld.esm:00246B","pos":[194970.4,166754.1,200.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4BD429"}
+{"base":"ArgoniaNewWorld.esm:00246B","pos":[195970,169392.7,431.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:67463C"}
+{"base":"ArgoniaNewWorld.esm:00246E","pos":[195307.5,168967.1,448.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:20E008"}
+{"base":"ArgoniaNewWorld.esm:00246E","pos":[195422.6,169046.2,453.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:60B4A3"}
+{"base":"ArgoniaNewWorld.esm:00246E","pos":[195465.8,168949.7,443.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:446B52"}
+{"base":"ArgoniaNewWorld.esm:00246F","pos":[192474.3,168119.7,260.6],"by":"agent","ref":"ArgoniaNewWorld.esm:5A7232","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002470","pos":[190236.6,166245.2,312.1],"by":"agent","ref":"ArgoniaNewWorld.esm:43A3E3","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002470","pos":[192439.2,165232.2,206.5],"by":"agent","ref":"ArgoniaNewWorld.esm:4CF56A","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002475","pos":[198467.5,176298.6,316.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2B3650"}
+{"base":"ArgoniaNewWorld.esm:002478","pos":[192393.5,167787,246],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:350579"}
+{"base":"ArgoniaNewWorld.esm:002478","pos":[194453.9,168601.6,403.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:401E0A"}
+{"base":"ArgoniaNewWorld.esm:002478","pos":[194474.7,169442.7,492.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2B4A98"}
+{"base":"ArgoniaNewWorld.esm:00247A","pos":[191908.3,170412.8,611.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:59FAE9"}
+{"base":"ArgoniaNewWorld.esm:00247A","pos":[195941.1,169507.5,438.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:648D8E"}
+{"base":"ArgoniaNewWorld.esm:00247A","pos":[197402.3,174081.3,241.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:33F039"}
+{"base":"ArgoniaNewWorld.esm:00247A","pos":[197647.2,174029.8,249],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:67EB6B"}
+{"base":"ArgoniaNewWorld.esm:00247A","pos":[198114.4,176089.4,328.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:6ED3A7"}
+{"base":"ArgoniaNewWorld.esm:00247E","pos":[195023.9,167423.6,215.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:245CA3"}
+{"base":"ArgoniaNewWorld.esm:002482","pos":[192359.1,174676.9,714.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:513AB4"}
+{"base":"ArgoniaNewWorld.esm:002482","pos":[194807.3,171887.7,516.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3C4295"}
+{"base":"ArgoniaNewWorld.esm:002482","pos":[195339.6,169039.8,471.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5AF344"}
+{"base":"ArgoniaNewWorld.esm:002482","pos":[195987.7,167165.4,300.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:49487C"}
+{"base":"ArgoniaNewWorld.esm:002482","pos":[196194.6,169256.8,433.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:33B701"}
+{"base":"ArgoniaNewWorld.esm:002485","pos":[191643.3,169572,508.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:59F25B"}
+{"base":"ArgoniaNewWorld.esm:002485","pos":[194054.9,171671.7,564.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:26122D"}
+{"base":"ArgoniaNewWorld.esm:002485","pos":[194104.8,168513.2,392.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:25F07D"}
+{"base":"ArgoniaNewWorld.esm:020B6E","pos":[200598,169359.8,-90.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:F6BC2E"}
+{"base":"Black Marsh.esm:089DB5","pos":[192550.6,169991.6,557.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2DFFDD"}
+{"base":"Black Marsh.esm:089DB5","pos":[196966.9,167506.6,256.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3E9CD3"}
 {"base":"Black Marsh.esm:0D85A4","pos":[198289.7,177592.3,383.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:5430C4"}
-{"base":"Black Marsh.esm:11DC57","pos":[192564.2,166216.2,191.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420FE"}
-{"base":"Black Marsh.esm:11DC57","pos":[192701.6,166204.1,198.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420FC"}
-{"base":"Black Marsh.esm:11DC57","pos":[192892.2,166182.5,207.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420FA"}
-{"base":"Black Marsh.esm:11DC57","pos":[193163.4,166165.3,226.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420F7"}
-{"base":"Black Marsh.esm:11DC57","pos":[193372.7,166812.4,259.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:742127"}
-{"base":"Black Marsh.esm:11DC57","pos":[193478,166814.4,270.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:742125"}
-{"base":"Black Marsh.esm:11DC57","pos":[194464.8,167106.5,374.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742116"}
-{"base":"Black Marsh.esm:11DC57","pos":[194547.5,167164.2,409.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742115"}
-{"base":"Black Marsh.esm:11DC57","pos":[194603.8,166533.6,381.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E5"}
-{"base":"Black Marsh.esm:11DC57","pos":[194669,166585.6,387.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E4"}
-{"base":"Black Marsh.esm:11DC57","pos":[194747.4,166610.2,399.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E3"}
-{"base":"Black Marsh.esm:11DC57","pos":[194789.5,166636.5,407.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E2"}
-{"base":"Black Marsh.esm:11DC57","pos":[194881.7,167332,455.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742110"}
-{"base":"Black Marsh.esm:11DC57","pos":[195282.7,167575.4,526.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74210A"}
-{"base":"Black Marsh.esm:11DC57","pos":[195377.1,167575.8,528.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742109"}
-{"base":"Black Marsh.esm:11DC57","pos":[195700.3,167070.2,525.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D5"}
-{"base":"Black Marsh.esm:11DC57","pos":[195904.6,167834.2,509.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742101"}
-{"base":"Black Marsh.esm:11DC57","pos":[195970.6,167902.3,495.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742100"}
-{"base":"Black Marsh.esm:11DC57","pos":[196092.4,167982.9,482.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F31"}
-{"base":"Black Marsh.esm:11DC57","pos":[196205.4,167335.4,502.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CE"}
-{"base":"Black Marsh.esm:11DC57","pos":[196248.5,167381.4,495.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CD"}
-{"base":"Black Marsh.esm:11DC57","pos":[196545.2,167507.2,434.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CA"}
-{"base":"Black Marsh.esm:11DC57","pos":[196673.9,167584.6,428.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213C"}
-{"base":"Black Marsh.esm:11DC57","pos":[196798.6,167652.2,420.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213A"}
+{"base":"Black Marsh.esm:11DC57","pos":[191951.6,167056.8,129],"by":"agent","ref":"ArgoniaNewWorld.esm:741F41","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"Black Marsh.esm:11DC57","pos":[192026.5,167045.6,128.9],"by":"agent","ref":"ArgoniaNewWorld.esm:741F40","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"Black Marsh.esm:11DC57","pos":[192575.7,166244.5,137.7],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F6A"}
+{"base":"Black Marsh.esm:11DC57","pos":[192635.1,166218.9,138.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F69"}
+{"base":"Black Marsh.esm:11DC57","pos":[192713.8,166217,138.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F68"}
+{"base":"Black Marsh.esm:11DC57","pos":[192810.9,166199.5,139.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F67"}
+{"base":"Black Marsh.esm:155105","pos":[191895.5,167128,129],"by":"agent","ref":"ArgoniaNewWorld.esm:741F42","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"Black Marsh.esm:155105","pos":[192084.2,167000,124.9],"by":"agent","ref":"ArgoniaNewWorld.esm:741F3F","why":"street (its plant placed again by the world: this one now stands in the spot)"}
 {"base":"Black Marsh.esm:155105","pos":[192190.1,166911.3,171.2],"by":"agent","why":"street","ref":"ArgoniaNewWorld.esm:7420A6"}
-{"base":"Black Marsh.esm:155105","pos":[192486,166205.2,188.2],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:74206A"}
-{"base":"Black Marsh.esm:155105","pos":[192797,166166.6,204.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420FB"}
-{"base":"Black Marsh.esm:155105","pos":[193074,166174.8,218.4],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420F8"}
-{"base":"Black Marsh.esm:155105","pos":[193509.7,166852.9,291.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:742124"}
-{"base":"Black Marsh.esm:155105","pos":[194229,166337.3,327.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:7420EA"}
-{"base":"Black Marsh.esm:155105","pos":[194423.1,167072.9,359],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742117"}
-{"base":"Black Marsh.esm:155105","pos":[194519.5,166506.6,370.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E6"}
-{"base":"Black Marsh.esm:155105","pos":[194673.8,167226.2,424.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742113"}
-{"base":"Black Marsh.esm:155105","pos":[194738.1,167277.8,436.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742112"}
-{"base":"Black Marsh.esm:155105","pos":[195083.9,166763,445.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420DE"}
-{"base":"Black Marsh.esm:155105","pos":[195213.4,166852.1,462.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420DC"}
-{"base":"Black Marsh.esm:155105","pos":[195758.1,167128.2,527.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D4"}
-{"base":"Black Marsh.esm:155105","pos":[195771.1,167791,521.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742103"}
-{"base":"Black Marsh.esm:155105","pos":[195987.9,167265.7,522.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D1"}
-{"base":"Black Marsh.esm:155105","pos":[196456,167467.7,459.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CB"}
-{"base":"Black Marsh.esm:155105","pos":[196633.1,167535.4,425.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213D"}
-{"base":"Black Marsh.esm:155105","pos":[196883.9,167694.3,410.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742139"}
-{"base":"Black Marsh.esm:18B96D","pos":[193780.2,169927.9,1732.6],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4E7BCE"}
-{"base":"Black Marsh.esm:196181","pos":[192147.8,166981.3,174],"by":"agent","why":"street","ref":"ArgoniaNewWorld.esm:7420A7"}
-{"base":"Black Marsh.esm:196181","pos":[194148.5,166933.4,347.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:74211B"}
-{"base":"Black Marsh.esm:196181","pos":[194350.3,167072.7,347.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742118"}
-{"base":"Black Marsh.esm:196181","pos":[194819.6,167289.7,447.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742111"}
-{"base":"Black Marsh.esm:196181","pos":[195093.4,167438,485.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74210D"}
-{"base":"Black Marsh.esm:196181","pos":[195159.8,166786.8,454.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420DD"}
-{"base":"Black Marsh.esm:196181","pos":[195489,166969.7,503.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D8"}
-{"base":"Black Marsh.esm:196181","pos":[195519.1,167662.2,528.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742107"}
-{"base":"Black Marsh.esm:196181","pos":[195557,167714.8,550],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742106"}
-{"base":"Black Marsh.esm:196181","pos":[195831.9,167133.8,530.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D3"}
-{"base":"Black Marsh.esm:196181","pos":[195903,167204.7,527.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420D2"}
-{"base":"Black Marsh.esm:196181","pos":[196029.6,167902.9,490.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420FF"}
-{"base":"Black Marsh.esm:196181","pos":[196126.7,167296.2,514.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CF"}
-{"base":"Black Marsh.esm:196181","pos":[196145.2,168008.2,464.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F30"}
-{"base":"Black Marsh.esm:196181","pos":[196250.5,168056.5,434.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2F"}
-{"base":"Black Marsh.esm:196181","pos":[196724.3,168279.3,392],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F34"}
-{"base":"Black Marsh.esm:1961A5","pos":[192316.5,169346.8,1772.9],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:3EC4A6"}
-{"base":"Black Marsh.esm:1961A5","pos":[193778.1,169853.2,1753.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2BD035"}
-{"base":"Black Marsh.esm:1961A5","pos":[194558.2,167204.8,511.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:46AE8F"}
-{"base":"Black Marsh.esm:1961A5","pos":[196261.2,166703.8,483.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4C8B12"}
-{"base":"Black Marsh.esm:1961A5","pos":[196345.8,166679.1,471.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:479086"}
-{"base":"Black Marsh.esm:1961A5","pos":[196410.2,166867,530.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:639D03"}
-{"base":"Black Marsh.esm:1961A5","pos":[198092.1,177213.8,375],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4F1390"}
-{"base":"Skyrim.esm:07E8C2","pos":[198466.9,177760.1,405.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:FDFEFF"}
-{"base":"Skyrim.esm:0B8A65","pos":[194446.4,166444.6,190.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:63AC55"}
-{"base":"Skyrim.esm:0B8A65","pos":[194706.7,166667.9,307.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:449592"}
-{"base":"Skyrim.esm:0B8A65","pos":[195462.3,166929.7,513.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6FAF6D"}
+{"base":"Black Marsh.esm:155105","pos":[192225.7,166914.1,123.4],"by":"agent","ref":"ArgoniaNewWorld.esm:741F3E","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"Black Marsh.esm:155105","pos":[193378.7,166741.6,149.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:741F6B"}
+{"base":"Black Marsh.esm:18B96D","pos":[192628.2,169927.9,593.5],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:360D48"}
+{"base":"Black Marsh.esm:196181","pos":[192629.9,170635,516.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:626D53"}
+{"base":"Black Marsh.esm:196181","pos":[192925.4,166219.7,141.8],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:741F66"}
+{"base":"Black Marsh.esm:196181","pos":[193321.1,166748.3,150.5],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:741F6C"}
+{"base":"Black Marsh.esm:1961A5","pos":[191701.8,167235.9,180.9],"by":"agent","ref":"ArgoniaNewWorld.esm:4F10EB","why":"street (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"Black Marsh.esm:1961A5","pos":[191932.5,168066.8,320.2],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:2BFED3"}
+{"base":"Black Marsh.esm:1961A5","pos":[192916.5,176524.8,726.1],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:4AE097"}
+{"base":"Black Marsh.esm:1961A5","pos":[194558.2,167204.8,269.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:46AE8F"}
+{"base":"Skyrim.esm:0B8A65","pos":[192958,169345.6,505.3],"by":"draft","why":"the place lowered the ground from under it","ref":"ArgoniaNewWorld.esm:640807"}
+{"base":"Skyrim.esm:0B8A65","pos":[194446.4,166444.6,176.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:63AC55"}
+{"base":"Skyrim.esm:0B8A65","pos":[194706.7,166667.9,202.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:449592"}
+{"base":"Skyrim.esm:0B8A65","pos":[195462.3,166929.7,240.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6FAF6D"}

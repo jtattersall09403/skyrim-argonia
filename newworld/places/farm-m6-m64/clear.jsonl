@@ -1,4 +1,7 @@
 {"base":"ArgoniaNewWorld.esm:0023A8","pos":[-74306.5,160325.2,269.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:55A46D"}
+{"base":"ArgoniaNewWorld.esm:0023A8","pos":[-73351.6,157184,251],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:385629"}
+{"base":"ArgoniaNewWorld.esm:0023A8","pos":[-73230.8,158711.9,263.3],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:642C12"}
+{"base":"ArgoniaNewWorld.esm:0023A8","pos":[-73186.7,157172.4,254.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6BBC07"}
 {"base":"ArgoniaNewWorld.esm:0023C2","pos":[-77668.6,158290.6,216.4],"by":"agent","why":"stands in the farm's way to the road","ref":"ArgoniaNewWorld.esm:331973"}
 {"base":"ArgoniaNewWorld.esm:0023C2","pos":[-77472.4,158096,219.2],"by":"agent","why":"stands in the farm's way to the road","ref":"ArgoniaNewWorld.esm:5D59C6"}
 {"base":"ArgoniaNewWorld.esm:0023E0","pos":[-74403.1,160483.6,252.2],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:39A88B"}
@@ -6,10 +9,15 @@
 {"base":"ArgoniaNewWorld.esm:0023F2","pos":[-76258.5,159625.3,285.3],"by":"agent","why":"stands in the eel ditch","ref":"ArgoniaNewWorld.esm:20B336"}
 {"base":"ArgoniaNewWorld.esm:0023F6","pos":[-76309.6,159519.6,250],"by":"agent","why":"stands in the eel ditch","ref":"ArgoniaNewWorld.esm:24BC5E"}
 {"base":"ArgoniaNewWorld.esm:0023F6","pos":[-74149.9,156608,252.6],"by":"agent","why":"stands in the east field","ref":"ArgoniaNewWorld.esm:3055AA"}
+{"base":"ArgoniaNewWorld.esm:002400","pos":[-78834,162361.3,160],"by":"agent","ref":"ArgoniaNewWorld.esm:4D0027","why":"stands in the west field (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002400","pos":[-76348,162578.5,208.5],"by":"agent","ref":"ArgoniaNewWorld.esm:23A4C8","why":"stands in the west field (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002400","pos":[-74748.2,161226.9,215.7],"by":"agent","ref":"ArgoniaNewWorld.esm:5E11AD","why":"stands in the east field (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002400","pos":[-71332.5,152207.8,134],"by":"agent","ref":"ArgoniaNewWorld.esm:3FAAB3","why":"stands in the east field (its plant placed again by the world: this one now stands in the spot)"}
+{"base":"ArgoniaNewWorld.esm:002401","pos":[-73156.6,158560,251.2],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:50B921"}
+{"base":"ArgoniaNewWorld.esm:002402","pos":[-73191.6,157369.9,265.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6B1863"}
 {"base":"ArgoniaNewWorld.esm:002405","pos":[-74395,160227.9,236.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4C6D92"}
-{"base":"ArgoniaNewWorld.esm:002405","pos":[-73111,157588.6,231.3],"by":"agent","why":"stands in the east field","ref":"ArgoniaNewWorld.esm:309633"}
+{"base":"ArgoniaNewWorld.esm:002405","pos":[-73369.6,158674.4,247.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:333CC5"}
 {"base":"ArgoniaNewWorld.esm:0024D5","pos":[-77433,158286.5,228.9],"by":"agent","why":"stands in the farm's way to the road","ref":"ArgoniaNewWorld.esm:36B9E8"}
-{"base":"ArgoniaNewWorld.esm:020479","pos":[-77101.3,159304.5,264],"by":"agent","why":"stands in the west field","ref":"ArgoniaNewWorld.esm:F1FB9D"}
 {"base":"Black Marsh.esm:04E13C","pos":[-76175.2,160513.8,271.8],"by":"agent","why":"stands in the north field","ref":"ArgoniaNewWorld.esm:308E33"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-77228.8,160764.7,220.3],"by":"agent","why":"stands in the north field","ref":"ArgoniaNewWorld.esm:635564"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-77180.6,160567.4,243.8],"by":"agent","why":"stands in the north field","ref":"ArgoniaNewWorld.esm:262A04"}
