@@ -16,6 +16,7 @@ import numpy as np
 
 from . import clash
 from .borne import drawn, stood
+from .hung import frames
 from .hung import hanging as _hanging
 
 hanging = lru_cache(maxsize=None)(_hanging)
@@ -38,11 +39,11 @@ def world(r: dict) -> np.ndarray | None:
 @lru_cache(maxsize=None)
 def free(base: str) -> bool:
     """What may go into the room: a cloth or a heap, which lies as what is under it does; a cord or a chain, made fast in the roof; and what grows, its root in the
-    floor, unless it is a bunch hung up."""
+    floor, unless it is a bunch hung up. A pot's frame stands among a built hearth's stones, which `hangs` judges."""
     from tools.places import interiors
     from tools.places.draft_bundle import catalogue
     b = catalogue().get(base) or {}
-    return bool(interiors.soft(b) or re.search(r"(cord|rope|chain)\d*$", str(b.get("edid") or ""), re.I) or b.get("kind") == "plant" and base not in hanging())
+    return bool(base in {q["base"] for v in frames().values() for q in v} or interiors.soft(b) or re.search(r"(cord|rope|chain)\d*$", str(b.get("edid") or ""), re.I) or b.get("kind") == "plant" and base not in hanging())
 
 
 def built(r: dict, t: np.ndarray) -> bool:
@@ -50,7 +51,7 @@ def built(r: dict, t: np.ndarray) -> bool:
     from tools.places import layout
     from tools.places.draft_bundle import catalogue
     b = catalogue().get(r["base"]) or {}
-    return bool(layout.architecture({"kind": r.get("kind") or b.get("kind"), "edid": b.get("edid")}, t))
+    return bool(re.search(r"plank|beam|rubble", str(b.get("edid") or ""), re.I) or layout.architecture({"kind": r.get("kind") or b.get("kind"), "edid": b.get("edid")}, t))
 
 
 def faces(rows: list) -> tuple[np.ndarray, np.ndarray, list]:

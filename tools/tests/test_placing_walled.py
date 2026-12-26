@@ -12,7 +12,7 @@ from tools.places.placing.geom import box
 
 @pytest.fixture
 def room(monkeypatch):
-    shapes = {"wall": box(0.0, -3.0, 0.0, 0.1, 3.0, 3.0), "tall": np.array([[[0.05, -9, -1], [0.05, 9, -1], [0.05, 0, 9]]], float), "chest": box(-0.3, -0.3, 0.0, 0.3, 0.3, 0.6),
+    shapes = {"planks": box(-0.5, -0.1, 0.0, 0.5, 0.1, 0.2), "wall": box(0.0, -3.0, 0.0, 0.1, 3.0, 3.0), "tall": np.array([[[0.05, -9, -1], [0.05, 9, -1], [0.05, 0, 9]]], float), "chest": box(-0.3, -0.3, 0.0, 0.3, 0.3, 0.6),
               "mist": box(-5, -5, 0, 5, 5, 2), "bunch": box(-0.1, -0.1, 0, 0.1, 0.1, 0.5), "floor": box(-5, -5, -0.2, 5, 5, 0.0), "roof": box(-5, -5, 2.0, 5, 5, 2.2)}
     monkeypatch.setattr(W, "drawn", lambda b: shapes[b].reshape(-1, 3, 3) * 70)
     monkeypatch.setattr(draft_bundle, "catalogue", lambda: {b: {"edid": b, "model": ("effects/" if b == "mist" else "a/") + b, "kind": "plant" if b == "bunch" else "static"} for b in shapes})
@@ -20,7 +20,7 @@ def room(monkeypatch):
     monkeypatch.setattr(W, "hanging", lambda: {"bunch": "a bunch"})
     for f in (W.free,):
         f.cache_clear()
-    yield lambda *of: [dict(id=f"p.{b}{n}", base=b, pos=[v * 70 for v in at], **({"layout": "R"} if b in ("chest", "bunch") else {})) for n, (b, *at) in enumerate(of)]
+    yield lambda *of: [dict(id=f"p.{b}{n}", base=b, pos=[v * 70 for v in at], **({"layout": "R"} if b in ("chest", "bunch", "planks") else {})) for n, (b, *at) in enumerate(of)]
     W.free.cache_clear()
 
 
@@ -41,6 +41,10 @@ def test_mist_is_no_wall_and_a_bunch_hangs_by_its_top(room):
     assert through(room(("floor", 0, 0, 0), ("mist", 0, 0, 0), ("chest", 0, 0, 0))) == []
     assert through(room(("roof", 0, 0, 0), ("bunch", 0, 0, 1.58))) == []
     assert through(room(("roof", 0, 0, 0), ("bunch", 0, 0, 1.75))) == ["p.bunch1"]
+
+
+def test_a_fallen_plank_is_of_the_wreck_and_lies_in_its_walls(room):
+    assert through(room(("wall", 0, 0, 0), ("planks", 0, 0, 1))) == []
 
 
 def test_only_the_room_at_fault_is_placed_again(tmp_path, monkeypatch):
