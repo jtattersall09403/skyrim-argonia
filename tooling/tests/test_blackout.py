@@ -304,7 +304,7 @@ def test_the_full_update_builds_every_game_file_and_skips_only_checks():
     i = rb.index('if [ -n "${READY_BUILD_ONLY:-}" ]'); part = rb[i:rb.index("while :; do", i)]
     assert "copyable.json" not in part.replace("copyable.json and ready.json are never", "") and "mark " not in part
     pd = (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
-    for built in ("plugin.sh build", "markers-esp", "plugin.sh scenes", "plugin.sh quests", "faces build", "faces whole",
+    for built in ("plugin.sh build", "markers-esp", "plugin.sh scenes", "plugin.sh quests", "faces build --whole", "faces store",
                   "hist_states build", "banners build", "signs build", "still build", "menus build", "seal_make"):
         assert built in pd
     for checked in ("map markers check", "quests against the built places", "quests held to the proven set", "deploy faults", "borders",

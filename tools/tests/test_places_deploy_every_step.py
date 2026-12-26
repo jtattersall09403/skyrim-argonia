@@ -82,8 +82,8 @@ def test_a_step_is_keyed_by_the_place_tools_it_really_imported(tmp_path):
 
 
 def test_the_made_files_checks_run_again_only_when_what_they_read_moved():
-    """2026-12-08: the faces (50 s), the banners' check (68 s) and the signs' check (44 s) ran on every run though
-    nothing they read had changed."""
-    for name in ("faces", "banners", "signs"):
+    """2026-12-08: the banners' check (68 s) and the signs' check (44 s) ran on every run though nothing they read had
+    changed. The faces have no key: each is made once, and their pass takes about a second (test_faces.py)."""
+    for name in ("banners", "signs"):
         assert f"key_fresh {name} " in SRC
-    assert 'cp "$KEY_DIR/faces.json" "$stg/faces.json"' in SRC   # the kept faces count still goes into the game files
+    assert 'faces build --whole "$stg/faces.json"' in SRC   # the faces count goes into the game files
