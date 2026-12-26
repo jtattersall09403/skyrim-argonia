@@ -20,8 +20,10 @@ there, and the run lays those first. A piece the table lacks is measured and add
 
 - Write to the brief's counts, which are a tenth over Skyrim's middle, since a piece or two of any list finds no place. Its lights, its fire and its pot come
   by their own steps and are not in the count.
-- Look at the room as you write: in the kit's checkout `python kits/core/furnish/check.py <room folder> --plan <plan.png>` poses every row in seconds and draws the plan with what
-  meets what. The run nudges small overlaps clear by itself; a row the check finds no wall or floor for wants another wall now, before a run.
+- Look at the room as you write: in the kit's checkout `python kits/core/furnish/check.py <room folder> --plan <plan.png>` poses every row, draws the plan with the
+  floor that is left free, and says what meets what (seconds for a home, a minute or more for a hall). Cure in the list what it finds no wall or floor for, what is placed by such a
+  thing, and what stands more than a hand into another; the run moves the rest clear by itself. Of what it does not know as a piece, `lists` is the judge: our own words are not all in its table.
+- A list written over an older one has rows for the same spot twice. Each spot has one.
 - A seat is `at` its table or bench and faces it. At a wide work bench it wants a `gap`, or is a chair: a stool drawn up to a deep top meets it.
 - A kind the room does without: `"without": {"bed": "he sleeps over the shop"}` (`floor` and `walls` too, for a room whose shape leaves no more).
 - `left_free` is for a wall or a spot and its reason (what the room is known by, a founder's plaque), never for a room.

@@ -11,7 +11,7 @@ of it by code, and a room is right at its first placing. Nothing is placed by ha
     python -m tools.places furnish <place> [--from <the builder's folder of room folders>] [--write "<why>"]
 
 The command goes through its steps in order and keeps each under what it read. Where a step wants something of its author it stops, and its last
-line, `NEXT:`, is the one thing to do; do it and give the same command again. It ends at a place whose rooms and streets are at Skyrim's figure.
+line, `NEXT:`, is the one thing to do; do it and give the same command again. (`python` in these skills is `~/.argonia/venv/bin/python`, in the kit's checkout too.) It ends at a place whose rooms and streets are at Skyrim's figure.
 
 Step 9b of the place path ([place-system](../place-system/SKILL.md)). This skill owns the rooms and the command; the streets and spaces it
 also fills are written as [place-grounds](../place-grounds/SKILL.md) says. It relies on, and never repeats:
@@ -71,7 +71,7 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
 6. **The count** (`count`) measures the rooms again and states the place's `furnishing`: the share of its rooms at nine tenths of Skyrim's middle. A room under
    it is told what to add. A room at it is finished and is left alone.
 7. **The streets and spaces** (`ground`, `streets`, `view`): one list for the whole place, one run, one measure
-   ([place-grounds](../place-grounds/SKILL.md), Placing); the place's `dressing` is stated. In a place that is no kit's they are dressed as that skill says, by hand.
+   ([place-grounds](../place-grounds/SKILL.md), Placing); the place's `dressing` is stated. A place no kit built says its spaces first, in its `yards.json`.
 8. **Check and commit** (`check`): `check_my_place` on what changed, and each builder's list pushed, as it was placed, to its city's branch of the kit's
    repository, so that the next run starts from it. Commit by path the place's files, its stock, `newworld/sources/furnish/<place>` and its figures, together; land.
 9. **The sample, once, at the end** (`sample`, `read`): one room in eight and one street or space in eight, at least three of each, drawn by the place's name, a room
@@ -86,6 +86,7 @@ worktree is not rebased: the step then says `changed while it ran` and is run ag
 |---|---|
 | some rooms alone | `furnish <place> --rooms A,B` (no sample) |
 | the rooms or the streets alone | `--part rooms`, `--part streets` |
+| the lists read, and nothing placed yet | `--only targets`, then `--only lists` till it passes |
 | to see what would come out, nothing written | `--dry` |
 | one step again | `--step <step>` and what follows it; `--only <step>` that one |
 | why a room is short | `python -m tools.places.placing why <place> <Room>` |

@@ -12,7 +12,7 @@ Every thing is put in position as the owner's city kit places: said by its relat
 ## Dressing the outdoors
 
 The outdoor half of "furnish and dress <place>" ([place-interiors](../place-interiors/SKILL.md), Furnish a place, step 7): the same plan, the same command, the same
-sample at the end, the same rules for how a thing is set ([setting things](../place-interiors/references/setting-things.md)). One list holds every street and space of a kit-built place, and one
+sample at the end, the same rules for how a thing is set ([setting things](../place-interiors/references/setting-things.md)). One list holds every street and space of a place, and one
 run fills them. A space its builder handed over with its own `furnish.json` is placed from that
 ([from its builder's furniture](../place-interiors/references/from-its-builders-furniture.md)); what stands in the city's own models is known to the run and never placed again.
 
@@ -22,8 +22,8 @@ run fills them. A space its builder handed over with its own `furnish.json` is p
 asks of each what it is for, who uses it and when, what stands there for that (stalls, benches, a well, crates of a trade, a cart, a boat), and what frames it
 (walls, trees, the seams of what is built). It gives a spot, left free, to each person and thing a quest stands there, to the law's labour with its bedroll and
 to where it lets a person go (`place-law`), to a meal at midday and seats in the evening, and to each ride that leaves from it. A kit-built place's spaces and
-their uses are the kit's (its zones, `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them. A place that is no kit's is dressed
-space by space from the same plan with the hand's verbs (`place-look`, Placing a thing).
+their uses are the kit's (its zones, `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them. A place no kit built says its spaces in
+`newworld/places/<place>/yards.json`, in the form of [spaces for dressing](../../../docs/design/spaces-for-dressing.md), and is then dressed by the same list and run.
 
 **Covered and open-sided spaces** (an arcade, an open-sided hall or room, a porch, a market stall under its awning) are a kind of space of their own, each with its own
 row. Under the cover it is planned as a room: who uses it, its groups along the back wall and round the posts, its light, what hangs from the
@@ -39,13 +39,14 @@ The list is `newworld/places/<place>/outdoors.json`; Gideon's is the model. No r
 row is owed.
 
 1. **A row for all of the ground.** `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
-   trades on it; the kit's zones are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
+   trades on it; the kit's zones, or the spaces of `yards.json`, are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
    No ground is bare by its use: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
 2. **`why`**, from [how Skyrim's streets are dressed](references/skyrims-streets.md) and its people: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
 3. **`defaults`**: the `palette` (the city's own pieces by word, `tools/places/placing/palettes_outdoors.json`), `"fronts": true` and the `growth`.
 4. **`growth` fills the view.** Most of the dressing seen in a Skyrim street is plants: trees in courts and at a pavement's edge, creepers on blank walls and piers, ferns
    at a wall's foot. It is said for the whole place and changed in a row where a space differs: `climb` (share of blank wall
-   grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is). Its kinds are the
+   grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is; ground where nothing climbs or nothing
+   grows at a wall's foot says 0 and the reason). Its kinds are the
    region's own in the palette, with sizes that suit a street. The run never grows one across a window, a lamp or a doorway, in a way or under a roof. A burial ground is planted at its
    graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
 5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
@@ -54,7 +55,7 @@ row is owed.
    things only they would have. A set in over a fifth of the spaces is told, and is replaced by particular ones. `"cargo@crate stack"` stands on the kit's
    pitch of that role. A stall says its `holder`, and its goods are what the traders' list says that person sells. A counter the kit built itself is
    said under `standing` (`{role: ref id}`), and goods are laid on it. In a small open court, goods go where people come in and work, not all into its one dark corner; a narrow pier
-   is dressed along one side.
+   is dressed along one side. Where a space has little wall, what stands against walls goes to its edge by itself.
 6. **House fronts are not listed.** `fronts` finds each house whose door opens on the space and who lives there,
    and `fronts.json` gives what a trade leaves at its door; about half of the other houses have one set and half
    have none, as in Skyrim's own cities (`newworld/sources/life/skyrim_fronts.json`). A trade it does not know
