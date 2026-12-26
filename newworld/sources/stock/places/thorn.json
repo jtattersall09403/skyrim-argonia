@@ -12637,14 +12637,6 @@
    "why": "laid out by the furnishing run: household"
   },
   {
-   "id": "LAY460C689921PLACE",
-   "space": "Canal23Stilt",
-   "item": "Skyrim.esm:01B022",
-   "count": 1,
-   "owner_faction": "thorn.household.Canal23Stilt",
-   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
-  },
-  {
    "id": "LAY50E0B100CEPLACE",
    "space": "Canal23Stilt",
    "item": "Skyrim.esm:0CF8B1",
@@ -12667,6 +12659,14 @@
    "count": 1,
    "owner_faction": "thorn.household.Canal23Stilt",
    "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY460C689921PLACE",
+   "space": "Canal23Stilt",
+   "item": "Skyrim.esm:01B022",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
   },
   {
    "id": "LAY0194149C3CPLACE",
@@ -13093,28 +13093,12 @@
    "why": "laid out by the furnishing run: House Cardruhn. Here: a letter closed with the house's wax, a silver jug from the old country and an invoice"
   },
   {
-   "id": "LAY3BF2D56293PLACE",
-   "space": "ConclaveOne",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
-   "why": "laid out by the furnishing run: samples for a buyer to look at"
-  },
-  {
    "id": "LAY8486BEE421PLACE",
    "space": "ConclaveOne",
    "item": "Skyrim.esm:0A26FD",
    "count": 1,
    "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
    "why": "laid out by the furnishing run: scrolls and gems"
-  },
-  {
-   "id": "LAY9083796DAAPLACE",
-   "space": "ConclaveOne",
-   "item": "Skyrim.esm:0965A3",
-   "count": 1,
-   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
-   "why": "laid out by the furnishing run: samples for a buyer to look at"
   },
   {
    "id": "LAY9D0D88D458PLACE",
@@ -13205,20 +13189,20 @@
    "why": "laid out by the furnishing run: tools below, work begun on top. Here: a ledger that skips a week, a silver spoon wrapped in leather and a bucket with a rope handle"
   },
   {
-   "id": "LAYDFFC67208EPLACE",
-   "space": "HideStore",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_faction": "thorn.household.HideStore",
-   "why": "laid out by the furnishing run: stores"
-  },
-  {
    "id": "LAYF0B2BB468DPLACE",
    "space": "HideStore",
    "item": "Skyrim.esm:05ACE3",
    "count": 1,
    "owner_faction": "thorn.household.HideStore",
    "why": "laid out by the furnishing run: tools below, work begun on top. Here: a ledger that skips a week, a silver spoon wrapped in leather and a bucket with a rope handle"
+  },
+  {
+   "id": "LAYDFFC67208EPLACE",
+   "space": "HideStore",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "thorn.household.HideStore",
+   "why": "laid out by the furnishing run: stores"
   },
   {
    "id": "LAY03BEA5254CPLACE",
@@ -13341,20 +13325,20 @@
    "why": "laid out by the furnishing run: letters are written here when the house is quiet. Here: a small lamp, a glove and an amber drop"
   },
   {
-   "id": "LAYC2548A90B1PLACE",
-   "space": "OldKeep",
-   "item": "Skyrim.esm:0CF8B1",
-   "count": 1,
-   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
-   "why": "laid out by the furnishing run: bottles in straw. Here: a saw and gloves"
-  },
-  {
    "id": "LAYD7C85A8A76PLACE",
    "space": "OldKeep",
    "item": "Skyrim.esm:01397E",
    "count": 1,
    "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
    "why": "laid out by the furnishing run: bounties are paid here. Here: a report with a boot print on it, a dagger marked as evidence and a register"
+  },
+  {
+   "id": "LAYC2548A90B1PLACE",
+   "space": "OldKeep",
+   "item": "Skyrim.esm:0CF8B1",
+   "count": 1,
+   "owner_person": "thorn.QHNMYWVNKQZNTSB62QHZJF4726",
+   "why": "laid out by the furnishing run: bottles in straw. Here: a saw and gloves"
   },
   {
    "id": "LAY27A2A40FA4PLACE",
@@ -14011,6 +13995,14 @@
    "count": 1,
    "owner_faction": "thorn.town",
    "why": "laid out by the furnishing run: small things in daily use. Here: a bucket of bark, a hat against the drips and a lump of wax"
+  },
+  {
+   "id": "LAYACB7BB8BF1PLACE",
+   "space": "Riana",
+   "item": "Skyrim.esm:01B236",
+   "count": 1,
+   "owner_person": "thorn.W8X536EFRXQQT2C34JBW5ZBNMT",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
   },
   {
    "id": "LAYE4BC69823BPLACE",
@@ -15427,6 +15419,22 @@
    "count": 1,
    "owner_person": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
    "why": "laid out by the furnishing run: with stall-6-goods"
+  },
+  {
+   "id": "LAY3BF2D56293PLACE",
+   "space": "ConclaveOne",
+   "item": "Skyrim.esm:0965A3",
+   "count": 1,
+   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
+   "why": "laid out by the furnishing run: samples for a buyer to look at"
+  },
+  {
+   "id": "LAY9083796DAAPLACE",
+   "space": "ConclaveOne",
+   "item": "Skyrim.esm:0965A3",
+   "count": 1,
+   "owner_person": "thorn.Y2NSV6RCW59B2ZHFVS58RQ395A",
+   "why": "laid out by the furnishing run: samples for a buyer to look at"
   }
  ],
  "possessions": [
