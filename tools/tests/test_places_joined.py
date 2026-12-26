@@ -144,9 +144,10 @@ def test_a_joined_thing_is_checked_by_the_model_its_own_row_names(tmp_path, monk
     (d / "refs.jsonl").write_text(json.dumps({"id": "p.TENT", "base": "Tents.esp:000001"}) + "\n")
     monkeypatch.setattr(J, "load", dict)
     monkeypatch.setattr(io, "catalogue_bases", lambda b: {x: {"model": "tents/tent.nif"} for x in b})
-    things = [{"id": "p.TENT", "model": "meshes/argonia/joined/c587ea7f8067.nif"}, {"id": "p.WALL", "model": "meshes/argonia/fort/wall.nif"}]
+    things = [{"id": "p.TENT", "base": "ArgoniaPlaces.esp:000123", "model": "meshes/argonia/joined/c587ea7f8067.nif"}, {"id": "p.WALL", "model": "meshes/argonia/fort/wall.nif"}]
     joined.own_models(things, tmp_path)
     assert [t["model"] for t in things] == ["tents/tent.nif", "meshes/argonia/fort/wall.nif"]
+    assert things[0]["base"] == "Tents.esp:000001"        # a rule on a pair of bases (a cooking stone under its pot) knows it too
 
 
 def test_a_view_is_held_to_skyrims_heaviest_city_and_a_place_already_over_it_only_to_itself(tmp_path, monkeypatch, capsys):

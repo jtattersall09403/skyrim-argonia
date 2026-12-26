@@ -201,7 +201,8 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
 
 def own_models(things: list[dict], pdir: Path) -> None:
     """A thing drawn in a square is built on a collision-only copy that no drawn model stands beside: each such thing of a
-    read-back takes the model its own row in the place's files names, the one the draft check reads (changed in place)."""
+    read-back takes the base and the model its own row in the place's files gives, the ones the draft check reads, so that
+    a rule on a pair of bases (a cooking stone under its pot) knows it in both (changed in place)."""
     from tools.places.build import jsonl
     from tools.places.draft.io import catalogue_bases
     mine = [t for t in things if str(t.get("model") or "").replace("\\", "/").lower().removeprefix("meshes/").startswith(HOME.lower() + "/")
@@ -214,4 +215,4 @@ def own_models(things: list[dict], pdir: Path) -> None:
     for t in mine:
         b = base.get(t["id"])
         if model := (table.get(b) or rows.get(b) or {}).get("model"):
-            t["model"] = model
+            t["model"], t["base"] = model, b
