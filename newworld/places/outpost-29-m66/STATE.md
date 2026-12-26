@@ -26,5 +26,5 @@ the Archwardens' banner on the outer west rail of the house; the furniture of th
 **Kit commit.** 4f749799. The kit's later commits change here only the hedge's closed faces, its cost and its far models, so it
 is not taken again.
 
-**Last check (26 December).** People 29 of 29 spots on the walking mesh, `life check` 0 faults, outdoor spaces 3 of 3 at
+**Last check (26 December).** Whole draft check PASS, people 29 of 29 spots on the walking mesh, `life check` 0 faults, outdoor spaces 3 of 3 at
 Skyrim's figure, the land under Coldbrine's stair cured. The hedge's top is even from afar, and there is no wet band at the water.

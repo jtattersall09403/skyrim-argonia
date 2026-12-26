@@ -21,9 +21,9 @@
   },
   "outside": {
    "pct": 90,
-   "why": "stands whole at the kit's last models",
-   "at": "2026-12-26T04:31:47Z",
-   "since": "2026-12-26T04:31:47Z"
+   "why": "stands whole at the kit's models",
+   "at": "2026-12-26T06:29:02Z",
+   "since": "2026-12-26T06:29:02Z"
   },
   "rooms": {
    "pct": 90,
@@ -33,9 +33,9 @@
   },
   "furnishing": {
    "pct": 100,
-   "why": "4 of 4 rooms done against the middle of Skyrim's of their kind (placing.density)",
-   "at": "2026-12-26T05:11:24Z",
-   "since": "2026-12-26T05:11:24Z"
+   "why": "4 of 4 rooms done",
+   "at": "2026-12-26T06:29:04Z",
+   "since": "2026-12-26T06:29:04Z"
   },
   "stock": {
    "pct": 100,
@@ -51,9 +51,9 @@
   },
   "ground": {
    "pct": 100,
-   "why": "14 land cells, 0 clashes (fast check 03:06Z)",
-   "at": "2026-12-26T04:31:48Z",
-   "since": "2026-12-26T04:31:48Z"
+   "why": "land check PASS (05:52Z)",
+   "at": "2026-12-26T06:29:03Z",
+   "since": "2026-12-26T06:29:03Z"
   },
   "records": {
    "pct": 100,
@@ -62,10 +62,10 @@
    "since": "2026-12-25T16:10:56Z"
   },
   "build": {
-   "pct": 99,
-   "why": "whole check PASS; its last 3 findings cured and checked (two empty barrels, ground dug out under the headframe), the build on the last files running",
-   "at": "2026-12-26T05:51:18Z",
-   "since": "2026-12-26T05:51:18Z"
+   "pct": 100,
+   "why": "whole draft check PASS, 0 findings (06:25Z)",
+   "at": "2026-12-26T06:29:12Z",
+   "since": "2026-12-26T06:29:12Z"
   },
   "services": {
    "none": true,
@@ -87,9 +87,9 @@
   },
   "routines": {
    "pct": 100,
-   "why": "74 of 74 spots; the mine's face opened, proven on the room's own walking mesh",
-   "at": "2026-12-26T04:54:54Z",
-   "since": "2026-12-26T04:54:54Z"
+   "why": "74 of 74 spots on the built mesh (06:29Z)",
+   "at": "2026-12-26T06:44:48Z",
+   "since": "2026-12-26T06:44:48Z"
   },
   "life": {
    "pct": 100,
@@ -99,11 +99,11 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "9 of 9 streets and spaces",
-   "at": "2026-12-26T06:12:50Z",
-   "since": "2026-12-26T06:12:50Z"
+   "why": "9 of 9 spaces, barest 31% blank against 33%",
+   "at": "2026-12-26T06:29:04Z",
+   "since": "2026-12-26T06:29:04Z"
   }
  },
- "at": "2026-12-26T06:12:50Z",
- "by": "the outdoor dressing owner"
+ "at": "2026-12-26T06:44:48Z",
+ "by": "coldbrine"
 }

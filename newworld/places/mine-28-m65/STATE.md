@@ -23,3 +23,4 @@
 
 ## Measured
 - Rooms: 4 of 4 at 90 per cent or over of the middle of their kind in Skyrim. Outdoor spaces: 9 of 9.
+- Whole draft check PASS with nothing of main's, people 74 of 74 spots on the walking mesh, `life check` 0 faults (26 December).

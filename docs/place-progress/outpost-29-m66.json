@@ -21,9 +21,9 @@
   },
   "outside": {
    "pct": 90,
-   "why": "the hedge, bridge and wardens' house stand whole; left at 90 in STATE.md",
-   "at": "2026-12-26T03:51:33Z",
-   "since": "2026-12-26T03:51:33Z"
+   "why": "stands whole at the kit's models",
+   "at": "2026-12-26T06:29:03Z",
+   "since": "2026-12-26T06:29:03Z"
   },
   "rooms": {
    "pct": 90,
@@ -34,7 +34,7 @@
   "furnishing": {
    "pct": 90,
    "why": "the one house in one run, borne and hangs at 0",
-   "at": "2026-12-26T03:51:34Z",
+   "at": "2026-12-26T06:29:05Z",
    "since": "2026-12-26T03:51:34Z"
   },
   "stock": {
@@ -51,9 +51,9 @@
   },
   "ground": {
    "pct": 100,
-   "why": "land patch cured and landed 037be310be; fast draft check PASS",
-   "at": "2026-12-26T02:59:00Z",
-   "since": "2026-12-26T02:59:00Z"
+   "why": "land check PASS (05:52Z)",
+   "at": "2026-12-26T06:29:04Z",
+   "since": "2026-12-26T06:29:04Z"
   },
   "records": {
    "pct": 100,
@@ -63,9 +63,9 @@
   },
   "build": {
    "pct": 100,
-   "why": "built 03:53Z, walking mesh made, 29 of 29 spots on it; whole check follows",
-   "at": "2026-12-26T04:31:48Z",
-   "since": "2026-12-26T04:31:48Z"
+   "why": "whole draft check PASS, 0 findings (06:44Z)",
+   "at": "2026-12-26T06:44:47Z",
+   "since": "2026-12-26T06:44:47Z"
   },
   "services": {
    "none": true,
@@ -87,9 +87,9 @@
   },
   "routines": {
    "pct": 100,
-   "why": "29 of 29 spots on the mesh (04:25Z)",
-   "at": "2026-12-26T04:31:48Z",
-   "since": "2026-12-26T04:31:48Z"
+   "why": "29 of 29 spots on the mesh",
+   "at": "2026-12-26T06:29:05Z",
+   "since": "2026-12-26T06:29:05Z"
   },
   "life": {
    "pct": 100,
@@ -99,11 +99,11 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "3 of 3 spaces (02:15Z)",
-   "at": "2026-12-26T04:31:49Z",
-   "since": "2026-12-26T04:31:49Z"
+   "why": "3 of 3 spaces",
+   "at": "2026-12-26T06:29:05Z",
+   "since": "2026-12-26T06:29:05Z"
   }
  },
- "at": "2026-12-26T04:31:49Z",
+ "at": "2026-12-26T06:44:47Z",
  "by": "coldbrine"
 }

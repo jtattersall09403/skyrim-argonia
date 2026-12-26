@@ -139,8 +139,8 @@ city.
 
 1. **The water's edge.** `python -m tools.places.kit_banks <places> --shore --write` draws every stretch of shore that is rougher than 95
    in 100 of Skyrim's own along a smooth line: the bank comes down to it and the bed beside it shelves, no vertex crosses the water, and the
-   Every place's pieces on the shared cells are seen, so name the place whose file writes the cell; water in a pit or a pool is no shore.
    ground within 256 units of the kit's walls and of our own pieces' feet stands.
+   Every place's pieces on the shared cells are seen, so name the place whose file writes the cell; water in a pit or a pool is no shore.
 2. **The run.** `python -m tools.places.kit_banks <places> --write` lowers such a hill to a bank rising from the shore at Skyrim's
    pitch, never under water, within 256 units of a piece, or upwards. It wears down the crests at the water (one vertex or a thin dyke over
    its neighbours), which a player sees as shards with their paint drawn out in streaks. A strip one or two vertices wide between two
