@@ -62,6 +62,7 @@
 {"place_id":"thorn","container_space_id":"Ulvarys","ref_id":"LAY618CD8351FPLACE","name":"Chest Key","holder_person_id":"thorn.FPT6TNZV2EVWDJP8KMYRNQH96N","why":"it is their own chest"}
 {"place_id":"thorn","container_space_id":"Ulvarys","ref_id":"LAYCB6D77916APLACE","name":"Strongbox Key","holder_person_id":"thorn.FPT6TNZV2EVWDJP8KMYRNQH96N","why":"it is their own chest"}
 {"place_id":"thorn","container_space_id":"Vicecanons","ref_id":"LAY33E93FFBDCPLACE","name":"Strongbox Key","holder_person_id":"thorn.1RJ227HEYE8DRCBD8B8QAJ8GS4","why":"it is their own chest"}
+{"place_id":"thorn","container_space_id":"exterior","ref_id":"thorn.QHEY4B7GCD3ZJMB57WGFVDRJ0A","name":"Chest Key","holder_person_id":"thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M","why":"it is their own chest"}
 {"place_id":"tsonac","container_space_id":"ApothecaryStores","ref_id":"LAYCDDF012250PLACE","name":"Resin Store Chest Key","holder_person_id":"tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y","why":"Huzt-Nakal boils the resin and works in this store"}
 {"place_id":"tsonac","container_space_id":"CaravanHouse","ref_id":"LAY7CB55F5DACPLACE","name":"Caravan Strongbox Key","holder_person_id":"tsonac.3TRG2SYGEV16114WN2X99SBBMA","why":"Drexal-Tei owns the caravan with her partner and does its accounts in this room"}
 {"place_id":"tsonac","container_space_id":"CartStore","ref_id":"LAY0F325A7E58PLACE","name":"Harness Chest Key","holder_person_id":"tsonac.MV8RVX63EAJZQK0E5QBN24KG4M","why":"Goh-Tzamei drives the oxen and looks after their harness"}

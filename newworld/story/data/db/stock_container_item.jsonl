@@ -1729,30 +1729,191 @@
 {"place_id":"thorn","space_id":"WestForge","ref_id":"LAY42AB5789B8PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"thorn","space_id":"WestForge","ref_id":"LAY42AB5789B8PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
 {"place_id":"thorn","space_id":"WestForge","ref_id":"LAY54C06E739EPLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY026CC405B0PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY026CC405B0PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY030E8A7CC2PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0347B82C3EPLACE","item_id":"Skyrim.esm:0AE723","count":1,"why":"a draught against the road"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY05CE571D34PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY05CE571D34PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY070CC391C9PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY070CC391C9PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0B8BB37A16PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0B8BB37A16PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0E77BAD76CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0E77BAD76CPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0FDA700AFFPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY0FDA700AFFPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY10E85984B8PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":1,"why":"smoked michinitl"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY10E85984B8PLACE","item_id":"Skyrim.esm:106E1A","count":1,"why":"fish, salted down"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY1312EEBBA1PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY1312EEBBA1PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY1391DDC33DPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY1391DDC33DPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY15F219FF4BPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY15F219FF4BPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY19D9029C00PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY19D9029C00PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY20F50E4F9EPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY20F50E4F9EPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY23F40F1EDCPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY23F40F1EDCPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY26C75A4C30PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY26C75A4C30PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY2C452FCFA5PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY2C452FCFA5PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY34AF624863PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY34AF624863PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY351ADB89C9PLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord, coiled"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY38C6A12B43PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY38C6A12B43PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY390EADB937PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY390EADB937PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3C037FF8D3PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3C037FF8D3PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3CC53CC0C2PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3CC53CC0C2PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3CF9F048C6PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3CF9F048C6PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3DFB2D7DFCPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3DFB2D7DFCPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3E7DA7010CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY3E7DA7010CPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY413A05E1D9PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY427F94FE34PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY427F94FE34PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY43C24B1306PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY43C24B1306PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY466C558034PLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"put by in a jar to keep it dry"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY4C3484EAEFPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY4C3484EAEFPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4C4EE1C357PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4C4EE1C357PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4D32E75595PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4D32E75595PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4DCCFA522DPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4DCCFA522DPLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4E6424210CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY4E6424210CPLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY50034D6508PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY54A60BF200PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY54A60BF200PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY58956F7237PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY58956F7237PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5933D4B063PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5933D4B063PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5C1C31FE29PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5C1C31FE29PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5D2FA4DD1BPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5D2FA4DD1BPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5F7E023B7FPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY5F7E023B7FPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY602BC6D41FPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY602BC6D41FPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY61444759C1PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY61444759C1PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY64950B5D0EPLACE","item_id":"Skyrim.esm:0AE723","count":1,"why":"a draught against the road"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY6BAEC26B6APLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY6BAEC26B6APLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY71686498E2PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY71686498E2PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY767AE77D4APLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY767AE77D4APLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY78D609E3C8PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY78D609E3C8PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY79A11179CDPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY79A11179CDPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY7C7CE8C4A2PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY7C7CE8C4A2PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY7DEF8235B9PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY7DEF8235B9PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY7E2FCD085APLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY7E2FCD085APLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY82BA97A3A0PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY82BA97A3A0PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY8928285236PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY8928285236PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY8D692C872DPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY8D692C872DPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY8DE4E5B9CFPLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"put by in a jar to keep it dry"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY94ED3BA5A4PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY94ED3BA5A4PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY95FD952B4EPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY95FD952B4EPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY96EF3EA147PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY96EF3EA147PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY995DD29041PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY995DD29041PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9ACE94B4DBPLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"put by in a jar to keep it dry"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9E570AE7E7PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9E570AE7E7PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9EAE899087PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9EAE899087PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9F030554BEPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY9F030554BEPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA39AABDD89PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA460D5728FPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA460D5728FPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA66FFBC4FAPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA66FFBC4FAPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA690AFBE57PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYA690AFBE57PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYA8ACA310CFPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYA8ACA310CFPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYADD608E2CDPLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for the way"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYADD608E2CDPLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught against the road"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYAED317ED6BPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYAED317ED6BPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYB1CFBEC31DPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYB1CFBEC31DPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYB619BB508EPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYB619BB508EPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYBDA4043577PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYBDA4043577PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYC137FAE933PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYC137FAE933PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYC47222DC6CPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYC47222DC6CPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYC679444533PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYC679444533PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYCD49B6DAA9PLACE","item_id":"Skyrim.esm:034CDF","count":2,"why":"put by in a jar to keep it dry"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYCD748E0B7EPLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord, coiled"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYD373FFA3A6PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYD373FFA3A6PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYDE5A834878PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYDE5A834878PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYDE7BAC3140PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYDE7BAC3140PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYDF195C4B46PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYDF195C4B46PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYDF6EF1201EPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYDF6EF1201EPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE095C1D032PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE095C1D032PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE0D8DE9435PLACE","item_id":"Skyrim.esm:034CDF","count":2,"why":"put by in a jar to keep it dry"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE5841DB964PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE5841DB964PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE68882B1B1PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE68882B1B1PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE792DE06CDPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE792DE06CDPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE91A1D31A7PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYEF62D0E263PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYEF62D0E263PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYF25E5BAAC3PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYF25E5BAAC3PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYF40DA784D7PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYF40DA784D7PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYF7330B3EC0PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYF7330B3EC0PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFA5C720AE1PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFA5C720AE1PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYFB07C400DCPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYFB07C400DCPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYFBCAF09EEAPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYFBCAF09EEAPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFF19C64FD9PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFF19C64FD9PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"thorn.BAN2AW2K5BGEH5YFTAK8166GXN","item_id":"Skyrim.esm:034D22","count":2,"why":"put by in a jar to keep it dry"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalCellar","ref_id":"Skyrim.esm:067899","item_id":"King of the Murkmire.esp:394B35","count":2,"why":"Hist sap from the Unbound's store (economy note: 'jars of Hist sap are stacked by the longhouse until the cult's crews carry them on'), T2, 200 of T2's 250"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E36","item_id":"King of the Murkmire.esp:086686","count":1,"why":"a Naga scale cuirass (scale, T3) the band keeps with its pay: the Naga's own make reaches a player only from Naga bands and their camps' chests at the camp's reward band (item_material dress; items.md), here T3 (D3); with the ring 510 of T3's 700"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E36","item_id":"Skyrim.esm:0877AB","count":1,"why":"stolen goods (record: the guards' pay and stolen goods in the longhouse): a silver garnet ring taken from a traveller on the Stormhold road (history: the Naga lived off that road), T3 at the chest's tier, inside its budget beside the pay"}
