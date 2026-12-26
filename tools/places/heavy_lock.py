@@ -660,10 +660,14 @@ def _runs_s(d: Path, kind: str) -> float | None:
     return _at(longest, 0.75) if longest else None
 
 
+OVERDUE = 0.3    # of the 100 runs of 25 and 26 December 2026 that outran their kind's longest, half still had this share of their
+                 # time to go; so has one of no measured time
+
+
 def ends_first(d: Path, me: dict, head: dict, now: float) -> bool:
     """Whether this waiter, by its kind's longest measured run, will have ended before the running jobs can have made the room
     a larger waiter lacks: it then takes nothing from it. The jobs that run give their memory back in the order they are
-    due; one of no measured time, or past it, may end at any moment."""
+    due (OVERDUE)."""
     mine = _runs_s(d, me["kind"])
     if mine is None or me.get("fixed") is not None or _need(d, me) >= _need(d, head):
         return False
@@ -672,8 +676,8 @@ def ends_first(d: Path, me: dict, head: dict, now: float) -> bool:
     lack, due = _need(d, head) - tree_rss(int(head.get("pid") or 0)) - room, []
     for _, e in running:
         if not long_lived(e.get("kind")) and not holds_children(e):
-            left = (_runs_s(d, e["kind"]) or 0.0) - (now - float(e.get("t0") or now))
-            due.append((max(0.0, left), tree_rss(e["pid"]) + owed(e, d)))
+            ran = now - float(e.get("t0") or now)
+            due.append((max((_runs_s(d, e["kind"]) or 0.0) - ran, OVERDUE * ran), tree_rss(e["pid"]) + owed(e, d)))
     for left, gives in sorted(due):
         lack -= gives
         if lack <= 0:
@@ -697,10 +701,10 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return True    # seconds of one core and under the admission's half gigabyte: it never waits its turn
     if me.get("fixed") is None and brief(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
         return True    # a core-minute at most: it is gone before a longer waiter's room could be made
-    if me.get("fixed") is None and small(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
-        return True    # too little to keep any waiter's memory from it
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
+    if me.get("fixed") is None and small(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
+        return True    # too little to keep any waiter's memory from it
     # the background never waits for a class: under pressure the brake pauses it (brake_step), never a standing yield
     # (2026-12-15 14:55: the shared test's seed, needing 3.6 GB with 7.0 free, waited 1,463 s behind a 7.6 GB head)
     if q[0][0] == ticket:
@@ -1325,9 +1329,10 @@ def brief_peak(d: Path, kind: str, raw: dict | None = None) -> float | None:
 
 
 def small(d: Path, kind: str) -> bool:
-    """A kind whose measured runs hold at most STRAY: too little to keep another job's memory from it, however long it runs."""
+    """A kind whose measured runs, or its family's where it has none (first_charge), hold at most STRAY: too little to keep another
+    job's memory from it, however long it runs (`seen.py nenria`, new, 0.4 GB, waited four minutes with 5 GB available)."""
     est = admit_estimate(d, kind)
-    return est is not None and est <= STRAY
+    return (first_charge(d, kind) if est is None else est) <= STRAY
 
 
 def light(d: Path, kind: str) -> bool:

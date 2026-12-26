@@ -1013,6 +1013,8 @@ def test_a_small_job_never_waits_for_memory_owed_to_others(tmp_path, monkeypatch
     (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "big", "pid": 7, "cwd": "/x", "est": 8.1 * HL.GB, "t0": time.time() - 5}))
     assert not HL.brief(tmp_path, "projection.py --out")
     assert HL._fits(tmp_path, "projection.py --out")[0] and not HL._fits(tmp_path, "build_db")[0]
+    HL.record(tmp_path, "seen.py gideon", 0.4 * HL.GB, cores=1.0, run_s=400.0)
+    assert HL._fits(tmp_path, "seen.py nenria court")[0]                   # new, by its family's measure
     f = tmp_path / "queue" / f"1-{time.time_ns():020d}-300"
     f.write_text(json.dumps({"kind": "projection.py --out", "pid": 300, "cwd": "/x"}))
     monkeypatch.setattr(HL, "cpu_charged", lambda d: (8.2, []))
