@@ -2544,3 +2544,10 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - "Add the reminder.": the end-of-turn reminder (`tooling/tick_readings.py --hook` as the Stop hook of `.claude/settings.json`) is approved.
 - "Highwater push.": Highwater's kit session may push its finished models to `export/highwater`, now and after later fixes; his words were passed to it.
 - "Yes I will change the type. Post here when you're ready for me to, with step by step instructions": the build machine goes from m7i-flex.xlarge to m7i.xlarge by his hand; the lead posts the steps on #131 when the work is saved and the machine can be stopped.
+
+## 2026-12-26: this session's close (chat)
+
+"Built places: everywhere is 89+ now, the \"everything else\" chart is basically just waiting on everything getting on the play machine. Have the sessions polish off the last little bits then get everything on the play machine, check it's working and loading and game starts etc, give me the machine swap instructions on GitHub, then shut yourself down. Don't do any agents walks in-game this session, I'll do this round of walks myself so give me a clear easy checklist."
+
+- The agents finish the last short items; then one update of the play machine with everything; the lead checks the update worked, the game loads and starts; the machine-type steps go on issue 131; the lead stops itself.
+- No agent walks the game this session. He walks this round himself, from one clear, easy checklist the lead writes for him.
