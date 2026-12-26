@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T094020",
+ "place_id": "gideon",
+ "name": "a thing nobody could use, or in a way, goes to the nearest free place",
+ "at": "2026-12-26T09:40:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Home30","id":"LAYC580419704PLACE","call":"fault","before":{"id":"LAYC580419704PLACE","base":"ArgoniaOwn.esp:0F0024","kind":"container","pos":[189.7,-53.44,238.43],"rot":[0.0,0.0,1.57079],"scale":1.0,"layer":"place","flags":[],"layout":"Home30","seat":{"mode":"free","dz":0.0},"why":"his clothes, and a net he means to use","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T09:40:20Z"},
+  {"op":"ref.add","space":"Home30","call":"fault","ref":{"id":"LAYC580419704PLACE","base":"ArgoniaOwn.esp:0F0024","kind":"container","pos":[186.7,-53.44,238.43],"rot":[0.0,0.0,1.57079],"scale":1.0,"layer":"place","flags":[],"layout":"Home30","seat":{"mode":"free","dz":0.0},"why":"his clothes, and a net he means to use","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T09:40:20Z"}
+ ]
+}

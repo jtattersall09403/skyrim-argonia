@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-26T09:20:41Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T09:34:41Z",
+ "by": "furnish",
  "items": {
   "rooms": {
    "pct": 90,
@@ -13,8 +13,8 @@
   "furnishing": {
    "pct": 100,
    "why": "1 of 1 rooms at Skyrim's figure for their kind",
-   "at": "2026-12-26T09:20:41Z",
-   "since": "2026-12-26T09:20:41Z"
+   "at": "2026-12-26T09:34:41Z",
+   "since": "2026-12-26T09:34:41Z"
   },
   "people": {
    "pct": 100,

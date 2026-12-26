@@ -1,0 +1,16 @@
+{
+ "save_id": "agent-20261226T094037",
+ "place_id": "gideon",
+ "name": "a thing nobody could use, or in a way, goes to the nearest free place",
+ "at": "2026-12-26T09:40:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Home31","id":"LAY8E751F9E2APLACE","call":"fault","before":{"id":"LAY8E751F9E2APLACE","base":"King of the Murkmire.esp:03611A","kind":"clutter","pos":[313.06,-52.35,301.77],"rot":[0.0,0.0,2.40365],"scale":1.0,"layer":"place","flags":[],"layout":"Home31","seat":{"mode":"free","dz":0.0},"why":"one carved stone, a chisel, a rubbing on paper","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T09:40:37Z"},
+  {"op":"ref.add","space":"Home31","call":"fault","ref":{"id":"LAY8E751F9E2APLACE","base":"King of the Murkmire.esp:03611A","kind":"clutter","pos":[313.06,-34.35,301.77],"rot":[0.0,0.0,2.40365],"scale":1.0,"layer":"place","flags":[],"layout":"Home31","seat":{"mode":"free","dz":0.0},"why":"one carved stone, a chisel, a rubbing on paper","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T09:40:37Z"},
+  {"op":"ref.remove","space":"Home31","id":"LAYC93AC1EBB6PLACE","call":"fault","before":{"id":"LAYC93AC1EBB6PLACE","base":"Skyrim.esm:0C2A06","kind":"container","pos":[304.15,-38.01,238.38],"rot":[0.0,0.0,1.57079],"scale":1.0,"layer":"place","flags":[],"layout":"Home31","seat":{"mode":"free","dz":0.0},"why":"the piece he looks at","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T09:40:37Z"},
+  {"op":"ref.add","space":"Home31","call":"fault","ref":{"id":"LAYC93AC1EBB6PLACE","base":"Skyrim.esm:0C2A06","kind":"container","pos":[304.15,-20.01,238.38],"rot":[0.0,0.0,1.57079],"scale":1.0,"layer":"place","flags":[],"layout":"Home31","seat":{"mode":"free","dz":0.0},"why":"the piece he looks at","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T09:40:37Z"},
+  {"op":"ref.remove","space":"Home31","id":"LAYD3753FEE4FPLACE","call":"fault","before":{"id":"LAYD3753FEE4FPLACE","base":"Journey to Baan Malur.esp:04EF1F","kind":"clutter","pos":[300.65,-27.51,303.18],"rot":[0.0,0.0,3.72124],"scale":1.0,"layer":"place","flags":[],"layout":"Home31","seat":{"mode":"free","dz":0.0},"why":"one carved stone, a chisel, a rubbing on paper","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T09:40:37Z"},
+  {"op":"ref.add","space":"Home31","call":"fault","ref":{"id":"LAYD3753FEE4FPLACE","base":"Journey to Baan Malur.esp:04EF1F","kind":"clutter","pos":[300.65,-9.51,303.18],"rot":[0.0,0.0,3.72124],"scale":1.0,"layer":"place","flags":[],"layout":"Home31","seat":{"mode":"free","dz":0.0},"why":"one carved stone, a chisel, a rubbing on paper","tier":"AGENT_INVENTED"},"n":6,"stroke":1,"at":"2026-12-26T09:40:37Z"}
+ ]
+}

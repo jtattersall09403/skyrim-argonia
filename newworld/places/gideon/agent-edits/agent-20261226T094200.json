@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T094200",
+ "place_id": "gideon",
+ "name": "a thing nobody could use, or in a way, goes to the nearest free place",
+ "at": "2026-12-26T09:42:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Home36","id":"LAY993DEDB060PLACE","call":"fault","before":{"id":"LAY993DEDB060PLACE","base":"ArgoniaOwn.esp:0F0055","kind":"container","pos":[272.99,81.91,1.37],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Home36","seat":{"mode":"free","dz":0.0},"why":"portraits, a ring, her mother's comb; she has the key","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T09:42:00Z"},
+  {"op":"ref.add","space":"Home36","call":"fault","ref":{"id":"LAY993DEDB060PLACE","base":"ArgoniaOwn.esp:0F0055","kind":"container","pos":[278.99,81.91,1.37],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Home36","seat":{"mode":"free","dz":0.0},"why":"portraits, a ring, her mother's comb; she has the key","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T09:42:00Z"}
+ ]
+}

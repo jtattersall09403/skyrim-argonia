@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-26T09:32:44Z",
- "by": "furnish",
+ "at": "2026-12-26T09:33:47Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 94,
@@ -17,9 +17,9 @@
   },
   "furnishing": {
    "pct": 100,
-   "why": "87 of 87 rooms at Skyrim's figure for their kind",
-   "at": "2026-12-26T09:32:44Z",
-   "since": "2026-12-26T09:32:44Z"
+   "why": "87 of 87 rooms at Skyrim's figure, by the 09:32Z count in the intake lane's tree; it reaches main with that lane's landing",
+   "at": "2026-12-26T09:33:47Z",
+   "since": "2026-12-26T09:33:47Z"
   },
   "people": {
    "pct": 99,

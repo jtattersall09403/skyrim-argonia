@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T094311",
+ "place_id": "gideon",
+ "name": "a thing nobody could use, or in a way, goes to the nearest free place",
+ "at": "2026-12-26T09:43:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Home41","id":"LAYEEE70745AFPLACE","call":"fault","before":{"id":"LAYEEE70745AFPLACE","base":"ArgoniaOwn.esp:0F0055","kind":"container","pos":[241.44,-81.98,238.45],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"layout":"Home41","seat":{"mode":"free","dz":0.0},"why":"her stake for the next fight, under the clean wraps; she has the key","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T09:43:11Z"},
+  {"op":"ref.add","space":"Home41","call":"fault","ref":{"id":"LAYEEE70745AFPLACE","base":"ArgoniaOwn.esp:0F0055","kind":"container","pos":[238.44,-72.98,238.45],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"layout":"Home41","seat":{"mode":"free","dz":0.0},"why":"her stake for the next fight, under the clean wraps; she has the key","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T09:43:11Z"}
+ ]
+}

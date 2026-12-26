@@ -507,6 +507,7 @@
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:0CEE80","count":1,"why":"the fine linen dress she wove for her own wedding"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY8F6F08D044PLACE","item_id":"Skyrim.esm:034CD6","count":6,"why":"sheets for the baths, not yet paid for"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY8F6F08D044PLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"lavender to lay between the folds"}
+{"place_id":"gideon","space_id":"Lodge1","ref_id":"LAYF26AA63FF0PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"the catch"}
 {"place_id":"gideon","space_id":"Lodge2","ref_id":"LAY22429A9111PLACE","item_id":"Skyrim.esm:034CDD","count":1,"why":"the dust from his filing, which the herb sellers buy"}
 {"place_id":"gideon","space_id":"Lodge2","ref_id":"LAY22429A9111PLACE","item_id":"Skyrim.esm:0800E4","count":1,"why":"cord to try a needle's eye with"}
 {"place_id":"gideon","space_id":"Lodge2","ref_id":"LAY87CA310349PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"the catch"}
@@ -1021,10 +1022,14 @@
 {"place_id":"helstrom","space_id":"XeechLeelStrongroom","ref_id":"helstrom.COUNCILCOFFER","item_id":"Skyrim.esm:06851F","count":1,"why":"a flawless diamond the council holds against the city's levy (T5)"}
 {"place_id":"helstrom","space_id":"XeechLeelStrongroom","ref_id":"helstrom.COUNCILCOFFER","item_id":"Skyrim.esm:0877F1","count":1,"why":"a gold necklace set with a diamond, a gift to the council (T5)"}
 {"place_id":"helstrom","space_id":"exterior","ref_id":"helstrom.86CBE7ZFHVE5RE15Q94RB2FF14","item_id":"Skyrim.esm:03EADD","count":2,"why":"the levy's field dressings"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAY0125AE6FA4PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAY0125AE6FA4PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAY9089A3043FPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYA916FDFBBCPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYA916FDFBBCPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYBB72C0739EPLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"a garnet"}
-{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYE3B1D49FA9PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
-{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYE3B1D49FA9PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYFA3B33890BPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYFA3B33890BPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"LAYFCD2C9B81EPLACE","item_id":"Skyrim.esm:03133C","count":2,"why":"a bottle put by"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK006XCPLACE","item_id":"Skyrim.esm:0B91D7","count":1,"why":"a bottle of Cyrodilic brandy drawn off for the buyers to taste: the Cellar Tally's 'brandy, eleven casks' (MN06) stand as the casks beside it; one bottle keeps the barrel within T2"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK007XCPLACE","item_id":"Skyrim.esm:0D8E3F","count":4,"why":"moon sugar kept dry: the Cellar Tally's 'Moon sugar, four sacks, dry' (MN06)"}

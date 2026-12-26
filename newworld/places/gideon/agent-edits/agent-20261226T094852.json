@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T094852",
+ "place_id": "gideon",
+ "name": "a thing nobody could use, or in a way, goes to the nearest free place",
+ "at": "2026-12-26T09:48:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"SmithyShop","id":"LAY5M1THWHEE1PLACE","call":"fault","before":{"id":"LAY5M1THWHEE1PLACE","base":"Skyrim.esm:06E9C2","kind":"furniture","pos":[-125.0,150.0,2.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the smith's grindstone, by the bench where people wait on an edge","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T09:48:52Z"},
+  {"op":"ref.add","space":"SmithyShop","call":"fault","ref":{"id":"LAY5M1THWHEE1PLACE","base":"Skyrim.esm:06E9C2","kind":"furniture","pos":[-125.0,141.0,2.0],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the smith's grindstone, by the bench where people wait on an edge","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T09:48:52Z"}
+ ]
+}
