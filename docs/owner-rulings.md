@@ -2599,4 +2599,4 @@ The same day, widened beyond the world: "What I want is that stuff that's been b
 
 ## 2026-12-26: no requirement of a daytime insect or bird near an arrival spot or a way in (chat)
 
-"8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. The check that fails a place or the world for an arrival spot, a way in or a point of a walk with no day insect or bird near is taken out, with the skill lines that ask for it. Insects and birds already placed stay as they are.
+"8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. Clarified the same evening: "No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test." So the small life is still laid, by the tool and the skills' steps as before; only the test that fails a place or the world for lacking it is gone.
