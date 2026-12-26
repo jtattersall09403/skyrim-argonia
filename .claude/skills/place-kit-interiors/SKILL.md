@@ -18,7 +18,8 @@ furnished with is `place-interiors`'; a room made from a modular kit of the game
    For one it finds, `--why` gives the fewest laid things that shut the way (a table, rack or basket at a doorway or at the
    foot or head of a stair): move them along their wall or take them out, never a piece of the kit. `--join` writes the crossing
    into the place's `walk.jsonl` where a body passes a gap the walking mesh leaves open. A bed that neither frees is laid
-   somewhere else in the room. Run it again until every bed and seat is reached.
+   somewhere else in the room. Run it again until every bed and seat is reached. To see why one is shut, `kit gaps <place> <room>` gives
+   each island of the mesh and what lies between it and the next, and `kit map <place> <space> x0,y0,x1,y1 z` draws the walls at a height.
 
 ## Take the rooms in
 

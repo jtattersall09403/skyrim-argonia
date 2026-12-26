@@ -3,6 +3,7 @@ neighbour continues it), the grid's phase against the piece's origin, the grid c
 
     python3 -m tools.places.kit <mesh path>... [--module 128] [--json] [--corner x,y --heading deg]
     python3 -m tools.places.kit faces <mesh path>... [--json]   (an outdoor piece: size, tops, sides, collision; faces.py)
+    python3 -m tools.places.kit gaps|map ...                   (a room's walking islands and what lies between them; its floor and walls drawn in letters: plan.py)
         with --corner: where each piece goes with its first cell's corner there (in the room's units) and that heading,
         and the world side and plane of each opening; e.g. meshes\\dungeons\\imperial\\smallhall\\imphall2way01.nif (resolved as the game resolves it, loose then archives)
 
@@ -641,6 +642,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _main(argv: list[str]) -> int:
+    if argv[:1] in (["gaps"], ["map"]):
+        from tools.places.kit import plan
+        return plan.main(argv)
     if argv[:1] == ["faces"]:
         from tools.places.kit import faces
         return faces.main(argv)
