@@ -1,6 +1,6 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-26T07:19:39Z",
+ "at": "2026-12-26T07:21:13Z",
  "by": "people-and-talk",
  "items": {
   "rooms": {
@@ -59,10 +59,10 @@
    "since": "2026-12-23T12:00:00Z"
   },
   "build": {
-   "pct": 99,
-   "why": "26 of 27 built checks pass; the last, a bank plant between two stones, taken out and waiting for its build",
-   "at": "2026-12-26T07:19:35Z",
-   "since": "2026-12-26T04:57:20Z"
+   "pct": 100,
+   "why": "27 of 27 built checks pass",
+   "at": "2026-12-26T07:21:13Z",
+   "since": "2026-12-26T07:21:13Z"
   },
   "routines": {
    "pct": 100,
