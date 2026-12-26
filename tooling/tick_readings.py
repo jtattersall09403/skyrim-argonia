@@ -526,6 +526,23 @@ def shown(names: list[str], state: Path) -> str:
     return "\n".join(out)
 
 
+def not_woken(to: str, now: float, state: Path) -> str | None:
+    """Why an agent is not given a line: no role of roles.json holds it, it has returned, or its stored context has gone. A
+    message wakes it to read its whole context again (Ysan's, 360k three ticks running, 2026-12-26, each to say "unchanged")."""
+    import place_progress as P
+    m = AGENT_ID.search(to)
+    if not m:
+        return None
+    try:
+        held = [w for w in json.loads((state / P.ROLES.name).read_text()).values() if m.group() in w]
+    except (OSError, ValueError):
+        held = []
+    why = ("no role in roles.json holds it" if not held else "it has returned" if not any(P.running(w) for w in held)
+           else "it has been idle past the hour its context is stored" if not agent_alive(m.group(), now) else None)
+    return why and (f"{m.group()} is not woken: {why}. The line goes to the lead: tick_readings.py hand <line id> --why \"<what it needs>\" "
+                    "(the lead writes a new agent in roles.json before he gives it a line)")
+
+
 def act(argv: list[str], state: Path) -> int:
     ap = argparse.ArgumentParser(description=C.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", choices=["assign", "done", "show", "hand", "mine", "close"])
@@ -554,6 +571,8 @@ def act(argv: list[str], state: Path) -> int:
     if a.verb in ("assign", "done"):
         if not ids or a.verb == "done" and not a.evidence or a.verb == "assign" and not (a.held or a.to and a.how):
             ap.error('assign <line id>... --to <who> --how "<what>" | --held "<dependency>"; done <line id>... --evidence "<what>"')
+        if a.verb == "assign" and (no := not_woken(a.to, now, state)):
+            ap.error(no)
         got = C.record(ids, state, now, a.to, a.how, a.held, a.evidence, C.told_lately(now) if a.to.startswith("a") else None)
         print("recorded: " + ", ".join(got))
         return 0

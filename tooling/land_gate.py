@@ -362,6 +362,15 @@ def walking_mesh(paths: list[str]) -> bool:
                 "the cells named come out unlike the world's: read what only our kits need for our kits alone (meshes.own_kit; place-streets)")
 
 
+def figures_stand(paths: list[str], base: str) -> bool:
+    """No figure of the owner's charts goes back to an older statement by this landing: each item it would lower was stated so since."""
+    import place_progress
+    got = place_progress.put_back(paths, base)
+    if got:
+        print("land gate: the places' figures RED: " + "\n  ".join(got))
+    return not got
+
+
 def mesh_stated(paths: list[str], base: str | None = None) -> bool:
     """A file whose code makes a place's outside walking mesh changed: the lane says whether the mesh comes out otherwise,
     on trial or not. A kept mesh stands by that word alone, so code moved in silence would keep a stale one. Only the
@@ -1063,7 +1072,7 @@ def blackout_gate(a, paths: list[str]) -> int:
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
         ok = good
     if ok and a.base and not a.paths:
-        ok = mesh_stated(paths + gone(a.base), a.base) and stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
+        ok = figures_stand(paths, a.base) and mesh_stated(paths + gone(a.base), a.base) and stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
     head = _git("rev-parse", "HEAD")
     whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
     skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [

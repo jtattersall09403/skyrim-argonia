@@ -73,8 +73,8 @@ def _obj(p):
 def main(argv):
     O, A, B = argv[:3]
     name = argv[3] if len(argv) > 3 else A
-    if "docs/place-progress/" in name:      # a place's stated items: each the one stated later (ledgers.join_items)
-        Path(A).write_text(json.dumps(ledgers.join_items(_obj(A), _obj(B)), indent=1) + "\n", encoding="utf-8")
+    if "docs/place-progress/" in name:      # a place's stated items: each the one stated later, a side that said nothing new giving way (ledgers.join_items)
+        Path(A).write_text(json.dumps(ledgers.join_items(_obj(A), _obj(B), _obj(O)), indent=1) + "\n", encoding="utf-8")
         return 0
     if name.endswith(".json"):
         out, clash = merge_object(_obj(O), _obj(A), _obj(B))

@@ -43,12 +43,13 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
   measurement stays closed until it reads a tenth higher), `cloud-` (its branch or pull request moved, or
   its session's last words say nothing is owed), `gallery-` and `pages-` (sent), `mains_findings-` (cured on main),
   `rulings-` (the ledger's rows are settled), `inbox-` (a reply already split into items and acknowledged).
-- `assign <id>... --to <agent id|cloud:<session>> --how "<what was sent>"`: the agent that already holds that work, by
-  `~/.argonia/state/roles.json`, the line itself or the work's ledger. First `python3 tooling/agent_idle.py <id>`: exit 3
-  means it is not woken, and the line is handed to the lead for a successor. Send each agent one message at most in a run,
-  with all of its lines in it, a few words each, and with it: "close each with what you measured: python3
-  tooling/tick_readings.py done <id> --evidence \"<file or log, figure>\"". `unstated: <agent or branch>` is such a message,
-  sent in this run: the agent measures each item of its places and states it. It asks for figures, nothing else: the lane's bar
+- `assign <id>... --to <agent id|cloud:<session>> --how "<what is sent>"`: the agent that holds that work now, by
+  `~/.argonia/state/roles.json` and nothing else. Record it first, then send: the command refuses an agent that no role
+  holds, that has returned or that has gone idle, and that line is handed to the lead, with no message to the agent. Send each agent one message at most in a run,
+  with all of its lines in it, a few words each, and with it: "Do not reply to this message: answer with the tool. Close each
+  with what you measured: python3 tooling/tick_readings.py done <id> --evidence \"<file or log, figure>\"" (a reply would start
+  you again after your run and send your report to that agent and not to the lead). `unstated: <agent or branch>` is such a message,
+  sent in this run: the agent measures each item of its places and states it. A place where nothing moved since its last statement is not in the reading and is not asked. It asks for figures, nothing else: the lane's bar
   and its order of work stay as they are. An agent told of the same line within the hour is not told again.
 - `assign <id>... --held "<the measured dependency>"`: the thing it waits for, read in a file or log.
 - `hand <id>... --why "<the judgement it needs, one sentence>"`: everything else. A lane's approach or quality; a choice

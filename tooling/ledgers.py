@@ -89,14 +89,27 @@ def settle(path: str, a: dict, b: dict) -> dict:
     return b
 
 
-def join_items(a: dict, b: dict) -> dict:
-    """Two copies of one place's stated progress (docs/place-progress/<place>.json) as one: each item the one stated later, the rest from the later copy."""
+def said(v: dict) -> tuple:
+    """What a stated item says, whenever it was said: the same figure for the same reason is one statement."""
+    return bool(v.get("none")), v.get("pct"), v.get("why")
+
+
+def join_items(a: dict, b: dict, base: dict | None = None) -> dict:
+    """Two copies of one place's stated progress (docs/place-progress/<place>.json) as one: each item the one stated later, the rest from the later copy.
+    A copy that says of an item only what `base`, their common start, said has not stated it, whatever hour it bears: the other's stands."""
     new, old = (b, a) if b.get("at", "") > a.get("at", "") else (a, b)
     items = dict(new.get("items") or {})
+    was = (base or {}).get("items") or {}
     for k, v in (old.get("items") or {}).items():
-        if k not in items or v.get("at", "") > items[k].get("at", ""):
+        same = [k in was and said(x) == said(was[k]) for x in (v, items.get(k, {}))]
+        if k not in items or (same[1] if same[0] != same[1] else since(v) > since(items[k])):
             items[k] = v
     return {**new, "items": items}
+
+
+def since(v: dict) -> str:
+    """When a stated item was first said (`since`); a figure said again as it stands keeps that hour, so it never outdoes a newer one."""
+    return v.get("since") or v.get("at", "")
 
 
 def single(path: str, lines: list[str]) -> list[str]:

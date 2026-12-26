@@ -272,12 +272,19 @@ def test_a_running_agent_silent_for_thirty_minutes_is_said_and_its_place_marked(
     known = [{"id": "a", "name": "A", "owner": ["thorn", "furnishing"]}]
     items = {k: {"pct": P.BAR[k]} for k in P.GROUP} | {"talk": {"pct": 40}}
     r = {"id": "a", "name": "A", "items": items, "stated_at": P.iso(now - 2400), **P.figures(P.plain(items))}
-    line, = P.silent([r], known, now)
+    monkeypatch.setattr(P, "TRANSCRIPTS", tmp_path)
+    monkeypatch.setattr(P, "moved_since", lambda *a: pytest.fail("only the way given is asked"))
+    yes = lambda place, at: True      # noqa: E731
+    line, = P.silent([r], known, now, yes)
+    assert P.silent([r], known, now, lambda place, at: False) == []            # nothing moved since: its figures stand, nobody is woken
+    monkeypatch.setattr(P, "roles", lambda: {"thorn": f"returned 26 Dec (was place-drafter {aid})"})
+    assert P.silent([r], known, now, yes) == [] and "the lead's" in P.owner_words(["thorn"])
+    monkeypatch.setattr(P, "roles", lambda: {"thorn": f"place-drafter {aid}"})
     assert line.startswith(f"unstated: place-drafter {aid} is at work and stated no figure of A in 30 minutes")
-    assert P.silent([{**r, "stated_at": P.iso(now - 600)}], known, now) == []
-    assert P.silent([{**r, "items": items | {"talk": {"pct": 100}, "machine": {"pct": 0}}}], known, now) == []   # at its bars: nothing to state
+    assert P.silent([{**r, "stated_at": P.iso(now - 600)}], known, now, yes) == []
+    assert P.silent([{**r, "items": items | {"talk": {"pct": 100}, "machine": {"pct": 0}}}], known, now, yes) == []   # at its bars: nothing to state
     monkeypatch.setattr(P, "last_wrote", lambda a: now - 4000)
-    assert P.silent([r], known, now) == []                                                                       # not at work
+    assert P.silent([r], known, now, yes) == []                                                                  # not at work
     rows = [P.row_of({**r, "stated_at": P.iso(now - t)}, P.iso(now - t + 60)) for t in (6000, 4200, 2400)]
     got = P.board([r], rows, now)["places"][0]
     assert got["quiet"] and got["said"] == r["stated_at"] and [q.get("s") for q in got["points"]] == [None, 1, 1, None]
@@ -289,3 +296,84 @@ def test_the_first_update_goes_once_everything_else_is_at_100_on_main_whatever_t
     assert P.first_update([ok], {"x"}, ["x"]).startswith("first update: GO")
     line = P.first_update([ok, {"name": "B", "main_items": its | {"talk": 40, "life": None}}], {"x"}, ["x", "y"])
     assert "not yet: 1 of 2 places short on main (B: talk 40, life not known)" in line and "not green on main now: y" in line
+
+
+def _file(root, place="a", **items):
+    """A place's file in a tree: {item: (per cent, its reason, seconds after NOW)}."""
+    f = root / "docs" / "place-progress" / f"{place}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"place": place, "at": P.iso(NOW + max(t for _, _, t in items.values())), "by": "x", "items": {
+        k: {"pct": v, "why": w, "at": P.iso(NOW + t)} for k, (v, w, t) in items.items()}}))
+    return json.loads(f.read_text())
+
+
+def test_an_old_statement_said_again_never_outdoes_one_made_since(tmp_path):
+    """Hist-Deek Fen's streets, 2026-12-26: 100 landed at 01:46, and an agent that restated its whole file at 02:00 put another's old 0 back."""
+    old = _file(tmp_path / "old", dressing=(0, "0 of 5", 0), talk=(50, "half", 0))
+    new = _file(tmp_path / "new", dressing=(100, "6 of 6", 60), talk=(50, "half", 0))
+    again = _file(tmp_path / "again", dressing=(0, "0 of 5", 90), talk=(70, "more", 90))
+    for order in ([old, new, again], [again, new, old]):
+        its = P.stated("a", [], order)["items"]
+        assert (its["dressing"]["pct"], its["talk"]["pct"]) == (100, 70)
+    assert P.stated("a", [], [old, new, {**again, "items": {"dressing": {**again["items"]["dressing"], "since": P.iso(NOW + 90)}}}])["items"]["dressing"]["pct"] == 0
+    # the merge of two copies: the side that says only what their common start said gives way, whatever its hour
+    for a, b in ((new, again), (again, new)):
+        its = P.ledgers.join_items(a, b, old)["items"]
+        assert (its["dressing"]["pct"], its["talk"]["pct"]) == (100, 70)
+
+
+def test_a_file_restated_whole_states_only_what_is_new_and_a_measured_figure_always_counts(tmp_path, monkeypatch, capsys):
+    (tmp_path / "docs/place-progress").mkdir(parents=True)
+    (tmp_path / "docs/place-progress/places.json").write_text('[{"id": "a"}]')
+    old, new = {"items": {"dressing": {"pct": 0, "why": "0 of 5", "at": P.iso(NOW)}}}, _file(tmp_path, dressing=(100, "6 of 6", 60))
+    monkeypatch.setattr(P, "copies", lambda place, roots: [old, new])
+    got = P.set_items("a", ["dressing=0", "0 of 5", "talk=70", "7 of 10"], "people", "", NOW + 90, tmp_path)["items"]
+    assert (got["dressing"]["pct"], got["talk"]["pct"]) == (100, 70) and "left at 100" in capsys.readouterr().out
+    assert P.set_items("a", ["dressing=100", "6 of 6"], "me", "", NOW + 95, tmp_path)["items"]["dressing"] == {
+        "pct": 100, "why": "6 of 6", "at": P.iso(NOW + 95), "since": P.iso(NOW + 60)}
+    assert P.set_items("a", ["dressing=0", "0 of 5"], "me", "", NOW + 99, tmp_path, measured=True)["items"]["dressing"]["pct"] == 0
+
+
+def test_the_lane_check_says_which_figure_a_landing_would_put_back(tmp_path):
+    def git(*a):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+    git("init", "-q", "-b", "main")
+    _file(tmp_path, dressing=(100, "6 of 6", 60), talk=(50, "half", 0))
+    git("add", "-A")
+    git("commit", "-qm", "s")
+    f = "docs/place-progress/a.json"
+    _file(tmp_path, dressing=(0, "0 of 5", 90), talk=(70, "more", 90))
+    said = P.put_back([f, "docs/place-progress/places.json", "x.py"], "HEAD", tmp_path)
+    assert len(said) == 1 and "dressing would go from 100 to 0" in said[0] and "settle a" in said[0]
+
+
+def test_a_reading_of_the_rooms_older_than_the_figure_holds_nothing_down_and_a_newer_count_is_the_figure(tmp_path):
+    """Tsonac read 89 for eight hours by a reading made before its last room was furnished; Coldbrine 50 by a count made half way through its run."""
+    import os
+    f = tmp_path / "furnish-density-p.json"
+    f.write_text(json.dumps({"Hall": {"under": ["floor"]}}))
+    os.utime(f, (NOW, NOW))
+    assert P.rooms_at_fault("p", tmp_path, tmp_path, since=P.iso(NOW + 60)) == {}
+    assert P.rooms_at_fault("p", tmp_path, tmp_path, since=P.iso(NOW - 60)) == {"Hall": "floor"}
+    f.write_text(json.dumps({r: {"under": []} for r in "abcd"}))
+    os.utime(f, (NOW, NOW))
+    own = {"items": {"furnishing": {"pct": 50, "why": "2 of 4 rooms at Skyrim's figure for their kind", "at": P.iso(NOW - 60)}}}
+    got = P.last_count(own, "p", tmp_path)["items"]["furnishing"]
+    assert (got["pct"], got["why"], got["at"]) == (100, "4 of 4 rooms at Skyrim's figure for their kind", P.iso(NOW))
+    assert P.last_count({"items": {"furnishing": {**own["items"]["furnishing"], "at": P.iso(NOW + 60)}}}, "p", tmp_path)["items"]["furnishing"]["pct"] == 50
+
+
+def test_a_place_moved_when_a_commit_or_a_loose_file_is_newer_than_its_statement(tmp_path):
+    def git(*a, **env):
+        import os
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, env={**os.environ, **env})
+    f = tmp_path / "newworld/places/a/spaces/x/refs.jsonl"
+    f.parent.mkdir(parents=True)
+    f.write_text("{}")
+    git("init", "-q", "-b", "main")
+    git("add", "-A")
+    git("commit", "-qm", "s", GIT_COMMITTER_DATE=f"{int(NOW)} +0000")
+    ask = lambda t, p="a": P.moved_since(p, P.iso(NOW + t), [tmp_path], tmp_path)      # noqa: E731
+    assert ask(-60) and not ask(60) and not ask(-60, "b")
+    f.write_text("{} ")                                                        # placed now, not committed: it moved
+    assert ask(60) and not P.moved_since("a", P.iso(time.time() + 60), [tmp_path], tmp_path)

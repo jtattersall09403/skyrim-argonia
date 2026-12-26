@@ -4,6 +4,8 @@ tick's reading.
 
     python3 tooling/place_progress.py set <place> <item>=<0-100|done|none> "<why>" [<item>=.. "<why>" ...] --by "<agent>"
                                         [--from "<file:line>"]    a place's agent states its items (docs/place-progress/)
+                                        [--measured]    a figure measured now that reads word for word as an older one
+    python3 tooling/place_progress.py settle <place> ...  this copy's items brought to their newest statements anywhere
     python3 tooling/place_progress.py collect [--board --out DIR]  fetch, add one row a place to the history
     python3 tooling/place_progress.py board --out DIR     write place-progress.json for the page; no row, no fetch
     python3 tooling/place_progress.py flat                what each place owes, which figure has not moved in three rows, and
@@ -34,8 +36,9 @@ agent is succeeded, says who holds each role now ({role: "<agent type> <agent id
 the place stays as it is: its line stays in the charts, marked so and outside their counts; it owes nothing and holds nothing up, and
 what he asked for there is cards. What is
 read for each:
- 1. docs/place-progress/<place>.json, each item from the newest copy in any worktree or on any branch, pushed ones too (a
-    cloud session's), so nothing waits to land. A figure that differs from the one main's own copy gives is shown beside
+ 1. docs/place-progress/<place>.json, each item its newest statement in any worktree or on any branch, pushed ones too (a
+    cloud session's), so nothing waits to land (stated()): the same words said again are the old statement, and the lane
+    check refuses a copy that would put one back over a newer (put_back()). A figure that differs from the one main's own copy gives is shown beside
     main's, with the branch that states it (reading()). It lies in docs/ and not in the place's folder because every file
     there enters the keys that rebuild and recheck a place.
  2. the city kit's work logs, by `git show` on their branches: the mean of the per cents they give, used for the
@@ -145,6 +148,32 @@ def roles() -> dict:
         return {}
 
 
+def running(held: str) -> str | None:
+    """The id of the agent a role holds, unless it has returned: the lead writes "returned ..." over it, or its own last act was
+    its hand-back. One that returned is never woken with a line: that reads its whole context again to answer "unchanged"."""
+    m = re.search(r"\ba[0-9a-f]{16}\b", held or "")
+    return None if not m or held.startswith("returned") or handed_back(m.group()) else m.group()
+
+
+def handed_back(agent: str) -> bool:
+    """Whether the last thing an agent of this machine did was to hand its work back."""
+    f = max(TRANSCRIPTS.glob(f"*/*/subagents/agent-{agent}.jsonl"), key=lambda f: f.stat().st_mtime, default=None)
+    if f is None:
+        return False
+    with f.open("rb") as fh:
+        fh.seek(max(0, f.stat().st_size - 200_000))
+        tail = fh.read().decode("utf-8", "replace").splitlines()
+    for ln in reversed(tail):
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        said = (r.get("message") or {}).get("content") if isinstance(r, dict) and r.get("type") == "assistant" else None
+        if isinstance(said, list):
+            return any(c.get("type") == "tool_use" and c.get("name") == "SubagentHandback" for c in said if isinstance(c, dict))
+    return False
+
+
 def last_wrote(agent: str) -> float | None:
     """When an agent of this machine last wrote to its transcript; None when it has none here."""
     got = [f.stat().st_mtime for f in TRANSCRIPTS.glob(f"*/*/subagents/agent-{agent}.jsonl")]
@@ -160,6 +189,9 @@ def owner_words(names: list[str], now: float | None = None) -> str:
             out.append(f"{n} (nobody: set it in {ROLES})")
             continue
         m = re.search(r"\ba[0-9a-f]{16}\b", who)
+        if m and not running(who):
+            out.append(f"{n} (its agent has returned: the lead's, never a message to {m.group()})")
+            continue
         at = last_wrote(m.group()) if m else None
         quiet = ((now or time.time()) - at) / 3600 if at else 0.0
         out.append(who if who == n else f"{n} ({who}" + (f", quiet {quiet:.1f} h: a successor goes in {ROLES}" if quiet > QUIET_H else "") + ")")
@@ -183,11 +215,80 @@ def copies(place: str, roots: list[Path]) -> list[dict]:
 
 
 def stated(place: str, roots: list[Path], more: list[dict] = ()) -> dict:
-    """The place's own file, each item from the copy that stated it last: two agents on two branches state side by side."""
-    best: dict = {}
-    for d in [*copies(place, roots), *more]:
-        best = ledgers.join_items(best, d) if best else d
-    return best
+    """The place's own file, each item as its newest statement has it, whichever copy holds that: two agents on two branches state side by side.
+    A statement's hour is when it was first said (a figure said again word for word, by whoever states a whole file, is the old
+    statement still and never outdoes one made since), and `at` is when it was last said."""
+    every = [*copies(place, roots), *more]
+    best: dict = max(every, key=lambda d: d.get("at", ""), default={})
+    items: dict = {}
+    for k in dict.fromkeys(k for d in every for k in d.get("items") or {}):
+        said: dict = {}
+        for d in every:
+            if k in (d.get("items") or {}):
+                said.setdefault(ledgers.said(d["items"][k]), []).append(d["items"][k])
+        # an hour of its own (`since`) is when it was measured; a copy without one said it when the first copy did
+        first = {w: max((v["since"] for v in vs if v.get("since")), default="") or min(v.get("at", "") for v in vs) for w, vs in said.items()}
+        w = max(said, key=lambda w: (first[w], max(v.get("at", "") for v in said[w])))
+        items[k] = {**max(said[w], key=lambda v: v.get("at", "")), "since": first[w]}
+    return {**best, "items": items} if best else {}
+
+
+def told_before(ids: list[str], repo: Path = ROOT, days: float = 3, now: float | None = None) -> dict[str, list[dict]]:
+    """{place: every copy of its file that a commit of the last days gave it, on any branch}: what tells a statement from the
+    same words said again."""
+    since = int((now or time.time()) - days * 86400)
+    log = git(repo, "log", "--branches", "--remotes=origin", f"--since={since}", "--no-renames", "--raw", "--no-abbrev", "--format=", "--",
+              *(f"docs/place-progress/{i}.json" for i in ids), timeout=120) or ""
+    blobs = list(dict.fromkeys((x.split()[3], Path(x.split("\t")[-1]).stem) for x in log.splitlines() if x.startswith(":") and set(x.split()[3]) != {"0"}))
+    out: dict[str, list[dict]] = {}
+    for (_, i), d in zip(blobs, blob_texts([b for b, _ in blobs], repo)):
+        if d is not None:
+            out.setdefault(i, []).append(d)
+    return out
+
+
+def blob_texts(names: list[str], repo: Path = ROOT) -> list[dict | None]:
+    """Each named blob (its hash, or ref:path) read as JSON, None where there is none."""
+    try:
+        got = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], capture_output=True, timeout=120, input="".join(n + "\n" for n in names).encode()).stdout
+    except (OSError, subprocess.SubprocessError):
+        return [None] * len(names)
+    out, at = [], 0
+    for _ in names:
+        end = got.find(b"\n", at)
+        head, at = (got[at:end].split() if end >= 0 else []), end + 1
+        d = None
+        if len(head) == 3 and head[1] == b"blob":
+            body, at = got[at:at + int(head[2])], at + int(head[2]) + 1
+            try:
+                d = json.loads(body)
+            except ValueError:
+                pass
+        out.append(d)
+    return out
+
+
+def everywhere(place: str, root: Path = ROOT) -> dict:
+    """The place's file as its newest statements have it, over every copy there is and was; a tree apart (a test's) by itself."""
+    if root != ROOT:
+        return stated(place, [root])
+    return stated(place, [root, *trees()], [*branch_copies([place]).get(place, {}).values(), *told_before([place]).get(place, [])])
+
+
+def put_back(paths: list[str], base: str = MAIN, root: Path = ROOT) -> list[str]:
+    """A line for each item that these files would lower on `base` without having stated it: the figure an older statement gave, over a newer one."""
+    out = []
+    for p in (x for x in paths if re.fullmatch(r"docs/place-progress/[^/]+\.json", x) and not x.endswith("/places.json")):
+        try:
+            here, was = json.loads((root / p).read_text()).get("items") or {}, json.loads(git(root, "show", f"{base}:{p}") or "{}").get("items") or {}
+        except (OSError, ValueError):
+            continue
+        low = [k for k, v in was.items() if not v.get("none") and k in here and not here[k].get("none") and here[k]["pct"] < v["pct"]]
+        best = (everywhere(Path(p).stem, root).get("items") or {}) if low and root == ROOT else was
+        out += [f"{Path(p).stem}: {k} would go from {was[k]['pct']} to {here[k]['pct']}, which nobody measured since: \"{here[k]['why'][:90]}\" is an older "
+                f"statement than \"{best[k]['why'][:90]}\"; run python3 tooling/place_progress.py settle {Path(p).stem} and commit it, or, "
+                "where it was measured anew, state it with --measured" for k in low if ledgers.said(here[k]) != ledgers.said(best[k])]
+    return out
 
 
 def branch_copies(ids: list[str], repo: Path = ROOT, days: float = 14, now: float | None = None) -> dict[str, dict[str, dict]]:
@@ -196,24 +297,10 @@ def branch_copies(ids: list[str], repo: Path = ROOT, days: float = 14, now: floa
     refs = [MAIN] + [n for n, _, t in (x.partition(" ") for x in (git(repo, "for-each-ref", "--sort=-committerdate",
             "--format=%(refname:short) %(committerdate:unix)", "refs/heads", "refs/remotes/origin") or "").splitlines())
             if n not in (MAIN, "origin", "origin/HEAD") and float(t or 0) >= since]
-    asked = [(r, i) for r in refs for i in ids]
-    try:
-        got = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], capture_output=True, timeout=120,
-                             input="".join(f"{r}:docs/place-progress/{i}.json\n" for r, i in asked).encode()).stdout
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    out, at = {}, 0
-    for r, i in asked:
-        end = got.find(b"\n", at)
-        if end < 0:
-            break
-        head, at = got[at:end].split(), end + 1
-        if len(head) == 3 and head[1] == b"blob":
-            body, at = got[at:at + int(head[2])], at + int(head[2]) + 1
-            try:
-                out.setdefault(i, {})[r] = json.loads(body)
-            except ValueError:
-                continue
+    asked, out = [(r, i) for r in refs for i in ids], {}
+    for (r, i), d in zip(asked, blob_texts([f"{r}:docs/place-progress/{i}.json" for r, i in asked], repo)):
+        if d is not None:
+            out.setdefault(i, {})[r] = d
     return out
 
 
@@ -241,13 +328,27 @@ def quiet(r: dict, now: float) -> bool:
     return short and not (r.get("stated_at") and ts(r["stated_at"]) >= now - STATE_S)
 
 
-def silent(got: list[dict], known: list[dict], now: float) -> list[str]:
-    """A line for each running agent that owns places (the first of a place's roles) and stated nothing of them in STATE_S."""
+def moved_since(place: str, at: str | None, roots: list[Path] | None = None, repo: Path = ROOT) -> bool:
+    """Whether a file of the place changed since `at`: in a commit on any branch, or in a worktree and not committed yet."""
+    folder, t = f"newworld/places/{place}", ts(at) if at else 0.0
+    if (git(repo, "log", "-1", f"--since={int(t) + 1}", "--format=%h", "--branches", "--remotes=origin", "--", folder, timeout=120) or "").strip():
+        return True
+    for r in roots if roots is not None else trees():
+        for ln in (git(r, "status", "--porcelain", "-uall", "--", folder) or "").splitlines():
+            f = r / ln[3:].split(" -> ")[-1].strip('"')
+            if f.exists() and f.stat().st_mtime > t:
+                return True
+    return False
+
+
+def silent(got: list[dict], known: list[dict], now: float, moved=moved_since) -> list[str]:
+    """A line for each running agent that owns places (the first of a place's roles) and stated nothing of them in STATE_S,
+    though the place's files moved since: where nothing moved its figures stand, and asking would only wake it to say so."""
     by, held, late = {r["id"]: r for r in got}, roles(), {}
     for p in worked(known):
         who = held.get(p["owner"][0], "")
-        m = re.search(r"\ba[0-9a-f]{16}\b", who)
-        if m and p["id"] in by and quiet(by[p["id"]], now) and now - (last_wrote(m.group()) or 0.0) < STATE_S:
+        a = running(who)
+        if a and p["id"] in by and quiet(by[p["id"]], now) and now - (last_wrote(a) or 0.0) < STATE_S and moved(p["id"], by[p["id"]].get("stated_at")):
             late.setdefault(who, []).append(by[p["id"]]["name"])
     return [f"unstated: {who} is at work and stated no figure of {', '.join(names)} in {STATE_S // 60} minutes: tell it to measure each item now, "
             "as the share done of its own count, and state it: python3 tooling/place_progress.py set (the same figure where it stands)"
@@ -269,12 +370,12 @@ def unstated(got: list[dict], branches: dict[str, tuple[float, list[str]]], know
 
 
 def homes() -> dict[str, str]:
-    """{branch: the agent whose own worktree it is}, where the worktree's name says so."""
+    """{branch: the agent whose own worktree it is}, where the worktree's name says so and it has not returned."""
     out, tree = {}, ""
     for ln in (git(ROOT, "worktree", "list", "--porcelain") or "").splitlines():
         if ln.startswith("worktree "):
             tree = Path(ln[9:]).name
-        elif ln.startswith("branch ") and (m := re.fullmatch(r"agent-(a[0-9a-f]{16})", tree)):
+        elif ln.startswith("branch ") and (m := re.fullmatch(r"agent-(a[0-9a-f]{16})", tree)) and running(m[1]):
             out[ln[7:].removeprefix("refs/heads/")] = m[1]
     return out
 
@@ -370,13 +471,34 @@ def figures(its: dict) -> dict:
     return out
 
 
-def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None) -> dict:
+COUNTED = re.compile(r"\d+ of \d+ (rooms at Skyrim's figure for their kind)")
+
+
+def last_count(own: dict, place: str, state: Path | None = None) -> dict:
+    """A place's stated items, its furnishing brought to the density table's reading where that is the newer and the figure stated
+    is the table's own count (furnish.py states it as each count ends; rooms measured after it are in the table alone)."""
+    f, v = (state or STATE) / f"furnish-density-{place}.json", (own.get("items") or {}).get("furnishing") or {}
+    m = COUNTED.fullmatch(v.get("why") or "")
+    if not m or not f.exists() or iso(f.stat().st_mtime) <= ledgers.since(v):
+        return own
+    try:
+        rooms = json.loads(f.read_text())
+    except ValueError:
+        return own
+    if not rooms or any("under" not in r for r in rooms.values()):
+        return own
+    ok, at = sum(not (r["under"] or r.get("empty")) for r in rooms.values()), iso(f.stat().st_mtime)
+    return {**own, "items": {**own["items"], "furnishing": {**v, "pct": int(100 * ok / len(rooms)), "why": f"{ok} of {len(rooms)} {m[1]}", "at": at, "since": at}}}
+
+
+def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None, before: list[dict] = ()) -> dict:
     """One place now. `on_main`: the two figures main's own copy gives; `ahead`: {figure: the branches whose newer statement
     makes it differ from main's}, empty where main says the same."""
     branches = branches or {}
     kit, held, not_begun = kit_side(p), game(p), not begun(p["id"], roots)
-    faults = rooms_at_fault(p["id"])
-    items = items_of(stated(p["id"], roots, list(branches.values())), kit, held, not_begun, faults)
+    own = last_count(stated(p["id"], roots, [*branches.values(), *before]), p["id"])
+    faults = rooms_at_fault(p["id"], since=ledgers.since((own.get("items") or {}).get("furnishing") or {}))
+    items = items_of(own, kit, held, not_begun, faults)
     pushed = max((v["pushed"] for v in kit.values()), default=None)
     got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "as_is": bool(p.get("as_is")), "items": items, **figures(plain(items)),
            "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed,
@@ -389,7 +511,7 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None)
                 continue
             new = {k: items[k] for k in GROUP if GROUP[k] == g and items[k] != base[k]}
             by = [b for b, d in branches.items() if b != MAIN and any(
-                (d.get("items") or {}).get(k, {}).get("at") == v.get("at") for k, v in new.items())]
+                ledgers.said((d.get("items") or {}).get(k, {})) == ledgers.said(v) for k, v in new.items())]
             got["ahead"][g] = by[:2] or ["a working copy with nothing committed yet"]
     return got
 
@@ -397,12 +519,13 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None)
 HELD = 89                    # the most the built place reads while an item of it is short, and its furnishing while a room is at fault
 
 
-def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None) -> dict[str, str]:
+def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None, since: str = "") -> dict[str, str]:
     """{room: what is wrong}: from the density table's last reading (tools/places/placing/density.py, `under` of each room)
-    and the walk's faults still open whose spot is indoors."""
-    out = {}
+    and the walk's faults still open whose spot is indoors. A reading older than the figure stated (`since`) says how the rooms were
+    before it, and holds nothing down."""
+    out, f = {}, (state or STATE) / f"furnish-density-{place}.json"
     try:
-        got = json.loads(((state or STATE) / f"furnish-density-{place}.json").read_text())
+        got = json.loads(f.read_text()) if iso(f.stat().st_mtime) >= since else {}
     except (OSError, ValueError):
         got = {}
     for room, r in got.items():
@@ -485,7 +608,7 @@ def plain(items: dict) -> dict:
 
 def read_all() -> list[dict]:
     roots, known = trees(), places()
-    on = branch_copies([p["id"] for p in known])
+    on, before = branch_copies([p["id"] for p in known]), told_before([p["id"] for p in known])
     try:
         sys.path.insert(0, str(ROOT))
         from tools.places import lanecheck
@@ -493,7 +616,7 @@ def read_all() -> list[dict]:
     except Exception as e:  # noqa: BLE001 - the counts stand beside the figures, which never wait on them
         print(f"place progress: main's findings not counted ({type(e).__name__}: {e})", file=sys.stderr)
         mains = None
-    return [{**reading(p, roots, on.get(p["id"])), "n": counts(p["id"], mains=mains)} for p in known]
+    return [{**reading(p, roots, on.get(p["id"]), before.get(p["id"], [])), "n": counts(p["id"], mains=mains)} for p in known]
 
 
 def load(f: Path | None = None) -> list[dict]:
@@ -642,12 +765,14 @@ def write_board(out: Path, got: list[dict] | None = None, now: float | None = No
     return f
 
 
-def set_items(place: str, words: list[str], by: str, src: str, now: float, root: Path = ROOT) -> dict:
-    """Write the items named; the others stay as the newest copy in any worktree has them."""
+def set_items(place: str, words: list[str], by: str, src: str, now: float, root: Path = ROOT, measured: bool = False) -> dict:
+    """Write the items named; the others stay as their newest statement anywhere has them. One said word for word as an older
+    statement, with a newer one made since, is not a statement: it is left out and said, unless `measured`."""
     if place not in {p["id"] for p in places(root)}:
         raise SystemExit(f"{place} has no row in docs/place-progress/places.json: add one at its end")
-    d = stated(place, [root, *(trees() if root == ROOT else [])],
-               list(branch_copies([place]).get(place, {}).values()) if root == ROOT else ()) or {"place": place, "items": {}}
+    every = [*copies(place, [root, *(trees() if root == ROOT else [])]),
+             *([*branch_copies([place]).get(place, {}).values(), *told_before([place]).get(place, [])] if root == ROOT else ())]
+    d = stated(place, [], every) or {"place": place, "items": {}}
     i = 0
     while i < len(words):
         k, eq, v = words[i].partition("=")
@@ -656,9 +781,16 @@ def set_items(place: str, words: list[str], by: str, src: str, now: float, root:
                              "=0 to 100, done or none")
         if i + 1 >= len(words) or not words[i + 1].strip() or re.match(r"[a-z]+=", words[i + 1]):
             raise SystemExit(f"{k}: give its reason in one line after it")
-        d["items"][k] = {**({"none": True} if v == "none" else {"pct": BAR[k] if v == "done" else int(v)}), "why": words[i + 1],
-                         **({"from": src} if src else {}), "at": iso(now)}
-        i += 2
+        new = {**({"none": True} if v == "none" else {"pct": BAR[k] if v == "done" else int(v)}), "why": words[i + 1],
+               **({"from": src} if src else {}), "at": iso(now), "since": iso(now)}
+        i, was = i + 2, d["items"].get(k)
+        if was and not measured and ledgers.said(new) == ledgers.said(was):
+            new["since"] = ledgers.since(was)
+        elif was and not measured and any(ledgers.said(x["items"][k]) == ledgers.said(new) for x in every if k in (x.get("items") or {})):
+            print(f"{k}: left at {'none' if was.get('none') else was['pct']}, stated {ledgers.since(was)} ({was['why'][:100]}): what you say of it is an older "
+                  "statement word for word. State only what you measured; one measured now that comes out the same takes --measured")
+            continue
+        d["items"][k] = new
     d["at"], d["by"] = iso(now), by
     f = root / "docs" / "place-progress" / f"{place}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -700,7 +832,8 @@ def state_card(ask: str, item: str, shows: str, by: str, now: float, root: Path 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=["set", "collect", "board", "flat", "show", "cards", "card"])
+    ap.add_argument("verb", choices=["set", "collect", "board", "flat", "show", "cards", "card", "settle"])
+    ap.add_argument("--measured", action="store_true", help="with set: the figure was measured now, though it reads as an older statement")
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--by", default="")
     ap.add_argument("--from", dest="src", default="")
@@ -710,8 +843,13 @@ def main(argv=None) -> int:
     if a.verb == "set":
         if len(a.rest) < 3 or not a.by:
             ap.error('set <place> <item>=<per cent|done|none> "<why>" ... --by "<agent>"')
-        set_items(a.rest[0], a.rest[1:], a.by, a.src, now)
+        set_items(a.rest[0], a.rest[1:], a.by, a.src, now, measured=a.measured)
         print(f"docs/place-progress/{a.rest[0]}.json written; the chart reads it from this worktree at once; commit it with your work")
+        return 0
+    if a.verb == "settle":
+        for i in a.rest:
+            (ROOT / "docs" / "place-progress" / f"{i}.json").write_text(json.dumps(everywhere(i), indent=1) + "\n")
+        print(f"{', '.join(a.rest) or 'no place named'}: each item as its newest statement has it")
         return 0
     if a.verb == "card":
         if len(a.rest) != 3:

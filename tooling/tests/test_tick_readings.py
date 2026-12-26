@@ -428,3 +428,26 @@ def test_what_was_done_about_a_speed_line_stands_to_the_next_hour_which_reads_th
     [z] = t["items"]
     assert z["state"].startswith("LEAD'S HOUR OPEN") and [z["id"]] == [f["id"] for f in T.C.fresh(t, None, tmp_path, lead=True)]
     assert "3.3 processor hours" in z["state"] and "a walker meets" in z["state"]
+
+
+def test_a_line_is_given_only_to_an_agent_a_role_holds_that_has_not_returned(tmp_path, monkeypatch):
+    """Ysan's agent had returned at its bar, and three ticks running a line woke it to read 360k and say "unchanged" (2026-12-26)."""
+    import place_progress as P
+    a, b, c, d = ("a" + x * 16 for x in "1234")
+    (tmp_path / "roles.json").write_text(json.dumps({"thorn": f"deliver {a}", "ysan": f"returned (was {b})", "people": f"deliver {c}"}))
+    monkeypatch.setattr(P, "TRANSCRIPTS", tmp_path / "t")
+    f = tmp_path / "t/p/s/subagents" / f"agent-{c}.jsonl"
+    f.parent.mkdir(parents=True)
+    turn = lambda tool: json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": tool}]}}) + "\n"      # noqa: E731
+    f.write_text(turn("Bash") + turn("SubagentHandback") + json.dumps({"type": "user", "message": {"content": "ok"}}) + "\n")
+    monkeypatch.setattr(T, "agent_alive", lambda i, now: True)
+    assert T.not_woken(a, 0, tmp_path) is None and T.not_woken("cloud:session_1", 0, tmp_path) is None
+    assert "has returned" in T.not_woken(b, 0, tmp_path) and "has returned" in T.not_woken(c, 0, tmp_path)
+    assert "no role" in T.not_woken(d, 0, tmp_path)
+    f.write_text(f.read_text() + turn("Bash"))                                 # given new work since: it runs
+    assert T.not_woken(c, 0, tmp_path) is None
+    monkeypatch.setattr(T, "agent_alive", lambda i, now: False)
+    assert "idle" in T.not_woken(a, 0, tmp_path)
+    with pytest.raises(SystemExit):
+        T.act(["assign", "places-1a2b", "--to", b, "--how", "x"], tmp_path)
+    assert "Do not reply to this message: answer with the tool" in (Path(T.__file__).parent / "tick-clerk.md").read_text()

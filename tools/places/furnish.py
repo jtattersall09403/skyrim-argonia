@@ -377,7 +377,7 @@ def do_follow(a) -> int:
 def state(a, item: str, ok: int, of: int, what: str) -> None:
     """The place's figure on the owner's chart, as each count ends: `furnishing` for its rooms, `dressing` for its streets and spaces."""
     if not a.dry and of:
-        run(sys.executable, "tooling/place_progress.py", "set", a.place, f"{item}={int(100 * ok / of)}", f"{ok} of {of} {what} at Skyrim's figure for their kind", "--by", a.by)
+        run(sys.executable, "tooling/place_progress.py", "set", a.place, f"{item}={int(100 * ok / of)}", f"{ok} of {of} {what} at Skyrim's figure for their kind", "--by", a.by, "--measured")
 
 
 def do_count(a) -> int:
