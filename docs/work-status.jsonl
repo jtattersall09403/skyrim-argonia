@@ -1476,3 +1476,104 @@
 {"item": "ask:i131-54", "state": "start", "by": "lead (every place's agents have landed; the card closes with the update and the owner's own walk)", "evidence": "lead (every place's agents have landed; the card closes with the update and the owner's own walk)", "at": "2026-12-26T11:49:30Z"}
 {"item": "ask:i131-54:landed", "state": "done", "evidence": "place_progress.py show on main 2026-12-26 12:55Z: all fifteen built places at 92.5 to 97.2 of 90, each part at 90 or over, each built from its own kit; Helstrom left as it is by his word", "at": "2026-12-26T11:49:41Z"}
 {"item": "ask:i131-37:landed", "state": "done", "evidence": "world file 5d95c24afb37ed1f (26 Dec) holds 1,302 road kit pieces; roadpieces check 806 pieces 0 faults, roadkit check 0 seat faults", "at": "2026-12-26T13:47:16Z"}
+{"item": "ask:deploy-check-records:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:44Z"}
+{"item": "ask:i128-21:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:44Z"}
+{"item": "ask:i131-2:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-4:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-6:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-9:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-10:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-11:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-12:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-13:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-14:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-15:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-16:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-16:seen", "state": "done", "evidence": "proven shape (place-light hanging lanterns (rope lantern 1A845D, already standing in Helstrom)): on the play machine at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-17:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-18:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-18:seen", "state": "done", "evidence": "proven shape (journal text of built quests (quest-write)): on the play machine at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-19:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-20:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-21:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-22:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-23:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-25:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-26:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-27:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-27:seen", "state": "done", "evidence": "proven shape (text change of built quest lines (dialogue-write)): on the play machine at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-28:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-29:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-30:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-31:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-32:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-33:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-34:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-35:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-36:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-37:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-38:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-39:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-40:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-40:seen", "state": "done", "evidence": "proven shape (design page for his notes (off game); nothing goes to the play machine): on the play machine at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i132-1:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i132-1:seen", "state": "done", "evidence": "proven shape (the travel power's pages (tools/newworld/travel_menu.py, its existing sections) and our Precision toml row (d77e29ff3); the feel is the owner's own check, no agent walk (owner, #132, 2026-12-19)): on the play machine at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-mq6-cellar:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-watch-tower-loot:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-kit-seams-and-stalls:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-jalveesa-rooms:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-41:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-42:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:45Z"}
+{"item": "ask:i131-43:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-44:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-45:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-46:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-roads-kit-method:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-48:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-48:seen", "state": "done", "evidence": "proven shape (process change, nothing in the game): on the play machine at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-49:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-50:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-51:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-52:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-53:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-54:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-55:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-56:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-57:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:blended-spaces-dressing:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:early-gideon-walk:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:fire-method:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:fault:talk-directions-dead-link:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:i131-interiors-serve-the-player:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-cast-order:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-guards:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-ysan-custom:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-pale-harvest-source:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-undead:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-whose-room:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-two-weirs:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-skills:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-hanging-pot:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-stock-rules:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-rock-kits:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-fort-thornmoth-look:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-wonder-rules:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-place-names:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-fort-road:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-record-form:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-coldbrine-marshgate:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:chat-1224-sparse-interiors:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:46Z"}
+{"item": "ask:quest:MN18:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:quest:MN19:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:quest:MN14:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:quest:MN15:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:quest:MN16:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:quest:MN17:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:mn02-moss-three-ways:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-59:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-60:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-61:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-62:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-63:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-64:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
+{"item": "ask:i131-65:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
