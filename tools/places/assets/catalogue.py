@@ -50,7 +50,9 @@ NORDIC = re.compile(r"(nord(?!ic\s*ruin)|nordic|whiterun|windhelm|solitude|marka
 # words that only look cold: taken out before the search (ice ends many an English word; pine sits in spine)
 NORDIC_EXCEPT = re.compile(r"(icecream|spine|pineapple|porcupine|cutpine|apprentice|novice|chalice|lattice|device|"
                            r"office|justice|service|spice|juice|police|notice|practice|sacrifice|voice|choice|malice|"
-                           r"orifice|edifice|precipice|cornice|crevice|poultice|advice|pumice|slice|price|twice)", re.I)
+                           r"orifice|edifice|precipice|cornice|crevice|poultice|advice|pumice|slice|price|twice|"
+                           # a rice, a snake's frostbite venom in its phial, a spell's own name on a book, the folder a creature pack names for the game
+                           r"saltrice|rice(?=[^a-z]|$)|frostbitevenom|spelltome\w*|(?<=/)skyrim(?=/))", re.I)
 # an ice variant named in the middle of an editor id, which the lower-case search cannot see: ..01iceLt, ..IceBlend
 ICE = re.compile(r"(?:(?<![A-Za-z])ice|(?<![A-Z])Ice)(?![a-z])")
 

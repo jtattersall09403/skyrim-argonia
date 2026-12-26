@@ -257,10 +257,13 @@ def test_catalogue_fields():
     assert catalogue.is_nordic({"edid": "TreePineForest01", "model": "landscape/trees/treepineforest01.nif"})
     assert not catalogue.is_nordic({"edid": "BMStiltHut01", "model": "bm/architecture/stilthut01.nif"})
     for edid, model in (("RockM02Ice", "landscape/rocks/rockm02.nif"), ("IcePileS04", "x.nif"),
-                        ("CaveIHall1Way64L01ice", "x.nif"), ("X", "landscape/ice/x.nif")):
+                        ("CaveIHall1Way64L01ice", "x.nif"), ("X", "landscape/ice/x.nif"), ("SkyrimBanner", "clutter/skyrim/x.nif")):
         assert catalogue.is_nordic({"edid": edid, "model": model}), edid
     for edid, model in (("LoadScreenDSApprentice01", "loadscreenart/loadscreendsapprentice01.nif"),
-                        ("BMChalice01", "bm/clutter/chalice.nif"), ("FoodIceCream", "clutter/icecream.nif")):
+                        ("BMChalice01", "bm/clutter/chalice.nif"), ("FoodIceCream", "clutter/icecream.nif"),
+                        # 2026-12-26: a trader's rice was kept off his stall, for "ice" ends it
+                        ("ccBGSSSE037_Saltrice", "creationclub/clutter/ingredients/saltrice.nif"), ("SpellTomeIceSpike", "clutter/books/spelltome.nif"),
+                        ("SnakePoison", "clutter/ingredients/frostbitevenom01.nif"), ("Tuna", "creatures/tuna/skyrim/tunameat.nif")):
         assert not catalogue.is_nordic({"edid": edid, "model": model}), edid
     assert catalogue.kind({"type": "STAT", "model": "landscape/rocks/rockcliff01.nif", "edid": "RockCliff01"}) == "rock"
     assert catalogue.kind({"type": "TREE", "model": "x.nif", "edid": "T"}) == "tree"

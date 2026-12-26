@@ -67,7 +67,9 @@ def _every_row(p: Path, own: list) -> dict:
     """The catalogue's rows by key, with our own bases, the world file's copies and the lights."""
     rows = one_spelling({r["key"]: r for r in jsonl(p)})
     if rows:   # our own bases as the code has them now, so a base of ours added since the catalogue was built is known
-        from tools.places.assets.catalogue import descriptor, kind
+        from tools.places.assets.catalogue import descriptor, is_nordic, kind
+        for r in rows.values():       # marked by the rule as it is now, not as it was when the catalogue was made
+            r["nordic"] = bool(r.get("nordic")) and is_nordic(r)
         for b in own:
             if b["key"] not in rows or any(b.get(f) != rows[b["key"]].get(f) for f in ("alt_tex", "model", "bounds")):
                 b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
