@@ -173,8 +173,9 @@ principle file for a design fault, quest-write for the record, quest-review for 
 dialogue-write for a wording fault, place-story for a spot, quest-build for a build fault), by rewriting the section
 it belongs in, so each rule is stated once, in the skill that owns the step, as plain recipe. A walk's fault closes
 as quest-build "The agent's walk" says. A quest fault the walker opens trials on is worked from both sides at once, as
-place-change "Walk faults" says for a place: the quest agent reads the built quest and the code that made it into the
-same trials file and sends the walker predictions to test live. A skill grown past one job is split (the [skills
+place-walk "Trials of a fault's cause" says. Before a cure is thought out, look for a quest of ours that already has the thing right and do
+the same (place-change, How a fault of a place is cured). What only the owner can judge goes on his list
+([owner-checklist](../owner-checklist/SKILL.md)). A skill grown past one job is split (the [skills
 README](../README.md)).
 
 ## Working as lanes

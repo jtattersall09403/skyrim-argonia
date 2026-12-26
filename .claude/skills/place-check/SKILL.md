@@ -53,7 +53,7 @@ the place until it ends.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved. `python -m tools.places character <place_id>`: ok (the
    record's idea, conflict and arrival, news tellers, services by size, ties across households; a failure goes to
    `place-plan` for the notes, `place-people` for news and ties). `python -m tools.places runner <place_id>`: ok (the
-   design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-design` for
+   design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-rule` for
    the call, `place-research` for the influences, `place-people` for members, `talk-write` for lines), and the
    banners by `python -m tools.places owners <place_id>` (`place-signs`).
 3. Rewrite the record to what was built, its number of people first
@@ -102,8 +102,8 @@ the place until it ends.
    bedrolls by shelter, every idle marker with the thing it plays at, and the floors of idle markers and seats. Mend
    by `place-npcs` (A day of one's own) and `place-interiors` (Where people spend the day).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:
-   `python3 -m tools.places placemap <place_id>` (it is made by itself with the draft bundle; this brings it level
-   and prints what it holds). Open Map in the studio and read it: every house labelled with whose it is and its
+   `python3 -m tools.places placemap <place_id>` (it is made by itself with the draft bundle, and the studio draws every
+   move on it at once; this brings it level and prints what it holds). Open Map in the studio and read it: every house labelled with whose it is and its
    rooms, every service in the Services list with its spot, and the Ways in list. A town or city whose Ways in list
    says no street of the place meets a road has no designed way in: give it one (`place-streets`, A town's plan)
    before hand-over. Then `python3 -m tools.places approach <place_id>` (the streets check runs it too): every way in
@@ -147,7 +147,7 @@ the place until it ends.
        tools.places stock reach <place_id>` flagging no row (material reach, region, place class, trade kit;
        `place-stock`, section 4); the time log's phase markers (`place-lane`, The time log); no blocker owed in a road
        or walk without its reason (`place-streets`); and no note the owner submitted still open past its answer time
-       (`place-change`).
+       (`place-notes`).
     e. Land it (`place-lane`, Land it).
 14. The walk in the game is no step of this check and hand-over does not wait on it: when and what is walked is
     `place-walk`'s (The loop). A fault it sends back is mended by the table below.
@@ -211,4 +211,4 @@ already do the thing ([place-change](../place-change/SKILL.md), How a fault of a
 | `stock`, `stock reach` | `place-stock` |
 
 A finding beyond the checks is weighed by what the player would notice. One that nobody has looked into goes on the owner's walk
-list ([world-build](../world-build/SKILL.md), section 9).
+list ([owner-checklist](../owner-checklist/SKILL.md)).

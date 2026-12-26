@@ -54,7 +54,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    people; a faction's seat, branch or hall is a `hall` row naming its spaces once the place is drafted; a body
    present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
    alone. What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
-   place is drafted (place-design, The state here).
+   place is drafted (place-rule, The state here).
 5. Write the record as a sheet, one JSON file of the place's changed fields: `python3 -m tools.newworld.place_sheets check <file>`
    says what is wrong with it, `page` draws it as the Atlas shows it, and `apply` puts it into the records. It is right when:
    - **Each section says its own thing and no other's.** The summary opens on the one thing. `look` says what is seen, heard and
@@ -237,7 +237,7 @@ read the fact apply it by their own narrow step (`place-change`, `place-people`,
 ## Hooks of who runs it
 
 The place's `the_state` entries carry the Xeech-Leel's and the Toh-Reel-Ka's hooks there
-(place-design, The state here). Where the design's call shows hooks (place-design, Who runs it), a few of the place's
+(place-rule, The state here). Where the design's call shows hooks (place-rule, Who runs it), a few of the place's
 hooks come from the people of the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble
 at the hall, a rival body's scheme against it, a critic's grievance. They are written now, for when the place's minor
 quests are written: one or two sentences each in the record's `present` note, naming the office and the hall, never a

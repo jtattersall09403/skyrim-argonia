@@ -90,7 +90,8 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | | Its backs, lanterns, windows and joined streets, and the whole cost of a view | `place-kit-finish` |
 | 2b | How the place is made: custom from kits (its programme, brief and silhouette written before anything is modelled, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
-| 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, what each door gives the player, a room behind every door, who runs the place and how a player can tell, the state and the Toh-Reel-Ka here, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building; the landmarks seen from afar | `place-design` |
+| 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, what each door gives the player, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building; the landmarks seen from afar | `place-design` |
+| | Within it, before the cast: who runs the place and how a player can tell, and the state and the Toh-Reel-Ka here | `place-rule` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
@@ -106,11 +107,13 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 9d | What the place holds, every promise delivered | `place-stock` |
 | 9e | What its heaviest view costs to draw, counted once it is dressed, for a place built from a kit of ours; a carried one stays as it is | `place-kit-finish`, section 4 |
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
-| 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
+| 10a | The place's map read as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
 | 11a | The walk in the game, only in a session the owner has asked for, after a full update, and only for the new-shape cards; hand-over does not wait on it | `place-walk` (The loop); its film, `walk-film` |
-| 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
-| 15 | Only when the owner chooses to finalise a save of his own studio edits: record, build, one commit, the Atlas redrawn, lessons, talk for anyone still without lines, report. No step waits on it: the place's game files are made from the agents' committed draft | `place-lessons` (the finalise chain) |
+| 11b | What only the owner can judge, and the possible faults nobody has looked into, on his walk checklist | `owner-checklist` |
+| 12 | Any change to a drafted place; a fault cured as our other places have it; other drafts for him to compare | `place-change` |
+| 12a | The owner's studio notes and edits, answered and closed | `place-notes` |
+| 13 | Only when the owner chooses to finalise a save of his own studio edits: record, build, one commit, the Atlas redrawn, lessons, talk for anyone still without lines, report. No step waits on it: the place's game files are made from the agents' committed draft | `place-lessons` (the finalise chain) |
 
 Steps 3 to 10 build against the promise list: each turns its rows `built` with their evidence, and `draft check`
 fails what is still unsaid or unbuilt, so nothing promised is first found missing at the end.
@@ -156,7 +159,9 @@ Which skill for a common job:
 | A place's world map marker: that it has one, its type, its name, where it stands (at its arrival) | `world-markers`; every new place has one |
 | A quest thing with no spot | `place-story` |
 | A place that reads as parts, not one place; what its people do, say and are known for | the place's character notes (`place-plan`, step 1; `docs/design/town-character.md`) |
-| An owner's note | `place-change` |
+| An owner's note | `place-notes` |
+| Who runs a place, whose its banners and guards are, the state or the Toh-Reel-Ka in it | `place-rule` |
+| The play machine to be updated, wholly or fast | `play-machine-update` |
 
 Read `docs/design/consistency.md` before any work: one world, told the same everywhere, and which side changes when two disagree.
 
@@ -306,8 +311,11 @@ with builds and checks run beside his editing:
 - **Hand the place to the owner's studio first**: as soon as its files are committed it is his to open and edit;
   builds and checks run beside his editing, never before it.
 - **Read the final captures yourself** before telling the owner anything; a passing check is not a look.
-- **Record your own calls** as "decided by the lead, for the owner to confirm" in `docs/owner-rulings.md`; when
-  unattended, decide and carry on: never ask or wait.
+- **Record your own calls** as "decided by the lead, for the owner to confirm" in `docs/owner-rulings.md`; never
+  wait for him.
+- **While the owner is away the lead decides**, a call that is otherwise his too: it chooses what takes the least work to leave every
+  important check passing and the game doing what he wants, and records the decision with his words that allow it. An agent never approves
+  its own change for its own check: the lead, or an agent that did not make the change, does.
 
 ## How the skills learn
 

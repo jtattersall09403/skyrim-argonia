@@ -82,6 +82,17 @@ keeps its results, and redoes only the cells whose key moved.
    sample of cells with the old and new code, compare bytes, then take a cell kept under the old key computed from the old code's
    revision (`navmesh/memo.py` `LEGACY_REV`) and write it back under the new key.
 
+## A change that leaves the output as it was
+
+A change proved to leave a stage's output as it was is recorded, not rerun: one row a read in
+`newworld/sources/rebuild_same_output.jsonl` (the stage, the read, the digest its record holds, the proof). The
+proof is one of: the stage run on a copy of main's output and its files compared, every one the same; the stage's
+command run in the lane's own tree over a tracked output (the database: `build_db`, then `git status` clean); or
+the changed lines guarded by a value no input of the stage holds (a `floor` key no shard carries, found by grep).
+Then `rebuild.sh rekey` in the main tree takes the record as current under today's digests and fills the narrow
+runs' stores from the standing output. A lane that commits a stage's tracked output it rebuilt by hand (the
+database) writes this row in the same commit. A change with no such proof runs its stage.
+
 ## The keys of tools, checks and binaries
 
 - The placed refs and the world file each skip, or resume by row, on a key of their own that covers less than their stage reads.

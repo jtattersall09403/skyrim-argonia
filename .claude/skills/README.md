@@ -42,6 +42,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-source`: Settle how a place is made (custom from kits; a source place only where the owner allows it), and find and judge an allowed source.
 - `place-site`: Put a place's source onto our ground.
 - `place-design`: Design a settlement as a place in a game before its rooms are made or dressed.
+- `place-rule`: Who runs a place and how a player can tell, and what the state and its secret order are there.
 - `place-adapt`: Adapt a carried source place to what our record says the place is.
 - `place-rooms`: A place's interiors.
 - `place-kit-rooms`: Build a room from a modular kit.
@@ -61,6 +62,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-people`: Give every person of one drafted place of the new world a light identity.
 - `place-stock`: Stock one place of the new world (a city, a village, a camp, a ruin, a wreck) with what is in it.
 - `place-change`: Change a drafted place narrowly.
+- `place-notes`: The owner's studio notes and edits of a place, answered over his open session and closed.
 - `place-lane`: How a place's agent works in its worktree, logs its time and lands.
 - `place-lessons`: Turn the owner's studio edits of one place, as he goes or finalised, into better place recipes.
 
@@ -87,12 +89,14 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `world-markers`: The world map's markers, laid by the marker plugin.
 - `world-spaces`: The three worldspaces, their borders and pan boxes.
 - `world-base`: A new base or a moved origin, only on the owner's word.
+- `mod-stack`: The installed mods: a row, its credit, laying them, a magic mod, a shader mod.
 - `world-lod`: Build the new world's LOD (far terrain, trees, objects, the map) on the play machine from the world file, running only the steps a change made stale, the small test world.
 
 ## The owner's pages
 
 - `story-feedback`: Pick up his notes and thumbs from the pages, act on each through the skill that owns its subject, and answer it.
 - `owner-pages`: The Atlas and the story explorer: built, checked in a lane, published when owed.
+- `owner-checklist`: His own walk checklist: what goes on it, how a check is written, when it is posted.
 - `design-pages`: The design pages he judges: built whole by a builder, given notes, published round by round.
 
 ## Art and music
@@ -103,5 +107,6 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 ## The process
 
 - `rulings-ledger`: The owner's rulings a stretch of work is held to: the scout's list, the brief's sections, each agent's ledger.
+- `play-machine-update`: One update of the play machine, and the fast update of places the owner asks for.
 - `cost-review`: Periodic cost review of our Claude Code usage.
 - `grill-me`: Grill the owner relentlessly about a plan, decision or idea until we share one understanding, answering everything the repo already knows first and asking one question at.

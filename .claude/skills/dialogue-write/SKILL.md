@@ -124,7 +124,7 @@ changes:
 - **Player race:** address terms and attitude follow the speaker's race and culture sheets (`voices.md`).
 - **Player faction and rank:** same faction, greet by the rank's name written out and share members' knowledge; rival
   faction, colder and less on faction topics; a friend's faction, a little warmer; otherwise the default. Skyrim
-  does it by conditions on the line, never by a separate person (place-design, Who runs it). In a place's talk a
+  does it by conditions on the line, never by a separate person (place-rule, Who runs it). In a place's talk a
   topic told two ways is a row gated `faction:<faction id>` and its opposite (GetInFaction on the player; blocks.md,
   "a place person's topic told two ways"), proven at Helstrom; in a quest's lines `in_faction` and `rank_at_least`
   are proven conditions. A line gated on a faction's friendship or rivalry with another (Skyrim's faction reactions)

@@ -103,6 +103,11 @@ cliff pieces (Tropical Skyrim's, or a rock kit of ours: `place-kit-session`, The
 
 ## 4. Fit it to our ground by hand
 
+**Change the ground as little as possible.** The world's ground is generated with care; repaint or reshape it only
+where a check, a walk fault or a plain visible fault needs it, in the smallest area that does the job. Never paint
+over the world's ground to tidy it, and where a record's wording is only cosmetic, change the wording
+([consistency](../../../docs/design/consistency.md)).
+
 A structure is a **unit** (`python -m tools.places units <place_id>`): a house with its platform, posts, steps and
 what hangs on it, named by the place's own room its door leads to (`house.SeekhatEldersHut`, `house.hall`); a walkway, bridge or dock; a small unit (a boat, a
 rack, a stall); a Hist with its roots, glands and crown (`hist.01`). Trees, rocks and roots belong to the ground.
@@ -184,21 +189,7 @@ metres ([place-system](../place-system/SKILL.md), The working method).
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).
 - Buried is physical: a piece is buried when nothing of it shows; posts and rock feet in the ground are fine.
 
-- **Change the ground as little as possible.** The world's ground is generated with care; repaint or reshape it only
-  where a check, a walk fault or a plain visible fault needs it, in the smallest area that does the job. Never paint
-  over the world's ground to tidy it, and where a record's wording is only cosmetic, change the wording
-  ([consistency](../../../docs/design/consistency.md)).
-- **Ground that reads wrong** (a dry flat still painted as riverbed, a yard that should be bare earth): paint it,
-  `look <place> paint textures` for the palette (the land textures the world and the source use here, most used
-  first), then `look <place> paint <texture> --polygon x,y;x,y;x,y... [--size 384 --softness 0.6]` for an area,
-  `--circle x,y,r` for a patch or `--stroke x,y;x,y;...` along a line, `[--brush soft|hard|scatter] [--strength f]`,
-  always `--why "<why>"`; `paint --erase ...` gives the world's own ground back. A texture is named by key, editor id
-  or one word of it (`river_mud`, `silt`). Each call is one stroke of the session (`undo` takes it back; `--view
-  <view verb>` for a before/after; `commit` writes it to `paint.jsonl`). Choose the source's own texture for what the
-  source shows there, else the world's nearest; no more than six textures meet in one 2048-unit quadrant.
-- **Rock slabs standing in shallow water** that show a hollow, single-sided back from the bank are not pieces: they
-  are the river bottom's underwater rock grass breaking the surface where the water is shallow (no ref of ours stands
-  there). Paint the shallows `riverbed_edge`, which grows no grass, with a stroke along the channel kept to the water.
+- **Ground that reads wrong, and rock slabs in shallow water**, are painted: `place-grounds`, Painting the ground.
 
 Enforced by the checks: every leg on the ground and every door clear of it (`footing`, the build's check of the
 same name), nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`, `overlap` and

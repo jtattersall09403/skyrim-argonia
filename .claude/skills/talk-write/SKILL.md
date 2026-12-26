@@ -86,8 +86,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all), and no "ask X" closing recurs across the place (`personality gimmicks` flags both).
 10. **Who runs the place, as each speaker sees it.** The brief's "Who runs the place" gives the record's influences
-   (place-design, Who runs it), the speaker's own membership and rank, and their sheet's `runner` stance
-   (place-people, Members of who runs it). Where the design's call shows it (place-design, Who runs it), people speak
+   (place-rule, Who runs it), the speaker's own membership and rank, and their sheet's `runner` stance
+   (place-people, Members of who runs it). Where the design's call shows it (place-rule, Who runs it), people speak
    of their rulers as Skyrim's townsfolk speak of their jarl: under `talk.place` or `talk.self`, in their own stance and for their own reason (a member
    with pride or caution, a trader of what the tolls cost, a tree-minder of what the council asks of the trees, a
    young speaker with the joke the lore gives), every stance true to the body's lore; a speaker with no stance says
@@ -95,7 +95,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    line dealt to all; where the call shows none, nobody is made to. The `_guard` pool says whom the watch answers to and
    speaks the place's own law (dialogue-write, guards); members answer a player of their own faction, a friend's
    or a rival's apart where a line is gated on it (dialogue-write, section 2). The place's `the_state` entries
-   (place-design, The state here) say what the Xeech-Leel and the Toh-Reel-Ka are here; a person of the order
+   (place-rule, The state here) say what the Xeech-Leel and the Toh-Reel-Ka are here; a person of the order
    speaks as their cover to a player outside it, and their lines for a player of the order are gated on the
    player's membership, rank and the main quest's stage, never before the main quest's own reveal.
 11. **A heard name and the place's services are standing topics.** Once a line has said a person's name to the

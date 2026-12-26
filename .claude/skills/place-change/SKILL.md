@@ -1,16 +1,27 @@
 ---
 name: place-change
-description: Change a drafted place narrowly - by hand in the studio scene or by the one stage that owns the change, on the place files as they stand, never moving what a hand placed; bring a place level after a world rebuild; and answer the owner's studio notes. Use for every change to a place after its first draft, and for the owner's notes.
+description: Change a drafted place narrowly - by hand in the studio scene or by the one stage that owns the change, on the place files as they stand, never moving what a hand placed; cure a fault as our other places already do the thing; hold other drafts for the owner to compare; and bring a place level after a world rebuild. Use for every change to a place after its first draft; the owner's notes are place-notes'.
 ---
 
 # Change a drafted place
 
-Step 14 of the place path ([place-system](../place-system/SKILL.md)). The agent that drafted the place makes its
-changes (the lead continues it); a change is as narrow as it can be correct.
+Step 12 of the place path ([place-system](../place-system/SKILL.md)). The agent that drafted the place makes its
+changes (the lead continues it); a change is as narrow as it can be correct. The owner's notes and his studio edits are read,
+answered and closed by [place-notes](../place-notes/SKILL.md).
+
+## How a fault of a place is cured
+
+1. **Find where a place of ours already has the thing right**, Helstrom first, then the others. Read its rows, its built records and the stage or
+   code that made them. Reading Helstrom changes nothing in it.
+2. **Do the same here**, by the same rows or the same stage. Where the same code served both, what it was given here and not there is the
+   cause.
+3. **Only where no place of ours has it working**, measure how Skyrim does it and do that
+   ([decision 0034](../../../docs/decisions/0034-ask-how-bethesda-did-it-and-do-the-same.md)). Ours is then the place the next one copies.
+4. **A fault from a walk** is worked with its walker from its trials file (`place-walk`, Trials of a fault's cause).
 
 ## By hand, or by the stage that owns it
 
-A door or a way is moved for reachability only with `python -m tools.places reach` showing no route attached; an in-game walker's report that it could not get to a thing is no such measurement (`place-walk`, "Reaching a thing").
+A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
 
 - A thing to move, turn, sink, prune, add or relabel is done by hand in the studio scene and `look commit`
   (`place-look`), by the recipe of the step that owns it (`place-site`, `place-adapt`, `place-story`).
@@ -39,8 +50,6 @@ A door or a way is moved for reachability only with `python -m tools.places reac
   notes by tree type against the placement rule's sink. A depth the owner corrects on several trees of one type is a
   change to how that type is seated (`world-plants`, How deep a tree stands: the placer's trunk-base seat for
   a trunk tree, the sink window only for a kind without a trunk), never a hand fix tree by tree.
-- A way a person walks to a stop is drawn on the stop (People: Draw the way here, taps in order, Done; Clear the
-  drawn way to give it back to the game's pathfinding); the build makes the walking mesh under it the preferred way.
 - In the studio a thing slides along the ground by its middle handle, along one axis by E–W or N–S, up or down by
   Height alone; a nudge of 1, 10 or 50 units is the panel's Move a little.
 - A rule's output is changed by its stage alone: `python3 -m tools.places draft <stage> <place_id>` changes only the
@@ -66,31 +75,10 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 | `primitives` | kept or pruned pieces changed what a collision box touches | `place-site` |
 | `quests` | a quest placement at the place was added or changed | `place-story` |
 
-A place drafted before the carried method has further stages of its own until it is redrafted
-(`docs/design/place-studio.md`, Stages kept only for drafts awaiting redraft).
-
 Then verify what the change reaches (`place-check`): a hand change to a structure, a door or the ground is followed
 by the build and its checks; a stage's counts are the whole change.
 After each hand cure of one class of fault, `python3 -m tools.places check <place_id> --only <check>` (a streets, sight-line, parity or
 overlap cure: the one check, not the whole) shows whether it is cured; the full check runs once at the end.
-
-## Variants: drafts the owner compares
-
-A place may hold other drafts beside it, `newworld/places/<place_id>@<variant>/`, which the owner opens, edits and
-saves in the studio as places and chooses with "Use this version". `python -m tools.places variant list [<place>]`,
-`variant use <place> <variant>` (the current draft becomes `previous`), `variant drop <place> <variant>`. A variant
-never reaches the built plugin, a gate count or a page: any tool that goes over the places (their people, stock,
-records, cells or groups: a navmesh group finding its neighbours too) lists them with
-`tools.places.variant.game_places` or `place_folders`, never a glob of `*/place.json` or a listing of the folder
-(`pytest tools/tests/test_places_variant.py` fails one). A second way of drafting a place for him to compare is made as a
-variant, never over the place.
-
-## The place's map follows by itself
-
-The studio's Map, minimap, Services and Ways in are drawn from the session's place as it stands (every move shows at
-once) and from the place's map file (`tools/places/placemap.py`), which is rebuilt with the draft bundle when the
-committed files change. Nothing is run by hand for it; `python3 -m tools.places placemap <place_id>` prints what it
-holds when a change of rooms, people, services or streets needs reading back.
 
 ## A hand's placement is authoritative
 
@@ -114,18 +102,31 @@ holds when a change of rooms, people, services or streets needs reading back.
 - A whole draft on a place holding the owner's finalised saves is refused; it needs `--force "<why no stage can be
   correct>"`, once, with the reason in the commit. A whole redraft only when a narrow change cannot be correct.
 
+## Variants: drafts the owner compares
+
+A place may hold other drafts beside it, `newworld/places/<place_id>@<variant>/`, which the owner opens, edits and
+saves in the studio as places and chooses with "Use this version". `python -m tools.places variant list [<place>]`,
+`variant use <place> <variant>` (the current draft becomes `previous`), `variant drop <place> <variant>`. A variant
+never reaches the built plugin, a gate count or a page: any tool that goes over the places (their people, stock,
+records, cells or groups: a navmesh group finding its neighbours too) lists them with
+`tools.places.variant.game_places` or `place_folders`, never a glob of `*/place.json` or a listing of the folder
+(`pytest tools/tests/test_places_variant.py` fails one). A second way of drafting a place for him to compare is made as a
+variant, never over the place.
+
 ## After a world rebuild or single-thing edits
 
-The ground under a place is frozen: a world rebuild leaves it as it stands, and the place's own ground changes only by its own patch
+The ground under a place never moves (`world-build`, section 6, Ground moved under a place); the place's own ground changes only by its own patch
 (`land.jsonl`, `paint.jsonl`, its carried ground), made here and laid by its build. A place is brought level only for what an ordered
-change of the world moved under it: plants placed again by a patch, a road's pieces, a navmesh rule, or ground moved on the owner's word.
+change of the world moved under it: plants placed again by a patch, a road's pieces, a navmesh rule, or ground whose move was ordered.
 
-The world run levels every such place itself, in the main tree. By hand, only the main tree and a lane level a place, in this order:
+A green world run in the main tree levels every such place itself (`rebuild.level_places`) and commits the place files that changed
+(`world run: places brought level with it`). A place it prints under `NOT ALL`, and every such place after a run outside the main
+tree, is brought level at once by the run's owner. A place lane never inherits this work: its lane check prints anything left as main's,
+and the run's owner cures it. By hand, only the main tree and a lane level a place, in this order:
 
 1. **See what moved.** `python3 -m tools.places worldparts <place_id>` prints the world records that moved under the place. Where it prints
    none there is nothing to do.
-2. **Ask whether it was ordered.** Ground that moved with no order is put back at its source, and the place's things stay where they are
-   ([world-build](../world-build/SKILL.md), section 6, Ground moved under a place). Where the two world files show that neither the ground nor the
+2. **Ask whether it was ordered.** Ground that moved with no order is put back (`world-build`, as above). Where the two world files show that neither the ground nor the
    things under the place moved, the place's copy of the ground was old: its rows stay, and a lane takes main's
    level copy (`refresh.take_main_ground`), so a row follows a moved thing once.
 3. **Take main first.** A branch older than the world run that wrote the world file is refused before any build with "rebase on main":
@@ -149,90 +150,16 @@ The world run levels every such place itself, in the main tree. By hand, only th
    `streets`, `doors` or `navmesh` check, and gets its clear row by hand. The draft check fails a row that says "inside a placed
    footprint" while its plant stands farther than any rule of the stage reaches from every placed thing and street. A built plan
    that the refresh did not take in is left out of the plugin's write and printed, until that place is refreshed.
+8. **The streets and the ground.** `python3 -m tools.places draft streets <place_id>` and the refresh again where pieces or doors moved or the
+   `streets` check lists a point off the network; `python3 -m tools.places ground-check <place_id>` passes once the world file is on the
+   play machine (`world-build`, section 7, step 3).
 
 A place still behind stops the play machine's update (`world-build`, section 7, step 3).
 
 After edits of single placed things, `tools/newworld/rebuild.sh plan` prints each place they reach.
 
-What a change makes again is narrow by itself; never force more. The plan's costly steps (the collision, the
-outside walking mesh, a source's parsed bundle) are kept by what they were given and what they read, the code
-counted only where it ran (`draft/rowcache`): a row's change that moves none of their inputs reuses them, and
-`plan_times.json` in the shard says when each step ended. The checks run again only where their recorded reads
-moved (`check` prints `n of 25 checks read what moved` and why); the deploy's borders, script-property and SEQ
-checks only when the records they read moved (`tools/places/plugin_parts.py`). A build or check that redoes more
-than the change reaches is a fault of its key, cured at the key (docs/design/staleness.md), never by `--force`.
-
-## The owner's notes and edits
-
-The owner edits the place in the studio; his work is autosaved as he goes and stays his, open, until he chooses to
-save and finalise it (finalise applies it, builds, checks and runs `place-lessons`). Saving and finalising are his
-alone: an agent never saves or finalises for him, and nothing an agent does waits for either. His notes reach the
-notes agent the moment he sends them, with no Save, and the lessons of his fault edits so far are drawn as he goes
-(the studio's "Send lessons from my edits now", and each batch of notes he sends, run
-`python -m tools.places lessons-now <place>`); each edit is taught once, and his later finalise teaches only the
-rest (`docs/design/place-studio.md`, Lessons as you go).
-
-0. Read what his browsers hold and the server does not: `python3 -m tools.places held [<place_id>]` lists the
-   work each browser last reported holding unsent (changes and notes per place, and since when) and every batch kept
-   in quarantine. Work in his browser sends itself when he next opens the studio, but until it does it is on no disk
-   you can read: a place's notes are never called done while `held` names it. A quarantined batch (work whose frame
-   of the world could not be told) is placed by hand from its file under `out/places/quarantine/<place_id>/`.
-1. Read submitted notes with `python3 -m tools.places notes` (the studio's "submit for agent"; notes he has not
-   submitted are his still). Answer each at once with a narrow change by the skill that owns it, landed on main at
-   once, and close it with `python3 -m tools.places notes done <place_id> <note id> --reply "<what was done>"` in
-   plain English. When the owner asks for his notes to be actioned whether sent or not (an owner issue), his unsent
-   notes are answered the same way with `--asked "<where he asked, e.g. #96>"`, which the studio shows him beside
-   the reply; without his asking, an unsent note is left alone. A question, or a change larger than a narrow one, is closed with a reply saying what it would
-   take, and nothing changes. A note still open past its answer time is named by `notes` and fails `handover`.
-2. The notes on his changes (the g-notes in his autosave, `notes --changes`) are answered the same way, at once, over
-   his open session: work out the change on a copy of his autosave applied to the place (`edits.apply_save` in a
-   scratch checkout, never his file, never committed as his), then land it on main as agent edits; a stroke on a row
-   his session touched carries the note it answers (`look commit --answers g8`). When he reloads the tab his session
-   replays over the new draft: an op of an answered note keeps the answer, any other op of his wins, on a row you
-   answered or changed for any other reason (`edits._rebased`, the studio's mirror); only a row you removed stops
-   his replay, so never remove a row his session moved. A change of his own that a check needs on main (a row he removed or
-   moved off a way) is delivered the same way: an answer naming his note makes on the draft what his session makes,
-   and his op replays as no change. Nothing is left owed until he finalises.
-   - Work in your own worktree, never in the main tree the studio serves. His session is the autosave
-     (`out/places/autosave/<place_id>.json` under the shared `out/`, read through the worktree's `out` link), which
-     runs on past his last named save; his named saves and notes are committed in the place's `edits/` folder, so a
-     worktree rebased on `origin/main` has them. Land the answer with `make land GATE_BASE=origin/main` in the worktree, then `tooling/land.sh <worktree>`; the studio
-     takes it by itself and his open tab replays his session over it on reload.
-   - An answer's row is the row as his session leaves it plus the fix. A row his ops touched under several notes is
-     answered once per note (`look commit --answers <note>` each; the real change rides the last, the others keep
-     the row as it stands), or his ops of an unanswered note replay over it.
-   - A person's, path's, walk's or quest spot's row is answered with `look <place> op <file.json>` (the studio's own
-     `person.edit` and kin, `before` the row as it is now), then `look commit --answers <note>`.
-   - The studio shows the landed place files: what is on `origin/main` is what he sees once it lands.
-   - Prove it: `python3 -m tools.places replay <place_id>` replays his autosave over the draft as the studio does;
-     it must show no conflict and no row of his moved without an answer, and the rows changed by answers are
-     exactly the ones meant. Look at the replayed scene (a scratch worktree with his autosave applied over the new
-     draft), never at the draft alone.
-3. What the owner changed stays as he left it, his ground paint (`paint.jsonl` rows `by: owner`) too: a stage never
-   writes paint, and an agent's repaint is a new stroke over his, never an edit of his rows.
-
-In the studio the owner paints the ground with **Paint ground**: a texture from the palette (pictures and plain names,
-the most used here first), a brush (soft round, hard round, scatter, eraser) with its size, softness and strength,
-pen pressure widening and strengthening the mark. Each stroke is a `paint.add` op, undone and saved like every edit;
-the land in the studio and in `look` captures shows it as the build will lay it.
-
-## How a fault of a place is cured
-
-1. **Find where a place of ours already has the thing right**, Helstrom first, then the others. Read its rows, its built records and the stage or
-   code that made them. Reading Helstrom changes nothing in it.
-2. **Do the same here**, by the same rows or the same stage. Where the same code served both, what it was given here and not there is the
-   cause.
-3. **Only where no place of ours has it working**, measure how Skyrim does it and do that
-   ([decision 0034](../../../docs/decisions/0034-ask-how-bethesda-did-it-and-do-the-same.md)). Ours is then the place the next one copies.
-
-## Walk faults
-
-A walk fault of the place comes with its trials file once the walker opens trials on it
-(`newworld/places/<place>/walk-trials-<id>.md`, place-walk "Trials of a fault's cause"). On "trials open" the place's
-agent starts at once from the files side, while the game is up: it reads the built records and the code that made
-the thing, writes each reading into the same file (`faults trial ... --kind files`), sends the walker predictions to
-test live and takes its results as they come. The cure starts from that file and its commit names it (`Trials:
-<file>`); a cause closed `files-side` is cured with the live trial the next walk runs to prove it named in the commit.
+What a change makes again is narrow by itself; never force more. A build or check that redoes more than the change reaches is a fault of
+its key, cured at the key ([staleness](../../../docs/design/staleness.md)), never by `--force`.
 
 ## Finishing a change
 

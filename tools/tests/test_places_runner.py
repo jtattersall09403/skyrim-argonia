@@ -1,4 +1,4 @@
-"""The runner check judges only the design's call and what it says follows (place-design, Who runs it)."""
+"""The runner check judges only the design's call and what it says follows (place-rule, Who runs it)."""
 import json
 
 import pytest

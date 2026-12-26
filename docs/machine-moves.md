@@ -341,6 +341,19 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
 5. The lane check's test budget is seconds of a machine of its own: wall time counts at the share of a core one task
    gets (`land_gate.fair_share`), so load never turns a landing red.
 
+**How a world run waits.** It waits while a stage tool or another world run works in the main tree, and while a file its stages
+read is not `origin/main`'s (the main tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another
+lane's work, is no concern of it); then its preflight; then the admission grants it its largest stage's measured memory and the
+world alone, together, in turn by age. Memory and the world are one decision for every heavy job: a place build or check, a
+database build and the shared test's pass declare that they read the world, a studio's look daemon that it reads none, and none of
+them is admitted while a world run writes; a world run is not admitted while any reads, and no reader is admitted after an older
+world run that waits and fits for memory. The shared test's pass is admitted once for the world and its place builds and checks
+then queue for memory alone under its grant: a step of the pass goes past a waiting world run as soon as its memory fits, so a run
+that waits for the pass waits only for the pass to end, and `heavy_lock status` says "queue cycle" only of a step that fits for
+memory and still waits. Admitted, the run checks once more that its files are `origin/main`'s and gives both back for another turn
+if not. Laying the installed mods (`stack.py stage`) is a writer too: it takes the world for writing itself, so it never runs while
+the shared test reads the laid plugins and models.
+
 Lessons (2026-12-15, load 28 to 45 on 4 cores for an hour, 7.3 of 8 GB swap): two admissions that do not read each
 other each see the other's jobs as nothing running; a charge guessed from keywords is not a measurement; a memory
 gate alone lets processor-bound jobs pile up until every one of them misses its time; a never-measured job charged the

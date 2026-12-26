@@ -7,18 +7,12 @@ description: The agent's walk of a drafted place in the game, walked in a walk s
 
 Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: the place's checks green
 (`place-check`). After: the owner's check of what only a person can judge, and of the possible
-faults nobody has looked into ([world-build](../world-build/SKILL.md), section 9).
+faults nobody has looked into ([owner-checklist](../owner-checklist/SKILL.md)).
 
 ## The loop
 
-Every known item is fixed and every check outside the game run first; only then is the play machine updated once, with
-everything (`tooling/update_play_machine.sh`). A place goes with it as it stands once everything but the built place
-is delivered on main, whatever its furnishing or dressing figure; the next update carries its later furnishing and
-dressing. Where the owner asks for a fast update of named places it is
-`tooling/update_play_machine.sh --fast --places=<a,b>`, run first with `--dry-run`: each line "before anything is built"
-(the plans, the form ids, the mods against the free disk, the machine) must say `ok`, and what a line names is put right
-before the update starts. The people it prints as unbaked have no face of their own until the bake after the walk, so
-their faces are no fault of the walk.
+Every known item is fixed, every check outside the game has run, and the play machine has had its one update
+([play-machine-update](../play-machine-update/SKILL.md)).
 
 Then one session walks every new-shape card the update carries (a card its owner marked a proven shape,
 `work_status.py proven <card> --by <block or skill>`, is done once on the play machine and is never listed), and each
@@ -51,8 +45,7 @@ Write the route down before the machine starts: the session's cards and the open
 stands found in the place's files (`approaches.json` for a way in and its stations, the design's table of buildings
 (`place-design`), the rooms and their doors). One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
 console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
-way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
-never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
+way exists is "Reaching a thing". A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
 the same owed stills on its way (the place's cards are on the same list) and records them against the place's rows,
 so a place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
 
@@ -230,8 +223,9 @@ before it is run, with what it predicts, and its result after:
 `python3 -m tools.ingame.faults trial <place> <id> --what "<the trial>" --on "<whom or what>" --toggles "<tgm, tdetect,
 tcl, sneaking: each on or off>" --predict "<expected>" --result "<what the game did>" --still N`. The rows go to the
 fault's trials file (`newworld/places/<place>/walk-trials-<id>.md`). At its first row the walker tells the fault's
-owning agent the trials are open, and that agent starts at once from the files side (place-change, "Walk faults";
-quest-system, "How the skills learn"): the two keep the one file, each row a live trial (`--kind live`, the default) or
+owning agent the trials are open. That agent (a place's, or a quest's for a quest fault) starts at once from the files side,
+while the game is up: it reads the built records and the code that made the thing, writes each reading into the same
+file (`faults trial ... --kind files`), sends the walker predictions to test live and takes its results as they come. The two keep the one file, each row a live trial (`--kind live`, the default) or
 a reading of the files (`--kind files`: no still or toggles), each with its prediction or question and its result.
 
 Some causes no trial in the game can show. To form a prediction, or to know what the game should hold before a trial,
@@ -249,7 +243,7 @@ The kinds below are examples to consider, with whatever else the fault's own sit
 - each condition involved, its live value read (`sv`, `getav`, `getfactionrank`, `getstage`, the package and the hour)
   rather than assumed.
 
-A trial says what the game did, never that a way on foot is missing: that is `reach`'s ("Reaching a thing").
+A trial never says that a way on foot is missing ("Reaching a thing").
 
 A visual fault's trials may also move, turn, scale, sink or swap the thing by console (`setpos`, `setangle`,
 `setscale`, `disable`/`enable`, `placeatme` of an alternative), for about ten minutes a fault, to find a seating that
@@ -270,7 +264,8 @@ the game ruled out>"`: the walker goes on, and the owning agent's cure names the
 prove it); or when two rounds in a row give no new information and neither the walker nor the owning agent has an
 untried idea (`--close not-found --why "<what is ruled out>"`). About 30 minutes of game time is spent on a fault's trials, longer only for a fault that
 stops a player or where the lead says so. The lead is told in a few words at each close. The
-owning agent starts its cure from the trials file, and its Cures commit names it (`Trials: <file>`).
+owning agent starts its cure from the trials file, and its commit gives it (`Trials: <file>`); a cause closed `files-side`
+is cured with the live trial the next walk runs to prove it written in the commit.
 
 ## Reaching a thing
 
@@ -467,57 +462,65 @@ written topics it reads.
 
 ## Faults back to the place
 
-A fault is opened only once the walker's doubt (The walker's judgement at each step) has been worked through and a
-second angle agrees with the first. A still that shows the backs of a door or of wall planks, dark slats or rods
-with nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
-`faults more`) and the thing judged again from there.
-
-A walk checks whether the work it walks was done properly: each owed row is seen from its stands and closed or reopened, and every fault of that work, blocking or not, reopens the card it came from: `faults add --earlier <card>`, where the card is an earlier row (`F012`: reopened with the new still, no new row) or a work-pile card (`ask:<slug>`, `quest:<code>`, `item:<issue>.<k>`, `talk:<place>`: the row is a check of that card and reopens it, never a card of its own). A reopened row takes a still of the build that was walked, even from an older world file. A row of no earlier work is `--earlier none` with `--new stops-player|very-broken --why "..."` (its own card) only for something very clearly broken by the owner's bar: it stops a player going on, or is plainly visually broken (a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen); anything else new is `--later --why "..."`, kept on the later list (docs/later.jsonl), outside the work and its lines. A look a lane writes for the walk to make (a scene to listen to, a hatch to try) is added the same way, as a check of the card whose work it looks at.
-
-A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`); its log holds only events, each with a time
-and a state, and anything else said of a row goes in its note (`faults note <place> <id> --text "..."`). A row holds the still and tile, every other still of
-the thing from its other stands (`--also`, repeated), the thing, where it stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the
-row is added, by `faults propose` on the evidence it prints: `regression` (a change since the place's previous walk
-made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an
-owner ruling since); the row is added with `--origin` and `--origin-evidence`, and a person overrules it with `faults
-origin`. A cure that did not hold is not a new row: it is the old row reopened. A cure is judged by the original row's intent: a fix delivered but not meeting that intent (a door added but badly seated, for a row about getting in) reopens the row too. Before a walk, its record holds the
-build it sees (`faults walk <day>-<place>-<label> --stills A-B`: one record a walk, its id unique and changed only
-with `--amend`; the plugin and world hashes come from the stills' sidecars, where `hand.sh` wrote the hashes of the
-files the running game holds at capture, and the commit the bench built it from, which the bench keeps by the
-plugin's hash; no hash is typed). A still of an earlier bench build of the place stands while nothing the build
-reads changed within a cell of its spot, so a cure made after a walk sets aside only the stills near it: those are
-retaken. A still stamped with a places deploy's hashes (each deploy records them: `faults deployed`) proves that
-build from any worktree. A fault found in the records with no still yet is entered with `faults add --unseen` and
-its evidence, and seen later. A still with no stamp, or a stamp no bench build or deploy of the place made, is refused by `faults add`, by `faults
-state ... seen` and `... reopen`, and by `faults walk`: take it again on the current build; a walk that saw another build has its judgements voided (`faults void-walk <day> --build
-<commit> --why`), which keeps the judgements of cures in that build and flags its new rows for a retake.
-
-The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
-main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
-(`place-check`, A failure). Its cure is checked by the walking agent by hand: `faults retakes` lists the row's recorded stands (the first and each
-further one of every cured, open or reopened row, from the stills it was last judged from), and they are where the agent
-starts; a stand in a room carries the room's entry line (`coc`, or `player.moveto` a reference in it) in the same line, so each line takes the player there from
-anywhere. It makes each move itself
-with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower, another hour) until it
-can judge the thing in 3D. A planned stand from files is only a starting point and proves nothing by itself; no step
-takes stills in bulk without an agent looking between them. A cure is seen only
-when no angle shows the fault. A row with one stand on a thing with depth gets more before the round
-(`faults more <place> <id> --at ...`). A
-fault the owner saw that has no walk still gets its row when its cure lands, with planned stands
-(`faults stand <place> --owner-item N.K --note "<the cure>" --at x,y[,z]@heading[,pitch][,hour] ...`, two or more
-directions, each tried in the studio at eye height first, a deck's z its floor, a scene's stand at the scene's hour),
-so the walking agent starts from them after the deploy.
-
-After each round, `faults churn` says per place whether the cures are making progress: progressing, churning (it
-opens as many as it closes) or circling (its own cures make its faults). A place churning or circling gets no more
-cures of the same kind: the lead reads its regression rows with the commits that made them, and the next round
-changes the method (a narrower change, a check in the studio that catches the class) before any cure lands. A row
-cured twice and open again is listed by `churn` with the order to measure its cause first (its stand, the piece at
-the spot, what each cure changed there); no third cure of the same guess lands before that measurement.
-
-Each fault class the game showed that a record or the studio could have shown gets a check there (a test, a place
-check, the studio drawing what the game draws), named in the hand-back, so the machine is kept for what only the
-game can show.
+1. **Before the walk, write its record**: `faults walk <day>-<place>-<label> --stills A-B`, one record a walk, its id unique and changed
+   only with `--amend`. It holds the build the walk sees: the plugin and world hashes from the stills' sidecars, where `hand.sh` wrote the
+   hashes of the files the running game holds at capture, and the commit the bench built it from, which the bench keeps by the plugin's hash;
+   no hash is typed.
+   - A still of an earlier bench build of the place stands while nothing the build reads changed within a cell of its spot, so a cure made
+     after a walk sets aside only the stills near it: those are retaken.
+   - A still stamped with a places deploy's hashes (each deploy records them: `faults deployed`) proves that build from any worktree.
+   - A still with no stamp, or a stamp no bench build or deploy of the place made, is refused by `faults add`, by `faults state ... seen` and
+     `... reopen`, and by `faults walk`: take it again on the current build.
+   - A walk that saw another build has its judgements voided (`faults void-walk <day> --build <commit> --why`), which keeps the judgements of
+     cures in that build and flags its new rows for a retake.
+2. **Be sure of the fault.** It is opened only once the walker's doubt (The walker's judgement at each step) has been worked through and a
+   second angle agrees with the first. A still that shows the backs of a door or of wall planks, dark slats or rods with nothing round
+   them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then `faults more`) and the thing judged
+   again from there.
+3. **Find the card it belongs to.** A walk checks whether the work it walks was done properly: each owed row is seen from its stands and
+   closed or reopened, and every fault of that work, blocking or not, reopens the card it came from.
+   - **Earlier work**: `faults add --earlier <card>`, where the card is an earlier row (`F<number>`: reopened with the new still, no new row) or a
+     work-pile card (`ask:<slug>`, `quest:<code>`, `item:<issue>.<k>`, `talk:<place>`: the row is a check of that card and reopens it, never a
+     card of its own). A reopened row takes a still of the build that was walked, even from an older world file.
+   - **No earlier work**: `--earlier none` with `--new stops-player|very-broken --why "..."` (its own card) only for something very clearly
+     broken by the owner's bar: it stops a player going on, or is plainly visually broken (a door not attached to its building, a thing sunk
+     in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking
+     the screen).
+   - **Anything else new** is `--later --why "..."`, on the later list (docs/later.jsonl), outside the work and its lines.
+   - **A look a lane writes for the walk to make** (a scene to listen to, a hatch to try) is added the same way, as a check of the card whose
+     work it looks at.
+4. **Find its origin**, before the row is added, by `faults propose` on the evidence it prints: `regression` (a change since the place's
+   previous walk made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an owner
+   ruling since). The row is added with `--origin` and `--origin-evidence`, and a person overrules it with `faults origin`.
+5. **Write the row** in the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, every other still of the thing from its
+   other stands (`--also`, repeated), the thing, where it stands, the spot and heading it was seen from (read from the still), and its
+   origin. The log holds only events, each with a time and a state; anything else said of a row goes in its note
+   (`faults note <place> <id> --text "..."`).
+   - A fault found in the records with no still yet is entered with `faults add --unseen` and its evidence, and seen later.
+   - A fault the owner saw that has no walk still gets its row when its cure lands, with planned stands (`faults stand <place> --owner-item
+     N.K --note "<the cure>" --at x,y[,z]@heading[,pitch][,hour] ...`, two or more directions, each tried in the studio at eye height first,
+     a deck's z its floor, a scene's stand at the scene's hour), so the walking agent starts from them after the deploy.
+   - A row with one stand on a thing with depth gets more before the round (`faults more <place> <id> --at ...`).
+6. **Send the rows to the place's agent**, ordered by how soon a player meets them: the way in first, then the fronts on the main street,
+   then each door, then each room. The agent mends each at its cause, by the skill that owns it (`place-check`, A failure).
+7. **Check each cure by hand.** `faults retakes` lists the row's recorded stands (the first and each further one of every cured, open or
+   reopened row, from the stills it was last judged from), and they are where the walking agent starts; a stand in a room carries the
+   room's entry line (`coc`, or `player.moveto` a reference in it) in the same line, so each line takes the player there from anywhere.
+   - The agent makes each move itself with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower, another
+     hour) until it can judge the thing in 3D. A planned stand from files is only a starting point and proves nothing by itself; no step
+     takes stills in bulk without an agent looking between them.
+   - A cure is seen only when no angle shows the fault. It is judged by the original row's intent: a fix delivered but not meeting that
+     intent (a door added but badly seated, for a row about getting in) reopens the row too. A cure that did not hold is not a new row: it is
+     the old row reopened.
+8. **After each round, read `faults churn`**: it says per place whether the cures are progressing, churning (it opens as many as it closes)
+   or circling (its own cures make its faults).
+   - A place churning or circling gets no more cures of the same kind: the lead reads its regression rows with the commits that made them, and
+     the next round changes the method (a narrower change, a check in the studio that catches the class) before any cure lands.
+   - A row cured twice and open again is listed by `churn` with the order to measure its cause first (its stand, the piece at the spot, what
+     each cure changed there); no third cure of the same guess lands before that measurement.
+9. **Give the class a check off the game.** Each fault class the game showed that a record or the studio could have shown gets a check there
+   (a test, a place check, the studio drawing what the game draws), said in the hand-back, so the machine is used only for what the game alone
+   can show.
 
 ## The tally
 

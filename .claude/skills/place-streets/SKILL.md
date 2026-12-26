@@ -287,10 +287,29 @@ What a hand must keep true for it:
   pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points). A change of ground or
   of a building near a patrol (a cut, a mound, a raised house) can leave a point on a bank the mesh no longer covers:
   the built check names it and how far and which way the walkable mesh lies, and the point is moved onto it there.
-- People's ways between their stops follow the walks: the paths and walks are preferred-path triangles on the built
-  mesh; a house or tent the mesh runs through is closed by `houses_cut --fix` (walking zones); a way drawn by hand
-  on a stop (`route`) is walked as a marker chain (`place-npcs`).
 - Work stops and day spots stand on the mesh (`place-npcs`).
+
+### A person's way between stops
+
+The game walks a person between their stops by its own pathfinding on the walking mesh, preferring the place's paths
+and walks (preferred-path triangles on the built mesh; so is the mesh under a drawn way). No found way may cross a house or tent: after every build `python -m tools.places houses_cut <place>`
+names each the walking mesh runs through, and `--fix` closes it as the place's walking zones (cut whole when no one
+walks into it, every opening but its door closed when someone does), applied by the next build; never fixed by moving
+the stop. Where a person
+must take one way to a stop (round the back of the tents, along the jetty), draw it: the stop's Draw the way here in
+the People panel, taps along the way, Done (a stop's `route`; Clear the
+drawn way gives it back to the game's pathfinding); the build lays it as a marker chain the person walks
+point by point before the stop, which `check people` reads back. A person has at most ten drawn ways. A round walked
+all the while, a guard's, is a patrol (at least two points). A patrol stop walks its chain of outdoor points
+whatever its own place names, so a post in a room (a door warden in a hall) is a `work` stop at its marker, never a
+patrol; a patroller never stands still to speak a scene, and `scenes` names a scene whose speaker patrols as never
+played. A stop is reached by walking at about 240 units a game minute, so a day whose stops lie far apart starts
+each stop early enough to arrive before what it is for (a hearing, a stall's hours): the walk is measured, `python -m
+tools.places reach <place> --from <home door> --to <work ref>`, its length over 240 the minutes it takes, and the hours
+before the duty are spent on the way and waiting at it, taken from the meal or the home hour before. The draft check
+walks every day (`life.day_walk_faults`): a service-giver's work, the assembly's sitting or a hearing reached more than
+30 minutes late fails; any other late stop is a note. A day moved
+for a long walk keeps the hours its town scenes need outdoors (`tools.questform.scenes check <place>`: none never).
 
 ## Read it
 

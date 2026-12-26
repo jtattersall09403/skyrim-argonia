@@ -36,13 +36,13 @@ their heights' digest and what they were shaped round.
 - **Before a run**, `python -m tools.newworld.world.relief_layer build --out <a scratch folder with links to plugin/land and
   landcover>` says how many vertices move and round what; each is an ordered change or it is not made. Its `check` fails on a
   vertex outside the reach, one under a built place, or a step over the engine's.
-- **The ground under a built place never moves.** The run compares every place's ground with the world file before and stops at one that
-  moved; the ground is then put back, as [world-build](../world-build/SKILL.md), section 6, Ground moved under a place, says. It holds for a
-  row of ground and a road's bed as for the hills.
+- **The ground under a built place never moves**, for a row of ground and a road's bed as for the hills. A change that moved it is put back, and the
+  place's things are moved only where putting it back proves impossible: [world-build](../world-build/SKILL.md), section 6, Ground moved
+  under a place.
 - **The layer's own forms** (`landforms.json` and `forms.jsonl` in `newworld/sources/relief/`, edited by hand; the base's landforms are
   `world-base`'s) reach the whole province: a change of them is the
   owner's order alone (`build --again-because-the-owner-asked`, its `check`, then `keep`, which writes `kept.json` and stores
-  the heights; every place on ground it moved is seated again).
+  the heights). The ground of every built place stays as it was.
 - **Its cover** comes by the base's own rules, each a local patch over the changed cells:
   1. `road-levels` derives `relief/read/` (heights, slope, micro relief, habitat with `cliff_face` where the slope calls
      for it), which every height reader opens through `relief_read.path`, `lc` or `heightmap_of`. They refuse while the hills
@@ -62,6 +62,13 @@ their heights' digest and what they were shaped round.
 - **What its cover must show:** the rock share on relief vertices over 45 degrees is at least the unchanged ground's own;
   grass-bearing paint there stays within the paint rule's bound (1 less the rock rule's share) but at the water's edge;
   every relief-made face over 45 degrees has a rock piece on it or a neighbour cell's within 4.5 m (315 units).
+
+## The ground's textures
+
+Every ground texture set names a real normal map; a source's set that names its colour texture there (BM&V's) takes the one that file gives
+it. No quadrant is written with an alpha layer that weighs nothing anywhere: xLODGen bakes such a layer over the whole quadrant, a hard
+square of its texture in the far terrain and on the map. `python -m tools.newworld.world.groundtex` checks both, and the grassless base under
+roads (`world-roads`, The paint), on the world file after the `esm` stage and with the places plugin.
 
 ## A thing laid by hand in the wilds
 

@@ -18,7 +18,7 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 4 | Voice and the shared lines they speak (barks) | `place-people`, Voice and the shared lines they speak | `tools/places/voices.py` | the draft check (voice shares); `check people` (no voice); questcheck's vanilla-talk (leaks) |
 | 5 | Clothes and gear | `place-stock`, 4 (Materials) and 5 (People's possessions); a guard's issue | the stock source; the worn-mesh audit | `faces` (`same_dress`, `hidden_face`); `wornmesh` |
 | 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
-| 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
+| 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own; the way between two stops, `place-streets`, Walks, patrols and spots | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
 | 7a | Something to do at each stop, and the sounds round it: idle markers, seats, work furniture, point sounds | `place-interiors`, [setting things](../place-interiors/references/setting-things.md): Where people spend the day; Point sounds | `tools.places idles` | `life check` |
 | 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; a new shape's walk card |
 | 9 | Talk: greetings, their own lines, the Services answer | `talk-write`; `dialogue-write` | the talk plugin | `talk_check --place` |
@@ -88,27 +88,6 @@ something to do there and a sound where one belongs: the idle markers and point 
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives
 meets them and hears their quarrel on speaking to either (their lines are talk-write's).
-
-## The ways between stops
-
-The game walks a person between their stops by its own pathfinding on the walking mesh, preferring the place's paths
-and walks. No found way may cross a house or tent: after every build `python -m tools.places houses_cut <place>`
-names each the walking mesh runs through, and `--fix` closes it as the place's walking zones (cut whole when no one
-walks into it, every opening but its door closed when someone does), applied by the next build; never fixed by moving
-the stop. Where a person
-must take one way to a stop (round the back of the tents, along the jetty), draw it: the stop's Draw the way here in
-the People panel, taps along the way, Done (a stop's `route`); the build lays it as a marker chain the person walks
-point by point before the stop, which `check people` reads back. A person has at most ten drawn ways. A round walked
-all the while, a guard's, is a patrol (at least two points). A patrol stop walks its chain of outdoor points
-whatever its own place names, so a post in a room (a door warden in a hall) is a `work` stop at its marker, never a
-patrol; a patroller never stands still to speak a scene, and `scenes` names a scene whose speaker patrols as never
-played. A stop is reached by walking at about 240 units a game minute, so a day whose stops lie far apart starts
-each stop early enough to arrive before what it is for (a hearing, a stall's hours): the walk is measured, `python -m
-tools.places reach <place> --from <home door> --to <work ref>`, its length over 240 the minutes it takes, and the hours
-before the duty are spent on the way and waiting at it, taken from the meal or the home hour before. The draft check
-walks every day (`life.day_walk_faults`): a service-giver's work, the assembly's sitting or a hearing reached more than
-30 minutes late fails; any other late stop is a note. A day moved
-for a long walk keeps the hours its town scenes need outdoors (`tools.questform.scenes check <place>`: none never).
 
 ## How complete people are
 
@@ -199,7 +178,7 @@ day and the late evening go by the kind of place, and the `people` stage sets bo
   (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
   that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
   point against the ship's deck and hold: `look <place> at <person>` per stop.
-- A ship's cook has no fire to work at (`place-light`: nothing burns aboard). She works as Skyrim's cooks work at a kitchen table: behind
+- A ship's cook (`place-light`, A camp fire: she has no fire aboard) works as Skyrim's cooks work at a kitchen table: behind
   her table with its food, ladle and pot as dressing, at a `BrowseIdleMarker` facing the table, her work stop on that marker (its idles
   are IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone Keep and the Thalmor Embassy,
   where it stands among the food).

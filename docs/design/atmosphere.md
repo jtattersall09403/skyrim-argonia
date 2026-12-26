@@ -168,7 +168,7 @@ other profile keeps the community-shaders row's files.
    asset is). `pick: ["Shaders"]` lays its feature ini and shaders. Its light shader includes one file that only the
    Skylighting feature's asset ships, so the row `cs-skylighting-include` lays that file and nothing else of it:
    Skylighting itself has no feature ini here and is off. When Community Shaders moves, both rows move to the same
-   release's assets (world-build, [changes.md](../../.claude/skills/world-build/changes.md), A shader mod).
+   release's assets ([mod-stack](../../.claude/skills/mod-stack/SKILL.md), A shader mod).
 2. **The two global overrides** sit at the community-shaders row's paths
    (`SKSE/Plugins/CommunityShaders/Overrides/Argonia_ExponentialHeightFog.json`, `..._VolumetricLighting.json`), so in
    the NewWorld profile the newworld row's copies win:

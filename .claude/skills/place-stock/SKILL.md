@@ -234,7 +234,7 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
 - A thing in a home is the household's: give `owner_faction` the id of the household its residents are in by the world's
   tables (`person.household_id`), which is not always the room's name: the build stops on any other, and
   `stock.rules` (its rule `owned`) says so first. A thing in a shared room is the
-  town's (`<place>.town`). A thing in a body's hall (place-design, Who runs it) is the hall household's; its
+  town's (`<place>.town`). A thing in a body's hall (place-rule, Who runs it) is the hall household's; its
   members' chest and its officers' things say whose they are by what they are (the council's sealed jars, a warden's
   spare spear), never by a document.
 - Gear follows who runs the place: the guards' issue row is chosen by the place's holder (`guard_issue`, above),
@@ -367,6 +367,8 @@ and powers, and the sellers' sheets.
   disease and poison traps at its tier (`ecology.traps`). Scrolls, soul gems and staves stand at the place's tier.
   Apothecaries and Black-Tongue Brews sell potions and poisons from their kits; a deed's things (`communion.things`) are
   place-story's spots, not stock.
+- The magic table itself, `newworld/sources/magic/magic.json`, is read by no stage of the world: the place skills read it, and what it gives a
+  place reaches the world as that place's research record gives. A magic mod is `mod-stack`'s (A magic mod).
 
 **The exceptional** (a unique, anything of T6, a black soul gem among them) goes in only by story. It needs a row in
 `newworld/sources/stock/unique.json` naming the story that puts it there, and the game-wide count stays within
@@ -391,9 +393,10 @@ treasure and gold-hoard promises are yours: deliver each with a container or loo
 `deliveries` row naming it. A promise whose spot is not in the place files needs the spot built: never improvise
 the spot or its foes. Look for it in the drafted extent and in the database (a place of its own nearby); if it is in
 neither, write the delivery `open` with a `why` that says what is missing and what would deliver it (the
-drafting pass (`place-story`), the placed people at a fixed level, the container at its tier), and put the choice to the owner:
-build the spot, or edit the record. Editing the record is the owner's call. When the owner rules it, change the
-record, mark the delivery row `dropped` and name the edit in its `why` (the record's own narrow change is in the skill `place-research`).
+drafting pass (`place-story`), the placed people at a fixed level, the container at its tier), and give the lead the choice, build the spot or edit
+the record. The lead puts it to the owner; while he is away the lead decides it, as `place-system`, Planner sessions, says, never the agent
+that stocks the place. When it is ruled, change the record or build the spot; where the record changed, mark the delivery row `dropped`
+and say the edit in its `why` (the record's own narrow change is in the skill `place-research`).
 
 A service promise (a trade, a trainer, a travel stop) is delivered by the person whose `people.jsonl` service names
 its seq; the place files give it (the skill `place-npcs`). When the place's people hold the right person but the
@@ -421,14 +424,8 @@ A person's service refers to the place record's promise by its seq and never car
 
 ## 8. Load, check and iterate
 
-A place is planned again only for what its plan reads: its own rows of the stock tables by the columns `READS` in
-`tools/places/stock/plan.py` lists, the scale's `split` rules and `worn_withdrawn`, and the plan's code by its declared
-version. So a change of `split` or `worn_withdrawn` remakes every stocked place (`tooling/check_my_place.sh <place>` for
-each before it lands); a row's `why`, another place's row, a unique thing or any other part of the scale remakes none,
-and the checks that read those run alone. A change of the plan's code that changes what a place holds bumps
-`places-plan` in `tools/output_versions.json` with its reason; one that changes nothing says `Output: none - <why>` in
-its commit. A column the plan comes to read is added to `READS` first: the plan refuses one that is not there. A
-minimum only a check reads (how far a place's goods reach, `reach.json`) lives in a file the build never reads.
+What a change of the stock tables, the scale or the plan's code plans again is
+[staleness](../../../docs/design/staleness.md)'s (A place's built check).
 
 1. `python3 -m tools.newworld.stockdb items` (adds every item you named, and every item a room's programme gives, to the catalogue), then
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the
@@ -436,10 +433,8 @@ minimum only a check reads (how far a place's goods reach, `reach.json`) lives i
 2. `python -m tools.places.stock.rules <place>`: 0 breaks, each owed row with its reason.
    `python -m tools.places serves <place> --owed`: no line marked `stock` for a room that is furnished.
    `python3 -m tools.newworld.stockdb promises <place>`: nothing open. `python -m tools.places stock reach
-   <place>`: no row flagged; `stock mix <place>`: each share as expected or explained. A place pinned in
-   `tools/tests/data/stock_six_places_pin.json` (the six Act I places) whose rows changed has its pin row taken
-   again from `reach.mix` and `reach.flagged` in the same commit, that place's row only, and
-   `pytest tools/tests/test_stock_ladder.py` passes before it lands.
+   <place>`: no row flagged; `stock mix <place>`: each share as expected or explained.
+   A place in the pin file ([items](../../../docs/design/items.md)) whose rows changed has its own pin row taken again in the same commit.
 3. Build and check the place (`tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh
    <place>`). Its `stock` check passes
    only when every significant thing traces to a row, every row is built, owners and locks are set, every keyed lock's key is with its holder, nothing respawns

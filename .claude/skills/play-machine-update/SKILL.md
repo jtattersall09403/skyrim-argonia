@@ -1,0 +1,20 @@
+---
+name: play-machine-update
+description: One update of the play machine - what must be done before it, what goes with it, the one command, and the fast update of named places the owner asks for with its dry run. Use when everything known is fixed and the game files are to go onto the play machine, and when the owner asks for a fast update.
+---
+
+# Updating the play machine
+
+`tooling/update_play_machine.sh` is the one command that puts work on the play machine. Before it: every known item is fixed and every check
+outside the game has run. After it: the walk, where the owner has asked for one ([place-walk](../place-walk/SKILL.md), The loop).
+
+1. **Once, with everything.** A place goes with it as it stands once everything but the built place is delivered on main, whatever its furnishing or
+   dressing figure; the next update carries its later furnishing and dressing.
+2. **The world file** goes with it as the checks read it ([world-build](../world-build/SKILL.md), section 7, The play machine's copy); a place
+   that is behind the world stops it, and the line it prints says which.
+3. **Nothing goes while a walk is open**: it waits until the walk is over and every known fix is in.
+4. **A fast update**, only where the owner asks for one, carries the places he names: `tooling/update_play_machine.sh --fast --places=<a,b>`, run first
+   with `--dry-run`. Each line "before anything is built" (the plans, the form ids, the mods against the free disk, the machine) must say
+   `ok`, and what a line reports is put right before the update starts. The people it prints as unbaked have no face of their own until the
+   faces are baked after the walk, so their faces are no fault of the walk.
+5. **The machine is off** before and after; nothing starts it for part of a batch.

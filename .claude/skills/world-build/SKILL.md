@@ -16,7 +16,8 @@ The province's ground, the world's plants and its creatures are a **fixed base**
 dressing, and `ecology` for the creatures, critters and harvestables) are never run. Their outputs are held to the identity
 recorded in `newworld/sources/ground_base.json`, and the rebuild refuses to run while any of them differs. Every change after
 the base is a **local patch** laid over it in a bounded area. A patch is run again alone, and its staleness never reaches the
-base.
+base. What a place needs of the ground (its footprint, a pad, a bank, a sap hollow, a path's paint) is the place's own patch, and a change
+to a place's record (its position, footprint, whether it stands on water, its terrain needs) never reshapes the base.
 
 | What changes | Stage | Skill |
 |---|---|---|
@@ -31,7 +32,8 @@ base.
 | The far view of all of it | on the play machine | [world-lod](../world-lod/SKILL.md) |
 | The base itself, or the origin: only on the owner's word | every base stage | [world-base](../world-base/SKILL.md) |
 
-Anything else (weathers, music, the stack, a tool) is a row of [changes.md](changes.md).
+A mod added to the stack, or taken out of it, is [mod-stack](../mod-stack/SKILL.md)'s. Anything else (weathers, music, a tool) is a row of
+[changes.md](changes.md).
 
 ## The order of work
 
@@ -41,14 +43,14 @@ Anything else (weathers, music, the stack, a tool) is a row of [changes.md](chan
 | 2 | Make the change at its source, by the skill above that owns its kind | section 3, and [changes.md](changes.md) |
 | 3 | Read the plan: the base fixed, which stages are stale and why, which patches are owed | section 4 |
 | 4 | Run the stale stages on the small world, and mend what it finds | section 5 |
-| 5 | Run the rebuild once, under the job guard | section 5 |
+| 5 | The full run, which nobody starts before the redesign | section 5, The full run |
 | 6 | Mend a red check at its cause and run again | section 6, and [checks.md](checks.md) |
 | 7 | Commit what the run rewrote; bring the play machine's copy, the built places and the LOD level, in that order | section 7 |
-| 8 | The owner's walk check | section 9 |
+| 8 | What the owner looks at himself | [owner-checklist](../owner-checklist/SKILL.md) |
 
 The order of the stages is the command's, never yours: no stage is run by hand, and no check is saved for the end.
-Lanes working beside a build: section 8. Ground moved under a place, and weighing a review's findings: section 6. Costs: section 10. A stage that reads or
-redoes too much: [keys.md](keys.md).
+Lanes working beside a build: section 8. Ground moved under a place, and weighing a review's findings: section 6. Costs: section 9. A stage that reads or
+redoes too much, or a change that leaves a stage's output as it was: [keys.md](keys.md).
 
 ## 1. Measure first
 
@@ -69,18 +71,11 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
 
 ## 2. What a change may not break
 
-- **The base stands.** No change regenerates the province's ground, plants or creatures: the base stages are never stale, whatever a
-  place, a road, a person or a note says, and `rebuild.sh plan` says so on its first line ("the province's ground:
-  fixed base, never regenerated"). A base output that differs from its pin is shown as `broken` and the run
-  refuses: it is restored (from the bucket or a copy), never rebuilt.
 - **A change of ground is local.** A patch changes the cells it reaches and nothing else: the `ground-patch`
   stage writes a patched row beside the base's (`out/newworld/plugin/patch/land/`), byte for byte the base's
   outside the patched cells, and its check proves it. The world file's writer reads a patched row in place of the
   base's, and the file's own check holds a patched cell to its patch and every other cell to the base.
-- **The ground under a place never moves.** A run leaves the ground of every built place, its own cells and the four round them,
-  as the world file before it had it. `python -m tools.newworld.world.place_ground compare` sets the two side by side, place by
-  place: in the `ground-patch` stage, before anything is seated, and as the run's last step. It stops the run at a place it prints
-  as `NOT ORDERED`, and that ground is put back (section 6, Ground moved under a place).
+- **The ground under a place never moves**: section 6, Ground moved under a place.
 - **The owner's water stands.** The waterline, the water kinds and the owner's water edits are the base's. A
   patch never moves the waterline; a change to the water itself is a new base (`world-base`).
 - **One frame.** Every raster and position is the picture's own pixels and world units, whatever the grid's
@@ -91,14 +86,6 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   wider scope moves no ground, and a stage run twice on the same inputs writes the same output: the placement
   places the same references, a patch applied again writes the same rows. The world file comes out the same bytes
   however often its map data is applied.
-- **A change proved to leave a stage's output as it was** is recorded, not rerun: one row a read in
-  `newworld/sources/rebuild_same_output.jsonl` (the stage, the read, the digest its record holds, the proof). The
-  proof is one of: the stage run on a copy of main's output and its files compared, every one the same; the stage's
-  command run in the lane's own tree over a tracked output (the database: `build_db`, then `git status` clean); or
-  the changed lines guarded by a value no input of the stage holds (a `floor` key no shard carries, found by grep).
-  Then `rebuild.sh rekey` in the main tree takes the record as current under today's digests and fills the narrow
-  runs' stores from the standing output. A lane that commits a stage's tracked output it rebuilt by hand (the
-  database) writes this row in the same commit. A change with no such proof runs its stage.
 - **Ids stay.** Form ids are registered, never renumbered: `newworld/sources/world_formids.json` holds the id of
   every land texture, water type, blend, region and copied base by its name, a new one takes the next id of its
   kind's block, and an entry is never edited or removed. Cells and atmosphere records are placed by formula, and
@@ -111,18 +98,6 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   there and gives ids inside it alone; a range is never moved once a build has shipped its ids.
   `python3 -m tools.newworld.idspace` prints the table and judges what is built.
 
-- **Roads carry no grass** (`world-roads`, The paint).
-- **The ground lights true.** Every ground texture set names a real normal map; a source's set that names its colour texture
-  there (BM&V's) takes the one that file gives it. No quadrant is written with an alpha layer that weighs nothing anywhere:
-  xLODGen bakes such a layer over the whole quadrant, a hard square of its texture in the far terrain and on the map.
-  `python -m tools.newworld.world.groundtex` checks both, and the grassless base under roads, on the world file after the `esm`
-  stage and with the places plugin.
-- **A terrain need is mended by a patch, not waved through.** `terrain_needs` judges every place's need on the
-  base and fails on a failure that `newworld/sources/terrain_needs_accepted.json` does not name. A failing need at
-  a drafted place is met by the place's own ground (the skill `place-site`); a row is added to the accepted file
-  only when the map gives the place no such ground, with that reason, the judge's own words for the failure
-  (`reason`) and the value it was measured at (`bound`).
-
 ## 3. Make the change at its source
 
 Change the source file, the rule's code or the database's source, never an output. [changes.md](changes.md) names,
@@ -131,17 +106,8 @@ follows on the other machines. The plan (next section) is the authority: the tab
 plan tells you what is so, and it knows only what each stage's `reads` in `tools/newworld/rebuild.py` lists
 ([keys.md](keys.md), What a stage reads).
 
-- A change of ground is a patch, never a change to a base stage's rule or source. A place's footprint, a pad, a bank, a sap
-  hollow, a path's paint are the place's, and the world rebuild does not read them as ground. A change to a place's record (its
-  position, footprint, whether it stands on water, its terrain needs) never reshapes the base: its ground is met by its own patch.
-- A road the database gains after the base is not in the base's landcover or paint: the plan lists it as an owed patch. Its row in
-  `newworld/sources/roads/builders.jsonl` says what gives it its ground: the road stages (class `main`) or the places it joins
-  (class `place`). How a road is added, and the check that every settlement has one, is the Roads row of
-  [changes.md](changes.md).
-- The province's magic table (`newworld/sources/magic/magic.json`) is read by no stage: the place skills read it, and what it
-  gives a place reaches the world as that place's research-record gives (`db` stale). A magic mod is a stack change like any other
-  (a row, its shutdown quests in `mods/allowed-quests.json`, the stack's checks); its spells reach the game by the magic patch in
-  `plugin/`, never by the world file.
+- A road the database gains after the base is not in the base's landcover or paint: the plan lists it as an owed patch. How a road
+  is added, with what gives it its ground, is [world-roads](../world-roads/SKILL.md), A road added.
 
 ## 4. Plan
 
@@ -152,7 +118,8 @@ date it was pinned and its terrain build. Then the order (derived from what each
 stage's state:
 
 - `base`: one of the province's ground stages, its outputs the pinned base. It never runs.
-- `broken`: a base stage whose outputs on disk are not the pinned base. The run refuses until they are restored.
+- `broken`: a base stage whose outputs on disk are not the pinned base. The run refuses until they are restored
+  (from the bucket or a copy), never rebuilt.
 - `current`: what it reads is what its last green run read. It will not run.
 - `stale`, with the reason: the inputs that changed, a missing output, or an output that names another build. It
   runs.
@@ -168,7 +135,7 @@ A small change costs a small run. The plan prints, under each stale stage, what 
 cells, or the whole province). Before saying, or accepting, that a stage must run whole, read that line and the plan's reason for
 each stale stage, and ask whether the changed input reaches that stage's output. Where it does not, or reaches only some cells, the stage's
 reads or its key are cured first ([keys.md](keys.md)). Only then is a whole run said to be needed, with the measured reason (the
-world file is written whole: section 10 gives its seconds).
+world file is written whole: section 9 gives its seconds).
 
 The rebuild keeps one record for each stage (`out/newworld/rebuild/<stage>.json`), written only by a run: that the
 stage's commands have started, that they are done, and, when its checks are green, the key of everything the stage
@@ -209,7 +176,12 @@ stage whose inputs stand is not run again.
   (mist densities, regions read apart); and every rule on ground the block does not hold (sea, coast, the margin,
   the cells beyond the picture).
 
-Then the full run:
+### The full run
+
+**No world run is started, by anyone, for any change, until the redesign of the world's building is done** (`run`, `run --to`,
+`run --force` and `run --patch` alike): "after this world run we won't have to do another one again ever because the redesign will
+happen first right? That's what I want". A change to the world before then waits, or is made as an edit of what stands. The recipe below
+is only what the redesign replaces.
 
     tools/newworld/rebuild.sh preflight
     tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run
@@ -222,22 +194,9 @@ Then the full run:
   and the memory, and that every stale stage's tool starts; `run` runs it first and starts nothing if it is red.
 - Before a run that reaches a long stage (`navmesh`, `esm`), clear what can be cleared first: `make check`, and
   the navmesh's fast test for a change to the placement or the navmesh ([checks.md](checks.md)).
-- The run waits its turn and never refuses for it, and holds nothing while it waits. It waits while a stage tool or
-  another rebuild works in the main tree, and while a file its stale stages read is not `origin/main`'s (the main
-  tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another lane's work, is no concern
-  of it); then its preflight; then one admission (`tools/places/heavy_lock.py`) grants it its largest stale stage's
-  measured memory and the world alone, together, in turn by age. Memory and the world are one decision for every heavy
-  job: a place build or check, a database build and the shared test's pass declare that they read the world, a studio's
-  look daemon that it reads none, and none of them is admitted while a rebuild writes; a rebuild is not admitted while
-  any reads, and no reader is admitted after an older rebuild that waits and fits for memory. The shared test's pass is
-  admitted once for the world and its place builds and checks then queue for memory alone under its grant: a step of
-  the pass goes past a waiting rebuild as soon as its memory fits, so a run that waits for the pass waits only for the
-  pass to end, and `heavy_lock status` says "queue cycle" only of a step that fits for memory and still waits. A stage of
-  the installed mods (`python3 infra/gpu-box/stack.py stage`, and `stage --again <mods>` to lay a mod with a file
-  missing whole again) is a writer too: it takes the world for writing itself, so it never runs while the shared test
-  reads the staged plugins and models; it is started under `tooling/job_guard.sh`, and the mods are never thinned. Admitted,
-  the run checks once more that its files are `origin/main`'s and gives both back for another turn if not. The places
-  stood on the old world are then brought level (section 7, step 4) before anything else reads them.
+- The run waits its turn and never refuses for it, and holds nothing while it waits
+  ([how a world run waits](../../../docs/machine-moves.md), What the heavy tools need). The places stood on the old world are then
+  brought level (section 7, step 4) before anything else reads them.
 - The run starts each stale stage as soon as the stages it reads from are done, side by side where the machine's
   memory allows. Every cheap check (the needs, the relief rows, the teleports' landings, the placement check, the
   edits' check, the patches' check) is green before the navmesh starts, and the read-back of the written file is
@@ -272,10 +231,19 @@ runs, red or not, so the lines name every failing row in one pass.
 2. Mend the cause in the stage that owns it (a rule, a source, a tool, a patch). The world is never bent to pass a
    check and a check is never loosened to pass a world; a limit changes only with a new measurement (section 1). A
    fault in the ground is mended by a patch over the cells that hold it.
+   - **A terrain need** (`terrain_needs` judges every place's on the base) is met by the place's own ground (`place-site`), never waved through. A
+     row is added to `newworld/sources/terrain_needs_accepted.json` only when the map gives the place no such ground, with that
+     reason, the judge's own words for the failure (`reason`) and the value it was measured at (`bound`).
+   - **A thing another part of the world or another place already has right** is done here as it is there
+     ([place-change](../place-change/SKILL.md), How a fault of a place is cured).
 3. Run the same command again. Only the mended stage and what follows it run; if the stage's commands stood and
    only a check's code or reading changed, that check alone runs, and in the read-back only the mended group.
 
 ### Ground moved under a place
+
+The ground of every built place, its own cells and the four round them, stays as the world file before had it.
+`python -m tools.newworld.world.place_ground compare` sets the two files side by side, place by place: in the `ground-patch` stage, before
+anything is seated, and as the run's last step. It stops the run at a place it prints as `NOT ORDERED`, and that ground is put back:
 
 1. Read the line `place_ground compare` prints for the place: how many heights moved, how far, and how many of them lie under its things.
 2. Put the ground back at the change that moved it. The place's things are never moved to follow it.
@@ -283,15 +251,17 @@ runs, red or not, so the lines name every failing row in one pass.
    - A road's bed: hold the place's ground against it (`world-roads`, The Imperial roads, step 5).
    - The hills: put back the place's or road's row that shapes them, and the kept hills stand there again (`world-ground`, The relief layer).
 3. Run the same command again. The ground is back when the place has no line.
-4. Where putting it back proves impossible, write down what was tried and what stopped it, and give that to the lead for the owner.
-   Only on the owner's own word does the lead write the place's row in `newworld/sources/ground_ordered.jsonl`: `place`, `before` (the
-   digest `compare` prints), `vertices` and `up_to_m` (the most that may move, and how far), `under_things` where his order
-   covers the ground its things stand on, and his words in `why`. The agent whose run made the change never writes it. A row serves one run. After that run the
-   place's things are brought level and the place is left playable (`place-change`, After a world rebuild).
+4. Where putting it back proves impossible, write down what was tried and what stopped it, and give that to the lead. The lead takes it to
+   the owner; while he is away the lead decides, as [place-system](../place-system/SKILL.md), Planner sessions, says. The lead alone then writes
+   the place's row in `newworld/sources/ground_ordered.jsonl`: `place`, `before` (the digest `compare` prints), `vertices` and `up_to_m`
+   (the most that may move, and how far), `under_things` where the order covers the ground its things stand on, and in `why` the owner's
+   words that allow it, with the reason where the lead decided. The agent whose run made the change never writes it: nobody approves their
+   own change for their own check. A row serves one run. After that run the place's things are brought level and the place is left playable
+   (`place-change`, After a world rebuild).
 
 ### A review's findings
 
-A review of the world, its LOD or a place ranks each finding by what the player would notice in the game.
+A review of the world or its LOD ranks each finding by what the player would notice in the game.
 
 - A fault that breaks the game or is plainly seen is mended, whatever it reruns.
 - A fault the player would not really notice is mended only when the mend is cheap and reruns no long stage or
@@ -326,15 +296,8 @@ what the run's summary lists as stale beyond this build. The order keeps every l
    which it prints. Cure that place in the main tree (step 4), commit it, and start the update again. Never make the map or apply anything to the world file by hand or on the play machine's side
    (`lod.sh map`): a world file changed outside a run is one no check has read, and the places' copy refuses it. The
    map markers it lacks travel in the marker plugin beside it (`world-markers`, How it reaches the play machine).
-4. **Each built place with something under it that an ordered change moved, brought level by the run**, before any LOD is built over it
-   and before any place lane meets it: plants placed again by a patch, a road's pieces, or ground moved on the owner's word (section 6).
-   A green run in the main tree does it itself after step 1 (`rebuild.level_places`), and commits the place files that changed
-   (`world run: places brought level with it`). A place it prints under `NOT ALL`, and every such place after a run outside the main
-   tree, is brought level at once by the run's owner, by `place-change`, After a world rebuild.
-   A place lane never inherits this work: its lane check prints anything left as main's, and the run's owner cures
-   it. `python3 -m tools.places ground-check <place_id>` passes once step 3 has sent the world file.
-   Then `python3 -m tools.places draft streets <place_id>` and the refresh again where pieces or doors moved or the `streets` check names a point off the
-   network. Commit the place files a stage changed.
+4. **Each built place with something under it that an ordered change moved** is brought level before any LOD is built over it and before
+   any place lane meets it, by [place-change](../place-change/SKILL.md), After a world rebuild.
 5. **The LOD**, and with it the deploy of the place layer and the stack: the skill `world-lod`, sections 4 to 8.
 6. **The whole read-back**, once the other machines are level: `python3 -m tools.newworld.verify` (every group,
    the LOD's, the deploy's and the places' rows included), then `python3 -m tools.newworld.assets_audit` over the
@@ -394,21 +357,7 @@ The Atlas shows the world and its places: a landing that changed what it shows r
 - A lane that changes a rule says, in its hand-over, which row of [changes.md](changes.md) its change is, so the
   rebuild after it is planned before it lands.
 
-## 9. The owner's walk check
-
-- An agent's walk tries every check first; what it cannot judge goes to the owner. What the owner judges: look and feel in the game (relief, water, ground, plants, air, the far view, the map).
-  What a file proves is never asked of the owner.
-- The walk list is `docs/phases/nw-02-walk.md`: one check per bullet, the place named, how to
-  get there, what to look for, how to reply. Each check starts with a console teleport from
-  `out/newworld/plugin/map/teleports.md` (`coc ANW<Place>` for every place, `coc ANWWalk<Water>` for each kind of
-  water, `coc ArgoniaNWStart`); never a cell number.
-- A fault that a check suggests and nobody has looked into (trees that may hover, a rock that may show its hollow side) goes on the same
-  list: the thing, the check that suggests it, the teleport and where to stand, and what he would see if it is real. It is said as a
-  possible fault, never as a known one, and it leaves the list when someone has looked or it is mended.
-- The lead posts it on the owner's issue it belongs on (`tooling/owner_inbox.py --post check --on N`) only when the whole read-back has passed and the play machine
-  holds this world file, its LOD, the place layer and the stack.
-
-## 10. Costs
+## 9. Costs
 
 - The rebuild runs on the build VM. With the base fixed, everything else stale is about half an hour of stage time
   (the navmesh about 17 minutes of it); a change late in the order a few minutes; a patch that leaves the walking mesh current under ten; the small world about two minutes. The plan prints the stale stages' time

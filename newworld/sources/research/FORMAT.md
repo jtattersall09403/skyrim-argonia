@@ -95,7 +95,7 @@ with a banner. A place with no influences has not had its runner recorded; the p
 are found.
 
 The state (`place_state`, `place_state_person`): for a place whose people do not attack a visitor, what the
-ruling party and its secret order are there, written by the drafter (place-design, The state here). Each entry's
+ruling party and its secret order are there, written by the drafter (place-rule, The state here). Each entry's
 `text` may be "None here, because ...". A person's `trade` and `household` are the ones the people source gives
 them; for the secret order the trade is the cover.
 

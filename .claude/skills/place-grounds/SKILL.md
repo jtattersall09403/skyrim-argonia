@@ -1,6 +1,6 @@
 ---
 name: place-grounds
-description: The ground a place stands on and what lives and works on it, beyond its buildings - bare ground and the seams at the feet of what stands on it, each living Hist's sap pool, the place's small life (insects and birds by day, torchbugs by night), the stations a trade works at and a promised shrine's Hist, and the rules for single things that stand outdoors. Use when a seam, grass through a floor, a sap pool, small life, a station, a shrine or an outdoor thing is placed, judged or missing; its streets and spaces are dressed by place-interiors.
+description: The ground a place stands on and what lives and works on it, beyond its buildings - bare ground and the seams at the feet of what stands on it, ground that reads wrong painted, each living Hist's sap pool, the place's small life (insects and birds by day, torchbugs by night), the stations a trade works at and a promised shrine's Hist, and the rules for single things that stand outdoors. Use when a seam, grass through a floor, a sap pool, small life, a station, a shrine or an outdoor thing is placed, judged or missing; its streets and spaces are dressed by place-interiors.
 ---
 
 # The grounds: bare ground, sap, small life, stations and things outdoors
@@ -97,6 +97,26 @@ underneath, never a cleared plant: the grassless twin of the ground (the same lo
    the walk and the texture that grows on it; `python -m tools.places ground-paint <place>` reads the plugin itself once
    it is written (ten seconds; the check `land` runs it); a look with grass drawn as the game draws it (`strip`); the
    walk (`place-walk`).
+
+## Painting the ground
+
+As little as possible is painted (`place-site`, section 4).
+
+- **Ground that reads wrong** (a dry flat still painted as riverbed, a yard that should be bare earth): paint it,
+  `look <place> paint textures` for the palette (the land textures the world and the source use here, most used
+  first), then `look <place> paint <texture> --polygon x,y;x,y;x,y... [--size 384 --softness 0.6]` for an area,
+  `--circle x,y,r` for a patch or `--stroke x,y;x,y;...` along a line, `[--brush soft|hard|scatter] [--strength f]`,
+  always `--why "<why>"`; `paint --erase ...` gives the world's own ground back. A texture is named by key, editor id
+  or one word of it (`river_mud`, `silt`). Each call is one stroke of the session (`undo` takes it back; `--view
+  <view verb>` for a before/after; `commit` writes it to `paint.jsonl`). Choose the source's own texture for what the
+  source shows there, else the world's nearest; no more than six textures meet in one 2048-unit quadrant.
+- **Rock slabs standing in shallow water** that show a hollow, single-sided back from the bank are not pieces: they
+  are the river bottom's underwater rock grass breaking the surface where the water is shallow (no ref of ours stands
+  there). Paint the shallows `riverbed_edge`, which grows no grass, with a stroke along the channel kept to the water.
+- **In the studio** the owner paints with **Paint ground**: a texture from the palette (pictures and plain names, the most
+  used here first), a brush (soft round, hard round, scatter, eraser) with its size, softness and strength, pen pressure widening
+  and strengthening the mark. Each stroke is a `paint.add` op, undone and saved like every edit; the land in the studio and in
+  `look` captures shows it as the build will lay it.
 
 ## Hist sap
 

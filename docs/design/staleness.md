@@ -92,7 +92,17 @@ maker's reads; a check that reads something through a cache of its own notes the
 <place_id> --whole` runs every check and is the proof (`python -m tools.places.check_replay <place_id> --tree
 <worktree> --out <out>` replays the place's last changes from git and compares the two finding by finding). The costly
 steps of a build, the collision and the outside walking mesh, are kept by what they were given and what they read, so a
-people change re-plans the people and reuses them whole.
+people change re-plans the people and reuses them whole (the code counted only where it ran, `draft/rowcache`); `plan_times.json` in the
+shard says when each step ended. The deploy's borders, script-property and SEQ checks run again only when the records they read moved
+(`tools/places/plugin_parts.py`).
+
+Of the stock tables a place's plan reads its own rows by the columns `READS` in `tools/places/stock/plan.py` lists, the scale's `split`
+rules and `worn_withdrawn`, and its code by the declared version `places-plan`. A change of `split` or `worn_withdrawn` plans every
+stocked place again (`tooling/check_my_place.sh <place>` for each before it lands); a row's `why`, another place's row, a unique thing or
+any other part of the scale plans none, and the checks that read those run alone. A change of the plan's code that changes what a
+place holds bumps `places-plan` in `tools/output_versions.json` with its reason; one that changes nothing says `Output: none - <why>` in
+its commit. A column the plan comes to read is added to `READS` first: the plan refuses one that is not there. A minimum only a check
+reads (how far a place's goods reach, `reach.json`) lives in a file the build never reads.
 
 Straight after a refresh, `refresh --dry-run` reads every place it made as current. A place a refresh still calls out
 of date after checking it again is a fault of a tool: find its own block in the run's log (each place's check prints

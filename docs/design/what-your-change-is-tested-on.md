@@ -427,7 +427,7 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   check may stop at its time budget before reaching them (2026-12-11: test_proof_lay's pinned list went red on main).
 
 - A shader mod, or a move of Community Shaders to another release, lands only after `python3 infra/gpu-box/stack.py
-  includes --with <scratch stage of its row>` ends at 0 missing (about a second; world-build, changes.md, A shader mod).
+  includes --with <scratch stage of its row>` ends at 0 missing (about a second; the skill mod-stack, A shader mod).
   The start check then reads Community Shaders' log and fails on a shader that did not compile.
 
 - A scheduled task on the play machine runs beside the game: `pytest tooling/tests/test_saves_sync.py` holds the saves

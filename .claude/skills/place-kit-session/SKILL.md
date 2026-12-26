@@ -11,57 +11,60 @@ is `place-source`, section 0; taking the hand-over in is `place-kit-intake`.
 
 ## The kit's row and its brief
 
-Before anything is designed:
+Start its kit from the register of kits, which lists every kit and what each may take from the others
+(`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
+`python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today). Code is reused,
+never another place's look.
 
-1. Start its kit from the register of kits, which lists every kit and what each may take from the others
-   (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
-   `python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today). Code is reused,
-   never another place's look:
-   - **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
-     families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
-     family, branch, folders and places.
-   - **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
-     and parts, then all three levels raised together in rounds.
-   - **Take what is shared**: all the code of a light kit and its budgets (`docs/light-kit.md` there, "Starting a
-     kit"), costed as Skyrim's own by every one of its methods, never by triangles alone; the recipes for timber,
-     stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
-     (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
-     its own family.
-   - **Made to its cost the first time.** The brief gives the kit's share of its heaviest view (`docs/cost.md` there: at most 529,000
-     triangles, 404,000 of them buildings, paving and rock and 125,000 wares and furniture; 750 draws; 90 sheets) and orders it shared out over the buildings
-     of the massing plan, each one's figure in `order.json`, before the first model. The kit's model writer stops at a model over the
-     limit of its kind, and its export and hand-over stop over the view. A kit found too heavy goes back to its makers; our cut
-     (`place-kit-finish`) is for Gideon, Thorn and Tsonac, made before that limit.
-   - **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
-     uses it, and this one uses nobody else's.
-   - **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
-     gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
-     nothing Nordic in it.
-   - **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
-     country, its pieces and their ids, its cost and how to take it. Pick the row that says this country, look at its picture
-     beside the place's study, and place its pieces as they are, by hand like any other static: runs end to end where `ends`
-     says, turned up to 20 degrees at a joint; banks and boulders set into what stands beside them; an end or a corner
-     where a run stops; the ground brought up behind the top edge and down to the foot (`cities/rocks/use/<kit>.md` in the
-     kit repository, half a page with pictures). Where none fits, make one: sculpt it with
-     `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
-     and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
-     start of its models' names in `models`), so that the next place finds it.
-   - A row's `models` tells which game models are the kit's. After a row is added or changed on the kit repository's main,
-     `python3 -m tools.newworld.place_designs kits` brings our copy level; a place that stands on a model no row owns
-     fails its check.
-   - `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
-     place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
-2. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
+Before anything is designed, steps 1 to 8; while it is built, the rest.
+
+1. **The programme comes first** ([place-programme](../../../docs/design/place-programme.md)): what its people,
    stories, services and law need of each building, room and street, exported to the kit repository's main before
-   anything is designed. Then write the brief from the place's design (the `made` part of its record: its
+   anything is designed.
+2. **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
+   families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
+   family, branch, folders and places.
+   A row's `models` tells which game models are the kit's. After a row is added or changed on the kit repository's main,
+   `python3 -m tools.newworld.place_designs kits` brings our copy level; a place that stands on a model no row owns
+   fails its check.
+3. **The brief.** Write the brief from the place's design (the `made` part of its record: its
    **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
    first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
-   (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
-   `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`. Its interiors are as
+   (`docs/design/province-silhouettes.md`, section 7).
+   Its interiors are as
    much its own as its outside: the design's `interiors` says about how many it has and of what kinds, and what sets
-   them apart, as a set, from other places'. They are laid out now, when the place is built. Then what the kit makes, and the needs of the
+   them apart, as a set, from other places'. They are laid out now, when the place is built. The brief then says what the kit makes, and the needs of the
    programme each part serves.
    Everything promised is something the kit can build.
+4. **Made to its cost the first time.** The brief gives the kit's share of its heaviest view (`docs/cost.md` there: at most 529,000
+   triangles, 404,000 of them buildings, paving and rock and 125,000 wares and furniture; 750 draws; 90 sheets) and orders it shared out over the buildings
+   of the massing plan, each one's figure in `order.json`, before the first model. The kit's model writer stops at a model over the
+   limit of its kind, and its export and hand-over stop over the view. A kit found too heavy goes back to its makers, never to our cut (`place-kit-finish`).
+5. **Take what is shared**: all the code of a light kit and its budgets (`docs/light-kit.md` there, "Starting a
+   kit"), costed as Skyrim's own by every one of its methods, never by triangles alone; the recipes for timber,
+   stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
+   (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
+   its own family.
+6. **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
+   gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
+   nothing Nordic in it.
+7. **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
+   uses it, and this one uses nobody else's.
+8. **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
+   country, its pieces and their ids, its cost and how to take it. Pick the row that says this country, look at its picture
+   beside the place's study, and place its pieces as they are, by hand like any other static: runs end to end where `ends`
+   says, turned up to 20 degrees at a joint; banks and boulders set into what stands beside them; an end or a corner
+   where a run stops; the ground brought up behind the top edge and down to the foot (`cities/rocks/use/<kit>.md` in the
+   kit repository, half a page with pictures). Where none fits, make one: sculpt it with
+   `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
+   and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
+   start of its models' names in `models`), so that the next place finds it.
+9. **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
+   and parts, then all three levels raised together in rounds.
+10. **Compare it with its design** once the kit has laid the place out:
+   `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`.
+11. `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
+   place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
 
 ## What the brief orders
 

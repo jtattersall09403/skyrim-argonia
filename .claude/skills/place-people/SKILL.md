@@ -16,19 +16,9 @@ place is in the skill `place-system`.
 
 ## Before the first row
 
-A cast is made from the built place, by `place-design`, Built things first. Do not write a person until
-all three are there:
-
-1. every room of the place has its row in the programme's `rooms`, with its `use`, its `gives` and its built `beds`
-   (`python -m tools.places built_first beds <place> <the kit's cities/<city>>` writes the beds from the kit). While
-   the kit is still building, its programme of needs is no cast: the people wait for the rooms, and only the people a
-   quest casts are written;
-2. who runs the place, and its two `the_state` entries;
-3. the cast as a list in the order of `place-design`, each with their class, the fact that needs them (a quest, a
-   story line, a faction, a room's give, a post, a cited piece of culture) and the built bed and spot they take.
-
-The place is then filled in the order `place-design` gives (The cast). A brief that names a number, or gives no
-order, is answered with that section.
+A person is written only once `place-design` (step 4, The cast) has its three things: every room's row with its use, its gives and its
+built beds; who runs the place, with its two `the_state` entries (`place-rule`); and the cast itself as a list in that step's order, each
+with their class, the fact that needs them and the built bed and spot they take.
 
 ## Inputs
 
@@ -101,12 +91,12 @@ place, and gets no row here. Every other person is invented below.
 
 ## Members of who runs it
 
-The design's call on who runs the place (`place-design`, Who runs it; `runner.json`) says which bodies show members
+The design's call on who runs the place (`place-rule`, Who runs it; `runner.json`) says which bodies show members
 here and how many: a seat's leaders and its senior and middle-ranking people, a branch's head and members, a
 town's elder and those who act for the elders; a place nobody runs, or one whose feel is its people's culture, has
 none. Cast them after the story's people and before anyone else:
 
-- **The state and the order.** Each person the place's `the_state` entries name (place-design, The state here) is
+- **The state and the order.** Each person the place's `the_state` entries name (place-rule, The state here) is
   cast as the entry gives them: for the Xeech-Leel their job as their trade, for the Toh-Reel-Ka their cover as
   their trade and household, with `factions` naming the body and the rank the entry gives; the cover stands up as
   any neighbour's does, and nothing in their row a player can learn gives the order away.

@@ -1,13 +1,12 @@
 ---
 name: world-roads
-description: The new world's roads as they stand on the ground - the paint that keeps grass off a road and blends its edge, the pieces each road is laid in by who built it (bodies, chunks, bridges, docks), the Imperial roads laid by the city kit's roadway with their levels and bed, and the plants along their verge. Use when a road's look, line, pieces, crossing, bed, paint or verge is made, judged or changed outside a place; world-build runs the stages, and a road added to the map is the Roads row of its changes.md.
+description: The new world's roads as they stand on the ground - the paint that keeps grass off a road and blends its edge, the pieces each road is laid in by who built it (bodies, chunks, bridges, docks), the Imperial roads laid by the city kit's roadway with their levels and bed, and the plants along their verge. Use when a road's look, line, pieces, crossing, bed, paint or verge is made, judged or changed outside a place; a road added to the map included; world-build runs the stages.
 ---
 
 # The world's roads
 
 One of the patches over the fixed base that [world-build](../world-build/SKILL.md) runs (its sections 1, 2 and 5 hold here). Which roads there
-are is the database's ([changes.md](../world-build/changes.md), the Roads row); a place's own streets are `place-streets`'
-and its road to the world's is `place-kit-ground`'s.
+are is the database's (A road added); a place's own streets are `place-streets`' and its road to the world's is `place-kit-ground`'s.
 
 Who built each road and its class are rows of `newworld/sources/roads/builders.jsonl`, each with its lore line; each
 builder's pieces and skins are in `newworld/sources/roads/pieces.json`, and a builder another stage lays is named there under
@@ -16,10 +15,29 @@ the ground of the places it joins.
 
 | Part | Stage | Section |
 |---|---|---|
+| A road the map or a record gives and the world lacks | the database, then the stages below | A road added |
 | A road's paint and its bare core | `road-paint` | The paint |
 | The pieces of every road but the Imperial ones | `road-pieces` | The pieces |
 | The Imperial roads: levels, bed, pieces | `road-kit`, `road-levels`, `ground-patch` | The Imperial roads |
 | Ground cover along the kit roads' edges | `road-verge` | The verge |
+
+## A road added
+
+1. **The source.** A road the map shows is the map's own drawing, read once: `minor` and `connect` in `newworld/sources/road_corrections.json`, then
+   `python3 -m tools.newworld.roads`. A road the map leaves out and a record tells of (a fort's road to its city, a mine's cart road) is a
+   `link` row there: `from`, `to` or `to_road` and `at`, `via` points on dry ground of least slope, `why`, `cite`.
+2. **The database.** `tools.newworld.build_db`, which keeps every standing road's id.
+3. **Who lays it.** Each link takes its row in `newworld/sources/roads/builders.jsonl`, whose class gives it its ground: `main`, the road stages' own
+   pieces, bed and paint (its level line committed: `roadkit` or `roadpieces levels`); `place`, laid whole on the ground of the places it
+   joins. A `trail` is only paint in the fixed base, so no link is one.
+4. **Where a kit place lays its own road**, a row of `newworld/sources/roads/ends.jsonl` stops the world's road at the point the place's begins, never two
+   roads on one line.
+5. **The check.** `python -m tools.newworld.roadnet check` (two seconds; it runs in the lane check and on the `db` stage): every settlement and fort with people has a
+   road, a travel stop or a marked way (`newworld/sources/roads/ways.jsonl`: boat, path or roadless, with its reason), and two neighbours within
+   300 m are joined or a row says why not.
+6. **What stood beside it.** A thing of a place that stands on ground the road's bed changed, outside the ground the place keeps (a plant, a rock), is
+   set back on its ground in the same change: the place's draft check lists it (`not seated`), and it is lowered or raised by hand
+   (`place-look`). The same holds for every later change of a road's line or bed.
 
 ## The paint
 

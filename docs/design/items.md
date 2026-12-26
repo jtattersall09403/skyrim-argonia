@@ -216,6 +216,8 @@ is barred, except a harpoon or a trident (the kit's `except`).
 
 The wider ladder is for places from here on (owner, 2026-11-22). The six Act I places are not restocked for it. A
 test pins their `stock reach` flags and `stock mix` as they stood (`tools/tests/data/stock_six_places_pin.json`).
+One of them whose rows changed has its pin row taken again from `reach.mix` and `reach.flagged` in the same commit, that place's row only,
+and `pytest tools/tests/test_stock_ladder.py` passes before it lands.
 New trade-kit options are added only as alternatives, after each kit's first carry row, which is the one the derive
 draws.
 

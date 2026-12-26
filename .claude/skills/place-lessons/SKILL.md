@@ -13,7 +13,7 @@ recipe that produced them, and change the recipe so a fresh agent working on any
 thing right first time. The recipe for where things stand, the streets, the rooms, the lights and people's placement
 is the place sub-skill that owns the class, as the map `place-system` routes it (`place-plan`, `place-site`,
 `place-adapt`, `place-rooms`, `place-doors`, `place-streets`, `place-npcs`, `place-law`, `place-light`, `place-grounds`, `place-signs`, `place-story`, `place-interiors`, `place-look`,
-`place-check`, `place-change`); the recipe for who a person is (name, household, trade, wealth, backstory) is `place-people`; the
+`place-check`, `place-change`, `place-design`, `place-rule`); the recipe for who a person is (name, household, trade, wealth, backstory) is `place-people`; the
 recipe for what a container, a person or a trader holds is `place-stock`. The prompt names every input and the files you may edit; beside them you may add rows to the skill-fixes list.
 
 The place itself is already right: the owner's edit is in its files. You change recipes for the next place. You
