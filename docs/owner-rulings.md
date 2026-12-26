@@ -2555,3 +2555,7 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 ## 2026-12-26: the planner session runs Opus 5.6 at medium effort (chat)
 
 "Change the planner session default agent to opus 5.6 medium". Done the same hour: the user settings' model, `tooling/next_session.sh` and `infra/build-vm/resume.sh` start the planner session on `claude-opus-5-6` at medium effort, compacting at 400k.
+
+## 2026-12-26: outdoor cost is worked beside the update, and built light first time (chat)
+
+"Can any of the owed triangle/performance/textures/draw calls work happen in parallel? Just thinking there's no point getting everything in the game if it's just going to have terrible framerates. And I thought we'd solved this already anyway by figuring out how to do it on one city such that we can then rapidly replicate for others? And create the high performance version first time going forward so you don't have to build them cut". The work runs now, beside the world run: one method in the shared code, applied to every built place, and the lane check fails a place over Skyrim's heaviest view on triangles and textures as it does on draws.
