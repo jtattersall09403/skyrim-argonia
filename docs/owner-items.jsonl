@@ -425,3 +425,8 @@
 {"kind": "item", "issue": 131, "k": 61, "comment": 8064690469, "date": "2026-12-25", "item": "Make the artifact more mobile friendly; the hover tooltip cannot easily be brought up.", "state": "doing", "commit": "1c3408ad7e", "confirm": "", "note": ""}
 {"kind": "item", "issue": 131, "k": 62, "comment": 8064690469, "date": "2026-12-25", "item": "The 8 places that are over 90 need no further work on the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc.", "state": "open", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 131, "at": "2026-12-25T11:31:37Z", "url": ""}
+{"kind": "item", "issue": 131, "k": 63, "comment": 8088572104, "date": "2026-12-26", "item": "Ysan delete.", "state": "open", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 131, "k": 64, "comment": 8088572104, "date": "2026-12-26", "item": "Add the reminder.", "state": "open", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 131, "k": 65, "comment": 8088572104, "date": "2026-12-26", "item": "Highwater push.", "state": "open", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 131, "k": 66, "comment": 8088572104, "date": "2026-12-26", "item": "Yes I will change the type. Post here when you're ready for me to, with step by step instructions", "state": "open", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 131, "at": "2026-12-26T08:28:01Z", "url": ""}
