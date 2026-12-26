@@ -730,8 +730,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         wide_, core = (affinity.translate(stretch(road, *ends, q), -mid[0], -mid[1]) for q in (SIDE + MARGIN - 0.2, 0.8))
         out.verge = wide_.difference(sh.union_all([core, *(g for _n, g, _p in walks)]))
         out.land = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) - origin[2]) / UNITS
-    out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
-        < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there
+    out.deep = lambda x, y: under_water(sc.ground, x * UNITS + origin[0], y * UNITS + origin[1])
     out.water_z = (float(sc.ground.water(*origin[:2]) or 0.0) - origin[2]) / UNITS
     marks = [np.asarray(z[:3], float) for z in zones] + [p for p in trod if (-DOWN < p[2] - z0 < UP if draft else abs(p[2] - z0) < 1.5)]
     if not marks or draft:               # no walk of the kit's comes here: a person stands a pace inside each corner of the outline
@@ -740,6 +739,12 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         marks += [np.array([x, y, z0]) for x, y in list(inner.simplify(0.5).exterior.coords)[:-1]]
     out.marks = {("arrival" if n == 0 else f"trod {n}"): [float(v) for v in q - [*mid, z0]] for n, q in enumerate(marks)}
     return out
+
+
+def under_water(ground, x: float, y: float) -> bool:
+    """Whether water stands on the land here. The sea's own level is 0, which is a level and not its lack."""
+    land, water = ground.height(x, y), ground.water(x, y)
+    return land is not None and water is not None and land < water
 
 
 def read(sc: Scene):

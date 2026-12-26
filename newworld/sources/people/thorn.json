@@ -1136,7 +1136,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He runs his family's counting-house on the ship quay, where debts are bought and shipped along with the saltrice. He will explain that nobody is bought there, only the days they owe.",
+     "text": "He runs his family's counting-house on the ship quay, where debts are bought and shipped along with the saltrice. He will explain that nobody is bought there, only the days they owe. The family also owns the salt works at Coldbrine, and he sent his cousin Nevos to run it because he did not want him in the counting-house.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/design/quests/lines/owing-house.md",

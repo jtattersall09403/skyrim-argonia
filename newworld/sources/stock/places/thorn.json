@@ -14309,6 +14309,226 @@
     "fill:words",
     "person:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9"
    ]
+  },
+  {
+   "ref": "LAY07BD4615B0PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_household": "thorn.household.Canal24Return1",
+   "why": "with trapsandrope: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.C6FXR9WDE4KQ8ZVARTBN6NVADB"
+   ]
+  },
+  {
+   "ref": "LAY31F1737EAFPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_household": "thorn.household.Canal24",
+   "why": "with twojarsandabench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.3EM1J1REVEACSD7E6G3NGPX9FS"
+   ]
+  },
+  {
+   "ref": "LAY51557AD9ADPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "water the watch has ready against fire: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY69569DB356PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal24",
+   "why": "with waitingbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.3EM1J1REVEACSD7E6G3NGPX9FS"
+   ]
+  },
+  {
+   "ref": "LAY92D8A2E17APLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "casks stood by the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAYA4871F97A1PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with cargo: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYC15FA27213PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    }
+   ],
+   "owner_household": "thorn.household.Canal23Stilt",
+   "why": "with brinecasks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.00Q5H521934VCD0D1ZGN94EVSQ"
+   ]
+  },
+  {
+   "ref": "LAYD086B29DB8PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "with cargo: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.MY47JQGPC7TZNKS8ZT2H6JY331"
+   ]
+  },
+  {
+   "ref": "LAYEF27169278PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal24",
+   "why": "with cargo: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.6S4N764V3484MBEDB1A0YTVHDN"
+   ]
+  },
+  {
+   "ref": "LAYF2D3940231PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "a cask that takes the roof's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [
@@ -18650,16 +18870,16 @@
      "why": "lampwick maker: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:06C1DA",
+     "item": "Skyrim.esm:06C1D9",
      "count": 1,
      "worn": true,
-     "why": "lampwick maker: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+     "why": "lampwick maker: Clothes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "Skyrim.esm:0209A5",
+     "item": "Skyrim.esm:01BE1B",
      "count": 1,
      "worn": true,
-     "why": "lampwick maker: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+     "why": "lampwick maker: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -20060,22 +20280,16 @@
      "why": "diver: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
      "count": 1,
      "worn": true,
-     "why": "diver: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+     "why": "diver: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "King of the Murkmire.esp:0AD638",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
      "count": 1,
      "worn": true,
-     "why": "diver: Sandals (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
-     "count": 1,
-     "worn": true,
-     "why": "diver: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "diver: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -22250,16 +22464,16 @@
      "why": "bookbinder: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0209A5",
+     "item": "Skyrim.esm:10CFF0",
      "count": 1,
      "worn": true,
-     "why": "bookbinder: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+     "why": "bookbinder: Green Robes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "Skyrim.esm:06C1D8",
+     "item": "Skyrim.esm:01BE1B",
      "count": 1,
      "worn": true,
-     "why": "bookbinder: Clothes (plain dress of their station, in a set nobody else of the place wears)"
+     "why": "bookbinder: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -23234,16 +23448,16 @@
      "why": "niece of the counting-house: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0209A5",
+     "item": "Skyrim.esm:10CFF1",
      "count": 1,
      "worn": true,
-     "why": "niece of the counting-house: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+     "why": "niece of the counting-house: Grey Robes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "Skyrim.esm:10CFEF",
+     "item": "Skyrim.esm:01BE1B",
      "count": 1,
      "worn": true,
-     "why": "niece of the counting-house: Brown Robes (plain dress of their station, in a set nobody else of the place wears)"
+     "why": "niece of the counting-house: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",

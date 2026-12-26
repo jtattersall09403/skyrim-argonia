@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 
 import numpy as np
 
@@ -174,7 +175,7 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
     stand = [np.asarray(p.render, "f") for p in sp.scene.pieces] + [np.asarray(p.tris(), "f") for p in placed.values()]
     rays = Rays(np.concatenate([np.asarray(sp.scene.fabric, "f"), *stand]))
     under = Rays(np.asarray(sp.scene.fabric, "f"))
-    taken = _taken(stand, g)
+    taken, none = _taken(stand, g), rootless(sp.scene, under)
     for p in getattr(sp.scene, "spots", ()):        # where a person stands or passes nothing grows
         at = g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell
         taken |= np.linalg.norm(at - p[:2], axis=2) < SPOT
@@ -208,9 +209,9 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
         if not wall and not w.parapet():
             continue
         out += [] if not wall else _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
-        out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"))
+        out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"), none)
     trees = _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays,
-                   (BED,) if lay.get("country") else (BED, PAVEMENT), shapes, ask.get("why"))          # no tree in a road's own stones
+                   (BED,) if lay.get("country") else (BED, PAVEMENT), shapes, ask.get("why"), none)          # no tree in a road's own stones
     trees += [bed_of(p) for p in trees if p.get("paving") is not None]
     if getattr(sp.scene, "verge", None) is not None:
         out += _verge(ask.get("trees", 0.0), ask.get("bank", 0.0), kinds, seed, sp.scene, rays, shapes, under)
@@ -323,7 +324,23 @@ def headroom(tri: np.ndarray, scale: float) -> bool:
     return not len(low) or float(np.percentile(np.hypot(low[:, 0], low[:, 1]), 97)) <= LIMB
 
 
-def _trees(each: float, rows: list, seed: str, sp, kind, taken, doors, rays, may, shapes, why) -> list:
+BOARDS = re.compile(r"deck|plank|jett|boardwalk|landing|wharf|ship|boat|skiff|raft", re.I)
+LAID = re.compile(r"pave|sett|flag|quay|bridge|road|wall|house", re.I)       # stone, whose joints hold earth over water too
+
+
+def rootless(sc, under: Rays):
+    """Whether a plant has nothing to root in at a point underfoot: boards, or a ship or a jetty over water. A tree has nothing over
+    water whatever is laid there: its roots are in the land. (A tree stood on the planks of two of Thorn's jetties, 2026-12-26.)"""
+    owner, owners, deep = getattr(sc, "owner", None), getattr(sc, "owners", None), getattr(sc, "deep", None)
+
+    def none(p, tree: bool = False) -> bool:
+        prim = int(under.cast(np.array([[p[0], p[1], p[2] + 0.3]], float), (0.0, 0.0, -1.0), 1.0)[1][0]) if owner is not None else -1
+        name = owners[owner[prim]] if prim >= 0 else ""
+        return name != "the land" and bool(BOARDS.search(name) or (deep is not None and deep(float(p[0]), float(p[1])) and (tree or not LAID.search(name))))
+    return none
+
+
+def _trees(each: float, rows: list, seed: str, sp, kind, taken, doors, rays, may, shapes, why, none=None) -> list:
     """The trees come first of what grows: the open ground whose every side can be walked is found, then the tree that has
     air for its crown there."""
     from scipy import ndimage
@@ -341,7 +358,8 @@ def _trees(each: float, rows: list, seed: str, sp, kind, taken, doors, rays, may
         if len(out) >= want:
             break
         p = np.array([*(g.lo + (np.array([i, j]) + 0.5) * g.cell), g.z[i, j]])
-        if any(np.linalg.norm(p[:2] - q) < 6.0 for q in stood) or len(doors) and np.linalg.norm(doors - p[:2], axis=1).min() < 2 * DOOR:
+        if any(np.linalg.norm(p[:2] - q) < 6.0 for q in stood) or len(doors) and np.linalg.norm(doors - p[:2], axis=1).min() < 2 * DOOR \
+                or none and none(p, True):
             continue
         n = int(number(seed, "kind", i, j) * len(rows))
         for base, lo, hi in rows[n:] + rows[:n]:
@@ -414,7 +432,7 @@ def _climb(w: Wall, near, share: float, climbers: list, seed: str, grown: list) 
     return out
 
 
-def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, may, why) -> list:
+def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, may, why, none=None) -> list:
     if share <= 0 or not rows:
         return []
     size, out, u = sizes(), [], 0.2
@@ -430,7 +448,8 @@ def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, ma
             r = k["across"] * s / 2
             at = w.a + w.t * u + w.n * (float(np.median(d)) + 0.62 * r)
             ij = np.floor((at[:2] - g.lo) / g.cell).astype(int)
-            if ((ij >= 0) & (ij < g.kind.shape)).all() and near[i] >= DOOR + r and kind[tuple(ij)] in may and _clear(taken, ij, 0.7 * r / g.cell):
+            if ((ij >= 0) & (ij < g.kind.shape)).all() and near[i] >= DOOR + r and kind[tuple(ij)] in may and _clear(taken, ij, 0.7 * r / g.cell) \
+                    and not (none and none((*at[:2], float(g.z[tuple(ij)])))):
                 fits = True
                 break
         if fits:

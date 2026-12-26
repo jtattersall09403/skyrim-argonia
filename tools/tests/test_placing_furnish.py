@@ -786,3 +786,18 @@ def test_a_seat_goes_with_its_table_wherever_the_table_is_stood():
 
 def test_a_thick_rug_lies_under_a_table():
     assert Body.box("rug", 2.0, 2.7, 0.049).flat and not Body.box("bench", 2.0, 0.4, 0.049).flat and not Body.box("table", 2.0, 1.0, 0.7).flat
+
+
+def test_a_great_stair_is_walked_on_its_steps_from_its_one_height():
+    import shapely as sh
+
+    from tools.places.placing import street_life
+    from tools.places.placing.geom import Rays
+    from tools.tests.placing_kit import box
+    # thirty steps of 0.6 m climbing 8.7 m, hollow over the land they stand on; the ground's one height is its middle's
+    steps = np.concatenate([box(0, 0.6 * n, 0.3 * n - 0.2, 6, 0.6 * (n + 1), 0.3 * n) for n in range(30)] + [box(-5, -5, -3.2, 11, 23, -3.0)])
+    at = street_life.walked(sh.box(0, 0, 6, 18), 4.4, Rays(steps), Rays(steps[:1]))
+    want = 0.3 * np.floor(at[:, 1] / 0.6)
+    assert len(at) > 15 and np.abs(at[:, 2] - want).max() < 0.02, at
+    eye, to = np.array(street_life.look_along(at)) / 70
+    assert np.linalg.norm(eye - to) > 14 and min(eye[2], to[2]) < 3 and max(eye[2], to[2]) > 7

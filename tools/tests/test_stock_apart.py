@@ -56,3 +56,17 @@ def test_a_piece_with_one_weight_mesh_for_a_woman_is_not_given_to_her(monkeypatc
     monkeypatch.setattr(bodypair, "missing", lambda find, path: ["thin"] if path == "boots_f" else [])
     fits = apart.whole_on({"her": {"race": "R", "female": True}, "him": {"race": "R", "female": False}}, ["boots"])
     assert not fits("her", "boots") and fits("him", "boots") and fits("her", "shoes")
+
+
+def test_what_is_kept_of_the_base_counts_and_a_torn_pair_is_changed(monkeypatch):
+    """Thorn's build, 2026-12-26: two in one hat, one tunic and one pair of sandals, the one pair kept of the person she
+    copies; and three women in boots with no thin mesh for a woman."""
+    monkeypatch.setattr(apart.dress, "may_wear", lambda g, p: True)
+    rows = [_row("a", "shirt", "boots"), _row("b", "shirt")]
+    kept = lambda r, w: ("boots",) if r["person"] == "b" and "feet" not in w else ()  # noqa: E731
+    assert not apart.sames(rows, ITEMS, set()) and apart.sames(rows, ITEMS, set(), kept) == [["a", "b"]]
+    apart.settle(rows, FOLK, ITEMS, set(), GEAR, kept=kept)
+    assert not apart.sames(rows, ITEMS, set(), kept)
+    lone = [_row("a", "shirt", "boots")]
+    apart.settle(lone, FOLK, ITEMS, set(), GEAR, fits=lambda who, k: k != "boots")
+    assert "boots" not in {i["item"] for i in lone[0]["items"]}

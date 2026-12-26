@@ -305,11 +305,21 @@ def room_ctx(place: str, out: Path, room: str, navs_of=None) -> dict | None:
     return {"place_id": place, "plan": plan, "navs": navs, "pairs": {}}
 
 
+def _tell(ctx: dict, o) -> int:
+    """Every end asked for, a line each; the worst answer is the command's."""
+    worst = 0
+    for to in o.to:
+        rc, text = answer(ctx, o.frm, to, o.space)
+        print(text if len(o.to) == 1 else f"{to}: {text}")
+        worst = max(worst, rc)
+    return worst
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places reach", description=__doc__.split("\n\n")[0])
     ap.add_argument("place")
     ap.add_argument("--from", dest="frm", required=True)
-    ap.add_argument("--to", required=True)
+    ap.add_argument("--to", required=True, nargs="+", help="one end or several, all answered on one reading of the mesh")
     ap.add_argument("--space", default="exterior")
     ap.add_argument("--out")
     o = ap.parse_args(argv)
@@ -325,8 +335,7 @@ def main(argv: list[str]) -> int:
     # a reach inside one room reads that room's cell and its walking mesh only (seconds), never the whole place
     room = room_ctx(o.place, out, o.space) if o.space != "exterior" else None
     if room is not None:
-        rc, text = answer(room, o.frm, o.to, o.space)
-        print(text)
+        rc = _tell(room, o)
         print(f"reach: {time.time() - t0:.1f} s (the room {o.space} alone)")
         return rc
     try:
@@ -335,8 +344,7 @@ def main(argv: list[str]) -> int:
         print(f"reach: the built game files in {out} could not be read ({str(e).strip()[-200:]}): build the place "
               f"(tooling/check_my_place.sh) or give --out the folder of a built one")
         return 2
-    rc, text = answer(ctx, o.frm, o.to, o.space)
-    print(text)
+    rc = _tell(ctx, o)
     print(f"reach: {time.time() - t0:.1f} s (the whole place)")
     return rc
 

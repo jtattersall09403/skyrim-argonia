@@ -52,6 +52,12 @@ class Gear:
         self._pk = pk
         self.race_key = {r.edid: k for k, r in self.raw.items() if r.sig == "RACE"}
 
+    def keywords(self) -> "Gear":
+        """The keywords' ids read too, as Records.load reads them: without them a cloth piece reads as armour, and
+        `outfit_items` does not see that it is kept."""
+        self.rec.kw = {k: r.edid or k for k, r in self.raw.items() if r.sig == "KYWD"}
+        return self
+
     def sha(self) -> str:
         h = hashlib.sha256()
         for f in self.files:

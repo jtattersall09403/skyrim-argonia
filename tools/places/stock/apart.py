@@ -33,12 +33,18 @@ def worn(row: dict, items: dict[str, dict]) -> dict[str, str]:
     return {s: i["item"] for i in row.get("items") or [] if i.get("worn") and (s := slot_of(items.get(i["item"]) or {}))}
 
 
-def sames(rows: list[dict], items: dict[str, dict], guards: set[str]) -> list[list[str]]:
+def seen(r: dict, w: dict[str, str], kept) -> tuple:
+    """The whole set somebody is seen in: the worn rows `w` and what they keep of the person they copy (`kept`), as
+    the build dresses them."""
+    return tuple(sorted({*w.values(), *kept(r, w)}))
+
+
+def sames(rows: list[dict], items: dict[str, dict], guards: set[str], kept=lambda r, w: ()) -> list[list[str]]:
     """The people of each set of clothes that more than one of them wears."""
     by = collections.defaultdict(list)
     for r in rows:
         if r["person"] not in guards and (w := worn(r, items)):
-            by[tuple(sorted(w.values()))].append(r["person"])
+            by[seen(r, w, kept)].append(r["person"])
     return [v for v in by.values() if len(v) > 1]
 
 
@@ -66,15 +72,16 @@ def _choices(person, now: dict[str, str], items: dict[str, dict], gear: dict) ->
 
 
 def settle(rows: list[dict], persons: dict, items: dict[str, dict], guards: set[str], gear: dict | None = None,
-           within=lambda who, key: True) -> tuple[list, list]:
-    """Change the rows in place. `within(person, item)`: whether the thing is within their means. Returns ([(person, {slot: item} before, after)], [people nothing could be found for])."""
+           within=lambda who, key: True, kept=lambda r, w: (), fits=lambda who, key: True) -> tuple[list, list]:
+    """Change the rows in place. `within(person, item)`: whether the thing is within their means; `fits`: whether it is
+    whole on their body (a worn piece that is not is changed too); `kept(row, worn)`: what they keep of their base's outfit. Returns ([(person, {slot: item} before, after)], [people nothing could be found for])."""
     gear = split.item_materials()["gear"] if gear is None else gear
     taken, uses, late = set(), collections.Counter(), []
     for r in rows:
         if r["person"] in guards or not (w := worn(r, items)):
             continue
-        key = tuple(sorted(w.values()))
-        if key in taken:
+        key = seen(r, w, kept)
+        if key in taken or not all(fits(r["person"], k) for k in w.values()):
             late.append(r)
         else:
             taken.add(key)
@@ -82,19 +89,19 @@ def settle(rows: list[dict], persons: dict, items: dict[str, dict], guards: set[
     changed, short = [], []
     for r in late:
         now = worn(r, items)
-        may = collections.defaultdict(list, {s: [k for k in ks if within(r["person"], k)]
+        may = collections.defaultdict(list, {s: [k for k in ks if within(r["person"], k) and fits(r["person"], k)]
                                              for s, ks in _choices(persons[r["person"]], now, items, gear).items()})
         race = persons[r["person"]].race_id      # what is made for their own people first, then what every race wears
-        bodies = sorted({*may["body"], *([now["body"]] if "body" in now else [])},
+        bodies = sorted({*may["body"], *([now["body"]] if "body" in now and fits(r["person"], now["body"]) else [])},
                         key=lambda k: (race not in ((gear.get(k) or {}).get("races") or []), uses[k], k != now.get("body"), k))
         got = next((new for hat in [None, *may["head"]] for b in bodies for glove in [None, *may["hands"]]
-                    for f in sorted({*may["feet"], *([now["feet"]] if "feet" in now else [])}, key=lambda k: (k != now.get("feet"), k)) or [None]
-                    if tuple(sorted((new := {s: k for s, k in (("body", b), ("feet", f), ("hands", glove), ("head", hat)) if k}).values()))
+                    for f in sorted({*may["feet"], *([now["feet"]] if "feet" in now and fits(r["person"], now["feet"]) else [])}, key=lambda k: (k != now.get("feet"), k)) or [None]
+                    if seen(r, (new := {s: k for s, k in (("body", b), ("feet", f), ("hands", glove), ("head", hat)) if k}), kept)
                     not in taken), None)
         if got is None:
             short.append(r["person"])
             continue
-        taken.add(tuple(sorted(got.values())))
+        taken.add(seen(r, got, kept))
         uses.update([got["body"]])
         gone = set(now.values()) - set(got.values())
         r["items"] = [i for i in r["items"] if not (i.get("worn") and i["item"] in gone)]
@@ -105,6 +112,26 @@ def settle(rows: list[dict], persons: dict, items: dict[str, dict], guards: set[
                              for k in got.values() if k not in now.values()]
         changed.append((r["person"], now, got))
     return changed, short
+
+
+def base_kept(wearers: dict[str, dict], keys):
+    """`kept(row, worn)`: the clothes a person keeps of the person they copy, in the slots their own rows leave free (the
+    stock plan's rule: a pair of sandals nobody wrote down makes two sets one); nothing on a machine without the
+    player's files."""
+    from tools.places import wornmesh
+    try:
+        gear = wornmesh.Gear(wornmesh._plugins(set(keys) | {p["base"] for p in wearers.values() if p.get("base")})).keywords()
+    except FileNotFoundError:
+        return lambda r, w: ()
+    known: dict = {}
+
+    def kept(r, w):
+        k = r["person"], tuple(sorted(w.values()))
+        if k not in known:
+            got = wornmesh.outfit_items(gear, (wearers.get(k[0]) or {}).get("base"), list(k[1]))
+            known[k] = tuple(x for x in got if slot_of(gear.rec.item(x) or {}))
+        return known[k]
+    return kept
 
 
 def whole_on(wearers: dict[str, dict], keys):
@@ -146,11 +173,12 @@ def main(argv: list[str] | None = None) -> int:
     guards = {k for k, r in P.folk.items() if r.get("role") == "guard"}
     gear = split.item_materials()["gear"]
     items = load_items({i["item"] for r in rows for i in r["items"] if i.get("worn")} | set(gear))
-    same = sames(rows, items, guards)
     from tools.places.wornmesh import people_gear
-    fits = whole_on(people_gear(o.place), gear)
+    folk = people_gear(o.place)
+    fits, kept = whole_on(folk, set(gear) | set(items)), base_kept(folk, set(gear) | set(items))
+    same = sames(rows, items, guards, kept)
     changed, short = settle(rows, P.persons, items, guards, gear,
-                            lambda who, k: k in P.items and P.tier(k) <= _cap(P, f"person {who}") and fits(who, k))
+                            lambda who, k: k in P.items and P.tier(k) <= _cap(P, f"person {who}"), kept, fits)
     name = {k: r["name"] for k, r in P.folk.items()}
     for who, a, b in changed:
         print(f"  {name.get(who, who)}: {', '.join(items[k]['edid'] for k in a.values())} -> {', '.join(items[k]['edid'] for k in b.values())}")

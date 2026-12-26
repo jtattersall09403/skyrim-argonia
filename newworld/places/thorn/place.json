@@ -1162,9 +1162,9 @@
   },
   "owing": {
    "work": [
-    207760,
-    159400,
-    232.6
+    207180,
+    159440,
+    278.2
    ],
    "back": [
     207520,
@@ -1312,6 +1312,46 @@
      "207232,150272"
     ],
     "why": "looked at 26 Dec from the water: an even bank with one bend, no teeth"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.Y6F7YQZ4VKYXQMMSXFJSGJ6BAS",
+     "thorn.HNMR62AR23D9J8X3M87NDM6PVJ"
+    ],
+    "why": "the Owing's mat lies under the shelter the kit built for the field gangs"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.F2WRGN0PTYKBXQ7NHSEDAF415X",
+     "thorn.YCEM7CCF122QG9WP8XV2A7NEM9"
+    ],
+    "why": "read on the real triangles 26 Dec: the smelter stands clear of the toll clerk's wall; only the outlines' boxes meet"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.YCEM7CCF122QG9WP8XV2A7NEM9",
+     "thorn.9J4V25SNBEAMK27VQYP10S4HT4"
+    ],
+    "why": "the smelter stands on the street's paving"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.YCEM7CCF122QG9WP8XV2A7NEM9",
+     "thorn.DXNK4QPTNXRP8D0ZW7Y0CNXPF3"
+    ],
+    "why": "the smelter stands on the covered rill of the street's paving"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "thorn.04PCHWDGT8RB012SS6MB6B371M"
+    ],
+    "why": "looked at 26 Dec from the quay: the wall runs into the paving; the high foot is under the quay's deck, where nobody sees it",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/thorn/3a299476e2b44199.png"
    }
   ]
  },
@@ -1415,6 +1455,7 @@
   "agent-20261226T044500.1",
   "agent-20261226T054824",
   "agent-20261226T062129",
-  "agent-20261226T072417"
+  "agent-20261226T072417",
+  "agent-20261226T081306"
  ]
 }

@@ -158,13 +158,6 @@ def test_a_list_changed_while_the_rooms_were_placed_is_not_kept_as_placed(town, 
     assert F.moved(was, N.reads(a, "lists")) == [f"{F.BY_HAND}list Home"]
 
 
-def test_a_walkers_look_goes_along_the_ground():
-    import shapely as sh
-    got = N.along(sh.box(0, 0, 30, 4), 2.0)
-    eye, to = np.array(got["eye"]) / 70, np.array(got["to"]) / 70
-    assert abs(abs(eye[0] - to[0]) - 28) < 0.5 and abs(eye[1] - 2) < 0.1 and abs(eye[2] - 3.7) < 0.02
-
-
 def test_a_room_whose_run_measured_it_is_not_measured_again(town, tmp_path, monkeypatch):
     from pathlib import Path
     monkeypatch.setattr(Path, "home", staticmethod(lambda: tmp_path))

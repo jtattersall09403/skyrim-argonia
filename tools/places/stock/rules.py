@@ -381,8 +381,10 @@ def clothes(P: Place) -> list[Found]:
     except FileNotFoundError:      # a machine without the game's files: the built faces check still reads it
         return []
     guards = {k for k, r in P.folk.items() if r.get("role") == "guard"}
+    from tools.places.wornmesh import people_gear
+    kept = apart.base_kept(people_gear(P.pid), items)      # with what each keeps of the person they copy
     return [(who[-1], "", f"{len(who)} people wear one set of clothes ({', '.join((P.folk.get(x) or {}).get('name') or x for x in who)}): "
-                      f"python -m tools.places.stock.apart {P.pid} --write") for who in apart.sames(rows, items, guards)]
+                      f"python -m tools.places.stock.apart {P.pid} --write") for who in apart.sames(rows, items, guards, kept)]
 
 
 def _cap(P: Place, holder: str) -> int:

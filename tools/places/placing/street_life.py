@@ -538,6 +538,40 @@ def level(line: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     return a[k, 2] + t[n, k] * (b[k, 2] - a[k, 2])
 
 
+def climbed(xy: np.ndarray, floor: np.ndarray, z: np.ndarray, rays) -> np.ndarray:
+    """The floor under each cell, followed step by step from the middle of the ground, where its one height was taken: a great stair
+    seen from that height alone was the earth beneath its upper steps (Thorn's Claims Stair, 2026-12-26)."""
+    from scipy.spatial import cKDTree
+    mid = np.linalg.norm(xy - xy.mean(0), axis=1)
+    known = (np.abs(floor - z) < 0.6) & (mid < max(1.5, mid.min() + 0.5))
+    out, tree, edge = floor.copy(), cKDTree(xy), np.flatnonzero(known)
+    while len(edge):
+        near = tree.query_ball_point(xy[edge], FINE * 1.5)
+        frm = np.repeat(edge, [len(n) for n in near])
+        to = np.concatenate([np.asarray(n, int) for n in near])
+        new = ~known[to]
+        to, first = np.unique(to[new], return_index=True)
+        if not len(to):
+            break
+        frm = frm[new][first]
+        eye = np.column_stack((xy[to], out[frm] + 1.0))
+        d = rays.cast(eye, (0.0, 0.0, -1.0), 2.0)[0]
+        ok = np.abs(d - 1.0) < 0.5          # a step up or down a person takes; a NaN or a miss is none
+        out[to[ok]] = eye[ok, 2] - d[ok]
+        known[to[ok]] = True
+        edge = to[ok]
+    return out
+
+
+def look_along(at: np.ndarray) -> list | None:
+    """A walker's look down a ground: from the stand at its one end to the stand at its other."""
+    if len(at) < 2:
+        return None
+    a = at[np.linalg.norm(at - at.mean(0), axis=1).argmax()]
+    b = at[np.linalg.norm(at - a, axis=1).argmax()]
+    return [np.round((q + [0, 0, up]) * UNITS, 1).tolist() for q, up in ((a, 1.7), (b, 1.2))]
+
+
 def walked(area, z, rays, goods) -> np.ndarray:
     """The stands of a ground, as a walking mesh has them (which is where Skyrim's are read from): where a person fits
     between the walls and goods, on ground joined to enough more of it to walk about on. The hollow of a wall, a parapet's
@@ -555,7 +589,7 @@ def walked(area, z, rays, goods) -> np.ndarray:
     if not len(o):
         return o
     d = rays.cast(o, (0.0, 0.0, -1.0), 7.0)[0]
-    at = np.column_stack((o[:, :2], np.where(np.isfinite(d), o[:, 2] - d, z)))
+    at = np.column_stack((o[:, :2], climbed(o[:, :2], np.where(np.isfinite(d), o[:, 2] - d, z), z, rays)))
     a = np.arange(8) * np.pi / 4
     way = np.column_stack((np.cos(a), np.sin(a), np.zeros(8)))
     free = np.ones(len(at), bool)
@@ -594,7 +628,7 @@ def measured(place: str, ops=None, only=None) -> list:
     del rays, goods         # one tree of the place at a time: the two together were half of a city's memory
     all_ = Rays(tri)
     for name, kind, g, at, said in first:
-        rows.append(dict(name=name, kind=kind, area=round(g.area), **said, **looks(at, all_, mark), a_hundred=by_class(at, pieces), **stock_of(g, things)))
+        rows.append(dict(name=name, kind=kind, area=round(g.area), look=look_along(at), **said, **looks(at, all_, mark), a_hundred=by_class(at, pieces), **stock_of(g, things)))
     return sorted((r for r in rows if r["stands"]), key=lambda r: (-r["blank"], r["dressed"]))
 
 

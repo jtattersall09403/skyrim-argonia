@@ -40,7 +40,8 @@ row is owed.
      refuses a name another list of the place has.
    - *A road through open country* says `"country": true` with its `street` and `between`: the land that falls away from its kerb is planted by its growth's
      `trees` and `bank` (groups of plants to each 100 m2), never the road itself or a walk.
-   - *No ground is bare by its use*: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
+   - *No ground is bare by its use*: a ring, a stair and a back passage are dressed too. A street that climbs is floor on every broad tread, and the earth beside a
+     great stair takes a `bank`. `"bare": true` is only for ground another place's list holds, and `of` says which place.
 2. **`why`**, from [how Skyrim's streets are dressed](skyrims-streets.md) and its people: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
 3. **`defaults`**: the `palette` (the city's own pieces by word, `tools/places/placing/palettes_outdoors.json`), `"fronts": true` and the `growth`.
 4. **`growth` fills the view.** Most of the dressing seen in a Skyrim street is plants: trees in courts and at a pavement's edge, creepers on blank walls and piers, ferns
@@ -49,9 +50,10 @@ row is owed.
      ground where nothing climbs or grows says 0 and the reason;
    - its kinds are the region's own in the palette, in sizes that suit a street;
    - *where the run grows none*: on a road, a path or any walk, the way in from the road among them; across a window or a lamp; near a door (a tree twice as far off as a
-     fern); under a roof; on a bed under water;
+     fern); under a roof; on a bed under water; on boards: a jetty, a deck and a ship are dressed with goods alone, and over water a fern grows in a stone quay's joints and a
+     tree nowhere;
    - *what each grows from*: a tree in a paved court has a kerbed bed of earth, laid with it, and none stands in a country road's own stones; a creeper hangs from a ledge, an eave or its wall's end,
-     never from blank wall. `python -m tools.places.placing rooted <place>` reads what grows already for both, and `--cure <ops.json>` writes the strokes;
+     never from blank wall. `python -m tools.places.placing rooted <place>` reads what grows already for all of it, and `--cure <ops.json>` writes the strokes;
    - a burial ground is planted at its graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
 5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
    a bench, the watch's fire buckets, a clerk's rolls beside his bread. Prefer what a trade leaves standing (a stall frame, a cart, goods stacked under an arcade)

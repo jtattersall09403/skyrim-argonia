@@ -1,6 +1,7 @@
 """What grows stands in earth and hangs from something: the growth of a place's streets (growth.py) read as it stands in the files.
 
-    python -m tools.places.placing rooted <place> [--cure ops.json]      every tree that rises out of paving with no bed round its foot, and every climber whose
+    python -m tools.places.placing rooted <place> [--cure ops.json]      every plant on boards, a deck or (a tree) over water (roots.py), taken up;
+                                          every tree that rises out of paving with no bed round its foot, and every climber whose
                                           top meets no ledge, eave or wall's end; --cure writes the strokes: a kerbed bed (RING) round a street's tree,
                                           a climber moved up under the ledge over it, the rest taken up (a tree on a road's own
                                           stones, a climber with no ledge over it), and every small tree joined with its street (`still`)
@@ -144,7 +145,10 @@ def cure(got: list, spaces: dict, trees=()) -> list:
 def main(argv: list[str]) -> int:
     f = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "outdoors.json"
     spaces = {str(r.get("space")): r for r in json.loads(f.read_text()).get("spaces") or []} if f.exists() else {}
+    from . import roots
     got = read(argv[0])
+    lost = [(r, "it grows on boards or over water", None) for r in roots.found(argv[0])] if spaces else []
+    got = [g for g in got if g[0]["id"] not in {r["id"] for r, *_ in lost}] + lost
     for r, why, _z in got:
         print(f"{r.get('layout')} {r['id']} {r['base']} at {[round(v) for v in r['pos']]}: {why}", flush=True)
     print(f"{argv[0]}: {len(got)} things that grow with no earth under them or nothing they hang from")

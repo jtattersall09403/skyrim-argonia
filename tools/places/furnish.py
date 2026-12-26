@@ -723,22 +723,9 @@ def sampled(a) -> dict:
     return dict(rooms=sample_of(a.place, a.kit + a.own), spaces=sample_of(a.place, [r["name"] for r in json.loads(f.read_text())]) if f.exists() else [])
 
 
-def along(ground, z: float) -> dict:
-    """A walker's look down a street or across a space: from inside its one end to its other, the eye 1.7 m over its floor, in game units."""
-    import numpy as np
-    import shapely as sh
-    from shapely.ops import nearest_points
-    box = np.asarray(sh.minimum_rotated_rectangle(ground).exterior.coords)[:4]
-    if np.linalg.norm(box[1] - box[0]) > np.linalg.norm(box[2] - box[1]):
-        box = np.roll(box, -1, axis=0)
-    a, b = (box[0] + box[1]) / 2, (box[2] + box[3]) / 2           # the middles of its two short sides
-    eye, to = (np.asarray(nearest_points(ground.buffer(-min(1.0, 0.1 * float(np.linalg.norm(b - a)))) or ground, sh.Point(q))[0].coords[0]) for q in (a, b))
-    return dict(eye=[*(eye * 70).round(1).tolist(), round((z + 1.7) * 70, 1)], to=[*(to * 70).round(1).tolist(), round((z + 1.2) * 70, 1)])
-
-
 def do_sample(a) -> int:
     from tools.places import look
-    from tools.places.placing import rooms, street_life
+    from tools.places.placing import rooms
     got, sheet, at = sampled(a), a.home / "sample.jpg", a.home / "stills"
     at.mkdir(parents=True, exist_ok=True)
     made, lost, opened = [], [], not look._alive()
@@ -746,10 +733,11 @@ def do_sample(a) -> int:
         rc = tool("tools.places.placing", "cell", a.place, r, "--out", at / r)
         made += [f for n in range(1, VIEWS + 1) if (f := at / r / f"view{n}.jpg").exists() and not rc]
         lost += [r] * bool(rc or not (at / r / "view1.jpg").exists())
-    where = street_life.grounds(a.place) if got["spaces"] else {}
+    seen = {r["name"]: r.get("look") for r in json.loads((a.home / "view.json").read_text())} if got["spaces"] else {}
     for n in got["spaces"]:
-        _kind, g, z = where[n]
-        still, bad = rooms.shoot(a.place, None, along(g, z), at / f"{re.sub(r'[^a-z0-9]+', '-', n.lower())}.jpg")
+        if not seen[n]:
+            continue            # no stand of a walker in it: nothing to look from
+        still, bad = rooms.shoot(a.place, None, dict(zip(("eye", "to"), seen[n])), at / f"{re.sub(r'[^a-z0-9]+', '-', n.lower())}.jpg")
         made += [still] if still else []
         lost += [f"{n}: {'; '.join(bad)}"] * (still is None)
     if opened:

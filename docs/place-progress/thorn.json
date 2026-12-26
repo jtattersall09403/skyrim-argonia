@@ -1,31 +1,31 @@
 {
  "place": "thorn",
- "at": "2026-12-26T07:25:32Z",
+ "at": "2026-12-26T08:12:47Z",
  "by": "a95e9752acf36737c",
  "items": {
   "outside": {
    "pct": 94,
-   "why": "the kit's final export in and merged with main's code; whole check running",
-   "at": "2026-12-26T05:05:21Z",
-   "since": "2026-12-26T05:05:21Z"
+   "why": "as it stood",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "rooms": {
    "pct": 93,
-   "why": "every room read; every fireplace open over its logs",
-   "at": "2026-12-26T03:33:02Z",
-   "since": "2026-12-26T03:33:02Z"
+   "why": "as it stood",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "stands: every room at the figure; the last placed again being checked before they land",
-   "at": "2026-12-26T06:57:41Z",
-   "since": "2026-12-26T06:57:41Z"
+   "pct": 99,
+   "why": "87 of 87, the furnisher's last batches on main",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "people": {
    "pct": 99,
-   "why": "two spots in a solid moved; next build proves",
-   "at": "2026-12-26T00:14:55Z",
-   "since": "2026-12-26T00:14:55Z"
+   "why": "read with the built check",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "talk": {
    "pct": 100,
@@ -41,9 +41,9 @@
   },
   "quests": {
    "pct": 95,
-   "why": "main quest 7's boatman and bench stand, every quest promise passes; still to be read back in the game file",
-   "at": "2026-12-25T21:19:50Z",
-   "since": "2026-12-25T21:19:50Z"
+   "why": "read with the built check",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "ground": {
    "pct": 99,
@@ -64,22 +64,22 @@
    "since": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 92,
-   "why": "38 of 58 streets refilled, one build owed",
-   "at": "2026-12-26T02:24:31Z",
-   "since": "2026-12-26T02:24:31Z"
+   "pct": 97,
+   "why": "built 07:51Z (thorn-b12)",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "routines": {
-   "pct": 95,
-   "why": "all 155 have day and bed; idle spots 131 of 131 outside, 271 of 302 in 76 rooms, 3 stilt rooms with no free floor",
-   "at": "2026-12-25T22:09:26Z",
-   "since": "2026-12-25T22:09:26Z"
+   "pct": 96,
+   "why": "28 of 1529 spots off the mesh, 10 people, cured for the next build (thorn-pm1.log)",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "services": {
    "pct": 95,
-   "why": "smith's workbench, smelter and tanning rack stand; enchanter and cooking pot asked of the rooms",
-   "at": "2026-12-26T00:14:55Z",
-   "since": "2026-12-26T00:14:55Z"
+   "why": "read with the built check",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "doors": {
    "pct": 99,
@@ -88,10 +88,10 @@
    "since": "2026-12-26T07:02:04Z"
   },
   "life": {
-   "pct": 90,
-   "why": "beds and seats all reached but one; stilt houses' boardwalk to join outside",
-   "at": "2026-12-26T00:14:55Z",
-   "since": "2026-12-26T00:14:55Z"
+   "pct": 92,
+   "why": "the built check runs",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   },
   "lights": {
    "pct": 100,
@@ -101,9 +101,9 @@
   },
   "dressing": {
    "pct": 90,
-   "why": "52 of 58 streets and spaces at Skyrim's figure, measured on the written rows (thorn-wr13.log)",
-   "at": "2026-12-26T07:25:32Z",
-   "since": "2026-12-26T07:25:32Z"
+   "why": "53 of 58 before 102 plants on jetties were taken up; seven quays filled again, being measured",
+   "at": "2026-12-26T08:12:47Z",
+   "since": "2026-12-26T08:12:47Z"
   }
  }
 }
