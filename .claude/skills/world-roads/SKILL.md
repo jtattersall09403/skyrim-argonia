@@ -146,6 +146,9 @@ then the bed cut to them, then the pieces laid on the finished ground.
    `navmesh`: a buried stretch or a deck end standing over its bank shows there in a minute.
 6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
+   An end that joins another kit route part-way along it ends at that route's committed level (`joined_level`), so set the
+   through road's line first and the joining road's after it. `roadkit check` lists each route whose line is another spine's:
+   a place's new radius or an `ends.jsonl` row trims a spine, and that route is built and its line committed with the change.
 7. **Its wear.** Mud on the road is the kit's `earth`, never its `silt`, which tiles at 600 m and draws one flat colour on a road.
 
 A new route or a moved spine: build, `levels`, commit the line, then the world run. A route's done files hold a key of the code its build

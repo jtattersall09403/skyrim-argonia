@@ -197,6 +197,26 @@ def run_on(G, rid: str, s: np.ndarray, line: np.ndarray) -> np.ndarray:
     return line
 
 
+def joined_level(rid: str, q: np.ndarray, levels: Path | None = None) -> float | None:
+    """The road top (metres over the water) of the kit route whose way an end at `q` meets between that route's own
+    ends, from its committed level line; None where it meets none. A road that joins another on its bank or in its
+    cutting ends at that road's level: at the land's, the lower bed cuts the other road's bank away under it."""
+    best = None
+    for f in sorted(Path(levels or LEVELS).glob("*.json")):
+        L = json.loads(f.read_text())
+        if f.stem == rid or L.get("settled"):         # a road of held pieces is met by run_on
+            continue
+        st = np.asarray(L["stations"], float)[:, :2] * UPM + np.asarray(L["origin"], float)
+        if (q < st.min(0) - JOIN_R * UPM).any() or (q > st.max(0) + JOIN_R * UPM).any():
+            continue
+        xy, z, _ = level_spine(L)
+        d = np.hypot(*(xy - q).T)
+        i = int(d.argmin())
+        if d[i] <= JOIN_R * UPM and min(np.hypot(*(xy[e] - q)) for e in (0, -1)) > JOIN_R * UPM and (best is None or d[i] < best[0]):
+            best = (float(d[i]), (float(z[i]) - L["water_units"]) / UPM)
+    return best[1] if best else None
+
+
 def site(G, rid: str, s: np.ndarray, living: list, out: Path, dry: bool = False) -> bool:
     """Write the route's kit site (plan, ground, wear, route.json); True when its key moved, so its build is redone.
     `dry`: work the key out and write nothing (the road-kit stage's counter)."""
@@ -234,6 +254,11 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path, dry: bool = False)
     def at(q):
         return float(h[int(round((q[1] - lo[1]) / GRID)), int(round((q[0] - lo[0]) / GRID))])
     start, end = at(line[0]), at(line[-1])
+    lifts = {}
+    for name, q in (("start", s[0]), ("end", s[-1])):
+        meets = joined_level(rid, q)
+        if meets is not None:
+            lifts[name] = meets
     gbuf = io.BytesIO()
     np.savez(gbuf, h=h.astype(np.float32), x0=lo[0], y0=lo[1], step=GRID)
     plan = {"name": f"Road{rid}", "datum": round(max(start, 0.5), 2),
@@ -242,8 +267,8 @@ def site(G, rid: str, s: np.ndarray, living: list, out: Path, dry: bool = False)
                       "parameters": {"line": [[round(a, 2), round(b, 2)] for a, b in line], "width": WIDTH,
                                      "ground": 0, "water": 0, "limit": LIMIT, "walls": walls,
                                      # each end meets the land (and the road it joins) at its own level
-                                     **({"start": round(start + END_LIFT, 2)} if start >= DRY and tries < KEEP_ENDS else {}),
-                                     **({"end": round(end + END_LIFT, 2)} if end >= DRY and tries < KEEP_ENDS else {})}}]}
+                                     **({"start": round(lifts.get("start", start + END_LIFT), 2)} if start >= DRY and tries < KEEP_ENDS else {}),
+                                     **({"end": round(lifts.get("end", end + END_LIFT), 2)} if end >= DRY and tries < KEEP_ENDS else {})}}]}
     # a route with a committed level line is laid on it as surveyed stations (the kit's own surveyed mode): its
     # levels are set once, never settled again on ground its own cut has changed
     lev = LEVELS / f"{rid}.json"
@@ -322,6 +347,14 @@ def levels(routes_dir: Path) -> list:
                                 separators=(",", ":")) + "\n")
         wrote.append(d.name)
     return wrote
+
+
+def stale_lines(G) -> list[str]:
+    """The kit routes whose spine moved since their committed level line was set: the bed is cut to the line, the route
+    laid on a new one."""
+    builders = {r["road_id"]: r for r in rp.jsonl(rp.BUILDERS)}
+    return [rid for rid, s in sorted(routes(G, builders).items()) if not (LEVELS / f"{rid}.json").exists()
+            or json.loads((LEVELS / f"{rid}.json").read_text()).get("line_key") != line_key((s - s[0]) / UPM)]
 
 
 def count(out: Path) -> dict:
@@ -1050,11 +1083,14 @@ def main(argv=None) -> int:
         print(f"roadkit check: {sum(man['count'].values())} refs, {len(man['faults'])} seat faults, "
               f"{len(failed)} routes the kit refused {failed}")
         rows = [json.loads(ln) for f in sorted((x.out / "refs/roadkit").glob("cy*.jsonl")) for ln in open(f)]
-        banks = bank_faults(rp.Ground(), rows)
-        for f in man["faults"][:20] + banks[:40]:
+        G = rp.Ground()
+        banks = bank_faults(G, rows)
+        off = stale_lines(G)
+        for f in man["faults"][:20] + banks[:40] + [f"route {r}: its committed level line is another spine's: its bed is cut to the "
+                                                    "old line (build it, `roadkit levels`, commit)" for r in off]:
             print("  fault:", f)
         print(f"roadkit check: {len(banks)} stretches standing over the land beside them or walled")
-        return 1 if man["faults"] or failed or banks else 0
+        return 1 if man["faults"] or failed or banks or off else 0
     if x.cmd == "lay":
         man = lay(x.dir, x.out)
         print(f"roadkit: {sum(man['count'].values())} refs, {man['statics']} statics, {len(man['faults'])} faults")

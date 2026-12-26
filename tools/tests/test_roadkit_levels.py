@@ -2,6 +2,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from tools.newworld import roadkit as rk
 from tools.newworld.world import patches
@@ -60,3 +61,15 @@ def test_a_span_is_never_banked_under_but_the_bank_it_runs_into_is_cut():
     assert not rk.route_asks(_Flat(0.0), _line(5.0, span))["asks"]            # land far under the deck: nothing
     cut = rk.route_asks(_Flat(6.0 * rk.UPM), _line(5.0, span))["asks"]        # land over the deck: cut to it
     assert cut and max(d for _, _, d in cut) < 0
+
+
+def test_a_road_ending_on_anothers_way_ends_at_its_level(tmp_path):
+    """A lane that joins a road standing on its bank rises to it; one that meets only its end, or none, keeps the land."""
+    import json
+    (tmp_path / "278.json").write_text(json.dumps({"origin": [0.0, 0.0], "water_units": 0.0, "spans": [],
+                                                   "stations": [[0, 0, 9.0], [100, 0, 9.0]]}))
+    U = rk.UPM
+    assert rk.joined_level("link", np.array([50 * U, -1 * U]), tmp_path) == pytest.approx(9.0)
+    assert rk.joined_level("link", np.array([0.0, -1 * U]), tmp_path) is None        # end to end: the kit's own junction
+    assert rk.joined_level("link", np.array([50 * U, -20 * U]), tmp_path) is None    # it meets no road
+    assert rk.joined_level("278", np.array([50 * U, 0.0]), tmp_path) is None         # never itself
