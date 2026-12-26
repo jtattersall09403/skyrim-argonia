@@ -344,6 +344,18 @@ def places_of(paths: list[str]) -> list[str]:
     return sorted({p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3})
 
 
+def commit_in_flight(tree: Path, origin: str, now: float | None = None) -> bool:
+    """True where the tree's newest commit is not on origin/main and was made under GRACE_S ago: lane_commit.sh commits,
+    then pushes, and between the two the tree is ahead of origin/main by its own commit."""
+    now = time.time() if now is None else now
+    try:
+        ahead = int(out(tree, "rev-list", "--count", f"{origin or 'origin/main'}..HEAD"))
+        made = float(out(tree, "log", "-1", "--format=%ct", "HEAD"))
+    except (ValueError, RuntimeError, OSError):
+        return False
+    return ahead > 0 and now - made < GRACE_S
+
+
 def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
     """Tell an agent (a notice in state/notices.jsonl, read by the tick), once only per state. It is the agents' matter to clear: the owner is never
     posted an issue for it, and the studio's start sheet already marks a place that is behind."""
@@ -358,6 +370,8 @@ def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
         return
     if res["collide"] and all(in_flight(tree, r["path"]) for r in res["collide"]):
         return   # a commit in flight owns every colliding file: no wake, and the state is not marked as told
+    if commit_in_flight(tree, res.get("origin", "")):
+        return   # a lane_commit has committed and is pushing: the tree is ahead for a second, not behind
     places, mine = res["places_behind"], {r["path"] for r in res["collide"]}
     with open(STATE / "notices.jsonl", "a") as w:   # read by the tick (tooling/tick_jobs.py); it wakes no one
         w.write(json.dumps({"at": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}", "by": "level_main",

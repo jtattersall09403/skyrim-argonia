@@ -358,3 +358,24 @@ def test_a_ledger_row_beside_other_work_in_the_way_is_left_as_it_was(scene):
     r = level(env, main, "--auto")
     assert r.returncode == 1, r.stdout + r.stderr
     assert (main / led).read_text() == '{"id": "r1", "accepted": "why"}\n'
+
+
+def test_a_commit_made_a_moment_ago_and_not_yet_pushed_is_in_flight(scene):
+    """lane_commit.sh commits, then pushes: between the two the tree is ahead of origin/main by its own commit, which
+    is a commit in flight, never a tree fallen behind; an old unpushed commit is still told."""
+    env, main, _other, _tmp = scene
+    sys.path.insert(0, str(TOOLING))
+    import level_main
+    (main / "d.txt").write_text("d2\n")
+    g(env, main, "commit", "-qam", "mine, not pushed yet")
+    made = float(g(env, main, "log", "-1", "--format=%ct", "HEAD"))
+    old = level_main.GRACE_S
+    level_main.GRACE_S = 300.0
+    try:
+        assert level_main.commit_in_flight(main, "origin/main", now=made + 1)
+        assert not level_main.commit_in_flight(main, "origin/main", now=made + 301)
+        g(env, main, "fetch", "-q", "origin")
+        g(env, main, "reset", "-q", "--hard", "origin/main")   # level with what landed: nothing of its own ahead
+        assert not level_main.commit_in_flight(main, "origin/main", now=made + 1)
+    finally:
+        level_main.GRACE_S = old
