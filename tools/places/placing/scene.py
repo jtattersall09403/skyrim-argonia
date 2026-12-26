@@ -107,8 +107,9 @@ def kit(work: Path):
     src = work / "src"
     if not (src / "clearance.py").exists():     # rooms taken in with no staged build of their own: the kit's room
         from tools.places.kit_intake import KIT_REPO
-        src = next((p.parent for root in (work.parent, KIT_REPO / "work")                       # code is one for every place
-                    for p in sorted(root.glob("*/src/clearance.py"))), KIT_REPO / "review")
+        home = Path.home() / "codex-city-kit-builder"          # an export's own folder may hold its models alone
+        src = next((p.parent for root in (work.parent, KIT_REPO / "work", KIT_REPO, home / "work", home)       # code is one for every place
+                    for p in sorted([*root.glob("*/src/clearance.py"), *root.glob("review/clearance.py")])), KIT_REPO / "review")
     src = str(src)
     if src not in sys.path:
         sys.path.insert(0, src)

@@ -14250,6 +14250,20 @@
    "cites": [
     "fill:words"
    ]
+  },
+  {
+   "ref": "LAY511422306EPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [

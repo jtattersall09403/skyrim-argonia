@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-26T05:41:15Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T06:23:16Z",
+ "by": "a95e9752acf36737c",
  "items": {
   "outside": {
    "pct": 94,
@@ -100,10 +100,10 @@
    "since": "2026-12-25T21:27:00Z"
   },
   "dressing": {
-   "pct": 66,
-   "why": "38 of 58 at Skyrim's figure, measured anew: a stair street is now judged at its own height all the way up (it was judged at one height); 20 spaces being placed again with fuller growth",
-   "at": "2026-12-26T05:28:54Z",
-   "since": "2026-12-26T05:28:54Z"
+   "pct": 81,
+   "why": "47 of 58 streets and spaces at Skyrim's figure, measured on the written rows 06:28Z",
+   "at": "2026-12-26T06:23:16Z",
+   "since": "2026-12-26T06:23:16Z"
   }
  }
 }
