@@ -50,7 +50,7 @@ def scene(tmp_path):
     g(env, tmp_path, "clone", "-q", str(origin), str(main))
     g(env, main, "checkout", "-q", "-B", "main")
     (main / "tooling").mkdir()
-    for f in ("level_main.py", "level_main.sh", "tidy.py", "land.sh", "land_gate.py", "jsonl_id_merge.py",
+    for f in ("level_main.py", "level_main.sh", "tidy.py", "land.sh", "land_gate.py", "jsonl_id_merge.py", "ledgers.py",
               "atlas_merge.py", "job_guard.sh"):
         shutil.copy(TOOLING / f, main / "tooling" / f)
     shutil.copytree(TOOLING / "guards", main / "tooling/guards")
@@ -116,6 +116,7 @@ def test_real_work_in_the_way_is_named_nothing_is_lost_and_an_agent_is_told_once
     assert (main / "newworld/places/p1/edits/owner.json").exists()
     pending = tmp / "home/.argonia/state/notices.jsonl"
     assert "behind" in pending.read_text() and "p1" in pending.read_text()
+    assert "d.txt (last written" in pending.read_text()      # whose files they are is said with it
     assert not (tmp / "inbox.py.log").exists()   # the owner is posted nothing: it is the agents' to clear
     level(env, main, "--auto")   # the same state again: the agent is not told twice
     assert len(pending.read_text().splitlines()) == 1
@@ -329,3 +330,31 @@ def test_a_ledger_copy_whose_lines_are_all_on_origin_is_stale_in_any_order(scene
     assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
     (main / "led.jsonl").write_text("r1\nr2\nmine\nnot on origin\n")
     assert "led.jsonl" in level(env, main).stdout + g(env, main, "status", "--porcelain")
+
+
+def test_a_ledger_row_marked_and_not_committed_is_joined_to_what_landed_and_never_holds_the_tree(scene):
+    env, main, other, tmp = scene
+    led = "docs/red-lessons.jsonl"
+    commit_in(env, other, {".gitattributes": f"{led} merge=jsonl-id\n", led: '{"id": "r1", "state": "open"}\n{"id": "r2"}\n'}, "ledger")
+    g(env, main, "pull", "-q", "origin", "main")
+    commit_in(env, other, {led: '{"id": "r1", "state": "open"}\n{"id": "r2"}\n{"id": "r3"}\n'}, "a landing's row")
+    (main / led).write_text('{"id": "r1", "state": "open", "accepted": "why"}\n{"id": "r2"}\n')      # marked in the main tree, not committed
+    r = level(env, main, "--auto")
+    assert r.returncode == 3, r.stdout + r.stderr
+    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
+    rows = {json.loads(x)["id"]: json.loads(x) for x in (main / led).read_text().splitlines()}
+    assert rows["r1"].get("accepted") == "why" and set(rows) == {"r1", "r2", "r3"}
+    assert not (tmp / "home/.argonia/state/notices.jsonl").exists()
+
+
+def test_a_ledger_row_beside_other_work_in_the_way_is_left_as_it_was(scene):
+    env, main, other, tmp = scene
+    led = "docs/red-lessons.jsonl"
+    commit_in(env, other, {".gitattributes": f"{led} merge=jsonl-id\n", led: '{"id": "r1"}\n'}, "ledger")
+    g(env, main, "pull", "-q", "origin", "main")
+    commit_in(env, other, {led: '{"id": "r1"}\n{"id": "r3"}\n', "d.txt": "d2\n"}, "landed")
+    (main / led).write_text('{"id": "r1", "accepted": "why"}\n')
+    (main / "d.txt").write_text("d1 with real unlanded edits\n")
+    r = level(env, main, "--auto")
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert (main / led).read_text() == '{"id": "r1", "accepted": "why"}\n'

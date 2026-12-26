@@ -212,7 +212,7 @@ def lane_job(cmd: str, lanes: list[Path]) -> bool:
 
 
 
-def is_ledger(tree: Path, p: str) -> bool:
+def is_ledger(tree: Path, p: str, by: tuple = ("merge=union", "merge=jsonl-id")) -> bool:
     """An append-only ledger: a file .gitattributes merges by its lines (merge=union) or rows (merge=jsonl-id)."""
     import fnmatch
     attrs = []
@@ -222,7 +222,7 @@ def is_ledger(tree: Path, p: str) -> bool:
         pass
     attrs += git(tree, "show", "origin/main:.gitattributes", check=False).stdout.splitlines()
     return any(fnmatch.fnmatch(p, ln.split()[0]) for ln in attrs
-               if len(ln.split()) > 1 and ln.split()[1] in ("merge=union", "merge=jsonl-id"))
+               if len(ln.split()) > 1 and ln.split()[1] in by)
 
 
 def lines_held(tree: Path, p: str, refs: list[str]) -> bool:
@@ -319,6 +319,27 @@ def refold(tree: Path, keep: dict[str, list[str]]) -> None:
             f.write_text(cur + ("" if not cur or cur.endswith("\n") else "\n") + "\n".join(add) + "\n")
 
 
+def merged(tree: Path, rows: list[dict], target: str) -> dict[str, str]:
+    """Each colliding ledger whose rows .gitattributes merges by their key (merge=jsonl-id), with this tree's unlanded rows
+    joined to those that landed as a commit's rebase joins them (jsonl_id_merge.py): a row marked in the main tree and not
+    committed yet stays in the file and is never in a level's way (docs/red-lessons.jsonl held the tree at 02:23Z, 02:35Z and
+    03:26Z of 26 December 2026)."""
+    import tempfile
+    got = {}
+    for r in rows:
+        p = r["path"]
+        if not (tree / p).is_file() or not is_ledger(tree, p, ("merge=jsonl-id",)):
+            continue
+        with tempfile.TemporaryDirectory() as d:
+            for n, ref in (("o", "HEAD"), ("b", target)):
+                (Path(d) / n).write_bytes(git(tree, "show", f"{ref}:{p}", check=False, binary=True).stdout)
+            (Path(d) / "a").write_bytes((tree / p).read_bytes())
+            m = subprocess.run([sys.executable, str(HERE / "jsonl_id_merge.py"), *(str(Path(d) / n) for n in "oab"), p], capture_output=True)
+            if m.returncode == 0:
+                got[p] = (Path(d) / "a").read_text()
+    return got
+
+
 def places_of(paths: list[str]) -> list[str]:
     return sorted({p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3})
 
@@ -337,11 +358,12 @@ def notify(tree: Path, res: dict, real_lines: list[str]) -> None:
         return
     if res["collide"] and all(in_flight(tree, r["path"]) for r in res["collide"]):
         return   # a commit in flight owns every colliding file: no wake, and the state is not marked as told
-    places = res["places_behind"]
+    places, mine = res["places_behind"], {r["path"] for r in res["collide"]}
     with open(STATE / "notices.jsonl", "a") as w:   # read by the tick (tooling/tick_jobs.py); it wakes no one
         w.write(json.dumps({"at": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}", "by": "level_main",
                             "what": f"the studio's tree {tree} is behind origin/main ({', '.join(places) or 'no place'}): "
-                                    "unlanded files collide; land or delete them, then tooling/level_main.sh"}) + "\n")
+                                    f"unlanded files collide ({'; '.join([ln for ln in real_lines if ln.split(' (')[0] in mine][:4]) or '; '.join(real_lines[:2])}); "
+                                    "land or delete them, then tooling/level_main.sh"}) + "\n")
     mark.write_text(json.dumps({"key": key}))
 
 
@@ -495,6 +517,13 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
         real = [r for r in real if r["path"] not in keep]   # job rows, kept in the tree: never work in the way
         res["real"] = [r["path"] for r in real]
         res["real_lines"] = [ln for ln in res["real_lines"] if ln.split(" (")[0] not in keep]
+    joined = merged(tree, res["collide"], target)
+    if joined:
+        aside = [dict(r, fix="head" if blob_at(tree, "HEAD", r["path"]) else "unstage") for r in res["collide"] if r["path"] in joined]
+        was = {r["path"]: (tree / r["path"]).read_bytes() for r in aside}
+        res["collide"] = [r for r in res["collide"] if r["path"] not in joined]
+        if not res["collide"]:
+            clear(tree, aside)
     clear(tree, stale)
     res["cleared"] = res["stale"]
     hook = os.environ.get("LEVEL_MAIN_TEST_HOOK")   # the tests write the owner's autosave here, mid-level
@@ -506,6 +535,11 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
             return res
         m = git(tree, "merge", "-q", "--ff-only", target, check=False)
         refold(tree, keep)
+        for p, text in joined.items():
+            if m.returncode:
+                (tree / p).write_bytes(was[p])
+            else:
+                (tree / p).write_text(text)
         if m.returncode:
             busy = "index.lock" in m.stderr or "Unable to create" in m.stderr
             res.update(code=5 if busy else 1, why=m.stderr.strip()[-400:])
