@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T23:13:49Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T00:56:38Z",
+ "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
    "pct": 97,
@@ -29,8 +29,8 @@
   },
   "stock": {
    "pct": 100,
-   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
-   "at": "2026-12-25T15:45:53Z"
+   "why": "57 of 57 people in clothes of their own; stock check passes with 0 breaks",
+   "at": "2026-12-26T00:56:38Z"
   },
   "quests": {
    "pct": 100,
@@ -39,9 +39,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "the shore is drawn smooth and the seat, floating, land and way checks pass; left: landing it",
-   "at": "2026-12-25T22:45:57Z"
+   "pct": 100,
+   "why": "the shore drawn as smooth as Skyrim's own shores where the ground is free, 0 stretches owed; seat, floating, land and way checks pass; on main at 251482b774",
+   "at": "2026-12-25T23:26:00Z"
   },
   "records": {
    "pct": 100,
@@ -56,9 +56,8 @@
   },
   "build": {
    "pct": 96,
-   "why": "built check 26 of 27 (25 December, 21:0x): walking mesh, streets, seats, doors and the rest pass; the one left is the hall's and tavern's own music, which waits on the world run",
-   "from": "~/.argonia/jobs/tsn-built2.log",
-   "at": "2026-12-25T21:17:37Z"
+   "why": "26 of 27 built checks at the last whole run; the plugin is built again on the finished ground and rooms (00:30) and its checks wait their turn on the machine; the one left is the hall's and tavern's own music, which waits on the world run",
+   "at": "2026-12-26T00:32:20Z"
   },
   "furnishing": {
    "pct": 90,

@@ -4656,16 +4656,22 @@
      "why": "master mason, dresser of temple stone: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666C",
-     "count": 1,
-     "worn": true,
-     "why": "master mason, dresser of temple stone: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086671",
+     "count": 1,
+     "worn": true,
+     "why": "master mason, dresser of temple stone: Blue Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "master mason, dresser of temple stone: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -4686,10 +4692,16 @@
      "why": "stone porter on the quay stair: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
      "count": 1,
      "worn": true,
-     "why": "stone porter on the quay stair: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "stone porter on the quay stair: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter on the quay stair: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -4710,16 +4722,22 @@
      "why": "weaver of door mats, partner of an elder: a dagger of T1, flint (a reed knife, kit weaver) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666C",
-     "count": 1,
-     "worn": true,
-     "why": "weaver of door mats, partner of an elder: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086672",
+     "count": 1,
+     "worn": true,
+     "why": "weaver of door mats, partner of an elder: Blue Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "weaver of door mats, partner of an elder: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -4860,16 +4878,22 @@
      "why": "mason-smith; teacher of Smithing to the Sisei-Xul: a warhammer of T3, chitin (the forge hammer, kit smith) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666E",
-     "count": 1,
-     "worn": true,
-     "why": "mason-smith; teacher of Smithing to the Sisei-Xul: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit smith) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:01CF2B",
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:08667C",
+     "count": 1,
+     "worn": true,
+     "why": "mason-smith; teacher of Smithing to the Sisei-Xul: Grey Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "mason-smith; teacher of Smithing to the Sisei-Xul: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -4924,6 +4948,12 @@
      "count": 1,
      "worn": true,
      "why": "a fisher from Oxayo, visiting the Hist: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "a fisher from Oxayo, visiting the Hist: Rough Fiber Shoes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5016,16 +5046,22 @@
      "why": "leader of the hunters: a bow of T2, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
-     "count": 1,
-     "worn": true,
-     "why": "leader of the hunters: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086677",
+     "count": 1,
+     "worn": true,
+     "why": "leader of the hunters: Green Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "leader of the hunters: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5154,10 +5190,16 @@
      "why": "stone-carver: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666C",
+     "item": "King of the Murkmire.esp:08666B",
      "count": 1,
      "worn": true,
-     "why": "stone-carver: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "stone-carver: Purple Tunic (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5178,16 +5220,22 @@
      "why": "mason: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666B",
-     "count": 1,
-     "worn": true,
-     "why": "mason: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:08667F",
+     "count": 1,
+     "worn": true,
+     "why": "mason: Orange Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "mason: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5274,10 +5322,16 @@
      "why": "hunter and hide-scraper: a bow of T1, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
      "count": 1,
      "worn": true,
-     "why": "hunter and hide-scraper: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "hunter and hide-scraper: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "hunter and hide-scraper: Rough Fiber Shoes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5298,16 +5352,22 @@
      "why": "owner of the stone caravan; ox-driver: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666E",
-     "count": 1,
-     "worn": true,
-     "why": "owner of the stone caravan; ox-driver: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:01CF2B",
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086680",
+     "count": 1,
+     "worn": true,
+     "why": "owner of the stone caravan; ox-driver: Purple Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "owner of the stone caravan; ox-driver: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5358,16 +5418,22 @@
      "why": "foreman of the Kaochalit quarry crew: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666D",
-     "count": 1,
-     "worn": true,
-     "why": "foreman of the Kaochalit quarry crew: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086681",
+     "count": 1,
+     "worn": true,
+     "why": "foreman of the Kaochalit quarry crew: Purple Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "foreman of the Kaochalit quarry crew: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5454,16 +5520,16 @@
      "why": "timber-cutter: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
      "count": 1,
      "worn": true,
-     "why": "timber-cutter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "timber-cutter: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "item": "King of the Murkmire.esp:0AD638",
      "count": 1,
      "worn": true,
-     "why": "timber-cutter: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "timber-cutter: Sandals (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5484,16 +5550,22 @@
      "why": "stone-carver and trader in the carvers' yard: a dagger of T1, bone (carving knives, kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666C",
-     "count": 1,
-     "worn": true,
-     "why": "stone-carver and trader in the carvers' yard: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:01CF2B",
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086682",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver and trader in the carvers' yard: Purple Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "stone-carver and trader in the carvers' yard: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5688,6 +5760,12 @@
      "why": "a dead caravan guard's daughter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "a dead caravan guard's daughter: Sandals (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 2,
      "worn": false,
@@ -5706,10 +5784,16 @@
      "why": "hunter and snarer: a bow of T1, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "item": "Skyrim.esm:01BE1A",
      "count": 1,
      "worn": true,
-     "why": "hunter and snarer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "hunter and snarer: Belted Tunic (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "hunter and snarer: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -5754,10 +5838,16 @@
      "why": "stone porter: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "item": "Skyrim.esm:0209A6",
      "count": 1,
      "worn": true,
-     "why": "stone porter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "stone porter: Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "stone porter: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
