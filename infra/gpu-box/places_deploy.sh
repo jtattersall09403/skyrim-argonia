@@ -543,18 +543,10 @@ seq_key=$(input_key @seq "$(parts_of seq "$esp")" "$seq" -- "${seq_code[@]}" "${
 key_fresh seq "$seq_key" || { dotnet "$bin/ArgoniaPlugin.dll" seq "$esp" "$seq" || { echo "no start-game quest in $esp: no SEQ needed"; rm -f "$seq"; }
   key_mark seq "$(input_key @seq "$(parts_of seq "$esp")" "$seq" -- "${seq_code[@]}" "${KEY_BUILD_NOISE[@]}")"; }
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
-# every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014): the copies of an
-# unchanged source face made here, and the made files checked before anything is sent; the people's own findings (no
-# face, one face, look or set of clothes for two, a look the race does not allow, a record not its people row) are each
-# place's check `faces`, judged at its landing and read above; the people whose own look needs a bake are baked after
-# the update below
-# a folder with no baked face stamped (lost or new) is first restored from the newest bake kept in the bucket: each
-# face stands by its own signature, so only the people whose face inputs changed are baked again
-if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
-  last=$(aws s3 ls s3://argonia-private-050977237313/nw/faces/ | sort | tail -1 | awk '{print $4}')
-  [ -n "$last" ] && mkdir -p "$(dirname "$fc_dir")" && aws s3 cp --only-show-errors "s3://argonia-private-050977237313/nw/faces/$last" - \
-    | tar -C "$(dirname "$fc_dir")" -xf - && echo "faces: restored the bake of $last"
-fi
+# every person's face (tools/places/faces.py, docs/design/appearances.md section 5, decision 0014) is made once, when the
+# person is made or edited, and recorded; a recorded face is used as it is. A folder with no record (lost or new) is
+# first put back from the bucket, byte for byte
+[ -s "$fc_dir/accepted.json" ] || "$hs_py" -m tools.places.faces restore || red "faces: no made face here and none could be put back (above)"
 step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 # a made file's step runs again only when what it reads moved: the files it made (its folder), the places plugin and
@@ -563,36 +555,19 @@ mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 made_key() { local name=$1 dir=$2 a files=() dirs=() seen=0; shift 2; tree_manifest "$dir" > "$KEY_DIR/$name.manifest" 2>/dev/null || true
   for a in "$@"; do if [ "$a" = -- ]; then seen=1; elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi; done
   input_key "@$name" "$KEY_DIR/$name.manifest" "${files[@]}" ${dirs[@]:+--} "${dirs[@]}"; }
-export MADE_FACES="faces faces-check faces-whole"
-# of the places' files, never a walk's ledger, a time log or a rulings ledger: no face reads one (2026-12-15: seven walk
-# fault ledgers made every face stale)
-# the key that judges the step is the key that marks it: one function (2026-12-15: the mark was made without the
-# exclusions, so no key ever matched and the faces, with their dump of the plugin, ran every pass: 181 to 657 s)
-# reads only what the faces read (tools/places/faces.py inputs): the plugin's records of people and faces, the world file,
-# each place's people in its plan and its people rows; never a place's other files (2026-12-18: any place's refs, owed
-# lists or form ids remade every face) nor the plugin's other records (2026-12-25: any piece of any place did;
-# docs/design/staleness.md)
-faces_in() { FACES_ESP="$esp" "$hs_py" -m tools.places.faces inputs > "$KEY_DIR/faces-people.txt" 2>/dev/null || echo "unread $(date +%s%N)" > "$KEY_DIR/faces-people.txt"
-  MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esm" "$KEY_DIR/faces-people.txt"; }
-faces_key=$(faces_in)
-if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
-  echo "faces: inputs unchanged, the faces kept"; cp "$KEY_DIR/faces.json" "$stg/faces.json"
-else
-  faces_ok=1
-  trace_imports faces "$hs_py" -m tools.places.faces build || { faces_ok=0; red "faces: python -m tools.places.faces build failed (above)"; }
-  if [ -n "$bonly" ]; then skip "faces check and the bake's dry check" "python -m tools.places.faces check --before-bake"; else
-  frc=0; trace_imports faces-check "$hs_py" -m tools.places.faces check --before-bake > "$stg/faces-check.txt" || frc=$?
-  tail -40 "$stg/faces-check.txt"; [ $frc = 0 ] || { faces_ok=0; red "faces: the findings above"; }
-  # the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
-  # the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked game files of 0 faces for 132 people)
-  # the bake's selection and link check, dry (no Creation Kit): only people, nothing pointing into the world file,
-  # so a fault of the bake's copy shows here and never first in the update's bake step
-  "$hs_py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", sys.argv[1], "-", str(build.WORLD_ESM))' "$esp" \
-    || { faces_ok=0; red "faces: the bake's copy of the plugin failed its dry check (above)"; }
-  fi
-  trace_imports faces-whole "$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { faces_ok=0; red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"; }
-  # built only: never marked, so the next pass with its checks runs the faces' checks
-  [ $faces_ok = 0 ] || [ -n "$bonly" ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(faces_in)"; }
+# the faces: build makes the new and edited people's (a copy here, the rest onto the bake list, baked after the update)
+# and writes the set's test, every person of every place with a face or on that list (2026-12-06: a checked game files
+# of 0 faces for 132 people); check fails on a made face altered without an edit. About a second each, every pass
+"$hs_py" -m tools.places.faces build --whole "$stg/faces.json" || red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"
+if [ -n "$bonly" ]; then skip "faces check and the bake's dry check" "python -m tools.places.faces check --before-bake"; else
+  "$hs_py" -m tools.places.faces check --before-bake > "$stg/faces-check.txt" || red "faces: the findings below"
+  tail -40 "$stg/faces-check.txt"
+  "$hs_py" -m tools.places.faces store || echo "faces: not stored this pass (above); the next pass stores them"
+  # with someone to bake: the bake's selection and link check, dry (no Creation Kit): only people, nothing pointing into
+  # the world file, so a fault of the bake's copy shows here and never first in the update's bake step
+  [ "$(tr -d '[:space:]' < "$fc_dir/bake.json")" = "{}" ] \
+    || "$hs_py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", sys.argv[1], "-", str(build.WORLD_ESM))' "$esp" \
+    || red "faces: the bake's copy of the plugin failed its dry check (above)"
 fi
 cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
@@ -654,7 +629,7 @@ fi
 reds_out || exit 1
 # the game files this update carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is copied copies it all again
-lay_key=$(input_key "$esm" "$esp" "$argonia" "$markers" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
+lay_key=$(input_key "$esm" "$esp" "$argonia" "$markers" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/accepted.json" \
   -- infra/gpu-box tools/places/hist_states.py tools/newart mcm)
 if [ $preflight = 1 ]; then
   # the checked game files: only a green game files check writes one, of exactly the files it built and checked
@@ -782,16 +757,21 @@ mark "lay the plugins, scripts and made files"
 lay_step stack "$lay_key" lay_stack
 mark "SKSE pack and the stack laid, read back"
 # the bake: the Creation Kit exports the faces of everyone still listed from the plugin just copied (records_jobs.sh
-# facegen: keyed per person, so a rerun bakes only the rest), then the faces are copied again and checked in full
+# facegen: each face recorded as it comes back, so a rerun bakes only the rest), then the faces are copied and checked in full
+# keep_faces: the faces made during an update go back into the folder the next game-files check builds from, each with
+# its record, and into the bucket; also after a bake that stopped part way, so no face is made twice
+keep_faces() {
+  [ "$fc_dir" = "$shared_fc" ] || "$hs_py" -m tools.places.faces share "$fc_dir" "$shared_fc" &&
+  ARGONIA_DERIVED=$(dirname "$shared_fc") "$hs_py" -m tools.places.faces store
+}
 bake() {
-  local todo; todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
-  [ "$todo" != 0 ] || return 0   # with nothing to bake, the check before the bake above is the one check
-  FACES_BUILT=1 FACES_ESP="$esp" "$here/records_jobs.sh" facegen &&   # the faces were built above: not built twice
+  local todo rc=0; todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
+  [ -s "$fc_dir/accepted.json" ] || "$hs_py" -m tools.places.faces restore || return 1
+  [ "$todo" != 0 ] || { keep_faces; return; }   # with nothing to bake, the check before the bake above is the one check
+  FACES_BUILT=1 FACES_ESP="$esp" "$here/records_jobs.sh" facegen || rc=$?   # the faces were built above: not built twice
+  keep_faces && [ $rc = 0 ] &&
   send_faces && stack_on_world NewWorld &&   # the plugins were read back above and are unchanged
-  "$hs_py" -m tools.places.faces check | tail -40 &&
-  # the faces baked here go back into the folder the next game-files check builds from, each with its signature, so
-  # the next checked game files carry them and the next update neither deletes them nor bakes them again
-  { [ "$fc_dir" = "$shared_fc" ] || "$hs_py" -m tools.places.faces share "$fc_dir" "$shared_fc"; }
+  "$hs_py" -m tools.places.faces check | tail -40
 }
 # a fast update leaves the bake owed and says whose face it is: the walk starts at once, and the bake follows it
 # (PLACES_NO_PROOF=1 PLACES_BAKE=1 places_deploy.sh --seal=<set>: only the bake and what follows it run)
@@ -809,7 +789,7 @@ for pid in PP.all_places(b):
         print(f"unbaked: {pid}: {', '.join(names)}")
 PY
 else lay_step bake "$lay_key" bake; fi
-mark "face bake (only faces whose inputs changed) and faces laid again"
+mark "face bake (only new and edited people) and faces laid again"
 # the start proof (stack.py menu): the owner's card reaches the main menu with no DLL refused, no popup, no crash (#117)
 # a fast update (update_play_machine.sh --fast, on the owner's ask) leaves it unstamped: the next full update runs it
 [ -n "${PLACES_NO_PROOF:-}" ] && echo "step start-proof: left for the next full update (fast update)" ||

@@ -221,11 +221,12 @@ def face_distance(a: dict, b: dict) -> float:
     return round(glance + (shape if glance else min(shape, NEAR_FACE - 0.01)), 3)
 
 
-def place_looks(cfg: dict, parts: dict, rows: list[dict], tries: int = 40) -> dict[str, dict]:
-    """Every person's look in a place, in id order: their own draw, redrawn with a salt while it is nearer than
-    NEAR_FACE to a face already given (a row's own `look` choices still win); deterministic."""
-    out: dict[str, dict] = {}
-    for r in sorted(rows, key=lambda r: r["id"]):
+def place_looks(cfg: dict, parts: dict, rows: list[dict], tries: int = 40, made: dict[str, dict] | None = None) -> dict[str, dict]:
+    """Every person's look in a place. `made`: the looks of people whose face is made (faces.made_looks), given again
+    as they are; the rest in id order, each their own draw, redrawn with a salt while it is nearer than NEAR_FACE to a
+    face already given (a row's own `look` choices still win); deterministic."""
+    out: dict[str, dict] = dict(made or {})
+    for r in sorted((r for r in rows if r["id"] not in out), key=lambda r: r["id"]):
         best, bd = None, -1.0
         for salt in range(tries):
             lk = person_look(cfg, parts, r, salt)

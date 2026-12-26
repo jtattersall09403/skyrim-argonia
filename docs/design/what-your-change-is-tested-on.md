@@ -112,6 +112,9 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   hall, inn, temple or barracks; anyone else sent to work there makes a player who follows them trespass. The draft
   check in `make land` runs it.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
+- A made face stands: `python -m tools.places.faces check` (about a second) fails, by person and file, on a face whose
+  files are not the ones made, and on a person whose record or look moved with no edit of their people row. A change of
+  looks.py, the look profiles or People.cs therefore leaves every made face and look as it is and reaches new people.
 - What a person sells, wears, stores or leaves lying keeps the owner's 34 rules on stock (**stock**): `python -m
   tools.places.stock.rules <place>` judges the stock source's own rows in seconds, with no built place, and names the rule, the
   holder, the item and the cure (`--table`: what judges each of the 34, and why four cannot be judged by a tool). Its rule `owned` is the build's
@@ -413,8 +416,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   its counts were right.
 
 - A creature kind's shown name (`shown_name` in `bindings.json`) reaches the game as overrides in the places plugin.
-  The face bake's copy of that plugin keeps only people (race with the FaceGen Head flag); the shared test's faces step
-  runs the copy dry (about 3 seconds) and fails on any kept actor pointing into the world file. Run it yourself first:
+  The face bake's copy of that plugin keeps only people (race with the FaceGen Head flag); while anyone is still to be
+  baked, the shared test's faces step runs the copy dry (about 3 seconds) and fails on any kept actor pointing into the world file. Run it yourself first:
   `python3 -c 'from tools.places import build as B; B._build_tool(); B.tool("faces", "out/places/plugin/ArgoniaNWPlaces.esp", "-", str(B.WORLD_ESM))'`.
 
 ## The play machine's load order

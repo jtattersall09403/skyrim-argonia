@@ -204,8 +204,11 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     # the name the game shows: everyone's own, a guard's the place's guard name (identities.shown_name)
     from tools.places import identities
     shown = {i: identities.shown_name(pid, r) for i, r in identities.read(pid).items() if r.get("name")}
-    # every face of the place drawn together, so no two read alike at walking distance (looks.place_looks)
-    place_look = looks.place_looks(look_cfg, look_parts, [look_rows[p["id"]] for p in people if p["id"] in look_rows])
+    # every face of the place drawn together, so no two read alike at walking distance (looks.place_looks); a person
+    # whose face is made is given the look it was made from
+    from tools.places import faces
+    drawn = [look_rows[p["id"]] for p in people if p["id"] in look_rows]
+    place_look = looks.place_looks(look_cfg, look_parts, drawn, made=faces.made_looks(pid, drawn))
     # every voice of the place dealt together, by age and standing, so neighbours and households differ (voices.deal)
     from tools.places import voices
     place_voice = voices.deal(pid, [look_rows[p["id"]] for p in people if p["id"] in look_rows])

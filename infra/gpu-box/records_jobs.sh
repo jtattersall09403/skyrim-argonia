@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The record pipeline's game-machine jobs (0.4 §a): Papyrus compile, BSArch packing.
 #   records_jobs.sh papyrus [file.psc|dir ...] | bsarch | all | facegen [--one | --dry-run]
-#   facegen bakes the faces tools/places/faces.py lists (its bake.json: the people whose look is ours and whose bake
-#   is missing or stale) with the Creation Kit on the places plugin the NewWorld stack has laid, takes them into
-#   ~/.argonia/derived/argonia-faces and stamps each; a rerun bakes only what is still listed. --one bakes the first
+#   facegen bakes the faces tools/places/faces.py lists (its bake.json: the new and the edited people) with the
+#   Creation Kit on the places plugin the NewWorld stack has laid, takes those alone into
+#   ~/.argonia/derived/argonia-faces and records each as made; a rerun bakes only what is still listed. --one bakes the first
 #   listed person only and prints what was made (the proof of the command form); --dry-run lists, sends nothing.
 #   papyrus compiles papyrus/ and papyrus/generated/ (every .psc we have, into one in-folder), or the .psc files and directories (their *.psc) given after it.
 # Run under the GPU lock:  tooling/job_guard.sh run --gpu records -- infra/gpu-box/records_jobs.sh all
@@ -40,13 +40,9 @@ if [ "$stage" = facegen ]; then
   rc=$("$run" ps 'Get-Content C:\argonia\records\out\facegen.rc -EA SilentlyContinue' | tr -dc 0-9); rc=${rc:-1}
   "$run" get C:/argonia/records/out/facegen "$tmp/" >/dev/null || true
   "$run" get C:/argonia/records/out/facegen.log "$repo/out/gpu/" >/dev/null || true
-  "$py" -m tools.places.faces take "$tmp/facegen"   # whatever came back is stamped, even from a partial run
-  # the baked faces kept in the private bucket too, keyed by the plugin they were baked from (never the repo, 0003)
-  if [ "$rc" = 0 ]; then
-    key=$(sha256sum "${FACES_ESP:-$repo/out/places/plugin/ArgoniaNWPlaces.esp}" | cut -c1-16)
-    tar -C "$(dirname "$(dirname "$list")")" -cf "$tmp/faces.tar" argonia-faces
-    aws s3 cp --only-show-errors "$tmp/faces.tar" "s3://argonia-private-050977237313/nw/faces/$key.tar" && echo "facegen: faces -> s3 nw/faces/$key.tar"
-  fi
+  "$py" -m tools.places.faces take "$tmp/facegen"   # each face that came back is recorded as made, even from a partial run
+  # and stored in the private bucket (never the repo, 0003); an update stores them itself (places_deploy.sh keep_faces)
+  [ -n "${FACES_BUILT:-}" ] || "$py" -m tools.places.faces store
   exit $rc
 fi
 shift || true

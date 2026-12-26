@@ -170,16 +170,6 @@
    "tools/ArgoniaPlugin/*.cs"
   ]
  },
- "faces": {
-  "version": 1,
-  "why": "keys by version from 2026-12-14",
-  "none": {
-   "d47c8d3d5": "the stamp of a copied face left the tool's source out; the faces are as they were"
-  },
-  "code": [
-   "tools/places/faces.py"
-  ]
- },
  "banners": {
   "version": 1,
   "why": "keys by version from 2026-12-14",

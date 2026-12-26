@@ -26,9 +26,8 @@ gates round it are in [gate](gate.md).
    When the digest has moved by sources alone (`newworld/sources/`, the tables made of them), the steps' own records
    are asked which of them read what changed (`judged.py selects`): none, with every place current, and a green verdict
    stands in the same way.
-   Each step's record is its key's listing. Three keys hold a part of a file or a sum in place of a path, and say so
-   there: the faces, the plugin's records of people and faces with each person's plan and people rows
-   (`faces-people.txt`); the quests' check against the built places, the places plugin by its content wherever it
+   Each step's record is its key's listing. Two keys hold a part of a file or a sum in place of a path, and say so
+   there: the quests' check against the built places, the places plugin by its content wherever it
    stands (`places-plugin.sum`); the scenes' and quests' seeds, the names of the people their own lines say
    (`scenes-people.txt`, `quests-people.txt`), with the folder `newworld/sources/people/` in the listing, so that a
    change to any person is still a pass and the keys then choose its steps.
@@ -66,8 +65,10 @@ only as its step's declared output version in `tools/output_versions.json`.
   file, the talk, the form ids, the scripts and what its Python checks opened last time (`with_reads`, `reads_of`).
   A change of the story's records or a place's files that compiles to the same forms seeds nothing. The quests'
   checks against the built places are their own step (`quests-world`), keyed on what they read.
-- The key that judges a step is the key that marks it: one function computes both (`faces_in`, `scenes_in`,
+- The key that judges a step is the key that marks it: one function computes both (`scenes_in`,
   `quests_in`). Two spellings of one key never match, and the step then runs every pass.
+- The faces have no key: a face is made once, with its person, and every pass checks each made face against its record
+  (`tools/places/faces.py`, about a second; docs/design/appearances.md, section 5).
 - A file over a megabyte is read once: its sum is kept by its path, size, time and inode (`file_sum`,
   `tooling/sums.py`), for the world file, the plugins and the made files' folders.
 - Whether a step is due is asked by content, never by a file's time: a checkout sets every file's time to now.
@@ -76,7 +77,7 @@ only as its step's declared output version in `tools/output_versions.json`.
   cured by a change, and the change moves an input.
 - A file under `~/.argonia/state` or a scratch folder is never an input: results and ledgers there change with every
   run. The one exception is a digest the key function itself writes from the step's real inputs just before keying
-  (`faces inputs` into `faces-people.txt`, `plugin_sum`, `people_of`). A file a step reads from two places in one pass (built,
+  (`plugin_sum`, `people_of`). A file a step reads from two places in one pass (built,
   then its staged copy) is keyed by such a sum: `--in` of the file holds its path, and the step would run twice.
 
 The C# tool is built once per content of its sources and found by `tools/ArgoniaPlugin/bin.sh`; no step builds it.

@@ -16,11 +16,9 @@ import sums  # noqa: E402
 DEPLOY = (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
 
 
-def test_the_key_that_judges_the_faces_is_the_key_that_marks_them():
-    """2026-12-15: the faces' key was judged with five exclusions and marked without them, so it never matched and
-    the faces ran every pass, with a dump of the places plugin (181 s to 657 s of wall)."""
-    assert "faces_key=$(faces_in)" in DEPLOY and 'key_mark faces "$(faces_in)"' in DEPLOY
-    assert len(re.findall(r"made_key faces ", DEPLOY)) == 1
+def test_the_key_that_judges_a_step_is_the_key_that_marks_it():
+    """2026-12-15: a step's key was judged with five exclusions and marked without them, so it never matched and the
+    step ran every pass (181 s to 657 s of wall)."""
     # every step marked by a key computed inline is marked by the function that judged it
     for name, fn in (("scenes", "scenes_in"), ("quests", "quests_in")):
         assert f'key_mark {name} "$({fn})"' in DEPLOY and f"{name}_key=$({fn})" in DEPLOY

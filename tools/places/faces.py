@@ -10,25 +10,32 @@ person by copying a source mod's person under a new form id (People.cs), keeping
   template   the person's template chain passes Traits: the game draws the template's pair, which the source mod
              ships; nothing is made, the check proves that pair is there
 
-The made files are derived files (decision 0014): written under `<derived>/argonia-faces/` (`ARGONIA_DERIVED`,
-default ~/.argonia/derived), never committed, laid in game by stack.ps1 from `ours\\derived-NewWorld\\argonia-faces`,
-where places_deploy.sh sends them. A stamp per file keys the source pair's bytes and this tool's version, so a rerun
-makes only what is new or changed and removes what no person needs (resumable: each file is written whole, then
-stamped).
+A face is made once: when its person is made, or when an edit changes what shapes their face (ROW_SHAPES of their
+people row). `accepted.json`, beside the files, records each made face: what it was made from and its two files' digests.
+A recorded face is used as it is, whatever code, version, world file, mod or other person moved since; a file altered
+without an edit fails `check`; every made file is stored in the private bucket under its digest (`store`, `restore`).
+The files are derived files (decision 0014): written under `<derived>/argonia-faces/` (`ARGONIA_DERIVED`, default
+~/.argonia/derived), never committed, laid in game by stack.ps1 from `ours\\derived-NewWorld\\argonia-faces`, where
+places_deploy.sh sends them.
 
-Findings fail the deploy, each naming the place and the person:
+Findings of a place's people (`plan`, and the place's own check `faces` in tools/places/check.py), each by place and person:
   no_face        the source pair (copy) or the template's pair (template) is not in the player's files
   levelled       the face comes through a levelled list (picked at run time)
   row_mismatch   the built record's race or sex is not the people row's
   twin           two people of one place wear the same face (a place agent recasts one from another source person)
   near_face      two people's own looks read alike at walking distance (looks.face_distance under NEAR_FACE)
-  not_built      check only: a copy's made pair is missing or stale (run build)
+Findings of the made faces (`check`):
+  altered, lost  a made face's file is not the one made, or not there
+  unrecorded     a face file no record says was made
+  moved          a person's record or look is not what their face was made from, and nobody edited them
+  not_built      a copy still to make (`build`)
+  not_baked      a person still to be baked by the Creation Kit
 
-  python -m tools.places.faces plan [place ...]    the dry run: every person, the face it gets, the findings
-  python -m tools.places.faces build               make what is missing or stale, remove what is not needed
-  python -m tools.places.faces check               the made files alone (missing or stale); exit 1 on any. The
-                                                   people's findings above are each place's own check (`faces` in
-                                                   tools/places/check.py), judged at the place's landing
+  python -m tools.places.faces plan [place ...]    every person, the face they get, the people's findings
+  python -m tools.places.faces build               make the faces of new and edited people; list who is to be baked
+  python -m tools.places.faces check               the made faces against their record; exit 1 on any finding
+  python -m tools.places.faces edit <id> --why ..  order one person's face again with no change to their row
+  python -m tools.places.faces store | restore     the made files into the bucket, or back from it
 """
 from __future__ import annotations
 
@@ -48,7 +55,6 @@ OUT = Path(os.environ.get("ARGONIA_FACES_OUT") or outlink.plugin_out(ROOT))   # 
 PLUGIN = "ArgoniaNWPlaces.esp"
 FOLDER = "argonia-faces"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
-VERSION = 1
 MESH_DIR = "meshes/actors/character/facegendata/facegeom"
 TINT_DIR = "textures/actors/character/facegendata/facetint"
 
@@ -306,93 +312,99 @@ def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     return people, findings, resolver
 
 
-# ---- making the files ---------------------------------------------------------------------------------------------
+KINDS = {"copy": "made from the source's face", "template": "drawn from a template", "bake": "baked by the Creation Kit"}
+
+
+# ---- what each person's face is made from -------------------------------------------------------------------------
+
+# a person's own fields that shape their face, of their people row: an edit of one of these is an edit of the face. A
+# trade, a household, a wealth band or a line of backstory is not one: the made face stays
+ROW_SHAPES = ("race", "sex", "culture_id", "people", "look", "base_from")
+# the fields of the built record the baked pair is made from (docs/design/appearances.md, section 1): race, head parts,
+# hair colour, head texture, skin tone, weight, morphs, face parts, tint layers, template; and of ACBS the female flag
+# and Use Traits. LINKS are form ids, read as `plugin:id`, so a new master in the plugin moves none of them
+RECORD_SHAPES = (b"RNAM", b"PNAM", b"HCLF", b"FTST", b"QNAM", b"NAM7", b"NAM9", b"NAMA", b"TINI", b"TINC", b"TINV", b"TIAS", b"TPLT")
+LINKS = {b"RNAM", b"PNAM", b"HCLF", b"FTST", b"TPLT"}
+
+
+def built_people(esp: Path) -> dict[str, dict]:
+    """{form key: {"rec": the digest of the face fields of the built record, "traits": it draws a template's face}} of
+    every person the plugin itself defines or overrides, read from the plugin's own bytes."""
+    import zlib
+
+    from tools.places.plugin_parts import _subs
+    blob = esp.read_bytes()
+    if blob[:4] != b"TES4":
+        raise ValueError(f"{esp}: not a plugin")
+    at = 24 + struct.unpack_from("<I", blob, 4)[0]
+    masters = [v.rstrip(b"\0").decode("latin-1") for s, v in _subs(blob[24:at]) if s == b"MAST"] + [esp.name]
+
+    def link(v: bytes) -> str:
+        fid, = struct.unpack("<I", v[:4])
+        return f"{masters[min(fid >> 24, len(masters) - 1)]}:{fid & 0xFFFFFF:06X}" if fid else "none"
+    out = {}
+    while at < len(blob):
+        size, kind = struct.unpack_from("<I", blob, at + 4)[0], blob[at + 8:at + 12]
+        if blob[at:at + 4] != b"GRUP" or size < 24:
+            raise ValueError(f"{esp}: no group at {at:#x}")
+        i, at = at + 24, at + size
+        while kind == b"NPC_" and i < at:
+            _, n, fl, fid = struct.unpack_from("<4sIII", blob, i)
+            body, i = blob[i + 24:i + 24 + n], i + 24 + n
+            subs = _subs(zlib.decompress(body[4:]) if fl & 0x40000 else body)
+            h, acbs = hashlib.sha256(), next((v for s, v in subs if s == b"ACBS"), b"").ljust(24, b"\0")
+            female, traits = acbs[0] & 1, struct.unpack_from("<H", acbs, 18)[0] & 1
+            h.update(bytes([female, traits]))
+            for s, v in subs:
+                if s in RECORD_SHAPES:
+                    h.update(s + (link(v).encode() if s in LINKS else v))
+            out[link(struct.pack("<I", fid))] = {"rec": h.hexdigest()[:16],
+                                                 "traits": bool(traits) and any(s == b"TPLT" and any(v) for s, v in subs)}
+    return out
+
+
+def face_look(look: dict) -> dict:
+    """What a look gives the face: all of it but the height, which only the body takes, and the names of its choices."""
+    return {k: v for k, v in look.items() if k not in ("height", "choices")}
+
+
+def people_of(out: Path = OUT, only: list[str] | None = None, built: dict | None = None) -> list[dict]:
+    """Everyone of the plugin's places with a face of their own files to lay: {place, id, name, fk, from, look, shape
+    (what the face is made from: the look, or the source person), row (ROW_SHAPES of their people row), rec, traits}."""
+    b = json.loads((out / "plugin" / "build.json").read_text())
+    built = built_people(plugin_of(out)) if built is None else built
+    res = []
+    for pid in sorted(p for p in PP.all_places(b) if not only or p in only):
+        rows = _rows(pid)
+        for n in with_faces(json.loads((out / "shards" / pid / "plan.json").read_text())):
+            got = built.get(n["fk"])
+            row = rows.get(n["id"])
+            res.append({"place": pid, "id": n["id"], "name": n.get("name"), "fk": n["fk"], "from": n.get("from"), "look": n.get("look"),
+                        "shape": {"look": face_look(n["look"])} if n.get("look") else {"from": n.get("from")},
+                        "row": {k: row[k] for k in ROW_SHAPES if row.get(k) is not None} if row else None,
+                        "rec": got and got["rec"], "traits": bool(got and got["traits"])})
+    return res
+
+
+# ---- the made faces and their record ------------------------------------------------------------------------------
+
+RECORD = "accepted.json"      # beside the files: {form key: what was made, from what, when, and the two files' digests}
+STORE = "s3://argonia-private-050977237313/nw/faces/kept"      # every made pair, each file under its digest
+PRUNE_MAX_SHARE = 25   # percent of the made faces one build may take out for people who are no longer there
+BAKE_AFTER_MAX_SHARE = 10   # percent of the people a sealed build may leave to bake after its lay
+
 
 def folder(root: Path | None = None) -> Path:
     return (root or DERIVED) / FOLDER
 
 
-def _stamps(f: Path) -> dict:
-    s = f / "stamps.json"
+def accepted(f: Path) -> dict[str, dict]:
+    s = f / RECORD
     return json.loads(s.read_text()) if s.exists() else {}
 
 
-def stamp_of(nif: bytes, dds: bytes, fk: str) -> str:
-    return hashlib.sha256(nif + dds + fk.encode() + f"v{VERSION}".encode()).hexdigest()[:24]
-
-
-def _baked_ok(e: dict, f: Path, stamps: dict) -> bool:
-    return bool(e.get("sig")) and stamps.get("bake:" + e["bake"]) == e["sig"] and all((f / p).exists() for p in e["dst"])
-
-
-PRUNE_MAX_SHARE = 25   # percent of the folder one build may remove
-BAKE_AFTER_MAX_SHARE = 10   # percent of the people a sealed build may leave to bake after its lay
-
-
-def whole(people: list[dict], root: Path | None = None) -> dict:
-    """What a lay needs of the faces folder: every person's pair present, but those on the bake list (baked after the
-    lay). {people, have, to_bake, missing: [form key]}."""
-    f = folder(root)
-    todo = bake_list(people, root)
-    missing = [e["fk"] for e in people if e.get("dst") and not all((f / p).exists() for p in e["dst"])
-               and e.get("bake") not in todo]
-    return {"people": len(people), "have": len(people) - len(missing), "to_bake": len(todo), "missing": missing}
-
-
-def whole_rc(w: dict, npcs: int, fast: bool = False) -> int:
-    """0 when the faces folder may go with the plugin. A fast update carries a whole new place, whose people are all
-    new: they are baked on the play machine by the update itself, straight after the plugins are laid, so their share
-    is said and stops nothing (2026-12-23, Gideon: 70 of 194)."""
-    if w["missing"] or w["people"] < npcs:
-        return 1
-    if w["to_bake"] * 100 > w["people"] * BAKE_AFTER_MAX_SHARE:
-        print(f"faces: {w['to_bake']} of {w['people']} people have no baked face yet: the update bakes them on the play "
-              f"machine after the plugins are laid{'' if fast else ': over the share a full update allows'}", file=sys.stderr)
-        return 0 if fast else 1
-    return 0
-
-
-def build(people: list[dict], resolver, root: Path | None = None) -> dict:
-    """Make every copy's pair that is missing or stale, keep every current bake, remove what no person needs."""
-    f = folder(root)
-    f.mkdir(parents=True, exist_ok=True)
-    stamps, made, kept = _stamps(f), 0, 0
-    want, live = set(), set()
-    for e in people:
-        if e["kind"] == "bake" and _baked_ok(e, f, stamps):
-            want.update(e["dst"])
-            live.add("bake:" + e["bake"])
-        if e["kind"] != "copy":
-            continue
-        nif, dds = resolver.read(_key(e["src"][0])), resolver.read(_key(e["src"][1]))
-        if nif is None or dds is None:
-            continue   # a no_face finding: check fails on it
-        st = stamp_of(nif, dds, e["fk"])
-        want.update(e["dst"])
-        live.add(e["fk"])
-        if stamps.get(e["fk"]) == st and all((f / p).exists() for p in e["dst"]):
-            kept += 1
-            continue
-        for p, data in zip(e["dst"], (retint(nif, e["fk"]), dds)):
-            _write(f / p, data)
-        stamps[e["fk"]] = st
-        _write(f / "stamps.json", json.dumps(stamps, indent=1, sort_keys=True).encode())
-        made += 1
-    gone = 0
-    have = [p for p in f.rglob("*") if p.is_file() and p.relative_to(f).as_posix() not in ("stamps.json", "bake.json")]
-    drop = [p for p in have if p.relative_to(f).as_posix() not in want]
-    if len(have) >= 20 and len(drop) * 100 > len(have) * PRUNE_MAX_SHARE and not os.environ.get("FACES_ALLOW_PRUNE"):
-        raise SystemExit(f"faces build refused: it would remove {len(drop)} of {len(have)} face files for "
-                         f"{len(people)} people (over {PRUNE_MAX_SHARE}%): is the people list whole? FACES_ALLOW_PRUNE=1 if so")
-    for p in sorted(f.rglob("*")):
-        rel = p.relative_to(f).as_posix()
-        if p.is_file() and rel not in ("stamps.json", "bake.json") and rel not in want:
-            p.unlink()
-            gone += 1
-    _write(f / "stamps.json", json.dumps({k: v for k, v in stamps.items() if k in live}, indent=1, sort_keys=True).encode())
-    todo = bake_list(people, root)
-    _write(f / "bake.json", json.dumps(todo, indent=1, sort_keys=True).encode())
-    return {"made": made, "kept": kept, "removed": gone, "to_bake": len(todo), "folder": str(f)}
+def _keep(f: Path, acc: dict) -> None:
+    _write(f / RECORD, json.dumps(acc, indent=1, sort_keys=True).encode())
 
 
 def _write(p: Path, data: bytes) -> None:
@@ -402,182 +414,288 @@ def _write(p: Path, data: bytes) -> None:
     tmp.replace(p)
 
 
-def bake_list(people: list[dict], root: Path | None = None) -> dict[str, str]:
-    """The records the Creation Kit must bake: {form key: face signature}, only those with no current baked pair."""
-    f = folder(root)
-    stamps = _stamps(f)
-    return {e["bake"]: e["sig"] for e in people if e["kind"] == "bake" and not _baked_ok(e, f, stamps)}
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def take_baked(src: Path, people: list[dict], root: Path | None = None) -> dict:
-    """Take the Creation Kit's output folder (its meshes/ and textures/ under facegendata) into ours: each listed
-    record whose two files came back is stamped with its face signature; the rest stay on the bake list."""
-    f = folder(root)
-    stamps, taken, missing = _stamps(f), 0, []
-    files = {p.relative_to(src).as_posix().lower(): p for p in src.rglob("*") if p.is_file()}
+def _accept(acc: dict, f: Path, e: dict, kind: str, why: str) -> None:
+    """Record the pair on disk as this person's made face."""
+    import datetime
+    acc[e["fk"]] = {"place": e["place"], "id": e["id"], "name": e["name"], "kind": kind, "shape": e["shape"], "look": e["look"],
+                    "row": e["row"], "rec": e["rec"], "files": {p: _sha(f / p) for p in pair(e["fk"])}, "why": why,
+                    "made": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="microseconds")}
+
+
+def state_of(e: dict, r: dict | None) -> str:
+    """`new` no face made yet; `made` the face stands; `edit` this person was edited in what shapes their face, or an
+    agent ordered it (`edit`); `moved` their built record or look is other than the face was made from and nobody
+    edited them: a fault of whatever moved it, never a reason to make the face again."""
+    if r is None:
+        return "new"
+    if r.get("edit"):
+        return "edit"
+    if e["shape"] == r["shape"] and e["rec"] == r["rec"]:
+        return "made"
+    return "edit" if e["row"] != r["row"] or (e["row"] is None and e["shape"] != r["shape"]) else "moved"
+
+
+def sort_people(people: list[dict], f: Path, dump=None, exists=None) -> dict:
+    """{"bake": {form key: name}, "copy": [entry], "template": [entry], "made": [entry], "moved": [entry], "edit": {form
+    keys edited}}. `dump()` and `exists(path)` are asked only for a person with no look of their own and no made face:
+    where their source's baked pair or their template's is."""
+    acc = accepted(f)
+    out = {"bake": {}, "copy": [], "template": [], "made": [], "moved": [], "edit": set(), "no_face": []}
     for e in people:
-        if e["kind"] != "bake" or _baked_ok(e, f, stamps):
+        st = state_of(e, acc.get(e["fk"]))
+        if st in ("made", "moved"):
+            out[st].append(e)
             continue
-        got = [files.get(p) for p in e["dst"]]
-        if not all(got):
-            missing.append(e["bake"])
+        if st == "edit":
+            out["edit"].add(e["fk"])
+        if e["look"]:
+            out["bake"][e["fk"]] = e["name"]
             continue
-        for p, g in zip(e["dst"], got):
-            _write(f / p, g.read_bytes())
-        stamps["bake:" + e["bake"]] = e["sig"]
-        taken += 1
-    _write(f / "stamps.json", json.dumps(stamps, indent=1, sort_keys=True).encode())
-    return {"taken": taken, "still_missing": sorted(set(missing))}
-
-
-
-def share_baked(src: Path, dst: Path) -> list[str]:
-    """Every baked face of src (stamped "bake:<form key>" with its signature) into dst, with its stamp, where dst
-    lacks it or holds another signature: a bake made during an update (into the checked game files' copy) goes back
-    to the folder the next game-files check builds from. Returns the form keys copied."""
-    ss, ds = _stamps(src), _stamps(dst)
-    done = []
-    for k, sig in sorted(ss.items()):
-        if not k.startswith("bake:") or ds.get(k) == sig:
-            continue
-        fk = k[len("bake:"):]
-        files = pair(fk)
-        if not all((src / p).exists() for p in files):
-            continue
-        for p in files:
-            _write(dst / p, (src / p).read_bytes())
-        ds[k] = sig
-        done.append(fk)
-    if done:
-        _write(dst / "stamps.json", json.dumps(ds, indent=1, sort_keys=True).encode())
-    return done
-
-def built_findings(people: list[dict], resolver, root: Path | None = None) -> list[tuple]:
-    f, out = folder(root), []
-    stamps = _stamps(f)
-    for e in people:
-        who = f"{e['name']} ({e['id']}, {e['fk']})"
-        if e["kind"] == "bake":
-            if not _baked_ok(e, f, stamps):
-                out.append(("not_baked", e["place"], who, f"{e['bake']} has no current Creation Kit bake: infra/gpu-box/records_jobs.sh facegen"))
-            continue
-        if e["kind"] != "copy":
-            continue
-        nif, dds = resolver.read(_key(e["src"][0])), resolver.read(_key(e["src"][1]))
-        if nif is None or dds is None:
-            continue
-        mine = f / e["dst"][0]
-        ok = all((f / p).exists() for p in e["dst"]) and stamps.get(e["fk"]) == stamp_of(nif, dds, e["fk"])
-        if ok:
-            want = pair(e["fk"])[1].split("facetint/", 1)[1]
-            got = [t.replace("\\", "/").lower().split("facetint/", 1)[1] for t in tint_paths(mine.read_bytes())]
-            ok = bool(got) and all(g == want for g in got)
-        if not ok:
-            out.append(("not_built", e["place"], who, "run python -m tools.places.faces build"))
+        ff = ((dump() if dump else {}).get(e["fk"]) or {}).get("face_from") if e["traits"] else e["fk"]
+        if ff and ff != e["fk"]:
+            out["template" if ff.startswith(PLUGIN + ":") or exists is None or all(map(exists, pair(ff))) else "no_face"].append(e)
+        elif exists is None or all(map(exists, pair(e["from"]))):
+            out["copy"].append(e)
+        else:
+            out["bake"][e["fk"]] = e["name"]       # no baked pair to copy: the record of ours is baked
     return out
 
 
-KINDS = {"copy": "made from the source's face", "template": "drawn from a template", "bake": "baked by the Creation Kit"}
+def build(people: list[dict], resolver, root: Path | None = None, places: set[str] | None = None, dump=None) -> dict:
+    """Make the face of everyone who has none, and of everyone edited: a copy's pair now, a bake's name onto the bake
+    list. A made face is never written. Of `places` (the places the plugin holds, whole), the face of a person who is
+    no longer there is taken out."""
+    f = folder(root)
+    f.mkdir(parents=True, exist_ok=True)
+    acc, made = accepted(f), []
+    if not acc and any((f / "meshes").rglob("*.nif")):
+        raise SystemExit(f"faces build refused: {f} holds faces and no {RECORD}: put the record back first (python -m tools.places.faces restore)")
+    s = sort_people(people, f, dump, lambda p: resolver.ident(_key(p)) is not None)
+    for e in s["copy"]:
+        nif, dds = (resolver.read(_key(p)) for p in pair(e["from"]))
+        for p, data in zip(pair(e["fk"]), (retint(nif, e["fk"]), dds)):
+            _write(f / p, data)
+        _accept(acc, f, e, "copy", "edited" if e["fk"] in s["edit"] else "new")
+        _keep(f, acc)
+        made.append(e["fk"])
+    here = {e["fk"] for e in people}
+    gone = [k for k, r in acc.items() if places is not None and r["place"] in places and k not in here]
+    if len(acc) >= 10 and len(gone) * 100 > len(acc) * PRUNE_MAX_SHARE and not os.environ.get("FACES_ALLOW_PRUNE"):
+        raise SystemExit(f"faces build refused: it would remove {len(gone)} of {len(acc)} made faces for {len(people)} people "
+                         f"(over {PRUNE_MAX_SHARE}%): is the people list whole? FACES_ALLOW_PRUNE=1 if so")
+    for k in gone:
+        for p in acc.pop(k)["files"]:
+            (f / p).unlink(missing_ok=True)
+    for e in s["made"]:          # an edit that left the face as it was is part of what the face was made from now on
+        acc[e["fk"]]["row"] = e["row"]
+    if acc != accepted(f):
+        _keep(f, acc)
+    _write(f / "bake.json", json.dumps(s["bake"], indent=1, sort_keys=True).encode())
+    return {"made": made, "kept": len(s["made"]) + len(s["moved"]), "removed": gone, "to_bake": len(s["bake"]),
+            "edited": sorted(s["edit"]), "folder": str(f)}
 
 
-# what the faces step takes of the places plugin, by record type: the dump's people (Dump.cs `npcs`: the race's editor
-# id, the end of the template chain, the outfit's items, the face signature) and what the bake's dry copy keeps and
-# follows (Faces.cs Copy). Of a levelled person only that the record is there (People.cs FaceFrom)
-FACE_RECORDS = {b"NPC_", b"RACE", b"HDPT", b"TXST", b"CLFM", b"FLST", b"CLAS", b"ARMO", b"ARMA", b"VTYP", b"OTFT", b"LVLN"}
-# the fields of a person neither reads: the ones Faces.cs clears before it looks at a link (scripts, factions, death
-# item, voice, spells, the package lists, perks, inventory, packages, keywords, combat style, gifts, sounds, sleep
-# outfit, crime faction, attacks). The dump holds some of them for the place checks, and faces.py reads none. Any other field, one unknown here among
-# them, moves the key
-NOT_A_FACE = {b"VMAD", b"SNAM", b"INAM", b"VTCK", b"SPCT", b"SPLO", b"SPOR", b"OCOR", b"GWOR", b"ECOR", b"PRKZ", b"PRKR",
-              b"COCT", b"CNTO", b"COED", b"PKID", b"KSIZ", b"KWDA", b"ZNAM", b"GNAM", b"CSDT", b"CSDI", b"CSDC", b"CSCR",
-              b"SOFT", b"DPLT", b"CRIF", b"ATKR", b"ATKD", b"ATKE"}
-# what plan(), place_findings() and dress_findings() read of a person's row in the plan
-PERSON_READ = ("id", "fk", "from", "name", "role", "look")
+def bake_list(root: Path | None = None) -> dict[str, str]:
+    """The people the Creation Kit must bake, {form key: name}, as the last build listed them."""
+    b = folder(root) / "bake.json"
+    return json.loads(b.read_text()) if b.exists() else {}
 
 
-def face_records(esp: Path) -> str:
-    """A digest of what the faces take of the places plugin: its masters and the records of FACE_RECORDS, a person's
-    without NOT_A_FACE. A thing placed, a door, the ground, a package or a quest leaves it standing."""
-    import zlib
+def take_baked(src: Path, people: list[dict], root: Path | None = None) -> dict:
+    """Take the Creation Kit's output folder (its meshes/ and textures/ under facegendata) into ours: of the people on
+    the bake list alone, each whose two files came back is recorded as made; the rest stay on the list. The kit bakes
+    everyone of the plugin: what it gives for a person who has a made face is not taken."""
+    f = folder(root)
+    acc, todo, taken = accepted(f), bake_list(root), []
+    files = {p.relative_to(src).as_posix().lower(): p for p in src.rglob("*") if p.is_file()}
+    for e in people:
+        got = [files.get(p) for p in pair(e["fk"])]
+        if e["fk"] not in todo or not all(got):
+            continue
+        for p, g in zip(pair(e["fk"]), got):
+            _write(f / p, g.read_bytes())
+        _accept(acc, f, e, "bake", "edited" if e["fk"] in acc else "new")
+        _keep(f, acc)
+        taken.append(e["fk"])
+    left = {k: v for k, v in todo.items() if k not in taken}
+    _write(f / "bake.json", json.dumps(left, indent=1, sort_keys=True).encode())
+    return {"taken": len(taken), "still_missing": sorted(left)}
 
-    from tools.places.plugin_parts import _subs
-    if not esp.exists():
-        return "missing"       # as every key says it (deploy_keys.sh input_key)
-    blob = esp.read_bytes()
-    if blob[:4] != b"TES4":
-        raise ValueError(f"{esp}: not a plugin")
-    at = 24 + struct.unpack_from("<I", blob, 4)[0]
-    h = hashlib.sha256(b"\0".join(v for s, v in _subs(blob[24:at]) if s == b"MAST"))
-    while at < len(blob):      # the top groups, each of one record type: the ones no face reads are passed over whole
-        size, kind = struct.unpack_from("<I", blob, at + 4)[0], blob[at + 8:at + 12]
-        if blob[at:at + 4] != b"GRUP" or size < 24:
-            raise ValueError(f"{esp}: no group at {at:#x}")
-        i, at = at + 24, at + size
-        while kind in FACE_RECORDS and i < at:
-            sig, n, fl, fid = struct.unpack_from("<4sIII", blob, i)
-            body, i = blob[i + 24:i + 24 + n], i + 24 + n
-            h.update(sig + struct.pack("<II", fl, fid))
-            if sig == b"LVLN":
+
+def share_baked(src: Path, dst: Path) -> list[str]:
+    """Every face made in src after dst's own (a bake made during an update goes into the checked game files' copy)
+    into dst with its record, so the next game files carry it. Returns the form keys copied."""
+    sa, da = accepted(src), accepted(dst)
+    done = []
+    for k, r in sorted(sa.items()):
+        if (k in da and da[k]["made"] >= r["made"]) or any(not (src / p).exists() or _sha(src / p) != h for p, h in r["files"].items()):
+            continue
+        for p in r["files"]:
+            _write(dst / p, (src / p).read_bytes())
+        da[k] = r
+        done.append(k)
+    if done:
+        _keep(dst, da)
+    return done
+
+
+def altered(root: Path | None = None) -> list[tuple]:
+    """Every made face whose files are not the ones recorded, each named: the quick check that a face was not altered
+    without an edit."""
+    f, out = folder(root), []
+    acc = accepted(f)
+    for k, r in sorted(acc.items()):
+        for p, h in r["files"].items():
+            got = _sha(f / p) if (f / p).exists() else None
+            if got != h:
+                out.append(("altered" if got else "lost", r["place"], f"{r['name']} ({r['id']}, {k})",
+                            f"{p} is {'not the file made' if got else 'not there'}: python -m tools.places.faces restore puts it back"))
+    known = {p for r in acc.values() for p in r["files"]}
+    for p in sorted(f.rglob("*")):
+        rel = p.relative_to(f).as_posix()
+        if p.is_file() and rel.startswith(("meshes/", "textures/")) and rel not in known:
+            out.append(("unrecorded", "-", rel, "a face file no record says was made: made by hand or by an old tool"))
+    return out
+
+
+def findings_of(people: list[dict], root: Path | None = None, dump=None, exists=None) -> list[tuple]:
+    f = folder(root)
+    s = sort_people(people, f, dump, exists)
+    out, who = altered(root), lambda e: f"{e['name']} ({e['id']}, {e['fk']})"
+    out += [("moved", e["place"], who(e), "their built record or look is not what their face was made from, and nobody edited them: put "
+             "back what moved it, or order the face again (python -m tools.places.faces edit <id> --why ...)") for e in s["moved"]]
+    out += [("not_built", e["place"], who(e), "run python -m tools.places.faces build") for e in s["copy"]]
+    out += [("no_face", e["place"], who(e), "their template's baked pair is not in the player's files") for e in s["no_face"]]
+    by = {e["fk"]: e for e in people}
+    return out + [("not_baked", by[k]["place"], who(by[k]), "no baked face yet: infra/gpu-box/records_jobs.sh facegen") for k in s["bake"]]
+
+
+def whole(people: list[dict], root: Path | None = None, dump=None, exists=None) -> dict:
+    """What a lay needs of the faces folder: every person's pair present, but those on the bake list (baked after the
+    lay). {people, have, to_bake, missing: [form key]}."""
+    f = folder(root)
+    s = sort_people(people, f, dump, exists)
+    missing = [e["fk"] for e in s["copy"] + s["no_face"]]
+    missing += [e["fk"] for e in s["made"] + s["moved"] if not all((f / p).exists() for p in pair(e["fk"]))]
+    missing += [e["fk"] for e in people if e["rec"] is None and e["fk"] not in missing]
+    return {"people": len(people), "have": len(people) - len(missing), "to_bake": len(s["bake"]), "missing": missing}
+
+
+def whole_rc(w: dict, fast: bool = False) -> int:
+    """0 when the faces folder may go with the plugin. A fast update carries a whole new place, whose people are all
+    new: they are baked on the play machine by the update itself, straight after the plugins are laid, so their share
+    is said and stops nothing (2026-12-23, Gideon: 70 of 194)."""
+    if w["missing"] or not w["people"]:
+        return 1
+    if w["to_bake"] * 100 > w["people"] * BAKE_AFTER_MAX_SHARE:
+        print(f"faces: {w['to_bake']} of {w['people']} people have no baked face yet: the update bakes them on the play "
+              f"machine after the plugins are laid{'' if fast else ': over the share a full update allows'}", file=sys.stderr)
+        return 0 if fast else 1
+    return 0
+
+
+def order(ids: list[str], why: str, root: Path | None = None) -> list[str]:
+    """Mark the named people's faces to be made again (`edit`), by person id or form key: the one way a face is made
+    again without a change to the person's own row (a new horn mesh, a face the owner rejects)."""
+    f = folder(root)
+    acc, done = accepted(f), []
+    for k, r in acc.items():
+        if k in ids or r["id"] in ids:
+            r["edit"] = why
+            done.append(k)
+    if len(done) != len(set(ids)):
+        raise SystemExit(f"faces edit: {len(done)} of {len(set(ids))} of those have a made face; nothing marked")
+    _keep(f, acc)
+    return done
+
+
+def made_looks(place_id: str, rows: list[dict], root: Path | None = None) -> dict[str, dict]:
+    """{person id: look} of a place's people whose face is made and who were not edited since in what shapes it. The
+    place's plan gives them this look again, whatever the drawing code, the profiles or a new neighbour would draw."""
+    by = {r["id"]: {k: r[k] for k in ROW_SHAPES if r.get(k) is not None} for r in rows}
+    return {r["id"]: r["look"] for r in accepted(folder(root)).values()
+            if r["place"] == place_id and r["look"] and r["id"] in by and by[r["id"]] == r["row"]}
+
+
+# ---- the store ----------------------------------------------------------------------------------------------------
+
+def _aws(*a: str) -> str:
+    import subprocess
+    r = subprocess.run(["aws", "s3", *a], capture_output=True, text=True)
+    if r.returncode and not (a[0] == "ls" and not r.stderr.strip()):      # an empty listing exits 1 and says nothing
+        raise SystemExit(f"aws s3 {a[0]}: {r.stderr.strip()[:300]}")
+    return r.stdout
+
+
+def store(root: Path | None = None, aws=_aws) -> int:
+    """Every made face's files into the private bucket, each under its digest, those already there left alone, then the
+    record itself. Returns how many files were sent."""
+    import tempfile
+    f = folder(root)
+    acc, mark = accepted(f), f / "stored"      # the record last stored: with nothing made since, nothing is asked
+    if not acc or (mark.exists() and mark.read_text() == _sha(f / RECORD)):
+        return 0
+    bad = [x for x in altered(root) if x[0] != "unrecorded"]
+    if bad:
+        raise SystemExit(f"faces store: {len(bad)} made face file(s) are not as made ({bad[0][2]}): nothing stored")
+    held = {ln.split()[-1] for ln in aws("ls", STORE + "/").splitlines() if ln.split()}
+    want = {h: f / p for r in acc.values() for p, h in r["files"].items() if h not in held}
+    with tempfile.TemporaryDirectory(dir=f.parent) as t:
+        for h, p in want.items():
+            os.link(p, Path(t) / h)
+        if want:
+            aws("cp", "--only-show-errors", "--recursive", t, STORE + "/")
+    aws("cp", "--only-show-errors", str(f / RECORD), STORE + "/" + RECORD)
+    _write(mark, _sha(f / RECORD).encode())
+    return len(want)
+
+
+def restore(root: Path | None = None, aws=_aws) -> list[str]:
+    """Every made face file that is lost or altered put back from the bucket, byte for byte; with no record here, the
+    record first."""
+    f = folder(root)
+    f.mkdir(parents=True, exist_ok=True)
+    if not (f / RECORD).exists():
+        aws("cp", "--only-show-errors", STORE + "/" + RECORD, str(f / RECORD))
+    done = []
+    for r in accepted(f).values():
+        for p, h in r["files"].items():
+            if (f / p).exists() and _sha(f / p) == h:
                 continue
-            body = zlib.decompress(body[4:]) if fl & 0x40000 else body
-            if sig == b"NPC_":
-                for s, v in _subs(body):
-                    if s not in NOT_A_FACE:
-                        h.update(s + struct.pack("<I", len(v)) + v)
-            else:
-                h.update(struct.pack("<I", len(body)) + body)
-    return h.hexdigest()[:16]
-
-
-def inputs(out: Path = OUT) -> list[str]:
-    """What the faces step reads beside the world file, one line each, for its key: the plugin's records of people and
-    faces, the places the plugin holds, each place's people as far as a face reads their plan rows, and each place's
-    people rows. A place's other files (its refs, ledgers, owed lists, form ids) and the plugin's other records never
-    reach a face, so they are not here."""
-    b = json.loads((out / "plugin" / "build.json").read_text())
-    lines = [f"plugin {face_records(plugin_of(out))}"]
-    for pid in sorted(PP.all_places(b)):
-        pl = json.loads((out / "shards" / pid / "plan.json").read_text())
-        npcs = json.dumps([{k: n.get(k) for k in PERSON_READ} for n in with_faces(pl)], sort_keys=True).encode()
-        f = ROOT / "newworld" / "sources" / "people" / f"{pid}.json"
-        own = sorted([r["id"], r.get("race"), r.get("sex")] for r in _rows(pid).values())   # all plan() reads of a row
-        rows = hashlib.sha256(json.dumps(own).encode()).hexdigest()[:16] if f.exists() else "none"
-        lines.append(f"{pid} people {hashlib.sha256(npcs).hexdigest()[:16]} rows {rows}")
-    return lines
-
-
-def whole_said(people: list[dict]) -> tuple[dict, int]:
-    """(`whole`'s answer as the seal keeps it, its return code)."""
-    b = json.loads((OUT / "plugin" / "build.json").read_text())
-    npcs = sum(len(with_faces(json.loads((OUT / "shards" / pid / "plan.json").read_text())))
-               for pid in PP.all_places(b))
-    w = dict(whole(people), plugin_people=npcs)
-    # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder
-    return w | {"missing": w["missing"][:10]}, whole_rc(w, npcs, bool(os.environ.get("FACES_FAST")))
+            part = f / (p + ".part")
+            part.parent.mkdir(parents=True, exist_ok=True)
+            aws("cp", "--only-show-errors", f"{STORE}/{h}", str(part))
+            if _sha(part) != h:
+                raise SystemExit(f"faces restore: the stored copy of {p} is not the file made")
+            part.replace(f / p)
+            done.append(p)
+    return done
 
 
 def main(argv: list[str]) -> int:
     cmd, rest = (argv[0] if argv else "plan"), argv[1:]
-    if cmd == "inputs":   # the faces step's key reads this (infra/gpu-box/places_deploy.sh faces_in)
-        print("\n".join(inputs(OUT)))
-        return 0
     if cmd == "share":   # faces share <from folder> <into folder>: the update's bake back to the check's folder
         got = share_baked(Path(rest[0]), Path(rest[1]))
-        print(f"faces: {len(got)} baked face(s) kept for the next game files ({', '.join(got[:8])})")
+        print(f"faces: {len(got)} face(s) made there taken here ({', '.join(got[:8])})")
         return 0
-    whole_to = None
-    if cmd == "build" and rest[:1] == ["--whole"]:   # build --whole <file>: `whole`'s answer written there
-        whole_to, rest = rest[1], rest[2:]
-    if cmd == "take":
-        src, rest = Path(rest[0]), rest[1:]
-    before_bake = "--before-bake" in rest   # check: a missing bake is the deploy's own next step, not a finding yet
-    rest = [a for a in rest if a != "--before-bake"]
-    people, findings, res = gather(OUT, only=rest or None)
-    if cmd == "check":
-        # the people's own findings are each place's check (tools/places/check.py `faces`), judged at its landing and
-        # read by the deploy; this check judges only the files this tool made
-        findings = []
+    if cmd == "edit":
+        if "--why" not in rest or not rest[:rest.index("--why")] or not rest[rest.index("--why") + 1:]:
+            raise SystemExit("faces edit <person id> ... --why \"<reason>\"")
+        i = rest.index("--why")
+        print("faces: to be made again:", ", ".join(order(rest[:i], " ".join(rest[i + 1:]))))
+        return 0
+    if cmd == "store":
+        print(f"faces: {store()} file(s) stored, the rest already were")
+        return 0
+    if cmd == "restore":
+        print(f"faces: {len(restore())} file(s) put back")
+        return 0
     if cmd == "plan":
+        people, findings, _ = gather(OUT, only=rest or None)
         for e in people:
             print(f"{e['place']}\t{e['name']}\t{e['fk']}\t{e['kind']}\t{e['face']}")
         by: dict[str, dict] = {}
@@ -585,29 +703,53 @@ def main(argv: list[str]) -> int:
             by.setdefault(e["place"], dict.fromkeys(KINDS, 0))[e["kind"]] += 1
         for pid, c in sorted(by.items()):
             print(f"# {pid}: {sum(c.values())} people, " + ", ".join(f"{c[k]} {v}" for k, v in KINDS.items()))
-    elif cmd == "build":
-        print(json.dumps(build(people, res)))
-        if whole_to is not None:       # and the seal's test of what was made, from the same reading
-            w, rc = whole_said(people)
-            Path(whole_to).write_text(json.dumps(w) + "\n")
-            if rc:
-                return rc
-    elif cmd == "take":
-        print(json.dumps(take_baked(src, people)))
-    elif cmd == "whole":
-        # the seal's test: every person of every place the plugin holds has its face, but those to bake after the lay
-        w, rc = whole_said(people)
-        print(json.dumps(w))
-        return rc
-    elif cmd == "check":
-        findings += [f for f in built_findings(people, res) if not (before_bake and f[0] == "not_baked")]
-    else:
+        for x in findings:
+            print("FINDING", *x, sep="\t")
+        print(f"faces: {len(people)} people, {len(findings)} findings")
+        return 0
+    if cmd not in ("build", "take", "check", "whole"):
         print(__doc__)
         return 2
-    for f in findings:
-        print("FINDING", *f, sep="\t")
-    print(f"faces: {len(people)} people, {len(findings)} findings")
-    return 1 if findings and cmd not in ("plan", "build", "take") else 0
+    from functools import cache
+
+    @cache
+    def res():
+        from tools.places.assets.resolve import Resolver
+        return Resolver(derived=None)
+
+    @cache
+    def dump():
+        return {n["fk"]: n for n in _dump(OUT)["npcs"]}
+
+    def exists(p):
+        return res().ident(_key(p)) is not None
+
+    class Lazy:          # the player's files are opened only when a copy is to be made
+        read = staticmethod(lambda k: res().read(k))
+        ident = staticmethod(lambda k: res().ident(k))
+    people = people_of(OUT)
+    places = set(PP.all_places(json.loads((OUT / "plugin" / "build.json").read_text())))
+    if cmd == "take":
+        print(json.dumps(take_baked(Path(rest[0]), people)))
+        return 0
+    if cmd == "build":
+        print(json.dumps(build(people, Lazy, places=places, dump=dump)))
+        if rest[:1] != ["--whole"]:
+            return 0
+    if cmd in ("build", "whole"):
+        # the seal's test: every person of every place the plugin holds has their face, but those to bake after the lay
+        w = whole(people, dump=dump, exists=exists)
+        rc, w = whole_rc(w, bool(os.environ.get("FACES_FAST"))), w | {"missing": w["missing"][:10]}
+        print(json.dumps(w), file=open(rest[1], "w") if cmd == "build" else sys.stdout)
+        return rc
+    findings = findings_of(people, dump=dump, exists=exists)
+    if "--before-bake" in rest:      # a missing bake is the update's own next step, not a finding yet
+        findings = [x for x in findings if x[0] != "not_baked"]
+    for x in findings:
+        print("FINDING", *x, sep="\t")
+    print(f"faces: {len(people)} people, {len(accepted(folder()))} made faces as made" if not findings else
+          f"faces: {len(people)} people, {len(findings)} findings")
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":

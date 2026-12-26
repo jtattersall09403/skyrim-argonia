@@ -322,13 +322,14 @@ People of one place look like different people, as a Skyrim village's do:
   on a source person of their own, a townsperson of the held sources (never a creature on a person's race, such as
   King of the Murkmire's Bog Blight or a Naga, nor a base that attacks on sight: `draft/people.py` `usable`): one source person serves one person of a place, while the held sources of that
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
-  household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the
-  play machine, laid by the final deploy).
+  household or one spot. A face is made once and stands: only an edit of
+  that person's race, sex, culture, people, `base_from` or `look` makes it again, and a trade, a household or a new
+  neighbour never does (`docs/design/appearances.md`, section 5).
 
 After the place is built, `python3 -m tools.places.faces plan <place_id>` lists every person's face (their own look,
 baked; a copy of an unchanged source face; or a template's). The place's check `faces` (the draft check's build phase
 and `check`) holds them: no finding (`same_look`, `outside_race`, `twin`, `near_face`, `same_dress`, `hidden_face`,
-`row_mismatch`, `no_face`, `levelled`, `not_built`); the places deploy reads that result, refuses a place whose
+`row_mismatch`, `no_face`, `levelled`); the places deploy reads that result, refuses a place whose
 `faces` is red, and bakes the faces and copies them onto the play machine itself (`docs/design/appearances.md` section
 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
 

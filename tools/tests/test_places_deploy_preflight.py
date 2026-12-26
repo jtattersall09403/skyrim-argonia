@@ -78,7 +78,7 @@ def test_walkfilm_stop_closes_the_game():
 
 def test_no_changed_face_means_no_creation_kit_run_and_every_step_is_timed():
     bake = SRC.index('"$here/records_jobs.sh" facegen')
-    assert '[ "$todo" != 0 ] || return 0' in SRC[SRC.rindex("todo=", 0, bake):bake]
+    assert '[ "$todo" != 0 ] || { keep_faces; return; }' in SRC[SRC.rindex("todo=", 0, bake):bake]
     assert SRC.count('\nmark "') >= 7
 
 

@@ -146,6 +146,7 @@ tick "links between the plugins"
 if [ -n "$places" ]; then
   # the faces of the people this plugin holds and the base's did not (the rest are made already: seconds)
   # built and judged whole in one reading of the plugin and the clothes' records (two readings took 114 s, 2026-12-23)
+  [ -s "$d.part/derived/argonia-faces/accepted.json" ] || ARGONIA_DERIVED="$d.part/derived" "$py" -m tools.places.faces restore || stop "the made faces' record could not be put back (above)"
   FACES_FAST=1 ARGONIA_DERIVED="$d.part/derived" "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places.faces build --whole "$d.part/faces.json" \
     || { cut -c1-600 "$d.part/faces.json" 2>/dev/null; stop "the faces of the plugin's people could not be made whole (above)"; }
   # the bake's own copy of the plugin, dry (5 s): a fault of it shows here, not in the bake after everything is sent

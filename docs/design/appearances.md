@@ -66,8 +66,9 @@ times in one city, and most of those source people have no baked face at all.
   made by `ArgoniaPlacesBuild racelooks`): the race's playable head parts by type, its tint masks and their preset
   colours, and the span of each morph over the load order's own people of that race and sex (Skyrim's 69 Argonians
   span nearly the whole range; a look is drawn from the middle three-fifths of it). A palette is the race's own
-  skin-tone preset nearest the palette's colour (`palettes` in `profiles.json`). The same person always gets the same
-  look, and height within 0.95 to 1.05. A place's looks are drawn together (`place_looks`, in id order): one that
+  skin-tone preset nearest the palette's colour (`palettes` in `profiles.json`), and height is within 0.95 to 1.05. A
+  look is drawn once: a person whose face is made keeps it (section 5). A place's new looks are drawn together, clear of
+  the made ones (`place_looks`, in id order): one that
   reads like a face already given at walking distance is drawn again with a salt. Distance (`face_distance`) counts
   what reads at a glance first (crest or horns 3, skin tone 2, markings 1.5, eyes 1) and the face's shape and build
   only on top of a glance difference; two faces of one place nearer than 2.0 fail `faces` (`near_face`).
@@ -212,13 +213,18 @@ Every step runs by itself from the place build to the places deploy; nobody bake
    drawn eyes and crest or hair), face morphs and face parts, the skin-tone and marking tint layers, the skin colour
    and the weight, with Use Traits off so the person draws their own face. A person with no look keeps the source
    person's face exactly: the build refuses a copy that changes its race, sex, head parts, weight, morphs or tints.
-2. **The faces plan.** `python -m tools.places.faces plan` reads the built plugin and sorts every person of every
-   built place into one of three: `bake` (their own look, or a record of ours with no baked face to copy), `copy` (an
-   unchanged look whose source person has a baked pair in the player's files) or `template` (Use Traits on a template
-   whose pair the source mod ships).
-3. **The copies.** `python -m tools.places.faces build` makes each copy's pair from the source person's own pair, read
-   from the player's copy of the mod (loose or in its archive), with the tint path inside the head mesh made ours. It
-   writes `~/.argonia/derived/argonia-faces/` and its `bake.json`, the people still to bake.
+2. **Who needs a face.** A face is made once: when its person is made, or when an edit changes what shapes their face,
+   which is the race, sex, culture, people, base or `look` of their people row (`ROW_SHAPES`). `accepted.json` in
+   `~/.argonia/derived/argonia-faces/` records each made face: the look or source it was made from, the face fields of
+   the built record, when and why, and the digest of its two files. A recorded face is used as it is, and the place's
+   plan gives that person their recorded look again, whatever the code, the profiles, the source mod, the world file or
+   another person has become since. `python -m tools.places.faces plan` lists every person and the face they get:
+   `bake` (their own look), `copy` (a source person's baked pair) or `template` (Use Traits on a template whose pair
+   the source mod ships).
+3. **The copies.** `python -m tools.places.faces build` makes each new or edited copy's pair from the source person's
+   own pair, read from the player's copy of the mod (loose or in its archive), with the tint path inside the head mesh
+   made ours, and writes `bake.json`, the new and edited people still to bake. An edited person's old face stands until
+   the new one is there.
 4. **The bake.** `infra/gpu-box/records_jobs.sh facegen` sends the bake list to the play machine and runs the Creation
    Kit's FaceGen export (`CreationKit.exe -ExportFaceGenData:ArgoniaNWPlaces.esp`, started in the desktop session
    with that exact command line) on a faces-only copy of the places plugin (`ArgoniaPlacesBuild faces`: the same name
@@ -227,20 +233,19 @@ Every step runs by itself from the place build to the places deploy; nobody bake
    table and stall it while loading. The laid plugin is set aside for the run and put back after. The kit bakes every
    person of the plugin, in about 15 minutes for 169, but never a person flagged as a character-creation preset, so our
    people never carry that flag. The kit's .tga tints become .dds files laid out like Skyrim's own: 512 by 512,
-   uncompressed 32-bit RGBA, no mipmaps. Each listed person's pair comes back into `argonia-faces`, stamped with the
-   record's face signature, and the folder is archived to the private bucket under the plugin's hash. A rerun bakes
-   only who is missing or whose record changed since. `--one` limits what comes back to the first listed person; the
-   kit still bakes the whole plugin.
-5. **The check and the lay.** `infra/gpu-box/places_deploy.sh` runs `faces build` and `faces check` before sending
-   anything and refuses the deploy on any finding, by place and name: `no_face` (a pair to copy or a template's pair
-   is not in the player's files), `not_baked` (a bake is missing or stale), `not_built` (a copy is missing or stale),
-   `same_look` (two people of one place with one look), `outside_race` (a part, preset or morph the race does not
-   allow), `twin` (two people of one place on one source face), `levelled` (a face through a levelled list) and
-   `row_mismatch` (the record's race or sex is not its people row's). It then sends `argonia-faces` to
-   `ours\derived-NewWorld\argonia-faces`, which `stack.ps1` lays over every mod. The made files are derived files
-   (decision 0014): never committed, kept on the build machine and the play machine.
-6. **The look in game** is the owner's to judge; a face he rejects is changed in its look row and baked again, never
-   fixed by hand.
+   uncompressed 32-bit RGBA, no mipmaps. Only the listed people's pairs are taken; each is recorded as it is taken, so
+   a stopped run goes on from there. `--one` limits what comes back to the first listed person.
+5. **The check and the store.** `python -m tools.places.faces check` fails, by person and file, on a made face whose
+   files are not the ones recorded (`altered`, `lost`), a face file with no record (`unrecorded`), a person whose
+   record or look moved though nobody edited them (`moved`: put back what moved it), and a face still to make
+   (`not_built`, `not_baked`). `store` puts every made file into the private bucket under its digest and `restore` puts
+   a lost or altered one back, byte for byte. `infra/gpu-box/places_deploy.sh` runs build, check and store before it
+   sends anything, then sends `argonia-faces` to `ours\derived-NewWorld\argonia-faces`, which `stack.ps1` lays over
+   every mod. The people's own findings (`no_face`, `same_look`, `outside_race`, `twin`, `near_face`, `levelled`,
+   `row_mismatch`) are the place's check `faces`. The made files are derived files (decision 0014): never committed.
+6. **The look in game** is the owner's to judge; a face he rejects is changed in its `look` row and made
+   again, never fixed by hand; one to be made again from the same row (a new horn mesh) is ordered by
+   `python -m tools.places.faces edit <person id> --why "<reason>"`.
 
 ## 6. The owner's calls (with recommendations)
 

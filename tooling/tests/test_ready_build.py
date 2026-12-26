@@ -321,14 +321,14 @@ def test_the_updates_pass_judges_the_pinned_commit_whatever_lands(tmp_path):
 
 def test_faces_an_update_baked_never_void_the_mark(tmp_path):
     """2026-12-10 20:02: after the update baked eight faces into the checked game files, the shared test found
-    "derived/argonia-faces/stamps.json is not the file checked" and ran a whole pass for nothing."""
+    "derived/argonia-faces/accepted.json is not the file checked" and ran a whole pass for nothing."""
     import hashlib
     r, state = run(tmp_path, True)
     env = ENV(tmp_path, state, tmp_path / "repo")
-    d = state / "seals/a900000000000000"; f = d / "derived/argonia-faces/stamps.json"
+    d = state / "seals/a900000000000000"; f = d / "derived/argonia-faces/accepted.json"
     f.parent.mkdir(parents=True); f.write_text("one")
     (d / "manifest.json").write_text(json.dumps({"key": d.name, "outside": {}, "files": {
-        "derived/argonia-faces/stamps.json": hashlib.sha256(b"one").hexdigest()}}))
+        "derived/argonia-faces/accepted.json": hashlib.sha256(b"one").hexdigest()}}))
     f.write_text("baked")
     assert "is already ready" in again(tmp_path, env).stdout
 
@@ -570,9 +570,7 @@ def main(mod, a):
         put(OUT / "plugin" / "build.json", json.dumps({"esp_sha256": sha(esp.encode()), "all_places": ids()}))
         if os.environ.get("ARGONIA_REFRESH_AFTER_WRITE"): os.system(os.environ["ARGONIA_REFRESH_AFTER_WRITE"])
     elif mod == "faces":
-        if a[0] == "inputs":
-            for p in ids(): print(p, sha(json.dumps([v for k, v in held(p).items() if "people" in k]).encode()))
-        elif a[0] == "whole": print("{}")
+        if a[0] == "build": put(a[2], "{}"); put(Path(os.environ["ARGONIA_DERIVED"]) / "argonia-faces/bake.json", "{}")
     elif mod == "places_view":     # of the places plugin, the rows a quest's records name
         if a[0] != "--moved":
             put(a[a.index("--per-quest") + 1], "{}")
@@ -685,7 +683,7 @@ class Kinds:
             (home / f).chmod(0o755)
         (home / ".argonia/mods").mkdir(); (home / ".argonia/mods/built-argonia-skse-aaaaaaaaaaaa.tar").write_text("t")
         (home / "derived/argonia-faces").mkdir(parents=True)
-        (home / "derived/argonia-faces/stamps.json").write_text('{"bake:a": 1}')
+        (home / "derived/argonia-faces/accepted.json").write_text('{"a": 1}')
         self.state.mkdir()
         git(self.repo, self.env, "git init -q -b main && git add -A && git commit -qm one && git init -q --bare ../origin.git && "
                                  "git remote add origin ../origin.git && git push -q origin main && git fetch -q origin && "
@@ -735,7 +733,7 @@ def test_one_places_change_costs_that_place_and_what_reads_it(main_judged):
     w = main_judged
     w.land(**{"newworld/places/camp/refs.jsonl": '{"base": "tent"}\n{"base": "pot"}\n'})
     code, steps = w.selects()
-    assert code == 1 and "place camp" in steps and "place fen" not in steps and not steps & {"scenes", "quests", "faces", "map-check", "signs"}
+    assert code == 1 and "place camp" in steps and "place fen" not in steps and not steps & {"scenes", "quests", "map-check", "signs"}
     r = w.judge()
     # quests-world: the quests' reach and hostiles are judged on the built plans of the places
     assert w.ran() == {"place camp", "quests-world"}, r.stdout + r.stderr
@@ -828,84 +826,6 @@ def test_people_of_gives_whoever_the_texts_say_or_have_a_topic_about(tmp_path):
     assert "fen.json" in whole and "lookups.json" in whole and of("forms", **{**names, "P4": "Teeba"}) != whole
 
 
-def _plugin(*groups, masters=("Skyrim.esm",)):
-    """A plugin's bytes: each group (type, its records), a record (form id, flags, its fields)."""
-    import struct
-    import zlib
-
-    def fields(rows):
-        return b"".join(s + struct.pack("<H", len(v)) + v for s, v in rows)
-
-    def record(sig, fid, flags, rows):
-        body = fields(rows)
-        if flags & 0x40000:
-            body = struct.pack("<I", len(body)) + zlib.compress(body)
-        return sig + struct.pack("<IIIII", len(body), flags, fid, 0, 0) + body
-    out = record(b"TES4", 0, 0, [(b"HEDR", b"\0" * 12)] + [x for m in masters for x in ((b"MAST", m.encode() + b"\0"), (b"DATA", b"\0" * 8))])
-    for sig, recs in groups:
-        body = b"".join(record(sig, *r) for r in recs)
-        out += b"GRUP" + struct.pack("<I4sIII", 24 + len(body), sig, 0, 0, 0) + body
-    return out
-
-
-def test_the_faces_key_moves_for_what_a_face_is_made_from_and_for_nothing_else_of_the_places(tmp_path, monkeypatch):
-    """2026-12-25: `faces_in` held the places plugin whole, so one piece added to any place ran the faces' build, their
-    checks and the bake's dry copy. The key is of what faces.py takes from the plugin and from each person's plan row."""
-    from tools.places import faces
-    monkeypatch.delenv("FACES_ESP", raising=False)
-    monkeypatch.setattr(faces, "ROOT", tmp_path)
-    (tmp_path / "plugin").mkdir(); (tmp_path / "shards/camp").mkdir(parents=True); (tmp_path / "newworld/sources/people").mkdir(parents=True)
-    (tmp_path / "plugin/build.json").write_text('{"all_places": ["camp"]}')
-    person = [(b"EDID", b"ANP_Sesk\0"), (b"VMAD", b"s1"), (b"ACBS", b"c" * 24), (b"SNAM", b"f" * 8), (b"RNAM", b"r" * 4), (b"PKID", b"p" * 4),
-              (b"PNAM", b"h" * 4), (b"DOFT", b"o" * 4), (b"NAM9", b"m" * 76)]
-    base = {b"NPC_": [(0x01000001, 0x40000, person)], b"HDPT": [(0x01000002, 0, [(b"EDID", b"a")])], b"OTFT": [(0x01000003, 0, [(b"INAM", b"i" * 4)])],
-            b"LVLN": [(0x01000004, 0, [(b"LVLO", b"l" * 12)])], b"PACK": [(0x01000005, 0, [(b"EDID", b"k")])],
-            b"CELL": [(0x01000006, 0, [(b"DATA", b"d")])], b"QUST": [(0x01000007, 0, [(b"EDID", b"q")])]}
-    plan = {"people": {"npcs": [{"id": "camp.P1", "fk": "ArgoniaNWPlaces.esp:000001", "from": "a.esp:000001", "name": "Sesk",
-                                 "role": "trader", "look": {"head_parts": ["h"]}, "packages": ["day"]}]},
-            "refs": [1]}
-    rows = {"people": [{"id": "camp.P1", "race": "ArgonianRace", "sex": "female", "backstory": "a"}]}
-
-    def key(groups=base, plan=plan, rows=rows, **kw):
-        (tmp_path / "plugin/ArgoniaNWPlaces.esp").write_bytes(_plugin(*groups.items(), **kw))
-        (tmp_path / "shards/camp/plan.json").write_text(json.dumps(plan))
-        (tmp_path / "newworld/sources/people/camp.json").write_text(json.dumps(rows))
-        return faces.inputs(tmp_path)
-
-    def field(sig, value):
-        assert any(s == sig for s, _ in person)
-        return {**base, b"NPC_": [(0x01000001, 0x40000, [(s, value if s == sig else v) for s, v in person])]}
-
-    def row(**kw):
-        return {**plan, "people": {"npcs": [{**plan["people"]["npcs"][0], **kw}]}}
-    was = key()
-    assert key() == was
-    for other in (b"PACK", b"CELL", b"QUST"):                 # a person's hours, a thing placed or the ground, a quest
-        assert key({**base, other: base[other] + [(0x010000FF, 0, [(b"EDID", b"new")])]}) == was, other
-    for f in (b"VMAD", b"SNAM", b"PKID"):                      # a person's script, factions and packages
-        assert key(field(f, b"zz")) == was, f
-    assert key({**base, b"LVLN": [(0x01000004, 0, [(b"LVLO", b"z" * 12)])]}) == was          # only that it is a list
-    assert key(plan={**row(packages=["night"]), "refs": [1, 2]}) == was
-    assert key(rows={"people": [{**rows["people"][0], "backstory": "b"}]}) == was
-    moved = [key(field(f, b"zz")) for f in (b"EDID", b"ACBS", b"RNAM", b"PNAM", b"DOFT", b"NAM9")]       # race, sex, template, head, dress, morphs
-    moved += [key({**base, b"NPC_": base[b"NPC_"] + [(0x01000009, 0, person)]}), key({k: v for k, v in base.items() if k != b"LVLN"})]
-    moved += [key({**base, k: [(base[k][0][0], 0, [(b"EDID", b"other")])]}) for k in (b"HDPT", b"OTFT")]
-    moved += [key({**base, k: [(0x01000010, 0, [(b"EDID", b"new")])]}) for k in (b"RACE", b"TXST", b"CLFM", b"FLST", b"CLAS", b"ARMO", b"ARMA", b"VTYP")]
-    moved += [key(plan=row(**{k: "z"})) for k in ("id", "fk", "from", "name", "role", "look")]
-    moved += [key(rows={"people": [{**rows["people"][0], k: "z"}]}) for k in ("race", "sex")]
-    moved.append(key(masters=("Skyrim.esm", "Argonia.esp")))
-    assert all(m != was for m in moved) and len({tuple(m) for m in moved}) == len(moved)
-    # the plugin the caller names is the one read, as the build and the bake read it; one that is no plugin has no key
-    other = tmp_path / "staged.esp"
-    other.write_bytes(_plugin(*field(b"PNAM", b"yy").items()))
-    key()
-    monkeypatch.setenv("FACES_ESP", str(other))
-    assert faces.inputs(tmp_path) != was
-    other.write_bytes(b"")
-    with pytest.raises(ValueError):
-        faces.inputs(tmp_path)
-
-
 def test_a_world_source_costs_nothing_until_the_world_file_is_made_of_it(main_judged):
     """2026-12-15: a world source and its places cost 10,824 s (e204c71ef). The pass reads the world as the world file,
     never the sources a world rebuild makes it from."""
@@ -930,7 +850,7 @@ def test_a_world_source_costs_nothing_until_the_world_file_is_made_of_it(main_ju
     w.world.write_text("world two")
     assert subprocess.run([*stale, *keys], cwd=w.repo, env=w.env).returncode == 0
     r = w.judge()
-    assert w.ran() == {"argonia", "markers-check", "map-check", "scenes", "quests", "borders", "vmad", "faces"}, r.stdout + r.stderr
+    assert w.ran() == {"argonia", "markers-check", "map-check", "scenes", "quests", "borders", "vmad"}, r.stdout + r.stderr
 
 
 def test_what_is_not_known_to_be_unread_is_a_pass(main_judged):
@@ -992,7 +912,7 @@ def test_every_step_the_real_scripts_name_is_known_to_the_judge():
     kept, marked, seeds = judged.steps_declared(ROOT)
     deploy = [ln for ln in (ROOT / "infra/gpu-box/places_deploy.sh").read_text().splitlines() if not ln.lstrip().startswith("#")]
     assert {"markers-check", "scenes-forms", "quests-world", "doors-cache", "map-check"} <= kept
-    assert {"argonia", "scenes", "quests", "borders", "vmad", "seq", "faces", "banners", "signs", "menus", "papyrus"} <= marked
+    assert {"argonia", "scenes", "quests", "borders", "vmad", "seq", "banners", "signs", "menus", "papyrus"} <= marked
     assert seeds == {"scenes", "quests"}
     assert len(kept) == sum(bool(re.search(r"\bkeyed [a-z]", ln)) for ln in deploy) + 1      # and the map check's own
     # a build that runs every pass and keeps no record: what it names of the sources is UNRECORDED
