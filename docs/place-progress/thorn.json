@@ -1,92 +1,109 @@
 {
  "place": "thorn",
- "at": "2026-12-26T02:24:12Z",
+ "at": "2026-12-26T05:41:15Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
-   "pct": 92,
-   "why": "87 of 87 buildings stand whole; read at 92 on the kit's cured outside; streets are under dressing",
-   "at": "2026-12-25T22:45:28Z"
+   "pct": 94,
+   "why": "the kit's final export in and merged with main's code; whole check running",
+   "at": "2026-12-26T05:05:21Z",
+   "since": "2026-12-26T05:05:21Z"
   },
   "rooms": {
-   "pct": 90,
-   "why": "87 of 87 rooms on the kit's cured shells, doors and lights by the checks; a sample of 32 looked at, none broken",
-   "at": "2026-12-25T22:45:28Z"
+   "pct": 93,
+   "why": "every room read; every fireplace open over its logs",
+   "at": "2026-12-26T03:33:02Z",
+   "since": "2026-12-26T03:33:02Z"
   },
   "furnishing": {
    "pct": 90,
-   "why": "87 of 87 rooms at Skyrim's figure for their kind; on main e56a638d55",
-   "at": "2026-12-26T02:24:12Z"
+   "why": "stands: 87 of 87; three rooms with a thing through a wall being placed again",
+   "at": "2026-12-26T05:41:15Z",
+   "since": "2026-12-26T05:41:15Z"
   },
   "people": {
    "pct": 99,
    "why": "two spots in a solid moved; next build proves",
-   "at": "2026-12-26T00:14:55Z"
+   "at": "2026-12-26T00:14:55Z",
+   "since": "2026-12-26T00:14:55Z"
   },
   "talk": {
    "pct": 100,
    "why": "all 155 have their lines, the four new people among them; the law's lines are said by the native judges",
-   "at": "2026-12-25T15:16:45Z"
+   "at": "2026-12-25T15:16:45Z",
+   "since": "2026-12-25T15:16:45Z"
   },
   "stock": {
-   "pct": 99,
-   "why": "one possession waits on Selvura Hlaren",
-   "at": "2026-12-26T00:14:55Z"
+   "pct": 100,
+   "why": "stock.rules thorn: 0 breaks on the merged tree; Selvura Hlaren's bed stands",
+   "at": "2026-12-26T05:05:21Z",
+   "since": "2026-12-26T05:05:21Z"
   },
   "quests": {
    "pct": 95,
    "why": "main quest 7's boatman and bench stand, every quest promise passes; still to be read back in the game file",
-   "at": "2026-12-25T21:19:50Z"
+   "at": "2026-12-25T21:19:50Z",
+   "since": "2026-12-25T21:19:50Z"
   },
   "ground": {
-   "pct": 96,
-   "why": "clearance and shore banks done; 7 of our footing findings being cured",
-   "at": "2026-12-26T00:51:36Z"
+   "pct": 99,
+   "why": "looked at from the shore: nothing stands clear",
+   "at": "2026-12-26T03:33:02Z",
+   "since": "2026-12-26T03:33:02Z"
   },
   "records": {
    "pct": 100,
    "why": "every promise passes; tables, design page and count level with the 155 people, on main at a56593f020",
-   "at": "2026-12-25T15:16:45Z"
+   "at": "2026-12-25T15:16:45Z",
+   "since": "2026-12-25T15:16:45Z"
   },
   "law": {
    "pct": 100,
    "why": "the Owing whole, homes locked by who lives there, the five hidden rooms and the resin store locked",
-   "at": "2026-12-25T16:02:56Z"
+   "at": "2026-12-25T16:02:56Z",
+   "since": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 91,
-   "why": "stilt deck joined, foundations out of sight no longer counted",
-   "at": "2026-12-26T00:51:36Z"
+   "pct": 92,
+   "why": "38 of 58 streets refilled, one build owed",
+   "at": "2026-12-26T02:24:31Z",
+   "since": "2026-12-26T02:24:31Z"
   },
   "routines": {
    "pct": 95,
    "why": "all 155 have day and bed; idle spots 131 of 131 outside, 271 of 302 in 76 rooms, 3 stilt rooms with no free floor",
-   "at": "2026-12-25T22:09:26Z"
+   "at": "2026-12-25T22:09:26Z",
+   "since": "2026-12-25T22:09:26Z"
   },
   "services": {
    "pct": 95,
    "why": "smith's workbench, smelter and tanning rack stand; enchanter and cooking pot asked of the rooms",
-   "at": "2026-12-26T00:14:55Z"
+   "at": "2026-12-26T00:14:55Z",
+   "since": "2026-12-26T00:14:55Z"
   },
   "doors": {
    "pct": 100,
    "why": "every door paired; Canal11's way out set clear of the kerb, to be read back in the next build",
-   "at": "2026-12-26T00:14:55Z"
+   "at": "2026-12-26T00:14:55Z",
+   "since": "2026-12-26T00:14:55Z"
   },
   "life": {
    "pct": 90,
    "why": "beds and seats all reached but one; stilt houses' boardwalk to join outside",
-   "at": "2026-12-26T00:14:55Z"
+   "at": "2026-12-26T00:14:55Z",
+   "since": "2026-12-26T00:14:55Z"
   },
   "lights": {
    "pct": 100,
    "why": "the whole check of 21:26Z: no light finding in any room or street",
-   "at": "2026-12-25T21:27:00Z"
+   "at": "2026-12-25T21:27:00Z",
+   "since": "2026-12-25T21:27:00Z"
   },
   "dressing": {
-   "pct": 38,
-   "why": "22 of 58 streets and spaces at Skyrim's figure, 46% of the ground; growth being raised in the 36 under",
-   "at": "2026-12-26T01:15:04Z"
+   "pct": 66,
+   "why": "38 of 58 at Skyrim's figure, measured anew: a stair street is now judged at its own height all the way up (it was judged at one height); 20 spaces being placed again with fuller growth",
+   "at": "2026-12-26T05:28:54Z",
+   "since": "2026-12-26T05:28:54Z"
   }
  }
 }
