@@ -190,3 +190,24 @@ def test_a_pots_frame_with_no_pot_is_found_and_its_pot_hung_where_the_frame_is_m
         assert hung.empty([frame, pot]) == []
         bowl = hung._world([(3.0, 2.0, 1.0)], pot["pos"], -turn)[0]
         assert hung.faults([pot, frame], [[bowl[0], bowl[1], bowl[2] - 10]]) == []
+
+
+def test_a_placed_room_gets_a_pot_at_its_hearths_open_side_and_never_a_second(monkeypatch):
+    from tools.places import draft_bundle
+    from tools.places.draft import fires
+    from tools.places.placing import walled
+    wall = lambda y, x0, x1: np.array([[[x0, y, 0], [x1, y, 0], [x1, y, 2.0]], [[x0, y, 0], [x1, y, 2.0], [x0, y, 2.0]]], float)      # noqa: E731
+    side = lambda x: wall(0, -0.4, 0.4)[:, :, [1, 0, 2]] + [x, 0, 0]      # noqa: E731
+    hearth = np.concatenate([wall(0.4, -0.5, 0.5), side(-0.5), side(0.5)])          # open to -y
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: {})
+    monkeypatch.setattr(fires, "is_flame", lambda r, _c: r["base"] == "fire")
+    monkeypatch.setattr(walled, "world", lambda r: hearth)
+    asked = []
+    monkeypatch.setattr(hung, "over", lambda cast, base, fire, yaw: asked.append(yaw) or dict({"or": [[0, 0, 0.6, 0.0]]}, pose=[0, 0, 0.6, 180.0], frame=hung.frames()[base][0]))
+    monkeypatch.setattr(hung, "_middle", lambda b: (0.0, 0.0, 0.0))
+    room = [dict(id="h", base="hearth", kind="static", pos=[0, 0, 0]), dict(id="f", base="fire", kind="other", pos=[0, 0, 7])]
+    frame, pot = hung.set_up(room, "R")[:2]
+    assert abs(np.sin(asked[0])) < 0.3 and np.cos(asked[0]) > 0      # its cook at the open side
+    assert pot["rot"][2] == 0.0      # not the pose whose cook stands in the hearth's back
+    assert abs(pot["pos"][2] - frame["pos"][2] + 70 * hung.frames()[pot["base"]][0]["at"][2]) < 0.1
+    assert hung.set_up([*room, pot], "R") == []

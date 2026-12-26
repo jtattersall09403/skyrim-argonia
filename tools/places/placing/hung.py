@@ -3,7 +3,10 @@ feet on the hearth's own floor and the bowl over the flame, with a side open for
 for it the pot is not placed, and its builder is told; it is never stood on a floor.
 
     python -m tools.places.placing hangs <place> [--take-up]      every piece made to hang in the place's files with nothing it hangs
-                                          from; --take-up takes out the small ones nobody is promised (as `borne --take-up`)
+                                          from, and every pot's frame with no pot; --take-up takes out the small ones nobody is promised
+                                          (as `borne --take-up`) and hangs the pot
+    python -m tools.places.placing hangs <place> --pots <room,room> [--write]
+                                          a pot over the hearth of each of these placed rooms, nothing else of it moved
 
 The kit's put.py gives the pot's asked place; the fire it means, the frame and the side are worked out here on the drawn triangles.
 """
@@ -162,6 +165,54 @@ def pot_of(frame: dict, room: str) -> list:
     return [row, *([dict(light, layout=room)] if light else [])]
 
 
+def open_side(cast, at) -> float:
+    """The turn of a pot whose cook stands at a hearth's open side: the middle of the ways a level look out of the flame meets no stone within a step."""
+    a = np.radians(np.arange(0, 360, 5))
+    look = cast(np.tile([at[0], at[1], at[2] + 0.35], (len(a), 1)), np.stack([np.sin(a), -np.cos(a), 0 * a], 1), 0.8) >= 0.8
+    return float(np.arctan2((np.sin(a) * look).sum(), (np.cos(a) * look).sum()))
+
+
+def _reached(cast, pose) -> bool:
+    """Whether a cook has open air from where they stand, a full step before the bowl, to the bowl: at the knee, the hip and the chest."""
+    a = np.radians(pose[3])
+    out = np.array([np.sin(a), -np.cos(a), 0.0])
+    o = np.array([[pose[0], pose[1], pose[2] + h] for h in (0.0, 0.35, 0.7)]) + out * 0.3
+    return bool((cast(o, out, 1.2) >= 0.8).all())
+
+
+def set_up(rows: list, room: str) -> list:
+    """A pot on the frame it hangs from, over an open fire of a room already placed: the rows, or none where
+    a pot hangs there already or no fire of it takes one. Nothing else of the room moves."""
+    from tools.places import layout, light_pairs
+    from tools.places.draft import fires
+    from tools.places.draft_bundle import catalogue
+
+    from .geom import Rays
+    from .walled import world
+    if any(r["base"] in frames() for r in rows):
+        return []
+    tris = [t for r in rows if (r.get("kind") not in ("light", "sound")) and not fires.is_flame(r, catalogue()) and (t := world(r)) is not None]
+    solid = Rays(np.concatenate(tris))
+    cast = lambda o, d, most=30.0: solid.far(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)      # noqa: E731
+    for flame, base in ((r, b) for b in frames() for r in rows if fires.is_flame(r, catalogue())):
+        fire = dict(at=[v / 70 for v in flame["pos"]], own_logs=True)
+        side = open_side(cast, fire["at"])
+        got = over(cast, base, fire, side)
+        pose = next((p for p in [got["pose"], *got["or"]] if np.cos(np.radians(p[3]) - side) >= 0.5 and _reached(cast, p)), None) if got else None
+        if not pose:
+            continue
+        x, y, z, deg = pose
+        a, f, out = np.radians(deg), got["frame"], []
+        for word, b, foot, why in (("pot-frame", f["base"], _world([f["at"]], (x, y, z), a)[0], "the pot hangs from it"), ("iron-cooking-pot", base, np.array([x, y, z]), "supper, over its own fire")):
+            m = np.asarray(_middle(b)) / 70
+            at = foot - (_world([m], (0, 0, 0), a)[0])
+            out.append(dict(id=layout.ref_id(room, f"fire-{word}"), base=b, kind=(catalogue().get(b) or {}).get("kind") or "static", pos=[round(float(v) * 70, 2) for v in at],
+                            rot=[0.0, 0.0, round(float(-a % (2 * np.pi)), 5)], scale=1.0, layer="place", flags=[], layout=room, seat=dict(mode="free", dz=0.0), why=why, tier="AGENT_INVENTED"))
+        light = light_pairs.light_row(out[1], out[1]["id"] + "L", exterior=False)
+        return [*out, *([dict(light, layout=room)] if light else [])]
+    return []
+
+
 @lru_cache(maxsize=None)
 def _middle(base: str) -> tuple:
     """The middle of a model's foot in the model's own units."""
@@ -273,6 +324,17 @@ def main(argv: list[str]) -> int:
 
     from .borne import spoken_of, stood, take_up
     root, bases, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", catalogue(), 0
+    if "--pots" in argv:       # a pot over the hearth of each of these rooms
+        got = 0
+        for n in argv[argv.index("--pots") + 1].split(","):
+            f = root / n / "refs.jsonl"
+            new = set_up(stood(f), n)
+            got += bool(new)
+            print(f"{n}: " + (f"a pot at {[round(v / 70, 2) for v in new[1]['pos']]} on {new[0]['base']}" if new else "no pot: one hangs there, or no fire of it takes one"), flush=True)
+            if new and "--write" in argv:
+                f.write_text(f.read_text().rstrip("\n") + "\n" + "".join(json.dumps(q, ensure_ascii=False, separators=(",", ":")) + "\n" for q in new))
+        print(f"{argv[0]}: {got} pots hung" + ("" if "--write" in argv else "; nothing written (--write)"))
+        return 0
     said = spoken_of(root.parent, root.parents[2] / "sources/stock/places" / f"{argv[0]}.json") if "--take-up" in argv else ""
     for f in sorted(root.glob("*/refs.jsonl")):
         rows, ours = stood(f), {json.loads(x)["id"] for x in f.read_text().splitlines() if x.strip()}

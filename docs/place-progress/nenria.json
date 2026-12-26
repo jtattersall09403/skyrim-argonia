@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-26T03:07:00Z",
- "by": "the furnishing owner, from the outdoor lane's landing",
+ "at": "2026-12-26T05:33:21Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 90,
@@ -19,9 +19,9 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "stands: main 8473831fe6 and 9ad11e9b4c changed the outdoors alone, no room",
-   "at": "2026-12-26T03:06:59Z",
-   "since": "2026-12-26T03:06:59Z"
+   "why": "stands: main 1037800a49 changed the form ids alone",
+   "at": "2026-12-26T05:33:21Z",
+   "since": "2026-12-26T05:33:21Z"
   },
   "people": {
    "none": true,
@@ -109,9 +109,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "3 of 3 spaces at Skyrim's figure, on main since 8473831fe6 (71 rows outside)",
-   "at": "2026-12-26T03:07:00Z",
-   "since": "2026-12-26T03:07:00Z"
+   "why": "stands: main 1037800a49 changed the form ids alone",
+   "at": "2026-12-26T05:33:21Z",
+   "since": "2026-12-26T05:33:21Z"
   }
  }
 }
