@@ -230,3 +230,36 @@ def test_a_unit_test_never_writes_the_models_every_tree_reads(tmp_path, monkeypa
     monkeypatch.setattr(alone, "after", lambda kit, derived, dry=False, table=None: seen.append((derived, table)) or (0, 0, 0))
     K.leaner("gideon", {})
     assert seen == [(tmp_path, {})] and alone.models("gideon", {}, live) == []          # a table with nothing in it is not the real one
+
+
+def test_a_light_kits_unseen_faces_go_and_a_leaking_piece_gets_them_back():
+    """Thorn and Tsonac were joined whole: one face in seven of theirs stands against another, where nobody sees it."""
+    C = np.random.default_rng(0).random((8, 4)).astype("f4")
+    shape = (("t/stone.dds", "x"), "a.nif|0", CUBE, np.zeros((8, 2), "f4"), np.tile([0., 0, 1], (8, 1)), SIDES.astype("i4"), C)
+    d = np.full(12, np.inf, "f4")
+    d[:2] = 3.                                                # one side of six is seen
+    *_, P, _, _, I, c = B.lean(shape, d)
+    assert len(I) == 2 and len(P) == 4 and np.allclose(P[I], CUBE[SIDES[:2]]) and np.allclose(c[I], C[SIDES[:2]])     # and wears its own shade
+    assert len(B.lean(shape, d, ["stone"])[5]) == 10 and len(B.lean(shape, d, ["stone", "stone*"])[5]) == 12 and len(B.lean(shape, d, ["wood"])[5]) == 2
+
+
+def test_eyes_stand_on_tops_with_room_in_the_open_and_tell_a_walker_from_a_climber():
+    q = lambda x, y, z, w: np.array([[[x, y, z], [x + w, y, z], [x + w, y + w, z]], [[x, y, z], [x + w, y + w, z], [x, y + w, z]]], "f4")
+    ground, roof = q(-30, -30, 0, 60), q(-3, -3, 6, 6)
+    low = q(10, 10, 1.2, 4)                                   # a shelf nobody fits under
+    walls = np.concatenate([q(0, 0, 0, 0.01)])
+    foot, climb = B.stands(np.concatenate([roof, low, walls]), ground)
+    assert (foot[:, 2] < 1.8).all() and (climb[:, 2] > 2).all() and len(climb)
+    under = foot[(np.abs(foot[:, :2] - 12) < 1.5).all(1)]
+    assert not len(under)
+
+
+def test_the_hole_check_meets_the_face_that_looks_at_the_eye_of_two_back_to_back():
+    """Two faces in one plane, back to back: the ray met either by chance, and 117 whole pieces of Thorn were called holed."""
+    from tools.kits.economy import holes as H
+    a = np.array([[[0, -5, -5], [0, 5, -5], [0, 0, 5]]], "f4")
+    T = np.concatenate([a[:, ::-1], a])
+    y = np.linspace(-1, 1, 400)
+    o, d = np.column_stack([np.full(400, 4.), y, y * 0 - 2]).astype("f4"), np.tile(np.array([-1, 0, 0], "f4"), (400, 1))
+    hit, hole, _ = H.through(T, T, o, d, np.zeros(2, bool))
+    assert (hit >= 0).all() and not hole.any()

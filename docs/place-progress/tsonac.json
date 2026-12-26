@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T13:59:09Z",
+ "at": "2026-12-26T14:05:59Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -104,9 +104,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "21 of 21 at Skyrim's dressed share; heaviest view 1,405,039 triangles, 2,047 draws, 363 textures (Skyrim's heaviest 920,295 / 2,890 / 364): triangles over, 568,699 of them the kit's street blocks; textures now under, rows not yet on main (there 1,406,927 / 2,054 / 371)",
-   "at": "2026-12-26T13:59:09Z",
-   "since": "2026-12-26T13:59:09Z"
+   "why": "21 of 21 at Skyrim's dressed share; heaviest view 1,405,039 triangles, 2,047 draws, 363 textures (Skyrim's heaviest 920,295 / 2,890 / 364): triangles over; rows not yet on main; its blocks (568,699) are being lightened by Gideon's method on a branch: 98,134 of the city's 589,554 faces nobody can see",
+   "at": "2026-12-26T14:05:59Z",
+   "since": "2026-12-26T14:05:59Z"
   }
  }
 }

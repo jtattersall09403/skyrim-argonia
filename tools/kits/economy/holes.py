@@ -18,7 +18,7 @@ import numpy as np
 
 from tools.kits.economy import blocks as K
 
-WIDE, REACH, DEEP, SHARE, LEAST = 100., 60., .3, .05, 12
+WIDE, REACH, DEEP, SHARE, LEAST, FRONT = 100., 60., .3, .05, 12, .0005
 
 
 def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -28,6 +28,8 @@ def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray, 
     from embreex.rtcore_scene import EmbreeScene
     got = []
     for T in (uncut, cut):
+        n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])          # of two faces back to back in one plane, the one that looks at the eye is met
+        T = T + (n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None] * FRONT)[:, None]
         s = EmbreeScene()
         TriangleMesh(s, np.ascontiguousarray(T, "f4"))
         got.append(s.run(np.ascontiguousarray(o, "f4"), np.ascontiguousarray(d, "f4"), output=1))
@@ -67,8 +69,9 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
     rows = [r for p in places for r in K.rows_of(p) if r["kind"] != "door"]
     at = np.array([r["pos"] for r in rows]) / K.UNITS - org
     listed = json.loads((folder / "blocks.json").read_text())
-    E = K.eyes(places, org, plugin)
-    memo = {}
+    E = np.load(folder / "eyes.npy") if (folder / "eyes.npy").is_file() else K.eyes(places, org, plugin)        # a light kit's own (blocks.py `stands`)
+    files, memo = {K.model_file(r, table) for r in rows}, {}
+    both = K.LEAFY + (tuple({Path(s[0][0]).stem for f in files for s, c in zip(K.as_made(f), K.cards(f), strict=True) if c}) if (folder / "eyes.npy").is_file() else ())
 
     def model(f):
         if f not in memo:
@@ -89,7 +92,7 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
             f = K.model_file(rows[i], table)
             for t, T in model(f):
                 G.append((T @ (K.turn(*rows[i]["rot"]) * rows[i]["scale"]).T + at[i]).astype("f4"))
-                soft.append(np.full(len(T), t in K.LEAFY))
+                soft.append(np.full(len(T), t in both))
                 own.append(np.full(len(T), len(names)))
                 names.append((f.stem, t, i))
         C, leaf = [], []
@@ -98,7 +101,7 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
             if np.abs(m[:2] - mid).max() < WIDE / 2 + REACH + 20:
                 z = np.load(folder / f"{n}.npz")
                 C += [(z[f"P{k}"][z[f"I{k}"]] + m).astype("f4") for k in range(len(z["tex"]))]
-                leaf += [np.full(len(z[f"I{k}"]), Path(str(t)).stem in K.LEAFY + tuple(K.CLOTH)) for k, t in enumerate(z["tex"])]
+                leaf += [np.full(len(z[f"I{k}"]), Path(str(t)).stem in both + tuple(K.CLOTH)) for k, t in enumerate(z["tex"])]
         G.append(land(at_, org, mid))         # to both, and nothing is asked of it
         C.append(G[-1])
         soft.append(np.ones(len(G[-1]), bool))
@@ -153,7 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     f = q.folder / "leaks.json"                        # what `blocks --mend` leaves whole; it only ever grows
     leaks = defaultdict(set, {k: set(v) for k, v in (json.loads(f.read_text()) if f.exists() else {}).items()})
     for _, tex, i in bad:
-        leaks[rows[i]["id"]].add(tex)
+        mine = leaks[rows[i]["id"]]
+        mine.add(tex + K.WHOLE if tex in mine else tex)          # a light kit's piece that leaks once more is left as it was made
     f.write_text(json.dumps({k: sorted(v) for k, v in sorted(leaks.items())}, indent=0))
     kinds = defaultdict(lambda: [0, 0, 0])
     for k in bad:

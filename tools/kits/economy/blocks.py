@@ -9,8 +9,10 @@
    nearest eye that does. A tile of ground at a time, remembered by what stands in it.
 3. Each placed copy is cut again to the eye nearest to it (`px` metres of error a metre of distance), and everything in a
    square is joined by material.
-A light kit, whose models carry their shade in the colours of their corners, is right-sized as it is made: its pieces are
-joined whole, every face, normal and colour as the kit gave it, and steps 1 to 3's cuts are left out.
+A light kit, whose models carry their shade in the colours of their corners, takes step 2 alone: it is right-sized as it
+is made (a cut of 4 mm finds 2 faces in 100, and a coarser one opens the joints of its stones, which have no backs), but its
+city still hides one face in seven. Its walkers' eyes are taken from what stands there, every top and the ground (`stands`);
+every face that is left has the corners, normals and colours the kit gave it. Making it lighter is its maker's work.
 Doors stay whole. `--out` leaves plain arrays a picture tool reads (tools/kits/shot.py). `--write` makes the game models
 under ~/.argonia/derived and the place's kit_blocks.json, which the build reads (tools/places/kit_blocks.py)."""
 from __future__ import annotations
@@ -52,6 +54,10 @@ GLANCE = 12.                                            # metres: how near a men
 CLOTH = {"brocade", "madder"}                            # hung cloth, two sides a hair apart
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
+SEEN_FROM: dict = {}                             # the eyes a light kit's blocks were judged from: `leave` hands them to the hole check
+STEP = .5                                        # metres up or down that a foot takes in one
+WHOLE = "*"                                      # after a material's name in leaks.json: that piece's is left whole
+CLIMBER = 6.                                     # metres: how near a climber on a roof counts, however near he comes
 SET = dict(px=.003, low=.012, high=.16, small=.1, drop=.012, least=.03, near=2.)
 
 
@@ -242,9 +248,9 @@ def struck(scene, o, d, far=None):
     return hit
 
 
-def seen(T, mine, leafy, E) -> np.ndarray:
+def seen(T, mine, leafy, E, rim: bool = False) -> np.ndarray:
     """For the triangles `mine` of the scene T: metres to the nearest eye that sees each; 60 where only a far watcher or
-    the sky does; infinite where nothing does. What stands outside the scene hides nothing, so a face is only ever kept
+    the sky does; infinite where nothing does. `rim`: every face is asked at its rim too, corners and the middles of its sides. What stands outside the scene hides nothing, so a face is only ever kept
     that could have gone."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
@@ -260,6 +266,11 @@ def seen(T, mine, leafy, E) -> np.ndarray:
     for k in range(3):
         X.append((c + .8 * (W[:, k] - c))[big])
         I.append(np.flatnonzero(big))
+    if rim:
+        for k in range(3):
+            for to in (W[:, k], (W[:, k] + W[:, k - 1]) / 2):
+                X.append(c + .96 * (to - c))
+                I.append(np.arange(len(W)))
     big = a / 2 > 2
     if big.any():
         p, i = spread(W[big], .8)
@@ -468,14 +479,100 @@ def as_made(f: Path) -> list:
     return out
 
 
+def cards(f: Path) -> list[bool]:
+    """Of a model's drawn shapes, which show both their sides: leaves, cloth, whatever is cut out or made double."""
+    from tools.places.assets import nifglb
+    return [bool((s.get("alpha") or {}).get("flags", 0) & 513 or s["shader"].get("two_sided")) for s in nifglb.dump(f.read_bytes())["shapes"] if not s["hidden"] and s["tris"]]
+
+
+def lean(shape: tuple, d, leaks: tuple | list = ()) -> tuple:
+    """One copy's shape of a light kit (as `as_made` gives it) without the faces nothing sees, `d` its faces' metres to an eye. Where the
+    hole check saw through it (`leaks`, the piece's materials), every face that touches a seen one stays too; seen through again, all of it."""
+    key, donor, P, U, N, I, C = shape
+    name = Path(key[0]).stem
+    held = name in leaks
+    if name + WHOLE in leaks:
+        return shape
+    stay = np.isfinite(d)
+    if held:
+        g = M.welded(P, 3)
+        stay = np.isin(g, g[I[stay]])[I].any(1)
+    use, J = np.unique(I[stay], return_inverse=True)
+    return key, donor, P[use], U[use], N[use], J.reshape(-1, 3).astype("i4"), C[use]
+
+
+def stands(T, ground) -> tuple[np.ndarray, np.ndarray]:
+    """Every half metre an eye can be among the triangles T and on the ground's: 1.7 m and .8 m (crouched) over each top a body has
+    room on, open to the air by some way. The rooms inside the shells are shut on every side and have none. (Those reached on foot
+    from the ground, a step of STEP at a time; the others, a roof or a wall's head that only a climber comes to.)"""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    scene = EmbreeScene()
+    TriangleMesh(scene, np.ascontiguousarray(np.concatenate([T, ground]), "f4"))
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    q = np.concatenate([spread(T[n[:, 2] > .5 * np.maximum(np.linalg.norm(n, axis=1), 1e-12)], 1.)[0], spread(ground, 1.)[0]])
+    q = np.unique(np.round(q * 2) / 2, axis=0).astype("f4")
+    up = np.tile(np.array([0, 0, 1], "f4"), (len(q), 1))
+    q = q[~struck(scene, q + up * .3, up, np.full(len(q), 1.5, "f4"))] + [0, 0, 1.7]
+    open_ = np.zeros(len(q), bool)
+    for high in (.05, .3, .8, 1.4):
+        for round_ in np.arange(12) * math.tau / 12 + high:
+            w = np.flatnonzero(~open_)
+            u = np.array([math.cos(round_) * math.cos(high), math.sin(round_) * math.cos(high), math.sin(high)], "f4")
+            open_[w[~struck(scene, q[w], np.tile(u, (len(w), 1)))]] = True
+    q = q[open_]
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    pair = cKDTree(q[:, :2]).query_pairs(.75, output_type="ndarray")
+    pair = pair[np.abs(q[pair[:, 0], 2] - q[pair[:, 1], 2]) <= STEP]
+    part = connected_components(coo_matrix((np.ones(len(pair)), pair.T), (len(q),) * 2), directed=False)[1]
+    foot = np.bincount(part)[part] >= len(q) * .02
+    return tuple(np.concatenate([e, e[::2] - [0, 0, .9]]) for e in (q[foot], q[~foot]))
+
+
+def earth(places: list[str], org, box, under: float) -> np.ndarray:
+    """The ground about the box (metres) as triangles, `under` metres beneath where it lies: what hides a foundation."""
+    from tools.places import kit_land as L
+    at, k = L.ground(L.patched(places)[0]), L.STEP / UNITS
+    (x0, y0), (x1, y1) = np.floor((box[0] + org[:2]) / k).astype(int), np.ceil((box[1] + org[:2]) / k).astype(int)
+    V = np.array([[(i * L.STEP, j * L.STEP, at(i, j)) for j in range(y0, y1 + 1)] for i in range(x0, x1 + 1)]) / UNITS - org - [0, 0, under]
+    a, b, c, d = V[:-1, :-1], V[1:, :-1], V[1:, 1:], V[:-1, 1:]
+    return np.concatenate([np.stack(t, 2).reshape(-1, 3, 3) for t in ((a, b, c), (a, c, d))]).astype("f4")
+
+
+def light_seen(places: list[str], org, rows: list, memo: dict) -> tuple[list, np.ndarray]:
+    """(for each placed copy (file, place in metres, turn), its shapes' faces' metres to an eye, a list a copy; the eyes on foot). Kept by
+    what stands there."""
+    f = CACHE / "light-{}.npy".format(short("l5", places, *((x[0].name, x[0].stat().st_mtime_ns, x[1].round(3).tobytes(), x[2].round(4).tobytes()) for x in rows)))
+    if not f.exists():
+        T = np.concatenate([(P @ R.T + p)[I] for x, p, R in rows for _, _, P, _, _, I, _ in memo[x]]).astype("f4")
+        two = np.concatenate([np.full(len(s[5]), c) for x, *_ in rows for s, c in zip(memo[x], cards(x), strict=True)])
+        g = earth(places, org, (T[..., :2].min((0, 1)) - 60, T[..., :2].max((0, 1)) + 60), .5)
+        E = stands(T, g + np.array([0, 0, .5], "f4"))
+        scene, two = np.concatenate([T, g]), np.concatenate([two, np.zeros(len(g), bool)])
+        d = seen(scene, np.arange(len(T)), two, E[0], True)
+        rest = np.flatnonzero(~(d < 60))
+        d[rest] = np.maximum(seen(scene, rest, two, E[1], True), CLIMBER)
+        np.save(f, d)
+        np.save(f.with_suffix(".eyes.npy"), E[0])
+        print(f"seen from {len(E[0]):,} eyes on foot, {len(E[1]):,} a climber's", flush=True)
+    d, at, out = np.load(f), 0, []
+    for x, *_ in rows:
+        out.append([d[at:(at := at + len(s[5]))] for s in memo[x]])
+    return out, np.load(f.with_suffix(".eyes.npy"))
+
+
 def whole(copies: list, mid, memo: dict) -> dict:
-    """One square of a light kit: {(picture, look): (donor, P, U, N, I, C)} about its middle, nothing cut."""
+    """One square of a light kit: {(picture, look): (donor, P, U, N, I, C)} about its middle. A copy may bring shapes of its own, `lean`."""
     out = defaultdict(list)
-    for f, p, R in copies:
+    for f, p, R, *own in copies:
         if f not in memo:
             memo[f] = as_made(f)
         scale = np.linalg.norm(R[0])
-        for key, donor, P, U, N, I, C in memo[f]:
+        for key, donor, P, U, N, I, C in own[0] if own else memo[f]:
+            if not len(I):
+                continue
             out[key].append((donor, (P @ R.T + p - mid).astype("f4"), U, (N @ R.T / scale).astype("f4"), I, C))
     done = {}
     for t, v in out.items():
@@ -511,15 +608,19 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
     rows = [(p, r, model_file(r, table)) for p in places for r in rows_of(p)]
     org = origin(places[0])
     if light({f for *_, f in rows}):
-        squares, memo = defaultdict(list), {}
-        for p, r, f in rows:
-            pos = np.array(r["pos"]) / UNITS - org
-            squares[p, tuple((pos[:2] // B.SQUARE).astype(int))].append((r, f, pos, turn(*r["rot"]) * r["scale"]))
+        squares, memo = defaultdict(list), {f: as_made(f) for f in {f for *_, f in rows}}
+        at = [(f, np.array(r["pos"]) / UNITS - org, turn(*r["rot"]) * r["scale"]) for _, r, f in rows]
+        near, SEEN_FROM["eyes"] = light_seen(places, org, at, memo)
+        first = sum(len(s[5]) for *_, f in rows for s in memo[f])
+        for (p, r, f), (_, pos, R), D in zip(rows, at, near, strict=True):
+            held = (leaks or {}).get(r["id"], ())
+            own = [lean(s, d, held) for s, d in zip(memo[f], D, strict=True)]
+            squares[p, tuple((pos[:2] // B.SQUARE).astype(int))].append((r, f, pos, R, own))
         out = {}
         for k in sorted(k for k in squares if not only or f"{k[1][0]}_{k[1][1]}" in only):
             mid = np.array([(k[1][0] + .5) * B.SQUARE, (k[1][1] + .5) * B.SQUARE, 0])
             out[k] = (mid, whole([x[1:] for x in squares[k]], mid, memo), [x[0] for x in squares[k]])
-        print(f"a light kit, joined as it is made: {len(out)} blocks, {sum(len(g[4]) for _, q, _ in out.values() for g in q.values()):,} "
+        print(f"a light kit: {len(out)} blocks, {first:,} triangles as made, {sum(len(g[4]) for _, q, _ in out.values() for g in q.values()):,} "
               f"triangles, {sum(len(q) for _, q, _ in out.values()):,} draws, {time.time() - t0:.0f}s")
         return out, org
     with ProcessPoolExecutor(jobs) as pool:
@@ -607,6 +708,8 @@ def leave(got: dict, org, out: Path) -> None:
                  **{f"{k}{i}": x for i, g in enumerate(groups.values()) for k, x in zip("PUNIC", g[1:])})
         listed[name] = [(mid + org).tolist(), sum(len(g[4]) for g in groups.values()), len(groups), len(rows)]
     (out / "blocks.json").write_text(json.dumps(listed))
+    if SEEN_FROM:
+        np.save(out / "eyes.npy", SEEN_FROM["eyes"])
 
 
 def main(argv: list[str] | None = None) -> int:

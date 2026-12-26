@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-26T13:59:09Z",
+ "at": "2026-12-26T14:05:59Z",
  "by": "the outdoor cost agent",
  "items": {
   "rooms": {
@@ -103,9 +103,9 @@
   },
   "dressing": {
    "pct": 95,
-   "why": "97 of 102 streets and spaces at Skyrim's dressed share; heaviest view 2,701,408 triangles, 2,781 draws, 325 textures (Skyrim's heaviest 920,295 / 2,890 / 364): triangles over, 1.51 M of them the kit's street blocks; its 45 new planes are on main and not in that count",
-   "at": "2026-12-26T13:59:09Z",
-   "since": "2026-12-26T13:59:09Z"
+   "why": "97 of 102 at Skyrim's dressed share; heaviest view 2,700,508 triangles, 2,780 draws, 323 textures on the held branch (Skyrim's heaviest 920,295 / 2,890 / 364): triangles over, 1,509,715 of them street blocks, planes not counted",
+   "at": "2026-12-26T14:05:59Z",
+   "since": "2026-12-26T14:05:59Z"
   }
  }
 }
