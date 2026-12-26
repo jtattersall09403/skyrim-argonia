@@ -508,7 +508,7 @@ def stands(T, ground) -> np.ndarray:
     scene = EmbreeScene()
     TriangleMesh(scene, np.ascontiguousarray(np.concatenate([T, ground]), "f4"))
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
-    q = np.concatenate([spread(T[n[:, 2] > .5 * np.maximum(np.linalg.norm(n, axis=1), 1e-12)], 1.)[0], spread(ground, 1.)[0]])
+    q = spread(np.concatenate([T[n[:, 2] > .5 * np.maximum(np.linalg.norm(n, axis=1), 1e-12)], ground]), 1.)[0]
     q = np.unique(np.round(q * 2) / 2, axis=0).astype("f4")
     up = np.tile(np.array([0, 0, 1], "f4"), (len(q), 1))
     q = q[~struck(scene, q + up * .3, up, np.full(len(q), 1.5, "f4"))] + [0, 0, 1.7]

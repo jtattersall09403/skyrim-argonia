@@ -198,17 +198,17 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
     if not any(r.get("kit") for r in refs):
         return [], []
     from tools.kits.economy import blocks as E, nifs
+    from tools.places import unseen
     models = models or models_for(refs)
     home, tag = DERIVED / "argonia-joined" / "meshes", pid.replace("-", "")
-    own, out, bare, memo, todo, solids = [], [], {}, {}, [], {}
+    own, out, bare, todo, solids = [], [], {}, [], {}
     before = after = 0
-    for sq, rows in squares(refs, models).items():
+    shapes = unseen.drawn(pid, ground := squares(refs, models), models)
+    for sq, rows in ground.items():
         mid = np.array([(sq[0] + .5) * sq[2], (sq[1] + .5) * sq[2], round(min(r["pos"][2] for r in rows) / UNITS)])
-        name = hashlib.sha1("\n".join([CUT, *sorted(f"{models(r['base'])[1]} {pose_key(r)}" for r in rows)]).encode()).hexdigest()[:16]
-        for f in {models(r["base"])[0] for r in rows} - set(memo):
-            memo[f] = cut(f)
-        groups = E.whole([(models(r["base"])[0], np.array(r["pos"]) / UNITS, E.turn(*r["rot"]) * r["scale"]) for r in rows], mid, memo)
-        before += sum(len(memo[models(r["base"])[0]]) for r in rows)
+        name = hashlib.sha1("\n".join([CUT, *sorted(f"{models(r['base'])[1]} {pose_key(r)} {unseen.said(shapes[r['id']])}" for r in rows)]).encode()).hexdigest()[:16]
+        groups = E.whole([(models(r["base"])[0], np.array(r["pos"]) / UNITS, E.turn(*r["rot"]) * r["scale"], shapes[r["id"]]) for r in rows], mid, {})
+        before += sum(len(shapes[r["id"]]) for r in rows)
         after += len(groups)
         model = f"{HOME}/{name}.nif"
         if not (home / model).is_file():

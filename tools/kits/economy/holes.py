@@ -21,31 +21,39 @@ from tools.kits.economy import blocks as K
 WIDE, REACH, DEEP, SHARE, LEAST, FRONT = 100., 60., .3, .05, 12, .0005
 
 
-def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """(the uncut face each ray strikes or -1, whether the cut lets it through, metres to the uncut face). `soft` faces of the uncut are leaves,
-    `leaf` those of the cut: a leaf and a cloth show both sides."""
+def glass(uncut, cut, soft, leaf=None):
+    """Asks glances of the city before and after its cut: a function of (their eyes, their ways) that gives (the uncut face each ray strikes
+    or -1, whether the cut lets it through, metres to the uncut face). `soft` faces of the uncut are leaves, `leaf` those of the cut: a leaf
+    and a cloth show both sides."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
-    got = []
+    scenes = []
     for T in (uncut, cut):
         n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])          # of two faces back to back in one plane, the one that looks at the eye is met
-        T = T + (n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None] * FRONT)[:, None]
         s = EmbreeScene()
-        TriangleMesh(s, np.ascontiguousarray(T, "f4"))
-        got.append(s.run(np.ascontiguousarray(o, "f4"), np.ascontiguousarray(d, "f4"), output=1))
-    a, b = got
+        TriangleMesh(s, np.ascontiguousarray(T + (n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None] * FRONT)[:, None], "f4"))
+        scenes.append(s)
 
     def side(T, h, d):
         return np.einsum("ij,ij->i", np.cross(T[h, 1] - T[h, 0], T[h, 2] - T[h, 0]), d)
-    ia, ib = a["primID"].astype(int), b["primID"].astype(int)
-    ok = (ia >= 0) & (a["tfar"] < REACH * .8)
-    ok[ok] = side(uncut, ia[ok], d[ok]) < 0
-    ok &= ~soft[np.maximum(ia, 0)]
-    gone = (ib < 0) | (b["tfar"] > a["tfar"] + DEEP)
-    back = np.zeros(len(ib), bool)
-    h = ib >= 0
-    back[h] = (side(cut, ib[h], d[h]) > 0) & (True if leaf is None else ~leaf[ib[h]])
-    return np.where(ok, ia, -1), ok & (gone | (back & (b["tfar"] < a["tfar"] + DEEP))), np.where(ia >= 0, a["tfar"], np.inf)
+
+    def cast(o, d):
+        a, b = (s.run(np.ascontiguousarray(o, "f4"), np.ascontiguousarray(d, "f4"), output=1) for s in scenes)
+        ia, ib = a["primID"].astype(int), b["primID"].astype(int)
+        ok = (ia >= 0) & (a["tfar"] < REACH * .8)
+        ok[ok] = side(uncut, ia[ok], d[ok]) < 0
+        ok &= ~soft[np.maximum(ia, 0)]
+        gone = (ib < 0) | (b["tfar"] > a["tfar"] + DEEP)
+        back = np.zeros(len(ib), bool)
+        h = ib >= 0
+        back[h] = (side(cut, ib[h], d[h]) > 0) & (True if leaf is None else ~leaf[ib[h]])
+        return np.where(ok, ia, -1), ok & (gone | (back & (b["tfar"] < a["tfar"] + DEEP))), np.where(ia >= 0, a["tfar"], np.inf)
+    return cast
+
+
+def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """`glass`, asked once."""
+    return glass(uncut, cut, soft, leaf)(o, d)
 
 
 def land(at, org, mid) -> np.ndarray:
@@ -112,12 +120,12 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
         d = (d / np.linalg.norm(d, axis=2)[..., None]).reshape(-1, 3)
         o = np.repeat(e, rays, 0)
         c = np.array([*mid, 0])
-        hit, hole, far = through(np.concatenate(G) - c, np.concatenate(C) - c, o - c, d, np.concatenate(soft), np.concatenate(leaf))
+        cast = glass(np.concatenate(G) - c, np.concatenate(C) - c, np.concatenate(soft), np.concatenate(leaf))
+        hit, hole, far = cast(o - c, d)
         inside = np.repeat(indoors(far.reshape(eyes, rays)), rays)
         hit, hole = np.where(inside, -1, hit), hole & ~inside
         own = np.concatenate(own)
-        for r in wide_open(lambda oo, dd: through(np.concatenate(G) - c, np.concatenate(C) - c, oo, dd, np.concatenate(soft), np.concatenate(leaf)),
-                           o - c, d, hole, rng):
+        for r in wide_open(cast, o - c, d, hole, rng):
             open_[names[own[hit[r]]]] += 1
             where[names[own[hit[r]]]] = (o[r].round(1).tolist(), d[r].round(2).tolist())
         print(f"  {tile.tolist()}: {len(own):,} faces, {hole.sum():,} of {(hit >= 0).sum():,} through", flush=True)

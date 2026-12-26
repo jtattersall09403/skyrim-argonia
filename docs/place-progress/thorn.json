@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T14:05:59Z",
+ "at": "2026-12-26T15:02:33Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -102,9 +102,9 @@
   },
   "dressing": {
    "pct": 93,
-   "why": "54 of 58 at Skyrim's dressed share; heaviest view 1,579,502 triangles, 2,318 draws, 317 textures (Skyrim's heaviest 920,295 / 2,890 / 364): triangles over; its blocks (662,827) are being lightened by Gideon's method on a branch: 115,540 of the city's 807,975 faces nobody can see",
-   "at": "2026-12-26T14:05:59Z",
-   "since": "2026-12-26T14:05:59Z"
+   "why": "Held branch at 15:02Z: 1,579,502 triangles, 2,318 draws, 317 textures in its heaviest view; its street blocks 807,975 to 743,133 without a hole; Skyrim's heaviest 920,295 / 2,890 / 364",
+   "at": "2026-12-26T15:02:33Z",
+   "since": "2026-12-26T15:02:33Z"
   }
  }
 }

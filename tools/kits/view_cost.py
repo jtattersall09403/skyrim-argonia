@@ -111,7 +111,6 @@ class Meshes:
         self.rows = catalogue_bases({b for b in bases if b not in self.j.table})
         self.name = lru_cache(None)(self._name)
         self.cost = lru_cache(None)(self._cost)
-        self.joined = lru_cache(None)(lambda base: sum(len(s[5]) for s in joined.cut(self.j(base)[0])))
 
     def _name(self, base: str) -> str | None:
         return (self.j.table.get(base) or self.rows.get(base) or {}).get("model")
@@ -162,7 +161,7 @@ def turned(row: dict, m: dict) -> tuple[np.ndarray, float]:
 
 def things(places: list[str], root: Path = ROOT, join: bool = True):
     """(what is drawn, lamps, eyes, rows whose model is not known). A thing: (kind, name, middle, radius, triangles, materials, area of its cut-out cards)"""
-    from tools.places import joined
+    from tools.places import joined, unseen
     from tools.places.kit_blocks import DERIVED
     out, lamps, eyes, lost = [], [], [], Counter()
     for p in places:
@@ -181,11 +180,12 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
         rows = [r | {"space": "exterior"} for r in rows if r.get("kind") not in ("light", "marker") and r["id"] not in done]
         M = Meshes({r["base"] for r in rows}, {r["base"] for r in rows if joined.rests(r)})
         if join and any(r.get("kit") for r in rows):
-            for sq in joined.squares(rows + lamps, M.j).values():
+            shapes = unseen.drawn(p, ground := joined.squares(rows + lamps, M.j), M.j)
+            for sq in ground.values():
                 got = [(r, M.cost(r["base"])) for r in sq]
                 at = np.array([(*turned(r, m)[0], turned(r, m)[1]) for r, m in got])
                 lo, hi = (at[:, :3] - at[:, 3:]).min(0), (at[:, :3] + at[:, 3:]).max(0)
-                out.append(("joined dressing", "joined dressing", (lo + hi) / 2, float(np.linalg.norm(hi - lo) / 2), sum(M.joined(r["base"]) for r in sq), sorted({x for _, m in got for x in m["mats"]}), sum(m["cards"] * (r.get("scale") or 1) ** 2 for r, m in got)))
+                out.append(("joined dressing", "joined dressing", (lo + hi) / 2, float(np.linalg.norm(hi - lo) / 2), sum(len(s[5]) for r in sq for s in shapes[r["id"]]), sorted({x for _, m in got for x in m["mats"]}), sum(m["cards"] * (r.get("scale") or 1) ** 2 for r, m in got)))
                 done |= {r["id"] for r in sq}
         for r in rows:
             if r["id"] in done:

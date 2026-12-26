@@ -5,7 +5,7 @@ import numpy as np
 
 from tools.kits import view_cost as V
 from tools.kits.economy import nifs
-from tools.places import joined as J
+from tools.places import joined as J, unseen as U
 
 
 def row(i, x, **k):
@@ -32,6 +32,7 @@ def run(tmp_path, monkeypatch, refs):
     from tools.kits.economy import blocks as E
     monkeypatch.setattr(E, "as_made", lambda f: [(("clay" if "jar" in f.name else "wood", ""), f"{f.name}|0", tri, tri[:, :2].astype("f4"), tri * 0 + [0, 0, 1.], np.array([[0, 1, 2]]), np.ones((3, 4), "f4"))])
     monkeypatch.setattr(J, "cut", E.as_made)
+    monkeypatch.setattr(U, "drawn", lambda pid, ground, m: {r["id"]: E.as_made(m(r["base"])[0]) for v in ground.values() for r in v})
     ids = lambda n: "fk:" + n
     return made, *J.apply(refs, "p", ids, {(0, 0): 1}, lambda x, y: (0, 0), Models(tmp_path))
 
@@ -207,3 +208,26 @@ def test_a_plane_hides_only_what_is_whole_behind_it():
     plane = [(np.array([0., 100, 0]), np.array([50., 0, 0]), np.array([0, 0, 50.]))]
     C, R = np.array([[0, 300, 0], [0, 50, 0], [140, 300, 0], [600, 300, 0], [0, 105, 0]], float), np.array([20., 5, 20, 5, 20])
     assert V.hidden(np.zeros(3), C, R, plane).tolist() == [True, False, False, False, False]
+
+
+def test_what_no_eye_sees_of_a_joined_thing_is_not_drawn_and_a_changed_square_alone_is_looked_at_again(tmp_path, monkeypatch):
+    """A crate pushed into a greater one: the floor of each and the side that is inside it go, a fifth of Thorn's dressing in all."""
+    from tools.kits.economy import blocks as E
+    P = np.array([[x, y, z] for x in (0, 1.) for y in (0, 1.) for z in (0, 1.)])
+    I = np.array([q for a, b, c, d in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)) for q in ((a, b, c), (a, c, d))], "i4")
+    crate = [(("wood", ""), "jar.nif|0", P, P[:, :2].astype("f4"), P * 0 + [0, 0, 1.], I, np.ones((8, 4), "f4"))]
+    flat = np.array([[[-30, -30, 0], [30, -30, 0], [30, 30, 0]], [[-30, -30, 0], [30, 30, 0], [-30, 30, 0]]], "f4")
+    (tmp_path / "cache").mkdir()
+    for k, v in dict(CACHE=tmp_path / "cache", rows_of=lambda p: [], cards=lambda f: [False], earth=lambda *a: flat).items():
+        monkeypatch.setattr(E, k, v)
+    monkeypatch.setattr(U, "load", dict)
+    monkeypatch.setattr(J, "cut", lambda f: crate)
+    asked, look = [], U.Town.look
+    monkeypatch.setattr(U.Town, "look", lambda self, rows, *a: asked.append(len(rows)) or look(self, rows, *a))
+    a, b, c = row(0, 0), row(1, 60, scale=2) | {"pos": [60, -35, 0]}, row(2, 700)
+    got = U.drawn("p", {0: [a, b], 1: [c]}, Models(tmp_path))
+    gone = {k: [set(map(tuple, I)) - {tuple(int(np.abs(P - s[2][i]).sum(1).argmin()) for i in t) for t in s[5]} for s in v] for k, v in got.items()}
+    assert gone["p.0"] == [{*map(tuple, I[2:4]), *map(tuple, I[8:10])}] and gone["p.1"] == gone["p.2"] == [set(map(tuple, I[8:10]))]
+    assert asked == [2, 1]
+    U.drawn("p", {0: [a, b], 1: [c | {"pos": [700, 40, 0]}]}, Models(tmp_path))
+    assert asked == [2, 1, 1] and U.said(got["p.0"]) != U.said(got["p.1"])
