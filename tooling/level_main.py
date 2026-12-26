@@ -322,8 +322,8 @@ def refold(tree: Path, keep: dict[str, list[str]]) -> None:
 def merged(tree: Path, rows: list[dict], target: str) -> dict[str, str]:
     """Each colliding ledger whose rows .gitattributes merges by their key (merge=jsonl-id), with this tree's unlanded rows
     joined to those that landed as a commit's rebase joins them (jsonl_id_merge.py): a row marked in the main tree and not
-    committed yet stays in the file and is never in a level's way (docs/red-lessons.jsonl held the tree at 02:23Z, 02:35Z and
-    03:26Z of 26 December 2026)."""
+    committed yet stays in the file and is never in a level's way (docs/red-lessons.jsonl held the tree at 02:23Z and 02:35Z
+    of 26 December 2026)."""
     import tempfile
     got = {}
     for r in rows:
