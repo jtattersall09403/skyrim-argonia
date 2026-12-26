@@ -107,6 +107,25 @@ def settle(rows: list[dict], persons: dict, items: dict[str, dict], guards: set[
     return changed, short
 
 
+def whole_on(wearers: dict[str, dict], keys):
+    """`fits(person, item)`: the piece has both its weight meshes on that person's race and sex (farm boots 2 have none for a
+    woman's thin end); true of everything on a machine without the player's files."""
+    from tools.places import bodypair, wornmesh
+    from tools.places.assets.resolve import Resolver
+    try:
+        gear, find = wornmesh.Gear(wornmesh._plugins(set(keys))), Resolver(derived=None)
+    except FileNotFoundError:
+        return lambda who, key: True
+    known: dict = {}
+
+    def fits(who, key):
+        k = key, wearers[who]["race"], wearers[who]["female"]
+        if k not in known:
+            known[k] = not any(bodypair.missing(find, m) for m in bodypair.addon_meshes(gear, *k))
+        return known[k]
+    return fits
+
+
 def load_items(keys) -> dict[str, dict]:
     from tools.places.stock.plan import plugins_of
     from tools.places.stock.records import Records
@@ -128,7 +147,10 @@ def main(argv: list[str] | None = None) -> int:
     gear = split.item_materials()["gear"]
     items = load_items({i["item"] for r in rows for i in r["items"] if i.get("worn")} | set(gear))
     same = sames(rows, items, guards)
-    changed, short = settle(rows, P.persons, items, guards, gear, lambda who, k: k in P.items and P.tier(k) <= _cap(P, f"person {who}"))
+    from tools.places.wornmesh import people_gear
+    fits = whole_on(people_gear(o.place), gear)
+    changed, short = settle(rows, P.persons, items, guards, gear,
+                            lambda who, k: k in P.items and P.tier(k) <= _cap(P, f"person {who}") and fits(who, k))
     name = {k: r["name"] for k, r in P.folk.items()}
     for who, a, b in changed:
         print(f"  {name.get(who, who)}: {', '.join(items[k]['edid'] for k in a.values())} -> {', '.join(items[k]['edid'] for k in b.values())}")

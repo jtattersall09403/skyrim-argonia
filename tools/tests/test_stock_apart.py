@@ -44,3 +44,15 @@ def test_nothing_above_the_wearers_means(monkeypatch):
     rows = [_row("a", "shirt"), _row("b", "shirt")]
     apart.settle(rows, FOLK, ITEMS, set(), GEAR, lambda who, k: k != "smock")
     assert "smock" not in {i["item"] for i in rows[1]["items"]} and not apart.sames(rows, ITEMS, set())
+
+
+def test_a_piece_with_one_weight_mesh_for_a_woman_is_not_given_to_her(monkeypatch):
+    from tools.places import bodypair, wornmesh
+    from tools.places.assets import resolve
+    monkeypatch.setattr(wornmesh, "Gear", lambda plugins: None)
+    monkeypatch.setattr(wornmesh, "_plugins", lambda keys: keys)
+    monkeypatch.setattr(resolve, "Resolver", lambda derived: None)
+    monkeypatch.setattr(bodypair, "addon_meshes", lambda gear, key, race, female: [f"{key}_{'f' if female else 'm'}"])
+    monkeypatch.setattr(bodypair, "missing", lambda find, path: ["thin"] if path == "boots_f" else [])
+    fits = apart.whole_on({"her": {"race": "R", "female": True}, "him": {"race": "R", "female": False}}, ["boots"])
+    assert not fits("her", "boots") and fits("him", "boots") and fits("her", "shoes")
