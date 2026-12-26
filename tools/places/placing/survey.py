@@ -26,6 +26,7 @@ STEP = 0.30          # a person steps up or down this much: what joins two surfa
 SHIN, HIP = 0.25, 0.9   # a spot is stood at when nothing of the fabric is in this band over it
 REACH = 2.5          # how far up head room is read
 WIDE = 0.3           # a floor has somewhere this far from its every edge (0.6 m across)
+TREAD = 0.15         # out of doors: a street that climbs is all broad treads, and a pot stands on one beside its wall
 POCKET = 6.0         # m2: floor this small and shut off from all the walked air (under a closed stair) is a hollow of the fabric
 FLAT = 0.03          # a run of wall is one face while it stays this near its line
 
@@ -150,7 +151,8 @@ class Survey:
     """A room's fabric surveyed. `render` the fabric's drawn triangles, `collision` its solid ones where it has
     them, `marks` {name: [x, y, z]} the spots its people stand at (arrivals, the kit's stations)."""
 
-    def __init__(self, render: np.ndarray, collision: np.ndarray | None = None, marks: dict | None = None):
+    def __init__(self, render: np.ndarray, collision: np.ndarray | None = None, marks: dict | None = None, wide: float = WIDE):
+        self.wide = wide
         self.render = np.asarray(render, "f").reshape(-1, 3, 3)
         self.collision = None if collision is None or not len(collision) else np.asarray(collision, "f").reshape(-1, 3, 3)
         self.marks = {k: [float(x) for x in v[:3]] for k, v in (marks or {}).items()}
@@ -326,7 +328,7 @@ class Survey:
             lo2, hi2 = ij.min(0), ij.max(0)
             mask = np.zeros(tuple(hi2 - lo2 + 3), bool)
             mask[ij[st, 0] - lo2[0] + 1, ij[st, 1] - lo2[1] + 1] = True
-            wide = bool(st.any()) and float(ndimage.distance_transform_edt(mask).max()) * CELL >= WIDE
+            wide = bool(st.any()) and float(ndimage.distance_transform_edt(mask).max()) * CELL >= self.wide
             lv = float(np.median(zz))
             if not is_reached:
                 o = outside(lv)

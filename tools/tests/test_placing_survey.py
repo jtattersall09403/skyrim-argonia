@@ -121,3 +121,12 @@ def test_a_part_behind_a_shut_door_is_floor_from_the_spot_inside_that_door():
         sv = Space(synthetic(shell, marks={"arrival": [-3.0, 0.0, 0.0]}, programme=said)).survey
         kinds.append([s.reached for s in sv.surfaces if s.z < 1.0 and sv.centre(s.ij)[:, 0].min() > 0.0 and s.area > 2.0])
     assert not any(kinds[0]) and all(k and all(k) for k in kinds[1:]), kinds
+
+
+def test_a_street_that_climbs_is_floor_on_each_broad_tread():
+    # treads 0.45 deep, each a step up: a room's stair, where nothing stands, and out of doors the street itself
+    from tools.places.placing.survey import TREAD, Survey
+    stair = np.concatenate([box(-2.0, 0.45 * n, -1.0, 2.0, 0.45 * (n + 1), 0.17 * n) for n in range(8)])
+    marks = {"arrival": [0.0, 1.0, 0.34]}
+    assert not [s for s in Survey(stair, None, marks).surfaces if s.kind == "floor"]
+    assert len([s for s in Survey(stair, None, marks, wide=TREAD).surfaces if s.kind == "floor"]) == 8

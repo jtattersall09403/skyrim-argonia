@@ -741,12 +741,12 @@ def read(sc: Scene):
 
     from . import drafted
     from .space import Space
-    from .survey import CELL, Survey
-    sv = sc.store.read("survey")
+    from .survey import CELL, TREAD, Survey
+    sv = sc.store.read("survey-treads2")
     if sv is None:
-        sv = Survey(sc.fabric, None, sc.marks)
+        sv = Survey(sc.fabric, None, sc.marks, wide=TREAD)
         rays, sv.rays = sv.rays, None
-        sc.store.write("survey", sv)
+        sc.store.write("survey-treads2", sv)
         sv.rays = rays
     else:
         sv.rays = Rays(sc.fabric)

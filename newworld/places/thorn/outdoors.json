@@ -30,8 +30,8 @@
    "growth": {
     "climb": 1.3,
     "foot": 1.0,
-    "trees": 3.0,
-    "bank": 8,
+    "trees": 8.0,
+    "bank": 30,
     "why": "the earth beside the paving is nobody's garden, and the delta grows it over"
    }
   },

@@ -393,8 +393,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     fell: dict = {}
     if not out_:
         up = {r["id"] for r in rows if r["result"] == PLACED}
-        gone = {str(i).split(".")[-1] for i in without}
-        stand = [r for r in _rows(place, room, session) if r["id"].split(".")[-1] not in gone]
+        stand = _standing(place, room, session, without)
         lit = {k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}
         dark = lamps.too_lit(lit, by_raw, stand)
         for r in rows:
@@ -413,7 +412,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     else:            # the city's rows about what hangs here: what it hangs from is one of them
         up = {r["id"]: refs[r["id"]] for r in rows if r["result"] == PLACED and refs.get(r["id"], {}).get("base") in hung.hanging()}
         others = [v for k, v in refs.items() if k not in up and k in {r["id"] for r in rows if r["result"] == PLACED}]
-        down = hung.let_down(up, [*out_.refs.values(), *others]) if up else {}
+        down = hung.let_down(up, [*_standing(place, room, session, without), *others]) if up else {}
         for r in rows:
             if r["id"] in down:
                 r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", down[r["id"]]).to_json()])
@@ -505,6 +504,12 @@ def _rows(place: str, room: str, session) -> list:
     """Every row of the room as it stands."""
     refs = scene.look_of(place, room, session).refs
     return [r for r in (refs.values() if isinstance(refs, dict) else refs) if r.get("space", room) == room]
+
+
+def _standing(place: str, room: str, session, without) -> list:
+    """The rows of the room, or of the open ground, that stay when this run's own earlier ones go."""
+    gone = {str(i).split(".")[-1] for i in without}
+    return [r for r in _rows(place, room, session) if r["id"].split(".")[-1] not in gone]
 
 
 def _old(place: str, room: str, session, ids: set, owner: str, replaces=()) -> list:

@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T06:23:16Z",
+ "at": "2026-12-26T07:02:04Z",
  "by": "a95e9752acf36737c",
  "items": {
   "outside": {
@@ -17,9 +17,9 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "stands: 87 of 87; three rooms with a thing through a wall being placed again",
-   "at": "2026-12-26T05:41:15Z",
-   "since": "2026-12-26T05:41:15Z"
+   "why": "stands: every room at the figure; the last placed again being checked before they land",
+   "at": "2026-12-26T06:57:41Z",
+   "since": "2026-12-26T06:57:41Z"
   },
   "people": {
    "pct": 99,
@@ -82,10 +82,10 @@
    "since": "2026-12-26T00:14:55Z"
   },
   "doors": {
-   "pct": 100,
-   "why": "every door paired; Canal11's way out set clear of the kerb, to be read back in the next build",
-   "at": "2026-12-26T00:14:55Z",
-   "since": "2026-12-26T00:14:55Z"
+   "pct": 99,
+   "why": "four arrivals to turn after the last street run",
+   "at": "2026-12-26T07:02:04Z",
+   "since": "2026-12-26T07:02:04Z"
   },
   "life": {
    "pct": 90,
@@ -101,9 +101,9 @@
   },
   "dressing": {
    "pct": 81,
-   "why": "47 of 58 streets and spaces at Skyrim's figure, measured on the written rows 06:28Z",
-   "at": "2026-12-26T06:23:16Z",
-   "since": "2026-12-26T06:23:16Z"
+   "why": "47 of 58 written; stairs' treads now read as floor, the last eleven being laid again",
+   "at": "2026-12-26T07:02:04Z",
+   "since": "2026-12-26T07:02:04Z"
   }
  }
 }
