@@ -7608,21 +7608,6 @@
    ]
   },
   {
-   "ref": "LAYC7336C3C4BPLACE",
-   "space": "Canal04Return1",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "thorn.household.Canal04Return1",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.MK61GWQBJ1EZ1SCXW6RV1D0B1J"
-   ]
-  },
-  {
    "ref": "LAY5D0DB84B20PLACE",
    "space": "Canal04Return1_1",
    "kind": "urn",
@@ -7635,21 +7620,6 @@
    "cites": [
     "fill:words",
     "person:thorn.4X2QW635RSNE5QQ95NMPCB22NV"
-   ]
-  },
-  {
-   "ref": "LAY7561DB2C3CPLACE",
-   "space": "Canal04_1",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "thorn.household.Canal04",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.9WV59VNMFY5SR0Y6WZSZHYC6RK"
    ]
   },
   {
