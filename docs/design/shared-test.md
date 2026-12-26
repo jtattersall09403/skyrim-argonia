@@ -89,7 +89,7 @@ The C# tool is built once per content of its sources and found by `tools/Argonia
    whose new files it must see. Declare the narrowest input that reaches the output: never a whole folder of places
    or a whole table when the step reads a part. Where it reads a part of a file (a place's people in its plan), give
    the tool an `inputs` command that prints a digest of that part and key on its output, as `faces inputs` does;
-   docs/design/staleness.md lists every key with its granularity.
+   docs/design/staleness.md says what is ever written or checked again.
 3. Give it a test that changes one input and sees the step run, and changes nothing and sees it kept
    (`tooling/tests/test_steps.py` is the pattern).
 4. Replay it on a scratch tree, never on main's stamps: `python3 tooling/shared_test_replay.py setup <dir>`, then

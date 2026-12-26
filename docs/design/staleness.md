@@ -10,7 +10,7 @@ stored, the tables and pages are made from them, and the checks look. Nothing el
 | What | Its record | Changed only by | The check that fails anything else |
 |---|---|---|---|
 | The world: hills, ground, roads, plants, creatures, paint, mist, walking mesh, small dressing | each cell and each road, `tools/newworld/built.py`; `newworld/sources/built_world.json` | `tools/newworld/edit.sh` ([world-build](../../.claude/skills/world-build/SKILL.md)) | `tools/newworld/edit.sh check` |
-| A place: its things, rooms, streets, people, walking meshes, collision, street blocks, its kit as taken in | each part, `tools/places/built.py`; `newworld/built/places/<place>.json` | `python -m tools.places built edit` ([place-change](../../.claude/skills/place-change/SKILL.md)) | `python -m tools.places built check` |
+| A place: its things, rooms, streets, people, walking meshes, collision, street blocks, its kit as taken in | each part, `tools/places/built.py`; `newworld/built/places/<place>.json`, its kit's models `newworld/built/models/`, the kit's last export `newworld/built/exports/` | `python -m tools.places thing` (one thing with all that belongs to it), `furnish --things` (things of a list), `built edit` for a change made in the files ([place-change](../../.claude/skills/place-change/SKILL.md)) | `python -m tools.places built check` |
 | A person's face | each face, `tools/places/faces.py` | an edit of that person; `faces edit` | `python -m tools.places.faces check` |
 | The far landscape | each tile and file, `tools/newworld/world/farland.py` | `infra/gpu-box/lod.sh edit` ([world-lod](../../.claude/skills/world-lod/SKILL.md)) | `lod.sh check-made` |
 

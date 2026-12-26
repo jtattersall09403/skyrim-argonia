@@ -792,7 +792,7 @@ def check_drafts(ctx, R: Report, only=None):
         if not d["check_newer"] and d.get("check_owed"):
             # the place's own files are as checked; only code or shared records moved: owed, cleared by one command
             R.owe("draft", "the built check is owed a refresh", pid,
-                  f"{d.get('check_why')}; clear it with `python -m tools.places refresh`", f"out/places/shards/{pid}/check.json")
+                  f"{d.get('check_why')}; clear it with `python -m tools.places verify`", f"out/places/shards/{pid}/check.json")
         elif not d["check_newer"]:
             R.owe("draft", "the built check is stale against the draft", pid, d.get("check_why") or "a file the build or checks read changed",
                   f"out/places/shards/{pid}/check.json")
