@@ -160,6 +160,8 @@ def forget() -> int:
         m._in_world.cache_clear()
     if (m := sys.modules.get("tools.places.shape")) is not None:
         getattr(m.posed, "just", {}).clear()
+    if (m := sys.modules.get("tools.places.use_space")) is not None and hasattr(m._others, "last"):
+        m._others.last[:] = None, None, 0, []
     gc.collect()
     with contextlib.suppress(OSError, AttributeError):      # what was freed goes back to the machine: a quarter of a gigabyte a room
         ctypes.CDLL(None).malloc_trim(0)

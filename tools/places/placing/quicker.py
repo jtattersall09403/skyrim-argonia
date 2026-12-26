@@ -16,7 +16,7 @@ import numpy as np
 from . import fast
 
 FROM = {"Boxes.inside": "5f500f33", "Thing.world": "a119cf72", "Thing.layers": "498e9070", "Thing.half": "673489bf", "Thing.middle": "d51d3220",
-        "Drawn.__init__": "c50b8f28", "Drawn.cast": "a42f63df"}      # sha1 of each as the kit has it
+        "Drawn.__init__": "c50b8f28", "Drawn.cast": "a42f63df", "Floors.maps": "a83b9d29", "Floors.at": "20d6f574"}      # sha1 of each as the kit has it
 
 
 def same(cls, name: str) -> bool:
@@ -108,16 +108,63 @@ def quicken(m):
     return m
 
 
+def quicken_check(m):
+    """The kit's check.py module, quicker: which parts of a storey hang together, read once for each state of its floor. Where a way is
+    shut, the check asks it again with each thing of the room taken away in turn, and each time all storeys but one are as they were."""
+    F = getattr(m, "Floors", None)
+    if F is None or not all(same(F, n) for n in ("maps", "at")):
+        return m
+    from scipy import ndimage as ndi
+    find = F.at
+
+    def parts(free):
+        out = [np.zeros(free.shape, np.int32) for _ in range(3)]
+        x, y = np.flatnonzero(free.any(1)), np.flatnonzero(free.any(0))
+        if len(x):
+            on = np.s_[x[0]:x[-1] + 1, y[0]:y[-1] + 1]         # past the open floor all is shut, and the nearest of it is hard by
+            far = ndi.distance_transform_edt(np.pad(free[on], 1))[1:-1, 1:-1] * m.CELL
+            for lab, w in zip(out, (m.WIDE, m.WALK, m.SLIM)):
+                lab[on] = ndi.label(far >= w)[0]
+        return out
+
+    def maps(self, things):
+        known, out = self.__dict__.setdefault("_parts", {}), []
+        for q, bare in zip(self.z, self.bare):
+            free = bare.copy()
+            for t in things:
+                i = self.under(t, q, free.shape)
+                free[i[:, 0], i[:, 1]] = False
+            key = free.shape, np.packbits(free).tobytes()
+            if key not in known:
+                known[key] = parts(free)
+            out.append(list(known[key]))
+        return out
+
+    def at(self, lab, p, r=.45):
+        known = self.__dict__.setdefault("_at", {})
+        key = id(lab), float(p[0]), float(p[1]), float(r)
+        if key not in known:
+            known[key] = lab, find(self, lab, p, r)            # the map is held, so no other is ever at its address
+        return known[key][1]
+    F.maps, F.at = maps, at
+    return m
+
+
 def look_kept() -> None:
     """The look's own readings asked thousands of times a room, answered from what was read, in this process alone: the look's
     files are read whole by every place's draft check, so they stay as they are."""
     from functools import lru_cache
 
-    from tools.places import shape
+    from tools.places import interiors, shape, use_space
     from tools.places.look import geom
     if hasattr(shape.posed, "just"):
         return
-    geom._in_world = lru_cache(maxsize=24)(geom._in_world.__wrapped__)      # a room has more than its six great pieces
+
+    @lru_cache(maxsize=24)                      # a room has more than its six great pieces
+    def in_world(model: str, m: bytes):         # and its shell is put in the world once for the look and for the room's judge
+        t = interiors._solid_tris({"model": model, "m": np.frombuffer(m).reshape(4, 4)})
+        return None if t is None else (t, t.min(1).T.copy(), t.max(1).T.copy())
+    geom._in_world = in_world
     whole, just = shape.posed, {}
 
     def posed(p):
@@ -129,3 +176,12 @@ def look_kept() -> None:
         return got
     posed.just = just
     shape.posed = posed
+    beside, last = use_space._others, [None, None, 0, []]
+
+    def others(p, pieces):
+        """What stands about a piece, found once for the three things asked of it: its use, its ways in, the floor under it."""
+        if last[0] is not p or last[1] is not pieces or last[2] != len(pieces):
+            last[:] = p, pieces, len(pieces), list(beside(p, pieces))
+        return iter(last[3])
+    others.last = last
+    use_space._others = others

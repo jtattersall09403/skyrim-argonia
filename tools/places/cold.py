@@ -123,9 +123,10 @@ class Cold(Mapping):
 
 
 def stat_of(*files: Path) -> list:
-    """What a file is known by without reading it: its name, size and time."""
+    """What a file is known by without reading it: its name, size and time. A worktree's link to the main tree's file is that file:
+    each lane made a table of its own of the one catalogue."""
     out = []
-    for f in files:
+    for f in map(Path, map(os.path.realpath, files)):
         try:
             st = f.stat()
             out.append((str(f), st.st_size, st.st_mtime_ns))

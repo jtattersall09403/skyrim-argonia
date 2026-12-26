@@ -41,7 +41,7 @@
   "version": 1,
   "why": "1: a place's outside walking mesh is kept by this version from 2026-12-25, never by the code that ran (Thorn's and the mine's made again to the same mesh, 454 s and 466 s). `made_by` is the code that makes it; when it moves, `python3 -m tools.places.meshcode bump|same \"<why>\"`",
   "code": [],
-  "same": "still.py makes one more kind of water model (a shaped sheet); no mesh of a held piece reads it",
+  "same": "cold.stat_of knows a link's file by where it leads: a kept table's key alone, the same rows in it",
   "made_by": {
    "tools/navmesh/ArgoniaNav/*.cs*": "30724c8bf56d",
    "tools/navmesh/__main__.py": "a9afd6189c35",
@@ -76,7 +76,7 @@
    "tools/places/assets/resolve.py": "e23392e0072e",
    "tools/places/build.py": "209a8d051e93",
    "tools/places/carrynav.py": "2705b36ef38d",
-   "tools/places/cold.py": "98e54c8b0336",
+   "tools/places/cold.py": "64dad31c1d6c",
    "tools/places/hist_states.py": "49ccadb84016",
    "tools/places/shut_in.py": "1d387b1e8a42",
    "tools/places/walknav.py": "faa440386b5f"

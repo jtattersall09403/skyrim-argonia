@@ -160,7 +160,7 @@ def shape(model: str):
 
 def pieces(refs: list, cat: dict, is_shell) -> tuple[np.ndarray, list]:
     """(the shell's triangles, [what stands in it]) in metres. `refs`: (base, pos, rot, scale, row)."""
-    from tools.places import xform
+    from tools.places import interiors, xform
     shell, stands = [], []
     for base, pos, rot, scale, row in refs:
         b = cat.get(base) or {}
@@ -176,7 +176,7 @@ def pieces(refs: list, cat: dict, is_shell) -> tuple[np.ndarray, list]:
         if t is None or not len(t):
             continue
         M = np.asarray(xform.matrix(list(pos), list(rot), scale), float)
-        w = (np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]).reshape(-1, 3, 3) / UNITS
+        w = (interiors._world_tris(t, M) if len(t) < 20_000 else interiors._solid_tris({"model": model, "m": M})) / UNITS       # the judge has just put the shell there
         if is_shell(b, row):
             shell.append(w)
         elif kind != "door":

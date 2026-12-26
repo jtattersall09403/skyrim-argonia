@@ -58,6 +58,7 @@ def kit_check(folder: Path, record: dict, furnish: dict, solids: list, pieces: d
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         quicker.quicken(sys.modules[m.Boxes.__module__])
+        quicker.quicken_check(m)
         his = copy.deepcopy(furnish)
         faults = m.check(copy.deepcopy(record), his, solids, dict(pieces=pieces, digest=furnish.get("table")), **({} if drawn is None or "drawn" not in m.check.__code__.co_varnames else {"drawn": drawn}))[0]
     finally:
