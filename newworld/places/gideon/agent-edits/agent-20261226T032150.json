@@ -1,0 +1,14 @@
+{
+ "save_id": "agent-20261226T032150",
+ "place_id": "gideon",
+ "name": "The scriptorium passage's two watering jars open, as their stock says",
+ "at": "2026-12-26T03:21:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"LAY42F78A15A1PLACE","call":"fault","before":{"id":"LAY42F78A15A1PLACE","base":"ArgoniaOwn.esp:0F004B","kind":"static","pos":[-243260.9,2056.09,175.16],"rot":[0.0,0.0,0.00114],"scale":1.0,"layer":"place","flags":[],"layout":"scriptorium passage","seat":{"mode":"free","dz":0.0},"why":"with clayurns","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T03:21:50Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY42F78A15A1PLACE","base":"ArgoniaOwn.esp:0F005A","kind":"container","pos":[-243260.9,2056.09,175.16],"rot":[0.0,0.0,0.00114],"scale":1.0,"layer":"place","flags":[],"layout":"scriptorium passage","seat":{"mode":"free","dz":0.0},"why":"with clayurns","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T03:21:50Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAY9D550CF77APLACE","call":"fault","before":{"id":"LAY9D550CF77APLACE","base":"ArgoniaOwn.esp:0F004F","kind":"static","pos":[-243310.67,2051.95,175.24],"rot":[0.0,0.0,0.00114],"scale":1.0,"layer":"place","flags":[],"layout":"scriptorium passage","seat":{"mode":"free","dz":0.0},"why":"the garden is watered from these","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T03:21:50Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY9D550CF77APLACE","base":"ArgoniaOwn.esp:0F005A","kind":"container","pos":[-243310.67,2051.95,175.24],"rot":[0.0,0.0,0.00114],"scale":1.0,"layer":"place","flags":[],"layout":"scriptorium passage","seat":{"mode":"free","dz":0.0},"why":"the garden is watered from these","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T03:21:50Z"}
+ ]
+}
