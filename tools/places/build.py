@@ -2750,6 +2750,31 @@ def carried_navmesh(mine: list[dict], given: dict, ways=()) -> dict:
     return st
 
 
+@functools.lru_cache(maxsize=1)
+def beds_since_the_mesh() -> dict[tuple[int, int], str]:
+    """{cell: a digest of the ground its mesh was made on} for each cell whose ground was patched since the world's walking mesh was
+    made (a road's bed): there alone does what joined_ground stands on differ from the world file."""
+    from tools.navmesh import world
+    land = world.Land.load(WORLD_DIR)
+    f = WORLD_DIR / world.PATCHED / "manifest.json"
+    if not f.exists():
+        return {}
+    now, then, g, out = land.finished(), land.standing(), land.grid, {}
+    for cx, cy in json.loads(f.read_text())["cells"]:
+        (north, south), (west, east) = g.cell_rows(cy), g.cell_cols(cx)
+        was = then[north:south + 1, west:east + 1]
+        if not np.array_equal(was, now[north:south + 1, west:east + 1]):
+            out[cx, cy] = hashlib.sha256(was.tobytes()).hexdigest()[:16]
+    return out
+
+
+def beds_beside(touched: set) -> list:
+    """Those of them a place's mesh reaches past its own first ring: a place with none is made as it was before them."""
+    far = NAV_RING + 4
+    return sorted([*c, d] for c, d in beds_since_the_mesh().items()
+                  if 1 < min((max(abs(c[0] - x), abs(c[1] - y)) for x, y in touched), default=far + 1) <= far)
+
+
 def kept_exterior_navmesh(pid: str, touched: set, objects, patched: dict, polylines, work: Path, cleared, walk, shut,
                           ways, given: dict | None) -> tuple[list[dict], dict]:
     """The outdoor walking mesh of one place, kept by the content of what it was given and every file it read (rowcache): a
@@ -2762,8 +2787,8 @@ def kept_exterior_navmesh(pid: str, touched: set, objects, patched: dict, polyli
                                                   walk, shut),
         args=[sorted(touched), objects, sorted(patched.items()), polylines, cleared,
               srcnav.carry_key(given) if given is not None else False,
-              ways, walk, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=work,
-        code=MESH_STEP if given is None else None)     # a mesh the generator makes alone, by its declared version
+              ways, walk, file_sha(WORLD_ESM), *([shut] if shut is not None else []), *(["beds", b] if (b := beds_beside(touched)) else [])],
+        pickled=True, work=work, code=MESH_STEP if given is None else None)     # a mesh the generator makes alone, by its declared version
 
 
 def shipped_differ(ship: set, differ: set) -> set:

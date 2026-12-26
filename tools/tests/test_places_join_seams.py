@@ -142,3 +142,9 @@ def test_past_its_first_ring_a_place_is_meshed_on_the_ground_the_worlds_own_mesh
     at = lambda gx, gy: h[5 * 32 + 32 - gy, gx]      # noqa: E731
     assert at(40, 40) == 24 and at(50, 40) == 96 and at(96, 96) == 96      # its own land, its cell, its first ring's far edge
     assert at(97, 50) == 88 and at(50, 97) == 88                           # past the ring: the world's
+
+
+def test_only_a_place_near_a_road_bed_laid_since_has_its_mesh_made_again(monkeypatch):
+    monkeypatch.setattr(B, "beds_since_the_mesh", lambda: {(5, 0): "a", (0, 1): "b", (60, 0): "c"})
+    assert B.beds_beside({(0, 0)}) == [[5, 0, "a"]]      # (0, 1) is the place's own ring, (60, 0) is out of reach
+    assert B.beds_beside({(200, 200)}) == [] and B.beds_beside(set()) == []
