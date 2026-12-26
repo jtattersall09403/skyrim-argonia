@@ -57,6 +57,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-look`: The drafter's eyes and hands in the studio's own 3D scene, outside and inside a room.
 - `place-check`: Verify a drafted place once at the end.
 - `place-walk`: The agent's walk of a drafted place in the game, walked in a walk session the owner has asked for, after a full update of the play machine, the loop that cures what only the game shows.
+- `walk-film`: The film of a walk session and the owner's showcase: recorded, captioned, cut and checked.
 - `place-people`: Give every person of one drafted place of the new world a light identity.
 - `place-stock`: Stock one place of the new world (a city, a village, a camp, a ruin, a wreck) with what is in it.
 - `place-change`: Change a drafted place narrowly.

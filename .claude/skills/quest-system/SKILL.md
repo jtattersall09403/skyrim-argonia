@@ -1,6 +1,6 @@
 ---
 name: quest-system
-description: The map of Argonia's quest skills. What a quest of ours is (the ceiling, the one quest form, who can die, markers, truth of the built world), the order of work from a story line to the owner's walk check with the skill for each step, who writes what, how review rounds converge, how lines are written once and how the skills learn. Read it first, before writing, reviewing, playtesting or building any story line or quest.
+description: The map of Argonia's quest skills. What a quest of ours is (the ceiling, the one quest form, who can die, markers, truth of the built world), the order of work from a story line to the built quest on the play machine with the skill for each step, who writes what, how review rounds converge, how lines are written once and how the skills learn. Read it first, before writing, reviewing, playtesting or building any story line or quest.
 ---
 
 # The quest system
@@ -109,7 +109,7 @@ every landing.
 | 5 | The quest's dialogue and journal text, written once from the briefs | [dialogue-write](../dialogue-write/SKILL.md), one `dialogue-writer` per person | lines in `story/data/quest_lines/`; the writer's own checks (section 6: a row per topic, intent delivered yes) and the code checks at zero |
 | 6 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
 | 7 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
-| 8 | Deploy; the agent's walk, in a walk session the owner has asked for; to the owner only what an agent cannot judge | quest-build sections 6 to 8 | deployed when no stream is live; a walk sheet; an owner check posted |
+| 8 | Onto the play machine with the next full update; the agent's walk of a new shape, in a walk session the owner has asked for; to the owner only what an agent cannot judge | quest-build sections 6 to 8 | on the play machine at the next full update; a walk sheet; an owner check only where something is his to judge |
 
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 8 are the same.
 - **A whole line** runs step 1 once, then steps 2 to 7 per quest in the line's order, so each later quest is played

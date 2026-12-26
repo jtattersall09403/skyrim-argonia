@@ -1,12 +1,12 @@
 ---
 name: quest-build
-description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check; the built quests reach the play machine with the next full update. Use once a quest's lines are written (dialogue-write, its writers' own checks passed) and its designed record has passed a paper playtest, and whenever a record that is already built changes.
+description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, walk a new shape by an agent, hand the lead what only the owner can judge; the built quests reach the play machine with the next full update. Use once a quest's lines are written (dialogue-write, its writers' own checks passed) and its designed record has passed a paper playtest, and whenever a record that is already built changes.
 ---
 
 # Building quests into the game
 
 Before this: the quest's lines written by [dialogue-write](../dialogue-write/SKILL.md), its writers' own checks passed (section 6). After this: quest-playtest on the built
-plugin, then the owner's walk. The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
+plugin, then the agent's walk of a new shape (section 7). The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
 [quest-form](../../../docs/design/quest-form.md) "How a form becomes records". No quest has a builder or a script of
 its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. A change to the builder
 (`tools/ArgoniaPlugin/QuestForm*.cs`), to a proving-ground station or the recorder's file grammar, or to a place's
@@ -175,9 +175,9 @@ explain.
    After a station's walk, `python3 -m tools.questform proven --record <logs>` as before. Commit `proven.json`.
 3. **For each FAIL**, read its first mismatch and every check of that step in the log, and fix the block at its
    source: the builder, a generic script or the form's rules. Never fix it in the station. Then run
-   `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. Post the one
-   station to walk again on a new game.
-4. Repeat until it passes. Then the quests built on that block are walked as usual (sections 7 and 8).
+   `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. The one
+   station is walked again on a new game, in a walk session (section 7).
+4. Repeat until it passes. Then the quests built on that block are walked as usual (section 7).
 
 ## 5. Play the built quest
 
@@ -263,17 +263,15 @@ thing within the player's reach of a standing point and seen from there (`reach`
 switch-on`), the theft trigger's script and rows are read back (`matches its design`), and a step asks for the very
 spell or item the player was given (`same-thing`, the form check of the set).
 
-## 8. The owner's walk check
+## 8. What goes to the owner
 
-Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead, who
-posts it on the owner's issue it comes from (`tooling/owner_inbox.py --post check --on N`). In plain English, assuming no context: whether a new game is needed, where to
-go (the place by the name the game shows), whom to talk to and what to do, what passing looks like (the line, the
-journal entry, the marker on the map and over the target, every quoted word copied from the read-back forms), and how to
-reply. The walk is real quests only, the fewest that prove what was built: compute from the compiled forms which of
-the generic scripts' operations, triggers and conditions each step makes run, choose the shortest walk that runs
-every operation any quest uses at least once (a console `coc` to a cell or `setstage` to reach a far step), and end
-the section with a two-column table, operation and the step that proves it, listing the operations no quest uses.
-The rest rests on the read-back, the comparison and the paper runs.
+Only what an agent cannot judge goes to him: how it feels to play, sound balance, taste. Whether the quest works is
+the agent's walk (section 7) and, for a proven shape, its blocks; none of it is asked of him. Where a quest has such a
+point, add it to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead with
+the issue it comes from, who posts it (`tooling/owner_inbox.py --post check --on N`). In plain English, assuming no
+context: that it is something an agent cannot judge; whether a new game is needed; where to go (the place by the name
+the game shows), whom to talk to and what to do; what to judge (every quoted word copied from the read-back forms); and
+how to reply. A quest with no such point sends him nothing.
 
 ## Finishing a change
 

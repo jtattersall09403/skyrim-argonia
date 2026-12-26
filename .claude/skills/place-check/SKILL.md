@@ -144,12 +144,10 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    `interiors <place> check` and `interiors <place> alike`: every room's faults of the hands mended (floaters,
    bleeders, lone things, ruled rows, scale, rugs straddled, books, hangings, kit pieces off the grid) and no copies;
    a room `over_refs` thinned or its excess accepted with a reason.
-10. The walk-through, required of every place, run as a loop that runs down:
-    a. One FULL walk: `look <place> playwalk` (one tour past every door, stall, station, Hist and quest spot) and
-       `playwalk --rooms` (every room reached). Read the tables' faults first, then the tour's strips and the map; a
-       room's strip is opened only for a fault its table names. Open a look at full size only where a strip or a table
-       shows something doubtful, and outside at each door, stair, bridge end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one about how the
-       place is built, furnished or dressed that the 90 per cent bar (`place-system`) does not cure is written under "left at 90"; any other is fixed.
+10. The walk-through, required of every place, a loop that runs down:
+    a. Take and read the looks as `place-look`, The hand-over look, says. Write every issue down in `STATE.md`: what,
+       where, the look that shows it; one about how the place is built, furnished or dressed that the 90 per cent bar
+       (`place-system`) does not cure is written under "left at 90"; any other is fixed.
     b. Fix the issues the bar cures. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
        changed since the last walk), or `playwalk <from> <to>` for one leg, `at --stand` for one view, or `stills` for several on one sheet (`place-look`, Many stills and one sheet). Read
        those. A cure that did not take is fixed and its view recaptured.
@@ -160,8 +158,6 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     d. Done when the loop is closed that way. An issue that has not moved after several rounds is not chased
        further: it goes under "For the owner" in `STATE.md` in plain English, with where it stands and the look
        that shows it.
-    Then `look <place> survey` and
-    `look <place> survey --all` (every unit, one call), each tile read. No capture set is made for the owner: he looks in the studio.
 11. The promises check is green: `python -m tools.places promises <place_id> --check` passes (the game files' `promises`
     check runs the same): every gathered sentence of the record, its people and its quests has a row, every built row
     its evidence in the place files, every quest state its `states.jsonl` row with its key refs. Look at each state
@@ -169,32 +165,19 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     how the player is told: the objective's text and target, a map marker, or the line that names it.
 12. A place on a source an earlier place uses: `look <place> versus <other>`, the sheet read whole; say what tells
     the two apart.
-13. Commit `newworld/places/<place_id>/` and the record change by path. The final build and check come after the
-    LAST edit of any kind to the place's files, by `finish` once more: `check` ends with whether the built check is current against them,
-    and `python3 -m tools.places handover <place_id>` says it again before returning (exit 1 when not, and the
-    consistency stage would refuse the landing). For a stocked place, `handover` also needs `python -m tools.places
-    stock reach <place_id>` to flag no row (material reach, region, place class, trade kit; `place-stock`, section 4).
-    `handover` also needs the place's time log to have its phase markers (`place-lane`, The time log), no blocker
-    owed in a road or walk without its reason (`place-streets`), and no note the owner submitted still open past its
-    answer time (`place-change`). A check stands for the files it was built from, by content: one another tree
-    built from identical files counts. Before landing, the lane check judges the rows the change made
-    (`tooling/check_my_place.sh <place_id>`, the same command a place agent runs after each hand change; place-change,
-    Finishing a change): every `FAIL` it prints is mended, a finding marked main's is left to the change that made it.
-    A place's first landing, and one that takes in a world cell it did not carry, runs the whole `draft check` of step 1 in
-    `make land`, written with the places that share its cells or whose walking mesh or ground joins its own: have it PASS on the
-    committed files first, since a cell two places both change stops every place's write once on main. `make land` judges
-    what the branch changed (`python -m tools.places.draft.whole <place_id>` asks the same): a line that starts `main's:` is
-    a finding main has too, or a neighbour whose own build fails on main: leave it to its owner and land. `build failed: its
-    neighbour <place>` is this branch's rows breaking that neighbour: mend them. A broken link written by a neighbour's own
-    record is printed as `written by another place's records` and never counts against this place. `make land` also asks the build's own
-    questions of a changed place's stock (`python -m tools.places.stock.rules --stops origin/main <place_id>`, seconds): each
-    row's owner is one the build knows, and its chest stands there and opens. Ask it before landing whenever a chest, a table
-    laid with goods, a person or a stock row changed.
-    The place's game files and its built checks run after landing, in the shared test, which cards a red back to the
-    lane that made it; `tooling/check_my_place.sh <place_id> --whole` (under job_guard) makes and checks them in the
-    worktree, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6 when shared build
-    or check code changed) and printing the table the game files are judged on; every row must be ok before handover.
-    The place goes to `place-people`.
+13. Close the place:
+    a. Commit `newworld/places/<place_id>/` and the record change by path.
+    b. The final build and check come after the LAST edit of any kind to the place's files, by `finish` once more:
+       `check` ends with whether the built check is current against them. A check stands for the files it was built
+       from, by content: one another tree built from identical files counts.
+    c. `tooling/check_my_place.sh <place_id> --whole` (`place-lane`, Build and check your own place): every row ok.
+    d. `python3 -m tools.places handover <place_id>` says the built check is current before returning (exit 1 when
+       not, and the consistency stage would refuse the landing). It also asks for: for a stocked place, `python -m
+       tools.places stock reach <place_id>` flagging no row (material reach, region, place class, trade kit;
+       `place-stock`, section 4); the time log's phase markers (`place-lane`, The time log); no blocker owed in a road
+       or walk without its reason (`place-streets`); and no note the owner submitted still open past its answer time
+       (`place-change`).
+    e. Land it (`place-lane`, Land it). The place then goes to `place-people`.
 14. The walk in the game is no step of this check and hand-over does not wait on it: when and what is walked is
     `place-walk`'s (The loop). A fault it sends back is mended by the table below.
 

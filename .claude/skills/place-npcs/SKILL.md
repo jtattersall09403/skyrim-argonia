@@ -20,7 +20,7 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
 | 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
 | 7a | Something to do at each stop, and the sounds round it: idle markers, seats, work furniture, point sounds | `place-interiors`, [setting things](../place-interiors/references/setting-things.md): Where people spend the day; Point sounds | `tools.places idles` | `life check` |
-| 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; the walk opens each trade |
+| 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; a new shape's walk card |
 | 9 | Talk: greetings, their own lines, the Services answer | `talk-write`; `dialogue-write` | the talk plugin | `talk_check --place` |
 | 10 | The law, for a guard or a person of the watch | `place-law` | `draft jail` | the build's `jail` check |
 | 11 | A quest's use of them: speaking first, held, a scene, a death | `quest-write`; [blocks](../../../docs/design/blocks.md) | the quest form | the form check; the quest's walk |
@@ -348,8 +348,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    than their record. `python -m tools.places.life check <place>` fails a late or broken day; `draft check` fails a
    stall with no service-giver's work stop at it, a kept stall with nothing on it, a seller who is not behind their
    stall or whose ring is over 100, and a stall that looks into a wall (`tools/places/draft/stalls.py`).
-   In the game the walk speaks to each at their hours, from the door, and opens the menu five times: the sale or
-   service topic shows every time (`place-walk`).
+   A new shape of service gets its card for the walk (`place-walk`, The loop), passed when the sale or service
+   topic shows to a player who comes from the door at its hours.
 
 **A house for sale** is a service of its seller's: a row of the place's `homes.jsonl` with the empty room, the seller, the price, the key's name
 and three lines (`tools/places/homes.py` lists the fields). The build locks its street doors to the key and gives the

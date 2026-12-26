@@ -46,7 +46,10 @@ The log is committed with the place. It stays small by design: once `timelog.jso
 
 After each hand change, `tooling/check_my_place.sh <place_id>`: the lane check's own step over the rows you changed
 (`place-change`, Finishing a change). With `--whole`, under `tooling/job_guard.sh`, it makes the place's game files in your own tree
-and runs every built check on them: for a lane that wants to see that first, never a condition of landing.
+and runs every built check on them, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6
+when shared build or check code changed) and printing the table the game files are judged on. It is a condition of the
+hand-over (`place-check`, step 13), never of landing: the place's game files and built checks run after landing, in the
+shared test, which cards a red back to the lane that made it.
 
 - When the game files cannot be made from your files (the writer stopped, as on two records with one form id) it checks nothing and
   stamps nothing: cure the build, run it again.
@@ -67,6 +70,18 @@ reads by path (the check refuses a changed file not yet committed, by its name):
 - The place's stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no
   check: write them while it runs or after it, and the green stands. `land.sh` commits the figures and the time log; commit the notes by
   path before it runs.
+- `make land` judges what the branch changed (Build and check your own place; `python -m tools.places.draft.whole
+  <place_id>` asks the same): every `FAIL` is mended, a finding marked main's is left to the change that made it. A line
+  that starts `main's:` is a finding main has too, or a neighbour whose own build fails on main: leave it to its owner and land.
+  `build failed: its neighbour <place>` is this branch's rows breaking that neighbour: mend them. A broken link written
+  by a neighbour's own record is printed as `written by another place's records` and never counts against this place.
+- A place's first landing, and one that takes in a world cell it did not carry, runs the whole `draft check`
+  (`place-check`, step 1) in `make land`, written with the places that share its cells or whose walking mesh or ground
+  joins its own: have it PASS on the committed files first, since a cell two places both change stops every place's
+  write once on main.
+- `make land` also asks the build's own questions of a changed place's stock (`python -m tools.places.stock.rules
+  --stops origin/main <place_id>`, seconds): each row's owner is one the build knows, and its chest stands there and
+  opens. Ask it before landing whenever a chest, a table laid with goods, a person or a stock row changed.
 - `land.sh` refuses with the cause named (a conflict, an uncommitted file, no green check for this tree, another lane's work undone, a clash of form
   ids) and then lands nothing. Else it removes the worktree once the change is on main, and main is judged
   after, by the shared test's table.

@@ -104,7 +104,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
-| 11a | The walk in the game, only in a session the owner has asked for, after a full update, and only for the new-shape cards; hand-over does not wait on it | `place-walk` (The loop) |
+| 11a | The walk in the game, only in a session the owner has asked for, after a full update, and only for the new-shape cards; hand-over does not wait on it | `place-walk` (The loop); its film, `walk-film` |
 | 12 | Who each person is: race and sex cast near the place's demographics, the record's count and split then set to the cast, each built on a source actor of that race and sex, names, households; after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
 | 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed, before hand-over | `talk-write` |
@@ -147,7 +147,7 @@ Which skill for a common job:
 | A house the player can buy | `place-npcs` (A house for sale); its room, `place-rooms` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
 | A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |
-| A sap pool, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
+| A sap pool, small life, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-npcs`, as `place-check`'s table says |
 | A place's world map marker: that it has one, its type, its name, where it stands (at its arrival) | `world-markers`; every new place has one |
@@ -251,10 +251,9 @@ with builds and checks run beside his editing:
 1. `look <place> probe --all` reports nothing open (accepted faults listed with their reasons).
 2. `draft check` PASS, `needs check` PASS, `seat` 0 refs moved, the build's checks green (footing: every leg on the ground, every door clear of it) with accepted
    findings named, `units` and `units --joints` read and every flag mended or accepted (`place-check`).
-3. The hand-over look taken and read (`place-look`): `look materials`, the survey of the place and of every structure, the
-   playwalk tour and the furnishing's end sample; no PLACE tile and no "cannot be walked to" left. A place that passes its
-   checks but has not been walked in the studio is not done: one full `playwalk`, the faults the 90 per cent bar cures fixed and their views recaptured
-   (`place-check`), the inspector's tables kept.
+3. The hand-over look taken and read (`place-look`, The hand-over look): no PLACE tile and no "cannot be walked to"
+   left, every fault the 90 per cent bar cures fixed and its view recaptured (`place-check`, step 10), the inspector's
+   tables kept. A place that passes its checks and has not had that look is not done.
 4. Every sentence of the record's `look` matched to an image that shows it; a line not yet met named.
 5. Every named person with a role has a bed, a work spot and a sleep package (who has none: `place-npcs`, Beds decide the people); every quest thing and person at the
    place has a spot a player finds and recognises (`place-story`).

@@ -372,7 +372,9 @@ What a place must show before it is handed over is the hand-over bar (`place-sys
    pass The hand-over look: a room (above).
 4. **The walk**: `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print
    first) and `playwalk --rooms`, which answers that every room is reached (a room's strip is opened only for a fault its table
-   names). Read the forward filmstrip of the tour at full size, then its strips. A red struck tile is the camera's: judge
+   names). Read the tables' faults first, then the tour's strips and the map, the forward filmstrip at full size; open
+   another look at full size only where a strip or a table shows something doubtful, and outside at each door, stair,
+   bridge end and quest spot. A red struck tile is the camera's: judge
    nothing from it. An orange PLACE tile (the way passes through a piece, a door opens onto a wall, no boards under a bridge, the
    void in a room) is a fault: fix it. Every "cannot be walked to" is a fault for `place-streets`. Grass on a street or at a door is judged on the
    `strip` sheets, which draw it, and in the game (`place-walk`).
