@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T01:46:09Z",
- "by": "the outdoor dressing owner",
+ "at": "2026-12-26T01:50:29Z",
+ "by": "people-and-talk",
  "items": {
   "rooms": {
    "pct": 98,
@@ -48,8 +48,8 @@
   },
   "build": {
    "pct": 87,
-   "why": "193 of the 194 findings of the draft check cured, the last a door's arrival being rechecked; the built check's 27 rules still to run on these cures",
-   "at": "2026-12-26T01:24:16Z"
+   "why": "all of the draft check's 194 findings cured but one kind now proven by the build; the built check's 27 rules are running",
+   "at": "2026-12-26T01:50:29Z"
   },
   "furnishing": {
    "pct": 85,

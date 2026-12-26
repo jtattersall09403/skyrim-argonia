@@ -1,6 +1,6 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-26T01:24:17Z",
+ "at": "2026-12-26T02:00:49Z",
  "by": "people-and-talk",
  "items": {
   "rooms": {
@@ -17,67 +17,67 @@
   "people": {
    "pct": 100,
    "why": "the smugglers\u2019 band, whole",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "talk": {
    "none": true,
    "why": "a hostile band: nobody there speaks to the player",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "stock": {
    "pct": 100,
    "why": "its goods are stocked",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "quests": {
    "pct": 100,
    "why": "main quest 6\u2019s marker, tally and chest",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "ground": {
    "pct": 100,
    "why": "the road's ground taken in, one point lowered under it; the bank by the viaduct as it was",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "records": {
    "pct": 100,
    "why": "all 16 promises met or accepted",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "law": {
    "none": true,
    "why": "a hostile band keeps no law",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "build": {
    "pct": 96,
    "why": "26 of 27 built checks: the walking mesh's edge to join to the world's again",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 2 idle markers where Skyrim's measure is 2; life check 0 faults",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "doors": {
    "pct": 100,
    "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "life": {
    "pct": 100,
    "why": "4 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "lights": {
    "pct": 100,
    "why": "13 fittings, 12 lit with their light; the thirteenth is a shrine's candle left dark on purpose, its reason on its row",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "outside": {
    "pct": 90,
@@ -87,7 +87,7 @@
   "dressing": {
    "pct": 75,
    "why": "3 of 4 spaces at Skyrim's figure as they stand; the watch terrace is .046 dressed where .058 is asked; dressed run made, not written yet",
-   "at": "2026-12-26T01:24:17Z"
+   "at": "2026-12-26T02:00:49Z"
   }
  }
 }

@@ -1,6 +1,6 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-26T01:24:18Z",
+ "at": "2026-12-26T02:00:49Z",
  "by": "people-and-talk",
  "items": {
   "outside": {
@@ -21,72 +21,72 @@
   "people": {
    "pct": 100,
    "why": "four people with beds, days and spots; every spot on the mesh its arrival reaches; built check 27 of 27",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "talk": {
    "pct": 100,
    "why": "every one of its people has their written talk, built into the scenes file with the read-back at no difference",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "stock": {
    "pct": 100,
    "why": "stock rules 0 breaks on every chest, key and list; no give owed",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "quests": {
    "pct": 100,
    "why": "every promise and quest hook of its record read back; built check 27 of 27",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "ground": {
    "pct": 100,
    "why": "reach yes from the road to every leaf, the hole and the basket line; streets, clear, land and footing rules 0",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "records": {
    "pct": 100,
    "why": "record form check no fault, promises pass, serves 0 faults",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "law": {
    "pct": 100,
    "why": "the Owing: work, return, sleeping spot and stolen goods chest built; no jail; jail rule 0",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "build": {
    "pct": 100,
    "why": "game files built from this tree, build check every rule 0, 42 spots of 42 on the walking mesh (job hw-f4)",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 8 idle markers where Skyrim's measure is 5; life check 0 faults",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "doors": {
    "pct": 100,
    "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "life": {
    "pct": 100,
    "why": "5 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "lights": {
    "pct": 100,
    "why": "7 fittings lit with their light; the smoke rack's is a bed of coals, as the kit built it",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "services": {
    "none": true,
    "why": "its record promises no trader or service: a home, fishing, a cooking pot and creatures",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   },
   "dressing": {
    "pct": 29,
    "why": "2 of 7 spaces at Skyrim's figure as they stand; its list is written, its dressed run waits for memory",
-   "at": "2026-12-26T01:24:18Z"
+   "at": "2026-12-26T02:00:49Z"
   }
  }
 }
