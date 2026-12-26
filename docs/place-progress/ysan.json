@@ -1,22 +1,22 @@
 {
  "place": "ysan",
- "at": "2026-12-25T22:48:08Z",
- "by": "placing-tool a5636608ed3ae020b",
+ "at": "2026-12-26T00:06:57Z",
+ "by": "ysan-drafter",
  "items": {
   "outside": {
-   "pct": 88,
-   "why": "46 of 52 counted cures done; left: beach stones and grass, the boat's last shift, the head's joints and mat (the kit's), haulway end; yards measured over Skyrim's in amount",
-   "at": "2026-12-25T22:35:54Z"
+   "pct": 90,
+   "why": "49 of 52 counted cures done; left, the kit's own three: joints and mat in the head's mouth, the haulway's end short of the pier",
+   "at": "2026-12-26T00:06:57Z"
   },
   "rooms": {
    "pct": 75,
-   "why": "3 of 4 room pictures read as good by a stranger; left: the head's room looking out, to be drawn again furnished and read again",
-   "at": "2026-12-25T21:55:03Z"
+   "why": "3 of 4 room pictures read as good; the head's room read broken for its open eye, which is its way out (rays find no second hole)",
+   "at": "2026-12-25T23:57:44Z"
   },
   "furnishing": {
    "pct": 90,
-   "why": "1 of 1 rooms at the figure by the count, the checks passed",
-   "at": "2026-12-25T22:48:08Z"
+   "why": "6 of 6 furnished spaces done; drowned hall 13% of floor, 39% of walls (bef10f8491)",
+   "at": "2026-12-25T23:57:44Z"
   },
   "people": {
    "pct": 100,

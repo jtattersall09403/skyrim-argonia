@@ -1,20 +1,19 @@
 # Ysan: state
 
-- **What**: the Stone-Sleepers' landing, custom kit build (city kit `cities/ysan`, ad2e0de8;
+- **What**: the Stone-Sleepers' landing, custom kit build (city kit `cities/ysan`, ade91451;
   its checkout `~/argonia-wt/ysan-kit`, pushed to build/ysan and export/ysan). Design: `design.md`.
 - **Done**: outside, land, head's room, drowned hall with both doors paired, all furnishing (kit rows posed by
   `tools.places.placing rooms`), seven people with beds and days, dreugh (foes.jsonl), eye, smugglers' chest, promises 16 of 16.
 - **The giant** (24 m, headless, seated, facing east) and its head (turned -50 degrees, jaw to the jetty) are PR 10's own at 4bf7a23c;
   both of the kit's cold readers of the outside called it a stone colossus and its head. The store is under a reed awning in the hand.
-- **Refurnishing a tent or the awning**: the kit's `draft/spaces.json` lacks `one_way_in` for Trader, Mason, Buyer, Burner and HeadHall;
-  add it first, or the counter and shelf are left out.
-- **Per cent**: `docs/place-progress/ysan.json`. One cold reader of three stills (2026-12-25) called the giant and its head at once and found nothing certainly broken.
-- **Left at 90**: the drowned hall has less on its floor than a jarl's hall (11% against 19%): it is a flooded ruin, and its rows of
-  sleepers are the furniture; from straight behind, the head is a spiked round mass; few joints show inside its mouth;
-  the haulway's bed wants paint to its edge; the store's basket of nets was left out.
-  From the one inspector sitting of rooms and yards (2026-12-25), cured: the hall's doorway had no floor drawn (since kit b2235483), the mason's mat
-  cut by the stone under it. Left: the cook fire shows no logs (Skyrim's own small cooking flame: the log fire is taller than its pot); sand over the edge of the head's boards, the kit's mat under the stones of its
-  mouth, two empty crates alike on the jetty, the haulway's end short of the pier.
+- **Refurnishing a tent or the awning**: the kit's `draft/spaces.json` has `one_way_in` for every space with one front.
+- **Per cent**: `docs/place-progress/ysan.json`, each item with its count.
+- **25 Dec, second pass**: 27 seams dressed (chips, grass, fern) and every seam passes; haulway and yards painted; the shore before the giant is a
+  beach; sand up to the head's jaw; seats face their tables; logs under the pot; a net in the store; a reed boat for Thorn along the
+  jetty's south side; the drowned hall filled to Skyrim's flooded ruins (13% of floor, 39% of walls). Outdoor spaces measured over Skyrim's in amount.
+- **The head's room**: the opening over its steps is the empty eye, the way out (kit brief, line 24). Rays cast from the middle of the room every
+  0.4 degrees meet one opening and no other: the thin gap a stranger reads at the eye's top is that opening's own ragged edge. The kit's list still has
+  its picture (y41) as read broken; taken in by the lead's dated order. The kit's joints and mat in the mouth stay.
 - **Quest 7**: marker.mn07.ysan-jetty at the jetty's end, npc.mn07.ysan-diver by the cords, zone.mn07.ysan at the shore end; all in.
 - **Walking mesh**: with the kit's three cured solids (b2235483) all 54 spots of the seven people are on the mesh the arrival reaches; the road reaches the jetty's shore end, its outer end, the palm and the lid; the hall is walked from its street door to under the hatch.
 - **Idles and sounds**: 13 idle markers (Skyrim's measure for seven people is 11) and three point sounds: embers in the kiln, water at the jetty's steps and end.
