@@ -428,5 +428,5 @@
 {"kind": "item", "issue": 131, "k": 63, "comment": 8088572104, "date": "2026-12-26", "item": "Ysan delete.", "state": "open", "commit": "", "confirm": ""}
 {"kind": "item", "issue": 131, "k": 64, "comment": 8088572104, "date": "2026-12-26", "item": "Add the reminder.", "state": "open", "commit": "", "confirm": ""}
 {"kind": "item", "issue": 131, "k": 65, "comment": 8088572104, "date": "2026-12-26", "item": "Highwater push.", "state": "open", "commit": "", "confirm": ""}
-{"kind": "item", "issue": 131, "k": 66, "comment": 8088572104, "date": "2026-12-26", "item": "Yes I will change the type. Post here when you're ready for me to, with step by step instructions", "state": "open", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 131, "k": 66, "comment": 8088572104, "date": "2026-12-26", "item": "Yes I will change the type. Post here when you're ready for me to, with step by step instructions", "state": "doing", "commit": "91ccd38544", "confirm": "", "note": ""}
 {"kind": "ack", "issue": 131, "at": "2026-12-26T08:28:01Z", "url": ""}
