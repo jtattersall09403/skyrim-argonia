@@ -2605,3 +2605,8 @@ The same day, widened beyond the world: "What I want is that stuff that's been b
 ## 2026-12-26: the test of the mods' AI-clause evidence is removed (chat)
 
 "A test on the mods' AI-use evidence: not looked into; it is in the handover." Get rid of this test too The test that failed main where a mod's entry lacked evidence on its AI clause (`test_dependencies_have_ai_clause_evidence`) is deleted. The evidence already recorded and the tool that reads it stay.
+
+
+## 2026-12-26: insects and birds are a design choice of each place, made while it is built (chat)
+
+"Fort Thornmoth, Nenria, the wreck and Ysan have not been given insects at the eight spots" we shouldn't have insects literally everywhere. It should be a design choice made during the build. Obviously an underwater shipwreck shouldn't have bees for example. Small life is laid where the place's builder chooses it for that place, never everywhere by rule and never to fill a spot a check once listed. The eight spots at Fort Thornmoth, Nenria, Ysan and the wreck of the Pale Harvest are given none on that account; each place's builder decides, the wreck under water getting no bees.
