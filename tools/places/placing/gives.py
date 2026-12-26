@@ -157,6 +157,9 @@ def chest(room, rows: list, piece: str, give: dict) -> dict | None:
 MOVES = ("station", "store", "container", "table")      # a piece a room cannot do without, which another wall serves as well
 
 
+LEVEL = 0.3        # m between the floor a piece was meant for and the one it may be moved to
+
+
 def may_move(r: dict) -> bool:
     """Whether another wall serves a piece as well as the one its builder gave it."""
     return bool(r.get("must")) and r.get("role") in MOVES and not {"on", "over", "at", "hung", "fills"} & set(r.get("put") or {}) and "fire" not in str(r.get("why"))
@@ -179,6 +182,7 @@ def elsewhere(room, rows: list, why: dict, every: bool = False) -> list:
         part = next((room.parts[p] for p in (w.get("in"), w.get("middle")) if isinstance(p, str) and p in room.parts), None)
         at = [*t.middle(), t.pose[2]] if t is not None else [*part["at"][:3]] if part else None
         good = wall_places(room, r, [at]) if at is not None else []
+        good = [q for q in good if abs(q[1].pose[2] - at[2]) < LEVEL]      # never down in a pit or up on a stand its builder did not mean
         if t is None and good:
             room.things[r["id"]] = good[0][1]
             why.pop(r["id"], None)

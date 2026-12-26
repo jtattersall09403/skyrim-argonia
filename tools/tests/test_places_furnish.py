@@ -180,3 +180,14 @@ def test_a_citys_dressing_is_saved_in_parts_of_whole_spaces():
     spaces = [[k] * n for k, n in enumerate((900, 800, 400, 2500, 10))]
     assert [[len(s) for s in part] for part in N.saves_of(spaces)] == [[900, 800], [400], [2500], [10]]
     assert N.saves_of([]) == []
+
+
+def test_a_room_short_only_by_what_was_refused_is_filled_in_the_same_run(tmp_path, monkeypatch):
+    from tools.places import furnish as F
+    log = tmp_path / ".argonia/scratch/furnish/town/rooms.jsonl"
+    log.parent.mkdir(parents=True)
+    log.write_text("".join(json.dumps(r) + "\n" for r in (
+        dict(room="Seat", verdict="clear", short="1.5 m of wall used", owed=[]), dict(room="Pit", verdict="to mend", short="", owed=["bench"]),
+        dict(room="Court", verdict="clear", short="2 m of wall used", owed=["judge's chair"]), dict(room="Inn", verdict="clear", short="", owed=[]))))
+    monkeypatch.setattr(F.Path, "home", staticmethod(lambda: tmp_path))
+    assert F.its_own("town", ["Seat", "Pit", "Court", "Inn", "New"]) == ["Seat", "Court"]

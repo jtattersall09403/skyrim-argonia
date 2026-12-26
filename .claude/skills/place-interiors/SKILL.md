@@ -56,7 +56,8 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    - small things to the count and not past it: too many read as litter and cost draws;
    - what the room is known by (a sluice's grate, an altar, a founder's chair) in `left_free`, so that nothing hides it;
    - no two rooms with the same list. What a neighbour of the same trade has differs by who he is.
-   A thing that wants a spot on an open floor or a crowded wall is asked for with `--spot`, never guessed at.
+   A thing that wants a spot on an open floor or a crowded wall is asked for with `--spot`, never guessed at; before a list is
+   added to, `--spot free` tells all the floor and wall the room still has, in one go.
    Write what the room is known by, all its groups and what the player is given; `--fill` then brings a list that is still short to its count, with what its trade
    and its kind of house have more of, on free wall. Read what it wrote and give each row this household's own `why`, or another thing.
    `lists` then refuses a thin list, a word nothing answers to and a near copy, each with what to write. Cure all of it, in every room, and give the command again.
@@ -67,7 +68,9 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    - `to mend` is a bed or a work place with no spot: give it another wall, or take away what the list itself put in its way;
    - the same refusal in a second room is the tool's fault. It is cured in `tools/places/placing`, with a test, and proved in another
      room (agent `placing-tool`), never written round in room after room.
-   A second placing is for those rooms; a third means the list is wrong for the room, and is written again from its brief.
+   A room that is clear and short of an amount is filled and placed once more by the run itself. A second placing is for the rooms to mend: `--why` and
+   `--spot free` first, then every row told of changed at once, and no other. A third means the list asks for more by name than the room can hold: what
+   its people can do without comes off it.
 5. **What follows** (`follow`): stock rows for each chest and loose thing, lamps to Skyrim's number, what would fall or hangs on nothing taken up (what a record or the stock speaks of is told, never taken), shelves with
    nothing on them, beds over a flame or gone from under their sleepers, things under water, the programme's gifts, and anything through a wall of its room
    (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A thing moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row.
@@ -93,7 +96,7 @@ worktree is not rebased: the step then says `changed while it ran` and is run ag
 | to see what would come out, nothing written | `--dry` |
 | one step again | `--step <step>` and what follows it; `--only <step>` that one |
 | why a room is short: what it wants, each row left out and the reason | `--why --rooms A,B` |
-| where a piece can stand with the whole list in the room, as `put`s to write | `--spot "<piece>" --rooms A` |
+| where a piece can stand with the whole list in the room, as `put`s to write | `--spot "<piece>" --rooms A`; for anything at all, `--spot free` |
 | a short list, or a room under its figure, filled to its count | `--fill --rooms A,B` (a builder's rooms; a carried room's run fills itself) |
 | what a kind of room of Skyrim's holds, and beside what | `python -m tools.places.placing contents "<kind>"` |
 | the place finished: rooms and streets, tables, game files, checks | `python -m tools.places finish <place> --rooms-from <folder> --write "<why>"` (`place-check`), which calls this |

@@ -287,11 +287,22 @@ def due(a) -> tuple[list, list]:
     return [r for r in asked if r in a.kit], [r for r in asked if r in a.own]
 
 
+def its_own(place: str, rooms: list) -> list:
+    """The rooms just placed that the run can finish by itself: each is clear, and what is wanting is only an amount."""
+    last = {r["room"]: r for r in rows_of(Path.home() / ".argonia/scratch/furnish" / place / "rooms.jsonl")}
+    return [n for n in rooms if (r := last.get(n)) and r.get("verdict") == "clear" and r.get("short")]
+
+
 def do_place(a) -> int:
     kit, own = due(a)
     rc, why = 0, [] if a.dry else ["--write", a.write or f"{a.place} furnished to Skyrim's amounts and kinds"]
     if kit:
         rc |= tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
+        if more := its_own(a.place, kit):
+            print(f"{', '.join(more)}: clear, and short by what the run refused: filled and placed once more in this run", flush=True)
+            from tools.places.placing import topup
+            topup.main(a.place, Path(a.src), more)
+            rc = tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
     if own:
         rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), "--keep", *why)
     if rc:
@@ -699,7 +710,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--do", choices=STEPS, help=argparse.SUPPRESS)
     g.add_argument("--why", action="store_true", help="why each room is under its mark: what its last run came to, what it wants still, each row left out and the reason")
     g.add_argument("--fill", action="store_true", help="each written list that is short brought to its count: refused rows out, stores and hangings in on free wall (placing/topup.py)")
-    g.add_argument("--spot", metavar="PIECE", help="where such a piece can stand in each room with all its list in it, as relations to write (placing/topup.py)")
+    g.add_argument("--spot", metavar="PIECE", help="where such a piece (`free`: anything) can stand in each room with all its list in it, as relations to write (placing/topup.py)")
     a = ap.parse_args(argv)
     if not (ROOT / "newworld/places" / a.place / "place.json").exists():
         ap.error(f"no place {a.place}")

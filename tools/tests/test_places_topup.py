@@ -113,3 +113,8 @@ def test_a_word_of_ours_the_kits_table_lacks_is_measured_and_one_with_no_model_h
     assert o.pieces["hay bale"]["front"] == "-y"
     assert [t["id"] for t in o.read(dict(id="new"))["things"]] == ["bale", "new"] and [t["id"] for t in o.his["things"]] == ["bale", "urn"]
     assert "ash urn" in capsys.readouterr().out
+
+
+def test_a_plain_probe_is_a_piece_the_room_can_be_asked_with():
+    assert all(topup.probe(*q)["layers"] and topup.probe(*q)["front"] == "-y" for q in topup.PROBES.values())
+    assert {q[0] for q in topup.PROBES.values()} == {"store", "hung"}

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from tools.places.placing import contents, enough, rooms
+from tools.places.placing import contents, enough
 
 PIECES = {"wide bed": dict(kind="bed", size=[2.0, 1.5]), "work table": dict(kind="table", size=[1.5, 0.8], tops=True), "stool": dict(kind="seat", size=[0.4, 0.4]), "store barrel": dict(kind="container", size=[0.7, 0.7]),
           "cupboard": dict(kind="container", size=[1.2, 0.5]), "chest": dict(kind="container", size=[1.0, 0.5]), "lidded basket": dict(kind="store", size=[0.5, 0.5]), "open shelf": dict(kind="shelf", size=[1.5, 0.4]),
@@ -60,11 +60,19 @@ def test_a_room_left_short_is_told_all_it_wants_at_once():
 
 def test_a_room_whose_last_run_came_to_the_mark_is_not_asked_again(tmp_path):
     much = dict(floor_m2=50.0, wall_m=40.0, floor_bare=0.7, wall_used=0.8)
-    assert not rooms.at_mark(tmp_path)
+    assert not enough.at_mark(tmp_path)
     (tmp_path / "taken.json").write_text(json.dumps(dict(verdict="clear", much=much, like="home")))
-    assert rooms.at_mark(tmp_path)
+    assert enough.at_mark(tmp_path)
     (tmp_path / "taken.json").write_text(json.dumps(dict(verdict="clear", much=dict(much, wall_used=0.3), like="home")))
-    assert not rooms.at_mark(tmp_path)
+    assert not enough.at_mark(tmp_path)
+
+
+def test_a_room_at_the_mark_with_something_to_mend_is_not_asked_for_more(tmp_path):
+    """The fighting hall stood at Skyrim's floor with three benches refused; its list without them was refused as thin."""
+    much = dict(floor_m2=50.0, wall_m=40.0, floor_bare=0.7, wall_used=0.8)
+    (tmp_path / "town/Hall").mkdir(parents=True)
+    (tmp_path / "town/Hall/taken.json").write_text(json.dumps(dict(verdict="to mend", much=much, like="home")))
+    assert enough.of("town", tmp_path, ["Hall"], tmp_path) == {}
 
 
 def test_why_a_room_is_under_is_read_from_its_last_run(tmp_path):

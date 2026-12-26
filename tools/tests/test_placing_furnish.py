@@ -517,7 +517,16 @@ def test_what_a_room_can_do_without_gives_way_to_what_it_cannot():
 def test_an_urn_nobody_asked_for_that_cuts_a_way_is_left_out_and_the_room_is_done():
     from tools.places.placing.run import done_without
     cut, own = {"more-urn-7": ["reach/trestle user 1"], "desk": ["reach/chest user 1"]}, ["reach/trestle user 1", "reach/chest user 1"]
-    assert done_without(cut, own, {"more-urn-7": {"optional": True}, "desk": {}}) == ({"more-urn-7"}, ["reach/chest user 1"])
+    assert done_without(cut, own, {"more-urn-7": {"optional": True}, "desk": {}}) == (
+        {"more-urn-7": "it cuts a way the room's people walk: reach/trestle user 1"}, ["reach/chest user 1"])
+
+
+def test_a_shelf_nobody_asked_for_behind_a_table_that_must_stand_goes_and_the_room_is_done():
+    """Dibella's temple was sent back for three shelves its garland table shut in."""
+    from tools.places.placing.run import done_without
+    got = done_without({"garland-table": ["reach/low-shelf user 1", "reach/altar user 1"]}, ["reach/altar user 1", "reach/low-shelf user 1", "reach/urn user 1"],
+                       {"low-shelf": {"optional": True}, "urn": {"optional": True}, "altar": {}, "garland-table": {}})
+    assert got == ({"low-shelf": "nobody can come to it: garland-table is in the way", "urn": "nobody can come to it"}, ["reach/altar user 1"])
 
 
 def test_a_word_of_ours_the_city_has_not_been_given_is_still_placed(monkeypatch):

@@ -327,13 +327,6 @@ def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int
     return dict(stills=[str(p) for p in stills if p], undrawn=undrawn)
 
 
-def at_mark(out: Path) -> bool:
-    """Whether the room's last run came to the mark: its list has filled it once and is not asked again."""
-    f = out / "taken.json"
-    got = json.loads(f.read_text()) if f.exists() else {}
-    return bool(got.get("verdict") == "clear" and got.get("much") and got.get("like")) and not enough.short(got["much"], got["like"])
-
-
 def main(argv: list) -> int:
     if "--hang" in argv:             # stills drawn with --held and since read by a reader go up
         for n in _of(argv, "--hang").split(","):
@@ -361,7 +354,7 @@ def main(argv: list) -> int:
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)
     thin = {}
     if not draft:           # a list that cannot fill its room is its author's to add to now, not after a run has shown it
-        ask = [n for n in todo if not at_mark(base / n)]
+        ask = [n for n in todo if not enough.at_mark(base / n)]
         thin = carried.unready(place, {n: d for n, d in carried.lists(place, src).items() if n in ask}) if theirs else enough.of(place, src, ask)
         for n, w in thin.items():
             print(f"{n}: not placed, its list is not enough\n" + "\n".join(f"  {q}" for q in w), flush=True)

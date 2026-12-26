@@ -187,10 +187,19 @@ def table(src: Path) -> dict:
     return out
 
 
-def of(place: str, src: Path, names: list) -> dict:
+def at_mark(out: Path) -> bool:
+    """Whether the room's last run came to the mark, whatever else it had to mend: its list has filled it once and is not asked for more."""
+    f = out / "taken.json"
+    got = json.loads(f.read_text()) if f.exists() else {}
+    return bool(got.get("much") and got.get("like")) and not short(got["much"], got["like"])
+
+
+def of(place: str, src: Path, names: list, base: Path | None = None) -> dict:
     """{room: what its list is short of} for those that are."""
     pieces, out = table(src), {}
     for n in names:
+        if at_mark((base or Path.home() / ".argonia/scratch/furnish") / place / n):
+            continue
         his, record = (json.loads((src / n / q).read_text()) for q in ("furnish.json", "room.json"))
         if got := lacks(like(place, n, record, his), *size(place, n, record), record, his, pieces):
             out[n] = got

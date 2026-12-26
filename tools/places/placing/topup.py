@@ -2,6 +2,7 @@
 
     python -m tools.places furnish <place> --fill --rooms A,B
     python -m tools.places furnish <place> --spot "<piece>" --rooms A       where such a piece can still stand, as `put`s to write
+    python -m tools.places furnish <place> --spot free --rooms A            all the floor and wall still free in the room, as `put`s that fit together
 
 What the last run of the room refused is taken out of the list (never what must stand), and rows are written for the floor and the wall that are still short.
 Each is a thing such a household or trade has (fuller.json: its trade's own first, then its kind of room's by whose house it is), put `against` a length of wall
@@ -197,22 +198,34 @@ def wheres(room, piece: dict):
         yield from ({"middle": n, "faces": s, "by": list(by)} for by in steps for n in [*parts, *([a, b] for i, a in enumerate(zones) for b in zones[i + 1:])] for s in "sn" + "ew")
 
 
+def probe(kind: str, w: float, d: float, h: float) -> dict:
+    """A plain piece of a size, to ask a room with."""
+    box = [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]]
+    return dict(form="probe", kind=kind, size=[w, d, h], middle=[0.0, 0.0], front="-y", tops=[], layers=[dict(z=[0.0, h], outlines=[box])])
+
+
+PROBES = {"0.9 m wide on the floor": ("store", 0.9, 0.45, 1.0), "0.5 m wide on the floor": ("store", 0.5, 0.45, 0.8), "0.6 m wide on the wall": ("hung", 0.6, 0.05, 0.6)}
+
+
 def spot(place: str, src: Path, names: list, word: str, most: int = 6) -> int:
     """Where a piece can stand in each room with all its list in it, as `put`s ready to write, each proved by the kit's check beside the others."""
     pieces = enough.table(src)
-    if not (pieces.get(word) or {}).get("layers"):
+    asked = [word]
+    if word == "free":
+        pieces, asked, most = {**pieces, **{w: probe(*q) for w, q in PROBES.items()}}, list(PROBES), 10 ** 6
+    elif not (pieces.get(word) or {}).get("layers"):
         print(f"no piece is called '{word}'")
         return 1
     for r in names:
         o = Open(place, src, r, pieces)
         o.his = o.his or dict(things=[])
         o.stand()
-        ways, n = wheres(o.room, pieces[word]), 0
+        ways, n = ((w, put) for w in asked for put in wheres(o.room, pieces[w])), 0
 
         def more(got, o=o, ways=ways):
             nonlocal n
             new = []
-            for put in ways:
+            for word, put in ways:
                 if len(got) + len(new) >= most:
                     break
                 row = dict(id=f"spot-{n}", piece=word, role=ROLE.get(pieces[word]["kind"], "store"), why="asked", put=put)
@@ -228,10 +241,11 @@ def spot(place: str, src: Path, names: list, word: str, most: int = 6) -> int:
                 new.append(row)
             return new
         got = o.grow(more, 2 * GOES)
-        wide, deep, high = pieces[word]["size"]
-        print(f"{r}: '{word}' ({wide:.2f} by {deep:.2f}, {high:.2f} high) can stand " + ("at:" if got else "nowhere with all of its list in it"))
-        for q in got:
-            print("  " + json.dumps(q["put"]))
+        for w in asked:
+            wide, deep, high = pieces[w]["size"]
+            its = [q["put"] for q in got if q["piece"] == w]
+            print(f"{r}: '{w}' ({wide:.2f} by {deep:.2f}, {high:.2f} high) can stand " + (f"at {len(its)}:" if its else "nowhere " + ("else " if len(asked) > 1 else "") + "with all of its list in it"))
+            print("".join(f"  {json.dumps(q)}\n" for q in its), end="")
     return 0
 
 

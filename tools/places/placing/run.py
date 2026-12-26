@@ -213,11 +213,19 @@ def gives_way(cut_by: dict, rows: dict) -> dict:
     return out
 
 
-def done_without(cut_by: dict, own: list, rows: dict) -> tuple[set, list]:
-    """(what the room goes without because it cuts a way at the end of the rounds, the ways still cut): each of these cuts its
-    ways alone, so with a thing nobody asked for gone its ways are open, and the room is not held back by an urn."""
-    out = {t for t in cut_by if rows.get(t, {}).get("optional")}
-    return out, [i for i in own if not any(i in cut_by[t] for t in out)]
+def done_without(cut_by: dict, own: list, rows: dict) -> tuple[dict, list]:
+    """({what the room goes without at the end of the rounds: why}, the ways still cut). A thing nobody asked for that alone cuts a way goes; and where
+    what cuts it must stand, a thing nobody asked for that only this way led to: the room is not held back by an urn, nor by a shelf behind an altar."""
+    opt = {t for t, r in rows.items() if r.get("optional")}
+    out = {t: "it cuts a way the room's people walk: " + ", ".join(cut_by[t]) for t in cut_by if t in opt}
+    still = [i for i in own if not any(i in cut_by[t] for t in out)]
+    for i in list(still):
+        to = i.rpartition("/")[2].rpartition(" user ")[0]
+        if to in opt:
+            by = next((t for t, of in cut_by.items() if i in of), None)
+            out[to] = "nobody can come to it" + (f": {by} is in the way" if by else "")
+            still.remove(i)
+    return out, still
 
 
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=(), read=None) -> dict:
@@ -350,19 +358,20 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     spared, still = done_without(cut, walking.get("own") or [], by_raw)
     if spared:
         walking = dict(walking, own=still, went_without=sorted(spared))
+        cut = {t: of for t, of in ((t, [i for i in of if i in still or t in spared]) for t, of in cut.items()) if of}
     rows = []
     for t in things:
         tid = t.get("id")
         r = by.get(tid) or dict(id=tid, result="INVALID_INPUT", reasons=[Why("NO_SHAPE", wrong.get(tid, ""), "input")],
                                 pose=None, on=None, notes=[])
         result, reasons = r["result"], [w.to_json() for w in r["reasons"]]
-        if r["pose"] is not None and (tid in failed or tid in cut):   # placed, and its proof still fails
+        if r["pose"] is not None and (tid in failed or tid in cut or tid in spared):   # placed, and its proof still fails
             result = "OPTIONAL_OMITTED" if t.get("optional") else UNSATISFIED
             reasons = [dict(code="PROOF", kind="refused", rule=f["rule"],
                             text=use.plain(f["text"].split(": settle it")[0].split(": place it again")[0]))
                        for f in failed.get(tid, [])] \
-                + ([dict(code="CUTS_A_WAY", kind="refused", text="it cuts a way the room's people walk: "
-                         + ", ".join(cut[tid]))] if tid in cut else [])
+                + ([dict(code="CUTS_A_WAY", kind="refused", text=spared.get(tid) or "it cuts a way the room's people walk: "
+                         + ", ".join(cut[tid]))] if tid in cut or tid in spared else [])
         elif r["pose"] is not None and result == PLACED and proof and walking.get("status") == "not run" \
                 and sc.work is not None:
             result = UNVERIFIED
