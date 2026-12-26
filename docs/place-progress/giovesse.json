@@ -1,6 +1,6 @@
 {
  "place": "giovesse",
- "at": "2026-12-26T04:40:34Z",
+ "at": "2026-12-26T04:57:19Z",
  "by": "people-and-talk",
  "items": {
   "rooms": {
@@ -53,10 +53,10 @@
    "since": "2026-12-23T12:00:00Z"
   },
   "build": {
-   "pct": 99,
-   "why": "26 of 27 built checks pass, the walking mesh joined to the world's; the last, a sack inside a bedroll, moved and waiting for its build",
-   "at": "2026-12-26T04:40:34Z",
-   "since": "2026-12-26T02:33:56Z"
+   "pct": 100,
+   "why": "27 of 27 built checks pass",
+   "at": "2026-12-26T04:57:19Z",
+   "since": "2026-12-26T04:57:19Z"
   },
   "law": {
    "none": true,
