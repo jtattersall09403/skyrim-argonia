@@ -221,3 +221,19 @@ def test_a_change_of_the_mesh_code_runs_the_test_that_reads_it():
     for p in ("tools/navmesh/bsa.py", "tools/navmesh/ArgoniaNav/Program.cs", "tools/places/build.py"):
         assert g.MADE_BY_TEST in g.tests_for([p], cap=0), p
     assert g.MADE_BY_TEST not in g.tests_for(["tools/places/check.py"], cap=0)
+
+
+def test_mesh_code_changed_with_no_word_of_it_stops_the_lane_that_changed_it_alone(monkeypatch, capsys):
+    """On trial or not: a kept walking mesh stands by its declared version (tools/places/meshcode.py)."""
+    said = {"rc": 0, "out": "tools/navmesh/bsa.py\ntools/navmesh/ArgoniaNav/*.cs*\n"}
+    ran = []
+    monkeypatch.setattr(g.subprocess, "run", lambda *a, **k: ran.append(a) or g.subprocess.CompletedProcess(a, said["rc"], said["out"], "Boom"))
+    assert g.mesh_stated(["tools/places/check.py"]) and not ran                      # no mesh code: nothing runs
+    assert not g.mesh_stated(["tools/navmesh/bsa.py"]) and "same" in capsys.readouterr().out
+    assert not g.mesh_stated(["tools/navmesh/ArgoniaNav/Program.cs"])
+    capsys.readouterr()
+    assert g.mesh_stated(["tools/navmesh/stitch.py"]) and "main's own" in capsys.readouterr().out
+    said["out"] = "\n"
+    assert g.mesh_stated(["tools/navmesh/bsa.py"])
+    said["rc"] = 1
+    assert not g.mesh_stated(["tools/navmesh/bsa.py"])                               # code that cannot be read is no pass

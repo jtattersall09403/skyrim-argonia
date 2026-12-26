@@ -97,6 +97,7 @@ keeps its results, and redoes only the cells whose key moved.
   or anything else that differs run to run: the shared test makes every kept result again and compares, and the cache refuses a
   result holding a `times` key.
 - A kept result that takes minutes and is made by one method (a place's outside walking mesh) is kept by that method's declared
-  version in place of the code that ran (`cached(..., code=<step>)`), with a digest of its code beside the version and a test
-  that is red while the two disagree (`tools/places/meshcode.py`).
+  version in place of the code that ran (`cached(..., code=<step>)`), with a digest of its code beside the version. After an edit
+  of that code run `python3 -m tools.places.meshcode`: it names what moved, and the edit is finished once you have said `bump "<why>"`
+  (the mesh comes out otherwise, every place's is made again) or `same "<why>"`, committed with it.
 - `plan` reads each file once and remembers its digest while the file is untouched; `run` reads every file it decides on.

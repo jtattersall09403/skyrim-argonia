@@ -349,7 +349,7 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   it for such a change, under the blackout trial too. What only our kits need is read for our kits alone (`meshes.own_kit`).
 - A change to the code that makes a place's outside walking mesh, at any depth: `python3 -m tools.places.meshcode` (seconds)
   names the files that moved. A mesh that comes out otherwise: `python3 -m tools.places.meshcode bump "<why>"` (every
-  place's mesh and plan is made again); the same mesh: `... same "<why>"`. `test_places_meshcode.py` is red until one is said.
+  place's mesh and plan is made again); the same mesh: `... same "<why>"`. `make land` stops the lane until one is said, under the blackout trial too.
 
 ## A script
 
