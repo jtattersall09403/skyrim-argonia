@@ -81,3 +81,17 @@ def test_a_cell_held_by_a_place_outside_the_run_is_left_to_it_and_the_edge_takes
     got, left = beside(ours, tmp_path)
     assert left == {(0, 1): "north"}
     assert [(r["cell"], r["verts"]) for r in got["south"]] == [([0, 0], [[31, 3, 16.0], [32, 3, 24.0]])]
+
+
+def test_a_dyke_between_two_beds_stands_at_the_kits_height():
+    import numpy as np
+    from tools.places import kit_ground as G
+    z = np.full((5, 5), 48.0)
+    z[:, 2] = 200.0                       # a bank of earth, one vertex wide, 152 over the lower bed
+    land = dict(z=z, weight=np.ones((5, 5)), x=np.arange(5) * 128.0, y=np.arange(4, -1, -1) * 128.0)
+    feet = {(i, j) for i in range(5) for j in range(5)}
+    dyke = G.dykes(feet, {(i, j) for i in (0, 1, 3, 4) for j in range(5)}, {(2, 0)})      # a wall stands at its south end
+    assert dyke == {(2, j) for j in range(1, 5)}
+    got = G.land_change(land, feet, lambda x, y: 0.0, feet, dyke=dyke)
+    assert got[2, 3] == 200.0 and got[2, 0] == 48.0 and G.land_change(land, feet, lambda x, y: 0.0, feet)[2, 3] == 48.0
+    assert G.FIELD.search("ARGThoPaddy_18_17") and not G.FIELD.search("ARGThoFieldShelter")

@@ -194,6 +194,59 @@ def _paved(x: float, y: float, z: float, own: tuple, posed: list) -> bool:
     return theirs >= 3
 
 
+SEEN_FROM = 2048.0  # how far off a gap under a foot is looked for: 29 m
+EYE = 120.0         # a standing person's eye over the floor
+PACE = 16.0         # units between two readings along a look
+
+
+def _column(o, x: np.ndarray, y: np.ndarray, what: str) -> np.ndarray:
+    """A piece's heights at many points at once, nan where it has none."""
+    from tools.places import shape
+    F = getattr(o, what)
+    i, j = np.floor(x / shape.CELL).astype(int) - o.i0, np.floor(y / shape.CELL).astype(int) - o.j0
+    out, ok = np.full(len(x), np.nan), (0 <= i) & (i < F.shape[0]) & (0 <= j) & (j < F.shape[1])
+    out[ok] = F[i[ok], j[ok]]
+    return out
+
+
+def _shut_in(x: float, y: float, z: float, g: float, ground, posed: list) -> bool:
+    """Whether the gap between a foot at (x, y, z) and the ground at g shows from nowhere a person stands: from the
+    ground and each floor under the open sky within SEEN_FROM, 24 ways round and every 2 m, a straight look at the gap's top, middle
+    and foot meets rising ground or a piece of the kit on its way (a palace's deep foundation inside its terrace's walls)."""
+    a, r = np.meshgrid(np.arange(24) * math.pi / 12, np.arange(128.0, SEEN_FROM + 1, 128.0))
+    ex, ey = x + (np.cos(a) * r).ravel(), y + (np.sin(a) * r).ravel()
+    land = np.array([np.nan if (h := ground.height(u, v)) is None else h for u, v in zip(ex, ey)], float)
+    floors = [(ex, ey, land)] + [(ex, ey, _column(o, ex, ey, k)) for _i, o in posed for k in ("walk", "walk_low")]
+    E = np.concatenate([np.column_stack([u, v, h + EYE])[~np.isnan(h) & ~(h < land - 8)] for u, v, h in floors])
+    E = np.unique(np.round(E), axis=0)
+    under = np.zeros(len(E), bool)                                   # built over: the hollow under a palace, where nobody comes
+    for _i, o in posed:
+        under |= np.nan_to_num(_column(o, E[:, 0], E[:, 1], "top"), nan=-1e9) > E[:, 2]
+    E = E[~under]
+    if not len(E):
+        return True
+    n = int(SEEN_FROM / PACE)
+    for h in sorted({round(z - 8.0, 1), round((z + g) / 2, 1), round(g + 24.0, 1)}):
+        V = E - [x, y, h]
+        far = np.linalg.norm(V[:, :2], axis=1)
+        t = (np.arange(1, n) * PACE)[None] / far[:, None]
+        on = t < 1.0 - 24.0 / far[:, None]                           # up to an arm's length before the eye
+        w, k = np.nonzero(on)
+        q = np.array([x, y, h]) + V[w] * t[w, k][:, None]
+        met = np.array([(v := ground.height(u, s)) is not None and v >= c for u, s, c in q])
+        for _i, o in posed:
+            if met.all():
+                break
+            todo = np.nonzero(~met)[0]
+            u, top = _column(o, q[todo, 0], q[todo, 1], "under"), _column(o, q[todo, 0], q[todo, 1], "top")
+            met[todo[(u <= q[todo, 2]) & (q[todo, 2] <= top)]] = True
+        seen = np.ones(len(E), bool)
+        seen[w[met]] = False
+        if seen.any():
+            return False
+    return True
+
+
 TOUCH = 2.0         # how close two surfaces of one kit are where the kit fits them together
 
 
@@ -301,6 +354,12 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                         box = np.nonzero((lo <= S.hi + TOUCH).all(1) & (hi >= S.lo - TOUCH).all(1))[0]
                         by = _carried(S, ground, [(solids[k]["id"], shape.posed(solids[k])) for k in box if solids[k]["id"] != p["id"]
                                                   and standing(solids[k]["id"]) and _of_kit(solids[k])], tol["float"])
+                    if by is None:
+                        far = np.nonzero((lo[:, 0] - SEEN_FROM <= x) & (x <= hi[:, 0] + SEEN_FROM) & (lo[:, 1] - SEEN_FROM <= y)
+                                         & (y <= hi[:, 1] + SEEN_FROM) & (lo[:, 2] <= z) & (hi[:, 2] >= g))[0]
+                        if _shut_in(x, y, z, g, ground, [(solids[k]["id"], shape.posed(solids[k])) for k in far
+                                                         if standing(solids[k]["id"]) and _of_kit(solids[k])]):
+                            by = "shut in"
                 if raw:
                     out.append(dict(row, sample="float", held_by=by))
                 elif by is None:

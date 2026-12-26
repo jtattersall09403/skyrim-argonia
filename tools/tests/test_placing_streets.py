@@ -116,8 +116,7 @@ class Draft(unittest.TestCase):
         self.assertEqual(self.draft.m([1700, 1140, 70]).round(3).tolist(), [10.0, 2.0, 1.0])
         self.assertAlmostEqual(self.draft.ground.height(1000, 700), 500.0, places=3)
         site = self.draft.site(self.draft.rows(["market"]), (0, 0), 0)
-        way = next(s for n, s, _m in site.kept if n.startswith("walk/"))
-        self.assertAlmostEqual(way.bounds[3] - way.bounds[1], 2.0, places=3)
+        self.assertFalse([n for n, _s, _m in site.kept if n.startswith("walk/")])        # a person's way is the walk proof's to hold open
 
     def test_a_bed_may_stand_on_its_own_spot(self):
         spots = [dict(id=i, kind=k, at=[1700, 1500, 70]) for i, k in (("bed.a", "bed"), ("work.a", "stand"))]
@@ -196,3 +195,10 @@ def test_a_space_asked_for_by_a_name_the_list_lacks_stops_the_run():
     assert streets.asked(rows, []) == rows
     with pytest.raises(SystemExit, match="toll lane"):
         streets.asked(rows, ["toll lane"])
+
+
+def test_a_thing_that_likes_a_feature_the_space_has_none_of_is_still_placed(monkeypatch):
+    from tools.places.placing import stands
+    monkeypatch.setattr(stands, "features", lambda _s: {"stair": []})
+    wants = stands._wants(None, type("C", (), {"placed": {}})(), None, {"stair": 2.0})
+    assert stands._pull(wants, [[1.0, 2.0]], 0.0).tolist() == [0.0]

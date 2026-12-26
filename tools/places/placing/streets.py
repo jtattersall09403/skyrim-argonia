@@ -223,9 +223,11 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
     else:
         zones = outdoors.zones_of(Path(layout.kit_site(place)["dir"]))
         left = unlisted(place, zones, table)
-    rows = asked(spaces(place, table), only)
+    every = spaces(place, table)
+    rows = asked(every, only)
     out.mkdir(parents=True, exist_ok=True)
-    area = {r["space"]: union_all([city.zone(q) for q in city.rows(r["zones"])]) if draft else outdoors.outline_of(r, zones) for r in rows}
+    area = {r["space"]: union_all([city.zone(q) for q in city.rows(r["zones"])]) if draft else outdoors.outline_of(r, zones) for r in every}
+    stood = {r["space"] for r in every} - {r["space"] for r in rows}        # filled by an earlier run, not asked for now: this run's spaces see what stands there
     todo, running, done, t0 = [], {}, {}, time.time()
     keys = {r["space"]: key_of(place, r) for r in rows}
     for r in rows:
@@ -247,7 +249,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
             d = out / slug(r["space"])
             d.mkdir(exist_ok=True)
             (d / "layout.json").write_text(json.dumps(r, indent=1))
-            by = [str(out / slug(k) / "ops.json") for k in done if area[k].distance(area[r["space"]]) < 2 * NEAR and (out / slug(k) / "ops.json").exists()]
+            by = [str(out / slug(k) / "ops.json") for k in [*done, *sorted(stood)] if area[k].distance(area[r["space"]]) < 2 * NEAR and (out / slug(k) / "ops.json").exists()]
             running[r["space"]] = (apart([place, "exterior", str(d / "layout.json"), str(d), f"--beside={','.join(by)}"], d / "log.txt"), time.time())
         pid, _ = os.wait()
         for k, (p, at) in list(running.items()):

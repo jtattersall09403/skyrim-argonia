@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -106,13 +107,14 @@ def beside(got: dict[str, list[dict]], places: Path | None = None) -> tuple[dict
 BAND = 8   # vertices over which the kit's height falls to our untouched ground, from the nearest grounded foot
 
 
-def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> dict[tuple[int, int], float]:
+def land_change(land: dict, region: set, ours, feet: set, band: int = BAND, dyke: set = frozenset()) -> dict[tuple[int, int], float]:
     """{(gx, gy): change in units, on the 8-unit step} of the kit's ground (skill place-kit-ground, The heights):
     LAND.npz's height blended by its weight (`land`: arrays z, weight, x, y) at every vertex under a grounded kit foot
     (`feet`, global vertices, all the kit places' together), falling linearly to our untouched ground (`ours(gx, gy)`)
     over `band` vertices from the nearest foot, and only inside the kit's patch region (`region`, terrain_delta's
     nonzero change). One formula on one grid: every place gets the same value at a shared vertex. On the top edge of a
-    raised piece the kit's height is the one `faces` gives."""
+    raised piece the kit's height is the one `faces` gives; a dyke between two growing beds (`dyke`) is earth, no
+    piece's top, and stands at the kit's own height, or the upper bed's edge hangs in the air over the lower one."""
     from scipy.ndimage import distance_transform_edt
     x0, y0 = int(land["x"][0]) // STEP, int(land["y"][0]) // STEP
     shape = land["z"].shape
@@ -122,7 +124,7 @@ def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> d
         if 0 <= j < shape[0] and 0 <= i < shape[1]:
             core[j, i] = False
     d = distance_transform_edt(core)
-    top = faces(land["z"], feet, x0, y0)
+    top = faces(land["z"], feet - dyke, x0, y0)
     out = {}
     for gx, gy in region:
         j, i = y0 - gy, gx - x0
@@ -139,12 +141,19 @@ def land_change(land: dict, region: set, ours, feet: set, band: int = BAND) -> d
     return out
 
 
+FIELD = re.compile(r"Paddy|Field(?!Shelter)|SoilBed")     # a growing bed: the earth between two of them is a dyke
 FACE = 128.0    # a drop in the kit's own ground steeper than this over one 128-unit step is a wall's face, not a slope
 
 
 def corners(squares: set) -> set[tuple[int, int]]:
     """Every corner of every underside square: the grid vertices the kit's height is laid at."""
     return {v for a, b in squares for v in ((a, b), (a + 1, b), (a, b + 1), (a + 1, b + 1))}
+
+
+def dykes(field: set, over: set, others: set) -> set[tuple[int, int]]:
+    """The vertices beside a growing bed (`field`: the corners of its squares) that no piece covers (`over`) and no other
+    piece stands beside (`others`): the kit's earth bank between two beds, whose height is the kit's own."""
+    return field - over - others
 
 
 def faces(Z, feet: set, x0: int, y0: int) -> dict[tuple[int, int], float]:
@@ -195,16 +204,16 @@ def fine_change(land: dict, before) -> dict[tuple[int, int], float]:
     return out
 
 
-def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
+def grounded_feet(place: str, land: dict, dyke: set | None = None) -> set[tuple[int, int]]:
     """The grid vertices under one place's kit pieces wherever a piece meets the ground: the corners of every 128-unit
     square holding a cell of a piece's underside (shape.posed, the footing check's per-model field) within 200 units
-    of LAND.npz's height there (not a deck, a wall top or a pile in water)."""
+    of LAND.npz's height there (not a deck, a wall top or a pile in water). `dyke`, a set, is given the dykes among them."""
     from tools.places import shape
     from tools.places.look import geom
     from tools.places.look.scene import Scene
     x0, y0 = int(land["x"][0]) // STEP, int(land["y"][0]) // STEP
     Z = land["z"]
-    squares, ns = set(), namespace(place)
+    squares, ns, field, over = set(), namespace(place), set(), set()
     for p in Scene(place, None, space="exterior").pieces:
         if f"argonia/{ns}/" not in str(p.get("model", "")).lower() or not geom.solid(p):
             continue
@@ -216,8 +225,13 @@ def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
         j, i = y0 - np.rint(U[:, 1] / STEP).astype(int), np.rint(U[:, 0] / STEP).astype(int) - x0
         ok = (j >= 0) & (j < Z.shape[0]) & (i >= 0) & (i < Z.shape[1])
         ok[ok] &= np.abs(U[ok, 2] - Z[j[ok], i[ok]]) <= 200
-        squares |= set(zip(fx[ok].tolist(), fy[ok].tolist()))
-    return corners(squares)
+        mine = set(zip(fx[ok].tolist(), fy[ok].tolist()))
+        (field if FIELD.search(str(p["model"]).rsplit("/", 1)[-1]) else squares).update(mine)
+        on = np.abs(U[:, :2] - np.rint(U[:, :2] / STEP) * STEP).max(1) <= shape.CELL
+        over |= {tuple(v) for v in np.rint(U[on, :2] / STEP).astype(int).tolist()}
+    if dyke is not None:
+        dyke |= dykes(corners(field), over, corners(squares))
+    return corners(squares | field)
 
 
 def merged(text: str, rows: list[dict]) -> tuple[str, int]:
@@ -274,17 +288,17 @@ def _run(a) -> int:
         fine = z is None and "weight" not in land
         region = set() if fine else weighed(land) if z is None else {(int(round(x / STEP)), int(round(y / STEP))) for x, y, d in
                   zip(np.ravel(z["X"]), np.ravel(z["Y"]), np.ravel(z["applied"])) if np.isfinite(d) and round(d * UNITS / 8.0)}
-        feet = set()
+        feet, dyke = set(), set()
         for f in a.feet:
             feet |= {tuple(v) for v in json.loads(f.read_text())}
         for place in () if fine else a.feet_of:
-            feet |= grounded_feet(place, land)
+            feet |= grounded_feet(place, land, dyke)
         from tools.navmesh import world
         from tools.places.build import WORLD_DIR
         W = world.Land.load(WORLD_DIR)
         g, H = W.grid, np.array(W.finished(), np.float32)
         ours = lambda gx, gy: float(H[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32])   # noqa: E731 - units
-        ch = fine_change(land, UNITS * np.array(json.loads(a.land.with_name("heights.json").read_text())["z"], float)) if fine else land_change(land, region, ours, feet, a.band)
+        ch = fine_change(land, UNITS * np.array(json.loads(a.land.with_name("heights.json").read_text())["z"], float)) if fine else land_change(land, region, ours, feet, a.band, dyke)
         keys = sorted(ch)
         got = rows_by_place([k[0] * STEP for k in keys], [k[1] * STEP for k in keys], [ch[k] / UNITS for k in keys], pins,
                             held=held_cells(pins))

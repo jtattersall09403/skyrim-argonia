@@ -54,6 +54,7 @@ STOREY = 2.5         # m between two floors: a space over or under another by th
 MERGED = re.compile(r"^(Fixed|Watch|Delta|Arena)")       # laid ground in one model with its steps, kerbs or walls: known by its shape alone (an arena's sand lies in one with its seats)
 FALL = 0.06             # the kit's own: a stall or a cart tolerates a 6% fall (ground_dress)
 CLEAR = 0.6              # half the clear way a pavement keeps past what stands on it (1.2 m)
+WALLED = 1.2             # m a draft's outline of a street or space ends short of the walls about it
 SPOT = 64 / UNITS        # m about where a person stands or walks that nothing new takes
 PERSON = 0.46            # half a person's own width
 BED, PAVEMENT, KEPT, WATER, NONE = 1, 2, 3, 4, 0
@@ -548,7 +549,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         rows = draft.rows(row.get("zones") or [])
         work, project = draft.root.parent, draft.project
         area_kit = sh.union_all([*(draft.zone(r) for r in rows), *(sh.box(*draft.m([*b[:2], 0])[:2], *draft.m([*b[2:], 0])[:2]) for b in row.get("ground") or [])])
-        area_kit = area_kit.buffer(0.4).buffer(-0.4)
+        area_kit = area_kit.buffer(0.4).buffer(-0.4).buffer(WALLED, join_style="mitre", mitre_limit=2.0)       # up to the walls: a draft's outline is its way, a pace short of them
     else:
         site = layout.kit_site(place)
         if site is None or not site["dir"]:

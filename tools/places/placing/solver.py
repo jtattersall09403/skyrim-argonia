@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import itertools
 import time
+import traceback
 
 from .proposal import AIR, Ctx, Placer
 from .relations import compile_layout
@@ -103,7 +104,8 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
             nxt = fullest(placer, r, ctxs[i])
             spent += 1
         except Exception as e:   # said, never passed over: the thing is not placed and the rest go on
-            failed[r] = Why("INTERNAL_ERROR", f"{type(e).__name__}: {e}"[:300], "error")
+            at = traceback.extract_tb(e.__traceback__)[-1]
+            failed[r] = Why("INTERNAL_ERROR", f"{type(e).__name__}: {e} ({at.filename.rsplit('/', 1)[-1]}:{at.lineno})"[:300], "error")
             got.pop(r, None)
             ctxs.append(ctxs[i])
             i += 1

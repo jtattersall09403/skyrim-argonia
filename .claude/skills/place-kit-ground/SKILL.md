@@ -65,7 +65,8 @@ that ends short is carried on by `--feet <file.json>`, a list of grid vertices `
 3. The faces (`faces`). On the top edge of a raised piece (a podium, a quay, a terrace whose wall runs down to the ground below) a
    foot whose LAND stands more than 128 units (`FACE`) over a grid neighbour's takes the lowest of those neighbours' heights, so the raised ground stays inside the wall. The top's
    height at the face's vertex would slope out past the face across the 128-unit step and stand in front of the wall as spikes. A
-   slope gentler than that keeps LAND's height at every foot.
+   slope gentler than that keeps LAND's height at every foot, and so does a dyke (`dykes`): the kit's bank of earth between two growing
+   beds (paddies, soil beds), which no piece covers. Lowered, it leaves the upper bed's edge in the air over the lower one.
 
 **Whose cell.** `python -m tools.places.kit_ground` gives each cell to the one place whose kit rows already hold it, else to the
 place whose pin is nearest its middle (to deal a cell again after a pin was set or moved, drop the kit rows of both places first). A

@@ -584,6 +584,8 @@ def place_main(argv: list) -> int:
     whose row this branch changed since it, which is what a landing is held to."""
     ops = json.loads(Path(argv[argv.index("--ops") + 1]).read_text()) if "--ops" in argv else None
     rows = measured(argv[0], ops, changed_since(argv[0], argv[argv.index("--changed") + 1]) if "--changed" in argv else None)
+    if not rows and "--changed" not in argv:
+        raise SystemExit(f"bare: no street or space of {argv[0]} was found to measure (its kit's survey, or the draft it was taken in from, is not on this machine)")
     b = bar() if OUT.exists() else None
     if "--out" in argv:
         Path(argv[argv.index("--out") + 1]).write_text(json.dumps(rows, indent=1))

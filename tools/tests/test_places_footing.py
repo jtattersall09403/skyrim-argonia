@@ -3,6 +3,7 @@ short (the whole-piece probe calls it held), a door whose sill the ground climbs
 accepted footing finding must name a still that exists."""
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from tools.places import check, footing, shape, xform
@@ -163,3 +164,24 @@ def test_the_footing_command_gives_the_place_rules_verdict_accepted_rows_and_mak
     assert any("g.IVY" in n for n in notes)
     fails, _, _ = footing.verdict(found, tmp_path, seated=lambda i: i == "g.DOOR", accepted=False)
     assert sorted(f.split(":")[0] for f in fails) == ["g.IVY", "g.POT"]   # the build's runner applies them after
+
+
+def test_a_foundation_ending_over_the_ground_is_no_fault_only_where_no_look_reaches_the_gap():
+    class Land:
+        def height(self, x, y):
+            return 0.0
+
+    class Wall:                      # a square of terrace wall, 64 to 640 from the middle, 900 high
+        def __init__(self, gap=False):
+            self.i0 = self.j0 = -2000 // int(shape.CELL)
+            n = -2 * self.i0
+            at = (np.arange(n) + self.i0 + 0.5) * shape.CELL
+            x, y = np.meshgrid(at, at, indexing="ij")
+            far = np.maximum(abs(x), abs(y))
+            solid = (64 <= far) & (far <= 640) & ~(gap & (abs(y) < 200) & (x > 0))
+            self.under, self.top = np.where(solid, 0.0, np.nan), np.where(solid, 900.0, np.nan)
+            self.walk = self.walk_low = np.full((n, n), np.nan)
+
+    assert footing._shut_in(0.0, 0.0, 394.0, 0.0, Land(), [("w", Wall())])
+    assert not footing._shut_in(0.0, 0.0, 394.0, 0.0, Land(), [("w", Wall(gap=True))])
+    assert not footing._shut_in(0.0, 0.0, 394.0, 0.0, Land(), [])

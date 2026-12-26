@@ -233,8 +233,9 @@ class Site:
             for n, w in enumerate(s.get("ways") or []):
                 line = sh.LineString(m(w["line"])[:, :2])
                 if line.intersects(area):
-                    kind = "road" if w.get("for") == "carts" else "walk"
-                    self.kept.append((f"{kind}/{s['name']} {n + 1}" + (" to a door" if w.get("door") else ""),
+                    if w.get("for") != "carts":       # a person's way is a line across the space, not a strip of it: the walk proof keeps it open
+                        continue
+                    self.kept.append((f"road/{s['name']} {n + 1}" + (" to a door" if w.get("door") else ""),
                                       line.buffer(float(w["wide"]) / 2, cap_style="flat"), 0.0))
         for r in rows:
             for w in r.get("ways_in") or []:
