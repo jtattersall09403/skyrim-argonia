@@ -67,3 +67,15 @@ def test_a_room_nothing_stands_in_has_its_floor_and_walls():
     got = density.measure(tris, [], marks=[np.array([3.0, 2.0, 1.8])])
     assert 18 < got["floor_m2"] < 26 and got["wall_m"] > 14 and got["floor_bare"] == 1.0 and got["wall_used"] == 0.0 and got["things"] == 0
     assert density.measure(tris, []) is None
+
+
+def test_an_upper_floor_nothing_stands_on_is_counted_while_the_room_is_unfurnished(monkeypatch):
+    """A home of 111 m2 was asked to be furnished as one of 65: only its door's floor had been counted."""
+    seen = {}
+    monkeypatch.setattr(density, "split", lambda rows, cat: (None, []))
+    monkeypatch.setattr(density, "measure", lambda t, s, ways=(), marks=(): seen.update(n=len(marks)))
+    lamp, door, bed = dict(pos=[0, 0, 0], kind="light"), dict(pos=[0, 0, 0], kind="door"), dict(pos=[0, 0, 0], kind="furniture", layout="Home")
+    density.of_rows([lamp, door], {})
+    assert seen["n"] == 2
+    density.of_rows([lamp, door, bed], {})
+    assert seen["n"] == 0

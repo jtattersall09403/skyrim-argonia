@@ -186,9 +186,9 @@ def pieces(refs: list, cat: dict, is_shell) -> tuple[np.ndarray, list]:
 
 
 def measure(tris: np.ndarray, stands: list, ways=(), marks=()) -> dict | None:
-    """How full a room is. `marks`: where its lights and doors are, which tell which floors are its own while nothing stands in it."""
+    """How full a room is. `marks`: where its lights and doors are, which tell which floors are its own while it is not furnished."""
     from scipy import ndimage
-    known = stands or [dict(lo=q, hi=q) for p in marks for k in (0.5, 2.5, 4.5, 6.5) for q in [np.asarray(p, float) - [0, 0, k]]]
+    known = stands + [dict(lo=q, hi=q) for p in marks for k in (0.5, 2.5, 4.5, 6.5) for q in [np.asarray(p, float) - [0, 0, k]]]
     if not len(tris) or not known:
         return None
     rays = Rays.of(tris)
@@ -387,7 +387,7 @@ def ways_in(rows: list) -> list:
 
 
 def of_rows(rows: list, cat: dict) -> dict | None:
-    marks = [np.asarray(r["pos"], float) / UNITS for r in rows if r.get("pos") and not r.get("removed") and r.get("kind") in ("light", "door")]
+    marks = [] if any(r.get("layout") and r.get("kind") != "light" and not r.get("removed") for r in rows) else [np.asarray(r["pos"], float) / UNITS for r in rows if r.get("pos") and not r.get("removed") and r.get("kind") in ("light", "door")]
     return measure(*split(rows, cat), marks=marks)
 
 

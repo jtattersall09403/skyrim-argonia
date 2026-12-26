@@ -148,7 +148,7 @@ def settled(place: str, room: str, src: Path | None) -> str | None:
 def measure(place: str, rooms: list, src: Path | None = None) -> None:
     """The rooms' figures as they stand, those alone whose files changed since they were last read."""
     was = targets_of(place)
-    owed = [r for r in rooms if was.get(r, {}).get("rows") != room_key(place, r)]
+    owed = [r for r in rooms if was.get(r, {}).get("rows") != room_key(place, r) or not was[r].get("floor_m2")]       # a room no floor was found in is read again
     runs = as_run(place, owed)
     if runs:            # what its run measured of these very rows is not measured again
         from tools.places.placing import density
