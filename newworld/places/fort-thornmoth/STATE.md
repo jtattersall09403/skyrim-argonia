@@ -36,7 +36,8 @@ from seven until ten and waits by the palace door there, since a person's day ca
 masonry; flames drawn as hard teardrops. Settled by one seeded cold read of three rooms and three spaces, 26 December: its plain
 faults are out (plants at the jetty stair and under the quay, flowers through the carters' bench, papers on a rail).
 
-**Checks (26 December).** Whole draft check PASS; 27 of 27 built checks. `reach` from the west road to the gate: yes. Our own walked check
+**Checks (26 December).** Whole draft check ok; 27 of 27 built checks at 07:47Z, before the last change (the wall walk's
+stems and crate): on that one the draft check and the walk's mesh (one part, joined to the yard) are checked, the 27 are owed at the next build. `reach` from the west road to the gate: yes. Our own walked check
 found the west road and the five root pieces without collision: given it by `walked --write` (a new export of the kit takes it away again:
 run it after every intake), and the four towers' rooms on the wall walk solid half a metre behind their drawn walls: cured in the kit.
 Both are proven by the built files. The root pieces' stems, solid now, left 0.4 m of the 1.2 m wall walk: set out over the parapet in the
