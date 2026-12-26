@@ -406,7 +406,8 @@ def test_unnamed_stills_keep_what_a_ledger_names_and_new_ones(tmp_path):
     old = time.time() - 10 * 86400
     for n in ("kept.png", "gone.jpg"):
         os.utime(base / "w" / n, (old, old))
-    assert [p.name for p, _ in tidy.unnamed_stills(main, time.time(), 2, base)] == ["gone.jpg"]
+    assert [p.name for p, _ in tidy.unnamed_stills(main, time.time(), 2, base, at_least=0)] == ["gone.jpg"]
+    assert tidy.unnamed_stills(main, time.time(), 2, base) == []      # too little to read every ledger for
 
 
 def test_raw_walk_films_go_once_cut_but_never_the_current_walk(tmp_path):

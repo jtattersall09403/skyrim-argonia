@@ -1047,12 +1047,19 @@ def still_names(b: bytes) -> set[str]:
     return out
 
 
-def unnamed_stills(main: Path, now: float, days: float = JOB_DAYS, base: Path = None) -> list[tuple[Path, str]]:
+STILLS_MB = 200.0   # what the in-game checks' old stills hold before any is looked for
+
+
+def unnamed_stills(main: Path, now: float, days: float = JOB_DAYS, base: Path = None, at_least: float | None = None) -> list[tuple[Path, str]]:
     """In-game check stills (walk films aside) older than `days` whose file name no ledger, record or page names:
     the places' walk-faults rows, docs, the Atlas and dashboard pages and every record under ~/.argonia/state."""
     base = base or HOME / ".argonia/state/ingame-check"
     if not base.is_dir():
         return []
+    old = [f for f in base.rglob("*") if f.suffix.lower() in STILLS and "walkfilm" not in f.parts and f.is_file()
+           and now - f.stat().st_mtime > days * DAY]
+    if sum(f.stat().st_size for f in old) < (STILLS_MB if at_least is None else at_least) * 2**20:
+        return []    # their names are looked for through every ledger, 1.9 GB of them, at each pass: never for 66 MB
     named = set()
     roots = [main / "newworld", main / "docs", *main.glob("out/places/atlas*"), *main.glob("out/places/dashboard*"),
              base.parent]
@@ -1061,9 +1068,7 @@ def unnamed_stills(main: Path, now: float, days: float = JOB_DAYS, base: Path = 
             tick()
             if f.is_file() and f.suffix in (".jsonl", ".json", ".md", ".html", ".txt", ".yaml") and f.stat().st_size < 50 * 2**20:
                 named.update(still_names(f.read_bytes()))
-    return [(f, "an in-game check still no ledger names") for f in base.rglob("*")
-            if f.suffix.lower() in STILLS and "walkfilm" not in f.parts and f.is_file()
-            and f.name not in named and now - f.stat().st_mtime > days * DAY]
+    return [(f, "an in-game check still no ledger names") for f in old if f.name not in named]
 
 
 def system_caches(dry: bool, log) -> None:
