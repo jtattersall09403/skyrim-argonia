@@ -38,6 +38,8 @@ the machine's admission tool.
         what each stretch of the place's streets is, for whoever writes its rows: whose doors, what it passes (stretches.py)
     python -m tools.places.placing same-rooms [<file> ...]
         a change of this code lays every room as before: no city is placed again for it (roomkey.py)
+    python -m tools.places.placing walled <place> [--rooms A,B] [--again]
+        each thing of ours that stands through a wall of its room; --again has those rooms placed again at the next run (walled.py)
     python -m tools.places.placing bare <place> [--ops ops.json]
         what a walker sees standing along each street and open space, barest first, and the bar it is judged by (street_life.py)
     python -m tools.places.placing dressing <pieces.json>
@@ -82,7 +84,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "carried", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "books", "stills", "held", "stretches", "bare", "same-rooms"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "walled", "books", "stills", "held", "stretches", "bare", "same-rooms"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -124,6 +126,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "books":
         from . import booked
         return booked.main(argv[1:])
+    if argv[0] == "walled":
+        from . import walled
+        return walled.main(argv[1:])
     if argv[0] == "hangs":
         from . import hung
         return hung.main(argv[1:])

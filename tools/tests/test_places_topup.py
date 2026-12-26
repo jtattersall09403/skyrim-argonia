@@ -1,4 +1,5 @@
 """A short list is brought to its count by rows on free wall, and what the run refused goes out of it first."""
+import json
 import math
 
 import pytest
@@ -85,9 +86,30 @@ def test_a_piece_is_offered_the_walls_first_and_then_the_open_floor():
 
 def test_what_the_kit_refuses_is_tried_elsewhere_and_what_stands_is_never_lost():
     o = topup.Open.__new__(topup.Open)
-    o.his, o.record, o.solids, o.pieces, o.drawn, o.folder, o.before, o.stood = {"things": [{"id": "bed"}]}, {}, [], {}, None, None, [("bed", "it is narrow")], [(None, None, 0, 1, "bed-less")]
+    o.his, o.record, o.solids, o.pieces, o.drawn, o.folder, o.unread, o.before, o.stood = {"things": [{"id": "bed"}]}, {}, [], {}, None, None, [], [("bed", "it is narrow")], [(None, None, 0, 1, "bed-less")]
     o.room = Room({})
     o.check = lambda _d, _r, his, *a: ([("bed", "it is narrow"), *((t["id"], "it stands in the way in from a door") for t in his["things"] if t.get("x") == 1)], his)
     asked = iter([[dict(id="spot-0", x=1), dict(id="spot-1", x=2)], [dict(id="spot-2", x=3)]])
     got = o.grow(lambda _got: next(asked, []))
     assert [q["id"] for q in got] == ["spot-1", "spot-2"]
+
+
+def test_a_word_of_ours_the_kits_table_lacks_is_measured_and_one_with_no_model_here_stays_in_the_list(tmp_path, monkeypatch, capsys):
+    """The fighting hall's hay bales had no front in the kit's table, so the whole fill broke."""
+    from tools.places.placing import table, topup
+    room = tmp_path / "Hall"
+    room.mkdir()
+    things = [dict(id="bale", piece="hay bale", put={"against": "s"}), dict(id="urn", piece="ash urn", put={"against": "n"})]
+    (room / "furnish.json").write_text(json.dumps(dict(things=things)))
+    (room / "room.json").write_text("{}")
+    monkeypatch.setattr(table, "words", lambda: {"hay bale": {}, "ash urn": {}})
+
+    def kept(w, said):
+        if w == "ash urn":
+            raise SystemExit("no archive here")
+        return dict(layers=[1], front="-y")
+    monkeypatch.setattr(table, "kept", kept)
+    o = topup.Open("town", tmp_path, "Hall", {"hay bale": {"base": "x"}, "ash urn": {"base": "y"}}, tmp_path)
+    assert o.pieces["hay bale"]["front"] == "-y"
+    assert [t["id"] for t in o.read(dict(id="new"))["things"]] == ["bale", "new"] and [t["id"] for t in o.his["things"]] == ["bale", "urn"]
+    assert "ash urn" in capsys.readouterr().out

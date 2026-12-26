@@ -381,6 +381,8 @@ def do_follow(a) -> int:
         bad.append("the stock rules' breaks")
     if tool("tools.places", "serves", a.place, "--owed"):
         bad.append("the programme's faults")
+    if tool("tools.places.placing", "walled", a.place, *(["--rooms", a.rooms] if a.rooms else []), *([] if a.dry else ["--again"])):
+        bad.append("things through a wall (their rooms are placed again when the command is next given: `--step place`)")
     for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.kit + a.own)}.items():
         for line in got:
             print(f"  {what}: {line}")

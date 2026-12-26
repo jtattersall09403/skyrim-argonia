@@ -25,8 +25,8 @@ also fills are written as [place-grounds](../place-grounds/SKILL.md) says. It re
 ## Furnish a place
 
 **Who writes.** The builder of a room or a space writes its list while building it, since what stands there and what is built decide each other.
-Whoever is told to furnish a place writes the lists that are not there, all of them, in one sitting. Work in a worktree of your own; the
-[ledger](../rulings-ledger/SKILL.md) has the list's sections on kit interiors, on kit exteriors and on furnishing and dressing.
+Whoever is told to furnish a place writes the lists that are not there, all of them, in one sitting. Work in a worktree of your own, one run in it at a time
+(a second agent's rooms go in a second worktree); the [ledger](../rulings-ledger/SKILL.md) has the list's sections on kit interiors, on kit exteriors and on furnishing and dressing.
 
 **Where.** Writing needs none of the game's files: steps 1 to 3 may be done in a cloud session, from the place's
 `newworld/sources/furnish/<place>/targets.json` and the kit's shape table, with `--only lists`. Placing runs where the game's files are, under
@@ -69,8 +69,8 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
      room (agent `placing-tool`), never written round in room after room.
    A second placing is for those rooms; a third means the list is wrong for the room, and is written again from its brief.
 5. **What follows** (`follow`): stock rows for each chest and loose thing, lamps to Skyrim's number, what would fall or hangs on nothing taken up (what a record or the stock speaks of is told, never taken), shelves with
-   nothing on them, beds over a flame or gone from under their sleepers, things under water, and the programme's gifts. Each fault is cured in the list, the
-   record or the piece. A thing moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row.
+   nothing on them, beds over a flame or gone from under their sleepers, things under water, the programme's gifts, and anything through a wall of its room
+   (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A thing moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row.
 6. **The count** (`count`) measures the rooms again and states the place's `furnishing`: the share of its rooms at nine tenths of Skyrim's middle. A room under
    it is told what to add. A room at it is finished and is left alone.
 7. **The streets and spaces** (`ground`, `streets`, `view`): one list for the whole place, one run, one measure

@@ -131,6 +131,25 @@ class Open:
         new = self.his and (ran / "taken.json").exists() and (ran / "taken.json").stat().st_mtime > self.file.stat().st_mtime
         self.taken, self.solved = ((json.loads((ran / q).read_text()) if new and (ran / q).exists() else {}) for q in ("taken.json", "solved.json"))
         self.check = furnish.kit_check
+        self.measure()
+
+    def measure(self) -> None:
+        """A word of ours the kit's table has no shape for is measured from its model, as the run measures it; with no model here its rows are not read."""
+        from . import table
+        ours, gone = table.words(), set()
+        for w in {t.get("piece") for t in self.his.get("things") or []}:
+            if w and not (self.pieces.get(w) or {}).get("layers") and not w.startswith("ware:"):
+                try:
+                    self.pieces[w] = table.kept(w, ours[w])
+                except (Exception, SystemExit):  # noqa: BLE001 - whatever the reader of models says of one that is not here
+                    gone.add(w)
+        if gone:
+            print(f"{self.name}: no shape here for {', '.join(sorted(gone))}: where they stand is not known to this reading")
+        self.unread = [t["id"] for t in self.his.get("things") or [] if t.get("piece") in gone]
+
+    def read(self, *more) -> dict:
+        """The list with these rows added, less what has no shape here: what is asked about, never what is written."""
+        return {**self.his, "things": [*(t for t in self.his["things"] if t["id"] not in self.unread), *more]}
 
     def stand(self) -> None:
         from . import furnish
@@ -138,7 +157,7 @@ class Open:
         self.solids = [(q[:3], q[3:6], np.reshape(q[6:], (3, 3))) for q in json.loads((self.folder / "solids.json").read_text())]
         self.drawn = np.load(self.folder / "shell.npy") if (self.folder / "shell.npy").exists() else None
         self.room = kit.Room(self.record, kit.Boxes(self.solids) if self.drawn is None else kit.Drawn(self.drawn, self.solids), self.pieces)
-        self.before, posed = self.check(self.folder, self.record, self.his, self.solids, self.pieces, self.drawn)
+        self.before, posed = self.check(self.folder, self.record, self.read(), self.solids, self.pieces, self.drawn)
         at = {t["id"]: t["pose"] for t in posed["things"] if t.get("pose")}
         at |= {t["id"]: t["position"] for t in self.solved.get("things") or [] if t["result"] == "PLACED" and t.get("position")}
         for t in self.his["things"]:
@@ -151,7 +170,7 @@ class Open:
         got: list = []
         for go in range(2 * goes):         # the later goes add nothing: a row taken out may move what was slid along beside it
             new = more(got) if go < goes else []
-            trial = {**self.his, "things": [*self.his["things"], *got, *new]}
+            trial = self.read(*got, *new)
             faults = [q for q in self.check(self.folder, self.record, trial, self.solids, self.pieces, self.drawn)[0] if q not in self.before and not q[1].startswith(WANTS)] if got or new else []
             bad = {q["id"] for q in [*got, *new] if any(i == q["id"] or re.search(rf"(?<![\w-]){re.escape(q['id'])}(?![\w-])", w) for i, w in faults)}
             for i in bad:
