@@ -96,8 +96,8 @@
   ]
  },
  "places-worn": {
-  "version": 1,
-  "why": "1: the worn audit's kept verdicts keyed by version from 2026-12-24, never by its source's bytes",
+  "version": 2,
+  "why": "2 (2026-12-26): the audit reads the keywords' ids too, so a cloth piece is not read as armour and a kept outfit piece is seen; 1: the worn audit's kept verdicts keyed by version from 2026-12-24, never by its source's bytes",
   "code": [
    "tools/places/wornmesh.py",
    "tools/newworld/assets_audit.py"
