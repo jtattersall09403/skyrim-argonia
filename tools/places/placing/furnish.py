@@ -48,9 +48,8 @@ def kit_put(folder: Path):
     return quicker.quicken(m)
 
 
-def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None, posed: dict | None = None) -> dict:
-    """{id: words} of the beds, seats and work places nobody can come to and use, by the kit's own check run here again:
-    a builder who hands over past his check is told the same thing by the intake. `posed` is told where each thing stood."""
+def kit_check(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None) -> tuple[list, dict]:
+    """([(id, words)], the list with every pose worked out): the kit's own check of the room, from the checkout it came from. Nothing given is changed."""
     import copy
     f = next(p / "kits/core/furnish/check.py" for p in folder.resolve().parents if (p / "kits/core/furnish/check.py").exists())
     sys.path.insert(0, str(f.parents[1]))
@@ -63,6 +62,13 @@ def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces
         faults = m.check(copy.deepcopy(record), his, solids, dict(pieces=pieces, digest=furnish.get("table")), **({} if drawn is None or "drawn" not in m.check.__code__.co_varnames else {"drawn": drawn}))[0]
     finally:
         sys.path.remove(str(f.parents[1]))
+    return faults, his
+
+
+def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None, posed: dict | None = None) -> dict:
+    """{id: words} of the beds, seats and work places nobody can come to and use, by the kit's own check run here again:
+    a builder who hands over past his check is told the same thing by the intake. `posed` is told where each thing stood."""
+    faults, his = kit_check(folder, record, furnish, solids, pieces, drawn)
     if posed is not None:
         posed.update({r["id"]: r["pose"] for r in his["things"] if r.get("pose")})
     return {i: w for i, w in faults if w.startswith("nobody ")}

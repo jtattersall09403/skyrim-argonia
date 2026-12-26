@@ -166,6 +166,8 @@ def why(place: str, room: str, base: Path | None = None) -> str:
         said[0] += (f": {(1 - much['floor_bare']) * much['floor_m2']:.1f} m2 of floor under furniture (Skyrim's middle {c['covered']:.1f}), {much['wall_used'] * much['wall_m']:.1f} m of wall used ({c['walls']:.1f}), "
                     f"{got.get('added', 0)} pieces of the run's own")
         said.append(f"  SHORT: add {more}" if (more := short(much, got["like"])) else "  at the mark")
+    if got.get("owed"):
+        said.append(f"  must stand and does not: {', '.join(got['owed'])}")
     said += [f"  {i}: {w}" for i, w in (got.get("back") or {}).items()]
     return "\n".join([*said, *(f"  {w}" for w in [*(got.get("walking") or []), *(got.get("goods_said") or [])])])
 

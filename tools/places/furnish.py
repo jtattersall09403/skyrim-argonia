@@ -1,9 +1,10 @@
 """python -m tools.places furnish <place>: a place's rooms and streets furnished and dressed, resumed where it stopped.
 
     python -m tools.places furnish <place> [--from <the builder's folder of room folders>] [--rooms A,B] [--part rooms|streets]
-                                   [--write "<why>"] [--dry] [--step <step> | --only <step>] [--by "<agent>"]
+                                   [--write "<why>"] [--dry] [--step <step> | --only <step> | --why | --fill] [--by "<agent>"]
 
-The steps, each kept under what it reads, so a second call does only what a change made stale. A step that wants something of its author stops
+`--why` says why each room is under its mark, from its last run. `--fill` brings each written list that is short to its count: the rows the run refused go
+out, and stores, stands and hangings of that household's trade and kind come in on free wall. The steps, each kept under what it reads, so a second call does only what a change made stale. A step that wants something of its author stops
 the call and its last line says the one thing to do; the same call then goes on from there:
 
     targets   each room measured, and what Skyrim's rooms of its kind hold on so much floor and wall, into newworld/sources/furnish/<place>/targets.json
@@ -280,7 +281,7 @@ def do_place(a) -> int:
     if own:
         rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), "--keep", *why)
     if rc:
-        return said("place", "cure in each room's list what the run told above, all of it at once, by where it says there is room; "
+        return said("place", "`--why` says what each room wants; write what it is known by, `--fill` for the rest, and give the command again; "
                              "a refusal that comes in a second room is the tool's own: cure it in tools/places/placing with a test")
     return 0
 
@@ -357,13 +358,13 @@ def stocked(a) -> int:
 
 
 def do_follow(a) -> int:
-    bad = []
-    if stocked(a):
-        bad.append("the stock rules' breaks")
+    bad, up = [], [] if a.rooms else ["--take-up"]
     tool("tools.places.placing", "lamps", a.place, "--write", "no more lamps on a spot than Skyrim's rooms have")
     for v, of in (("borne", "things that would fall"), ("hangs", "things that hang on nothing")):
-        if tool("tools.places.placing", v, a.place):
+        if tool("tools.places.placing", v, a.place, *up):
             bad.append(of)
+    if stocked(a):         # after the last thing is taken up, so that no row is left for one that is gone
+        bad.append("the stock rules' breaks")
     if tool("tools.places", "serves", a.place, "--owed"):
         bad.append("the programme's faults")
     for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.kit + a.own)}.items():
@@ -659,6 +660,8 @@ def main(argv: list[str]) -> int:
     g.add_argument("--step", choices=STEPS, help="run this step whatever is kept, then go on")
     g.add_argument("--only", choices=STEPS, help="run this step alone")
     ap.add_argument("--do", choices=STEPS, help=argparse.SUPPRESS)
+    g.add_argument("--why", action="store_true", help="why each room is under its mark: what its last run came to, what it wants still, each row left out and the reason")
+    g.add_argument("--fill", action="store_true", help="each written list that is short brought to its count: refused rows out, stores and hangings in on free wall (placing/topup.py)")
     a = ap.parse_args(argv)
     if not (ROOT / "newworld/places" / a.place / "place.json").exists():
         ap.error(f"no place {a.place}")
@@ -670,6 +673,15 @@ def main(argv: list[str]) -> int:
         ap.error(f"no folder {a.src}: give --from again")
     a.kit, a.own = rooms_of(a.place, a.rooms, a.src)
     a.argv = [q for n, q in enumerate(argv) if q not in ("--step", "--only") and (n == 0 or argv[n - 1] not in ("--step", "--only"))]
+    if a.why:
+        from tools.places.placing import enough
+        print("\n".join(enough.why(a.place, r) for r in a.kit + a.own))
+        return 0
+    if a.fill:
+        if not a.kit:
+            ap.error("--fill is for rooms with a builder's list (--from); a carried room's run goes through its rows again until the room is full")
+        from tools.places.placing import topup
+        return topup.main(a.place, a.src, a.kit)
     if a.do:
         return globals()[f"do_{a.do}"](a)
     with F.alone(a.home):
