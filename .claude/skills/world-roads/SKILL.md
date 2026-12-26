@@ -6,7 +6,7 @@ description: The new world's roads as they stand on the ground - the paint that 
 # The world's roads
 
 A road is changed by one edit of that road ([world-build](../world-build/SKILL.md)): `tools/newworld/edit.sh road --road <id> --why "..."` lays its
-bed, pieces, paint, verge and walking mesh, and leaves every other road as it stands, one that crosses it included. Which roads there
+bed, pieces, paint, verge and walking mesh, and leaves every other road as it stands, one that crosses it included (Moving a road). Which roads there
 are is the database's (A road added); a place's own streets are `place-streets`' and its road to the world's is `place-kit-ground`'s.
 
 Who built each road and its class are rows of `newworld/sources/roads/builders.jsonl`, each with its lore line; each
@@ -40,8 +40,20 @@ the ground of the places it joins.
    set back on its ground in the same change: the place's draft check lists it (`not seated`), and it is lowered or raised by hand
    (`place-look`). The same holds for every later change of a road's line or bed.
 
-7. **The edit.** `edit.sh road --road <id>` once the rows are on main. A line moved takes both its old cells and its new: the edit finds the
-   old by the pieces laid there.
+7. **The edit.** `tools/newworld/edit.sh road --road <id>` once the rows are on main.
+
+## Moving a road
+
+The world remembers where each road stands (`out/newworld/built/road_lines.json`), so a road is moved by changing its line in the source
+(A road added, step 1; the database), landing it and making its edit. The edit (`tools/newworld/road_move.py`) does all of this for that road alone:
+
+- **From the old line** it takes up the road's bed, pieces, paint, fences, rocks and roadside shrubs. The strip gets the country's own plants back, by
+  the placer's rules, clear of everything that stands; trees up to 4 m past the old edge, the rest to the edge.
+- **On the new line** it clears what stands there, lays the bed, the pieces, the paint and the roadside, and turns the signposts' arms at its ends.
+- **Beside both** everything rides with the ground where the bed moves it, and the walking mesh is laid again.
+
+It prints how many things it took up, cleared, laid and gave back; `--trial` prints the same and changes nothing. A road taken out of the database is
+taken out of the world the same way. A main road's level line is committed first (The pieces, The line; The Imperial roads, step 2).
 
 ## The paint
 

@@ -9,9 +9,9 @@ files are written.
 |---|---|
 | `ground` | ground, the paint of hills and roads, mist, walking mesh; everything standing there rides with it |
 | `hills` | hills, then as `ground` |
-| `road` | the bed, ground, the paint of hills, road pieces, kit road, single things (a plant under a piece goes), verge, road paint, walking mesh; everything else standing there rides with the bed |
+| `road` | that road alone: its place on the ground, bed, ground, plants (its roadside taken up and laid by the new line, the new line cleared, the old strip given back), pieces, kit road, verge, paint, signpost arms, walking mesh; everything else standing there rides with the bed |
 | `plants` | plants, single things, walking mesh |
-| `thing` | single things, walking mesh |
+| `thing` | the things its new rows speak of, and no neighbour; walking mesh |
 | `creatures` | creatures |
 | `signpost`, `cache` | that layer, walking mesh |
 | `dressing`, `mist`, `mesh` | that layer |
@@ -30,7 +30,7 @@ beside the area is named by the edit where its ground would move, and stops it (
 | A road added, moved, or laid otherwise | the road table, its builder row, its level line, the pieces' rules (`world-roads`) | `road --road <id>` | the far terrain, objects; the Atlas |
 | A road's paint alone | `tools/newworld/world/roadpatch.py`, `groundmosaic.py` | `paint --road <id>` | the far terrain |
 | Plants of some cells: a flora set, a placing rule | `newworld/sources/flora/`, `tools/newworld/place/`, and a row of `newworld/sources/flora_patches.jsonl` naming the cells (`world-plants`) | `plants` over those cells | the far trees |
-| One placed tree, rock or plant | `python3 -m tools.newworld.place edit` (below) | `thing` over its cell | the far trees |
+| One placed tree, rock or plant | `python3 -m tools.newworld.place edit` (below) | `thing` | the far trees |
 | How a family of water plants meets the surface | a `water` row of `newworld/sources/placed_edits.jsonl` (`world-plants`) | `thing` over the cells that hold it | none |
 | Creatures, hostile people, critters | a row of `newworld/sources/ecology_patches.jsonl` (`world-creatures`) | `creatures` over the row's cells | none |
 | A signpost | `newworld/sources/signpost_patches.jsonl`, `tools/newworld/signposts.py` ([signposts](../../../docs/design/signposts.md)) | `signpost` | the Atlas |
@@ -44,7 +44,8 @@ beside the area is named by the edit where its ground would move, and stops it (
 1. List what stands there: `python3 -m tools.newworld.place refs --cell CX CY` (or `--fid HEX`, `--at X Y`).
 2. Append the edit row: `python3 -m tools.newworld.place edit remove|move|swap|add|restore --by <who> ...`. It validates the row; never
    write the file by hand, and never change a rule to move one thing.
-3. `tools/newworld/edit.sh thing --cells CX,CY --why "..."`.
+3. `tools/newworld/edit.sh thing --why "..."`: it finds the rows no edit has laid yet and changes those things alone. A row over every thing of one base or
+   family (`seat`, `drop`, `water`) names its cells with `--cells`.
 
 A row whose thing no longer stands is printed `ORPHANED`: answer it with a new row or `edit restore`.
 

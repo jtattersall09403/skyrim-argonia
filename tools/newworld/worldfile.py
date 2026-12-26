@@ -376,6 +376,11 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/relief_local.py", "src:tools/newworld/world/relief_check.py"),
           writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
           gb=0.7, minutes=2.5),
+    Stage("road-lines", built=True, what="where each road stands on the ground, as the painter and the placer find it: the ground beside a road that has "
+                        "been moved, written anew over the base's (tools/newworld/road_move.py)",
+          cmds=((PY, "-m", "tools.newworld.road_move", "fields"),),
+          reads=(LANDCOVER, "db:road", "db:road_vertex", "src:tools/newworld/road_move.py", "src:tools/newworld/edited.py", "src:tools/newworld/landcover.py"),
+          writes=("out:newworld/built/road_lines.json",), gb=1.0, minutes=0.3),
     Stage("road-levels", built=True, what="the kit roads' beds: each route's committed level line (newworld/sources/roads/levels) cut "
                          "into the ground as the kit cuts its roadbeds before it lays, a generated layer of patch rows "
                          "the ground-patch stage lays beside the hand patches (tools/newworld/roadkit.py patches)",

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import signal
@@ -36,9 +37,10 @@ LEDGER = "newworld/sources/world_edits.jsonl"
 MESH = ("navmesh",)
 OVER_GROUND = ("ground-patch", "relief-paint", "road-paint", "mist", *MESH)
 KINDS = {
+    "road": ("road-lines", "road-levels", "ground-patch", "flora-patch", "relief-paint", "road-pieces", "road-kit", "edits", "road-verge",
+             "road-paint", "signposts", *MESH),
     "ground": OVER_GROUND,
     "hills": ("relief-layer", *OVER_GROUND),
-    "road": ("road-levels", "ground-patch", "relief-paint", "road-pieces", "road-kit", "edits", "road-verge", "road-paint", *MESH),
     "plants": ("flora-patch", "edits", *MESH),
     "thing": ("edits", *MESH),
     "creatures": ("ecology-patch",),
@@ -51,7 +53,7 @@ KINDS = {
 }
 # what stands on the ground beside the layers a change of ground lays: nothing of it is made again, each thing rides with its spot
 STANDS_ON_GROUND = ("flora-patch", "edits", "signposts", "caches", "road-verge", "dressing", "ecology-patch")
-NEEDS_ROADS = ("road-levels", "road-kit")
+NEEDS_ROADS = ("road-lines", "road-levels", "road-kit", "road-verge")
 
 
 def _jsonl(p: Path) -> list[dict]:
@@ -65,6 +67,9 @@ def road_cells(road: str, tree: W.Tree) -> set:
         n = max(int(max(abs(a["world_x"] - b["world_x"]), abs(a["world_y"] - b["world_y"])) // 512), 1)
         got |= {(int((a["world_x"] + (b["world_x"] - a["world_x"]) * i / n) // built.UNITS),
                  int((a["world_y"] + (b["world_y"] - a["world_y"]) * i / n) // built.UNITS)) for i in range(n + 1)}
+    from tools.newworld import road_move
+    was = road_move.densify(road_move.standing(tree.out / "newworld").get(road), 512.0)      # where it stands, before it moves
+    got |= {(int(x // built.UNITS), int(y // built.UNITS)) for x, y in was}
     for d in ("roads", "roadkit", "roadverge"):
         for f in (tree.out / "newworld/plugin/refs" / d).glob("cy*.jsonl"):
             for ln in f.read_text(encoding="utf-8").splitlines():
@@ -108,7 +113,7 @@ class Edit:
         self.file = self.dir / "open.json"
         self.area = built.Area({tuple(c) for c in doc["cells"]}, set(doc["roads"]))
         self.changed: dict = {}
-        self.layers = [*doc["layers"], *doc.get("carried", [])]
+        self.layers = list(dict.fromkeys([*doc["layers"], *doc.get("carried", [])]))
         self.ground = None                  # the land's heights before the edit, while things may ride with it
 
     def open(self) -> None:
@@ -129,7 +134,12 @@ class Edit:
 
     def settle(self, name: str) -> str:
         """After a layer's tool: everything outside the edit put back; what the edit changed, counted."""
-        back = built.keep_outside(name, self.out, self.before, self.area)
+        about = self.about(name)
+        if about is not None:
+            built.keep_things(name, self.out, self.stood_at(name), self.area, about)
+            back = {}
+        else:
+            back = built.keep_outside(name, self.out, self.before, self.area)
         m = built.moved(built.read(name, self.out), built.units(name, self.out))
         self.changed[name] = {k: len(v) for k, v in m.items() if v != ["the file"]}
         things = built.things_changed(name, self.out, self.before)
@@ -140,9 +150,60 @@ class Edit:
             now, g = place_ground.heights(self.out) * place_ground.STEP, built.grid(self.out)
             for n in self.doc["carried"]:
                 k = built.carry(n, self.out, self.area, self.ground, now, g)
+                if n in self.doc["layers"]:              # its own tool runs later: what stands now is what its neighbours stay as
+                    for p in built.LAYERS[n].parts:
+                        shutil.copytree(self.out / p.path, self.dir / "carried" / n / p.path, dirs_exist_ok=True)
                 self.changed[n] = {"things carried with the ground": k} if k else {}
             self.ground = None
         return f"changed: {self.changed[name] or 'nothing'}; everything outside it as built" + (" (put back)" if back else "")
+
+    def stood_at(self, name: str) -> Path:
+        c = self.dir / "carried" / name
+        return c if c.is_dir() else self.before / name
+
+    def about(self, name: str):
+        """Which things of the plants' final layer the edit is about, as a test of a row; None where it is about whole cells. A
+        `thing` edit: the things its new rows speak of. A `road` edit: those the road took up, cleared, laid or gave back."""
+        if name == "ecology-patch" and self.doc["kind"] == "creatures":
+            return self.about_creatures()
+        if name != "edits" or self.doc["kind"] not in ("thing", "road"):
+            return None
+        if self.doc["kind"] == "road":
+            def rows(root: Path) -> dict:
+                return {o["id"]: {k: v for k, v in o.items() if k not in ("z", "pos")} for f in (root / "plugin/patch/flora").glob("cy*.jsonl")
+                        for ln in f.read_text(encoding="utf-8").splitlines() if ln for o in [json.loads(ln)]}
+            a, b = rows(self.before / "flora-patch"), rows(self.out)
+            ids = {i for i in a.keys() | b.keys() if a.get(i) != b.get(i)}
+            for root in (self.before / "road-pieces", self.out):
+                f = root / "plugin/refs/roads/clear.json"
+                for r, held in (json.loads(f.read_text())["roads"] if f.exists() else {}).items():
+                    ids |= set(held) if r in self.area.roads else set()
+            return lambda o: o["id"] in ids
+        fresh = new_rows(self.tree)
+        ids, bases = {r["id"] for r in fresh if r.get("id")}, {r["base"] for r in fresh if r["op"] in ("seat", "drop")}
+        fams = {r["family"] for r in fresh if r["op"] == "water"}
+        dbs = {b["id"] for b in _jsonl(self.tree.db / "flora_base.jsonl") if b.get("flora_family_id") in fams} if fams else set()
+        rec = json.loads((self.out / "plugin/refs/flora/edits.json").read_text()) if (self.out / "plugin/refs/flora/edits.json").exists() else {}
+        for r in rec.get("rows", []):                    # a row whose thing the rules gave another identity
+            m = re.search(r"re-anchored to ([^,]+),", str(r.get("detail") or ""))
+            if m and r.get("id") in ids:
+                ids.add(m[1])
+        return lambda o: o["id"] in ids or (o["base"] in bases or o.get("db") in dbs) and self.area.holds("{},{}".format(*o["cell"]))
+
+    def about_creatures(self):
+        """The creatures the new rows swap or take out, with a spawner's landing markers; None where a row is about whole cells or
+        the way creatures are shared out over them."""
+        fresh = new_creature_rows(self.tree)
+        if not fresh or any(r["op"] not in ("swap", "remove") for r in fresh):
+            return None
+        srcs = {s for r in fresh for s in (r.get("from"), r.get("to"), r.get("base")) if s}
+
+        def hit(o: dict) -> bool:
+            a = o.get("actor") or o.get("base") or ""
+            return any(a == s or a.startswith((s + "@", s + "~")) for s in srcs)
+        spawners = {o["id"] for p in built.LAYERS["ecology-patch"].parts for f in (self.before / "ecology-patch" / p.path).glob("cy*.jsonl")
+                    for ln in f.read_text(encoding="utf-8").splitlines() if ln for o in [json.loads(ln)] if hit(o)}
+        return lambda o: self.area.holds("{},{}".format(*o["cell"])) and (hit(o) or o["id"].split("/landing/")[0] in spawners)
 
     def stood(self, argv: tuple, tail: list[str]) -> str | None:
         """Where every fault a red check names stood before this edit, a line saying so: an edit answers for its own."""
@@ -171,8 +232,16 @@ class Edit:
     def close(self) -> None:
         self.file.unlink(missing_ok=True)
         shutil.rmtree(self.before, ignore_errors=True)
+        shutil.rmtree(self.dir / "carried", ignore_errors=True)
 
     def accept(self) -> None:
+        if self.doc["kind"] == "creatures":
+            with open(self.out / built.LAID_CREATURES, "a", encoding="utf-8") as f:
+                f.write("".join(json.dumps(r) + "\n" for r in new_creature_rows(self.tree)))
+        if self.doc["kind"] == "thing":
+            laid = self.out / built.LAID_EDITS
+            with open(laid, "a", encoding="utf-8") as f:
+                f.write("".join(json.dumps(r) + "\n" for r in new_rows(self.tree)))
         for n in self.layers:
             built.write(n, self.out, built.units(n, self.out), self.doc["id"])
         built.write_pin(self.tree.repo, self.out, self.layers, self.doc["id"])
@@ -180,6 +249,31 @@ class Edit:
                "changed": self.changed}
         with open(self.tree.repo / LEDGER, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, separators=(",", ":")) + "\n")
+
+
+def new_rows(tree: W.Tree) -> list[dict]:
+    """The rows of single things (placed_edits.jsonl) that no edit has laid yet."""
+    laid = {json.dumps(r, sort_keys=True) for r in _jsonl(tree.out / "newworld" / built.LAID_EDITS)}
+    return [r for r in _jsonl(tree.repo / W.EDITS_FILE) if json.dumps(r, sort_keys=True) not in laid]
+
+
+def new_creature_rows(tree: W.Tree) -> list[dict]:
+    """The rows of creatures (ecology_patches.jsonl) that no edit has laid yet."""
+    laid = {json.dumps(r, sort_keys=True) for r in _jsonl(tree.out / "newworld" / built.LAID_CREATURES)}
+    return [r for r in _jsonl(tree.repo / W.ECOLOGY_PATCHES) if json.dumps(r, sort_keys=True) not in laid]
+
+
+def cells_of_rows(rows: list[dict]) -> set:
+    """The cells the new rows' things stand in, before and after."""
+    from tools.newworld.place import edits as P
+    got = set()
+    for r in rows:
+        if r.get("id"):
+            got.add(tuple(P.id_cell(r["id"])))
+        for q in (r.get("origin"), (r.get("to") or {}).get("pos")):
+            if q:
+                got.add((int(q[0] // built.UNITS), int(q[1] // built.UNITS)))
+    return got
 
 
 def opened(tree: W.Tree) -> Edit | None:
@@ -215,11 +309,18 @@ def make(tree: W.Tree, kind: str, why: str, area: built.Area, also=(), without=(
     held = W.take_lock(tree.state / "run.pid")
     if held:
         return refuse(held)
-    carried = [n for n in STANDS_ON_GROUND if n in tree.by_name and n not in layers and n not in without] if "ground-patch" in layers else []
-    e = Edit(tree, {"carried": carried, "id": f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-{kind}", "kind": kind, "why": why.strip(), "layers": layers,
+    own = ("flora-patch", "edits") if kind == "road" else ()       # carried first, then worked on by the road's own steps
+    carried = [n for n in STANDS_ON_GROUND if n in tree.by_name and (n not in layers or n in own) and n not in without] if "ground-patch" in layers else []
+    lines = {}
+    if "road-lines" in layers:
+        from tools.newworld import road_move
+        lines = road_move.moved_lines(tree.out / "newworld", tree.db, area.roads)
+    e = Edit(tree, {"carried": carried, "lines": lines, "id": f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-{kind}", "kind": kind, "why": why.strip(), "layers": layers,
                     "cells": sorted(map(list, area.cells)), "roads": sorted(area.roads)})
     print(f"edit {e.doc['id']}: {len(area.cells)} cells" + (f", roads {', '.join(e.doc['roads'])}" if area.roads else "") + f"; {', '.join(layers)}")
     done = {}
+    if W.trial(tree):                        # a trial's road models stay in the trial, never in the folder every tree ships from
+        os.environ["ARGONIA_DERIVED"] = str(tree.out / "derived")
 
     def ended(*_):
         raise SystemExit("stopped from outside")
@@ -333,6 +434,10 @@ def main(argv=None) -> int:
     ap.add_argument("--trial", action="store_true", help="say what would change, then put everything back")
     a = ap.parse_args([" " + x if re.match(r"-\d", x) else x for x in argv])      # a cell west or south of the origin is no option
     tree = W.Tree()
+    if a.kind == "thing" and not (a.cells or a.place):
+        a.cells = [f"{x},{y}" for x, y in sorted(cells_of_rows(new_rows(tree)))]
+        if not a.cells:
+            return refuse("no new row of newworld/sources/placed_edits.jsonl names a thing: python3 -m tools.newworld.place edit ...")
     return make(tree, a.kind, a.why, area_of(a.cells, a.place, a.road, tree), a.also, a.without, a.trial)
 
 

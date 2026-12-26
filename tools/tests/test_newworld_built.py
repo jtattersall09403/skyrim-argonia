@@ -209,13 +209,13 @@ def tree(world, monkeypatch):
                 writes=("out:newworld/plugin/refs/flora/manifest.json",))
     w = W.Stage("esm", "the file", cmds=(("bash", "-c", "cat out/newworld/plugin/refs/flora/cy*.jsonl > out/newworld/world.txt"),),
                 checks=(("bash", "-c", "! grep -q poison gate"),), reads=("out:newworld/plugin/refs/flora", "src:gate"), writes=("out:newworld/world.txt",))
-    monkeypatch.setitem(E.KINDS, "thing", ("edits",))
+    monkeypatch.setitem(E.KINDS, "plants", ("edits",))
     monkeypatch.setattr(W, "preflight", lambda *_: [])      # a stub repo has no origin, no game and no database
     return W.Tree(repo=world, stages=(s, w), py=sys.executable)
 
 
 def test_an_edit_changes_its_cells_records_itself_and_writes_the_file(tree, world):
-    assert E.make(tree, "thing", "a tree moved, asked by the owner", B.Area({(1, 1)})) == 0
+    assert E.make(tree, "plants", "a tree moved, asked by the owner", B.Area({(1, 1)})) == 0
     out = world / "out/newworld"
     assert (out / "world.txt").read_text().count('"base":"n') == 1
     led = [json.loads(ln) for ln in (world / E.LEDGER).read_text().splitlines()]
@@ -235,10 +235,10 @@ def test_changed_code_tables_or_sources_make_nothing_again(tree, world):
 
 def test_a_red_check_or_a_trial_leaves_the_world_as_it_was(tree, world):
     was = snap(world / "out/newworld", "rebuild/")
-    assert E.make(tree, "thing", "try", B.Area({(1, 1)}), trial=True) == 0
+    assert E.make(tree, "plants", "try", B.Area({(1, 1)}), trial=True) == 0
     assert snap(world / "out/newworld", "rebuild/") == was
     (world / "gate").write_text("no")
-    assert E.make(tree, "thing", "try", B.Area({(1, 1)})) == 1
+    assert E.make(tree, "plants", "try", B.Area({(1, 1)})) == 1
     assert snap(world / "out/newworld", "rebuild/") == was and (world / E.LEDGER).read_text() == ""
     assert B.fault("edits", world / "out/newworld", world) is None and E.opened(tree) is None
 
@@ -246,12 +246,12 @@ def test_a_red_check_or_a_trial_leaves_the_world_as_it_was(tree, world):
 def test_a_file_that_will_not_write_leaves_the_edit_open_to_finish_or_undo(tree, world):
     was = snap(world / "out/newworld", "rebuild/", "world.txt")
     (world / "gate").write_text("ok poison")
-    assert E.make(tree, "thing", "try", B.Area({(1, 1)})) == 1
-    assert E.opened(tree) and E.make(tree, "thing", "another", B.Area({(0, 0)})) == 2
+    assert E.make(tree, "plants", "try", B.Area({(1, 1)})) == 1
+    assert E.opened(tree) and E.make(tree, "plants", "another", B.Area({(0, 0)})) == 2
     (world / "gate").write_text("ok")
     assert E.finish(tree) == 0 and E.opened(tree) is None
     (world / "gate").write_text("ok poison")
-    assert E.make(tree, "thing", "second", B.Area({(0, 0)})) == 1
+    assert E.make(tree, "plants", "second", B.Area({(0, 0)})) == 1
     (world / "gate").write_text("ok")
     assert E.undo(tree) == 0
     now = snap(world / "out/newworld", "rebuild/", "world.txt")
@@ -262,12 +262,12 @@ def test_the_file_is_not_written_from_a_world_that_is_not_as_built(tree, world):
     f = world / "out/newworld/plugin/refs/flora/cy+000.jsonl"
     f.write_text(f.read_text().replace("b00", "zz"))
     assert W.write(tree) == 2 and not (world / "out/newworld/world.txt").exists()
-    assert E.make(tree, "thing", "try", B.Area({(1, 1)})) == 2
+    assert E.make(tree, "plants", "try", B.Area({(1, 1)})) == 2
 
 
 def test_an_edit_says_why_and_where(tree):
-    assert E.make(tree, "thing", " ", B.Area({(1, 1)})) == 2
-    assert E.make(tree, "thing", "why", B.Area()) == 2
+    assert E.make(tree, "plants", " ", B.Area({(1, 1)})) == 2
+    assert E.make(tree, "plants", "why", B.Area()) == 2
 
 
 # ---- the real table --------------------------------------------------------------------------------------------------------
@@ -321,8 +321,8 @@ def test_an_edit_stopped_from_outside_ends_its_tool_and_puts_everything_back(wor
 import sys
 from tools.newworld import built as B, edit as E, worldfile as W
 s = W.Stage("edits", built=True, what="t", cmds=((W.PY, "tool.py"),), reads=("src:tool.py",), writes=("out:newworld/plugin/refs/flora/manifest.json",))
-E.KINDS["thing"] = ("edits",)
-E.make(W.Tree(repo={str(world)!r}, stages=(s,), py=sys.executable), "thing", "w", B.Area({{(1, 1)}}))
+E.KINDS["plants"] = ("edits",)
+E.make(W.Tree(repo={str(world)!r}, stages=(s,), py=sys.executable), "plants", "w", B.Area({{(1, 1)}}))
 """
     p = subprocess.Popen([sys.executable, "-u", "-c", main], cwd=W.REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for ln in p.stdout:
@@ -343,9 +343,9 @@ def test_an_edit_answers_for_its_own_faults_alone(tree, world):
     f = world / "out/newworld/built/faults.json"
     f.write_text(json.dumps({chk: {"faults": ["FAIL an old one"], "totals": []}}))
     say("an old one")
-    assert E.make(t, "thing", "w", B.Area({(1, 1)})) == 0
+    assert E.make(t, "plants", "w", B.Area({(1, 1)})) == 0
     say("an old one", "a new one")
-    assert E.make(t, "thing", "w", B.Area({(0, 0)})) == 1
+    assert E.make(t, "plants", "w", B.Area({(0, 0)})) == 1
 
 
 def test_where_a_check_names_only_the_first_faults_their_number_tells_a_new_one(tree, world):
@@ -389,7 +389,6 @@ def test_a_change_of_ground_lays_no_plant_anew():
     got = E.layers_of("ground", B.Area({(0, 0)}))
     assert not {"flora-patch", "edits", "ecology-patch", "dressing"} & set(got)
     assert {"flora-patch", "edits", "ecology-patch", "dressing", "signposts", "caches"} <= set(E.STANDS_ON_GROUND)
-    assert "flora-patch" not in E.layers_of("road", B.Area({(0, 0)}, {"1"}))
 
 
 def test_an_edit_says_how_many_things_it_took_out_put_in_and_changed(world):
@@ -408,3 +407,68 @@ def test_a_road_laid_as_it_was_reads_as_unchanged_where_another_shares_its_cells
     got = B._mix_road_lines(old, other, {"7"})
     assert got == old
     assert B._mix_road_lines([], [old[0]], {"7"}) == [old[0]] and B._mix_road_lines(old[:4], [], {"7"}) == [old[1], old[3]]
+
+
+def test_a_roads_shipped_models_go_back_with_it_and_no_other_roads_move(world, monkeypatch):
+    out = world / "out/newworld"
+    ship = world / "derived/argonia-roads/meshes/Argonia"
+    monkeypatch.setenv("ARGONIA_DERIVED", str(world / "derived"))
+    for r in ("7", "8"):
+        d = out / "roadkit" / r / "ProjectDraft"
+        d.mkdir(parents=True)
+        (d / "bases.json").write_text(json.dumps({"a": {"model": f"Argonia\\Road{r}\\a.nif"}}))
+        (ship / f"Road{r}").mkdir(parents=True)
+        (ship / f"Road{r}/a.nif").write_text("as built")
+    area = B.Area({(0, 0)}, {"7"})
+    B.copy_before("road-kit", out, out / "before", area)
+    (ship / "Road7/a.nif").write_text("made anew")
+    (ship / "Road7/b.nif").write_text("made anew")
+    (ship / "Road8/a.nif").write_text("another's own change")
+    B.put_back("road-kit", out, out / "before", area)
+    assert [f.name for f in (ship / "Road7").iterdir()] == ["a.nif"] and (ship / "Road7/a.nif").read_text() == "as built"
+    assert (ship / "Road8/a.nif").read_text() == "another's own change"
+
+
+def rows_of(out, *things):
+    d = out / "plugin/refs/flora"
+    (d / "cy+000.jsonl").write_text("".join(json.dumps({"id": i, "base": b, "x": x, "y": 9, "cell": [0, 0], "fid": f"{ord(i):06X}"}) + "\n"
+                                            for i, b, x in things))
+
+
+def test_an_edit_of_one_thing_leaves_its_neighbours_in_the_same_cell_alone(world):
+    """The tool makes the whole cell otherwise by today's rules: only the thing asked about takes it."""
+    out = record(world)
+    rows_of(out, ("a", "tree", 1), ("b", "tree", 2), ("c", "rock", 3), ("d", "rock", 4))
+    was = out / "was"
+    B.copy_before("edits", out, was, B.Area({(0, 0)}))
+    rows_of(out, ("a", "tree", 50), ("b", "tree", 60), ("d", "rock", 4), ("e", "fern", 7), ("f", "fern", 8))
+    n = B.keep_things("edits", out, was / "edits", B.Area({(0, 0)}), lambda o: o["id"] in ("b", "e"))
+    got = [(o["id"], o["x"]) for ln in (out / "plugin/refs/flora/cy+000.jsonl").read_text().splitlines() for o in [json.loads(ln)]]
+    assert got == [("a", 1), ("b", 60), ("c", 3), ("d", 4), ("e", 7)] and n == 2
+
+
+def test_a_thing_edit_is_about_the_rows_no_edit_has_laid(tree, world):
+    src = world / W.EDITS_FILE
+    a = {"n": 1, "op": "move", "id": "flora/1,1/aaaaaaaaaa", "base": "x", "to": {"pos": [1, 2, 3]}}
+    b = {"n": 2, "op": "remove", "id": "flora/1,1/bbbbbbbbbb", "base": "x", "origin": [5000.0, 5000.0, 0.0]}
+    src.write_text(json.dumps(a) + "\n" + json.dumps(b) + "\n")
+    (world / "out/newworld" / B.LAID_EDITS).write_text(json.dumps(a) + "\n")
+    assert E.new_rows(tree) == [b]
+    assert (1, 1) in E.cells_of_rows([b])
+    ours = E.Edit(tree, {"id": "e", "kind": "thing", "cells": [[1, 1]], "roads": [], "layers": ["edits"]}).about("edits")
+    assert ours({"id": b["id"], "base": "x", "cell": [1, 1]}) and not ours({"id": a["id"], "base": "x", "cell": [1, 1]})
+
+
+def test_a_swap_of_one_kind_of_creature_is_about_that_kind_and_its_markers_alone(tree, world):
+    out = world / "out/newworld"
+    (world / W.ECOLOGY_PATCHES).write_text(json.dumps({"op": "swap", "from": "A.esm:Croc", "to": "B.esp:Croc", "why": "w", "by": "b"}) + "\n")
+    d = out / "built/before/ecology-patch/plugin/ecology/critters"
+    d.mkdir(parents=True)
+    (d / "cy+000.jsonl").write_text(json.dumps({"id": "s", "base": "A.esm:Croc", "cell": [0, 0]}) + "\n")
+    e = E.Edit(tree, {"id": "e", "kind": "creatures", "cells": [[0, 0]], "roads": [], "layers": ["ecology-patch"]})
+    ours = e.about("ecology-patch")
+    at = {"cell": [0, 0], "id": "x"}
+    assert ours({**at, "actor": "A.esm:Croc@D2"}) and ours({**at, "actor": "B.esp:Croc~mid@D2"}) and ours({**at, "id": "s/landing/0", "base": "M"})
+    assert not ours({**at, "actor": "A.esm:Crocodile@D2"}) and not ours({**at, "actor": "A.esm:Croc@D2", "cell": [1, 0]}) and not ours({**at, "actor": "C.esm:Wolf"})
+    (world / W.ECOLOGY_PATCHES).write_text(json.dumps({"op": "replace", "cells": [[0, 0]], "why": "w", "by": "b"}) + "\n")
+    assert e.about("ecology-patch") is None                      # those cells are asked for whole

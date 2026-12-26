@@ -6,7 +6,7 @@ description: The map of the world skills, and how the built world is changed - w
 # Change the built world
 
 What has been built stays built, and a change is an edit: "stuff that's been built stays built and if I want it edited then it is
-edited" (owner, 2026-12-26). The world stands under `out/newworld/`, layer by layer, and one world file, `ArgoniaNewWorld.esm`,
+edited", and "it and only it is edited" (owner, 2026-12-26). The world stands under `out/newworld/`, layer by layer, and one world file, `ArgoniaNewWorld.esm`,
 is written from it. No changed input, rule, table or record makes any of it again. One command does everything:
 
     tools/newworld/edit.sh state                                    what is built, and which of the game's files are to be written
@@ -83,8 +83,8 @@ or report, is in game units with its metres beside it ([place-system](../place-s
 
 1. **Change the source** in a lane: a row, a table or a rule, never a file under `out/`. Land it. Until an edit asks for it nothing in the
    world has changed, so a rule may land well before anyone wants it applied.
-2. **Name the area**: the cells the change lies in, as narrow as it is. `--place` gives the cells a place stands on, `--road` a road's
-   cells and that road's own pieces alone. A block of cells is `x0,y0:x1,y1`.
+2. **Name what it is about.** A single thing: its row says it, and `thing` needs no cells. A road: `--road <id>`. Anything else: the cells the change
+   lies in, as narrow as it is. `--place` gives the cells a place stands on; a block of cells is `x0,y0:x1,y1`.
 3. **Try it**, in the main tree level with `origin/main`:
 
        tooling/job_guard.sh run nw-edit -- tools/newworld/edit.sh ground --why "..." --cells 33,27 --trial
@@ -106,6 +106,10 @@ What a printed line means:
 - `nothing changed`: the source holds nothing new for the area. Check that your row is on main and names these cells.
 
 An edit stopped by anyone or anything is taken back whole, by itself or by `edit.sh undo`. No layer's tool is run by hand in the main tree.
+
+**The pattern of every edit.** The thing asked about changes, with what belongs to it and what depends on it. What it leaves is made good (the strip a road
+left gets its plants, a pulled tree's ground its walking mesh). What is in its new spot is cleared or fitted. Its neighbours, in the same cell too, stay to
+the byte. An edit whose counts show more is wrong, and its tool is mended before it is made.
 
 **Wide edits.** A rule the owner wants everywhere (a kind of tree seated deeper across the province) is an edit whose area is every cell that holds
 the thing. It is made because he asked for it, never because the rule changed.

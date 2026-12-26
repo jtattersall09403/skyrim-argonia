@@ -226,6 +226,21 @@ def shard(cy: int) -> str:
     return f"cy{cy:+04d}.jsonl"
 
 
+def moved_rows(out: Path) -> dict[int, dict[tuple, list[str]]]:
+    """{cy: {cell: its rows}} of the standing placement in the cells beside a road that has been moved (road_move.py): there the
+    base's own rows are no longer what the world holds, so an edit starts from these."""
+    from tools.newworld.world import relief_read
+    got: dict[int, dict[tuple, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for c in map(tuple, relief_read.road_cells(P.OUT)):
+        got[c[1]][c] = []
+    for cy, cells_ in got.items():
+        for ln in base_rows(out, cy):
+            c = tuple(json.loads(ln)["cell"])
+            if c in cells_:
+                cells_[c].append(ln)
+    return got
+
+
 def base_rows(base: Path, cy: int) -> list[str]:
     f = base / shard(cy)
     return [ln for ln in f.read_text().splitlines() if ln] if f.exists() else []
@@ -372,7 +387,7 @@ def holds(grid: dict, shape: tuple, cx: int, cy: int) -> bool:
     return 0 <= r0 and r0 + 32 <= shape[0] and 0 <= c0 and c0 + 32 <= shape[1]
 
 
-def plan(base: Path | None = None, patches: Path | None = None, log=print, cache: Path | None = None) -> dict:
+def plan(base: Path | None = None, patches: Path | None = None, log=print, cache: Path | None = None, moved: dict | None = None) -> dict:
     """Per patched cell, the base's natural things against today's rules: kept (same identity), added, removed."""
     base = Path(base or P.PLACED)
     want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
@@ -406,7 +421,7 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
     rows_of: dict[int, list[dict]] = {}
     for cx, cy in want:
         if cy not in rows_of:
-            rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
+            rows_of = {cy: [json.loads(ln) for ln in with_moved(base_rows(base, cy), (moved or {}).get(cy))]}
         here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
         pre = [internal(o) for o in here if o["cls"].startswith("road_")]
         old = {o["id"] for o in here if not o["cls"].startswith("road_")}
@@ -469,7 +484,13 @@ def enumerate_habitats(man: dict):
 def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print,
           cache: Path | None = None) -> dict:
     base, out = Path(base or P.PLACED), Path(out or PATCHED)
-    pl = plan(base, patches, log, cache)
+    from tools.newworld import edited
+    if edited.edit() and edited.edit()["lines"]:       # a road moved: what stands beside it alone, never a cell laid anew
+        from tools.newworld import road_move
+        road_move.flora(P.OUT, edited.edit(), log)
+        return {"cells": 0}
+    moved = moved_rows(out)
+    pl = plan(base, patches, log, cache, moved)
     out.mkdir(parents=True, exist_ok=True)
     from tools.newworld import edited
     standing = {int(json.loads(ln)["fid"], 16) for f in out.glob("cy*.jsonl") for ln in f.read_text().splitlines() if ln} \
@@ -488,7 +509,11 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             lines = [turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln
                      for ln in base_rows(base, int(f.stem[2:]))]
             (out / f.name).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-    verge = verge_cells(patches)
+    for cy, cells_ in moved.items():
+        if any(cells_.values()):
+            (out / shard(cy)).write_text("\n".join(with_moved(base_rows(out, cy), cells_)) + "\n", encoding="utf-8")
+    moved_cells = {c for v in moved.values() for c in v}
+    verge = verge_cells(patches) - moved_cells
     if verge:
         taken = {int(json.loads(ln)["fid"], 16) for f in base.glob("cy*.jsonl") for ln in f.read_text().splitlines() if ln}
         add = verge_rows(base, out, verge, taken, log)
@@ -536,6 +561,9 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
             o = json.loads(ln)
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
+            if tuple(o["cell"]) in moved_cells:
+                lines.append(ln)            # it stands as the road's move left it, on the ground as it is
+                continue
             if tuple(o["cell"]) in hand and not o["cls"].startswith("road_"):
                 ln = risen_with(o, lift)
             if (rd := ride(ln, lift, risen)) is not None:
@@ -566,6 +594,13 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     return {"cells": len(pl["cells"])}
 
 
+def with_moved(lines: list[str], cells_: dict[tuple, list[str]] | None) -> list[str]:
+    """The base's rows with those of the cells beside a moved road taken from what stands there."""
+    if not cells_:
+        return lines
+    return [ln for ln in lines if tuple(json.loads(ln)["cell"]) not in cells_] + [ln for ls in cells_.values() for ln in ls]
+
+
 def seal(base: Path, out: Path, patched: list, patches: Path | None = None) -> None:
     """The patched placement's manifest: the base's, with shard_sha256 the hash of the shards as written (the key the
     edits stage and every later stage read), so any row the patch changed, a verge plant's seat among them, makes them
@@ -590,6 +625,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     hand = set(map(tuple, relief_read.hand_cells(P.OUT)))
     lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT))) | hand
     from tools.newworld import edited
+    by_road = set(map(tuple, relief_read.road_cells(P.OUT)))      # beside a moved road the base's rows no longer stand (road_move.py)
     mine = edited.cells()          # in an edit its own cells are judged: every other is as built (built.keep_outside)
     faults = []
     for f in sorted(base.iterdir()):
@@ -605,7 +641,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     faults.append(f"{f.name}: not the base's")
             continue
         keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
-        ours = lambda ln: mine is None or tuple(json.loads(ln)["cell"]) in mine  # noqa: E731
+        ours = lambda ln: (mine is None or tuple(json.loads(ln)["cell"]) in mine) and tuple(json.loads(ln)["cell"]) not in by_road  # noqa: E731
         stood = lambda ln: risen_with(json.loads(ln), lift) if tuple(json.loads(ln)["cell"]) in hand \
             and not json.loads(ln)["cls"].startswith("road_") else ln  # noqa: E731
         a = [stood(rd) for ln in f.read_text().splitlines() if ln and keep(ln) and ours(ln)
@@ -617,7 +653,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                 continue
             o = json.loads(ln)
             if o["cls"] in VERGE_CLS:
-                if tuple(o["cell"]) not in verge:
+                if tuple(o["cell"]) not in verge | by_road:
                     faults.append(f"{g.name}: a verge plant {o['id']} outside the road-verge cells")
                 continue
             if keep(ln) and ours(ln):

@@ -62,7 +62,7 @@ OPS = ("remove", "move", "swap", "add", "restore", "seat", "drop", "water")
 BASE_OPS = ("seat", "drop", "water")  # rules over every thing of one base, or of one family
 REANCHOR = 70.0  # units (1 m): no two placed things stand closer, so the nearest of one base within it is the same thing
 ADD_FIRST, ADD_LAST = idspace.SPAN["added"]  # form ids of added things (NewWorld.cs); the rules' own are P.FID_FIRST..
-IDENT = re.compile(r"flora/(-?\d+),(-?\d+)/([0-9a-f]{10}|add\d{6})")
+IDENT = re.compile(r"flora/(-?\d+),(-?\d+)/([0-9a-f]{10}(?:/(?:verge|road|refill))?|add\d{6})")
 HOVER_M = 0.5
 SEAT_EMBED_M = 0.1  # a seated thing's lowest vertex this far into the ground
 RULES = {"road": "it stands on a road's surface",
@@ -88,7 +88,7 @@ def id_cell(ident: str) -> tuple[int, int]:
     m = IDENT.fullmatch(ident or "")
     if not m:
         raise EditError(f"{ident!r} is no identity (flora/<cx>,<cy>/<ten hex digits>)")
-    return int(m.group(1)), int(m.group(2))
+    return int(m.group(1)) + P._frame.SHIFT[0], int(m.group(2)) + P._frame.SHIFT[1]     # an identity is in the map's own frame
 
 
 def is_added(ident: str) -> bool:

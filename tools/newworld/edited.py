@@ -10,7 +10,7 @@ import os
 @functools.lru_cache(maxsize=4)
 def _read(path: str) -> dict:
     d = json.loads(open(path, encoding="utf-8").read())
-    return {"id": d["id"], "cells": frozenset(tuple(c) for c in d["cells"]), "roads": frozenset(d["roads"])}
+    return {"id": d["id"], "lines": d.get("lines") or {}, "cells": frozenset(tuple(c) for c in d["cells"]), "roads": frozenset(d["roads"])}
 
 
 def edit() -> dict | None:

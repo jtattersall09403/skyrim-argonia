@@ -44,6 +44,7 @@ import numpy as np
 from tools.newworld.world import groundmosaic as gm
 from tools.newworld.world import groundtex
 from tools.newworld.world import relief_paint as rpaint
+from tools.newworld.world import relief_read as RR
 from tools.newworld.world import roadpaint as rp
 from tools.newworld.world import texture as tx
 
@@ -129,10 +130,10 @@ class Fields:
     def __init__(self, lc: Path, grid: dict):
         self.g = grid
         self.lc = lc
-        self.road = np.load(lc / "road.npy", mmap_mode="r")
-        self.cls = np.load(lc / "roadcls.npy", mmap_mode="r")
+        self.road = np.load(RR.lc(lc, "road"), mmap_mode="r")
+        self.cls = np.load(RR.lc(lc, "roadcls"), mmap_mode="r")
         self.shore = np.load(lc / "shore.npy", mmap_mode="r")
-        self.flags = np.load(lc / "flags.npy", mmap_mode="r")
+        self.flags = np.load(RR.lc(lc, "flags"), mmap_mode="r")
 
     def lattice(self, cy: int, pad: int = 0):
         """The row's fields on its own lattice (33 + 2 pad vertex rows, y from the south), unquartered."""

@@ -37,7 +37,7 @@ def cells(plugin: Path) -> set[tuple[int, int]]:
         return set()
     doc = json.loads((plugin / "patch/land/manifest.json").read_text())
     hand = {(x + i, y + j) for x, y in RR.hand_cells(plugin.parent) for i in (-1, 0, 1) for j in (-1, 0, 1)}
-    return {tuple(c) for c in doc["cells"]} & (set(map(tuple, _relief_ring(plugin))) | hand)
+    return {tuple(c) for c in doc["cells"]} & (set(map(tuple, _relief_ring(plugin))) | hand) | set(RR.road_cells(plugin.parent))
 
 
 def _relief_ring(plugin: Path):

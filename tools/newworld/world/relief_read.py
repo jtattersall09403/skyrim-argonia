@@ -77,7 +77,17 @@ def lc(lc_dir: Path, name: str) -> Path:
     """For a reader of a landcover array: the relief's slope, relief or habitat when on, else the landcover's own."""
     if name in ("slope", "relief", "habitat"):
         return path(Path(lc_dir).parent, name)
+    if name in ("road", "roadcls", "flags"):               # beside a road that has been moved (tools/newworld/road_move.py)
+        p = Path(lc_dir).parent / "roads/read" / f"{name}.npy"
+        if p.exists():
+            return p
     return Path(lc_dir) / f"{name}.npy"
+
+
+def road_cells(out: Path) -> list[tuple[int, int]]:
+    """The cells beside the roads that have been moved since the base was painted."""
+    p = Path(out) / "roads/read/cells.json"
+    return [tuple(c) for c in json.loads(p.read_text())["cells"]] if p.exists() else []
 
 
 def cells(out: Path) -> list[tuple[int, int]]:

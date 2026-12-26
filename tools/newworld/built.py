@@ -31,6 +31,8 @@ REPO = Path(__file__).resolve().parents[2]
 PIN = "newworld/sources/built_world.json"
 RECORDS = "built"                           # under out/newworld/
 BUCKET = "s3://argonia-private-050977237313/nw/built"
+LAID_EDITS = "built/edit_rows.jsonl"         # the rows of placed_edits.jsonl the world holds
+LAID_CREATURES = "built/ecology_rows.jsonl"  # the rows of ecology_patches.jsonl the world holds
 UNITS = 4096.0
 LAND_CELL, TEX_CELL = 4360, 4 * 1452        # bytes of a cell in a row of the ground, of the paint
 # reports a check writes, and records of what a tool read: no part of what is built
@@ -66,6 +68,8 @@ def _lines(p: str, ring: int = 0) -> Part:
 
 
 LAYERS: dict[str, Layer] = {x.name: x for x in (
+    Layer("road-lines", (Part("roads/read/road.npy", "heights", ring=1), Part("roads/read/roadcls.npy", "heights", ring=1),
+                         Part("roads/read/flags.npy", "heights", ring=1))),
     Layer("relief-layer", (Part("relief/delta.npy", "heights", ring=1),)),
     Layer("road-levels", (Part("roadkit/ground_patches.jsonl", "row", ring=1),)),
     Layer("ground-patch", (Part("plugin/patch/land", "bytes", LAND_CELL, ("plugin/land",), ring=1),)),
@@ -182,7 +186,7 @@ def _height_units(f: Path, g: dict) -> dict[str, str]:
 
 def beside(layer: Layer, out: Path) -> dict[str, Path]:
     """The files beside a layer's units (its base records, its manifest): held whole."""
-    got = {}
+    got = {k: out / k for k in ("built/road_lines.json", "roads/read/cells.json") if layer.name == "road-lines" and (out / k).exists()}
     for p in layer.parts:
         d = out / p.path
         if p.kind in ("lines", "bytes") and d.is_dir():
@@ -340,13 +344,26 @@ def paths(name: str, out: Path) -> list[Path]:
         got.append(d.parent / "navi.json" if p.kind == "mesh" else d)
         if p.kind == "mesh":
             got += [d, d.parent / "build.json"]
+    if name == "edits":
+        got.append(out / LAID_EDITS)
+    if name == "road-lines":
+        got += [out / "built/road_lines.json", out / "roads/read/cells.json"]
     if name == "ground-patch":
         got.append(out / "built/ground_rows.jsonl")
     if name == "relief-layer":
         got += [out / "relief/manifest.json", out / "relief/roads.npz"]
     if name == "ecology-patch":
-        got += [out / "ecology-cells.json", out / "ecology-places.json", out / "ecology-fids.json"]
+        got += [out / LAID_CREATURES, out / "ecology-cells.json", out / "ecology-places.json", out / "ecology-fids.json"]
     return got
+
+
+def shipped(out: Path, road: str) -> set[Path]:
+    """The folders a road's models are shipped from (roadkit.lay copies them out of its draft), each that road's alone."""
+    from os import environ
+    root = Path(environ.get("ARGONIA_DERIVED", Path.home() / ".argonia/derived")) / "argonia-roads/meshes"
+    f = out / "roadkit" / road / "ProjectDraft/bases.json"
+    models = [b["model"].replace("\\", "/") for b in json.loads(f.read_text()).values()] if f.exists() else []
+    return {root / Path(m).parent for m in models if len(Path(m).parts) > 2}
 
 
 def copy_before(name: str, out: Path, to: Path, area: Area) -> None:
@@ -356,6 +373,9 @@ def copy_before(name: str, out: Path, to: Path, area: Area) -> None:
             for r in sorted(area.roads):
                 if (p / r).is_dir():
                     shutil.copytree(p / r, dst / r, dirs_exist_ok=True)
+                for i, d in enumerate(sorted(shipped(out, r))):
+                    if d.is_dir():
+                        shutil.copytree(d, to / name / "shipped" / r / str(i), dirs_exist_ok=True)
         elif p.is_dir():
             shutil.copytree(p, dst, dirs_exist_ok=True)
         elif p.exists():
@@ -369,9 +389,14 @@ def put_back(name: str, out: Path, frm: Path, area: Area) -> None:
         src = frm / name / p.relative_to(out)
         if name == "road-kit" and p == out / "roadkit":
             for r in sorted(area.roads):
+                for d in shipped(out, r):
+                    shutil.rmtree(d, ignore_errors=True)
                 shutil.rmtree(p / r, ignore_errors=True)
                 if (src / r).is_dir():
                     shutil.copytree(src / r, p / r)
+                for i, d in enumerate(sorted(shipped(out, r))):
+                    if (frm / name / "shipped" / r / str(i)).is_dir():
+                        shutil.copytree(frm / name / "shipped" / r / str(i), d)
             continue
         if p.is_dir():
             shutil.rmtree(p)
@@ -465,9 +490,10 @@ def _mix_beside(name: str, p: Part, was: Path, d: Path, area: Area) -> None:
             c = {k: (b if area.holds(k, p.ring) else a).get(k) for k in a.keys() | b.keys() if "," in k}
             c = {k: v for k, v in sorted(c.items()) if v is not None}
             new = {**new, "cells": c} if "cells" in new else c
-        elif f.name == "clear.json":            # a road's cleared plants: {"roads": {road: ...}, "rows": {plant: row}}
-            new = {**new, "roads": {**old["roads"], **{k: v for k, v in new["roads"].items() if k in area.roads or k not in old["roads"]}},
-                   "rows": {**old["rows"], **new["rows"]}}
+        elif f.name == "clear.json":            # the plants each road has cleared: {"roads": {road: [plant]}, "rows": {plant: row}}
+            roads = {**{k: v for k, v in old["roads"].items() if k not in area.roads}, **{k: v for k, v in new["roads"].items() if k in area.roads}}
+            row_of = {**new["rows"], **old["rows"]}
+            new = {**new, "roads": dict(sorted(roads.items())), "rows": {i: row_of[i] for v in roads.values() for i in v}}
         elif f.name == "manifest.json":
             for k in ("cells", "quadrants", "cannot"):
                 if isinstance(new.get(k), list) and isinstance(old.get(k), list) and all(isinstance(c, list) for c in new[k] + old[k]):
@@ -558,6 +584,40 @@ def keep_outside(name: str, out: Path, before: Path, area: Area) -> dict[str, li
     if twice:
         raise Clash(f"{name}: a form id given to two things, one inside the edit and one outside: {', '.join(twice[:4])}")
     return back
+
+
+def keep_things(name: str, out: Path, was: Path, area: Area, ours) -> int:
+    """Of a layer of things, only those the edit is about as its tool made them (`ours(row)`), every other as it stood in `was`,
+    its neighbours in the same cell among them. The number of things the edit changed."""
+    n = 0
+    for p in LAYERS[name].parts:
+        d, w = out / p.path, was / p.path
+        for fn in sorted({f.name for x in (d, w) for f in shard_files(x, p)}):
+            old, new = ([ln for ln in (x / fn).read_text(encoding="utf-8").splitlines() if ln.strip()] if (x / fn).exists() else [] for x in (w, d))
+            if old == new:
+                continue
+            made = {json.loads(ln)["id"]: ln for ln in new}
+            got, seen = [], set()
+            for ln in old:
+                o = json.loads(ln)
+                seen.add(o["id"])
+                m = made.get(o["id"])
+                if ln != m and (ours(o) or m is not None and ours(json.loads(m))):
+                    n += 1
+                    got += [m] if m is not None else []
+                else:
+                    got.append(ln)
+            for i, ln in made.items():
+                if i not in seen and ours(json.loads(ln)):
+                    n += 1
+                    got.append(ln)
+            if got != new:
+                _atomic(d / fn, ("\n".join(got) + "\n" if got else "").encode())
+        _mix_beside(name, p, w, d, area)
+    twice = ids_twice(LAYERS[name], out)
+    if twice:
+        raise Clash(f"{name}: a form id given to two things: {', '.join(twice[:4])}")
+    return n
 
 
 def ids_twice(layer: Layer, out: Path) -> list[str]:
@@ -714,14 +774,27 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 2
     names = [n for n in (a.layers or LAYERS) if n not in pin(a.repo) and read(n, a.out) is None]
-    for n in names:
-        write(n, a.out, units(n, a.out), "first")
+    if "road-lines" in names:        # where each road stands now: what a moved one is moved from (road_move.py)
+        from tools.newworld import road_move
+        _atomic(a.out / road_move.LINES, json.dumps(road_move.lines_of(a.repo / "newworld/story/data/db"), sort_keys=True, separators=(",", ":")).encode())
+        for n in road_move.NAMES:            # and the ground's own arrays of it, the base's until a road moves
+            dst = a.out / road_move.READ / f"{n}.npy"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(a.out / f"landcover/{n}.npy", dst)
+    if "edits" in names:             # the rows of single things laid now: a later row is what a `thing` edit is about
+        src = a.repo / "newworld/sources/placed_edits.jsonl"
+        _atomic(a.out / LAID_EDITS, src.read_bytes() if src.exists() else b"")
+    if "ecology-patch" in names:
+        src = a.repo / "newworld/sources/ecology_patches.jsonl"
+        _atomic(a.out / LAID_CREATURES, src.read_bytes() if src.exists() else b"")
     if "ground-patch" in names:      # the rows of ground the world holds now: a later row waits for its edit (relief_read.hand_rows)
         src = a.repo / "newworld/sources/ground_patches.jsonl"
         _atomic(a.out / "built/ground_rows.jsonl", src.read_bytes() if src.exists() else b"")
     if "navmesh" in names:           # the code the standing caches of the walking mesh were made under (edited.kept_code)
         from tools.navmesh import placed, stitch
         (a.out / RECORDS / "code.json").write_text(json.dumps({"navmesh-rows": placed.row_code_key(), "navmesh-stitch": stitch._code()}))
+    for n in names:
+        write(n, a.out, units(n, a.out), "first")
     write_pin(a.repo, a.out, names, "first")
     print(f"recorded as built: {', '.join(names) or 'none: every layer has its record'}")
     return 0

@@ -966,13 +966,19 @@ def verge(out: Path) -> dict:
     fl = json.loads((rp.OUT / "refs/flora/bases.json").read_text())["bases"]
     model = {b["ref"]: b["model"] for b in fl}
     rows = [json.loads(ln) for f in glob.glob(str(out / "refs/roadkit/cy*.jsonl")) for ln in open(f)]
+    from tools.newworld import edited
+    if (mine := edited.roads()) is not None:
+        rows = [r for r in rows if r["road"] in mine]
     sp, _, _ = rp.spines()
     by: dict = {}
     for r in rows:
         by.setdefault(r["road"], []).append(placed_tris(r))
     refs, seam = [], {}
+    stood = out / "refs/roadverge/manifest.json"
+    if mine is not None and stood.exists():        # an edit dresses the roads it names; the rest stay as built (built.keep_outside)
+        seam = {k: v for k, v in json.loads(stood.read_text())["seam"].items() if k not in mine}
     for rid, ts in sorted(by.items()):
-        if rid not in sp:
+        if rid not in sp or mine is not None and rid not in mine:
             continue
         t = Tops(np.concatenate(ts))
         R = rp.rng(rid, "verge")
