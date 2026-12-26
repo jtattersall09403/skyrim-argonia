@@ -1783,6 +1783,7 @@
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY427F94FE34PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY43C24B1306PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY43C24B1306PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY462CD4C2B6PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY466C558034PLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"put by in a jar to keep it dry"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY4C3484EAEFPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY4C3484EAEFPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
@@ -1816,6 +1817,8 @@
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY6BAEC26B6APLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY71686498E2PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY71686498E2PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY74D4DE1ECDPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAY74D4DE1ECDPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY767AE77D4APLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY767AE77D4APLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAY78D609E3C8PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
@@ -1889,7 +1892,6 @@
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYDF6EF1201EPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYE095C1D032PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYE095C1D032PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
-{"place_id":"thorn","space_id":"exterior","ref_id":"LAYE0D8DE9435PLACE","item_id":"Skyrim.esm:034CDF","count":2,"why":"put by in a jar to keep it dry"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYE5841DB964PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYE5841DB964PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYE68882B1B1PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
@@ -1913,6 +1915,7 @@
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFBCAF09EEAPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFF19C64FD9PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"LAYFF19C64FD9PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"exterior","ref_id":"LAYFF55671BFAPLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"put by in a jar to keep it dry"}
 {"place_id":"thorn","space_id":"exterior","ref_id":"thorn.BAN2AW2K5BGEH5YFTAK8166GXN","item_id":"Skyrim.esm:034D22","count":2,"why":"put by in a jar to keep it dry"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalCellar","ref_id":"Skyrim.esm:067899","item_id":"King of the Murkmire.esp:394B35","count":2,"why":"Hist sap from the Unbound's store (economy note: 'jars of Hist sap are stacked by the longhouse until the cult's crews carry them on'), T2, 200 of T2's 250"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E36","item_id":"King of the Murkmire.esp:086686","count":1,"why":"a Naga scale cuirass (scale, T3) the band keeps with its pay: the Naga's own make reaches a player only from Naga bands and their camps' chests at the camp's reward band (item_material dress; items.md), here T3 (D3); with the ring 510 of T3's 700"}
