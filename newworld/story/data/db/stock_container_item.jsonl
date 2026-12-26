@@ -1088,6 +1088,8 @@
 {"place_id":"mine-28-m65","space_id":"exterior","ref_id":"LAYA61863D1AEPLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"mine-28-m65","space_id":"exterior","ref_id":"LAYECCB62A8EFPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
 {"place_id":"mine-28-m65","space_id":"exterior","ref_id":"LAYECCB62A8EFPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.1XKRZ1C64AVZP8Z1QH4QQ8JVJT","item_id":"Skyrim.esm:034CDF","count":3,"why":"salt settled out of the standing brine"}
+{"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.C3BW2YEWGHZANH2KZ2VWZQX7E6","item_id":"Skyrim.esm:034CDF","count":3,"why":"salt settled out of the standing brine"}
 {"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","item_id":"Skyrim.esm:03EADE","count":2,"why":"healing potions for the road"}
 {"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","item_id":"Skyrim.esm:05ACE3","count":1,"why":"a silver bar, part of the price of a load of salt"}
 {"place_id":"mine-28-m65","space_id":"exterior","ref_id":"mine-28-m65.CARTBOXPLACE","item_id":"Skyrim.esm:065A64","count":1,"why":"a cure for poison"}
