@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-26T11:10:12Z",
+ "at": "2026-12-26T11:44:50Z",
  "by": "the outdoor cost agent",
  "items": {
   "rooms": {
@@ -101,10 +101,10 @@
    "since": "2026-12-25T22:36:25Z"
   },
   "dressing": {
-   "pct": 93,
-   "why": "95 of 102 streets and spaces at Skyrim's figure (bare, 10:37Z); heaviest view 3,827,509 triangles, 2,850 draws, 333 textures against Skyrim's heaviest 920,295 / 2,890 / 364; with this branch's plant and model cuts 2,959,493 / 2,946 / 339, not yet on main; its street blocks are 1.5 M of it",
-   "at": "2026-12-26T11:10:12Z",
-   "since": "2026-12-26T11:10:12Z"
+   "pct": 95,
+   "why": "95% of its ground at Skyrim's dressed share; heaviest view 2,752,663 triangles, 2,702 draws, 347 textures (Skyrim's heaviest 920,295 / 2,890 / 364); 1.51 M of the triangles are the kit's street blocks",
+   "at": "2026-12-26T11:44:50Z",
+   "since": "2026-12-26T11:44:50Z"
   }
  }
 }

@@ -183,6 +183,11 @@ def by_class(at: np.ndarray, pieces: list) -> dict:
     return {CLASSES[c]: round(float((near & (k == c)).sum()) / (len(at) * STEP * STEP) * 100, 1) for c in (1, 2, 3)}
 
 
+def is_built(row: dict, name: str) -> bool:
+    """A kit's piece is a kit's, whoever set it down; our own ware is made to be set down, all of it, and counts as Skyrim's clutter does."""
+    return bool(row.get("kit")) or name.startswith("ArgoniaKit") and not name.startswith("ArgoniaKitTownware_")
+
+
 def dresses(name: str, kind: str, span: float, kit: bool = False) -> bool:
     """Whether a piece is dressing: a thing set down, a plant, a lamp or cloth, or one of the street's own fittings."""
     if FABRIC.search(name):
@@ -445,7 +450,7 @@ def stood(place: str, area, ops=None, whose: list | None = None) -> tuple[list, 
         w = (np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS
         lo, hi = w.min(0), w.max(0)
         name, kind = re.sub(r"(_[0-9a-f]{6,})?\d*$", "", str(b.get("edid"))), b.get("kind") or r.get("kind")
-        made = bool(r.get("kit")) or name.startswith("ArgoniaKit")        # a kit's piece is a kit's, whoever set it down
+        made = is_built(r, name)
         loose = (KIT_LIFE.search(name) or kind == "container") if made and kind not in ("tree", "plant") else kind in SETS_DOWN | {"tree"} and not NOT_LIFE.search(name)
         if loose and 0.08 < (hi - lo).max() < 4.5 and sh.contains_xy(near, at[0], at[1]):
             things.append(dict(name=re.sub(r"^ArgoniaKit\w+?_ARG[A-Z][a-z]{2}", "", name), mid=(lo + hi) / 2, size=hi - lo, id=r["id"], opens=kind == "container"))

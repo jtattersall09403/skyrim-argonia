@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T11:10:12Z",
+ "at": "2026-12-26T11:44:50Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -103,9 +103,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "21 of 21 at Skyrim's figure (bare, 10:44Z); heaviest view 2,061,246 triangles, 1,995 draws, 370 textures against Skyrim's 920,295 / 2,890 / 364; with this branch's cuts 1,609,153 / 2,022 / 381, not yet on main",
-   "at": "2026-12-26T11:10:12Z",
-   "since": "2026-12-26T11:10:12Z"
+   "why": "every street and space at Skyrim's dressed share; heaviest view 1,470,770 triangles, 2,139 draws, 408 textures (Skyrim's heaviest 920,295 / 2,890 / 364)",
+   "at": "2026-12-26T11:44:50Z",
+   "since": "2026-12-26T11:44:50Z"
   }
  }
 }

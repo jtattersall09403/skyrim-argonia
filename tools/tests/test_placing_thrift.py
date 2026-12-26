@@ -53,7 +53,7 @@ def test_a_run_that_comes_again_brings_none_of_it_back(tmp_path, monkeypatch):
     first = T.sown("p", [[put(ref("a")), put(ref("b"))]], {"old": ref("old")}, kept)
     assert [o["ref"]["id"] for o in first[0]] == ["b"] and [(o["op"], o["id"]) for o in first[1]] == [("ref.remove", "old")]
     again = T.sown("p", [[put(ref("a")), put(ref("b"))], [put(ref("a", 5))]], {}, kept)
-    assert [[o["ref"]["pos"][0] for o in s] for s in again] == [[0], [5], []] and len(seen[1]) == 2       # one that stands elsewhere now is a new plant
+    assert [[o["ref"]["pos"][0] for o in s] for s in again] == [[0], [5]] and len(seen[1]) == 2       # one that stands elsewhere now is a new plant
     assert {r["id"] for r in json.loads(kept.read_text())} == {"a", "old"}
 
 
@@ -66,3 +66,37 @@ def test_a_dear_thing_gives_way_to_its_kin_where_it_stands_and_never_one_for_sal
     got = K.lighter("p", rows, box.__getitem__)
     assert set(got) == {"a"} and got["a"]["base"] == "Light" and got["a"]["kind"] == "static"
     assert got["a"]["scale"] == 2.0 and got["a"]["pos"][2] == 3.0             # as tall as it was, its foot where the old one's foot was
+
+
+def test_a_tree_of_a_street_with_nothing_to_spare_is_not_swapped(monkeypatch):
+    from tools.places.placing import kin as K
+    monkeypatch.setattr(K, "table", lambda: {"Dear": {"to": ["Light"]}})
+    monkeypatch.setattr(K, "meshes", lambda bases: lambda b: (np.zeros(3), np.array([10., 10, 40])))
+    rows = {i: dict(id=i, base="Dear", kind=k, pos=[n * 500., 0, 0], rot=[0, 0, 0], scale=1, layout="s", tier="AGENT_INVENTED", why="a tree of the street") for n, (i, k) in
+            enumerate((("poor", "tree"), ("rich", "tree"), ("jug", "clutter")))}
+    asked = []
+    assert set(K.change("p", rows, lambda of: asked.append(set(of)) or {"poor"})) == {"rich"} | {"jug"} and asked == [{"poor", "rich"}]
+
+
+def test_what_a_ground_with_little_to_spare_sees_is_needed(monkeypatch):
+    tri, mark, own = street(IVY)
+    ids = [f"i{n}" for n in range(20)]
+    asked = lambda mark_: monkeypatch.setattr(T, "laid", lambda p, ops, of: ({}, ids, (np.zeros(len(AT), int), AT, tri, mark, own, np.ones(20), [(mark_, .5)])))
+    asked(.9)
+    assert T.needed("p", set(ids)) == set(ids)
+    asked(.01)
+    assert not T.needed("p", set(ids))
+
+
+def test_every_piece_of_our_own_ware_dresses_a_street():
+    from tools.places.placing import street_life as L
+    for n in ("OakPail", "ClayJug", "RoundBasket", "RopeCoil"):
+        name = f"ArgoniaKitTownware_{n}"
+        assert not L.is_built({}, name) and L.dresses(name, "static", .5, L.is_built({}, name))
+    assert L.is_built({}, "ArgoniaKitGideon_ARGGidWall") and L.is_built({"kit": {"pose": 1}}, "Barrel01")
+
+
+def test_a_save_is_never_too_long_and_never_parts_a_swap():
+    ops = [o for i in range(10) for o in (dict(op="ref.remove", id=str(i)), dict(op="ref.add", ref={"id": str(i)}))]
+    got = T.parts(ops, 3)
+    assert sum(got, []) == ops and all(len(p) <= 4 and p[0]["op"] == "ref.remove" for p in got) and T.parts([]) == []

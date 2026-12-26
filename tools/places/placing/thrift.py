@@ -10,7 +10,7 @@ hundred square metres), and its whole heaviest view holds 100 to 300 of them. Pl
 most of them behind one another, and were most of what the view cost (tools/kits/view_cost.py).
 
 So each plant is asked what it shows: from every stand of every street and space a look every ten degrees round, as the measure of a dressed
-street takes them (street_life.looks), and each ray is the plant's it meets. A dear plant has given way to its light kin before that (kin.py). A plant that shows little for its triangles, in looks that have
+street takes them (street_life.looks), and each ray is the plant's it meets. A dear plant has given way to its light kin before that (kin.py), but not where the ground has little to spare (`needed`). A plant that shows little for its triangles, in looks that have
 plenty without it, is not planted, while each ground it is seen from stays over its mark (FULL: Skyrim's middle street and yard with a tenth
 over, in dressed share and in blank looks both). What was behind it is then seen in its place, so the looks are cast again after each round.
 Trees, potted plants, goods, lamps and whatever a hand set are never touched, and a ground that is short keeps all that shows in it."""
@@ -29,6 +29,7 @@ from .geom import Rays
 GROWN = re.compile(r"^(hangs down the wall|with (climb|foot|bank|verge)\d+|grows (beside the road|at the edge of the trodden ground|at the wall's foot))")
 FULL = 1.1          # of Skyrim's middle dressed share, that stays
 BLANK = 0.9         # of Skyrim's middle share of blank looks, the most that may be
+SPARE = 1.3         # times its mark: a ground that shows less keeps its plants as they are
 ROUND = 0.3         # of what a ground has over its mark, the most one round takes: what a plant hid is seen when it goes
 ROUNDS = 16
 TURNS = 36
@@ -75,10 +76,7 @@ def spend(ground: np.ndarray, at: np.ndarray, tri: np.ndarray, mark: np.ndarray,
     for turn in range(ROUNDS):
         keep = np.flatnonzero(left)
         share, prim, worth = shares(at, Rays(tri[keep]), mark[keep])
-        who = np.where(prim >= 0, own[keep][prim], -1)
-        r, c = np.nonzero(who >= 0)
-        seen = np.zeros((len(marks), len(cost)))
-        np.add.at(seen, (ground[r], who[r, c]), worth[r, c])
+        seen = met(ground, prim, worth, own[keep], len(cost), len(marks))
         spare = np.zeros(len(marks))
         for g, (full, blank) in enumerate(marks):
             q = share[ground == g]
@@ -99,15 +97,24 @@ def spend(ground: np.ndarray, at: np.ndarray, tri: np.ndarray, mark: np.ndarray,
     return gone
 
 
-def read(place: str, ops=None, say=None) -> list[dict]:
-    """The place's rows that are not worth their triangles."""
+def met(ground, prim, worth, who_of, n: int, grounds: int) -> np.ndarray:
+    """What each ground's stands see of each of n plants. `who_of`: the plant each triangle is of."""
+    who = np.where(prim >= 0, who_of[prim], -1)
+    r, c = np.nonzero(who >= 0)
+    seen = np.zeros((grounds, n))
+    np.add.at(seen, (ground[r], who[r, c]), worth[r, c])
+    return seen
+
+
+def laid(place: str, ops=None, of=None) -> tuple | None:
+    """The place's grounds and plants (or the rows `of`, by id) with the strokes `ops` on them: (the rows, the plants' ids, `spend`'s arguments)."""
     import shapely as sh
 
     from tools.places.look import outline
     lines: dict = {}
     got = L.grounds(place, lines)
     if not got:
-        return []
+        return None
     f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces/exterior/refs.jsonl"
     rows = {r["id"]: r for r in map(json.loads, filter(str.strip, f.read_text().splitlines()))}
     for o in ops or []:
@@ -120,7 +127,7 @@ def read(place: str, ops=None, say=None) -> list[dict]:
     outline._TRIS.clear()
     size: dict = {}
     for i, n in whose:
-        if (r := rows.get(i)) and plant(r):
+        if (r := rows.get(i)) and (plant(r) if of is None else i in of):
             size[i] = size.get(i, 0) + n
     ids = list(size)
     num = {i: n for n, i in enumerate(ids)}
@@ -133,11 +140,28 @@ def read(place: str, ops=None, say=None) -> list[dict]:
             at.append(q)
             ground.append(np.full(len(q), len(marks)))
             marks.append((b[kind]["dressed"] * FULL, b[kind]["blank"] * BLANK))
-    del rays, goods
     if not at or not ids:
+        return None
+    return rows, ids, (np.concatenate(ground), np.concatenate(at), tri, mark, own, np.array([size[i] for i in ids], float), marks)
+
+
+def read(place: str, ops=None, say=None) -> list[dict]:
+    """The place's rows that are not worth their triangles."""
+    if (got := laid(place, ops)) is None:
         return []
-    gone = spend(np.concatenate(ground), np.concatenate(at), tri, mark, own, np.array([size[i] for i in ids], float), marks, say)
-    return [rows[i] for i, k in zip(ids, gone, strict=True) if k]
+    rows, ids, a = got
+    return [rows[i] for i, k in zip(ids, spend(*a, say), strict=True) if k]
+
+
+def needed(place: str, of: set[str], ops=None) -> set[str]:
+    """Which of the plants and trees `of` are seen from a ground that has little to spare as it stands: a flatter kin would show less there (`SPARE`)."""
+    if (got := laid(place, ops, of)) is None:
+        return set()
+    _rows, ids, (ground, at, tri, mark, own, _cost, marks) = got
+    share, prim, worth = shares(at, Rays(tri), mark)
+    seen = met(ground, prim, worth, own, len(ids), len(marks))
+    poor = [g for g, (full, blank) in enumerate(marks) if np.median(q := share[ground == g]) < full * SPARE or (q < 0.01).mean() > blank / SPARE]
+    return {i for i, s in zip(ids, seen[poor].sum(0), strict=True) if s > 0}
 
 
 def bare(r: dict) -> dict:
@@ -154,6 +178,16 @@ def strokes(rows: list[dict]) -> list[dict]:
     return [dict(op="ref.remove", space="exterior", id=r["id"], call="fault", before=bare(r)) for r in rows]
 
 
+def parts(ops: list[dict], most: int = 1500) -> list[list[dict]]:
+    """Strokes in lists short enough for a save each (furnish.saves_of), what is taken up and put down again under one id never parted."""
+    out: list = []
+    for k, o in enumerate(ops):
+        if not out or len(out[-1]) >= most and not (o["op"] == "ref.add" and ops[k - 1].get("id") == o["ref"]["id"]):
+            out.append([])
+        out[-1].append(o)
+    return out
+
+
 def same(a: dict, b: dict) -> bool:
     return all(a.get(k) == b.get(k) for k in ("base", "pos", "rot", "scale"))
 
@@ -168,7 +202,7 @@ def sown(place: str, spaces: list[list[dict]], stands: dict, kept: Path, say=Non
     from . import kin
     spaces = [[o for o in s if not left(o)] for s in spaces]
     new = {o["ref"]["id"]: o["ref"] for s in spaces for o in s if o["op"] == "ref.add"}
-    light = kin.change(place, stands | new)
+    light = kin.change(place, stands | new, lambda of: needed(place, of, [o for s in spaces for o in s]))
     spaces = [[{**o, "ref": light.get(o["ref"]["id"], o["ref"])} if o["op"] == "ref.add" else o for o in s] for s in spaces]
     old = {i: r for i, r in light.items() if i in stands and i not in new}
     gone = {r["id"]: r for r in read(place, [*swapped(old, stands), *(o for s in spaces for o in s)], say)}
@@ -176,8 +210,8 @@ def sown(place: str, spaces: list[list[dict]], stands: dict, kept: Path, say=Non
     kept.write_text(json.dumps(list((out | gone).values())))
     spaces = [[o for o in s if not (o["op"] == "ref.add" and o["ref"]["id"] in gone)] for s in spaces]
     taken = {o["id"] for s in spaces for o in s if o["op"] == "ref.remove"}
-    return [*spaces, strokes([stands[i] for i in gone if i in stands and i not in taken])
-            + swapped({i: r for i, r in old.items() if i not in taken and i not in gone}, stands)]
+    return [*spaces, *parts(strokes([stands[i] for i in gone if i in stands and i not in taken])
+                            + swapped({i: r for i, r in old.items() if i not in taken and i not in gone}, stands))]
 
 
 def main(argv: list[str]) -> int:
@@ -186,7 +220,7 @@ def main(argv: list[str]) -> int:
     given = lambda n: argv[argv.index(n) + 1] if n in argv else None
     f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces/exterior/refs.jsonl"
     stands = {r["id"]: r for r in map(json.loads, filter(str.strip, f.read_text().splitlines()))}
-    light = kin.change(place, stands)
+    light = kin.change(place, stands, lambda of: needed(place, of))
     out = [stands[r["id"]] for r in read(place, swapped(light, stands), lambda s: print(s, flush=True))]
     gone = {r["id"] for r in out}
     light = {i: r for i, r in light.items() if i not in gone}
@@ -196,10 +230,10 @@ def main(argv: list[str]) -> int:
         Path(f).write_text(json.dumps(ops))
     if (why := given("--write")) and ops:
         from tools.places.look import verbs
-        got = verbs.write_agent_save(place, [ops], why)
+        saves = [verbs.write_agent_save(place, [p], why) for p in parts(ops)]
         from tools.places.kit_plants import _stay_out
         _stay_out(place, out)                     # the kit's own are not taken in again
-        print(f"written: {got['ops']} strokes, {got['save']}")
+        print(f"written: {len(ops)} strokes, {' '.join(s['save'] for s in saves)}")
     return 0
 
 

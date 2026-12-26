@@ -107,6 +107,12 @@ def meshes(bases: set[str]):
     return boxes
 
 
-def change(place: str, rows: dict) -> dict[str, dict]:
+def change(place: str, rows: dict, needed=None) -> dict[str, dict]:
+    """`needed(ids)`: which of these plants and trees stand where the ground has no share to spare: those stay as they are (thrift.py)."""
     bases = {r["base"] for r in rows.values() if r.get("base") in table()}
-    return lighter(place, rows, meshes(bases | {t for b in bases for t in (*table()[b]["to"], *table()[b].get("small", ())) if t})) if bases else {}
+    if not bases:
+        return {}
+    out = lighter(place, rows, meshes(bases | {t for b in bases for t in (*table()[b]["to"], *table()[b].get("small", ())) if t}))
+    low = {i for i in out if grows(rows[i])}
+    stay = needed(low) if needed and low else set()
+    return {i: r for i, r in out.items() if i not in low or i not in stay}
