@@ -394,6 +394,14 @@ def state(a, item: str, ok: int, of: int, what: str) -> None:
         run(sys.executable, "tooling/place_progress.py", "set", a.place, f"{item}={int(100 * ok / of)}", f"{ok} of {of} {what} at Skyrim's figure for their kind", "--by", a.by, "--measured")
 
 
+def at_figure(place: str) -> tuple[int, int]:
+    """(rooms at the figure, rooms the place has): every room is one of the place's, whether or not this command was ever asked for it."""
+    f = Path.home() / ".argonia/state" / f"furnish-density-{place}.json"
+    read = {**targets_of(place), **(json.loads(f.read_text()) if f.exists() else {})}          # the last reading of each, by whichever lane
+    every = [d.name for d in spaces(place).iterdir() if d.name != "exterior" and (d / "refs.jsonl").exists()]
+    return sum(r in read and read[r].get("under") == [] for r in every), len(every)
+
+
 def do_count(a) -> int:
     from tools.places.placing import enough
     base, rooms = Path.home() / ".argonia/scratch/furnish" / a.place, a.kit + a.own
@@ -406,9 +414,10 @@ def do_count(a) -> int:
         ok = len(rooms) - len(under)
     else:
         measure(a.place, rooms, a.src)
-        every = targets_of(a.place)
-        under, ok = [r for r in rooms if every[r]["under"]], sum(not d["under"] for d in every.values())
-        state(a, "furnishing", ok, len(every), "rooms")
+        now = targets_of(a.place)
+        under = [r for r in rooms if now[r]["under"]]
+        ok, of = at_figure(a.place)
+        state(a, "furnishing", ok, of, "rooms")
     if under:
         tool("tools.places.placing", "why", a.place, *under)
     print(f"{a.place}: {ok} rooms at the figure, {len(under)} of those asked for under it")

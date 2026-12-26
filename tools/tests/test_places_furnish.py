@@ -159,3 +159,16 @@ def test_a_room_whose_run_measured_it_is_not_measured_again(town, tmp_path, monk
         (base / r / "taken.json").write_text(json.dumps({"much": {"floor_bare": 0.7}}))
     (base / "rooms.jsonl").write_text("\n".join(json.dumps(d) for d in (dict(room="A", rows="now"), dict(room="B", rows="before"), dict(room="C", rows="now"), dict(room="C", written=False))) + "\n")
     assert list(N.as_run("town", ["A", "B", "C"])) == ["A"]        # B's rows moved since, C was placed again and not written
+
+
+def test_the_places_figure_is_of_all_its_rooms_and_not_of_those_asked_for(tmp_path, monkeypatch):
+    from pathlib import Path
+    monkeypatch.setattr(Path, "home", staticmethod(lambda: tmp_path))
+    monkeypatch.setattr(N, "spaces", lambda p: tmp_path / "spaces")
+    monkeypatch.setattr(N, "targets_of", lambda p: {"A": {"under": ["floor"]}, "D": {"under": ["floor"]}})
+    for r in ("A", "B", "C", "D", "exterior"):
+        (tmp_path / "spaces" / r).mkdir(parents=True)
+        (tmp_path / "spaces" / r / "refs.jsonl").write_text("")
+    (tmp_path / ".argonia/state").mkdir(parents=True)
+    (tmp_path / ".argonia/state/furnish-density-town.json").write_text(json.dumps({"A": {"under": []}, "B": {"under": []}, "C": {"under": ["walls"]}}))
+    assert N.at_figure("town") == (2, 4)
