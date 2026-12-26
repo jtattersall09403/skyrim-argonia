@@ -41,7 +41,7 @@
   "version": 1,
   "why": "1: a place's outside walking mesh is kept by this version from 2026-12-25, never by the code that ran (Thorn's and the mine's made again to the same mesh, 454 s and 466 s). `made_by` is the code that makes it; when it moves, `python3 -m tools.places.meshcode bump|same \"<why>\"`",
   "code": [],
-  "same": "a table on disk is found by its last use: the same rows are read",
+  "same": "still.py makes one more kind of water model (a shaped sheet); no mesh of a held piece reads it",
   "made_by": {
    "tools/navmesh/ArgoniaNav/*.cs*": "30724c8bf56d",
    "tools/navmesh/__main__.py": "a9afd6189c35",
@@ -66,7 +66,7 @@
    "tools/newart/emblem.py": "d75e3b841eb7",
    "tools/newart/held.py": "cafec14d06b2",
    "tools/newart/picture.py": "25c29b6d6dc8",
-   "tools/newart/still.py": "95dbc926ef0b",
+   "tools/newart/still.py": "bd9d9b15bd77",
    "tools/newworld/codekey.py": "242ab3eab47e",
    "tools/newworld/world/land.py": "17620f542ac7",
    "tools/newworld/world/relief_read.py": "295c203badff",
@@ -81,6 +81,11 @@
    "tools/places/shut_in.py": "1d387b1e8a42",
    "tools/places/walknav.py": "faa440386b5f"
   }
+ },
+ "places-own-water": {
+  "version": 1,
+  "why": "2026-12-25: a room whose water is a type of ours is planned with the place's copy of it (own_bases.plan_own); before, the plan kept the pseudo plugin's key and the writer stopped",
+  "code": []
  },
  "places-write": {
   "version": 4,

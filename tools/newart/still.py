@@ -46,7 +46,8 @@ shapes are all turned half round about their long axis (shadowscale/shadowsword.
 as a small dark speck high right of centre (helstrom F136); tools/places/stock/ground.py `inv_defect` finds one.
 
 The round water: a held square water sheet listed under still_models.json "disc" is copied with its points drawn in to a
-circle, for a basin a kit built (own_bases.BASIN).
+circle, for a basin a kit built (own_bases.BASIN). The shaped water: the same square sheet with its points drawn in to an
+outline of the kit's own, one copy a row of newworld/sources/own/water_sheets.json, for a pan or a pool that no circle fits.
 
   python -m tools.newart.still build      make every still, swaying, hidden-card and marked copy that is missing or not current
   python -m tools.newart.still check      each copy present and held (a swaying copy by its hinge)
@@ -461,6 +462,61 @@ def disc(data: bytes) -> bytes:
     return _join(head, types, idx, strings, groups, blocks, foot)
 
 
+SQUARE = "water/water1024.nif"
+SHEETS = Path(__file__).resolve().parents[2] / "newworld/sources/own/water_sheets.json"
+
+
+def sheets() -> dict[str, list]:
+    """{our shaped water's name beside the still copies: its outline, units about its own middle} (water_sheets.json)."""
+    return {r["model"]: r["outline"] for r in json.loads(SHEETS.read_text())["sheets"]}
+
+
+def sheet(data: bytes, outline: list) -> bytes:
+    """A square water sheet with its points drawn in to an outline (counter-clockwise, seen whole from its middle, 0,0):
+    its rim laid along the outline by length, each ring of squares the outline drawn smaller, and its water box the
+    greatest of the outline's own proportions that stays inside it; every other byte the held model's."""
+    import numpy as np
+    P = np.asarray(outline, float)
+    Q = np.roll(P, -1, 0)
+    if (P[:, 0] * Q[:, 1] - P[:, 1] * Q[:, 0]).min() < 0:
+        raise ValueError("the outline is not seen whole from its middle, or runs clockwise")
+    run = np.concatenate([[0], np.cumsum(np.hypot(*(Q - P).T))])
+    ring = np.vstack([P, P[:1]])
+
+    def rim(x, y, r):       # how far round the square, from its south-east corner, is how far round the outline
+        s = {0: y + r, 1: 3 * r - x, 2: 5 * r - y, 3: 7 * r + x}[0 if x == r and y < r else 1 if y == r and x > -r else 2 if x == -r and y > -r else 3]
+        at = s / (8 * r) * run[-1]
+        return np.interp(at, run, ring[:, 0]), np.interp(at, run, ring[:, 1])
+    k = 1.0
+    half = np.abs(P).max(0)
+    while k > .05 and ((np.abs(_along(P, Q)) < half * k).all(1)).any():
+        k -= .01
+    head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    for i, b in zip(idx, blocks):
+        t = types[i & 0x7FFF]
+        if t == "bhkBoxShape":
+            x, y = struct.unpack_from("<2f", b, 16)
+            struct.pack_into("<2f", b, 16, x * half[0] * k / 512, y * half[1] * k / 512)
+        if t != "BSTriShape":
+            continue
+        tris, verts = struct.unpack_from("<HH", b, 108)
+        step = (struct.unpack_from("<I", b, 112)[0] - 6 * tris) // verts
+        at = [struct.unpack_from("<2f", b, o) for o in range(116, 116 + verts * step, step)]
+        full = max(max(abs(x), abs(y)) for x, y in at)
+        for o, (x, y) in zip(range(116, 116 + verts * step, step), at):
+            if r := max(abs(x), abs(y)):
+                u, v = rim(x, y, r)
+                struct.pack_into("<2f", b, o, u * r / full, v * r / full)
+        struct.pack_into("<f", b, 84, float(np.hypot(*P.T).max()))      # the ball the game culls the shape by
+    return _join(head, types, idx, strings, groups, blocks, foot)
+
+
+def _along(P, Q):
+    """The points of an outline's sides, eight a side."""
+    import numpy as np
+    return np.concatenate([P + (Q - P) * t for t in np.arange(8) / 8])
+
+
 def _wanted() -> list[tuple[str, bool]]:
     return [(m, False) for m in models()] + [(m, True) for m in rigs()]
 
@@ -491,6 +547,16 @@ def build(root: Path | None = None) -> dict:
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
         tmp.write_bytes(want); os.replace(tmp, f)
         res[m + " disc"] = "made"
+    for to, line in sheets().items():
+        held = r.read(norm(SQUARE, "meshes"))
+        if held is None:
+            res[to] = "missing"; continue
+        want = sheet(held, line); f = copy_path(to, root)
+        if f.exists() and f.read_bytes() == want:
+            res[to] = "kept"; continue
+        f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
+        tmp.write_bytes(want); os.replace(tmp, f)
+        res[to] = "made"
     for m, names in hides().items():
         name = m + " hide"
         held = r.read(norm(m, "meshes"))   # the archive's model, or this copy once made (hiding twice is the same)
@@ -525,7 +591,7 @@ def ensure() -> bool:
     if _ensured.get("done"):
         return False
     _ensured["done"] = True
-    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in [*hides(), *marks()]) and all(copy_path(m).exists() for m in discs().values()):
+    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in [*hides(), *marks()]) and all(copy_path(m).exists() for m in [*discs().values(), *sheets()]):
         return False
     try:
         return "made" in build().values()
@@ -552,6 +618,7 @@ def check(root: Path | None = None) -> list[str]:
         elif hidden(f.read_bytes(), names) != f.read_bytes():
             out.append(f"{m}: its copy still shows {names}")
     out += [f"{m}: its round copy is missing ({copy_path(to, root)})" for m, to in discs().items() if not copy_path(to, root).exists()]
+    out += [f"{to}: its shaped sheet is missing ({copy_path(to, root)})" for to in sheets() if not copy_path(to, root).exists()]
     for m in marks():
         f = hide_path(m, root)
         if not f.exists():

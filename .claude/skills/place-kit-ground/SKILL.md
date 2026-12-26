@@ -70,8 +70,9 @@ that ends short is carried on by `--feet <file.json>`, a list of grid vertices `
 **Whose cell.** `python -m tools.places.kit_ground` gives each cell to the one place whose kit rows already hold it, else to the
 place whose pin is nearest its middle (to deal a cell again after a pin was set or moved, drop the kit rows of both places first). A
 vertex on the edge of two cells is written in both with its one value; no other place writes in a cell it does not hold. A cell that
-a kit place outside the run holds is left to it, our edge takes its heights there, and the run prints each such cell: a piece of ours that
-stands in one is settled with that place before anything is furnished.
+a kit place outside the run holds is left to it, our edge takes its heights there, and the run prints each such cell. Where a
+piece of ours stands in one, the cell becomes ours before anything is furnished: its holder's rows there leave its `land.jsonl` and
+enter ours as they are, `by: agent` with `why` `landshare.MOVED`, in one commit, and our own change is laid over them.
 
 **Write.** `--write` writes into each place's `land.jsonl` only the kit rows whose vertices change (rewritten where they stand, a
 new cell appended, a cell gone dropped); every other line stays byte for byte, and it prints the count per place. Then

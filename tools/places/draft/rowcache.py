@@ -523,7 +523,7 @@ def _never(src: _Source, unit: str, mods: dict) -> bool:
     """The function has never run in this process, so nothing a row reads can have come from it."""
     path = str(REPO / src.name[2:])
     if path not in mods:
-        return not any(f == path for f, _u in _ever)      # never loaded
+        return not any(f == path for f, _u in _ever.copy())      # never loaded
     if (path, unit) in _ever or len(src.units[unit]) > 1:
         return False
     obj = mods[path]
@@ -613,6 +613,7 @@ def _behind(ran: set) -> set:
 def _code(ran: set) -> set:
     """What a row ran, as the things its stamps are taken of."""
     whole, parts = set(), set()
+    ran = ran.copy()        # the row may still be running: what this starts, or another thread, adds to it meanwhile
     out = {(k, p) if k not in ("c", "m") or _source(p.partition("::")[0]) else ("f", p.partition("::")[0])
            for k, p in (i[1:] for i in ran if i[0] is None)}
     blind = any(i[0] == "" for i in ran)          # another interpreter ran for the row

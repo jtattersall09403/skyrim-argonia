@@ -1,0 +1,16 @@
+{
+ "buildings": [
+  {
+   "section": "streets",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "held": 1
+   },
+   "doors": 0
+  }
+ ],
+ "stations": [],
+ "signs": []
+}

@@ -1,0 +1,307 @@
+{
+ "save_id": "agent-20261225T160429",
+ "place_id": "mine-28-m65",
+ "name": "seats round the diggers' fire; the pot hangs from the fire's own hook",
+ "at": "2026-12-25T16:04:29Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64ACB5B382PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     201185.37,
+     147999.89,
+     143.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of the six eats here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY23CF3C7736PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     201170.52,
+     147960.55,
+     143.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of the six eats here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY38C044A0CCPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     201070.58,
+     148113.12,
+     145.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of the six eats here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1FC045601APLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     201145.78,
+     148157.66,
+     148.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of the six eats here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4643E221E8PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     200971.78,
+     147990.06,
+     143.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of the six eats here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB207A9935CPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     200992.78,
+     148014.56,
+     143.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of the six eats here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1672A7EBBEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     200958.73,
+     148174.74,
+     152.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6DD60C912FPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     200961.58,
+     148170.26,
+     153.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.70701
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA791B8B0C3PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     200962.67,
+     148171.19,
+     154.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8292
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "CookFire",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T16:04:29Z"
+  }
+ ]
+}

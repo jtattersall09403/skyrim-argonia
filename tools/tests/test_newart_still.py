@@ -123,3 +123,23 @@ def test_a_basins_water_is_a_flat_round_sheet_and_its_water_box_stays_inside_the
     assert (area > 0).all() and area.sum() > .98 * np.pi * 512 ** 2        # no square turned over, none lost
     row = own_bases.ACTIVATORS[own_bases.BASIN]
     assert row["model"] == still.PREFIX + still.discs()["water/water1024.nif"]
+
+
+def test_a_shaped_water_fills_its_outline_and_hardly_folds():
+    import numpy as np
+    from tools.places.assets import nifglb
+    held = _held(still.SQUARE)
+    for name, line in still.sheets().items():
+        a, b = (nifglb.dump(d)["shapes"][0] for d in (held, still.sheet(held, line)))
+        L, Q = np.asarray(line, float), np.asarray(b["P"], float)[:, :2]
+        N = np.roll(L, -1, 0)
+        t = Q[np.asarray(b["I"]).reshape(-1, 3)]
+        u, v = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+        area, whole = (u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]) / 2, (L[:, 0] * N[:, 1] - L[:, 1] * N[:, 0]).sum() / 2
+        assert np.array_equal(a["I"], b["I"]) and -area[area < 0].sum() < .02 * whole and .93 * whole < area.sum() < 1.02 * whole, name
+        assert (Q.min(0) >= L.min(0) - 1).all() and (Q.max(0) <= L.max(0) + 1).all(), name
+
+
+def test_an_outline_that_is_not_seen_whole_from_its_middle_is_refused():
+    with pytest.raises(ValueError):
+        still.sheet(b"", [[100, 0], [200, 0], [200, 100], [100, 100]])

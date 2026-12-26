@@ -1,0 +1,5801 @@
+{
+ "save_id": "agent-20261225T124914",
+ "place_id": "mine-28-m65",
+ "name": "the pan house: a draining table, its brine casks, sacks and a shelf of the trade",
+ "at": "2026-12-25T12:49:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY02D5EE20DDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY02D5EE20DDPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     315.78,
+     -14.84,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55793
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY06C4F9D89APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY06C4F9D89APLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     225.38,
+     57.27,
+     39.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77197
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY06E531FA4DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY06E531FA4DPLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     159.13,
+     -219.66,
+     -1.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13619
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY072A2D8D78PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY072A2D8D78PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     189.7,
+     -51.25,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.77721
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY07524E0614PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY07524E0614PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -475.73,
+     232.25,
+     104.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.4689
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY0863D4CED3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0863D4CED3PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     123.11,
+     99.02,
+     61.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.8449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY0C1CF22F97PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0C1CF22F97PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     459.93,
+     -37.23,
+     42.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.59876
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY0D03108ADAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0D03108ADAPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     317.14,
+     -26.02,
+     42.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY1A4B64C329PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1A4B64C329PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     621.34,
+     -86.21,
+     111.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY1B40FBA87CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1B40FBA87CPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     233.77,
+     43.27,
+     44.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY1CDE792A25PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1CDE792A25PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     314.39,
+     -3.61,
+     42.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY26F8C28095PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY26F8C28095PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     320.1,
+     41.15,
+     40.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83562
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY2FEE8206FDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2FEE8206FDPLACE",
+    "base": "King of the Murkmire.esp:0C1E68",
+    "kind": "static",
+    "pos": [
+     -624.98,
+     -1.44,
+     114.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY323510662EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY323510662EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.57,
+     9.65,
+     42.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65735
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY353437DF38PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY353437DF38PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     146.29,
+     100.56,
+     62.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.53786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY36D9115E9EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY36D9115E9EPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     537.65,
+     -224.4,
+     -0.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY3CD1148F3DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3CD1148F3DPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     365.88,
+     92.3,
+     40.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY3D5D603266PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3D5D603266PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     172.9,
+     -37.21,
+     42.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.78432
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY3DEA5F9DA0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3DEA5F9DA0PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     -357.88,
+     225.93,
+     0.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27209
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY426C4F1FACPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY426C4F1FACPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     591.85,
+     157.56,
+     57.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.76108
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY42CDA3B63APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY42CDA3B63APLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     621.34,
+     31.53,
+     111.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY43BD7D3E7EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY43BD7D3E7EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     96.78,
+     99.33,
+     62.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.03623
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY44CDF41FCCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY44CDF41FCCPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     614.25,
+     144.96,
+     56.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76823
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY4619E55948PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4619E55948PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     315.96,
+     70.56,
+     39.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY46F5E30C27PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY46F5E30C27PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     317.12,
+     -37.22,
+     42.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY4979F38A36PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4979F38A36PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     334.06,
+     21.52,
+     40.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90661
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY4A2E40CF56PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4A2E40CF56PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     101.21,
+     106.4,
+     80.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60147
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY4BB3BD6199PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4BB3BD6199PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     317.21,
+     6.18,
+     42.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76312
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY53FF34C746PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY53FF34C746PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.6,
+     74.05,
+     42.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51382
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY571B8BDC91PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY571B8BDC91PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     99.18,
+     66.92,
+     63.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.08289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY57CCF07415PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY57CCF07415PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     317.32,
+     52.36,
+     40.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.70244
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY5C7CA033A1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5C7CA033A1PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     605.15,
+     135.16,
+     57.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3372
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY5E9BAF6CDCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E9BAF6CDCPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     333.92,
+     -41.48,
+     40.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83774
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY6008046379PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6008046379PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     609.35,
+     156.16,
+     61.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.64881
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY62F4B15804PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY62F4B15804PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     171.58,
+     42.56,
+     39.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.92756
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY664B341670PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY664B341670PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     135.61,
+     75.17,
+     63.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.99811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY66DAA29409PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY66DAA29409PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -448.44,
+     233.32,
+     106.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.9759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY6BC4D79B14PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6BC4D79B14PLACE",
+    "base": "Skyrim.esm:031941",
+    "kind": "clutter",
+    "pos": [
+     172.0,
+     72.22,
+     61.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57542
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY6D727B0870PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6D727B0870PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     578.55,
+     154.76,
+     56.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.99455
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY704CAE4662PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY704CAE4662PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     621.34,
+     -27.34,
+     111.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY706BFC8DE6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY706BFC8DE6PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     172.93,
+     -2.21,
+     42.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88275
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY7BF233B1BCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7BF233B1BCPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     597.45,
+     97.36,
+     61.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34333
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY7E1D270DECPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7E1D270DECPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     171.56,
+     10.36,
+     44.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.72683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY84D3BFADF2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY84D3BFADF2PLACE",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "static",
+    "pos": [
+     394.65,
+     240.12,
+     173.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY8648BDF728PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8648BDF728PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     365.93,
+     71.27,
+     42.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.50972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY874C03A7CCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY874C03A7CCPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     596.75,
+     135.16,
+     57.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.46671
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY87D6DB9A1APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY87D6DB9A1APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     205.76,
+     19.48,
+     40.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55616
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY88618FB083PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY88618FB083PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     172.97,
+     24.36,
+     40.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84172
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY88976B5712PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY88976B5712PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     94.23,
+     99.93,
+     72.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77126
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY8B227A4834PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8B227A4834PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     160.34,
+     -7.83,
+     39.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91984
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY8D55F15A42PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8D55F15A42PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     163.1,
+     -34.4,
+     42.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86327
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY93599E7A93PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY93599E7A93PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     582.75,
+     102.96,
+     58.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.06312
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAY9C77B59E2CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9C77B59E2CPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     378.51,
+     71.32,
+     39.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46697
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYA33A624269PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA33A624269PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     171.61,
+     73.36,
+     39.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.5683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYA6CE03DFFEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA6CE03DFFEPLACE",
+    "base": "ArgoniaOwn.esp:0F7050",
+    "kind": "static",
+    "pos": [
+     -459.0,
+     238.04,
+     87.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.26989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYA7C7A3BA92PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA7C7A3BA92PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     589.75,
+     143.56,
+     59.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.00026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYAD2700E6EFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAD2700E6EFPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     225.39,
+     82.47,
+     40.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.76686
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYB073030CBBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB073030CBBPLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -164.05,
+     223.63,
+     0.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYB340B714BDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB340B714BDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     205.8,
+     116.08,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78076
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYBD392FB689PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBD392FB689PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     617.05,
+     132.36,
+     58.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7956
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYBD59E4BE10PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBD59E4BE10PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.59,
+     36.25,
+     42.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYBE5C35F806PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBE5C35F806PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -457.47,
+     228.3,
+     109.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26962
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYCACE736D7BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCACE736D7BPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     315.86,
+     24.36,
+     39.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50845
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYCAD6ABB2F1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCAD6ABB2F1PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     121.51,
+     48.63,
+     63.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.5162
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYCC88BDC0D9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCC88BDC0D9PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     233.75,
+     4.07,
+     39.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.61207
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYD46C3B1456PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD46C3B1456PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     594.65,
+     120.46,
+     27.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYD53A9E959DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD53A9E959DPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     223.94,
+     -25.33,
+     44.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67128
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYD81DD80481PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD81DD80481PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -446.24,
+     225.64,
+     106.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.11885
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYDA9793581CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDA9793581CPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -609.3,
+     7.35,
+     -0.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYDBA91190E0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDBA91190E0PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     172.64,
+     87.52,
+     40.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYE1038BF6B3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE1038BF6B3PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.6,
+     92.24,
+     42.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.76187
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYE28452FF59PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE28452FF59PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -464.56,
+     234.5,
+     106.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8947
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYE28787541DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE28787541DPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.55,
+     -12.73,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6419
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYE466610BA6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE466610BA6PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     95.1,
+     96.33,
+     79.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYE6FD30D86APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE6FD30D86APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     363.07,
+     101.39,
+     40.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.52654
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYE7F92F61BDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE7F92F61BDPLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     602.35,
+     122.56,
+     58.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.26959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYEA090C27DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEA090C27DAPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     172.98,
+     60.79,
+     42.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65985
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYEB27D06605PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEB27D06605PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     172.92,
+     -24.64,
+     40.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91242
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYEE003482F4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEE003482F4PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.56,
+     25.07,
+     40.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYF32F43BA71PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF32F43BA71PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     333.98,
+     -12.78,
+     40.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91091
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYF522F280D7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF522F280D7PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     609.35,
+     100.86,
+     58.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.48218
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "PanHouse",
+   "id": "LAYFB471B59BEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFB471B59BEPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.59,
+     101.37,
+     40.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68298
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3ED4C3C362PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     176.4,
+     -209.58,
+     27.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wet salt is heaped on it to drain, and beaten small when it is dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5294F79BE3PLACE",
+    "base": "ArgoniaOwn.esp:0F7019",
+    "kind": "static",
+    "pos": [
+     -602.04,
+     3.43,
+     -0.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "nails and hoops for the casks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC2C9FA47A2PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     594.65,
+     120.46,
+     27.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3DC53784C9PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -361.37,
+     221.22,
+     -0.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27209
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA9793581CPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -107.15,
+     224.45,
+     -0.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB073030CBBPLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     531.08,
+     -223.75,
+     -0.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY060D249F30PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -481.45,
+     -221.84,
+     -0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD9B7972EF2PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     621.34,
+     -86.21,
+     111.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88FD005B65PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     621.34,
+     -27.34,
+     111.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY81D39E02CEPLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     621.34,
+     31.53,
+     111.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY270877449APLACE",
+    "base": "King of the Murkmire.esp:0C1E5C",
+    "kind": "static",
+    "pos": [
+     394.65,
+     240.12,
+     173.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY752777CB1FPLACE",
+    "base": "ArgoniaOwn.esp:0F7050",
+    "kind": "static",
+    "pos": [
+     -459.0,
+     238.04,
+     87.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.26989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC56471DE14PLACE",
+    "base": "King of the Murkmire.esp:0C1E68",
+    "kind": "static",
+    "pos": [
+     -624.98,
+     -1.44,
+     114.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6BC4D79B14PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     121.5,
+     47.23,
+     63.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.5162
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDC35150E20PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     97.77,
+     64.12,
+     63.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.08289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY51A6E1121CPLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     170.69,
+     94.63,
+     63.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2927DF2B4CPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     123.11,
+     99.02,
+     61.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.8449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY571B8BDC91PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     135.61,
+     75.17,
+     63.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.99811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0863D4CED3PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     95.1,
+     96.33,
+     79.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88976B5712PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     172.9,
+     -37.21,
+     42.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.78432
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4A2E40CF56PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     189.7,
+     -51.25,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.77721
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY349A049FFDPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     172.93,
+     -2.21,
+     42.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88275
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY072A2D8D78PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     163.1,
+     -34.4,
+     42.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86327
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY706BFC8DE6PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     172.92,
+     -24.64,
+     40.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91242
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY25C0289AC9PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     160.34,
+     -7.83,
+     39.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91984
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8D55F15A42PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     171.56,
+     10.36,
+     44.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.72683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB27D06605PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     172.97,
+     24.36,
+     40.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84172
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8B227A4834PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     171.58,
+     42.56,
+     39.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.92756
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7E1D270DECPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     172.98,
+     60.79,
+     42.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65985
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY88618FB083PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     171.61,
+     73.36,
+     39.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.5683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY62F4B15804PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     172.64,
+     87.52,
+     40.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA33A624269PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.6,
+     74.05,
+     42.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51382
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDBA91190E0PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     205.8,
+     116.08,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78076
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4B2B5911EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.59,
+     36.25,
+     42.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6168
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY53FF34C746PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     205.76,
+     19.48,
+     40.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55616
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB340B714BDPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.57,
+     9.65,
+     42.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65735
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBD59E4BE10PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.59,
+     101.37,
+     40.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68298
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY87D6DB9A1APLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     222.6,
+     92.24,
+     42.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.76187
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY323510662EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     225.39,
+     82.47,
+     40.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.76686
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB471B59BEPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     225.38,
+     57.27,
+     39.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77197
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE1038BF6B3PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     233.77,
+     43.27,
+     44.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD2700E6EFPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.56,
+     25.07,
+     40.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY06C4F9D89APLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     233.75,
+     4.07,
+     39.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.61207
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1B40FBA87CPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     222.55,
+     -12.73,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6419
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEE003482F4PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     223.94,
+     -25.33,
+     44.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.67128
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC88BDC0D9PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     317.12,
+     -37.22,
+     42.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE28787541DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     333.98,
+     -12.78,
+     40.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91091
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD53A9E959DPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     317.21,
+     6.18,
+     42.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76312
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46F5E30C27PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     334.06,
+     21.52,
+     40.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90661
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF32F43BA71PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     333.92,
+     -41.48,
+     40.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83774
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4BB3BD6199PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     317.14,
+     -26.02,
+     42.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6484
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4979F38A36PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     315.78,
+     -14.84,
+     40.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55793
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E9BAF6CDCPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     314.39,
+     -3.61,
+     42.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87106
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D03108ADAPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     315.86,
+     24.36,
+     39.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50845
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY02D5EE20DDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     320.1,
+     41.15,
+     40.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83562
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1CDE792A25PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     317.32,
+     52.36,
+     40.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.70244
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCACE736D7BPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     315.96,
+     70.56,
+     39.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71297
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY26F8C28095PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     365.93,
+     71.27,
+     42.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.50972
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY57CCF07415PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     363.07,
+     101.39,
+     40.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.52654
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4619E55948PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     365.88,
+     92.3,
+     40.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.6789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8648BDF728PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     378.51,
+     71.32,
+     39.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46697
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE6FD30D86APLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     459.93,
+     -37.23,
+     42.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.59876
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY91956761CFPLACE",
+    "base": "Skyrim.esm:034CDF",
+    "kind": "clutter",
+    "pos": [
+     149.8,
+     -200.48,
+     59.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2965
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt that drains, the scoop and the bowl it is measured with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFD8F66FA63PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     159.6,
+     -216.58,
+     56.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.20517
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt that drains, the scoop and the bowl it is measured with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98A2F730B5PLACE",
+    "base": "Skyrim.esm:034CDF",
+    "kind": "clutter",
+    "pos": [
+     161.7,
+     -195.58,
+     59.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20986
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt that drains, the scoop and the bowl it is measured with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8DFDB78765PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     184.1,
+     -219.38,
+     56.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33431
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt that drains, the scoop and the bowl it is measured with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3EA7C7726EPLACE",
+    "base": "Skyrim.esm:034CDF",
+    "kind": "clutter",
+    "pos": [
+     172.9,
+     -203.28,
+     59.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.68943
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt that drains, the scoop and the bowl it is measured with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5245D48E8FPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     189.7,
+     -194.18,
+     56.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt that drains, the scoop and the bowl it is measured with",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY102526C565PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     591.85,
+     103.66,
+     61.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.33634
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 151,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1003E8DB0APLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     580.65,
+     103.66,
+     56.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.94318
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 152,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB25B857CD6PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     602.35,
+     109.26,
+     58.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.19786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 153,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB69ED9D177PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     596.75,
+     93.86,
+     57.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.46453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 154,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF9735E95EAPLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     593.95,
+     130.96,
+     58.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1358
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 155,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY41059D9F0BPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     606.55,
+     91.06,
+     61.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.97426
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 156,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY54629D4FD0PLACE",
+    "base": "Skyrim.esm:05ACE5",
+    "kind": "clutter",
+    "pos": [
+     591.15,
+     147.76,
+     58.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.15261
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 157,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE9E18EA913PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     607.25,
+     148.46,
+     56.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20855
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 158,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY55BEDA2DDBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     605.15,
+     126.76,
+     57.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.50752
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 159,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA8406DD8E8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     582.75,
+     155.46,
+     57.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 160,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6994B46870PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     612.15,
+     110.66,
+     57.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5083
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 161,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C50C76C01PLACE",
+    "base": "Skyrim.esm:0E7ED0",
+    "kind": "clutter",
+    "pos": [
+     613.86,
+     142.86,
+     62.51
+    ],
+    "rot": [
+     1.72377,
+     0.09619,
+     2.96708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 162,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3DE3E9DF1BPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     533.5,
+     -224.78,
+     1.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.41491
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 163,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY42641AE14DPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     529.31,
+     -218.2,
+     4.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.13751
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 164,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA9242611F8PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -460.97,
+     228.25,
+     109.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65223
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 165,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA04AA984BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -449.76,
+     227.7,
+     106.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.41982
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 166,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5615D5AE94PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -465.23,
+     232.39,
+     106.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80128
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 167,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2AFEFB2341PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -440.03,
+     232.73,
+     104.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.32265
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 168,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC180ED656BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -475.01,
+     230.86,
+     106.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.00819
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 169,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCAD6ABB2F1PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     145.6,
+     100.56,
+     62.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.53786
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 170,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY353437DF38PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     96.78,
+     99.33,
+     62.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.03623
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 171,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY664B341670PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     94.23,
+     99.93,
+     72.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77126
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 172,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "PanHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE466610BA6PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     101.21,
+     106.4,
+     80.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60147
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 173,
+   "stroke": 1,
+   "at": "2026-12-25T12:49:14Z"
+  }
+ ]
+}

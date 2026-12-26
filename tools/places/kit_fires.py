@@ -45,6 +45,7 @@ KINDS = {
     "shut": {},                                                       # an oven or stove nobody can see into: nothing laid
     "smoke": {"flame": "Skyrim.esm:0B09ED"},                                                              # FXSmokeChimney02
 }
+TALL = 124                      # how high the cook fire's and the brazier's flame stands at its own size (their models' bounds)
 LOGS_OF_ITS_OWN = "brazier"     # a hearth whose kit modelled its logs takes the flame that brings none
 
 
@@ -72,6 +73,8 @@ def rows(fires: list[dict], place: str, space: str) -> list[dict]:
             if not lo - .01 <= size <= hi + .01:
                 bad.append(f"{who}: a bed {f.get('width')} m wide needs the flame at {size:.2f}; Skyrim lays it at {lo} to {hi}")
                 continue
+        if f.get("over") and k.get("flame") in (KINDS["cook"]["flame"], KINDS["brazier"]["flame"]) and TALL * size > float(f["over"]) * UNITS:
+            k = {**k, "flame": KINDS["coals"]["flame"]}      # a pan or a pot hangs lower than the flame is tall: coals under it
         if "ahead" in k and not f.get("out"):
             bad.append(f"{who}: a torch says which way is out from its wall")
             continue

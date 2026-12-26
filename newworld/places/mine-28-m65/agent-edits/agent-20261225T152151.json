@@ -1,0 +1,377 @@
+{
+ "save_id": "agent-20261225T152151",
+ "place_id": "mine-28-m65",
+ "name": "seats round the diggers' fire, in the cart yard and by the hut; the pot on a frame of no Nordic make",
+ "at": "2026-12-25T15:21:51Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY0B194F483BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0B194F483BPLACE",
+    "base": "Skyrim.esm:074A19",
+    "kind": "clutter",
+    "pos": [
+     201667.23,
+     148160.36,
+     221.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.24856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cask",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY21FE9687EDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY21FE9687EDPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     201670.14,
+     148168.57,
+     219.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cask",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA61863D1AEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA61863D1AEPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     201674.3,
+     148166.71,
+     152.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03689
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "white salt, headed up for the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCE25929176PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCE25929176PLACE",
+    "base": "Skyrim.esm:05CAE1",
+    "kind": "clutter",
+    "pos": [
+     201678.7,
+     148155.21,
+     220.43
+    ],
+    "rot": [
+     4.74175,
+     5.93171,
+     0.01748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cask",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA61863D1AEPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     201670.1,
+     148162.51,
+     152.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03689
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "white salt, headed up for the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4688DDBFA0PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     201796.77,
+     148163.58,
+     151.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Silum waits here for the ox",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B194F483BPLACE",
+    "base": "Skyrim.esm:074A19",
+    "kind": "clutter",
+    "pos": [
+     201663.03,
+     148156.16,
+     221.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.24856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cask",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY21FE9687EDPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     201665.94,
+     148164.37,
+     219.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cask",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE25929176PLACE",
+    "base": "Skyrim.esm:05CAE1",
+    "kind": "clutter",
+    "pos": [
+     201674.5,
+     148151.01,
+     220.43
+    ],
+    "rot": [
+     4.74175,
+     5.93171,
+     0.01748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "PanYard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cask",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7B766ABCCEPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     202150.9,
+     147673.94,
+     134.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.85199
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "HutFront",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he sits out here in the evening and watches the shed door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-25T15:21:51Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE5712D97AEPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     199262.18,
+     149267.58,
+     75.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.75759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hollow",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shell broken small, that the crab leaves by the hole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-12-25T15:21:51Z"
+  }
+ ]
+}

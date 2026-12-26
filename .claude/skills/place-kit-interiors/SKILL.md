@@ -119,8 +119,9 @@ placed. After the kit changes a row, lay a place's fires again, alone:
 | forge | 0.59 | 1.57 |
 | coals | 0.56 | 1.86 |
 
-A hearth under 0.85 m is too small for logs and takes the cook fire's flame by itself. A candle, a lantern, a torch, a smoke and a
-shut oven have no bed. A row outside the table stops the intake. Then either Skyrim has a flame for it, and the case joins `KINDS`
+A hearth under 0.85 m is too small for logs and takes the cook fire's flame by itself. A fire with something low
+over it (a boiling pan, a griddle) says in `over` how many metres of air it has, and burns as coals where the flame would stand up
+through it. A candle, a lantern, a torch, a smoke and a shut oven have no bed. A row outside the table stops the intake. Then either Skyrim has a flame for it, and the case joins `KINDS`
 in `tools/places/kit_fires.py`, this table and `test_places_kit_fires.py` in one change, or it has none and the row goes back to the
 kit agents: no flame is picked by hand for it. A kit city with fixtures and no `fires` goes back the same way. The studio draws a stand-in
 for each flame; the game draws the real one.
@@ -141,7 +142,8 @@ outdoors or in, for one thing the kit did not model: each gets its row in the fi
 
 **Doors.** The kit's leaves stand as it set them (`place-doors`, rule 3). A leaf whose slot says `.gate-` (a cell, a
 store's cage) is hung by `room` and `rooms`, shut under an Adept lock. Inside, a room wears the leaf its kit made for that side: a street
-leaf's back is left out, and its opening may be wider. The way in front of each is `place-kit-intake`'s (Placements, `clear-ways`).
+leaf's back is left out, and its opening may be wider. A leaf wholly inside a room, with no partner and no slot of the outside's, is
+hung as a plain door of that room. The way in front of each is `place-kit-intake`'s (Placements, `clear-ways`).
 
 **Beds and seats the kit modelled** are taken in as furniture, never as statics: nobody can lie or sit on a static.
 
@@ -153,8 +155,11 @@ leaf's back is left out, and its opening may be wider. The way in front of each 
   `python -m tools.places.kit_beds <place>` after the rooms are taken in. It gives the model its place to lie down, makes its rows
   furniture and leaves every room's rows in the canonical text.
 
-**Water in a basin** (a cistern, a well, a pool) is a round water disc of ours only where a held one fits the basin; otherwise it is
-asked of the kit.
+**Water in a basin** (a cistern, a well, a pool) is a round water disc of ours where a circle fits the basin. One no circle fits
+is filled with a sheet of its own: the kit's outline of it (`water.json`), in units about a spot that sees the whole of it, is one
+row of `newworld/sources/own/water_sheets.json`; `python -m tools.newart.still build` makes its model and `own_bases` its record,
+and one ref stands at that spot and the water's height. A pool that lies below all its room's dry floor is the cell's own water
+(`water` in its `space.json`).
 
 ## Tested on
 

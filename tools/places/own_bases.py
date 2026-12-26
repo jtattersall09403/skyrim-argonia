@@ -90,6 +90,12 @@ ACTIVATORS = {
     BASIN: {"edid": "ArgoniaBasinWater", "model_from": "Skyrim.esm:0FD0DC", "water": BASIN_WATER, "own_model": True,
             "model": "argonia/still/water/waterdisc.nif", "bounds": [[-512, -512, -1], [512, 512, 0]]},
 }
+# Still water in the outline a kit gives (a salt pan, a rock pool): one activator a row, over its own shaped sheet
+# (tools/newart/still.py `sheet`).
+for _w in json.loads((Path(__file__).resolve().parents[2] / "newworld/sources/own/water_sheets.json").read_text())["sheets"]:
+    _x, _y = zip(*_w["outline"])
+    ACTIVATORS[_w["key"]] = {"edid": _w["edid"], "model_from": "Skyrim.esm:0FD0DC", "water": BASIN_WATER, "own_model": True,
+                             "model": "argonia/still/" + _w["model"], "bounds": [[int(min(_x)) - 1, int(min(_y)) - 1, -1], [int(max(_x)) + 1, int(max(_y)) + 1, 0]]}
 
 
 # The Hist's states (place-story, quest states), shown as Skyrim shows the Eldergleam and the Gildergreen dead and
@@ -726,9 +732,10 @@ def named_model(key: str) -> tuple[str, list, list] | None:
     return still_model(row["model"], key), row.get("bounds"), alt_tex(key, row.get("alt_tex")) or []
 
 
-def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
+def plan_own(refs: list[dict], ids, place_id: str, rooms: list[dict] | tuple = ()) -> list[dict]:
     """The records of ours one place needs, under the place's form ids (`ids(name)` -> its form key), and every ref
-    whose base is ours swapped to the place's copy (editor id: ours + "_" + the place). Returns the writer's rows."""
+    whose base is ours, and every room (`rooms`) whose water type is, swapped to the place's copy (editor id: ours + "_"
+    + the place). Returns the writer's rows."""
     tag = "".join(c for c in place_id.title() if c.isalnum())
     for r in refs:   # a replaced base (a dead Hist of the mod's, the Sleeping Tree's spigot): the ref takes our copy
         if r.get("base") in REPLACES:
@@ -784,13 +791,15 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                    | ({"clear": fk[s["clear"]]} if s.get("clear") else {})
                    | ({"reindex": s["reindex"]} if s.get("reindex") else {})
                    | ({"swaps": [[sh, ix, fk[t]] for sh, ix, t in s["swaps"]]} if s.get("swaps") else {}))
+    wet = [I["water"] for I in rooms if is_own((I.get("water") or {}).get("type") or "")]
+    for wk in dict.fromkeys([ACTIVATORS[u]["water"] for u in used if u in ACTIVATORS] + [w["type"] for w in wet]):
+        fk[wk] = ids(f"watr:own:{wk}")
+        out.append({"kind": "water", "fk": fk[wk], "edid": f"{WATER[wk]['edid']}_{tag}", "copy": WATER[wk]["copy"],
+                    "set": WATER[wk]["set"]})
+    for w in wet:
+        w["type"] = fk[w["type"]]
     for k in [u for u in used if u in ACTIVATORS]:
         a = ACTIVATORS[k]
-        for wk in (a["water"],):
-            if wk not in fk:
-                fk[wk] = ids(f"watr:own:{wk}")
-                out.append({"kind": "water", "fk": fk[wk], "edid": f"{WATER[wk]['edid']}_{tag}", "copy": WATER[wk]["copy"],
-                            "set": WATER[wk]["set"]})
         fk[k] = ids(f"acti:own:{k}")
         out.append({"kind": "activator", "fk": fk[k], "edid": f"{a['edid']}_{tag}", "model_from": a["model_from"], "water": fk[a["water"]]}
                    | ({"model": a["model"], "bounds": a["bounds"]} if a.get("own_model") else {}))

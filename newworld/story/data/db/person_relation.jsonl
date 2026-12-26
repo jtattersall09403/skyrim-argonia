@@ -112,6 +112,15 @@
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","other_id":"jal-veesa.2W0S9FR08886SKP3HS2VPP27C9","relation_kind_id":"partner-of"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","other_id":"jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV","relation_kind_id":"rival-of"}
 {"person_id":"jal-veesa.PT329S5J02ND56EMP6XQYX391H","other_id":"jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC","relation_kind_id":"rival-of"}
+{"person_id":"mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA","other_id":"mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1","relation_kind_id":"works-for"}
+{"person_id":"mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA","other_id":"mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P","other_id":"mine-28-m65.W9KN3HDM7PXR5TBV2QCJ8YEA4G","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.J1HE5VNX8CKQ2MTD6RBW4YPZ9G","other_id":"mine-28-m65.P6TB1RYV4HNK9XWM3DQJ7CEZ5S","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.P6TB1RYV4HNK9XWM3DQJ7CEZ5S","other_id":"mine-28-m65.J1HE5VNX8CKQ2MTD6RBW4YPZ9G","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC","other_id":"mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.T2MH6XBQ9WKN4DRV8JYC1EZG7S","other_id":"mine-28-m65.V5JA8KRD3TQX7MNW2HBC9EYP4Z","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.V5JA8KRD3TQX7MNW2HBC9EYP4Z","other_id":"mine-28-m65.T2MH6XBQ9WKN4DRV8JYC1EZG7S","relation_kind_id":"friend-of"}
+{"person_id":"mine-28-m65.W9KN3HDM7PXR5TBV2QCJ8YEA4G","other_id":"mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P","relation_kind_id":"friend-of"}
 {"person_id":"outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA","other_id":"outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C","relation_kind_id":"rival-of"}
 {"person_id":"outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD","other_id":"outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE","relation_kind_id":"friend-of"}
 {"person_id":"outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE","other_id":"outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD","relation_kind_id":"friend-of"}

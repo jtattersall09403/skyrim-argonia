@@ -27,7 +27,7 @@ HERE = Path(__file__).parent
 MOVED = 0.05         # a piece that comes to stand this far from where the kit's check had it is said
 SOLD = 7             # kinds on a selling top: the middle of Skyrim's own shop counters (newworld/sources/life/skyrim_counters.json)
 OWN = 3              # a trade with this many kinds of its own sells those and nothing of the household's
-FELL = 0.1           # more of a room's laid goods than this let go for want of a solid shelf is the shelves' fault, and the room is not done
+FELL = 0.1           # more of a room's laid goods than this, and more than one, let go for want of a solid shelf is the shelves' fault, and the room is not done
 VARIED = 5           # fewer shapes than this on one top read as one thing copied
 GROWN = 0.4          # m: a selling top is dressed to its slab's own edge, which its builder's box may stop this far short of
 SLAB = 0.16          # m: less than this over a level is no shelf
@@ -191,6 +191,16 @@ def _along(row: dict, t) -> list | None:
 
 GREAT = ("temple", "hall", "guard", "office", "inn", "shop", "works")      # a room about one thing, which its door looks at
 SHOPS = ("shop", "inn", "works")
+
+
+LEDGES = ("ruin", "cave", "mine", "lair", "wreck", "dungeon")       # wild rooms: their level ledges are rock or wreckage, never shelves
+
+
+def has_shelves(furnish: dict) -> bool:
+    """Whether the shell's own level ledges are shelves to fill: never in a wild room, nor where the builder says `"shelves": false`."""
+    return furnish.get("kind") not in LEDGES and furnish.get("shelves") is not False
+
+
 COUNTER = 1.25        # m: a top no higher than this is looked down on
 SHELF = 0.45         # m: a top built into the wall no deeper than this is a shelf
 STOCKED = 0.3         # m: a ware lower than this is sold off a shelf or a counter, never off the floor
@@ -1030,7 +1040,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
-    tops = had.get("tops")
+    # a ledge of rock in a mine or a cave is no shelf, nor is the rim of a boiling pan (`"shelves": false`): nobody sets cups along it
+    tops = had.get("tops") if has_shelves(furnish) else []
     if tops is None:
         steps, solid = list(scene.stairs(record).values()), sp.scene.fabric_solid
         tops = kept.of_shell("boards", (np.asarray(sp.scene.fabric), np.asarray(sp.fab), [] if solid is None else np.asarray(solid), [[z, p.tolist()] for z, p in walked], steps),

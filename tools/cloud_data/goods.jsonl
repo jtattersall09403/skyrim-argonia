@@ -32,6 +32,7 @@
 {"key": "ArgoniaOwn.esp:000A52", "edid": "ArgoniaRusticBedGreen", "name": "Bed", "type": "FURN", "keywords": ["RaceToScale"], "source": "argonia"}
 {"key": "ArgoniaOwn.esp:000A53", "edid": "ArgoniaRusticBedBare", "name": "Bed", "type": "FURN", "keywords": ["RaceToScale"], "source": "argonia"}
 {"key": "ArgoniaOwn.esp:000A54", "edid": "ArgoniaRusticBedDoubleMat", "name": "Bed", "type": "FURN", "keywords": ["RaceToScale"], "source": "argonia"}
+{"key": "ArgoniaOwn.esp:000A55", "edid": "ArgoniaRusticBedDoubleNatural", "name": "Bed", "type": "FURN", "keywords": ["RaceToScale"], "source": "argonia"}
 {"key": "ArgoniaOwn.esp:000A56", "edid": "ArgoniaRusticBedDoubleGreen", "name": "Bed", "type": "FURN", "keywords": ["RaceToScale"], "source": "argonia"}
 {"key": "ArgoniaOwn.esp:000A57", "edid": "ArgoniaRusticBedDoubleBare", "name": "Bed", "type": "FURN", "keywords": ["RaceToScale"], "source": "argonia"}
 {"key": "ArgoniaOwn.esp:000C21", "edid": "ArgoniaPlainBoat", "type": "STAT", "source": "argonia"}
@@ -42,6 +43,7 @@
 {"key": "ArgoniaOwn.esp:00C005", "edid": "ArgoniaPackShipshipbreticplanks01", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:00C006", "edid": "ArgoniaPackShipshipbreticropecoil01", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:00C007", "edid": "ArgoniaPackShipshipbreticropecoil02", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:00C009", "edid": "ArgoniaPackShipshipbreticropecoil04", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:00C00A", "edid": "ArgoniaPackShipshipbreticropecoil05", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:00C035", "edid": "ArgoniaPackShipshipredguardRowboat01", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:00C2DD", "edid": "ArgoniaPackGkbreedsmall1", "type": "STAT", "source": "argonia"}
@@ -1195,6 +1197,7 @@
 {"key": "ArgoniaOwn.esp:0E0596", "edid": "ArgoniaKitGideon_GidFurnLectern", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0E0597", "edid": "ArgoniaKitGideon_GidFurnPigeonholeCase", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0E0598", "edid": "ArgoniaKitGideon_GidFurnSmallCasks", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0E0599", "edid": "ArgoniaKitGideon_GidFurnOfferingTable", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0E059A", "edid": "ArgoniaKitGideon_GidFurnClerksHighDesk", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0E059B", "edid": "ArgoniaKitGideon_GidFurnRushFloorMat", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0E059D", "edid": "ArgoniaKitGideon_GidFurnBakeryCounter", "type": "STAT", "source": "argonia"}
@@ -1534,7 +1537,6 @@
 {"key": "ArgoniaOwn.esp:0F1106", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole3x403Soot58", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1107", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole3x410Soot43", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1108", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x100", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1109", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x100Soot71", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F110A", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x103", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F110B", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x200", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F110C", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x220", "type": "STAT", "source": "argonia"}
@@ -1548,7 +1550,6 @@
 {"key": "ArgoniaOwn.esp:0F1114", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x330Soot67", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1115", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x400", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1116", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x400Soot46", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1117", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x400Soot68", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1118", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x403", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1119", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x420Soot48", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F111A", "edid": "ArgoniaKitTsonac_ARGTsoInDeckSlab1x400", "type": "STAT", "source": "argonia"}
@@ -1834,7 +1835,6 @@
 {"key": "ArgoniaOwn.esp:0F1240", "edid": "ArgoniaKitTsonac_ARGTsoInLightLinedx3p57Slot3204951450", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1241", "edid": "ArgoniaKitTsonac_ARGTsoInLightLinedx3p57Slot3204951453", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1242", "edid": "ArgoniaKitTsonac_ARGTsoInLightMasonSlot1611301101", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1243", "edid": "ArgoniaKitTsonac_ARGTsoInLightMasonSlot32401141450Soot48", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1244", "edid": "ArgoniaKitTsonac_ARGTsoInLightMasonSlot32401141451", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1245", "edid": "ArgoniaKitTsonac_ARGTsoInLightMasonSlot32401141452", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1246", "edid": "ArgoniaKitTsonac_ARGTsoInLightQuaySlot32201141450", "type": "STAT", "source": "argonia"}
@@ -2160,7 +2160,6 @@
 {"key": "ArgoniaOwn.esp:0F138C", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason10", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F138D", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason12", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F138E", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason20", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F138F", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason23Soot49", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1390", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason40", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1391", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason40Soot9", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1392", "edid": "ArgoniaKitTsonac_ARGTsoInWallOldx3p912", "type": "STAT", "source": "argonia"}
@@ -2332,7 +2331,6 @@
 {"key": "ArgoniaOwn.esp:0F1441", "edid": "ArgoniaKitTsonac_ARGTsoInBedStone", "name": "Bed", "type": "FURN", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1442", "edid": "ArgoniaKitTsonac_ARGTsoInBedStoneForAGuest", "name": "Bed", "type": "FURN", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1443", "edid": "ArgoniaKitTsonac_ARGTsoInBedPole", "name": "Bed", "type": "FURN", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1446", "edid": "ArgoniaKitTsonac_ARGTsoInBench2623de54", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1447", "edid": "ArgoniaKitTsonac_ARGTsoInBench3622", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1449", "edid": "ArgoniaKitTsonac_ARGTsoInBeamLog9Wave0Soot39", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F144A", "edid": "ArgoniaKitTsonac_ARGTsoInBench15423", "type": "STAT", "source": "argonia"}
@@ -2340,6 +2338,7 @@
 {"key": "ArgoniaOwn.esp:0F144D", "edid": "ArgoniaKitTsonac_ARGTsoInCounter15622Stripes", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F144E", "edid": "ArgoniaKitTsonac_ARGTsoInFirepit50", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1450", "edid": "ArgoniaKitTsonac_ARGTsoInHideFrame120170Soot48", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F1452", "edid": "ArgoniaKitTsonac_ARGTsoInHides3204805", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1453", "edid": "ArgoniaKitTsonac_ARGTsoInLightWorkLattice2153901951Soot4", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1454", "edid": "ArgoniaKitTsonac_ARGTsoInLoom12030", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1455", "edid": "ArgoniaKitTsonac_ARGTsoInSparpost172", "type": "STAT", "source": "argonia"}
@@ -2369,14 +2368,21 @@
 {"key": "ArgoniaOwn.esp:0F146D", "edid": "ArgoniaKitTsonac_ARGTsoInGateFrame150250", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F146F", "edid": "ArgoniaKitTsonac_ARGTsoInHangboards10025", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1470", "edid": "ArgoniaKitTsonac_ARGTsoInHangpole370Soot51", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1471", "edid": "ArgoniaKitTsonac_ARGTsoInHides32039513Soot54", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1472", "edid": "ArgoniaKitTsonac_ARGTsoInHides32039514", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1473", "edid": "ArgoniaKitTsonac_ARGTsoInHides3204803Soot49", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1474", "edid": "ArgoniaKitTsonac_ARGTsoInHides3204804Soot53", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F1475", "edid": "ArgoniaKitTsonac_ARGTsoInHides3204805Soot57", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1476", "edid": "ArgoniaKitTsonac_ARGTsoInLightCaravanSlot32401141451Soot44", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1477", "edid": "ArgoniaKitTsonac_ARGTsoInPotframe80192Soot43", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F1478", "edid": "ArgoniaKitTsonac_ARGTsoInWell1x2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F1479", "edid": "ArgoniaKitTsonac_ARGTsoInBeamLog9Wave0Soot41", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F147A", "edid": "ArgoniaKitTsonac_ARGTsoInBench2623817d", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F147B", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x100Soot73", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F147C", "edid": "ArgoniaKitTsonac_ARGTsoInDeckPole4x400Soot70", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F147D", "edid": "ArgoniaKitTsonac_ARGTsoInFlakes260300601", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F147E", "edid": "ArgoniaKitTsonac_ARGTsoInFlakes300260840", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F147F", "edid": "ArgoniaKitTsonac_ARGTsoInHangpole370Soot47", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F1480", "edid": "ArgoniaKitTsonac_ARGTsoInHides32039513Soot53", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F1481", "edid": "ArgoniaKitTsonac_ARGTsoInLightMasonSlot32401141450Soot50", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F1482", "edid": "ArgoniaKitTsonac_ARGTsoInWallMason23Soot51", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2000", "edid": "ArgoniaKitThorn_ARGThoBench", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2001", "edid": "ArgoniaKitThorn_ARGThoBridge_0", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2002", "edid": "ArgoniaKitThorn_ARGThoBridge_1", "type": "STAT", "source": "argonia"}
@@ -2445,17 +2451,10 @@
 {"key": "ArgoniaOwn.esp:0F204C", "edid": "ArgoniaKitThorn_ARGThoDress_m5_m5", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F204E", "edid": "ArgoniaKitThorn_ARGThoDress_m6_m3", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F204F", "edid": "ArgoniaKitThorn_ARGThoDress_m6_m4", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2050", "edid": "ArgoniaKitThorn_ARGThoDress_m8_m2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2051", "edid": "ArgoniaKitThorn_ARGThoDress_m9_m2", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2052", "edid": "ArgoniaKitThorn_ARGThoFerryBench", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2053", "edid": "ArgoniaKitThorn_ARGThoFieldShelter", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2054", "edid": "ArgoniaKitThorn_ARGThoFireBowl", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2055", "edid": "ArgoniaKitThorn_ARGThoFortJetty", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2056", "edid": "ArgoniaKitThorn_ARGThoFortTowers", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2057", "edid": "ArgoniaKitThorn_ARGThoFortWall", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2058", "edid": "ArgoniaKitThorn_ARGThoFortYard", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2059", "edid": "ArgoniaKitThorn_ARGThoGangplank", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F205A", "edid": "ArgoniaKitThorn_ARGThoGateLeaves", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F205B", "edid": "ArgoniaKitThorn_ARGThoGrainYard", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F205C", "edid": "ArgoniaKitThorn_ARGThoGreatGate", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F205D", "edid": "ArgoniaKitThorn_ARGThoHouseStandard", "type": "STAT", "source": "argonia"}
@@ -2480,14 +2479,6 @@
 {"key": "ArgoniaOwn.esp:0F20A9", "edid": "ArgoniaKitThorn_ARGThoHouse_Cardruhn_0", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F20AB", "edid": "ArgoniaKitThorn_ARGThoHouse_DockTavern_0", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F20AD", "edid": "ArgoniaKitThorn_ARGThoHouse_GatePier_0", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B2", "edid": "ArgoniaKitThorn_ARGThoHouse_MothArms_0", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B3", "edid": "ArgoniaKitThorn_ARGThoHouse_MothArms_1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B4", "edid": "ArgoniaKitThorn_ARGThoHouse_MothBarracks_0", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B5", "edid": "ArgoniaKitThorn_ARGThoHouse_MothBarracks_1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B6", "edid": "ArgoniaKitThorn_ARGThoHouse_MothBond_0", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B7", "edid": "ArgoniaKitThorn_ARGThoHouse_MothBond_1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B8", "edid": "ArgoniaKitThorn_ARGThoHouse_MothCaptain_0", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F20B9", "edid": "ArgoniaKitThorn_ARGThoHouse_MothCaptain_1", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F20BA", "edid": "ArgoniaKitThorn_ARGThoHouse_NineReturn1_0", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F20BD", "edid": "ArgoniaKitThorn_ARGThoHouse_Nine_0", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F20CB", "edid": "ArgoniaKitThorn_ARGThoHouse_TollClerkReturn1_0", "type": "STAT", "source": "argonia"}
@@ -2594,7 +2585,6 @@
 {"key": "ArgoniaOwn.esp:0F2140", "edid": "ArgoniaKitThorn_ARGThoStele", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2141", "edid": "ArgoniaKitThorn_ARGThoStiltDeck", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2142", "edid": "ArgoniaKitThorn_ARGThoStoneQuay", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2143", "edid": "ArgoniaKitThorn_ARGThoTollBar", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2144", "edid": "ArgoniaKitThorn_ARGThoTollRoad", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2145", "edid": "ArgoniaKitThorn_ARGThoTreeRing", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F214A", "edid": "ArgoniaKitThorn_ARGThoWallPylon190", "type": "STAT", "source": "argonia"}
@@ -3165,26 +3155,6 @@
 {"key": "ArgoniaOwn.esp:0F2556", "edid": "ArgoniaKitThorn_ARGThoInWestForge_0_2_Walls", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2557", "edid": "ArgoniaKitThorn_ARGThoInWestForge_1_0_Floor", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2559", "edid": "ArgoniaKitThorn_ARGThoInWestForge_1_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2561", "edid": "ArgoniaKitThorn_ARGThoInMothArms_0_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2563", "edid": "ArgoniaKitThorn_ARGThoInMothArms_0_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2564", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2567", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F256B", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_1_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F256C", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F256F", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2573", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_1_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2574", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_1_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2576", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_1_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2577", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F257A", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F257E", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_1_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F257F", "edid": "ArgoniaKitThorn_ARGThoInMothBond_1_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2581", "edid": "ArgoniaKitThorn_ARGThoInMothBond_1_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2582", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_0_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2584", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_0_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2585", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_0_Floor", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2588", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_0_Walls", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F258C", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_1_Walls", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2590", "edid": "ArgoniaKitThorn_ARGThoInBench_reed_160_w1", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2591", "edid": "ArgoniaKitThorn_ARGThoInBench_reed_160_w2", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2592", "edid": "ArgoniaKitThorn_ARGThoInBench_tile_100_w3", "type": "STAT", "source": "argonia"}
@@ -3687,42 +3657,6 @@
 {"key": "ArgoniaOwn.esp:0F2787", "edid": "ArgoniaKitThorn_ARGThoInWestForge_0_2_Guard_w1", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2788", "edid": "ArgoniaKitThorn_ARGThoInWestForge_0_2_Over_w1", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F2789", "edid": "ArgoniaKitThorn_ARGThoInWestForge_1_0_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F278A", "edid": "ArgoniaKitThorn_ARGThoInBunk2_w2", "name": "Bed", "type": "FURN", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F278B", "edid": "ArgoniaKitThorn_ARGThoInCounter_imperial_240_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F278C", "edid": "ArgoniaKitThorn_ARGThoInGrille_115_24_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F278D", "edid": "ArgoniaKitThorn_ARGThoInGrille_195_24_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F278E", "edid": "ArgoniaKitThorn_ARGThoInGrille_220_24_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F278F", "edid": "ArgoniaKitThorn_ARGThoInGrille_260_24_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2790", "edid": "ArgoniaKitThorn_ARGThoInGrille_85_24_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2791", "edid": "ArgoniaKitThorn_ARGThoInGrille_95_24_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2792", "edid": "ArgoniaKitThorn_ARGThoInHearth_imperial_46_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2793", "edid": "ArgoniaKitThorn_ARGThoInMothArms_0_0_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2794", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_0_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2795", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_0_Stair0_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2796", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_1_Floor_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2797", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_1_Guard_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2798", "edid": "ArgoniaKitThorn_ARGThoInMothArms_1_1_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F2799", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_0_Over_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F279A", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_0_Stair0_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F279B", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_1_Floor_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F279C", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_1_Guard_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F279D", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_0_1_Over_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F279E", "edid": "ArgoniaKitThorn_ARGThoInMothBarracks_1_0_Over_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F279F", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_0_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A0", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_0_Stair0_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A1", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_1_Floor_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A2", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_1_Guard_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A3", "edid": "ArgoniaKitThorn_ARGThoInMothBond_0_1_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A4", "edid": "ArgoniaKitThorn_ARGThoInMothBond_1_0_Over_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A5", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_0_0_Over_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A6", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_0_Over_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A7", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_0_Stair0_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A8", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_1_Floor_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27A9", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_1_Guard_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27AA", "edid": "ArgoniaKitThorn_ARGThoInMothCaptain_1_1_Over_w2", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27AB", "edid": "ArgoniaKitThorn_ARGThoInOwn_battens_any_140_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27AC", "edid": "ArgoniaKitThorn_ARGThoInOwn_battens_any_180_w1", "type": "STAT", "source": "argonia"}
-{"key": "ArgoniaOwn.esp:0F27AD", "edid": "ArgoniaKitThorn_ARGThoInOwn_board_any_120_w2", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F27AE", "edid": "ArgoniaKitThorn_FurnitureDresBed", "name": "Bed", "type": "FURN", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F27AF", "edid": "ArgoniaKitThorn_FurnitureDresChair", "name": "Chair", "type": "FURN", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F27B0", "edid": "ArgoniaKitThorn_FurnitureDresDresser", "type": "STAT", "source": "argonia"}
@@ -3925,6 +3859,18 @@
 {"key": "ArgoniaOwn.esp:0F3029", "edid": "ArgoniaKitTsonac_ARGYsaHallSleeperB", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F302A", "edid": "ArgoniaKitTsonac_ARGYsaHallSleeperC", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F302B", "edid": "ArgoniaKitTsonac_ARGYsaHeadSteps", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F302C", "edid": "ArgoniaKitTsonac_ARGYsaChips", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F302D", "edid": "ArgoniaKitTsonac_ARGYsaFallenA", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F302E", "edid": "ArgoniaKitTsonac_ARGYsaFallenB", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F302F", "edid": "ArgoniaKitTsonac_ARGYsaHaulGiant", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3030", "edid": "ArgoniaKitTsonac_ARGYsaHaulShore", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3031", "edid": "ArgoniaKitTsonac_ARGYsaLevers", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3032", "edid": "ArgoniaKitTsonac_ARGYsaLitter", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3033", "edid": "ArgoniaKitTsonac_ARGYsaRaised", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3034", "edid": "ArgoniaKitTsonac_ARGYsaSplit", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3035", "edid": "ArgoniaKitTsonac_ARGYsaSpoil", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3036", "edid": "ArgoniaKitTsonac_ARGYsaHandShop", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3037", "edid": "ArgoniaKitTsonac_ARGYsaHeadLife", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F3200", "edid": "ArgoniaKitHighwater_ARGHigFlower", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F3201", "edid": "ArgoniaKitHighwater_ARGHigLeaf1", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F3202", "edid": "ArgoniaKitHighwater_ARGHigLeaf2", "type": "STAT", "source": "argonia"}
@@ -4048,12 +3994,304 @@
 {"key": "ArgoniaOwn.esp:0F3651", "edid": "ArgoniaKitMarshgate_ARGMgRope", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F3652", "edid": "ArgoniaKitMarshgate_ARGMgSign", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F3653", "edid": "ArgoniaKitMarshgate_ARGMgStair", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3700", "edid": "ArgoniaKitColdbrine_ARGCbAdit", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3701", "edid": "ArgoniaKitColdbrine_ARGCbCookFire", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3702", "edid": "ArgoniaKitColdbrine_ARGCbDark", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3703", "edid": "ArgoniaKitColdbrine_ARGCbGalleryDoor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3704", "edid": "ArgoniaKitColdbrine_ARGCbHeadframe", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3705", "edid": "ArgoniaKitColdbrine_ARGCbHeapA", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3706", "edid": "ArgoniaKitColdbrine_ARGCbHeapB", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3707", "edid": "ArgoniaKitColdbrine_ARGCbHeapC", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3708", "edid": "ArgoniaKitColdbrine_ARGCbHeapD", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3709", "edid": "ArgoniaKitColdbrine_ARGCbHollow", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F370A", "edid": "ArgoniaKitColdbrine_ARGCbHut", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F370B", "edid": "ArgoniaKitColdbrine_ARGCbHutDoor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F370C", "edid": "ArgoniaKitColdbrine_ARGCbHutInside", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F370D", "edid": "ArgoniaKitColdbrine_ARGCbMineBroken1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F370E", "edid": "ArgoniaKitColdbrine_ARGCbMineBroken2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F370F", "edid": "ArgoniaKitColdbrine_ARGCbMineBurrow1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3710", "edid": "ArgoniaKitColdbrine_ARGCbMineBurrow2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3711", "edid": "ArgoniaKitColdbrine_ARGCbMineBurrow3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3712", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3713", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3714", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3715", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3716", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust5", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3717", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust6", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3718", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust7", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3719", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust8", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F371A", "edid": "ArgoniaKitColdbrine_ARGCbMineCrust9", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F371B", "edid": "ArgoniaKitColdbrine_ARGCbMineFace", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F371C", "edid": "ArgoniaKitColdbrine_ARGCbMineGalleries1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F371D", "edid": "ArgoniaKitColdbrine_ARGCbMineGalleries2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F371E", "edid": "ArgoniaKitColdbrine_ARGCbMineGalleries3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F371F", "edid": "ArgoniaKitColdbrine_ARGCbMineGalleries4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3720", "edid": "ArgoniaKitColdbrine_ARGCbMineLanding", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3721", "edid": "ArgoniaKitColdbrine_ARGCbMineNest", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3722", "edid": "ArgoniaKitColdbrine_ARGCbMineNine1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3723", "edid": "ArgoniaKitColdbrine_ARGCbMineNine2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3724", "edid": "ArgoniaKitColdbrine_ARGCbMinePool1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3725", "edid": "ArgoniaKitColdbrine_ARGCbMinePool2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3726", "edid": "ArgoniaKitColdbrine_ARGCbMinePool3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3727", "edid": "ArgoniaKitColdbrine_ARGCbMinePool4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3728", "edid": "ArgoniaKitColdbrine_ARGCbMinePool5", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3729", "edid": "ArgoniaKitColdbrine_ARGCbMinePool6", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F372A", "edid": "ArgoniaKitColdbrine_ARGCbMinePool7", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F372B", "edid": "ArgoniaKitColdbrine_ARGCbMinePool8", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F372C", "edid": "ArgoniaKitColdbrine_ARGCbMineShaft", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F372D", "edid": "ArgoniaKitColdbrine_ARGCbMineStair", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F372E", "edid": "ArgoniaKitColdbrine_ARGCbMineTimber1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F372F", "edid": "ArgoniaKitColdbrine_ARGCbMineTimber2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3730", "edid": "ArgoniaKitColdbrine_ARGCbMineTimber3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3731", "edid": "ArgoniaKitColdbrine_ARGCbMineTimber4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3732", "edid": "ArgoniaKitColdbrine_ARGCbMineTimber5", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3733", "edid": "ArgoniaKitColdbrine_ARGCbMineWall", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3734", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3735", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3736", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3737", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3738", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor5", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3739", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor6", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F373A", "edid": "ArgoniaKitColdbrine_ARGCbPanFloor7", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F373B", "edid": "ArgoniaKitColdbrine_ARGCbPanHouse", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F373C", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseDoor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F373D", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseInside1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F373E", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseInside2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F373F", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseInside3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3740", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseInside4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3741", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseInside5", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3742", "edid": "ArgoniaKitColdbrine_ARGCbPanHouseInside6", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3743", "edid": "ArgoniaKitColdbrine_ARGCbPanSteps", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3744", "edid": "ArgoniaKitColdbrine_ARGCbPanWall1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3745", "edid": "ArgoniaKitColdbrine_ARGCbPanWall2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3746", "edid": "ArgoniaKitColdbrine_ARGCbPanWall3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3747", "edid": "ArgoniaKitColdbrine_ARGCbPanWall4", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3748", "edid": "ArgoniaKitColdbrine_ARGCbPanWall5", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3749", "edid": "ArgoniaKitColdbrine_ARGCbPanWall6", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F374A", "edid": "ArgoniaKitColdbrine_ARGCbPanWall7", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F374B", "edid": "ArgoniaKitColdbrine_ARGCbShed", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F374C", "edid": "ArgoniaKitColdbrine_ARGCbShedBar", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F374D", "edid": "ArgoniaKitColdbrine_ARGCbShedDoor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F374E", "edid": "ArgoniaKitColdbrine_ARGCbShedInside1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F374F", "edid": "ArgoniaKitColdbrine_ARGCbShedInside2", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3750", "edid": "ArgoniaKitColdbrine_ARGCbShedInside3", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F3751", "edid": "ArgoniaKitColdbrine_ARGCbWell", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6000", "edid": "ArgoniaKitThornmoth_ARGFtmAiring", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6001", "edid": "ArgoniaKitThornmoth_ARGFtmBarrel", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6002", "edid": "ArgoniaKitThornmoth_ARGFtmBasket", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6003", "edid": "ArgoniaKitThornmoth_ARGFtmBoatShed", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6004", "edid": "ArgoniaKitThornmoth_ARGFtmBrazier", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6005", "edid": "ArgoniaKitThornmoth_ARGFtmCistern", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6006", "edid": "ArgoniaKitThornmoth_ARGFtmCliffCragN", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6007", "edid": "ArgoniaKitThornmoth_ARGFtmCliffCragNW", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6008", "edid": "ArgoniaKitThornmoth_ARGFtmCliffCragS", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6009", "edid": "ArgoniaKitThornmoth_ARGFtmCliffCragSW", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F600A", "edid": "ArgoniaKitThornmoth_ARGFtmCliffRiver", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F600B", "edid": "ArgoniaKitThornmoth_ARGFtmCliffShoreN", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F600C", "edid": "ArgoniaKitThornmoth_ARGFtmCliffShoreS", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F600D", "edid": "ArgoniaKitThornmoth_ARGFtmCliffSouth", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F600E", "edid": "ArgoniaKitThornmoth_ARGFtmCliffToll", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F600F", "edid": "ArgoniaKitThornmoth_ARGFtmCliffTollS", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6010", "edid": "ArgoniaKitThornmoth_ARGFtmCoil", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6011", "edid": "ArgoniaKitThornmoth_ARGFtmCords", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6012", "edid": "ArgoniaKitThornmoth_ARGFtmCourt", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6013", "edid": "ArgoniaKitThornmoth_ARGFtmCourtWorks", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6014", "edid": "ArgoniaKitThornmoth_ARGFtmCoveredWay", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6015", "edid": "ArgoniaKitThornmoth_ARGFtmCrateRope", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6016", "edid": "ArgoniaKitThornmoth_ARGFtmCrateShut", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6017", "edid": "ArgoniaKitThornmoth_ARGFtmDavit", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6018", "edid": "ArgoniaKitThornmoth_ARGFtmDoor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6019", "edid": "ArgoniaKitThornmoth_ARGFtmDoor_82_91", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F601A", "edid": "ArgoniaKitThornmoth_ARGFtmFaggot", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F601B", "edid": "ArgoniaKitThornmoth_ARGFtmFallenBlock", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F601C", "edid": "ArgoniaKitThornmoth_ARGFtmFallenBoulder", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F601D", "edid": "ArgoniaKitThornmoth_ARGFtmFallenHeap", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F601E", "edid": "ArgoniaKitThornmoth_ARGFtmFallenLedge", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F601F", "edid": "ArgoniaKitThornmoth_ARGFtmFallenMarker", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6020", "edid": "ArgoniaKitThornmoth_ARGFtmFallenOutcrop", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6021", "edid": "ArgoniaKitThornmoth_ARGFtmFallenSlab", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6022", "edid": "ArgoniaKitThornmoth_ARGFtmGateEast", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6023", "edid": "ArgoniaKitThornmoth_ARGFtmGateLeavesE", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6024", "edid": "ArgoniaKitThornmoth_ARGFtmGateLeavesW", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6025", "edid": "ArgoniaKitThornmoth_ARGFtmGateWest", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6026", "edid": "ArgoniaKitThornmoth_ARGFtmHandCart", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6027", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothArms_0", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6028", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothArms_1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6029", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothBarracks_0", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F602A", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothBarracks_1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F602B", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothBond_0", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F602C", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothBond_1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F602D", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothCaptain_0", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F602E", "edid": "ArgoniaKitThornmoth_ARGFtmHouse_MothCaptain_1", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F602F", "edid": "ArgoniaKitThornmoth_ARGFtmJar", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6030", "edid": "ArgoniaKitThornmoth_ARGFtmJetty", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6031", "edid": "ArgoniaKitThornmoth_ARGFtmLampPost", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6032", "edid": "ArgoniaKitThornmoth_ARGFtmMending", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6033", "edid": "ArgoniaKitThornmoth_ARGFtmMusterRoof", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6034", "edid": "ArgoniaKitThornmoth_ARGFtmNetting", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6035", "edid": "ArgoniaKitThornmoth_ARGFtmNightCart", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6036", "edid": "ArgoniaKitThornmoth_ARGFtmOutworksEast", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6037", "edid": "ArgoniaKitThornmoth_ARGFtmOutworksNorth", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6038", "edid": "ArgoniaKitThornmoth_ARGFtmOutworksWest", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6039", "edid": "ArgoniaKitThornmoth_ARGFtmPail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F603A", "edid": "ArgoniaKitThornmoth_ARGFtmPlantPot", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F603B", "edid": "ArgoniaKitThornmoth_ARGFtmPorches", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F603C", "edid": "ArgoniaKitThornmoth_ARGFtmQuay", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F603D", "edid": "ArgoniaKitThornmoth_ARGFtmRiverGate", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F603E", "edid": "ArgoniaKitThornmoth_ARGFtmRoadWest", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F603F", "edid": "ArgoniaKitThornmoth_ARGFtmRolls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6040", "edid": "ArgoniaKitThornmoth_ARGFtmRootsEast", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6041", "edid": "ArgoniaKitThornmoth_ARGFtmRootsNorth", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6042", "edid": "ArgoniaKitThornmoth_ARGFtmRootsSouth", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6043", "edid": "ArgoniaKitThornmoth_ARGFtmRootsTower", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6044", "edid": "ArgoniaKitThornmoth_ARGFtmRootsWest", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6045", "edid": "ArgoniaKitThornmoth_ARGFtmSacks", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6046", "edid": "ArgoniaKitThornmoth_ARGFtmSkiff", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6047", "edid": "ArgoniaKitThornmoth_ARGFtmTimber", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6048", "edid": "ArgoniaKitThornmoth_ARGFtmToll", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6049", "edid": "ArgoniaKitThornmoth_ARGFtmTowerBroken", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F604A", "edid": "ArgoniaKitThornmoth_ARGFtmTowerHive", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F604B", "edid": "ArgoniaKitThornmoth_ARGFtmTowerLegion", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F604C", "edid": "ArgoniaKitThornmoth_ARGFtmTowerSignal", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F604D", "edid": "ArgoniaKitThornmoth_ARGFtmTowerWatch", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F604E", "edid": "ArgoniaKitThornmoth_ARGFtmWalkWorks", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F604F", "edid": "ArgoniaKitThornmoth_ARGFtmWallE", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6050", "edid": "ArgoniaKitThornmoth_ARGFtmWallLampBox", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6051", "edid": "ArgoniaKitThornmoth_ARGFtmWallN", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6052", "edid": "ArgoniaKitThornmoth_ARGFtmWallS", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6053", "edid": "ArgoniaKitThornmoth_ARGFtmWallW", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6054", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsArches", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6055", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsDoors", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6056", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsHall", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6057", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsHallBoards", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6058", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsHallFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6059", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsHallWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F605A", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsHallWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F605B", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsLamps", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F605C", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsLoftWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F605D", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsLoftWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F605E", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsMending", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F605F", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsRail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6060", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsRoof", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6061", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsStair", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6062", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsVaultFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6063", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsVaultPiers", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6064", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsVaultRibs", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6065", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsVaultWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6066", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsVaultWeb", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6067", "edid": "ArgoniaKitThornmoth_ARGFtmRoomArmsVaultWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6068", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksArches", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6069", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksDoors", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F606A", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksHall", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F606B", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksHallBoards", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F606C", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksHallFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F606D", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksHallWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F606E", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksHallWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F606F", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksLamps", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6070", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksLoftWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6071", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksLoftWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6072", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksMending", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6073", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksRail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6074", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksRoof", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6075", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksStair", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6076", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksVaultFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6077", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksVaultPiers", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6078", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksVaultRibs", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6079", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksVaultWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F607A", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksVaultWeb", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F607B", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBarracksVaultWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F607C", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondArches", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F607D", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondCageBars", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F607E", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondCellBars", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F607F", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondCellIrons", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6080", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondCellWall", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6081", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondDoors", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6082", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondHall", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6083", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondHallBoards", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6084", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondHallFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6085", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondHallWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6086", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondHallWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6087", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondLamps", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6088", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondLoftWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6089", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondLoftWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F608A", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondMending", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F608B", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondRail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F608C", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondRoof", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F608D", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondStair", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F608E", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondVaultFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F608F", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondVaultPiers", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6090", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondVaultRibs", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6091", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondVaultWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6092", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondVaultWeb", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6093", "edid": "ArgoniaKitThornmoth_ARGFtmRoomBondVaultWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6094", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainArches", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6095", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainDoors", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6096", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainGateCeiling", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6097", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainGateCeilingBoards", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6098", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainGateDoor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F6099", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainGateFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F609A", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainGateWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F609B", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainGateWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F609C", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainHall", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F609D", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainHallBoards", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F609E", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainHallFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F609F", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainHallWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A0", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainHallWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A1", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainLamps", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A2", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainLoftWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A3", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainLoftWay", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A4", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainLoftWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A5", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainMending", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A6", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainPassage", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A7", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainRail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A8", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainRoof", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60A9", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainStair", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60AA", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainVaultFloor", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60AB", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainVaultPiers", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60AC", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainVaultRibs", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60AD", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainVaultWalls", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60AE", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainVaultWeb", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60AF", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCaptainVaultWindows", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B1", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortArmourCross", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B2", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortBench", "name": "Bench", "type": "FURN", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B3", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortBunk", "name": "Bed", "type": "FURN", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B4", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortBunkBone", "name": "Bed", "type": "FURN", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B5", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortBunkRust", "name": "Bed", "type": "FURN", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B6", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortChest", "name": "Chest", "type": "CONT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B7", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortDesk", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B8", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortHanging", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60B9", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortHookRail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60BA", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortHookRailRope", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60BB", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortLocker", "name": "Chest", "type": "CONT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60BC", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortMessTable", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60BD", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortNestBox", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60BE", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortReedScreen", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60BF", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortRopeCrate", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C0", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortRushMat", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C1", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortShelves", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C2", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortShortRail", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C3", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortSideTable", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C4", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortStool", "name": "Chair", "type": "FURN", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C5", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortWallShelf", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C6", "edid": "ArgoniaKitThornmoth_ARGFtmRoomFortWorkbench", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C7", "edid": "ArgoniaKitThornmoth_ARGFtmRoomIssueCounter", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C8", "edid": "ArgoniaKitThornmoth_ARGFtmRoomIssueSpearRack", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60C9", "edid": "ArgoniaKitThornmoth_ARGFtmRoomIssueSwordRack", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60CA", "edid": "ArgoniaKitThornmoth_ARGFtmRoomShieldBoard", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F60CB", "edid": "ArgoniaKitThornmoth_ARGFtmRoomCellGate", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7000", "edid": "ArgoniaKitDressing_ARGDreArgBarrelStandNarrow", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F7001", "edid": "ArgoniaKitDressing_ARGDreArgBarrelStandWide", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7004", "edid": "ArgoniaKitDressing_ARGDreArgBoltRack", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F700C", "edid": "ArgoniaKitDressing_ARGDreArgBookTallNarrow", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F700D", "edid": "ArgoniaKitDressing_ARGDreArgBookTallWide", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F700E", "edid": "ArgoniaKitDressing_ARGDreArgCarvedBlock", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F700F", "edid": "ArgoniaKitDressing_ARGDreArgCaskStack", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F7012", "edid": "ArgoniaKitDressing_ARGDreArgCloakPegs", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F7015", "edid": "ArgoniaKitDressing_ARGDreArgCornerSet", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F7019", "edid": "ArgoniaKitDressing_ARGDreArgCrate", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F701A", "edid": "ArgoniaKitDressing_ARGDreArgCrateStack", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F701B", "edid": "ArgoniaKitDressing_ARGDreArgCrockeryShelf", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F7020", "edid": "ArgoniaKitDressing_ARGDreArgHandcart", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7022", "edid": "ArgoniaKitDressing_ARGDreArgHerbFrameNarrow", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7023", "edid": "ArgoniaKitDressing_ARGDreArgHerbFrameWide", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7029", "edid": "ArgoniaKitDressing_ARGDreArgJarStack", "type": "STAT", "source": "argonia"}
@@ -4064,6 +4302,7 @@
 {"key": "ArgoniaOwn.esp:0F702E", "edid": "ArgoniaKitDressing_ARGDreArgMendingSeat", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7031", "edid": "ArgoniaKitDressing_ARGDreArgOffcuts", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7032", "edid": "ArgoniaKitDressing_ARGDreArgOfferingStand", "type": "STAT", "source": "argonia"}
+{"key": "ArgoniaOwn.esp:0F7038", "edid": "ArgoniaKitDressing_ARGDreArgRopeRail", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F7039", "edid": "ArgoniaKitDressing_ARGDreArgSackStand", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F703B", "edid": "ArgoniaKitDressing_ARGDreArgScrollRack", "type": "STAT", "source": "argonia"}
 {"key": "ArgoniaOwn.esp:0F703E", "edid": "ArgoniaKitDressing_ARGDreArgShopNarrow", "type": "STAT", "source": "argonia"}
@@ -4164,6 +4403,7 @@
 {"key": "Black Marsh.esm:11FE79", "edid": "01MANGROVE4", "type": "STAT", "source": "bmv"}
 {"key": "Black Marsh.esm:11FE7A", "edid": "01BIGUSHTREE", "type": "STAT", "source": "bmv"}
 {"key": "Black Marsh.esm:11FE7E", "edid": "01BIRCH", "type": "STAT", "source": "bmv"}
+{"key": "Black Marsh.esm:120661", "edid": "01cypressDUPLICATE001", "type": "STAT", "source": "bmv"}
 {"key": "Black Marsh.esm:12066E", "edid": "01leefless2", "type": "STAT", "source": "bmv"}
 {"key": "Black Marsh.esm:14FAD6", "edid": "01reedbush", "type": "STAT", "source": "bmv"}
 {"key": "Black Marsh.esm:14FB38", "edid": "01drytree2", "type": "STAT", "source": "bmv"}
@@ -4233,7 +4473,6 @@
 {"key": "CampNewZainab.esp:0000CC", "edid": "AshlanderBedrollR", "name": "Bed Roll", "type": "FURN", "keywords": ["FurnitureBedRoll", "RaceToScale"], "source": "ashlander-camp-new-zainab"}
 {"key": "CampNewZainab.esp:0000F9", "edid": "AshlanderClutterBowl", "type": "STAT", "source": "ashlander-camp-new-zainab"}
 {"key": "CampNewZainab.esp:0002D0", "edid": "AshlanderBasket", "type": "STAT", "source": "ashlander-camp-new-zainab"}
-{"key": "Cyrodiilic Thief.esp:000872", "edid": "ArmorRascalTier1Cuirass", "name": "Cyrodiilic Thief Armor", "type": "ARMO", "keywords": ["ArmorLight", "ArmorMaterialThievesGuild", "ArmorCuirass", "VendorItemArmor"], "source": "cyrodiilic-thief-armor"}
 {"key": "Cyrodiilic Thief.esp:000873", "edid": "ArmorRascalTier1Boots", "name": "Cyrodiilic Thief Boots", "type": "ARMO", "keywords": ["ArmorLight", "ArmorMaterialThievesGuild", "ArmorBoots", "VendorItemArmor"], "source": "cyrodiilic-thief-armor"}
 {"key": "Cyrodiilic Thief.esp:000874", "edid": "ArmorRascalTier1Gloves", "name": "Cyrodiilic Thief Gloves", "type": "ARMO", "keywords": ["ArmorLight", "ArmorMaterialThievesGuild", "ArmorGauntlets", "VendorItemArmor"], "source": "cyrodiilic-thief-armor"}
 {"key": "Dawn of Skyrim.esp:00F2F4", "edid": "bp2hook", "type": "STAT", "source": "dawn-of-skyrim"}
@@ -4286,14 +4525,17 @@
 {"key": "Dragonborn.esm:0207E6", "edid": "DLC2Sujamma", "name": "Sujamma", "type": "ALCH", "keywords": ["VendorItemFood"], "source": "skyrim"}
 {"key": "Dragonborn.esm:021742", "edid": "DLC2DarkElfShelf04", "type": "STAT", "source": "skyrim"}
 {"key": "Dragonborn.esm:021743", "edid": "DLC2DarkElfShelf05", "type": "STAT", "source": "skyrim"}
+{"key": "Dragonborn.esm:021749", "edid": "DLC2DarkElfBed01", "name": "Bed", "type": "FURN", "source": "skyrim"}
 {"key": "Dragonborn.esm:0248CE", "edid": "DLC2Matze", "name": "Mazte", "type": "ALCH", "keywords": ["VendorItemFood"], "source": "skyrim"}
 {"key": "Dragonborn.esm:024FA5", "edid": "DLC2RRF05Strongbox", "name": "East Empire Company Strongbox", "type": "CONT", "source": "skyrim"}
 {"key": "Dragonborn.esm:026235", "edid": "DLC2ArmorChitinShield", "name": "Chitin Shield", "type": "ARMO", "keywords": ["ArmorShield", "VendorItemArmor", "DLC2ArmorMaterialChitinLight"], "source": "skyrim"}
 {"key": "Dragonborn.esm:02B04E", "edid": "DLC2ChitinPlate", "name": "Chitin Plate", "type": "MISC", "keywords": ["VendorItemAnimalHide"], "source": "skyrim"}
 {"key": "Dragonborn.esm:02B074", "edid": "DLC2CraftingBlackSmithSkaalForge", "name": "Blacksmith Forge", "type": "FURN", "keywords": ["FurnitureForce3rdPerson", "FurnitureSpecial", "isBlacksmithForge", "WICraftingSmithing", "CraftingSmithingForge", "RaceToScale", "DLC2CraftingSmithingSkaalForge"], "source": "skyrim"}
 {"key": "Dragonborn.esm:02B5D3", "edid": "DLC2dunNchardak_FXWaterfallThin2048x128", "type": "MSTT", "source": "skyrim"}
+{"key": "Dragonborn.esm:02C464", "edid": "DLC2TreasStrongBox", "name": "Strong Box", "type": "CONT", "source": "skyrim"}
 {"key": "Dragonborn.esm:033C67", "edid": "DLC2SpellTomeConjureSeeker", "name": "Spell Tome: Conjure Seeker", "type": "BOOK", "keywords": ["VendorItemBook", "VendorItemSpellTome"], "source": "skyrim"}
 {"key": "Dragonborn.esm:035150", "edid": "RedoranAshPit01", "type": "STAT", "source": "skyrim"}
+{"key": "Dragonborn.esm:036795", "edid": "DLC2DarkElfChair01F", "name": "Chair", "type": "FURN", "source": "skyrim"}
 {"key": "Dragonborn.esm:03705A", "edid": "DLC2DarkElfShoes", "name": "Dunmer Shoes", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingFeet"], "source": "skyrim"}
 {"key": "Dragonborn.esm:037065", "edid": "DLC2DarkElfOutfitBlue", "name": "Dunmer Outfit", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingBody", "Survival_BodyAndHead"], "source": "skyrim"}
 {"key": "Dragonborn.esm:037066", "edid": "DLC2DarkElfOutfitRed", "name": "Dunmer Outfit", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingBody", "Survival_BodyAndHead"], "source": "skyrim"}
@@ -4439,6 +4681,7 @@
 {"key": "Journey to Baan Malur.esp:000A35", "edid": "DLC2RRDoorSTATIC", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:005A7F", "edid": "SOMRShelfTall", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:005A86", "edid": "SOMRLanternPaper01", "type": "STAT", "source": "journey-to-baan-malur"}
+{"key": "Journey to Baan Malur.esp:005A88", "edid": "SOMRLanternPaper03", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:005A89", "edid": "SOMRLanternPaper02", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:014C69", "edid": "NetchLeatherBootsBoiled", "name": "Boiled Netch Leather Boots", "type": "ARMO", "keywords": ["ArmorLight", "ArmorMaterialLeather", "ArmorBoots", "VendorItemArmor"], "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:014C6A", "edid": "NetchLeatherArmour", "name": "Netch Leather Cuirass", "type": "ARMO", "keywords": ["ArmorLight", "ArmorMaterialLeather", "ArmorCuirass", "VendorItemArmor"], "source": "journey-to-baan-malur"}
@@ -4478,11 +4721,8 @@
 {"key": "Journey to Baan Malur.esp:1F1B51", "edid": "KagoutiTusk", "name": "Kagouti Tusk", "type": "MISC", "keywords": ["VendorItemAnimalPart"], "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:1F1CC9", "edid": "OpenBarrel", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:230F44", "edid": "TapestryRug01", "type": "STAT", "source": "journey-to-baan-malur"}
-{"key": "Journey to Baan Malur.esp:230F46", "edid": "TapestryRug02", "type": "STAT", "source": "journey-to-baan-malur"}
-{"key": "Journey to Baan Malur.esp:230F48", "edid": "TapestryRug03", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:230F49", "edid": "TapestryRug04", "type": "STAT", "source": "journey-to-baan-malur"}
-{"key": "Journey to Baan Malur.esp:230F4B", "edid": "TapestryRug06", "type": "STAT", "source": "journey-to-baan-malur"}
-{"key": "Journey to Baan Malur.esp:230F4C", "edid": "TapestryRug07", "type": "STAT", "source": "journey-to-baan-malur"}
+{"key": "Journey to Baan Malur.esp:230F4A", "edid": "TapestryRug05", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:230F4D", "edid": "TapestryRug08", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:230F4E", "edid": "TapestryRug09", "type": "STAT", "source": "journey-to-baan-malur"}
 {"key": "Journey to Baan Malur.esp:230F4F", "edid": "TapestryRug10", "type": "STAT", "source": "journey-to-baan-malur"}
@@ -4679,6 +4919,7 @@
 {"key": "King of the Murkmire.esp:0608B1", "edid": "ArgoniaRedwort02", "type": "FLOR", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0608B2", "edid": "ArgoniaHackleLo01", "type": "FLOR", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0608B5", "edid": "ArgoniaHackleLo04", "type": "FLOR", "source": "king-of-the-murkmire"}
+{"key": "King of the Murkmire.esp:0611C6", "edid": "BoneArgSkullFullStatic", "type": "STAT", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:06AE8A", "edid": "ArgoniaRockCliff07Rainforest", "type": "STAT", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:06AE9A", "edid": "ArgoniaRockCliff08Rainforest", "type": "STAT", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:06AE9C", "edid": "ArgoniaRockCliff02Rainforest", "type": "STAT", "source": "king-of-the-murkmire"}
@@ -4810,6 +5051,7 @@
 {"key": "King of the Murkmire.esp:0E6794", "edid": "ArgoniaTreeSwampCypress05", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0E6796", "edid": "ArgoniaTreeSwampCypress07", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0E679E", "edid": "ArgoniaTreePalm02", "type": "TREE", "source": "king-of-the-murkmire"}
+{"key": "King of the Murkmire.esp:0E679F", "edid": "ArgoniaTreePalm03", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0E67A0", "edid": "ArgoniaTreePalm04", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0E67A5", "edid": "ArgoniaTreeWillow01", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0E8D65", "edid": "ALPABoat02B", "type": "STAT", "source": "king-of-the-murkmire"}
@@ -4828,6 +5070,7 @@
 {"key": "King of the Murkmire.esp:0F0ABB", "edid": "ArgoniaMarshGrassCluster01", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0F0ABC", "edid": "ArgoniaMarshGrassCluster02", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0F0ABE", "edid": "ArgoniaTreePalmLatan01", "type": "TREE", "source": "king-of-the-murkmire"}
+{"key": "King of the Murkmire.esp:0F0AC0", "edid": "ArgoniaTreePalmMadagascar02", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0F0AC1", "edid": "ArgoniaTreePalmWhiteElephant01", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0F0AC2", "edid": "ArgoniaTreePalmWhiteElephant02", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:0F0AC6", "edid": "ArgoniaTreeWillow06", "type": "TREE", "source": "king-of-the-murkmire"}
@@ -4999,6 +5242,7 @@
 {"key": "King of the Murkmire.esp:3850D8", "edid": "ArgoniaRockCliff13Moss", "type": "STAT", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:3850D9", "edid": "ArgoniaRockCliff15Moss", "type": "STAT", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:394B35", "edid": "HistSap", "name": "Hist Sap", "type": "ALCH", "keywords": ["VendorItemFood"], "source": "king-of-the-murkmire"}
+{"key": "King of the Murkmire.esp:3A3F9B", "edid": "ArgoniaTreeSeju07", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:3A3F9D", "edid": "ArgoniaTreePalmokeSapling01", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:3A3F9F", "edid": "ArgoniaTreeSwampPlant01B", "type": "TREE", "source": "king-of-the-murkmire"}
 {"key": "King of the Murkmire.esp:3A3FA4", "edid": "ArgoniaTreeSwampPlant02B", "type": "TREE", "source": "king-of-the-murkmire"}
@@ -5121,6 +5365,7 @@
 {"key": "PrvtI_ArgonianWeapons.esp:00082B", "edid": "PI_ArgonianArrow", "name": "Argonian Arrow", "type": "AMMO", "keywords": ["VendorItemArrow", "PI_WeapMaterialArgonian"], "source": "new-armory-argonian-weapons"}
 {"key": "PrvtI_ArgonianWeapons.esp:00082D", "edid": "PI_ArgonianBoneDagger", "name": "Argonian Bone Dagger", "type": "WEAP", "keywords": ["WeapTypeDagger", "WeapMaterialSteel", "VendorItemWeapon", "PI_WeapMaterialArgonian"], "source": "new-armory-argonian-weapons"}
 {"key": "PrvtI_ArgonianWeapons.esp:00082E", "edid": "PI_ArgonianClub", "name": "Argonian Wooden Club", "type": "WEAP", "keywords": ["WeapTypeMace", "WeapMaterialSteel", "VendorItemWeapon", "ShWeapTypeClub", "PI_WeapMaterialArgonian"], "source": "new-armory-argonian-weapons"}
+{"key": "PrvtI_ArgonianWeapons.esp:00082F", "edid": "PI_ArgonianTridentSpear", "name": "Argonian Fishing Trident", "type": "WEAP", "keywords": ["WeapMaterialSteel", "WeapTypeGreatsword", "VendorItemWeapon", "ShWeapTypeTrident", "OCF_WeapTypePole2H_Thrust", "PI_WeapMaterialArgonian"], "source": "new-armory-argonian-weapons"}
 {"key": "PrvtI_ArgonianWeapons.esp:00083F", "edid": "PI_IronFishKnife", "name": "Iron Fishing Knife", "type": "WEAP", "keywords": ["WeapTypeDagger", "WeapMaterialIron", "VendorItemTool"], "source": "new-armory-argonian-weapons"}
 {"key": "PrvtI_HeavyArmory.esp:000D6F", "edid": "ShIronShortSword", "name": "Iron Shortsword", "type": "WEAP", "keywords": ["WeapMaterialIron", "WeapTypeSword", "VendorItemWeapon", "ShWeapTypeShortsword"], "source": "heavy-armory"}
 {"key": "PrvtI_HeavyArmory.esp:0089C3", "edid": "ShIronClub", "name": "Iron Spiked Club", "type": "WEAP", "keywords": ["WeapMaterialIron", "WeapTypeMace", "VendorItemWeapon", "ShWeapTypeClub"], "source": "heavy-armory"}
@@ -5176,6 +5421,7 @@
 {"key": "Skyrim.esm:0185B5", "edid": "FirewoodPileMedium01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:0185B6", "edid": "FirewoodPileSmall01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:018BA7", "edid": "RockS02", "type": "STAT", "source": "skyrim"}
+{"key": "Skyrim.esm:019898", "edid": "AMBDungeonCaveDripsA2DLP", "type": "SOUN", "source": "skyrim"}
 {"key": "Skyrim.esm:019B13", "edid": "HayMound01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:019B15", "edid": "HayScatter01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:019B18", "edid": "HayScatter04", "type": "STAT", "source": "skyrim"}
@@ -5208,6 +5454,7 @@
 {"key": "Skyrim.esm:01B012", "edid": "SkillIllusion4", "name": "Before the Ages of Man", "type": "BOOK", "keywords": ["VendorItemBook", "GiftWizardSpecial"], "source": "skyrim"}
 {"key": "Skyrim.esm:01B014", "edid": "SkillRestoration1", "name": "Withershins", "type": "BOOK", "keywords": ["VendorItemBook", "GiftWizardSpecial", "GiftPriestSpecial"], "source": "skyrim"}
 {"key": "Skyrim.esm:01B016", "edid": "SkillRestoration3", "name": "The Exodus", "type": "BOOK", "keywords": ["VendorItemBook", "GiftWizardSpecial", "GiftPriestSpecial"], "source": "skyrim"}
+{"key": "Skyrim.esm:01B01A", "edid": "SkillLockpicking2", "name": "The Wolf Queen, v1", "type": "BOOK", "keywords": ["VendorItemBook", "GiftThiefSpecial"], "source": "skyrim"}
 {"key": "Skyrim.esm:01B021", "edid": "SkillSneak4", "name": "Legend of Krately House", "type": "BOOK", "keywords": ["VendorItemBook", "GiftThiefSpecial"], "source": "skyrim"}
 {"key": "Skyrim.esm:01B022", "edid": "SkillPickpocket1", "name": "Purloined Shadows", "type": "BOOK", "keywords": ["VendorItemBook", "GiftThiefSpecial"], "source": "skyrim"}
 {"key": "Skyrim.esm:01B023", "edid": "SkillSpeechcraft5", "name": "Biography of the Wolf Queen", "type": "BOOK", "keywords": ["VendorItemBook", "GiftThiefSpecial"], "source": "skyrim"}
@@ -5300,6 +5547,7 @@
 {"key": "Skyrim.esm:034D2D", "edid": "HangingElvesEar01", "type": "FLOR", "source": "skyrim"}
 {"key": "Skyrim.esm:034D30", "edid": "HangingGarlicBraid", "type": "FLOR", "source": "skyrim"}
 {"key": "Skyrim.esm:034DAE", "edid": "FXFog01", "type": "MSTT", "source": "skyrim"}
+{"key": "Skyrim.esm:0351CE", "edid": "CrabCarapace01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:035267", "edid": "FXAmbBlowingFog01", "type": "MSTT", "source": "skyrim"}
 {"key": "Skyrim.esm:0355A4", "edid": "FXFireEmbers02LP", "type": "SOUN", "source": "skyrim"}
 {"key": "Skyrim.esm:035F47", "edid": "Campfire01LandBurning", "type": "MSTT", "source": "skyrim"}
@@ -5476,6 +5724,7 @@
 {"key": "Skyrim.esm:077E1C", "edid": "MountainFlower01Blue", "name": "Blue Mountain Flower", "type": "INGR", "keywords": ["VendorItemIngredient", "GiftFlower"], "source": "skyrim"}
 {"key": "Skyrim.esm:077E1D", "edid": "MountainFlower01Red", "name": "Red Mountain Flower", "type": "INGR", "keywords": ["VendorItemIngredient", "GiftFlower"], "source": "skyrim"}
 {"key": "Skyrim.esm:077E1E", "edid": "MountainFlower01Purple", "name": "Purple Mountain Flower", "type": "INGR", "keywords": ["VendorItemIngredient", "GiftFlower"], "source": "skyrim"}
+{"key": "Skyrim.esm:07872B", "edid": "BookReadingIdleMarker", "type": "IDLM", "source": "skyrim"}
 {"key": "Skyrim.esm:07A603", "edid": "CrateSmall01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:07A605", "edid": "CrateSmallLong01", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:07A617", "edid": "CrateSmall03", "type": "STAT", "source": "skyrim"}
@@ -5510,6 +5759,7 @@
 {"key": "Skyrim.esm:0877D5", "edid": "JewelryNecklaceGold", "name": "Gold Necklace", "type": "ARMO", "keywords": ["ArmorJewelry", "VendorItemJewelry", "ClothingNecklace"], "source": "skyrim"}
 {"key": "Skyrim.esm:0877DC", "edid": "JewelryNecklaceGoldRuby", "name": "Gold Ruby Necklace", "type": "ARMO", "keywords": ["ArmorJewelry", "VendorItemJewelry", "JewelryExpensive", "ClothingNecklace"], "source": "skyrim"}
 {"key": "Skyrim.esm:0877F1", "edid": "JewelryNecklaceGoldDiamond", "name": "Gold Diamond Necklace", "type": "ARMO", "keywords": ["ArmorJewelry", "VendorItemJewelry", "JewelryExpensive", "ClothingNecklace"], "source": "skyrim"}
+{"key": "Skyrim.esm:087833", "edid": "JewelryNecklaceSilverEmerald", "name": "Silver Emerald Necklace", "type": "ARMO", "keywords": ["ArmorJewelry", "VendorItemJewelry", "JewelryExpensive", "ClothingNecklace"], "source": "skyrim"}
 {"key": "Skyrim.esm:087834", "edid": "JewelryNecklaceSilverGems", "name": "Silver Jeweled Necklace", "type": "ARMO", "keywords": ["ArmorJewelry", "VendorItemJewelry", "JewelryExpensive", "ClothingNecklace"], "source": "skyrim"}
 {"key": "Skyrim.esm:08836B", "edid": "MeadBarrel02", "name": "Mead Barrel", "type": "CONT", "source": "skyrim"}
 {"key": "Skyrim.esm:08895A", "edid": "ClothesWeddingWreath", "name": "Wedding Wreath", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing"], "source": "skyrim"}
@@ -5541,6 +5791,7 @@
 {"key": "Skyrim.esm:0965AD", "edid": "CalmScroll", "name": "Scroll of Calm", "type": "SCRL", "keywords": ["VendorItemScroll"], "source": "skyrim"}
 {"key": "Skyrim.esm:0965AF", "edid": "FastHealingScroll", "name": "Scroll of Fast Healing", "type": "SCRL", "keywords": ["VendorItemScroll"], "source": "skyrim"}
 {"key": "Skyrim.esm:09727E", "edid": "WaterPuddle", "type": "ACTI", "source": "skyrim"}
+{"key": "Skyrim.esm:097539", "edid": "TavernDrinkingMarker", "type": "IDLM", "source": "skyrim"}
 {"key": "Skyrim.esm:097788", "edid": "HighPolyNote", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:097F51", "edid": "MiscSackSmall", "name": "Small Sack", "type": "CONT", "source": "skyrim"}
 {"key": "Skyrim.esm:097F54", "edid": "MiscSackLarge", "name": "Large Sack", "type": "CONT", "source": "skyrim"}
@@ -5619,6 +5870,7 @@
 {"key": "Skyrim.esm:0A2725", "edid": "SpellTomeRepelLesserUndead", "name": "Spell Tome: Repel Lesser Undead", "type": "BOOK", "keywords": ["VendorItemBook", "VendorItemSpellTome"], "source": "skyrim"}
 {"key": "Skyrim.esm:0A2727", "edid": "SpellTomeHealOther", "name": "Spell Tome: Heal Other", "type": "BOOK", "keywords": ["VendorItemBook", "VendorItemSpellTome"], "source": "skyrim"}
 {"key": "Skyrim.esm:0A2BBF", "edid": "BrowseIdleMarker", "type": "IDLM", "source": "skyrim"}
+{"key": "Skyrim.esm:0A2C4D", "edid": "MineOreIron04", "name": "Iron Ore Vein", "type": "ACTI", "source": "skyrim"}
 {"key": "Skyrim.esm:0A449B", "edid": "IronFleshScroll", "name": "Scroll of Ironflesh", "type": "SCRL", "keywords": ["VendorItemScroll"], "source": "skyrim"}
 {"key": "Skyrim.esm:0A449E", "edid": "EbonyFleshScroll", "name": "Scroll of Ebonyflesh", "type": "SCRL", "keywords": ["VendorItemScroll"], "source": "skyrim"}
 {"key": "Skyrim.esm:0A44B7", "edid": "InvisibilityScroll", "name": "Scroll of Invisibility", "type": "SCRL", "keywords": ["VendorItemScroll"], "source": "skyrim"}
@@ -5716,6 +5968,8 @@
 {"key": "Skyrim.esm:0C4323", "edid": "HammerWallMarker", "type": "FURN", "keywords": ["FurnitureForce3rdPerson", "FurnitureSpecial", "isHammerWall"], "source": "skyrim"}
 {"key": "Skyrim.esm:0C4328", "edid": "HammerTableMarker", "type": "FURN", "keywords": ["FurnitureSpecial", "FurnitureForce3rdPerson", "isHammerTable", "RaceToScale"], "source": "skyrim"}
 {"key": "Skyrim.esm:0C4827", "edid": "SitLedgeMarker", "type": "FURN", "keywords": ["FurnitureForce3rdPerson", "FurnitureSpecial", "isSitLedge"], "source": "skyrim"}
+{"key": "Skyrim.esm:0C49E5", "edid": "BoneHumanArmLStatic", "type": "STAT", "source": "skyrim"}
+{"key": "Skyrim.esm:0C49E6", "edid": "BoneHumanArmRStatic", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:0C49EC", "edid": "BoneHumanLegRStatic", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:0C49ED", "edid": "BoneHumanRibcageFullStatic", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:0C49EF", "edid": "BoneHumanSkullFullStatic", "type": "STAT", "source": "skyrim"}
@@ -5752,6 +6006,7 @@
 {"key": "Skyrim.esm:0D932F", "edid": "CraftingBlacksmithArmorWorkbench", "name": "Workbench", "type": "FURN", "keywords": ["FurnitureForce3rdPerson", "FurnitureSpecial", "isBlacksmithWorkbench", "RaceToScale", "CraftingSmithingArmorTable", "WICraftingSmithingTempering"], "source": "skyrim"}
 {"key": "Skyrim.esm:0D96C3", "edid": "critterSpawnInsects_ManyNocturnalOnly", "type": "ACTI", "source": "skyrim"}
 {"key": "Skyrim.esm:0D987B", "edid": "ShrineOfZenithar", "name": "Shrine of Zenithar", "type": "ACTI", "source": "skyrim"}
+{"key": "Skyrim.esm:0D9881", "edid": "ShrineofDibella", "name": "Shrine of Dibella", "type": "ACTI", "source": "skyrim"}
 {"key": "Skyrim.esm:0DABA7", "edid": "Flute", "name": "Flute", "type": "MISC", "keywords": ["VendorItemClutter"], "source": "skyrim"}
 {"key": "Skyrim.esm:0DABA9", "edid": "Drum", "name": "Drum", "type": "MISC", "keywords": ["VendorItemClutter"], "source": "skyrim"}
 {"key": "Skyrim.esm:0DABAB", "edid": "Lute", "name": "Lute", "type": "MISC", "keywords": ["VendorItemClutter"], "source": "skyrim"}
@@ -5811,6 +6066,7 @@
 {"key": "Skyrim.esm:0F5ECB", "edid": "DeadSalmon02NoNail", "type": "FLOR", "source": "skyrim"}
 {"key": "Skyrim.esm:0F8713", "edid": "ClothesFineClothes01Variant", "name": "Fine Clothes", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingBody", "ClothingRich", "Survival_ArmorWarm"], "source": "skyrim"}
 {"key": "Skyrim.esm:0F8715", "edid": "ClothesFineClothes02Variant", "name": "Fine Clothes", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingBody", "ClothingRich"], "source": "skyrim"}
+{"key": "Skyrim.esm:0F992B", "edid": "AMBDungeonFortWindRadius2DLP", "type": "SOUN", "source": "skyrim"}
 {"key": "Skyrim.esm:0F9AA2", "edid": "PrayCrouchedSandboxMarker", "type": "FURN", "keywords": ["FurnitureSpecial", "isIdlePrayCrouched"], "source": "skyrim"}
 {"key": "Skyrim.esm:0FA229", "edid": "SRopefestivalRing", "type": "STAT", "source": "skyrim"}
 {"key": "Skyrim.esm:0FA6E4", "edid": "ChickenFeedingMarker", "type": "IDLM", "source": "skyrim"}
@@ -5870,6 +6126,7 @@
 {"key": "TelvanniRobes.esp:0036D5", "edid": "Kata_Green_TelvaniRobes", "name": "Green Telvanni Robes", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingBody"], "source": "telvanni-robes"}
 {"key": "TelvanniRobes.esp:0036D7", "edid": "Kata_Black_TelvanniHood", "name": "Black Telvanni Hood", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingHead"], "source": "telvanni-robes"}
 {"key": "TelvanniRobes.esp:0036DA", "edid": "Kata_Green_TelvanniHood", "name": "Green Telvanni Hood", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingHead"], "source": "telvanni-robes"}
+{"key": "TelvanniRobes.esp:0036DB", "edid": "Kata_Red_TelvanniHood", "name": "Red Telvanni Hood", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingHead"], "source": "telvanni-robes"}
 {"key": "TelvanniRobes.esp:0036F2", "edid": "Kata_Normal_TelvaniRobes", "name": "Telvanni Robes", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingBody"], "source": "telvanni-robes"}
 {"key": "TelvanniRobes.esp:0036F3", "edid": "Kata_Normal_TelvaniShoes", "name": "Telvanni Shoes", "type": "ARMO", "keywords": ["ArmorClothing", "VendorItemClothing", "ClothingFeet"], "source": "telvanni-robes"}
 {"key": "Tropical Skyrim -- Birds.esp:00A579", "edid": "01BOSFXseagullnonest", "type": "MSTT", "source": "tropical-skyrim-sse"}
@@ -5887,6 +6144,7 @@
 {"key": "Valenwood.esp:0EAAD4", "edid": "AltElvenShrub2", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:0F6D87", "edid": "01swamptree", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:0F6D88", "edid": "01swamp2", "type": "STAT", "source": "bmv"}
+{"key": "Valenwood.esp:0F6D89", "edid": "01swamp3", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:105AC5", "edid": "GRPlant2", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:105ADF", "edid": "GRPlant4", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:12AA3D", "edid": "GRPlant8", "type": "STAT", "source": "bmv"}
@@ -5894,7 +6152,11 @@
 {"key": "Valenwood.esp:12AA45", "edid": "GRPlant11", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:134FED", "edid": "GRTree9", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:134FEF", "edid": "GRTree11", "type": "STAT", "source": "bmv"}
+{"key": "Valenwood.esp:134FF0", "edid": "GRTree12", "type": "STAT", "source": "bmv"}
+{"key": "Valenwood.esp:134FF2", "edid": "GRTree14", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:155741", "edid": "RockPileL02WetBEACH", "type": "STAT", "source": "bmv"}
+{"key": "Valenwood.esp:174B71", "edid": "01meadowClusterPlant", "type": "STAT", "source": "bmv"}
+{"key": "Valenwood.esp:174B73", "edid": "01meadowClusterPlant1", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:22751F", "edid": "ArmorRack3", "type": "STAT", "source": "bmv"}
 {"key": "Valenwood.esp:227525", "edid": "ArmorRack6", "type": "STAT", "source": "bmv"}
 {"key": "WarSickles of the East.esp:000A60", "edid": "BanditWarSickle_WSL", "name": "War Sickle", "type": "WEAP", "keywords": ["WeapTypeWarAxe", "VendorItemWeapon", "WeapTypeWarSickle"], "source": "warsickles-east"}

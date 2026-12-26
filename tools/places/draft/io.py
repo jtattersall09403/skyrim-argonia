@@ -198,6 +198,14 @@ def nordic_review(path: Path = NORDIC_REVIEW) -> dict[str, dict]:
     return {r["base"]: r for r in read_jsonl(path)} if path.exists() else {}
 
 
+BARRED = ROOT / "newworld" / "places" / "barred_pieces.jsonl"
+
+
+def barred(path: Path = BARRED) -> dict[str, dict]:
+    """The pieces no place may carry, looked at and refused for what they show: {base key: {base, edid, why, instead}}."""
+    return {r["base"]: r for r in read_jsonl(path)} if path.exists() else {}
+
+
 WAY_EDID = re.compile(r"walkway|boardwalk|dock", re.I)
 
 

@@ -37,7 +37,8 @@ NOT_LIFE = re.compile(r"^CW\d|CivilWar|^DB05|critter|attacker|defender|^(Restore
                       r"|Water|^BFX|^Mountain|^GenKit|^Ship[A-Z](?!ow)|RWHall|Portcullis|^WR(Stairs|Great|Main|Tree)|BlackPlane|TrapLinker|Mausoleum|MoraTap|Barnacle"
                       r"|Scrub|Marker|Idle|^FX|Light$|Glow|Trigger|^Torch|^Mrk(?!Market)|HayScatter|HangingMoss|BirdsNest|Mercer|Rug$|Rubble|Snow(Drift|Mound)|^Road|Stockade|Ice(Block|Floor)|Lava|Bridge|Dock|^ImpExt|ImpWell|Throne|MossHang|^Groundplant|Pebble|Litter", re.I)
 KIT_LIFE = re.compile(r"(Pot(Tall|Round|Low)?|Tub|Trough|Traps?|Rope|Canoe|Crates?|Barrel|Cask|Basket|Bench|Cart|Stall|Rack|Net|Nets|Sacks?|Jar|Shade|Urn|Awning|Table|Bale|Bundle|Creel"
-                      r"|Barrow|Washing|Line|Loom|Oar|Ladder|Bucket|Trestle|Banner|Drying)(_[0-9a-f]+)?\d*$")
+                      r"|Barrow|Washing|Line|Loom|Oar|Ladder|Bucket|Trestle|Banner|Drying|Heap[A-Z]?|CookFire|Headframe|Well)(_[0-9a-f]+)?\d*$")
+KIT_GROWN = re.compile(r"Hedge(?!Bar)|Mangrove|LivingTree")
 FAMILY = [("goods and stores", r"barrel|cask|crate|sack|basket|chest|jar|urn|pot|bale|hamper|bundle|jug|vase|strongbox|satchel"),
           ("food out", r"food|salmon|rabbit|pheasant|garlic|egg|cheese|bread|fish|herb|frost|elves|wine|mead|ale\b"),
           ("a trade's things", r"net|trap|smith|wheel|anvil|ingot|leather|hide|cloth|linen|target|dummy|sawhorse|loom|frame|rope|tub|hammer|grind|forge|charcoal|coal|rack"),
@@ -168,7 +169,7 @@ FITTED = re.compile(r"brazier|banner|oldflag|lamp|lightpost|sighpost|signpost|^s
 
 def class_of(name: str, kind: str) -> int:
     """Which of CLASSES a piece of dressing is."""
-    return 1 if kind in ("tree", "plant") and not re.search(r"salmon|rabbit|pheasant|garlic|elves", name, re.I) or GROWN.search(name) else 3 if FITTED.search(name) else 2
+    return 1 if kind in ("tree", "plant") and not re.search(r"salmon|rabbit|pheasant|garlic|elves", name, re.I) or GROWN.search(name) or KIT_GROWN.search(name) else 3 if FITTED.search(name) else 2
 
 
 def by_class(at: np.ndarray, pieces: list) -> dict:
@@ -185,6 +186,8 @@ def dresses(name: str, kind: str, span: float, kit: bool = False) -> bool:
     """Whether a piece is dressing: a thing set down, a plant, a lamp or cloth, or one of the street's own fittings."""
     if FABRIC.search(name):
         return False
+    if kit and KIT_GROWN.search(name):
+        return True             # a living hedge or a tree the kit modelled is a plant, however long, as a tree of the wild is
     if kit:
         return bool(KIT_LIFE.search(name) or HUNG.search(name)) and span < 9
     return kind in ("tree", "plant") or bool(HUNG.search(name)) and span < 12 or (kind in SETS_DOWN and not NOT_LIFE.search(name) and span < 4.5)
@@ -383,6 +386,25 @@ def drafted_spaces(place: str) -> list:
     return [s for s in best if near < 200 * UNITS]
 
 
+GROWS = {"tree", "plant", "groundcover"}
+
+
+def grown_round(place: str, wide, folder: Path | None = None) -> list:
+    """The world's own trees and plants on this ground, as rows, the ones the place's clear rows switch off left out: a
+    walker in a country yard sees them as in Skyrim's, where every plant of a city is counted."""
+    from tools.places import seat
+    from tools.places.look.scene import cleared_ids
+    f = (folder or seat.BUNDLES / f"ground.{place}") / "spaces/exterior/refs.jsonl"
+    if not f.exists():
+        return []
+    x0, y0, x1, y1 = (v * UNITS for v in wide.bounds)
+    near = [r for r in (json.loads(q) for q in f.open()) if r.get("layer") == "world" and r.get("kind") in GROWS and r.get("pos")
+            and x0 <= r["pos"][0] <= x1 and y0 <= r["pos"][1] <= y1]
+    c = Path(__file__).resolve().parents[3] / "newworld/places" / place / "clear.jsonl"
+    off = cleared_ids(near, [json.loads(q) for q in c.read_text().splitlines() if q.strip()]) if c.exists() else set()
+    return [dict(r, rot=[float(np.radians(v)) for v in r.get("rot") or (0, 0, 0)]) for r in near if r["id"] not in off]
+
+
 def stood(place: str, area, ops=None) -> tuple[list, np.ndarray, np.ndarray, list]:
     """What stands in and about a place: (the things set down, every triangle in sight, the class of each, each piece of dressing), in the world's metres.
     `ops`: a layout run's strokes not yet applied."""
@@ -402,7 +424,7 @@ def stood(place: str, area, ops=None) -> tuple[list, np.ndarray, np.ndarray, lis
     near = area.buffer(REACH + 2)
     sh.prepare(wide)
     things, walls, mark, pieces = [], [], [], []
-    for r in rows.values():
+    for r in [*rows.values(), *grown_round(place, wide)]:
         at = np.asarray(r["pos"], float) / UNITS
         if not sh.contains_xy(wide, at[0], at[1]):
             continue

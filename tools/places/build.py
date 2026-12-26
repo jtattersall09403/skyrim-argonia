@@ -401,6 +401,12 @@ def rooms_of_nobody(pdir: Path) -> bool:
     return any(s != "exterior" for s in spaces) and not jsonl(pdir / "people.jsonl")
 
 
+def own_room_water(pdir: Path) -> bool:
+    """A place with a room whose water is a type of ours, which its plan swaps to the place's copy (own_bases.plan_own)."""
+    from tools.places import own_bases
+    return any(own_bases.is_own((json.loads(f.read_text()).get("water") or {}).get("type") or "") for f in (pdir / "spaces").glob("*/space.json"))
+
+
 def kind_versions(pdir: Path) -> list[str]:
     """The declared versions (tools/output_versions.json) of the build code that reaches only one kind of place, for the
     kinds this place is: such a change bumps its own row and stales those places alone, never every place's plan
@@ -410,7 +416,8 @@ def kind_versions(pdir: Path) -> list[str]:
     kinds = {"places-kit-mesh": navgroup.is_kit,          # how a kit place's streets and rooms are meshed
              # how every outside mesh is made: past its first version, under which the standing plans were made
              MESH_STEP: lambda _p: output_versions.version(MESH_STEP) != f"{MESH_STEP}-v1",
-             "places-empty-rooms": rooms_of_nobody}       # which walking mesh a room nobody lives in keeps
+             "places-empty-rooms": rooms_of_nobody,       # which walking mesh a room nobody lives in keeps
+             "places-own-water": own_room_water}          # a room's water of ours, as the place's copy
     return [output_versions.version(step) for step, holds in kinds.items() if holds(pdir)]
 
 
@@ -2308,6 +2315,18 @@ RAMP_INSET = 32.0     # the ramp stands this far in from the stair's side walls
 RAMP_LIFT = 24.0      # the most a ramp is lifted over the line of its end treads to clear the nosings (under a climb)
 
 
+RAMP_TRODDEN = 0.6   # of a stair's straight ramp, the share that lies over its treads (Coldbrine's shaft stair, wound round its pool, far under)
+
+
+def trodden(pts: np.ndarray, treads: np.ndarray) -> float:
+    """The share of a ramp's points with a tread of the stair in plan under or over them, within a riser's height."""
+    a, b, c = (treads[None, :, i] for i in range(3))
+    q = pts[:, None]
+    side = [(v[..., 0] - u[..., 0]) * (q[..., 1] - u[..., 1]) - (v[..., 1] - u[..., 1]) * (q[..., 0] - u[..., 0]) for u, v in ((a, b), (b, c), (c, a))]
+    inside = np.all([x >= 0 for x in side], axis=0) | np.all([x <= 0 for x in side], axis=0)
+    return float((inside & (np.abs(treads[None, :, :, 2].mean(2) - q[..., 2]) <= RAMP_LIFT + 56.0)).any(1).mean())
+
+
 def stair_ramps(rows: list[dict], coll_of) -> np.ndarray:
     """A stair walked as Bethesda's hand-laid navmesh walks it: a ramp from its lowest tread to its highest over the
     stair's run, as wide as its treads less RAMP_INSET a side. Its risers stand higher than the agent's climb (the
@@ -2366,6 +2385,10 @@ def stair_ramps(rows: list[dict], coll_of) -> np.ndarray:
             uu = (k + 0.5) * RAMP_STEP
             line = z0 + (z1 - z0) * (uu - u0) / (u1 - u0)
             prof.append((uu, line + bow * math.sin(math.pi * i / (len(ks_run) - 1))))
+        strip = [at((ua + ub) / 2, ww, (za + zb) / 2) for (ua, za), (ub, zb) in zip(prof[:-1], prof[1:])
+                 for ww in np.linspace(-0.8 * half, 0.8 * half, 5)]
+        if trodden(np.asarray(strip), t[up]) < RAMP_TRODDEN:
+            continue    # a stair that winds round a well: a straight ramp over it would walk people on air
         for (ua, za), (ub, zb) in zip(prof[:-1], prof[1:]):
             a, b, c, d = at(ua, -half, za), at(ua, half, za), at(ub, half, zb), at(ub, -half, zb)
             for tri in ((a, b, c), (a, c, d)):
@@ -3646,7 +3669,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     blocks, said = kit_blocks.apply(S["refs"], pdir, ids, facts["by_cell"], cell_of)   # a kit's streets, a model a block
     notes += said
     from tools.places.own_bases import plan_own
-    own = plan_own(S["refs"], ids, pid)  # our own bases (the Hist sap pool): the place's copies, the refs swapped to them
+    own = plan_own(S["refs"], ids, pid, S["interiors"])  # our own bases: the place's copies, the refs and the rooms' water swapped to them
     own += blocks
     if not plan_only:
         from tools.places import joined
@@ -3938,14 +3961,17 @@ def with_neighbours(out: Path, named, places) -> list[str]:
 NAVONLY_KEEP = ("place_id", "world", "cells", "ltex", "land")
 
 
+NAVONLY_DOOR_DROPS = ("teleport", "lock", "owner")   # what names a record the cut leaves out
+
+
 def navmesh_only_shard(out: Path, plan_path: Path) -> str:
     """A navmesh group member a lane's write did not name, as the lane's checks need it and no more: its exterior
     navmesh rows (the named place's seam triangles link into them), its land (the seams of the ground), the exterior
-    load doors those meshes' door triangles name (their teleports left out: the rooms behind them are not written) and
+    load doors those meshes' door triangles name (their teleports, locks and owners left out: the rooms, keys and people those name are not written) and
     those doors' own bases; never its other refs, rooms or people. Kept at out/navonly/<place>/plan.json, keyed by the
     member's plan by content, so an unchanged member is cut once and reused (South Watch's group: the write's peak 2.05
     to 1.46 GB, measured 2026-12-20)."""
-    src = plan_content(plan_path)
+    src = f"{plan_content(plan_path)} {'-'.join(NAVONLY_DOOR_DROPS)}"
     d = out / "navonly" / plan_path.parent.name
     f, k = d / "plan.json", d / "source.sha"
     if f.exists() and k.exists() and k.read_text() == src:
@@ -3953,7 +3979,7 @@ def navmesh_only_shard(out: Path, plan_path: Path) -> str:
     plan = json.loads(plan_path.read_text())
     cut = {key: plan[key] for key in NAVONLY_KEEP if key in plan}
     cut["navmesh"] = dict(plan["navmesh"], navm=[n for n in plan["navmesh"]["navm"] if n["space"] == "exterior"])
-    cut["refs"] = [{key: v for key, v in r.items() if key != "teleport"} for r in plan.get("refs") or []
+    cut["refs"] = [{key: v for key, v in r.items() if key not in NAVONLY_DOOR_DROPS} for r in plan.get("refs") or []
                    if r["space"] == "exterior" and r.get("kind") == "door" and r.get("teleport")]
     bases = {r["base"] for r in cut["refs"]}
     cut["own"] = [o for o in plan.get("own") or [] if o.get("fk") in bases]

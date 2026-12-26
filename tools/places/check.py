@@ -594,8 +594,27 @@ def surfaces(ctx: dict):
 
 # ---- the checks -----------------------------------------------------------------------------------------------------
 
+def anothers_links(links: list[str], place: str | None, root=None) -> list[str]:
+    """Of the unresolved links, those written by another place's record: a neighbour's plan is in this plugin for its
+    seams, and what is wrong inside it is judged by its own check, never here."""
+    ours = f"{B.PLUGIN}:"
+    asked = {u.split(" ", 1)[0].removeprefix(ours) for u in links if u.startswith(ours)}
+    if not place or not asked:
+        return []
+    from tools.places import formids
+    root, theirs = Path(root or B.PLACES), set()
+    asked -= {f"{v:06X}" for v in formids.read(root / place).values()}
+    for d in sorted(root.iterdir()) if asked else []:
+        if d.name != place and (d / "formids.json").exists():
+            theirs |= asked & {f"{v:06X}" for v in formids.read(d).values()}
+    return [u for u in links if u.split(" ", 1)[0].removeprefix(ours) in theirs]
+
+
 def check_plugin(ctx) -> list[str]:
     d = ctx["dump"]
+    if theirs := anothers_links(d["unresolved"], ctx["plan"].get("place_id")):
+        print(f"plugin: {len(theirs)} unresolved links are written by another place's records, judged by its own check: {theirs[0]}", flush=True)
+        d = dict(d, unresolved=[u for u in d["unresolved"] if u not in theirs])
     bad = [f"unresolved link: {u}" for u in d["unresolved"]]
     own = [u for u in d["unresolved"] if f"-> {B.PLUGIN}:" in u and "> is a " not in u]
     typed = [u for u in d["unresolved"] if "> is a " in u]
@@ -2811,10 +2830,14 @@ def check_parity(ctx) -> list[str]:
     return bad
 
 
-def others_refs(pdir: Path) -> set[str]:
+def others_refs(pdir: Path, shard: Path | None = None) -> set[str]:
     """The plugin's form keys every other place's form ids hold (every part of them): rows of a neighbour the lane's plugin builds
-    beside the place (a kit place's navmesh group), never this place's to show."""
+    beside the place (a kit place's navmesh group), never this place's to show. The plans this plugin was written from
+    (beside `shard`) say it too: a draft check's build gives a neighbour's new rows ids it leaves out of their files."""
     out = set()
+    for f in shard.parent.glob("*/plan.json") if shard else ():
+        if f.parent.name != pdir.name:
+            out |= {r["fk"] for r in json.loads(f.read_text()).get("refs") or [] if r.get("fk")}
     for f in pdir.parent.glob("*/formids.json"):
         if f.parent == pdir or "@" in f.parent.name:
             continue
@@ -2846,7 +2869,7 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))
     from tools.places import variant
     tags = {p.replace("-", "") for p in variant.game_places(pdir.parent) if p != pdir.name}
-    others = others_refs(pdir)   # a neighbour built beside it (a kit place group) owns its rows in shared cells
+    others = others_refs(pdir, ctx.get("shard"))   # a neighbour built beside it (a kit place group) owns its rows in shared cells
     bad = []
     for fk, r in every.items():
         if not fk.startswith(own) or fk in known or fk in others:

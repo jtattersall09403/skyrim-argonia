@@ -99,29 +99,7 @@
     }
    ]
   },
-  "accepted_checks": [
-   {
-    "check": "streets",
-    "ids": [
-     "outpost-29-m66.4FQE29V1GA2JE5SRAQBR80KAS9"
-    ],
-    "why": "the kit's own bridge, built to carry the road over the channel, so it stands on the road's bed by design"
-   },
-   {
-    "check": "streets",
-    "ids": [
-     "outpost-29-m66.9S1EVB1PSCH0NS7EE53RCB9Q2B"
-    ],
-    "why": "the kit's roots that close over the road as the top of the square gap: they hang over the road and stand on neither side of it"
-   },
-   {
-    "check": "streets",
-    "ids": [
-     "outpost-29-m66.Q40PPV0SMXFQ5AV7B1PVMZCME7"
-    ],
-    "why": "the kit's channel bed under the bridge: it lies under water below the road's deck and nobody meets it on the road"
-   }
-  ]
+  "accepted_checks": []
  },
  "factions": [
   {

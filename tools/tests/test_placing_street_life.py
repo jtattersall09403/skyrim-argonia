@@ -56,3 +56,20 @@ def test_what_is_set_down_and_opens_is_counted_once_to_the_ground():
     a, b = (dict(kind="street", area=100, **S.stock_of(sh.box(x, 0, x + 10, 10), things)) for x in (0, 10))
     assert (a["set_down"], a["opens"], b["set_down"]) == (["cask", "pail"], ["cask"], ["pail"])
     assert S.rates([a, b]) == {"street": {"things": 1.0, "opens": 0.5}}
+
+
+def test_a_country_yard_counts_the_wild_plants_round_it_and_its_makers_hedge_and_heaps(tmp_path):
+    """Coldbrine's yard read bare among mangroves: the world's own plants were not asked, and Marshgate's hedge was a wall."""
+    import json
+
+    import shapely as sh
+
+    from tools.places.placing import street_life as S
+    f = tmp_path / "spaces/exterior/refs.jsonl"
+    f.parent.mkdir(parents=True)
+    f.write_text("\n".join(json.dumps(dict(id=i, base="A:1", kind=k, layer=y, pos=[x * S.UNITS, 0, 0], rot=[0, 0, 180.0])) for i, k, y, x in (
+        ("near", "tree", "world", 1), ("far", "tree", "world", 90), ("rock", "rock", "world", 1), ("ours", "tree", "place", 1))))
+    got = S.grown_round("no-such-place", sh.box(-5, -5, 5, 5), tmp_path)
+    assert [r["id"] for r in got] == ["near"] and abs(got[0]["rot"][2] - 3.14159) < 1e-3
+    assert S.dresses("MgHedgeA", "static", 22.0, True) and S.class_of("MgHedgeA", "static") == 1
+    assert S.dresses("CbHeapB", "static", 3.0, True) and not S.dresses("CbPanHouse", "static", 14.0, True)

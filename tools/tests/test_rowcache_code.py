@@ -468,3 +468,14 @@ def test_an_expression_too_deep_to_write_out_counts_its_file_whole(made):
     assert run("long") == run("long") == 1
     edit('return "idle"', 'return "busy"')
     assert run("long") == 2
+
+
+def test_a_row_still_running_may_add_to_what_it_ran_while_that_is_read(monkeypatch):
+    """Coldbrine's landing stopped with `Set changed size during iteration`: reading what a row ran starts functions, and
+    each one started is added to that same row."""
+    ran = {(None, "c", f"@/tools/places/made{i}.py::a") for i in range(40)} | {(f"{rowcache.REPO}/tools/places/made.py", "a", 1)}
+
+    def grows(name):
+        ran.add((None, "f", f"{name}{len(ran)}"))
+    monkeypatch.setattr(rowcache, "_source", grows)
+    assert len(rowcache._code(ran)) >= 40

@@ -51,6 +51,14 @@ def test_near_keeps_the_floor_round_a_stop_alone():
     assert len(f.near((3950, 0), 100.0).seg) == 1
 
 
+def test_nobody_stands_idle_in_a_channel():
+    """Marshgate Watch: a marker stood on the bed of the smugglers' channel, under 75 units of water."""
+    f = _Floor()
+    f.water = lambda x, y: 75.0 if x > 0 else (10.0 if y > 0 else None)
+    p = f.points((-200, -200), (200, 200))
+    assert len(p) and p[:, 0].max() <= 0 and p[:, 1].max() > 100
+
+
 def test_the_bank_is_the_nearest_water_and_none_without():
     class G:
         def water(self, x, y):

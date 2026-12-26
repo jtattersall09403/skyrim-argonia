@@ -99,7 +99,7 @@ def _behind_tables() -> None:
         return
     got: set = set()
     by_file: dict[str, set] = {}
-    for f, q in _ledger:
+    for f, q in list(_ledger):
         by_file.setdefault(_named(f), set()).add((f, q))
     for kind, at in rowcache._code(rowcache._runs[-1]):
         name, _, unit = at.partition("::")
@@ -110,7 +110,7 @@ def _behind_tables() -> None:
             if kind == "f" or src is None:
                 got |= _ledger[(f, q)]
             elif ("" if q == "<module>" else q) == unit and (name, unit) not in OWN_COPY:
-                got |= {x for x in _ledger[(f, q)] if _keeps(src, unit) or name == DB}
+                got |= {x for x in _ledger[(f, q)].copy() if _keeps(src, unit) or name == DB}
     for kind, p in sorted(got):
         if kind == "row":
             try:

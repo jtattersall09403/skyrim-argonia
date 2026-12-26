@@ -34,6 +34,7 @@ CELL = 4096.0      # a world cell's side
 CLEAR = 6.0        # from the mesh's end, which itself lies a body's radius off every solid
 APART = 80.0       # a body and its swing from the next person's spot
 DOORWAY = 110.0    # nobody plays where people come in
+WADE = 20.0        # nobody stands idle in water deeper than this (a paddy's is shallower)
 MOST = 2           # of one kind in one room (outdoors: of one kind within one person's ring)
 WAKES = {"work", "eat", "wander", "visit", "relax", "sandbox"}
 HAND = (20.0, 130.0)
@@ -71,6 +72,8 @@ def _plain(P, r) -> str:
 
 class Floor:
     """The floor of one space that the arrival reaches: points on it, and how far each is from where it ends."""
+    water = None        # outdoors: the water's height at a point (x, y), or None where there is none
+
     def __init__(self, ctx, comp, home, space: str):
         from tools.places import reach as R
         self.navs = [n for n in ctx["navs"].values() if n.space in (space, f"ANP_{space}")]   # a room's cell is built as ANP_<room>
@@ -118,6 +121,9 @@ class Floor:
             if len(uv):
                 out.append(A + uv[:, :1] * (B - A) + uv[:, 1:] * (C - A))
         p = np.concatenate(out) if out else np.zeros((0, 3))
+        if self.water is not None and len(p):
+            lie = [self.water(float(x), float(y)) for x, y, _ in p]
+            p = p[[w is None or w - z <= WADE for w, z in zip(lie, p[:, 2])]]
         return p[[tuple(c) in self.cells for c in (p[:, :2] // CELL).astype(int).tolist()]] if self.cells and len(p) else p
 
     def clear(self, p) -> float:
@@ -344,8 +350,10 @@ def outdoors(P, ctx, comp, home, here: list[dict], taken: list) -> tuple[list[di
     """Markers inside the rings people keep outdoors: each ring gets two of its own kinds where it holds none yet."""
     from tools.places import shut_in
     rows = [r for r in _live(P) if r["space"] == "exterior" and r.get("pos")]
+    from tools.places import check
     whole = Floor(ctx, comp, home, "exterior")
     whole.cells = own_cells(P["id"], rows)
+    whole.water = check.built_ground(ctx).water
     solids = shut_in.solids(ctx)
     got: list = []
     taken = list(taken)

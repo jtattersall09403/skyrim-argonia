@@ -115,6 +115,10 @@ outside door's `arrival` (where its walk and its walking-mesh spur start) is wri
 or behind its leaf is left and said, and `kit_intake clear-ways` sets that way before the door first; the build reads `arrival` only for a door with
 no way out of its own.
 
+A door at the foot of an open stair or a pit has its way out at the stair's head, clear of the frame and facing the open
+yard, and our ground lies under every tread and the pit's floor: read the section along the stair (`look section`) before
+the door is judged. In `land.jsonl` a vertex is row, column and the change in height, never the height.
+
 An arrival is right when the first view shows where one has come: into a room, the room itself, not the wall of the
 door's bay; out of a house, the way on, not the bank beside the door. Set it in this order, each step from the room's
 or the ground's real geometry, never its bounds:

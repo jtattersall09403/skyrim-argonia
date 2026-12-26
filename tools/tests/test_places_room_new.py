@@ -382,3 +382,20 @@ def test_a_low_shell_piece_of_the_kits_is_judged_by_its_own_faces_not_the_room_b
     at = lambda x, y: [piers, piece("counter", "test/kcounter.nif", "furniture", x, y, [-20, -20, 0], [20, 20, 60])]   # noqa: E731
     assert interiors.bleeders(at(0, 0), fabric={"piers"}) == []
     assert [b["into"] for b in interiors.bleeders(at(160, 160), fabric={"piers"})] == ["piers"]
+
+
+def test_a_stair_that_winds_round_a_well_gets_no_straight_ramp(monkeypatch):
+    """Coldbrine's shaft stair goes round its pool: a straight ramp from its lowest tread to its highest walked people
+    over the open water."""
+    import numpy as np
+
+    from tools.places import build
+    from tools.places.draft import io
+    monkeypatch.setattr(io, "catalogue_bases", lambda keys, path=None: {"wound": {"edid": "MineStair"}})
+    ring = []
+    for k in range(48):
+        a, b = 2 * np.pi * k / 48, 2 * np.pi * (k + 1) / 48
+        p = [(r * np.cos(t), r * np.sin(t), 12.0 * k) for t in (a, b) for r in (600.0, 760.0)]
+        ring += [[p[0], p[1], p[3]], [p[0], p[3], p[2]]]
+    row = {"base": "wound", "kind": "static", "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0]}
+    assert len(build.stair_ramps([row], lambda r: np.asarray(ring, float))) == 0

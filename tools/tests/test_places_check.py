@@ -499,6 +499,17 @@ def test_a_link_into_our_own_plugin_that_lacks_the_record_names_the_cause():
     assert len(got) == 2 and "written by a build older than its shards' plans" in got[1]
 
 
+def test_a_broken_link_of_a_neighbours_own_record_is_not_this_places(tmp_path):
+    """Coldbrine's first landing went red for a bed and a room of Thorn's, whose owner Thorn's own rows left unwritten."""
+    for place, ids in {"here": {"ref:A": 0x000001}, "there": {"ref:B": 0x08A153}}.items():
+        (tmp_path / place).mkdir()
+        (tmp_path / place / "formids.json").write_text(json.dumps(ids))
+    P = C.B.PLUGIN
+    mine, theirs, unknown = (f"{P}:{x} -> {P}:0892D4 <IOwnerGetter>" for x in ("000001", "08A153", "0AAAAA"))
+    assert C.anothers_links([mine, theirs, unknown], "here", tmp_path) == [theirs]
+    assert C.anothers_links([mine, theirs, unknown], "there", tmp_path) == [mine]
+
+
 def test_a_link_to_a_record_of_the_wrong_kind_is_no_stale_plugin():
     """Giovesse, 2026-12-20: 38 refs placing a GRAS read as 'written by a build older than its plans'."""
     c = ctx()

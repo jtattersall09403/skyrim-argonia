@@ -1,0 +1,199 @@
+{
+ "place_id": "mine-28-m65",
+ "source_id": "kit.mine-28-m65",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/coldbrine-marshgate",
+  "commit": "cd1a09fa",
+  "namespace": "coldbrine",
+  "sections": [
+   "coldbrine"
+  ],
+  "rooms": {
+   "heads": {
+    "Mine": {
+     "copy_of": "Skyrim.esm/StonehillsMine"
+    }
+   }
+  },
+  "why": "built custom for the place with Marshgate Watch beside it, in cities/coldbrine of the kit repository, and taken in by place-kit-intake"
+ },
+ "similar": [],
+ "draft": {
+  "people_from": [
+   "kingofthemurkmire.keebahollowlocation"
+  ],
+  "plan": {
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/coldbrine-marshgate, cities/coldbrine), with Marshgate Watch beside it on one ground: seven pans of coloured water on a slope, a yard below them and a mine of rock salt under both.",
+   "look": [
+    {
+     "line": "a low stair of colour on the grass, with crusted walls broad enough to walk on",
+     "by": "the kit's seven pans, green to red to white, each a sheet of still water over its own floor"
+    },
+    {
+     "line": "a long pan-house with smoking chimneys, the overseer's hut, a reed shed with a locked door and a four-legged headframe",
+     "by": "the kit's four buildings of the yard"
+    },
+    {
+     "line": "A rock hollow with a brine pool opens under the lowest pan",
+     "by": "the kit's hollow, with the crab's hole at its back"
+    },
+    {
+     "line": "Rows of deep pointed marks cross the white",
+     "by": "the crab's track, pressed in the last pan's crust and leading over its wall to the hollow"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "the overseer by the headframe and the bar on the outside of the shed; no banner and no sign"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "boss-chest",
+     "by": "the sealed chest at the end of the walled gallery"
+    },
+    {
+     "kind": "combat-boss",
+     "by": "the old giant mudcrab in its burrow beside the gallery"
+    },
+    {
+     "kind": "harvest-common",
+     "by": "salt piles on the white pan and at the working face"
+    },
+    {
+     "kind": "ore-vein",
+     "by": "iron in two places in the older shaft"
+    },
+    {
+     "kind": "combat-creature",
+     "by": "mudcrabs on the lake shore, 120 metres from the yard"
+    },
+    {
+     "kind": "treasure",
+     "by": "the strongbox of the salt cart, in the shallows beside the mudcrabs"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "the pan-house, the overseer's hut and the bunk shed",
+     "what": "three buildings of one room each",
+     "verdict": "kept",
+     "why": "each with the leaf it was made with"
+    },
+    {
+     "structure": "the headframe, the older shaft's mouth and the crab's hole",
+     "what": "three ways into one mine",
+     "verdict": "kept",
+     "why": "open mouths with a dark passage, no leaf by design"
+    },
+    {
+     "structure": "the seven pans",
+     "what": "terraces of still water",
+     "verdict": "kept",
+     "why": "walked on their walls"
+    }
+   ],
+   "indoors": {
+    "kind": "farm",
+    "services": "none",
+    "day": "the overseer is by the headframe by day, the diggers at the pans, the fires and the face, and the shed is barred at night",
+    "buildings": "the pan-house and the mine stand open; the hut is locked while its owner is out; the shed is barred from the outside at night"
+   },
+   "hostiles": [
+    {
+     "id": "old-crab",
+     "what": "an old giant mudcrab",
+     "where": "the burrow off the older shaft, two galleries past the last place where anybody works",
+     "unseen": true,
+     "reasoning": "The diggers stopped going into the older shaft when it fell. The crab came in from outside, and what they know of it is its track on the salt."
+    },
+    {
+     "id": "shore-crabs",
+     "what": "mudcrabs",
+     "where": "the lake shore 120 metres north-west of the yard",
+     "unseen": true,
+     "reasoning": "Nobody at the mine works by the lake."
+    }
+   ]
+  },
+  "room_names": {
+   "Hut": {
+    "name": "Overseer's Hut",
+    "why": "what the building is to a player: the overseer lives and keeps his key in it"
+   },
+   "PanHouse": {
+    "name": "Coldbrine Pan-House",
+    "why": "where the brine is boiled; two hands sleep over it"
+   },
+   "Shed": {
+    "name": "Diggers' Shed",
+    "why": "six diggers of six families are locked in it, so it is no one's house"
+   }
+  },
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "mine-28-m65.E89QCJ4F3GY5Z990HVF1GZX026",
+     "mine-28-m65.COOKPOT"
+    ],
+    "why": "the cooking pot hangs from the fire's own bar by its two hangers, so it lies inside the box of the frame, over its flame"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "mine-28-m65.M5WCJDB621DY89CRKH47DXGWCB"
+    ],
+    "why": "looked at from the step before it, 25 December: the hollow's rock floor runs clear to the dark mouth, measured at 77 under the leaf against its sill at 78; the sample over the sill lies 48 units behind the leaf, inside the hollow's own rock",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/mine-28-m65/6986384cc90ad5f8.png"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "mine-28-m65.crime",
+   "kind": "crime",
+   "name": "Coldbrine Mine",
+   "jail": null,
+   "law": "none",
+   "law_why": "no one keeps law: no guards here (Argonian law, no cell: the overseer of House Ulvarys)",
+   "owing": null
+  },
+  {
+   "id": "mine-28-m65.guard",
+   "kind": "guard",
+   "crime": "mine-28-m65.crime"
+  },
+  {
+   "id": "mine-28-m65.town",
+   "kind": "town",
+   "crime": "mine-28-m65.crime"
+  }
+ ],
+ "agent_saves_applied": [
+  "agent-20261225T062713",
+  "agent-20261225T065257",
+  "agent-20261225T070839",
+  "agent-20261225T072954",
+  "agent-20261225T075821",
+  "agent-20261225T112952",
+  "agent-20261225T113011",
+  "agent-20261225T124914",
+  "agent-20261225T132131",
+  "agent-20261225T143908",
+  "agent-20261225T152151",
+  "agent-20261225T152302",
+  "agent-20261225T160429",
+  "agent-20261225T185330",
+  "agent-20261225T190237",
+  "agent-20261225T191915",
+  "agent-20261225T201055"
+ ],
+ "lights": {
+  "added": []
+ },
+ "ground": {
+  "sha": "972a1bcd7100d1727de1f01cfde98f06d0d9146442f67d9ebf37bbc930cebe61"
+ }
+}

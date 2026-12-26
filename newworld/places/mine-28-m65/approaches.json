@@ -1,0 +1,49 @@
+{
+ "idea": "The road from Thorn comes over the rise and the slope below it is a stair of coloured water, green at the top, red in the middle and white at the foot, with smoke going up behind it.",
+ "heart": [
+  201746.6,
+  148129.0
+ ],
+ "landmarks": [
+  {
+   "id": "pans",
+   "name": "the seven coloured pans",
+   "refs": [
+    "mine-28-m65.0SVSXHWB89V2MVFTCJRXX2TE68",
+    "mine-28-m65.B58CH1JAZVR8WGRGDTS4ER2AQT",
+    "mine-28-m65.C8C9WR0BJRSZYPTMEEZK6G2ENP"
+   ]
+  },
+  {
+   "id": "headframe",
+   "name": "the headframe over the shaft",
+   "refs": [
+    "mine-28-m65.Q4JZFBBAW9FFHKDWD45TECNW11"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "north",
+   "name": "the road from Thorn",
+   "kind": "road",
+   "threshold": [
+    203802.0,
+    150354.4
+   ],
+   "landmark": "pans",
+   "why": "the road that main quest 7 sends the player down; the pans are on its west side"
+  },
+  {
+   "id": "south",
+   "name": "the road from Marshgate Watch",
+   "kind": "road",
+   "threshold": [
+    203312.0,
+    148674.0
+   ],
+   "landmark": "headframe",
+   "why": "the way back from Ysan, out of the gap in the hedge"
+  }
+ ]
+}

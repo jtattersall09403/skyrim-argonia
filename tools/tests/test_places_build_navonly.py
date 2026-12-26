@@ -9,7 +9,8 @@ def _plan():
     return {"place_id": "g", "world": {}, "cells": [], "ltex": {}, "land": [{"x": 1, "y": 1}], "stats": {},
             "navmesh": {"masters": [], "self": "x", "navi": "n", "group": {},
                         "navm": [{"space": "exterior", "cell": [1, 1]}, {"space": "Hall", "cell": None}]},
-            "refs": [{"id": "d", "fk": "P:1", "space": "exterior", "kind": "door", "base": "P:9", "teleport": {"to": "P:2"}},
+            "refs": [{"id": "d", "fk": "P:1", "space": "exterior", "kind": "door", "base": "P:9", "teleport": {"to": "P:2"},
+                      "lock": {"level": 25, "key": "P:7"}},
                      {"id": "i", "fk": "P:2", "space": "Hall", "kind": "door", "base": "P:9", "teleport": {"to": "P:1"}},
                      {"id": "rock", "fk": "P:3", "space": "exterior", "kind": "static", "base": "P:8"}],
             "own": [{"fk": "P:9", "kind": "modeldoor"}, {"fk": "P:8", "kind": "static"}],
@@ -22,7 +23,7 @@ def test_a_member_not_named_is_cut_to_its_seams_and_cut_once(tmp_path):
     src.write_text(json.dumps(_plan()))
     got = json.loads(open(B.navmesh_only_shard(tmp_path, src)).read())
     assert [n["space"] for n in got["navmesh"]["navm"]] == ["exterior"] and got["land"] == [{"x": 1, "y": 1}]
-    assert [r["id"] for r in got["refs"]] == ["d"] and "teleport" not in got["refs"][0]
+    assert [r["id"] for r in got["refs"]] == ["d"] and not {"teleport", "lock"} & set(got["refs"][0])   # its key is not written
     assert [o["fk"] for o in got["own"]] == ["P:9"]
     assert got["interiors"] == [] and got["clear"] == [] and not {"people", "stock", "boats"} & set(got)
     out = tmp_path / "navonly" / "g" / "plan.json"

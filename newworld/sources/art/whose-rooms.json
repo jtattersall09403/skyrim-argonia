@@ -220,7 +220,7 @@
       "Tapestry02": "Journey to Baan Malur.esp:230F31",
       "Tapestry03": "Journey to Baan Malur.esp:230F32",
       "TapestryRug01": "Journey to Baan Malur.esp:230F44",
-      "TapestryRug02": "Journey to Baan Malur.esp:230F46"
+      "TapestryRug04": "Journey to Baan Malur.esp:230F49"
      }
     },
     {
@@ -1203,7 +1203,7 @@
      "what": "a Dunmer rug or hanging",
      "pieces": {
       "TapestryRug01": "Journey to Baan Malur.esp:230F44",
-      "TapestryRug02": "Journey to Baan Malur.esp:230F46",
+      "TapestryRug04": "Journey to Baan Malur.esp:230F49",
       "Tapestry01": "Journey to Baan Malur.esp:230F23"
      }
     },
@@ -2686,8 +2686,8 @@
      "what": "hung rugs and tapestries",
      "pieces": {
       "TapestryRug01": "Journey to Baan Malur.esp:230F44",
-      "TapestryRug02": "Journey to Baan Malur.esp:230F46",
-      "TapestryRug03": "Journey to Baan Malur.esp:230F48",
+      "TapestryRug04": "Journey to Baan Malur.esp:230F49",
+      "TapestryRug05": "Journey to Baan Malur.esp:230F4A",
       "Tapestry01": "Journey to Baan Malur.esp:230F23",
       "Tapestry02": "Journey to Baan Malur.esp:230F31"
      }

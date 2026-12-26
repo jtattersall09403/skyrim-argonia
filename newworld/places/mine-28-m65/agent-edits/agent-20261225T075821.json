@@ -1,0 +1,782 @@
+{
+ "save_id": "agent-20261225T075821",
+ "place_id": "mine-28-m65",
+ "name": "the overseer's chest is one that opens",
+ "at": "2026-12-25T07:58:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAY2B6A274540PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2B6A274540PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -172.2,
+     133.56,
+     0.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAY2E9397A0EBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2E9397A0EBPLACE",
+    "base": "ArgoniaOwn.esp:0F70A3",
+    "kind": "static",
+    "pos": [
+     -200.76,
+     -24.15,
+     89.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAY71A06BF8BFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY71A06BF8BFPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -190.82,
+     -17.85,
+     111.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40382
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAY87C632B3C9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY87C632B3C9PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     -191.52,
+     -30.45,
+     106.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8457
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAY92853C74E4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY92853C74E4PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -186.24,
+     92.4,
+     108.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.26595
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYB0EEB53D63PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB0EEB53D63PLACE",
+    "base": "ArgoniaOwn.esp:0F707F",
+    "kind": "static",
+    "pos": [
+     -196.64,
+     -34.44,
+     0.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYC7E1DC4C5FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC7E1DC4C5FPLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -179.18,
+     -21.46,
+     57.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90679
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYE526DFED43PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE526DFED43PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -188.33,
+     72.1,
+     106.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.02958
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYE59D6CEB27PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE59D6CEB27PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -189.42,
+     -43.02,
+     109.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.36306
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYEAC4C153CBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEAC4C153CBPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -172.21,
+     13.77,
+     0.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "white salt of the last pan: his share",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYEC7E48361CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEC7E48361CPLACE",
+    "base": "Journey to Baan Malur.esp:318165",
+    "kind": "static",
+    "pos": [
+     -169.38,
+     77.97,
+     0.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a coat with silver buttons, sujamma, his discharge from a better post; the key is on him",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYF1BBA77EA3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1BBA77EA3PLACE",
+    "base": "ArgoniaOwn.esp:0F70A3",
+    "kind": "static",
+    "pos": [
+     -196.87,
+     78.4,
+     89.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Hut",
+   "id": "LAYFC0B89E4DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFC0B89E4DAPLACE",
+    "base": "Journey to Baan Malur.esp:2E4CBE",
+    "kind": "clutter",
+    "pos": [
+     38.51,
+     142.71,
+     93.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEC7E48361CPLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     -172.56,
+     76.29,
+     0.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a coat with silver buttons, sujamma, his discharge from a better post; the key is on him",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEAC4C153CBPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -172.21,
+     11.39,
+     0.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "white salt of the last pan: his share",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B6A274540PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -172.2,
+     136.01,
+     0.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD2B4357A7DPLACE",
+    "base": "Journey to Baan Malur.esp:2E4CBE",
+    "kind": "clutter",
+    "pos": [
+     -193.44,
+     78.41,
+     80.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1BBA77EA3PLACE",
+    "base": "ArgoniaOwn.esp:0F70A3",
+    "kind": "static",
+    "pos": [
+     -200.76,
+     -24.15,
+     89.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2E9397A0EBPLACE",
+    "base": "ArgoniaOwn.esp:0F70A3",
+    "kind": "static",
+    "pos": [
+     38.5,
+     147.97,
+     89.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92853C74E4PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -190.12,
+     -10.15,
+     108.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.26595
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE526DFED43PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -192.22,
+     -30.45,
+     106.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.02958
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAY71A06BF8BFPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     44.8,
+     138.03,
+     111.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.97462
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Hut",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE59D6CEB27PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     19.63,
+     136.63,
+     109.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65067
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Hut",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T07:58:21Z"
+  }
+ ]
+}

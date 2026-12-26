@@ -3,7 +3,7 @@
 **What it is.** A hedge of mangroves on arched roots, 88 m long, planted by House Dres with iron bars between the roots
 so that nobody could leave. The Thorn road goes through its one gap over a humped bridge. Four wardens sent by Fort
 Thornmoth live in a reed house in the branches over the gap; a man could stand upright in the channel under the roots.
-MN07's road passes here, Cardruhn 3 and Brethren 8 use it. The whole design is in [design.md](design.md).
+MN07's road passes here, House Cardruhn 2 and Bramman's Brethren 8 use it. The whole design is in [design.md](design.md).
 
 **How it is made.** Custom kit: kit repository, branch `build/coldbrine-marshgate`, PR 17, `cities/marshgate`, one set of
 scripts with Coldbrine Mine. Models `argonia-marshgate`, with sheets of `argonia-coldbrine`; bases

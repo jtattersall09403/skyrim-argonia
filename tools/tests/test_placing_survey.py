@@ -109,3 +109,15 @@ def test_the_packed_grid_answers_as_a_cube_a_cell_does():
     m = parts_with(lab, 3, np.array([0, 1, 0]), np.array([1, 2, 0]))
     assert m.tolist() == [[False, True, True], [False, False, True]]
     assert (Plan(m).at(np.argwhere(np.ones_like(m))) == m.ravel()).all()
+
+
+def test_a_part_behind_a_shut_door_is_floor_from_the_spot_inside_that_door():
+    """Coldbrine's walled gallery and older shaft: rough floor that nobody reaches from the way in was read as a ledge, and nothing could stand there."""
+    from tools.places.placing.scene import synthetic
+    from tools.places.placing.space import Space
+    shell = np.concatenate([room(8.0, 5.0, h=3.0), box(-0.2, -2.5, 0.0, 0.2, 2.5, 3.0), box(1.4, -2.5, 0.0, 2.6, 2.5, 0.2), box(2.6, -2.5, 0.0, 4.0, 2.5, 0.35)])
+    kinds = []
+    for said in ({}, {"doors": [dict(slot="works/gallery", arrival=[1.0, 0.0, 0.0, 0.0])]}, {"spots": [dict(id="works.6", kind="work", at=[1.0, 0.0, 0.0])]}):
+        sv = Space(synthetic(shell, marks={"arrival": [-3.0, 0.0, 0.0]}, programme=said)).survey
+        kinds.append([s.reached for s in sv.surfaces if s.z < 1.0 and sv.centre(s.ij)[:, 0].min() > 0.0 and s.area > 2.0])
+    assert not any(kinds[0]) and all(k and all(k) for k in kinds[1:]), kinds

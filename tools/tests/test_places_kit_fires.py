@@ -128,3 +128,11 @@ def test_every_bed_the_skill_lists_has_a_flame_and_no_other():
         for width in (lo - .04, hi + .04):
             with pytest.raises(SystemExit):
                 lay(width)
+
+
+def test_a_fire_under_a_pan_it_would_rise_through_burns_as_coals():
+    """Coldbrine's six pans: the flame stood up through the brine; the pans hang half a metre over their trenches."""
+    trench = {"id": "t", "kind": "cook", "at": [0, 0, 0], "width": 0.62, "light": True, "fixture": "x"}
+    base = lambda **k: kit_fires.rows([{**trench, **k}], "mine", "R")[0]["base"]
+    assert base(over=0.52) == kit_fires.KINDS["coals"]["flame"]
+    assert base() == base(over=2.0) == kit_fires.KINDS["cook"]["flame"]

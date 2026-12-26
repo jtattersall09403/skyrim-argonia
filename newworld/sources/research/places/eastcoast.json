@@ -652,6 +652,21 @@
      "aspect": "dangers",
      "text": "Mudcrabs on the lake shore below the slope, the giant one underground, and the dead behind the wall.",
      "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "idea",
+     "text": "Slavers wanted rice from this slope and got salt. Their pans turn green, then red, then white as the water dries, and six people who are locked in at night rake the most beautiful ground on the coast road.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "conflict",
+     "text": "Nine diggers died when the older shaft fell. The overseer, Nevos Ulvarys, walled them in and told his family in Thorn that the shaft was worked out. The brine is running away through that same shaft, so less salt goes to Thorn each month, and he cannot say why without saying what is behind the wall. The diggers know. They want their dead out, and Huzei will not leave without his father.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "arrival",
+     "text": "The road comes down past the pans, green at the top and white at the bottom. Two people are out on the last one with long rakes, small on all that white. The overseer stands by the headframe where the road can see him, and he speaks before anyone can ask him about the marks that cross the salt.",
+     "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
@@ -779,8 +794,8 @@
     ]
    },
    "demographics": {
-    "basis": "planned",
-    "reasoning": "everybody here is asked for by a quest or by the work: six diggers under Owings, two hired hands and the overseer",
+    "basis": "as-built",
+    "reasoning": "Nine beds stand: six in the shed for the diggers, two in the pan-house for the hired hands and the overseer's own. The diggers owe the marsh's own debts of labour, which only its own people take on.",
     "counts": {
      "ArgonianRace": 8,
      "DarkElfRace": 1
@@ -801,7 +816,23 @@
      "radius_m": 25,
      "why": "the yard at the foot of the pans; the pans are cut level into the slope north of it by the kit's own patch. The hedge of Marshgate Watch runs close by on the south-east, and a clear strip lies between the mine's things and the hedge, and the two places are laid out together"
     }
-   ]
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "The party has nobody here. Fort Thornmoth sends a rider for the toll on the salt carts, and he stays for his dinner. He has seen the bar on the outside of the shed, and an Owing is lawful, so he has said nothing.",
+     "people": [],
+     "hooks": "The rider could be asked what he has seen.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1; newworld/sources/people/fort-thornmoth.json, the toll rider"
+    },
+    "toh-reel-ka": {
+     "text": "None here. The nearest Hist is at Thorn, and the overseer lets no tree-minder in to the dead.",
+     "people": [],
+     "hooks": "",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
+    }
+   }
   },
   {
    "id": "outpost-29-m66",

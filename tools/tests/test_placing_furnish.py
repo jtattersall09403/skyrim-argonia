@@ -380,6 +380,15 @@ def test_a_selling_top_reaches_its_slabs_own_edge_and_its_underside_is_no_shelf(
     tops = [p for _, p, slide, into in got if into is None]
     assert {round(p[2], 2) for p in tops} == {0.87}
     assert max(p[0] for p in tops) > 1.0 and min(p[0] for p in tops) < -1.0 and max(p[1] for p in tops) > 0.3
+    # a board the kit built into a wall says its own height, not the floor's
+    room.part = lambda _n: dict(role="top", at=[0.0, 0.0, 0.87], turn=0.0, extent=[2.5, 0.6, 0.7])
+    assert {round(p[2], 2) for _, p, _, _ in furnish.spread(room, "board", much, "t", [("cut", Body.box("cut", 0.13, 0.13, 0.03))])} == {0.87}
+
+
+def test_every_chest_whose_lid_opens_is_known_by_the_words_its_proof_reads():
+    from tools.places.placing import table
+    assert table.lidded("small chest ware:OakChestSmallStore") and table.lidded("strongbox TreasLockbox01")
+    assert not table.lidded("store barrel ware:OakBarrelStore") and not table.lidded("chest of drawers UpperChestofDrawers01")
 
 
 def test_a_place_that_sells_is_seen_as_a_buyer_sees_it():
@@ -663,3 +672,10 @@ def test_a_file_that_answers_as_before_moves_no_rooms_key(monkeypatch):
     was, said = roomkey._code.__wrapped__(), rooms._code
     monkeypatch.setattr(rooms, "_code", lambda f: said(f) + (b"\nQ = 1\n" if f.name == "body.py" else b""))
     assert roomkey._code.__wrapped__() != was
+
+
+def test_the_rim_of_a_boiling_pan_is_no_shelf():
+    """Coldbrine's pan house: cups, garlic and ingots lay in the brine and along the fire trenches, taken for the room's own shelves."""
+    from tools.places.placing.furnish import has_shelves
+    assert has_shelves({"kind": "works"}) and has_shelves({"kind": "home", "shelves": True})
+    assert not has_shelves({"kind": "works", "shelves": False}) and not has_shelves({"kind": "mine"})

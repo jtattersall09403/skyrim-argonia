@@ -26,6 +26,11 @@
 {"place_id":"imperial-ruin-m25-m85","need_seq":0,"need_sign_id":"look","detail":"the only chest in the strongroom, on its plinth at the end of the cellar"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"label","detail":"its door shows Vosh-Leera's House"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"person","detail":"Vosh-Leera heads its household and is home there; Weeltul sends the player back to her house","person_id":"jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33"}
+{"place_id":"mine-28-m65","need_seq":0,"need_sign_id":"look","detail":"a long reed shed with a bar and a lock on the outside of its door, and shackles hung on its post"}
+{"place_id":"mine-28-m65","need_seq":0,"need_sign_id":"person","detail":"Geemal, the hired hand, stands by its door"}
+{"place_id":"mine-28-m65","need_seq":1,"need_sign_id":"look","detail":"a rock hollow with a white-rimmed pool, the thick shell of a mudcrab lying in it, and a line of deep pointed marks that comes down to it over the wall of the white pan"}
+{"place_id":"mine-28-m65","need_seq":2,"need_sign_id":"look","detail":"a wall of new stone with a low door in it, at the end of a gallery whose props are all bent"}
+{"place_id":"mine-28-m65","need_seq":3,"need_sign_id":"look","detail":"a leather satchel beside the bones, the one thing in the gallery that is not white with salt"}
 {"place_id":"outpost-29-m66","need_seq":0,"need_sign_id":"look","detail":"one small locked chest against the back wall of the reed house over the road"}
 {"place_id":"outpost-29-m66","need_seq":0,"need_sign_id":"person","detail":"Tarneeth stands on the bridge in the gap by day, the one warden with a helmet"}
 {"place_id":"outpost-29-m66","need_seq":1,"need_sign_id":"look","detail":"a long bar on a post, standing open, with a basket of fire beside it"}

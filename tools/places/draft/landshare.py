@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 
 FEATHER = "kit-edge"
+# the `why` of rows taken over whole from the kit place that held the cell before: still a kit's ground, under its bound
+MOVED = "another kit place's own ground in a cell this place holds, moved over as it was"
 
 
 def summed(rows: list[dict]) -> dict[tuple[int, int], dict[tuple[int, int], float]]:

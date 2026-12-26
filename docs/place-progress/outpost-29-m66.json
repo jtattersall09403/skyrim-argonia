@@ -52,9 +52,9 @@
    "at": "2026-12-25T12:44:40Z"
   },
   "build": {
-   "pct": 100,
-   "why": "places check 27 of 27 on today's build",
-   "at": "2026-12-25T16:25:34Z"
+   "pct": 96,
+   "why": "26 of 27 whole-check parts green at 22:32Z, the other (three spent rows) cured since; left: one rebuild on today's main",
+   "at": "2026-12-25T23:08:13Z"
   },
   "services": {
    "none": true,
@@ -73,15 +73,20 @@
   },
   "routines": {
    "pct": 100,
-   "why": "four whole days with beds, idle markers stood; the life check 0 faults, 0 warnings",
-   "at": "2026-12-25T16:25:34Z"
+   "why": "29 of 29 spots on the walking mesh the arrival reaches (22:12Z)",
+   "at": "2026-12-25T22:14:39Z"
   },
   "life": {
    "pct": 100,
-   "why": "point sounds stood by the idles tool; the life check at 0",
-   "at": "2026-12-25T16:25:34Z"
+   "why": "0 faults of the life check on today's rows (21:58Z); idle markers in every space",
+   "at": "2026-12-25T21:52:48Z"
+  },
+  "dressing": {
+   "pct": 100,
+   "why": "3 of 3 spaces at Skyrim's figure",
+   "at": "2026-12-26T00:15:58Z"
   }
  },
- "at": "2026-12-25T16:25:34Z",
- "by": "place-drafter-marshgate"
+ "at": "2026-12-26T00:15:58Z",
+ "by": "coldbrine"
 }

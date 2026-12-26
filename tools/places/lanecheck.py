@@ -336,8 +336,9 @@ def close_mains(pid: str, state: Path | None = None) -> None:
 
 
 def cure_mains(pid: str, judged: set[str], ids: set[str], found: list[str], state: Path | None = None) -> int:
-    """main's findings of the place that this lane check judged again and no longer finds are cured: a finding naming
-    a row the branch changed, of a rule that ran, absent from what it found now. Returns how many."""
+    """main's findings of the place that this lane check judged again and no longer finds are cured: a finding of a rule
+    that ran, absent from what it found now, and, for a rule run over the changed rows alone (NARROWED), naming one of
+    them. Returns how many."""
     state = state or STATE
     led = state / MAINS
     if not led.exists():
@@ -358,8 +359,8 @@ def cure_mains(pid: str, judged: set[str], ids: set[str], found: list[str], stat
             open_.pop(norm(r["finding"]), None)
         else:
             open_[norm(r["finding"])] = r
-    gone = [r for k, r in open_.items() if k not in now and (ids & set(named.findall(r["finding"])) or r.get("rule") in ("stock", "build", "whole"))
-            and r.get("rule", rule_of(r["finding"])) in judged]
+    gone = [r for k, r in open_.items() if k not in now and (rule := r.get("rule", rule_of(r["finding"]))) in judged
+            and (rule not in NARROWED or ids & set(named.findall(r["finding"])))]
     with led.open("a") as fh:
         for r in gone:
             fh.write(json.dumps({"place": pid, "kind": "cured", "finding": r["finding"],
@@ -376,6 +377,10 @@ def rule_of(finding: str) -> str:
 def room_spaces(files: list[str]) -> set[str]:
     """The rooms whose own files this branch changed: the rooms the `rooms` rule judges."""
     return {f.split("/")[1] for f in files if f.startswith("spaces/") and f.count("/") >= 2 and f.split("/")[1] != "exterior"}
+
+
+# the rules a lane check runs over the changed rows or their spaces alone; every other rule reads the whole place
+NARROWED = ("rooms", "doors", "floating", "ways", "signs", "seat")
 
 
 def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str] | None = None) -> dict:

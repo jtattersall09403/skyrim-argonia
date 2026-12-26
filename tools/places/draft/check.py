@@ -684,9 +684,11 @@ def _nordic(C):
     """7. Nothing Nordic among what we add from elsewhere (the source place's own pieces are accepted as they come:
     io.place_bases), and no levelled base placed."""
     bad = []
-    review = io.nordic_review()
+    review, barred = io.nordic_review(), io.barred()
     for r in C.refs:
         b = C.bases.get(r["base"]) or {}
+        if r["base"] in barred:
+            bad.append(f"{r['id']} places {r['base']}, which no place may carry: {barred[r['base']]['why']}; place {barred[r['base']]['instead']} instead")
         why = added_nordic(r["base"], b, review)
         if why:
             bad.append(f"{r['id']} places a Nordic base {r['base']}{why}")

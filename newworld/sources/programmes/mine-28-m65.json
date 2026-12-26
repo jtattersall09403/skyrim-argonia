@@ -1,0 +1,398 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "mine-28-m65",
+ "title": "Coldbrine Mine",
+ "read_at": {
+  "exterior": "ad51bcdc"
+ },
+ "who": [
+  "Six Argonian diggers work off Owings that House Ulvarys of Thorn bought. They are locked in a shed at night.",
+  "A Dunmer overseer and two hired hands, both Argonians, run the works for the house."
+ ],
+ "rule": [
+  "The overseer, for House Ulvarys. The house has no seat and no officer here but him.",
+  "The law is the Argonian one: no jail. What a wrongdoer owes is worked off in the pans."
+ ],
+ "soft": [
+  "The number of people.",
+  "The radius."
+ ],
+ "day": [
+  [
+   "Night",
+   "the diggers in the barred shed, the overseer in his hut, the hands in the loft over the warm end of the pan-house"
+  ],
+  [
+   "Morning",
+   "the bar comes off; two go to the pans, one to the walls, two down the shaft, one to the fires"
+  ],
+  [
+   "Evening",
+   "everybody eats at the fire between the shed and the pan-house, the overseer at his own table"
+  ]
+ ],
+ "forbidden": [
+  "A ledger, a roll or a tally on show.",
+  "A banner or a sign of ours.",
+  "Anything that attacks within 60 metres of where people work.",
+  "Anything Nordic."
+ ],
+ "needs": [
+  {
+   "id": "road",
+   "kind": "quest",
+   "what": "Main quest 7: the road from Thorn to Ysan goes past the foot of the pans",
+   "must": [
+    "the road clear for its whole width"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn07.yaml, the way to Ysan",
+   "gives": []
+  },
+  {
+   "id": "salt-shed",
+   "kind": "quest",
+   "what": "Chainbreakers 1: the overseer at the headframe, the six diggers behind a Novice lock, and Huzei's father's bones in the crab's burrow",
+   "must": [
+    "the overseer by the headframe by day and in his hut at night",
+    "the shed's lock Novice, its key in the hut and on the overseer",
+    "the older shaft's mouth open",
+    "the crab and the bones in the burrow"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior",
+    "Hut",
+    "Shed",
+    "Mine"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md, 1. The Salt Shed",
+   "gives": [
+    "mine-28-m65/0",
+    "mine-28-m65/1"
+   ]
+  },
+  {
+   "id": "gallery",
+   "kind": "quest",
+   "what": "Sisei-Xul 3 and House Cardruhn 1: the walled gallery behind an easy lock, the crab's hole into it, and Neeja's spot in the hollow",
+   "must": [
+    "the gallery's door locked, Novice, its key on the overseer",
+    "8 by 8 metres of clear floor",
+    "the hole from the hollow open",
+    "the dead digger's satchel by the sixth of the nine"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior",
+    "Mine"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "story/design/quests/lines/sisei-xul.md, 3. The Walled Gallery; house-cardruhn.md, 1. The Demonstration",
+   "gives": []
+  },
+  {
+   "id": "salt",
+   "kind": "reward",
+   "what": "salt to take and iron to mine",
+   "must": [
+    "salt piles on the last pan and at the working face",
+    "two iron veins in the older shaft"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior",
+    "Mine"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:mine-28-m65/2",
+   "gives": [
+    "mine-28-m65/2",
+    "mine-28-m65/3"
+   ]
+  },
+  {
+   "id": "shore",
+   "kind": "reward",
+   "what": "mudcrabs on the lake shore, with the strongbox of a drowned salt cart",
+   "must": [
+    "60 metres or more from where people work",
+    "the strongbox beside the crabs"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:mine-28-m65/4",
+   "gives": [
+    "mine-28-m65/4",
+    "mine-28-m65/5"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "nevos",
+   "name": "Nevos Ulvarys",
+   "role": "overseer of the salt works for House Ulvarys",
+   "race": "Dunmer",
+   "sleeps": [
+    "Hut"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "by the headframe by day, at his table in the evening",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "geemal",
+   "name": "Geemal",
+   "role": "hired hand at the salt works, who guards the shed",
+   "race": "Argonian",
+   "sleeps": [
+    "PanHouse"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "by the shed and the yard, and puts up the bar at night",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "silum",
+   "name": "Silum",
+   "role": "hired hand at the salt works, who loads the cart",
+   "race": "Argonian",
+   "sleeps": [
+    "PanHouse"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the casks and the cart",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "huzei",
+   "name": "Huzei",
+   "role": "salt digger, born into an Owing",
+   "race": "Argonian",
+   "sleeps": [
+    "Shed"
+   ],
+   "works": [
+    "Mine"
+   ],
+   "day": "at the working face",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "ooja",
+   "name": "Ooja",
+   "role": "salt digger, who cooks for the shed",
+   "race": "Argonian",
+   "sleeps": [
+    "Shed"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the fire between the shed and the pan-house",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "tameesh",
+   "name": "Tameesh",
+   "role": "salt digger, who boils the pans",
+   "race": "Argonian",
+   "sleeps": [
+    "Shed"
+   ],
+   "works": [
+    "PanHouse"
+   ],
+   "day": "at the boiling pans",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "weelum",
+   "name": "Weelum",
+   "role": "salt digger, who works the face",
+   "race": "Argonian",
+   "sleeps": [
+    "Shed"
+   ],
+   "works": [
+    "Mine"
+   ],
+   "day": "at the shaft landing, filling buckets",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "peemat",
+   "name": "Peemat",
+   "role": "salt digger, who rakes the white pan",
+   "race": "Argonian",
+   "sleeps": [
+    "Shed"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "raking the white pan",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  },
+  {
+   "id": "hajei",
+   "name": "Hajei",
+   "role": "salt digger, who stops the walls of the pans with clay",
+   "race": "Argonian",
+   "sleeps": [
+    "Shed"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "on the walls of the pans with clay",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/mine-28-m65.json",
+   "count": 1
+  }
+ ],
+ "sites": [
+  "mine-28-m65"
+ ],
+ "rooms": [
+  {
+   "room": "Hut",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "where the overseer sleeps, and that the key to the shed's lock is on him"
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked chest, with an unsent letter to Thorn that says what is behind the wall"
+    }
+   ],
+   "errand": "he has written to Thorn three times about the lost brine and sent none of the letters",
+   "beds": 1
+  },
+  {
+   "room": "PanHouse",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the second hand's locked chest in the loft"
+    },
+    {
+     "kind": "harvest-common",
+     "what": "fine salt in the casks by the door"
+    },
+    {
+     "kind": "knowledge",
+     "what": "what the marks on the white pan are as wide as"
+    }
+   ],
+   "errand": "Silum wants to know where the marks go before she drives the cart that way again",
+   "beds": 2
+  },
+  {
+   "room": "Shed",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "who the six people behind the lock are and why they are kept there"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the names of the nine, from the man who says them every night"
+    }
+   ],
+   "errand": "Weelum wants somebody to say the nine names on the far side of the wall",
+   "beds": 6
+  },
+  {
+   "room": "Mine",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "boss-chest",
+     "what": "the sealed chest at the end of the walled gallery",
+     "seq": 0
+    },
+    {
+     "kind": "combat-boss",
+     "what": "the old giant mudcrab in its burrow",
+     "seq": 1
+    },
+    {
+     "kind": "ore-vein",
+     "what": "iron in two places in the older shaft",
+     "seq": 3
+    },
+    {
+     "kind": "harvest-common",
+     "what": "salt at the working face",
+     "seq": 2
+    }
+   ],
+   "errand": "",
+   "beds": 0
+  }
+ ]
+}

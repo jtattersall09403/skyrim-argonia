@@ -128,6 +128,16 @@ def test_a_finding_of_mains_the_lane_check_no_longer_finds_is_cured(tmp_path):
     assert L.record_mains("p", ["way p.W: p.X stands in the walk"], "c2", st, rule="ways") == 1
 
 
+def test_a_whole_place_rule_cures_what_it_no_longer_finds(tmp_path):
+    """The promises rule reads every promise: Nenria's looter stayed owed for hours after his bones lay in the hall."""
+    st = tmp_path / "state"
+    st.mkdir()
+    L.record_mains("p", ["promise a8 (a dead looter): open: no row holds a body"], "c1", st, rule="promises")
+    L.record_mains("p", ["way p.W: p.X stands in the walk"], "c1", st, rule="ways")
+    assert L.cure_mains("p", {"promises", "ways"}, set(), [], st) == 1   # the walk's row was not judged again
+    assert "p.X" in L.mains_owed(st)[0]
+
+
 def test_seat_stamp_reaches_nothing(tmp_path):
     """seat's ground sha in place.json is bookkeeping: it never sends a land change to every rule (Gideon, 1,792 s)."""
     r = _repo(tmp_path)

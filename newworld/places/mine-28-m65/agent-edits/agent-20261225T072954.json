@@ -1,0 +1,1033 @@
+{
+ "save_id": "agent-20261225T072954",
+ "place_id": "mine-28-m65",
+ "name": "the salt works' rooms furnished by relation from the kit's own authoring",
+ "at": "2026-12-25T07:29:54Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEAE67A52E4PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -249.9,
+     78.47,
+     9.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "by the wall, where the reed lets the wind in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDFB1030A8DPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -143.5,
+     93.17,
+     6.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the youngest's",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY165DED8638PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -39.2,
+     95.27,
+     7.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one who sings, softly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1708D2F102PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     52.5,
+     95.27,
+     6.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "this one has slept here longest",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA964172F74PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     150.5,
+     93.17,
+     6.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "under the drip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E641BD769PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     241.5,
+     95.27,
+     7.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "nearest the lock",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4B37274AF4PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -265.96,
+     -145.55,
+     -1.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one jar for six, filled at dusk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB5D9519BD1PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     264.6,
+     -143.5,
+     18.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "everything that all of them own",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEF47647BD6PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     264.61,
+     -103.86,
+     -0.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "chaff, for whose mat has gone thin",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0303A9DFACPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -143.41,
+     -145.58,
+     -0.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "made from a broken crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5F7ACE07B6PLACE",
+    "base": "ArgoniaOwn.esp:0F0056",
+    "kind": "static",
+    "pos": [
+     -285.67,
+     95.33,
+     90.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "six colours of thread, pulled out of six shirts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY786AC87511PLACE",
+    "base": "Valenwood.esp:227525",
+    "kind": "clutter",
+    "pos": [
+     -265.61,
+     -66.69,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY01CE83D98BPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     220.54,
+     -142.92,
+     -0.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5C6677A230PLACE",
+    "base": "SolsthDungeonPack.esp:165CD5",
+    "kind": "clutter",
+    "pos": [
+     -181.73,
+     -151.57,
+     -0.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3033541507PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     176.09,
+     -151.65,
+     -1.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY036C6450BDPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -180.43,
+     -151.6,
+     -0.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD580DD2383PLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     -47.62,
+     -157.31,
+     -0.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.44049
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bucket, and the bowls: they are rinsed and put back by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4D08489875PLACE",
+    "base": "Skyrim.esm:012FDF",
+    "kind": "clutter",
+    "pos": [
+     -76.35,
+     -142.79,
+     -1.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.22374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bucket, and the bowls: they are rinsed and put back by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY027D94D4F7PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -103.3,
+     -154.72,
+     -0.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.98833
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bucket, and the bowls: they are rinsed and put back by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB96F9A524CPLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     -49.4,
+     -137.77,
+     -1.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.39379
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bucket, and the bowls: they are rinsed and put back by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB9D8517345PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -192.14,
+     146.41,
+     -1.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.24968
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY99FA7D813DPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     194.24,
+     63.6,
+     22.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00024
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5BE1058BFBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     219.14,
+     -135.2,
+     67.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.47694
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY50D7B04727PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     212.84,
+     -138.0,
+     71.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.83521
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0701C28655PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     224.04,
+     -145.7,
+     67.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY81F9FFECAAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     228.24,
+     -138.0,
+     67.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62739
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9A96C991C7PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     212.84,
+     -149.9,
+     71.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2002BC5FEEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     194.49,
+     63.07,
+     6.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.0883
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY94DFBBBDF4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     195.47,
+     53.05,
+     23.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.52343
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBB64F72DC4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     187.41,
+     73.97,
+     23.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.79609
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Shed",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1AB7AC350BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     195.15,
+     67.04,
+     8.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9231
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Shed",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T07:29:54Z"
+  }
+ ]
+}

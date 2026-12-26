@@ -15,6 +15,8 @@ front, tops, seats and beds) and `kits/core/furnish/held.json` (every loose thin
 The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
 there, and the run lays those first. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
+A rug, a hanging, a banner or any other patterned piece is first seen flat on and large, each of its makes for itself, and its pattern read: one that shows a sign
+of our own world (a hooked cross, a flag, lettering) gets its row in `newworld/places/barred_pieces.jsonl` with the clean piece that stands in for it, and the draft check refuses it everywhere.
 
 **Writing it.**
 
@@ -74,7 +76,9 @@ faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in a
   tread are neither), a counter set out for the buyer and the shelves behind it filled from the seller's own list
   (`shelving.py`, `trades.json`), where the builder's rows left them bare. Each thing goes to the nearest spot where its
   own shape clears the frame, the arch, the grille and its neighbours; a pigeonhole has one ware, and the holes share the
-  shop's wares out between them. The seller's own rooms over the shop are a home's, not a shop's;
+  shop's wares out between them. The seller's own rooms over the shop are a home's, not a shop's. A room whose level
+  ledges are the thing worked at (a boiling pan's rim, a forge's lip) says `"shelves": false` in its furnish.json, and
+  nothing is laid along them;
 - whose room it is: up to three of its owner's signature things on the tops nearest the door
   (`newworld/sources/art/whose-rooms.json`, the row's `whose`);
 - how a thing is held, by how it was made to be used. A piece modelled hanging goes only on what it hangs from: a

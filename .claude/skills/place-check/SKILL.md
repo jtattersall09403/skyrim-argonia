@@ -185,7 +185,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     committed files first, since a cell two places both change stops every place's write once on main. `make land` judges
     what the branch changed (`python -m tools.places.draft.whole <place_id>` asks the same): a line that starts `main's:` is
     a finding main has too, or a neighbour whose own build fails on main: leave it to its owner and land. `build failed: its
-    neighbour <place>` is this branch's rows breaking that neighbour: mend them. `make land` also asks the build's own
+    neighbour <place>` is this branch's rows breaking that neighbour: mend them. A broken link written by a neighbour's own
+    record is printed as `written by another place's records` and never counts against this place. `make land` also asks the build's own
     questions of a changed place's stock (`python -m tools.places.stock.rules --stops origin/main <place_id>`, seconds): each
     row's owner is one the build knows, and its chest stands there and opens. Ask it before landing whenever a chest, a table
     laid with goods, a person or a stock row changed.

@@ -364,11 +364,13 @@ DOOR_BURIED = 120.0   # the deepest the makers bury a door's foot under the grou
 
 
 def door_report(p, ground, pieces, boxes) -> dict:
-    """The ground where one comes out of the door (its arrival point, else 100 units each way along its model y)."""
+    """The ground where one comes out of the door: its arrival point, else 100 units each way along its model y. A door at the
+    foot of a stair has its arrival at the stair's head: the floor 100 units out from it on the arrival's side is asked too."""
     sill = shape.posed(p).low()
     arr = (p.get("door") or {}).get("arrival")
-    pts = [arr[:2]] if arr else [[float(v) for v in (np.asarray(p["m"], float) @ np.array([0, s, p["lo"][2], 1.0]))[:2]]
-                                 for s in (-100.0, 100.0)]
+    pts = [[float(v) for v in (np.asarray(p["m"], float) @ np.array([0, s, p["lo"][2], 1.0]))[:2]] for s in (-100.0, 100.0)]
+    if arr:
+        pts = [arr[:2], min(pts, key=lambda q: (q[0] - arr[0]) ** 2 + (q[1] - arr[1]) ** 2)]
     best = None
     for x, y in pts:
         g = ground.height(x, y)

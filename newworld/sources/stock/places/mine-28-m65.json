@@ -1,0 +1,937 @@
+{
+ "place_id": "mine-28-m65",
+ "about": "Coldbrine Mine's stock (place-stock skill), read against the place's record of 25 December 2026: nine people's possessions, the overseer's chest, the two hands' chests, the sealed chest in the walled gallery and the strongbox of a drowned salt cart.",
+ "facts": {
+  "wealth": "P2",
+  "ceiling": "T2",
+  "open": "T1",
+  "danger": "D2",
+  "why": "place_wealth: P2 Modest, score 39, ceiling T2 (friendly: its people's own goods); reward band D2",
+  "mix_why": "the overseer has Morrowind goods from his family in Thorn; the hands buy theirs in the city; the diggers have what they stand in"
+ },
+ "goods": [
+  {
+   "good": "salt",
+   "relation": "makes",
+   "why": "brine dried in seven pans and boiled in six more",
+   "cites": [
+    "place_note:mine-28-m65/economy"
+   ]
+  },
+  {
+   "good": "saltrice",
+   "relation": "needs",
+   "why": "saltrice comes back on the salt cart",
+   "cites": [
+    "place_note:mine-28-m65/economy"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "LAYC0C35B13C5PLACE",
+   "space": "Mine",
+   "kind": "chest",
+   "lock": "Adept",
+   "security": "S3",
+   "tier": "T2",
+   "gold": 180,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 1,
+     "why": "healing potions laid by for the diggers in the older shaft"
+    },
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 2,
+     "why": "silver bars: what House Dres's overseers paid for guards with"
+    },
+    {
+     "item": "Skyrim.esm:02E4E2",
+     "count": 2,
+     "why": "petty soul gems"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082F",
+     "count": 1,
+     "why": "an Argonian trident, taken from a digger who came with it"
+    }
+   ],
+   "why": "the sealed chest at the end of the walled gallery (give 0): what the first overseers locked away, crusted over with salt; nobody's",
+   "cites": [
+    "place_give:mine-28-m65/0"
+   ]
+  },
+  {
+   "ref": "LAYEC7E48361CPLACE",
+   "space": "Hut",
+   "kind": "chest",
+   "lock": "Apprentice",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 60,
+   "items": [
+    {
+     "item": "Skyrim.esm:086993",
+     "count": 1,
+     "why": "boots for the city, kept for the day that he is called back to it"
+    },
+    {
+     "item": "Dragonborn.esm:0207E6",
+     "count": 2,
+     "why": "sujamma, from home"
+    }
+   ],
+   "why": "the overseer's own chest, with the letter to Thorn that he has not sent",
+   "cites": [
+    "place_note:mine-28-m65/present"
+   ],
+   "owner_person": "mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1",
+   "key": {
+    "name": "Overseer's Chest Key",
+    "person": "mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1",
+    "why": "he locks away what he has written and carries the key"
+   }
+  },
+  {
+   "ref": "LAY0E5F1A04A0PLACE",
+   "space": "PanHouse",
+   "kind": "chest",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 12,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "why": "a clean shirt"
+    },
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "why": "a flint knife"
+    }
+   ],
+   "why": "Geemal's chest in the loft: a clean shirt, a knife and his wages",
+   "cites": [
+    "place_note:mine-28-m65/people"
+   ],
+   "owner_person": "mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+  },
+  {
+   "ref": "LAYE1E82FFC05PLACE",
+   "space": "PanHouse",
+   "kind": "chest",
+   "lock": "Apprentice",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 38,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "a healing draught for the road"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 1,
+     "why": "lockpicks, which she says that she found on the road"
+    }
+   ],
+   "why": "Silum's chest in the loft, locked against the other one",
+   "cites": [
+    "place_note:mine-28-m65/people"
+   ],
+   "owner_person": "mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC",
+   "key": {
+    "name": "Silum's Key",
+    "person": "mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC",
+    "why": "her chest, her key"
+   }
+  },
+  {
+   "ref": "mine-28-m65.CARTBOXPLACE",
+   "space": "exterior",
+   "kind": "strongbox",
+   "lock": "Adept",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 170,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 2,
+     "why": "healing potions for the road"
+    },
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 1,
+     "why": "a silver bar, part of the price of a load of salt"
+    },
+    {
+     "item": "Skyrim.esm:065A64",
+     "count": 1,
+     "why": "a cure for poison"
+    }
+   ],
+   "why": "the strongbox of the salt cart that went into the lake (give 5), at the band of the mudcrabs beside it (D3, T3); nobody has come back for it",
+   "cites": [
+    "place_give:mine-28-m65/5",
+    "place_encounter:mine-28-m65/4"
+   ]
+  },
+  {
+   "ref": "LAY01CE83D98BPLACE",
+   "space": "Shed",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P"
+   ]
+  },
+  {
+   "ref": "LAY1A674B4388PLACE",
+   "space": "Hut",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 2,
+     "why": "wood for the next burning"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Hut",
+   "why": "ash from home. He says that it is an uncle: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1"
+   ]
+  },
+  {
+   "ref": "LAY1150CAE3C3PLACE",
+   "space": "Mine",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "lamp oil, let down on the rope: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P"
+   ]
+  },
+  {
+   "ref": "LAY61AD34DBFEPLACE",
+   "space": "Mine",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "fine crystals, kept apart from the rest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P"
+   ]
+  },
+  {
+   "ref": "LAY9D78C75B3DPLACE",
+   "space": "Mine",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "what nine people had to drink, and it is dry: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P"
+   ]
+  },
+  {
+   "ref": "LAYA27E5CD5A5PLACE",
+   "space": "Mine",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "nails and wedges for the props, gone to rust: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P"
+   ]
+  },
+  {
+   "ref": "mine-28-m65.SATCHELPLACE",
+   "space": "Mine",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "a dead digger's satchel, by the sixth of the nine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P"
+   ]
+  },
+  {
+   "ref": "LAY601862C889PLACE",
+   "space": "PanHouse",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "grey salt, for fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  },
+  {
+   "ref": "LAYC58291E779PLACE",
+   "space": "PanHouse",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "empty: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  },
+  {
+   "ref": "LAYE823001C66PLACE",
+   "space": "PanHouse",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "fine white salt, for a table: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  },
+  {
+   "ref": "LAY0DAA0E76ABPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "their water, outside the door and not inside: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  },
+  {
+   "ref": "LAY2F9CB16D76PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "mine-28-m65.town",
+   "why": "it came down on the tide, and it is a table now: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY39AE091CA4PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "mine-28-m65.town",
+   "why": "rain: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY68E77941CEPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "mine-28-m65.town",
+   "why": "sweet water, for whoever works this end: the well's is not to be drunk: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY7D90EA8756PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "roots in sand. Its head is the only table they have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.V5JA8KRD3TQX7MNW2HBC9EYP4Z"
+   ]
+  },
+  {
+   "ref": "LAYA61863D1AEPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "white salt, headed up for the road: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC"
+   ]
+  },
+  {
+   "ref": "LAYDE168A3C57PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "mine-28-m65.household.Shed",
+   "why": "water to drink, with the whole pan white round it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.P6TB1RYV4HNK9XWM3DQJ7CEZ5S"
+   ]
+  },
+  {
+   "ref": "LAYECCB62A8EFPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "mine-28-m65.town",
+   "why": "empty, and white inside: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA5BDD0F82CPLACE",
+   "space": "PanHouse",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "the bitter water that runs off the salt is caught in it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  },
+  {
+   "ref": "LAYA89D70F2BFPLACE",
+   "space": "PanHouse",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  },
+  {
+   "ref": "LAYB401DF403BPLACE",
+   "space": "PanHouse",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "mine-28-m65.household.PanHouse",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
+   ]
+  }
+ ],
+ "loose": [
+  {
+   "id": "mine-28-m65.PICKPLACE",
+   "space": "Mine",
+   "item": "Skyrim.esm:0E3C16",
+   "count": 1,
+   "owner_faction": "mine-28-m65.town",
+   "why": "a pickaxe laid down at the way in to the face"
+  },
+  {
+   "id": "LAY2BDA49E366PLACE",
+   "space": "exterior",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "mine-28-m65.town",
+   "why": "laid out by the furnishing run: with jar"
+  },
+  {
+   "id": "LAY2E1E84CF63PLACE",
+   "space": "exterior",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "mine-28-m65.town",
+   "why": "laid out by the furnishing run: with jar"
+  }
+ ],
+ "possessions": [
+  {
+   "person": "mine-28-m65.N4VS7KQ2XHD9WTR3MZ8BYC6EJ1",
+   "items": [
+    {
+     "item": "Skyrim.esm:086991",
+     "count": 1,
+     "worn": true,
+     "why": "fine clothes gone stiff with salt: he dresses for the counting-house that would not have him"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "plain boots, for a wet yard"
+    },
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "a plain short sword of the kind Thorn's Dunmer carry: the house has given him nothing better"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Nevos Ulvarys: overseer, W3; best tier T2"
+  },
+  {
+   "person": "mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "worn": true,
+     "why": "plain woven clothes, the dress of the pans"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "sandals"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000807",
+     "count": 1,
+     "worn": true,
+     "why": "a short bone sword (T1), for a guard who has never used it"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Geemal: hired hand who bars the shed, W2; best tier T1"
+  },
+  {
+   "person": "mine-28-m65.S3LX9TJ6BVE2KMW8DNRQ5HY0PC",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "a purple tunic, bought in Thorn"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "boots for the cart's step"
+    },
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": false,
+     "why": "a flint knife for the sacks' cords"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Silum: hired hand who drives the cart, W2; best tier T1"
+  },
+  {
+   "person": "mine-28-m65.H7ZQ4WNE1MXK8RTD5CVB3JYG9P",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "plain woven clothes, the dress of the pans"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 1,
+     "worn": false,
+     "why": "the pickaxe that he cuts the face with"
+    }
+   ],
+   "why": "Huzei: digger, W1; he has nothing but his pick"
+  },
+  {
+   "person": "mine-28-m65.V5JA8KRD3TQX7MNW2HBC9EYP4Z",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "plain woven clothes, the dress of the pans"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "sandals"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": false,
+     "why": "a bone kitchen knife (T1)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Ooja: digger who cooks, W1; best tier T1"
+  },
+  {
+   "person": "mine-28-m65.T2MH6XBQ9WKN4DRV8JYC1EZG7S",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "a short brown tunic: it is hot over the pans"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 1,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Tameesh: digger who boils the pans, W1"
+  },
+  {
+   "person": "mine-28-m65.W9KN3HDM7PXR5TBV2QCJ8YEA4G",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "plain woven clothes, the dress of the pans"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "a leather hat, against the drip"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 1,
+     "worn": false,
+     "why": "his old pickaxe"
+    }
+   ],
+   "why": "Weelum: digger, W1"
+  },
+  {
+   "person": "mine-28-m65.P6TB1RYV4HNK9XWM3DQJ7CEZ5S",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:086678",
+     "count": 1,
+     "worn": true,
+     "why": "her sister's green tunic: she came with it on and the overseer has never asked"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold"
+    }
+   ],
+   "why": "Peemat: digger who rakes the white pan, W1"
+  },
+  {
+   "person": "mine-28-m65.J1HE5VNX8CKQ2MTD6RBW4YPZ9G",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "rough boots, for the clay"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "plain woven clothes, the dress of the pans"
+    }
+   ],
+   "why": "Hajei: digger who stops the walls, W1"
+  }
+ ],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "container",
+   "ref": "LAYC0C35B13C5PLACE",
+   "status": "delivered",
+   "why": "the sealed chest at the end of the walled gallery"
+  },
+  {
+   "give_seq": 1,
+   "by": "record",
+   "status": "delivered",
+   "why": "foes.jsonl: the old giant mudcrab in its burrow, at one fixed level"
+  },
+  {
+   "give_seq": 2,
+   "by": "ref",
+   "ref": "mine-28-m65.SALTPAN1PLACE",
+   "status": "delivered",
+   "why": "salt piles to pick up on the white pan and at the working face"
+  },
+  {
+   "give_seq": 3,
+   "by": "ref",
+   "ref": "mine-28-m65.IRONVEIN1PLACE",
+   "status": "delivered",
+   "why": "two iron veins in the older shaft"
+  },
+  {
+   "give_seq": 4,
+   "by": "record",
+   "status": "delivered",
+   "why": "foes.jsonl: three mudcrabs on the lake shore, each at one fixed level"
+  },
+  {
+   "give_seq": 5,
+   "by": "container",
+   "ref": "mine-28-m65.CARTBOXPLACE",
+   "status": "delivered",
+   "why": "the strongbox in the shallows beside the mudcrabs"
+  }
+ ],
+ "taken_out": [],
+ "owner_kept": []
+}
