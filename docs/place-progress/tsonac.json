@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T02:33:52Z",
+ "at": "2026-12-26T02:35:59Z",
  "by": "people-and-talk",
  "items": {
   "outside": {
@@ -36,9 +36,9 @@
    "at": "2026-12-26T02:33:52Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "the shore is drawn smooth and the seat, floating, land and way checks pass; left: landing it",
-   "at": "2026-12-26T02:33:52Z"
+   "pct": 100,
+   "why": "the shores drawn smooth, landed at 10794d8e25; seat, floating, land and way checks pass",
+   "at": "2026-12-26T02:35:59Z"
   },
   "records": {
    "pct": 100,
