@@ -40,3 +40,13 @@ def test_the_allow_list_by_path_and_by_file(tmp_path):
 
 def test_the_repo_has_no_dead_paths():
     assert dead_paths.dead(dead_paths.files_of(False)) == []
+
+
+def test_no_two_test_files_share_a_name():
+    """The deploy check collects both test folders in one run, and pytest takes two files of one name for one module:
+    on 2026-12-26 it stopped at the second test_tick_readings.py and ran no slow test at all."""
+    from collections import Counter
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    n = Counter(f.name for d in ("tooling/tests", "tools/tests") for f in (root / d).glob("test_*.py"))
+    assert [k for k, v in n.items() if v > 1] == []

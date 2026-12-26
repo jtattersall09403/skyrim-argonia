@@ -39,7 +39,7 @@ def test_a_plan_made_before_its_ids_were_kept_is_held_to_them_ref_by_ref(tmp_pat
 def test_the_build_the_refresh_and_a_shared_plan_each_ask_whether_the_ids_stand():
     src = (REPO / "tools/places/build.py").read_text()
     main = src[src.index("def main("):]
-    assert main.index("not ids_stand(pdir, shard)") < main.index('log(f"build {pid}: unchanged")')
+    assert main.index("not ids_stand(pdir, shard)") < main.index('log(f"build {pid}: unchanged')
     assert "(shard / IDS_FILE).write_text(ids_digest(pdir))" in main
     share = src[src.index("def shared_shard("):src.index("def kept_problems(")]
     assert "ids_stand(pdir, src)" in share

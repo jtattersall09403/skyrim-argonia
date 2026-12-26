@@ -197,11 +197,12 @@ def test_drafts():
     bad["place"]["draft"]["plan"] = {"look": [{"line": "x", "by": ""}], "structures": [{"what": "hall", "why": "?"}]}
     bad["people"] = 3
     bad["check"]["results"]["nordic"] = {"ok": False, "n": 1, "failures": ["NorHouse01"]}
-    bad["check_newer"] = False
     got, _ = causes(ctx(drafts={"a": bad}), "draft")
     assert {"the plan misses a gives row", "a plan line delivered by nothing", "a major structure without a verdict",
-            "a Nordic piece in the draft",
-            "the built check is stale against the draft"} <= got
+            "a Nordic piece in the draft"} <= got
+    bad["check_newer"] = False                                # what a stale check found was of other files
+    got, _ = causes(ctx(drafts={"a": bad}), "draft")
+    assert "the built check is stale against the draft" in got and "a Nordic piece in the draft" not in got
     nop = copy.deepcopy(d)
     nop["place"]["draft"] = {}
     assert "a draft with no plan" in causes(ctx(drafts={"a": nop}), "draft")[0]
@@ -210,7 +211,9 @@ def test_drafts():
 def test_generated():
     assert causes(ctx(), "generated")[0] == set()
     c = ctx(generated={"atlas": "Atlas behind", "explorer": None, "digest": ["story/design/world/province.md"]})
-    assert causes(c, "generated")[0] == {"the Atlas is behind its sources", "the story digest is behind its sources"}
+    got, R = causes(c, "generated")
+    assert got == {"the story digest is behind its sources"}
+    assert [f.cause for f in R.owed] == ["the Atlas is behind its sources"]       # the `pages` stage fails for it
 
 
 def test_counts_group_by_family_and_cause():
@@ -223,6 +226,7 @@ def test_counts_group_by_family_and_cause():
 
 def test_a_finding_fails_the_run(monkeypatch, capsys):
     monkeypatch.setattr(C, "load", lambda: ctx())
+    monkeypatch.setattr(C, "in_scope", lambda: {"a", "b"})
     assert C.main(["--family", "internal"]) == 0
     broken = ctx()
     broken["places"]["b"]["population"] = 0
@@ -290,3 +294,14 @@ def test_the_lane_cut_of_the_names_check_reads_only_the_changed_files():
         (root / rel).write_text("the wrong the Lamps line turns on\n", encoding="utf-8")
         got = C.retired_names_in(root, [rel.as_posix()])
     assert [f.what for f in got] == ["'the Lamps' is retired: the Lampbearers"]
+
+
+def test_a_finding_on_a_place_outside_what_is_delivered_is_owed_and_said():
+    """2026-12-26: findings on a cave and a tribe's village of later quests turned the deploy check red."""
+    R = C.Report()
+    for p in ("in", "out", None):
+        R.add("ground", "a water word", p, "w", "e:1")
+    C.to_scope(R, {"in"})
+    assert [f.place for f in R.items] == ["in", None]
+    assert [(f.place, f.cause) for f in R.owed] == [("out", "outside what is being delivered: a water word")]
+    assert {"gideon", "thorn", "shipwreck-33-m67"} <= C.in_scope()

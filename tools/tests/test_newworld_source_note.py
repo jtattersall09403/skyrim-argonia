@@ -43,7 +43,7 @@ def test_source_note_agrees_with_the_allocated_source():
         if not r.get("source_note") or r["place_id"] not in r0:
             continue
         t = r["source_note"]
-        if re.search(r"built (custom )?from the .{0,60}\bkits?\b|placed by hand from|as the owner allows", t):
+        if re.search(r"built (custom )?from the .{0,60}\bkits?\b|placed by hand from|as the owner allows|by the owner's word", t):
             continue
         if (re.search(r"(does|do) not (fit|suit)|fits? better|suits? better|not fit well", t)
                 or (norm(names.get(r0[r["place_id"]], "")) not in norm(t) and "from the pool" not in t)

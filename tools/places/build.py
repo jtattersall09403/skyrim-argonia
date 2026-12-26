@@ -3751,9 +3751,10 @@ def shard_homes(pid: str) -> list[Path]:
     """Where a plan of this place may already stand: the places build's own out, the draft check's, and any out
     named in ARGONIA_PLACES_SHARDS_FROM (paths joined by the path separator)."""
     more = [Path(x) for x in os.environ.get("ARGONIA_PLACES_SHARDS_FROM", "").split(os.pathsep) if x]
-    from tools.places import outlink
+    from tools.places import handover, outlink
     main = outlink.main_tree(ROOT)   # a lane's worktree: the main tree's plans, taken only under this tree's key
-    return [OUT, OUT / "draft_check" / pid, *more, *([main / "out" / "places"] if main else [])]
+    return [OUT, OUT / "draft_check" / pid, *more, *([main / "out" / "places"] if main else []),
+            *(d.parents[1] for d in handover.kept_shards(pid))]
 
 
 def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool, code_free: bool = False) -> Path | None:
@@ -3775,7 +3776,7 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool, code_free: b
                 continue
             dst = out / "shards" / pid
             dst.mkdir(parents=True, exist_ok=True)
-            for f in ("plan.json", "world.json", "problems.json", "files.json", "code.json", IDS_FILE):
+            for f in ("plan.json", "world.json", "problems.json", "files.json", "code.json", "keyparts.json", IDS_FILE):
                 if not (src / f).exists():
                     continue
                 tmp = dst / f"{f}.tmp"

@@ -25,7 +25,7 @@ The brief is [cloud-street-blocks](cloud-street-blocks.md). All runs were made i
 
   Castle Giovesse uses 63 models of Gideon's kit. Gideon's only export branch is `export/gideon-rooms`, which has none of
   the 63. Reading the walking mesh alone gave 16 walking meshes, 9,951 triangles and 138,226 eye points.
-- `python -m tools.kits.economy.blocks outpost-m6-m66` (Teel-Fen, all 40 models from `export/teel-fen`) finishes in 1.4 s:
+- `python -m tools.kits.economy.blocks outpost-m6-m66` (Hist-Deek Fen, all 40 models from `export/teel-fen`) finishes in 1.4 s:
 
       a light kit, joined as it is made: 7 blocks, 264,350 triangles, 14 draws, 1s
 
@@ -46,7 +46,7 @@ The brief is [cloud-street-blocks](cloud-street-blocks.md). All runs were made i
 ## What a cloud session still needs from the build machine
 
 1. **The models of Gideon's streets**, on a branch `export/gideon` of the kit repository. Gideon, Castle
-   Giovesse and South Watch are cut by the walking mesh. Thorn, the fort and Teel-Fen are not: every model of theirs that
+   Giovesse and South Watch are cut by the walking mesh. Thorn, the fort and Hist-Deek Fen are not: every model of theirs that
    is here carries its shade, so they are joined whole. Tsonac is joined whole too, by the note in
    `tools/tests/test_kit_blocks.py`. Highwater's kit could not be checked, since none of its models is here. Until that branch is there, the cut of
    Gideon's streets stays on the build machine.

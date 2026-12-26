@@ -43,6 +43,19 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   never refuses for its own rewrite. A main-tree commit is told which made files go in with their sources. Write place
   rows through `tools.places.hands.write_rows` so nothing needs reordering.
 
+- The deploy check collects both test folders in one run, so no two test files share a name:
+  `~/.argonia/venv/bin/python -m pytest -q tooling/tests/test_dead_paths.py`.
+
+- A tool change that moves a step's output bumps that step's row in `tools/output_versions.json` in the same commit:
+  `~/.argonia/venv/bin/python -m tools.output_versions --since-deploy` lists what is still owed.
+
+- A place's name that changes is changed in every file that says it, its map marker's `Name` among them, and gets its row in
+  `story/design/retired-names.json`: `~/.argonia/venv/bin/python -m tools.newworld.consistency --family names`.
+
+- A place made from kits has no allocated source, and one the owner has made from a source has its row
+  (`JUDGED` in `tools/places/sources_match.py`, then `python -m tools.places sources-match --pin <place>`):
+  `~/.argonia/venv/bin/python -m tools.newworld.consistency --family source`.
+
 - Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on
   every change (about 4 seconds), whatever kind of file you touched.
 

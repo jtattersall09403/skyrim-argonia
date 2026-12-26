@@ -54,7 +54,6 @@ Law: foreign law, with cells at Gideon. It meets a visitor as friendly (its peop
 
 It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Soulrest (2.3 km, 30 gold, 2 hours). It is a coach hub, kept by carters (a covered cart drawn by a horse-lizard), with passage to Gul-Tej (1.6 km, 20 gold, 2 hours), Slough Point (3.3 km, 30 gold, 2 hours) and Soulrest (4.1 km, 35 gold, 2 hours). It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.8 km, 25 gold, 1 hour). Roads run from it to Giovesse (cart road, 240 m east), Olvani (cart road, 530 m south), Knocking Gate (track, 650 m east), Hixinoag (cart road, 990 m north-east), Fort Silvermoth (cart road, 1.1 km south-east) and Canebrake Waystation (track, 1.2 km east). <!-- travel_stop:gideon/boat; travel_route:gideon/soulrest/boat; travel_stop:gideon/coach; travel_route:gideon/gul-tej/coach; travel_route:gideon/slough-point/coach; travel_route:gideon/soulrest/coach; travel_stop:gideon/rootworm; travel_route:gideon/helstrom/rootworm; road_node:place=gideon -->
 
-Similar sources: Lilmoth (city, 4030 buildings, 46 interiors), Baan Malur (city, 4979 buildings, 162 interiors) and Markarth (city, 8578 buildings, 30 interiors). <!-- place_source:gideon/1; place_source:gideon/2; place_source:gideon/3 -->
 
 ### Fort Silvermoth
 
@@ -123,7 +122,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 
 The nearest stop is the boat stop at Gideon, 240 m away by road. Roads run from it to Gideon (cart road, 240 m west). <!-- travel_approach:giovesse; road_node:place=giovesse -->
 
-It is to be built from BlackMarsh 22,-4 in Black Marsh.esm (a hamlet: 23 buildings, 0 interiors, 13 residents, 1 hostile, about 74 m across). The source reads: "BlackMarsh 22,-4: a hamlet built in nordic and falmer style with mine, camp, lighthouse pieces. 13 people live there, 1 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Yngol Barrow (hamlet, 9 buildings, 1 interior) and Root Whisper Village (village, 791 buildings, 8 interiors). <!-- place_source:giovesse/0; source_place:blackmarsh.cluster.village.22.-4; place_source:giovesse/1; place_source:giovesse/2; place_source:giovesse/3 -->
 
 ### Eurydike
 
@@ -158,7 +156,6 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 
 The nearest stop is the boat stop at Gideon, 250 m away across the marsh on foot. No road reaches it. <!-- travel_approach:imperial-ruin-m25-m85; road_node:place=imperial-ruin-m25-m85 -->
 
-Similar sources: Nightcaller Temple (ruin imperial, 620 buildings, 1 interior), Driftshade Sanctuary (ruin imperial, 479 buildings, 2 interiors) and Molten Depths (ruin imperial, 423 buildings, 1 interior). <!-- place_source:imperial-ruin-m25-m85/1; place_source:imperial-ruin-m25-m85/2; place_source:imperial-ruin-m25-m85/3 -->
 
 ### Leafstone Shrine
 

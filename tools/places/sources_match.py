@@ -64,14 +64,6 @@ JUDGED = {
                "chapel and, down a stair, a crypt to drown: both of the record's levels stand today, while the "
                "ayleid-white kit has no piece built (lead's decision under owner #131, 2026-12-23; source view, "
                "2026-12-24)"),
-    "outpost-m11-m63": ("kingofthemurkmire.marker.ree-an-wo",
-                        "one small platform of Ree-An-Wo's pale hide tents with its landing and cooking pot, by the "
-                        "creek beside the weir; the camp near Loreisian has no camp in the footprint (source view, "
-                        "2026-11-21)"),
-    "outpost-m6-m66": ("kingofthemurkmire.huluxinoagvillagelocation",
-                       "Huluxinoag's Hist with its roots and glands, some dead, on platforms and mud-hut walkways by "
-                       "water: its trunk swapped for a young Hist, Ree-An-Wo's tents and a tanning rack added "
-                       "(source view, 2026-11-21)"),
     "outpost-m13-m65": ("skyrim.marker.militarycamphjaalmarchimperialmapmarker",
                         "Military Camp Hjaalmarch's Imperial tents, bedrolls and fire with a spit are the old road "
                         "post, its Civil War props and smithy pruned; the ship and its hold are carried from Black "
@@ -87,9 +79,6 @@ JUDGED = {
     "blackrose-prison": ("skyrim.marker.crackedtuskmapmarker",
                          "a walled fort with two keep interiors for the hall and the cells"),
     "echo-deep": ("kingofthemurkmire.spirelandshistlocation", "an Argonian grove ruin whose one interior is the lair"),
-    "imperial-ruin-m25-m85": ("kingofthemurkmire.cluster.oldimplaboratoryext.-23.-37",
-                              "no longer its source: South Watch is built from the owner's city kit (codex-city-kit-builder, "
-                              "owner #128, 2026-12-18); kept until kit-built places have their own column"),
     "peak-39-m79": ("dragonborn.marker.dlc2mountmoesringmapmarker", "a bare crag with no buildings, the size of the tooth"),
     "shipwreck-36-m82": ("skyrim.icerunnerlocation",
                          "the Stormwidow's hold and stern cabin are Icerunner's two interiors (MN11)"),
@@ -105,10 +94,6 @@ JUDGED = {
                        "a walled fort whose keep and prison interiors are the keep, the store and the guardroom (MN12)"),
     "gemin": ("kingofthemurkmire.ferentarnlocation",
               "a sunken Ayleid ruin whose one interior is the vaults, its lowest hall drowned for the seal-stone (MN15)"),
-    "gideon": ("skyrim.riftenlocation",
-               "no longer its source: Gideon is built from the owner's city kit (codex-city-kit-builder, "
-               "owner #128, 2026-12-18); this row only keeps the match from choosing another base until kit-built "
-               "places have their own column (docs/design/kits-audit.md)"),
     "imperial-ruin-m17-m113": ("dragonborn.dlc2highpointtowerlocation",
                                "an Imperial tower by the water whose one interior is the signal tower's base"),
     "inoja": ("kingofthemurkmire.altenmeerhleellocation",
@@ -129,9 +114,6 @@ JUDGED = {
                          "an Imperial ship whose hold interior is the freighter's hold with the strongbox (MN7)"),
     "sunken-ruin-23-m112": ("kingofthemurkmire.teethofsithislocation",
                             "Xanmeer towers whose three interiors are the east halls, the great gate and the last chamber"),
-    "thorn": ("journeytobaanmalur.baanmalurlocation",
-              "no longer its source: Thorn is built custom from kits (owner, #131, 2026-12-23); this row only keeps "
-              "the match from choosing another base until kit-built places have their own column"),
     "toklea": ("heretherebemonsterscurseofcipactli.cluster.toil-s-end.-15.0",
                "a Kothringi river town whose one interior, the greathouse, holds the Chime-Keepers' elder (MN8)"),
     "tribal-camp-m2-m68": ("kingofthemurkmire.marker.ree-an-wo",
@@ -182,11 +164,6 @@ JUDGED = {
                            "lean-tos from Bonestrewn Grove: the one candidate with an interior for the leader's hut "
                            "(Bonestrewn Grove has none, Wyrmstooth three people, the Stormcloak camp is Nordic) and "
                            "with twelve people for the lookouts and boat crew (MN11's landing, the Hollow Tide Run)"),
-    "tsonac": ("kingofthemurkmire.marker.ixtaxh-thtithil-meht",
-               "hand-placed round a Xanmeer-and-Hist square in Mesoamerican stone (owner, 2026-12-14): King of the "
-               "Murkmire's Xanmeer pieces are its main components, the four-stair pyramid with its temple as the "
-               "Xanmeer and Ixtaxh's door group (the Xanmeer door with its pillars) as the Xanmeer's door; "
-               "the open pavilions and colonnades for the open trades; stone houses kit-built"),
     # The lethal places re-authored for the owner's #128 item 62 (docs/design/d5-places-sources.md, 2026-12-18)
     "outpost-m2-m79": ("kingofthemurkmire.marker.ree-an-wo",
                        "Ree-An-Wo's Argonian platforms and hide tents for the wardens' huts round the nest-pit; the "
@@ -216,6 +193,9 @@ JUDGED = {
                   "barracks, Ayleid halls below from Feren Tarn, Ranmora and Loreisian (owner #128, option B)"),
     "tribal-camp-12-m71": ("skyrim.morkhazgurlocation",
                            "Mor Khazgur's shelf for the Sarpa camp above the gorge, its Orc pieces replaced"),
+    "shipwreck-33-m67": ("skyrim.katariahlocation",
+                         "Skyrim's Katariah carried whole with her doors as their maker set them, her masts slanted out "
+                         "of the water (owner, chat, 2026-12-24: \"use the source shipwreck\")"),
     "farm-m6-m64": ("skyrim.katlasfarmlocation",
                     "Katlas Farm as Tropical Skyrim leaves it: a house, a barn with a loft room and a silo, which no kit "
                     "of ours holds (owner #131 item 42; the lead's choice of the source way, 2026-12-24)"),
@@ -619,7 +599,7 @@ def place_features() -> tuple[list[dict], dict]:
     from tools.newworld.build_db import RESEARCH, load_json_dir
     from tools.newworld import place_designs, place_record
     est = {r["id"]: place_record.population(r) for r in load_json_dir(str(RESEARCH / "places" / "*.json"))}
-    kit = {d["place_id"] for d in place_designs.rows() if d["method"] == "kit"}
+    kit = {d["place_id"] for d in place_designs.rows() if not place_designs.takes_source(d)}
     places = [p for p in map(json.loads, filter(str.strip, (DB / "place.jsonl").open())) if p["id"] not in kit]
     for p in places:
         p["population"] = est.get(p["id"])

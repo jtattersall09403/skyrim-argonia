@@ -54,7 +54,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 
 It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (4.1 km, 45 gold, 3 hours), Seafalls (3.2 km, 35 gold, 2 hours) and Tsonac (820 m, 15 gold, 1 hour). Roads run from it to Coldbrine Mine (track, 380 m south-west). <!-- travel_stop:thorn/boat; travel_route:archon/thorn/boat; travel_route:seafalls/thorn/boat; travel_route:thorn/tsonac/boat; road_node:place=thorn -->
 
-Similar sources: Thorn (city, 629 buildings, 1 interior), Lilmoth (city, 4030 buildings, 46 interiors) and Markarth (city, 8578 buildings, 30 interiors). <!-- place_source:thorn/1; place_source:thorn/2; place_source:thorn/3 -->
 
 ### Tsonac
 
@@ -72,7 +71,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Thorn (820 m, 15 gold, 1 hour). It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.9 km, 25 gold, 1 hour). Roads run from it to Thornway Watch (track, 510 m east), Tselan (track, 800 m west), Snakeskin Hollow (track, 1.2 km west), Oxayo (track, 1.3 km west), Sunken Grove (track, 2.0 km west) and Bled Root (track, 3.1 km south-west). <!-- travel_stop:tsonac/boat; travel_route:thorn/tsonac/boat; travel_stop:tsonac/rootworm; travel_route:helstrom/tsonac/rootworm; road_node:place=tsonac -->
 
-It is to be built from Ixtaxh-Thtithil-Meht in King of the Murkmire.esp (a ruin argonian: 1952 buildings, 1 interior, 29 residents, 19 hostile, about 46 m across). The source reads: "Ixtaxh-Thtithil-Meht: a ruin argonian built in argonian and nordic style with ruin, shrine, mine pieces. 29 people live there, 19 hostile. 1 interiors (Ixtaxh-Thtithil-Meht). By water." Similar sources: Lilmoth (city, 4030 buildings, 46 interiors), Thorn (city, 629 buildings, 1 interior) and Fort Moonwatch (city, 428 buildings, 2 interiors). <!-- place_source:tsonac/0; source_place:kingofthemurkmire.marker.ixtaxh-thtithil-meht; place_source:tsonac/1; place_source:tsonac/2; place_source:tsonac/3 -->
 
 ### Fort Thornmoth
 

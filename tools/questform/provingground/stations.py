@@ -1960,27 +1960,28 @@ def arrival_faults(forms=None) -> list[str]:
             for m in arrival_inside(f.form)]
 
 
-def faults() -> list[str]:
+def gaps() -> list[str]:
+    """What the stations and the quests' tally do not share: a shape no station holds, a station whose shape no quest uses.
+    Said, never a fault: the quest walk is a shape's proof, and a station is made only to narrow down a fault a quest walk
+    found and could not explain (owner, chat, 2026-12-07)."""
     t = tl.tally()
-    have = set(t["shapes"]) | set(t["adjacencies"])
-    cov = coverage()
-    out = [f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
-    out += [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have]
+    have, cov = set(t["shapes"]) | set(t["adjacencies"]), coverage()
+    return ([f"no station covers {s}" for s in sorted(have) if s not in cov and s not in REFUSED]
+            + [f"{', '.join(cov[s])} covers {s}, which no quest uses or plans" for s in sorted(cov) if s not in have])
+
+
+def faults() -> list[str]:
+    """What is wrong with a station as it is built."""
     NEEDS.clear()
     for st in STATIONS:
         build(st)
     seeding = bool(os.environ.get("PG_SEEDING"))     # pg-test, which assigns the missing ids
     needs = [f"stations: {n} (the place agent seats it by hand)" for n in sorted(set(NEEDS))]
-    if seeding:    # pg-test builds every placed station; one still waiting for its spots is left out, never blocks,
-        # and a station that covers a shape no record uses any more still builds (the gate's check names it)
-        for n in needs + [o for o in out if "which no quest uses" in o]:
+    if seeding:    # pg-test builds every placed station; one still waiting for its spots is left out, never blocks
+        for n in needs:
             print(n.replace("stations: ", "stations: waits: ", 1), file=sys.stderr)
-        needs, out = [], [o for o in out if "which no quest uses" not in o]
-        if os.environ.get("PG_PARTIAL"):   # pg-test of named stations: coverage is the whole run's question, named only
-            for o in [o for o in out if o.startswith("no station covers")]:
-                print(f"stations: not judged on a partial run: {o}", file=sys.stderr)
-            out = [o for o in out if not o.startswith("no station covers")]
-    return out + needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults() + arrival_faults()
+        needs = []
+    return needs + site_faults() + base_faults() + ([] if seeding else id_faults()) + existing_faults() + spot_faults() + arrival_faults()
 
 
 def _draft_spots() -> None:
@@ -2162,6 +2163,8 @@ def main(argv=None) -> int:
     bad = faults()
     for b in bad:
         print(b, file=sys.stderr)
+    for g in gaps() if a.cmd == "check" else ():
+        print(f"stations: not a fault: {g}")
     if a.cmd == "write":
         print(f"stations: {write()} forms from {len(STATIONS)} stations")
     return 1 if bad else 0

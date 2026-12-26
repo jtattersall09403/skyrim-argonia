@@ -130,6 +130,9 @@ def gate(w: db.World) -> list[str]:
                  if hall or r != "not-placed"]
     errs += [f"stations set: {r}: {m}" for r, m in rules.check_set(load_forms([PROVING]))]
     errs += [f"stations: {e}" for e in stations.faults()]
+    if gaps := stations.gaps():
+        print(f"stations: {len(gaps)} shapes differ between the stations and the quests, no fault: the quest walk proves a "
+              "shape (list: python3 -m tools.questform.provingground.stations check)")
     if tally.main(["--check"]):
         errs.append("stations: tally.json is stale (python3 -m tools.questform.provingground.tally)")
     owed = load_owed()

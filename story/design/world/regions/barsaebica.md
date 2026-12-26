@@ -122,7 +122,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 
 The nearest stop is the rootworm stop at Jal-Veesa, 520 m away by road. Roads run from it to Ashgate Landing (cart road, 380 m south-west) and Jal-Veesa (cart road, 520 m east). <!-- travel_approach:outpost-m11-m63; road_node:place=outpost-m11-m63 -->
 
-It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Black Rose (hamlet, 8 buildings, 0 interiors) and Hunter's Shack (hamlet, 27 buildings, 0 interiors). <!-- place_source:outpost-m11-m63/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:outpost-m11-m63/1; place_source:outpost-m11-m63/2; place_source:outpost-m11-m63/3 -->
 
 ### Hist-Deek Fen
 
@@ -140,7 +139,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 
 The nearest stop is the rootworm stop at Jal-Veesa, 610 m away by road. Roads run from it to Jal-Veesa (track, 610 m north), Vanua Nen (track, 640 m north-west) and Broken Spear Camp (track, 920 m south-west). <!-- travel_approach:outpost-m6-m66; road_node:place=outpost-m6-m66 -->
 
-It is to be built from Huluxinoag in King of the Murkmire.esp (a ruin argonian: 59 buildings, 1 interior, 0 residents, 40 hostile, about 54 m across). The source reads: "Huluxinoag: a ruin argonian built in argonian and dunmer style with cave, mine, shrine pieces. 0 people live there, 40 hostile. 1 interiors (Huluxinoag Roots). By water." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), near Loreisian (camp tribal, 8 buildings, 0 interiors) and Black Rose (hamlet, 8 buildings, 0 interiors). <!-- place_source:outpost-m6-m66/0; source_place:kingofthemurkmire.huluxinoagvillagelocation; place_source:outpost-m6-m66/1; place_source:outpost-m6-m66/2; place_source:outpost-m6-m66/3 -->
 
 ### Gemin (also called Vaults of Gemin)
 

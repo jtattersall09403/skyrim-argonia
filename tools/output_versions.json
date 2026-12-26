@@ -1,5 +1,5 @@
 {
- "_": "A step's output version: bump a step's number, with the reason, in the commit that changes what its tool writes or judges. A tool's source is never a key: an edit that changes no output bumps nothing (docs/design/gate.md, Keys). The deploy check (make check-all) remakes and rechecks every step whatever these say. `code` lists the tool files whose change the lane check asks about: bump the step, or say `Output: none - <why>` in the commit.",
+ "_": "A step's output version: bump a step's number, with the reason, in the commit that changes what its tool writes or judges. A tool's source is never a key: an edit that changes no output bumps nothing (docs/design/gate.md, Keys). A later bump of a step covers every earlier change of it (make check-all fails on one that no bump and no reason covers). `code` lists the tool files whose change the lane check asks about: bump the step, or say `Output: none - <why>` in the commit; a landed commit that said neither and changes no output is listed in its step's `none` (its sha, then why).",
  "places-plan": {
   "version": 6,
   "why": "2026-12-20 (6): a place's LAND overrides carry the other places' land rows in the cells they share (plan_land), so two places' overrides of one cell no longer tear; 2026-12-16 (5): a texture brushed in a quadrant ranks with the paths by weight again; 2026-12-16: a painted land texture is kept first in a quadrant only where it was brushed there, not wherever the place paints it (owner #128 item 25); 2026-12-15: plan_travel gives a rootworm destination its journey (build.py); a person whose give newworld/story/data/service_gates.json lists is no longer in our barter or trainer faction (owner #128 item 23); the stock split takes out every carried item whose maker attached a story script (owner #128); 1: the plan keys by version from 2026-12-14",
@@ -105,8 +105,8 @@
  },
  "places-check": {
   "version": 2,
-  "why": "parity 4, people 4, overlap 3, doors 3, streets 3, services 3, footing 3 (2026-12-25): a kit piece wholly in the air is held by the piece it is fitted to; a neighbour's ids from every part of its file; a guard who stands all day has no bed; a pot in its frame, a footing course on the next and indoor herbs are no overlap; a paving edge without collision stops nobody at a door; a kit's own street is the road; a stall trader's hours are read at the stall, a temple keeps Skyrim's own shrine; stock 3 (2026-12-24): the owner's stock rules on the source rows, a thing with no row and an owner the build does not know among them; people 3 and navmesh 3 (2026-12-23): in a kit-built place every spot of a person is judged a body close to the mesh the arrival reaches, and a shut shell carries no mesh; 2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
-  "checks": {"stock": 3, "parity": 4, "people": 4, "navmesh": 3, "overlap": 3, "doors": 3, "streets": 3, "services": 3, "footing": 3},
+  "why": "nordic 3 (2026-12-26): its words catch the armour and weapon folders of the ancient Nords; parity 4, people 4, overlap 3, doors 3, streets 3, services 3, footing 3 (2026-12-25): a kit piece wholly in the air is held by the piece it is fitted to; a neighbour's ids from every part of its file; a guard who stands all day has no bed; a pot in its frame, a footing course on the next and indoor herbs are no overlap; a paving edge without collision stops nobody at a door; a kit's own street is the road; a stall trader's hours are read at the stall, a temple keeps Skyrim's own shrine; stock 3 (2026-12-24): the owner's stock rules on the source rows, a thing with no row and an owner the build does not know among them; people 3 and navmesh 3 (2026-12-23): in a kit-built place every spot of a person is judged a body close to the mesh the arrival reaches, and a shut shell carries no mesh; 2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
+  "checks": {"stock": 3, "parity": 4, "people": 4, "navmesh": 3, "overlap": 3, "doors": 3, "streets": 3, "services": 3, "footing": 3, "nordic": 3},
   "code": [
    "tools/places/check.py",
    "tools/places/footing.py",
@@ -118,15 +118,15 @@
   ]
  },
  "argonia": {
-  "version": 1,
-  "why": "keys by version from 2026-12-14",
+  "version": 2,
+  "why": "2 (2026-12-26): the builder's shared code changed on 24 and 25 December with no version moved; keys by version from 2026-12-14",
   "code": [
    "tools/ArgoniaPlugin/*.cs"
   ]
  },
  "scenes": {
-  "version": 1,
-  "why": "keys by version from 2026-12-14",
+  "version": 2,
+  "why": "2 (2026-12-26): the quest and scene builder's changes of 24 and 25 December (QuestForm.cs, QuestFormRead.cs, SeedForms.cs, PlaceCheck.cs, Talk.cs, the compile rules) had left it as it was; keys by version from 2026-12-14",
   "code": [
    "tools/questform/*.py",
    "tools/ArgoniaPlugin/*.cs",
@@ -134,8 +134,8 @@
   ]
  },
  "quests": {
-  "version": 1,
-  "why": "keys by version from 2026-12-14",
+  "version": 2,
+  "why": "2 (2026-12-26): the quest and scene builder's changes of 24 and 25 December (QuestForm.cs, QuestFormRead.cs, SeedForms.cs, PlaceCheck.cs, Talk.cs, the compile rules) had left it as it was; keys by version from 2026-12-14",
   "code": [
    "tools/questform/*.py",
    "tools/ArgoniaPlugin/*.cs",
@@ -150,8 +150,8 @@
   ]
  },
  "borders": {
-  "version": 1,
-  "why": "keys by version from 2026-12-14",
+  "version": 2,
+  "why": "2 (2026-12-26): the builder's shared code changed on 24 and 25 December with no version moved; keys by version from 2026-12-14",
   "code": [
    "tools/ArgoniaPlugin/*.cs"
   ]
@@ -164,8 +164,8 @@
   ]
  },
  "seq": {
-  "version": 2,
-  "why": "Argonia.esp carries the loading screens (Loading.cs, owner #128, 2026-12-15)",
+  "version": 3,
+  "why": "3 (2026-12-26): the builder's shared code changed on 24 and 25 December with no version moved; Argonia.esp carries the loading screens (Loading.cs, owner #128, 2026-12-15)",
   "code": [
    "tools/ArgoniaPlugin/*.cs"
   ]
@@ -173,6 +173,7 @@
  "faces": {
   "version": 1,
   "why": "keys by version from 2026-12-14",
+  "none": {"d47c8d3d5": "the stamp of a copied face left the tool's source out; the faces are as they were"},
   "code": [
    "tools/places/faces.py"
   ]
@@ -192,8 +193,8 @@
   ]
  },
  "map-check": {
-  "version": 1,
-  "why": "the update's map check, keyed by what it reads from 2026-12-15 (run every pass before)",
+  "version": 2,
+  "why": "2 (2026-12-26): the marker data (mapdata.py) changed on 25 December; the update's map check, keyed by what it reads from 2026-12-15 (run every pass before)",
   "code": [
    "tooling/map_check.sh",
    "tooling/map_owed.py",
@@ -202,8 +203,8 @@
   ]
  },
  "markers": {
-  "version": 1,
-  "why": "the marker plugin's build and check, keyed by what they read from 2026-12-15 (run every pass before)",
+  "version": 2,
+  "why": "2 (2026-12-26): plugin.sh and the marker data (mapdata.py) changed on 25 December; the marker plugin's build and check, keyed by what they read from 2026-12-15 (run every pass before)",
   "code": [
    "tools/ArgoniaPlugin/plugin.sh",
    "tooling/map_owed.py",
@@ -219,8 +220,8 @@
   ]
  },
  "doors-cache": {
-  "version": 1,
-  "why": "the kept door readings read again only when the bundles or the kept readings move, from 2026-12-15",
+  "version": 2,
+  "why": "2 (2026-12-26): the door readings and their keeping changed on 25 and 26 December; the kept door readings read again only when the bundles or the kept readings move, from 2026-12-15",
   "code": [
    "tools/places/draft/doors.py",
    "tools/places/draft/rowcache.py"

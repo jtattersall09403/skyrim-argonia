@@ -123,15 +123,15 @@ def test_an_arrival_box_holding_the_speaker_who_opens_it_is_a_fault():
     assert not S.arrival_faults()    # every station as built
 
 
-def test_a_partial_pg_test_names_coverage_but_never_fails_on_it(monkeypatch, capsys):
+def test_a_shape_no_station_holds_is_said_and_never_a_fault(monkeypatch):
+    # 2026-12-26: 65 such lines turned the deploy check red, when the quest walk is the proof of a shape
     from tools.questform.provingground import stations as S
     monkeypatch.setattr(S.tl, "tally", lambda: {"shapes": {"result.x:thing@inside": 1}, "adjacencies": {}})
-    monkeypatch.setattr(S, "coverage", lambda: {})
+    monkeypatch.setattr(S, "coverage", lambda: {"trigger.y": ["pg01"]})
     for f in ("site_faults", "base_faults", "id_faults", "existing_faults", "spot_faults", "arrival_faults"):
         monkeypatch.setattr(S, f, lambda: [])
     monkeypatch.setattr(S, "STATIONS", [])
-    monkeypatch.setenv("PG_SEEDING", "1")
-    assert S.faults() == ["no station covers result.x:thing@inside"]
-    monkeypatch.setenv("PG_PARTIAL", "1")
-    assert S.faults() == []
-    assert "not judged on a partial run" in capsys.readouterr().err
+    for seeding in ("", "1"):
+        monkeypatch.setenv("PG_SEEDING", seeding)
+        assert S.faults() == []
+    assert S.gaps() == ["no station covers result.x:thing@inside", "pg01 covers trigger.y, which no quest uses or plans"]

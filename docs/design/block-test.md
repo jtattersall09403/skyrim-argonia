@@ -73,8 +73,10 @@ station proves its own shapes and every shape of its joints. A shape that a join
 own, and two shapes with the same builder output and scripts are one station. Inside and outside stay separate
 because the builder lays the refs, aliases and markers in an interior cell for one and in the worldspace for the
 other. The table of stations is `tools/questform/provingground/stations.py`. `stations write` turns it into the
-quest forms (`forms/`) and the recorder's station files (`expect/`), and `stations check` holds the table to the
-tally. Every shape and adjacency in the tally is covered, and every station covers only what the tally holds.
+quest forms (`forms/`) and the recorder's station files (`expect/`), and `stations check` fails on
+a station that is wrong as it is built. It also lists the shapes that no station holds and the stations whose shape no
+quest uses, which are no fault: the quest walk proves a shape, and a station is made only to narrow down a fault that a
+quest walk found and could not explain.
 
 | Post | Station | Proves |
 |---|---|---|

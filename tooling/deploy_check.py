@@ -66,7 +66,8 @@ STAGES = [
      "python3 tooling/pages.py owed, publish what it names, python3 tooling/pages.py mark <page>"),
 ]
 
-MACHINE = {"staged mods"}   # stages of the machine's state, not the tree's: run every time
+GENERATED = ("newworld/story/data/db/", "newworld/sources/stock/place_wealth.json", "story/design/world/")   # what refresh writes
+MACHINE = {"staged mods", "records", "output versions"}   # read the machine's state (the kept checks, plans and pages) beside the tree's: run every time
 
 
 def tree() -> str:
@@ -93,7 +94,7 @@ def main(argv: list[str], stages: list | None = None) -> int:
         if name == "refresh" and rc == 0:   # it rewrote generated files: the deploy commits them, then reruns
             dirty = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "-uno"], capture_output=True,
                                    text=True).stdout.split("\n")
-            files = [ln[3:] for ln in dirty if ln.strip()]
+            files = [ln[3:] for ln in dirty if ln[3:].startswith(GENERATED)]      # a log another job appends to is not its
             if files:
                 rc, cure = 1, f"tooling/lane_commit.sh -m 'generated files refreshed' -- {' '.join(files)}; run again"
         print(f"deploy check: {name} {'ok' if rc == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)

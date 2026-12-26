@@ -36,7 +36,8 @@ Check families, each a function of one context dict so the tests feed it a small
 
 draft.plan's shape and faults are tools/places/draft/plan.py's.
 
-A run exits 1 on any finding; `make consistency` is a gate stage. tools/newworld/record_check.py runs this
+A run exits 1 on any finding that is of a place being delivered (docs/place-progress/places.json) or of no one place; one of
+any other place is owed, printed with the rest. `make consistency` is a gate stage. tools/newworld/record_check.py runs this
 checker's internal and ground families for named places, for place-research.
 """
 from __future__ import annotations
@@ -132,7 +133,8 @@ def load(root: Path = REPO, out: Path | None = None) -> dict:
     ctx["place_source"] = ps
     records, kit_names = place_record.records(), place_designs.kit_names()
     ctx["under"] = {i for i, r in records.items() if r.get("under", "none") != "none"}
-    ctx["kit_built"] = {i for i, r in records.items() if (r.get("made") or {}).get("method") == "kit"}
+    ctx["signed_off"] = place_record.kept(root)
+    ctx["kit_built"] = {i for i, r in records.items() if r.get("made") and not place_designs.takes_source(r["made"])}
     ctx["source_note"] = {i: n for i, r in records.items() if (n := place_designs.source_note(r.get("made") or {}, kit_names))}
     ctx["source_place"] = {r["id"]: r for r, _ in T["source_place"]}
     ctx["tiers"] = {r["id"]: r for r, _ in T["settlement_tier"]}
@@ -765,7 +767,8 @@ def check_drafts(ctx, R: Report, only=None):
         from tools.places import character
         if pid in character.drafted():
             for fault in character.faults_of(pid):
-                R.add("draft", "the place's character falls short", pid, fault,
+                # a place the owner signed off stands as he read it: a note it never had is his to ask for
+                (R.owe if pid in ctx.get("signed_off", ()) else R.add)("draft", "the place's character falls short", pid, fault,
                       f"place_note:{pid}; newworld/sources/people/{pid}.json")
         draft = d["place"].get("draft") or {}
         from tools.places.draft import plan
@@ -792,11 +795,13 @@ def check_drafts(ctx, R: Report, only=None):
         elif not d["check_newer"]:
             R.add("draft", "the built check is stale against the draft", pid, d.get("check_why") or "a file the build or checks read changed",
                   f"out/places/shards/{pid}/check.json")
-        for k, cause in (("nordic", "a Nordic piece in the draft"), ("seat", "a floating or sunk piece in the draft"),
-                         ("land", "a floating or sunk piece in the draft"), ("primitives", "an unresolved model in the draft")):
-            r = (ck.get("results") or {}).get(k)
+            continue                          # what it found was of other files
+        causes = {"nordic": "a Nordic piece in the draft", "seat": "a floating or sunk piece in the draft",
+                  "land": "a floating or sunk piece in the draft", "primitives": "an unresolved model in the draft"}
+        for k, r in (ck.get("results") or {}).items():
             if r and not r.get("ok"):
-                R.add("draft", cause, pid, f"{r.get('n')} failures: {'; '.join(map(str, r.get('failures', [])[:2]))[:160]}",
+                R.add("draft", causes.get(k, "a red built check"), pid,
+                      f"{k}: {r.get('n')} failures: {'; '.join(map(str, r.get('failures', [])[:2]))[:160]}",
                       f"out/places/shards/{pid}/check_failures/{k}.txt")
 
 
@@ -808,7 +813,8 @@ def check_generated(ctx, R: Report, only=None):
     if g.get("error"):
         R.add("generated", "a generated page could not be checked", None, g["error"], "tools/newworld")
     if g.get("atlas"):
-        R.add("generated", "the Atlas is behind its sources", None, g["atlas"][:200], "tools/newworld/atlas.json")
+        # said here; the deploy check's `pages` stage is the one that fails for it (tooling/pages.py), so one page is one red
+        R.owe("generated", "the Atlas is behind its sources", None, g["atlas"][:200], "tools/newworld/atlas.json")
     if g.get("explorer"):
         R.add("generated", "the story explorer is behind its sources", None, g["explorer"][:200],
               "tools/newworld/story_explorer.json")
@@ -934,6 +940,22 @@ def run(ctx, only=None, families=None) -> Report:
     return R
 
 
+def in_scope(root: Path = REPO) -> set[str]:
+    """The places being delivered (docs/place-progress/places.json, the lead's list): the owner has nothing begun beyond
+    them (chat, 2026-12-25: "deliver up to the end of main quest 7 ... not the whole game")."""
+    p = root / "docs/place-progress/places.json"
+    return {x["id"] for x in json.loads(p.read_text())} if p.exists() else set()
+
+
+def to_scope(R: Report, scope: set[str]) -> None:
+    """A finding on a place outside `scope` is owed, said with the rest and never failing."""
+    if not scope:
+        return
+    out = [f for f in R.items if f.place is not None and f.place not in scope]
+    R.items = [f for f in R.items if f.place is None or f.place in scope]
+    R.owed += [Finding(f.family, f"outside what is being delivered: {f.cause}", f.place, f.what, f.evidence) for f in out]
+
+
 def counts(R: Report) -> dict[str, int]:
     c = collections.Counter(f"{f.family}: {f.cause}" for f in R.items)
     return dict(sorted(c.items()))
@@ -966,6 +988,8 @@ def main(argv: list[str] | None = None) -> int:
     cr = out_root() / "newworld/cell_region.json"
     ctx["cell_region"] = json.loads(cr.read_text()) if cr.exists() else {}
     R = run(ctx, a.place, a.family)
+    if not a.place:
+        to_scope(R, in_scope())
     c = counts(R)
     if a.json:
         print(json.dumps({"total": len(R.items), "causes": c, "findings": [asdict(f) for f in R.items],
@@ -976,6 +1000,8 @@ def main(argv: list[str] | None = None) -> int:
             for f in [f for f in R.items if f"{f.family}: {f.cause}" == k][:5]:   # which place, so a log says it
                 print(f"         {f.place}: {str(f.what)[:200]}")
         print(f"{len(R.items):5d}  total" + (f" ({len(R.owed)} owed, not failing)" if R.owed else ""))
+        for (cause, n) in sorted(collections.Counter(f.cause for f in R.owed).items()):
+            print(f"  owed {n:3d}  {cause}: {', '.join(sorted({f.place or f.evidence.split(':')[0] for f in R.owed if f.cause == cause}))[:240]}")
     else:
         print(render(R))
     return 1 if R.items else 0

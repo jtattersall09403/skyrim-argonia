@@ -89,6 +89,12 @@ def kit_names(path: Path = KITS) -> dict[str, str]:
     return {k["id"]: k["name"] for k in (json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip())}
 
 
+def takes_source(made: dict) -> bool:
+    """Whether a place is made from a source place: never one built from kits, the owner's city kit among them, nor one
+    whose record says it has no source place."""
+    return made.get("method") not in ("kit", "owner") and not re.search(r"\bno source place\b", made.get("source_note") or "")
+
+
 def source_note(made: dict, kit_names: dict[str, str]) -> str | None:
     """What a place is built from, in words: its kits, then its record's own note; the note alone where it says the kits or
     the place has none."""

@@ -15,7 +15,9 @@ lane check and the landing do, step by step, is [the gates](../../../docs/design
   ever holds what has landed plus the owner's own saves and session. Each worktree has its own look daemon, session and port and builds its
   own copy of the C# place builder.
 - **Its `out/` is its own**: its builds, built checks, plugin, maps and navmesh land there and never in the main tree's, at landing
-  neither. A place it has not built is judged by the main tree's built check. Only the heavy caches no tree's files change (converted
+  neither. A place it has not built is judged by the main tree's built check. A green check that
+  stands for the files that land is kept, with its plan, for every tree (`~/.argonia/state/built-checks`): `tooling/land.sh` keeps it
+  before the worktree goes, so check a place after its last edit and before landing, and no one checks it again. Only the heavy caches no tree's files change (converted
   models and shapes, the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`, laid
   out on every run).
 - **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean. Every tool writes a place's row

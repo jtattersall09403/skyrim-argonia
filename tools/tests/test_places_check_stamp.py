@@ -201,3 +201,28 @@ def test_a_plan_made_again_by_other_code_that_came_out_as_it_was_leaves_its_chec
     (shard / "plan.json").write_text('{"refs": [1, 2]}')                            # made again, another plan
     ok, line = handover.built_check_current(root, root / "out", "fen")
     assert not ok and "changed" in line
+
+
+def test_a_lanes_green_check_stands_on_main_after_its_worktree_is_gone(tmp_path, monkeypatch):
+    """2026-12-26: five places read 27 of 27 in lanes that had landed, and the deploy check found no check of them."""
+    import shutil
+    monkeypatch.setenv("ARGONIA_BUILT_CHECKS", str(tmp_path / "kept"))
+    lane, pdir = setup(tmp_path, monkeypatch)
+    shard = lane / "out/places/shards/fen"
+    for f in ("plan.json", "problems.json", "files.json"):
+        (shard / f).write_text("{}")
+    rep = json.loads((shard / "check.json").read_text())
+    red = {**rep, "results": {"seat": {"ok": False, "n": 1}}}
+    handover.keep_for_all(shard, red)
+    assert not handover.kept_shards("fen")                                                   # a red is never kept
+    (shard / "check.json").write_text(json.dumps({**rep, "results": {"seat": {"ok": True}}}))
+    assert handover.keep_tree(lane) == ["fen"]
+    main = tmp_path / "main"
+    shutil.copytree(lane / "newworld", main / "newworld")
+    shutil.rmtree(lane)
+    (main / "out").mkdir()
+    ok, line = handover.built_check_current(main, main / "out", "fen")
+    assert ok and "another tree" in line, line
+    assert B.shard_homes("fen")[-1] == handover.kept_shards("fen")[0].parents[1]              # its plan is taken as well
+    (main / "newworld/places/fen/place.json").write_text('{"id": "fen", "x": 1}\n')
+    assert not handover.built_check_current(main, main / "out", "fen")[0]

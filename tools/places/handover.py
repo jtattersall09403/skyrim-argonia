@@ -2,6 +2,7 @@
 stage's own rule (built_check_current here, by content, which tools/newworld/consistency reads). Run it as the last step before
 returning: a change to any file the build or the checks read after the final build and check makes the check stale, and the landing is refused.
 
+    python -m tools.places.handover --keep-tree     # this tree's green checks that stand for its files, kept for every tree
     python -m tools.places handover <place_id>      # exit 1 when the built check is stale (names the file),
                                                     # or `stock reach` flags a stock row (material reach,
                                                     # region, trade kit), or a blocker owed in a road or walk
@@ -66,6 +67,62 @@ def keep_by_content(shard: Path, report: dict) -> None:
 
 
 
+KEPT_FILES = ("plan.json", "world.json", "problems.json", "files.json", "code.json", "keyparts.json", "formids.sha", "key.txt", "check.json")
+KEPT_A_PLACE = 2      # the newest content of each place whose checks are kept for every tree (its plan is about 10 MB)
+
+
+def store() -> Path:
+    """Where a place's built check, with the plan it read, is kept for every tree, by the content it was made of. A lane's
+    out/ goes with its worktree: on 26 December 2026 five places read 27 of 27 in lanes that had landed, and main knew
+    nothing of it."""
+    import os
+    state = Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia/state")
+    return Path(os.environ.get("ARGONIA_BUILT_CHECKS") or state / "built-checks")
+
+
+def kept_shards(pid: str) -> list[Path]:
+    """The kept shards of a place, the newest first (<store>/<key>/places/shards/<place>, laid out as an out/)."""
+    return sorted((p.parent for p in store().glob(f"*/places/shards/{pid}/check.json")),
+                  key=lambda d: (d / "check.json").stat().st_mtime, reverse=True)
+
+
+def keep_for_all(shard: Path, report: dict) -> None:
+    """A green check that stands for its tree's files, copied with its plan into the store; a red one is never kept."""
+    import hashlib
+    import json
+    import os
+    import shutil
+    if not report.get("results") or any(not (v or {}).get("ok", True) for v in report["results"].values()):
+        return
+    if not all((shard / f).exists() for f in ("plan.json", "world.json", "problems.json", "files.json", "key.txt")):
+        return
+    if (shard / "key.txt").read_text() != (report.get("stamp") or {}).get("plan_key"):
+        return                                           # the plan on the disk is not the one the check read
+    key = hashlib.sha256((shard.name + json.dumps(report["stamp"], sort_keys=True)).encode()).hexdigest()[:20]
+    home, pid = store() / key, shard.name
+    try:
+        if not home.exists():
+            tmp = store() / f".{key}.{os.getpid()}"
+            (d := tmp / "places/shards" / pid).mkdir(parents=True)
+            for f in KEPT_FILES[:-1]:
+                if (shard / f).exists():
+                    shutil.copyfile(shard / f, d / f)
+            (d / "check.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+            tmp.rename(home)
+        for old in kept_shards(pid)[KEPT_A_PLACE:]:
+            shutil.rmtree(old.parents[2], ignore_errors=True)
+    except OSError:
+        pass   # a full or read-only disk: the tree's own check still stands
+
+
+def keep_tree(root: Path) -> list[str]:
+    """Every green check of the tree's own out/ that stands for its files as they are now, kept for every tree: the
+    landing's last look at a lane before its worktree goes (tooling/land.sh)."""
+    out = root / "out"
+    return [f.parent.name for f in sorted((out / "places/shards").glob("*/check.json"))
+            if (root / "newworld/places" / f.parent.name).is_dir() and current_check(root, out, f.parent.name)[1]]
+
+
 def red_under_old_code(report: dict, stamp: dict) -> bool:
     """A stored red is judged again whenever any of check.py changed: a red may come from a path of the checks no
     single check's own key covers (a partial recheck judging accepted rows of checks it had not run), and a red is
@@ -86,7 +143,22 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
     own = outlink.place_out(out, pid) == out
     shard = outlink.place_out(out, pid) / "places/shards" / pid
     chk = shard / "check.json"
+    pdir = root / "newworld/places" / pid
+
+    def of_another() -> dict | None:
+        """A check another tree made of these same files, from the store."""
+        for d in kept_shards(pid):
+            try:
+                k = json.loads((d / "check.json").read_text())
+            except (OSError, ValueError):
+                continue
+            if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir, d) and not red_under_old_code(k, k["stamp"]):
+                return k
+        return None
+    another = "built check current: a check another tree made of these same files (by content) stands"
     if not chk.exists():
+        if k := of_another():
+            return k, True, another
         return None, False, f"built check NOT CURRENT: {pid} has no built check; build and check it after the last edit"
     report = json.loads(chk.read_text())
     stamp = report.get("stamp")
@@ -94,13 +166,13 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
         ok = chk.stat().st_mtime >= _committed_at(root, root / "newworld/places" / pid)
         return report, ok, (f"built check {'current' if ok else 'NOT CURRENT'}: made before content stamps, so judged "
                             f"by the place files' last commit until its next check stamps it by content")
-    pdir = root / "newworld/places" / pid
     why = C.stamp_stale(stamp, pdir, shard)
     if not why and red_under_old_code(report, stamp):
         why = ["a check is red and the check code changed since: judged again"]
     if not why:
         if own:   # never write into another tree's out/
             keep_by_content(shard, report)
+            keep_for_all(shard, report)
         return report, True, "built check current: every file the build and the checks read is as it was checked (by content)"
     for kept in sorted((shard / "checks").glob("*.json"), key=lambda f: f.stat().st_mtime, reverse=True):
         try:
@@ -110,6 +182,8 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
         if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir, shard) and not red_under_old_code(k, k["stamp"]):
             return k, True, ("built check current: a check built from these same files (by content) stands, though "
                              "another tree built the place since")
+    if k := of_another():
+        return k, True, another
     return report, False, (f"built check NOT CURRENT: {'; '.join(why[:8])}{f' (and {len(why) - 8} more)' if len(why) > 8 else ''}: "
                            f"build and check again (`python -m tools.places refresh {pid}`)")
 
@@ -150,6 +224,9 @@ def built_check_current(root: Path, out: Path, pid: str) -> tuple[bool, str]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--keep-tree"]:
+        print(f"built checks kept for every tree: {', '.join(keep_tree(B.ROOT)) or 'none'}")
+        return 0
     ap = argparse.ArgumentParser(prog="python -m tools.places handover", description=__doc__.split("\n\n")[0])
     ap.add_argument("place_id")
     ap.add_argument("--places-dir", default=str(B.PLACES))
@@ -213,3 +290,8 @@ def stock_reach(pid: str) -> tuple[bool, str]:
         return True, "stock reach: every stock row fits the place's reach, its region and its holder's trade kit"
     return False, (f"stock reach FAILS: {len(bad)} stock row(s) flagged by the material reach, region or trade kit "
                    f"rules (`python -m tools.places stock reach {pid}` lists them with their rules)")
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))

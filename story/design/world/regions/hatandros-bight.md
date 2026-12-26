@@ -71,6 +71,7 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 
 The nearest stop is the boat stop at Thorn, 650 m away by diving. <!-- travel_approach:shipwreck-33-m67 -->
 
+It is to be built from Katariah in Skyrim.esm (a ship: 1098 buildings, 1 interior, 0 residents, 24 hostile, about 82 m across). The source reads: "Katariah: a ship built in imperial and argonian style with ship, mine, ruin pieces. 0 people live there, 24 hostile. 1 interiors. By water." Similar sources: Icerunner (shipwreck, 25 buildings, 2 interiors), Ink Lagoon (shipwreck, 7 buildings, 0 interiors) and Wreck of the Winter Sparrow (shipwreck, 1 building, 0 interiors). <!-- place_source:shipwreck-33-m67/0; source_place:skyrim.katariahlocation; place_source:shipwreck-33-m67/1; place_source:shipwreck-33-m67/2; place_source:shipwreck-33-m67/3 -->
 
 ### Coldbrine Mine
 

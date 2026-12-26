@@ -31,3 +31,23 @@ def test_all_green_is_green(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(D, "REPO", tmp_path)   # no real pages.py or git: nothing outside the test is touched
     assert D.main(["--fresh"], [stage("a", 0), stage("b", 0)]) == 0
     assert "DEPLOY CHECK GREEN" in capsys.readouterr().out
+
+
+def test_a_log_another_job_appends_to_is_never_the_refresh_stages_red(tmp_path, monkeypatch, capsys):
+    """2026-12-26: the tick's rows in docs/place-progress-history.jsonl read as a generated file left uncommitted."""
+    import subprocess
+    monkeypatch.setattr(D, "STATE", tmp_path / "s/deploy-check.json")
+    monkeypatch.setattr(D, "PY", sys.executable)
+    monkeypatch.setattr(D, "REPO", tmp_path)
+    log, table = tmp_path / "docs/history.jsonl", tmp_path / "newworld/story/data/db/place.jsonl"
+    for f in (log, table):
+        f.parent.mkdir(parents=True)
+        f.write_text("a\n")
+    git = ["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t"]
+    for c in (["init", "-q"], ["add", "docs", "newworld"], ["commit", "-qm", "x"]):
+        subprocess.run([*git, *c], check=True)
+    log.write_text("a\nb\n")
+    assert D.main(["--fresh"], [stage("refresh", 0)]) == 0
+    table.write_text("b\n")
+    assert D.main(["--fresh"], [stage("refresh", 0)]) == 1
+    assert "-- newworld/story/data/db/place.jsonl; run again" in capsys.readouterr().out

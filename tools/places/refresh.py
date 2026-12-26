@@ -80,7 +80,9 @@ def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str
     # where the undone change had moved it while its old check stood)
     key = out / "shards" / pid / "key.txt"
     plan_key = ((rep or {}).get("stamp") or {}).get("plan_key")
-    if ok and plan_key and key.exists() and key.read_text().strip() != plan_key:
+    if ok and not key.exists() and "another tree" in line:
+        return False, "its check stands, and its plan is not on this disk: taken from where the check was made"
+    if ok and plan_key and key.read_text().strip() != plan_key:
         return False, "its plan on disk is of other files than the check that stands: made again"
     from tools.places import build as B
     if ok and (out / "shards" / pid / "plan.json").exists() and not B.ids_stand(root / "newworld/places" / pid, out / "shards" / pid):

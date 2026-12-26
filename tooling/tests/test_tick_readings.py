@@ -467,3 +467,16 @@ def test_a_line_is_given_only_to_an_agent_a_role_holds_that_has_not_returned(tmp
     with pytest.raises(SystemExit):
         T.act(["assign", "places-1a2b", "--to", b, "--how", "x"], tmp_path)
     assert "Do not reply to this message: answer with the tool" in (Path(T.__file__).parent / "tick-clerk.md").read_text()
+
+
+def test_every_running_job_is_printed_with_what_it_runs(tmp_path):
+    import importlib.util
+    import pathlib
+    spec = importlib.util.spec_from_file_location(
+        "tick_readings_cmds", pathlib.Path(__file__).resolve().parents[2] / "tooling" / "tick_readings.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    (tmp_path / "quick.log").write_text("heavy: admitted for blender -b render.py\nmore\n")
+    out = mod.running_commands("quick running 3m, log quiet 0m\nold done rc=0\n", tmp_path)
+    assert len(out) == 2 and "quick" in out[1] and "blender -b render.py" in out[1] and "3 min" in out[1]
+    assert mod.running_commands("old done rc=0\n", tmp_path) == []
