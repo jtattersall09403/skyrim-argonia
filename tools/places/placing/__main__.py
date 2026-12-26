@@ -73,10 +73,12 @@ from pathlib import Path
 
 KIT_PY = Path(os.environ.get("ARGONIA_KIT", "/home/ubuntu/codex-city-kit-builder")) / ".venv" / "bin" / "python"
 HEAVY = Path.home() / ".argonia" / "bin" / "heavy"
+LOCK = Path.home() / ".argonia/lib/heavy_lock/heavy_lock.py"
 
 
 # the verbs that do their own work in this process: each held 0.6 to 1.3 GB at a city (its own measured charge says how much)
 HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "rooted", "walled", "moved", "cell")
+NO_WORLD = ("batch", "furnish")      # a room is placed from its place's own files and the kit's: it goes on while the world is written
 
 
 def _opt(rest: list, name: str, many: bool = False):
@@ -149,7 +151,7 @@ def main(argv: list[str]) -> int:
             return 2
         cmd = [str(KIT_PY), "-m", "tools.places.placing", *argv]
         if HEAVY.exists() and argv[0] not in ("place", "sizes", "describe", "stretches"):   # `streets` comes through admission once for all its spaces
-            cmd = [str(HEAVY), *cmd]
+            cmd = [sys.executable, str(LOCK), "run", "--world", "none", "--", *cmd] if argv[0] in NO_WORLD and LOCK.exists() else [str(HEAVY), *cmd]
         os.execvpe(cmd[0], cmd, dict(os.environ, PLACING_IN_KIT="1"))
     verb, rest = argv[0], argv[1:]
     if verb == "streets":

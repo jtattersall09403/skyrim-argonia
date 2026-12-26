@@ -1232,6 +1232,16 @@
 {"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.BRIBEBOXPLACE","source_id":"cite-place-give-outpost-29-m66-0"}
 {"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","source_id":"cite-place-encounter-outpost-29-m66-3"}
 {"place_id":"outpost-29-m66","space_id":"exterior","ref_id":"outpost-29-m66.SMUGGLERPACKPLACE","source_id":"cite-place-give-outpost-29-m66-4"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY01AB7BD60APLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY01AB7BD60APLACE","source_id":"cite-person-outpost-m11-m63-mjrxayg82rbzk5kdn35979c2a5"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY0B2BF056EEPLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY0B2BF056EEPLACE","source_id":"cite-person-outpost-m11-m63-mjrxayg82rbzk5kdn35979c2a5"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY43C502FBEFPLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY43C502FBEFPLACE","source_id":"cite-person-outpost-m11-m63-mjrxayg82rbzk5kdn35979c2a5"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY49AA867E19PLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY49AA867E19PLACE","source_id":"cite-person-outpost-m11-m63-mjrxayg82rbzk5kdn35979c2a5"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY9FD6B3CA73PLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAY9FD6B3CA73PLACE","source_id":"cite-person-outpost-m11-m63-mjrxayg82rbzk5kdn35979c2a5"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"LAYAD8956B842PLACE","source_id":"cite-place-note-outpost-m11-m63-people"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","source_id":"cite-place-give-outpost-m11-m63-5"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY0071E1D8D5PLACE","source_id":"cite-fill-words"}

@@ -1,7 +1,7 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-26T09:59:33Z",
- "by": "highwater-dec26",
+ "at": "2026-12-26T11:19:35Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 93,
@@ -16,10 +16,10 @@
    "since": "2026-12-25T00:11:48Z"
   },
   "furnishing": {
-   "pct": 89,
-   "why": "its one cave counts 0% of floor against 2% and 0% of walls against 8% in Skyrim's caves; what moves it: the flood's driftwood, a broken boat and stores, being written now, placed after Gideon's landing",
-   "at": "2026-12-26T09:33:48Z",
-   "since": "2026-12-26T09:33:48Z"
+   "pct": 100,
+   "why": "1 of 1 rooms at Skyrim's figure for their kind",
+   "at": "2026-12-26T11:19:35Z",
+   "since": "2026-12-26T11:19:35Z"
   },
   "people": {
    "pct": 100,

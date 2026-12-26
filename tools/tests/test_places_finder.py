@@ -45,6 +45,7 @@ print(json.dumps({"cases": out}))
 def test_a_chest_named_for_clothes_is_hard():
     assert not interiors.soft({"kind": "container", "edid": "ALPARusticChest01Clothes"})
     assert interiors.soft({"kind": "clutter", "edid": "ClothesPile01"})
+    assert interiors.soft({"kind": "static", "edid": "CoastDriftWood01"})        # a tangle of limbs: it lies in uneven rock, its low ends sunk
 
 
 def test_the_owners_two_chests_are_rejected_where_they_stood_and_put_free_by_the_finder():

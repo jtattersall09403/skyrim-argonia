@@ -1,0 +1,3 @@
+{
+ "Cavern": {"kind": "cave", "floor_m2": 1370.6, "wall_m": 131.6, "floor_bare": 0.96, "wall_used": 0.11, "under": [], "holds": ["basket", "bottle", "cart, rope or boat gear", "chest", "coffin or urn", "crate", "dish, cup or cooking ware", "food", "hearth", "ingredient", "light", "rubble or stones", "rug or hide on the floor", "sack", "seat", "shelf", "table", "weapon"], "ways": {"spots": {}, "doors": [{"id": "outpost-m11-m63.K4P8M7X0RX2T4WX0B24HH232S0", "at": [-38.62, 7.452, 7.75], "turn": -4.6879}]}, "rows": "b190c5ee7cef8c05"}
+}

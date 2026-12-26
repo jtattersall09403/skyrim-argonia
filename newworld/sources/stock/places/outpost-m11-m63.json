@@ -210,9 +210,113 @@
     "fill:words",
     "person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
    ]
+  },
+  {
+   "ref": "LAY01AB7BD60APLACE",
+   "space": "Cavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 2,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "outpost-m11-m63.household.Cavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5"
+   ]
+  },
+  {
+   "ref": "LAY0B2BF056EEPLACE",
+   "space": "Cavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "outpost-m11-m63.household.Cavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5"
+   ]
+  },
+  {
+   "ref": "LAY43C502FBEFPLACE",
+   "space": "Cavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "outpost-m11-m63.household.Cavern",
+   "why": "a sea chest the flood set down whole; she has not found its key: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5"
+   ]
+  },
+  {
+   "ref": "LAY49AA867E19PLACE",
+   "space": "Cavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "outpost-m11-m63.household.Cavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5"
+   ]
+  },
+  {
+   "ref": "LAY9FD6B3CA73PLACE",
+   "space": "Cavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "outpost-m11-m63.household.Cavern",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5"
+   ]
   }
  ],
- "loose": [],
+ "loose": [
+  {
+   "id": "LAY64ECBA4121PLACE",
+   "space": "Cavern",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5",
+   "why": "laid out by the furnishing run: her netting tools, and a dagger the flood brought down"
+  },
+  {
+   "id": "LAYC3C70A2EA6PLACE",
+   "space": "Cavern",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5",
+   "why": "laid out by the furnishing run: her netting tools, and a dagger the flood brought down"
+  }
+ ],
  "possessions": [
   {
    "person": "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T",

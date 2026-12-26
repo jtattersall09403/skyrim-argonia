@@ -1,0 +1,17 @@
+{
+ "save_id": "agent-20261226T111843",
+ "place_id": "outpost-m11-m63",
+ "name": "what the floods left in the cave under Highwater, to the fullness of Skyrim's caves",
+ "at": "2026-12-26T11:18:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Cavern","id":"LAY2D3B5C2645PLACE","call":"fault","before":{"id":"LAY2D3B5C2645PLACE","base":"Skyrim.esm:0F23F5","kind":"rock","pos":[802.62,1094.6,-238.46],"rot":[0.0,0.0,1.57159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the same fall, under the water against the rock where it slid","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T11:18:43Z"},
+  {"op":"ref.remove","space":"Cavern","id":"LAY4A276A7539PLACE","call":"fault","before":{"id":"LAY4A276A7539PLACE","base":"Skyrim.esm:0F23F5","kind":"rock","pos":[76.02,414.1,-254.62],"rot":[0.0,0.0,2.84159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the same fall, under the water","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T11:18:43Z"},
+  {"op":"ref.remove","space":"Cavern","id":"LAY7E3B8F674DPLACE","call":"fault","before":{"id":"LAY7E3B8F674DPLACE","base":"Skyrim.esm:0F5EB6","kind":"rock","pos":[-105.0,525.0,-253.3],"rot":[0.0,0.0,2.84159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the first and largest of the fall, under the water beneath the hole","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T11:18:43Z"},
+  {"op":"ref.add","space":"Cavern","call":"fault","ref":{"id":"LAY59EA9A6995PLACE","base":"Skyrim.esm:0F23F5","kind":"rock","pos":[-1317.69,1025.31,-265.39],"rot":[0.0,0.0,2.34159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the same fall, under the water","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T11:18:43Z"},
+  {"op":"ref.add","space":"Cavern","call":"fault","ref":{"id":"LAY2D3B5C2645PLACE","base":"Skyrim.esm:0F5EB6","kind":"rock","pos":[795.2,1090.6,-240.43],"rot":[0.0,0.0,1.57159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the same fall, under the water against the rock where it slid","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T11:18:43Z"},
+  {"op":"ref.add","space":"Cavern","call":"fault","ref":{"id":"LAY7E3B8F674DPLACE","base":"Skyrim.esm:0F23F5","kind":"rock","pos":[-98.98,519.1,-259.84],"rot":[0.0,0.0,2.84159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the first and largest of the fall, under the water beneath the hole","tier":"AGENT_INVENTED"},"n":6,"stroke":1,"at":"2026-12-26T11:18:43Z"},
+  {"op":"ref.add","space":"Cavern","call":"fault","ref":{"id":"LAY4A276A7539PLACE","base":"Skyrim.esm:0F5EB6","kind":"rock","pos":[70.0,420.0,-237.54],"rot":[0.0,0.0,2.84159],"scale":1.0,"layer":"place","flags":[],"layout":"Cavern","seat":{"mode":"free","dz":0.0},"why":"the same fall, under the water","tier":"AGENT_INVENTED"},"n":7,"stroke":1,"at":"2026-12-26T11:18:43Z"}
+ ]
+}

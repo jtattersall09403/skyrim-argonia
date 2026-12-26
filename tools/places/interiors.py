@@ -64,7 +64,7 @@ MATCH = 64.0       # furniture of the same base within this of the same spot is 
 ALIKE_THINGS = 0.5   # two rooms sharing this share of their furnishing bases (by count)
 ALIKE_LAYOUT = 0.3   # and this share of their furniture on the same spots are copies: Windhelm's three rooms on one shell share at most 0.36 and 0.09
 SOFT = re.compile(r"sack|pillow|cushion|rug|pelt|fur(?!n)|cloth|tapestry|banner|hay|straw|bedroll|linen|blanket|"
-                  r"robe|scatter|cobweb|mat\d|ash|dirt|leaves|moss|debris|bundle|reed", re.I)
+                  r"robe|scatter|cobweb|mat\d|ash|dirt|leaves|moss|debris|bundle|reed|driftwood|rockpile", re.I)
 LOOSE_KINDS = ("clutter", "container")
 LOOSE_WORDS = re.compile(r"bundle|pile|stack|sack|basket|crate|barrel|bucket|firewood|log\d|jar|urn|pot\d", re.I)
 ROW_TOL = 6.0      # three or more of one base this near one straight line, evenly spaced and turned alike, were ruled

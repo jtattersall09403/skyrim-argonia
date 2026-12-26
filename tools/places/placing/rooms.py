@@ -216,16 +216,15 @@ def great(folder: Path) -> bool:
 
 def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: str | None, at_once: int = 1, theirs: bool = False):
     """(room, seconds, what was said) of each room as it is done, from `at_once` processes, each let in by the machine's one
-    admission (heavy) and followed by another when it has read as many models as it may hold."""
+    admission (as `placing batch` starts) and followed by another when it has read as many models as it may hold."""
     import queue
     import threading
     done: queue.Queue = queue.Queue()
-    heavy = Path.home() / ".argonia/bin/heavy"
 
     def share(left, *words):
         while left:
             went = len(left)
-            run = subprocess.Popen([*([str(heavy)] if heavy.exists() else []), sys.executable, "-m", "tools.places.placing", "batch", place, *words, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
+            run = subprocess.Popen([sys.executable, "-m", "tools.places.placing", "batch", place, *words, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
                                     "--eyes", ",".join(eyes), *(["--draft", draft] if draft else []), *(["--carried"] if theirs else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             said = []
             for line in run.stdout:

@@ -130,3 +130,42 @@ def test_a_street_that_climbs_is_floor_on_each_broad_tread():
     marks = {"arrival": [0.0, 1.0, 0.34]}
     assert not [s for s in Survey(stair, None, marks).surfaces if s.kind == "floor"]
     assert len([s for s in Survey(stair, None, marks, wide=TREAD).surfaces if s.kind == "floor"]) == 8
+
+
+def test_a_thing_in_a_cave_stands_on_the_rock_that_is_seen_and_not_on_the_cover_over_it():
+    """Highwater's lake bed: its solid is a coarse cover a third of a metre over the rock drawn, and what was set down on it hung."""
+    from tools.places.placing import scene
+
+    def floor(z, x=0.0):
+        return np.array([[[x, 0, z], [x + 4, 0, z], [x + 4, 4, z]], [[x, 0, z], [x + 4, 4, z], [x, 4, z]]], "f")
+    wall = np.array([[[0, 0, 0], [4, 0, 0], [0, 0, 3]]], "f")
+    rock = np.concatenate((floor(0.0), wall))
+    assert len(scene.less_cover(rock, np.concatenate((floor(0.31), wall)))) == 1            # the cover goes, the wall stays
+    assert len(scene.less_cover(rock, np.concatenate((floor(0.02), wall)))) == 3            # a built room's solid is its floor
+    ledge = np.concatenate((floor(0.31), wall, floor(1.0, 10)[:1]))
+    assert len(scene.less_cover(rock, ledge)) == 2                                          # what no drawn face is under stays
+
+
+def test_a_heap_of_loose_rock_lies_against_a_cave_wall_and_a_boulder_does_not():
+    from tools.places import interiors
+    assert interiors.soft({"kind": "static", "edid": "RockPileS02RiverMud01"}) and not interiors.soft({"kind": "static", "edid": "RockCliff03"})
+
+
+def test_a_room_is_placed_while_the_world_is_written(monkeypatch, tmp_path):
+    from tools.places.placing import __main__ as m
+    went = []
+    for n in ("HEAVY", "LOCK", "KIT_PY"):
+        monkeypatch.setattr(m, n, tmp_path / n)
+        (tmp_path / n).touch()
+    monkeypatch.delenv("PLACING_IN_KIT", raising=False)
+
+    def gone(_p, cmd, _env):
+        went.append(cmd)
+        raise SystemExit
+    monkeypatch.setattr(m.os, "execvpe", gone)
+    for verb in ("batch", "streets"):
+        try:
+            m.main([verb, "gideon"])
+        except SystemExit:
+            pass
+    assert went[0][2:5] == ["run", "--world", "none"] and went[1][0] == str(tmp_path / "HEAVY")

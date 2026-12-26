@@ -182,6 +182,30 @@ def stairs(rec: dict) -> dict:
     return {k: v for k, v in (rec.get("routes") or {}).items() if v and re.search(r"\b(rise|stair)", k)}
 
 
+COVER = 0.15      # metres: a room whose solid floor lies this far over its drawn one, by the middle of its area, has a coarse cover on rough ground
+
+
+def less_cover(drawn: np.ndarray, solid: np.ndarray) -> np.ndarray:
+    """The solid faces a thing is set down by. Over a cave's rough floor the solid is a coarse cover some way above the rock that is seen
+    (Highwater's lake bed: 0.31 m), and what is set down on it hangs in the air: there the faces drawn are the floor, and the cover's are left out."""
+    from .geom import Rays
+    if not len(solid) or not len(drawn):
+        return solid
+    t = np.asarray(solid, float)
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    size = np.linalg.norm(n, axis=1)
+    up = np.flatnonzero(n[:, 2] > 0.6 * np.maximum(size, 1e-12))
+    if not len(up):
+        return solid
+    gap = Rays(np.asarray(drawn)).cast(t[up].mean(1) + [0, 0, 0.02], np.array([0.0, 0.0, -1.0]), 1.0)[0] - 0.02
+    order = np.argsort(np.where(np.isfinite(gap), gap, 0.0))
+    area = np.cumsum(size[up][order])
+    middle = np.where(np.isfinite(gap), gap, 0.0)[order][np.searchsorted(area, area[-1] / 2)]
+    if middle < COVER:
+        return solid
+    return np.delete(solid, up[np.isfinite(gap) & (gap > 0.02)], axis=0)
+
+
 def as_furnished(rec: dict) -> dict:
     """The record of a room its builder furnished: the stairs' ways and the reserves stand; the spots, ways and objects the shell
     was first drawn with (a desk to copy at, the way to it) give way to his things, whose own users the walk goes to."""
@@ -241,6 +265,7 @@ def gather(place: str, room: str, ops=None, without=(), his: bool = False) -> Sc
         atlas = root / room / "atlas"
         city = nav.read(atlas / "city.json")
         drawn, d_own, solid, _s_own, names, panes, cloth = kit_fabric(nav, atlas, city)
+        solid = less_cover(drawn, solid)
         marks, lines = nav.programme(rec, city)
         marks = {k: [float(x) for x in v[:3]] for k, v in marks.items()}
         return Scene(place, room, drawn, solid if len(solid) else None, d_own, names, pieces, marks,

@@ -13,8 +13,9 @@ people use (a rootworm stop, a diggers' camp) is planned by the family of that u
 **Layers.** Nature's own; a beast's (bones, nest, droppings, the kill); any visitors' few things.
 
 **Furnishing** is mostly not furniture: rock, root, plant, water, bones, the den, the glow. Every held piece is
-placed by code from the room's list; a crate or a table appears only where a person
-brought it.
+placed by code from the room's list; a crate or a table appears only where a person or a flood
+brought it. The rock walls are filled first: heaps of loose stone (`stone heap`) lie against them, where the floor meets the
+rock. Fallen stone, half a boat and its load go on a lake's bed, and the `why` of each says that it lies under the water.
 
 **Measure from.** Census kind `cave` (13 rooms); the cave and root pieces of the kits (`place-kit-rooms`) and of
 the mods we hold.
