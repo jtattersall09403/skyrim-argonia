@@ -56,6 +56,7 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    - small things to the count and not past it: too many read as litter and cost draws;
    - what the room is known by (a sluice's grate, an altar, a founder's chair) in `left_free`, so that nothing hides it;
    - no two rooms with the same list. What a neighbour of the same trade has differs by who he is.
+   A thing that wants a spot on an open floor or a crowded wall is asked for with `--spot`, never guessed at.
    Write what the room is known by, all its groups and what the player is given; `--fill` then brings a list that is still short to its count, with what its trade
    and its kind of house have more of, on free wall. Read what it wrote and give each row this household's own `why`, or another thing.
    `lists` then refuses a thin list, a word nothing answers to and a near copy, each with what to write. Cure all of it, in every room, and give the command again.
@@ -92,6 +93,7 @@ worktree is not rebased: the step then says `changed while it ran` and is run ag
 | to see what would come out, nothing written | `--dry` |
 | one step again | `--step <step>` and what follows it; `--only <step>` that one |
 | why a room is short: what it wants, each row left out and the reason | `--why --rooms A,B` |
+| where a piece can stand with the whole list in the room, as `put`s to write | `--spot "<piece>" --rooms A` |
 | a short list, or a room under its figure, filled to its count | `--fill --rooms A,B` (a builder's rooms; a carried room's run fills itself) |
 | what a kind of room of Skyrim's holds, and beside what | `python -m tools.places.placing contents "<kind>"` |
 | the place finished: rooms and streets, tables, game files, checks | `python -m tools.places finish <place> --rooms-from <folder> --write "<why>"` (`place-check`), which calls this |

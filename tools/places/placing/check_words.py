@@ -72,7 +72,17 @@ def room_words(furnish: dict, record: dict, parts, pieces: dict, roles: dict, go
                        + f"those that do are {', '.join(k for k, v in goods['kinds'].items() if where in v)}")
         elif not r.get("items") and not any(q in roles or q.startswith("trade ") for q in flat):
             out.append(f"{r['id']}: this palette has no piece for {r['goods']} there")
-    return out
+    return out + nordic_items(furnish)
+
+
+def nordic_items(his: dict) -> list:
+    """The things a list gives by id that look Nordic: a mod's own amulet may be an ancient Nord one under a new name."""
+    from . import gives
+    of = {b: r["id"] for r in his["things"] for b in r.get("items") or [] if ":" in b}
+    try:
+        return [f"{of[b]}: '{b}' looks Nordic, and nothing we lay does: another of its kind" for b in gives.nordic(of)]
+    except FileNotFoundError:        # no catalogue where the lists are only written: it is asked again before the rooms are placed
+        return []
 
 
 def unusable(folder: Path, record: dict, his: dict, put) -> list:

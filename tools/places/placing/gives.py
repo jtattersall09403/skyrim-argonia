@@ -35,18 +35,23 @@ DEAR = 250            # worth more than this, a thing is behind a lock and never
 
 
 def for_show(bases: list) -> list:
-    """What of a seller's list may lie on a counter or a stall: nothing that looks Nordic, whatever its name says, by the
-    place check's own rule. It may still be sold."""
+    """What of a seller's list may lie on a counter or a stall: nothing that looks Nordic, whatever its name says. It may still be sold."""
+    bad = set(nordic(bases))
+    return [b for b in bases if b not in bad]
+
+
+def nordic(bases) -> list:
+    """Those that look Nordic by the place check's own rule or the draft check's: what either would fault once it lay in a room."""
     from tools.places import check
     from tools.places.draft import io
     from tools.places.draft_bundle import catalogue
     held, review = catalogue(), io.nordic_review()
 
-    def nordic(b):
+    def looks(b):
         r = held.get(b) or {}
         v = io.reviewed(b, r, review)
-        return v["verdict"] == "nordic" if v else check.is_nordic(r.get("model"), r.get("edid"))
-    return [b for b in bases if not nordic(b)]
+        return v["verdict"] == "nordic" if v else bool(r.get("nordic")) or check.is_nordic(r.get("model"), r.get("edid"))
+    return [b for b in bases if looks(b)]
 
 
 def sold(place: str, name: str) -> list:

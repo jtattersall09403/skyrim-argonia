@@ -1,6 +1,7 @@
 """A room's list brought up to its count, after its author has written what the room is known by: the rest of its stores, stands and hangings.
 
     python -m tools.places furnish <place> --fill --rooms A,B
+    python -m tools.places furnish <place> --spot "<piece>" --rooms A       where such a piece can still stand, as `put`s to write
 
 What the last run of the room refused is taken out of the list (never what must stand), and rows are written for the floor and the wall that are still short.
 Each is a thing such a household or trade has (fuller.json: its trade's own first, then its kind of room's by whose house it is), put `against` a length of wall
@@ -117,56 +118,136 @@ def limit(floor: float, word: str) -> int:
     return (1 if word in fuller.said()["one"] else SAME + (word in STORES)) + int(floor // (2 * MORE))
 
 
+class Open:
+    """A builder's room with its list standing in it: where the last run stood each thing, else where the list puts it."""
+
+    def __init__(self, place: str, src: Path, name: str, pieces: dict, runs: Path | None = None):
+        from . import furnish
+        self.name, self.folder, self.pieces = name, src / name, pieces
+        self.file = self.folder / "furnish.json"
+        self.his = json.loads(self.file.read_text()) if self.file.exists() else {}
+        self.record = json.loads((self.folder / "room.json").read_text())
+        ran = (runs or Path.home() / ".argonia/scratch/furnish") / place / name
+        new = self.his and (ran / "taken.json").exists() and (ran / "taken.json").stat().st_mtime > self.file.stat().st_mtime
+        self.taken, self.solved = ((json.loads((ran / q).read_text()) if new and (ran / q).exists() else {}) for q in ("taken.json", "solved.json"))
+        self.check = furnish.kit_check
+
+    def stand(self) -> None:
+        from . import furnish
+        self.kit = kit = furnish.kit_put(self.folder)
+        self.solids = [(q[:3], q[3:6], np.reshape(q[6:], (3, 3))) for q in json.loads((self.folder / "solids.json").read_text())]
+        self.drawn = np.load(self.folder / "shell.npy") if (self.folder / "shell.npy").exists() else None
+        self.room = kit.Room(self.record, kit.Boxes(self.solids) if self.drawn is None else kit.Drawn(self.drawn, self.solids), self.pieces)
+        self.before, posed = self.check(self.folder, self.record, self.his, self.solids, self.pieces, self.drawn)
+        at = {t["id"]: t["pose"] for t in posed["things"] if t.get("pose")}
+        at |= {t["id"]: t["position"] for t in self.solved.get("things") or [] if t["result"] == "PLACED" and t.get("position")}
+        for t in self.his["things"]:
+            if t["id"] in at and t.get("piece") in self.pieces:
+                self.room.things[t["id"]] = kit.Thing(t, self.pieces[t["piece"]], at[t["id"]])
+        self.stood = [flat(t) for t in self.room.things.values() if t.piece.get("layers") and t.piece["kind"] != "rug"]
+
+    def grow(self, more, goes: int = GOES) -> list:
+        """The rows `more(what stands already of them)` gives, less each one the kit's check refuses with all of them in: asked again until none is."""
+        got: list = []
+        for go in range(2 * goes):         # the later goes add nothing: a row taken out may move what was slid along beside it
+            new = more(got) if go < goes else []
+            trial = {**self.his, "things": [*self.his["things"], *got, *new]}
+            faults = [q for q in self.check(self.folder, self.record, trial, self.solids, self.pieces, self.drawn)[0] if q not in self.before and not q[1].startswith(WANTS)] if got or new else []
+            bad = {q["id"] for q in [*got, *new] if any(i == q["id"] or re.search(rf"(?<![\w-]){re.escape(q['id'])}(?![\w-])", w) for i, w in faults)}
+            for i in bad:
+                self.room.things.pop(i, None)
+            self.stood = [q for q in self.stood if q[-1] not in bad]
+            got = [q for q in [*got, *new] if q["id"] not in bad]
+            if not bad and (not new or go >= goes - 1):
+                break
+        return got
+
+
+ROLE = dict(container="container", table="table", seat="seat", bed="bed", light="light")
+
+
+def wheres(room, piece: dict):
+    """Each relation a piece might stand by, the likeliest first: on or against a wall by its kind, then free on the floor about the middle of a part of the room."""
+    zones = [z for z in room.parts if z.startswith("zone:")]
+    parts = [n for n, p in room.parts.items() if not p.get("door") and not p.get("role")]
+    how = "hung" if piece["kind"] == "hung" else "against"
+    high = {"height": round(max(1.5, 1.0 + piece["size"][2] / 2), 2)} if how == "hung" else {}
+    yield from ({how: s, "in": z, "along": a, **high} for a in SHARES for z in zones for s in SIDES)
+    if how == "against":
+        steps = sorted(((x / 2, y / 2) for x in range(-2, 3) for y in range(-2, 3)), key=lambda q: abs(q[0]) + abs(q[1]))
+        yield from ({"middle": n, "faces": s, "by": list(by)} for by in steps for n in [*parts, *([a, b] for i, a in enumerate(zones) for b in zones[i + 1:])] for s in "sn" + "ew")
+
+
+def spot(place: str, src: Path, names: list, word: str, most: int = 6) -> int:
+    """Where a piece can stand in each room with all its list in it, as `put`s ready to write, each proved by the kit's check beside the others."""
+    pieces = enough.table(src)
+    if not (pieces.get(word) or {}).get("layers"):
+        print(f"no piece is called '{word}'")
+        return 1
+    for r in names:
+        o = Open(place, src, r, pieces)
+        o.his = o.his or dict(things=[])
+        o.stand()
+        ways, n = wheres(o.room, pieces[word]), 0
+
+        def more(got, o=o, ways=ways):
+            nonlocal n
+            new = []
+            for put in ways:
+                if len(got) + len(new) >= most:
+                    break
+                row = dict(id=f"spot-{n}", piece=word, role=ROLE.get(pieces[word]["kind"], "store"), why="asked", put=put)
+                try:
+                    seen = flat(o.room.put(row))
+                except o.kit.Unput:
+                    continue
+                if not fits(seen, o.stood, "hung" in put):
+                    o.room.things.pop(row["id"], None)
+                    continue
+                n += 1
+                o.stood.append((*seen, row["id"]))
+                new.append(row)
+            return new
+        got = o.grow(more, 2 * GOES)
+        wide, deep, high = pieces[word]["size"]
+        print(f"{r}: '{word}' ({wide:.2f} by {deep:.2f}, {high:.2f} high) can stand " + ("at:" if got else "nowhere with all of its list in it"))
+        for q in got:
+            print("  " + json.dumps(q["put"]))
+    return 0
+
+
 def main(place: str, src: Path, names: list, runs: Path | None = None) -> int:
-    from . import furnish, household
+    from . import household
     pieces, rc = enough.table(src), 0
     for r in names:
-        f = src / r / "furnish.json"
-        if not f.exists() or not (his := json.loads(f.read_text())).get("things"):
+        o = Open(place, src, r, pieces, runs)
+        his, record = o.his, o.record
+        if not his.get("things"):
             print(f"{r}: no list to add to: its author writes what the room is known by first")
             rc = 1
             continue
-        record = json.loads((src / r / "room.json").read_text())
-        ran = (runs or Path.home() / ".argonia/scratch/furnish") / place / r
-        new = (ran / "taken.json").exists() and (ran / "taken.json").stat().st_mtime > f.stat().st_mtime
-        taken, solved = ((json.loads((ran / q).read_text()) if new and (ran / q).exists() else {}) for q in ("taken.json", "solved.json"))
-        gone = refused(his, taken)
+        gone = refused(his, o.taken)
         his["things"] = [t for t in his["things"] if t["id"] not in gone]
         kind, (floor, wall) = enough.like(place, r, record, his), enough.size(place, r, record)
-        need = shortfall(kind, floor, wall, his, pieces, taken)
+        need = shortfall(kind, floor, wall, his, pieces, o.taken)
         if not any(need):
             print(f"{r}: nothing to add")
             continue
         who = household.facts(place, r, record)
         ours = fuller.of_kind(his.get("kind") or "home", int(who.get("wealth") or 2), f"{record.get('title') or ''} {who.get('trade') or ''}".lower())[0]
         stand, hang, _over = fuller.words(ours, str(who.get("culture") or ""), int(who.get("wealth") or 2), str(who.get("trade") or "").lower())
-        kit = furnish.kit_put(src / r)
-        solids = [(q[:3], q[3:6], np.reshape(q[6:], (3, 3))) for q in json.loads((src / r / "solids.json").read_text())]
-        drawn = np.load(src / r / "shell.npy") if (src / r / "shell.npy").exists() else None
-        room = kit.Room(record, kit.Boxes(solids) if drawn is None else kit.Drawn(drawn, solids), pieces)
-        at = {t["id"]: t["position"] for t in solved.get("things") or [] if t["result"] == "PLACED" and t.get("position")}
-        before, posed = furnish.kit_check(src / r, record, his, solids, pieces, drawn)
-        at = {t["id"]: t["pose"] for t in posed["things"] if t.get("pose")} | at
-        stood = [flat(kit.Thing(t, pieces[t["piece"]], at[t["id"]])) for t in his["things"] if t["id"] in at and (pieces.get(t.get("piece")) or {}).get("layers") and pieces[t["piece"]]["kind"] != "rug"]
+        o.stand()
         owner = next((t["owner"] for t in his["things"] if t.get("owner")), None)
-        had = Counter(t.get("piece") for t in his["things"])
-        most = partial(limit, floor)
-        got, tried, first = [], set(), 1 + max((int(m[1]) for t in his["things"] if (m := re.match(r"fill-(\d+)", t["id"]))), default=0)
-        for go in range(2 * GOES):         # the later goes add nothing: a row taken out may move what was slid along beside it
+        tried, first = set(), 1 + max((int(m[1]) for t in his["things"] if (m := re.match(r"fill-(\d+)", t["id"]))), default=0)
+
+        def more(got, o=o, need=need, words=dict(stand=stand, hang=hang), floor=floor, tried=tried):
+            nonlocal first
             left = need[0] - sum(math.prod(pieces[q["piece"]]["size"][:2]) for q in got if "against" in q["put"]), need[1] - sum(max(pieces[q["piece"]]["size"][:2]) for q in got)
-            new = rows(room, stood, dict(stand=stand, hang=hang), left, most, had, r, kit.Unput, tried, first) if go < GOES and max(left) > 0 else []
+            had = Counter(t.get("piece") for t in [*o.his["things"], *got])
+            new = rows(o.room, o.stood, words, left, partial(limit, floor), had, o.name, o.kit.Unput, tried, first) if max(left) > 0 else []
             first += len(new)
-            trial = {**his, "things": [*his["things"], *got, *new]}
-            faults = [q for q in furnish.kit_check(src / r, record, trial, solids, pieces, drawn)[0] if q not in before and not q[1].startswith(WANTS)]
-            bad = {q["id"] for q in [*got, *new] if any(i == q["id"] or re.search(rf"\b{q['id']}\b", w) for i, w in faults)}
-            for q in [*got, *new]:
-                if q["id"] in bad:
-                    room.things.pop(q["id"], None)
-                    had[q["piece"]] -= 1
-            stood = [q for q in stood if q[-1] not in bad]
-            got = [q for q in [*got, *new] if q["id"] not in bad]
-            if not bad and (not new or go >= GOES - 1):
-                break
+            return new
+        got = o.grow(more)
         what = fuller.said()["goods"].get(ours, "household")
         for q in list(got) if owner else []:
             if q["role"] == "container":
@@ -174,6 +255,6 @@ def main(place: str, src: Path, names: list, runs: Path | None = None) -> int:
             elif pieces[q["piece"]]["kind"] in ("table", "shelf") and pieces[q["piece"]].get("tops"):
                 got.append(dict(id=f"{q['id']}-holds", goods=what, role="goods", owner=owner, put={"on": q["id"]}, why="", fill=True))
         his["things"] += got
-        f.write_text(json.dumps(his, indent=1 if "\n" in f.read_text().strip() else None, ensure_ascii=False) + "\n")
+        o.file.write_text(json.dumps(his, indent=1 if "\n" in o.file.read_text().strip() else None, ensure_ascii=False) + "\n")
         print(f"{r}: {len(gone)} refused rows taken out, {sum('piece' in q for q in got)} written for {need[0]:.1f} m2 of floor and {need[1]:.1f} m of wall: {', '.join(q['piece'] for q in got if q.get('piece')) or 'no free wall for any'}")
     return rc

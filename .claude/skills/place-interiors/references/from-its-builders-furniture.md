@@ -13,7 +13,7 @@ in first (`place-kit-interiors`).
 what a room is sent back for), `kits/core/furnish/table.json` (every held and made piece with its measured size,
 front, tops, seats and beds) and `kits/core/furnish/held.json` (every loose thing we can lay, by name, kind and size).
 The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
-there, and the run lays those first. A piece the table lacks is measured and added by us: its word in
+there, and the run lays those first; `lists` refuses one that looks Nordic, whatever its name (four of the Saxhleel amulets are ancient Nord ones). A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
 A rug, a hanging, a banner or any other patterned piece is first seen flat on and large, each of its makes for itself, and its pattern read: one that shows a sign
 of our own world (a hooked cross, a flag, lettering) gets its row in `newworld/places/barred_pieces.jsonl` with the clean piece that stands in for it, and the draft check refuses it everywhere.

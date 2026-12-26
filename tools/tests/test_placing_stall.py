@@ -68,3 +68,14 @@ def test_nothing_that_looks_nordic_lies_on_show(monkeypatch):
     monkeypatch.setattr(draft_bundle, "catalogue", lambda: held)
     monkeypatch.setattr(io, "nordic_review", lambda: {"c": {"verdict": "neutral"}})
     assert gives.for_show(["a", "b", "c"]) == ["b", "c"]
+
+
+def test_a_list_is_told_of_a_thing_it_gives_by_id_that_looks_nordic(monkeypatch):
+    from tools.places import draft_bundle
+    from tools.places.draft import io
+    from tools.places.placing import check_words
+    held = {"M.esp:1": {"edid": "SaxhleelAmulet03", "model": "a.nif", "nordic": True}, "M.esp:2": {"edid": "SaxhleelAmulet06", "model": "b.nif", "nordic": False}}
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: held)
+    monkeypatch.setattr(io, "nordic_review", lambda: {})
+    his = {"things": [{"id": "table-holds", "items": ["M.esp:1", "M.esp:2"]}, {"id": "bed"}]}
+    assert [w.split(":")[0] for w in check_words.nordic_items(his)] == ["table-holds"]

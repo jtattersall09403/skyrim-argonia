@@ -73,3 +73,21 @@ def test_a_full_room_wants_nothing_and_a_short_one_what_it_lacks(monkeypatch):
     f, w = topup.shortfall("home", 100, 50, {}, {}, dict(much={**full, "floor_bare": 0.9, "wall_used": 0.2}))
     assert f > 0 and w > 0
     assert topup.shortfall("home", 100, 50, {"without": {"floor": "kept clear for the ring"}}, {}, dict(much={**full, "floor_bare": 0.9}))[0] == 0
+
+
+def test_a_piece_is_offered_the_walls_first_and_then_the_open_floor():
+    room = Room({"table": piece("table")})
+    room.parts["zone:B"] = {}
+    got = list(topup.wheres(room, piece("table")))
+    assert "against" in got[0] and got[-1].get("middle") and any(isinstance(q.get("middle"), list) for q in got)
+    assert all("hung" in q and q["height"] >= 1.5 for q in topup.wheres(room, piece("hung", 0.4)))
+
+
+def test_what_the_kit_refuses_is_tried_elsewhere_and_what_stands_is_never_lost():
+    o = topup.Open.__new__(topup.Open)
+    o.his, o.record, o.solids, o.pieces, o.drawn, o.folder, o.before, o.stood = {"things": [{"id": "bed"}]}, {}, [], {}, None, None, [("bed", "it is narrow")], [(None, None, 0, 1, "bed-less")]
+    o.room = Room({})
+    o.check = lambda _d, _r, his, *a: ([("bed", "it is narrow"), *((t["id"], "it stands in the way in from a door") for t in his["things"] if t.get("x") == 1)], his)
+    asked = iter([[dict(id="spot-0", x=1), dict(id="spot-1", x=2)], [dict(id="spot-2", x=3)]])
+    got = o.grow(lambda _got: next(asked, []))
+    assert [q["id"] for q in got] == ["spot-1", "spot-2"]

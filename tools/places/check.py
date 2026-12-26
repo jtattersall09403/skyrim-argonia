@@ -56,6 +56,7 @@ PLANT_TYPES = {"TREE", "FLOR"}
 # folders for the hold cities, Nordic farms and ruins; editor-id prefixes are the CK's for the same kits.
 NORDIC_MODEL = re.compile(r"(^|/)(architecture/(whiterun|windhelm|solitude|markarth|riften|farmhouse|winterhold|dawnstar|"
                           r"falkreath|morthal|riverwood|nordic|nordichall)|dungeons/nordic|clutter/nordic|furniture/nordic|"
+                          r"(?:armor|weapons)/(?:[^/]+/)*(?:ancientnord|nordiccarved|draugr)/|"
                           r"clutter/(?:[a-z]*/)?(?:talos|shrineoftalos)|/nord[a-z]*\d|/wr[a-z]+\d|/wh[a-z]+\d)", re.I)
 NORDIC_EDID = re.compile(r"^(Nor[A-Z]|Nord|WR[A-Z]|WH[A-Z]|Whiterun|Windhelm|Solitude|Markarth|Riften|Farmhouse|Talos)", re.U)
 CRAFT_KEYWORD = {"forge": "CraftingSmithingForge", "anvil": "CraftingSmithingForge", "armour-workbench": "CraftingSmithingArmorTable",

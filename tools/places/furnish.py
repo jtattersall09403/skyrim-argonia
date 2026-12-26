@@ -1,7 +1,7 @@
 """python -m tools.places furnish <place>: a place's rooms and streets furnished and dressed, resumed where it stopped.
 
     python -m tools.places furnish <place> [--from <the builder's folder of room folders>] [--rooms A,B] [--part rooms|streets]
-                                   [--write "<why>"] [--dry] [--step <step> | --only <step> | --why | --fill] [--by "<agent>"]
+                                   [--write "<why>"] [--dry] [--step <step> | --only <step> | --why | --fill | --spot <piece>] [--by "<agent>"]
 
 `--why` says why each room is under its mark, from its last run. `--fill` brings each written list that is short to its count: the rows the run refused go
 out, and stores, stands and hangings of that household's trade and kind come in on free wall. The steps, each kept under what it reads, so a second call does only what a change made stale. A step that wants something of its author stops
@@ -697,6 +697,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--do", choices=STEPS, help=argparse.SUPPRESS)
     g.add_argument("--why", action="store_true", help="why each room is under its mark: what its last run came to, what it wants still, each row left out and the reason")
     g.add_argument("--fill", action="store_true", help="each written list that is short brought to its count: refused rows out, stores and hangings in on free wall (placing/topup.py)")
+    g.add_argument("--spot", metavar="PIECE", help="where such a piece can stand in each room with all its list in it, as relations to write (placing/topup.py)")
     a = ap.parse_args(argv)
     if not (ROOT / "newworld/places" / a.place / "place.json").exists():
         ap.error(f"no place {a.place}")
@@ -712,11 +713,11 @@ def main(argv: list[str]) -> int:
         from tools.places.placing import enough
         print("\n".join(enough.why(a.place, r) for r in a.kit + a.own))
         return 0
-    if a.fill:
+    if a.fill or a.spot:
         if not a.kit:
-            ap.error("--fill is for rooms with a builder's list (--from); a carried room's run goes through its rows again until the room is full")
+            ap.error("--fill and --spot are for rooms with a builder's list (--from); a carried room's run goes through its rows again until the room is full")
         from tools.places.placing import topup
-        return topup.main(a.place, a.src, a.kit)
+        return topup.spot(a.place, a.src, a.kit, a.spot) if a.spot else topup.main(a.place, a.src, a.kit)
     if a.do:
         return globals()[f"do_{a.do}"](a)
     with F.alone(a.home):

@@ -42,8 +42,9 @@ def rows(kit: Path) -> dict:
             if ":" in b and not b.startswith(("ware:", "ArgoniaOwn.esp:")):
                 words.setdefault(b, []).append(w)
     loose = {b: (k, s) for k, v in json.loads((kit / "loose.json").read_text()).items() if isinstance(v, dict) for b, s in v["items"].items()}
-    out = {}
-    for b in sorted({*words, *loose}):
+    from .gives import nordic
+    out, bad = {}, set(nordic({*words, *loose}))
+    for b in sorted({*words, *loose} - bad):
         kind, box = loose.get(b, (None, None))
         try:
             box = box or [round(v, 2) for v in size(b)]
