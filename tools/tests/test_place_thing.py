@@ -336,3 +336,44 @@ def test_a_studio_save_brings_the_ground_after_it_before_it_is_built(monkeypatch
     assert names.index("seat") < names.index("follow") < names.index("build")
     monkeypatch.setattr(built, "record", lambda *a: None)
     assert "follow" not in [n for n, _ in finalise.build_plan(tmp_path, "town", "x")]
+
+
+def terrace():
+    """A paved terrace two metres and more over the ground, an awning over part of it, a bench with a jug on it, and the ground beside."""
+    rows = [ref("T.TERRACE", "house", 0, 0, -120), ref("T.AWNING", "house", 0, 0, 340), ref("T.BENCH", "table", -100, 0, 180), ref("T.JUG", "jug", -90, 0, 230)]
+    return {"place": {"place_id": "town"}, "spaces": {"exterior": {"space": None, "refs": rows}}, "clear": [], "paths": [], "people": [], "land": []}
+
+
+def test_what_stands_under_an_awning_goes_along_its_paving_and_never_off_its_edge_unsaid():
+    files = terrace()
+    sc = Fake(files)
+    w = T.Whole(sc, ["T.BENCH"])
+    c = T.move(sc, w, None, [60, 0], 0, "x")
+    at = {r["id"]: r["pos"] for r in after(files, c)["spaces"]["exterior"]["refs"]}
+    assert at["T.BENCH"] == [-40, 0, 180] and at["T.JUG"] == [-30, 0, 230]            # the awning over it is nothing it stood on
+    with pytest.raises(T.No, match="over an edge"):
+        T.move(sc, w, None, [1200, 0], 0, "x")
+    at = {r["id"]: r["pos"] for r in after(files, T.move(sc, w, None, [1200, 0, -180], 0, "x"))["spaces"]["exterior"]["refs"]}
+    assert at["T.BENCH"] == [1100, 0, 0]                                            # the height was said: that is where it is wanted
+
+
+def test_a_chair_in_a_room_with_a_storey_over_it_stays_on_its_own_floor(judged, monkeypatch):
+    files = room()
+    files["spaces"]["Inn"]["refs"].append(ref("SHELL", "house", 0, 0))
+    slab = lambda z: [[[-500, -500, z], [500, -500, z], [500, 500, z]], [[-500, -500, z], [500, 500, z], [-500, 500, z]]]  # noqa: E731
+    monkeypatch.setattr("tools.places.look.capture.shell", lambda p: p["id"] == "SHELL")
+    one = moved.world
+    monkeypatch.setattr(moved, "world", lambda p: np.array([*slab(0), *slab(230), *slab(470)], float) if p["id"] == "SHELL" else one(p))
+    sc = Fake(files, "Inn")
+    sc.ground = NS(height=lambda x, y: 230.0 if x > 150 else 0.0, floor=0.0)         # the storey over part of it
+    w = T.Whole(sc, ["LAYK"])
+    assert T.height(w, T.Turned([150, 0], [0, 40], 0), None) == 0.0
+    assert w.floor(150, 0, 12, but=w.ids) == 0.0 and w.floor(150, 0, 240, but=w.ids) == 230.0
+
+
+def test_a_thing_nobody_knows_is_said_and_nothing_breaks(monkeypatch, capsys):
+    monkeypatch.setattr(T, "scene", lambda place, room: Fake(street()))
+    for what in ("", "nosuch"):
+        assert T.main(["town", "what", what]) == 1
+    out = capsys.readouterr().out
+    assert "say which thing" in out and "nosuch" in out

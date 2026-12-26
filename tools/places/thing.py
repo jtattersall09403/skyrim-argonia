@@ -43,6 +43,7 @@ DOORWAY = 128.0      # units: no plant grows this near a door
 VERGE = 180.0        # units: what stands this near a way's edge stands along it
 AT_DOOR = 150.0      # units: a spot this near a door of the thing is at that door
 SHARED = 64.0        # units: another person's spot this near makes it a spot of the place, not of the thing
+STEP = 48.0          # units: a rise a walker takes in one step
 SKIRT = 12.0         # units: as much more air under a foot than it had
 BITE = 12.0          # units: a wall this deep in another cuts into it
 FAR = 700.0          # units, ten metres: as far as a loose thing in the way is moved
@@ -211,15 +212,16 @@ class Whole:
     def floor(self, x: float, y: float, z: float, but=()) -> float | None:
         """The highest thing walked on at a point, no higher than a step over z: the ground, a paving, a deck, a room's floor."""
         g = self.sc.ground.height(x, y) if self.sc.ground is not None else None
-        got = [] if g is None else [g]
+        room = self.sc.space != "exterior"
+        got = [] if g is None or room and g > z + 24 else [g]           # a room's own ground is its uppermost storey's
         for i, s in self._over(x, y):
             if i in but or self.loose(i):
                 continue
             a, b = int(math.floor(x / _cell()) - s.i0), int(math.floor(y / _cell()) - s.j0)
             if 0 <= a < s.walk.shape[0] and 0 <= b < s.walk.shape[1]:
                 got += [float(v) for v in (s.walk[a, b], s.walk_low[a, b]) if not np.isnan(v) and v <= z + 24]
-        if self.sc.space != "exterior":
-            got += [h for h in (S.at(x, y, "walk") for S in self._shells()) if h is not None and h <= z + 24]
+        if room:
+            got += self._room_floors(x, y, z + 24)
         got = [h for h in got if h <= z + 400]
         return max(got) if got else None
 
@@ -231,10 +233,23 @@ class Whole:
         q = np.array([x, y])
         return [self._all[n] for n in np.nonzero((self._lo <= q).all(1) & (self._hi >= q).all(1))[0]]
 
-    def _shells(self) -> list:
+    def _room_floors(self, x: float, y: float, z: float) -> list[float]:
+        """Every floor of the room's own shell at a point up to z, from its triangles: a room has a storey over it, a loft, a roof."""
         if not hasattr(self, "_sh"):
-            self._sh = [shape(p) for p in self.by.values() if solid(p) and self.shell(p)]
-        return self._sh
+            from tools.places.placing.moved import world
+            t = np.concatenate([np.zeros((0, 3, 3)), *(world(p) for p in self.by.values() if solid(p) and self.shell(p))])
+            n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+            self._sh = t[np.abs(n[:, 2]) > .6 * np.maximum(np.linalg.norm(n, axis=1), 1e-9)]
+        t = self._sh
+        t = t[(t[:, :, 0].min(1) <= x) & (t[:, :, 0].max(1) >= x) & (t[:, :, 1].min(1) <= y) & (t[:, :, 1].max(1) >= y)]
+        a, b, c = t[:, 0], t[:, 1], t[:, 2]
+        d = (b[:, 1] - c[:, 1]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 1] - c[:, 1])
+        d = np.where(np.abs(d) < 1e-9, np.nan, d)
+        u = ((b[:, 1] - c[:, 1]) * (x - c[:, 0]) + (c[:, 0] - b[:, 0]) * (y - c[:, 1])) / d
+        v = ((c[:, 1] - a[:, 1]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (y - c[:, 1])) / d
+        inside = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+        h = (u * a[:, 2] + v * b[:, 2] + (1 - u - v) * c[:, 2])[inside]
+        return [float(q) for q in h if q <= z]
 
     def stands(self, i: str) -> bool:
         """It stands on the ground or the floor, not on or from another thing."""
@@ -392,26 +407,67 @@ def poses(w: Whole, t: Turned, dz: float) -> dict[str, dict]:
     return out
 
 
-def height(w: Whole, t: Turned, z: float | None) -> float:
+def walked(w: Whole, a, b, z: float) -> tuple[float, float]:
+    """(the height somebody at height z comes out at who goes straight from a to b, how far off that the end lies): past the edge of a terrace,
+    a quay or a loft there is a step nobody takes."""
+    n, h = max(int(math.dist(a, b) / 8), 1), z
+    for k in range(1, n + 1):
+        f = w.floor(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, h + 12, but=w.ids)
+        if f is not None and h - f > STEP:
+            return h, f - h
+        h = h if f is None else f
+    return h, 0.0
+
+
+def height(w: Whole, t: Turned, z: float | None, told: bool = True) -> float:
     """How far up or down the thing goes with the ground: its highest ground stays as far under it as it was. A foot that would hang in the
-    air stops the move."""
+    air stops the move, and so (`told`) does the edge of a terrace or a floor on the way: whoever wants it there says the height."""
     if z is not None:
         return z
+    mid = w.sc.refs[w.body[0]]["pos"][:2] if w.print.box is None else [float(v) for v in (w.print.box[0] + w.print.box[1]) / 2]
+    at = w.floor(*mid, w.foot() + 12, but=w.ids)
+    if at is None:
+        return _height(w, t, None)
+    if w.print.at and w.foot() - at > STEP:
+        return 0.0                          # it hangs, on a wall or from a beam
+    level, off = walked(w, mid, t.xy(*mid), at)
+    dz = _height(w, t, None if off else level)
+    if told and off and abs(dz) > STEP:
+        raise No(f"it would go over an edge on the way there, {abs(off) / 70:.2f} m down, and stand {abs(dz) / 70:.2f} m {'lower' if dz < 0 else 'higher'}: "
+                 f"another spot, or, where that is what is wanted, the height with it (--by x,y,{dz:.0f})")
+    return dz
+
+
+def _height(w: Whole, t: Turned, level: float | None) -> float:
+    """`level`: the height of the floor at the new spot, where the way there is known."""
     pts = [(CELL * (i + .5), CELL * (j + .5)) for i, j in w.print.at]
     if not pts:
         i = w.body[0]
         a, b = (w.floor(*q, w.sc.refs[i]["pos"][2] + 12, but=w.ids) for q in (w.sc.refs[i]["pos"][:2], t.xy(*w.sc.refs[i]["pos"][:2])))
         return 0.0 if a is None or b is None else b - a
-    top = w.foot() + WALLS
-    was = [w.floor(x, y, top, but=w.ids) for x, y in pts]
+    room, foot = w.sc.space != "exterior", w.foot()
     land = w.sc.ground.height if w.sc.ground is not None else lambda x, y: None
+    # what it stands on now: never an awning or a roof over it
+    was = [w.floor(x, y, foot + 12 if room else max(foot, foot if (g := land(x, y)) is None else g), but=w.ids) for x, y in pts]
     raised = max((v - g for (x, y), v in zip(pts, was) if v is not None and (g := land(x, y)) is not None), default=0.0)       # it stands on the ground, or on a deck so far over it
-    new = [w.floor(*q, top + 4000 if (g := land(*q)) is None else g + max(raised, 0) + 96, but=w.ids) for q in (t.xy(x, y) for x, y in pts)]
+    there = [t.xy(x, y) for x, y in pts]
+    mid = np.mean(there, axis=0)
+
+    def upto(q) -> float:
+        """The highest a floor there may lie: about the level somebody comes out at, higher the farther out on a slope; never the top of a kerb, a crate or an oven."""
+        g = land(*q)
+        if level is not None:
+            far = level - 12 + .35 * math.dist(q, mid)
+            return far if room or g is None else max(far, g - 12)
+        return foot + STEP if room else foot + 4000 if g is None else g + max(raised, 0) + 96
+    new = [w.floor(*q, upto(q), but=w.ids) for q in there]
     if any(v is None for v in new):
         raise No("part of it would stand where the place has no ground")
     if all(v is None for v in was):
         return 0.0
-    dz = float(np.percentile([v for v in new], 95) - np.percentile([v for v in was if v is not None], 95))
+    # a building goes by its highest ground; furniture by the floor under most of it, never by a kerb or a crate at one corner
+    of = 95 if float((w.print.box[1] - w.print.box[0]).max()) > BESIDE else 50
+    dz = float(np.percentile(new, of) - np.percentile([v for v in was if v is not None], of))
     air = [(n - o - dz) for n, o in zip(new, was) if o is not None]
     low = -min(air)
     feet = [i for i in w.body if i in w.near and not w.loose(i)]
@@ -798,11 +854,12 @@ def _move_in_room(c: Change, w: Whole, t: Turned, dz: float | None) -> Change:
     from tools.places.placing.moved import free, world
     from tools.places.placing.fast import points
     sc = c.sc
-    up = height(w, t, dz)
+    height(w, t, dz)            # an edge on the way to the spot asked for stops it
+    up = lambda s: height(w, s, dz, told=False)  # noqa: E731
 
     def ops(dx: float, dy: float) -> tuple[list, Turned]:
         s = Turned(t.c, t.d[:2] + [dx, dy], math.degrees(t.a))
-        at = poses(w, s, up)
+        at = poses(w, s, up(s))
         return [dict(op="ref.move", space=sc.space, call="fault", **moved_op(r, at[r["id"]], s, sc.space, set(w.ids))) for r in w.rows()], s
     was = {rooms_rest._key(f) for f in rooms_rest.judge(sc)}
 
@@ -821,15 +878,22 @@ def _move_in_room(c: Change, w: Whole, t: Turned, dz: float | None) -> Change:
                 tri = tri[((tri.min(1) <= hi) & (tri.max(1) >= lo)).all(1)]
                 about += [points(tri, 3.0)] if len(tri) else []
         tried: list = []
+        # the free spots, the nearest first; and the way back to where it stands, for a thing free only close by
+        way = float(np.hypot(*t.d[:2]))
+        back = [-t.d[:2] * k / way for k in np.arange(9, min(way - 9, 210), 9)] if way else []
+        spare: list = []
         for d in free(own, np.concatenate(about)):
+            if len(spare) < 60 and all(np.hypot(*(d - e)) >= 9 for e in spare):
+                spare.append(d)
+        for d in sorted([*spare, *back], key=lambda d: float(np.hypot(*d))):
             if any(np.hypot(*(d - e)) < 9 for e in tried):
                 continue
             tried.append(d)
-            got, s = ops(float(d[0]), float(d[1]))
+            try:
+                got, s = ops(float(d[0]), float(d[1]))
+            except No:
+                continue
             if good(got):
-                break
-            if len(tried) >= 60:
-                got = []
                 break
         else:
             got = []
@@ -838,7 +902,7 @@ def _move_in_room(c: Change, w: Whole, t: Turned, dz: float | None) -> Change:
             raise No(f"it cannot stand there or within 3 m of it: {'; '.join(f['text'] for f in new[:3])}")
         c.said.append(f"what stands there left no room: {float(np.hypot(*tried[-1])) / 70:.2f} m from the spot asked for")
     c.ops += got
-    with_people = spots(sc.files, w, s, up, sc.space)
+    with_people = spots(sc.files, w, s, up(s), sc.space)
     for k, one in (("people", "person"), ("quests", "quest"), ("walks", "walk")):
         for m in with_people.get(k) or []:
             c.op(op=f"{one}.edit", **{one: m[one], "before": m["before"]})
@@ -1331,7 +1395,10 @@ def main(argv: list[str]) -> int:
         print(f"{a.place}: its files already say what is not built: {built.command(a.place, was)}, or --files")
         return 1
     try:
-        sc = scene(a.place, a.room)
+        try:
+            sc = scene(a.place, a.room)
+        except (KeyError, FileNotFoundError) as e:
+            raise No(f"no such place or room: {str(e).strip(chr(39) + chr(34))}") from None
         if kind == "way":
             sees = lambda v: [i for x in v.split(",") if x for i in named(sc, x)]  # noqa: E731
             if a.do == "what":
@@ -1346,6 +1413,8 @@ def main(argv: list[str]) -> int:
                 return 0
             return written(a, person(a.place, a.do, name, a.room or "exterior", a.to, a.turn, a.why), [], places, t0)
         ids = lambda s: [i for x in s.split(",") if x for i in named(sc, x)]  # noqa: E731
+        if a.do != "add" and not a.thing:
+            raise No("say which thing: its id, or the last characters of it")
         w = Whole(sc, named(sc, a.like or a.thing), ids(a.also), ids(a.without)) if a.like or a.thing else None
         gone: list[str] = []
         if a.do == "what":

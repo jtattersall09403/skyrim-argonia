@@ -31,7 +31,7 @@ Each takes `--why "<who asked, and what for>"`. The order of work:
    right. A house takes its doors with both sides of each pair, its lamps, signs and what leans on its walls, the paint under it and
    the spots of the people who stand at its doors; a table takes what lies on it and the seats drawn up to it; a lane takes what stands along
    its verge and the walkers' stops on it, for the stretch whose line changes and no more.
-2. The same command with `--dry` says what would change. A wall, a lane, a doorway or a drop in the ground in the new spot stops the
+2. The same command with `--dry` says what would change. A wall, a lane or a doorway in the new spot, and the edge of a terrace or a floor on the way there, stops the
    move and is told: choose another spot. A loose thing there goes to the nearest free spot, and a thing of a room that has no
    room where it was asked goes to the nearest free place, each told with how far.
 3. Without `--dry` it writes the files and makes the change into what is built. It prints each part that moved: a part that you cannot
