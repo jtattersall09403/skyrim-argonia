@@ -2559,3 +2559,10 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 ## 2026-12-26: outdoor cost is worked beside the update, and built light first time (chat)
 
 "Can any of the owed triangle/performance/textures/draw calls work happen in parallel? Just thinking there's no point getting everything in the game if it's just going to have terrible framerates. And I thought we'd solved this already anyway by figuring out how to do it on one city such that we can then rapidly replicate for others? And create the high performance version first time going forward so you don't have to build them cut". The work runs now, beside the world run: one method in the shared code, applied to every built place, and the lane check fails a place over Skyrim's heaviest view on triangles and textures as it does on draws.
+
+
+## 2026-12-26: the ground under a place never moves; known possible faults go in his walk checklist (chat)
+
+"The ground should not have moved under Helstrom. Fix that. It should be as it was. If that ends up not being possible then you will have to deal with the result (I.e. do the required moves and leave Helstrom in a playable state). But really the Helstrom ground should just be put back to what it was as it should never have changed. And it sounds like it's a general pattern to resolve anyway. I can't imagine which of the tasks I set you would result in the ground changing under all these places, and authored local ground changes were always supposed to be local patches, the full world ground was supposed to be frozen." Helstrom's ground is put back as it was; only where that proves impossible are its things moved to leave it playable. The same for every place: the province's ground is frozen and each authored change of it is a local patch. A world run is measured against the file before it, place by place, before its file is used.
+
+"If there are potentially known issues like those tests that suggest there are hovering trees, include them in my walk checklist." Every fault a check suggests and nobody has looked into goes into his walk checklist with where to look.
