@@ -149,7 +149,10 @@ then the bed cut to them, then the pieces laid on the finished ground.
    does. Levels are set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` stage
    (`roadkit patches`) derives the heights over the hills first, then each route's bed from its committed line and those
    heights, into `out/newworld/roadkit/ground_patches.jsonl`, never committed. A route's rows go stale with its line and with the
-   ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`).
+   ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`). Under a built place no bed is
+   cut: `newworld/sources/roads/place_ground.jsonl` keeps the ground its things and own land stand on, easing into the bed over
+   three vertices, except within 4 m of a laid road piece. After a new line or a place built beside a road, `patches`, then
+   `python -m tools.newworld.world.place_ground hold`, and commit its file with the line.
 6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
 7. **Its wear.** Mud on the road is the kit's `earth`, never its `silt`, which tiles at 600 m and draws one flat colour on a road.

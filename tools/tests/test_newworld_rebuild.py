@@ -1424,6 +1424,7 @@ def test_a_run_that_writes_the_world_file_starts_the_shared_test(monkeypatch, tm
     """2026-12-10: a patch run rewrote the world file while main read ready; the update learnt it only at the copy."""
     started = []
     monkeypatch.setattr(R.subprocess, "Popen", lambda cmd, **k: started.append(cmd))
+    monkeypatch.setattr(R, "ground_moved", lambda t: 0)
     tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
     R.world_moved(tree, {"ran": ["dressing"], "red": []})
     assert not started
@@ -1437,6 +1438,7 @@ def test_a_run_that_left_tracked_outputs_waits_for_their_commit(monkeypatch, tmp
     main's old marker plugin against the new world file."""
     started = []
     monkeypatch.setattr(R.subprocess, "Popen", lambda cmd, **k: started.append(cmd))
+    monkeypatch.setattr(R, "ground_moved", lambda t: 0)
     tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
     R.world_moved(tree, {"ran": ["esm", "markers"], "red": [], "tracked_changes": ["M plugin/ArgoniaMapMarkers/RecordData.yaml"]})
     assert not started
@@ -1449,6 +1451,7 @@ def test_a_green_run_in_the_main_tree_commits_its_tracked_outputs_itself(monkeyp
     (tmp_path / "tooling").mkdir()
     (tmp_path / "tooling/lane_commit.sh").write_text(f'echo "$@" > {tmp_path}/args\n')
     monkeypatch.setattr(R, "not_main", lambda t: False)
+    monkeypatch.setattr(R, "ground_moved", lambda t: 0)
     tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
     doc = {"ran": ["esm", "markers"], "red": [], "tracked_changes": ["M plugin/ArgoniaMapMarkers/RecordData.yaml"]}
     R.world_moved(tree, doc)

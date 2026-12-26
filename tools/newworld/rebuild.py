@@ -425,7 +425,8 @@ STAGES: tuple[Stage, ...] = (
           # the land read is the patched land less this layer as last laid (patch_dz): base, relief and hand patches
           reads=(LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
                  "src:newworld/sources/roads/levels/*.json", "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
-                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/ends.jsonl", "src:newworld/sources/roads/place_ground.jsonl",
+                 "src:tools/newworld/world/place_ground.py", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/world/relief_derive.py", "src:tools/newworld/landcover.py", LANDCOVER,
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
@@ -434,9 +435,12 @@ STAGES: tuple[Stage, ...] = (
           gb=0.8, minutes=0.5),
     Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
                           "in rows of their own beside the base's (tools/newworld/world/patches.py)",
-          cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),),
+          cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),
+                # ground moved under a place with no order stops the run here, before anything is seated on it
+                (PY, "-m", "tools.newworld.world.place_ground", "compare")),
           checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),),
           reads=(LAND, f"src:{GROUND_PATCHES}", f"out:{ROAD_PATCHES[4:]}", "out:newworld/relief/manifest.json#content,enabled", "out:newworld/relief/delta.npy",
+                 "src:tools/newworld/world/place_ground.py", "src:newworld/sources/ground_ordered.jsonl", "src:tools/places/variant.py",
                  "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
                  "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py",
                  "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/relief_derive.py",
@@ -555,7 +559,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
                  "src:newworld/sources/roads/levels/*.json",
-                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/world/place_ground.py", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/nif.py",
@@ -572,7 +576,7 @@ STAGES: tuple[Stage, ...] = (
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/flora/bases.json",
                  f"out:{ROAD_PATCHES[4:]}",
-                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/world/place_ground.py", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
@@ -2375,6 +2379,12 @@ def commit_part(tree: Tree, doc: dict) -> int:
     return 0 if r.returncode == 0 else 1
 
 
+def ground_moved(tree: Tree) -> int:
+    """The run's last step: every place's ground against the world file before, by tools/newworld/world/place_ground.py;
+    1 where one moved with no order for it. The heights that passed become the ones before."""
+    return subprocess.run([sys.executable, "-m", "tools.newworld.world.place_ground", "compare", "--keep"], cwd=tree.repo).returncode
+
+
 def world_moved(tree: Tree, doc: dict) -> int:
     """A run that wrote the world file starts the shared test at once: main's ready mark is of the checked game files,
     which hold the world file they read, so the pass sees it rewritten and checks main again, and the play machine's
@@ -2385,6 +2395,8 @@ def world_moved(tree: Tree, doc: dict) -> int:
         return 0
     if not wrote:
         return commit_part(tree, doc)
+    if not trial(tree) and ground_moved(tree):
+        return 1            # nothing is committed or levelled onto ground nobody ordered moved
     if doc.get("tracked_changes"):
         # the game files hold tracked outputs not yet on main (the marker plugin over the new world file): a pass now
         # judges main's old copies against the new file and goes red (2026-12-12, ready-build-1459466bb); their

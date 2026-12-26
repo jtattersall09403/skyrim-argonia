@@ -36,8 +36,12 @@ their heights' digest and what they were shaped round.
 - **Before a run**, `python -m tools.newworld.world.relief_layer build --out <a scratch folder with links to plugin/land and
   landcover>` says how many vertices move and round what; each is an ordered change or it is not made. Its `check` fails on a
   vertex outside the reach, one under a built place, or a step over the engine's.
-- **After a run**, the ground is compared with the file before it: every vertex that moved lies in the layer's reach, a road's
-  bed, a row of `ground_patches.jsonl` or a place's own patch.
+- **The ground under a built place is compared, not trusted.** `python -m tools.newworld.world.place_ground compare` sets every
+  place's own cells and the four round them against the world file before. It runs in the `ground-patch` stage, before
+  anything is seated, and as the run's last step, and stops the run at a place whose ground moved with no row for it in
+  `newworld/sources/ground_ordered.jsonl`. A row is written only from an order: his words or the lead's go in its `why`, the
+  heights moved and the most they may move beside them. Whoever makes the change never writes its own order: report the
+  printed lines and wait for the row.
 - **The regions' forms** (`landforms.json`, `forms.jsonl`, edited by hand) reach the whole province: a change of them is the
   owner's order alone (`build --again-because-the-owner-asked`, its `check`, then `keep`, which writes `kept.json` and stores
   the heights; every place on ground it moved is seated again).

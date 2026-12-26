@@ -802,6 +802,8 @@ def layer_key() -> str:
     h = hashlib.sha256((_layer_rule() + ground_id()).encode())
     for f in sorted(LEVELS.glob("*.json")):
         h.update(f.stem.encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
+    from tools.newworld.world import place_ground
+    h.update(place_ground.HELD.read_bytes() if place_ground.HELD.exists() else b"")
     return h.hexdigest()[:20]
 
 
@@ -823,7 +825,7 @@ def ground_patches(redo=()) -> dict:
     FEATHER vertices; one row a cell, `roadkit.<cell>`. A route's asks are kept by the key of its level line,
     the rule and the ground, so a route is worked out again when its line or the land under it moved. The heights over
     the hills are derived first: this stage is the first to read them."""
-    from tools.newworld.world import relief_derive
+    from tools.newworld.world import place_ground, relief_derive
     relief_derive.derive(rp.NW)
     G = rp.Ground()
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
@@ -860,6 +862,9 @@ def ground_patches(redo=()) -> dict:
                 old = full.get(k2, 0.0)
                 if (min(v, old) < 0 and v < old) or (min(v, old) >= 0 and v > old):   # a cut beats a bank
                     full[k2] = v
+    # under a built place the ground its things stand on is kept, and the bed eases out of it (place_ground.hold)
+    for k2, (d, w) in place_ground.held().items():
+        full[k2] = full.get(k2, 0.0) * (1 - w) + d * w
     cells: dict = {}
     V = 33
     for (a, b), d in full.items():
