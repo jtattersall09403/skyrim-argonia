@@ -237,7 +237,7 @@ def test_what_the_files_count_stands_under_each_figure_with_what_it_was(tmp_path
     (tmp_path / "furnish-density-a.json").write_text(json.dumps({"One": {"under": []}, "Two": {"under": ["floor"]}, "Three": {"under": []}}))
     d = tmp_path / "newworld" / "places" / "a"
     d.mkdir(parents=True)
-    (d / "walk-faults.jsonl").write_text('{"state": "open"}\n{"state": "cured"}\n')
+    (d / "walk-faults.jsonl").write_text('{"state": "open"}\n{"state": "cured"}\n{"state": "seen"}\n')
     n = P.counts("a", tmp_path, tmp_path, ["a: 4 finding(s) of main's, owed by", "ab: 9 finding(s)", "a: 1 finding(s) of main's"])
     assert n["rooms"][:2] == [2, 3] and (n["main"], n["walk"]) == (5, 1)
     got = P.live_words(n, {"at": "2026-12-25T09:10:00Z", "n": {"rooms": [1, 3, "x"], "main": 7, "walk": 1}})
@@ -252,10 +252,12 @@ def test_a_place_with_a_room_at_fault_is_not_at_90_whatever_its_average_says(tmp
     d = tmp_path / "newworld/places/p"
     d.mkdir(parents=True)
     rows = [{"id": "F1", "state": "open", "spot": {"cell": "ANP_Hall 1D05815A"}}, {"id": "F2", "state": "cured", "spot": {"cell": "ANP_Shop 1D05815B"}},
+            {"id": "F4", "state": "seen", "spot": {"cell": "ANP_Mansion 1D05815C"}},      # its cure seen in the game (faults.py): closed
+            {"id": "F5", "state": "reopened", "spot": {"cell": "ANP_Baths 1D05815D"}},
             {"id": "F3", "state": "open", "spot": {"cell": "Wilderness 0A109380", "worldspace": "W"}}]
     (d / "walk-faults.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     faults = P.rooms_at_fault("p", tmp_path, tmp_path)
-    assert faults == {"Ring": "floor, walls", "Cellar": "empty", "Hall": "walk fault F1"}
+    assert faults == {"Ring": "floor, walls", "Cellar": "empty", "Hall": "walk fault F1", "Baths": "walk fault F5"}
     own = {"items": {k: {"pct": 100, "why": "w"} for k in ("outside", "rooms", "furnishing", "dressing")}}
     held = {k: {"pct": 100, "why": ""} for k in P.MEASURED}
     its = P.items_of(own, {}, held, False, faults)

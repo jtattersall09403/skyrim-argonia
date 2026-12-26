@@ -521,7 +521,7 @@ def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None, sin
     f = root / "newworld" / "places" / place / "walk-faults.jsonl"
     for r in map(json.loads, filter(str.strip, f.read_text().splitlines() if f.exists() else [])):
         spot = r.get("spot") or {}
-        if r.get("state") in ("seen", "open", "reopened") and spot.get("cell") and not spot.get("worldspace"):
+        if r.get("state") in ("open", "reopened") and spot.get("cell") and not spot.get("worldspace"):
             room = re.sub(r"^ANP_| [0-9A-F]{8}$", "", spot["cell"])
             out[room] = "; ".join(x for x in (out.get(room), f"walk fault {r['id']}") if x)
     return out
@@ -546,7 +546,7 @@ def counts(place: str, root: Path = ROOT, state: Path | None = None, mains: list
         out["main"] = sum(int(m[1]) for x in mains if (m := re.match(rf"{re.escape(place)}: (\d+) finding", x)))
     w = root / "newworld" / "places" / place / "walk-faults.jsonl"
     if w.exists():
-        out["walk"] = sum(json.loads(x).get("state") in ("seen", "open", "reopened") for x in w.read_text().splitlines() if x.strip())
+        out["walk"] = sum(json.loads(x).get("state") in ("open", "reopened") for x in w.read_text().splitlines() if x.strip())
     return out
 
 
