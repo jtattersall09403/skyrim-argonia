@@ -1,7 +1,7 @@
 # Ysan: what the place is and why it stands as it does
 
 Ysan is a landing on a sand spit where seven people are raising a colossal stone Argonian out of the sea and
-seating it on the beach block by block. It is built custom from a kit (`cities/ysan` of the city kit, commit ade91451).
+seating it on the beach block by block. It is built custom from a kit (`cities/ysan` of the city kit, commit 458379d7).
 No source place is used.
 
 ## The silhouette

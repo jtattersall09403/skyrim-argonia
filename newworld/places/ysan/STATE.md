@@ -1,6 +1,6 @@
 # Ysan: state
 
-- **What**: the Stone-Sleepers' landing, custom kit build (city kit `cities/ysan`, ade91451;
+- **What**: the Stone-Sleepers' landing, custom kit build (city kit `cities/ysan`, 458379d7;
   its checkout `~/argonia-wt/ysan-kit`, pushed to build/ysan and export/ysan). Design: `design.md`.
 - **Done**: outside, land, head's room, drowned hall with both doors paired, all furnishing (kit rows posed by
   `tools.places.placing rooms`), seven people with beds and days, dreugh (foes.jsonl), eye, smugglers' chest, promises 16 of 16.
@@ -11,9 +11,10 @@
 - **25 Dec, second pass**: 27 seams dressed (chips, grass, fern) and every seam passes; haulway and yards painted; the shore before the giant is a
   beach; sand up to the head's jaw; seats face their tables; logs under the pot; a net in the store; a reed boat for Thorn along the
   jetty's south side; the drowned hall filled to Skyrim's flooded ruins (13% of floor, 39% of walls). Outdoor spaces measured over Skyrim's in amount.
-- **The head's room**: the opening over its steps is the empty eye, the way out (kit brief, line 24). Rays cast from the middle of the room every
-  0.4 degrees meet one opening and no other: the thin gap a stranger reads at the eye's top is that opening's own ragged edge. The kit's list still has
-  its picture (y41) as read broken; taken in by the lead's dated order. The kit's joints and mat in the mouth stay.
+- **The head's room**: kit export e88925db in since 26 Dec (cloths, kelp and cords hung in the mouth; nothing of ours touches them). Two faults open,
+  both in the kit's `ARGYsaHead`: slits between the roof slabs of the way in (y43), and slivers of daylight at the open eye (y41; the eye itself is
+  the way out, kit brief line 24). The outside is marked provisional in `place.json` by the lead's order of 26 Dec. The kit's session closes the
+  slits; then that one model is taken in, `kit_intake` clears the mark, and the rooms figure is stated again.
 - **Quest 7**: marker.mn07.ysan-jetty at the jetty's end, npc.mn07.ysan-diver by the cords, zone.mn07.ysan at the shore end; all in.
 - **Walking mesh**: with the kit's three cured solids (b2235483) all 54 spots of the seven people are on the mesh the arrival reaches; the road reaches the jetty's shore end, its outer end, the palm and the lid; the hall is walked from its street door to under the hatch.
 - **Idles and sounds**: 13 idle markers (Skyrim's measure for seven people is 11) and three point sounds: embers in the kiln, water at the jetty's steps and end.

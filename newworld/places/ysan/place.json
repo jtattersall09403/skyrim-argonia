@@ -5,12 +5,17 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/ysan",
-  "commit": "ade91451",
+  "commit": "458379d7",
   "namespace": "tsonac",
   "sections": [
    "Ysan"
   ],
-  "why": "built custom for the place (owner, #131, 2026-12-23, and chat, 2026-12-24), in cities/ysan of the kit repository, and taken in by place-kit-intake"
+  "why": "built custom for the place (owner, #131, 2026-12-23, and chat, 2026-12-24), in cities/ysan of the kit repository, and taken in by place-kit-intake",
+  "provisional": {
+   "commit": "458379d7196950c0c5ea9fed5b4c85c4e0ee15e5",
+   "reading": "broken",
+   "says": "2 owed: y41-room-back-dressed.jpg: broken; y43-jaws-dressed.jpg: broken"
+  }
  },
  "similar": [],
  "draft": {
