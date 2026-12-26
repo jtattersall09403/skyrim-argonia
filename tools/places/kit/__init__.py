@@ -323,6 +323,11 @@ def room_tris(place_id: str, space: str, kinds=("static", "building", "door")) -
 
 def room_rows(place_id: str, space: str) -> list[dict]:
     """A room's refs as the build meshes them (the draft bundle's composition: kept source refs and ours)."""
+    return as_meshed(rows_of(place_id, space))
+
+
+def rows_of(place_id: str, space: str) -> list[dict]:
+    """A room's rows as its files hold them, a copied room's source rows among them."""
     from tools.places import draft_bundle
     from tools.places.draft import io
     pdir = io.PLACES / place_id / "spaces" / space
@@ -331,6 +336,11 @@ def room_rows(place_id: str, space: str) -> list[dict]:
     if info.get("copy_of"):
         place = json.loads((io.PLACES / place_id / "place.json").read_text())
         rows = draft_bundle.copy_space(info, rows, draft_bundle.copy_src(info, io.BUNDLES / f"src.{place['source_id']}"))
+    return rows
+
+
+def as_meshed(rows: list[dict]) -> list[dict]:
+    """Those of a room's rows the walking mesh is cut from."""
     return [dict(r, fk=r["id"], rot=r.get("rot") or [0.0, 0.0, 0.0], scale=r.get("scale", 1.0)) for r in rows
             if not r.get("removed") and r.get("pos") and not r.get("disabled")
             and r.get("kind") not in ("marker", "light", "door", "actor")]
@@ -554,19 +564,25 @@ def _joins(place_id: str, space: str) -> list[list]:
     return [r["points"] for r in (io.read_jsonl(f) if f.is_file() else []) if r["kind"] == "join" and r.get("space") == space]
 
 
-def _meshed(place_id: str, space: str, gone=frozenset()) -> tuple:
+def _meshed(place_id: str, space: str, gone=frozenset(), rows: list | None = None) -> tuple:
     """A room meshed as the build meshes it, without the refs in `gone`: (corners, triangles, its arrivals, its beds and seats, its rows)."""
     import tempfile
     from pathlib import Path
     from tools.places import build
     from tools.places.draft import io
     (io.BUNDLES.parent / "tmp").mkdir(parents=True, exist_ok=True)
-    rows = room_rows(place_id, space)
+    rows = room_rows(place_id, space) if rows is None else as_meshed(rows)
     arrivals = [d["door"]["to_pos"] for f in sorted((io.PLACES / place_id / "spaces").glob("*/refs.jsonl"))
                 for d in io.read_jsonl(f) if (d.get("door") or {}).get("to_space") == space and d["door"].get("to_pos")]
     with tempfile.TemporaryDirectory(dir=io.BUNDLES.parent / "tmp") as work:
         V, T = build.recast_refs([r for r in rows if r["id"] not in gone], Path(work), space, ground=True, ramps=True)
     return V, T, arrivals, [(r["id"], r["pos"]) for r in rows if r.get("kind") == "furniture"], rows
+
+
+def shut_off(place_id: str, space: str, rows: list, gone=frozenset()) -> list[str]:
+    """The beds and seats its ways in do not reach in a room that holds these rows, less `gone`."""
+    V, T, arrivals, stands, _ = _meshed(place_id, space, gone, rows)
+    return off_the_mesh(V, T, arrivals, [q for q in stands if q[0] not in gone], _joins(place_id, space))
 
 
 def cut_off(place_id: str, space: str, why: bool = False) -> list[str]:

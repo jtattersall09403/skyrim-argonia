@@ -768,3 +768,21 @@ def test_what_a_hand_set_in_a_room_is_never_taken_by_its_next_placing(monkeypatc
     rows = [dict(id=i, layout="Temple") for i in ("LAYD1BE11A5HR1NEPLACE", "town.LAY0302AC0879PLACE", "LAY0302AC0879PLACEL")]
     monkeypatch.setattr(run, "_rows", lambda *_a: rows)
     assert [r["id"] for r in run._old("town", "Temple", None, set(), "Temple")] == ["town.LAY0302AC0879PLACE", "LAY0302AC0879PLACEL"]
+
+
+def test_a_seat_goes_with_its_table_wherever_the_table_is_stood():
+    """A bank clerk's table was stood 2.84 m off, against a wall, and her chair left where it had been."""
+    from types import SimpleNamespace
+
+    from tools.places.placing import relations
+    from tools.places.placing.proposal import with_it
+    r = {"pose": [1.0, 0.0, 0.0, 0.0], "or": [[1.2, 0.0, 0.0, 0.0]], "with": ["t", [0.0, 0.0, 0.0, 180.0]], "along": [0.0, 1.0]}
+    got = with_it(r, SimpleNamespace(at=np.array([5.0, 5.0, 0.0]), yaw=270.0))
+    assert np.allclose(got["pose"], [5.0, 6.0, 0.0, 90.0]) and np.allclose(got["or"][0][:2], [5.0, 6.2]) and np.allclose(got["along"], [-1.0, 0.0])
+    assert np.allclose(with_it(r, SimpleNamespace(at=np.zeros(3), yaw=180.0))["pose"], r["pose"])
+    things, order, wrong = relations.compile_layout([dict(id="s", put_at=dict(pose=r["pose"], **{"with": r["with"]})), dict(id="t", put_at=dict(pose=[0, 0, 0, 180.0]))])
+    assert not wrong and things["s"].needs == {"t"} and [getattr(q, "id", q) for q in order][0] == "t"
+
+
+def test_a_thick_rug_lies_under_a_table():
+    assert Body.box("rug", 2.0, 2.7, 0.049).flat and not Body.box("bench", 2.0, 0.4, 0.049).flat and not Body.box("table", 2.0, 1.0, 0.7).flat

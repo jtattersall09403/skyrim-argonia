@@ -375,7 +375,7 @@ def main(argv: list) -> int:
             h.write(json.dumps(row) + "\n")
 
     def say(row):
-        print(f"{row['room']}: {row['verdict']}, {row['seconds']} s{', owed ' + ', '.join(row['owed']) if row.get('owed') else ''}" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
+        print(f"{row['room']}: {row['verdict']}, {row['seconds']} s{', owed ' + ', '.join(row['owed']) if row.get('owed') else ''}" + (f"\n  STOPPED BY {', '.join(row['stops'])}: cure that, and the room is written; what else is told is left out" if row.get("stops") else "") + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
               + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or [])]) + (f"\n  {row['said']}" if "said" in row else "")
               + (f"\n  SHORT of Skyrim's rooms of its kind ({row.get('like')}): add {row['short']}, all of it now, in place of what is told above as left out" if row.get("short") else "")
               + (f"\n  BARE, its builder's to furnish further: barer than all but the barest tenth of Skyrim's rooms of its kind ({row.get('like')}): {'; '.join(row['thin'])}" if row.get("thin") else ""), flush=True)
@@ -390,7 +390,7 @@ def main(argv: list) -> int:
         if got is None:
             row["said"] = said or ((out / "broke.txt").read_text()[-600:] if (out / "broke.txt").exists() else "")
         else:
-            row.update(short=enough.short(got["much"], got["like"]) if got.get("much") and got.get("like") else "", thin=got.get("thin") or [], under=got.get("under") or [], back=got["back"], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
+            row.update(short=enough.short(got["much"], got["like"]) if got.get("much") and got.get("like") else "", thin=got.get("thin") or [], under=got.get("under") or [], back=got["back"], stops=got.get("stops") or [], owed=got["owed"], walking=got["walking"], goods=got["goods_said"], counts=got["counts"], fullness=got.get("fullness"), loose=len(got["loose"]))
         keep(row)
         if of:
             out.mkdir(exist_ok=True)
@@ -405,6 +405,18 @@ def main(argv: list) -> int:
                 owed.remove(n)
                 poorer.append(n)
                 print(f"{n}: not written: {w}; add to its list, or --again to write it so", flush=True)
+    for n in list(owed) if why else ():
+        from . import meshed
+        his = src / n / "furnish.json"
+        shut = meshed.opened(place, n, base / n, {r["id"] for r in json.loads(his.read_text())["things"] if r.get("must")} if his.exists() else set())
+        if shut["left"]:
+            print(f"{n}: " + "\n  ".join(f"{i}: {w}" for i, w in shut["left"].items()), flush=True)
+            keep(dict(last[n], back={**last[n]["back"], **shut["left"]}, thinned=True))
+        if shut["kept_out"]:
+            owed.remove(n)
+            clear.remove(n)
+            keep(dict(last[n], verdict="to mend", stops=shut["by"]))
+            print(f"{n}: not written: {len(shut['kept_out'])} beds or seats no way in reaches: what must stand shuts them off, one of {', '.join(shut['by'])}: give it another wall", flush=True)
     if why and owed:
         got = write(place, base, owed, why)
         for n in owed:
@@ -416,7 +428,7 @@ def main(argv: list) -> int:
         booked.level(place, owed)        # no board of a book case left bare
         loose.level(place)               # what was laid down and is worth taking has its stock row, or the build takes it away
         fill.level(place, base)          # and each container has in it what its builder said
-        for n in owed if not got.get("left_for_owner") else ():       # the figures its run measured stand for exactly these rows: `count` reads no room again
+        for n in (q for q in owed if not last[q].get("thinned")) if not got.get("left_for_owner") else ():       # the figures its run measured stand for exactly these rows: `count` reads no room again
             keep(dict(last[n], rows=roomkey.rows(place, n)))
         print(f"written: {len(owed)} rooms, {got.get('ops', 0)} strokes, {got.get('save')}" + (f"; left for the owner {got['left_for_owner']}" if got.get("left_for_owner") else ""), flush=True)
     drawn = [n for n in clear if n in seen]

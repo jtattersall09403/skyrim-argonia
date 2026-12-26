@@ -200,6 +200,14 @@ def record_of(place: str, room: str) -> dict:
     return {}
 
 
+def in_the_shell(built: dict) -> list:
+    """What the room's shell has built for a thing or a person: the berth to fill, the counter to lay goods on, the parts to put things in."""
+    spots = [f"{q['id']} ({q['extent'][0]:.1f} by {q['extent'][1]:.1f} m, {q['position'][2]:.1f} m up)" for q in built.get("reserves") or [] if len(q.get("extent") or ()) > 1 and "access" not in str(q["role"]).lower()]
+    parts = [str(q["use"]) for q in built.get("uses") or []]
+    return [*([f"Built or kept by the shell, a bed, a counter or a chest there `{{\"fills\": \"<its name>\"}}`, goods straight on it: {', '.join(spots)}."] if spots else []),
+            *([f"Its parts, for `in` and `middle`: {', '.join(parts)}."] if parts else [])]
+
+
 def brief(place: str, room: str, t: dict, src: Path | None, home: Path) -> Path:
     """What the author of one room is told before the first word of its list."""
     from tools.places.placing import enough, household
@@ -215,6 +223,7 @@ def brief(place: str, room: str, t: dict, src: Path | None, home: Path) -> Path:
              f"People {who.get('race') or '?'}, wealth {who.get('wealth') or '?'}, {who.get('people', 0)} live here.",
              f"What it is for: {row.get('use') or 'no row in the programme'}; it gives the player {'; '.join(g.get('what') or g['kind'] for g in row.get('gives') or []) or 'nothing on record'}.", "",
              f"Stands already: {', '.join(t.get('holds') or []) or 'nothing'}; floor covered {1 - (t.get('floor_bare') or 0):.0%}, walls used {t.get('wall_used') or 0:.0%}.",
+             *in_the_shell(built),
              f"To the count of Skyrim's rooms of its kind: {enough.told(t['kind'], t['floor_m2'], t['wall_m'], built, his)}"]
     out = home / "briefs" / f"{room}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -266,7 +275,8 @@ def do_lists(a) -> int:
     kit = [r for r in want if r in a.kit]
     mine = {r: json.loads(list_of(place, r, None).read_text()) for r in want if r in a.own}
     thin = {**(enough.of(place, a.src, kit) if kit else {}), **carried.unready(place, mine, goals)}
-    words = bool(kit) and tool("tools.places.placing", "check-words", place, "--from", a.src, "--rooms", ",".join(kit))
+    read = list(dict.fromkeys([*kit, *(due(a)[0] if a.src else ())]))         # a list changed after its room came to the figure is read as any other
+    words = bool(read) and tool("tools.places.placing", "check-words", place, "--from", a.src, "--rooms", ",".join(read))
     for r, w in thin.items():
         print(f"{r}: {briefs[r]}\n" + "\n".join(f"  {q}" for q in w))
     if words:           # told in one reading with what each list is short of, so that both are cured in one writing
@@ -314,6 +324,36 @@ def do_place(a) -> int:
         return said("place", "`--why` says what each room wants; write what it is known by, `--fill` for the rest, and give the command again; "
                              "a refusal that comes in a second room is the tool's own: cure it in tools/places/placing with a test")
     return 0
+
+
+def beds_given(place: str, cat: dict | None = None) -> list:
+    """Whoever's bed is gone given one that stands in the same room and nobody has, in the cast's order (place-npcs: beds), written to people.jsonl; what was done."""
+    from tools.places import rehouse
+    f = ROOT / "newworld/places" / place / "people.jsonl"
+    people, stands, done = rows_of(f), {}, []
+    if cat is None:
+        from tools.places.draft_bundle import catalogue
+        cat = catalogue()
+    has = Counter(b["ref"] for p in people if (b := p.get("bed") or {}).get("ref"))
+    for p in people:
+        b = p.get("bed") or {}
+        if not (b.get("ref") and b.get("space")):
+            continue
+        room = b["space"]
+        if room not in stands:
+            stands[room] = dict(rehouse.beds_of([r for r in rows_of(spaces(place) / room / "refs.jsonl") if not r.get("removed")], cat))
+            stands[room, "ids"] = {r["id"] for r in rows_of(spaces(place) / room / "refs.jsonl") if not r.get("removed")}
+        if b["ref"] in stands[room, "ids"]:
+            continue
+        free = next((i for i, n in stands[room].items() if has[i] < n), None)
+        if free:
+            has[free] += 1
+            p["bed"] = dict(b, ref=free)
+            done.append(f"{p.get('name') or p['id']} sleeps in {free} in {room}")
+    if done:
+        from tools.places import hands
+        hands.write_rows(f, people)
+    return done
 
 
 def lost_beds(place: str) -> list:
@@ -411,6 +451,8 @@ def do_follow(a) -> int:
         bad.append("the programme's faults")
     if tool("tools.places.placing", "walled", a.place, *(["--rooms", a.rooms] if a.rooms else []), *([] if a.dry else ["--again"])):
         bad.append("things through a wall (their rooms are placed again when the command is next given: `--step place`)")
+    for line in [] if a.dry else beds_given(a.place):
+        print(f"  {line}")
     for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.kit + a.own)}.items():
         for line in got:
             print(f"  {what}: {line}")
@@ -709,7 +751,7 @@ def steps_of(a) -> list:
     if a.dry:
         part = [s for s in part if s not in ("follow", "check", "sample", "read")]
     elif a.rooms:
-        part = [s for s in part if s not in ("sample", "read")]     # the sample is the whole place's, at its end
+        part = [s for s in part if s not in ("sample", "read") and (a.part or s not in STREETS)]     # the sample is the whole place's, at its end; a room changed asks nothing of the streets
     me = [sys.executable, "-m", "tools.places", "furnish", *a.argv, "--do"]
     return [F.Step(s, [*me, s] if s in part else None, lambda s=s: reads(a, s), heavy=False) for s in STEPS]
 

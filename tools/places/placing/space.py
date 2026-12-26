@@ -27,7 +27,7 @@ REACH_UP, REACH_DOWN = 0.35, 0.6
 
 @dataclass
 class Kept:
-    """A box of the room kept clear: where a person stands, a reserve nothing has filled, a view's eye."""
+    """A box of the room kept clear: where a person stands, a reserve nothing has filled."""
     id: str
     kind: str            # "person", "reserve", "access", "view", "way", "user", "door"
     centre: np.ndarray
@@ -145,14 +145,6 @@ class Space:
                 self.kept.append(Kept(f"the doorway of door {d['id'].split('.')[-1]}", "door",
                                       np.array([(o[0] + s[0]) / 2, (o[1] + s[1]) / 2, d["at"][2] + 1.0]),
                                       np.array([deep / 2, min(max(d["width"], 0.8), 1.0) / 2, 0.95]), yaw))      # the leaf with its frame is wider than the way
-        for name, v in (sc.programme.get("views") or {}).items():   # the kit judges the room from these eyes
-            eye = v[0]
-            h = self.heights(np.array([[eye[0], eye[1]]]), eye[2] - 1.3)[0]
-            if np.isfinite(h):
-                top = eye[2] + 0.15
-                low = max(h, eye[2] - 0.55)      # what stands well under an eye is looked over
-                self.kept.append(Kept(f"kit: view {name}", "view", np.array([eye[0], eye[1], (low + top) / 2]),
-                                      np.array([0.15, 0.15, (top - low) / 2])))
 
     def name_faces(self, faces: dict) -> list:
         """A layout's own names for walls, each given where it runs (a, b, the bearing it looks): the wall along

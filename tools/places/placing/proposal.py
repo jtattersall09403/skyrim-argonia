@@ -59,6 +59,19 @@ def reach(p: Posed, d) -> float:
     return float((q @ np.asarray(d, float)).max())
 
 
+def with_it(r: dict, table) -> dict:
+    """A seat's places where its table now stands: moved and turned as the table was from where its builder had it, never left behind."""
+    x, y, _z, yaw = r["with"][1]
+    turn = math.radians(table.yaw - yaw)
+    c, s = math.cos(turn), math.sin(turn)
+
+    def go(q):
+        dx, dy = q[0] - x, q[1] - y
+        return [float(table.at[0]) + dx * c - dy * s, float(table.at[1]) + dx * s + dy * c, q[2], q[3] + math.degrees(turn)]
+    along = r.get("along")
+    return dict(r, pose=go(r["pose"]), **{"or": [go(q) for q in r.get("or") or ()]}, along=along and [along[0] * c - along[1] * s, along[0] * s + along[1] * c])
+
+
 class Placer:
     def __init__(self, space: Space, things: dict):
         self.space, self.things = space, things
@@ -217,8 +230,7 @@ class Placer:
                     k = u
                     break
         if k is not None:
-            words = getattr(k, "words", None) or {"person": "where a person stands", "way": "on a way its people walk", "view": "in a view's eye",
-                     "door": "in a doorway",
+            words = getattr(k, "words", None) or {"person": "where a person stands", "way": "on a way its people walk", "door": "in a doorway",
                      "reserve": "in a place the kit reserved (`fills` or `takes` it)", "access": "where a person "
                      "stands to use a reserve", "user": f"where {k.of}'s user stands"}[k.kind]
             return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)
@@ -335,6 +347,8 @@ class Placer:
         r = t.raw["put_at"]
         o = self._parent(r["on"], ctx) if r.get("on") else None
         why, none = None, True
+        if r.get("with") and r["with"][0] in ctx.placed:
+            r = with_it(r, ctx.placed[r["with"][0]])
         slides = (0.0, *(k * SLIDE for k in (1, -1, 2, -2, 3, -3))) if r.get("along") else (0.0,)
         tries = [(q, s) for q in (r["pose"], *(r.get("or") or ())) for s in slides]      # `or`: the other spots that would do as well
         if r.get("along") and not o:      # none of those: the nearest clear place along the same wall

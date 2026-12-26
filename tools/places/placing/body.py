@@ -26,6 +26,9 @@ SIDES = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0
 _KNOWN: dict = {}     # (base, tip) -> (row, Body): what this process has measured
 
 
+LOW, WIDE = 0.06, 0.8      # a rug: this low, and at least this wide both ways, it is walked on and stood on
+
+
 @dataclass
 class Top:
     id: str
@@ -70,7 +73,7 @@ class Body:
         P = t.reshape(-1, 3)
         lo, hi = P.min(0), P.max(0)
         b = Body(name, t, None if solid is None else np.asarray(solid, float).reshape(-1, 3, 3), lo, hi,
-                 front=front, back=back, bed_z=float(lo[2]), flat=bool(hi[2] - lo[2] < 0.03))
+                 front=front, back=back, bed_z=float(lo[2]), flat=bool(hi[2] - lo[2] < (LOW if min(hi[:2] - lo[:2]) > WIDE else 0.03)))
         b._feet()
         b._tops()
         return b

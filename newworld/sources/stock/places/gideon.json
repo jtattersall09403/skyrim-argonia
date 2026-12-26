@@ -6253,32 +6253,6 @@
    ]
   },
   {
-   "ref": "LAY1FB14678C1PLACE",
-   "space": "Home23",
-   "kind": "sack",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "gideon.household.Home23",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
-   ]
-  },
-  {
    "ref": "LAY6E889A7B13PLACE",
    "space": "HomeCastleGateTollHouse",
    "kind": "chest",

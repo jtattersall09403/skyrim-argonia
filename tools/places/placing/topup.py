@@ -304,6 +304,7 @@ def main(place: str, src: Path, names: list, runs: Path | None = None) -> int:
             first += len(new)
             return new
         got = o.grow(more)
+        floor_, wall_ = (sum(v) for v in zip(*((math.prod(s[:2]) if "against" in q["put"] else 0.0, max(s[:2])) for q in got for s in [pieces[q["piece"]]["size"]]), strict=True)) if got else (0.0, 0.0)
         what = fuller.said()["goods"].get(ours, "household")
         for q in list(got) if owner else []:
             if q["role"] == "container":
@@ -312,5 +313,5 @@ def main(place: str, src: Path, names: list, runs: Path | None = None) -> int:
                 got.append(dict(id=f"{q['id']}-holds", goods=what, role="goods", owner=owner, put={"on": q["id"]}, why="", fill=True))
         his["things"] += got
         o.file.write_text(json.dumps(his, indent=1 if "\n" in o.file.read_text().strip() else None, ensure_ascii=False) + "\n")
-        print(f"{r}: {len(gone)} refused rows taken out, {sum('piece' in q for q in got)} written for {need[0]:.1f} m2 of floor and {need[1]:.1f} m of wall: {', '.join(q['piece'] for q in got if q.get('piece')) or 'no free wall for any'}")
+        print(f"{r}: {len(gone)} refused rows taken out, {sum('piece' in q for q in got)} written, {floor_:.1f} m2 of floor and {wall_:.1f} m of wall, of the {max(need[0], 0):.1f} m2 and {max(need[1], 0):.1f} m wanted: {', '.join(q['piece'] for q in got if q.get('piece')) or 'no free wall for any'}")
     return rc

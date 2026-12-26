@@ -98,6 +98,13 @@ def test_a_bed_somebody_sleeps_in_that_is_gone_is_told(town):
     assert N.lost_beds("town") == ["Bii's bed in Home"]
 
 
+def test_whoever_lost_a_bed_is_given_the_one_that_stands(town):
+    """Five sleepers' beds were placed again under other ids, and nothing gave them the new ones."""
+    (town / "spaces/Home/refs.jsonl").write_text("\n".join(json.dumps(dict(id=i, base="bed", kind="furniture", pos=[0, 0, 0])) for i in ("LAYA", "LAYB")))
+    (town / "people.jsonl").write_text("\n".join(json.dumps(p) for p in (dict(id="1", name="Ako", bed=dict(space="Home", ref="LAYB")), dict(id="2", name="Bii", bed=dict(space="Home", ref="GONE")), dict(id="3", name="Cee", bed=dict(space="Home", ref="GONE2")))))
+    assert N.beds_given("town", {"bed": dict(edid="CommonBed01")}) == ["Bii sleeps in LAYA in Home"] and N.lost_beds("town") == ["Cee's bed in Home"]
+
+
 def test_an_empty_shelf_a_bed_over_a_flame_and_an_urn_under_water_are_told(town, monkeypatch):
     from tools.places import layout
     from tools.places.placing import table
@@ -128,7 +135,7 @@ def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, 
     assert steps() == list(N.STEPS)
     assert steps(dry=True) == ["targets", "lists", "place", "count", "ground", "streets", "view"]
     assert steps(rooms="Home", part="rooms") == ["targets", "lists", "place", "follow", "count"]
-    assert steps(rooms="Home")[-1] == "check"
+    assert steps(rooms="Home") == ["targets", "lists", "place", "follow", "count", "check"]
 
 
 def test_a_place_the_owner_leaves_as_it_is_is_refused(town, tmp_path, capsys):

@@ -86,6 +86,7 @@ def compile_layout(raws: list, standing=()) -> tuple[dict, list, dict]:
         named = {t.parent, r.get("near"), r.get("facing"), r.get("before"), (r.get("from") or {}).get("of")
                  if isinstance(r.get("from"), dict) else None, (r.get("over") or {}).get("of")
                  if isinstance((r.get("over") or {}).get("of"), str) else None}
+        named |= set(((r.get("put_at") or {}).get("with") or ())[:1])       # a seat waits for its table
         named |= set((r.get("stands") or {}).get("like") or {})
         t.needs = {n for n in named if n in things and n != t.id}
         if t.parent is not None and t.parent not in things and t.parent not in standing:

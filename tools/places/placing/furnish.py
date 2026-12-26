@@ -354,6 +354,8 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
                    put_at=dict(pose=[x, y, z, deg], on=on, air=k in ("hung", "over"), along=_along(r, t)))
         if near := [*_eased(r, row["put_at"]["pose"]), *r.get("places", ())]:
             row["put_at"]["or"] = near
+        if (table := room.things.get(w.get("at"))) is not None and r.get("role") == "seat":
+            row["put_at"]["with"] = [w["at"], [*map(float, stands_at(table))]]
         if (lean := shapes.words().get(r["piece"], {}).get("tip")):      # a flat thing hung up: a map, a tapestry
             row["tip"] = lean
         if row["base"] in hung.frames():        # a pot hangs over its fire from its own frame, or the room has none
@@ -823,6 +825,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
             odd.append(f"{r['id']}: goods are one of {', '.join(table['kinds'])}; few, some or full; on a thing or in a part")
             continue
 
+        if r.get("more") and at in room.things and room.things[at].piece["kind"] != "hung" and pick(kind, "boards" if room.things[at].piece["kind"] == "shelf" or "top" not in kind else "top", depth(at)) is None:
+            r = dict(r, goods="household")        # a top the run itself speaks of, with nothing of that kind to go on it: what its people leave about
+            kind = kinds["household"]
         own = [f"{r['id']} items"] if f"{r['id']} items" in roles else None        # he said which items: those and no others
         mine = his.get(r["id"], [])
         more = [f"{r['id']} more"] if f"{r['id']} more" in roles else []
@@ -1116,7 +1121,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
             if d > MOVED:
                 moved[i] = round(d, 3)
     need = {r["id"] for r in furnish["things"] if needed(r) and r["id"] not in laid.unhung}      # a pot with nothing to hang from is owed, and the room stands
-    owed = [r["id"] for r in furnish["things"] if r.get("must") and r["id"] in back and r["id"] not in need]
+    owed = [r["id"] for r in furnish["things"] if r.get("must") and r["id"] in back and r["id"] not in need and by.get(r["id"], {}).get("result") != "PLACED"]
     must = [i for i in back if (by[i]["result"] != "OPTIONAL_OMITTED" if i in by else i in need) and (i in need or not back[i].startswith("nobody "))]
     # what the stock step fills (place-stock): each container by the id it has in the place, in its builder's words, and the book the room gives
     holds = {r["id"]: dict(ref=layout.ref_id(room, r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")}, give=r["id"] == "give-chest")
@@ -1131,7 +1136,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     if (under or thin) and len(full.get("fell") or {}) > max(2, FELL * sum(r["result"] == "PLACED" and "~" in r["id"] for r in full["things"])):
         must += ["what fell"]
         odd.append(f"RED: {len(full['fell'])} things nothing solid bears left the room thinner than its kind")
-    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", under=under, thin=thin, like=theirs, much=much, added=sum(bool(r.get("more")) and by.get(r["id"], {}).get("result") == "PLACED" for r in rows), back=back, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
+    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", under=under, thin=thin, like=theirs, much=much, added=sum(bool(r.get("more")) and by.get(r["id"], {}).get("result") == "PLACED" for r in rows), back=back, stops=must, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
                counts=full["counts"], walking=full["walking"].get("own") or [], containers=holds, fullness=full["fullness"]["floors"],
                seconds=round(time.time() - t0, 1), parts=parts, solve=full["seconds"], proof_rounds=full["proof_rounds"], peak_gb=full["peak_gb"], seen=drawn.get("seen"),
                shots=drawn.get("shots") or [], loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))

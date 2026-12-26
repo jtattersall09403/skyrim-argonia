@@ -71,11 +71,13 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    - `to mend` is a bed or a work place with no spot: give it another wall, or take away what the list itself put in its way;
    - the same refusal in a second room is the tool's fault. It is cured in `tools/places/placing`, with a test, and proved in another
      room (agent `placing-tool`), never written round in room after room.
-   A room that is clear and short of an amount is filled and placed once more by the run itself. A second placing is for the rooms to mend: `--why` and
+   A room short of an amount, or without a thing that `must` stand because one that need not is in its place, is put right and placed once more by the run
+   itself: so `must` is for the bed, the work place and what the player is given, and for nothing else. Before a room is written its walking mesh is cut, and what
+   shuts a bed or a seat off from the way in (a desk at a stair's head) is left out. A second placing by you is for the rooms to mend: `--why` and
    `--spot free` first, then every row told of changed at once, and no other. A third means the list asks for more by name than the room can hold: what
    its people can do without comes off it.
 5. **What follows** (`follow`): stock rows for each chest and loose thing, lamps to Skyrim's number, what would fall or hangs on nothing taken up (what a record or the stock speaks of is told, never taken), shelves with
-   nothing on them, beds over a flame or gone from under their sleepers, things under water, the programme's gifts, and anything through a wall of its room
+   nothing on them, beds over a flame, a new bed given to whoever slept in one that is gone, things under water, the programme's gifts, and anything through a wall of its room
    (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A thing moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row.
 6. **The count** (`count`) measures the rooms again and states the place's `furnishing`: the share of its rooms at nine tenths of Skyrim's middle. A room under
    it is told what to add. A room at it is finished and is left alone.
