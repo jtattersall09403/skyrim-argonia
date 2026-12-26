@@ -11,27 +11,6 @@
  "goods": [],
  "containers": [
   {
-   "ref": "LAY18260DA467PLACE",
-   "space": "BathInn",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
-    }
-   ],
-   "owner_household": "gideon.household.BathInn",
-   "why": "sheets: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
-   ]
-  },
-  {
    "ref": "LAY4E3574E819PLACE",
    "space": "BathInn",
    "kind": "chest",
@@ -508,32 +487,6 @@
     "person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
     "why": "the judge locks up the sealed orders herself"
    }
-  },
-  {
-   "ref": "LAYBB26F8846EPLACE",
-   "space": "HearingHall",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 95,
-   "items": [
-    {
-     "item": "Skyrim.esm:05ACE3",
-     "count": 1,
-     "why": "a bar of silver"
-    },
-    {
-     "item": "Skyrim.esm:0F5CAD",
-     "count": 1,
-     "why": "among the papers"
-    }
-   ],
-   "owner_household": "gideon.household.Home33",
-   "why": "sealed orders in the judge's locked strongbox: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
-   ]
   },
   {
    "ref": "LAY8A60A3F13FPLACE",
@@ -6637,6 +6590,194 @@
     "fill:words",
     "person:gideon.AC7CZ7ZADEKY5V61DDDXK9X6XZ"
    ]
+  },
+  {
+   "ref": "LAY12975D08DAPLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "the spare robe and the clean linen: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY6A9C292E66PLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home33",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY9B4237F9EDPLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home33",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAYA5AB76ACBDPLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home33",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY5219BE2F1CPLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home33",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY3574DC2792PLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1D8",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "robes for three judges; one is worn: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAY1CC9EC4E12PLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home33",
+   "why": "cases with something in them that smells: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAYFA8BA7998BPLACE",
+   "space": "HearingHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.Home33",
+   "why": "linen for the law day: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
+   ]
+  },
+  {
+   "ref": "LAYB13B0EDA5DPLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.BathInn",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
+  },
+  {
+   "ref": "LAYFAE703F69APLACE",
+   "space": "BathInn",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.BathInn",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
+  },
+  {
+   "ref": "LAYFD9852374CPLACE",
+   "space": "BathInn",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.BathInn",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP"
+   ]
   }
  ],
  "loose": [
@@ -9007,6 +9148,46 @@
    "count": 1,
    "owner_person": "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN",
    "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAY18B164C22BPLACE",
+   "space": "HearingHall",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+   "why": "laid out by the furnishing run: a boot, a dagger, a mug, a hat, a lamp"
+  },
+  {
+   "id": "LAY29564F68EBPLACE",
+   "space": "HearingHall",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+   "why": "laid out by the furnishing run: a boot, a dagger, a mug, a hat, a lamp"
+  },
+  {
+   "id": "LAY499B184D4CPLACE",
+   "space": "HearingHall",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+   "why": "laid out by the furnishing run: a boot, a dagger, a mug, a hat, a lamp"
+  },
+  {
+   "id": "LAY803A179E0BPLACE",
+   "space": "HearingHall",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+   "why": "laid out by the furnishing run: a boot, a dagger, a mug, a hat, a lamp"
+  },
+  {
+   "id": "LAYE0E6BA143APLACE",
+   "space": "HearingHall",
+   "item": "Skyrim.esm:01397E",
+   "count": 1,
+   "owner_person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+   "why": "laid out by the furnishing run: a boot, a dagger, a mug, a hat, a lamp"
   }
  ],
  "possessions": [
