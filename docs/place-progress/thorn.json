@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T10:34:52Z",
+ "at": "2026-12-26T10:44:11Z",
  "by": "a95e9752acf36737c",
  "items": {
   "outside": {
@@ -64,10 +64,10 @@
    "since": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 100,
-   "why": "thorn-b13 written; the last joins proved on its mesh, taken by the next build",
-   "at": "2026-12-26T10:34:52Z",
-   "since": "2026-12-26T10:34:52Z"
+   "pct": 99,
+   "why": "thorn-b13 written; the built check of 08:20Z was 18 of 27, each finding since cured or accepted in the files, not run again",
+   "at": "2026-12-26T10:44:11Z",
+   "since": "2026-12-26T10:44:11Z"
   },
   "routines": {
    "pct": 100,

@@ -6,14 +6,17 @@
 47,42 and 47,43 are the fort's.
 
 **Figures.** Outside 94, rooms 93, furnishing 100 (87 of 87 rooms), dressing 90 (52 of 58 spaces; under it: WestRim, QuestBerth,
-ClaimsStair, LowerPass, UpperPass, EastWalk). People, routines, services, quests, ground, doors, life, build 100.
+ClaimsStair, LowerPass, UpperPass, EastWalk). People, routines, services, quests, ground, doors, life 100; build 99.
 
 **Last checks, 26 Dec.** Build thorn-b13 written. Its walking mesh: 155 people, 1,529 spots, 19 off; all 19 cured by three rows
 of `walk.jsonl` (stilt 16's deck, the west stair of Canal23, the passage of Canal04Return1), each proved on the mesh of its own
 room or cell, not by another build. Draft check of nine rules: 0 left. `serves` 0 faults. Stock rules 0 breaks. Boatman and bench of
 quest 7 on the mesh; the Gallery House's key is in the game file. 424 idle markers for 117 residents.
+**Not run:** a built check since those cures. The last one (26 Dec 08:20Z) was green on 18 of 27; each finding of it is cured or accepted
+in the files. `people_mesh` has not been read on a build that holds the three joins. Both are read on the next build of Thorn.
 
 **Next, for the next session.**
+0. On the first build that holds 8b0b46dcb7: `people_mesh thorn` (0 off expected), then `check thorn`.
 1. The kit's last outside export 14dd3559 (kit 161c4dd5, 194 models changed) as one intake (`placing same-rooms`, then the intake
    checks). ARGThoCurtain20a's origin moved 26 units north (its row in refs.jsonl); the HideStore hunter's sign hangs 1.6 m along its
    wall (reservations.json). See that no jar stands on the ritual pool (ARGThoDress_m2_m2a).
