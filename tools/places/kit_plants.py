@@ -257,7 +257,8 @@ def eased(p: dict, within) -> dict | None:
 
 
 def doorways(place: str) -> tuple[int, list[str]]:
-    """Every kit plant whose leaves hang in a street door turned or made smaller where it stands until they do not (its
+    """Every kit plant whose leaves hang in a street door, or stand before the face of a player who has just stepped out of a room
+    (`doors.arrivals_outside`), turned or made smaller where it stands until they do not (its
     pot is the kit's and stays); one that cannot be is taken out, and stays out at the next taking-in (place.json `kit.plants_out`). (how many were eased, the ids taken out)"""
     from tools.places.draft import doorplants, doors
     from tools.places.hands import write_rows
@@ -265,12 +266,21 @@ def doorways(place: str) -> tuple[int, list[str]]:
     leaves, by_id = doors.load_doors(refs), {r["id"]: r for r in refs}
     frames = [(np.array(d["pos"][:2], float), fr) for d in leaves if (fr := doorplants._frame(d, bases)) is not None]
 
+    pdir = ROOT / "newworld" / "places" / place / "spaces"
+    ways = [(g.parent.name, {"id": r["id"], "door": r["door"]}) for g in sorted(pdir.glob("*/refs.jsonl")) if g.parent.name != "exterior"
+            for r in map(json.loads, filter(str.strip, g.read_text().splitlines())) if (r.get("door") or {}).get("to_space") == "exterior" and r["door"].get("to_pos")]
+
+    def faces(r) -> bool:
+        return r.get("kind") == "tree" and bool(doors._faced([w for w in ways if math.dist(w[1]["door"]["to_pos"][:2], r["pos"][:2]) < 800], [r], bases, None))
+
     def within(r):
+        if faces(r):
+            return True
         near = [fr for at, fr in frames if np.hypot(*(at - r["pos"][:2])) < doorplants.REACH]
         P = doorplants.cloud(r, bases) if near else None
         return P is not None and any(doorplants.in_doorway(P, fr) >= doorplants.POINTS for fr in near)
     new, out = {}, []
-    for i in {x["plant"] for x in doorplants.found(refs, [], set(), bases)}:
+    for i in {x["plant"] for x in doorplants.found(refs, [], set(), bases)} | {r["id"] for r in refs if (r.get("kit") or {}).get("plant") and faces(r)}:
         if (by_id[i].get("kit") or {}).get("plant"):
             new[i] = eased(by_id[i], within)
             out += [i] if new[i] is None else []
@@ -286,7 +296,7 @@ HAND = 10.0      # units: a foot this near the ground stands on it
 
 def on_ground(place: str) -> tuple[int, list[str]]:
     """Every kit plant that grows from open earth stood on OUR ground: the kit stands it on the ground it drew, and beyond the
-    kit's own patch ours is another (a hill, a hollow). One whose spot on our ground is on or under a piece of the kit, or on a
+    kit's own patch ours is another (a hill, a hollow). One the kit's own piece bears (a raised bed, a terrace's soil) stays where it is. One whose spot on our ground is on or under a piece of the kit, or on a
     way in, is taken out and stays out (place.json `kit.plants_out`). (how many were moved, the ids taken out)"""
     from tools.places.draft import doors, roadway
     from tools.places.hands import write_rows
@@ -299,7 +309,9 @@ def on_ground(place: str) -> tuple[int, list[str]]:
     held = [r for r in refs if r.get("base") in KIT_STATICS and not r.get("removed")]
     world: dict = {}
 
-    def covered(foot) -> bool:
+    def met(foot, way: float) -> float:
+        """How far the nearest piece of the kit is, straight up (`way` 1) or down (-1) from a foot."""
+        far = math.inf
         for q in held:
             b = KIT_STATICS[q["base"]]["bounds"]
             if math.dist(q["pos"][:2], foot[:2]) > float(q.get("scale") or 1) * max(math.hypot(x, y) for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])):
@@ -307,9 +319,9 @@ def on_ground(place: str) -> tuple[int, list[str]]:
             if q["id"] not in world:
                 world[q["id"]] = _world(q, bases)
             W = world[q["id"]]
-            if W is not None and _ray_mesh(np.array([foot[0], foot[1], foot[2] - 1.0]), np.array([0.0, 0.0, 1.0]), W) is not None:
-                return True
-        return False
+            if W is not None and (d := _ray_mesh(np.array([foot[0], foot[1], foot[2] - way]), np.array([0.0, 0.0, way]), W)) is not None:
+                far = min(far, d)
+        return far
     moved, out = {}, set()
     for r in refs:
         k = r.get("kit") or {}
@@ -319,8 +331,8 @@ def on_ground(place: str) -> tuple[int, list[str]]:
         z = float(land.height(*r["pos"][:2]))
         if tuple(round(v) for v in r["pos"][:2]) in roads:
             out.add(r["id"])
-        elif abs(r["pos"][2] + dip - z) > HAND:
-            if covered((*r["pos"][:2], z)):
+        elif abs(r["pos"][2] + dip - z) > HAND and met((*r["pos"][:2], r["pos"][2] + dip), -1.0) > HAND:
+            if met((*r["pos"][:2], z), 1.0) < math.inf:
                 out.add(r["id"])
             else:
                 moved[r["id"]] = {**r, "pos": [*r["pos"][:2], round(z - dip, 2)]}

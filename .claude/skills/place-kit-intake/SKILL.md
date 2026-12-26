@@ -176,8 +176,8 @@ the held plant of its kind that fits the height, the pot and the room beside it.
 |---|---|
 | the kit changed a row: plant a place again, alone | `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write` (without `--draft` the outside is left as it is) |
 | after every planting outdoors | the same command with `--off-paving` alone: it takes out each bush or tree of ours that grows out of a paved road |
-| after every change of the ground, once its own steps have run | with `--ground` alone (12 s): it stands each plant that grows from open earth on our ground, since past its own patch the kit never saw our hills and hollows, and takes out for good the ones that would come on or under a piece of the kit or on a way in; then `python -m tools.places draft clearance <place> --whole` takes the world's own plants out of the pieces |
-| a plant's real leaves stand in a street door's way | `clear-ways` ends with it, and `--doorways` is that step alone: each is turned, made smaller or taken out |
+| after every change of the ground, once its own steps have run | with `--ground` alone (12 s): it stands each plant that nothing of the kit's bears on our ground, since past its own patch the kit never saw our hills and hollows (one on the soil of a raised bed or a terrace stays there), and takes out for good the ones that would come on or under a piece of the kit or on a way in; then `python -m tools.places draft clearance <place> --whole` takes the world's own plants out of the pieces |
+| a plant's real leaves stand in a street door's way, or a tree stands in the face of a player who has just stepped out of a room | `clear-ways` ends with it, and `--doorways` is that step alone: each is turned, made smaller or taken out |
 
 - A plant taken out is listed in place.json `kit.plants_out`, so the next taking-in leaves it out. Add there, with a line to the kit
   agents, a plant the kit stood on bare paving.

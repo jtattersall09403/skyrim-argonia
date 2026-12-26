@@ -61,3 +61,30 @@ def test_a_thing_is_laid_only_on_a_face_straight_under_it():
         posed = {"thing": [thing], "table": [table]}
         assert rest.laid(thing, "thing", posed) is on
         assert rest.laid(thing, "thing", posed, rest.bounds_of(posed)) is on
+
+
+def test_a_shovel_against_a_wall_rests_and_one_in_the_open_does_not():
+    """Skyrim's own shovels and off wheels lean on what is beside them; a wheel is no eel and a pitchfork no fork."""
+    shovel = box(4, 10, 90, tilt_about_x=0.14)
+    shovel[..., 2] -= shovel[..., 2].min()
+    y = shovel[..., 1].min() - 2
+    wall = np.array([[[-80, y, -5], [80, y, -5], [0, y, 300]]], float)
+    assert rest.judge(shovel, "Shovel02")
+    for there, held in (({"s": [shovel], "w": [wall]}, True), ({"s": [shovel], "w": [wall - [0, 40, 0]]}, False)):
+        assert rest.propped(shovel, "s", there, rest.bounds_of(there)) is held
+    assert not any(map(rest.lies, ("HandCartWheelL01", "StillPitchfork02", "WoodenBowl"))) and all(map(rest.lies, ("RiverEel", "Fork01", "HuntingBow")))
+
+
+def test_a_shovel_short_of_its_wall_is_tipped_until_it_meets_it():
+    shovel = box(4, 10, 90, tilt_about_x=0.14)
+    shovel[..., 2] -= shovel[..., 2].min()
+    for y in (shovel[..., 1].min() - 12, shovel[..., 1].max() + 12):
+        wall = np.array([[[-80, y, -5], [80, y, -5], [0, y, 300]]], float)
+        got = rest.lean_to(shovel, [0, 0, 45], [0, 0, 0], [wall])
+        if got:
+            break
+    from tools.places import xform
+    R = np.array(xform.rotation(got[1]))
+    new = (shovel.reshape(-1, 3) - [0, 0, 45]) @ R.T + got[0]
+    assert abs(new[:, 2].min()) < .1 and rest.propped(new.reshape(-1, 3, 3), "s", {"w": [wall]}, rest.bounds_of({"w": [wall]}))
+    assert (new[:, 1].min() > y - .5 or new[:, 1].max() < y + .5) and rest.lean_to(shovel, [0, 0, 45], [0, 0, 0], [wall + [0, 0, 900]]) is None

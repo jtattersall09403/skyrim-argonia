@@ -151,3 +151,42 @@ def test_a_plant_of_open_earth_stands_on_our_ground(tmp_path, monkeypatch):
     low = kit_plants.KINDS["leafy"][0].get("low", 0) * kit_plants.UNITS
     assert now == {"hill": pytest.approx(640.0 - low, abs=.01), "pot": 100.0}
     assert json.loads((d.parents[1] / "place.json").read_text())["kit"]["plants_out"] == ["k-road"]
+
+
+def test_a_plant_the_kits_own_soil_bears_stays_and_one_in_the_air_comes_down(monkeypatch, tmp_path):
+    """Tsonac's raised beds stand over our ground: their plants stood on the kit's soil and were taken for floating."""
+    from tools.places import hands, own_bases
+    from tools.places.draft import doors, fires, roadway
+    bed = np.array([[[-50, -50, 98.6], [50, -50, 98.6], [0, 60, 98.6]]], float)
+    row = lambda i, x, z: {"id": i, "base": "fern", "pos": [x, 0, z], "scale": 1, "kit": {"plant": f"p/{i}", "in": "earth"}}
+    refs = [row("bed", 0, 100), row("air", 900, 100), {"id": "g", "base": "ground", "pos": [0, 0, 0]}]
+    f = tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl"
+    f.parent.mkdir(parents=True)
+    f.write_text("".join(json.dumps(r) + "\n" for r in refs))
+    monkeypatch.setattr(kit_plants, "ROOT", tmp_path)
+    monkeypatch.setattr(doors, "place_inputs", lambda p: (refs, {}, type("L", (), {"height": lambda s, x, y: 60.0})()))
+    monkeypatch.setattr(roadway, "approach", lambda p: {"ways": []})
+    monkeypatch.setattr(own_bases, "KIT_STATICS", {"ground": {"bounds": [[-60, -60, 0], [60, 60, 100]], "kit": "G"}})
+    monkeypatch.setattr(fires, "_world", lambda q, b: bed)
+    monkeypatch.setattr(kit_plants, "footing", lambda *a: [])
+    monkeypatch.setattr(kit_plants, "_stay_out", lambda *a: None)
+    monkeypatch.setattr(hands, "write_rows", lambda f, rows: f.write_text("".join(json.dumps(r) + "\n" for r in rows)))
+    assert kit_plants.on_ground("p") == (1, [])
+    assert {r["id"]: r["pos"][2] for r in map(json.loads, f.read_text().splitlines())} == {"bed": 100, "air": 60.0, "g": 0}
+
+
+def test_a_tree_in_the_face_of_who_steps_out_is_eased(monkeypatch, tmp_path):
+    from tools.places import hands
+    from tools.places.draft import doorplants, doors
+    tree = {"id": "t", "base": "b", "kind": "tree", "pos": [0, 100, 0], "rot": [0, 0, 0], "scale": 1.0, "kit": {"plant": "t1", "in": "joint"}}
+    for sp, r in (("exterior", tree), ("Cellar", {"id": "d", "door": {"to_space": "exterior", "to_ref": "x", "to_pos": [0, 0, 0], "to_rot": [0, 0, 0]}})):
+        f = tmp_path / f"newworld/places/p/spaces/{sp}/refs.jsonl"
+        f.parent.mkdir(parents=True)
+        f.write_text(json.dumps(r) + "\n")
+    monkeypatch.setattr(kit_plants, "ROOT", tmp_path)
+    monkeypatch.setattr(doors, "place_inputs", lambda p: ([tree], {}, None))
+    monkeypatch.setattr(doors, "load_doors", lambda refs: [])
+    monkeypatch.setattr(doorplants, "found", lambda *a: [])
+    monkeypatch.setattr(doors, "_faced", lambda ways, rows, *a: ["faces"] if ways and rows[0]["scale"] > .9 else [])
+    monkeypatch.setattr(hands, "write_rows", lambda f, rows: f.write_text("".join(json.dumps(r) + "\n" for r in rows)))
+    assert kit_plants.doorways("p") == (1, []) and json.loads((tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl").read_text())["scale"] == .85

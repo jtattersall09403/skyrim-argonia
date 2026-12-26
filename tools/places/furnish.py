@@ -668,6 +668,8 @@ def do_streets(a) -> int:
         print(f"written: {got['ops']} strokes, {got['save']}")
     if tool("tools.places", "draft", "bare", a.place, "--only", "goods,paving"):           # what was set down in the grass gets a trodden patch: no reed through a cask's lid
         return said("streets", "the ground under the goods was not bared: its reason is told above")
+    if tool("tools.places.rest", a.place, "--space", "exterior", "--set"):
+        return said("streets", "a thing told above still stands on an edge: turn it in its list, or lean it where a wall is")
     if rooted(a.place):
         return said("streets", "what grows there was not read against the ground and the doors: its reason is told above")
     return said("streets", "cure the stock rules' breaks told above") if stocked(a) else 0

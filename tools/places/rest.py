@@ -11,6 +11,7 @@ import argparse
 import functools
 import json
 import math
+import re
 import sys
 
 import numpy as np
@@ -23,6 +24,12 @@ LIES = ("fish", "salmon", "eel", "meat", "food", "sword", "dagger", "axe", "knif
 SET_AS_USED = ("rope", "spear", "stake", "fence", "shelf", "rack", "practicedummy", "sawhorse")   # tied, planted, stood or hung as it is used
 # things a household lays on their side; a flat thing of another kind (a woven panel, a grave stake, a book on a
 # shelf, a plate in a rack) is set as it is used and judged only by its footing
+
+
+def lies(edid: str) -> bool:
+    """Whether a thing of this name is one of LIES: a cart's wheel is no eel, a pitchfork no fork, a bowl no bow."""
+    e = re.sub(r"wheel|pitchfork|bowl", "", edid.lower())
+    return any(k in e for k in LIES)
 
 
 def _axes(P: np.ndarray):
@@ -57,7 +64,7 @@ def judge(T: np.ndarray, edid: str = "") -> str | None:
         return None
     if thin < FLAT * mid and abs(float(axes[0][2])) >= math.cos(math.radians(TILT)):
         return None            # a flat thing lying flat (a rug, a plank, a fish on its side)
-    if thin < FLAT * mid and any(k in e for k in LIES):
+    if thin < FLAT * mid and lies(e):
         up = abs(float(axes[0][2]))
         tilt = math.degrees(math.acos(min(1.0, up)))
         if tilt > TILT:
@@ -134,7 +141,7 @@ def rest_pose(T: np.ndarray, pos: list[float], rot: list[float], edid: str = "")
     a = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
     com = (T.mean(1) * a[:, None]).sum(0) / max(float(a.sum()), 1e-9)
     down = np.array([0.0, 0.0, -1.0])
-    if ext[0] < FLAT * ext[1] and any(k in (edid or "").lower() for k in LIES):
+    if ext[0] < FLAT * ext[1] and lies(edid or ""):
         n = axes[0] if axes[0][2] < 0 else -axes[0]           # the face it will lie on looks down
     else:
         h = ConvexHull(P)
@@ -173,6 +180,95 @@ def rest_pose(T: np.ndarray, pos: list[float], rot: list[float], edid: str = "")
     return [round(float(v), 2) for v in p2], [round(float(v), 5) for v in xform._angles(R2.tolist())]
 
 
+PROP = 5.0          # units: a wall, a post or a rail this near a thing's upper half bears it
+
+
+def propped(T: np.ndarray, own: str, posed: dict, bounds: dict) -> bool:
+    """Whether a tall thing leans on what is beside it (a shovel on a wall, a wheel off its cart): another piece within PROP of its upper half, level with it."""
+    from tools.places.signhang import _ray_mesh
+    P = np.unique(T.reshape(-1, 3), axis=0)
+    lo, hi = P.min(0), P.max(0)
+    if hi[2] - lo[2] < 0.7 * float((hi - lo).max()):
+        return False
+    top = P[P[:, 2] > (lo[2] + hi[2]) / 2]
+    top = top[:: max(1, len(top) // 40)]
+    for oid, shapes in posed.items():
+        for S, (a, b) in zip(shapes, bounds[oid]) if oid != own else ():
+            if (a > hi + PROP).any() or (b < lo - PROP).any() or b[2] < (lo[2] + hi[2]) / 2:
+                continue
+            S = S[((S.min(1) <= hi + PROP) & (S.max(1) >= lo - PROP)).all(1)]
+            for t in np.arange(8) * math.pi / 4 if len(S) else ():
+                d = np.array([math.cos(t), math.sin(t), 0.0])
+                if any((h := _ray_mesh(o - d, d, S)) is not None and h <= PROP + 1 for o in top):
+                    return True
+    return False
+
+
+STEEP = 25.0         # degrees: the most a tool is tipped further to meet its wall
+
+
+def lean_to(T: np.ndarray, pos: list, rot: list, shapes: list) -> tuple[list, list] | None:
+    """The pose in which a tall tool that leans on nothing (its foot kept off by a plinth, its top short of the wall) meets what it leans toward:
+    tipped further about its foot until its upper half touches, by the real triangles `shapes`. None where nothing is there to meet."""
+    from tools.places import xform
+    from tools.places.signhang import _ray_mesh
+    P = T.reshape(-1, 3)
+    low, high = float(P[:, 2].min()), float(P[:, 2].max())
+    foot = P[P[:, 2] <= low + CONTACT].mean(0)
+    way = P[P[:, 2] > (low + high) / 2].mean(0) - foot
+    way[2] = 0
+    if np.linalg.norm(way) < 1e-6 or not shapes:
+        return None
+    way /= np.linalg.norm(way)
+    S = np.concatenate(shapes)
+    top = np.unique(P[P[:, 2] > (low + high) / 2], axis=0)
+    turns = []
+    for o in top[:: max(1, len(top) // 80)]:
+        if (h := _ray_mesh(o - way, way, S)) is not None:
+            a, up = float((o - foot) @ way), float(o[2] - foot[2])
+            turns.append(math.atan2(a + h - 1, up) - math.atan2(a, up))
+    if not turns or not 0 < min(turns) <= math.radians(STEEP):
+        return None
+    t, k = min(turns), np.cross([0.0, 0.0, 1.0], way)
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    Q = np.eye(3) + math.sin(t) * K + (1 - math.cos(t)) * K @ K
+    p2 = foot + Q @ (np.array(pos, float) - foot)
+    p2[2] += low - float(((P - foot) @ Q.T + foot)[:, 2].min())
+    return [round(float(v), 2) for v in p2], [round(float(v), 5) for v in xform._angles((Q @ np.array(xform.rotation(rot))).tolist())]
+
+
+def leaned(place: str) -> tuple[int, list[str]]:
+    """Every tool of the place's streets that leans on nothing tipped to its wall, and every thing that lies on an edge put on its
+    face; what leans and has no wall to meet is taken up. (how many were set right, the ids taken up)"""
+    from tools.places import surfaces
+    from tools.places.draft import io
+    from tools.places.hands import write_rows
+    from tools.places.look.scene import Scene
+    short = {x.split()[1] for x in faults(place, "exterior") if "a point or an edge" in x}
+    if not short:
+        return 0, []
+    f = io.PLACES / place / "spaces/exterior/refs.jsonl"
+    rows, sc = list(io.read_jsonl(f)), Scene(place, None)
+    by, new = {p["id"]: p for p in sc.pieces}, {}
+    for i in short:
+        T = np.concatenate([t for _, t in surfaces._shapes(by[i], sc.bases)])
+        lo, hi = T.min((0, 1)), T.max((0, 1))
+        if hi[2] - lo[2] < 0.7 * float((hi - lo).max()):
+            r = next(r for r in rows if r["id"] == i)           # it lies: put on the face it rests on
+            got = rest_pose(T, r["pos"], r["rot"], by[i].get("edid") or "")
+            new[i] = {**r, "pos": got[0], "rot": got[1]}
+            continue
+        near = []
+        for q in sc.pieces:
+            if q["id"] != i and q.get("model") and q.get("m") and q.get("kind") not in ("light", "actor", "plant", "tree"):
+                near += [S for _, t in surfaces._shapes(q, sc.bases) if len(S := t[((t.min(1) <= hi + 60) & (t.max(1) >= lo - 60)).all(1)])]
+        r = next(r for r in rows if r["id"] == i)
+        got = lean_to(T, r["pos"], r["rot"], near)
+        new[i] = got and {**r, "pos": got[0], "rot": got[1]}
+    write_rows(f, [new.get(r["id"], r) for r in rows if new.get(r["id"], r)])
+    return sum(map(bool, new.values())), sorted(i for i, r in new.items() if not r)
+
+
 def _of_space(sp: str, pieces: list[dict], mine: set, bases: dict) -> list[str]:
     """What `faults` says of one space, from its pieces and their bases alone: all it reads is handed to it, so its answer is
     kept by them."""
@@ -186,7 +282,7 @@ def _of_space(sp: str, pieces: list[dict], mine: set, bases: dict) -> list[str]:
         if not laid(T, p["id"], posed, bounds):
             continue
         why = judge(T, p.get("edid") or "")
-        if why:
+        if why and not (not lies(p.get("edid") or "") and propped(T, p["id"], posed, bounds)):
             out.append(f"laid {p['id']} {p.get('edid')} (in {sp}): {why}")
     return out
 
@@ -239,7 +335,11 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="rest")
     ap.add_argument("place")
     ap.add_argument("--space")
+    ap.add_argument("--set", action="store_true", help="outdoors: tip each tool that leans on nothing to its wall, lay what stands on an edge on its face")
     a = ap.parse_args(argv)
+    if a.set:
+        n, gone = leaned(a.place)
+        print(f"{a.place}: {n} set as they rest, {len(gone)} taken up (nothing to lean on): {' '.join(gone)}")
     got = faults(a.place, a.space)
     for g in got:
         print(g)
