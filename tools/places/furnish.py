@@ -334,8 +334,15 @@ def ours_in(place: str, room: str) -> list:
 
 
 def made_full(word: str, said: dict) -> bool:
-    """A rack or shelf whose own model has its goods in it (a shelf of folded cloth, a rack of cloth bolts, a weapon rack with fixed weapons): never bare."""
-    return bool(re.search(r"\bof (folded cloth|cloth bolts)", word)) or "fixed" in str(said.get("for") or "")
+    """A rack or shelf that is never bare: its own model has its goods in it (a shelf of folded cloth, a weapon rack with fixed weapons), or it has nowhere to lay
+    any (a cloth rack, the end piece of a run of shelves)."""
+    from tools.places.placing.table import kept
+    if re.search(r"\bof (folded cloth|cloth bolts)", word) or "fixed" in str(said.get("for") or ""):
+        return True
+    try:
+        return said.get("kind") != "over" and not kept(word, said)["tops"]
+    except (Exception, SystemExit):  # noqa: BLE001 - a piece no archive here holds is not judged
+        return False
 
 
 def out_of_place(place: str, rooms: list, cat: dict | None = None, shape=None) -> dict:
