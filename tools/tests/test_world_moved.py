@@ -35,33 +35,31 @@ def test_a_hand_rows_spot_is_cleared_again():
     assert stages.sightline({"why": "sightline: the gate to the Hist"}) and not stages.sightline(row)
 
 
-def test_a_rope_follows_its_tree_placed_again_near_by():
-    before = [{"base": "W:tree", "pos": [0, 0, 0], "rot": [0, 0, 0]}]
-    after = [{"base": "W:tree", "pos": [120, 0, 10], "rot": [0, 0, 0]}]
+def _named(row, world, after=()):
+    was = dict(row, pos=list(row["pos"]))
+    said = worldmoved.named([row], world, list(after), BASES, lambda x, y: 0.0)
+    assert row == was                    # a world run moves no row of a place
+    return said
+
+
+def test_what_hung_in_or_stood_on_a_moved_world_thing_is_named_and_never_moved():
+    tree, near = {"base": "W:tree", "pos": [0, 0, 0], "rot": [0, 0, 0]}, {"base": "W:tree", "pos": [120, 0, 10], "rot": [0, 0, 1]}
     rope = {"id": "p.rope", "base": "S:rope", "pos": [50, 0, 1100], "seat": {"mode": "free"}}
-    said = worldmoved.follow([rope], before, after, BASES, lambda x, y: 0.0)
-    assert rope["pos"] == [170, 0, 1110] and "followed" in said[0]
-
-
-def test_a_rope_whose_tree_is_gone_is_named():
-    before = [{"base": "W:tree", "pos": [0, 0, 0]}]
-    rope = {"id": "p.rope", "base": "S:rope", "pos": [50, 0, 1100], "seat": {"mode": "free"}}
-    said = worldmoved.follow([rope], before, [], BASES, lambda x, y: 0.0)
-    assert rope["pos"] == [50, 0, 1100] and "OWED" in said[0] and "p.rope" in said[0]
-
-
-def test_a_fern_on_a_gone_rock_is_set_down():
-    before = [{"base": "W:rock", "pos": [0, 0, 0]}]
+    for after in ([], [near]):
+        said = _named(rope, [tree], after)
+        assert len(said) == 1 and "OWED" in said[0] and "p.rope" in said[0]
     fern = {"id": "p.fern", "base": "S:fern", "pos": [10, 0, 130], "seat": {"mode": "free"}}
-    said = worldmoved.follow([fern], before, [], BASES, lambda x, y: 5.0)
-    assert fern["pos"][2] == 5.0 and "set down" in said[0]
+    assert "OWED" in _named(fern, [{"base": "W:rock", "pos": [0, 0, 0]}])[0]
+    assert _named(rope, [tree], [tree]) == []
 
 
-def test_a_thing_at_a_trees_foot_or_seated_by_a_rule_stays():
-    before = [{"base": "W:tree", "pos": [0, 0, 0]}]
-    beside = {"id": "p.fern", "base": "S:fern", "pos": [50, 0, 0], "seat": {"mode": "free"}}
-    ruled = {"id": "p.rope2", "base": "S:rope", "pos": [50, 0, 1100], "seat": {"mode": "ground"}}
-    assert worldmoved.follow([beside, ruled], before, [], BASES, lambda x, y: 0.0) == []
+def test_a_thing_on_the_ground_or_on_our_own_pieces_is_not_named():
+    """2026-12-26: a yard, a fire and a building inside the bounds of a moved tree were carried up to 26 m with it."""
+    tree = {"base": "W:tree", "pos": [0, 0, 0]}
+    base = {"id": "p.fern", "base": "S:fern", "pos": [50, 0, 33], "seat": {"mode": "free"}}
+    assert _named(base, [tree]) == []
+    for own in ({"layout": "the yard"}, {"kit": {"plant": "climb1"}}, {"seat": {"mode": "ground"}}):
+        assert _named(dict(base, pos=[50, 0, 700], **own), [tree]) == []
 
 
 def test_a_kit_place_is_cleared_by_its_pieces_footprints_and_doorways():

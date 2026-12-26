@@ -128,7 +128,7 @@ and the run's owner cures it. By hand, only the main tree and a lane level a pla
    none there is nothing to do.
 2. **Ask whether it was ordered.** Ground that moved with no order is put back (`world-build`, as above). Where the two world files show that neither the ground nor the
    things under the place moved, the place's copy of the ground was old: its rows stay, and a lane takes main's
-   level copy (`refresh.take_main_ground`), so a row follows a moved thing once.
+   level copy (`refresh.take_main_ground`).
 3. **Take main first.** A branch older than the world run that wrote the world file is refused before any build with "rebase on main":
    rebase, then go on.
 4. **Level it.** `python3 -m tools.places refresh <place_id> ...`, under the job guard, extracts the ground bundle again, runs the
@@ -137,12 +137,12 @@ and the run's owner cures it. By hand, only the main tree and a lane level a pla
    - an agent's hand clear row whose plant the world no longer places within 64 units keeps what it was for: for a sightline,
      every world thing now standing in the lines of an approach landmark finding is cleared with the same reason; for any other,
      its spot is cleared of what the world now places in it. Each is printed. The owner's rows are kept as they are;
-   - each free row that stood on or hung from a world thing that moved (a rope or lantern in a tree, a fern on a rock) follows the thing
-     where it was placed again near by, or is set down on the ground where it stood on its top. One that hung from something no
-     longer there is printed as OWED: give it something to hang from, or take it out by hand;
+   - no row of the place is moved. Each of the place's own free rows, up off the ground, inside a world thing now placed elsewhere (a rope
+     or lantern in a tree, a fern on a rock) is printed as OWED: look at it, and where it hangs in the air give it something to stand on or
+     hang from, or take it out by hand;
    - the place's own carried copy of a moved plant stays where the hand put it.
-5. **Read the rows before they are committed.** Many rows moved, where the two world files show little moved under them, means step 2 was
-   answered wrongly: put the rows back.
+5. **Read the rows before they are committed.** Levelling changes `clear.jsonl` alone: any other row it changed is a fault of the
+   tool, and is put back.
 6. **Commit the rows it changed.** The draft clear rows committed are the stage's own, as
    `python -m tools.places draft clearance <place> --whole` writes them on this tree's files (a second run changes nothing), even where many
    drop. A `clear.jsonl` that another run or tree left uncommitted is made again by the stage, never committed.

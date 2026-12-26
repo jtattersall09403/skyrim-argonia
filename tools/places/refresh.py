@@ -179,19 +179,15 @@ def world_things(pid: str) -> list[dict] | None:
         return None
 
 
-def follow_world(pid: str, before: list[dict] | None) -> list[str]:
-    """The place's free rows that stood on or hung from a world thing the world moved: followed, set down, or named
-    (draft/worldmoved.py); the place's files written when any moved. One line a row."""
+def lost_holds(pid: str, before: list[dict] | None) -> list[str]:
+    """The place's rows whose world thing the run placed elsewhere, named and never moved (draft/worldmoved.py)."""
     if not before:
         return []
     from tools.places.draft import worldmoved
     from tools.places.draft.stages import Standing
     st = Standing(pid)
     after = [r for r in (st.grd.exterior.refs if st.grd.exterior else []) if r.get("layer", "world") == "world"]
-    said = worldmoved.follow(st.ext, before, after, st.bases, st.G.height)
-    if any(": OWED:" not in s for s in said):
-        st.write()
-    return said
+    return worldmoved.named(st.ext, before, after, st.bases, st.G.height)
 
 
 SIGHT_ROUNDS = 6
@@ -250,7 +246,7 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
         rows_before = B.jsonl(B.PLACES / pid / "clear.jsonl") if (B.PLACES / pid / "clear.jsonl").exists() else []
         rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid, "--whole"])
         if not rc:
-            for line in follow_world(pid, before) + reopen_sightlines(pid, rows_before):
+            for line in lost_holds(pid, before) + reopen_sightlines(pid, rows_before):
                 print(f"refresh {pid}: {line}", flush=True)
             mark.unlink(missing_ok=True)
         if rc:
