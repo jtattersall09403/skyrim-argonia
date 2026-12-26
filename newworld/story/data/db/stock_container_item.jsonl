@@ -199,15 +199,15 @@
 {"place_id":"gideon","space_id":"CoastHold","ref_id":"LAYE24A4FA92FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5AB","count":5,"why":"smoked eelfin, put by"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY01A81E247CPLACE","item_id":"Skyrim.esm:063B44","count":1,"why":"a sapphire"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY0B48C91881PLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
-{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY50805AECAFPLACE","item_id":"Skyrim.esm:0A9191","count":2,"why":"wax to polish the table it is laid on"}
-{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY50805AECAFPLACE","item_id":"Skyrim.esm:0B9BCC","count":4,"why":"glazed bowls, brought out when the heads of the city's quarters dine here"}
-{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY50805AECAFPLACE","item_id":"Skyrim.esm:0B9BD2","count":2,"why":"glazed pots of the same firing"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY0E7A42BF37PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY0E7A42BF37PLACE","item_id":"Skyrim.esm:0A9191","count":1,"why":"wax to go with it"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY405EEB4E47PLACE","item_id":"Skyrim.esm:0A9191","count":2,"why":"wax to polish the table it is laid on"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY405EEB4E47PLACE","item_id":"Skyrim.esm:0B9BCC","count":4,"why":"glazed bowls, brought out when the heads of the city's quarters dine here"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY405EEB4E47PLACE","item_id":"Skyrim.esm:0B9BD2","count":2,"why":"glazed pots of the same firing"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY53276B2826PLACE","item_id":"Skyrim.esm:03133B","count":1,"why":"Leyawiin wine for a petitioner of rank who has to wait"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY53276B2826PLACE","item_id":"Skyrim.esm:0B08C5","count":2,"why":"honeycomb, which nobody touches either"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY57B87B054DPLACE","item_id":"Skyrim.esm:03133C","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY57B87B054DPLACE","item_id":"Skyrim.esm:03EADF","count":1,"why":"a strong draught, against need"}
-{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY621F00D032PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:04A97B","count":3,"why":"fronds, cut long"}
-{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY621F00D032PLACE","item_id":"Skyrim.esm:077E1D","count":3,"why":"dried red blossom"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAY8861560B38PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYA7718F2AD2PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"linen between the pieces, so that nothing chips"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYA7718F2AD2PLACE","item_id":"Skyrim.esm:0B9BCC","count":2,"why":"the last two of the governor's own set"}
@@ -218,6 +218,8 @@
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYC6B8161C99PLACE","item_id":"Skyrim.esm:034CD6","count":1,"why":"a cloth to wipe the pitch off fine sleeves"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYDEB59C62FCPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:64C0F6","count":2,"why":"cane spirit for the councillors who find wine too thin"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYDEB59C62FCPLACE","item_id":"Skyrim.esm:03133C","count":4,"why":"wine for the first round"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYEE7EF7E111PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:04A97B","count":3,"why":"fronds, cut long"}
+{"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYEE7EF7E111PLACE","item_id":"Skyrim.esm:077E1D","count":3,"why":"dried red blossom"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYEFFA212FB1PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYFB0B3F5C01PLACE","item_id":"Skyrim.esm:01ACE7","count":1,"why":"a book on Black Marsh, with notes in the margins in a quick hand"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYFB0B3F5C01PLACE","item_id":"Skyrim.esm:03EAE5","count":1,"why":"a draught against late sittings"}
@@ -230,6 +232,7 @@
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAYDE52A1BD88PLACE","item_id":"Skyrim.esm:03EAE5","count":1,"why":"a draught for the last hours before light"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYB5F9A1D832PLACE","item_id":"Skyrim.esm:045C28","count":2,"why":"lavender folded into the note"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYB5F9A1D832PLACE","item_id":"Skyrim.esm:077E1D","count":1,"why":"the one flower"}
+{"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYCDCFEEF446PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYFD4885827EPLACE","item_id":"Skyrim.esm:077E1C","count":3,"why":"cut that morning"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYFD4885827EPLACE","item_id":"Skyrim.esm:077E1E","count":3,"why":"cut that morning"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYFD4885827EPLACE","item_id":"Skyrim.esm:0B08C5","count":1,"why":"honeycomb left with the flowers for the goddess"}
@@ -534,17 +537,34 @@
 {"place_id":"gideon","space_id":"Lodge9","ref_id":"LAYF505771362PLACE","item_id":"Skyrim.esm:0800E4","count":1,"why":"cord off the end of the rope"}
 {"place_id":"gideon","space_id":"Retreat","ref_id":"LAY5BD79B9035PLACE","item_id":"Skyrim.esm:01B014","count":1,"why":"a skill book, Restoration: among her eleven"}
 {"place_id":"gideon","space_id":"RiverCabin","ref_id":"LAY8068619DD4PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY06843CE625PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY06843CE625PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY3848626DA2PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY3848626DA2PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY4D3FE2B4C5PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY4D3FE2B4C5PLACE","item_id":"Skyrim.esm:0877C9","count":1,"why":"a gold ring set with a diamond, waiting for a buyer from outside the city"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY4D3FE2B4C5PLACE","item_id":"Skyrim.esm:087833","count":1,"why":"a silver necklace set with an emerald, too well known on the quay to be sold in the open"}
-{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5A6670D8B9PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"clean linen"}
-{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5A6670D8B9PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for whoever lost"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5B9AD7DB9DPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5B9AD7DB9DPLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY5B9AD7DB9DPLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY85A935328FPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY85A935328FPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY8FCAE58D2CPLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY944A148D12PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":5,"why":"Legion coins, used as counters for the stakes"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY944A148D12PLACE","item_id":"Skyrim.esm:057A7A","count":1,"why":"a fighter's bottle, taken against a debt"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAY9CFFF61AE6PLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
-{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYB1896A3DD7PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":5,"why":"Legion coins, used as counters for the stakes"}
-{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYB1896A3DD7PLACE","item_id":"Skyrim.esm:057A7A","count":1,"why":"a fighter's bottle, taken against a debt"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYA461283937PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYA461283937PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYB6948980E5PLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYBE771BF9A0PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"clean linen"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYBE771BF9A0PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for whoever lost"}
 {"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYCC074FC8D5PLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYCC4691B1BAPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYCC4691B1BAPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYF18184D10CPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYF18184D10CPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYF3D9E3488BPLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"RuctionHall","ref_id":"LAYF3D9E3488BPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"gideon","space_id":"SaltHold","ref_id":"LAY0722BCD15CPLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
 {"place_id":"gideon","space_id":"SaltHold","ref_id":"LAY0722BCD15CPLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
 {"place_id":"gideon","space_id":"Shopfloor","ref_id":"LAY09B0767BD1PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
