@@ -14,7 +14,7 @@
   {"of": "herb|physic|apothec|seed|spice|heal|alchem", "stand": ["wide herb drying frame", "spice stand", "narrow shop shelves", "narrow herb drying frame", "open sack stand", "open shelf", "tall jar", "wide basket", "deep basket", "store barrel"], "hang": ["narrow wall shelf"], "over": ["drying elves ear", "drying frost mirriam", "hanging basket"]},
   {"of": "fish|eel|smoker|\\bnet|pilot|boat|paddle|tide|landing|ferry", "stand": ["open sack stand", "fish basket", "net basket", "open shelf", "store barrel", "rope coil"], "hang": ["net and snare rail", "rope coils on a rail", "netmaker's tool board"], "over": ["hanging fish", "hanging basket"]},
   {"of": "weav|linen|dyer|cloth|fibre|tailor|robe", "stand": ["rack of cloth bolts", "mending seat", "loom", "cloth rack", "spinning wheel", "open shelf", "deep basket", "tied sack"], "hang": ["shelf of folded cloth", "spools of twine on a rail"]},
-  {"of": "smith|armou?r|fletch", "stand": ["armour stand", "weapon rack", "shield stand", "open shelf", "store barrel", "crate"], "hang": ["smith's tool board"]},
+  {"of": "smith|armou?r|fletch", "stand": ["armour stand", "weapon rack", "shield stand", "open shelf", "store barrel", "crate"], "hang": ["smith's tool board", "narrow wall shelf"]},
   {"of": "guard(?!s (?:the|a|his|her)\\b)|watch|captain|warder|fighter|soldier|levy", "stand": ["weapon rack", "armour stand", "shield stand", "straw post", "store barrel", "crate"], "hang": ["short cloak pegs", "broom, bucket and basket on a board"]},
   {"of": "clerk|scholar|copyist|judge|speaker|bank|factor|harbour|toll|courier|scribe|book|librar|trainer", "stand": ["scroll rack", "wide tall book shelves", "map case", "narrow tall book shelves", "bookcase", "scroll chest", "mid shelf", "low shelf", "candle stand", "crate"], "hang": ["small wall map"]},
   {"of": "bak|eating|cook|provision|inn|brew|baths", "stand": ["narrow barrel stand", "low crockery shelf", "open sack stand", "wide barrel stand", "open shelf", "store barrel", "tied sack", "sack", "firewood", "deep basket"], "hang": ["cup rack", "plate rail", "broom, bucket and basket on a board"], "over": ["hanging basket"]},
@@ -50,6 +50,8 @@
   "dungeon": {"": ["store barrel", "crate", "weapon rack", "bench", "open shelf", "straw heap", "stone heap", "tied sack", "small chest"]}
  },
  "hang": {
+  "works": ["narrow wall shelf", "rope coils on a rail", "broom, bucket and basket on a board", "short cloak pegs", "wall shelf"],
+  "store": ["rope coils on a rail", "narrow wall shelf", "broom, bucket and basket on a board", "short cloak pegs"],
   "saxhleel": ["narrow wall shelf", "wall shelf", "saxhleel wall rack", "woven panel", "feather hanging", "flat basket", "woven star"],
   "dunmer": ["narrow wall shelf", "wall shelf", "tapestry", "flat basket", "mirror"],
   "rich": ["tapestry", "wall shelf", "painting", "mirror", "wall candle"],

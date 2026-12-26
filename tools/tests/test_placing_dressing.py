@@ -132,6 +132,12 @@ def test_a_hung_thing_whose_tie_is_off_the_beam_is_let_down_on_a_cord():
     assert let_down(under(0.6), t, 1.8, (0, 0, 0.7))["cord"][0] == 50                             # a lantern at a wanted height hangs no lower
 
 
+def test_a_works_hangs_tools_and_shelves_and_never_a_mirror():
+    """A rich smith's forge was given three mirrors and two tapestries."""
+    for kind, trade in (("works", "smith"), ("store", "quay clerk")):
+        assert not {"mirror", "tapestry", "painting"} & set(fuller.words(kind, "pale-green", 3, trade)[1])
+
+
 def test_a_guards_widow_who_cooks_is_no_guard():
     cook = "cook of the market, a dead guard's widow"
     assert "weapon rack" not in fuller.words("inn", "", 2, cook)[0] and "weapon rack" in fuller.words("inn", "", 2, "guard of the market")[0]
