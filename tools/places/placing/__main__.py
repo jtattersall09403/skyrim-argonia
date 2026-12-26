@@ -14,6 +14,8 @@ the machine's admission tool.
         the rooms no builder handed over, each from its list in newworld/sources/furnish/<place>, placed once to Skyrim's amount (carried.py)
     python -m tools.places.placing loose <place> [--write]
         the stock row of each thing worth taking that a run laid down, which every written run gives them itself (loose.py)
+    python -m tools.places.placing books <place> [--rooms A,B] [--write]
+        the bare boards of the book cases that stand, filled; every written run does it for its own rooms (booked.py)
     python -m tools.places.placing cell --source <source id> <cell> | <place> <room> [--ops ops.json] [--out DIR]
         any furnished interior, the game's own among them, drawn as our rooms are and what is in it counted (measure_room.py)
     python -m tools.places.placing table <out.json>
@@ -74,7 +76,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "carried", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "stills", "held", "stretches", "bare"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "books", "stills", "held", "stretches", "bare"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -110,6 +112,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "borne":
         from . import borne
         return borne.main(argv[1:])
+    if argv[0] == "books":
+        from . import booked
+        return booked.main(argv[1:])
     if argv[0] == "hangs":
         from . import hung
         return hung.main(argv[1:])

@@ -104,7 +104,7 @@ class Ground:
         xy = (np.stack([i, j], -1).reshape(-1, 2) + self.lo + 0.5) * CELL
         self.z = z
         self.roof = math.inf if not math.isfinite(head) else z + head
-        top = float(body.hi[2]) + 0.05 if not math.isfinite(head) else self.roof - 0.005
+        top = float(body.hi[2]) + 0.05 if not math.isfinite(head) else self.roof - 0.02      # below a batten or a peg of the board above, as `ceil` is read
         ceil = np.full(tuple(n), self.roof)       # what hangs or reaches over each cell: a hook, a rail, a brace
         post = np.zeros(tuple(n), bool)
         if math.isfinite(self.roof):

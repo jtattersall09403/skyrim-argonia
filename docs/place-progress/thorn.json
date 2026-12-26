@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T01:56:23Z",
+ "at": "2026-12-26T02:24:12Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -15,8 +15,8 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "87 of 87 rooms at Skyrim's figure for their kind; all placed; the landing check is running",
-   "at": "2026-12-26T01:56:23Z"
+   "why": "87 of 87 rooms at Skyrim's figure for their kind; on main e56a638d55",
+   "at": "2026-12-26T02:24:12Z"
   },
   "people": {
    "pct": 99,

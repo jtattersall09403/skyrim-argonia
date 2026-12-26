@@ -419,7 +419,8 @@ def main(argv: list) -> int:
             if of:
                 (base / n / "laid.json").write_text(json.dumps(roomkey.laid(place, n)))
         from ..stock import fill
-        from . import loose
+        from . import booked, loose
+        booked.level(place, owed)        # no board of a book case left bare
         loose.level(place)               # what was laid down and is worth taking has its stock row, or the build takes it away
         fill.level(place, base)          # and each container has in it what its builder said
         for n in owed if not got.get("left_for_owner") else ():       # the figures its run measured stand for exactly these rows: `count` reads no room again

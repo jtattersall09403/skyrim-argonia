@@ -1,7 +1,7 @@
 {
  "place": "ysan",
- "at": "2026-12-26T02:34:05Z",
- "by": "ysan-drafter",
+ "at": "2026-12-26T02:34:25Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 90,
@@ -15,8 +15,8 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "6 of 6 furnished spaces done; drowned hall 13% of floor, 39% of walls (bef10f8491)",
-   "at": "2026-12-26T02:34:05Z"
+   "why": "unchanged: 6 of 6 furnished spaces done (bef10f8491); no furnishing row moved since",
+   "at": "2026-12-26T02:34:25Z"
   },
   "people": {
    "pct": 100,
