@@ -214,3 +214,10 @@ def test_a_stock_source_or_a_people_source_picks_its_place(tmp_path, monkeypatch
 def test_a_module_picks_the_tests_of_the_module_beside_it_that_calls_it():
     """2026-12-25: a rule added to questform/rules.py refused every sketch with a door: only the sketch's own test reads one."""
     assert "tools/tests/test_questform_sketch.py" in g.tests_for(["tools/questform/rules.py"])
+
+
+def test_a_change_of_the_mesh_code_runs_the_test_that_reads_it():
+    """A kept walking mesh stands by a declared version: every file its row states picks the test, under any cap."""
+    for p in ("tools/navmesh/bsa.py", "tools/navmesh/ArgoniaNav/Program.cs", "tools/places/build.py"):
+        assert g.MADE_BY_TEST in g.tests_for([p], cap=0), p
+    assert g.MADE_BY_TEST not in g.tests_for(["tools/places/check.py"], cap=0)

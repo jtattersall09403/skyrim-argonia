@@ -96,4 +96,7 @@ keeps its results, and redoes only the cells whose key moved.
 - A result kept by the place build's row cache (`tools/places/draft/rowcache.py`) holds only what the step makes, never its timings
   or anything else that differs run to run: the shared test makes every kept result again and compares, and the cache refuses a
   result holding a `times` key.
+- A kept result that takes minutes and is made by one method (a place's outside walking mesh) is kept by that method's declared
+  version in place of the code that ran (`cached(..., code=<step>)`), with a digest of its code beside the version and a test
+  that is red while the two disagree (`tools/places/meshcode.py`).
 - `plan` reads each file once and remembers its digest while the file is untouched; `run` reads every file it decides on.

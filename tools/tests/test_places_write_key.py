@@ -42,6 +42,22 @@ def test_write_key_follows_every_input(tmp_path, monkeypatch):
     assert build.write_key(tmp_path / "other" / "X.esp", [str(a), str(b)], "w1") != k3   # another plugin path
 
 
+def test_a_plan_made_again_to_the_same_records_writes_nothing(tmp_path):
+    """`stats` (the planning's seconds and tallies) is read by no part of the writer; every other field is."""
+    esp = tmp_path / "X.esp"
+    (tmp_path / "items.json").write_text("[]")
+    p = tmp_path / "plan.json"
+    plan = {"refs": [1], "land": [], "notes": [], "stats": {"plan_s": 79.7}}
+
+    def key(**now):
+        p.write_text(json.dumps({**plan, **now}))
+        return build.write_key(esp, [str(p)], "w")
+    k = key()
+    assert key(stats={"plan_s": 214.7}) == k
+    assert all(key(**{f: [2]}) != k for f in plan if f != "stats") and key(foes=[1]) != k
+    assert not [f for f in (build.TOOL_PROJ).glob("*.cs") if '"stats"' in f.read_text()]     # the writer still reads none
+
+
 def test_a_lock_wait_is_counted(tmp_path, monkeypatch):
     import json
     import threading

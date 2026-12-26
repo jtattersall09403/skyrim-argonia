@@ -20,6 +20,7 @@ Nothing else: page state, cross-place consistency, the story stages and every bu
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import re
 import os
@@ -82,6 +83,22 @@ def world_stages_of(paths: list[str]) -> list[str]:
     sys.path.insert(0, str(REPO))
     from tools.newworld import rebuild
     return [s.name for s in rebuild.STAGES if code & set(s.reads + s.check_reads)]
+
+
+MADE_BY_TEST = "tools/tests/test_places_meshcode.py"
+
+
+def stated(paths: list[str]) -> list[str]:
+    """The test that reads the code a declared step is made by (a row's `made_by` in tools/output_versions.json: a file,
+    or a pattern of files), run whatever the cap for a change of any of it: a kept walking mesh is keyed by that row's
+    version, so mesh code moved without a word of it would keep a stale mesh (tools/places/meshcode.py)."""
+    try:
+        rows = json.loads((REPO / "tools/output_versions.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    made = [m for r in rows.values() if isinstance(r, dict) for m in r.get("made_by") or ()]
+    hit = any(fnmatch.fnmatch(p, m) for p in paths for m in made)
+    return [MADE_BY_TEST] if hit and (REPO / MADE_BY_TEST).exists() else []
 
 
 def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
@@ -185,7 +202,7 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
         segs = " / ".join(f'"{s}"' for s in Path(sc).parts)
         readers = [t for t in pool if sc in (txt := (REPO / t).read_text(errors="ignore")) or segs in txt]
         sh += [t for t in pool if Path(t).stem == f"test_{Path(sc).stem}"] + (readers if len(readers) <= READERS_MAX else [])
-    keep = list(dict.fromkeys(sweeps + own + sh))
+    keep = list(dict.fromkeys(sweeps + own + sh + stated(paths)))
     rest = [t for t in dict.fromkeys(ranked) if t not in keep]
     return keep + rest[:max((MAX_TESTS if cap is None else cap) - len(keep), 0)]
 

@@ -13,6 +13,10 @@ docstring or a move down the file changes neither. What did not start in the row
 (`_behind`): a function called as its file loads, one behind a cache or a module's table filled before the row, and the
 constants of another file of ours. Where the interpreter cannot say what ran, the file counts whole (kind "f").
 
+A costly result whose method is one declared step (`cached(..., code=<step>)`: a place's walking mesh) is stamped with that
+step's declared version (kind "v", tools/output_versions.json) in place of the code that ran: everything it read still
+stales it, an edit of code never does until the version is bumped (tools/places/meshcode.py holds the bump to it).
+
 Kept under `~/.argonia/state/draft-rows/<name>/` (ARGONIA_DRAFT_ROWS overrides; ARGONIA_DRAFT_NOCACHE=1 runs every
 row), the newest KEEP results a row, written whole by rename so lanes may share it.
 """
@@ -61,8 +65,8 @@ def _hook(event: str, args: tuple) -> None:
     if not _rec or getattr(_own, "on", False):
         return
     if event in ("open", "os.listdir") and sys._getframe(1).f_code.co_filename == IMPORTER \
-            and (event == "os.listdir" or str(args[0]).endswith((".py", ".pyc"))) and str(args[0]).startswith(f"{REPO}{os.sep}"):
-        return      # a module of ours found and loaded: its code counts by what of it runs, never as a file read
+            and (event == "os.listdir" or str(args[0]).endswith((".py", ".pyc")) and str(args[0]).startswith(f"{REPO}{os.sep}")):
+        return      # a module looked for (a script's own folder is listed so), or one of ours loaded: its code counts by what of it runs
     if event == "open":
         p, mode = args[0], args[1]
         if isinstance(p, int):
@@ -205,7 +209,11 @@ _hashed: dict[str, tuple] = {}      # a file's content hash, by the state of the
 def stamp(kind: str, path: str) -> str | None:
     """A thing read, as it stands now: a file's content hash (outside the repository only up to HASH_UP_TO: a larger
     one by its size and time), a directory's sorted names, a function's source ("c") or the statements of a file outside
-    its functions ("m"); None when it is gone."""
+    its functions ("m"), a step's declared version ("v"); None when it is gone."""
+    if kind == "v":
+        from tools import output_versions
+        row = output_versions.table().get(path)
+        return output_versions.version(path) if row else None
     if kind in ("c", "m"):
         file, _, unit = path.partition("::")
         src = _source(file)
@@ -627,11 +635,24 @@ def _form() -> str:
     return _sha([_tree(Path(__file__).read_bytes())])
 
 
+# the form before `code=`: it wrote every row it kept as this one writes a row without a declared version, so those stand
+# (a change of what an entry holds, or of how it is judged, empties this)
+SAME_FORMS = ("08d13d8c13b0f706",)
+
+# our code read as a file (a tool's own keys hash the sources they run: tools/navmesh/memo.py, codekey.py), never data
+CODE_READ = re.compile(r"@/(?:tools|tooling)/.*\.(?:py|cs|csproj)|@/tools/navmesh/same-code\.json")
+
+
+def _is_code(kind: str, path: str) -> bool:
+    """A stamp of our code, which a declared version stands for: what ran, a source read as a file, a listing of sources."""
+    return kind in ("c", "m") or bool(CODE_READ.fullmatch(path)) or (kind == "d" and path.startswith("@/tools/"))
+
+
 def _valid(entry: dict) -> bool:
     """Every thing it read and ran stands as it was; and it kept the code that ran (an entry that kept no file of ours
     knew nothing of what it read). An entry an older form of this cache wrote never stands. A file whose content is the
     recorded one (`files`) is not taken apart: all its parts stand."""
-    if entry.get("v") != _form() or not any(p.startswith("@/") and ".py" in p for _k, p, _s in entry["reads"]):
+    if entry.get("v") not in (_form(), *SAME_FORMS) or not any(k == "v" or p.startswith("@/") and ".py" in p for k, p, _s in entry["reads"]):
         return False
     same = functools.cache(lambda file: entry["files"].get(file) == stamp("f", file))
     return all((k in ("c", "m") and same(p.partition("::")[0])) or stamp(k, p) == s for k, p, s in entry["reads"])
@@ -675,10 +696,19 @@ def _apart(fn, *args):
         _own.on = was
 
 
-def cached(name: str, fn, args=None, pickled: bool = False, work: Path | None = None):
+def _of_step(entry: dict, code: str) -> bool:
+    """An entry a declared step may take: stamped with its version (`_valid` says whether it is today's), or of before the
+    step had one, which stands by the code that ran while the version is still its first."""
+    return any(k == "v" and p == code for k, p, _s in entry["reads"]) or stamp("v", code) == f"{code}-v1"
+
+
+def cached(name: str, fn, args=None, pickled: bool = False, work: Path | None = None, code: str | None = None):
     """`fn()`'s result, kept by the stamps of what it read (the module's words) and by `args`, the values it was
     given (hashed by their pickle): JSON, or any picklable value when `pickled`. `work`: the folder `fn` keeps its own
-    part results in, which is no input: where it lies and what is left in it never decide whether the result stands."""
+    part results in, which is no input: where it lies and what is left in it never decide whether the result stands.
+    `code`: the step of tools/output_versions.json whose declared version stands for all the code `fn` runs."""
+    if code and _apart(stamp, "v", code) is None:
+        raise KeyError(f"{name}: {code} has no row in tools/output_versions.json")
     if os.environ.get("ARGONIA_DRAFT_NOCACHE"):
         return fn()
     import base64
@@ -688,7 +718,7 @@ def cached(name: str, fn, args=None, pickled: bool = False, work: Path | None = 
     verify = bool(os.environ.get("ARGONIA_ROWCACHE_VERIFY"))   # the shared test: every kept result made again
     kept_hit = None
     for f, e in _apart(_load, d) if d.is_dir() else []:
-        if e.get("args") == given and _apart(_valid, e):
+        if e.get("args") == given and (not code or _apart(_of_step, e, code)) and _apart(_valid, e):
             if not verify:
                 os.utime(f)
                 for k, p, _s in e["reads"] if _rec else ():      # the row this one is inside stands on them too
@@ -722,11 +752,11 @@ def cached(name: str, fn, args=None, pickled: bool = False, work: Path | None = 
     if work:
         own = f"{_norm(str(work))}/"
         reads = {(k, p) for k, p in reads if k == "w" or not f"{_norm(p)}/".startswith(own)}
-    _apart(_keep, d, given, pickled, result, reads, ran)
+    _apart(_keep, d, given, pickled, result, reads, ran, code)
     return result
 
 
-def _keep(d: Path, given: str | None, pickled: bool, result, reads: set, ran: set) -> None:
+def _keep(d: Path, given: str | None, pickled: bool, result, reads: set, ran: set, code: str | None = None) -> None:
     """A result written beside the stamps of what its row read and ran."""
     import base64
     import pickle
@@ -735,7 +765,11 @@ def _keep(d: Path, given: str | None, pickled: bool, result, reads: set, ran: se
     # two days, 1,974 of them the same, 2026-12-25)
     made = {_norm(p) for k, p in reads if k == "w"}      # what the row wrote is its output, never its input
     while True:
-        stood = {(k, _norm(p)) for k, p in reads if k != "w"} | _code(ran)
+        stood = {(k, _norm(p)) for k, p in reads if k != "w"}
+        if code:       # with what the kept rows inside it stand on; all code but its own version left out
+            stood = {(k, p) for k, p in stood | {i[1:] for i in ran if i[0] is None} if not _is_code(k, p)} | {("v", code)}
+        else:
+            stood |= _code(ran)
         whole = {n for k, n in stood if k == "f"}
         kept = sorted((k, n) for k, n in stood if not _volatile(n) and (k, n) not in {("f", m) for m in made}
                       and not (k in ("c", "m") and n.partition("::")[0] in whole))

@@ -114,8 +114,91 @@ def ground_rows(place_id: str, places: Path) -> list[dict]:
              "paint": good_paint(places / p), "cells": ground_cells(places / p)} for p in ground_group(place_id, places)]
 
 
+# Cells past the ones a place's own rows reach from which a neighbour's row still counts in its ground (ground_key). It
+# writes those and the ring round them (one cell); a quadrant there reads the quadrants touching it (the fade, the blur
+# and the corner they share) and those the ones touching them: two quadrants, the second cell
+GROUND_REACH = 2
+
+
+def _line_cells(points, reach: float) -> set[tuple[int, int]]:
+    """The cells within `reach` units of a line, leg by leg (a road's whole box would take in half a region)."""
+    from tools.places import paint as pt
+    pts = [list(q[:2]) for q in points]
+    return pt.cells_of([{"points": [a, b], "size": reach} for a, b in zip(pts, pts[1:] or pts)])
+
+
+def _walk_cells(w: dict) -> set[tuple[int, int]]:
+    """The cells a walk's bare ground can lie in (walkclear.zero_vertices)."""
+    if "verts" in w:
+        return {(int(x) // 32, int(y) // 32) for x, y in w["verts"]}
+    return _line_cells(w["points"], float(w["half"]) + PATH_REACH / 2)
+
+
+def ground_near(place_id: str, places: Path, group: list[str] | None = None, reach: int = GROUND_REACH) -> list[dict]:
+    """[{place, paths, paint, walks}] of the group's rows that lie within `reach` cells of what this place writes; a
+    place of the group with none is left out."""
+    from tools.places import paint as pt
+    from tools.places.draft import walkclear
+    group = ground_group(place_id, places) if group is None else group
+    own = ground_cells(places / place_id).union(*(_walk_cells(w) for w in walkclear.walks(place_id, places)))
+    span = range(-reach, reach + 1)
+    near = {(x + i, y + j) for x, y in own for i in span for j in span}
+    out = []
+    for p in group:
+        got = {"paths": [r for r in _rows(places / p / "paths.jsonl") if r.get("points") and near & _line_cells(r["points"], PATH_REACH)],
+               "paint": [r for r in good_paint(places / p) if near & pt.cells_of([r])],
+               "walks": [w for w in walkclear.walks(p, places) if near & _walk_cells(w)]}
+        if any(got.values()):
+            out.append({"place": p, **got})
+    return out
+
+
+def painted_textures(pdir: Path) -> list[str]:
+    """The land textures left in some cell once a place's strokes and erasers are laid (paint.plan): kept by its paint's
+    rows and the plan's declared version, since laying a city's paint takes seconds and every key asks."""
+    from tools.places import build
+    from tools.places import paint as pt
+    from tools.places.assets import cache
+    rows = good_paint(pdir)
+    if not rows:
+        return []
+    kept = cache.root() / "painted" / f"{key([build.code_key(), rows])[:24]}.json"
+    if kept.exists():
+        return json.loads(kept.read_text())
+    got = sorted({k for _p, w in pt.plan(rows).values() for k in w})
+    cache.write(kept, json.dumps(got).encode())
+    return got
+
+
+def ground_textures(places: Path, group: list[str]) -> list:
+    """The land textures the group's paths and paint lay, wherever they lie: each ranks as a path's in every quadrant of
+    the group (build.plan_paths, path_keys)."""
+    from tools.places import build
+    named = {t for p in group for t in painted_textures(places / p)}
+    laid = {t for p in group for r in _rows(places / p / "paths.jsonl") if r.get("points") for t in build.path_textures(r)}
+    return [sorted(named), sorted(laid)]
+
+
 def ground_key(place_id: str, places: Path) -> str:
-    """The key of the neighbours' ground files (and their outside doors, whose steps are kept bare); "" with none."""
+    """The key of the neighbours' ground a place's own is laid with (build.plan_paths); "" with no neighbour.
+
+    Its true inputs: the neighbours' paths, paint and walks (their doors' steps, their quest things, their paving) near
+    the cells this place writes (ground_near), and the set of land textures the whole group names (ground_textures: a
+    row far off that brings a new texture moves every quadrant's ranking). Its own rows are in its files' key, the other
+    places' heights in neighbour_land_key. Measured 2026-12-25 with the far rows taken out whole: Thorn's group and
+    Gideon's, the land of every member the same (docs/design/staleness.md). A change farther off can still travel by a
+    chain of quadrants that each run out of their six textures; it then crosses a cell both places write, where the write
+    finds the two unlike and plans the older again (build.ground_again)."""
+    group = ground_group(place_id, places)
+    if not group:
+        return ""
+    return hashlib.sha256(json.dumps([ground_near(place_id, places, group), ground_textures(places, group)],
+                                     sort_keys=True).encode()).hexdigest()
+
+
+def ground_key_whole(place_id: str, places: Path) -> str:
+    """The key of every row of the group, near or far: what a plan was laid with to the last row (ground_again), and
+    `ground_key` as plans made before 2026-12-25 hold it (build.key_stands)."""
     group = ground_group(place_id, places)
     if not group:
         return ""

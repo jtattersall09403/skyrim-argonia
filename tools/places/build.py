@@ -224,8 +224,9 @@ COPY_IDS = "copyids.json"   # beside the places: the id for life of every record
 
 
 def write_key(esp: Path, shards: list[str], world_sha: str, copy_ids: Path | None = None) -> str:
-    """The key of one `write`: every shard's plan by content, the items, the ids of the copied records, the world file, the writer's output version and the
-    plugin's path (the shards are named by path, so a moved out dir writes again)."""
+    """The key of one `write`, by what the writer reads: every shard's plan by content but its `stats` (plan_content), the
+    items, the ids of the copied records, the world file, the writer's output version and the plugin's path (the shards
+    are named by path, so a moved out dir writes again)."""
     from tools import output_versions
     h = hashlib.sha256(f"{esp}|{world_sha}|{output_versions.version('places-write')}".encode())
     items = (esp.parent / "items.json").read_bytes()
@@ -235,9 +236,19 @@ def write_key(esp: Path, shards: list[str], world_sha: str, copy_ids: Path | Non
         items = json.dumps({k: v for k, v in json.loads(items).items() if k != "held_off"}, sort_keys=True).encode() + b"\0"
     h.update(items)
     for s in shards:
-        h.update(s.encode() + sha256(Path(s)).encode())
+        h.update(s.encode() + plan_content(Path(s)).encode())
     h.update(copy_ids.read_bytes() if copy_ids and copy_ids.exists() else b"")
     return h.hexdigest()
+
+
+def plan_content(p: Path) -> str:
+    """A plan's content as the writer and the cuts of it read it: all of it but `stats`, the planning's own count of
+    itself (its mesh's tallies, and its seconds in plans of before 2026-12-26), which no C# source of the writer names. A
+    plan made again to the same records so writes nothing again (two pairs of 2026-12-25 differed in the seconds alone,
+    17 to 155 s a write)."""
+    plan = json.loads(p.read_bytes())
+    plan.pop("stats", None)
+    return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
 
 
 # the build's code enters a plan's key only as its declared output version (tools/output_versions.json, places-plan),
@@ -331,11 +342,12 @@ def read_place(pdir: Path) -> dict:
 
 
 def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None = None,
-              once: dict | None = None, parts: dict | None = None) -> str:
+              once: dict | None = None, parts: dict | None = None, ground: str | None = None) -> str:
     """The key of one place's plan: its files, the code, its stock and travel, and the key of the world records it
     stands on (`world_stamp`), never the world file's own hash. `parts`: the stock, people and travel parts as a plan of
     the key scheme before took them (keycarry.py). `legacy`: the key as plans made before the checks'
-    own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands."""
+    own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands.
+    `ground`: the neighbours' ground as a plan made before 2026-12-25 took it (neighbour_land.ground_key_whole)."""
     from tools.places.stock import plan as stockplan
     parts = parts or {"stock": stockplan.key(pdir.name), "travel": travel_part(pdir.name), "people": people_part(pdir)}
     h = hashlib.sha256((world_key + (code or code_key()) + parts["stock"]).encode())
@@ -350,7 +362,7 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     near = neighbour_land_key(pdir)
     if near:   # the other places' land rows its LAND overrides carry (plan_land): only those near its own rows
         h.update(near.encode())
-    ground = neighbour_ground_key(pdir)
+    ground = neighbour_ground_key(pdir) if ground is None else ground
     if ground:   # the paths and paint of the places whose ground meets its own, laid with its own (plan_paths)
         h.update(ground.encode())
     from tools.places.draft import walkclear
@@ -396,6 +408,8 @@ def kind_versions(pdir: Path) -> list[str]:
     from tools import output_versions
     from tools.places import navgroup
     kinds = {"places-kit-mesh": navgroup.is_kit,          # how a kit place's streets and rooms are meshed
+             # how every outside mesh is made: past its first version, under which the standing plans were made
+             MESH_STEP: lambda _p: output_versions.version(MESH_STEP) != f"{MESH_STEP}-v1",
              "places-empty-rooms": rooms_of_nobody}       # which walking mesh a room nobody lives in keeps
     return [output_versions.version(step) for step, holds in kinds.items() if holds(pdir)]
 
@@ -423,9 +437,30 @@ def code_moved(shard: Path) -> str:
 
 
 def neighbour_ground_key(pdir: Path) -> str:
-    """The key of the paths, paint and walks of the places whose ground meets this one's; empty when none does."""
+    """The key of the paths, paint and walks of the places whose ground meets this one's, near its own; empty when none
+    does."""
     from tools.places import neighbour_land
     return neighbour_land.ground_key(pdir.name, pdir.parent)
+
+
+WHOLE_GROUND = "whole ground"        # of keyparts.json: every row of the ground group a plan was laid with, no part of its key
+GROUND_AGAIN: set[str] = set()       # the places the write found laid on far rows that moved: planned again in this run
+
+
+def ground_moved(shard: Path, pdir: Path) -> bool:
+    """Whether a plan was made on other neighbours' ground than lies near its own now."""
+    from tools.places import neighbour_land
+    held = (_read_json(shard / "keyparts.json") or {}).get("ground beside it")
+    return held != neighbour_ground_key(pdir) and held != neighbour_land.ground_key_whole(pdir.name, pdir.parent)
+
+
+def ground_again(bad: list[str], out: Path, root: Path) -> set[str]:
+    """The places of torn cells (torn_ground's lines) whose plans were laid when some row of their ground group, however
+    far, was another: a change that travelled past GROUND_REACH. Empty once they are planned on the rows as they are."""
+    from tools.places import neighbour_land
+    pids = {p for t in bad if (m := re.search(r": (\S+) and (\S+) write different ground", t)) for p in m.groups()}
+    return {p for p in pids if (_read_json(out / "shards" / p / "keyparts.json") or {}).get(WHOLE_GROUND)
+            != neighbour_land.ground_key_whole(p, root)}
 
 
 def land_reach(cells) -> set:
@@ -565,6 +600,10 @@ def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", s
             for o in ((None, once) if once and not legacy else (None,)):
                 if (code or legacy or o) and held == place_key(pdir, world_key, legacy, code, o) + suffix:
                     return key
+    from tools.places import neighbour_land
+    whole = neighbour_land.ground_key_whole(pdir.name, pdir.parent)
+    if whole and held == place_key(pdir, world_key, ground=whole) + suffix:   # of before the ground's key was cut to what is near
+        return key
     from tools.places import keycarry
     was = _read_json((shard or OUT / "shards" / pdir.name) / "keyparts.json") or {}
     if keycarry.before(was) and (parts := keycarry.old_parts(pdir, was["stock"])):
@@ -926,6 +965,20 @@ def path_road_set(x: float, y: float) -> tuple[str, str, str]:
     return rp.ROAD_SETS[tx.PROVINCES[tx.PROV[prov - 1]]["road"] if prov else tx.DEFAULT_ROAD]
 
 
+def path_textures(p: dict) -> tuple[str, ...]:
+    """The land textures a path's row lays: the key it names, else the world's texture ids of its style (track, track,
+    verge) with the road set of the ground at its middle; none for a trodden line."""
+    style = str(p.get("style") or p.get("kind") or "path")
+    if style == "trodden":
+        return ()
+    if ":" in style:
+        return (style,) * 3
+    if style in PATH_STYLE_LTEX:
+        return (PATH_STYLE_LTEX[style],) * 3
+    mid = p["points"][len(p["points"]) // 2]
+    return path_road_set(float(mid[0]), float(mid[1]))
+
+
 def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
                paint_rows: list[dict] | None = None,
                zero: set | None = None, others: list[dict] | None = None, pid: str = "",
@@ -1001,11 +1054,9 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             if style not in world_keys and split_key(style)[0] not in PLACE_MASTERS:
                 problem(f"path {p['id']}: land texture {style} is in no plugin the place layer loads")
                 continue
-            keys = (style, style, style)
+            keys = path_textures(p)
         else:
-            pts_ = np.asarray([q[:2] for q in p["points"]], float)
-            mid = pts_[len(pts_) // 2]
-            want = (PATH_STYLE_LTEX[style],) * 3 if style in PATH_STYLE_LTEX else path_road_set(float(mid[0]), float(mid[1]))
+            want = path_textures(p)
             keys = tuple(mat(w) for w in want)
             if None in keys:
                 problem(f"path {p['id']}: no world land texture for style {style!r} ({', '.join(want)})")
@@ -1081,6 +1132,8 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
             cur["w"][k] = cur["w"].get(k, np.zeros((VERTS, VERTS))) + v
         cur["pull"] = cur["pull"] * (1 - Pp) + Pp
     spec_keys = {k for _, _, keys, _, _ in specs for k in keys}
+    # which textures rank as a path's: the one thing of a far row that reaches every quadrant of the group, so the key
+    # of a place's ground holds them (neighbour_land.ground_textures)
     path_keys = spec_keys | paint_keys
     by_cell = facts.get("by_cell", {})
 
@@ -2676,7 +2729,8 @@ def kept_exterior_navmesh(pid: str, touched: set, objects, patched: dict, polyli
                                                   walk, shut),
         args=[sorted(touched), objects, sorted(patched.items()), polylines, cleared,
               srcnav.carry_key(given) if given is not None else False,
-              ways, walk, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=work)
+              ways, walk, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=work,
+        code=MESH_STEP if given is None else None)     # a mesh the generator makes alone, by its declared version
 
 
 def shipped_differ(ship: set, differ: set) -> set:
@@ -2948,6 +3002,14 @@ def neighbour_inputs(q: str, places: Path, out: Path) -> dict:
     return got
 
 
+# The outside mesh the generator makes is kept (rowcache) by its true inputs: what it is given (the touched cells, the solids'
+# triangles, the patched ground, the roads and paths, the cleared refs, the walking zones, the outside arrivals), the world
+# file, every file it reads (the refs shards, the world's land and mesh, each model), and its method, by this step's
+# declared version in tools/output_versions.json. The version is bumped by hand when the method changes what comes out;
+# tools/places/meshcode.py says when the method's code moved, and its test is red until that is answered.
+MESH_STEP = "places-navmesh"
+
+
 def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out: Path, world_raw: int):
     """The group's one exterior mesh (navgroup): made over the union of the members' inputs, the generator reusing
     every cell whose own inputs held, finished with every member's exterior doors, each cell's row kept once in the
@@ -2973,7 +3035,8 @@ def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out
                                     None, U["walk"], arrivals)
         finally:
             edits.PEOPLE_LAZY = False
-    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True, work=gdir)
+    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True, work=gdir,
+                                code=MESH_STEP)
     refs = []
     for d in U["doors"]:   # each exterior door and the point one arrives at by it (finish_navmesh's lookup)
         refs.append({"id": d["id"], "fk": d["fk"], "space": "exterior", "teleport": {"to": d["to"]}})
@@ -3606,7 +3669,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         "_navinputs": NAV_INPUTS[0],
         "people": people, "foes": foes, "boats": boats, "travel_waiting": waiting, "shrines": shrines, "own": own, "stock": stock, "notes": notes,
         **({"homes": homes} if homes else {}),
-        "stats": {"plan_s": round(time.time() - t0, 1), "nav": nav_info},
+        "stats": {"nav": nav_info},     # never its seconds (plan_times.json): the same plan made again is the same file
     }
     return plan
 
@@ -3812,8 +3875,7 @@ def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
                 got.append(q)
         for q in neighbour_land.ground_group(pid, root):
             sh = out / "shards" / q
-            if q not in got and (sh / "plan.json").exists() \
-                    and (_read_json(sh / "keyparts.json") or {}).get("ground beside it") != neighbour_ground_key(root / q):
+            if q not in got and (sh / "plan.json").exists() and ground_moved(sh, root / q):
                 log(f"build: {q}'s ground meets {pid}'s and its plan was made on other paths or paint than are there now: planned here too")
                 got.append(q)
     return got
@@ -3873,7 +3935,7 @@ def with_neighbours(out: Path, named, places) -> list[str]:
     return [p for p in places if p in keep]
 
 
-NAVONLY_KEEP = ("place_id", "world", "cells", "ltex", "land", "stats")
+NAVONLY_KEEP = ("place_id", "world", "cells", "ltex", "land")
 
 
 def navmesh_only_shard(out: Path, plan_path: Path) -> str:
@@ -3883,7 +3945,7 @@ def navmesh_only_shard(out: Path, plan_path: Path) -> str:
     those doors' own bases; never its other refs, rooms or people. Kept at out/navonly/<place>/plan.json, keyed by the
     member's plan by content, so an unchanged member is cut once and reused (South Watch's group: the write's peak 2.05
     to 1.46 GB, measured 2026-12-20)."""
-    src = sha256(plan_path)
+    src = plan_content(plan_path)
     d = out / "navonly" / plan_path.parent.name
     f, k = d / "plan.json", d / "source.sha"
     if f.exists() and k.exists() and k.read_text() == src:
@@ -3998,6 +4060,7 @@ def main(argv: list[str]) -> int:
             ids = beside(out, root, ids)
     # another place's id files are its own lane's and main's to write: Ysan's landing left Thorn's changed (2026-12-25)
     IDS_KEPT_FOR[0] = set(a.places) if a.alone else None
+    ids += [p for p in sorted(GROUND_AGAIN) if p not in ids]
     build_tool()
     world_sha = sha256(WORLD_ESM)
     report = {"remade_this_run": {}, "world_sha256": world_sha}
@@ -4007,7 +4070,7 @@ def main(argv: list[str]) -> int:
             raise SystemExit(f"no place files at {pdir}")
         shard = out / "shards" / pid
         # the plan stands while the world records its last build read are the world file's still (world.json)
-        was = None if a.force or a.plan or not (shard / "world.json").exists() else json.loads((shard / "world.json").read_text())
+        was = None if a.force or a.plan or pid in GROUND_AGAIN or not (shard / "world.json").exists() else json.loads((shard / "world.json").read_text())
         kp = shard / "key.txt"
         key = was and kp.exists() and key_stands(kp.read_text(), pdir, world_stamp(pid, was["cells"])["key"],
                                                  key_suffix(pid, root, a.no_navmesh), shard)
@@ -4022,7 +4085,7 @@ def main(argv: list[str]) -> int:
             if not kept_problems(pid, shard, a.keep_going):
                 return 1
             continue
-        got = None if a.force or a.plan else shared_shard(pid, pdir, out, a.no_navmesh)
+        got = None if a.force or a.plan or pid in GROUND_AGAIN else shared_shard(pid, pdir, out, a.no_navmesh)
         if got is not None:
             report["remade_this_run"][pid] = {"rebuilt": False, "shared_from": str(got)}
             log(f"build {pid}: its plan for these place files, world and code taken from {got}")
@@ -4059,7 +4122,10 @@ def main(argv: list[str]) -> int:
         atomic_json(shard / "files.json", built_files(pdir))   # what this plan read, by content (plan_stale)
         atomic_json(shard / "plan_times.json", dict(STEP_TIMES))   # each step's end, seconds from the plan's start
         (shard / IDS_FILE).write_text(ids_digest(pdir))         # the form ids it was made with (ids_stand)
-        atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
+        from tools.places import neighbour_land
+        atomic_json(shard / "keyparts.json", {**key_parts(pdir, world["key"]),   # what its key was made of (plan_why)
+                                              WHOLE_GROUND: neighbour_land.ground_key_whole(pid, root)})
+        GROUND_AGAIN.discard(pid)
         atomic_json(shard / "code.json", code_files())
         kp.write_text(place_key(pdir, world["key"]) + key_suffix(pid, root, a.no_navmesh))
         report["remade_this_run"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
@@ -4091,6 +4157,10 @@ def main(argv: list[str]) -> int:
         bad, others = torn_for(shards, root, a.places or ids)
         for t in others:
             print(f"main's: {t}", flush=True)
+    if bad and (again := ground_again(bad, out, root)):   # a far change of the ground that reached a shared cell
+        log(f"write: {', '.join(sorted(again))} laid {len(bad)} shared cells on ground that has moved since: planned again")
+        GROUND_AGAIN.update(again)
+        return main(argv)
     if bad:   # one LAND a cell: the last plan written would put its own ground there
         raise SystemExit(f"write: {len(bad)} land cells two places write differently, e.g. {'; '.join(bad[:3])}: build "
                          "those places again (their plans were made on other place files), then write")
