@@ -1453,3 +1453,4 @@
 {"item": "ask:i131-65", "state": "start", "by": "lead: his words sent to the Highwater session 08:30Z; its push read at the tick", "evidence": "lead: his words sent to the Highwater session 08:30Z; its push read at the tick", "at": "2026-12-26T08:41:51Z"}
 {"item": "ask:i131-66", "state": "start", "by": "lead: steps posted on issue 131 once the first update is on the play machine", "evidence": "lead: steps posted on issue 131 once the first update is on the play machine", "at": "2026-12-26T08:42:19Z"}
 {"item": "ask:i131-64:landed", "state": "done", "evidence": "ad1f42ea2a", "at": "2026-12-26T08:42:51Z"}
+{"item": "ask:chat-1226-chart-scores-old:landed", "state": "done", "evidence": "be9920b16: The charts give every figure its own hour; the rooms' count is read again as furnishing is stated and never printed old", "at": "2026-12-26T08:44:53Z"}
