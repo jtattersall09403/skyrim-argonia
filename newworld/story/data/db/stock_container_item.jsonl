@@ -1051,6 +1051,10 @@
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","item_id":"Skyrim.esm:013986","count":1,"why":"a good steel dagger, out of a boat that some old flood carried in"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","item_id":"Skyrim.esm:03B97C","count":1,"why":"the silver ring of the record's strongbox"}
 {"place_id":"outpost-m11-m63","space_id":"Cavern","ref_id":"outpost-m11-m63.HWSTRONGBOX","item_id":"Skyrim.esm:03EADE","count":2,"why":"two healing potions, corked and dry"}
+{"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY0071E1D8D5PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
+{"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY0071E1D8D5PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY010DA5C902PLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord, coiled"}
+{"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY622B473772PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY81475140C1PLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"LAY8DCB8CA1C8PLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"outpost-m13-m65","space_id":"01dock3to4","ref_id":"Black Marsh.esm:1BEAF9","item_id":"Skyrim.esm:065C97","count":1,"why":"a heel of bread a cutter of the new gang keeps for the morning"}
