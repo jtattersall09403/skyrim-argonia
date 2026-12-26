@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T06:43:38Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T07:19:51Z",
+ "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
    "pct": 97,
@@ -20,50 +20,50 @@
   "people": {
    "pct": 100,
    "why": "57 people, 12 of them guards",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-24T12:50:00Z"
   },
   "talk": {
    "pct": 100,
    "why": "written and checked",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-24T12:50:00Z"
   },
   "stock": {
    "pct": 100,
    "why": "57 of 57 people in clothes of their own; stock check passes with 0 breaks",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-26T00:56:38Z"
   },
   "quests": {
    "pct": 100,
    "why": "main quest 7\u2019s spots set",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-24T09:12:49Z"
   },
   "ground": {
    "pct": 100,
    "why": "the shores drawn smooth, landed at 10794d8e25; seat, floating, land and way checks pass",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-26T02:35:59Z"
   },
   "records": {
    "pct": 100,
    "why": "every promise passes, 90 rows",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-25T11:42:33Z"
   },
   "law": {
    "pct": 100,
    "why": "the Owing at the quay, its chest in the High Watch",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-24T12:50:00Z"
   },
   "build": {
-   "pct": 96,
-   "why": "26 of 27; the build with the new music is writing the plugin",
-   "at": "2026-12-26T06:19:24Z",
-   "since": "2026-12-26T06:19:24Z"
+   "pct": 100,
+   "why": "27 of 27 built checks green on main's files, hall and tavern music among them",
+   "at": "2026-12-26T07:19:51Z",
+   "since": "2026-12-26T07:19:51Z"
   },
   "furnishing": {
    "pct": 90,
@@ -74,38 +74,38 @@
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 181 idle markers where Skyrim's measure is 68; life check 0 faults",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-25T14:35:21Z"
   },
   "services": {
    "pct": 100,
    "why": "29 services; each matches its people and hours",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-25T11:42:33Z"
   },
   "doors": {
    "pct": 100,
    "why": "64 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-25T11:42:33Z"
   },
   "life": {
    "pct": 100,
    "why": "11 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-25T14:35:21Z"
   },
   "lights": {
    "pct": 100,
    "why": "every room and street fitting is lit; 24 share a neighbour's light, by the rule of no more lights on a spot than Skyrim's rooms have",
-   "at": "2026-12-26T06:43:38Z",
+   "at": "2026-12-26T07:19:35Z",
    "since": "2026-12-25T13:06:42Z"
   },
   "dressing": {
-   "pct": 85,
-   "why": "18 of 21 streets and spaces at Skyrim's figure; the last three are narrow stairs and landings, being compared with Skyrim's own stairs",
-   "at": "2026-12-26T06:19:24Z",
-   "since": "2026-12-26T06:19:24Z"
+   "pct": 80,
+   "why": "17 of 21 streets and spaces at Skyrim's figure for their kind",
+   "at": "2026-12-26T07:19:35Z",
+   "since": "2026-12-26T06:57:35Z"
   }
  }
 }

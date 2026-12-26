@@ -10,7 +10,9 @@
    "copy:00000C:ArgonianLakeHouse.esl": "0x0017F8",
    "copy:00000D:ArgonianLakeHouse.esl": "0x001905",
    "copy:000013:ArgonianLakeHouse.esl": "0x0011EC",
+   "copy:000016:ArgonianLakeHouse.esl": "0x00197F",
    "copy:00001F:ArgonianLakeHouse.esl": "0x0012F1",
+   "copy:00002A:ArgonianLakeHouse.esl": "0x001980",
    "copy:00002C:XanmeerResources.esp": "0x0012E3",
    "copy:00002D:ArgonianLakeHouse.esl": "0x0012E4",
    "copy:000032:CampNewZainab.esp": "0x0012E8",
@@ -559,6 +561,7 @@
    "copy:0036CE:Aves SkyAmulet.esp": "0x0012FC",
    "copy:0036D0:Aves SkyAmulet.esp": "0x00193F",
    "copy:0036D0:TelvanniRobes.esp": "0x0018F4",
+   "copy:0036D2:Aves SkyAmulet.esp": "0x001983",
    "copy:0036D7:TelvanniRobes.esp": "0x0018F5",
    "copy:0036DA:TelvanniRobes.esp": "0x0018F6",
    "copy:0036E8:TelvanniRobes.esp": "0x0018F7",
@@ -610,6 +613,8 @@
    "copy:0064A4:Apocalypse - Magic of Skyrim.esp": "0x001786",
    "copy:00659C:Aves SkyAmulet.esp": "0x001941",
    "copy:00659D:Aves SkyAmulet.esp": "0x00193E",
+   "copy:00659E:Aves SkyAmulet.esp": "0x001984",
+   "copy:00659F:Aves SkyAmulet.esp": "0x001982",
    "copy:0065A2:Aves SkyAmulet.esp": "0x0012FE",
    "copy:0065A3:Aves SkyAmulet.esp": "0x0012FB",
    "copy:006FAD:Apocalypse - Magic of Skyrim.esp": "0x001782",
@@ -1410,6 +1415,8 @@
    "copy:0F7A90:King of the Murkmire.esp": "0x00137C",
    "copy:0F7A99:King of the Murkmire.esp": "0x00102E",
    "copy:0F7AE5:King of the Murkmire.esp": "0x0011B6",
+   "copy:0F7AE7:King of the Murkmire.esp": "0x00197D",
+   "copy:0F7AE8:King of the Murkmire.esp": "0x00197E",
    "copy:0F7AEF:King of the Murkmire.esp": "0x001097",
    "copy:0F7AF0:King of the Murkmire.esp": "0x001099",
    "copy:0F7AF1:King of the Murkmire.esp": "0x00109B",
@@ -2104,6 +2111,7 @@
    "copy:49BE39:King of the Murkmire.esp": "0x00104F",
    "copy:49BE3A:King of the Murkmire.esp": "0x001040",
    "copy:4B080F:King of the Murkmire.esp": "0x001191",
+   "copy:4B57E9:Here There Be Monsters - Curse of Cipactli.esp": "0x001981",
    "copy:4BAD36:King of the Murkmire.esp": "0x00131B",
    "copy:4BAD52:King of the Murkmire.esp": "0x00104D",
    "copy:4BADE9:King of the Murkmire.esp": "0x00125F",
@@ -2434,6 +2442,15 @@
    "copy:B7F081:King of the Murkmire.esp": "0x001396",
    "copy:B8E6ED:King of the Murkmire.esp": "0x0010DF",
    "copy:B9DCC0:King of the Murkmire.esp": "0x001240"
+  },
+  "made": {
+   "made:ANW_MUSHall_tsonac": "0x00C000",
+   "made:ANW_MUSTavern_tsonac": "0x00C003",
+   "made:ANW_MUS_hall_tsonac_1": "0x00C001",
+   "made:ANW_MUS_hall_tsonac_2": "0x00C002",
+   "made:ANW_MUS_tavern_tsonac_1": "0x00C004",
+   "made:ANW_MUS_tavern_tsonac_2": "0x00C005",
+   "made:ANW_MUS_tavern_tsonac_3": "0x00C006"
   }
  }
 }
