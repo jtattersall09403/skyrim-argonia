@@ -282,8 +282,8 @@ def by_place(rows: list[str]) -> list[str]:
 
 
 def duty_cloud() -> tuple[list[str], list[str], list[str]]:
-    """Every cloud session quiet for over forty minutes: finished work is held with what it finished, the rest woken or taken over."""
-    rc, out = run([str(Path.home() / ".argonia/bin/cloud_sessions.sh")], timeout=180)
+    """Every cloud session whose branch, exports and comments, read on GitHub itself, are quiet for over forty minutes: finished work is held with what it finished, the rest woken or taken over."""
+    rc, out = run([PY, "tooling/cloud_sessions.py"], timeout=180)
     if rc or "PR " not in out:
         raise RuntimeError(out[-200:] or "no session listed")
     return [*out.splitlines(), "what each owes: ~/.argonia/state/cloud-sessions-owed.md"], C.cloud(out), []

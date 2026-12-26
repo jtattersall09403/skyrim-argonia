@@ -67,7 +67,7 @@ An agent that waits on you for a decision it could make from the files is told s
 go to it, it decides, writes the decision down and carries on (owner, chat, 2026-12-24).
 A lane, local or cloud, that has moved nothing since your last tick is explained in this one: read its last output, its
 branch, its job and its session until you know why it is quiet, and act on that cause now.
-The cloud sessions are lanes like any other: `~/.argonia/bin/cloud_sessions.sh`, and `~/.argonia/state/cloud-sessions-owed.md`
+The cloud sessions are lanes like any other: `python3 tooling/cloud_sessions.py` (each branch, its exports and its newest comment, from GitHub itself), and `~/.argonia/state/cloud-sessions-owed.md`
 for what each owes and how to tell a stopped one. One whose turn has ended with work owed is sent its whole owed list in one
 message that tells it to finish and push every item without stopping to report; one that cannot be woken, or was woken and
 has not moved within the hour, is taken over by a local Opus 5.6 agent on its branch (fetch first, never force-push). Bring
