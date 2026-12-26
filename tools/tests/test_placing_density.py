@@ -54,3 +54,16 @@ def test_what_we_stood_in_a_ruin_is_furniture_wherever_its_model_is_filed(monkey
     jar = {"type": "STAT", "kind": "building", "model": "dungeons/ayleidruins/interior/ayleidjar01.nif"}
     assert density.carried_shell(jar, {}) and not density.carried_shell(jar, {"layout": "full"})
     assert density.carried_shell({**jar, "model": "dungeons/ayleidruins/interior/arrubble02.nif"}, {"layout": "full"})
+
+
+def test_a_room_nothing_stands_in_has_its_floor_and_walls():
+    """A ship's hold not furnished yet was told it had no floor, and its list could not be written."""
+    def quad(a, b, c, d):
+        return [[a, b, c], [a, c, d]]
+    w, d, h = 6.0, 4.0, 2.6
+    P = {(x, y, z): [x * w, y * d, z * h] for x in (0, 1) for y in (0, 1) for z in (0, 1)}
+    faces = [((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)), ((0, 0, 1), (0, 1, 1), (1, 1, 1), (1, 0, 1)), *(((*a, 0), (*b, 0), (*b, 1), (*a, 1)) for a, b in (((0, 0), (0, 1)), ((0, 1), (1, 1)), ((1, 1), (1, 0)), ((1, 0), (0, 0))))]
+    tris = np.array([t for f in faces for t in quad(*(P[q] for q in f))], float)
+    got = density.measure(tris, [], marks=[np.array([3.0, 2.0, 1.8])])
+    assert 18 < got["floor_m2"] < 26 and got["wall_m"] > 14 and got["floor_bare"] == 1.0 and got["wall_used"] == 0.0 and got["things"] == 0
+    assert density.measure(tris, []) is None

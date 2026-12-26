@@ -185,17 +185,19 @@ def pieces(refs: list, cat: dict, is_shell) -> tuple[np.ndarray, list]:
     return np.concatenate(shell) if shell else np.zeros((0, 3, 3)), stands
 
 
-def measure(tris: np.ndarray, stands: list, ways=()) -> dict | None:
+def measure(tris: np.ndarray, stands: list, ways=(), marks=()) -> dict | None:
+    """How full a room is. `marks`: where its lights and doors are, which tell which floors are its own while nothing stands in it."""
     from scipy import ndimage
-    if not len(tris) or not stands:
+    known = stands or [dict(lo=q, hi=q) for p in marks for k in (0.5, 2.5, 4.5, 6.5) for q in [np.asarray(p, float) - [0, 0, k]]]
+    if not len(tris) or not known:
         return None
     rays = Rays.of(tris)
     rays.normal = normals(tris)[:, 2]
-    here = np.array([(s["lo"] + s["hi"]) / 2 for s in stands])
+    here = np.array([(s["lo"] + s["hi"]) / 2 for s in known])
     lo, hi = np.percentile(here, 1, axis=0) - [6, 6, 5], np.percentile(here, 99, axis=0) + [6, 6, 6]
     q = tris.reshape(-1, 3)
     lo, hi = np.maximum(lo, q.min(0)), np.minimum(hi, q.max(0))
-    levels = [(z, m) for z, m in floors(rays, lo, hi, ways) if any(z - 0.3 < s["lo"][2] < z + 2.5 and _in(m, lo, (s["lo"] + s["hi"]) / 2) for s in stands)]
+    levels = [(z, m) for z, m in floors(rays, lo, hi, ways) if any(z - 0.3 < s["lo"][2] < z + 2.5 and _in(m, lo, (s["lo"] + s["hi"]) / 2) for s in known)]
     if not levels:
         return None
     big = [s for s in stands if float((s["hi"] - s["lo"]).max()) >= SMALL and s["type"] not in LOOSE and s["tris"] is not None]
@@ -208,7 +210,7 @@ def measure(tris: np.ndarray, stands: list, ways=()) -> dict | None:
     for s in stands:
         thin.append(fast.points(s["tris"], 0.06) if s["tris"] is not None else (s["lo"] + s["hi"])[None] / 2)
     for z, m in levels:
-        pts = np.concatenate([p[(p[:, 2] > z + 0.05) & (p[:, 2] < z + 2.4)] for p in thin])
+        pts = np.concatenate([np.zeros((0, 3)), *(p[(p[:, 2] > z + 0.05) & (p[:, 2] < z + 2.4)] for p in thin)])
         ij = np.floor((pts[:, :2] - lo[:2]) / CELL).astype(int)
         ok = ((ij >= 0) & (ij < m.shape)).all(1)
         has = np.zeros(m.shape, bool)
@@ -217,7 +219,7 @@ def measure(tris: np.ndarray, stands: list, ways=()) -> dict | None:
         k = ok & (pts[:, 2] < z + 1.6)
         low[ij[k, 0], ij[k, 1]] = True
         bare += int((m & ~ndimage.binary_closing(low, iterations=1)).sum())
-        near = ndimage.distance_transform_edt(~has) * CELL < NEAR
+        near = ndimage.distance_transform_edt(~has) * CELL < NEAR if has.any() else has
         for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             edge = m & ~_moved(m, d)
             c = np.argwhere(edge)
@@ -385,7 +387,8 @@ def ways_in(rows: list) -> list:
 
 
 def of_rows(rows: list, cat: dict) -> dict | None:
-    return measure(*split(rows, cat))
+    marks = [np.asarray(r["pos"], float) / UNITS for r in rows if r.get("pos") and not r.get("removed") and r.get("kind") in ("light", "door")]
+    return measure(*split(rows, cat), marks=marks)
 
 
 def of_run(place: str, room: str, out: Path) -> dict | None:
