@@ -6,7 +6,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/thorn-exterior",
-  "commit": "4939d1f4",
+  "commit": "0331d3be",
   "rooms": {
    "branch": "build/thorn-interior",
    "commit": "c79cb0e0",
@@ -429,6 +429,27 @@
   ],
   "why": "built whole by the owner's city kit (owner, #131), the city and its fort on one plan; taken in by place-kit-intake",
   "plants_out": [
+   "foot1.03c6a8d8",
+   "foot1.09278141",
+   "foot1.0d1c4dd2",
+   "foot1.2be28030",
+   "foot1.542190c2",
+   "foot1.59c96e00",
+   "foot1.5a106848",
+   "foot1.6dc20b06",
+   "foot1.7b004db1",
+   "foot1.912e5f39",
+   "foot1.963385d6",
+   "foot1.aa91de21",
+   "foot1.ad93f547",
+   "foot1.ae51c263",
+   "foot1.c532ee62",
+   "foot1.cd5e2b7a",
+   "foot1.e3f0aa2c",
+   "foot2.6dc20b06",
+   "foot2.aa91de21",
+   "foot2.e744ea21",
+   "foot3.b3f2f47c",
    "thorn-001d37ae73b66d",
    "thorn-04f13ae2c8cb6a",
    "thorn-0addacbe7543c7",
@@ -464,7 +485,10 @@
    "thorn-e9650dde3c23a8",
    "thorn-ee3da5c6886c29",
    "thorn-f5f2c852b09a11",
-   "thorn-f940469150a0b7"
+   "thorn-f940469150a0b7",
+   "tree1",
+   "tree2",
+   "tree3"
   ],
   "built_beds": [
    {
@@ -501,7 +525,12 @@
     ],
     "why": "the kit's bunk of two tiers: its lower berth is slept in"
    }
-  ]
+  ],
+  "provisional": {
+   "commit": "0331d3beec24c84de4fb35498fe38100f19f56c1",
+   "reading": "unread",
+   "says": "7 owed: in no picture: Canal04Return1.1; in no picture: Canal04Return1.3; in no picture: Canal14.0; in no picture: Canal25Return2.0; in no picture: ResinShopReturn1.0; in no picture: WestForge.0; in no picture: streets"
+  }
  },
  "ground": {
   "sha": "774b769a7ccd151776783006ff680f7d98b5376856c665b36d4cd2008029042f"
