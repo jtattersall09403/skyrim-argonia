@@ -6,7 +6,8 @@ what its process tree holds, swap included), less RESERVE; and nothing starts wh
 job is charged its expected peak; a settled long-lived one (a look daemon, its scene loaded) its largest resident size
 of the last ten minutes and the margin. Waiters go by class (what the play machine waits on first), then arrival;
 when the head cannot fit, a job behind it that fits runs, the smallest first, until the head has been passed
-PASS_HEAD_S, after which freed memory is kept for it (while every core is in use, the longest waiter's from every job that is not brief); for what the play machine waits on, and for a landing (a lane
+PASS_HEAD_S, after which freed memory is kept for it (while every core is in use, the longest waiter's too), but never from a job that will have ended before that room can be
+made (ends_first); for what the play machine waits on, and for a landing (a lane
 check or a push of SMALL_GB at most), it is kept from the first second. A first-class
 job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
 memory (its whole process tree, what of it is in swap included, sampled every two seconds) is written to the kind's record when it ends.
@@ -19,19 +20,14 @@ reader is not admitted while a writer runs, nor after an older writer that waits
 of memory bars no reader). A job started inside a world grant (`ARGONIA_WORLD_GRANT`, set for the holder's children)
 declares no world of its own: its parent's covers it, and it waits for memory alone.
 
-The processors are admitted as memory is, by measured charges (cpu_fits): each running job is charged what its own
-process tree would have kept busy of them over the last CPU_WINDOW_S with none to share, every worker counted (cpu_now: a
-job that sits waiting on a child or on disk holds no core), its kind's measure until it has run that long; what runs
-outside the admission is charged as the machine's busy cores less the admitted jobs' (outside_cores); a job's pools open
-as many workers as cores were free when it started (worker_room); a job
-starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
-those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
-waited its own bound (cpu_wait: ten minutes, or four times its own measured work where that is more) starts when memory holds it, so a long one is never passed for ever by those that wait for no core, and a short one goes first. Six wait for no
-core: a lane check or a push (a landing waits on it), a job nothing measured says anything of (memory admits it, and it is
-charged what it uses as it runs), what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
-daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing), and a
-brief job (a measured core-minute at most). A light one (brief, and 0.5 GB at most: `light`) waits for memory neither:
-the admission is for jobs over half a gigabyte. Every admission's wait and its reason is a row of waits.jsonl.
+No job waits for the processors: they are shared by work (ease). Each running job's share of a busy core falls with the
+square root of the processor time its kind was measured to take, or of what it has had already where that is more, so a
+short job is hardly slowed by a long one and a long one takes every core the short leave. The day's 1,817 runs replayed
+on 26 December 2026, beside one job that never ends: a job over a core-minute ended after 15.9 minutes where it waited
+its turn for the cores, 8.7 where none waited, 5.3 with these shares. What each running job uses (cpu_now) and what runs
+outside the admission (outside_cores) is still measured: a job's pools open as many workers as cores were free when it
+started (worker_room). A light job (a core-minute at most, and 0.5 GB: `light`) waits for memory neither: the admission is
+for jobs over half a gigabyte. Every admission's wait and its reason is a row of waits.jsonl.
 
 The class is the processor priority too (cpu_class): a class 0 job runs in a control group of its own whose share of a
 busy core is PLAY_WEIGHT (what the play machine waits on) or FIRST_WEIGHT (a first lane) to everything else's 100 and is never niced; it takes the cores it can use and leaves the
@@ -655,6 +651,36 @@ def _admissible(d: Path, f: Path, e: dict, q: list) -> bool:
     return _fits_entry(d, e)[0] and world_free(d, f, e, q)[0]
 
 
+def _runs_s(d: Path, kind: str) -> float | None:
+    """The longest of a kind's measured runs in seconds, for one never timed what three in four of the runs that foretell it
+    (_measured_like) took at the longest; None where nothing does."""
+    raw = estimates(d)
+    durs = raw.get("_dur") or {}
+    longest = [max(durs[k]) for k in ([kind] if durs.get(kind) else _measured_like(raw, kind)) if durs.get(k)]
+    return _at(longest, 0.75) if longest else None
+
+
+def ends_first(d: Path, me: dict, head: dict, now: float) -> bool:
+    """Whether this waiter, by its kind's longest measured run, will have ended before the running jobs can have made the room
+    a larger waiter lacks: it then takes nothing from it. The jobs that run give their memory back in the order they are
+    due; one of no measured time, or past it, may end at any moment."""
+    mine = _runs_s(d, me["kind"])
+    if mine is None or me.get("fixed") is not None or _need(d, me) >= _need(d, head):
+        return False
+    running = _entries(d, "running")
+    room = free_now(d, running)[0]
+    lack, due = _need(d, head) - tree_rss(int(head.get("pid") or 0)) - room, []
+    for _, e in running:
+        if not long_lived(e.get("kind")) and not holds_children(e):
+            left = (_runs_s(d, e["kind"]) or 0.0) - (now - float(e.get("t0") or now))
+            due.append((max(0.0, left), tree_rss(e["pid"]) + owed(e, d)))
+    for left, gives in sorted(due):
+        lack -= gives
+        if lack <= 0:
+            return mine <= left
+    return True      # no end of what runs now makes that room
+
+
 def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -> bool:
     """Whether this waiter runs now: the head of the queue when it fits; one behind it when it fits and the head may
     still be passed, and no smaller waiter ahead of it fits too."""
@@ -672,7 +698,7 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     if me.get("fixed") is None and brief(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
         return True    # a core-minute at most: it is gone before a longer waiter's room could be made
     if me.get("fixed") is None and small(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
-        return True    # it waits for a core alone (cpu_turn)
+        return True    # too little to keep any waiter's memory from it
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     # the background never waits for a class: under pressure the brake pauses it (brake_step), never a standing yield
@@ -694,7 +720,7 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
                 continue
             want = max(0.0, _need(d, e) - tree_rss(int(e["pid"])))
             if want <= mem_available() + ends - RESERVE:      # one that could never fit is not waited for
-                if max(0.0, _need(d, me) - tree_rss(int(me.get("pid") or 0))) + want > free_now(d, running)[0]:
+                if max(0.0, _need(d, me) - tree_rss(int(me.get("pid") or 0))) + want > free_now(d, running)[0] and not ends_first(d, me, e, now):
                     return False
                 break
     hp, ht = q[0][0].name.split("-")[:2]
@@ -730,7 +756,7 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         long_wait = now - int(ht) / 1e9 > 3 * pass_s   # past three pass times a job of no measured duration counts as due
         soon = all(max(durs[e["kind"]]) - (now - float(e.get("t0") or now)) <= pass_s if durs.get(e.get("kind", ""))
                    else long_wait for e in ending)
-        if (soon or after) and _need(d, head) <= mem_available() + sum(tree_rss(e["pid"]) for e in ending) - RESERVE:
+        if (after or soon and not ends_first(d, me, head, now)) and _need(d, head) <= mem_available() + sum(tree_rss(e["pid"]) for e in ending) - RESERVE:
             return False
     return True
 
@@ -762,6 +788,15 @@ def owed(e: dict, d: Path | None = None) -> float:
                      # a kit shot that had peaked at 5.5 GB and held 2.9 was owed 1.1 GB); or it has stood at its peak for
                      # PLATEAU_S (2026-12-25: three jobs, each half an hour at its peak, were owed 0.8 GB of margin)
     return max(0.0, due - max(held, top))
+
+
+def owed_within(e: dict, d: Path, secs: float) -> float:
+    """What a running job may still take in the next `secs`: a kind timed to its peak nears it as its run goes on, so of what it
+    is owed only the part its peak's own time brings; all of it where its peak was never timed, or its time is up."""
+    due = owed(e, d)
+    peaks = (estimates(d).get("_tpk") or {}).get(e.get("kind")) or []
+    left = min(peaks, default=0.0) - (time.time() - float(e.get("t0") or 0.0))
+    return due if left <= secs else due * secs / left
 
 
 def swap_debt(running: list) -> float:
@@ -965,9 +1000,69 @@ def sample_cpu(d: Path, now: float | None = None) -> None:
     if was and now > was["at"]:
         rest.append([was["at"], now, max(0.0, (busy - was["busy"]) / (now - was["at"]) - inside)])
     new["machine"] = {"at": now, "busy": busy, "uses": rest}
+    try:
+        ease(d, entries, new)
+    except (OSError, ValueError, subprocess.SubprocessError):     # its shares wait for the next look
+        pass
     tmp = d / f"cpu.json.{os.getpid()}"
     tmp.write_text(json.dumps(new))
     tmp.replace(d / "cpu.json")
+
+
+JOB_WEIGHT = 20      # the share job_guard starts a job's control group with (its CPUWeight), against 100 for a shell's
+SHARE_AT_S = 300.0   # the work that keeps that share: about the middle run over a core-minute
+
+
+def share_of(work_s: float) -> float:
+    """A job's part of a busy core by its processor time, as a multiple of a five-minute job's: 2.2 for a core-minute, a half
+    for twenty minutes, 0.3 for an hour."""
+    return (SHARE_AT_S / max(work_s, BRIEF_CORE_S)) ** 0.5
+
+
+def ease(d: Path, entries: list[dict], samples: dict) -> None:
+    """Share the processors by work: each running job by its kind's middle measured run or what it has had, whichever is more.
+    A job in a control group of its own (job_guard's) has the group's weight set, up or down; any other is niced, which only
+    ever rises (a level counts for a tenth to a quarter: 1.25 a step). Never what the play machine waits on, a first lane, a
+    landing's step, a daemon or a holder of steps."""
+    import math
+    import statistics
+    raw, units = estimates(d), {}
+    for e in entries:
+        if e.get("play") or is_first(e) or landing(e) or long_lived(e.get("kind")) or holds_children(e) or e.get("resident"):
+            continue
+        pid, row = int(e["pid"]), samples.get(str(e["pid"])) or {}
+        share = share_of(max(statistics.median(_core_s(raw, e["kind"]) or [0.0]), (row.get("look") or {}).get("total") or 0.0))
+        if unit := _job_unit(pid):
+            units[unit] = max(units.get(unit, 0.0), share)      # of several steps in one job, the shortest speaks for it
+        elif (level := min(15, round(math.log(share_of(0) / share, 1.25)))) > 0:
+            for p in {pid} | _descendants(pid):
+                try:
+                    if os.getpriority(os.PRIO_PROCESS, p) < level:
+                        os.setpriority(os.PRIO_PROCESS, p, level)
+                except OSError:
+                    continue
+    was = _read(d / "shares.json") or {}
+    now = {u: max(1, round(JOB_WEIGHT * share)) for u, share in units.items()}
+    for unit, weight in now.items():
+        if abs(weight - was.get(unit, JOB_WEIGHT)) > 0.2 * was.get(unit, JOB_WEIGHT):
+            set_weight(unit, weight)
+        else:
+            now[unit] = was.get(unit, JOB_WEIGHT)
+    if now != was:
+        (d / "shares.json").write_text(json.dumps(now))
+
+
+def _job_unit(pid: int) -> str:
+    """The control group job_guard gave the job a process runs in, or ''."""
+    try:
+        unit = Path(f"/proc/{pid}/cgroup").read_text().strip().rsplit("/", 1)[-1]
+    except OSError:
+        return ""
+    return unit if unit.startswith("jg-") and unit.endswith(".service") else ""
+
+
+def set_weight(unit: str, weight: int) -> None:
+    subprocess.run(share_call(0, unit, weight), capture_output=True, timeout=5)
 
 
 def _busy_s() -> float:
@@ -1049,17 +1144,6 @@ def stopped(pid: int) -> bool:
     return bool(kids) and all(k in ("T", "Z", "") for k in kids)
 
 
-def cpu_fits(d: Path, kind: str, waited: float = 0.0, most: float = 99.0) -> tuple[bool, str]:
-    """Processor room by charges, as memory: the cores the running jobs are charged and this kind's own are within the
-    machine's (`most`: what one that opens only the workers there is room for asks for). With nothing charged it runs, whatever it needs, and past its bound (cpu_wait) whatever is charged: jobs that wait for no
-    core can hold the charge over the cores without end (2026-12-24: 6.9 of 4, a build waiting)."""
-    cores = _cores()
-    (held, who), need = cpu_charged(d), min(cpu_need(d, kind), most)
-    ok = not held or held + need <= cores + 0.05 or waited >= cpu_wait(d, kind)
-    return ok, ("" if ok else f"the processors are spoken for: {held:.1f} of {cores:.0f} cores ({'; '.join(who)}), "
-                f"{kind} keeps {need:.1f} busy")
-
-
 def worker_room(d: Path, first: bool) -> int:
     """How many workers a job admitted now may open (tooling/worker_cap.py): the cores nobody is charged for, one at the
     least; every core for what goes first."""
@@ -1068,18 +1152,6 @@ def worker_room(d: Path, first: bool) -> int:
 
 PLAY_WEIGHT = 5000    # what the play machine waits on, ahead of the first lanes too (job_guard starts the update with it)
 FIRST_WEIGHT = 1000   # a first lane's job against 100 for the group every other process of ours is in (cpu.weight's default)
-CPU_WAIT_S = BG_AGE_S   # past this wait, or CPU_WAIT_WORKS times its own work, a job waits for memory alone
-# With ten minutes for every job, 372 of a day's 596 waits for the cores ended by the bound and not by room, and 9.5 of 4 cores
-# were charged. The day's 3,506 admissions replayed (25 December 2026): a job over a core-minute ended after 26.7 minutes on
-# average by that rule and 17.4 by this (the middle one 15.9 and 8.4, the slowest twentieth 94 and 79); eight works 16.1, none 16.5.
-CPU_WAIT_WORKS = 4.0
-
-
-def cpu_wait(d: Path, kind: str) -> float:
-    """How long a job waits for the cores before it starts whatever they are charged: long work waits longer than short."""
-    import statistics
-    return max(CPU_WAIT_S, CPU_WAIT_WORKS * statistics.median(_core_s(estimates(d), kind) or [0.0]))
-
 
 def first_lanes() -> list[dict]:
     """The lanes whose jobs go first, in the order they go: rows {match, why, until?} of ~/.argonia/state/first-lanes.json
@@ -1151,7 +1223,7 @@ def poll_s(q: list, ticket: Path) -> float:
     return 2.0 if any(f == ticket for f, _ in in_order(q)[:3]) else 6.0
 
 
-BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits for cores. Of the 4,332 kinds
+BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits behind another. Of the 4,332 kinds
                       # measured by 2026-12-25, 3,271 are of this size (middle run 5 s; nine in ten never took over
                       # 42 s; memory 0.24 GB in the middle, 1.29 GB at nine in ten) and do 10.4% of the processor
                       # work, which is the most their passing can cost the rest; at 120 s it is 19%, at 240 s 33%.
@@ -1189,6 +1261,10 @@ def _script(kind: str) -> str:
     return next((w for w in kind.split()[:3] if w.endswith((".py", ".sh"))), "")
 
 
+def _tests(kind: str) -> frozenset:
+    return frozenset(re.findall(r"\btest_\w+\.py", kind))
+
+
 def _script_verb(kind: str) -> str:
     """What a script is asked to do, the word after its name (`pages.py mark atlas --version 1798..`: mark), or ''."""
     w = kind.split()
@@ -1198,12 +1274,14 @@ def _script_verb(kind: str) -> str:
 
 def _measured_like(raw: dict, kind: str) -> list[str]:
     """The kinds whose runs say what this one takes: itself once measured; a script, every run of a script of its name
-    asked the same thing (_script_verb), whatever lane ran it and on what, else its every run (of the 1,338 script kinds the
+    asked the same thing (_script_verb), a test run every run of the same files, whatever lane ran it and on what, else its every run (of the 1,338 script kinds the
     machine had measured on 25 December 2026, 599 were so foretold light against 496, and 13 wrongly: `pages.py mark`, 17 s
     and 0.3 GB, waited 16 minutes for `pages.py owed`'s seven); a place step, its measured runs of the same place, else every measured run of it (of the verb whole where its second word
     was never seen, a place not yet drafted or a new sub-command, and every run of the verb was brief). None: nothing measured says anything of it."""
     if _core_s(raw, kind):
         return [kind]
+    if kind.startswith("pytest ") and (files := _tests(kind)):       # some tests of the same files, whatever they were picked by
+        return [k for k in raw.get("_cpu") or {} if k.startswith("pytest ") and _tests(k) == files and _core_s(raw, k)]
     if name := _script(kind):
         runs = [k for k in raw.get("_cpu") or {} if _script(k) == name and _core_s(raw, k)]
         return [k for k in runs if _script_verb(k) == _script_verb(kind)] or runs
@@ -1283,75 +1361,6 @@ def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
         return [*call, "SetUnitProperties", "sba(sv)", unit, "true", "1", "CPUWeight", "t", weight]
     return [*call, "StartTransientUnit", "ssa(sv)a(sa(sv))", f"argonia-first-{pid}-{time.time_ns()}.scope", "fail", "2",
             "PIDs", "au", "1", str(pid), "CPUWeight", "t", weight, "0"]
-
-
-def oldest(d: Path, q: list, now: float) -> tuple[Path, dict] | None:
-    """The first in line of the jobs that wait for the cores alone and have waited BG_AGE_S: the next core is its own."""
-    for f, e in sorted(q, key=turn):
-        if f.name[0] in "12" and now - int(f.name.split("-")[1]) / 1e9 > BG_AGE_S and not long_lived(e.get("kind")) and not twin(d, e) \
-                and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], now):
-            return f, e
-    return None
-
-
-def _due(d: Path, f: Path, e: dict, now: float) -> bool:
-    """Whether a waiter has waited its bound (cpu_wait), counted afresh from a start its wait gave to one ahead of it."""
-    return now - max(int(f.name.split("-")[1]) / 1e9, float(e.get("given") or 0.0)) >= cpu_wait(d, e["kind"])
-
-
-def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:
-    """Whether the processors have room for this waiter now (cpu_fits); always for class 0, a first lane's job, a step
-    of a running holder, a landing's step, a brief job and one nothing measured says anything of. A look daemon asks for no
-    core, but neither it nor any other job passes the one that has waited BG_AGE_S longest (oldest), which needs one free core
-    and no more; a job whose own bound is up behind it gives it that start, and a daemon passes it after BG_AGE_S of its own."""
-    ticket = next((f for f, e in q if e.get("pid") == me.get("pid")), None)
-    cls = cls or (ticket.name[0] if ticket else "1")
-    daemon = long_lived(me["kind"])
-    if cls == "0" or is_first(me) or holds_children(me) or holder_of(d, me) or landing(me) or not daemon and (
-            brief(d, me["kind"]) or not ((estimates(d).get("_cpu") or {}).get(me["kind"]) or _measured_like(estimates(d), me["kind"]))):
-        return True, ""
-    if daemon and waited >= BG_AGE_S:
-        return True, ""
-    now = time.time()
-    old = oldest(d, q, now)
-    if old and old[1].get("pid") != me.get("pid") and (ticket is None or turn(old) < turn((ticket, me))):
-        return False, f"the next core is for {old[1]['kind']} pid {old[1]['pid']}, which has waited {now - int(old[0].name.split('-')[1]) / 1e9:.0f} s"
-    if daemon:
-        return True, ""
-    if old and old[1].get("pid") == me.get("pid"):
-        ok, why = cpu_fits(d, me["kind"], waited, 1.0)
-        behind = [] if ok else [(f, e) for f, e in q if f != ticket and f.name[0] in "12" and not long_lived(e.get("kind"))
-                                and not brief(d, e["kind"]) and _due(d, f, e, now)]
-        if behind:
-            f, e = behind[0]
-            f.write_text(json.dumps({**e, "given": now}))
-            return True, ""
-        return ok, why
-    ok, why = cpu_fits(d, me["kind"], waited)
-    if ok and waited < BG_AGE_S and not delivers(me) and (o := next((e for f, e in q if delivers(e) and e.get("pid") != me.get("pid") and not twin(d, e)
-                                                                   and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], now)), None)):
-        return False, f"the cores free now go first to what delivers a place: {o['kind']} pid {o['pid']}"
-    if ok and waited < BG_AGE_S and (o := shorter(d, me, q)):
-        return False, f"the cores free now go first to the shorter {o['kind']} pid {o['pid']}"
-    return ok, why
-
-
-def shorter(d: Path, me: dict, q: list) -> dict | None:
-    """The waiter that starts before this one though both fit alone: its kind's measured work is less, the cores free
-    now do not hold both, and it could start now (memory, the world, its turn). None once this one has waited its bound (cpu_wait)."""
-    raw, held = estimates(d), cpu_charged(d)[0]
-    cores = _cores() + 0.05
-    work = lambda k: max(_core_s(raw, k), default=float("inf"))   # noqa: E731
-    mine, need = work(me["kind"]), cpu_need(d, me["kind"])
-    for f, e in q:
-        if delivers(e) != delivers(me):
-            continue        # a shorter trial never goes before what delivers, nor is it held for one (cpu_turn)
-        theirs = cpu_need(d, e["kind"])
-        if e.get("pid") != me.get("pid") and not long_lived(e["kind"]) and not twin(d, e) and work(e["kind"]) < mine \
-                and held + theirs <= cores < held + theirs + need \
-                and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], time.time()):
-            return e
-    return None
 
 
 def cpu_class(cls: str, kind: str) -> None:
@@ -1495,6 +1504,9 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     # others, 14. (The state of 2026-12-16 03:30, for which swap was once left out of this sum, was itself a storm: sar
     # has full 42% and 60% over its two ten-minute rows.) A light job never comes here
     free, avail, debt, owe = free_now(d, running)
+    if est > free and fixed is None and (mine := _runs_s(d, kind)):
+        with one_look(d):
+            free = max(free, avail - debt - RESERVE - sum(owed_within(e, d, mine) for _, e in running))
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, running "
                          f"jobs' own in swap {debt / GB:.1f}, still owed to them {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); "
                          f"running: {names}")
@@ -1852,9 +1864,6 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                         except OSError:
                             pass
                 run_now = rules.may_run(d, ticket, kind, q, ok, now)
-                if run_now and hasattr(rules, "cpu_turn"):
-                    run_now, turn = rules.cpu_turn(d, me, q, time.time() - t0)
-                    why = turn or why
                 look.__exit__(None, None, None)
                 if hasattr(rules, "twin") and (same := rules.twin(d, me)):
                     run_now, why = False, f"the same call runs already, pid {same['pid']}: this one starts when it has ended"
@@ -2374,9 +2383,8 @@ def main(argv=None) -> int:
             ok, why = _fits_entry(d, e)
             waited = now - int(f.name.split("-")[1]) / 1e9
             wok, wwhy = world_free(d, f, e, q)
-            tok, twhy = cpu_turn(d, e, q, waited)
             same = twin(d, e)
-            state = f"the same call runs already, pid {same['pid']}" if same else twhy if not tok else "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
+            state = f"the same call runs already, pid {same['pid']}" if same else "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}{', delivers' if delivers(e) else ''}, waited {waited:.0f} s): {state.split('; running:')[0]}")
         for line in [stalled(d)] + cycles(d, q, now):
