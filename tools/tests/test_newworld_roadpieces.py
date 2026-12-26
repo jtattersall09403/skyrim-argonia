@@ -90,6 +90,7 @@ def test_a_run_lays_again_only_the_roads_whose_key_moved(tmp_path, monkeypatch):
     def whole():
         return R.lay(None, {}, builders), list(R.BARE)
     store, n = tmp_path / "store", {}
+    monkeypatch.setattr(R, "LEVELS", tmp_path / "none")
     first = R.lay(None, {}, builders, store=store, counts=n), list(R.BARE)
     assert n == {"laid": 3, "kept": 0} and first == whole()
     laid.clear()
@@ -99,6 +100,16 @@ def test_a_run_lays_again_only_the_roads_whose_key_moved(tmp_path, monkeypatch):
     laid.clear()
     narrow = R.lay(None, {}, builders, store=store, counts=n), list(R.BARE)
     assert laid == ["2"] and narrow == whole()
+    from tools.newworld import roadkit as rk
+    monkeypatch.setattr(rk, "patch_dz", lambda x, y: np.where(np.asarray(x) == 2.0, -9.0, 0.0))
+    laid.clear()
+    R.lay(None, {}, builders, store=store, counts=n)                  # the bed under one road cut lower
+    assert laid == ["10"]
+    monkeypatch.setattr(R, "LEVELS", tmp_path)
+    (tmp_path / "p1.json").write_text("{}")                           # one road's level line changed
+    laid.clear()
+    R.lay(None, {}, builders, store=store, counts=n)
+    assert laid == ["1"]
     del sp["10"]                                                      # a road gone leaves no store behind
     R.lay(None, {}, builders, store=store)
     assert sorted(f.stem for f in store.glob("*.json")) == ["1", "2"]

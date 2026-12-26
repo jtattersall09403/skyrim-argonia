@@ -356,7 +356,7 @@ def finished(G):
         hi, lo = G.tri(x, y)
         d = rk.patch_dz(np.atleast_1d(x), np.atleast_1d(y))
         return hi + d, lo + d
-    F.tri = tri
+    F.tri, F.raw = tri, G
     return F
 
 
@@ -772,7 +772,7 @@ LAP_MAX, GAP_MAX = 2.0 * UPM, 1.3 * UPM   # how far neighbouring bodies lap or p
 SHARE_STEP = 0.1 * UPM   # the laps tried, one from the next
 CHUNK_IN = 1.0 * UPM     # how far inside the run an edge chunk ends: its steep side falls on the last body, not past it
 LAP_SINK = 4.0     # units: a body that must lie further over its neighbour than LAP_MAX lies this far under it
-OWED: list = []    # (road, x, y, hover, sunk) a body no stock length fits across its width: a patch the land owes
+OWED: list = []    # (road, x, y, hover, sunk) a body no stock length fits across its width: paved with chunks instead
 UNMET: list = []   # (road, x, y, what): a slot the land or a laid piece left no room in, returned, never forced
 
 
@@ -831,7 +831,7 @@ def body_run(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: i
             origin, rot, off, sunk = seen[k]
             # the whole body against the finished land across its own width (the level line is set across the kit's
             # narrower carriageway): a body an edge of which hangs or is buried past its skirt gives way to a shorter
-            # one, and the shortest that still cannot is laid and its spot listed as a patch the land owes
+            # one, and the shortest that still cannot is listed, and its stretch paved with chunks (lay_dry)
             if off > HOVER + 1 or sunk > SINK + 1:
                 if not last:
                     continue
@@ -844,7 +844,8 @@ def body_run(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: i
                 if i - i0 < LANDING_SHIFT and j != i1 - 1 - pull:
                     i += 2
                     break
-                owed.append([rid, round(float(origin[0])), round(float(origin[1])), round(off / UPM, 2), round(sunk / UPM, 2)])
+                owed.append((len(got), i, j, [rid, round(float(origin[0])), round(float(origin[1])), round(off / UPM, 2),
+                                              round(sunk / UPM, 2)]))
             over = 0 if end is None else end - i       # the steps this body lies over the one before it
             low = LAP_SINK if over * STEP > LAP_MAX else 0.0
             got.append(ref(skin["bodies"][b["key"]], b["model"], origin - [0.0, 0.0, low], rot, scale, "road_body", rid, floor=True))
@@ -871,8 +872,17 @@ def lay_dry(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: in
             best = t
         if not best[1] and not best[2]:
             break
-    out.extend(best[0])
-    OWED.extend(best[1])
+    # where no body fits (ground a place keeps lies past the road's edge, and its long skirt would hang over it), the
+    # stretch is paved with the large chunks, which have no skirt
+    piece = {b["model"]: b for b in P["bodies"]}
+
+    def hangs(r: dict) -> bool:        # as the check judges it
+        return misfit(G, piece[r["model"]], np.array([r["x"], r["y"], r["z"]]), (r["rx"], r["ry"], r["rz"]), r["scale"]) > HOVER + 1
+    loose = {n: (i, j, row) for n, i, j, row in best[1] if hangs(best[0][n])}
+    out.extend(r for n, r in enumerate(best[0]) if n not in loose)
+    for i, j, row in loose.values():
+        OWED.append(row)
+        patch(getattr(G, "raw", G), P, skin, rid, spine, i, j, out, faults)
     keys = sorted(skin["chunks"])
     seg = spine[i0:i1]
     sc = np.r_[0, np.cumsum(np.hypot(*np.diff(seg, axis=0).T))]
@@ -1244,10 +1254,16 @@ def common_key(G, P) -> str:
 
 
 def road_key(common: str, rid: str, spine: np.ndarray, row: dict | None, cut: tuple) -> str:
-    """One road's key: the common key, its spine's bytes, its builder row and the junction cut at its two ends."""
+    """One road's key: the common key, its spine's bytes, its builder row, the junction cut at its two ends, its
+    committed level line, and the roads' bed under it and 7 m to each side (`finished`: what its pieces are seated on)."""
     h = hashlib.sha256(common.encode() + rid.encode())
     h.update(np.ascontiguousarray(spine, dtype=np.float64).tobytes())
     h.update(json.dumps([row, list(cut)], sort_keys=True).encode())
+    f = LEVELS / f"p{rid}.json"
+    h.update(f.read_bytes() if f.exists() else b"-")
+    from tools.newworld import roadkit as rk
+    for dx, dy in ((0, 0), (7, 0), (-7, 0), (0, 7), (0, -7)):
+        h.update(np.round(rk.patch_dz(spine[:, 0] + dx * UPM, spine[:, 1] + dy * UPM), 1).tobytes())
     return h.hexdigest()[:24]
 
 

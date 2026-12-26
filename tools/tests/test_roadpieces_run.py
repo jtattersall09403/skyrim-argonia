@@ -76,3 +76,21 @@ def test_the_check_judges_the_pieces_on_the_land_the_bed_leaves(monkeypatch, tmp
     monkeypatch.setattr(rp, "check_faults", lambda G, P, refs: seen.append(G) or [])
     monkeypatch.setattr(rp, "join_faults", lambda G, refs, kit: [])
     assert rp.check(tmp_path) == 0 and seen == [("bed", "raw")]
+
+
+def test_a_stretch_no_body_fits_is_paved_with_chunks(monkeypatch):
+    """Ground a place keeps lies past the road's edge and every body's skirt would hang over it: chunks, which have no
+    skirt, pave that stretch, on the land with one bed on it; a body that hangs nowhere is laid as before."""
+    monkeypatch.setattr(rp, "SLOT", 1e9)
+    monkeypatch.setattr(rp, "OWED", [])
+    spine, out, paved = _run(monkeypatch, 40), [], []
+    monkeypatch.setattr(rp, "body_on", lambda G, b, rid, sp, i, j, scale, L: (np.r_[(sp[i] + sp[j]) / 2, 0.0], (0, 0, 0),
+                                                                              1e3 if i <= 48 and j >= 32 else 0.0, 0.0))
+    monkeypatch.setattr(rp, "misfit", lambda G, b, o, rot, scale: 1e3 if abs(o[0] - 20 * U) <= (b["length"] / 2 + 4) * U else 0.0)
+    monkeypatch.setattr(rp, "patch", lambda G, P, skin, rid, sp, i, j, out, faults: paved.append((G, i, j)))
+
+    class F:
+        raw = "the land without its bed"
+    rp.lay_dry(F(), P, SKIN, "1", spine, 0, len(spine), out, [], {})
+    assert paved and len(paved) == len(rp.OWED) and all(g == F.raw and i <= 48 and j >= 32 for g, i, j in paved)
+    assert len(out) >= 2 and all(abs(r["x"] - 20 * U) > 7 * U for r in out)

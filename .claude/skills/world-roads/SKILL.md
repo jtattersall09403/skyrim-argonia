@@ -74,7 +74,8 @@ line and it is committed with the change, or the pieces lie off the bed cut to t
 further over its neighbour than the others, within what Skyrim's own neighbours show (`LAP_MAX`, `GAP_MAX`). A body in a run too
 short to share out lies 4 units lower than the one it laps, so no two like surfaces share a height. A body is laid only where
 its whole rim, skirt included, has land under it (beside a landing moved onto the bank, up to one bay): zero hanging rim points is
-the check. The land is cut to the level under the carriageway and brought 0.05 m (3.5 units) past the skirt beside it, never
+the check. Where no body fits because ground a place keeps lies past the road's edge (`place_ground.jsonl`), that body's stretch is
+paved with the large chunks, which have no skirt; the kept ground is never raised for a skirt. The land is cut to the level under the carriageway and brought 0.05 m (3.5 units) past the skirt beside it, never
 raised under the water.
 
 **Crossings.** A crossing stands wherever any of nine samples across the body's 6.9 m lies under the water or 1 m under the
@@ -151,7 +152,9 @@ then the bed cut to them, then the pieces laid on the finished ground.
    heights, into `out/newworld/roadkit/ground_patches.jsonl`, never committed. A route's rows go stale with its line and with the
    ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`). Under a built place no bed is
    cut: `newworld/sources/roads/place_ground.jsonl` keeps the ground its things and own land stand on, easing into the bed over
-   three vertices, except within 4 m of a laid road piece. After a new line or a place built beside a road, `patches`, then
+   three vertices, except within 4 m of a laid road piece. Where a route runs through kept ground its committed line stands on
+   that ground plus the lift, at most the limit steep out of it: a line under it buries the pieces (`roadkit check`, "of its top under
+   the land"), and its stations are raised there. After a new line or a place built beside a road, `patches`, then
    `python -m tools.newworld.world.place_ground hold`, and commit its file with the line.
 6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
