@@ -1,22 +1,22 @@
 {
  "place": "ysan",
- "at": "2026-12-26T01:24:11Z",
+ "at": "2026-12-26T02:34:05Z",
  "by": "ysan-drafter",
  "items": {
   "outside": {
    "pct": 90,
    "why": "49 of 52 counted cures done; left, the kit's own three: joints and mat in the head's mouth, the haulway's end short of the pier",
-   "at": "2026-12-26T00:06:57Z"
+   "at": "2026-12-26T02:34:03Z"
   },
   "rooms": {
    "pct": 60,
    "why": "3 of 5 room pictures sound; open faults a player sees, both in ARGYsaHead: slits between the roof slabs of the way in (y43) and slivers of daylight at the open eye (y41); the kit's session has the slits to close",
-   "at": "2026-12-26T01:24:11Z"
+   "at": "2026-12-26T02:34:04Z"
   },
   "furnishing": {
    "pct": 90,
    "why": "6 of 6 furnished spaces done; drowned hall 13% of floor, 39% of walls (bef10f8491)",
-   "at": "2026-12-25T23:57:44Z"
+   "at": "2026-12-26T02:34:05Z"
   },
   "people": {
    "pct": 100,
@@ -86,7 +86,7 @@
   "dressing": {
    "pct": 100,
    "why": "3 of 3 measures over Skyrim's city yard to 100 m2 of the yards: 42.4 things (8.6), 2.1 containers (1.7), 26.2 to take (2.7); every seam dressed",
-   "at": "2026-12-26T00:24:45Z"
+   "at": "2026-12-26T02:34:05Z"
   }
  }
 }
