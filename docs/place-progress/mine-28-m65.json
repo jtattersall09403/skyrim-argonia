@@ -62,10 +62,10 @@
    "since": "2026-12-25T16:10:56Z"
   },
   "build": {
-   "pct": 97,
-   "why": "the mine's walking mesh is one island again; whole check running",
-   "at": "2026-12-26T04:54:47Z",
-   "since": "2026-12-26T04:54:47Z"
+   "pct": 99,
+   "why": "whole check PASS; its last 3 findings cured and checked (two empty barrels, ground dug out under the headframe), the build on the last files running",
+   "at": "2026-12-26T05:51:18Z",
+   "since": "2026-12-26T05:51:18Z"
   },
   "services": {
    "none": true,
@@ -104,6 +104,6 @@
    "since": "2026-12-26T05:11:25Z"
   }
  },
- "at": "2026-12-26T05:11:25Z",
+ "at": "2026-12-26T05:51:18Z",
  "by": "coldbrine"
 }

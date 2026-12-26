@@ -22,7 +22,8 @@ stretches of SPAN squares in Skyrim.esm's Tamriel (5,275 for the teeth, 18,466 f
 CLINGS, 99 in 100 under WORST and CLUNG. With `--shore --write` the run draws every
 stretch over the first marks along a smooth line and does nothing else: the ground beside the water stands at PITCH_SHORE a
 vertex by its distance from the line, the bank brought down to it and the bed beside it up or down. No vertex
-crosses the water, and none within APRON of a kit piece or of our own pieces' feet is touched.
+crosses the water, and none within APRON of a kit piece or of our own pieces' feet is touched, whichever place it belongs to:
+a pit in the neighbour's yard on a shared cell is no shore.
 Each cell goes to the place that writes it already, else to the first place named. A clone with no world reads the land as
 tools.places.kit_land does. Exit 1 while a group of LEFT or more
 or a crest stands, a stretch of shore clear of the pieces is over the second marks and not accepted, or a strip of either kind stands: ours, or the province's own that rows of this tool wore low (take those entries
@@ -126,6 +127,16 @@ def worn(A: np.ndarray, near: np.ndarray, least: np.ndarray | float = DRY) -> np
     return np.minimum(np.floor((C - A) / 8) * 8, 0)           # down, so that a strip at CREST is no crest: under a step below `least`
 
 
+def sharers(places: list[str]) -> dict[str, set]:
+    """{another place: the named places' cells its pieces stand in}: two places may share one cell's ground, written in one's file."""
+    from tools.places.build import jsonl
+    root = ROOT / "newworld" / "places"
+    cells = {c for c, v in patched(places)[1].items() if v[0] in places}
+    got = {f.parents[2].name: {c for r in jsonl(f) if r.get("pos") and (c := (int(r["pos"][0] // 4096), int(r["pos"][1] // 4096))) in cells}
+           for f in sorted(root.glob("*/spaces/exterior/refs.jsonl")) if f.parents[2].name not in places}
+    return {p: on for p, on in got.items() if on}
+
+
 def standing(places: list[str], A: np.ndarray, x0: int, y0: int, spot: np.ndarray) -> np.ndarray:
     """Units from each vertex to the places' own outdoor pieces near `spot` (a rope bridge's end, a tent, a boat), by their
     triangles: the ground at their feet stands as it is. Plants and rocks are not counted; they are seated again."""
@@ -136,7 +147,7 @@ def standing(places: list[str], A: np.ndarray, x0: int, y0: int, spot: np.ndarra
     from tools.places.build import jsonl
     from tools.places.draft.io import catalogue_bases
     from tools.places.look.outline import model_tris
-    rows = [r for p in places for r in jsonl(ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl")
+    rows = [r for p in [*places, *sharers(places)] for r in jsonl(ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl")
             if r.get("pos") and not r.get("removed") and not r.get("kit") and r.get("kind") not in ("plant", "tree", "marker", "light")
             and r.get("layout") != BANKS]
     by, (h, w) = nd.distance_transform_edt(~spot) * STEP, A.shape
@@ -332,7 +343,8 @@ def ground(places: list[str], rocks: bool = True) -> tuple[np.ndarray, np.ndarra
     L = own_land()
     W = None if L else Window(places)            # stops here, before any work, where there is no land to read
     table, geo, pts = load(), {}, []
-    for r in (r for p in places for r in K.rows_of(p)):
+    others = [r for p, on in sharers(places).items() for r in K.rows_of(p) if (int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)) in on]
+    for r in [*(r for p in places for r in K.rows_of(p)), *others]:
         f = K.model_file(r, table)
         if f not in geo:
             geo[f] = K.spread(K.faces(K.once(f)[1])[0].astype("f8"), 1.2)[0]

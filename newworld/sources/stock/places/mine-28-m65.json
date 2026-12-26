@@ -617,6 +617,46 @@
     "fill:words",
     "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
    ]
+  },
+  {
+   "ref": "mine-28-m65.1XKRZ1C64AVZP8Z1QH4QQ8JVJT",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CDF",
+     "count": 3,
+     "why": "salt settled out of the standing brine"
+    }
+   ],
+   "owner_faction": "mine-28-m65.town",
+   "why": "brine off the bucket, let stand till the mud is down: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "mine-28-m65.C3BW2YEWGHZANH2KZ2VWZQX7E6",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CDF",
+     "count": 3,
+     "why": "salt settled out of the standing brine"
+    }
+   ],
+   "owner_faction": "mine-28-m65.town",
+   "why": "brine drawn at dawn, waiting to be carried to the first pan: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [

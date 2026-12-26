@@ -307,3 +307,16 @@ def test_a_bed_drawn_deeper_where_a_bank_already_went_back_under_the_provinces_w
             {"cell": [0, 0], "verts": [[1, 1, -72.0]], "by": "agent", "why": B.DRAWN}]
     assert not L.crossings(rows, lambda x, y: -80.0, lambda x, y: 0.0)       # the kit raised the river's bed to 20
     assert L.crossings(rows, lambda x, y: -20.0, lambda x, y: -1e9) == [] and L.crossings(rows, lambda x, y: 0.0, lambda x, y: 0.0)
+
+
+def test_a_neighbours_pieces_on_a_shared_cell_are_seen(tmp_path, monkeypatch):
+    """Marshgate's file holds the cell Coldbrine's shaft stands in: its pit was drawn as a shore, two metres out from under the headframe."""
+    root = tmp_path / "newworld/places"
+    for p, pos in (("a", [100, 100, 0]), ("b", [200, 4000, 0]), ("c", [9000, 9000, 0])):
+        d = root / p / "spaces/exterior"
+        d.mkdir(parents=True)
+        (d / "refs.jsonl").write_text(json.dumps({"id": p, "base": "x", "pos": pos}) + "\n")
+    (root / "a/land.jsonl").write_text(json.dumps({"cell": [0, 0], "verts": [[1, 1, -8.0]]}) + "\n")
+    for m in (B, L):
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+    assert B.sharers(["a"]) == {"b": {(0, 0)}}
