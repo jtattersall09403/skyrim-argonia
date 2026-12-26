@@ -92,8 +92,8 @@ It is for a place built from a kit of ours. A carried place stays as its maker j
 **The target is the frame rate Jal-Veesa and Helstrom give in the game**; no count is that target. How it is read is `place-walk`'s (Memory and frame rate). Two
 counts stand in for it off the game:
 
-- **The budget**, which `--check` holds and every new place is made inside: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out
-  cards, no lamp that casts a shadow outdoors. It is what those two cost with the room they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)).
+- **The budget**, which `--check` holds and every new place is made inside: 1,750 draws, 920,295 triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out
+  cards, no lamp that casts a shadow outdoors. It is the smaller of what those two leave room for and what Skyrim's own artists put in one view ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)).
 - **Skyrim's heaviest walled city**, which the lane check holds every change to: 2,890 draws, 920,295 triangles and 364 textures in the heaviest view, or in each of the
   three the place's own figure where main is over it already.
 

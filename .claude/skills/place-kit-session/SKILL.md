@@ -27,6 +27,11 @@ Before anything is designed:
      stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
      (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
      its own family.
+   - **Made to its cost the first time.** The brief gives the kit's share of its heaviest view (`docs/cost.md` there: at most 529,000
+     triangles, 404,000 of them buildings, paving and rock and 125,000 wares and furniture) and orders it shared out over the buildings
+     of the massing plan, each one's figure in `order.json`, before the first model. The kit's model writer stops at a model over the
+     limit of its kind, and its export and hand-over stop over the view. A kit found too heavy goes back to its makers; our cut
+     (`place-kit-finish`) is for Gideon, Thorn and Tsonac, made before that limit.
    - **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
      uses it, and this one uses nobody else's.
    - **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
@@ -72,8 +77,8 @@ Two rules hold for every kit, and the kit's own tools stop whatever breaks them.
   relation and chooses each loose thing by its id from the kit's list of held things. When what we can lay changes, write that list
   again: `python -m tools.places.placing held <kit repository>`.
 
-The kit's exporter, room viewer, register check and hand-over refuse a covering laid by hand and a space that stands bare, and the
-intake runs the hand-over's check.
+The kit's exporter, room viewer, register check and hand-over refuse a covering laid by hand, a space that stands bare and a model
+over the cost of its kind, and the intake runs the hand-over's check.
 
 ## What it builds serves the place's programme
 

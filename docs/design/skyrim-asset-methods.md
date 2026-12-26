@@ -76,37 +76,35 @@ included; people do not.
 | Markarth | 930,510 | 3,477 | 1,188 | 356 | 3.3 | 38 | 304, 437 MB |
 | Open Tamriel, middle / nine in ten under / most | 897,690 / 1,383,654 / 2,320,455 | 2,238 / 4,031 / 7,374 | 1,007 / 1,630 / 2,586 | 174 / 273 / 408 | 5.5 / 8.3 | 0 / 9 / 31 | 183 / 288 / 413; 379 / 540 / 728 MB |
 | An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 | 151 / 260 / 445; 211 / 316 / 538 MB |
-| **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** | **under 340, 540 MB** |
-| **of that, the kit's own part** (the rest is dressing and plants) | **1,000,000** | **1,500 before we join them, 750 after** | | | | | **90 textures, 340 MB** |
+| **A kit city of ours, the budget** | **under 979,674** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** | **under 340, 540 MB** |
+| **of that, the kit's own part** (the rest is dressing and plants) | **529,000 in one view** | **1,500 before we join them, 750 after** | | | | | **90 textures, 340 MB** |
 
-### What stands in one view: the bar is Jal-Veesa and Helstrom
+### What stands in one view
 
-Every place of ours runs as well as those two do: 60 frames a second at 1080p on the play machine. Read there by hand on
+The target is the frame rate Jal-Veesa and Helstrom give in the game at 1080p on the play machine, 60 frames a second. Read there by hand on
 2026-12-24, by day, with the frame cap off: a walk through Jal-Veesa took 12.4 ms a frame in the middle, one through
 Helstrom 15.4; 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the busiest thread of the
-processor was 85 to 88 in 100 busy and the graphics card 67 to 68; under Helstrom's great Hist the card was full. So the
-budget is Jal-Veesa's heaviest view with the room those readings leave (draws by the thread, triangles by the card), and
-Helstrom's lamps (61 in one of its views) and leaves as they are. In its heaviest view, with dressing, lamps and the world's own plants counted
-(`python -m tools.kits.view_cost <place>`), a place has at most:
+processor was 85 to 88 in 100 busy and the graphics card 67 to 68; under Helstrom's great Hist the card was full.
 
-| Draws | Triangles | Textures | Lamps | Layers of leaves, cloth and other cut-out cards over the picture | Lamps that cast a shadow outdoors |
-|---|---|---|---|---|---|
-| **1,750, the kit's own 750** | 1.45 M, the kit's own 1.0 M | 330, the kit's own 90 | 60, the kit's own 40 | 90 | none |
+The budget is the count that stands in for it off the game, the smaller of two measures: what those readings leave room for
+(draws, textures, lamps and leaves), and what Skyrim's own artists put in the heaviest view of a walled city (triangles). In its
+heaviest view, with dressing, lamps and the world's own plants counted (`python -m tools.kits.view_cost <place>`), a place has at most:
+
+| | Draws | Triangles | Textures | Lamps | Layers of leaves, cloth and other cut-out cards over the picture | Lamps that cast a shadow outdoors |
+|---|---|---|---|---|---|---|
+| **All in it** | **1,750** | **920,295** | 330 | 60 | 90 | none |
+| The kit's own | 750 | 529,000: buildings, paving and rock 404,000, wares and furniture 125,000 | 90 | 40 | | none |
 
 | Heaviest view, all in it, 2026-12-25 | Draws | Triangles | Lamps | Layers |
 |---|---|---|---|---|
 | Skyrim's five walled cities (without grass and people) | 2,099 to 2,890 | 0.54 to 0.92 M | 20 to 34 | |
+| of these, buildings / dressing / plants | | 180,000 to 404,000 / 32,000 to 125,000 / 70,000 to 162,000 | | |
 | Jal-Veesa | 1,516 | 1.00 M | 12 | 7 |
 | Helstrom | 1,740 | 0.97 M | 40 | 89 |
-| Tsonac | 1,634 | 1.42 M | 29 | 33 |
-| Thorn's near side with Fort Thornmoth, before Thorn's outside | 833 | 0.90 M | 12 | 3 |
-| Ysan | 657 | 0.39 M | 10 | 1 |
-| Gideon, over it in triangles | 1,619 | 2.34 M | 58 | 3 |
 
-Gideon's triangles are in its street blocks (1.59 M of that view), and 82 in 100 of them in parts over 35 cm across, so no
-cut that leaves the look alone brings it inside. At most 0.85 ms a million (the walk of 23 December) puts the excess
-under 0.8 ms. Gideon is the one known exception: it stays as it is until the main update's walk reads it, and its blocks
-are cut then if it runs slower than Helstrom and Jal-Veesa. Every new place is made inside 1.45 M.
+The kit repository counts the kit's own share while a piece is made: the model writer stops at a model over the limit of its kind, and
+neither its export nor its hand-over passes over the view (`docs/cost.md` there, with the limits by kind). Gideon, Thorn and Tsonac were
+made before that limit; what each may have stands in `kits/core/lite/limits.json` there and only falls.
 
 What a lamp costs in milliseconds is not in these readings; the budget is a count, and a place inside it is
 no dearer than the two in any figure but by the room said above.
