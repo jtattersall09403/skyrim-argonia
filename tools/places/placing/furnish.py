@@ -648,7 +648,37 @@ def wares(r: dict, sold: list, named: list) -> list:
     than those (a shelf of pots is still one of pots); on the floor only what is great enough to be sold from it."""
     of = [b for b in sold if b not in named and ("against" not in r["put"] and "corner" not in r["put"] or size(b)[2] >= STOCKED)]
     most = max(OWN, len(named)) if named else len(of)
-    return sorted(of, key=lambda b: number(r["id"], b, "ware"))[:most]
+    return sorted(of, key=lambda b: (not any(one_sort(b, q) for q in named), number(r["id"], b, "ware")))[:most]
+
+
+def one_sort(a: str, b: str) -> bool:
+    """Whether two things are the same sort of ware: the last word each is called by (Leather Boots, Boots)."""
+    def last(k):
+        w = re.findall(r"[a-z]+", str(_called(k)).lower())
+        return w[-1].rstrip("s") if w else k
+    return a == b or last(a) == last(b)
+
+
+def speaks_of(words: str, sold: list) -> int:
+    """How many of a seller's goods a builder's words speak of (spell books: his spell tomes)."""
+    said = {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", words.lower())}
+    return sum(bool(said & {w.rstrip("s") for w in re.findall(r"[a-z]{4,}", _called(b).lower())}) for b in sold)
+
+
+@functools.lru_cache(maxsize=4096)
+def _called(key: str) -> str:
+    from tools.places.draft_bundle import catalogue
+    return (catalogue().get(key) or {}).get("name") or ""
+
+
+def shop_top(rows: list, sold: list, fits: dict, free: list) -> str | None:
+    """Where a seller's own goods lie when no selling place of the room's list takes them: the top that takes most of his kinds,
+    the first of `free` that takes enough of them. `fits`: {a thing or part: how many of his kinds it is deep enough for}."""
+    want = min(OWN, len(sold))
+    if not sold or any(r.get("goods") == "for sale" and fits.get((r.get("put") or {}).get("on"), 0) >= want for r in rows):
+        return None
+    best = next((i for i in free if fits.get(i, 0) >= want), None) or max(free, key=lambda i: fits.get(i, 0), default=None)
+    return best if best and fits.get(best, 0) else None
 
 
 def stood_in_the_way(faults: dict, rows: list) -> dict:
@@ -760,7 +790,8 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
                 his.setdefault(r["id"], []).append(f"{r['id']} told {n + 1}")
             if r.get("goods") == "for sale" and (of := wares(r, furnish.get("sold") or [], [b for q in his.get(r["id"], ()) for b in roles[q]])):
                 given[f"{r['id']} sold"] = roles[f"{r['id']} sold"] = of
-                his.setdefault(r["id"], []).append(f"{r['id']} sold")
+                # what he has himself is what is on show: a word's own lookalike lies there only where he has none of that sort
+                his[r["id"]] = [f"{r['id']} sold", *(q for q in his.get(r["id"], ()) if not any(one_sort(b, w) for b in of for w in roles[q]))]
             if none:
                 odd.append(f"{r['id']}: no held piece for {', '.join(none)}: make it or say another thing")
     for r in furnish["things"]:       # a list of two great jars sets out no stall: smaller ones of their sort stand between
@@ -803,7 +834,24 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
             laid.add(i)
     unsaid = [dict(id=f"{i}-goods", role="goods", put={"on": i}, goods="household", amount="few", why="what its people leave about")
               for i, t in room.things.items() if t.piece["kind"] == "table" and t.piece["tops"] and i not in said | empty | laid]      # no table in a lived-in room is bare
+    wares_ = furnish.get("sold") or []
+    deep_in = {i: depth(i) for i, t in room.things.items() if t.piece.get("tops") and t.piece["kind"] in ("table", "shelf")}
+    deep_in |= {i: min((q.get("extent") or q["size"])[:2]) for i, q in room.parts.items() if q.get("extent") or q.get("size")}
+    fits = {i: sum(min(size(b)[:2]) < d - 0.02 for b in wares_) for i, d in deep_in.items()}
+    loose_rows = [r for r in [*furnish["things"], *unsaid] if r.get("role") == "goods" and (r.get("more") or r in unsaid)]
+    # of what nobody spoke for first; else a household top of his own words, which then has his goods beside what the words say
+    spoken = [r for r in furnish["things"] if r.get("role") == "goods" and r.get("goods") in ("household", "papers") and not r.get("more")]
+    if at := next(filter(None, (shop_top(furnish["things"], wares_, fits, [i for r in sorted(of, key=lambda r: -speaks_of(r.get("why") or "", wares_)) if (i := (r.get("put") or {}).get("on")) in room.things and i not in empty | laid]) for of in (loose_rows, spoken))), None):
+        shop_row = dict(next(r for r in [*loose_rows, *spoken] if r["put"].get("on") == at), goods="for sale", amount="full")
+        shop_row["why"] = shop_row.get("why") or "what is sold here"
+        given[f"{shop_row['id']} sold"] = roles[f"{shop_row['id']} sold"] = wares(shop_row, wares_, [])
+        shapes[f"{shop_row['id']} sold"] = bases_of(roles, [f"{shop_row['id']} sold"])
+        his[shop_row["id"]] = [f"{shop_row['id']} sold", *his.get(shop_row["id"], ())]
+    else:
+        shop_row = {}
     for r in [*furnish["things"], *unsaid]:
+        if r.get("id") == shop_row.get("id"):
+            r = shop_row
         if r.get("role") != "goods" or (r.get("put") or {}).get("on") in laid:
             continue
         w = r.get("put") or {}
@@ -832,6 +880,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         def with_his(of, deep=None, low=0.0):
             """Kinds of things with what his words name first, and fewer of the general kind beside them."""
             first = [q for q in mine if any((deep is None or min(size(b)[:2]) < deep - 0.02) and size(b)[2] >= low for b in shapes[q])]
+            own_kinds = sum((deep is None or min(size(b)[:2]) < deep - 0.02) and size(b)[2] >= low for q in first if q.endswith(" sold") for b in shapes[q])
+            if own_kinds >= OWN:        # a seller with goods of his own sets out those, and nothing of anybody's
+                return first
             return [*first, *(of or [])[:max(1, 3 - len(first))]] if first else of
         if run is not None:
             of = own or (pick(kind, "wall") if run.piece["kind"] == "hung" else with_his(pick(kind, "floor"), low=STANDS))

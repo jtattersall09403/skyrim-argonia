@@ -56,6 +56,8 @@ the machine's admission tool.
         the lamps a run laid that put more lights on a spot than Skyrim's rooms have (lamps.py)
     python -m tools.places.placing stall <place> <ref id> --person <seller> [--write "<why>"]
         a stall its city built whole, stocked from its seller's own list on its own boards (stall.py)
+    python -m tools.places.placing wares <place> [--rooms A,B] [--write]
+        the shops where nothing their seller sells lies on show, and his goods set out on their best top (wares.py)
     python -m tools.places.placing stills <city> <place> --kit <kit checkout> [--rooms A,B] | --hang A,B
         a kit's rooms drawn with their real pieces while the kit is still in the making, changing no place (kit_stills.py)
     python -m tools.places.placing held <kit repository>
@@ -74,7 +76,7 @@ HEAVY = Path.home() / ".argonia" / "bin" / "heavy"
 
 
 # the verbs that do their own work in this process: each held 0.6 to 1.3 GB at a city (its own measured charge says how much)
-HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "cell")
+HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "walled", "wares", "cell")
 
 
 def _opt(rest: list, name: str, many: bool = False):
@@ -84,7 +86,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "carried", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "walled", "books", "stills", "held", "stretches", "bare", "same-rooms"):
+                                   "streets", "stall", "wares", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "borne", "walled", "books", "stills", "held", "stretches", "bare", "same-rooms"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -126,6 +128,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "books":
         from . import booked
         return booked.main(argv[1:])
+    if argv[0] == "wares":
+        from . import wares
+        return wares.main(argv[1:])
     if argv[0] == "walled":
         from . import walled
         return walled.main(argv[1:])
