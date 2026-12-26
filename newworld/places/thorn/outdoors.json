@@ -1,0 +1,763 @@
+{
+ "defaults": {
+  "palette": "saltrice port",
+  "growth": {
+   "climb": 0.6,
+   "foot": 0.95,
+   "trees": 1.0,
+   "why": "Thorn stands in the wet of the delta: every joint where a wall meets the paving grows something, and only gates and doorsteps are weeded"
+  }
+ },
+ "spaces": [
+  {
+   "zones": [
+    "ClaimsStair"
+   ],
+   "why": "the broad stair from the market up to the hearing court: people with a claim to make wait along its walls",
+   "sets": [
+    "petitioners' bench",
+    "planted pots",
+    "votive corner",
+    "planted trough",
+    "clay urns",
+    "two jars and a bench",
+    "planted pots",
+    "pilgrims' bench"
+   ]
+  },
+  {
+   "zones": [
+    "Hearing"
+   ],
+   "why": "the Vicecanons hear claims in the open here, and the clerks and those waiting sit round it",
+   "sets": [
+    "clerk's table",
+    "petitioners' bench",
+    "clerks' bench",
+    "planted trough",
+    "planted pots",
+    "clay urns"
+   ]
+  },
+  {
+   "zones": [
+    "Market"
+   ],
+   "why": "the city's market: each front spills onto the paving and the middle stays open",
+   "sets": [
+    "shoppers' bench",
+    "unpacked crates",
+    "barrow",
+    "counted goods"
+   ]
+  },
+  {
+   "zones": [
+    "Cistern"
+   ],
+   "why": "the ward draws its water here, and washes with what runs over",
+   "sets": [
+    "washing place",
+    "jars in the shade",
+    "household wash",
+    "rain cask",
+    "waiting bench",
+    "tub garden"
+   ]
+  },
+  {
+   "zones": [
+    "NineCourt"
+   ],
+   "why": "the small court before the chapel of the Nine, tended by its last priest",
+   "sets": [
+    "pilgrims' bench",
+    "votive corner",
+    "planted pots",
+    "herb baskets",
+    "wine come in",
+    "broom at the door",
+    "planted trough"
+   ]
+  },
+  {
+   "zones": [
+    "SmithYard"
+   ],
+   "why": "the West Forge's own yard",
+   "sets": [
+    "smith's yard goods",
+    "coal bay",
+    "grinding",
+    "slag tubs",
+    "smith's waiting bench",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "ShrineCourt"
+   ],
+   "why": "three shrines share this court, Dunmer and Argonian side by side",
+   "sets": [
+    "temple jars",
+    "votive corner",
+    "pilgrims' bench",
+    "clay urns",
+    "planted pots",
+    "two jars and a bench",
+    "planted trough"
+   ]
+  },
+  {
+   "zones": [
+    "WeighYard"
+   ],
+   "why": "saltrice is weighed and counted here before it goes to the ships",
+   "sets": [
+    "grain sacks",
+    "counted goods",
+    "hand cart",
+    "carter's things",
+    "carters' bench",
+    "cart stood by"
+   ]
+  },
+  {
+   "zones": [
+    "FortRoad"
+   ],
+   "why": "the road out to Fort Thornmoth, along the inside of the wall: the watch's traffic and the carts that feed it",
+   "sets": [
+    "watch's stores",
+    "fire buckets",
+    "cart stood by",
+    "feed",
+    "watch's bench",
+    "wood store",
+    "casks",
+    "barrow"
+   ]
+  },
+  {
+   "zones": [
+    "Coldbrine"
+   ],
+   "why": "the gate for the mine road: salt carts are stopped and searched here",
+   "sets": [
+    "watch's bench",
+    "fire buckets",
+    "cart mending",
+    "counted goods",
+    "feed",
+    "carter's things",
+    "casks",
+    "sweeper's corner"
+   ]
+  },
+  {
+   "zones": [
+    "WaterGate"
+   ],
+   "why": "the small gate to the canal stair",
+   "sets": [
+    "fire buckets",
+    "traps and rope",
+    "watch's stores"
+   ]
+  },
+  {
+   "zones": [
+    "GrainBend"
+   ],
+   "why": "the lane from the weigh yard to the granary",
+   "sets": [
+    "grain sacks",
+    "barrow",
+    "empty crates",
+    "rain cask",
+    "seed sorting"
+   ]
+  },
+  {
+   "zones": [
+    "GableRow"
+   ],
+   "why": "the row of old Dunmer gables: households who live on the street",
+   "sets": [
+    "front bench",
+    "planted pots",
+    "water cask",
+    "split logs",
+    "household wash",
+    "broom at the door",
+    "spinning at the door"
+   ]
+  },
+  {
+   "zones": [
+    "TollArch"
+   ],
+   "why": "carts wait at the arch for the toll clerk",
+   "sets": [
+    "clerk's table",
+    "carters' bench",
+    "counted goods",
+    "cargo",
+    "sweeper's corner"
+   ]
+  },
+  {
+   "zones": [
+    "BarrackWalk"
+   ],
+   "why": "the watch live and drill along here",
+   "sets": [
+    "watch's bench",
+    "practice post",
+    "fire buckets",
+    "archery butts",
+    "watch's stores",
+    "washing place",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "ForgePass"
+   ],
+   "why": "the short way behind the forge",
+   "sets": [
+    "coal bay",
+    "slag tubs",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "NineWay"
+   ],
+   "why": "the lane up to the chapel, with poor lodgings on it",
+   "sets": [
+    "tub garden",
+    "household wash",
+    "rain cask",
+    "wall bench",
+    "broom at the door",
+    "herb racks",
+    "pots by the door",
+    "split logs"
+   ]
+  },
+  {
+   "zones": [
+    "Petitioners"
+   ],
+   "why": "scriveners sit along this street and write claims for those who cannot",
+   "sets": [
+    "clerk's table",
+    "petitioners' bench",
+    "readers' bench",
+    "clerks' bench",
+    "planted pots",
+    "jars by the wall",
+    "planted trough"
+   ]
+  },
+  {
+   "zones": [
+    "WestRim"
+   ],
+   "why": "the long lane under the west wall: gardens in tubs, wood and washing",
+   "sets": [
+    "tub garden",
+    "wood store",
+    "cloth drying",
+    "sawing",
+    "rain cask",
+    "split logs",
+    "wall bench",
+    "jars in the shade",
+    "sweeper's corner",
+    "household wash"
+   ]
+  },
+  {
+   "zones": [
+    "RopeLane"
+   ],
+   "why": "rope is made and stored here for the ships",
+   "sets": [
+    "traps and rope",
+    "basket work",
+    "nets on a rack",
+    "casks",
+    "wall bench"
+   ]
+  },
+  {
+   "zones": [
+    "StepsWest"
+   ],
+   "why": "the west steps between the houses",
+   "sets": [
+    "pots by the door",
+    "planted pots",
+    "jars by the wall",
+    "front bench"
+   ]
+  },
+  {
+   "zones": [
+    "CourtWest"
+   ],
+   "why": "the lane west of the hearing court, kept neat by the clerks",
+   "sets": [
+    "planted trough",
+    "readers' bench",
+    "clay urns",
+    "clerks' bench"
+   ]
+  },
+  {
+   "zones": [
+    "Votive"
+   ],
+   "why": "the street of votive sellers below the temple",
+   "sets": [
+    "votive corner",
+    "temple jars",
+    "herb baskets",
+    "pilgrims' bench",
+    "hung herbs",
+    "clay urns",
+    "jars by the wall"
+   ]
+  },
+  {
+   "zones": [
+    "StepsEast"
+   ],
+   "why": "the east steps, where cooked food is carried up from the docks",
+   "sets": [
+    "kitchen door",
+    "water cask",
+    "planted pots"
+   ]
+  },
+  {
+   "zones": [
+    "CourtEast"
+   ],
+   "why": "the narrow lane east of the hearing court",
+   "sets": [
+    "planted trough",
+    "two jars and a bench",
+    "clay urns"
+   ]
+  },
+  {
+   "zones": [
+    "TempleWalk"
+   ],
+   "why": "the walk before Saint Roris, swept each morning by the faithful",
+   "sets": [
+    "temple jars",
+    "planted trough",
+    "pilgrims' bench",
+    "votive corner",
+    "clay urns",
+    "two jars and a bench"
+   ]
+  },
+  {
+   "zones": [
+    "BlueArcade"
+   ],
+   "why": "the blue tiled arcade: merchants' counting rooms open on it",
+   "sets": [
+    "readers' bench",
+    "planted trough",
+    "counted goods",
+    "wine come in",
+    "jars in the shade",
+    "unpacked crates",
+    "shoppers' bench"
+   ]
+  },
+  {
+   "zones": [
+    "RecordLane"
+   ],
+   "why": "the lane to the record house",
+   "sets": [
+    "clerks' bench",
+    "jars by the wall",
+    "broom at the door"
+   ]
+  },
+  {
+   "zones": [
+    "SaltCourt"
+   ],
+   "why": "salt is broken, sacked and sold here",
+   "sets": [
+    "counted goods",
+    "hand cart",
+    "grain sacks",
+    "casks",
+    "waiting bench",
+    "empty crates",
+    "brine casks"
+   ]
+  },
+  {
+   "zones": [
+    "RushWalk"
+   ],
+   "why": "rush weavers work outside their doors for the light",
+   "sets": [
+    "basket work",
+    "hide frame",
+    "cloth drying",
+    "front bench",
+    "spinning at the door"
+   ]
+  },
+  {
+   "zones": [
+    "MillAlley"
+   ],
+   "why": "the alley behind the mill",
+   "sets": [
+    "grain sacks",
+    "barrow",
+    "seed sorting"
+   ]
+  },
+  {
+   "zones": [
+    "DockLane"
+   ],
+   "why": "the lane down to the docks: chandlers and fish on the way up",
+   "sets": [
+    "brine casks",
+    "fish frame",
+    "empty casks",
+    "traps and rope",
+    "hand cart",
+    "waiting bench",
+    "drinkers' bench"
+   ]
+  },
+  {
+   "zones": [
+    "DryingLane"
+   ],
+   "why": "fish and cloth hang here out of the wind",
+   "sets": [
+    "fish frame",
+    "drying net",
+    "cloth drying"
+   ]
+  },
+  {
+   "zones": [
+    "Arrival"
+   ],
+   "why": "the ferry lands here, and people wait for it with their goods",
+   "sets": [
+    "waiting bench",
+    "cargo",
+    "traps and rope",
+    "two jars and a bench",
+    "brine casks",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "ShipQuay"
+   ],
+   "why": "the deep quay: cargo waits here for the ship masters",
+   "sets": [
+    "cargo",
+    "empty casks",
+    "counted goods",
+    "nets on a rack",
+    "hand cart",
+    "net mending"
+   ]
+  },
+  {
+   "zones": [
+    "HideYard"
+   ],
+   "why": "skins are scraped, tanned and stretched here",
+   "sets": [
+    "hide frame",
+    "dye tubs",
+    "rain cask",
+    "wood store",
+    "slag tubs"
+   ]
+  },
+  {
+   "zones": [
+    "WestPost"
+   ],
+   "why": "the watch's post on the west wall",
+   "sets": [
+    "fire buckets",
+    "watch's bench",
+    "watch's stores"
+   ]
+  },
+  {
+   "zones": [
+    "UpperPass"
+   ],
+   "why": "the upper passage between two house backs",
+   "sets": [
+    "tub garden",
+    "split logs",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "PalaceReturn"
+   ],
+   "why": "the servants' way round the palace",
+   "sets": [
+    "kitchen door",
+    "wine come in",
+    "sweeper's corner"
+   ]
+  },
+  {
+   "zones": [
+    "CrownLane"
+   ],
+   "why": "the lane under the palace wall",
+   "sets": [
+    "planted trough",
+    "clay urns",
+    "planted pots",
+    "readers' bench"
+   ]
+  },
+  {
+   "zones": [
+    "EastWalk"
+   ],
+   "why": "a few steps of walk above the canal",
+   "sets": [
+    "planted pots",
+    "jars by the wall"
+   ]
+  },
+  {
+   "zones": [
+    "LowerRim"
+   ],
+   "why": "the low walk along the wall's foot",
+   "sets": [
+    "drain digger's things",
+    "rain cask",
+    "wood store"
+   ]
+  },
+  {
+   "zones": [
+    "PuntLane"
+   ],
+   "why": "punts are drawn up and mended here",
+   "sets": [
+    "traps and rope",
+    "sawing",
+    "drying net",
+    "empty casks"
+   ]
+  },
+  {
+   "zones": [
+    "YardCut"
+   ],
+   "why": "the cut through to the grain yard",
+   "sets": [
+    "barrow",
+    "empty crates"
+   ]
+  },
+  {
+   "zones": [
+    "SaltSteps"
+   ],
+   "why": "the steps from the salt court to the water",
+   "sets": [
+    "brine casks",
+    "hand cart",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "WagonRest"
+   ],
+   "why": "wagons stand here overnight",
+   "sets": [
+    "carter's things",
+    "cart mending",
+    "feed"
+   ]
+  },
+  {
+   "zones": [
+    "OldMill"
+   ],
+   "why": "the old mill's own lane",
+   "sets": [
+    "grain sacks",
+    "sawing",
+    "barrow"
+   ]
+  },
+  {
+   "zones": [
+    "LowerPass"
+   ],
+   "why": "the lower passage to the canal",
+   "sets": [
+    "household wash",
+    "jars in the shade",
+    "rain cask"
+   ]
+  },
+  {
+   "zones": [
+    "ReedEnd"
+   ],
+   "why": "the lane's end in the reeds, where the poor cut and weave",
+   "sets": [
+    "basket work",
+    "fish frame",
+    "split logs"
+   ]
+  },
+  {
+   "zones": [
+    "DockSteps"
+   ],
+   "why": "the steps down to the dock",
+   "sets": [
+    "traps and rope",
+    "empty casks",
+    "brine casks"
+   ]
+  },
+  {
+   "zones": [
+    "Bridge"
+   ],
+   "why": "the long bridge to the fort side: only what the watch and the fishers set by its rails stands here",
+   "sets": [
+    "drying net",
+    "traps and rope",
+    "fire buckets",
+    "net mending",
+    "fish frame",
+    "casks"
+   ]
+  },
+  {
+   "zones": [
+    "GrainYard"
+   ],
+   "why": "the guild granary's yard",
+   "sets": [
+    "grain sacks",
+    "cart stood by",
+    "empty crates",
+    "feed",
+    "carters' bench",
+    "barrow",
+    "seed sorting"
+   ]
+  },
+  {
+   "zones": [
+    "StoneQuay"
+   ],
+   "why": "the market quay: stone, timber and jars come ashore here",
+   "sets": [
+    "cargo",
+    "pots for sale",
+    "sawing",
+    "hand cart",
+    "empty crates",
+    "waiting bench",
+    "unpacked crates",
+    "counted goods",
+    "drinkers' bench",
+    "carter's things"
+   ]
+  },
+  {
+   "zones": [
+    "QuestBerth"
+   ],
+   "why": "the berth of the ship hired for the south",
+   "sets": [
+    "cargo",
+    "casks",
+    "traps and rope"
+   ]
+  },
+  {
+   "zones": [
+    "SaltriceQueenDeck"
+   ],
+   "why": "the deck of the Saltrice Queen, loaded for the south",
+   "sets": [
+    "cargo",
+    "casks",
+    "traps and rope",
+    "empty crates"
+   ]
+  },
+  {
+   "zones": [
+    "PublicBerth"
+   ],
+   "why": "anyone may tie up here",
+   "sets": [
+    "drying net",
+    "empty casks",
+    "waiting bench"
+   ]
+  },
+  {
+   "zones": [
+    "field-hist"
+   ],
+   "why": "the ground round the Hist, left to it",
+   "sets": [
+    "votive corner",
+    "jars in the shade"
+   ]
+  },
+  {
+   "zones": [
+    "FieldShelter"
+   ],
+   "why": "the shelter in the rice fields",
+   "sets": [
+    "feed",
+    "hand cart",
+    "seed sorting",
+    "water cask"
+   ]
+  }
+ ]
+}
