@@ -79,3 +79,28 @@ def test_an_upper_floor_nothing_stands_on_is_counted_while_the_room_is_unfurnish
     assert seen["n"] == 2
     density.of_rows([lamp, door, bed], {})
     assert seen["n"] == 0
+
+
+def test_a_room_bears_what_was_read_of_it_and_when_and_a_kind_once_settled_stands(tmp_path, monkeypatch):
+    import json
+    import os
+    monkeypatch.setattr(density.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(density, "ROOT", tmp_path)
+    rows = tmp_path / "newworld/places/p/spaces/Cellar/refs.jsonl"
+    rows.parent.mkdir(parents=True)
+    rows.write_text("{}\n")
+    f = tmp_path / ".argonia/state/furnish-density-p.json"
+    f.parent.mkdir(parents=True)
+    read = {"floor_bare": 0.8, "wall_used": 0.9, "furniture_10m2": 1, "small_10m2": 1}
+    f.write_text(json.dumps({"Old": {**read, "like": "home"}}))
+    os.utime(f, (1000, 1000))
+    taken = tmp_path / ".argonia/scratch/furnish/p/Cellar/taken.json"
+    taken.parent.mkdir(parents=True)
+    taken.write_text('{"like": "store or works"}')
+    os.utime(taken, (2000, 2000))
+    density.keep("p", {"Cellar": dict(read)}, {"Cellar": "cellar"})
+    got = json.loads(f.read_text())
+    assert got["Old"]["read"] == 1000 and "key" not in got["Old"]          # a room not read now keeps its own hour
+    assert got["Cellar"]["key"] == density.refs_key("p", "Cellar") and got["Cellar"]["read"] > 2000
+    density.keep("p", {"Cellar": dict(read)}, {})
+    assert json.loads(f.read_text())["Cellar"]["like"] == "cellar"         # and not what an older run of it took

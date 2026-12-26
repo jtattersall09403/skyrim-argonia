@@ -231,7 +231,10 @@ The place's agent states how far each item stands at the start of its work, ever
 moved or not, and at hand-over. Each figure is the measured share done of that item's own count (rooms at Skyrim's
 fullness of all rooms, people with their talk of all people), read at that moment and with the count in its reason:
 `python3 tooling/place_progress.py set <place> outside=85 "<why, in one line>" talk=none "<why>" --by "<agent>"`
-(`none`: the place has no such thing; `done`: finished). The items make two figures, each a chart of the owner's:
+(`none`: the place has no such thing; `done`: finished). Name every item still short of its bar each time, for each is shown to the
+owner with its own hour, and say of it only what you measured in this sitting: words copied out of a file or an older report are the old
+figure. Where `furnishing` is stated the command first reads against Skyrim's the rooms that changed since they were last read (seconds
+a room, nothing is placed), and a room still short holds the figure under 90: furnish it, never state over it. The items make two figures, each a chart of the owner's:
 
 | Figure | Items | Bar |
 |---|---|---|

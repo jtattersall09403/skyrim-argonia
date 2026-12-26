@@ -61,6 +61,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import hashlib
 import json
 import os
 import re
@@ -226,6 +227,10 @@ def stated(place: str, roots: list[Path], more: list[dict] = ()) -> dict:
         for d in every:
             if k in (d.get("items") or {}):
                 said.setdefault(ledgers.said(d["items"][k]), []).append(d["items"][k])
+        # what a copy with no hour of its own says is as old as anybody can tell: it never goes over what was said again after it. (The first
+        # copy to say it may be gone with its worktree: Hist-Deek Fen's streets fell from 100 to an old 0 when one was cleared away.)
+        dated = max((v.get("at", "") for vs in said.values() for v in vs if v.get("since")), default="")
+        said = {w: vs for w, vs in said.items() if any(v.get("since") for v in vs) or min(v.get("at", "") for v in vs) > dated} or said
         # an hour of its own (`since`) is when it was measured; a copy without one said it when the first copy did
         first = {w: max((v["since"] for v in vs if v.get("since")), default="") or min(v.get("at", "") for v in vs) for w, vs in said.items()}
         w = max(said, key=lambda w: (first[w], max(v.get("at", "") for v in said[w])))
@@ -326,6 +331,12 @@ def quiet(r: dict, now: float) -> bool:
     its = plain(r["items"])
     short = any(v is None or v != "none" and v < BAR[k] for k, v in its.items() if k not in MEASURED)
     return short and not (r.get("stated_at") and ts(r["stated_at"]) >= now - STATE_S)
+
+
+def behind_items(its: dict) -> list[str]:
+    """The items short of their bar whose figure was given over STATE_S before the place's newest: a line whose hour is old beside new ones."""
+    new = max((v["at"] for v in its.values() if v.get("at")), default=None)
+    return [k for k, v in its.items() if k in GROUP and k not in MEASURED and v.get("at") and not v.get("none") and (v.get("pct") or 0) < BAR[k] and ts(v["at"]) < ts(new) - STATE_S]
 
 
 def silent(got: list[dict], known: list[dict], now: float) -> list[str]:
@@ -485,13 +496,15 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None,
     kit, held, not_begun = kit_side(p), game(p), not begun(p["id"], roots)
     own = last_count(stated(p["id"], roots, [*branches.values(), *before]), p["id"])
     faults = rooms_at_fault(p["id"], since=ledgers.since((own.get("items") or {}).get("furnishing") or {}))
-    items = items_of(own, kit, held, not_begun, faults)
+    table = STATE / f"furnish-density-{p['id']}.json"
+    read_at = iso(table.stat().st_mtime) if table.exists() else ""
+    items = items_of(own, kit, held, not_begun, faults, read_at)
     pushed = max((v["pushed"] for v in kit.values()), default=None)
     got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "as_is": bool(p.get("as_is")), "items": items, **figures(plain(items)),
            "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed,
            "on_main": None, "ahead": {}}
     if MAIN in branches:
-        base = items_of(branches[MAIN], kit, held, not_begun, faults)
+        base = items_of(branches[MAIN], kit, held, not_begun, faults, read_at)
         got["on_main"], got["main_items"] = figures(plain(base)), plain(base)
         for g in GROUPS:
             if got["on_main"][g] == got[g]:
@@ -527,6 +540,46 @@ def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None, sin
     return out
 
 
+def rooms_owed(place: str, root: Path, table: dict, read_at: float) -> list[str]:
+    """The rooms of this copy whose figures in the density table are of other rows than stand here now: those this copy changed itself, and
+    those main changed after they were read. A copy behind main, or one beside the lane that is changing a room, never reads it over."""
+    folder, out = f"newworld/places/{place}/spaces", []
+    base = (git(root, "merge-base", "HEAD", MAIN) or "").strip()
+    mine = set((git(root, "diff", "--name-only", base, "--", folder) or "").split()) if base else set()
+    behind = set((git(root, "diff", "--name-only", MAIN, "--", folder) or "").split()) - mine
+    for f in sorted((root / folder).glob("*/refs.jsonl")):
+        room, at = f.parent.name, f"{folder}/{f.parent.name}/refs.jsonl"
+        was = table.get(room)
+        if room == "exterior" or at in behind or was and was.get("key") == hashlib.sha1(f.read_bytes()).hexdigest()[:16]:
+            continue
+        if was is None or at in mine or float(git(root, "log", "-1", "--format=%ct", MAIN, "--", at) or 0) > was.get("read", read_at):
+            out.append(room)
+    return out
+
+
+def recount(place: str, root: Path = ROOT, state: Path | None = None) -> str:
+    """The density table brought to the rooms as they stand, as `furnishing` is stated: the rooms that changed are read again (seconds each,
+    nothing is placed), and a table whose rooms all stand is marked read now."""
+    f, py = (state or STATE) / f"furnish-density-{place}.json", Path.home() / ".argonia/venv/bin/python"
+    heavy = Path.home() / ".argonia/bin/heavy"
+    try:
+        table, at = json.loads(f.read_text()), f.stat().st_mtime
+    except (OSError, ValueError):
+        table, at = {}, 0.0
+    owed = rooms_owed(place, root, table, at)
+    if owed:
+        if not py.exists() or not heavy.exists():
+            return f"{len(owed)} rooms changed since they were read against Skyrim's; this machine cannot read them"
+        r = subprocess.run([str(heavy), str(py), "-m", "tools.places.placing.density", place, "--rooms", ",".join(owed)], cwd=root, capture_output=True, text=True)
+        if r.returncode not in (0, 1) or "Furnished:" not in r.stdout:
+            return f"the rooms could not be read against Skyrim's: {(r.stderr.strip().splitlines() or ['no word'])[-1][:200]}"
+    elif not table:
+        return ""
+    os.utime(f)
+    n = counts(place, root, state)["rooms"]
+    return f"{n[0]} of {n[1]} rooms as full as Skyrim's of their kind, {len(owed)} of them read again"
+
+
 def counts(place: str, root: Path = ROOT, state: Path | None = None, mains: list[str] | None = None) -> dict:
     """{rooms: [as full as Skyrim's of their kind, of how many measured, when], main: the checks' findings on main, walk: the
     walk's faults still open}, each only where a file gives it."""
@@ -550,8 +603,13 @@ def counts(place: str, root: Path = ROOT, state: Path | None = None, mains: list
     return out
 
 
-def live_words(n: dict, was: dict) -> dict[str, list[str]]:
-    """The counts in words, by the figure they stand under; `was` is the row of some hours before."""
+def live_words(n: dict, was: dict, furnishing: dict | None = None) -> dict[str, list[str]]:
+    """The counts in words, by the figure they stand under; `was` is the row of some hours before. The rooms' count stands only beside the
+    figure it goes with: one read before `furnishing` was measured says how the rooms were before it, and one more than STATE_S behind its
+    last statement is not the place's newest, so neither is shown."""
+    f = furnishing or {}
+    if "rooms" in n and f.get("at") and not (n["rooms"][2] >= ledgers.since(f) and ts(n["rooms"][2]) >= ts(f["at"]) - STATE_S):
+        n = {k: v for k, v in n.items() if k != "rooms"}
     out: dict[str, list[str]] = {g: [] for g in GROUPS}
     if "rooms" in n:
         ok, of, at = n["rooms"]
@@ -565,14 +623,16 @@ def live_words(n: dict, was: dict) -> dict[str, list[str]]:
     return out
 
 
-def items_of(own: dict, kit: dict, held: dict, not_begun: bool, faults: dict[str, str] | None = None) -> dict:
+def items_of(own: dict, kit: dict, held: dict, not_begun: bool, faults: dict[str, str] | None = None, read_at: str = "") -> dict:
     items = {}
     for k in GROUP:
         s = (own.get("items") or {}).get(k)
         if k in MEASURED:
             items[k] = held[k]
         elif s:
-            items[k] = {x: s[x] for x in ("pct", "none", "why", "from", "at") if x in s}
+            items[k] = {x: s[x] for x in ("pct", "none", "why", "from", "at", "since") if x in s}
+            if re.fullmatch(r"[a-z]+=\w+", s.get("why", "")):       # the next item's figure taken for this one's reason, by the old command
+                items[k]["why"] = "its agent gave no reason"
         elif k in kit:
             items[k] = {x: kit[k][x] for x in ("pct", "why", "at")}
         else:
@@ -582,6 +642,8 @@ def items_of(own: dict, kit: dict, held: dict, not_begun: bool, faults: dict[str
         some = ", ".join(f"{n} ({w})" for n, w in list(faults.items())[:4]) + (" ..." if len(faults) > 4 else "")
         f["why"] = f"stated {f['pct']}, held under 90: {len(faults)} room{'s' * (len(faults) > 1)} at fault: {some}. {f.get('why', '')}".strip()
         f["pct"] = HELD
+        if read_at > f.get("at", ""):          # what holds it was read then
+            f["at"] = f["since"] = read_at
     if not_begun:
         for k in OWN_FILES:
             if items[k].get("pct") is None and not items[k].get("none"):
@@ -705,10 +767,11 @@ def board(got: list[dict], rows: list[dict], now: float) -> dict:
             if a and a.get("said") and x.get("said", "") > a["said"]:
                 q["s"] = 1
         was = next((x for x in reversed(mine) if x.get("n") and ts(x["at"]) <= now - COUNT_BACK_S), next((x for x in mine if x.get("n")), {}))
-        out.append({"id": r["id"], "name": r["name"], "live": live_words(r.get("n") or {}, was), "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
+        out.append({"id": r["id"], "name": r["name"], "live": live_words(r.get("n") or {}, was, r["items"]["furnishing"]), "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
                     "said": r.get("stated_at"), "quiet": quiet(r, now) and not r.get("as_is"), "as_is": bool(r.get("as_is")),
                     "points": thin(pts),
-                    "why": [r["items"][k].get("why", "") for k in keys]})
+                    "why": [r["items"][k].get("why", "") for k in keys], "at": [r["items"][k].get("at") for k in keys],
+                    "since": [r["items"][k].get("since") for k in keys]})
     return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
             "items": [{"key": k, "label": n, "group": g} for k, n, g in ITEMS], "places": out}
 
@@ -857,7 +920,11 @@ def main(argv=None) -> int:
     if a.verb == "set":
         if len(a.rest) < 3 or not a.by:
             ap.error('set <place> <item>=<per cent|done|none> "<why>" ... --by "<agent>"')
-        set_items(a.rest[0], a.rest[1:], a.by, a.src, now, measured=a.measured)
+        if any(w.startswith("furnishing=") for w in a.rest) and (said := recount(a.rest[0])):
+            print(said)
+        left = behind_items(set_items(a.rest[0], a.rest[1:], a.by, a.src, now, measured=a.measured)["items"])
+        if left:
+            print(f"short of the bar and not stated in this half hour, so the chart shows their old hour: {', '.join(left)}: measure and state each")
         print(f"docs/place-progress/{a.rest[0]}.json written; the chart reads it from this worktree at once; commit it with your work")
         return 0
     if a.verb == "settle":

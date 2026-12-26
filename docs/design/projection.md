@@ -131,7 +131,9 @@ and commit `docs/projection-history.jsonl`. `--dry-run` prints the counts and wr
 The first two charts of the page, each one line a place, time across, per cent up. The first is the built place alone
 (buildings outside and inside, furnishing and dressing), with its line at 90. The second is everything else a place needs, from
 people and dialogue to the play machine, with its line at 100. A tap on a line, a point or a place's button pins its figures in
-a panel under the chart: the place, both figures, each item with its number and reason, and what is not known. Nothing needs
+a panel under the chart: the place, both figures, each item with its number, its reason and the hour it was given, and what is not
+known. Each place's button carries the hour of its newest figure. A count of the files' own (rooms as full as Skyrim's) stands there only
+while it is as new as the figure it goes with; stating `furnishing` reads again the rooms that changed. Nothing needs
 a hover, and the charts fit a screen 360 pixels wide.
 
 `tooling/place_progress.py` makes both; its head says what is read, the items of each figure, how a figure is worked out and

@@ -141,6 +141,7 @@ def test_the_page_shows_a_chart_a_figure_and_needs_no_hover():
     page = (Path(P.__file__).parent / "projection_page.html").read_text()
     code = page[page.index("// each place's two figures"):page.index("async function livePlaces")]
     assert 'id="pl-built"' in page and 'id="pl-rest"' in page and "s.onclick" in code
+    assert "givenAt(p,k" in code and "hourOf(p.said)" in code            # each figure with its hour, and each place with its newest
     assert not any(w in code for w in ("pointermove", "pointerover", "mouse", 'title="'))
 
 
@@ -332,6 +333,84 @@ def test_a_file_restated_whole_states_only_what_is_new_and_a_measured_figure_alw
     assert P.set_items("a", ["dressing=100", "6 of 6"], "me", "", NOW + 95, tmp_path)["items"]["dressing"] == {
         "pct": 100, "why": "6 of 6", "at": P.iso(NOW + 95), "since": P.iso(NOW + 60)}
     assert P.set_items("a", ["dressing=0", "0 of 5"], "me", "", NOW + 99, tmp_path, measured=True)["items"]["dressing"]["pct"] == 0
+
+
+def test_an_old_figure_with_no_hour_of_its_own_never_goes_over_one_said_again_after_it():
+    """Hist-Deek Fen, 2026-12-26: "0 of 5" of 00:16, copied at 02:00 by another agent, stood over the 100 of 01:46 once the worktree that first said it was gone."""
+    old = {"at": P.iso(NOW + 20), "items": {"dressing": {"pct": 0, "why": "0 of 5", "at": P.iso(NOW + 20)}}}
+    new = {"at": P.iso(NOW + 300), "items": {"dressing": {"pct": 100, "why": "6 of 6", "at": P.iso(NOW + 300), "since": P.iso(NOW)}}}
+    assert P.stated("a", [], [old, new])["items"]["dressing"]["pct"] == 100
+    old["items"]["dressing"]["at"] = P.iso(NOW + 400)          # said after it: it counts
+    assert P.stated("a", [], [old, new])["items"]["dressing"]["pct"] == 0
+
+
+def test_the_rooms_count_is_shown_only_beside_the_figure_it_goes_with():
+    """The owner, 2026-12-26: "Why are the most recently progress to 90 chart scores all from nearly 12 hours ago???\""""
+    n, at = {"rooms": [26, 27, P.iso(NOW)]}, lambda since, last: {"pct": 100, "since": P.iso(NOW + since), "at": P.iso(NOW + last)}
+    assert P.live_words(n, {}, at(60, 60))["built"] == []                      # the figure was measured after it
+    assert P.live_words(n, {}, at(-60, P.STATE_S + 60))["built"] == []         # stated again long after it
+    assert P.live_words(n, {}, at(-60, 600))["built"][0].startswith("26 of 27")
+
+
+def test_each_item_goes_to_the_page_with_its_hour_and_no_reason_is_the_next_item_s_figure():
+    said = {"items": {"furnishing": {"pct": 90, "why": "people=92", "at": P.iso(NOW), "since": P.iso(NOW)}, "talk": {"pct": 40, "why": "half", "at": P.iso(NOW + 9000)}}}
+    held = {k: {"pct": 100, "why": ""} for k in P.MEASURED}
+    its = P.items_of(said, {}, held, False)
+    assert its["furnishing"]["why"] == "its agent gave no reason"
+    r = {"id": "a", "name": "A", "items": its, "stated_at": P.iso(NOW + 9000), **P.figures(P.plain(its))}
+    p, = P.board([r], [], NOW + 9100)["places"]
+    keys = list(P.GROUP)
+    assert (p["at"][keys.index("talk")], p["since"][keys.index("furnishing")], p["at"][keys.index("law")]) == (P.iso(NOW + 9000), P.iso(NOW), None)
+    held_down = P.items_of(said, {}, held, False, {"Cavern": "floor"}, P.iso(NOW + 50))["furnishing"]
+    assert (held_down["pct"], held_down["at"]) == (P.HELD, P.iso(NOW + 50))      # a figure held by a reading bears the reading's hour
+
+
+def test_a_short_item_left_behind_the_place_s_newest_figure_is_told():
+    its = {"talk": {"pct": 40, "at": P.iso(NOW)}, "law": {"pct": 100, "at": P.iso(NOW)}, "stock": {"pct": 50, "at": P.iso(NOW + 9000)}}
+    assert P.behind_items(its) == ["talk"]
+
+
+def test_only_the_rooms_that_changed_are_read_again_and_never_from_a_copy_behind_main(tmp_path):
+    import hashlib
+
+    def git(*a):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+
+    def room(n, text):
+        f = tmp_path / "newworld/places/a/spaces" / n / "refs.jsonl"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text)
+        return hashlib.sha1(text.encode()).hexdigest()[:16]
+    git("init", "-q", "-b", "main")
+    keys = {n: room(n, n) for n in ("Hall", "Shop", "Den", "exterior")}
+    git("add", "-A")
+    git("commit", "-qm", "s")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    table = {n: {"key": keys[n], "read": 9e9} for n in ("Hall", "Shop", "Den")}
+    assert P.rooms_owed("a", tmp_path, table, 0) == []
+    room("Hall", "more")                                                        # this copy changed it
+    assert P.rooms_owed("a", tmp_path, table, 0) == ["Hall"]
+    table["Shop"]["key"] = "another lane's"                                     # read since main last changed it
+    assert P.rooms_owed("a", tmp_path, table, 0) == ["Hall"]
+    table["Shop"]["read"] = 0                                                   # main changed it after it was read
+    assert P.rooms_owed("a", tmp_path, table, 0) == ["Hall", "Shop"]
+    room("Hall", "Hall")
+    git("checkout", "-qb", "next")
+    room("Den", "new")
+    git("commit", "-qam", "n")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    git("checkout", "-q", "main")
+    table["Den"] = {"key": "new", "read": 0}
+    assert P.rooms_owed("a", tmp_path, table, 0) == ["Shop"]                    # Den here is behind main
+
+
+def test_a_table_whose_rooms_all_stand_is_marked_read_now(tmp_path, monkeypatch):
+    import os
+    f = tmp_path / "furnish-density-a.json"
+    f.write_text(json.dumps({"Hall": {"under": []}}))
+    os.utime(f, (NOW, NOW))
+    monkeypatch.setattr(P, "rooms_owed", lambda *a: [])
+    assert P.recount("a", tmp_path, tmp_path).startswith("1 of 1 rooms") and f.stat().st_mtime > NOW + 60
 
 
 def test_the_lane_check_says_which_figure_a_landing_would_put_back(tmp_path):

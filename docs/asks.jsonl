@@ -337,6 +337,7 @@
 {"slug": "i131-60", "title": "A second interactive chart showing everywhere's progress to 100% on all the other items and categories (everything except the physical build", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 60", "at": "2026-12-25T11:30:47Z"}
 {"slug": "i131-61", "title": "Make the artifact more mobile friendly; the hover tooltip cannot easily be brought up.", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 61", "at": "2026-12-25T11:30:48Z"}
 {"slug": "i131-62", "title": "The 8 places that are over 90 need no further work on the built places. Get them in the game, populated, stocked, people with dialogue and r", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 62", "at": "2026-12-25T11:30:48Z"}
+{"slug": "chat-1226-chart-scores-old", "title": "The progress charts show each place's newest figures with their own hour, no old count beside them", "steps": ["landed"], "evidence": "the owner, chat, 2026-12-26 08:25Z", "at": "2026-12-26T08:43:52Z"}
 {"slug": "i131-63", "title": "Ysan delete.", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 63", "at": "2026-12-26T08:27:36Z"}
 {"slug": "i131-64", "title": "Add the reminder.", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 64", "at": "2026-12-26T08:27:36Z"}
 {"slug": "i131-65", "title": "Highwater push.", "steps": ["landed", "deployed", "seen"], "evidence": "issue #131 item 65", "at": "2026-12-26T08:27:37Z"}

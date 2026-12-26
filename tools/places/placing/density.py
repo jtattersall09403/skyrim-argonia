@@ -9,9 +9,11 @@ Real triangles throughout. The floor is what has headroom over it, wall is the f
 of a piece of furniture a thing can lie on. Numbers only are written (decision 0003)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -440,11 +442,12 @@ def like(place: str, room: str, said: dict, last: dict | None = None) -> str:
     f = ROOT / "newworld/sources/furnish" / place / f"{room}.json"
     if f.exists():
         return json.loads(f.read_text())["kind"]
-    f = Path.home() / ".argonia/scratch/furnish" / place / room / "taken.json"
-    if f.exists() and (got := json.loads(f.read_text()).get("like")):
+    f, settled = Path.home() / ".argonia/scratch/furnish" / place / room / "taken.json", (last or {}).get("like")
+    # a kind once settled is not guessed over, nor put back to what a run before that reading took
+    if f.exists() and not (settled and f.stat().st_mtime <= last.get("read", 0)) and (got := json.loads(f.read_text()).get("like")):
         return got
-    if last and last.get("like"):       # its run is gone from this machine: a kind once settled is not guessed over
-        return last["like"]
+    if settled:
+        return settled
     return next((k for k, w in GUESS if re.search(w, room, re.I)), "home")
 
 
@@ -483,11 +486,18 @@ def main(argv: list) -> int:
     return 1 if short else 0
 
 
+def refs_key(place: str, room: str) -> str:
+    f = ROOT / "newworld/places" / place / "spaces" / room / "refs.jsonl"
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:16] if f.exists() else "-"
+
+
 def keep(place: str, got: dict, said: dict, beside: bool = True) -> tuple[str, list, Path]:
     """The place's table with these rooms' figures in it, `beside` the others' as they were last read."""
     f = Path.home() / ".argonia/state" / f"furnish-density-{place}.json"
     last = json.loads(f.read_text()) if f.exists() else {}
-    rooms = {**(last if beside else {}), **got}
+    last = {n: {"read": round(f.stat().st_mtime), **r} for n, r in last.items()}          # a room not read now keeps its own hour, never the file's
+    mark = {n: {"key": refs_key(place, n), "read": round(time.time())} for n in got}       # what was read and when: a room is read again only when it changed
+    rooms = {**(last if beside else {}), **{n: {**r, **mark[n]} for n, r in got.items()}}
     text, short = table(place, rooms, said, last)
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(rooms))
