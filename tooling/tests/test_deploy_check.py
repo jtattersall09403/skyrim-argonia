@@ -33,6 +33,18 @@ def test_all_green_is_green(tmp_path, monkeypatch, capsys):
     assert "DEPLOY CHECK GREEN" in capsys.readouterr().out
 
 
+def test_the_slow_tests_run_beside_the_other_stages(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(D, "STATE", tmp_path / "deploy-check.json")
+    monkeypatch.setattr(D, "PY", sys.executable)
+    monkeypatch.setattr(D, "REPO", tmp_path)
+    slow = ("slow tests", [sys.executable, "-c", "import pathlib, time\n"
+                           "while not pathlib.Path('other').exists(): time.sleep(0.05)\nprint('its log'); raise SystemExit(1)"], "f", "c")
+    other = ("other", [sys.executable, "-c", "open('other', 'w')"], "f", "c")
+    assert D.main(["--fresh"], [slow, other]) == 1          # in turn, the slow one would wait for ever
+    out = capsys.readouterr().out
+    assert "its log" in out and "other ok" in out and "DEPLOY CHECK RED (1: slow tests" in out
+
+
 def test_a_log_another_job_appends_to_is_never_the_refresh_stages_red(tmp_path, monkeypatch, capsys):
     """2026-12-26: the tick's rows in docs/place-progress-history.jsonl read as a generated file left uncommitted."""
     import subprocess

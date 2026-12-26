@@ -169,10 +169,10 @@ red never hides another.
 |---|---|---|
 | assets | A game or mod file in our repository | 6 s |
 | output versions | A tool change since the last deploy that changes a step's output with its version not bumped after it, so the update carries that step's old output. One later bump of the step covers every change before it, and a change to how a place is planned is owed only where a kept plan older than it still stands (`python -m tools.output_versions --since-deploy --plan-again` has exactly those places planned again) | under 1 s |
-| slow tests | A tool whose tests are too slow for the lane check is broken (tests marked `deploy`, such as the job-resume tests) | about 9 min, until they are made fast |
+| slow tests | A tool whose tests are too slow for the lane check is broken (tests marked `deploy`, such as the job-resume tests) | about 7 min, run beside the other stages |
 | skse | Our SKSE plugin's tested C++ is broken | 5 s |
 | refresh | Tables, wealth or the story digest are behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. Only the files it writes count: a log another job appends to is not its red. | 44 s (under 1 s when current) |
-| records | Two world records contradict each other, or a place's built check is red or stale. It fails for the places being delivered (`docs/place-progress/places.json`) and for what is of no one place; a finding on any other place, and an Atlas not yet republished (the `pages` stage fails for that), is printed as owed | 94 s |
+| records | Two world records contradict each other, or a place's built check is red or stale. It fails for the places being delivered (`docs/place-progress/places.json`) and for what is of no one place; a finding on any other place, and an Atlas or story explorer not yet republished (the `pages` stage fails for that), is printed as owed | 94 s |
 | adaptation | A protected person can be killed, or a quest's prerequisite or capacity is broken | 7 s |
 | questform | A quest record does not compile to the quest form, or a station is wrong as built. A shape no station holds is said, never failed: the quest walk proves it | 19 s |
 | questtext | Player-visible quest text is missing or broken | 70 s |

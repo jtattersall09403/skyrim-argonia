@@ -798,9 +798,10 @@ def check_drafts(ctx, R: Report, only=None):
             continue                          # what it found was of other files
         causes = {"nordic": "a Nordic piece in the draft", "seat": "a floating or sunk piece in the draft",
                   "land": "a floating or sunk piece in the draft", "primitives": "an unresolved model in the draft"}
+        found = R.add if d["check_newer"] else R.owe   # a check owed a refresh says what it found, and judges nothing
         for k, r in (ck.get("results") or {}).items():
             if r and not r.get("ok"):
-                R.add("draft", causes.get(k, "a red built check"), pid,
+                found("draft", causes.get(k, "a red built check"), pid,
                       f"{k}: {r.get('n')} failures: {'; '.join(map(str, r.get('failures', [])[:2]))[:160]}",
                       f"out/places/shards/{pid}/check_failures/{k}.txt")
 
@@ -816,7 +817,7 @@ def check_generated(ctx, R: Report, only=None):
         # said here; the deploy check's `pages` stage is the one that fails for it (tooling/pages.py), so one page is one red
         R.owe("generated", "the Atlas is behind its sources", None, g["atlas"][:200], "tools/newworld/atlas.json")
     if g.get("explorer"):
-        R.add("generated", "the story explorer is behind its sources", None, g["explorer"][:200],
+        R.owe("generated", "the story explorer is behind its sources", None, g["explorer"][:200],
               "tools/newworld/story_explorer.json")
     for f in g.get("digest") or []:
         R.add("generated", "the story digest is behind its sources", None, f, f)

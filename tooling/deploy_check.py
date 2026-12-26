@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -67,6 +68,7 @@ STAGES = [
 ]
 
 GENERATED = ("newworld/story/data/db/", "newworld/sources/stock/place_wealth.json", "story/design/world/")   # what refresh writes
+BESIDE = {"slow tests"}   # work on data of their own, so they run while the other stages do: 408 s of 850 on 2026-12-26
 MACHINE = {"staged mods", "records", "output versions"}   # read the machine's state (the kept checks, plans and pages) beside the tree's: run every time
 
 
@@ -85,12 +87,23 @@ def main(argv: list[str], stages: list | None = None) -> int:
     if subprocess.run([PY, "tooling/pages.py", "owe"], cwd=REPO, env=env, capture_output=True).returncode:
         print("deploy check: could not judge the pages")
     reds = []
-    for name, cmd, fault, cure in stages:
+    beside: dict[str, tuple] = {}
+    for name, cmd, _, _ in stages:            # begun first, and waited for in its turn
+        if name in BESIDE and name not in green:
+            log = tempfile.TemporaryFile("w+")
+            beside[name] = (subprocess.Popen(cmd, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT), log, time.time())
+    for name, cmd, fault, cure in [*(s for s in stages if s[0] not in beside), *(s for s in stages if s[0] in beside)]:
         if name in green and name not in MACHINE:
             print(f"deploy check: {name} green for this tree (kept)")
             continue
         t = time.time()
-        rc = subprocess.run(cmd, cwd=REPO, env=env).returncode
+        if name in beside:
+            proc, log, t = beside[name]
+            rc = proc.wait()
+            log.seek(0)
+            print(log.read(), end="")
+        else:
+            rc = subprocess.run(cmd, cwd=REPO, env=env).returncode
         if name == "refresh" and rc == 0:   # it rewrote generated files: the deploy commits them, then reruns
             dirty = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "-uno"], capture_output=True,
                                    text=True).stdout.split("\n")
