@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-25T23:37:13Z",
+ "at": "2026-12-26T00:01:17Z",
  "by": "fort drafter",
  "items": {
   "furnishing": {
@@ -20,9 +20,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "ground": {
-   "pct": 81,
-   "why": "226 of 279 world plants and rocks on the ground the fort moved are cleared or still stand on it; 53 were found hanging where the ground was lowered (25 Dec 23:05Z, counted from the land rows): a clearance rule for them is written and tested, its rows to be made next",
-   "at": "2026-12-25T23:37:13Z"
+   "pct": 100,
+   "why": "all 279 world plants and rocks on the ground the fort moved are cleared or stand on it: the 48 that hung have their rows (25 Dec 23:51Z), landing next",
+   "at": "2026-12-26T00:01:17Z"
   },
   "records": {
    "pct": 100,
@@ -40,9 +40,9 @@
    "at": "2026-12-25T18:30:58Z"
   },
   "outside": {
-   "pct": 94,
-   "why": "79 of 84 outdoor pieces have no open fault, in the kit's work; the other 5 are cured in the code and wait for a turn on the machine to be proved; the kit's records are built with them (201 placements, 147,997 triangles of 150,000); none taken into the place yet",
-   "at": "2026-12-25T23:37:13Z"
+   "pct": 100,
+   "why": "84 of 84 outdoor pieces have no open fault, in the kit's work: the 8 broad solids by the walked check, and the reader's 10 by ray and crossing tests on the built fort (0 slits, 0 roofs through roofs, 0 bowl or root crossings). Not taken into the place yet: that is the next step, and the place on main still shows them",
+   "at": "2026-12-26T00:01:17Z"
   },
   "rooms": {
    "pct": 90,

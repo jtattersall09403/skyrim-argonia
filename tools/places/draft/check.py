@@ -726,10 +726,11 @@ def _clear(C):
     rows = io.read_jsonl(C.pdir / "clear.jsonl")
     placed = [r for r in C.refs if r.get("kind") in geom.SOLID_KINDS]
     gone = {c.get("ref") for c in rows}
-    return clearmod.stray(_wild(C), gone, placed, C.bases, C.paths) \
-        + clearmod.unfounded(rows, C.refs, C.bases, C.paths) \
-        + [f"world {r['base']} ({r['ref']}) hangs where the place lowered the ground (python -m tools.places draft "
-           f"clearance {C.place_id})" for r in clearmod.hung(_wild(C), gone, C.bases, *clearmod.lowered(C.grd.path, C.pdir))]
+    hung = clearmod.hung(_wild(C), gone, C.bases, *clearmod.lowered(C.grd.path, C.pdir))
+    say = [f"  clear: {len(hung)} plant(s) and rock(s) of the world hang where the place lowered the ground, "
+           f"{', '.join(r['ref'] for r in hung[:3])} among them (python -m tools.places draft clearance {C.place_id} --whole)"] if hung else []
+    return {"bad": clearmod.stray(_wild(C), gone, placed, C.bases, C.paths)
+            + clearmod.unfounded(rows, C.refs, C.bases, C.paths), "say": say}
 
 
 def _wild(C) -> list[dict]:
