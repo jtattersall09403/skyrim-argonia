@@ -61,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 tooling/tick_readings.py --hook",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 tooling/tick_readings.py close --hook",
             "timeout": 30
           }
         ]
