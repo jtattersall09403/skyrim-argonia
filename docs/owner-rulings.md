@@ -2566,3 +2566,12 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 "The ground should not have moved under Helstrom. Fix that. It should be as it was. If that ends up not being possible then you will have to deal with the result (I.e. do the required moves and leave Helstrom in a playable state). But really the Helstrom ground should just be put back to what it was as it should never have changed. And it sounds like it's a general pattern to resolve anyway. I can't imagine which of the tasks I set you would result in the ground changing under all these places, and authored local ground changes were always supposed to be local patches, the full world ground was supposed to be frozen." Helstrom's ground is put back as it was; only where that proves impossible are its things moved to leave it playable. The same for every place: the province's ground is frozen and each authored change of it is a local patch. A world run is measured against the file before it, place by place, before its file is used.
 
 "If there are potentially known issues like those tests that suggest there are hovering trees, include them in my walk checklist." Every fault a check suggests and nobody has looked into goes into his walk checklist with where to look.
+
+
+## 2026-12-26: the update builds no stale copy; the hills stage is narrowed; a place fault is cured the way our other places do it (chat)
+
+On the update's build reading its own old copy of places' ground and reporting that the world had moved: "We cannot be having that sort of mistake in future." The update's build reads one ground per place, the world file's, and never levels or rewrites a place.
+
+"Hills layer rerunning needs to be narrowed. Don't need to rerun whole hills stage if only a few places have been changed; don't need to rerun it even on those places if the changes aren't hill-affecting." The hills stage re-lays only the cells round a place or road whose hill-shaping inputs changed.
+
+On a brief that had an agent measure how Skyrim's towns give street cells their location, to cure Thorn's doors: "don't do this, find how we have done it elsewhere, e.g Helstrom." Where another place of ours already does the thing right, the cure copies that place; Skyrim is measured only where we have no working case of our own.
