@@ -101,3 +101,63 @@ def test_targets_keep_every_block_within_the_budget_or_give_none():
     assert "root.nif" not in t  # 5,000 refs in a block: under LOD_MIN triangles each, so none
     for k in ((0, 0), (1, 0)):
         assert load[4][k] + sum(blocks[r["source"]][4][k] * t.get(r["model"], 0) for r in rows) <= lodplan.BUDGET[4]
+
+
+class Plan:
+    """A plugin folder whose plan asks for far models, with the maker and the store stood in for."""
+
+    def __init__(self, tmp, monkeypatch):
+        self.tmp, self.made, self.kept = tmp, [], {}
+        (tmp / "plugin/map").mkdir(parents=True)
+        monkeypatch.setattr(lodmodels, "NIFLOD", tmp)
+
+        def make(raw, target, read_tex):
+            self.made.append(raw)
+            return raw + b" far", {"triangles": 50}, []
+        monkeypatch.setattr(lodmodels, "make", make)
+
+    def store(self, f, digest, back=False):
+        if back and digest in self.kept:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(self.kept[digest])
+        elif not back:
+            self.kept[digest] = f.read_bytes()
+        return digest in self.kept
+
+    def build(self, targets, source=lambda m: m.encode(), **kw):
+        import json
+        (self.tmp / "plugin/map/lodplan.json").write_text(json.dumps({"lod_targets": targets}))
+        self.made.clear()
+        return lodmodels.build(self.tmp / "plugin", self.tmp / "out", source, lambda t: b"", store=self.store, **kw)
+
+
+def test_a_far_model_once_made_is_used_as_made_whatever_moves(tmp_path, monkeypatch):
+    p = Plan(tmp_path, monkeypatch)
+    a = p.build({"a.nif": 60, "b.nif": 60})
+    assert p.made == [b"a.nif", b"b.nif"]
+    b = p.build({"a.nif": 40, "c.nif": 60}, source=lambda m: m.encode() + b" new version")
+    assert p.made == [b"c.nif new version"]                       # only the one never made
+    assert b["models"]["a.nif"]["sha256"] == a["models"]["a.nif"]["sha256"] and "b.nif" in b["models"]
+    assert len(b["moved"]) == 2 and all("a.nif" in m for m in b["moved"])          # its source and its target: said, not done
+
+
+def test_an_edit_makes_the_far_model_it_is_for_and_no_other(tmp_path, monkeypatch):
+    p = Plan(tmp_path, monkeypatch)
+    p.build({"a.nif": 60, "b.nif": 60})
+    with pytest.raises(SystemExit, match="--why"):
+        p.build({"a.nif": 60, "b.nif": 60}, again=("a.nif",))
+    p.build({"a.nif": 60, "b.nif": 60}, source=lambda m: m.encode() + b"2", again=("a.nif",), why="its full model was edited")
+    assert p.made == [b"a.nif2"]
+
+
+def test_an_altered_far_model_stops_the_run_and_a_lost_one_comes_back(tmp_path, monkeypatch):
+    p = Plan(tmp_path, monkeypatch)
+    d = p.build({"a.nif": 60})
+    f = tmp_path / "out/meshes" / d["models"]["a.nif"]["lod"].replace("\\", "/")
+    was = f.read_bytes()
+    f.unlink()
+    p.build({"a.nif": 60})
+    assert f.read_bytes() == was and not p.made
+    f.write_bytes(b"other")
+    with pytest.raises(SystemExit, match="altered with no edit"):
+        p.build({"a.nif": 60})

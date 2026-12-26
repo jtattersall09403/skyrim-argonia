@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# The new world's LOD and native map (nw-02 step 11), the stage after tools/newworld/world/world.sh. lod.ps1 is the
-# machine's half; docs/design/lod.md is the recipe. Rerunnable: each machine step has its own key, what that step truly
-# reads (tools/newworld/world/lodkeys.py), kept on the machine beside its output; a step whose key stands is skipped.
+# The new world's far landscape (distant land, far trees and buildings, far grass) and the world map. It is made once
+# and then used as made; from then on only an edit changes it, and an edit makes again only the files over its own cells
+# (tools/newworld/world/farland.py). lod.ps1 is the machine's half; the skill world-lod is the recipe, docs/design/lod.md
+# the reference.
 #   lod.sh map                 off-game: tools/newworld/world/mapdata.py build (markers.json, map.json, the .lod), then
 #                              `ArgoniaPlugin nwmap apply` on out/newworld/plugin/ArgoniaNewWorld.esm and `nwmap check`
-#   lod.sh tools               the three tool rows of infra/gpu-box/lod-tools.json fetched, hash-checked, laid under
+#   lod.sh tools               the tool rows of infra/gpu-box/lod-tools.json fetched, hash-checked, laid under
 #                              C:\argonia\tools\<id> (never Data; sent again only when the archive changed)
-#   lod.sh models              the far-off models of the heavy bases (tools/newworld/world/lodmodels.py) into
-#                              out/newworld/lodmodels/, then the plan again (they change it): part of map
-#   (send, preflight, run, survey, selftest and stage with NW_LOD=1 write game files on the machine or start a program
-#   there: each first asks the one stream guard (stream_guard.sh) and refuses at once, exit 4, while the owner is
-#   streaming (exit 5 when the state cannot be read), never waiting; map, tools, models, keys, check, archive and
-#   read-machine do neither. `run.sh streaming` prints streaming | idle | stopped.)
+#   lod.sh models              the far-off models of the heavy bases never made yet (tools/newworld/world/lodmodels.py)
+#                              into out/newworld/lodmodels/
+#   (send, preflight, run, survey, selftest, trial, edit, made, restore, check-made and stage with NW_LOD=1 write game files on
+#   the machine or start a program there: each first asks the one stream guard (stream_guard.sh) and refuses at once,
+#   exit 4, while the owner is streaming (exit 5 when the state cannot be read), never waiting; map, tools, models, keys,
+#   moved, check and read-machine do neither. `run.sh streaming` prints streaming | idle | stopped.)
 #   lod.sh send                the ESM to C:\argonia\ours\newworld\, the .lod, the plan files and the LOD models to
 #                              C:\argonia\lod\ (each when changed)
 #   lod.sh deploy              the one command of a world-file-only deploy: send, then the NewWorld profile laid
@@ -19,35 +20,47 @@
 #                              then the SHA-256 of the world file read back from Data and compared with the build's
 #                              (readback.sh); exit 1 when it differs. Guarded like send (exit 4 / 5).
 #   lod.sh preflight           every check that needs no long step, one "FAULT ..." line each (exit 1 on any): the
-#                              world file settled (rebuild.sh settled), the
-#                              plan against the world file and the profile, then tools, send and the machine's own
-#                              checks (scripts parsed, tools at their hashes, disk, memory, inputs as sent, DynDOLOD's
-#                              preset holding our world alone). Run it after `lod.sh map`, before any run.
-#   lod.sh keys                each step's key as wanted and as the machine holds it
-#   lod.sh run [step ...]      prepare terrain roads texgen dyndolod collect (default: all, in that order) on the machine;
-#                              prepare runs only when a step will, and keeps the outputs of the steps that stand
+#                              world file settled (rebuild.sh settled), the plan against the world file and the profile,
+#                              tools, send and the machine's own checks (scripts parsed, tools at their hashes, disk,
+#                              memory, inputs as sent, DynDOLOD's preset holding our world alone), and each step's code
+#                              and the edit's proven on the small world
+#   lod.sh keys                what the one make is called, what of it the machine holds, and the code proven
+#   THE ONE MAKE
+#   lod.sh stage [step ...]    NW_LOD=1: preflight, run [steps], check, made (recorded and stored): the far landscape made,
+#                              once. A stopped make is carried on by the same command, over the game files it was begun
+#                              over (LOD_PLUGIN, LOD_PLACES hold them when the build has moved on). Once it is recorded,
+#                              stage and run refuse. Without NW_LOD: map
+#   lod.sh run [step ...]      prepare terrain roads texgen dyndolod collect (default: all, in that order) of that make;
+#                              what the machine finished of it already is used
+#   AN EDIT
+#   lod.sh moved               the cells whose ground, paint or far things are not as the far landscape was made (reads
+#                              files here only)
+#   lod.sh edit --why "<what for>" (--moved | --cells World:x,y ... --kind ground|paint|things|road | --model <mesh> |
+#              --redo <base>)  their files made again, and no other: ordered, made, laid, every other file of the far
+#                              landscape proven as it was, recorded and stored. lod.sh edit resume carries a stopped one
+#                              on; lod.sh edit drop gives one up that has laid nothing
+#   lod.sh made                the record of a finished make written, or its writing finished (part of stage)
+#   lod.sh check-made          every far file on the machine is as made or as its edit left it; exit 1 with each that is not
+#   lod.sh restore             each file that is not, put back from the store, and check-made again
 #   lod.sh check               the derived folder listed on the machine, then every expected terrain LOD file per level
 #                              checked (mapdata.py check): out/newworld/lod/check.txt
-#   lod.sh archive             the derived folder as a tar to s3://<private>/nw/lod/<key>.tar (never the repo, 0003)
-#   lod.sh survey xlodgen|texgen|dyndolod   start one tool in the desktop session, dump its windows, kill it
-#   lod.sh stage [step ...]    map, then (NW_LOD=1) preflight, run [steps], check, archive: the whole stage
-#   lod.sh selftest [step ...] the whole stage on the small test world (tools/newworld/rebuild.sh small: one block of
+#   THE SMALL WORLD
+#   lod.sh selftest [step ...] the whole make on the small test world (tools/newworld/rebuild.sh small: one block of
 #                              the real build as ArgoniaSmallWorld.esm) in minutes: preflight, run, check, coverage,
 #                              under its own names on both machines (out/newworld-small/lod here; C:\argonia\lod-small
-#                              there, with a Data folder of its own), so the game's Data, the real LOD's outputs
-#                              and keys and the profile are never touched. Each step that
-#                              ends green is recorded with its code key (lodkeys.py "proof"); a step recorded for
-#                              today's code and standing is skipped. `stage`'s preflight refuses a step whose code
-#                              was never run here. SELFTEST_STOP=<s> stops the terrain tool after <s> seconds (the
-#                              test of carrying a stopped run on); `selftest pass` runs our pass over the terrain
-#                              tool's standing output alone; SELFTEST_KEEP=1 keeps
-#                              the small world's game folder after the run.
-#   PRESET=Low|Medium (default Medium, the preset of every final run) sets DynDOLOD's preset. LOD_FORCE=1 reruns
-#   every machine step; LOD_FORCE="texgen dyndolod" those steps.
-# The map stage also writes the teleport cells and the LOD plan (mapdata.py build: teleports.py, lodplan.py) and nwmap
-# apply turns them into records and DynDOLOD's files (map/DynDOLOD_SSE_*), which send lays in C:\argonia\lod\ and
-# lod.ps1 in Data\DynDOLOD\; the terrain step rewrites the meshes with sheson's xLODGen settings; check ends with
-# lodplan.py coverage (every large base planned for LOD has it).
+#                              there, with a Data folder of its own), so the game's Data, the real far landscape and the
+#                              profile are never touched. Each step that ends green is recorded with its code
+#                              (lodkeys.py "proof"); a step recorded for today's code and standing is skipped. `stage`
+#                              refuses a step whose code was never run here. SELFTEST_STOP=<s> stops the terrain tool
+#                              after <s> seconds (the test of carrying a stopped run on); `selftest pass` runs our pass
+#                              over the terrain tool's standing output alone; SELFTEST_KEEP=1 leaves the small world's
+#                              game folder after the run.
+#   lod.sh trial               the edit proven on the small world: the world made, then edited twice by `edit`'s own code
+#                              (a far thing moved on raised ground; a billboarded base made anew by TexGen and DynDOLOD),
+#                              then the edited world made whole: every far file the same. Records the edit's code
+#   lod.sh survey xlodgen|texgen|dyndolod   start one tool in the desktop session, dump its windows, kill it
+#   PRESET=Low|Medium (default Medium) sets DynDOLOD's preset. LOD_FORCE=1 runs every machine step of an unfinished make
+#   again; LOD_FORCE="texgen dyndolod" those steps.
 # Run under the machine's lock (LOD is CPU- and RAM-heavy):
 #   tooling/job_guard.sh run --gpu nw-lod -- infra/gpu-box/lod.sh stage
 # Logs and metrics come back to out/newworld/lod/ (never committed). The machine is not stopped here.
@@ -56,17 +69,17 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 run="$here/run.sh"
 PY=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || command -v python3)
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
-SMALL=; [ "${1:-}" = selftest ] && SMALL=1
+SMALL=; case "${1:-}" in selftest|trial) SMALL=1 ;; esac
 if [ -n "$SMALL" ]; then
   # the small world: built here under the stage tools' own names (src), sent under the play machine's (plug)
   root=out/newworld-small; src=$root/plugin; plug=$root/play/plugin; WORLD=ArgoniaSmallWorld; ESM=$WORLD.esm
   MWORK='C:\argonia\lod-small'; MESM="$MWORK\\$ESM"; PSX="-World $WORLD -Small"; PLACES=
 else
-  # LOD_PLUGIN=<plugin folder>: the keys and plan from a held copy of the world file's folder (e.g. the one the machine
-  # holds while main has moved on); every step's keys must be of the file the machine's tools read (do_run checks it)
+  # LOD_PLUGIN=<plugin folder>: a held copy of the world file's folder (e.g. the one the machine holds while main has
+  # moved on); the file here must be the one the machine's tools read (do_run and do_edit check it)
   root=out/newworld; src=${LOD_PLUGIN:-$root/plugin}; plug=$src; WORLD=ArgoniaBlackMarsh; ESM=ArgoniaNewWorld.esm
   MWORK='C:\argonia\lod'; MESM='C:\argonia\ours\newworld\ArgoniaNewWorld.esm'; PSX=
-  # the places plugin, loaded after the world file in the real run: its statics are planned and its bytes keyed
+  # the places plugin, loaded after the world file in the real run: its statics are planned
   # LOD_PLACES: the copy the play machine holds (a checked game files' seal, ~/.argonia/state/seals/<key>/places/plugin/),
   # when the build's own has moved on and is not yet checked: the LOD is made over the places the player has
   PLACES=${LOD_PLACES:-out/places/plugin/ArgoniaNWPlaces.esp}; [ -f "$PLACES" ] || PLACES=
@@ -89,18 +102,31 @@ MOD='C:\argonia\ours\derived-NewWorld\argonia-newworld-lod'; [ -z "$SMALL" ] || 
 
 lm=$root/lodmodels   # the derived far-off models: manifest.json and a Data-shaped meshes\ tree (never committed)
 plan_files() { ls "$plug"/map/DynDOLOD_SSE_* 2>/dev/null; }  # nwmap apply's TexGen billboard and DynDOLOD rule files
+FAR="$out/made"      # the made far landscape's record (farland.py): made.json, look.json.gz, export/
+EDIT="$out/edit"     # the edit being made: edit.json, in/ (the tools' inputs), progress
+LODS=$(for w in ${WORLDS//,/ }; do printf '%s,' "$plug/map/LODSettings/$w.lod"; done); LODS=${LODS%,}
+farland() { local c=$1; shift; "$PY" -m tools.newworld.world.farland "$c" --home "$FAR" "$@"; }
+over() { echo --esm "$esm" ${PLACES:+--places "$PLACES"}; }      # the game files the far landscape is made over
 KEYS=
-keys() {  # each step's key (lodkeys.py), computed once a call of this script
-  [ -n "$KEYS" ] || KEYS=$("$PY" -m tools.newworld.world.lodkeys --plugin "$plug" --preset "$PRESET" --lodmodels "$lm/manifest.json" --esm "$ESM" --world "$WORLDS" --places "$PLACES")
+keys() {  # the code's proof, and the small world's throw-away marks (lodkeys.py), computed once a call of this script
+  [ -n "$KEYS" ] || KEYS=$("$PY" -m tools.newworld.world.lodkeys ${SMALL:+--esm "$esm" --preset "$PRESET"})
 }
 proof() { keys; "$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["proof"][sys.argv[2]])' "$KEYS" "$1"; }
-# the code keys the small world's selftest recorded on the machine, one "<step>=<key>" a line
-proved() { "$run" ps 'Get-Content C:\argonia\lod-small\proved.txt -EA SilentlyContinue' | tr -d '\r' | grep -oE '(terrain|texgen|dyndolod)=[0-9a-f]+' || true; }
-want() { keys; "$PY" -c 'import json,sys; print(json.loads(sys.argv[1])[sys.argv[2]])' "$KEYS" "$1"; }
-key() { echo "$(want terrain) $(want texgen) $(want dyndolod)" | sha256sum | cut -c1-16; }   # the whole LOD's (the archive's)
-machine_keys() { "$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step keys $PSX" | tr -d '\r' | grep -oE '(terrain-tool|terrain-running|terrain|texgen-tool|texgen|dyndolod)=[0-9a-f]+' || true; }
+# the code the small world's selftest and trial recorded on the machine, one "<step>=<proof>" a line
+proved() { "$run" ps 'Get-Content C:\argonia\lod-small\proved.txt -EA SilentlyContinue' | tr -d '\r' | grep -oE '(terrain|texgen|dyndolod|edit)=[0-9a-f]+' || true; }
+want() {  # what a step's output on the machine is marked with: the one make's id; on the small world its code and file
+  if [ -n "$SMALL" ]; then keys; "$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["small"][{"grass": "dyndolod"}.get(sys.argv[2], sys.argv[2].removesuffix("-tool"))])' "$KEYS" "$1"
+  else "$PY" -c 'import json,sys,pathlib; p=pathlib.Path(sys.argv[1]); print(json.loads(p.read_text())["id"] if p.exists() else "not-begun")' "$FAR/begun.json"; fi
+}
+key() { if [ -n "$SMALL" ]; then echo "$(want terrain) $(want texgen) $(want dyndolod)" | sha256sum | cut -c1-16; else want terrain; fi; }
+refuse_made() {  # the far landscape is made once
+  [ -z "$SMALL" ] || return 0
+  farland fetch >/dev/null
+  [ ! -f "$FAR/made.json" ] || { echo "lod.sh: the far landscape is made and is used as made; it is changed by an edit (lod.sh edit); lod.sh made finishes a recording that was stopped" >&2; exit 1; }
+}
+machine_keys() { "$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step keys $PSX ${1:-}" | tr -d '\r' | grep -oE '(objects|lay|terrain-tool|terrain-running|terrain|texgen-tool|texgen|dyndolod)=[0-9a-z-]+' || true; }
 ps1() {  # one lod.ps1 step; the GUI steps in the desktop session, the rest over SSH
-  local step=$1; shift
+  local step=$1; shift; local tag=$step; case " $* " in *" -Edit "*) tag="edit $step" ;; esac
   local line="powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step $step -Preset $PRESET $PSX $*"
   local t0=$SECONDS o
   case "$step" in
@@ -108,7 +134,7 @@ ps1() {  # one lod.ps1 step; the GUI steps in the desktop session, the rest over
     *) o=$("$run" ps "$line") ;;
   esac
   echo "$o"
-  echo "== $step: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"
+  echo "== $tag: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"
   grep -q "$step OK" <<<"$o" || { "$run" ps 'Stop-Process -Name DynDOLODx64, TexGenx64, xLODGenx64, LODGenx64 -Force -EA SilentlyContinue' >/dev/null || true; fetch_back; echo "lod.sh: $step failed" >&2; exit 1; }
 }
 fetch_back() {
@@ -253,6 +279,7 @@ read_machine() {
   return $bad
 }
 
+EDITING=
 do_preflight() {  # every check that needs no long step; one FAULT line per fault
   local f="$out/preflight.txt" o bad=0; : > "$f"
   [ -f "$esm" ] && keys
@@ -274,7 +301,7 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   { [ -f "$src/worldspaces.json" ] && dotnet "$bin/ArgoniaPlugin.dll" newworld worldspaces applied "$src/ArgoniaNewWorld.esm" "$src/worldspaces.json" >/dev/null 2>&1 && echo "map: applied before the worldspaces step" > "$out/map-check.txt"; } ||
   dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$src/ArgoniaNewWorld.esm" "$src/map" > "$out/map-check.txt" 2>&1 || fault "the map and plan against the world file: $(tail -3 "$out/map-check.txt" | tr '\n' ' ') (lod.sh map)"
   "$PY" -m tools.newworld.world.lodplan preflight --plugin "$src" --lodmodels "$lm/manifest.json" --places "$PLACES" | tee -a "$f" || bad=1
-  keys || fault "the step keys cannot be computed"
+  keys || fault "the code's proof cannot be computed"
   do_tools | tee -a "$f" || fault "the tools are not at their pinned hashes"
   do_send | tee -a "$f" || fault "the inputs could not be sent"
   o=$("$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step preflight $PSX" 2>&1) || true
@@ -291,24 +318,23 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
     lh=$("$run" ps "(Get-FileHash 'C:\\argonia\\MO2\\mods\\argonia-recolours\\${x//\//\\}' -Algorithm SHA256 -EA SilentlyContinue).Hash" </dev/null | tr -d '\r' | tail -1)
     [ "${lh,,}" = "$(sha256sum "$lf/$x" | cut -c1-64)" ] || fault "the machine's leaf texture $x is not the one laid here (stack.py push)"
   done < <(cd "$lf" 2>/dev/null && find . -type f -printf '%P\n' | sort)
-  local mk pv s; mk=$(machine_keys); pv=$(proved)
-  echo "keys wanted: terrain $(want terrain) texgen $(want texgen) dyndolod $(want dyndolod); on the machine: $(tr '\n' ' ' <<<"$mk")" | tee -a "$f"
-  # the small world first: a step that will run has had this very code (scripts, settings, tools, plan writer) run
-  # green on the small world; a step whose output stands, or whose code key is the one recorded, asks for nothing
+  # the small world first: the make's code (scripts, settings, tools, plan writer) and the edit's have run green on it,
+  # so the far landscape is never made by code that has not, nor before an edit of it is known to work
   if [ -z "$SMALL" ]; then
-    for s in terrain texgen dyndolod; do
-      if [ "${LOD_FORCE:-}" != 1 ] && ! grep -qw "$s" <<<"${LOD_FORCE:-}" && grep -qx "$s=$(want $s)" <<<"$mk"; then continue; fi
-      grep -qx "$s=$(proof $s)" <<<"$pv" || fault "the $s step will run, and its scripts, settings, tools or plan writer changed since its last green run on the small world: infra/gpu-box/lod.sh selftest"
+    local pv s steps="terrain texgen dyndolod edit"; pv=$(proved); [ -z "$EDITING" ] || steps=edit
+    for s in $steps; do
+      grep -qx "$s=$(proof $s)" <<<"$pv" || fault "the $s code (its scripts, settings, tools or plan writer) has not run green on the small world as it is now: infra/gpu-box/lod.sh $([ $s = edit ] && echo trial || echo selftest)"
     done
   fi
   [ $bad = 0 ] && echo "preflight OK" | tee -a "$f" || { echo "preflight FAILED (see $f)" >&2; return 1; }
 }
 
+roads_on() { "$PY" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["roads"]["on"] else 1)' "$here/lod-settings.json"; }
 do_roads() {  # our road emphasis over the LOD32 ground textures (tools/newworld/maproads.py): its own save point
   local k have name io="$out/roads-io" forced=${1:-}
-  k=$(want roads)
   if [ -n "$SMALL" ]; then echo "== roads: the small world has no road field; skipped"; return; fi
-  if [ "$k" = off ]; then echo "== roads: off in lod-settings.json; skipped"; return; fi
+  k=$(want roads)
+  if ! roads_on; then echo "== roads: off in lod-settings.json; skipped"; return; fi
   have=$("$run" ps "Get-Content '$MWORK\\out\\roads.key' -EA SilentlyContinue" | tr -d '\r' | tail -1)
   if [ -z "$forced" ] && [ "$have" = "$k" ]; then echo "== roads: its output stands for $k; skipped"; return; fi
   local t0=$SECONDS
@@ -332,7 +358,8 @@ do_run() {
     msha=$("$run" ps "(Get-FileHash '$MESM' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tail -1)
     "$PY" -m tools.newworld.world.lodpin --same --local "$esm" --machine "$msha" || { echo "lod.sh: refused, nothing run" >&2; exit 1; }
   fi
-  keys   # once, here: a $(want ...) is a subshell and would compute them again each time
+  if [ -n "$SMALL" ]; then keys   # once, here: a $(want ...) is a subshell and would compute them again each time
+  else refuse_made; farland begin $(over) || exit 1; fi
   [ ${#steps[@]} -gt 0 ] || steps=(prepare terrain roads texgen dyndolod collect)
   have=$(machine_keys)
   # a step stands when the machine's output carries the key wanted now (and it is not forced)
@@ -380,6 +407,141 @@ do_check() {
   while IFS= read -r x; do "$run" get "${MOD//\\//}/$x" "$fh/" >/dev/null </dev/null; done < <("$PY" -m tools.newworld.world.farheight blocks "$out/files.txt" --plugin "$src" --world "$WORLD")
   "$PY" -m tools.newworld.world.farheight check "$fh" --plugin "$src" --logs "$logs" | tee -a "$out/check.txt"
 }
+
+made_hashes() {  # the laid far folder on the machine, every file's digest: $out/made-hashes.txt
+  ps1 made >/dev/null; "$run" get "$MW/logs/made-hashes.txt" "$out/made-hashes.txt" >/dev/null
+}
+store_tar() {  # $1 the id: the laid far folder, or with $2 (a list on the machine) those files, into the store
+  [ -z "$SMALL" ] || return 0
+  local obj="s3://${ARGONIA_PRIVATE_BUCKET:-argonia-private-050977237313}/nw/farland/files/$1.tar"
+  if aws s3 ls "$obj" >/dev/null 2>&1; then echo "store: $1 is there"; return; fi
+  "$run" ps "Set-Location '$MOD'; tar -cf $MWORK\\far.tar $([ -n "${2:-}" ] && echo "-T $2" || echo '*'); if (\$LASTEXITCODE) { throw 'store: tar failed' }" >/dev/null
+  rm -f "$out/far.tar"; "$run" get "$MW/far.tar" "$out/far.tar" >/dev/null
+  aws s3 cp --only-show-errors "$out/far.tar" "$obj"
+  "$run" ps "Remove-Item $MWORK\\far.tar" >/dev/null
+  echo "store: $(du -m "$out/far.tar" | cut -f1) MB of $1"; rm -f "$out/far.tar"
+}
+do_made() {  # the far landscape recorded as made: its files' digests, what it was made over, the tools' own exports
+  [ ! -f "$FAR/made.json" ] || { finish_made; echo "made: recorded"; return; }
+  local id; id=$(want terrain)
+  made_hashes
+  rm -rf "$out/export"; "$run" get "$MW/out/export" "$out/" >/dev/null
+  store_tar "$id"      # the files first: the record vouches for them
+  farland accept --hashes "$out/made-hashes.txt" --export "$out/export" $(over) --lods "$LODS"; rm -rf "$out/export"
+  finish_made
+}
+finish_made() {  # the machine's copy of the exports every edit is made from, and the mark that stops a second make
+  "$run" ps "Remove-Item $MWORK\\made -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force $MWORK\\made | Out-Null" >/dev/null
+  "$run" put "$FAR/export" "$MW/made/" >/dev/null
+  "$run" ps "Set-Content $MWORK\\made.txt '$("$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["id"] or "small", len(d["edits"]), "edits")' "$FAR/made.json")' -Encoding ASCII" >/dev/null
+  [ -n "$SMALL" ] || farland store
+}
+do_check_made() { made_hashes; farland check --hashes "$out/made-hashes.txt" | tee "$out/check-made.txt"; }
+do_restore() {  # every far file that is not as made, put back from the store
+  [ ! -d "$EDIT" ] || { echo "lod.sh restore: an edit is under way ($EDIT): lod.sh edit resume, or edit drop" >&2; exit 1; }
+  made_hashes; rm -rf "$out/restore"
+  farland restore --hashes "$out/made-hashes.txt" --out "$out/restore"
+  "$run" ps "Remove-Item $MWORK\\restore -Recurse -Force -EA SilentlyContinue" >/dev/null
+  "$run" put "$out/restore" "$MW/" >/dev/null
+  # a file is deleted before its name is written again: the game's Data holds a hard link to it
+  "$run" ps "\$r='$MWORK\\restore\\files'; if (Test-Path \$r) { Get-ChildItem \$r -Recurse -File | % { \$d='$MOD'+\$_.FullName.Substring(\$r.Length); New-Item -ItemType Directory -Force (Split-Path \$d) | Out-Null; if (Test-Path -LiteralPath \$d) { [IO.File]::Delete(\$d) }; Move-Item -LiteralPath \$_.FullName \$d } }; Get-Content '$MWORK\\restore\\added.txt' -EA SilentlyContinue | ? { \$_ } | % { [IO.File]::Delete('$MOD\\'+\$_) }; Remove-Item '$MWORK\\restore' -Recurse -Force" >/dev/null
+  rm -rf "$out/restore"; . "$here/readback.sh"; stack_on_world NewWorld
+  do_check_made
+}
+
+did() { grep -qx "$1" "$EDIT/progress" 2>/dev/null; }
+now_did() { echo "$1" >> "$EDIT/progress"; }
+do_edit() {  # one edit of the made far landscape, each part of it done once: a stopped edit is carried on by `edit resume`
+  local id s msha field='import json,sys; e=json.load(open(sys.argv[1])); v=e[sys.argv[2]]; print(v if isinstance(v, str) else len(v))'
+  [ -n "$SMALL" ] || farland fetch >/dev/null
+  case "${1:-}" in
+    drop) [ -d "$EDIT" ] || { echo "edit: none is under way"; return; }
+          ! did laying || { echo "lod.sh edit: its files are being laid: finish it (lod.sh edit resume)" >&2; exit 1; }
+          rm -rf "$EDIT"; echo "edit: given up; nothing of it was laid"; return ;;
+    resume) [ -d "$EDIT" ] || { echo "lod.sh edit: none is under way" >&2; exit 1; } ;;
+    *) [ ! -d "$EDIT" ] || { echo "lod.sh edit: one is under way ($(cat "$EDIT/why" 2>/dev/null)): lod.sh edit resume, or edit drop" >&2; exit 1; }
+       rm -rf "$EDIT.part"
+       farland order $(over) --plan "$plug/map/lodplan.json" --machine "$MWORK" --out "$EDIT.part" $(grass_on || echo --no-grass) "$@"
+       "$PY" -c "$field" "$EDIT.part/edit.json" why > "$EDIT.part/why"; mv "$EDIT.part" "$EDIT" ;;
+  esac
+  n() { "$PY" -c "$field" "$EDIT/edit.json" "$1"; }
+  id=$(n id)
+  if ! did sent; then
+    EDITING=1 do_preflight      # the game files, plan, models and tools sent, and proven to be what is here
+    "$run" ps "Remove-Item $MWORK\\edit -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force $MWORK\\edit | Out-Null" >/dev/null
+    now_did sent
+  fi
+  # the machine's tools read the game files the edit was ordered over, a resumed one's too
+  msha=$("$run" ps "(Get-FileHash '$MESM' -Algorithm SHA256 -EA SilentlyContinue).Hash" | tr -d '\r' | tail -1)
+  "$PY" -m tools.newworld.world.lodpin --same --local "$esm" --machine "$msha" || { echo "lod.sh edit: refused" >&2; exit 1; }
+  if [ "$(n new_bases)" != 0 ] && ! did merged; then      # a thing new to the far landscape: one run of TexGen and DynDOLOD
+    if ! did texgen; then ps1 prepare -Edit -Keep none; ps1 texgen -Edit -Key "$id" -ToolKey "$id"; now_did texgen; fi
+    ps1 dyndolod -Edit -Key "$id"
+    rm -rf "$out/export"; "$run" get "$MW/edit/export" "$out/" >/dev/null
+    farland merge --order "$EDIT" --export "$out/export" $(over); rm -rf "$out/export"; now_did merged
+  fi
+  if ! did inputs; then "$run" put "$EDIT/in" "$MW/edit/" >/dev/null; now_did inputs; fi
+  if [ "$(n textures)" != 0 ] && ! did terrain; then ps1 terrain -Edit -Key "$id" -ToolKey "$id"; now_did terrain; fi
+  if [ "$(n roads)" != 0 ] && [ -z "$SMALL" ] && roads_on && ! did roads; then edit_roads; now_did roads; fi
+  if ! did objects; then ps1 objects -Edit -Key "$id"; now_did objects; fi
+  did laying || now_did laying
+  if ! did laid; then ps1 lay -Edit -Key "$id"; now_did laid; fi
+  if ! did stored; then store_tar "$id" "$MWORK\\edit\\laid.txt"; now_did stored; fi
+  if ! did taken; then made_hashes; farland take --order "$EDIT" --hashes "$out/made-hashes.txt" $(over); now_did taken; fi
+  finish_made
+  "$run" ps "Remove-Item $MWORK\\edit -Recurse -Force -EA SilentlyContinue" >/dev/null
+  fetch_back; rm -rf "$EDIT"
+  echo "EDIT OK: $id"
+}
+grass_on() { "$PY" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["grass"]["on"] else 1)' "$here/lod-settings.json"; }
+edit_roads() {  # our road emphasis over the edit's own level-32 ground textures of the mainland
+  local io="$out/roads-io" f t0=$SECONDS; rm -rf "$io"; mkdir -p "$io/textures/terrain/$WORLD"
+  while IFS= read -r f; do "$run" get "$MW/edit/terrain/${f//\\//}" "$io/textures/terrain/$WORLD/" >/dev/null </dev/null
+  done < <(tr -d '\r' < "$EDIT/in/files.txt" | grep -iE "\\\\$WORLD\\.32\\.-?[0-9]+\\.-?[0-9]+\\.dds\$" || true)
+  [ -n "$(ls "$io/textures/terrain/$WORLD")" ] || { echo "== edit roads: none on the mainland"; rm -rf "$io"; return; }
+  "$PY" -m tools.newworld.maproads apply "$io" --world "$WORLD" --settings infra/gpu-box/lod-settings.json
+  "$PY" -m tools.newworld.maproads check "$io" --world "$WORLD" || { echo "lod.sh: the edit's roads failed (their check)" >&2; exit 1; }
+  "$run" put "$io/textures" "$MW/edit/terrain/" >/dev/null; rm -rf "$io"
+  echo "== edit roads: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"
+}
+
+do_trial() {  # the edit's own code on the small world, against the edited world made whole
+  local t="$out/trial" first="$esm" redo e w
+  rm -rf "$t" "$EDIT" "$EDIT.part" "$FAR"; mkdir -p "$t"
+  "$run" ps "Remove-Item $MWORK\\made.txt, $MWORK\\made, $MWORK\\edit -Recurse -Force -EA SilentlyContinue" >/dev/null
+  SELFTEST_KEEP=1 do_selftest
+  # an earlier trial's edits may lie in the laid folder: laid again from the tools' whole outputs
+  "$run" ps "Remove-Item '$MOD\\argonia-collect.count' -Force -EA SilentlyContinue" >/dev/null; ps1 collect
+  do_made
+  e=$(farland trial-world --esm "$first" --out "$t/$ESM"); echo "trial: $e"
+  redo=$("$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["redo"])' "$e")
+  esm="$t/$ESM"; KEYS=
+  do_edit --moved --why "trial: a far thing moved on raised ground"
+  do_edit --redo "$redo" --why "trial: a base's lines and billboard made anew by the tools"
+  laid_copy "$t/edited"
+  # the edited world made whole, in the small world's own throw-away outputs
+  "$run" ps "Remove-Item $MWORK\\made.txt -Force -EA SilentlyContinue" >/dev/null
+  do_run; laid_copy "$t/whole"
+  # its object tiles once more, a level a run as an edit's are: every level in one run cuts buried triangles unevenly
+  "$run" ps "Remove-Item $MWORK\\edit -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force $MWORK\\edit | Out-Null" >/dev/null
+  "$run" get "$MW/out/export" "$t/" >/dev/null; farland whole --export "$t/export" --out "$t/all" --machine "$MWORK"
+  "$run" put "$t/all/in" "$MW/edit/" >/dev/null; ps1 objects -Edit; "$run" get "$MW/edit/objects" "$t/" >/dev/null
+  find "$t/whole" -iname '*.bto' -delete
+  for e in "$t"/objects/*.bto; do w=$(basename "$e"); w=${w%%.*}; mkdir -p "$t/whole/meshes/terrain/$w/objects"; mv "$e" "$t/whole/meshes/terrain/$w/objects/"; done
+  farland compare "$t/edited" "$t/whole" | tee "$out/trial.txt" || { echo "lod.sh trial: an edit does not give what the whole make gives (above; $t)" >&2; exit 1; }
+  ps1 unlay
+  { proved | grep -v '^edit=' || true; echo "edit=$(proof edit)"; } > "$out/proved.txt"      # no data= line: the outputs are the edited world's
+  "$run" put "$out/proved.txt" "$MW/proved.txt" >/dev/null
+  rm -rf "$t"
+  echo "trial OK: the edit gives what the whole make gives; proven: edit=$(proof edit)"
+}
+laid_copy() {  # the small world's laid distant tiles, fetched into $1
+  local w list; list=$(for w in ${WORLDS//,/ }; do printf "'meshes/terrain/%s','textures/terrain/%s'," "$w" "$w"; done)
+  "$run" ps "Set-Location '$MOD'; tar -cf $MWORK\\far.tar @(@(${list%,}) | ? { Test-Path \$_ }); if (\$LASTEXITCODE) { throw 'tar failed' }" >/dev/null
+  mkdir -p "$1"; "$run" get "$MW/far.tar" "$1.tar" >/dev/null; tar -xf "$1.tar" -C "$1"; rm "$1.tar"
+  "$run" ps "Remove-Item $MWORK\\far.tar" >/dev/null
+}
+
 hashes() {  # sha256 and path of every output file on the machine, fetched as $out/hashes-<tag>.txt
   "$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\lod.ps1 -Step hashes -Tag $1 $PSX" >/dev/null
   "$run" get "$MW/logs/hashes-$1.txt" "$out/hashes-$1.txt" >/dev/null; echo "hashes: $(wc -l < "$out/hashes-$1.txt") files -> $out/hashes-$1.txt"
@@ -407,41 +569,30 @@ do_selftest() {
   do_check
   [ -n "${SELFTEST_KEEP:-}" ] || ps1 unlay      # the small world's Data folder goes when the run is done
   # each step that ran or stood is now proven for this code
-  printf '%s\n' "terrain=$(proof terrain)" "texgen=$(proof texgen)" "dyndolod=$(proof dyndolod)" "data=$(key)" > "$out/proved.txt"
+  printf '%s\n' $(grep '^edit=' <<<"$pv" || true) "terrain=$(proof terrain)" "texgen=$(proof texgen)" "dyndolod=$(proof dyndolod)" "data=$(key)" > "$out/proved.txt"
   "$run" put "$out/proved.txt" "$MW/proved.txt" >/dev/null
   echo "selftest OK: the LOD stage on the small world ($WORLD); proven: $(tr '\n' ' ' < "$out/proved.txt")"
-}
-
-do_archive() {
-  local bucket=${ARGONIA_PRIVATE_BUCKET:-argonia-private-050977237313} k obj tmp
-  keys; k=$(key); obj="nw/lod/$k.tar"
-  if [ -z "${LOD_FORCE:-}" ] && aws s3 ls "s3://$bucket/$obj" >/dev/null 2>&1; then echo "archive: s3://$bucket/$obj there; skipped"; return; fi
-  tmp=$(mktemp -d); trap 'rm -rf "${tmp:-}"' RETURN
-  "$run" ps "Set-Location '$MOD'; tar -cf C:\\argonia\\lod\\lod.tar *" >/dev/null
-  "$run" get 'C:/argonia/lod/lod.tar' "$tmp/lod.tar"
-  aws s3 cp --only-show-errors "$tmp/lod.tar" "s3://$bucket/$obj"
-  "$run" ps 'Remove-Item C:\argonia\lod\lod.tar' >/dev/null
-  echo "archive: $(du -m "$tmp/lod.tar" | cut -f1) MB -> s3://$bucket/$obj"; rm -r "$tmp"
-  if [ -f "$lm/manifest.json" ]; then  # the derived LOD models beside it
-    rm -rf "$tmp"; tmp=$(mktemp -d); tar -cf "$tmp/lodmodels.tar" -C "$lm" .
-    aws s3 cp --only-show-errors "$tmp/lodmodels.tar" "s3://$bucket/nw/lodmodels/$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["key"])' "$lm/manifest.json").tar"
-    rm -r "$tmp"
-  fi
 }
 
 cmd=${1:-}; shift || true
 # never under the owner's stream: these steps lay the world file and LOD in the game's folders or start the LOD tools
 . "$here/stream_guard.sh"
 case "$cmd:${NW_LOD:-0}" in
-  send:*|deploy:*|preflight:*|run:*|survey:*|selftest:*|stage:1) stream_guard || exit $? ;;
+  send:*|deploy:*|preflight:*|run:*|survey:*|selftest:*|trial:*|edit:*|made:*|restore:*|check-made:*|stage:1) stream_guard || exit $? ;;
 esac
 case "$cmd" in
   map) do_map ;;
   map-only) do_map_only ;;
   models) do_models ;;
   preflight) put_ps1; do_preflight ;;
-  keys) put_ps1; keys; echo "wanted: terrain=$(want terrain) roads=$(want roads) texgen=$(want texgen) dyndolod=$(want dyndolod)"; echo "machine: $(machine_keys | tr '\n' ' ')"
-        echo "code keys: terrain=$(proof terrain) texgen=$(proof texgen) dyndolod=$(proof dyndolod); proven on the small world: $(proved | tr '\n' ' ')" ;;
+  keys) put_ps1; echo "the make: $(want terrain)$([ ! -f "$FAR/made.json" ] || echo " (made)"); on the machine: $(machine_keys | tr '\n' ' ')"
+        echo "code: $(for s in terrain texgen dyndolod edit; do printf '%s=%s ' $s "$(proof $s)"; done); proven on the small world: $(proved | tr '\n' ' ')" ;;
+  moved) farland fetch >/dev/null; farland moved $(over) --plan "$plug/map/lodplan.json" ;;
+  made) do_made ;;
+  edit) put_ps1; do_edit "$@" ;;
+  check-made) put_ps1; farland fetch >/dev/null; do_check_made ;;
+  restore) put_ps1; farland fetch >/dev/null; do_restore ;;
+  trial) t0=$SECONDS; do_trial; echo "== trial: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt" ;;
   selftest) t0=$SECONDS; do_selftest "$@"; echo "== selftest: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt" ;;
   tools) put_ps1; do_tools ;;
   read-machine) read_machine "$(cat "$1")" "${@:2}" ;;   # a saved preflight output read as the preflight reads it
@@ -449,14 +600,13 @@ case "$cmd" in
   deploy) put_ps1; do_send; . "$here/readback.sh"; stack_on_world NewWorld
           readback_all "$esm" || { echo "lod.sh deploy: the game's Data folder does not hold the build's world file (above)" >&2; exit 1; }
           echo "DEPLOY OK: $ESM in the game's Data folder is the build's" ;;
-  run) put_ps1; do_run "$@" ;;
+  run) refuse_made; put_ps1; do_run "$@" ;;
   check) put_ps1; do_check ;;
-  archive) do_archive ;;
-  survey) [ -n "${1:-}" ] || { sed -n '2,35p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
+  survey) [ -n "${1:-}" ] || { sed -n '2,73p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
   stage)
     # the map, the LOD plan and their apply into the world file are the rebuild's map and esm stages' outputs: the LOD
     # stage reads them and never writes them (a stage run that rewrote lodplan.json left the world file stale, 12-19)
-    if [ "${NW_LOD:-0}" = 1 ]; then do_models; else t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"; fi
-    if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_archive; fi ;;
-  *) sed -n '2,35p' "$0"; exit 2 ;;
+    if [ "${NW_LOD:-0}" = 1 ]; then refuse_made; do_models; else t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"; fi
+    if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_made; fi ;;
+  *) sed -n '2,73p' "$0"; exit 2 ;;
 esac

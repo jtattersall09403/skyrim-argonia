@@ -43,7 +43,8 @@ unique bytes, a hard link counted once):
 
 The bucket `s3://argonia-private-050977237313` (2026-11-29): `mods/` 22.2 GB in 215 archives (the only copy of the
 mod cache we fetch from: never pruned), `nw/` 4.9 GB (LOD 3.5, world files 0.6, terrain 0.3, music 0.15; pruned to
-what is referenced or newest), `shadercache/` 0.1, `places/` 0.001; about $0.60 a month. No machine images and no
+what is referenced or newest; `nw/farland/`, `nw/faces/kept/` and `nw/lodmodels/kept/`, the only stored copies of what is
+made once, never pruned), `shadercache/` 0.1, `places/` 0.001; about $0.60 a month. No machine images and no
 EBS snapshots exist. Incomplete multipart uploads and versioning cannot be listed by the build VM's role.
 
 **The owed stage, run at the final deploy.** 72 rows of `mods/dependencies.json` (the armour and weapon packs adopted
@@ -241,7 +242,7 @@ Jobs on one machine take its lock in `.seq` order, so the queue's order holds.
 
 **What a job must be.** A relaunched job starts again from its first line, so every job must be idempotent: a rerun
 skips the steps that finished (step markers, checkpoints) and only waits where the wait is already satisfied.
-Already so: `infra/gpu-box/lod.sh run` (per-step markers per ArgoniaWorld sha), the terrain build (resumes from an
+Already so: `infra/gpu-box/lod.sh run` and `edit` (each step marked with the id of the one make or the edit), the terrain build (resumes from an
 interrupted `land.tmp-*` with equal inputs, 3a36981), `~/.argonia/scripts/up_until.sh` (bringing a machine up twice
 is harmless), the chains in `~/.argonia/scripts/` built on it. A job that is not (one that appends, pushes or sends
 on every run) must check for its own output first, or not be run under job_guard.

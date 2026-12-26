@@ -7,7 +7,7 @@ machine's both begin with the pinned value (16 hex or more).
 python -m tools.newworld.world.lodpin --want <sha> --local <esm> --machine <sha256 the machine printed>
 -> one line, exit 0 when pinned, 1 with the reason otherwise.
 python -m tools.newworld.world.lodpin --same --local <esm> --machine <sha>
--> exit 0 when the local file (the one the step keys are computed from) is the machine's (the one its tools read).
+-> exit 0 when the local file (the one a make or an edit is ordered over) is the machine's (the one its tools read).
 """
 from __future__ import annotations
 
@@ -29,11 +29,11 @@ def pinned(want: str, local_sha: str, machine_sha: str) -> str | None:
 
 
 def same(local_sha: str, machine_sha: str) -> str | None:
-    """None when the keys' file is the file the machine's tools read, else why not."""
+    """None when the game file here is the file the machine's tools read, else why not."""
     l, m = local_sha.strip().lower(), machine_sha.strip().lower()
     if m and l == m:
         return None
-    return f"the keys would be of {l[:16]}, the machine's tools read {m[:16] or 'nothing'} (send it, or LOD_PLUGIN=<the machine's copy's plugin folder>)"
+    return f"the edit or make here is over {l[:16]}, the machine's tools read {m[:16] or 'nothing'} (send it, or LOD_PLUGIN=<the machine's copy's plugin folder>)"
 
 
 def main(argv: list[str]) -> int:
@@ -49,7 +49,7 @@ def main(argv: list[str]) -> int:
             h.update(chunk)
     if a.same:
         why = same(h.hexdigest(), a.machine)
-        print("same: the keys are of the machine's world file" if why is None else f"not the same: {why}")
+        print("same: the world file here is the machine's" if why is None else f"not the same: {why}")
         return 0 if why is None else 1
     why = pinned(a.want, h.hexdigest(), a.machine)
     print(f"settled: pinned to the world file {a.want[:16]} (local and machine)" if why is None else f"not pinned: {why}")

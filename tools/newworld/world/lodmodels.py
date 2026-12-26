@@ -8,8 +8,12 @@ derived here: the same shape with fewer triangles, the same textures, laid out a
     python -m tools.newworld.world.lodmodels build [--plugin out/newworld/plugin] [--out out/newworld/lodmodels]
         reads <plugin>/map/lodplan.json's "lod_targets" (model -> triangles); writes
         <out>/meshes/lod/<model path>_lod_0.nif and <out>/manifest.json (key; per model: its LOD path, triangles,
-        the checks' numbers; "failed": model -> why). A model already made for the same source, target and maker is
-        kept (resumable); a model no longer wanted is removed.
+        the checks' numbers; "failed": model -> why). Only a model that was never made is made. A made one is used as
+        it was made: a source mesh, a triangle target or this code that has moved since is a printed finding, never a
+        remake. Its file is stored by digest in the private bucket; one lost here is fetched back from there, and one
+        altered here stops the run.
+    ... build --again <model> [--again ...] --why "<the edit>"
+        the edit of a far model: those models made again from their full models, and no other
     python -m tools.newworld.world.lodmodels check [--out ...]
         every model of the manifest read back from its file again; exit 1 on any fault
 
@@ -47,7 +51,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
 NIFLOD = Path.home() / ".argonia" / "bin" / "niflod"
-MAKER = 3  # raised when a change here or in niflod changes what is written: every model is made again
+STORE = "s3://argonia-private-050977237313/nw/lodmodels/kept"  # every made model's file, by digest
 SHRINK = 0.10  # a side of the bounds may fall short of the source's by this share of the axis's extent ...
 SHRINK_UNITS = 8.0  # ... or by this many units, whichever is more
 BLOCKS = {"BSFadeNode", "BSTriShape", "BSLightingShaderProperty", "BSShaderTextureSet", "NiAlphaProperty"}
@@ -277,7 +281,21 @@ def make(raw: bytes, target: int, read_tex) -> tuple[bytes | None, dict, list[st
     return out, nums, faults
 
 
-def build(plugin: Path, out: Path, read=None, read_tex=None) -> dict:
+def _store(f: Path, digest: str, back: bool = False) -> bool:
+    """The file into the store, or back from it."""
+    src, dst = (f"{STORE}/{digest}.nif", str(f)) if back else (str(f), f"{STORE}/{digest}.nif")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        return subprocess.run(["aws", "s3", "cp", "--only-show-errors", src, dst], capture_output=True, timeout=120).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def _digest(f: Path) -> str:
+    return hashlib.sha256(f.read_bytes()).hexdigest()
+
+
+def build(plugin: Path, out: Path, read=None, read_tex=None, again: tuple[str, ...] = (), why: str = "", store=_store) -> dict:
     from tools.places.assets import resolve
     if read is None:
         r = resolve.default()
@@ -285,42 +303,61 @@ def build(plugin: Path, out: Path, read=None, read_tex=None) -> dict:
         read_tex = lambda p: r.read(resolve.norm(p, "textures"))  # noqa: E731
     targets = json.loads((plugin / "map" / "lodplan.json").read_text()).get("lod_targets", {})
     mf = out / "manifest.json"
-    old = json.loads(mf.read_text())["models"] if mf.exists() else {}
-    niflod = hashlib.sha256(NIFLOD.read_bytes()).hexdigest()[:16] if NIFLOD.exists() else ""
-    if targets and not niflod:
+    models = json.loads(mf.read_text())["models"] if mf.exists() else {}
+    again = {m.replace("/", "\\").lower() for m in again}
+    if again and not why.strip():
+        raise SystemExit("lodmodels: --again is an edit: --why says what for")
+    if unknown := again - targets.keys():
+        raise SystemExit(f"lodmodels: the plan asks for no far model of {', '.join(sorted(unknown))}")
+    altered = []
+    for model, m in sorted(models.items()):
+        f = out / "meshes" / Path(*m["lod"].split("\\"))
+        if model in again:
+            continue
+        if not f.exists() and not (store(f, m["sha256"], back=True) and f.exists()):
+            altered.append(f"{model}: its far model {f} is lost and the store does not hold it")
+        elif _digest(f) != m["sha256"]:
+            altered.append(f"{model}: its far model {f} was altered with no edit")
+        elif not m.get("stored") and store(f, m["sha256"]):
+            m["stored"] = True
+    if altered:
+        raise SystemExit("\n".join(f"FAULT {a}" for a in altered) + "\nlodmodels: made models are not as made: nothing written")
+    todo = [m for m in sorted(targets) if m not in models or m in again]
+    if todo and not NIFLOD.exists():
         raise SystemExit(f"niflod not built: run tools/newworld/niflod/build.sh ({NIFLOD})")
-    models, failed = {}, {}
+    failed, moved = {}, []
     for model, target in sorted(targets.items()):
         raw = read(model)
+        if model not in todo:
+            m = models[model]
+            now = hashlib.sha256(raw).hexdigest() if raw is not None else ""
+            m.setdefault("source_sha256", now)
+            if m["source_sha256"] != now:
+                moved.append(f"{model}: its full model has changed since its far model was made")
+            if m["triangles"] > target:
+                moved.append(f"{model}: {m['triangles']} triangles as made, {target} would be asked for now")
+            continue
         if raw is None:
             failed[model] = ["the full model is not in the profile"]
-            continue
-        key = hashlib.sha256(raw + f"|{target}|{MAKER}|{niflod}".encode()).hexdigest()[:16]
-        dst = out / "meshes" / Path(*lod_path(model).split("\\"))
-        was = old.get(model)
-        if was and was.get("key") == key and dst.exists() and hashlib.sha256(dst.read_bytes()).hexdigest() == was.get("sha256"):
-            models[model] = was
             continue
         nif, nums, faults = make(raw, target, read_tex)
         if faults or nif is None:
             failed[model] = faults
-            dst.unlink(missing_ok=True)
             continue
+        dst = out / "meshes" / Path(*lod_path(model).split("\\"))
         dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.unlink(missing_ok=True)
         dst.write_bytes(nif)
-        models[model] = {"key": key, "lod": lod_path(model), "target": target, "sha256": hashlib.sha256(nif).hexdigest(), **nums}
+        digest = _digest(dst)
+        models[model] = {"lod": lod_path(model), "target": target, "sha256": digest, "source_sha256": hashlib.sha256(raw).hexdigest(),
+                         "stored": store(dst, digest), **({"why": why} if model in again else {}), **nums}
         mf.parent.mkdir(parents=True, exist_ok=True)  # the manifest after every model: a stopped run resumes
         mf.write_text(json.dumps({"key": "", "models": models, "failed": failed}, indent=1))
-    want = {out / "meshes" / Path(*m["lod"].split("\\")) for m in models.values()}
-    if (out / "meshes").exists():
-        for f in (out / "meshes").rglob("*.nif"):
-            if f not in want:
-                f.unlink()
     doc = {"key": hashlib.sha256(json.dumps(sorted((m, v["sha256"]) for m, v in models.items())).encode()).hexdigest()[:16],
-           "maker": MAKER, "models": models, "failed": failed}
+           "models": models, "failed": failed}
     out.mkdir(parents=True, exist_ok=True)
     mf.write_text(json.dumps(doc, indent=1))
-    return doc
+    return {**doc, "moved": moved}
 
 
 def check(out: Path) -> int:
@@ -345,10 +382,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("cmd", choices=("build", "check"))
     ap.add_argument("--plugin", default=str(REPO / "out/newworld/plugin"))
     ap.add_argument("--out", default=str(REPO / "out/newworld/lodmodels"))
+    ap.add_argument("--again", action="append", default=[], help="a full model whose far model is made again: an edit")
+    ap.add_argument("--why", default="")
     a = ap.parse_args(argv)
     if a.cmd == "check":
         return check(Path(a.out))
-    doc = build(Path(a.plugin), Path(a.out))
+    doc = build(Path(a.plugin), Path(a.out), again=tuple(a.again), why=a.why)
+    for m in doc["moved"]:
+        print(f"  as made: {m}")
     ms = doc["models"].values()
     print(f"lod models: {len(doc['models'])} made ({sum(m['source_triangles'] for m in ms)} -> {sum(m['triangles'] for m in ms)} triangles), "
           f"{len(doc['failed'])} not made, key {doc['key']}")

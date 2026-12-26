@@ -155,8 +155,7 @@ in one frame.
   split file (`lod.sh map`, after the far-off models) applies only the LOD plan. `world.sh map` leaves a split file as
   it is. The Atlas has a layer, Worldspaces, that shows each border, and each place card names its worldspace.
 - **LOD.** `lod.sh` reads the worldspaces from the plan and has each tool make all three in one run
-  (`lod.ps1 -World A,B,C`). xLODGen ticks all three, and DynDOLOD's preset holds all three at 1. Each step's key
-  covers every `.lod`. The mainland's own LOD is the same grid as before. The isles add their scenery boxes (82 by 90
+  (`lod.ps1 -World A,B,C`). xLODGen ticks all three, and DynDOLOD's preset holds all three at 1. The mainland's own LOD is the same grid as before. The isles add their scenery boxes (82 by 90
   cells for Aphon, 82 by 86 for Skeith), so the run is longer by a few small worlds, not by the province twice.
 
 ## Rejected
@@ -209,7 +208,5 @@ this lane and the story lane have landed.
    - both isles reached by a crossing;
    - the travel power's isle buttons.
 6. The Atlas (`tools/newworld/atlas_state.py`) and the story explorer are republished.
-7. LOD: `tooling/job_guard.sh run --gpu nw-lod -- infra/gpu-box/lod.sh selftest` first, because the LOD scripts
-   changed and the stage's preflight refuses unproven code. Then `tooling/job_guard.sh run --gpu nw-lod --
-   infra/gpu-box/lod.sh stage`. The preflight's DynDOLOD preset row must list the three worldspaces at 1.
+7. The far landscape: made once at the very end, the trial on the small world first (the skill `world-lod`). The preflight's DynDOLOD preset row must list the three worldspaces at 1.
 8. Deploy once. A new game is needed.

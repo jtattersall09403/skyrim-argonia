@@ -446,6 +446,17 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   alone in a walk session, so a fault in it never holds an update up. Its core runs in `bash skse/check.sh`, and the
   round trip of what it writes and reads with tools/savecarry runs in `tools/tests/test_savecarry.py`.
 
+## The far landscape
+
+- An edit's files are exactly those over its cells, nothing is made again for a new world file, version or setting, and a file
+  changed outside an edit is refused by name: `pytest tools/tests/test_farland.py tools/tests/test_lod_edit_flow.py`
+  (the second runs `infra/gpu-box/lod.sh` against a stand-in for the play machine, about 25 seconds).
+- `lod.ps1` parses, and every step it accepts has code: `pytest tools/tests/test_lod_preflight.py`; the parse itself by
+  `pscheck.ps1` (the skill `world-lod`, section 4).
+- A derived far model once made is used as made: `pytest tools/tests/test_newworld_lodmodels.py`.
+- On the play machine, code not proven on the small world makes nothing of the real far landscape (`lod.sh selftest`,
+  `lod.sh trial`).
+
 ## The world map's markers
 
 A change to which places have a map marker, or of what type (`tools/newworld/world/mapdata.py`), reaches the game by

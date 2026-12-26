@@ -1,5 +1,5 @@
 {
- "about": "Each LOD step's settings (infra/gpu-box/lod.ps1 reads them on the machine), a section per save point: the long tool run (\"tool\") and our own pass over its output (\"post\"). A section is part of that save point's key (tools/newworld/world/lodkeys.py): change a setting, or raise rev when a change to that part of lod.ps1 changes what it writes, and only that part (and what stands on it) runs again. A change to a post section never reruns the tool.",
+ "about": "Each LOD step's settings (infra/gpu-box/lod.ps1 reads them on the machine), a section per save point of the one make: the long tool run (\"tool\") and our own pass over its output (\"post\"). A setting changed here remakes nothing that is made: it is used by the next edit's files (the skill world-lod), and the small world is asked for a new green run of the step it belongs to (tools/newworld/world/lodkeys.py).",
  "terrain": {
   "tool": {
    "rev": 1

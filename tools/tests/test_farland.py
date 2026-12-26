@@ -1,0 +1,278 @@
+"""The far landscape once made (tools/newworld/world/farland.py): an edit's files are exactly those over its cells, every
+other file stays as made whatever else has changed, and one changed outside an edit is found by file."""
+import json
+import struct
+from pathlib import Path
+
+import pytest
+
+from tools.newworld.world import farland as F
+from tools.tests.test_newworld_lodkeys import grup, rec, sub
+
+W, FLAT = "ArgoniaBlackMarsh", b"\0" * 1096
+CELLS = {(x, y) for x in range(-34, -24) for y in range(4, 9)}
+TREE, ROCK, HUT, FERN = 0x800, 0x801, 0x802, 0x803
+REFS = {0x900: (TREE, -31.5, 5.5), 0x901: (ROCK, -26.5, 6.5), 0x902: (HUT, -33.5, 4.5), 0x903: (TREE, -26.2, 6.2), 0x904: (FERN, -31.4, 5.4)}
+
+
+def world(refs=REFS, ground=None, paint=None, models=None, junk=b"a", scale=None):
+    """A world file: a cell each of CELLS, REFS {id: (base, x, y) in cells}; ground {cell: VHGT}, paint {cell: bytes}."""
+    ground, paint, models, scale = ground or {}, paint or {}, models or {}, scale or {}
+    body = b""
+    for n, (x, y) in enumerate(sorted(CELLS)):
+        inside = b"".join(rec(b"REFR", i, sub(b"NAME", struct.pack("<I", b)) + sub(b"DATA", struct.pack("<6f", rx * 4096, ry * 4096, 7, 0, 0, 1.5))
+                              + (sub(b"XSCL", struct.pack("<f", scale[i])) if i in scale else b""))
+                          for i, (b, rx, ry) in sorted(refs.items()) if (F._cell_of(rx * 4096), F._cell_of(ry * 4096)) == (x, y))
+        land = rec(b"LAND", 0x5000 + n, sub(b"VHGT", ground.get((x, y), FLAT)) + sub(b"BTXT", struct.pack("<I", 0x500) + paint.get((x, y), b"\0\0\0\0")), compress=True)
+        fid = 0x4000 + n
+        body += rec(b"CELL", fid, sub(b"DATA", b"\x02\0") + sub(b"XCLC", struct.pack("<iiI", x, y, 0)) + sub(b"XCLW", struct.pack("<f", -50.0)))
+        body += grup(struct.pack("<I", fid), 6, grup(struct.pack("<I", fid), 9, land + inside))
+    wrld = rec(b"WRLD", 0x600, sub(b"EDID", W.encode() + b"\0") + sub(b"DNAM", struct.pack("<ff", 0, -50)))
+    stats = b"".join(rec(b"STAT", b, sub(b"EDID", e.encode() + b"\0") + sub(b"MODL", models.get(b, e.lower() + ".nif").encode() + b"\0"))
+                     for b, e in ((TREE, "Tree"), (ROCK, "Rock"), (HUT, "Hut"), (FERN, "Fern")))
+    ltex = grup(b"LTEX", 0, rec(b"LTEX", 0x500, sub(b"EDID", b"Mud\0")))
+    return (rec(b"TES4", 0, sub(b"HEDR", b"\0" * 12)) + ltex + grup(b"STAT", 0, stats) + grup(b"MISC", 0, rec(b"MISC", 0x40, sub(b"EDID", junk)))
+            + grup(b"WRLD", 0, wrld + grup(struct.pack("<I", 0x600), 1, body)))
+
+
+HEAD = ["GameMode=SSE", f"Worldspace={W}", "CellSW=-64 -64", rf"TerrainData=C:\t\Export\LODGen_SSE_LODGen_Terrain_{W}.bin",
+        rf"TextureAtlasMap=C:\t\Export\LODGen_SSE_FlatTextures_{W}.txt", r"PathGrass=C:\g\Data\Grass", r"PathOutput=C:\o\meshes"]
+TAILS = {TREE: ["Tree", "00000040", "", "tree.nif"], ROCK: ["Rock", "0", "", "rock.nif", r"lod\rock_lod_0.nif"], HUT: ["Hut", "0", "", "hut.nif", r"lod\hut_lod_0.nif"]}
+
+
+def export(folder: Path, look: F.Look, refs=REFS):
+    folder.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for i, (b, *_) in sorted(refs.items()):
+        if b in TAILS:
+            k = f"argonianewworld.esm:{i:06x}"
+            rows.append("\t".join(F.line_of(k, look.refs[k][5], ["00000000", *TAILS[b]], "1B")))
+    (folder / f"LODGen_SSE_Export_{W}.txt").write_bytes("\r\n".join([*HEAD, *rows, ""]).encode())
+    (folder / f"LODGen_SSE_LODGen_Terrain_{W}.bin").write_bytes(b"".join(
+        struct.pack("<iifi", c[1], c[2], h[0], h[1]) + h[2].ljust(1096, b"\0") for c, h in look.heights.items()))
+    (folder / f"LODGen_SSE_FlatTextures_{W}.txt").write_bytes(b"rock.dds\t1\r\n")
+
+
+@pytest.fixture
+def made(tmp_path):
+    esm = tmp_path / "ArgoniaNewWorld.esm"
+    esm.write_bytes(world())
+    now = F.look([esm])
+    export(tmp_path / "export", now)
+    home = F.Home(tmp_path / "home")
+    F.begin(home, [esm])
+    files = {}
+    for lv in F.GROUND:
+        for x, y in CELLS:
+            t = F.tile((-64, -64), lv, x, y)
+            files.update({f: f"{lv}" * 64 for f in F.ground_files(W, lv, t)})
+            if lv != 32:
+                files[F.object_file(W, lv, t)] = "a" * 64
+    files["textures\\atlas.dds"] = "b" * 64
+    files[r"textures\terrain\lodgen\argonianewworld.esm\tree_00000800.dds"] = "c" * 64
+    F.accept(home, dict(files), tmp_path / "export", [esm], {W: (-64, -64)})
+
+    class M:
+        pass
+    m = M()
+    m.home, m.esm, m.files, m.tmp, m.out = home, esm, files, tmp_path, tmp_path / "order"
+
+    def order(raw, **kw):
+        esm.write_bytes(raw)
+        return F.order(home, [esm], m.out, "a test", extent=lambda model: 100.0, **kw)
+    m.order = order
+    m.laid = lambda e: {**files, **{f: "e" * 64 for f in e["files"]}}
+    return m
+
+
+def tiles(e, kind):
+    return {(lv, x, y) for _, lv, x, y in e[kind]}
+
+
+def test_the_far_landscape_is_made_once(made):
+    with pytest.raises(SystemExit, match="is made"):
+        F.begin(made.home, [made.esm])
+    with pytest.raises(SystemExit, match="recorded already"):
+        F.accept(made.home, made.files, made.tmp / "export", [made.esm], {W: (-64, -64)})
+
+
+def test_a_stopped_make_is_carried_on_and_only_over_the_files_it_was_begun_over(tmp_path):
+    esm = tmp_path / "w.esm"
+    esm.write_bytes(world())
+    home = F.Home(tmp_path / "h")
+    assert F.begin(home, [esm]) == F.begin(home, [esm])
+    esm.write_bytes(world(junk=b"b"))
+    with pytest.raises(SystemExit, match="other game files"):
+        F.begin(home, [esm])
+
+
+def test_a_new_world_file_with_nothing_far_changed_asks_for_nothing(made):
+    """Its bytes, other records and a fern with no far form moved: no far file is owed."""
+    made.esm.write_bytes(world(junk=b"another", refs={**REFS, 0x904: (FERN, -28.5, 7.5)}))
+    now, was = F.look([made.esm]), F.Look.load(made.home.look)
+    lines = {W: F.Lines(made.home.export, W, was)}
+    assert not F.moved(was, now, F._drawn(lines, None, now))
+    with pytest.raises(SystemExit, match="nothing to edit"):
+        F.order(made.home, [made.esm], made.out, "x")
+    assert F.check(made.home, made.files) == 0
+
+
+def test_a_moved_thing_gives_the_object_tiles_of_its_old_and_new_cell_alone(made):
+    e = made.order(world(refs={**REFS, 0x900: (TREE, -26.5, 4.5)}))
+    assert tiles(e, "objects") == {(lv, *F.tile((-64, -64), lv, *c)) for lv in (4, 8, 16) for c in ((-32, 5), (-27, 4))}
+    assert not e["meshes"] and not e["textures"] and set(e["files"]) == {F.object_file(W, lv, (x, y)) for lv, x, y in tiles(e, "objects")}
+    line = [ln for ln in (made.out / "in" / f"objects_{W}_4.txt").read_text().splitlines() if ln.startswith("1B000900\t")]
+    assert line == ["\t".join(["1B000900", "00000000", F._num(-26.5 * 4096), F._num(4.5 * 4096), F._num(7), F._num(0), F._num(0), F._num(1.5 * 57.29577951308232),
+                               F._num(1), *TAILS[TREE]])]
+
+
+@pytest.mark.parametrize("change", [{"refs": {k: v for k, v in REFS.items() if k != 0x901}}, {"scale": {0x901: 2.0}}])
+def test_a_deleted_or_scaled_thing_gives_its_own_cells_object_tiles(made, change):
+    e = made.order(world(**change))
+    assert tiles(e, "objects") == {(lv, *F.tile((-64, -64), lv, -27, 6)) for lv in (4, 8, 16)}
+
+
+def test_raised_ground_gives_its_meshes_textures_and_the_tiles_it_cuts(made):
+    e = made.order(world(ground={(-30, 7): b"\x01" * 1096}))
+    own = {(lv, *F.tile((-64, -64), lv, -30, 7)) for lv in F.GROUND}
+    assert tiles(e, "meshes") == own and tiles(e, "textures") == own and tiles(e, "objects") == {t for t in own if t[0] != 32}
+    cut = (made.out / "in" / f"LODGen_SSE_LODGen_Terrain_{W}.bin").read_bytes()
+    was = (made.home.export / f"LODGen_SSE_LODGen_Terrain_{W}.bin").read_bytes()
+    step = 1112
+    diff = [struct.unpack_from("<ii", was, o) for o in range(0, len(was), step) if was[o:o + step] != cut[o:o + step]]
+    assert diff == [(-30, 7)]
+
+
+def test_paint_gives_textures_and_the_far_grass_of_its_tile_and_a_road_the_maps_texture_alone(made):
+    e = made.order(world(paint={(-30, 7): b"\x01\0\0\0"}))
+    assert not e["meshes"] and tiles(e, "textures") == {(lv, *F.tile((-64, -64), lv, -30, 7)) for lv in F.GROUND}
+    assert tiles(e, "objects") == {(4, *F.tile((-64, -64), 4, -30, 7))}
+    e = made.order(world(), cells={"road": {(W, -30, 7)}})
+    assert set(e["files"]) == set(F.ground_files(W, 32, F.tile((-64, -64), 32, -30, 7), mesh=False)) and not e["objects"]
+
+
+def test_named_cells_leave_every_other_change_for_its_own_edit(made):
+    both = world(refs={**REFS, 0x900: (TREE, -31.6, 5.5), 0x901: (ROCK, -26.6, 6.5)})
+    e = made.order(both, cells={"things": {(W, -32, 5)}})
+    assert tiles(e, "objects") == {(lv, *F.tile((-64, -64), lv, -32, 5)) for lv in (4, 8, 16)}
+    F.take(made.home, made.out, made.laid(e), [made.esm])
+    now, was = F.look([made.esm]), F.Look.load(made.home.look)
+    assert F.moved(was, now, {f"argonianewworld.esm:{b:06x}" for b in TAILS}) == {"things": {(W, -27, 6)}}
+
+
+def test_a_base_given_another_model_and_a_mesh_edited_in_place_give_the_tiles_that_draw_it(made):
+    e = made.order(world(), models=(r"lod\rock_lod_0.nif",))
+    assert tiles(e, "objects") == {(lv, *F.tile((-64, -64), lv, -27, 6)) for lv in (4, 8, 16)} and not e["new_bases"]
+    e = made.order(world(models={ROCK: "other.nif"}))
+    assert tiles(e, "objects") == {(lv, *F.tile((-64, -64), lv, -27, 6)) for lv in (4, 8, 16)}
+    assert e["new_bases"] == {"argonianewworld.esm:000801": ["argonianewworld.esm:000901"]}
+
+
+def test_a_thing_new_to_the_far_landscape_takes_its_own_lines_and_billboard_from_the_tools_run(made):
+    e = made.order(world(), redo=("Tree",))
+    assert e["new_bases"] == {"argonianewworld.esm:000800": ["argonianewworld.esm:000900", "argonianewworld.esm:000903"]}
+    f = made.out / "in" / f"objects_{W}_4.txt"
+    assert "1B000900" not in f.read_text() and (made.out / "in/billboards.txt").read_text().split() == ["argonianewworld.esm;00000800"]
+    with pytest.raises(SystemExit, match="never taken"):
+        F.take(made.home, made.out, made.laid(e), [made.esm])
+    fresh = made.tmp / "fresh"
+    export(fresh, F.look([made.esm]))
+    (fresh / f"LODGen_SSE_FlatTextures_{W}.txt").write_bytes(b"rock.dds\t9\r\ntree.dds\t2\r\n")
+    m = F.merge(made.home, made.out, fresh, [made.esm])
+    assert len(m["lines"]) == 2 and not m["without"]
+    assert f.read_text().count("1B000900") == 1
+    assert (made.out / "in" / f"LODGen_SSE_FlatTextures_{W}.txt").read_bytes() == b"rock.dds\t1\r\ntree.dds\t2\r\n"       # what stood stands
+    board = r"textures\terrain\lodgen\argonianewworld.esm\tree_00000800.dds"
+    F.take(made.home, made.out, {**made.laid(e), board: "d" * 64}, [made.esm])
+    assert F.check(made.home, {**made.laid(e), board: "d" * 64}) == 0
+
+
+def test_an_edit_that_touched_a_file_outside_its_area_is_refused_by_file(made, capsys):
+    e = made.order(world(scale={0x901: 2.0}))
+    good = made.laid(e)
+    other = next(f for f in made.files if f.endswith(".btr"))
+    for bad, how in (({**good, other: "f" * 64}, "altered"), ({k: v for k, v in good.items() if k != other}, "lost"),
+                     ({**good, "meshes\\new.bto": "f" * 64}, "added")):
+        with pytest.raises(SystemExit, match="nothing recorded"):
+            F.take(made.home, made.out, bad, [made.esm])
+        assert f"FAULT {how}: " in capsys.readouterr().out
+    assert not made.home.record()["edits"]
+    F.take(made.home, made.out, good, [made.esm])
+    F.take(made.home, made.out, good, [made.esm])            # asked again after a stop: recorded once
+    assert len(made.home.record()["edits"]) == 1
+    assert F.check(made.home, good) == 0 and F.check(made.home, {**good, other: "f" * 64}) == 1
+    assert other in capsys.readouterr().out
+
+
+def test_an_edit_is_taken_only_over_the_game_files_it_was_ordered_over(made):
+    e = made.order(world(scale={0x901: 2.0}))
+    made.esm.write_bytes(world(scale={0x901: 3.0}))
+    with pytest.raises(SystemExit, match="not the ones"):
+        F.take(made.home, made.out, made.laid(e), [made.esm])
+
+
+def test_a_ground_mesh_the_edit_did_not_make_is_missing(made, capsys):
+    e = made.order(world(ground={(-30, 7): b"\x01" * 1096}))
+    laid = made.laid(e)
+    gone = next(f for f in e["files"] if f.endswith(".btr"))
+    with pytest.raises(SystemExit):
+        F.take(made.home, made.out, {k: v for k, v in laid.items() if k != gone}, [made.esm])
+    assert f"FAULT missing: {gone}" in capsys.readouterr().out
+
+
+def test_an_altered_or_lost_file_comes_back_from_the_newest_tar_that_holds_it(made):
+    import hashlib
+    import tarfile
+    doc = made.home.record()
+    names = sorted(doc["files"])[:3]
+    body = {n: n.encode() for n in names} | {names[2]: b"edited"}
+    doc["files"].update({n: hashlib.sha256(b).hexdigest() for n, b in body.items()})
+    doc["edits"] = [{"id": "edit-1", "files": [names[2]]}]
+    made.home.write(doc)
+    store = made.tmp / "store"
+    store.mkdir()
+    for i, held in ((doc["id"], {names[0]: body[names[0]], names[1]: body[names[1]], names[2]: b"as first made"}), ("edit-1", {names[2]: b"edited"})):
+        with tarfile.open(store / f"{i}.tar", "w") as t:
+            for n, b in held.items():
+                p = made.tmp / "f"
+                p.write_bytes(b)
+                t.add(p, "./" + n.replace("\\", "/").upper())
+    now = {**doc["files"], names[0]: "0" * 64, "extra.dds": "1" * 64}
+    del now[names[2]]
+    got = F.restore(made.home, now, made.tmp / "back", str(store))
+    assert sorted(got) == sorted([names[0], names[2]])
+    assert (made.tmp / "back/files" / Path(*names[2].split("\\"))).read_bytes() == b"edited"
+    assert (made.tmp / "back/added.txt").read_text().split() == ["extra.dds"]
+
+
+def test_the_kept_ground_is_patched_only_when_it_reads_as_the_world_file(made):
+    look = F.look([made.esm])
+    raw = (made.home.export / f"LODGen_SSE_LODGen_Terrain_{W}.bin").read_bytes()
+    h = {c[1:]: v for c, v in look.heights.items()}
+    assert F.cut_ground(raw, h, {(-30, 7)}) == raw
+    with pytest.raises(SystemExit, match="does not read"):
+        F.cut_ground(raw[:16] + b"\x05" + raw[17:], h, {(-30, 7)})
+
+
+def test_the_area_reaches_the_things_that_stand_into_moved_ground():
+    a = F.area({W: (-64, -64)}, {"ground": {(W, -30, 7)}}, lambda w, x, y: [(-28, 7)])
+    assert (W, 4, -28, 4) in {tuple(t) for t in a["objects"]} and (W, 4, -28, 4) not in {tuple(t) for t in a["meshes"]}
+
+
+def test_two_worlds_are_edited_apart():
+    a = F.area({W: (-64, -64), "Isle": (0, 0)}, {"things": {("Isle", 5, 5)}})
+    assert {t[0] for t in a["objects"]} == {"Isle"}
+
+
+def test_the_trial_world_is_one_moved_thing_on_raised_ground(made):
+    out = made.tmp / "x/ArgoniaNewWorld.esm"
+    d = F.trial_world(made.home, made.esm, out)
+    e = F.order(made.home, [out], made.out, "trial", extent=lambda m: 0.0)
+    assert e["things"] == [d["thing"]] and e["cells"]["ground"] == [list(d["cell"])] and d["redo"] == "argonianewworld.esm:000800"
+
+
+def test_a_record_reads_back_as_it_was_written(made):
+    a = F.look([made.esm])
+    a.save(made.tmp / "l.gz")
+    b = F.Look.load(made.tmp / "l.gz")
+    assert not F.moved(b, a, set(a.bases)) and json.loads(made.home.made.read_text())["corners"] == {W: [-64, -64]}

@@ -384,7 +384,8 @@ def plan_holds(root: Path = ROOT) -> int:
     plan = json.loads((root / "plugin/map/lodplan.json").read_text())
     bad = 0
     lm = root / "lodmodels/manifest.json"
-    built = len(json.loads(lm.read_text()).get("models") or {}) if lm.exists() else 0
+    # a far model once made stays made: only those the block's plan still asks for count
+    built = len((json.loads(lm.read_text()).get("models") or {}).keys() & plan.get("lod_targets", {}).keys()) if lm.exists() else 0
     for mech, least in PLAN_HOLDS.items():
         n = (plan["counts"].get(mech) or {}).get("bases", 0)
         if mech == "lodmodel" and built < least:  # the block places no base whose LOD model builds: every built one

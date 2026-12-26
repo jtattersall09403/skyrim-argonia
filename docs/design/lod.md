@@ -1,20 +1,20 @@
-# The new world's LOD: measurements and reasons
+# The new world's far landscape: measurements and reasons
 
-What the player sees beyond the loaded cells of ArgoniaBlackMarsh, and the world map drawn from it. The LOD is a
-derived build output (decision 0014): made on the play machine from the world file, laid in the NewWorld profile,
-archived in the private bucket, never committed. The recipe (the order of work, what a change reruns, the small
-world's selftest, preflight, run, checks, deploy) is the skill `world-lod`; this file holds what was measured and
-why each rule is so.
+What the player sees beyond the loaded cells of our worldspaces, and the world map drawn from it. It is a derived output
+(decision 0014): made on the play machine from the world file and the places plugin, laid in the NewWorld profile, stored
+in the private bucket, never committed. It is made once and then used as made; an edit makes again only the files over its
+own cells, and a check fails on any other that changed. The recipe is the skill `world-lod`; this file holds what was
+measured and why each rule is so.
 
 ## The rule of the world
 
-The LOD is built for our worldspace only, never for any other world in the load order (owner, 2026-11-11). Every run
-proves it four ways, and stops at the first that fails:
+The LOD is built for our worldspaces only (the mainland and the two isles), never for any other world in the load order
+(owner, 2026-11-11). Every run proves it four ways, and stops at the first that fails:
 
-- xLODGen's world list: only ArgoniaBlackMarsh is ticked (`Pick-World`), and the step stops the moment a folder of
+- xLODGen's world list: only ours are ticked (`Pick-World`), and the step stops the moment a folder of
   another world appears under its output (`Assert-Terrain-Ours`).
 - DynDOLOD's preset (`Edit Scripts\DynDOLOD\Presets\DynDOLOD_SSE_Default.ini`): written before every run with our
-  world at 1 and every other at 0 (`Set-DynDOLOD-Worlds`); the preflight writes it the same way and reads it back.
+  worlds at 1 and every other at 0 (`Set-DynDOLOD-Worlds`); the preflight writes it the same way and reads it back.
 - DynDOLOD's logs: the step stops when a `LODGen_SSE_<world>_log.txt` of another world is written (`Assert-Only-Ours`).
 - collect: files of any other world in an output folder are dropped before the mod is laid.
 
@@ -26,7 +26,7 @@ proves it four ways, and stops at the first that fails:
 | what | mechanism | how it is made |
 |---|---|---|
 | land and water | terrain LOD (`.btr` meshes and textures at levels 4, 8, 16, 32) | xLODGen, then LODGen again with our mesh settings |
-| trees: TREE bases, and STAT trees, at TexGen's size (bounds diagonal 512, height 256) | tree LOD: one billboard a base, drawn in the `.btt` files | the base is listed in `DynDOLOD_SSE_TexGen_Billboards_<plugin>.txt` (TexGen's own filter wants "tree" in the model path and would drop most of ours); a STAT carries "Has Tree LOD" (a master's static tree on an override of ours; a master's base with a texture repair is placed as our copy of it, so the flag and the billboard go to the copy). At most 256 billboards a world. |
+| trees: TREE bases, and STAT trees, at TexGen's size (bounds diagonal 512, height 256) | one billboard a base, drawn in the object tiles (Ultra tree LOD) | the base is listed in `DynDOLOD_SSE_TexGen_Billboards_<plugin>.txt` (TexGen's own filter wants "tree" in the model path and would drop most of ours); a STAT carries "Has Tree LOD" (a master's static tree on an override of ours; a master's base with a texture repair is placed as our copy of it, so the flag and the billboard go to the copy). At most 256 billboards a world. |
 | statics with LOD models of their own (cliffs, mountains, cairns, cypress knees: `lod_models.json`) | object LOD from those models | nothing: DynDOLOD's preset finds `<model>_lod_N.nif` by name |
 | large statics without LOD models (over 512 units; rocks over 1,500), where the block budget allows | object LOD from the full model at LOD4 (cliffs also LOD8) | a mesh rule in `DynDOLOD_SSE_argonianewworldesm.ini`: `<model>,Full,Full or None,None,None,FarLOD,Unchanged,0` |
 | heavy statics: the full model is past the block budget | object LOD from a derived LOD model at LOD4 | `lodmodels.py` makes `meshes\lod\<model path>_lod_0.nif`; a mesh rule names it: `<model>,Level0,None,None,None,FarLOD,Unchanged,0` |
@@ -102,9 +102,10 @@ bases stay without LOD, with the reason in the manifest's `failed` and in `lodpl
 After a DynDOLOD run, `lodplan coverage` proves from DynDOLOD's own export that each such base was drawn from its
 derived model.
 
-Each model is keyed on the full model's bytes, the target, the maker's version and niflod; a rerun makes only what
-changed. `lod.sh send` lays the folder on the machine (`C:\argonia\lod\lodmodels`) when its key changed; the
-dyndolod step links it into Data; `lod.sh archive` stores it beside the LOD.
+A made model is used as made: its manifest row holds the digest of its file and of the full model it came from, its file is
+stored in the private bucket by digest (`nw/lodmodels/kept/`), and only `--again <model> --why` makes it anew. `lod.sh send`
+lays the folder on the machine (`C:\argonia\lod\lodmodels`) when a model was added or edited; the tools' steps link it into
+Data.
 
 What decides whether a heavy model gets one is the density of its refs, not the tool: where a block holds hundreds
 of logs and stumps, the budget leaves each a dozen triangles, and no faithful shape exists at that count. Those
@@ -126,29 +127,93 @@ everything. So the setting clears the deep sea floor from under the far water an
 marsh land a few units above or below the water, whose far-off flicker against the water plane is a matter of the
 land's relief at the waterline.
 
-## Keys
+## What each tool makes alone
 
-Each step's key (`tools/newworld/world/lodkeys.py`) is what the step truly reads, so a change reruns only what it
-reaches, and the key of a finished step lives on the machine beside its output: a step is skipped only when the
-output that is really there was made for the inputs wanted now. The settings of a tool run and of our pass over it
-are separate sections of `lod-settings.json`, each with its own `rev`. `lod.ps1`'s text is in no output key, since
-a fix to how a window is driven changes no output; it is in each step's code key (`proof`), which the small
-world's selftest records and a full run asks for.
+What the smallest remake of each kind of file is, from the tools' own documentation, their files, and runs of them. "Here"
+is a run on the build machine (2026-12-26): the small world's own export files read by xLODGen's `LODGenx64.exe` for land and
+by DynDOLOD 3's `LODGenx64Win10.exe` for objects, both .NET programs. "The play machine" is a run of the small world there
+(December 2026). What neither shows is settled by the trial (the skill `world-lod`, section 4).
 
-## Save points: what each tool gives, and what was proven
+**Land meshes: one tile.** LODGen takes `--lodLevel N --x W --y S`. Here, two whole runs gave the same bytes (26 tiles, each
+with the vertex count of the play machine's), one tile asked for alone was byte for byte the whole run's at all four levels,
+and one changed cell changed exactly its own tile at each level. xLODGen itself always writes them all ("Generating Meshes
+always overwrites old files", Terrain-LOD readme), so an edit uses LODGen, as our mesh pass does. This build of LODGen reads
+no `LimitCoords` for land.
 
-Measured on the small world (16 by 16 cells; `lod.sh selftest`), every comparison by sha256 of each output file:
+**Land textures: one tile's pair.** xLODGen's Terrain-LOD readme: "If terrain LOD textures already exist in the output folder,
+their generation will be skipped." and "If the diffuse or normal texture for a higher LOD level already exists, then all
+lower LOD levels that are covered by the higher LOD level are skipped as well. So in order to re-generate a LOD level 4
+texture ... the higher LOD level diffuse and normal textures files need to be deleted as well." So an edit puts copies of
+the made textures in the output folder, all but its own tiles', and a cell's tiles at 4, 8, 16 and 32 are always made
+together. On the play machine, a run stopped with 290 of 340 textures written and carried on gave all 340 the same bytes as
+an unstopped run. (The tool's "Specific chunk" option makes one chunk too, by a window to drive.)
 
-| Tool | Handle | Source | Proven | Built |
-|---|---|---|---|---|
-| xLODGen | A terrain texture already in the output folder is skipped ("can be used to continue generating", its Terrain-LOD readme) | the tool's readme | A run stopped after 25 s with 290 of 340 textures written, then carried on: all 340 textures and 35 meshes the same bytes as an unstopped run's | Yes: a stopped terrain run of the same key is carried on; the newest textures (twice the thread count) and empty files are made again |
-| xLODGen | Meshes are written again by every run | the tool's readme | | Nothing to keep: our own pass writes every mesh again in any case |
-| LODGen (terrain) | Run again on xLODGen's kept input file | sheson's xLODGen notes | Our pass alone over the standing output: 35 meshes the same bytes, 2 s | Yes: `terrain-tool` then `terrain` |
-| xLODGen | "Specific chunk" (a level and a south-west cell) makes one chunk's textures | the tool's readme; whether a chunk's bytes equal a whole run's is not documented | Not tested | No: skipping existing textures gives the same saving with no window to drive. A change to terrain or paint in some cells still makes every texture again: regenerating only the chunks a change touches needs a key per chunk and is not built |
-| TexGen | None: no skip of existing files, no cache | dyndolod.info, TexGen | | No handle: a fault inside costs the run (about 3 to 6 minutes) |
-| DynDOLOD | Its own pass keeps nothing part-way | dyndolod.info | | No handle: a fault inside costs the pass |
-| LODGen (objects) | DynDOLOD ends by exporting the object LOD's inputs and starting LODGen on them; expert mode's "Execute LODGen" runs LODGen from that export again | dyndolod.info, Expert Mode | LODGen run on the small world's export: 27 of its 32 object LOD files differ in bytes from DynDOLOD's own run (tree LOD, textures and plugins the same) | No: not proven equal, so no save point is marked on it |
-| DynDOLOD | Tree LOD and object LOD as separate runs | their boxes are separate; whether one keeps the other's output is not documented | Not tested | No |
+**Object tiles: one tile, a level a run.** dyndolod.info, Expert Mode: "The Specific Chunk drop downs can be used to limit
+object LOD generation to specific LOD levels or even specific object LOD *.BTO files.", "The button Execute LODGen starts
+LODGen for the selected worldspaces again that already have existing object LOD data exported by DynDOLOD", which "can also be
+used to update object LOD after changing existing LOD models, after updating grass cache or after updating terrain LOD
+meshes." The window writes lines into LODGen's settings file; an edit writes them itself. Here:
+
+- `LimitCoords4=4,36;4,40;8,32` made exactly those tiles, each alike the whole run's (a `|` between them is no separator: it
+  makes everything).
+- A run of all levels at once drops the triangles buried in the ground unevenly from run to run, since it clears a level's
+  ground while tiles of that level are still being cut. A level a run (`--lodLevel N`) gave the same triangles in every tile
+  every time, with one thread or all. So an edit runs a level at a time.
+- The order of a tile's shapes differs from run to run, so its bytes do: a tile is compared by its triangles, and a tile
+  outside an edit is never taken from a run.
+- A line of the export is a reference's own place, turn and size, then columns that are its base's: so for all 242 lines of
+  the small world, and in the province for all but 4 of 165 bases, whose lines split by the landmark flag. So a moved,
+  turned, scaled, added or deleted thing of a base already drawn needs no DynDOLOD run.
+- Five edits of the small world (a thing moved 5,831 units, ground raised, a thing deleted, ground and thing together, a
+  thing scaled), each made by `farland.py`'s order and held against the whole make of the edited world: every tile that
+  truly changed was in the edit's area, only the area's tiles were written, and each was alike the whole make's.
+
+**A thing new to the far landscape: one TexGen and one DynDOLOD run.** Neither documents a smaller run. TexGen: "Any existing
+old files in the output folder will be overwritten". Of the two runs an edit takes the new thing's lines and billboard. The
+atlas is not made again: "If any of the used textures has a different resolution, the positions of textures on the atlas
+will change ... Update the object LOD meshes after rebuilding the atlas" (Expert Mode), which would be every tile. A texture
+the atlas list does not hold is drawn from its own file: "Object LOD uses the single texture in case the UV coordinates of a
+3D shape do not allow the use of the object LOD texture atlas" (dyndolod.info), and here, with no atlas list at all, each shape of a tile
+carried its model's own texture path.
+
+**Far grass: the cells of the edit's level-4 tiles.** It is drawn in the level-4 object tiles alone. FasterNGIO's readme: "To
+investigate a small area, use `--radius <x> <y> <r>` (a square of cells) or `--cell <x> <y>`. These generate ordinary caches
+with the same settings and worldspace-wide smooth calibration as a full run. Choose a separate `--out` folder". The whole
+province's cache is 19.1 GB in 447 s.
+
+**Tree tiles: none.** Ultra tree LOD puts the trees in the object tiles, "while the standard tree LOD system is being
+disabled" (dyndolod.info, Ultra Tree LOD).
+
+**A tool's new version: nothing.** dyndolod.info, Updating: "There is no requirement to generate LOD again just because the
+DynDOLOD Standalone or DynDOLOD Resources was updated".
+
+## The record and the edit
+
+`tools/newworld/world/farland.py`. `out/newworld/lod/made/` holds `made.json` (every far file's digest, the edits since),
+`look.json.gz` (each cell's land, paint and land textures, each reference's place and base) and `export/` (the tools' own
+files, which an edit's lines are rewritten in); all of it and every made file are in the bucket under `nw/farland/`, one tar
+of the make and one an edit. Reading the province's two plugins takes 11 s and 1.2 GB (51,892 cells, 733,932 references).
+
+- A cell is edited when its own land, water height, land flags, paint or land textures differ from the record, or a thing
+  that has a far form came, left or changed in it. The world file's bytes, form ids of other things and every other record
+  decide nothing.
+- Raised ground cuts the triangles buried in it, so the object tiles over it are made again, with those of the things whose
+  far model (its real triangles) reaches into the cell.
+- The kept ground heights are changed only when every other cell of them reads as the world file's.
+- Small things with no far form do not make far grass anew: a blade under a crate is seen by nobody at that distance.
+
+What decides nothing about a file still decides what must be *proven*: `lodkeys.py` hashes each step's scripts, settings,
+tools and plan code, the selftest and the trial record what ran green on the small world, and a make or an edit refuses
+code that has not.
+
+## Save points of the one make
+
+| Tool | Handle | Lost by a stop |
+|---|---|---|
+| xLODGen | Textures already written are skipped; the newest (twice the thread count) and empty files are made again | The textures being written; meshes, seconds |
+| LODGen (land) | Run again on xLODGen's kept input file: 35 meshes the same bytes, 2 s | That pass |
+| TexGen | None: no skip of existing files | The run, 3 to 6 minutes |
+| DynDOLOD | None part-way | The run, 16 minutes |
 
 Two faults of the tools' own state, found by the first small runs and held since by the scripts: TexGen and
 DynDOLOD each open with the output path their preset file saved at the run before, whatever `-o:` says, so a run
@@ -159,10 +224,6 @@ game's, without our LOD mod's files).
 
 xLODGen's finish line can come back unreadable from its window (one small run in seven sat idle on it): the terrain
 step also ends when the output has settled (files there, their count unchanged and the tool idle for 90 s).
-
-The worst rerun after a fault or a stop: DynDOLOD (16 minutes on the whole world), or
-TexGen's run (6 minutes). A stopped terrain run loses the textures being written; a fault in any pass of ours
-loses that pass.
 
 ## The small world
 
@@ -183,7 +244,6 @@ bases and one of the three derived cliff models.
 What is fixed in a small run: TexGen spends 98 s loading the load order and making its object textures
 whatever the world holds, then 88 s on the block's 94 billboards (it renders only bases the loaded plugins hold, and
 keeps none between runs); DynDOLOD's 148 s is 11 s of loading and the rest its own pass over the load order's rules.
-A step proven for today's code whose output stands is skipped, so a warm run costs only the steps a change
-reaches; `lod.sh`, `lod.ps1` and `pscheck.ps1` are in every step's code key, so a change to one of them runs all
-three again.
+A step proven for today's code whose output stands is skipped. `lod.sh`, `lod.ps1` and `pscheck.ps1` are part of every step's
+code, so a change to one of them asks the small world for all of them again; it asks the real landscape for nothing.
 What the small world cannot prove is listed in the skill `world-lod`, section 4.

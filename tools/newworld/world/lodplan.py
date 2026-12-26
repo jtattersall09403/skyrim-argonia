@@ -347,7 +347,7 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
             continue
         take(t, (16,))
         targets[model] = min(targets.get(model, t), t)
-        ok = model in made and made[model]["target"] == targets[model] and made[model]["triangles"] <= targets[model]
+        ok = model in made  # used as it was made, whatever today's target
         for r in rs:
             r.update(lod4=False, lod8=False, lod16=True, heavy=False, far16=targets[model])
             if ok:
@@ -550,7 +550,7 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             continue
         if m not in targets:
             r["why"] += f"; its refs are too dense for a LOD model of {LOD_MIN} triangles or more"
-        elif m in made and made[m]["target"] == targets[m] and made[m]["triangles"] <= targets[m]:
+        elif m in made:  # used as it was made, whatever today's target (lodmodels.py)
             r["mech"], r["lod_model"], r["lod_triangles"] = "lodmodel", made[m]["lod"], made[m]["triangles"]
             if r.get("landmark"):  # a landmark keeps its far levels, drawn from the LOD model
                 r["lod8"] = r["lod16"] = True

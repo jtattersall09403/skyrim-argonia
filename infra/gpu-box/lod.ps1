@@ -13,6 +13,14 @@
 #                              plugin's rule file in Data\DynDOLOD\; with lod-settings.json's grass.on, first the grass
 #                              cache (Make-Grass, FasterNGIO, headless) unless it stands for -GrassKey, and grass LOD
 #   lod.ps1 -Step collect      the outputs into the derived folder, then the profile laid again with it
+#   lod.ps1 -Step objects -Edit   LODGen alone over the edit's own settings files: the object tiles of its area
+#   lod.ps1 -Step lay -Edit    the edit's files, and no other, into the derived folder, then the profile laid again
+#   lod.ps1 -Step made         sha256 and path of every file of the derived folder -> logs\made-hashes.txt
+# -Edit is an edit of the made far landscape (tools/newworld/world/farland.py): everything of it is in $Work\edit (in\:
+# its settings files, files.txt; its own terrain, texgen, dyndolod, objects and grass), and the derived folder is written
+# by lay alone. terrain -Edit makes only the area's files; texgen and dyndolod -Edit run whole, for a thing new to the
+# far landscape, and only its lines and billboard are taken from them. A made far landscape is marked by $Work\made.txt:
+# prepare and collect without -Edit refuse while it stands.
 #   lod.ps1 -Step list         the derived folder's files, one relative path a line, to C:\argonia\lod\logs\files.txt
 #   lod.ps1 -Step keys         "<step>=<key>" for each step whose output stands (the key its run was given with -Key)
 #   lod.ps1 -Step preflight    everything checkable before a long step: one "FAULT ..." line each, then "preflight OK"
@@ -24,8 +32,8 @@
 # LOD mod's files (TexGen refuses to start beside an earlier TexGen output) and without the real world's plugins,
 # plus the small world's file. The profile is never laid; the game's Data, the real LOD's folders and its keys are never written.
 # A step's output carries the key it was made for (C:\argonia\lod\out\<step>.key, written when the step ends well,
-# removed when it starts): lod.sh skips a step whose key on the machine is the one it wants. Each step's settings are
-# in lod-settings.json (sent beside this script), which is part of that step's key; this script's text is in none.
+# removed when it starts): the id of the one make or of the edit, so a stopped run is carried on. Each step's settings
+# are in lod-settings.json (sent beside this script).
 #   lod.ps1 -Step survey -Tool xlodgen|texgen|dyndolod   start the tool, dump its windows, kill it (control names)
 # None of the three tools has an unattended mode: xEdit's -autoload skips the plugin list, but the options dialog
 # (worldspaces, presets, Start/OK) is modal with no switch past it (xEdit xeMainForm.pas mniNavGenerateLODClick:
@@ -34,12 +42,12 @@
 # pop-up stops the step (named in the log), never clicked blind.
 # Every step writes C:\argonia\lod\metrics\<step>.json: wall seconds, peak working set of the tool's processes
 # (the tool, LODGen, Texconv) summed per 2 s sample, the machine's lowest free physical memory, and the exit state.
-param([Parameter(Mandatory)][ValidateSet('prepare', 'resources', 'terrain', 'texgen', 'dyndolod', 'collect', 'list', 'survey', 'keys', 'preflight', 'hashes', 'unlay')][string]$Step,
+param([Parameter(Mandatory)][ValidateSet('prepare', 'resources', 'terrain', 'texgen', 'dyndolod', 'collect', 'list', 'survey', 'keys', 'preflight', 'hashes', 'unlay', 'objects', 'lay', 'made')][string]$Step,
       [string]$Key = '', [string]$ToolKey = '', [switch]$Fresh, [string]$Keep = '', [switch]$Small, [string]$Tag = 'now',
       [int]$StopAfterSec = 0,
       [ValidateSet('xlodgen', 'texgen', 'dyndolod')][string]$Tool = 'xlodgen',
       [ValidateSet('Low', 'Medium')][string]$Preset = 'Medium',
-      [string]$World = 'ArgoniaBlackMarsh', [int]$TimeoutMin = 180, [string]$GrassKey = '')
+      [string]$World = 'ArgoniaBlackMarsh', [int]$TimeoutMin = 180, [string]$GrassKey = '', [switch]$Edit)
 $ErrorActionPreference = 'Stop'
 # -World names one worldspace or several, comma-separated (docs/design/worldspaces.md: the mainland and each isle);
 # every tool makes them in one run. $World, the first, names the world file of the small test world.
@@ -62,8 +70,11 @@ if ($Small) {
   $Stack = { & "$Root\infra\stack.ps1" -Cmd on -World NewWorld | Out-Null }
   $WorldFile = "$Root\ours\newworld\ArgoniaNewWorld.esm"
 }
+$OutRoot = if ($Edit) { "$Work\edit" } else { "$Work\out" }
+$Made = "$Work\made"   # the made landscape's own tool inputs, which every edit is made from: made\export
+$Aside = "$Work\made-aside"   # the derived folder while an edit runs TexGen, which refuses to start beside its own output
 $Ini = "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\"
-$Out = @{ terrain = "$Work\out\terrain"; texgen = "$Work\out\texgen"; dyndolod = "$Work\out\dyndolod" }
+$Out = @{ terrain = "$OutRoot\terrain"; texgen = "$OutRoot\texgen"; dyndolod = "$OutRoot\dyndolod" }
 $Exe = @{ xlodgen = "$Tools\xlodgen\xLODGen\xLODGenx64.exe"; texgen = "$Tools\dyndolod\DynDOLOD\TexGenx64.exe"
           dyndolod = "$Tools\dyndolod\DynDOLOD\DynDOLODx64.exe" }
 # DynDOLOD Resources is a FOMOD: only its required core (Meshes, Textures; its Scripts and Interface serve dynamic
@@ -71,24 +82,41 @@ $Exe = @{ xlodgen = "$Tools\xlodgen\xLODGen\xLODGenx64.exe"; texgen = "$Tools\dy
 $Res = "$Tools\dyndolod-resources\00 DynDOLOD Core Files - Required"
 $Settings = Get-Content "$Root\infra\lod-settings.json" -Raw | ConvertFrom-Json
 $GrassOn = [bool]$Settings.grass.on
-$GrassOut = "$Work\out\grass"   # Data-shaped: Grass\*.cgid; kept apart from $Out, so prepare never clears a standing cache
+$GrassOut = "$OutRoot\grass"   # Data-shaped: Grass\*.cgid; kept apart from $Out, so prepare never clears a standing cache
 $LodModels = "$Work\lodmodels"   # the derived LOD models (tools/newworld/world/lodmodels.py), a Data-shaped folder
-New-Item -ItemType Directory -Force "$Work\logs", "$Work\metrics", "$Work\out", $Mod | Out-Null
+# an edit stopped between moving the derived folder aside and laying it back: it goes back before anything else
+function Restore-Mod { if (Test-Path $Aside) { if (Test-Path $Mod) { [IO.Directory]::Delete("\\?\$Mod", $true) }; Move-Item $Aside $Mod } }
+if (-not ($Edit -and $Step -in 'texgen', 'dyndolod')) { Restore-Mod }
+New-Item -ItemType Directory -Force "$Work\logs", "$Work\metrics", "$OutRoot", $Mod | Out-Null
 function Clear-Output($s) {  # a step's tool starting again: its output and the keys that vouched for it
-  Remove-Item "$Work\out\$s.key", "$Work\out\$s-tool.key", "$Work\out\$s-running.key" -Force -EA SilentlyContinue
+  Remove-Item "$OutRoot\$s.key", "$OutRoot\$s-tool.key", "$OutRoot\$s-running.key" -Force -EA SilentlyContinue
   Remove-Item $Out[$s] -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force $Out[$s] | Out-Null
 }
-function Set-OutputKey($s) { if ($Key) { Set-Content "$Work\out\$s.key" $Key -Encoding ASCII } }
+function Clear-Edit($s) {   # a folder and key of an edit's own step
+  Remove-Item "$OutRoot\$s.key" -Force -EA SilentlyContinue; Remove-Item "$OutRoot\$s" -Recurse -Force -EA SilentlyContinue
+  New-Item -ItemType Directory -Force "$OutRoot\$s" | Out-Null
+}
+# The billboard files of the bases new to the far landscape, out of the edit's TexGen run: (file, path under Data). Lines
+# of billboards.txt: plugin;form id in eight digits, which is how TexGen ends their names
+function Edit-Billboards {
+  if (-not (Test-Path "$OutRoot\in\billboards.txt")) { return }
+  foreach ($l in Get-Content "$OutRoot\in\billboards.txt" | ? { $_ }) {
+    $q = $l -split ';'
+    foreach ($f in Get-ChildItem "$($Out.texgen)\textures\terrain\lodgen\$($q[0])" -File -Filter "*_$($q[1])*" -EA SilentlyContinue) {
+      , @($f.FullName, $f.FullName.Substring($Out.texgen.Length + 1)) }
+  }
+}
+function Set-OutputKey($s) { if ($Key) { Set-Content "$OutRoot\$s.key" $Key -Encoding ASCII } }
 # The save point inside a step: the long tool run's output is marked the moment the tool has finished, before any pass
 # or check of ours runs on it, so a fault in our own code never costs the tool's run again.
-function Set-ToolKey($s) { Remove-Item "$Work\out\$s.key", "$Work\out\$s-running.key" -Force -EA SilentlyContinue; if ($ToolKey) { Set-Content "$Work\out\$s-tool.key" $ToolKey -Encoding ASCII } }
+function Set-ToolKey($s) { Remove-Item "$OutRoot\$s.key", "$OutRoot\$s-running.key" -Force -EA SilentlyContinue; if ($ToolKey) { Set-Content "$OutRoot\$s-tool.key" $ToolKey -Encoding ASCII } }
 function Tool-Stands($s) {
-  $f = "$Work\out\$s-tool.key"
+  $f = "$OutRoot\$s-tool.key"
   $ok = -not $Fresh -and $ToolKey -and (Test-Path $f) -and (Get-Content $f -Raw).Trim() -eq $ToolKey
   if ($ok) { Say "${s}: the tool's output stands for $ToolKey; only our own pass runs" }
   $ok
 }
-$Log = "$Work\logs\$Step$(if ($Step -eq 'survey') { "-$Tool" }).log"
+$Log = "$Work\logs\$(if ($Edit) { 'edit-' })$Step$(if ($Step -eq 'survey') { "-$Tool" }).log"
 function Say($s) { $l = "[$((Get-Date).ToString('HH:mm:ss'))] $s"; $l; Add-Content $Log $l }
 # The machine's own NVMe disk (116 GB, raw after every stop: an instance store, measured 2026-12-16), made G: on first
 # use. The real run's grass cache and, while grass is on, DynDOLOD's output go there (the province's grass LOD is
@@ -102,13 +130,14 @@ function Instance-Disk {
   Say "instance disk $($raw.Number) made G: ($([math]::Round((New-Object IO.DriveInfo 'G').AvailableFreeSpace / 1GB)) GB free)"
   return 'G:'
 }
+if ($Edit) { $GrassOn = $false; $GrassOut = "$OutRoot\grass" }   # the tools' run for a new thing reads no grass; the edit's own is grown by objects
 if ($GrassOn -and -not $Small) {
   $g = Instance-Disk
   if ($g) {
     $Out.dyndolod = "$g\argonia-lod\dyndolod"
-    if ([IO.Directory]::Exists("$Work\out\dyndolod")) { [IO.Directory]::Delete("$Work\out\dyndolod", $true); Say 'dyndolod: the old output on C: deleted (its output is on G: now)' }
-    if (-not [IO.Directory]::Exists($Out.dyndolod) -and (Test-Path "$Work\out\dyndolod.key")) {
-      Remove-Item "$Work\out\dyndolod.key", "$Work\out\dyndolod-tool.key", "$Work\out\dyndolod-running.key" -Force -EA SilentlyContinue
+    if ([IO.Directory]::Exists("$OutRoot\dyndolod")) { [IO.Directory]::Delete("$OutRoot\dyndolod", $true); Say 'dyndolod: the old output on C: deleted (its output is on G: now)' }
+    if (-not [IO.Directory]::Exists($Out.dyndolod) -and (Test-Path "$OutRoot\dyndolod.key")) {
+      Remove-Item "$OutRoot\dyndolod.key", "$OutRoot\dyndolod-tool.key", "$OutRoot\dyndolod-running.key" -Force -EA SilentlyContinue
       Say 'dyndolod: its output on the instance disk is gone (a stop empties it): the key dropped, the step runs again' }
   }
 }
@@ -440,47 +469,64 @@ function Unjoin-Grass {   # Data\Grass's junction alone, the cache left: a junct
   $j = Get-Item "$Data\Grass" -Force -EA SilentlyContinue
   if ($j -and ($j.Attributes -band [IO.FileAttributes]::ReparsePoint)) { [IO.Directory]::Delete($j.FullName); Say 'grass: the junction removed (the cache kept)' }
 }
+function Run-FasterNGIO($into, $worldArg, $extra) {   # our worlds' grass from the laid Data, into one folder
+  $cfg = "$Work\grass-ngio.ini"   # unquoted: quoted names matched no world ("every worldspace ... is skipped", 11:20)
+  Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = $($Worlds -join ';')", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
+  # the masters the game loads unlisted (its own five, then Skyrim.ccc's present in Data), ahead of Plugins.txt:
+  # FasterNGIO reads Plugins.txt alone and stopped on "missing master in load order: ccbgssse001-fish.esm" (11:02)
+  $listed = @(Get-Content $PluginsFile | % { $_.TrimStart('*').Trim() } | ? { $_ -and -not $_.StartsWith('#') })
+  $implicit = @('Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm') + @(Get-Content "$Game\Skyrim.ccc" -EA SilentlyContinue)
+  $pre = @($implicit | ? { $_ -and $_ -notin $listed -and (Test-Path "$Data\$_") } | % { "*$_" })
+  # an enabled plugin whose master is not loaded is left out, as the game leaves it (the small world's Data holds our
+  # plugins but not the real world file they name: "missing master in load order: argonianewworld.esm", 11:11)
+  $rows = @($pre + @(Get-Content $PluginsFile | ? { $_ -match '^\*' }))
+  do {
+    $on = @($rows | % { $_.TrimStart('*').ToLower() }); $drop = @()
+    foreach ($r in $rows) { $n = $r.TrimStart('*'); if (-not (Test-Path "$Data\$n")) { $drop += $r; continue }
+      foreach ($m in Get-Masters "$Data\$n") { if ($m.ToLower() -notin $on) { $drop += $r; Say "grass: $n left out (master $m not loaded)"; break } } }
+    $rows = @($rows | ? { $_ -notin $drop })
+  } while ($drop.Count)
+  $gp = "$Work\grass-plugins.txt"; Set-Content $gp $rows -Encoding ASCII
+  # a form id in the args is written {index:<plugin>}<six hex>: the plugin's index as FasterNGIO counts it, the full
+  # (not light: no 0x200 flag, not .esl) plugins of the list just written, in its order (measured 2026-12-19: 0x1B read
+  # the land; masters-first 0x0A, 0x0D and 0x10 did not), worked out at every run, never kept: a mod change moves it
+  $light = { param($n) if ($n -match '\.esl$') { return $true }
+    $fs = [IO.File]::OpenRead("$Data\$n"); try { $h = New-Object byte[] 12; [void]$fs.Read($h, 0, 12) } finally { $fs.Close() }
+    [bool]([BitConverter]::ToUInt32($h, 8) -band 0x200) }
+  $order = @($rows | % { $_.TrimStart('*') } | ? { -not (& $light $_) })
+  $gargs = @(@($worldArg) + @($Settings.grass.args) + @($extra) | % { $a = [string]$_
+    if ($a -match '^\{index:(.+)\}([0-9A-Fa-f]{6})$') { $i = [array]::IndexOf(@($order | % { $_.ToLower() }), $Matches[1].ToLower()); if ($i -lt 0) { throw "grass: $($Matches[1]) not in the load order" }
+      $a = '0x{0:X2}{1}' -f $i, $Matches[2].ToUpper(); $null = Say "grass: $($Matches[1]) is index $('{0:X2}' -f $i) in FasterNGIO's load order: $a" }
+    $a })
+  $fa = @('--data', $Data, '--plugins', $gp, '--game-ini-dir', $Ini.TrimEnd('\'), '--out', $into, '--ngio-config', $cfg, '--world') + $gargs
+  Say "grass: FasterNGIO $($fa -join ' ')"
+  $t0 = Get-Date
+  & "$Tools\fasterngio\FasterNGIO.exe" @fa *>> "$Work\logs\grass-tool.log"
+  $code = $LASTEXITCODE
+  Say "grass: FasterNGIO exit $code in $([int]((Get-Date) - $t0).TotalSeconds) s"
+  if ($code -ne 0) { throw "grass: FasterNGIO exit $code (see $Work\logs\grass-tool.log)" }
+}
+# An edit's grass: the cells of its level-4 object tiles, in one square a world ("To investigate a small area, use
+# --radius <x> <y> <r> (a square of cells) ... These generate ordinary caches with the same settings and worldspace-wide
+# smooth calibration as a full run", FasterNGIO's README). Lines of grass.txt: world;plugin;form id;x;y;r
+function Grow-Grass {
+  if ([IO.Directory]::Exists("$OutRoot\grass")) { [IO.Directory]::Delete("$OutRoot\grass", $true) }
+  [void][IO.Directory]::CreateDirectory("$OutRoot\grass")
+  foreach ($l in Get-Content "$OutRoot\in\grass.txt" | ? { $_ }) {
+    $q = $l -split ';'
+    Run-FasterNGIO "$OutRoot\grass" "{index:$($q[1])}$($q[2])" @('--radius', $q[3], $q[4], $q[5])
+    $n = @([IO.Directory]::EnumerateFiles("$OutRoot\grass", "$($q[0])*.cgid")).Count
+    Say "grass: $n cells of $($q[0]) grown round $($q[3]),$($q[4])"
+    if (-not $n) { throw "grass: no .cgid written for $($q[0])" }
+  }
+}
 function Make-Grass {
   $script:GrassOut = Grass-Root
   $mark = "$GrassOut\grass.key"
   if ($GrassKey -and [IO.File]::Exists($mark) -and [IO.File]::ReadAllText($mark).Trim() -eq $GrassKey) { Say "grass: the cache stands for $GrassKey" }
   else {
     Unlink-Grass; [void][IO.Directory]::CreateDirectory("$GrassOut\Grass")
-    $cfg = "$Work\grass-ngio.ini"   # unquoted: quoted names matched no world ("every worldspace ... is skipped", 11:20)
-    Set-Content $cfg @('[GrassConfig]', "Only-pregenerate-world-spaces = $($Worlds -join ';')", 'Use-grass-cache = true', 'Only-load-from-cache = true') -Encoding ASCII
-    # the masters the game loads unlisted (its own five, then Skyrim.ccc's present in Data), ahead of Plugins.txt:
-    # FasterNGIO reads Plugins.txt alone and stopped on "missing master in load order: ccbgssse001-fish.esm" (11:02)
-    $listed = @(Get-Content $PluginsFile | % { $_.TrimStart('*').Trim() } | ? { $_ -and -not $_.StartsWith('#') })
-    $implicit = @('Skyrim.esm', 'Update.esm', 'Dawnguard.esm', 'HearthFires.esm', 'Dragonborn.esm') + @(Get-Content "$Game\Skyrim.ccc" -EA SilentlyContinue)
-    $pre = @($implicit | ? { $_ -and $_ -notin $listed -and (Test-Path "$Data\$_") } | % { "*$_" })
-    # an enabled plugin whose master is not loaded is left out, as the game leaves it (the small world's Data holds our
-    # plugins but not the real world file they name: "missing master in load order: argonianewworld.esm", 11:11)
-    $rows = @($pre + @(Get-Content $PluginsFile | ? { $_ -match '^\*' }))
-    do {
-      $on = @($rows | % { $_.TrimStart('*').ToLower() }); $drop = @()
-      foreach ($r in $rows) { $n = $r.TrimStart('*'); if (-not (Test-Path "$Data\$n")) { $drop += $r; continue }
-        foreach ($m in Get-Masters "$Data\$n") { if ($m.ToLower() -notin $on) { $drop += $r; Say "grass: $n left out (master $m not loaded)"; break } } }
-      $rows = @($rows | ? { $_ -notin $drop })
-    } while ($drop.Count)
-    $gp = "$Work\grass-plugins.txt"; Set-Content $gp $rows -Encoding ASCII
-    # a form id in the args is written {index:<plugin>}<six hex>: the plugin's index as FasterNGIO counts it, the full
-    # (not light: no 0x200 flag, not .esl) plugins of the list just written, in its order (measured 2026-12-19: 0x1B read
-    # the land; masters-first 0x0A, 0x0D and 0x10 did not), worked out at every run, never kept: a mod change moves it
-    $light = { param($n) if ($n -match '\.esl$') { return $true }
-      $fs = [IO.File]::OpenRead("$Data\$n"); try { $h = New-Object byte[] 12; [void]$fs.Read($h, 0, 12) } finally { $fs.Close() }
-      [bool]([BitConverter]::ToUInt32($h, 8) -band 0x200) }
-    $order = @($rows | % { $_.TrimStart('*') } | ? { -not (& $light $_) })
-    $gargs = @($Settings.grass.args | % { $a = [string]$_
-      if ($a -match '^\{index:(.+)\}([0-9A-Fa-f]{6})$') { $i = [array]::IndexOf($order, $Matches[1]); if ($i -lt 0) { throw "grass: $($Matches[1]) not in the load order" }
-        $a = '0x{0:X2}{1}' -f $i, $Matches[2].ToUpper(); $null = Say "grass: $($Matches[1]) is index $('{0:X2}' -f $i) in FasterNGIO's load order: $a" }
-      $a })
-    $fa = @('--data', $Data, '--plugins', $gp, '--game-ini-dir', $Ini.TrimEnd('\'), '--out', "$GrassOut\Grass", '--world', 'all', '--ngio-config', $cfg) + $gargs
-    Say "grass: FasterNGIO $($fa -join ' ')"
-    $t0 = Get-Date
-    & "$Tools\fasterngio\FasterNGIO.exe" @fa *>> "$Work\logs\grass-tool.log"
-    $code = $LASTEXITCODE
-    Say "grass: FasterNGIO exit $code in $([int]((Get-Date) - $t0).TotalSeconds) s"
-    if ($code -ne 0) { throw "grass: FasterNGIO exit $code (see $Work\logs\grass-tool.log)" }
+    Run-FasterNGIO "$GrassOut\Grass" 'all' @()
     $cg = @(([IO.DirectoryInfo]"$GrassOut\Grass").GetFiles('*.cgid'))
     $other = @($cg | ? { $n = $_.Name; -not ($Worlds | ? { $n -like "$_*" }) })
     Say "grass: $($cg.Count) cell caches, $([math]::Round(($cg | Measure-Object Length -Sum).Sum / 1MB, 1)) MB; of other worlds $($other.Count)"
@@ -513,6 +559,12 @@ function Set-DynIni {
   Say "DynDOLOD_SSE.ini: $(($want.GetEnumerator() | % { "$($_.Key)=$($_.Value)" }) -join ' ')"
 }
 
+# Data for an edit's tools: the game as it stands now with the far landscape as made (LODGen reads its billboards)
+function Lay-Edit-Data {
+  & $Stack
+  if ($Small) { Lay-Small-Data; Link-Into-Data $Mod }
+  Remove-Item "$Root\stack-state\laid-key" -Force -EA SilentlyContinue   # the edit's tools link into Data from here
+}
 function Lay-LodSettings {
   New-Item -ItemType Directory -Force "$Mod\LODSettings" | Out-Null
   foreach ($w in $Worlds) {
@@ -541,16 +593,39 @@ function Lay-DynDOLOD-Data {
 # keeps its options only in its GUI, so its own LODGen input (LODGen_Terrain_<world>.txt, written by the run) is
 # rewritten with these keys and LODGen run again on the same height data: the meshes replaced, the textures kept.
 $TerrainMesh = [ordered]@{}; foreach ($q in $Settings.terrain.post.meshes.PSObject.Properties) { $TerrainMesh[$q.Name] = $q.Value }
+# An edit's ground meshes: one LODGen run a tile ("--lodLevel", "--x", "--y": measured 2026-12-26 on the small world, each
+# tile byte for byte the whole run's), so no mesh outside the area is written again.
+function Set-TerrainMeshes-Edit {
+  $dir = "$Tools\xlodgen\xLODGen\Edit Scripts"; $n = 0
+  foreach ($w in $Worlds) {
+    $tiles = @(Get-Content "$OutRoot\in\files.txt" | % { if ($_ -match "\\$w\.(\d+)\.(-?\d+)\.(-?\d+)\.btr$") { , @($Matches[1], $Matches[2], $Matches[3]) } })
+    if (-not $tiles) { continue }
+    $txt = Write-TerrainInput $w
+    foreach ($t in $tiles) {
+      $f = "$($Out.terrain)\meshes\terrain\$w\$w.$($t -join '.').btr"; Remove-Item $f -Force -EA SilentlyContinue
+      $p = Start-Process "$dir\LODGenx64.exe" -ArgumentList "`"$txt`" --lodLevel $($t[0]) --x $($t[1]) --y $($t[2])" -WorkingDirectory $dir -PassThru -NoNewWindow `
+             -RedirectStandardOutput "$Work\logs\edit-terrain-lodgen.txt" -RedirectStandardError "$Work\logs\edit-terrain-lodgen-err.txt"
+      $null = $p.Handle
+      if (-not $p.WaitForExit($TimeoutMin * 60000)) { $p | Stop-Process -Force; throw "terrain: LODGen not done in $TimeoutMin min" }
+      if ($p.ExitCode -ne 0 -or -not (Test-Path $f)) { throw "terrain: LODGen made no $w.$($t -join '.').btr (exit $($p.ExitCode))" }
+      $n++
+    }
+  }
+  Say "terrain meshes: $n tiles of the area made"
+}
 function Set-TerrainMeshes { foreach ($w in $Worlds) { Set-TerrainMeshes-Of $w } }
-function Set-TerrainMeshes-Of($World) {
-  $dir = "$Tools\xlodgen\xLODGen\Edit Scripts"
-  $src = "$Work\out\terrain-lodgen-input-$World.txt"
+function Write-TerrainInput($World) {   # xLODGen's own LODGen input with our mesh settings; returns its path
+  $src = "$OutRoot\terrain-lodgen-input-$World.txt"
   if (-not (Test-Path $src)) { throw "terrain: no $src (kept from xLODGen's run)" }
   $lines = foreach ($l in Get-Content $src) {
     if ($l -match '^([A-Za-z0-9]+)=' -and $TerrainMesh.Contains($Matches[1])) { "$($Matches[1])=$($TerrainMesh[$Matches[1]])" } else { $l } }
   $have = @($lines | % { ($_ -split "=")[0] })
   foreach ($k in $TerrainMesh.Keys) { if ($k -notin $have) { throw "terrain: $src has no $k line" } }
   $txt = "$Work\LODGen_Terrain_$World.txt"; Set-Content $txt $lines -Encoding ASCII
+  $txt
+}
+function Set-TerrainMeshes-Of($World) {
+  $dir = "$Tools\xlodgen\xLODGen\Edit Scripts"; $txt = Write-TerrainInput $World
   Say "terrain meshes: LODGen again with $(($TerrainMesh.GetEnumerator() | % { "$($_.Key)=$($_.Value)" }) -join ' ')"
   $t0 = Get-Date
   $p = Start-Process "$dir\LODGenx64.exe" -ArgumentList "`"$txt`"" -WorkingDirectory $dir -PassThru -NoNewWindow `
@@ -600,7 +675,7 @@ function Preflight {
 }
 
 switch ($Step) {
-  'keys' { foreach ($s in 'terrain-tool', 'terrain', 'texgen-tool', 'texgen', 'dyndolod', 'terrain-running') { if (Test-Path "$Work\out\$s.key") { Say "$s=$((Get-Content "$Work\out\$s.key" -Raw).Trim())" } } }
+  'keys' { foreach ($s in 'terrain-tool', 'terrain', 'texgen-tool', 'texgen', 'dyndolod', 'terrain-running', 'objects', 'lay') { if (Test-Path "$OutRoot\$s.key") { Say "$s=$((Get-Content "$OutRoot\$s.key" -Raw).Trim())" } } }
   'preflight' { Preflight }
   'unlay' {
     if (-not $Small) { throw "unlay is the small world's" }
@@ -618,9 +693,11 @@ switch ($Step) {
     # a tool a failed step left open holds Data's archives, and the fresh lay below cannot delete them (game-12)
     Get-Process xLODGenx64, TexGenx64, DynDOLODx64, LODGen*, Texconv* -EA SilentlyContinue | Stop-Process -Force -EA SilentlyContinue
     Start-Sleep 2
-    Remove-Item "$Mod\*" -Recurse -Force -EA SilentlyContinue   # Data without any old LOD of ours
+    if ($Edit) { Move-Item $Mod $Aside; New-Item -ItemType Directory -Force $Mod | Out-Null; Say 'prepare: the made far landscape set aside, whole, while TexGen runs' }
+    elseif (Test-Path "$Work\made.txt") { throw "prepare: the far landscape is made ($((Get-Content "$Work\made.txt" -Raw).Trim())): it is changed by an edit (lod.sh edit)" }
+    else { Remove-Item "$Mod\*" -Recurse -Force -EA SilentlyContinue }   # Data without any old LOD of ours
     $kept = @($Keep -split ',' | ? { $_ })
-    foreach ($s in @($Out.Keys)) { if ($s -notin $kept -or -not ((Test-Path "$Work\out\$s.key") -or (Test-Path "$Work\out\$s-tool.key") -or (Test-Path "$Work\out\$s-running.key"))) { Clear-Output $s } }
+    foreach ($s in @($Out.Keys)) { if ($s -notin $kept -or -not ((Test-Path "$OutRoot\$s.key") -or (Test-Path "$OutRoot\$s-tool.key") -or (Test-Path "$OutRoot\$s-running.key"))) { Clear-Output $s } }
     Lay-LodSettings
     & $Stack
     Remove-Item "$Root\stack-state\laid-key" -Force -EA SilentlyContinue   # the LOD run writes into Data from here
@@ -631,7 +708,8 @@ switch ($Step) {
     if (-not $Small -and (Test-Path "$Root\ours\newworld\ArgoniaNWPlaces.esp") -and -not (Get-Content $PluginsFile | ? { $_ -match '^\*ArgoniaNWPlaces\.esp$' })) { throw 'prepare: ArgoniaNWPlaces.esp not enabled in Plugins.txt' }
     Link-Resources
     # the outputs that stand, into the fresh Data: DynDOLOD culls under the terrain LOD and reads TexGen's textures
-    foreach ($s in 'terrain', 'texgen') { if (Test-Path "$Work\out\$s.key") { Say "kept: $s ($((Get-Content "$Work\out\$s.key" -Raw).Trim()))"; Link-Into-Data $Out[$s] } }
+    if ($Edit) { Link-Into-Data "$Aside\meshes\terrain" '\meshes\terrain' }   # DynDOLOD reads the made ground's tiles
+    foreach ($s in 'terrain', 'texgen') { if (Test-Path "$OutRoot\$s.key") { Say "kept: $s ($((Get-Content "$OutRoot\$s.key" -Raw).Trim()))"; Link-Into-Data $Out[$s] } }
     Say "plugins: $((Get-Content $PluginsFile) -join ', ')"
     $free = (Get-PSDrive C).Free; Say "C: free $([math]::Round($free / 1GB, 1)) GB"
     if ($free -lt 20GB) { throw 'prepare: under 20 GB free on C:' }
@@ -653,12 +731,13 @@ switch ($Step) {
     $p | Stop-Process -Force
   }
   'terrain' {
+    if ($Edit) { Lay-Edit-Data }
     if (-not (Tool-Stands terrain)) {
     # xLODGen skips a terrain LOD texture that is already in its output folder (its Terrain-LOD readme: "can be used
     # to continue generating"), so a run that was stopped is carried on, not started again: the output is kept when
     # the run that wrote it had this very key. The files being written at the stop are the newest: twice as many as
     # the machine has threads are deleted, with every empty file. xLODGen writes every mesh again, and so does our pass.
-    $run = "$Work\out\terrain-running.key"
+    $run = "$OutRoot\terrain-running.key"
     if (-not $Fresh -and $ToolKey -and (Test-Path $run) -and (Get-Content $run -Raw).Trim() -eq $ToolKey) {
       $tex = @(Get-ChildItem $Out.terrain -Recurse -File -Filter *.dds -EA SilentlyContinue | Sort-Object LastWriteTime -Descending)
       $drop = @($tex | Select-Object -First (2 * [Environment]::ProcessorCount)) + @($tex | ? { $_.Length -eq 0 })
@@ -666,6 +745,18 @@ switch ($Step) {
       Say "terrain: carrying on the stopped run of $ToolKey ($($tex.Count) textures there, the newest $(@($drop).Count) made again)"
     } else {
       Clear-Output terrain
+      # an edit: xLODGen skips each texture that is in its output folder ("If terrain LOD textures already exist in the
+      # output folder, their generation will be skipped", its Terrain-LOD readme), so copies of the made ones go there but
+      # the area's own; a level under one that exists is skipped too, and an area always lists a cell's higher levels
+      if ($Edit) {
+        $area = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+        Get-Content "$OutRoot\in\files.txt" | ? { $_ } | % { [void]$area.Add($_) }
+        $n = 0
+        foreach ($w in $Worlds) { $from = "$Mod\textures\terrain\$w"
+          foreach ($f in [IO.Directory]::EnumerateFiles($from, "$w.*.dds")) { $rel = $f.Substring($Mod.Length + 1); if ($area.Contains($rel)) { continue }
+            $dst = "$($Out.terrain)\$rel"; [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst)); [IO.File]::Copy($f, $dst); $n++ } }
+        Say "terrain: $n made textures beside the run, which it leaves; the area's own are made"
+      }
       if ($ToolKey) { Set-Content $run $ToolKey -Encoding ASCII }
     }
     $p = Start-Tool xlodgen ($Paths + " -lodgen -o:`"$($Out.terrain)\`"")
@@ -699,15 +790,15 @@ switch ($Step) {
     if ($txt -notmatch 'finished|generation done') { throw 'terrain: xLODGen did not finish' }
     $p | Stop-Process -Force
     # xLODGen's own LODGen input beside its output: the mesh pass reads it, whenever it runs
-    foreach ($w in $Worlds) { Copy-Item "$Tools\xlodgen\xLODGen\Edit Scripts\LODGen_Terrain_$w.txt" "$Work\out\terrain-lodgen-input-$w.txt" -Force }
+    foreach ($w in $Worlds) { Copy-Item "$Tools\xlodgen\xLODGen\Edit Scripts\LODGen_Terrain_$w.txt" "$OutRoot\terrain-lodgen-input-$w.txt" -Force }
     Set-ToolKey terrain
     }
     # our own pass over xLODGen's output, rerunnable alone: the counts, the world rule, the mesh pass, the link
     $n = (Get-ChildItem $Out.terrain -Recurse -File -Include *.btr, *.dds).Count; Say "terrain: $n files"
     if (-not $n) { throw 'terrain: no .btr or .dds written' }
     Assert-Terrain-Ours
-    Set-TerrainMeshes
-    Link-Into-Data $Out.terrain   # DynDOLOD culls object LOD below the terrain LOD
+    if ($Edit) { Set-TerrainMeshes-Edit } else { Set-TerrainMeshes }
+    if (-not $Edit) { Link-Into-Data $Out.terrain }   # DynDOLOD culls object LOD below the terrain LOD
     Set-OutputKey terrain
   }
   'texgen' {
@@ -777,7 +868,7 @@ switch ($Step) {
     Dump $p 'before OK'
     Click $p 'OK'
     }
-    $t0 = (Get-Date).AddMinutes(-1)
+    $t0 = (Get-Date).AddMinutes(-1); $tStart = $p.StartTime
     # the finish line is read first: once it is there, the tool's own finish dialog is no pop-up for the watcher
     try { Measure-Run $p { if ((Tool-Text $p) -match 'generated successfully') { $true } else { $null = Watch-Popups $p $main; Assert-Only-Ours $t0; $false } } }
     catch { $p | Stop-Process -Force -EA SilentlyContinue; Get-Process LODGen*, Texconv* -EA SilentlyContinue | Stop-Process -Force -EA SilentlyContinue; if ($GrassOn) { Unjoin-Grass }; throw }
@@ -794,6 +885,12 @@ switch ($Step) {
     # the grass cache is read only while DynDOLOD runs (19 GB for the province, 16:00): deleted once its LOD is whole
     if ($GrassOn -and -not $Small) {   # its links in Data too (a hard link keeps the bytes); only the files it linked
       $GrassOut = Grass-Root; Unlink-Grass; Say "grass: the cache and its links deleted; its LOD is made ($([math]::Round((Get-PSDrive C).Free / 1GB, 1)) GB free)" }
+    # LODGen's input for the object tiles, as DynDOLOD wrote it: every edit is made from it. The folder is the tool's own,
+    # shared by the small world and the real one, so it is copied out while it is this run's
+    $exp = "$OutRoot\export"; Remove-Item $exp -Recurse -Force -EA SilentlyContinue; New-Item -ItemType Directory -Force $exp | Out-Null
+    Get-ChildItem "$Tools\dyndolod\DynDOLOD\Edit Scripts\Export" -File -Filter 'LODGen_SSE_*' | ? { $_.LastWriteTime -gt $tStart } | Copy-Item -Destination $exp
+    foreach ($w in $Worlds) { if (-not (Test-Path "$exp\LODGen_SSE_Export_$w.txt")) { $p | Stop-Process -Force; throw "dyndolod: it wrote no LODGen_SSE_Export_$w.txt" } }
+    Say "dyndolod: $(@(Get-ChildItem $exp).Count) export files kept for edits"
     Set-OutputKey dyndolod   # the output is whole at the finish line: marked before the leaving of the tool, which is ours
     # the finish dialog (a few seconds after the finish line) offers 'Save and Exit' when plugins were made and
     # 'Exit DynDOLOD' when none were; waited for, so the tool is never stopped while it still writes
@@ -805,16 +902,63 @@ switch ($Step) {
     elseif (-not $p.HasExited) { Say 'dyndolod: finished; no exit button in 180 s (the windows are dumped above): the tool is stopped' }
     if (-not $exit -or -not $p.WaitForExit(300000)) { $p | Stop-Process -Force -EA SilentlyContinue }
   }
+  'made' {   # every file of the laid far folder, for tools/newworld/world/farland.py's record and check
+    $rows = foreach ($f in [IO.Directory]::EnumerateFiles($Mod, '*', 'AllDirectories')) { "$((Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLower())  $($f.Substring($Mod.Length + 1))" }
+    Set-Content "$Work\logs\made-hashes.txt" $rows -Encoding ASCII; Say "made: $(@($rows).Count) files hashed"
+  }
+  'objects' {
+    if (-not $Edit) { throw 'objects is an edit''s step' }
+    Clear-Edit objects
+    Lay-Edit-Data
+    foreach ($b in Edit-Billboards) { Copy-Into-Data $b[0] $b[1] }
+    Lay-LodModels
+    if (Test-Path "$OutRoot\in\grass.txt") { Grow-Grass }
+    $dir = "$Tools\dyndolod\DynDOLOD\Edit Scripts"
+    foreach ($f in Get-ChildItem "$OutRoot\in" -Filter 'objects_*.txt') {
+      if ($f.BaseName -notmatch '^objects_(\w+)_(\d+)$') { continue }
+      $lv = $Matches[2]; $t0 = Get-Date
+      # one level a run: a run of several clears a level's ground while its tiles are still cut (measured 2026-12-26)
+      $p = Start-Process "$dir\LODGenx64Win10.exe" -ArgumentList "`"$($f.FullName)`" --lodLevel $lv" -WorkingDirectory $dir -PassThru -NoNewWindow `
+             -RedirectStandardOutput "$Work\logs\edit-$($f.BaseName).txt" -RedirectStandardError "$Work\logs\edit-$($f.BaseName)-err.txt"
+      $null = $p.Handle
+      if (-not $p.WaitForExit($TimeoutMin * 60000)) { $p | Stop-Process -Force; throw "objects: LODGen not done in $TimeoutMin min" }
+      if ($p.ExitCode -ne 0) { throw "objects: LODGen exit $($p.ExitCode) on $($f.Name); see $Work\logs\edit-$($f.BaseName).txt" }
+      Say "objects: $($f.BaseName) in $([int]((Get-Date) - $t0).TotalSeconds) s"
+    }
+    Set-OutputKey objects
+  }
+  'lay' {
+    if (-not $Edit) { throw 'lay is an edit''s step' }
+    # the whole edit is read before the first file is written: a file it should have made and did not stops it
+    $todo = @(); $gone = @()
+    foreach ($rel in Get-Content "$OutRoot\in\files.txt" | ? { $_ }) {
+      $leaf = Split-Path $rel -Leaf
+      if ($rel -like '*.bto') { $src = "$OutRoot\objects\$leaf" } else { $src = "$($Out.terrain)\$rel" }
+      if (Test-Path -LiteralPath $src) { $todo += , @($src, $rel) }
+      elseif ($rel -like '*.bto') { $gone += $rel }   # nothing far stands in that tile any more
+      else { throw "lay: the edit made no $rel" }
+    }
+    foreach ($b in Edit-Billboards) { $todo += , $b }
+    foreach ($t in $todo) { $dst = "$Mod\$($t[1])"; [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
+      if ([IO.File]::Exists($dst)) { [IO.File]::Delete($dst) }   # the name freed first: Data holds a hard link to the old file
+      [IO.File]::Copy($t[0], $dst) }
+    [IO.File]::WriteAllText("$OutRoot\laid.txt", ((@($todo | % { $_[1] -replace '\\', '/' }) -join "`n") + "`n"))   # what lod.sh stores of this edit
+    foreach ($rel in $gone) { if (Test-Path -LiteralPath "$Mod\$rel") { [IO.File]::Delete("$Mod\$rel") } }
+    Say "lay: $($todo.Count) files of the edit laid, $($gone.Count) tiles left with nothing in them"
+    & $Stack
+    Set-OutputKey lay
+  }
   'collect' {
+    if (Test-Path "$Work\made.txt") { throw "collect: the far landscape is made ($((Get-Content "$Work\made.txt" -Raw).Trim())): it is changed by an edit (lod.sh edit)" }
     # Skipped when the mod already holds this collect (a resumed run re-copied it every time, 2026-11-03): the
     # sources' file count and the mod's file count are both what the last collect wrote to argonia-collect.count.
     $srcN = 0
     foreach ($d in 'Meshes', 'Textures') { if (Test-Path "$Res\$d") { $srcN += (Get-ChildItem "$Res\$d" -Recurse -File).Count } }
     foreach ($src in $Out.texgen, $Out.terrain, $Out.dyndolod) { if (Test-Path $src) { $srcN += (Get-ChildItem $src -Recurse -File).Count } }
     $mark = "$Mod\argonia-collect.count"
-    foreach ($s in 'terrain', 'texgen', 'dyndolod') { if (-not (Test-Path "$Work\out\$s.key")) { throw "collect: the $s step has no finished output (no $Work\out\$s.key)" } }
+    foreach ($s in 'terrain', 'texgen', 'dyndolod') { if (-not (Test-Path "$OutRoot\$s.key")) { throw "collect: the $s step has no finished output (no $OutRoot\$s.key)" } }
     # our road emphasis (lod.sh roads) writes roads.key over the terrain textures: a collect made before it is made again
-    $stepKeys = (@('terrain', 'roads', 'texgen', 'dyndolod') | ? { $_ -ne 'roads' -or (Test-Path "$Work\out\roads.key") } | % { "$_=$((Get-Content "$Work\out\$_.key" -Raw).Trim())" }) -join ','
+    $stepKeys = (@('terrain', 'roads', 'texgen', 'dyndolod') | ? { $_ -ne 'roads' -or (Test-Path "$OutRoot\roads.key") } | % { "$_=$((Get-Content "$OutRoot\$_.key" -Raw).Trim())" }) -join ','
     if (Test-Path $mark) {
       $was = (Get-Content $mark -Raw).Trim() -split ' '
       $modN = (Get-ChildItem $Mod -Recurse -File | ? { $_.Name -notin "argonia-collect.count", "argonia-lod.key" }).Count
