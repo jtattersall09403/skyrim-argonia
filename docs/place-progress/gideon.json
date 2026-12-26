@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T03:20:33Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T03:27:00Z",
+ "by": "the furnishing owner",
  "items": {
   "rooms": {
    "pct": 98,
@@ -59,10 +59,10 @@
    "since": "2026-12-26T03:04:51Z"
   },
   "furnishing": {
-   "pct": 92,
-   "why": "56 of 61 rooms at Skyrim's figure for their kind; left: the council seat, the Dibella chapel, Ovinius's house, the fifth lodge, the fighting ring",
-   "at": "2026-12-26T02:42:07Z",
-   "since": "2026-12-26T02:42:07Z"
+   "pct": 95,
+   "why": "58 of 61: the lodge and Home16 passed; the fighting ring being placed, the council hall and the temple left; books on every case",
+   "at": "2026-12-26T03:27:00Z",
+   "since": "2026-12-26T03:27:00Z"
   },
   "routines": {
    "pct": 100,
