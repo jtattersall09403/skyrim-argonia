@@ -1,6 +1,6 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-26T02:00:50Z",
+ "at": "2026-12-26T02:33:55Z",
  "by": "people-and-talk",
  "items": {
   "outside": {
@@ -23,72 +23,72 @@
   "people": {
    "pct": 100,
    "why": "five scavengers with beds and hours; identities checked, 0 problems",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "stock": {
    "pct": 100,
    "why": "stock rules 0 breaks on every chest, key and list; no give owed",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "quests": {
    "none": true,
    "why": "no quest record stands here and no main quest comes here; the design's quest 12 is the Chainbreakers' The Catch-Captain, whose story is not signed off",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "ground": {
    "pct": 100,
    "why": "built check of land, streets and footing green, 27 of 27",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "build": {
    "pct": 100,
    "why": "built check 26 of 26",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "talk": {
    "none": true,
    "why": "its five scavengers are always hostile, so nobody there talks",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "law": {
    "none": true,
    "why": "no one keeps law: a hostile scavengers' camp",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "records": {
    "pct": 100,
    "why": "11 of 11 promises on a row (promises --check: PASS); its people's mix is in the record",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 3 idle markers where Skyrim's measure is 2; life check 0 faults",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "doors": {
    "none": true,
    "why": "a roofless ruin, never designed for a door",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "life": {
    "pct": 100,
    "why": "0 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "lights": {
    "pct": 100,
    "why": "4 fittings, each lit and with its light (fittings)",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   },
   "dressing": {
    "pct": 100,
    "why": "3 of 3 spaces at Skyrim's figure, 1.83 things that open to 100 m2 where 1.74 is asked",
-   "at": "2026-12-26T02:00:50Z"
+   "at": "2026-12-26T02:33:55Z"
   }
  }
 }

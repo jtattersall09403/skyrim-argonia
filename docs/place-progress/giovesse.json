@@ -1,6 +1,6 @@
 {
  "place": "giovesse",
- "at": "2026-12-26T02:00:48Z",
+ "at": "2026-12-26T02:33:56Z",
  "by": "people-and-talk",
  "items": {
   "rooms": {
@@ -45,9 +45,9 @@
    "at": "2026-12-26T02:00:48Z"
   },
   "build": {
-   "pct": 93,
-   "why": "25 of 27 built checks: two bank plants on the Castle Road, and the walking mesh's north edge to join to the world's again",
-   "at": "2026-12-26T02:00:48Z"
+   "pct": 99,
+   "why": "26 of 27 built checks pass, the walking mesh joined to the world's; the last, a sack inside a bedroll, moved and waiting for its build",
+   "at": "2026-12-26T02:33:56Z"
   },
   "law": {
    "none": true,
