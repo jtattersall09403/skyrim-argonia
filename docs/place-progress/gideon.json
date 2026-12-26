@@ -1,98 +1,115 @@
 {
  "place": "gideon",
- "at": "2026-12-26T02:26:56Z",
- "by": "furnishing",
+ "at": "2026-12-26T03:04:51Z",
+ "by": "people-and-talk",
  "items": {
   "rooms": {
    "pct": 98,
    "why": "61 of 62 rooms handed over by the kit",
    "from": "codex-city-kit-builder build/gideon-interior cities/gideon/progress/WORKLOG.md:3",
-   "at": "2026-12-24T20:56:14Z"
+   "at": "2026-12-24T20:56:14Z",
+   "since": "2026-12-24T20:56:14Z"
   },
   "people": {
    "pct": 100,
    "why": "74 people, 22 guards; the relic dealer at his stall; no spot off the mesh after the last cures",
-   "at": "2026-12-25T15:45:54Z"
+   "at": "2026-12-25T15:45:54Z",
+   "since": "2026-12-25T15:45:54Z"
   },
   "talk": {
    "pct": 100,
    "why": "local news written for its people",
    "from": "~/.argonia/state/people-dec24.md:20",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-24T12:50:00Z",
+   "since": "2026-12-24T12:50:00Z"
   },
   "stock": {
    "pct": 100,
    "why": "stock rules 0 breaks; eight shared sets of clothes parted",
-   "at": "2026-12-26T01:24:16Z"
+   "at": "2026-12-26T01:24:16Z",
+   "since": "2026-12-26T01:24:16Z"
   },
   "quests": {
    "pct": 100,
    "why": "the promises its quests need are on rows",
    "from": "~/.argonia/state/people-dec24.md:41",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-24T12:50:00Z",
+   "since": "2026-12-24T12:50:00Z"
   },
   "ground": {
    "pct": 100,
    "why": "49 world plants and rocks cleared, 36 of them left in the air by lowered ground",
-   "at": "2026-12-26T01:24:16Z"
+   "at": "2026-12-26T01:24:16Z",
+   "since": "2026-12-26T01:24:16Z"
   },
   "records": {
    "pct": 100,
    "why": "every promise passes, 139 rows",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T11:42:33Z",
+   "since": "2026-12-25T11:42:33Z"
   },
   "law": {
    "pct": 100,
    "why": "the jail in the Custody",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T11:42:33Z",
+   "since": "2026-12-25T11:42:33Z"
   },
   "build": {
-   "pct": 87,
-   "why": "all of the draft check's 194 findings cured but one kind now proven by the build; the built check's 27 rules are running",
-   "at": "2026-12-26T01:50:29Z"
+   "pct": 93,
+   "why": "23 of 27 built checks pass; three of the four that fail are cured in the files, the fourth is four beds upstairs whose way is shut by furniture",
+   "at": "2026-12-26T03:04:51Z",
+   "since": "2026-12-26T03:04:51Z"
   },
   "furnishing": {
    "pct": 92,
-   "why": "56 of 61, five left: the lodge and Home16 being placed again, the council hall, the temple and the fighting ring with the second furnishing agent",
-   "at": "2026-12-26T02:26:56Z"
+   "why": "56 of 61 rooms at Skyrim's figure for their kind; left: the council seat, the Dibella chapel, Ovinius's house, the fifth lodge, the fighting ring",
+   "at": "2026-12-26T02:42:07Z",
+   "since": "2026-12-26T02:42:07Z"
   },
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 178 idle markers where Skyrim's measure is 78; life check 0 faults",
    "from": "newworld/places/gideon/people.jsonl:1",
-   "at": "2026-12-25T14:35:23Z"
+   "at": "2026-12-25T14:35:23Z",
+   "since": "2026-12-25T14:35:23Z"
   },
   "services": {
    "pct": 100,
    "why": "47 services; every shop's keeper is in it for its hours: Earanwe, Cassius Nerva and Ovinius Calo given their own (life check: no R34)",
    "from": "newworld/places/gideon/people.jsonl",
-   "at": "2026-12-25T12:36:51Z"
+   "at": "2026-12-25T12:36:51Z",
+   "since": "2026-12-25T12:36:51Z"
   },
   "doors": {
    "pct": 100,
    "why": "124 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T11:42:33Z",
+   "since": "2026-12-25T11:42:33Z"
   },
   "lights": {
    "pct": 100,
    "why": "F021 and F026 cured, the lights rule finds nothing",
    "from": "~/.argonia/jobs/pd25-cmp.log",
-   "at": "2026-12-25T19:41:24Z"
+   "at": "2026-12-25T19:41:24Z",
+   "since": "2026-12-25T19:41:24Z"
   },
   "life": {
    "pct": 100,
    "why": "18 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-25T14:35:23Z"
+   "at": "2026-12-25T14:35:23Z",
+   "since": "2026-12-25T14:35:23Z"
   },
   "outside": {
    "pct": 90,
    "why": "the buildings' own figure, street dressing taken out of it by the owner's word of 2026-12-25: looked at with the real models at seven places by day (quay, arena, castle and coach gates, market, spice court, ruined garden), nothing broken",
-   "at": "2026-12-25T22:36:25Z"
+   "at": "2026-12-25T22:36:25Z",
+   "since": "2026-12-25T22:36:25Z"
   },
   "dressing": {
    "pct": 57,
    "why": "58 of 101 streets and spaces at Skyrim's figure with the dressing placed tonight, not yet in the game's files",
-   "at": "2026-12-26T01:46:09Z"
+   "at": "2026-12-26T01:46:09Z",
+   "since": "2026-12-26T01:46:09Z"
   }
  }
 }

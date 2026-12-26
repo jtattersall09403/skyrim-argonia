@@ -11980,22 +11980,6 @@
  ],
  "loose": [
   {
-   "id": "LAY76EB6A3059PLACE",
-   "space": "SaltHold",
-   "item": "Skyrim.esm:05ACE4",
-   "count": 1,
-   "owner_faction": "gideon.town",
-   "why": "iron bars by the ladder, light enough to steal"
-  },
-  {
-   "id": "LAY8360571828PLACE",
-   "space": "SaltHold",
-   "item": "Skyrim.esm:05ACE4",
-   "count": 1,
-   "owner_faction": "gideon.town",
-   "why": "iron bars by the ladder, light enough to steal"
-  },
-  {
    "id": "LAYD9301C1B40PLACE",
    "space": "SaltHold",
    "item": "Skyrim.esm:05ACE4",
@@ -15523,10 +15507,10 @@
      "why": "cloth dyer: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "King of the Murkmire.esp:0AD638",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "cloth dyer: Sandals (plain dress of their station, in a set nobody else of the place wears)"
+     "why": "cloth dyer: a leather hat, which tells this person from a neighbour in the same clothes"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -15733,7 +15717,7 @@
      "why": "toll clerk of the Castle Gate: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
-     "item": "Skyrim.esm:0209A5",
+     "item": "Skyrim.esm:01BE1B",
      "count": 1,
      "worn": true,
      "why": "toll clerk of the Castle Gate: Boots (plain dress of their station, in a set nobody else of the place wears)"
