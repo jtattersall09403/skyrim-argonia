@@ -5,11 +5,6 @@
  },
  "name": "The Reed End House",
  "kit": {
-  "room": "Canal05Return1",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "broken",
-   "says": "A small home with a kitchen table under a stair and a store or work loft above. Bottom left view: the drying rack stands inside the slatted table, and its near pair of poles goes through the table top and comes out below. Same view, far right corner: the robes and their peg rail are pushed into the stone corbel, so the shoulders and part of the rail are lost in the stone. Top view, upper middle: a bare grey slab (the stair opening edge) stops with a raw cut corner under the vault rib, with no trim or moulding where a finished one would have an edge beam or cornice return. Top view: the stair side is one large plain plaster face, with square patches of the plaster picture showing."
-  }
+  "room": "Canal05Return1"
  }
 }

@@ -5,11 +5,7 @@
  },
  "name": "Thorn Palace",
  "kit": {
-  "room": "ThornPalace",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "unread"
-  }
+  "room": "ThornPalace"
  },
  "music": "hall",
  "music_why": "the old palace of Thorn, at the head of the city that the Vicecanons rule: it plays Thorn's hall music (ANW_MUSHall_thorn), as Skyrim's jarls' halls play their own hall type (MUSCastle) while their city's houses play the town's (docs/research/skyrim/hall-music.md)"

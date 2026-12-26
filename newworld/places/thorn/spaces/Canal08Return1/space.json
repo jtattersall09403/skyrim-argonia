@@ -5,11 +5,6 @@
  },
  "name": "The Blue Door",
  "kit": {
-  "room": "Canal08Return1",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "broken",
-   "says": "A house-like shop with a dresser, jars and a table, a dining room with a hearth, and a bedroom above. Top left, on the tall dresser: the stack of folded cloth is too high and goes into the vault and the foot of the rib. Same dresser: all its open shelves are empty, in a room meant to sell goods. Bottom left, right side: the striped hanging is hung across the door arch and hides its right shoulder, with its lower fringe over the arch stones and not on a wall. Bottom right: the top of the stone niche runs up into the corbel and cornice with no join. Top left: little says general store; there is no counter and hardly any stock in sight, only two bowls, a tray and jars."
-  }
+  "room": "Canal08Return1"
  }
 }

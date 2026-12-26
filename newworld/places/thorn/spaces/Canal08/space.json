@@ -5,11 +5,6 @@
  },
  "name": "Iron and Cloth",
  "kit": {
-  "room": "Canal08",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "broken",
-   "says": "A trader's house with stacked matting bales, a bed in the shop, and a dining room with a hearth. Bottom left: the chimney hood is built over a window, and only the left edge of the window's stone surround shows beside it. Top view, right, at the head of the stair: the vault ribs end above the parapet on a broken-looking pale lump of corbel that hangs with no wall under it. Top view, middle: the bales are plain swollen boxes with one matting picture on all faces, sharp corners and no tucked ends, and bright slits show between them and under the stack. Top view: there is no counter, scale or priced goods, so the room reads as a bedroom used for storage more than a shop."
-  }
+  "room": "Canal08"
  }
 }

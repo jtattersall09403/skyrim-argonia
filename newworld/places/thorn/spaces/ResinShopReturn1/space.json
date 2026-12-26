@@ -5,11 +5,6 @@
  },
  "name": "The Drying Loft",
  "kit": {
-  "room": "ResinShopReturn1",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "basic",
-   "says": "A vaulted store and work room with bales, bins, barrels and drying cloth. Vault ribs, top picture: they are thin bands that bend at a hard angle in the middle of the ceiling and run into each other without a keystone or boss; a finished vault has ribs in a true curve that meet at a carved stone. Ceiling: the large block joints run on without regard to the ribs, so the ribs look laid on a sheet. Top picture, left half: much bare floor between the bins and the table."
-  }
+  "room": "ResinShopReturn1"
  }
 }

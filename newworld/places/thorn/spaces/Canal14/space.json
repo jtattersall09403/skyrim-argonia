@@ -5,11 +5,6 @@
  },
  "name": "The Gang House",
  "kit": {
-  "room": "Canal14",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "broken",
-   "says": "An inn or tavern with drinking tables, stools, casks and a kitchen, and a sleeping floor above. Top right, upper right corner: a ceiling beam runs straight into the top of the window arch, through its keystone and across the reveal. Bottom left, middle: a wall shelf is fixed across the cane shutter, its brackets on the canes, so the shutter could never open; a strip of plaster shows through the gap between its leaves, so there is no window behind it. Top right, upper left: the main beam rests on a corbel cut down to a single slab, unlike the stepped ones elsewhere. Top right: the drying rack is crowded into the slatted table and stands across the window. Bottom right: the wall round the stairwell is bare, and only one bed is seen for guests."
-  }
+  "room": "Canal14"
  }
 }

@@ -5,11 +5,6 @@
  },
  "name": "Chapel Lodgings, Upper Rooms",
  "kit": {
-  "room": "NineReturn1.1",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "broken",
-   "says": "A lodging house or large household on several floors, with beds, chests, benches and a stair. Middle right view: the big woven mat hangs partly past the end of its wall, so its left side and lower rod hang in the open doorway beside the pier with nothing behind them. Top view: the wall over chest and bench is a wide stretch of blurred brown plaster with one nearly empty shelf; no rail, crack or hung thing breaks it, and the plaster meets the ceiling boards with no wall plate or cornice. Several views: the book piles on the shelves are the same stack of long flat slabs with no spine, page edge or title. Bottom views: the walls round the stair rail are bare but for the windows, one hanging and small shelves."
-  }
+  "room": "NineReturn1.1"
  }
 }

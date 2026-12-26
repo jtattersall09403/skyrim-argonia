@@ -5,11 +5,6 @@
  },
  "name": "The Weaver's House",
  "kit": {
-  "room": "Canal26",
-  "provisional": {
-   "commit": "90025c6259c6a41f419a242cb3f62e81d2c6a4bb",
-   "reading": "basic",
-   "says": "A cloth trader's or weaver's house with shop, loom room and bedrooms. Broken: first view, right, the round pot by the door seems to hover above the tiles, with no shadow or contact under it; the same at the two jars in the lower left view. Blocked: second view, the loom stands straight across the open doorway, so nobody could pass. Empty: the two dark lower-left views show large bare walls above the folding screens with nothing hung. Basic material: the windows are flat white panes with thick wavy black bars, without glass, depth or a view. Repeated: the same diamond rug lies in nearly every room, twice side by side in one view."
-  }
+  "room": "Canal26"
  }
 }
