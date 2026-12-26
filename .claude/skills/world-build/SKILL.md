@@ -90,8 +90,8 @@ or report, is in game units with its metres beside it ([place-system](../place-s
        tooling/job_guard.sh run nw-edit -- tools/newworld/edit.sh ground --why "..." --cells 33,27 --trial
        tooling/job_guard.sh wait nw-edit
 
-   It prints, layer by layer, how many cells came out different, then puts everything back. Read the counts: a layer that changes
-   more than you expected is read before it is made.
+   It prints, layer by layer, how many cells came out different and how many things were taken out, put in or changed, then puts everything
+   back. Read the counts: one tree moved is one thing changed, and anything more is looked into before the edit is made.
 4. **Make it**: the same command without `--trial`. It copies the layers it touches; lays the kind's layers in order over
    the area, each followed by its checks (what follows from a kind is the table in [changes.md](changes.md); `--also` adds a layer,
    `--not` leaves one alone); puts every cell outside the area back byte for byte; records the layers with your reason;

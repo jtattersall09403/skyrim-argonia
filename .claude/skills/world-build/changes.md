@@ -1,13 +1,15 @@
 # Each kind of change: its source, its edit, what follows
 
 An edit lays its kind's layers over its own cells or roads, in the order they lie, and nothing else changes in the world. `--also`
-adds a layer where a change reaches further, `--not` leaves one alone. Then the game's files are written.
+adds a layer where a change reaches further, `--not` leaves one alone. Where ground moves, nothing on it is laid anew: each plant, rock, sign,
+cache, creature and small thing in the area is carried up or down with its own spot (a thing over water stays by its surface). Then the game's
+files are written.
 
 | Kind | The layers it lays, in order |
 |---|---|
-| `ground` | ground, the paint of hills and roads, plants, single things, mist, walking mesh |
+| `ground` | ground, the paint of hills and roads, mist, walking mesh; everything standing there rides with it |
 | `hills` | hills, then as `ground` |
-| `road` | the bed, ground, the paint of hills, plants, road pieces, kit road, single things, verge, road paint, walking mesh |
+| `road` | the bed, ground, the paint of hills, road pieces, kit road, single things (a plant under a piece goes), verge, road paint, walking mesh; everything else standing there rides with the bed |
 | `plants` | plants, single things, walking mesh |
 | `thing` | single things, walking mesh |
 | `creatures` | creatures |

@@ -109,8 +109,8 @@ What is handed to you, by its duty:
   and not only the heaviest, go to the process agent to cut their memory. The build machine is never called too small and
   no count of lanes or jobs is ever the cure (owner, #128, 2026-12-15).
 - jobs: a kind of job a cloud session can run is moved to a session you start or wake (owner, chat, 2026-12-25: "so things
-  don't queue for the build machine unless they absolutely have to"). An agent that says it needs a full recheck, rerun or
-  rebuild is asked for the measurement, and runs only what changed (owner, chat, 2026-12-19). Finished work waiting more than an
+  don't queue for the build machine unless they absolutely have to"). An agent that says something built must be made
+  again is refused; one that says it needs a full recheck is asked for the measurement, and checks only what changed (owner, chat, 2026-12-19). Finished work waiting more than an
   hour, or one step refused twice for a cause that is not in the work, is a process fault: remove its cause at the root. A dead
   job (no processor time, its agent ended) is stopped by the agent or session that started it.
 - gallery: the clerk sends the pictures that work made anyway. No lane is asked for one and no brief orders one.

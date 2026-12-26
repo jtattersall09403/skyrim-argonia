@@ -779,11 +779,6 @@ def preflight(base: str | None) -> list[str]:
         print(f"land gate: rebase first: main changed what the checks run ({', '.join(behind[:4])}"
               f"{' ...' if len(behind) > 4 else ''}): `git rebase {base}`; a check already run keeps its result over it")
         red.append("rebase first")
-    if base and (w := world_behind(base)):
-        print(f"land gate: rebase first: main has a world run this branch lacks ({w}) and this branch changes a "
-              f"place: `git rebase {base}`, then `python -m tools.places refresh <place>` (it brings the place level "
-              "with the world) and commit what it changed")
-        red.append("rebase first (world run)")
     steps = [("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--since", base or "HEAD"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)", True),
              ("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
@@ -804,23 +799,6 @@ def preflight(base: str | None) -> list[str]:
         if there and not step(name, cmd, cure):
             red.append(name)
     return red
-
-
-WORLD_MARKS = ("newworld/sources/world_formids.json",)   # a world run commits these (world-build, the esm stage)
-
-
-def world_behind(base: str, repo: Path = REPO) -> str:
-    """A world run on main since this branch's merge base, when the branch changes a place: its places' ground and
-    clear rows stand on the old world, so every place check would judge the wrong world. The commit, or ''."""
-    mb = subprocess.run(["git", "-C", str(repo), "merge-base", "HEAD", base], capture_output=True, text=True).stdout.strip()
-    if not mb:
-        return ""
-    mine = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", mb, "HEAD", "--", "newworld/places/"],
-                          capture_output=True, text=True).stdout.split()
-    if not mine:
-        return ""
-    return subprocess.run(["git", "-C", str(repo), "log", "-1", "--format=%h %s", f"{mb}..{base}", "--", *WORLD_MARKS],
-                          capture_output=True, text=True).stdout.strip()[:100]
 
 
 # what gives a settlement its people, its spot or its way (tools/newworld/roadnet.py)

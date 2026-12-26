@@ -20,8 +20,8 @@ height with the hills'. Then:
 
     tools/newworld/edit.sh ground --why "..." --cells <cx,cy>
 
-It lays the row in its cell and the ring whose slopes it changes, with the paint, the plants' seats, the mist and the walking mesh of those
-cells. To take a change back, remove the row and edit the same cells: they return to what they were.
+It lays the row in its cell and the ring whose slopes it changes, with the paint, the mist and the walking mesh of those cells, and carries
+what stands there up or down with it: the same trees, rocks and creatures, on the new ground. To take a change back, remove the row and edit the same cells: they return to what they were.
 
 ## The hills
 
@@ -36,7 +36,8 @@ The hills over the province are one added layer of height, never negative, lying
 - **First try it** (`--trial`): it prints how many cells move. The layer's check fails on a vertex under a built place or a step over the engine's.
 - **The ground under a built place never moves**: `world-build`, section 4, `NOT ORDERED`.
 - **A form reaching many regions** (`landforms.json`) is the owner's order alone, and the cells he means are named in the edit.
-- **Its cover** comes with the edit, over the same cells, by the base's own rules:
+- **Its cover.** What stood there rides with the ground. A hill whose sides want cliffs, boulders or other plants asks for them:
+  `--also flora-patch --also edits`, which lays the plants of those cells anew. The rules of its cover:
   1. The heights, slope, micro relief and habitat (`relief/read/`, with `cliff_face` where the slope calls for it) are worked out from the ground as
      it now stands. Every height reader opens them through `relief_read.path`, `lc` or `heightmap_of`.
   2. The plants: a row of `flora_patches.jsonl` with `steep_cover_deg` offers a cliff piece on every sample over that slope and a

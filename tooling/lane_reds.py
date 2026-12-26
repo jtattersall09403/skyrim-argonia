@@ -5,7 +5,7 @@ second red of a day is owed, and the tick readings print it as OWED until the le
     python3 tooling/lane_reds.py owed                 the lanes red twice or more today, unaccepted (exit 1 if any)
     python3 tooling/lane_reds.py accept <lane> --why "<what in a tool or skill now stops this class>"
 
-Cause classes: `main moved` (a rebase or a world run the branch lacks), `tool` (a step stopped at its budget or
+Cause classes: `main moved` (a rebase the branch lacks), `tool` (a step stopped at its budget or
 crashed), `own work found late` (a check found the lane's own fault only at the lane check: the narrow command after
 each hand change, tools/places/lanecheck.py, should have shown it at once).
 """

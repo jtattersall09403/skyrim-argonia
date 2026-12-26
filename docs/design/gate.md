@@ -87,9 +87,8 @@ read, and each of the eighteen checks with its own code, so an edit reruns only 
 a promise row reruns the promises check, and nothing else. A file no build reads (a draft-check row's `*_owed` file,
 the time log, rulings rows, form ids) never makes a place stale.
 
-In its first seconds the lane check says "rebase first" when main has a world run the branch lacks
-(`newworld/sources/world_formids.json` moved since the merge base) and the branch changes a place, with the refresh
-command that brings the place level; every red lane check is written to `~/.argonia/state/lane-reds.jsonl` with its
+An edit of the world never touches a place, so no branch waits for one. `newworld/sources/built_world.json` and `world_edits.jsonl` are an edit's to write:
+where a branch changes them, the lane check holds them to the world as it stands (about 5 seconds). Every red lane check is written to `~/.argonia/state/lane-reds.jsonl` with its
 cause (own work found late, main moved, tool), and a lane's second red of a day is owed at the tick until the lead
 accepts the change that stops that cause (`tooling/lane_reds.py`).
 
