@@ -96,8 +96,10 @@ def paint(t: str, n: int) -> list:
 
 
 def once(f: Path) -> tuple[str, Path]:
-    st = f.stat()
-    out = CACHE / f"{f.stem}-{short('c6', st.st_mtime_ns, st.st_size, FIRST, *(['paint'] if shaded(f) else []))}.npz"
+    """A model's sheets after the first cut. A light kit's model is never cut (its blocks are joined from it as made, `as_made`), so it is
+    given whole: a check that reads it judges what the game draws."""
+    st, whole = f.stat(), shaded(f)
+    out = CACHE / f"{f.stem}-{short('c6', st.st_mtime_ns, st.st_size, FIRST, *(['as made'] if whole else []))}.npz"
     if out.exists():
         return f.name, out
     far_file, near, arr, tex, donor = f.with_name(f.stem + "_lod_0.nif"), shapes(f), {}, [], []
@@ -107,11 +109,13 @@ def once(f: Path) -> tuple[str, Path]:
     for t, file, i, P, U, I in todo:
         name = Path(t).stem
         P, U, J = M.unwrap(P, U, I)
-        if name not in LEAFY:
+        if whole:
+            pass
+        elif name not in LEAFY:
             J = M.simplify(P, U, J, FINE.get(name, FIRST))
         elif "Ivy" in f.stem or "Creeper" in f.stem:
             P, U, J = M.leaves(P, U, J)
-        if name in LAID and len(J):
+        if name in LAID and len(J) and not whole:
             up = M.face(P, J)[0][:, 2] > .75
             groups = [(t, J[~up]), (t.replace(f"{name}.dds", f"{LAID[name]}.dds"), J[up])]
         else:

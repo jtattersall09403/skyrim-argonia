@@ -87,7 +87,8 @@ def write_solids(pairs: list[tuple[Path, Path]], jobs: int = 3) -> None:
 
 def write_floors(models: list[tuple[Path, list]], material: int = 3741512247, jobs: int = 3) -> None:
     """Collision put into models that have none: (the model, its hulls), each hull (corners, planes) in metres, planes
-    outward as (normal, -distance). Stone is Skyrim's own material number."""
+    outward as (normal, -distance). Stone is Skyrim's own material number. In a street block's square a piece stands as its
+    collision-only copy, so each copy there is of a model is made again with it."""
     k = UNITS / 69.99125        # game units to Havok's metres
     out = []
     for path, hulls in models:
@@ -97,6 +98,8 @@ def write_floors(models: list[tuple[Path, list]], material: int = 3741512247, jo
             b.append(struct.pack("<II", len(P), len(N)) + P.astype("<f4").tobytes() + N.astype("<f4").tobytes())
         out.append(b"".join(b))
     _run("floor", out, jobs)
+    if copies := [(f, o) for f, _ in models if (o := f.parent / "solids" / f.name).is_file()]:
+        write_solids(copies, jobs)
 
 
 def write_glow(models: list[Path], glass: str, jobs: int = 3, window: bool = False) -> None:

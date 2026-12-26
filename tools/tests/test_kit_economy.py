@@ -34,6 +34,30 @@ def test_a_flat_field_comes_to_two_triangles_with_its_picture_in_place():
 
 
 @needs_lib
+def test_a_light_kits_model_is_read_whole_and_a_heavy_ones_cut(tmp_path, monkeypatch):
+    """The walked check found a landing of the fort undrawn: it read the model after a cut the game never gets."""
+    P, U, I = _slab()
+    f = tmp_path / "Floor.nif"
+    f.write_bytes(b"x")
+    monkeypatch.setattr(B, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(B, "shapes", lambda _f: {"stone.dds": (0, P, U, I)})
+    for light in (True, False):
+        monkeypatch.setattr(B, "shaded", lambda _f, light=light: light)
+        n = len(B.faces(B.once(f)[1])[0])
+        assert n == len(I) if light else n < len(I)
+
+
+def test_a_model_given_collision_has_its_copy_in_the_block_made_again(tmp_path, monkeypatch):
+    """The fort's west road was made solid and its copy, which is what stands in the game, stayed empty."""
+    did = []
+    monkeypatch.setattr(nifs, "_run", lambda what, rows, jobs: did.append((what, len(rows))))
+    (tmp_path / "solids").mkdir()
+    (tmp_path / "solids" / "Road.nif").write_bytes(b"x")
+    nifs.write_floors([(tmp_path / "Road.nif", []), (tmp_path / "Alone.nif", [])])
+    assert did == [("floor", 2), ("solid", 1)]
+
+
+@needs_lib
 def test_a_cloth_is_never_cut_by_shape():
     """A thin sheet cut by shape loses its edge; its parts are told apart by their thickness."""
     P, _, J = _slab(4)

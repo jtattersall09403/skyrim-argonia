@@ -36,5 +36,6 @@ from seven until ten and waits by the palace door there, since a person's day ca
 masonry; flames drawn as hard teardrops. Settled by one seeded cold read of three rooms and three spaces, 26 December: its plain
 faults are out (plants at the jetty stair and under the quay, flowers through the carters' bench, papers on a rail).
 
-**Checks (26 December).** Whole draft check PASS at 03:57Z on the cured export with the outdoors dressed; the kit's own handover check
-0 faults over 8,713 walked points. Figures: outside, rooms, furnishing and dressing over 90; the rest 100 but the play machine, the lead's.
+**Checks (26 December).** Whole draft check PASS; 27 of 27 built checks. `reach` from the west road to the gate: yes. Our own walked check
+found the west road and the five root pieces without collision: given it by `walked --write` (a new export of the kit takes it away again:
+run it after every intake). What it still lists is the wall's sloping foot, fallen boulders and pockets within closed stone.

@@ -179,7 +179,7 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
         taken |= np.linalg.norm(at - p[:2], axis=2) < SPOT
     doors = np.array([p[:2] for p in sp.scene.features.get("door", [])] + [p[:2] for _r, p in getattr(sp.scene, "homes", [])]
                      + [d["at"][:2] for d in getattr(sp.scene, "exits", None) or []], float).reshape(-1, 2)      # a builder's own space knows its doors by the placed leaves alone
-    taken |= g.z < getattr(sp.scene, "water_z", -math.inf) + 0.05        # a fern or a tree roots on the land, never on the bed under a quay
+    taken |= _drowned(g, getattr(sp.scene, "water_z", -math.inf))
     taken |= _on_a_way(g, getattr(sp.scene, "approaches", ()))
 
     def floor(p, z):
@@ -432,6 +432,11 @@ def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, ma
         else:
             u += 0.3
     return out
+
+
+def _drowned(g, water_z: float) -> np.ndarray:
+    """The cells whose ground is under the water: a fern or a tree roots on the land, never on the bed under a quay."""
+    return g.z < water_z + 0.05
 
 
 def _on_a_way(g, ways) -> np.ndarray:

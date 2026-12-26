@@ -28,13 +28,13 @@ back is `place-kit-session`, A fault goes back to the kit.
   drawn step with nothing solid under it, or a solid that hangs in clear air over a walk, breaks our walking mesh there and goes back with
   its spot; only that model's solids are made again, its look untouched. A floor nobody can see (a solid to stand on with nothing
   drawn) goes back with its spot too: a missing sill is drawn, and a solid that stands out from its stone is made again.
-- Once the pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>` reads our own mesh:
+- Once the pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>` reads our own mesh. A place's outside is done on this check, never on the kit's own of the line above:
 
   | It finds | Its cure |
   |---|---|
-  | a piece under a walked point that has no collision | `--write` gives it the shape people see, as flat stone prisms, and the walking mesh is cut on the paving |
-  | the walking mesh over a kit solid with neither a drawn piece nor our land within 0.6 m (42 units) | a floor nobody can see: back to the kit, as above |
-  | a bank steeper than a stair that rises from where people walk | back to the kit: a town's ground meets a height with a wall or a stair |
+  | a piece under a walked point that has no collision | `--write` gives it the shape people see, as flat stone prisms, in the model and in its copy in the street blocks; the place's files are then made again, which cuts the walking mesh on the paving, and the check is run once more |
+  | the walking mesh over a kit solid with neither a drawn piece nor our land within 0.6 m (42 units) | a floor nobody can see: back to the kit, as above; a pocket within closed stone, with a face of the piece over it at that spot, is no floor anybody reaches |
+  | a bank steeper than a stair that rises from where people walk | back to the kit: a town's ground meets a height with a wall or a stair (a wall's own sloping foot and a fallen boulder are meant to stand so) |
 
 ## 2. Lanterns and windows
 

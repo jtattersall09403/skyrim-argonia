@@ -83,6 +83,14 @@ def test_planting_a_joint_with_no_reason_is_refused():
         growth.grow(None, {}, {"space": "a lane", "growth": {"foot": .5}})
 
 
+def test_nothing_grows_on_the_bed_under_the_water():
+    g = NS(lo=np.array([-1.0, -6.0]), cell=.1, kind=np.full((120, 70), 2, np.uint8), z=np.full((120, 70), -3.0))
+    g.z[:50] = 0.0                                          # a quay's top; past it the bed, three metres down
+    wet = growth._drowned(g, -1.4)
+    assert not wet[:50].any() and wet[50:].all()
+    assert foot(taken=wet) and all(p["at"][0] < 4.2 for p in foot(taken=wet))
+
+
 def trees(walked=None, more=(), crown_at=3.0):
     g = NS(lo=np.array([-1.0, -6.0]), cell=.1, kind=np.full((120, 60), 2, np.uint8), z=np.zeros((120, 60)))
     sp = NS(ground=g, walked=np.ones((120, 60), bool) if walked is None else walked)
