@@ -622,7 +622,6 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         fabric, own, owners = held
     if draft:
         s = draft.site(rows, mid, z0)
-        s.kept += drafted.walks_of(place, area, lambda p: draft.m(p)[:2] - np.asarray(mid, float)[:2])
     else:
         scene_mod.kit(work)
         s = layout_site.Site({"dir": str(work), "shift": [float(mid[0]), float(mid[1]), z0]}, lo, hi)
@@ -681,10 +680,13 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     for p in out.spots:       # a spot at a bench or a stall of this space is that thing's own user
         if not len(mine) or np.linalg.norm(mine - p[:2], axis=1).min() > 1.5:
             s.kept.append(("spot/where someone stands", sh.Point(p[:2]), SPOT))
-    if row.get("country") and row.get("street"):       # the land a road through open country is seen against, on both its sides (growth.py)
+    walks = drafted.walks_of(place, area.buffer(SIDE + MARGIN), (lambda p: draft.m(p)[:2] - np.asarray(mid, float)[:2]) if draft
+                             else lambda p: (np.asarray(p, float)[:2] - origin[:2]) / UNITS)
+    s.kept += walks
+    if row.get("street") and (row.get("country") or (row.get("growth") or {}).get("bank")):       # the land a road through open country is seen against, on both its sides (growth.py)
         road, ends = zones_of(work).roads[row["street"]], row.get("between") or (0.0, 1e4)
         wide_, core = (affinity.translate(stretch(road, *ends, q), -mid[0], -mid[1]) for q in (SIDE + MARGIN - 0.2, 0.8))
-        out.verge = wide_.difference(core)
+        out.verge = wide_.difference(sh.union_all([core, *(g for _n, g, _p in walks)]))
         out.land = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) - origin[2]) / UNITS
     out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
         < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there

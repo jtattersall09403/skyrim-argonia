@@ -1,0 +1,126 @@
+{
+ "defaults": {
+  "palette": "fen hamlet",
+  "growth": {
+   "climb": 0,
+   "foot": 0,
+   "trees": 0,
+   "why": "the leaves float: nothing takes root on them"
+  },
+  "goods": {
+   "kept jars": 2,
+   "traps and rope": 1,
+   "basket work": 1
+  }
+ },
+ "spaces": [
+  {
+   "space": "the flower",
+   "zones": [
+    "Flower"
+   ],
+   "why": "three wardens sleep in the dried flower and keep their clothes, water and jars round its heart",
+   "sets": [
+    "jars in the shade",
+    "water cask"
+   ]
+  },
+  {
+   "space": "the first leaf",
+   "zones": [
+    "FirstLeaf"
+   ],
+   "why": "the wardens cook, smoke fish and mend nets here, where Nur-daro fishes from the rim",
+   "sets": [
+    "fish frame",
+    "wood store",
+    "net mending"
+   ]
+  },
+  {
+   "space": "the foot of the ramp",
+   "zones": [
+    "RampFoot"
+   ],
+   "why": "the catch is gutted at the foot of the leaning leaf and salted down before it goes up",
+   "sets": [
+    "brine casks",
+    "eel tubs",
+    "drying net",
+    "cargo"
+   ],
+   "growth": {
+    "climb": 0,
+    "foot": 0.6,
+    "trees": 1.0,
+    "bank": 12,
+    "why": "this is the marsh's own bank, trodden only where the ramp comes down"
+   }
+  },
+  {
+   "space": "the boat",
+   "zones": [
+    "BoatLeaf"
+   ],
+   "why": "a boat stands dry on this leaf with its owner's gear still by it, for whoever takes it on, and the wardens dry their nets and clothes round it in the wind",
+   "sets": [
+    "traps and rope",
+    "empty casks",
+    "nets on a rack",
+    "cloth drying",
+    "tub garden",
+    "cargo",
+    "tub garden",
+    "hide frame"
+   ]
+  },
+  {
+   "space": "the net's leaf",
+   "zones": [
+    "NetLeaf"
+   ],
+   "why": "Nur-daro dries and mends the long net here beside the frogs' pond, and grows water herbs in tubs at the rim",
+   "sets": [
+    "net mending",
+    "traps and rope",
+    "nets on a rack",
+    "tub garden",
+    "cloth drying"
+   ]
+  },
+  {
+   "space": "the reed leaf",
+   "zones": [
+    "ReedLeaf"
+   ],
+   "why": "Dee-kai grows and ties cut reed here and weaves it into mats and baskets",
+   "sets": [
+    "basket work",
+    "herb racks",
+    "tub garden",
+    "planted trough",
+    "wood store"
+   ]
+  },
+  {
+   "space": "the mouth of the hole",
+   "zones": [
+    "HoleMouth"
+   ],
+   "why": "a basket goes down the hole on a line here, for the fisher who lives below",
+   "sets": [
+    "traps and rope",
+    "water cask",
+    "tub garden",
+    "hide frame"
+   ],
+   "growth": {
+    "climb": 0,
+    "foot": 0.7,
+    "trees": 10,
+    "bank": 26,
+    "why": "the bank is wet all year and only the hole's own mouth is kept open"
+   }
+  }
+ ]
+}

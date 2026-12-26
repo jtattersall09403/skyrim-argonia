@@ -125,18 +125,21 @@ class Land:
 
 
 def walks_of(place: str, area, m, folder: Path | None = None, paint=None) -> list:
-    """The place's own trodden ways and the world's road where they cross a space, as kept ground: its list says where its builder's
-    people walk, and neither the road that runs through nor a way laid by hand since is in it. `m`: the world's units to the space's metres;
+    """The place's own trodden ways and the world's road where they cross a space, as kept ground: what its builder says of where
+    people walk has neither the road that runs through nor a way laid by hand since. `m`: the world's units to the space's metres;
     `area`: the space's, in metres; `paint`: the road as its ground shows it (tools/places/ways.py, what the lane check judges by)."""
     import shapely as sh
     from tools.places import ways
-    f = (folder or Path(__file__).resolve().parents[3] / "newworld/places" / place) / "paths.jsonl"
+    at_ = folder or Path(__file__).resolve().parents[3] / "newworld/places" / place
+
+    def read(f, only=""):
+        return [json.loads(q) for q in f.read_text().splitlines() if q.strip() and only in q] if f.exists() else []
+    doors = {f.parent.name: {"refs": read(f, '"door"')} for f in sorted(at_.glob("spaces/*/refs.jsonl"))}
     out = []
-    for p in (json.loads(q) for q in f.read_text().splitlines() if q.strip()) if f.exists() else ():
-        if len(p.get("points") or []) >= 2:
-            line = sh.LineString(np.array([m(q[:2])[:2] for q in p["points"]]))
-            if line.intersects(area):
-                out.append((f"walk/{p['id']}", line.buffer((float(p.get("width") or 160.0) / 2 + ways.SHOULDER) / UNITS), 0.0))
+    for p in ways.ways({"paths": read(at_ / "paths.jsonl"), "spaces": doors}):       # the lane check's own list: the paths, and each door's way to them
+        line = sh.LineString(np.array([m(q[:2])[:2] for q in p["points"]]))
+        if line.intersects(area):
+            out.append((f"walk/{p['id']}", line.buffer((p["width"] / 2 + ways.SHOULDER) / UNITS), 0.0))
     paint = paint or ways.road_paint(place)
     step, (x0, y0, x1, y1), (cx, cy) = 0.25, area.bounds, m([0.0, 0.0])[:2]
     X, Y = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step))

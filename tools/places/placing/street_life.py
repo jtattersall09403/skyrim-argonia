@@ -502,6 +502,12 @@ def stock_of(area, things: list) -> dict:
     return dict(set_down=[t["id"] for t in got], opens=[t["id"] for t in got if t.get("opens")])
 
 
+def country(place: str) -> set:
+    """The stretches of road through open country, by their rows: nobody's goods stand there, and Skyrim's count is its cities' streets."""
+    f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "outdoors.json"
+    return {str(r.get("space")).lower() for r in json.loads(f.read_text()).get("spaces") or [] if r.get("country")} if f.exists() else set()
+
+
 def rates(rows: list) -> dict:
     """{street, space: the things set down and the containers to 100 m2 of all of the place's ground of that kind}."""
     out = {}
@@ -511,6 +517,43 @@ def rates(rows: list) -> dict:
         if m2:
             out[kind] = {w: round(len({i for r in q for i in r[k]}) / m2 * 100, 2) for w, k in (("things", "set_down"), ("opens", "opens"))}
     return out
+
+
+BODY, FINE, ROOM = 0.3, 0.5, 6.0     # metres: a person's half width, the steps free ground is looked for by, the least ground (m2) one walks about on
+
+
+def walked(area, z: float, rays, goods) -> np.ndarray:
+    """The stands of a ground, as a walking mesh has them (which is where Skyrim's are read from): where a person fits
+    between the walls and goods, on ground joined to enough more of it to walk about on. The hollow of a wall, a parapet's
+    top and the gap behind a stack are nobody's stand. The ground's height is what is built there, or its land."""
+    import shapely as sh
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    x0, y0, x1, y1 = area.bounds
+    x, y = (v.ravel() for v in np.meshgrid(np.arange(x0 + FINE / 2, x1, FINE), np.arange(y0 + FINE / 2, y1, FINE)))
+    m = sh.contains_xy(area, x, y)
+    o = np.column_stack((x[m], y[m], np.full(int(m.sum()), z + 1.9)))
+    if not len(o):
+        return o
+    d = rays.cast(o, (0.0, 0.0, -1.0), 7.0)[0]
+    at = np.column_stack((o[:, :2], np.where(np.isfinite(d), o[:, 2] - d, z)))
+    a = np.arange(8) * np.pi / 4
+    way = np.column_stack((np.cos(a), np.sin(a), np.zeros(8)))
+    free = np.ones(len(at), bool)
+    for h in (0.6, 1.3):
+        for solid in (rays, goods):
+            hit = solid.cast(np.repeat(at + [0, 0, h], 8, axis=0), np.tile(way, (len(at), 1)), BODY)[0]
+            free &= ~np.isfinite(hit).reshape(-1, 8).any(1)
+    at = at[free]
+    if not len(at):
+        return at
+    pairs = np.array(sorted(cKDTree(at[:, :2]).query_pairs(FINE * 1.5)), int).reshape(-1, 2)
+    pairs = pairs[np.abs(at[pairs[:, 0], 2] - at[pairs[:, 1], 2]) < 0.5]      # a step up or down a person takes
+    _n, part = connected_components(coo_matrix((np.ones(len(pairs)), pairs.T), (len(at), len(at))), directed=False)
+    size = np.bincount(part)
+    held = size * FINE * FINE >= min(ROOM, size.max() * FINE * FINE)          # a ground that has less in all is its largest piece
+    return stands(at[held[part]])
 
 
 def measured(place: str, ops=None, only=None) -> list:
@@ -525,16 +568,11 @@ def measured(place: str, ops=None, only=None) -> list:
         return []
     things, tri, mark, pieces = stood(place, sh.union_all([g for _k, g, _z in got.values()]), ops)
     outline._TRIS.clear()       # what stands is in `tri` now: the models themselves are read no more
-    rays, first, rows = Rays(tri[mark == 0]), [], []
+    rays, goods, first, rows = Rays(tri[mark == 0]), Rays(tri[mark > 1]), [], []
     for name, (kind, g, z) in got.items():
-        x0, y0, x1, y1 = g.bounds
-        x, y = (v.ravel() for v in np.meshgrid(np.arange(x0 + 0.5, x1, STEP), np.arange(y0 + 0.5, y1, STEP)))
-        m = sh.contains_xy(g, x, y)
-        o = np.column_stack((x[m], y[m], np.full(int(m.sum()), z + 1.9)))
-        d = rays.cast(o, (0.0, 0.0, -1.0), 7.0)[0]          # the ground there, by what is built on it; the land where nothing is
-        at = np.column_stack((o[:, :2], np.where(np.isfinite(d), o[:, 2] - d, z)))
+        at = walked(g, z, rays, goods)
         first.append((name, kind, g, at, judge(at, things, rays)))
-    del rays                # one tree of the place at a time: the two together were half of a city's memory
+    del rays, goods         # one tree of the place at a time: the two together were half of a city's memory
     all_ = Rays(tri)
     for name, kind, g, at, said in first:
         rows.append(dict(name=name, kind=kind, area=round(g.area), **said, **looks(at, all_, mark), a_hundred=by_class(at, pieces), **stock_of(g, things)))
@@ -556,7 +594,7 @@ def place_main(argv: list) -> int:
         print(f"{'BARE ' if bad else '     '}{r['name']:<24}{r['kind']:<7}{r['area']:>5} m2  blank looks {r['blank']:.0%}  dressed {r['dressed']:.1%}  things {r['low']}/{r['middle']}/{r['high']}  "
               f"kinds {r['kinds']}  bare way {r['bare_run']} m  things {r['things']} ({r['a_hundred_m2']} per 100 m2)")
     print(f"{place_said(rows, under)}; {BAR}'s: {b}")
-    got = rates(rows)
+    got = rates([r for r in rows if r["name"].lower() not in country(argv[0])])
     print("set down, to 100 m2: " + "; ".join(f"{k} {v['things']} things (Skyrim {STOOD[k]['things']}), {v['opens']} that open (Skyrim {STOOD[k]['opens']})" for k, v in got.items()))
     if "--changed" not in argv:
         standing(argv[0], len(rows) - len(under), len(rows), "with the strokes of " + argv[argv.index("--ops") + 1] if "--ops" in argv else "as the place's files stand", got)

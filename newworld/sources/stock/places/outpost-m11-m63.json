@@ -129,6 +129,87 @@
     "fill:words",
     "person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
    ]
+  },
+  {
+   "ref": "LAY0071E1D8D5PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "outpost-m11-m63.town",
+   "why": "with cargo: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY010DA5C902PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_faction": "outpost-m11-m63.town",
+   "why": "with netmending: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY5E9BE27BC0PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "outpost-m11-m63.household.exterior",
+   "why": "the house's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD"
+   ]
+  },
+  {
+   "ref": "LAY622B473772PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    }
+   ],
+   "owner_household": "outpost-m11-m63.household.exterior",
+   "why": "fish put down in brine, out of the sun against the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
+   ]
   }
  ],
  "loose": [],

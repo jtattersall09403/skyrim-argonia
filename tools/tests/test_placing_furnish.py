@@ -714,3 +714,27 @@ def test_a_made_coffer_is_opened_from_its_front_and_nothing_is_over_its_lid():
     assert got["thorn coffer"]["kind"] == "container" and got["thorn coffer"]["lid"] == .407
     assert got["thorn coffer"]["use"][0]["stand"][1] < -.5
     assert got["thorn sack pile"]["kind"] == "store"
+
+
+def test_a_stand_is_where_a_person_fits_on_ground_they_can_walk_about_on():
+    """Skyrim's stands are its walking mesh's; ours are held to the same, so a hollow wall's inside judges no street."""
+    import shapely as sh
+
+    from tools.places.placing import street_life
+    from tools.places.placing.geom import Rays
+
+    def wall(x0, y0, x1, y1, h=3.0):
+        a, b, c, d = [x0, y0, 0], [x1, y1, 0], [x1, y1, h], [x0, y0, h]
+        return [[a, b, c], [a, c, d]]
+    # a street 6 m wide and 12 long, and south of it a wall of two faces 1 m apart, closed at its ends
+    t = np.array(wall(0, 0, 12, 0) + wall(0, -1, 12, -1) + wall(0, -1, 0, 0) + wall(12, -1, 12, 0) + wall(0, 6, 12, 6), "f")
+    rays = Rays(t)
+    at = street_life.walked(sh.box(0, -1, 12, 6), 0.0, rays, rays)
+    assert len(at) and at[:, 1].min() > 0.3 and at[:, 1].max() < 5.7
+    assert len(at) >= 15                                  # the whole street is stood on, two metres a step
+
+
+def test_a_road_through_open_country_is_left_out_of_the_goods_a_city_is_counted_by():
+    from tools.places.placing import street_life
+    got = street_life.country("gideon")
+    assert "east 1" in got and "quayside 5" not in got and street_life.country("no such place") == set()
