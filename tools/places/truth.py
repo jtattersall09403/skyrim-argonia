@@ -295,10 +295,10 @@ def tier_fresh(pid: str, files: dict, ctx: dict, sample: int | None, out: list) 
         if cat.exists() and bj.exists() and bj.stat().st_mtime < cat.stat().st_mtime:
             out.append(("note", f"{b.name}: bundle older than the catalogue (a base added since reads as missing until it is rebuilt)"))
     shard = ctx["shards"] / pid / "plan.json"
-    from tools.places import build as _B
-    why = _B.plan_stale(pdir, shard.parent) if shard.exists() else []
-    if why:   # by content: a file the build reads changed since the plan (file times never count)
-        ctx["stale_shard"] = f"the built shard ({shard}) is of other place files: {'; '.join(why[:4])}"
+    from tools.places import built
+    why = built.behind(pdir, shard.parent) if shard.exists() else []
+    if why:
+        ctx["stale_shard"] = f"the built plan ({shard}) is not of these place files: {'; '.join(why[:4])}"
         out.append(("note", ctx["stale_shard"]))
     from tools.places import build
     if build.TOOL.exists():

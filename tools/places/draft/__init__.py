@@ -2,8 +2,8 @@
 whole at one transform with the chosen part of its ground (tools/places/draft/wholesale.py; skill place-site), and
 with `--rooms` and `--walks` the source's rooms and walks.
 `python -m tools.places draft <place_id>` runs every stage on a place with no draft yet: the people, quest spots, fit
-frame and plan a baseline is laid over. A place that holds the owner's finalised studio saves is never drafted whole
-again without `--force "<why no narrow stage can be correct>"`.
+frame and plan a baseline is laid over. A built place, or one that holds the owner's finalised studio saves, is drafted whole
+only when he asked for that, his words quoted: `--force '... "<his words>" ...'`.
 `draft <stage> <place_id>` runs one stage alone on the place files as they stand, changing only the rows that
 stage owns and printing the rows changed per file (tools/places/draft/stages.py): fit, ground (`--dry` prints what
 it would do), pieces, seating, clearance, streets (also `join`), people, lights, stations, jail, primitives, hang,
@@ -22,14 +22,15 @@ USAGE = "usage: python -m tools.places draft [<stage>|wholesale|check|plan|struc
 def refusal(place_id: str, force: str | None, places=None) -> str | None:
     """Why a whole draft of this place is refused, or None. A place with the owner's finalised saves is changed by
     the stage that owns what must change; a whole draft regenerates every row, the owner's included."""
+    from tools.places import built
     from tools.places.draft import io, stages
-    saves = stages.owner_saves((places or io.PLACES) / place_id)
-    if not saves or (force and force.strip()):
+    from tools.places.placing.asked import NOT_HIS, his_ask
+    places = places or io.PLACES
+    saves, is_built = stages.owner_saves(places / place_id), built.record(place_id, places) is not None
+    if not (saves or is_built) or his_ask(force):
         return None
-    return (f"draft {place_id}: refused: the place holds the owner's finalised studio saves ({', '.join(saves)}) and a "
-            f"whole draft regenerates every row. Run the stage that owns what must change, on the files as they "
-            f"stand: python -m tools.places draft <{'|'.join(stages.STAGES)}> {place_id}. A whole draft only when no "
-            f"stage can be correct: --force \"<why>\".")
+    what = " and ".join([*(["is built"] if is_built else []), *([f"holds the owner's finalised studio saves ({', '.join(saves)})"] if saves else [])])
+    return f"draft {place_id}: refused: the place {what}, and a whole draft writes every row anew. A place is {NOT_HIS}"
 
 
 def main(argv: list[str]) -> int:

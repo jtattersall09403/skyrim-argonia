@@ -73,16 +73,3 @@ def test_mist_is_no_wall_and_a_bunch_hangs_by_its_top(room):
 
 def test_a_fallen_plank_is_of_the_wreck_and_lies_in_its_walls(room):
     assert through(room(("wall", 0, 0, 0), ("planks", 0, 0, 1))) == []
-
-
-def test_only_the_room_at_fault_is_placed_again(tmp_path, monkeypatch):
-    from tools.places.placing import rooms
-    monkeypatch.setattr(W.Path, "home", staticmethod(lambda: tmp_path))
-    log = tmp_path / ".argonia/scratch/furnish/town/rooms.jsonl"
-    log.parent.mkdir(parents=True)
-    log.write_text("".join(json.dumps(dict(room=n, stamp="a.b", verdict="clear", written=True)) + "\n" for n in ("A", "B")))
-    W.send_back("town", ["B"])
-    W.send_back("town", ["B"])
-    said = [json.loads(q) for q in log.read_text().splitlines()]
-    last = {r["room"]: r for r in said}
-    assert len(said) == 3 and rooms.stale(last["B"], "a.b", keep=True) and not rooms.stale(last["A"], "a.b", keep=True)

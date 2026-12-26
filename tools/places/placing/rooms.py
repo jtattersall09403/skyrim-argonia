@@ -7,10 +7,10 @@
 
 The placing pass is one process for the whole city (`batch`), so a model used in forty rooms is read once; every clear room goes
 into the place files as one save (`--write`), with no look opened. Drawing is a pass of its own, of the rooms named alone. A
-room is placed again only when something it is laid by has changed: its builder's files, its shell, who lives there, what else
-stands in it, or the code (roomkey.py). Any other is passed over, whatever the run is asked, and what it came to is said again;
-one placed and not yet written is written by the next run as it was placed. `--keep` passes over a room only the code has
-changed for; `--again` takes that back. What each came to is a line of `rooms.jsonl` in the run's folder, with the lines for its builder.
+room that is furnished stays as it is: a run with no `--rooms` places those never furnished, and `--rooms` says which others are to be
+changed. One asked for is placed when its own list has changed since it was placed, and with `--again` whatever its list; one placed
+and not yet written is written by the next run as it was placed. What each came to is a line of `rooms.jsonl` in the run's folder,
+with the lines for its builder.
 """
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ import contextlib
 import ctypes
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -30,67 +31,37 @@ from . import enough, gives, roomkey
 HERE = Path(__file__).parent
 GALLERY = Path.home() / ".argonia/state/gallery/furnishing"
 READ = ("furnish.json", "room.json", "solids.json")
-CODE = ("furnish.py", "gives.py", "hung.py", "hung.json", "shelving.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json", "words_dressing.json")
 SIZE = (1280, 930)       # a still less the strip of text at its foot
 
 
-def _code(f: Path) -> bytes:
-    """A file of the code as the rooms' stamps read it. One changed only in what it costs, which lays every room as it did,
-    answers as the version before it (as_before.json: {file: [its git blob now, the blob it lays rooms like]}), so no city
-    is placed again for it; the next change to the file ends that."""
-    said = f.read_bytes() if f.exists() else b"-"
-    now, was = json.loads((HERE / "as_before.json").read_text()).get(f.name, (None, None))
-    if now and hashlib.sha1(b"blob %d\0" % len(said) + said).hexdigest() == now:
-        got = subprocess.run(["git", "-C", str(HERE), "cat-file", "blob", was], capture_output=True)
-        return got.stdout if got.returncode == 0 else said
-    return said
-
-
 def stamp(folder: Path, place: str | None = None) -> str:
-    """What the room as placed follows from: its builder's three files and what it gives the player; the code and lists that lay it;
-    and, of a room of the place, all else it is laid by (roomkey.round_about)."""
-    h, code = hashlib.sha1(), hashlib.sha1()
-    for q, of in ((h, [folder / n for n in READ]), (code, [HERE / n for n in CODE])):
-        for f in of:
-            said = _code(f) if q is code else f.read_bytes() if f.exists() else b"-"
-            if f.name == "room.json" and said.startswith(b"{"):         # what the shell cost to make, and what it gives (told by the place's own record), place nothing
-                said = json.dumps({k: v for k, v in json.loads(said).items() if k not in ("cost", "gives")}, sort_keys=True).encode()
-            q.update(said)
+    """The room's own list as it was placed: its builder's three files and what the place's record has it give the player."""
+    h = hashlib.sha1()
+    for f in (folder / n for n in READ):
+        said = f.read_bytes() if f.exists() else b"-"
+        if f.name == "room.json" and said.startswith(b"{"):         # what the shell cost to make, and what it gives (told by the place's own record), place nothing
+            said = json.dumps({k: v for k, v in json.loads(said).items() if k not in ("cost", "gives")}, sort_keys=True).encode()
+        h.update(said)
     if place and (own := gives.of(place, folder.name)):
         h.update(json.dumps(own, sort_keys=True).encode())
-    return f"{h.hexdigest()[:16]}.{code.hexdigest()[:8]}" + (f".{roomkey.round_about(place, folder)}" if place else "")
+    return h.hexdigest()[:16]
 
 
 def carried_stamp(f: Path) -> str:
-    """The same of a room of no builder's: its list, and the code and tables that lay it."""
-    code = hashlib.sha1(b"".join(_code(HERE / n) for n in (*CODE, "carried.py", "stands.py")))
-    return f"{hashlib.sha1(f.read_bytes()).hexdigest()[:16]}.{code.hexdigest()[:8]}"
+    """The same of a room of no builder's."""
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:16]
 
 
-def stale(row: dict | None, now: str, keep: bool = False) -> bool:
-    """Whether a room is to be placed: never clear, or not from what is there now. `keep`: a change of the code alone is none."""
-    was = str((row or {}).get("stamp"))
-    return not row or row.get("verdict") != "clear" or (was.split(".")[0] != now.split(".")[0] if keep else was != now)
-
-
-def due(folders: list, last: dict, again: bool = False, place: str | None = None, keep: bool = False, base: Path | None = None, now: dict | None = None) -> list:
-    """The rooms to do: never done, changed since, broken off the last time, or no longer standing as they were written. The same
-    room laid by the same code comes out the same, sent back or clear, so it is not done again (outdoors, where not all a space
-    follows from is told, `again` does it). `keep`: only one whose own files or gifts changed, or that was sent back by the code
-    as it was. `now`: the stamps, where they are worked out already."""
-    def same(f):
-        row = last.get(f.name)
-        if row is None or row.get("verdict") == "broke" or base and place and not roomkey.stands(place, f.name, row, base / f.name):
+def due(names: list, last: dict, seals: dict, named: bool = False, again: bool = False, place: str | None = None, base: Path | None = None, stood: set | frozenset = frozenset()) -> list:
+    """The rooms to place. `stood`: those furnished already, passed over unless the run was asked for them (`named`). One asked for, or
+    never furnished, is placed when its list is not the one it was placed from (`seals`), when its run broke off or no longer stands
+    as it was worked out, and whenever `again` says so. The same list that was sent back is sent back again, so it waits for a change."""
+    def same(n):
+        row = last.get(n)
+        if row is None or row.get("verdict") == "broke" or base and place and not roomkey.stands(place, n, row, base / n):
             return False
-        a, b = str(row.get("stamp")).split("."), (now or {}).get(f.name, None) or stamp(f, place)
-        b = b.split(".")
-        if a == b and place:
-            return True
-        clear = row.get("verdict") == "clear"
-        if keep and not (again and place):
-            return clear and a[0] == b[0]
-        return clear and a == b[:len(a)]        # a stamp from before the rest was told is good for what it says
-    return [f for f in folders if again and not place or not same(f)]
+        return str(row.get("stamp")).split(".")[0] == seals[n]
+    return [n for n in names if (named or n not in stood) and (again or not same(n))]
 
 
 def counted(shot: dict, loose: list) -> dict:
@@ -348,12 +319,29 @@ def main(argv: list) -> int:
         return f.exists() and bool(json.loads(f.read_text()).get("shots"))
     of = None if draft or theirs else place
     seals = {n: carried_stamp(src / f"{n}.json") if theirs else stamp(src / n, of) for n in names}
-    todo = [n for n in names if "--again" in argv or stale(last.get(n), seals[n], "--keep" in argv)] if theirs else \
-        [f.name for f in due([src / n for n in names], last, "--again" in argv, of, "--keep" in argv, base, seals)]
+    from . import asked
+    if said := _of(argv, "--things"):
+        os.environ[asked.THINGS] = said
+    edit = asked.things()
+    stood = asked.dressed(place) if draft else asked.furnished(place)
+    passed = [n for n in names if n in stood and n not in seen and not only]
+    names = [n for n in names if n not in passed]
+    if not_so := asked.takes_whole(names, stood, why, (_of(argv, "--first") or "").split(",")) if only else []:
+        print(f"{place}: {', '.join(not_so)}: furnished already, and {asked.NOT_HIS}", flush=True)
+        return 1
+    todo = names if edit else due(names, last, seals, bool(only), "--again" in argv, of, base, stood)
+    if passed:
+        print(f"{place}: {len(passed)} furnished rooms stay as they are; `--rooms` changes those it names", flush=True)
     todo += [n for n in names if n in seen and n not in todo and not has_eyes(n)]
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)
     thin = {}
-    if not draft:           # a list that cannot fill its room is its author's to add to now, not after a run has shown it
+    if not draft and edit and not theirs:
+        thin = enough.unknown(src, todo)
+        todo = [n for n in todo if n not in thin]
+        made_for(src, todo)
+        for n, w in thin.items():
+            print(f"{n}: not placed, its list is to be mended first\n" + "\n".join(f"  {q}" for q in w), flush=True)
+    elif not draft and not edit:           # a list that cannot fill its room is its author's to add to now, not after a run has shown it
         ask = [n for n in todo if not enough.at_mark(base / n)]
         thin = carried.unready(place, {n: d for n, d in carried.lists(place, src).items() if n in ask}) if theirs else {**({} if "--as-written" in argv else enough.of(place, src, ask)), **enough.unknown(src, todo)}       # the run's own second placing: its list was read before the first
         for n, w in thin.items():
@@ -380,8 +368,8 @@ def main(argv: list) -> int:
               + (f"\n  SHORT of Skyrim's rooms of its kind ({row.get('like')}): add {row['short']}, all of it now, in place of what is told above as left out" if row.get("short") else "")
               + (f"\n  BARE, its builder's to furnish further: barer than all but the barest tenth of Skyrim's rooms of its kind ({row.get('like')}): {'; '.join(row['thin'])}" if row.get("thin") else ""), flush=True)
     for n in names:
-        if n not in todo and n not in thin and (last[n].get("verdict") != "clear" or last[n].get("short")):
-            print("as it was, nothing it is laid by having changed:", flush=True)
+        if n not in todo and n not in thin and n in last and (last[n].get("verdict") != "clear" or last[n].get("short")):
+            print("as it was, its list being the same (`--again` places it whatever its list):", flush=True)
             say(last[n])
     for room, took, said in place_all(place, src, base, todo, seen if "--draw" in argv else set(), draft, int(_of(argv, "--at-once", 1)), theirs):
         out = base / room
@@ -398,8 +386,8 @@ def main(argv: list) -> int:
         say(row)
     clear = [n for n in names if last.get(n, {}).get("verdict") == "clear"]
     poorer: list = []
-    owed = [n for n in clear if not last[n].get("written", True) and (base / n / "ops.json").exists()]
-    if why and "--again" not in argv:
+    owed = [n for n in clear if (only or n not in stood) and not last[n].get("written", True) and (base / n / "ops.json").exists()]
+    if why and "--again" not in argv and not edit:
         for n, w in ((n, emptier(place, base, n)) for n in list(owed)):
             if w:
                 owed.remove(n)
@@ -420,16 +408,17 @@ def main(argv: list) -> int:
             keep(dict(last[n], verdict="to mend", stops=shut["by"]))
             print(f"{n}: not written: {len(shut['kept_out'])} beds or seats no way in reaches: what must stand shuts them off, one of {', '.join(shut['by'])}: give it another wall", flush=True)
     if why and owed:
-        got = write(place, base, owed, why)
-        for n in owed:
-            keep(dict(last[n], written=True))
-            if of:
-                (base / n / "laid.json").write_text(json.dumps(roomkey.laid(place, n)))
-        from ..stock import fill
-        from . import booked, loose
-        booked.level(place, owed)        # no board of a book case left bare
-        loose.level(place)               # what was laid down and is worth taking has its stock row, or the build takes it away
-        fill.level(place, base)          # and each container has in it what its builder said
+        with asked.alone(place, owed, owed if draft else (), ids=(lambda: asked.laid(base, owed)) if edit else None):
+            got = write(place, base, owed, why)
+            for n in owed:
+                keep(dict(last[n], written=True))
+                if of:
+                    (base / n / "laid.json").write_text(json.dumps(roomkey.laid(place, n)))
+            from ..stock import fill
+            from . import booked, loose
+            booked.level(place, owed)        # no board of a book case left bare
+            loose.level(place)               # what was laid down and is worth taking has its stock row, or the build takes it away
+            fill.level(place, base)          # and each container has in it what its builder said
         for n in (q for q in owed if not last[q].get("thinned")) if not got.get("left_for_owner") else ():       # the figures its run measured stand for exactly these rows: `count` reads no room again
             keep(dict(last[n], rows=roomkey.rows(place, n)))
         print(f"written: {len(owed)} rooms, {got.get('ops', 0)} strokes, {got.get('save')}" + (f"; left for the owner {got['left_for_owner']}" if got.get("left_for_owner") else ""), flush=True)
@@ -445,4 +434,4 @@ def main(argv: list) -> int:
             print(f"{n}: {len(got['stills'])} stills, {time.time() - t0:.1f} s" + "".join(f"\n  no picture: {w}" for w in got["undrawn"]), flush=True)
         if opened:                       # the look this run opened goes with it, its browser too
             look.kill_daemon()
-    return 0 if len(clear) == len(names) and not thin and not poorer and not any(last[n].get("thin") for n in clear) else 1
+    return 0 if len(clear) == len(names) and not thin and not poorer and (edit or not any(last[n].get("thin") for n in clear)) else 1

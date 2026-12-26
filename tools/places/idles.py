@@ -1,4 +1,4 @@
-"""`python -m tools.places idles <place>... [--out DIR] [--write]`: what the people of a built place have to do where they
+"""`python -m tools.places idles <place>... [--out DIR] [--write] [--rooms <space>,...]`: what the people of a built place have to do where they
 stop - Skyrim's own idle markers, stood from the place's walking mesh and the real shapes of its things - and its point
 sounds.
 
@@ -14,8 +14,8 @@ every door's arrival and every other marker. The best is the one whose thing is 
 space holds: a lit fire, a shelf, counter, stall or crate, a shrine, altar or Hist, a crop row; the open floor for
 sweeping; a view over an open edge for looking far. No space has more than MOST of one kind.
 
-Rows go to each space's `refs.jsonl` with the id `<place>.IDLE...`; `--write` takes this tool's own earlier rows out
-first, so a run after a change of the rooms gives the same again. The sounds are SOUNDS' (setting-things.md, Point
+Rows go to each space's `refs.jsonl` with the id `<place>.IDLE...`. `--write` stands them in the spaces that have none of this
+tool's rows yet; a space that has them stays as it is unless `--rooms` asks for it, and its rows are then stood anew. The sounds are SOUNDS' (setting-things.md, Point
 sounds): embers at a lit fire, a boat's lapping at a landing, an inn's bed, each a SOUN ref at its thing."""
 from __future__ import annotations
 
@@ -567,14 +567,18 @@ def make(pid: str, ctx) -> tuple[list[dict], list[str]]:
     return rows_of(pid, made, "IDLE") + rows_of(pid, sounds(P, ctx), "SOUND") + rows_of(pid, swarms(pid, ctx), "SWARM"), said
 
 
-def write(pdir: Path, rows: list[dict]) -> None:
+def write(pdir: Path, rows: list[dict], again: set[str] = frozenset()) -> None:
+    """The rows put into the spaces that have none of this tool's yet, and into those asked for (`again`)."""
     from tools.places import hands
     by: dict = {}
     for r in rows:
         by.setdefault(r["space"], []).append(r["row"])
     for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
         old = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
-        new = [r for r in old if not str(r["id"]).split(".")[-1].startswith(MINE)] + by.get(f.parent.name, [])
+        kept = [r for r in old if not str(r["id"]).split(".")[-1].startswith(MINE)]
+        if len(kept) < len(old) and f.parent.name not in again:
+            continue
+        new = kept + by.get(f.parent.name, [])
         if new != old:
             hands.write_rows(f, new)
 
@@ -584,6 +588,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("places", nargs="+")
     ap.add_argument("--out")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--rooms", default="", help="the spaces whose markers and sounds are stood anew (exterior for the streets)")
     o = ap.parse_args(argv)
     from tools.places import check as C, life, reach as R
     shared: dict = {}
@@ -598,7 +603,7 @@ def main(argv: list[str]) -> int:
         print(f"{pid}: {n[0]} idle markers for {folk} residents (Skyrim's measure {math.ceil(life.FLOOR_IDLE * folk)}), {n[1]} point sounds, {n[2]} day swarms")
         print("\n".join(lines))
         if o.write:
-            write(life.PLACES / pid, rows)
+            write(life.PLACES / pid, rows, set(filter(None, o.rooms.split(","))))
     return 0
 
 

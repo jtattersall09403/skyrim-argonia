@@ -148,9 +148,9 @@ def test_the_agents_commands_parse_and_print_their_use():
     assert r.returncode == 0 and "check_my_place.sh [<place> ...]" in r.stdout
     q = (SH.parent / "check_my_quests.sh").read_text()
     assert "newworld/story/quests/formids.json" in q and "exit $rc" in q and "not committed" in q
-    # every places build of the quest check goes through the admission, and never plans a place whose plan stands
+    # every places build of the quest check goes through the admission, and never makes a place
     assert "-m tools.places build" not in q
-    assert q.count('"${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh') == 1
+    assert q.count('"${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places verify') == 1
 
 
 def test_help_prints_help_and_starts_nothing(tmp_path):
@@ -162,7 +162,7 @@ def test_help_prints_help_and_starts_nothing(tmp_path):
     assert subprocess.run(["bash", str(SH), "--bogus"], env=env, capture_output=True).returncode == 2
 
 
-def test_a_quest_change_touching_one_place_builds_over_every_place(tmp_path):
+def test_a_quest_change_touching_one_place_is_written_over_every_place(tmp_path):
     """2026-12-07: a quest change that touched one place's file rebuilt that place's game file alone, and the place
     talk built over it failed on a Helstrom person the file did not hold."""
     repo, ready = tmp_path / "lane", tmp_path / "ready/out/places/shards"
@@ -172,10 +172,10 @@ def test_a_quest_change_touching_one_place_builds_over_every_place(tmp_path):
     (repo / "tools/places").mkdir(parents=True)
     (repo / "tooling").mkdir(); (repo / "tooling/quest_places.py").write_text((SH.parent / "quest_places.py").read_text())
     (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
-    # the stand-in refresh records which shards it was given, then stops the command
+    # the stand-in says which places it was given, then stops the command
     (repo / "tools/places/__main__.py").write_text(
         "import pathlib, sys\nd = pathlib.Path('out/places/shards')\n"
-        "print('SHARDS', sorted(p.name for p in d.iterdir()), (d / 'p1').exists() and (d / 'p1/plan.json').read_text())\n"
+        "print('VERB', sys.argv[1], sys.argv[2:], file=sys.stderr)\n"
         "sys.exit(1)\n")
     (repo / ".gitignore").write_text("out/\n__pycache__/\n")
     env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path / "state"),
@@ -185,8 +185,7 @@ def test_a_quest_change_touching_one_place_builds_over_every_place(tmp_path):
                    "git init -q --bare ../o.git && git remote add origin ../o.git && git push -q origin main && "
                    "echo b >> newworld/places/p1/people.jsonl")
     r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
-    # the newest plan of every place is taken, the touched one's too: refresh plans it again where it does not stand
-    assert "SHARDS ['helstrom', 'p1'] \"p1 ready\"" in r.stdout, r.stdout + r.stderr
+    assert "VERB verify ['p1']" in r.stdout + r.stderr, r.stdout + r.stderr
 
 
 def test_an_agent_check_on_inputs_already_judged_gives_that_result_again(tmp_path):
@@ -209,9 +208,9 @@ def test_an_agent_check_on_inputs_already_judged_gives_that_result_again(tmp_pat
 
 def test_a_quest_change_touching_no_place_writes_this_commits_places_never_another_trees(tmp_path):
     """2026-12-08: a quest check with no place change fell back to the main tree's places game file of 05:45 and judged
-    a walk on a walking mesh nine hours old. Every place's plan is taken from the shared test's tree, the plugin
-    written here for this commit's files (python -m tools.places refresh, through the admission: a standing plan is not
-    planned again), never another tree's file."""
+    a walk on a walking mesh nine hours old. Every place is taken as it is built, the plugin
+    written here from what this commit says is built (python -m tools.places verify, through the admission: nothing of a
+    place is made), never another tree's file."""
     repo, ready = tmp_path / "lane", tmp_path / "ready/out/places/shards"
     for pid in ("helstrom", "p1"):
         (ready / pid).mkdir(parents=True); (ready / pid / "plan.json").write_text(f'"{pid} ready"')
@@ -223,7 +222,7 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
     (repo / "tooling/quest_places.py").write_text("import sys\nif '--used' in sys.argv: print('helstrom p1')\n")
     (repo / "tools/places/__main__.py").write_text(
         "import pathlib, sys\nd = pathlib.Path('out/places/shards')\n"
-        "print('VERB', sys.argv[1], sys.argv[2:], sorted(p.name for p in d.iterdir()), file=sys.stderr)\nsys.exit(1)\n")
+        "print('VERB', sys.argv[1], sys.argv[2:], file=sys.stderr)\nsys.exit(1)\n")
     (repo / ".gitignore").write_text("out/\n__pycache__/\n")
     env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path / "state"),
            "ARGONIA_MAIN": str(tmp_path / "main"), "READY_TREE": str(tmp_path / "ready"), "HEAVY": "env"}
@@ -233,8 +232,8 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
                    "echo b >> newworld/story/q.yaml")
     r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
     out = r.stdout + r.stderr
-    assert "VERB refresh ['--no-level', 'helstrom', 'p1'] ['helstrom', 'p1']" in out, out
-    assert "the places the quests stand in could not be made" in out and str(tmp_path / "main") not in out
+    assert "VERB verify ['helstrom', 'p1']" in out, out
+    assert "the places the quests stand in could not be written" in out and str(tmp_path / "main") not in out
 
 
 def test_the_shared_test_queues_in_turn_with_the_lanes_and_first_only_for_the_update():
@@ -256,7 +255,7 @@ def test_the_shared_test_queues_in_turn_with_the_lanes_and_first_only_for_the_up
 def test_check_my_place_runs_the_draft_check_first_and_stops_at_its_red():
     """hel-land72: 6 minutes of building and 4 of the built check before the gate's draft check found the fault."""
     s = (SH.parent / "check_my_place.sh").read_text()
-    assert s.index("G.draft_check(") < s.index("tools.places refresh")
+    assert s.index("G.draft_check(") < s.index("tools.places verify")
     assert "nothing built, no stamp\"; exit 1" in s
 
 
@@ -558,17 +557,18 @@ def forms(kind, *out):
     recs = {f.name: read(f) for f in sorted((NW / "story" / kind).glob("*.yaml"))}
     for o in out: put(Path(o) / "all.json", json.dumps(recs))
 def main(mod, a):
-    if mod == "places":            # refresh
+    if mod == "places" and a[0] == "built": print("built check: 2 places as they are built")
+    elif mod == "places":          # verify
         if "--dry-run" in a:
-            for p in ids(): print(f"{p}: {'to refresh: moved' if p in stale() else 'current'}")
+            for p in ids(): print(f"{p}: {'owed: moved' if p in stale() else 'its check stands'}")
             return
-        for p in [x for x in a[1:] if x in ids()] or stale():
+        for p in [x for x in stale() if x in a[1:] or not set(a[1:]) & set(ids())]:
             ran(f"place {p}"); put(OUT / "shards" / p / "plan.json", json.dumps(plan(p)))
             put(OUT / "shards" / p / "check.json", json.dumps({"results": {"stock": {"ok": True, "n": 0}}, "reads": {"stock": {
                 "files": {f"file:{f}": "x" for f in files_of(p)}}}}))
         esp = json.dumps({p: held(p) for p in ids()}); put(OUT / "plugin/ArgoniaNWPlaces.esp", esp)
         put(OUT / "plugin" / "build.json", json.dumps({"esp_sha256": sha(esp.encode()), "all_places": ids()}))
-        if os.environ.get("ARGONIA_REFRESH_AFTER_WRITE"): os.system(os.environ["ARGONIA_REFRESH_AFTER_WRITE"])
+        if os.environ.get("ARGONIA_VERIFY_AFTER_WRITE"): os.system(os.environ["ARGONIA_VERIFY_AFTER_WRITE"])
     elif mod == "faces":
         if a[0] == "build": put(a[2], "{}"); put(Path(os.environ["ARGONIA_DERIVED"]) / "argonia-faces/bake.json", "{}")
     elif mod == "places_view":     # of the places plugin, the rows a quest's records name
@@ -602,10 +602,10 @@ MODULES = {"tools/places/__main__.py": "places", "tools/places/faces.py": "faces
            **{f"tools/newart/{m}.py": m for m in ("loading_check", "banners", "signs", "still", "eye", "menus", "mapmarkers")}}
 # read by the script's own Python: every place green against the plugin in hand
 TABLES = {
-    "tools/places/refresh.py": "def deploy_faults(o): return []\ndef current(*a): return True, ''\ndef stands(*a): return True\n",
+    "tools/places/verify.py": "def deploy_faults(o): return []\ndef current(*a): return True, ''\ndef stands(*a): return True\n",
     "tools/places/promises_all.py": "def all_faults(): return []\n",
     "tools/places/worldparts.py": "def stale(*a): return []\n",
-    "tools/places/variant.py": "def game_places(p): return sorted(d.name for d in p.iterdir() if d.is_dir())\n",
+    "tools/places/variant.py": "from pathlib import Path\ndef game_places(p=Path('newworld/places')): return sorted(d.name for d in p.iterdir() if d.is_dir())\n",
     "tools/places/build.py": "WORLD_ESM = ''\ndef built_files(*a): return {}\ndef checked_files(*a): return {}\ndef _build_tool(): pass\ndef tool(*a): pass\n",
     "tools/places/verdicts.py": "import hashlib, json\ndef table(out, commit):\n"
         "    h = hashlib.sha256((out / 'plugin/ArgoniaNWPlaces.esp').read_bytes()).hexdigest()[:16]\n"
@@ -735,8 +735,8 @@ def test_one_places_change_costs_that_place_and_what_reads_it(main_judged):
     code, steps = w.selects()
     assert code == 1 and "place camp" in steps and "place fen" not in steps and not steps & {"scenes", "quests", "map-check", "signs"}
     r = w.judge()
-    # quests-world: the quests' reach and hostiles are judged on the built plans of the places
-    assert w.ran() == {"place camp", "quests-world"}, r.stdout + r.stderr
+    # the forms are compiled over the places plugin; quests-world: the quests' reach and hostiles are judged on the built plans of the places
+    assert w.ran() == {"place camp", "quests-world", "scenes-forms", "quests-forms"}, r.stdout + r.stderr
     assert w.rows("quests-world") == [True, False], "once by the early run, and kept in turn"
     # what the check does read moves it: the plugin's bytes, wherever it is read from
     esp = w.tmp / "ready/out/places/plugin/ArgoniaNWPlaces.esp"
@@ -761,7 +761,7 @@ def test_a_data_source_costs_the_steps_that_read_it(main_judged):
     w.land(**{"newworld/sources/travel/camp.json": "[2]"})
     assert w.selects() == (0, set()) and w.selects("--places") == (1, {"place camp"})
     w.judge()
-    assert w.ran() == {"place camp", "quests-world", "scenes", "quests"}
+    assert w.ran() == {"place camp", "quests-world", "scenes-forms", "quests-forms", "scenes", "quests"}
     (w.state / "main-promise-faults.json").unlink()
     # read by none, with the table made of it: no pass, and the verdict is this commit's
     w.land(**{"newworld/places/sources_mined.jsonl": '{"id": "n"}\n', "newworld/sources/research/fen.json": '{"a": 1}',

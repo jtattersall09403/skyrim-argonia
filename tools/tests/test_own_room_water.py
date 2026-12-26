@@ -19,19 +19,3 @@ def test_a_rooms_own_water_type_is_swapped_to_the_places_copy():
     assert rooms[0]["water"] == {"height": 0, "type": water[0]["fk"]}
     assert rooms[1]["water"]["type"] == "Skyrim.esm:000018"
     assert not own_bases.is_own(refs[0]["base"])
-
-
-def test_only_a_place_with_a_room_of_our_water_is_planned_again_by_its_version(tmp_path):
-    """Coldbrine's plan with the untranslated key stood under the cured code: its files and the shared code version were the same."""
-    import json
-
-    from tools import output_versions
-    from tools.places import build
-    for pid, water in (("ours", own_bases.BASIN_WATER), ("theirs", "Skyrim.esm:000018")):
-        d = tmp_path / pid / "spaces/Mine"
-        d.mkdir(parents=True)
-        (d / "space.json").write_text(json.dumps({"water": {"height": 0, "type": water}}))
-        (tmp_path / pid / "people.jsonl").write_text('{"id": "a"}\n')
-    v = output_versions.version("places-own-water")
-    assert v in build.kind_versions(tmp_path / "ours")
-    assert v not in build.kind_versions(tmp_path / "theirs")

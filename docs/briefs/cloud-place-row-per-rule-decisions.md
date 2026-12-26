@@ -1,7 +1,7 @@
 # The draft check's rules one by one: what was decided, and why
 
 The brief is [cloud-place-row-per-rule](cloud-place-row-per-rule.md); the code is `tools/places/draft/rulerows.py`,
-`tools/places/draft/check.py`, `tools/places/draft/srcnav.py` and `kept_exterior_navmesh` in `tools/places/build.py`; the
+`tools/places/draft/check.py`, `tools/places/draft/srcnav.py` and `exterior_navmesh` in `tools/places/build.py`; the
 tests are `tools/tests/test_places_draft_rules.py` and `tools/tests/test_srcnav.py`.
 
 ## The rules

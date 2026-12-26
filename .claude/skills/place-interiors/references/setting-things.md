@@ -63,8 +63,8 @@ source's display pieces.
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
    A room's walking mesh). In a carried room, set every bed, seat and work piece where the maker's own walking mesh
    reaches (beside the floor it meshed, never under a gallery or in a corner it left out): one piece off it and the
-   build meshes the room afresh from its collision, which can drop the maker's stair to a loft and leave the loft's
-   sleepers on an island. The build's note names each piece off it (`the source's navmesh misses ...`); move it back
+   edit cuts that room's mesh from its collision, which can drop the maker's stair to a loft and leave the loft's
+   sleepers on an island. The edit's note names each piece off it (`the source's navmesh misses ...`); move it back
    on, then `python -m tools.places reach <place> --space <room>` from the door to each bed. Stair heads and feet,
    doorways, arrivals, a door's swing, a bed's pillow end, a bed's or seat's use and a chest's lid and opening side are kept clear by the
    placing verbs themselves (`place-look`, Placing a thing).
@@ -158,9 +158,9 @@ of a village's or camp's outdoors.
    furnished and the place is built: `python -m tools.places idles <place>` prints what it would stand, by room and by
    kind, and `--write` lays the rows. It works from the built walking mesh and the pieces' real triangles: a marker
    stands on floor the arrival reaches, inside the radius of someone's stop, within a hand's reach of its thing and
-   facing it, with nothing between, and clear of every seat, bed, door and other person's spot. After a change of the
-   people, the furnishing or the floor, build, then run it again: it takes its own older rows (`IDLE...`, `SOUND...`)
-   out first and leaves every row a hand laid.
+   facing it, with nothing between, and clear of every seat, bed, door and other person's spot. A room or street that has its markers stays as it is. Where its
+   people, its furnishing or its floor were changed, make that edit first, then ask for that space alone, `--write --rooms <Room>` (`exterior` for the
+   streets): its own rows (`IDLE...`, `SOUND...`) are stood anew there and every row a hand laid stays.
 2. **Seats and work furniture are the furnishing's.** `python -m tools.places.life handwork <place>` lists what is
    short. Work furniture stands at least half a metre clear of a rail or wall beyond it: a worker leans over the
    bench as they hammer, and a rail at its far edge takes their head. A trade's own marker (net-mending, a chopping
@@ -177,7 +177,7 @@ of a village's or camp's outdoors.
    carpenter's bench with a boat on its rack beside it (Black Marsh's `01boatracked`); watching the water LookFar.
    A trade the record promises shows its work at its worker's spot: the thing being made or mended lies there, so a
    player who walks up sees the trade before anyone names it.
-5. Run `life check` again: the floors met, every marker with its thing.
+5. `life check` once more: the floors met, every marker with its thing.
 
 ## Point sounds
 

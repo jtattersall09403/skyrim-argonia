@@ -19,9 +19,8 @@ def place(tmp_path, monkeypatch):
     shard = root / "out/places/shards/fen"
     shard.mkdir(parents=True)
     (shard / "world.json").write_text(json.dumps({"cells": []}))
-    monkeypatch.setattr(B, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(B, "place_key", lambda pdir, wk: "K:" + json.dumps(B.built_files(pdir), sort_keys=True))
-    (shard / "key.txt").write_text(B.place_key(d, "w"))
+    monkeypatch.setattr(B, "WORLD_ESM", tmp_path / "none.esm")
+    monkeypatch.setenv("ARGONIA_BUILT_CHECKS", str(tmp_path / "kept"))
     (shard / "check.json").write_text(json.dumps({"stamp": CK.check_stamp(d, shard)}))
     (root / "out/newworld").mkdir(parents=True)
     return root, d

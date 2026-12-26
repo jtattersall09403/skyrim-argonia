@@ -389,44 +389,6 @@ def seating_stage(st: Standing, log=print) -> None:
     seating.carry(st.ext, was)      # a row a hand placed is put back after the stage (hands.py `keep_placed`)
 
 
-CLEAR_TOL = 64.0    # units: a clear row clears the world's ref of its base nearest it within this (build.CLEAR_TOL)
-
-
-def claim(row: dict, by_base: dict[str, list], claimed: set) -> str | None:
-    """The world thing a clear row clears, as the build reads it (build.plan_clear): the nearest of its base within
-    CLEAR_TOL that no other row has (`by_base`: the world's refs by base). Its id is added to `claimed`; None: nothing
-    stands there to clear."""
-    near = [(math.dist(w["pos"][:2], row["pos"][:2]), w["id"]) for w in by_base.get(row["base"], ()) if w["id"] not in claimed]
-    near = [n for n in near if n[0] <= CLEAR_TOL]
-    if not near:
-        return None
-    claimed.add(min(near)[1])
-    return min(near)[1]
-
-
-def sightline(row: dict) -> bool:
-    """A clear row that keeps a line of sight open (its reason says so): re-opened by its line after a world run
-    (refresh.reopen_sightlines), never by its spot."""
-    why = str(row.get("why") or "").lower()
-    return why.startswith("sightline") or "in the line from" in why or "standing in the line" in why
-
-
-REFILL_MAX = 256.0   # units: how far from a hand's spot a thing placed there again is cleared for it, whatever the plant's size
-REFILLED = "its plant placed again by the world: this one now stands in the spot"
-
-
-def refill(row: dict, world: list[dict], bases: dict, cleared: set) -> list[dict]:
-    """The rows that clear again the spot a hand clear row kept clear, its plant gone: each world thing whose own spot
-    now lies inside the old plant's footprint, REFILL_MAX at most, by the row's own hand and reason. Never by the reach
-    of the thing that stands there now: a rock is 40 m wide, and by its bounds one spot cleared 161 things out to 100 m."""
-    from tools.places.draft.cluster import VEG
-    reach = min(geom.radius({"base": row["base"], "pos": row["pos"]}, bases), REFILL_MAX)
-    return [{"base": w["base"], "pos": list(w["pos"]), "by": row.get("by"), "ref": w.get("id"),
-             "why": f"{row.get('why') or 'a hand edit'} ({REFILLED})"}
-            for w in world if w.get("id") not in cleared and "pos" in w and (w.get("kind") in VEG or w.get("base") == row["base"])
-            and math.dist(w["pos"][:2], row["pos"][:2]) <= reach]
-
-
 # a kit-built place has no source to measure how far its maker kept the world's plants: the kit staged its pieces on
 # its own ground, so the world's plants are cleared where they stand inside a kit piece's footprint or in a doorway
 KIT_MEASURE = {k: {"building": 0.0, "door": 0.0, "street": -1.0, "samples": 0} for k in ("tree", "low")}
@@ -464,7 +426,6 @@ def clearance(st: Standing, log=print) -> None:
     if st.grd.exterior:
         rows += clearmod.hung(world, {r.get("ref") for r in rows}, st.bases, *clearmod.lowered(st.grd.path, st.pdir))
     # a plant already cleared keeps its row as it stands (the reason first given); the stage owns which plants go.
-    # A row is that plant's only while the world still has it there: a re-scattered world reuses its refs' ids
     was = {r.get("ref"): r for r in st.files["clear"] if r.get("by") == "draft"}
 
     def kept(r: dict) -> dict:
@@ -474,35 +435,10 @@ def clearance(st: Standing, log=print) -> None:
     # a plant any other row already clears (the owner's, an agent's hand edit, another step's draft row such as the
     # ways check's off the world's road) is kept and not cleared a second time
     held = [r for r in st.files["clear"] if r.get("by") != "draft" or r.get("why") not in clearmod.STAGE_WHYS]
-    # each row claims the one world thing it clears, a hand's own rows first, so no thing is cleared by two rows. A row
-    # whose plant the world no longer places clears nothing: a draft row is let go (its step makes it again), and a
-    # hand's stays as the record of the spot it keeps clear (a view, a doorway), which is cleared of whatever the world
-    # now places in it. A row made for such a spot goes with its plant and clears nothing further on: only the hand's
-    # own spot does, however often the world places its plants again.
-    by_base: dict[str, list] = {}
-    for w in world:
-        if "pos" in w and w.get("id"):
-            by_base.setdefault(w.get("base"), []).append(w)
-    claimed: set = set()
-    again = [r for r in held if REFILLED in str(r.get("why"))]
-    stay, lost = [], []
-    for r in [r for r in held if r not in again] + again:
-        if claim(r, by_base, claimed):
-            stay.append(r)
-        elif r not in again and (r.get("by") == "owner" or r.get("by") != "draft" and not sightline(r)):
-            stay.append(r)
-            lost += [r] if r.get("by") != "owner" else []
-        else:
-            log(f"draft clearance {st.place_id}: let go: the world no longer places {r['base']} at "
-                f"{r['pos'][0]:.0f},{r['pos'][1]:.0f} ({r.get('by')}: {r.get('why') or 'a hand edit'})")
-    for r in lost:
-        new = refill(r, world, st.bases, claimed | {q.get("ref") for q in rows})
-        claimed |= {a["ref"] for a in new}
-        stay += new
-        if new:
-            log(f"draft clearance {st.place_id}: the spot kept clear at {r['pos'][0]:.0f},{r['pos'][1]:.0f} cleared again of "
-                f"{len(new)} the world placed there: " + ", ".join(f"{a['base']} at {a['pos'][0]:.0f},{a['pos'][1]:.0f}" for a in new))
-    st.files["clear"] = stay + [kept(r) for r in rows if r.get("ref") not in claimed]
+    # (a hand's row says its plant by the base and the spot alone)
+    claimed = {r["ref"] for r in held if r.get("ref")}
+    spots = {(r["base"], round(r["pos"][0]), round(r["pos"][1])) for r in held}
+    st.files["clear"] = held + [kept(r) for r in rows if r.get("ref") not in claimed and (r["base"], round(r["pos"][0]), round(r["pos"][1])) not in spots]
 
 
 ROAD_WIDTH = 256.0     # a road's way in, kept clear as wide as a town's road street (approach.STREET_W)

@@ -1,6 +1,6 @@
 ---
 name: place-streets
-description: A place's walking - a town's plan (ways in from the world's roads, a main street, lanes to every porch, real squares), the world's road and every walk kept clear, the source's own walking mesh carried by the build, what each hand change (delete, move, add, land brush) does to it, spurs and flights to what is added, the direction posts at its forks, carried walks and patrols, and how to read a streets, doors, navmesh or reach failure. Use when a walk, door arrival or patrol is judged, when something stands in a road or a walk, when a streets, doors or navmesh check fails, and when something added needs a way to it.
+description: A place's walking - a town's plan (ways in from the world's roads, a main street, lanes to every porch, real squares), the world's road and every walk kept clear, the source's own walking mesh carried, what an edit of each kind (delete, move, add, land brush) does to it, spurs and flights to what is added, the direction posts at its forks, carried walks and patrols, and how to read a streets, doors, navmesh or reach failure. Use when a walk, door arrival or patrol is judged, when something stands in a road or a walk, when a streets, doors or navmesh check fails, and when something added needs a way to it.
 ---
 
 # Walks and the walking mesh
@@ -37,8 +37,9 @@ a way in seconds, so it is run after placing and before landing.
   it can be to where it stood (or where the owner left it), and keep what the record says of it true (a cook still
   at her fire, the fire still among the tents); when the words cannot stay true, they follow (the consistency
   ladder). A world tree or rock in the way is cleared (`clear.jsonl`); never repaint or reshape the road to suit.
-- A walk that a stack, a fire or a tent now fills is laid again round it, over clear ground, never through it; a
-  walk to a door starts at the door's own arrival.
+- A walk that a stack, a fire or a tent now fills is led round it over clear ground, never through it: `python -m tools.places thing <place> move way:<id> --line
+  "x,y x,y ..."` moves the stretch that changes, with what stands along its verge and who walks it, brings the plants back on the old
+  ground and clears the new (`place-change`, One thing changed). No other way is touched. A walk to a door starts at the door's own arrival.
 - One stepping through a door faces away from it: out of a house down its lane, into a room with the door behind.
   An arrival's `to_rot` heading lies within 60 degrees of the heading from the door it leads to toward its `to_pos`
   (`adds.away` sets an added door's so); where a lane bends just outside, turn it down the lane by hand. Draft check
@@ -206,66 +207,60 @@ by hand and delete each row as it is cured; any other finding fails.
 
 ## Neighbouring places and one cell's mesh
 
-Every place's build carries the cells it stands in and the ring round them, so places near each other carry some of
-the same cells. Each cell's mesh is written once, by one place:
+A place carries the walking mesh of the cells it stands in and of the ring round them, so places near each other meet in
+some cells. Each cell's mesh is written once, from the record of one place:
 
 1. **Find the neighbours**: every drafted place with a piece within three cells of yours.
-2. **Kit-built neighbours are one group** (Gideon, Giovesse, South Watch; `tools/places/navgroup.py`). The build makes
-   the group's exterior mesh once, over every member's cells, collision, land, paths, cleared world refs, walking
-   zones and outside doors. Each cell is carried by one member: the place whose land rows hold it, else the nearest
-   pin (`kit_ground.nearest`, the rule that gave out the land). The finished rows live in
-   `out/places/navmesh/group.<members>/rows.json`, and every write takes them from there. A build in your lane reads
-   a neighbour's inputs from its stored plan when that plan was made from the same place files: yours in the lane,
-   main's, or the shared test's. Only where none stands does the build plan that neighbour's inputs itself, and it
-   says so in capitals. The write refuses a group member with no plan, and gives the build to run. A hand change
-   re-makes only the generator cells whose inputs it moved, and their stitch ring.
-3. **Any other neighbours each bring their own ring** (a carried ruin beside a camp), and the write joins them
-   (`tools/places/navmeet.py`). A cell both carry goes to the place that changed its floor, the nearer of the two when
-   both did, and the meshes round it are linked again edge for edge; the write log gives how many cells each carries.
-   The write stops only where both stand in one cell and both changed its floor: one of the two is moved or its change
-   drawn in.
-4. **Prove it with every place written together**: the whole `draft check <place>` does that and
+2. **Kit-built neighbours are one group** (Gideon, Giovesse, South Watch; `tools/places/navgroup.py`): their outdoor mesh
+   is made once over every member's cells, collision, land, paths, cleared world refs, walking zones and outside doors. Each cell is in
+   one member's record: the place whose land rows hold it, else the nearest pin (`kit_ground.nearest`, the rule that gave
+   out the land).
+3. **Any other neighbours each bring their own ring** (a carried ruin beside a camp). A cell both reach is the one's that changed its
+   floor, the nearer of the two when both did, and the meshes round it are linked edge for edge.
+4. **An edit reaches the neighbour by itself.** `built edit` makes the cells whose ground, pieces, zones or doors moved and joins them to the
+   standing mesh round them; where one of them is in a neighbour's record, that record takes the new cell in the same edit, and the edit says
+   so. Commit both places' records together. Nothing else of the neighbour is made.
+5. **Prove it with every place written together**: the whole `draft check <place>` does that and
    `tooling/check_my_place.sh` does not, so a place with a neighbour has its whole `draft check` green before it lands.
 
 Give no place's ground a "stop short" of a neighbour's to get a write through.
 
 ## The source's mesh is the place's
 
-With `place.json` `wholesale.navmesh: "source"` (`place-site`), the build writes the source's own walking mesh
-inside the footprint at the place's one transform and generates only round it and where the place was changed by
+With `place.json` `wholesale.navmesh: "source"` (`place-site`), the place's walking mesh is the source's own
+inside the footprint at the place's one transform, generated only round it and where the place was changed by
 hand (`docs/design/place-studio.md`, Build, Navmesh). The walks carried with `draft wholesale --walks` and the
-source's patrols run on it, so nothing is laid for them. Every stage of the mesh (Recast's cells, the stitch, the
-carried cut, each cell's finish) is kept by the inputs it reads, so a rebuild re-makes only the cells a change reaches,
-byte for byte what a full build makes. A hand change does this to it:
+source's patrols run on it, so nothing is laid for them. The mesh stands as it was made; an edit
+(`place-change`, Making the change into what is built) cuts it anew only in the cells the change stands in, joined to the standing cells round them:
 
 - **The owner's walking zones** (`walk.jsonl`: No walking here, Walk here, Join these) are authoritative, like hand
-  placement: the build applies them on every rebuild; never route a street, patrol or arrival through a block zone,
+  placement: every edit applies them; never route a street, patrol or arrival through a block zone,
   nor move or delete a zone.
-- **Delete a source piece**: the build drops the triangles over its outline (grown by 64) and meshes that spot from
+- **Delete a source piece**: the triangles over its outline (grown by 64) go and that spot is meshed from
   what stands there now.
-- **Move a piece or a unit**: its own triangles go with it when they meet the mesh round its new spot; else the
-  build meshes it where it stands.
-- **Add something** (a building, a flight, a deck): the build meshes its outline and joins it to the carried mesh.
+- **Move a piece or a unit**: its own triangles go with it when they meet the mesh round its new spot; else it is
+  meshed where it stands.
+- **Add something** (a building, a flight, a deck): its outline is meshed and joined to the carried mesh.
   Give it a way to the walk it serves: a flight from its deck (`look steps <deck> <point>`), a ramp graded with
   `look land`, a short walkway; an added door's arrival on that way.
 - **Brush the land** (a mound, a bank): carried ground vertices follow our ground; a triangle made steeper than 45
-  degrees is meshed again (the build's `nav.seam.carried.steep` counts them).
+  degrees is meshed from the ground (`nav.seam.carried.steep` counts them).
 
-A door's triangle is the carried one under its arrival; the build notes an arrival more than a step (64) from the
+A door's triangle is the carried one under its arrival; the edit notes an arrival more than a step (64) from the
 mesh.
 
 ## A room's walking mesh
 
 Every room has one, as every Skyrim interior does: it is how its people, its guards and what hunts the player move.
 A carried room keeps its source's while that still reaches every arrival and every bed, seat and work spot
-(`place-rooms`, Carried rooms); else, and for every room furnished anew or grown from a kit, the build meshes it, a
+(`place-rooms`, Carried rooms); else, and for a room furnished anew or grown from a kit, the edit that builds the room meshes it, a
 kit's room on a finer grid than the streets (`tools/navmesh/params.ROOM`), since its halls run between counters and
 stairs and its cellars are low.
 What a hand must keep true for it:
 
 - One island: from each door's arrival to every bed, chair, workbench, container a person uses and quest spot, up
   every stair and ramp, through every inner door (each door on the mesh's edge with its door triangle).
-- Round the furniture, never under it: a table or a bed moved after the mesh was made is meshed again by the build;
+- Round the furniture, never under it: the edit that moves a table or a bed cuts that one room's mesh to it;
   a gap between two pieces narrower than a person (about 60 units) is closed or opened, never left as a trap.
 - A Walk here zone through a doorway (a cage's, a gate's) runs from cut to cut of the blocks either side, never
   narrower than the opening, and meets the mesh beyond it along its whole width with a broad apron zone outside: a
@@ -292,9 +287,9 @@ What a hand must keep true for it:
 ### A person's way between stops
 
 The game walks a person between their stops by its own pathfinding on the walking mesh, preferring the place's paths
-and walks (preferred-path triangles on the built mesh; so is the mesh under a drawn way). No found way may cross a house or tent: after every build `python -m tools.places houses_cut <place>`
+and walks (preferred-path triangles on the built mesh; so is the mesh under a drawn way). No found way may cross a house or tent: after an edit of the streets or the outside, `python -m tools.places houses_cut <place>`
 names each the walking mesh runs through, and `--fix` closes it as the place's walking zones (cut whole when no one
-walks into it, every opening but its door closed when someone does), applied by the next build; never fixed by moving
+walks into it, every opening but its door closed when someone does), built by an edit of those cells; never fixed by moving
 the stop. Where a person
 must take one way to a stop (round the back of the tents, along the jetty), draw it: the stop's Draw the way here in
 the People panel, taps along the way, Done (a stop's `route`; Clear the
@@ -344,7 +339,7 @@ a path, an island. Full lists: `out/places/shards/<place_id>/check_failures/<che
 check <place_id> --reach [person]` says what is cut off from what. Mend the cause: a flight or ramp missing to an
 added thing, an arrival off its deck (put it on the deck), a moved unit whose ends no longer meet, a patrol point
 over pruned ground. A street or patrol point's finding says what it is laid on. "Laid on a bank of N degrees: too
-steep to walk" means re-lay the line onto the walkable mesh it names (so many units, which way), or, where the way
+steep to walk" means move the line's stretch (`thing <place> move way:<id>`) onto the walkable mesh it names (so many units, which way), or, where the way
 must climb that bank to serve its doors, grade its bed: `look <place> land <x,y> <x,y> [...] --grade --width <w>
 --shoulder <s> [--ends <z0>,<z1>] --why "<why>"` lays a road's bed or a causeway along the course you choose by eye,
 level across its width at an even grade end to end, its shoulders blended back to the ground as a cut's bank or a

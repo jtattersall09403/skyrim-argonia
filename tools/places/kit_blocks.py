@@ -5,8 +5,9 @@ The place's `kit_blocks.json` lists its blocks as tools/kits/economy made them: 
 "model", "bounds", "drawn": the key of the models it was drawn from, "members": {row id: pose key}}]}. The place's own rows never change. `apply` runs in the build
 after the walking mesh and before the bases are made: a block whose members all stand as they stood when it was made
 becomes one static of ours, and each member's base its collision-only copy. A block with a member moved, added to its
-square by the kit or taken away, or a piece's model changed since, is left out and its pieces are drawn as they are: right, only dearer, until the blocks
-are made again. `stale` is that judgement alone, over the place's rows: the draft check and the lane check fail on it."""
+square by the kit or taken away, or a piece's model changed since, is left out and its pieces are drawn as they are: right, only dearer, until that block
+is made again. `owed` says which squares those are, and they alone are made (tools/kits/economy/blocks.py); every other block stands as it was made.
+`stale` says it in words: the draft check and the lane check fail on it."""
 from __future__ import annotations
 
 import hashlib
@@ -139,13 +140,38 @@ def unseen(rows: list[dict]) -> list[str]:
     return out
 
 
+def corner(block: dict) -> tuple[float, float]:
+    """The spot (metres) a place's squares are counted from, as this block of it was made."""
+    return tuple(round(block["pos"][i] / UNITS - (int(n) + .5) * SQUARE, 1) for i, n in enumerate(block["name"].split("_")))
+
+
+def square(row: dict, org) -> str:
+    return "_".join(str(int((row["pos"][i] / UNITS - org[i]) // SQUARE)) for i in (0, 1))
+
+
+def owed(place_dir: Path, rows: list[dict], org=None) -> dict[str, str]:
+    """{square: why} of the blocks to make: one whose members no longer stand as it draws them, and one of pieces no block draws.
+    `org`: where squares are counted from in a place with no block yet."""
+    f, mine = place_dir / FILE, {r["id"]: r for r in rows if member(r)}
+    if not f.exists() and len(mine) < FEW:
+        return {}
+    table, blocks = load(), json.loads(f.read_text())["blocks"] if f.exists() else []
+    org = corner(blocks[0]) if blocks else org if org is not None else (0.0, 0.0)
+    out = {b["name"]: why for b in blocks if (why := why_not(b, mine, table))}
+    for i in [i for b in blocks if b["name"] in out for i in b["members"] if i in mine]:          # one that went to another square is that one's now
+        out.setdefault(square(mine[i], org), f"{i} came to it")
+    for i in sorted(mine.keys() - {i for b in blocks for i in b["members"]}):
+        out.setdefault(square(mine[i], org), f"{i} is in no block")
+    return out
+
+
 def stale(place_dir: Path, rows: list[dict]) -> list[str]:
     """The place's squares whose block is no longer what stands there, and the kit pieces no block draws."""
     f, mine = place_dir / FILE, {r["id"]: r for r in rows if member(r)}
     if not f.exists() and len(mine) < FEW:
         return []
     table, blocks = load(), json.loads(f.read_text())["blocks"] if f.exists() else []
-    cure = f"(python -m tools.kits.economy.blocks <every place of its kit> --write, skill place-kit-finish, The streets joined; land {FILE} with the change)"
+    cure = f"(python -m tools.kits.economy.blocks {place_dir.name} --write makes these squares alone, then python -m tools.places built edit {place_dir.name} --changed)"
     out = [f"street block {b['name']} is stale: {why} {cure}" for b in blocks if (why := why_not(b, {r["id"]: r for r in rows}, table))]
     alone = defaultdict(list)
     for i in mine.keys() - {i for b in blocks for i in b["members"]}:

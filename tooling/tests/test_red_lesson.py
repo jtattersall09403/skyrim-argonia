@@ -102,7 +102,7 @@ def test_a_skill_path_must_be_a_skill_and_a_tool_fault_closes_by_its_test(repo):
 
 def test_a_step_red_from_the_log_is_its_own_class_and_a_place_red_is_not_counted_twice(tmp_path):
     log = tmp_path / "log"
-    log.write_text("  RED papyrus: not compiled (above)\n  RED refresh: helstrom its checks failed: people (4)\nother\n")
+    log.write_text("  RED papyrus: not compiled (above)\n  RED verify: helstrom its checks failed: people (4)\nother\n")
     assert R.reds_of_log(log) == {"papyrus: not compiled": "papyrus: not compiled (above)"}
 
 

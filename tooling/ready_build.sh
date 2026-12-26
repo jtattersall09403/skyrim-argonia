@@ -267,8 +267,8 @@ PY
       fi
     fi
     # a pass that gave way to a writer of the world read a world that changed under it: no verdict of it stands, red or
-    # green; it runs again at once, on main's rows, which the world run brought level in the main tree (2026-12-10: the ecology patch ran at a step boundary and the pass reported every
-    # place red, "the world changed", a cause outside its commit, until a person brought them level by hand)
+    # green; it runs again at once (2026-12-10: the ecology patch ran at a step boundary and the pass reported every
+    # place red, "the world changed", a cause outside its commit)
     if [ -f "$yielded" ]; then
       echo "ready-build: the world changed under this pass (a writer ran at one of its steps): no verdict; running again" | tee -a "$log"
       rm -f "$yielded"; touch "$again"; continue

@@ -42,7 +42,7 @@
 #   next full update runs every proof (the start proof's step is left unstamped).
 # --fast --places=a,b (owner, #126, 2026-12-14: "skip most checks apart from those that you intentionally decide are
 #   necessary for this work specifically"): as --fast, and the named places are built from main's newest commit in the
-#   main tree (tooling/fast_places.sh: only their stale plans, the world file never written, and sent as it stands when
+#   main tree (tooling/fast_places.sh: written from what is built of them, nothing of a place or the world made; the world file sent as it stands when
 #   the machine holds another; the kits' models they draw sent with them), checked by the door check, the
 #   plugin's links, the studio-to-game check and each one's draft check alone (a red stops it), and copied with the rest
 #   of the last game files (those the machine holds, or the last checked when newer); the copy is read back from Data. No other place's checks, no quest checks, no shared
@@ -135,8 +135,7 @@ if [ $fast = 1 ]; then
   # beside the build: it stops itself after 15 idle minutes, and its boot would stand between the build and the copy
   mstate=${FAST_MACHINE_STATE:-$(timeout 60 "$gpu/run.sh" streaming 2>/dev/null)}
   fbase=$(python3 "$repo/tooling/update_base.py" base 2>/dev/null)
-  pf=$(ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places \
-    "$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)" "$repo/tooling/update_preflight.py" \
+  pf=$("$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)" "$repo/tooling/update_preflight.py" \
     ${fbase:+--base "$state/seals/$fbase"} --machine "$mstate" ${places//,/ }); pfrc=$?
   while IFS= read -r l; do [ -z "$l" ] || say "before anything is built: $l"; done <<<"$pf"
   if [ $pfrc != 0 ]; then say "Nothing changed on the play machine: a step above would stop the update."; finish 1; fi

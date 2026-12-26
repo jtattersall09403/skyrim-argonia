@@ -115,9 +115,17 @@ def test_a_whole_draft_is_refused_over_the_owners_saves(fx, capsys):
     assert D.refusal("fx", None, fx / "places") is None          # a save not finalised is no edit of record
     (pdir / "edits/s1.json").write_text(json.dumps({"save_id": "s1", "final": True, "ops": []}))
     why = D.refusal("fx", None, fx / "places")
-    assert "s1" in why and "draft <fit|pieces|ground|seating" in why and "--force" in why
-    assert D.refusal("fx", "", fx / "places") == why             # --force with no reason is still refused
-    assert D.refusal("fx", "the ground bundle changed under the whole town", fx / "places") is None
+    assert "s1" in why and "quote his words" in why
+    assert D.refusal("fx", "", fx / "places") == D.refusal("fx", "the ground bundle changed under the whole town", fx / "places") == why
+    assert D.refusal("fx", 'he asked on #131: "draw the whole town again"', fx / "places") is None
+
+
+def test_a_whole_draft_is_refused_over_a_built_place(fx):
+    f = fx / "built/places/fx.json"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"parts": {}}))
+    assert "is built" in D.refusal("fx", None, fx / "places") and "is built" in D.refusal("fx", "a better tool", fx / "places")
+    assert D.refusal("fx", '"start this camp from nothing"', fx / "places") is None
 
 
 # --- lights ---
@@ -456,10 +464,9 @@ def test_our_waters_whole_number_fields_are_written_as_whole_numbers():
             assert isinstance(w["set"].get(name, 0), int), name
 
 
-def test_clearance_keeps_a_draft_row_another_step_made(fx, monkeypatch):
+def test_clearance_keeps_a_draft_row_another_step_made(fx):
     """A draft row whose reason is not the clearance stage's own (a plant the ways check cleared off the world's road)
     is that step's: the stage keeps it as it stands while the world still places its plant."""
-    monkeypatch.setattr(stages, "standing", lambda r, by_base: True)
     p = fx / "places/fx/clear.jsonl"
     rs = rows(p)
     road = {"base": "T.esm:00ROAD", "pos": [1.0, 2.0, 3.0], "by": "draft",
@@ -480,28 +487,6 @@ def test_clearance_never_clears_a_plant_another_row_already_clears(fx):
     stages.run("clearance", "fx", fx / "places", fx / "bundles", log=lambda *_: None)
     at = [r for r in rows(p) if r["base"] == mine["base"] and r["pos"] == mine["pos"]]
     assert [r["by"] for r in at] == ["agent"]
-
-
-def test_a_clear_row_is_kept_only_while_the_world_still_places_its_plant():
-    """After the world's plants are placed again, a hand row naming a plant the world no longer places within its
-    radius clears nothing: the clearance stage lets it go; a row whose plant still stands is kept."""
-    by_base = {"W:01": [[100.0, 100.0, 0.0]]}
-    assert stages.standing({"base": "W:01", "pos": [130.0, 100.0, 0.0]}, by_base)
-    assert not stages.standing({"base": "W:01", "pos": [200.0, 100.0, 0.0]}, by_base)
-    assert not stages.standing({"base": "W:02", "pos": [100.0, 100.0, 0.0]}, by_base)
-
-
-def test_clearance_lets_go_a_hand_row_whose_plant_is_gone_and_keeps_the_owners(fx):
-    """The world placed its plants again and no longer has the plant a row names: an agent's row is let go, the
-    owner's stays his."""
-    p = fx / "places/fx/clear.jsonl"
-    gone = {"base": "T.esm:0GONE0", "pos": [1.0, 2.0, 3.0], "by": "agent"}
-    his = {"base": "T.esm:0GONE0", "pos": [9.0, 9.0, 3.0], "by": "owner"}
-    p.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows(p) + [gone, his]))
-    said = []
-    stages.run("clearance", "fx", fx / "places", fx / "bundles", log=said.append)
-    assert gone not in rows(p) and his in rows(p)
-    assert any("let go" in str(s) and "T.esm:0GONE0" in str(s) for s in said)
 
 
 @pytest.mark.parametrize("stage", ["seating", "pieces", "people", "lights", "stations", "sap"])

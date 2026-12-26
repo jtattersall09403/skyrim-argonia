@@ -120,5 +120,5 @@ def test_the_drivers_are_registered_by_the_landing_and_the_lane_check():
     gate = (REPO / "tooling/land_gate.py").read_text()
     assert "git_merge_setup.sh" in gate and '"ledgers one row a key"' in gate
     attrs = (REPO / ".gitattributes").read_text().splitlines()
-    unions = [ln.split()[0] for ln in attrs if ln.endswith("merge=union")]
+    unions = [ln.split()[0] for ln in attrs if ln.endswith("merge=union") and "newworld/built/" not in ln]   # a place's edits: one row an edit
     assert unions == ["docs/owner-rulings.md", "docs/design/process-history.md"]   # two pages of prose; every JSON ledger merges by its rows' keys, never by lines

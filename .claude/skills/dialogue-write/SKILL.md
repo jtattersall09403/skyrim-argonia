@@ -72,25 +72,17 @@ fact, the quest writer adds it to the record, and the brief is rebuilt.
 ## 2. Speaker and listener
 
 **Who a person is.** Morrowind's people differ the way people do, not by devices. Every person of a place has a
-sheet in the place's people source (`personality`, read through `tools/argonia_world/personality.py`); a person only a
-quest places has it as their cast `persona`'s `personality`, the same keys (`personality check --quest <code>`). The brief
-prints it:
+sheet in the place's people source (`personality`, read through `tools/argonia_world/personality.py`); what each of its keys means is
+[place-people](../place-people/SKILL.md)'s (Give each person a sheet). A person only a
+quest places has it as their cast `persona`'s `personality`, the same keys (`personality check --quest <code>`). The brief prints it, and the lines use it so:
 
-- **situation:** what is going on with them here and now, true of the place, their trade, household and the quests'
-  state. It colours their greeting and their own topics, as a greeting in Morrowind changes with what is happening
-  to the person.
-- **attitude:** to a stranger and, through the friend greeting, to someone they know: warm, civil, curt, hostile
-  or grand. Most are civil and plain; some warm, some curt; a few hostile or grand.
-- **cares:** what they know and care about through their trade, their people or their trouble; their own topics
-  say it.
-- **ties:** named others of the place (kin, a rival, a creditor, a friend, someone they would send you to or warn
-  you off), true to the people source and households and known from both ends, so the place reads as people who know
-  one another: where one speaks of another, the other's lines can answer it.
-- **plan:** a plan or a complaint, where the place record gives one.
-- **register:** plain, careful, brisk, arch, salesman or official. Most are plain. It sets where their replies sit
-  inside each kind's length (brisk toward the short end, careful, official and arch toward the long).
+- **situation** colours their greeting and their own topics, as a greeting in Morrowind changes with what is happening to the person.
+- **attitude** is to a stranger and, through the friend greeting, to someone they know.
+- **cares** are what their own topics say.
+- **ties**: where one speaks of another, the other's lines can answer it.
+- **register** sets where their replies sit inside each kind's length (brisk toward the short end, careful, official and arch toward the long).
 
-A person is made of the keys above and of their trade's or faction's own words, which are what recurs in their lines: a person who steers talk back to one subject or repeats a phrase reads as a gimmick, and Morrowind's people do neither. An idiom of a race belongs to the race card (`voices.md`) and is shared by its people.
+A person is made of these keys and of their trade's or faction's own words, which are what recurs in their lines: a person who steers talk back to one subject or repeats a phrase reads as a gimmick, and Morrowind's people do neither. An idiom of a race belongs to the race card (`voices.md`) and is shared by its people.
 People of one place may give the place's own answer to a place topic in much the same terms where the one-teller
 rule allows; the person shows in their greeting, their own topics and their attitude.
 

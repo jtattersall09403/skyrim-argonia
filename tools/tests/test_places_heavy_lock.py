@@ -1360,17 +1360,17 @@ def test_an_only_subset_is_its_own_kind_and_its_value_is_no_place(monkeypatch):
 
 
 def test_a_lanes_place_run_is_its_own_kind_never_charged_the_merged_runs(monkeypatch, tmp_path):
-    """South Watch's lane refresh was charged 5.0 GB from merged-plugin runs; alone it holds 1.3 to 1.5."""
+    """South Watch's lane run was charged 5.0 GB from merged-plugin runs; alone it holds 1.3 to 1.5."""
     from tools.places import heavy_lock as H
     monkeypatch.delenv("ARGONIA_PLACES_WHOLE", raising=False)
     monkeypatch.setenv("ARGONIA_PLACES_ALONE", "1")
-    assert H.alone_word("tools.places refresh sw") == "tools.places refresh sw alone"
+    assert H.alone_word("tools.places verify sw") == "tools.places verify sw alone"
     assert H.alone_word("tools.places look sw") == "tools.places look sw"
-    monkeypatch.setattr(H, "current_runs", lambda raw, strict=False: {"tools.places refresh sw": [5.0],
+    monkeypatch.setattr(H, "current_runs", lambda raw, strict=False: {"tools.places verify sw": [5.0],
                                                                        "other": [0.7]})
     monkeypatch.setattr(H, "estimates", lambda d: {})
     monkeypatch.setattr(H, "known_places", lambda: set())
-    assert H.first_charge(tmp_path, "tools.places refresh sw alone") < 5.0 * H.GB
+    assert H.first_charge(tmp_path, "tools.places verify sw alone") < 5.0 * H.GB
 
 
 def test_a_room_never_measured_is_charged_as_rooms_are_never_as_its_town():

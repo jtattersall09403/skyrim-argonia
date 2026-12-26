@@ -1,6 +1,6 @@
 ---
 name: place-kit-interiors
-description: Take a kit-built place's rooms into our world - each exported room written as a cell of ours with its header, its door paired with the street's, its fires, lamps, plants, built beds and reserved spots, checked for backs and reach, ready to furnish before or after the outside is in. Use when a kit's rooms are taken in or taken again, when a kit room lacks its fire, light, bed or way in, or when a room is to be furnished before its city's outside is taken.
+description: Take a kit-built place's rooms into our world - each exported room written as a cell of ours with its header, its door paired with the street's, its fires, lamps, plants, built beds and reserved spots, checked for backs and reach, ready to furnish before or after the outside is in. Use when a kit's rooms are taken in, when the kit has changed one of them, when a kit room lacks its fire, light, bed or way in, or when a room is to be furnished before its city's outside is taken.
 ---
 
 # A kit's rooms
@@ -71,17 +71,23 @@ not there fails the plan; a flooded room says its `water` in `space.json`):
 **In place of an older kit's rooms**, each room's old rows go first (its `refs.jsonl` emptied), so its doors are paired with the new
 leaves and nothing of the old shell stays; its people lose their beds until the furnishing has laid the new ones.
 
-**A new hand-over of the rooms** is exported whole and taken by `rooms ... --draft`, then `clear-ways`: each shell, light and fire is
-taken again and the furnishing stays, and so do a door's lock, key and flags. The new models are proved against what stands in them
-before the game has them, in a folder of models beside the made ones (`ARGONIA_DERIVED=<folder>`, `kit_intake data`): the shelf solids we
-gave the old models are given to the new (`python -m tools.places.kit_baked spots <place> <points.json>`, then the kit's `goods_solids.py
---at`). Then in one go, with no update of the play machine between: `kit_intake swap <folder>`, which makes each room's atlas again from
-its new models; `placing walled <place> --ease`, which moves what a changed wall or bench cuts, with what lies on it, the least way clear;
-`placing borne <place> --settle`; and the count. Only a room still under its figure or still at fault is placed again. The rows land the
-same hour, because the models are live from the swap on. A door whose way was set by hand carries `"by": "hand"` in
-its `door`: its arrival is then left as set. Whoever furnished is told the rooms where a piece of the kit is new or moved, takes out
-what of ours the new piece replaces, and sees that a body still walks round it to every working spot
-(`python -m tools.places kit room <place> <Room> --at x,y,z` with each spot, in seconds and before any build): a new bench in a gallery's mouth shuts the end behind it.
+**A room the kit has changed.** A room taken in stays as it stands, and the kit's change to it is an edit:
+
+1. `python -m tools.places.kit_intake rooms <export> <place> --namespace <ns> --rooms <Room>... --draft <ProjectDraft>`, the changed rooms alone. The export is
+   read against the last one taken: a piece, light, fire or door the kit changed since is changed, what it left alone stays as it
+   stands, and the furnishing, a door's lock, key and flags, and whatever was moved by hand stay. A piece the kit changed that we changed too is listed as a clash and ours
+   stands; `--take <id>,...` gives the kit's for the ones you have looked at. Then `clear-ways`.
+2. A changed model is proved against what stands on it before the game has it, in a folder of models beside the made ones (`ARGONIA_DERIVED=<folder>`,
+   `kit_intake data`): the shelf solids we gave the old model are given to the new (`python -m tools.places.kit_baked spots <place>
+   <points.json>`, then the kit's `goods_solids.py --at`). `kit_intake swap <folder>` then puts it in, with no update of the play machine between.
+3. What a changed wall or bench now cuts is moved, with what lies on it, the least way clear: `placing walled <place> --ease --rooms <Room>`, then
+   `placing borne <place> --settle`. Whoever furnished is told where a piece of the kit is new or moved, takes out what of ours the new piece replaces, and sees that a body still
+   walks round it to every working spot (`python -m tools.places kit room <place> <Room> --at x,y,z` with each spot, in seconds): a new
+   bench in a gallery's mouth shuts the end behind it. A thing of ours that must stand elsewhere is moved by itself (`thing <place> move`, `place-change`, One thing changed); the rest of the room stands.
+4. `python -m tools.places built edit <place> --changed --why "<the kit's change>"` makes those rooms and their walking meshes, and it all lands the same hour, because the
+   models are live from the swap on.
+
+A door whose way was set by hand carries `"by": "hand"` in its `door`: its arrival is then left as set.
 
 ## Rooms before their reading
 
@@ -96,8 +102,8 @@ marked by the run in its `space.json`, `kit.provisional`, with the kit's commit 
    cured by us. A mark that is real, small and stays is the lead's to rule: he is sent the picture, and his ruling is the row's
    `left` in the kit's `seen.json`.
 3. A provisional room is not counted as at 90. `python -m tools.places.kit_provisional <place>` lists those left.
-4. When the session has cured or read a room, take that room again alone (`rooms ... --rooms <Room>`, then `clear-ways`), which
-   renews or clears its mark, and run its placing again, that room's only.
+4. When the session has cured or read a room, take its change in, that room alone (A room the kit has changed), which
+   renews or clears its mark.
 
 An update of the play machine takes a provisional room and says its open pictures first. It stops only for a fault that strands
 or drops a player, which the place's agent marks (`place-kit-intake`, A fault that strands a player).
@@ -116,7 +122,7 @@ furnished; a listed model goes back to its kit (`place-kit-session`, A fault goe
 **Fires.** The kit models each hearth, fire bowl and forge with its bed bare, and each candle and lamp with no flame, and says in one row where it burns
 (`docs/fire-kit.md` in the kit repository: `fires.json` for the outside, `fires` in a `room.json`). `refs`, `room` and `rooms` turn each row into
 Skyrim's own flame for that kind of fire, sized to the bed, and Skyrim's light for it; the flame brings its crackle, so no sound is
-placed. After the kit changes a row, lay a place's fires again, alone:
+placed. A row the kit changes, or one we correct, is laid by itself, in the rooms you say, and then built by the place's edit:
 
     python -m tools.places.kit_fires <place> [--draft <the kit's draft folder>] [--rooms A,B] --write
 
@@ -175,4 +181,4 @@ and one ref stands at that spot and the water's height. A pool that lies below a
 ## Tested on
 
 `python3 -m pytest tools/tests/test_places_kit_fires.py tools/tests/test_kit_lights.py tools/tests/test_kit_provisional.py
-tools/tests/test_kit_intake.py`, then the place's build and `draft check` (`place-check`).
+tools/tests/test_kit_intake.py`, then the place's edit and `draft check` (`place-check`).

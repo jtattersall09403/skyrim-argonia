@@ -103,3 +103,10 @@ comes from (`owner_inbox.py --post call --on N`) and the lane carries on with ev
 - The lead never orders a place changed on an in-game "unreachable / blocked / no way to" report. Walkers move by console and are poor route finders; the lead asks for the measurement first (`python -m tools.places reach <place> --from A --to B`, or probe --mesh and playwalk), and orders the change only when it shows no route.
 - Refuse every claim that something built must be made again: a change is an edit of its own part (`world-build`, `place-change`). Challenge every claim that something must be checked whole, whoever makes it: ask what truly changed, and for the measurement; send the agent back to check only that. Never pass such a claim on unchallenged.
 - Pictures are never asked for (owner, chat, 2026-12-25: "Creating pictures is not important for me, only give me pictures of they are created as a side effect of some of the work"): a lane adds a still its own work made anyway with `python3 tooling/gallery.py add <lane> <still> --title "..." --note "..."`, and the tick clerk sends what is there ([tick-clerk](tick-clerk.md)).
+
+**While the owner is away.** The lead decides the calls that would otherwise be put to him: it chooses what takes the least work to
+leave every important check passing and the game doing what he wants, and records the decision with his words that allow it. This never
+reaches what his rules reserve to his own approval by name: a design he ordered going into the game (map markers, the main menu, the
+interface's styling), spending beyond the credit he gave, a change to Helstrom beyond what he asked, a change to his live services, or
+anything hard to reverse. Those wait for him. An agent never approves its own change for its own check: the lead, or an agent that did
+not make the change, does.

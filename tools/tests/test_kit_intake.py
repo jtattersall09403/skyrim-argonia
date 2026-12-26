@@ -7,6 +7,15 @@ import pytest
 from tools.places import kit_intake as K
 
 
+class Taken:
+    """What `data` answers, where a test takes in no models."""
+    clash: list = []
+
+    @staticmethod
+    def settle(_why):
+        pass
+
+
 def _draft(tmp, bases, refs):
     d = tmp / "ProjectDraft"
     (d / "refs").mkdir(parents=True)
@@ -294,7 +303,7 @@ def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, 
     (place / "refs.jsonl").write_text(json.dumps({"id": "a", "base": "j", "pos": [170.0, 200.0, 0.0], "rot": [0, 0, 0], "scale": 1}) + "\n")
     table = {"j": {"kit": "ARGGidFixed12", "namespace": "gideon"}, "p": {"kit": "ARGGidPan1", "namespace": "gideon"}}
     monkeypatch.setattr(K, "ROOT", tmp_path)
-    monkeypatch.setattr(K, "data", lambda *a: None)
+    monkeypatch.setattr(K, "data", lambda *a, **k: Taken)
     monkeypatch.setattr(K, "room_statics", lambda *a, **k: table)
     piece = {"mesh": "ARGGidPan1", "type": "STAT", "yaw": 0, "scale": 1, "section": "Town"}
     (tmp_path / "changed.json").write_text(json.dumps({
@@ -344,7 +353,7 @@ def test_a_change_stands_where_its_own_place_was_set(tmp_path, monkeypatch):
     f = tmp_path / "newworld" / "places" / "watch" / "spaces" / "exterior" / "refs.jsonl"
     f.write_text(json.dumps({"id": "old", "base": "c", "pos": [1500.0, -1340.0, 0.0], "rot": [0, 0, 0], "scale": 1}) + "\n")
     monkeypatch.setattr(K, "ROOT", tmp_path)
-    monkeypatch.setattr(K, "data", lambda *a: None)
+    monkeypatch.setattr(K, "data", lambda *a, **k: Taken)
     monkeypatch.setattr(K, "room_statics", lambda *a, **k: {"c": {"kit": "ARGGidCargo", "namespace": "gideon"}})
     (tmp_path / "changed.json").write_text(json.dumps({"made": ["ARGGidCargo"], "gone": [["Cargo", 0, 0, 0, 0, 1, 1, 1, "Watch"]], "new": [
         {"mesh": "ARGGidCargo", "type": "STAT", "yaw": 0, "scale": 1, "section": s, "position": [700, 0, 0]} for s in ("Watch", "Town")]}))
@@ -385,20 +394,6 @@ def test_a_light_kits_ground_and_paving_are_its_own():
     assert weighed(land) == {(11, 2), (10, 1)}
     assert is_paving({"namespace": "tsonac", "kit": "ARGTsoGround44"}) and not is_paving({"namespace": "tsonac", "kit": "ARGTsoYardBanker"})
     assert is_paving({"namespace": "gideon", "kit": "ARGGidYardNorth"})
-
-
-def test_a_kit_taken_in_again_leaves_our_own_rows_and_a_doors_pair():
-    from tools.places.kit_intake import pose_key, taken_again
-
-    def kit(i, x, **k):
-        r = {"id": i, "base": "b", "pos": [x, 0, 0], "rot": [0, 0, 0], "scale": 1, **k}
-        return {**r, "kit": {"id": f"k/{i}", "pose": pose_key(r)}}
-    moved = {**kit("m", 0), "pos": [50, 0, 0]}
-    there = [kit("d", 0, door={"to_space": "Home"}), moved, kit("gone", 1), {"id": "ours", "base": "sign", "pos": [1, 1, 1]}]
-    rows, hands, gone = taken_again(there, [kit("d", 9), kit("m", 7), kit("new", 3)])
-    by = {r["id"]: r for r in rows}
-    assert set(by) == {"d", "m", "new", "ours"} and gone == 1 and [r["id"] for r in hands] == ["m"]
-    assert by["d"]["pos"][0] == 9 and by["d"]["door"] == {"to_space": "Home"} and by["m"]["pos"][0] == 50
 
 
 def _wall(x0, x1, y, z0, z1, step=8.0):
@@ -602,23 +597,6 @@ def test_a_torchbugs_landing_holds_no_ground(monkeypatch):
     assert not got(check.B.LANDING_MARKER) and got("Skyrim.esm:000034") == {"n": {3: "marker x/landing/1 at [0, 0]"}}
 
 
-def test_a_kit_row_taken_again_keeps_its_keepers_key_and_its_glass_glow_by_night():
-    from tools.places.kit_intake import taken_again
-    there = [{"id": "g", "base": "B", "kit": {}, "key": {"name": "Store Key"}, "emittance": "E"}, {"id": "h", "base": "B", "kit": {}, "emittance": "E"}]
-    rows, _, _ = taken_again(there, [{"id": "g", "base": "B", "kit": {}}, {"id": "h", "base": "C", "kit": {}}])
-    assert rows[0]["key"]["name"] == "Store Key" and rows[0]["emittance"] == "E" and "emittance" not in rows[1]
-
-
-def test_a_rooms_furnishing_stays_when_its_shell_is_taken_again():
-    from tools.places import kit_intake as K
-    there = [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 0]}, {"id": "w2", "kit": {"room": "R"}}, {"id": "LAY1", "layout": "R"},
-             {"id": "LAY2", "layout": "R", "kit": {"plant": "foot1", "in": "joint"}}]
-    rows, _, gone = K.taken_again(there, [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 5]}, {"id": "w3", "kit": {"room": "R"}}])
-    assert {r["id"] for r in rows} == {"w1", "w3", "LAY1", "LAY2"} and gone == 1 and next(r for r in rows if r["id"] == "w1")["pos"] == [0, 0, 5]
-    import inspect
-    assert "taken_again(there" in inspect.getsource(K.rooms_paired)
-
-
 def test_a_model_changed_where_it_stands_has_its_bounds_read_again(tmp_path, monkeypatch):
     import json
 
@@ -641,6 +619,7 @@ def test_a_piece_not_taken_yet_leaves_our_model_of_it_as_it_is(tmp_path, monkeyp
     towers had nothing to see."""
     from tools.places import kit_intake as K
     monkeypatch.setattr(K, "DERIVED", tmp_path / "derived")
+    monkeypatch.setattr(K, "ROOT", tmp_path)
     monkeypatch.setattr(K, "remade", lambda d: None)
     monkeypatch.setattr(K, "measured", lambda *a: 0)
     new, ours = tmp_path / "x/Data/meshes/Argonia/Gideon", tmp_path / "derived/argonia-gideon/meshes/Argonia/Gideon"
@@ -648,7 +627,7 @@ def test_a_piece_not_taken_yet_leaves_our_model_of_it_as_it_is(tmp_path, monkeyp
         (d / "solids").mkdir(parents=True)
         for f in ("ARGGidArch.nif", "ARGGidArch_0a1b2c3d4_lod_0.nif", "solids/ARGGidArch.nif", "ARGGidArchway.nif"):
             (d / f).write_bytes(b)
-    K.data(tmp_path / "x", "gideon", ("Arch",))
+    K.data(tmp_path / "x", "gideon", ("Arch",), whole=True)
     assert {f.name for f in ours.rglob("*.nif") if f.read_bytes() == b"new"} == {"ARGGidArchway.nif"}
 
 
@@ -745,7 +724,7 @@ def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monke
     b = [[-2, -10, 0], [84, 7, 121]]
     table = {"o:1": {"kit": "LidOut", "namespace": "n", "bounds": b}, "o:2": {"kit": "LidIn", "namespace": "n", "bounds": b}}
     monkeypatch.setattr(K, "ROOT", tmp_path)
-    monkeypatch.setattr(K, "data", lambda *a, **k: None)
+    monkeypatch.setattr(K, "data", lambda *a, **k: Taken)
     monkeypatch.setattr(K, "load", lambda *a, **k: table)
     monkeypatch.setattr(K, "room_statics", lambda *a, **k: table)
     monkeypatch.setattr(K, "room_atlas", lambda *a, **k: [])
@@ -770,7 +749,7 @@ def test_a_room_wears_the_leaf_its_maker_made_for_the_inside(tmp_path, monkeypat
     table = {"o:1": {"kit": "Great", "namespace": "n", "bounds": [[-119, 0, 0], [119, 7, 273]]},
              "o:2": {"kit": "Inside", "namespace": "n", "bounds": [[-77, 0, 0], [77, 7, 210]]}}
     monkeypatch.setattr(K, "ROOT", tmp_path)
-    monkeypatch.setattr(K, "data", lambda *a, **k: None)
+    monkeypatch.setattr(K, "data", lambda *a, **k: Taken)
     monkeypatch.setattr(K, "load", lambda *a, **k: table)
     monkeypatch.setattr(K, "room_statics", lambda *a, **k: table)
     monkeypatch.setattr(K, "room_atlas", lambda *a, **k: [])
@@ -827,7 +806,7 @@ def test_every_way_in_asks_for_the_sheets(tmp_path, monkeypatch):
     monkeypatch.setattr(ki, "DERIVED", tmp_path)
     with pytest.raises(SystemExit, match="leafcards"):
         ki.painted(tmp_path / "x/Data")
-    for way in (ki.data, ki._main, roadkit.lay):
+    for way in (ki.data, roadkit.lay):
         assert "painted(" in inspect.getsource(way)
 
 
@@ -880,13 +859,3 @@ def test_a_place_is_posed_once_for_every_door_and_only_what_stands_by_one_stays(
     got = K.standing_by(rows, {}, [[0, 0, 0], [100, 0, 0], [9000, 0, 0]], 500)
     assert [[r["id"] for r, _ in g] for g in got] == [["near", "both"], ["near", "both"], []]
     assert asked == ["near", "far", "none", "both"] and got[0][0][1] is got[1][0][1]
-
-
-def test_a_rooms_door_taken_again_keeps_its_lock_its_key_and_what_the_lock_needs():
-    """Coldbrine's shed and gallery stood unlocked after a second intake: their keys opened nothing."""
-    from tools.places.kit_intake import taken_again
-    new = {"id": "d", "kind": "door", "pos": [0, 0, 0], "flags": [], "kit": {"slot": "s"}, "door": {"to_ref": "x"}}
-    there = [{**new, "flags": ["persistent"], "lock": {"level": "Novice"}, "key": {"name": "Shed Key"}, "door": {"to_ref": "o"}}]
-    got = taken_again(there, [new])[0][0]
-    assert got["lock"] == {"level": "Novice"} and got["key"] and got["flags"] == ["persistent"] and got["door"] == {"to_ref": "o"}
-    assert taken_again([], [new])[0][0]["flags"] == []

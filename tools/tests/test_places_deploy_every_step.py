@@ -26,11 +26,11 @@ def test_the_reds_table_comes_before_anything_is_saved_or_sent():
     assert SRC.index("[ $dry = 1 ] && { reds_out || exit 1;") < SRC.index("seal_make \"$lay_key\"")
 
 
-def test_a_place_whose_plan_fails_is_held_on_its_last_good_plan_and_the_quests_say_so():
+def test_a_place_whose_files_say_what_is_not_built_goes_on_as_it_is_built_and_the_quests_say_so():
     b = _build_part()
-    assert 'held="$held $planfail"' in b and "the steps below run on the last good plans of" in b
-    assert "quests: built over the places plugin with the last good plans of" in SRC
-    assert b.index("planfail=") < b.index("\nquests_part\n")
+    assert 'held="$held $p"' in b and "the steps below run on these places as they are built" in b
+    assert "with places left as they were built:$held" in SRC and "tools.places build" not in b.replace("python -m tools.places build {pid}", "")
+    assert b.index('held="$held $p"') < b.index("\nquests_part\n")
 
 
 def test_reds_out_prints_every_red_and_fails(tmp_path):

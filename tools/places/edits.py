@@ -23,7 +23,7 @@ import math
 from pathlib import Path
 
 OWNER_TIER = "OWNER_STATED"   # the statement tier of the owner's own words (newworld/sources/key.json statement_tier)
-CONTENT_OPS = ("identity.edit", "stock.container.set", "stock.container.remove", "stock.loose.add", "stock.loose.remove",
+CONTENT_OPS = ("identity.edit", "identity.add", "identity.remove", "stock.container.set", "stock.container.remove", "stock.loose.add", "stock.loose.remove",
                "stock.loose.edit", "stock.possessions.set", "stock.trader.set", "stock.delivery.set")
 OPS = ("ref.add", "ref.remove", "ref.move", "veg.clear", "veg.restore", "land.patch",
        "path.add", "path.remove", "path.edit", "person.add", "person.remove", "person.edit",
@@ -383,6 +383,12 @@ def _move_unit(files, op) -> None:
         if "door" in m["after"]:
             rows = _space(files, op)
             _link_partner(files, rows[_find(rows, m["id"])], (m["before"]["door"] or {}).get("arrival"))
+            if op.get("turn"):      # whoever comes out faces as the door now does
+                for sp in files["spaces"].values():
+                    for r in sp["refs"]:
+                        if (r.get("door") or {}).get("to_ref") == m["id"] and r["door"].get("to_rot"):
+                            a, b, c = r["door"]["to_rot"]
+                            r["door"] = {**r["door"], "to_rot": [a, b, round((c + math.radians(op["turn"])) % (2 * math.pi), 5)]}
     for key, table in (("people", "person"), ("quests", "quest"), ("walks", "walk"), ("paths", "path")):
         for m in unit_carried(files, op, key):
             _apply_one(files, {"n": op["n"], "op": f"{table}.edit", table: m[table], "before": m["before"]})
@@ -932,6 +938,8 @@ def inverse(op: dict) -> dict:
         inv.update(before=op["after"], after=op["before"])
     elif kind == "unit.move":
         inv["refs"] = [dict(m, before=m["after"], after=m["before"]) for m in op["refs"]]
+        if op.get("turn"):
+            inv["turn"] = -op["turn"]
         for key, table in (("people", "person"), ("quests", "quest"), ("walks", "walk"), ("paths", "path")):
             if key in op:
                 inv[key] = [{table: m["before"], "before": m[table]} for m in op[key]]

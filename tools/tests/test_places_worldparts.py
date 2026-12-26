@@ -9,7 +9,6 @@ import pytest
 from tools.places import bundle as B
 from tools.places import ground_check
 from tools.places import worldparts as W
-from tools.places.draft import check as D
 from tools.tests.test_newworld_lodkeys import grup, rec, sub
 from tools.tests.test_places_bundle import make_bundle
 
@@ -116,24 +115,19 @@ def test_a_marker_the_world_did_not_hold_is_seen_when_it_arrives(world):
     assert W.changed(gone, f) == ["1 map marker (ANW_MapMarker_elsewhere)"] and W.changed(st, f) == []
 
 
-def test_a_built_place_reads_stale_by_what_moved_under_its_bundle_or_its_build(world, tmp_path):
+def test_a_places_ground_reads_behind_by_what_moved_under_it_and_its_build_never(world, tmp_path):
     f, write = world
-    bundles, shards = tmp_path / "bundles", tmp_path / "shards"
-    assert len(W.stale("t", f, bundles, shards)) == 2                                   # neither names what it stands on
+    bundles = tmp_path / "bundles"
+    assert len(W.stale("t", f, bundles)) == 1                                           # it names nothing it stands on
     d = make_bundle(bundles)
     meta = json.loads((d / "bundle.json").read_text())
     B.write_json(d / "bundle.json", dict(meta, world=W.stamp(f, [OWN, FAR])))            # the bundle reads far around the place
-    (shards / "t").mkdir(parents=True)
-    (shards / "t" / "world.json").write_text(json.dumps(W.stamp(f, [OWN], MARKER)))     # the build its own cells and ring
-    assert W.stale("t", f, bundles, shards) == []
+    assert W.stale("t", f, bundles) == []
     write(marker_x=500.0, mnam=b"\x01" * 28)
-    assert W.stale("t", f, bundles, shards) == [] and W.main(["t"]) == 1                # (main reads the real out/: no stamp there)
+    assert W.stale("t", f, bundles) == [] and W.main(["t"]) == 1                         # (main reads the real out/: no stamp there)
     write(far_x=1.0)
-    why = W.stale("t", f, bundles, shards)
+    why = W.stale("t", f, bundles)
     assert len(why) == 1 and "ground bundle" in why[0] and "1 cell (40,40)" in why[0] and "extract --ground t" in why[0]
-    write(land=b"\x08" * 40)
-    why = W.stale("t", f, bundles, shards)
-    assert len(why) == 2 and "under its build the world changed: 1 cell (3,-4)" in why[1] and "tools.places build t" in why[1]
 
 
 # ---- the ground check: the bundle against the world file here and the play machine's ---------------------------------
@@ -230,19 +224,3 @@ def test_a_split_world_file_is_read_in_the_mainland_alone_by_name(world):
         f.write_bytes(order)
         p = W.read(f, [OWN])
         assert p["cells"] == plain["cells"] and p["world"] == plain["world"] and p["bases"] == plain["bases"], order is split
-
-
-def test_a_stale_ground_bundle_stops_the_draft_check_before_any_rule(world, tmp_path, monkeypatch):
-    f, write = world
-    bundles = tmp_path / "bundles"
-    d = make_bundle(bundles)
-    meta = json.loads((d / "bundle.json").read_text())
-    B.write_json(d / "bundle.json", dict(meta, world=W.stamp(f, [OWN])))
-    monkeypatch.setattr(ground_check, "ESM", f)
-    monkeypatch.setattr(D, "stale_ground", lambda p, real=D.stale_ground: real(p, bundles))
-    fast = lambda p: ["a floats"]                                               # noqa: E731
-    assert D.phases("t", no_build=True, fast=fast) == (["a floats"], "fast")    # fresh: the rules run
-    write(land=b"\x08" * 40)
-    bad, phase = D.phases("t", fast=fast, built=fast)
-    assert phase == "fast" and len(bad) == 1 and "ground.t is stale" in bad[0]
-    assert "1 cell (3,-4)" in bad[0] and "tools.places extract --ground t`" in bad[0]

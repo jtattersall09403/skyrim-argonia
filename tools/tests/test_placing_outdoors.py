@@ -425,16 +425,14 @@ def test_every_outdoor_palette_has_a_piece_for_every_role_of_every_outdoor_set()
         assert not lost, f"{pal}: {sorted(lost)}"
 
 
-def test_a_run_of_one_space_keeps_the_others_strokes(tmp_path):
+def test_a_run_writes_the_strokes_of_the_spaces_it_placed_alone(tmp_path):
     from tools.places.placing import streets
-    for name, key in (("the yard", "1"), ("the gate", "1"), ("the lane", "old")):
+    for name in ("the yard", "the gate", "the lane"):
         d = tmp_path / streets.slug(name)
         d.mkdir()
-        (d / "key").write_text(key)
         (d / "ops.json").write_text(json.dumps([name]))
-    rows = [{"space": n} for n in ("the yard", "the gate", "the lane")]
-    assert streets.strokes_of(tmp_path, rows, {"the yard"}, {"the yard"}, lambda r: "1") == ["the yard", "the gate"]
-    assert streets.strokes_of(tmp_path, rows, set(), {"the yard"}, lambda r: "1") == ["the gate"]
+    rows = [{"space": n} for n in ("the yard", "the gate")]
+    assert streets.strokes_of(tmp_path, rows, {"the yard"}) == ["the yard"] and streets.strokes_of(tmp_path, rows, set()) == []
 
 
 def test_what_a_run_remembers_on_a_space_has_a_word_of_its_own():

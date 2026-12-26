@@ -17,7 +17,6 @@ def test_a_kit_rooms_own_door_row_keeps_its_floor(monkeypatch, tmp_path):
     """The hold of a ship under a larger deck: no door outside says where one stands, the room's own door row does."""
     seen = []
     monkeypatch.setattr(build, "recast_refs", lambda *a, **k: ([[0, 0, 0]], [[0, 0, 0]]))
-    monkeypatch.setattr(build, "own_pieces", lambda rows: [])
     monkeypatch.setattr(build, "reached_only", lambda v, t, arrivals: (seen.extend(arrivals), (v, t))[1])
     monkeypatch.setattr(build, "mesh_navm", lambda *a: {})
     from tools.places.draft import rowcache

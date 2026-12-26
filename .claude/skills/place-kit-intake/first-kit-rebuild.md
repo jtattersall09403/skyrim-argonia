@@ -1,6 +1,6 @@
-# The first kit rebuilt whole
+# The first kit made whole for a place's first intake
 
-Only the first kit (`kits/blackwood`: Gideon and its forts) is ever rebuilt on our machine, and only for a place's first intake: it reads
+Only the first kit (`kits/blackwood`: Gideon and its forts) is ever made whole on our machine, and only for a place's first intake: it reads
 held things of the game's. Every later change is taken by [the intake](SKILL.md), After the kit changes.
 
 1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo) and read its
@@ -13,7 +13,7 @@ held things of the game's. Every later change is taken by [the intake](SKILL.md)
    package upgrade under a running Python breaks its standard library mid-run.
 3. Link `work/project` to the worktree whose records the kit reads.
 4. Run the steps by the commands of the kit's `docs/handover.md`, one at a time under `tooling/job_guard.sh`, each through the admission with no world (`python3
-   ~/.argonia/lib/heavy_lock/heavy_lock.py run --world none --declare <GB> -- ...`, so a world rebuild does not hold it); touch a done file of your own after each, so a rerun starts at the first step not done. On a fresh work folder the interiors step comes before review: review reads
+   ~/.argonia/lib/heavy_lock/heavy_lock.py run --world none --declare <GB> -- ...`); touch a done file of your own after each, so after an interruption you go on from the first step not done. On a fresh work folder the interiors step comes before review: review reads
    `survey/interiors.json`, which the interiors step writes. Measured on the build machine (4 cores):
 
    | Step | Minutes | Memory |

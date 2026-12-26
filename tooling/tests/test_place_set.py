@@ -7,11 +7,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import place_set as S  # noqa: E402
 
 
-def test_the_set_is_the_changed_places_plus_the_proving_two_for_shared_code(tmp_path):
+def test_the_set_is_the_changed_places_plus_the_proving_two_for_the_checks_code(tmp_path):
     for p in ("helstrom", "outpost-m6-m66", "jal-veesa", "proving-ground"):
         (tmp_path / "newworld/places" / p).mkdir(parents=True)
     assert S.needed(["newworld/places/jal-veesa/spaces/x/refs.jsonl"], tmp_path) == ["jal-veesa"]
-    assert S.needed(["tools/places/build.py"], tmp_path) == ["helstrom", "outpost-m6-m66"]
+    assert S.needed(["tools/places/build.py"], tmp_path) == []
+    assert S.needed(["tools/places/check.py"], tmp_path) == ["helstrom", "outpost-m6-m66"]
     assert S.needed(["tools/places/check.py", "newworld/places/jal-veesa/people.jsonl"], tmp_path) == \
         ["helstrom", "jal-veesa", "outpost-m6-m66"]
     assert S.needed(["tools/places/tests/test_x.py", "docs/x.md"], tmp_path) == []

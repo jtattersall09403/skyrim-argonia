@@ -1,10 +1,8 @@
-"""No thing of ours stands through the room it is in: `placing walled <place> [--rooms A,B] [--ease] [--again]`, read from the place files (`--ease`:
-each is moved the least way that clears it, FAR at most, what a shell made again asks of a room whose furniture stands; `--again`: the rooms still at
-fault are placed again at the next run).
+"""No thing of ours stands through the room it is in: `placing walled <place> [--rooms A,B] [--ease]`, read from the place files (`--ease`:
+each is moved the least way that clears it, FAR at most, what a shell made again asks of a room whose furniture stands).
 
 What the run asks of a pose (`space.Space.cuts`) is asked again of what is written: an edge of the thing's drawn triangles through a face of the room, or an
-edge of the room through the thing. A room placed by an older search, moved by hand or whose shell was made again is found by it, so that only that room is
-placed again. A thing lying on another is asked too. Bounds first: only the room's faces whose own boxes reach the thing's are looked at."""
+edge of the room through the thing. A room placed by an older search, moved by hand or whose shell was made again is found by it. A thing lying on another is asked too. Bounds first: only the room's faces whose own boxes reach the thing's are looked at."""
 from __future__ import annotations
 
 import json
@@ -25,7 +23,6 @@ FOOT = 0.04        # m over its lowest point a standing thing is let into what i
 HOOK = 0.12        # m of a hung thing's top
 EASE, FAR = 0.5, 2.0       # m: how far a thing is looked for a clear place by the centimetre, and by the hand beyond that
 CLEAR = 0.012      # m: as deep as a moved thing may still touch the wall, less than DEEP by which it is judged
-WALLED = "a thing stands through a wall"
 DEEP = 0.03        # m a thing reaches past the face: less is its back let into the plaster
 
 
@@ -180,17 +177,6 @@ def laden(rows: list, r: dict) -> list:
     return [q for q, p in zip(rows, at) if q is not r and q.get("layout") and (a[:2] < p[:2]).all() and (p[:2] < b[:2]).all() and a[2] + FOOT < p[2] < b[2] + 0.1]
 
 
-def send_back(place: str, rooms: list) -> None:
-    """These rooms are placed again at the next run, whatever they were laid by, and no other is."""
-    log = Path.home() / ".argonia/scratch/furnish" / place / "rooms.jsonl"
-    last = {r["room"]: r for r in map(json.loads, log.read_text().splitlines())} if log.exists() else {}
-    log.parent.mkdir(parents=True, exist_ok=True)
-    with log.open("a") as h:
-        for n in rooms:
-            if (last.get(n) or {}).get("verdict") != WALLED:
-                h.write(json.dumps(dict(last.get(n) or {}, room=n, stamp="-", verdict=WALLED)) + "\n")
-
-
 def main(argv: list) -> int:
     got = of_rooms(argv[0], argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None)
     bad = {n: w for n, w in got.items() if w}
@@ -200,8 +186,6 @@ def main(argv: list) -> int:
         bad = {n: w for n, w in got.items() if w}
     for n, w in bad.items():
         print("\n".join(f"{n} {q}" for q in w))
-    if "--again" in argv:
-        send_back(argv[0], list(bad))
     print(f"{argv[0]}: {sum(map(len, bad.values()))} things through a wall, in {len(bad)} of {len(got)} rooms placed: {','.join(bad)}")
     return 1 if bad else 0
 

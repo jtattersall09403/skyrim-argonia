@@ -8,7 +8,7 @@ description: A person of a place, any person (a child, an elder at home, a guard
 Step 7 of the place path ([place-system](../place-system/SKILL.md)), entered for every person of a place, whatever
 their kind: a worker, a child, an elder at home, a guard, a beggar, a bandit, a quest person. A person is made in the
 order below; each part is owned by one skill, and its check is the read-back that says it holds. This skill owns
-parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is done.
+parts 2, 7 and 8 itself; the draft gives placeholder names until part 1 is done.
 
 | # | Part | Skill and section | Tool | Check (read-back) |
 |---|---|---|---|---|
@@ -168,11 +168,12 @@ day and the late evening go by the kind of place, and the `people` stage sets bo
   spread over them by the person's hash; never a spot outside the footprint. The stage fails when a stop it
   writes stands outside the footprint or nearer a quest's hostile than the spacing rule, and prints how many
   people it set, kept as hand-set and left.
-- Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
+- Each choice is a stable hash of the person's id, so the same call gives the same people the same day. Guards keep
   their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
   is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
-  the person's row so the stage leaves it, all but its bedtime (below). Redo one place's days with
-  `python -m tools.places draft people <place>`.
+  the person's row so the stage leaves it, all but its bedtime (below). Somebody whose spot is to move, or who leaves the place, is changed by `python -m tools.places thing <place> move|remove person:<id>` (`place-change`,
+  One thing changed); somebody whose whole day is to change is given it by `draft people <place> --only <person>`, then their edit (`built edit <place>
+  person:<id>`). Nobody else's day moves with either.
 - Every person lives on one side of a gangway or boarding plank: a ship's people sleep, eat, work and wander
   aboard (its hold and decks), land people ashore; no routine stop and no wander radius reaches across the plank
   (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
@@ -253,7 +254,7 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      counter is between them and whoever comes, and the ground before it is open for 2 m. Outdoors this is not worked out
      by hand: `python -m tools.places.placing streets <place> <space> --people` turns a stall whose front looks into a
      wall and stands its holder behind it from the stall's real triangles (`place-interiors`, streets and spaces), whatever pitch it
-     has; run it again whenever a stall is laid, moved or changes hands. Only a stall the kit built with its back shut
+     has. Where one stall is laid, moved or changes hands, it is asked for that space and changes that stall's row and its holder's alone. Only a stall the kit built with its back shut
      (no body can walk in) is sold from in front, at its end, the seller's back to it;
    - reached a body wide from the door's arrival: `python -m tools.places reach <place> --from <the arrival> --to
      <spot> --space <room>` says yes with no strip under a body (a carried cave's rock is read by reach, never by eye);
@@ -297,8 +298,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      file's head (two clauses are two sentences, never a comma and "and"); `python -m tools.places.services_match
      <place>` fails an operator with no line or a line that breaks them. The operator of a
      place's stop lists back every place whose stop lists this one (the promise list's `route` rows, place-plan, Make
-     the promise list): drafting it is what builds each waiting route at both ends, the first end's build going stale
-     by itself and built again in the same update.
+     the promise list): when it is drafted, each waiting route is built at both ends: the new place's first make,
+     and at the standing end an edit of its operator (`built edit <place> person:<id> --why "the route to <place> opens"`), both in one landing.
      A rootworm ride is told as a journey: `TRAVEL["lines"]["rootworm"]` in `tools/places/build.py` holds its text
      (`journey`) and the camera shake's strength (`shake`); the rootworm's INFO then carries `Journey` (a message box),
      the three fade imods and `ShakeStrength`, and the one script shakes the camera, fades to black, shows the text and

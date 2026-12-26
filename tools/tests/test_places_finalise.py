@@ -145,7 +145,6 @@ def test_the_deploy_is_left_to_a_later_one_when_asked(repo, monkeypatch):
     from tools.places import finalise as fz
     r, _ = repo
     run = fz.Run(r, "fixture", "s1", deploy=False)
-    monkeypatch.setattr(fz, "world_moved", lambda *a: False)
     monkeypatch.setattr(fz, "verb_available", lambda *a: True)
     calls = []
     monkeypatch.setattr(fz.subprocess, "run", lambda cmd, **k: calls.append(cmd) or subprocess.CompletedProcess(cmd, 0, "", ""))
@@ -371,12 +370,12 @@ def test_a_save_naming_a_missing_note_is_refused():
         edits.check_save(save)
 
 
-def test_a_stale_world_stamp_makes_the_build_refresh_the_ground_first_and_deploy_last(tmp_path):
-    from tools.places import finalise as F
-    names = lambda moved: [n for n, _ in F.build_plan(tmp_path, "helstrom", moved)]
-    assert names(True) == ["extract", "ground-check", "seat", "build", "check", "navexport", "deploy"]
-    assert names(False) == ["seat", "build", "check", "navexport", "deploy"]
-    assert F.build_plan(tmp_path, "helstrom", True)[0][1][-2:] == ["--ground", "helstrom"]
+def test_a_save_is_made_as_an_edit_of_what_he_changed_and_a_place_never_made_is_made_once(tmp_path, monkeypatch):
+    from tools.places import built, finalise as F
+    monkeypatch.setattr(built, "record", lambda pid, places: {"parts": {}} if pid == "helstrom" else None)
+    plan = dict(F.build_plan(tmp_path, "helstrom", "the owner's edits"))
+    assert plan["build"][3:] == ["built", "edit", "helstrom", "--changed", "--why", "the owner's edits"] and list(plan)[-1] == "deploy"
+    assert dict(F.build_plan(tmp_path, "new", "w"))["build"][3:] == ["build", "new"]
 
 
 def test_drafting_sub_skills_are_passed_to_the_lessons_agent(tmp_path):

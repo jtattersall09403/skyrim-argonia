@@ -13,6 +13,14 @@ of it by code, and a room is right at its first placing. Nothing is placed by ha
 The command goes through its steps in order and keeps each under what it read. Where a step wants something of its author it stops, and its last
 line, `NEXT:`, is the one thing to do; do it and give the same command again. (`python` in these skills is `~/.argonia/venv/bin/python`, in the kit's checkout too.) It ends at a place whose rooms and streets are at Skyrim's figure.
 
+**What is furnished stays as it is furnished.** The command places the rooms and streets never placed before. In one that is furnished, a change is
+of the things asked about, and everything else in the room keeps its very place: write, change or take out their rows in its list, then
+`furnish <place> --rooms A --things a,b --write "<why>"` (`--spaces "<street>"` for a street). Each finds its free spot among all that stands; a thing that has
+none is told, and what stands is never moved for it. `<id>~` is what lies on a thing, without the thing. To move a thing is `thing <place> move` (`place-change`,
+One thing changed). A better tool, word or rule reaches what is placed from then on, and no room that stands. A whole room or street is laid anew only on the
+owner's ask for that very room, quoted: `--rooms A --again --write '... "<his words>" ...'`. Each run ends with the command that makes what it
+placed into what is built (`place-change`, Making the change into what is built).
+
 Step 9b of the place path ([place-system](../place-system/SKILL.md)). This skill owns the rooms, the
 [streets and spaces](references/streets-and-spaces.md) and the command. It relies on, and never repeats:
 
@@ -77,31 +85,35 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    without comes off. The same refusal in a second room is the tool's fault, cured in `tools/places/placing` with a test and proved in another room (agent
    `placing-tool`), never written round.
 
-   After any later change to a room, a door or a rule, `furnish <place> --rooms A --only move` finds and moves what is in the wrong; it is never looked for by hand.
+   After a later change to a room or its door, `furnish <place> --rooms A --only move` finds and moves what is in the wrong; it is never looked for by hand.
 5. **What follows** (`follow`): stock rows for each chest and loose thing, lamps to Skyrim's number, what would fall or hangs on nothing taken up (what a record or the stock speaks of is told, never taken), shelves with
    nothing on them, beds over a flame, a new bed given to whoever slept in one that is gone, things under water, the programme's gifts, and anything through a wall of its room
-   (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A row of the run's moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row in the list. What a hand *set* in the room stands ([what gives way](references/what-the-run-settles.md)).
+   (`placing walled`), whoever or whatever stood it there. Each fault is cured in the list, the record or the piece, and then `--rooms A --things <its row>`, that thing alone. A thing that a hand moved gets the same words in its list, so that both say one thing. What a hand *set* in the room stands ([what gives way](references/what-the-run-settles.md)).
 6. **The count** (`count`) measures the rooms again and states the place's `furnishing`: the share of its rooms at nine tenths of Skyrim's middle. A room under
    it is told what to add. A room at it is finished and is left alone.
 7. **The streets and spaces** (`ground`, `streets`, `view`): one list for the whole place, one run, one measure
    ([streets and spaces](references/streets-and-spaces.md)); the place's `dressing` is stated. A place no kit built says its spaces first, in its `yards.json`.
 8. **Check and commit** (`check`): `check_my_place` on what changed, and each builder's list pushed, as it was placed, to its city's branch of the kit's
-   repository, so that the next run starts from it. Commit by path the place's files, its stock, `newworld/sources/furnish/<place>` and its figures, together; land.
+   repository, where a later edit starts from it. Give the `built edit` the run printed, then commit by path the place's files, its record in `newworld/built`, its stock,
+   `newworld/sources/furnish/<place>` and its figures, together; land.
 9. **The sample, once, at the end** (`sample`, `read`): one room in eight and one street or space in eight, at least three of each, drawn by the place's name, a room
    from three views. One `inspector`, told only what kind of place it is, reads them tile by tile and writes each fault as a row. A fault seen there
    stands in rooms nobody looked at too: it becomes a check in code that runs over every room of every place, with its test, and is cured where it was
    made. Matters of taste are `left`, with the reason. There is no second sample and no round for taste.
 
 No still is taken before step 9, and none decides whether a room is done. While a run goes, no list, word table, goods table or code it reads is edited and the
-worktree is not rebased: the step then says `changed while it ran` and is run again.
+worktree is not rebased: the step then says `changed while it ran`, and the command is given once more.
 
 | Wanted | The call |
 |---|---|
-| some rooms alone | `furnish <place> --rooms A,B` (no sample) |
+| some rooms furnished for the first time | `furnish <place> --rooms A,B` (no sample) |
+| some streets or spaces dressed for the first time | `--spaces "<street>,<street>"` |
+| some things of a furnished room or street added, changed or taken out | `--rooms A --things a,b --write "<why>"`, `--spaces "<street>" --things a,b --write "<why>"` |
+| a furnished room or street laid anew whole, because the owner asked for that | the same with `--again` in place of `--things`, his words quoted in `--write` |
 | the rooms or the streets alone | `--part rooms`, `--part streets` |
 | the lists read, and nothing placed yet | `--only targets`, then `--only lists` till it passes |
 | to see what would come out, nothing written | `--dry` |
-| one step again | `--step <step>` and what follows it; `--only <step>` that one |
+| one step by itself | `--step <step>` and what follows it; `--only <step>` that one |
 | a thing nobody can use, or that blocks a door or cuts into another, moved to the nearest free place | `--rooms A --only move` |
 | why a room is short: what it wants, each row left out and the reason | `--why --rooms A,B` |
 | where a piece can stand with the whole list in the room, as `put`s to write | `--spot "<piece>" --rooms A`; for anything at all, `--spot free` |

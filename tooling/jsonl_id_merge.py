@@ -76,6 +76,12 @@ def main(argv):
     if "docs/place-progress/" in name:      # a place's stated items: each the one stated later, a side that said nothing new giving way (ledgers.join_items)
         Path(A).write_text(json.dumps(ledgers.join_items(_obj(A), _obj(B), _obj(O)), indent=1) + "\n", encoding="utf-8")
         return 0
+    if "newworld/built/models/" in name or "newworld/built/exports/" in name:      # the built kit models and the last exports taken: a thing each, as
+        # tools/places/built.py and kit_last.py write them; main's where both moved one
+        top = "models" if "/models/" in name else "last"
+        got, _ = merge_object(*(_obj(p).get(top) or {} for p in (O, A, B)))
+        Path(A).write_text(f'{{"{top}": {{\n' + ",\n".join(f" {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(got.items())) + "\n}}\n", encoding="utf-8")
+        return 0
     if name.endswith(".json"):
         out, clash = merge_object(_obj(O), _obj(A), _obj(B))
         Path(A).write_text(json.dumps(out, sort_keys=True) + "\n", encoding="utf-8")

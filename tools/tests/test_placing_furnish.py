@@ -120,53 +120,6 @@ def test_goods_name_only_roles_and_amounts_there_are():
     assert all(set(a) == {"fill", "table", "least", "cover", "most", "metre"} for a in g["amounts"].values())
 
 
-def test_a_room_is_done_again_only_when_what_it_follows_from_changed(tmp_path):
-    a, b = tmp_path / "A", tmp_path / "B"
-    for f in (a, b):
-        f.mkdir()
-        (f / "furnish.json").write_text("{}")
-    last = {"A": dict(stamp=rooms.stamp(a), verdict="clear"), "B": dict(stamp=rooms.stamp(b), verdict="to mend")}
-    assert rooms.due([a, b], last) == [b]                # a room sent back is tried again
-    (a / "furnish.json").write_text("[]")
-    assert rooms.due([a, b], last) == [a, b]
-    last = {n: dict(last[n], stamp=rooms.stamp(tmp_path / n).split(".")[0] + ".older", verdict="clear") for n in last}
-    assert rooms.due([a, b], last) == [a, b] and rooms.due([a, b], last, keep=True) == []      # a cure of the code leaves what is placed
-
-
-def test_a_room_nothing_changed_for_is_passed_over_whatever_is_asked(tmp_path, monkeypatch):
-    src, base = tmp_path / "src", tmp_path / "base"
-    for n in "AB":
-        (src / n).mkdir(parents=True)
-        (base / n).mkdir(parents=True)
-        (src / n / "furnish.json").write_text("{}")
-        (base / n / "taken.json").write_text("{}")
-    around, now = {"A": "1", "B": "1"}, {"A": ["a", "b", "c"], "B": ["d"]}
-    monkeypatch.setattr(rooms.roomkey, "round_about", lambda _p, f: around[f.name])
-    monkeypatch.setattr(rooms.roomkey, "laid", lambda _p, n: now[n])
-    monkeypatch.setattr(rooms.gives, "of", lambda *_: [])
-    folders = [src / "A", src / "B"]
-    last = {n: dict(stamp=rooms.stamp(src / n, "town"), verdict=v, written=False) for n, v in (("A", "clear"), ("B", "to mend"))}
-
-    def names(**k):
-        return [f.name for f in rooms.due(folders, last, place="town", base=base, **k)]
-    assert names() == names(again=True) == names(keep=True) == names(again=True, keep=True) == []
-    around["A"] = "2"                                   # its shell, its people or the code changed
-    assert names() == names(again=True, keep=True) == ["A"] and names(keep=True) == []
-    around["A"] = "1"
-    (base / "A" / "laid.json").write_text('["a", "b", "z"]')
-    assert names() == ["A"]                             # its strokes were made against other rows than stand there
-    last["A"]["written"] = True
-    assert names() == []                                # a hand moved one since: left as it put it
-    now["A"] = []
-    assert names() == ["A"]                             # written into another checkout, not this one
-    now["A"], last["A"]["stamp"] = ["a", "b", "z"], last["A"]["stamp"].rpartition(".")[0]
-    assert names() == []                                # placed before the rest was told: good for what its stamp says
-    last["B"]["verdict"] = "broke"
-    assert names() == ["B"]
-    (base / "A" / "taken.json").unlink()
-    assert names() == ["A", "B"]
-
-
 def test_a_caption_says_what_the_picture_shows_and_no_more():
     seen = [rooms.counted(dict(shown=["bed", "table", "table~0.0.1", "goods.2"]), ["table~0.0.1", "goods.2", "goods.3"])]
     title, note = rooms.caption("gideon", dict(title="The guide's lodge"), "Lodge1", seen)
@@ -663,50 +616,6 @@ def test_a_front_room_never_shows_what_its_owner_hides(monkeypatch):
     room = N(record={}, things={}, parts={"desk-top": dict(size=[1.5, 0.7], extent=[1.5, 0.7, 0.8])})
     F.goods(dict(kind="home", hidden={roll}, things=[dict(id="p", role="goods", put={"on": "desk-top"}, goods="papers", amount="full", why="papers, a scroll and a roll of paper")]), room, {})
     assert asked["desk-top"] and roll not in [b for b, _ in asked["desk-top"]]
-
-
-def test_a_rooms_key_reads_what_lays_rooms_and_nothing_of_the_streets(monkeypatch, tmp_path):
-    from tools.places.placing import roomkey, rooms
-    got = roomkey.laid_by()
-    assert {"body.py", "run.py", "solver.py", "walls.py", "fast.py", "validate.py", "sets.json", *rooms.CODE} <= set(got)
-    assert not {"outdoors.py", "growth.py", "streets.py", "street_life.py", "draw.py", "picture.py", "sets_outdoors.json"} & set(got)
-    for n, said in (("furnish.py", "from . import a, b\nHERE / 'x.json'\n"), ("a.py", "    from .c import q\n"), ("b.py", ""), ("c.py", ""), ("x.json", ""), ("new.py", ""), ("growth.py", "")):
-        (tmp_path / n).write_text(said)
-    monkeypatch.setattr(roomkey, "HERE", tmp_path)
-    assert roomkey.laid_by() == ["a.py", "b.py", "c.py", "furnish.py", "x.json"]
-
-
-def test_a_file_that_answers_as_before_moves_no_rooms_key(monkeypatch):
-    from tools.places.placing import roomkey, rooms
-    was, said = roomkey._code.__wrapped__(), rooms._code
-    monkeypatch.setattr(rooms, "_code", lambda f: said(f) + (b"\nQ = 1\n" if f.name == "body.py" else b""))
-    assert roomkey._code.__wrapped__() != was
-
-
-def test_code_said_to_lay_the_same_rooms_answers_as_mains_does(monkeypatch, tmp_path):
-    import subprocess
-
-    from tools.places.placing import roomkey
-    here = tmp_path / "places/placing"
-    here.mkdir(parents=True)
-
-    def git(*a):
-        return subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, text=True).stdout.strip()
-    (here / "furnish.py").write_text("from . import a, b\n")
-    (here / "a.py").write_text("A = 1\n")
-    (here / "b.py").write_text("B = 1\n")
-    (here / "as_before.json").write_text("{}")
-    git("init", "-q")
-    git("add", ".")
-    git("commit", "-qm", "main", "--no-verify")
-    git("update-ref", "refs/remotes/origin/main", "HEAD")
-    was = git("rev-parse", "HEAD:places/placing/a.py")
-    (here / "a.py").write_text("A = 1  # sooner\n")
-    (here / "b.py").write_text("B = 2\n")
-    monkeypatch.setattr(roomkey, "HERE", here)
-    monkeypatch.setattr(roomkey, "BESIDE", ())
-    assert roomkey.same_rooms(["a.py"]) == 0 and roomkey.same_rooms(["gone.py"]) == 1
-    assert json.loads((here / "as_before.json").read_text()) == {"a.py": [git("hash-object", str(here / "a.py")), was]}
 
 
 def test_the_rim_of_a_boiling_pan_is_no_shelf():

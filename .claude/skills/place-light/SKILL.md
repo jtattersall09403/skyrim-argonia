@@ -48,9 +48,8 @@ plan's reason is written in the plan, none unaccounted.
   mushroom its makers placed three times or more and never lit (a plain one, not a glowing one). Whatever `look place`
   adds, read its light row in the output: a light on a thing that does not glow in the game is deleted at once.
   A new source plugin is measured again (`ArgoniaPlacesBuild lightpairs`, then `python -m tools.places.light_pairs`)
-  before its things are added. A regeneration keeps the committed row of every base a place already sets and lists
-  each it kept with the row it would have become; change one only by editing its row after looking at the places that
-  set it, so no place's light changes unseen.
+  before its things are added. That adds the rows of its own bases: the row of a base a place already sets stays, and the measure
+  lists each with what it now reads. Change one by editing its row, after looking at the places that set it.
 - A sconce, torch holder, shelf, sign or banner hangs on a wall: in the studio Hang on a wall and a tap on the face
   (or tap a wall when adding one) puts its back on the wall's real face, turned to face out, seated on that wall.
 - Every glow has a fixture in view and every fixture glows: a lit shell, a white streak on a post or a glow at a

@@ -144,13 +144,15 @@ def bundle_bytes(cfg: Config, bundle_id: str) -> int:
 async def fresh_draft(app: web.Application, pid: str) -> str | None:
     """Rebuild draft.<pid> when its key is stale (off the event loop; concurrent callers wait on one build).
     Returns an error message, or None."""
-    from tools.places import draft_bundle
+    from tools.places import draft_bundle, extract
     cfg: Config = app["cfg"]
     if not (cfg.places / pid / "spaces").exists():
         return None
     loop = asyncio.get_running_loop()
     async with app["draft_locks"].setdefault(pid, asyncio.Lock()):
         try:
+            if cfg.level:      # the service's own tree: the ground as the world is now
+                await loop.run_in_executor(None, extract.fresh, pid)
             await loop.run_in_executor(None, draft_bundle.build, pid, cfg.places, cfg.out / "bundles")
         except Exception as e:  # a half-written redraft: show the last good bundle and say why
             print(f"draft bundle {pid}: {e!r}", flush=True)

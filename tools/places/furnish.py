@@ -1,10 +1,17 @@
 """python -m tools.places furnish <place>: a place's rooms and streets furnished and dressed, resumed where it stopped.
 
-    python -m tools.places furnish <place> [--from <the builder's folder of room folders>] [--rooms A,B] [--part rooms|streets]
+    python -m tools.places furnish <place> [--from <the builder's folder of room folders>] [--part rooms|streets]          what was never furnished yet
+    python -m tools.places furnish <place> --rooms A | --spaces "<street>" --things a,b --write "<why>"                    those rows of its list, and nothing else of it
+    python -m tools.places furnish <place> --rooms A,B | --spaces "<street>,<street>" --again --write '... "<his words>" ...'      the whole of it anew, which he asked for
                                    [--write "<why>"] [--dry] [--step <step> | --only <step> | --why | --fill | --spot <piece>] [--by "<agent>"]
 
+A room or street once furnished stays as it is. A call that says no names works on those never furnished. One that stands is changed by the
+thing: write, change or take out the rows of its list, and say them in `--things`; those alone are placed, with what they carry, among all the
+rest, which keeps every byte. A thing that only moves is `thing <place> move`. `--again` lays a whole room or street anew, and runs only
+on his ask for that very room or street, his words quoted in `--write`.
+
 `--why` says why each room is under its mark, from its last run. `--fill` brings each written list that is short to its count: the rows the run refused go
-out, and stores, stands and hangings of that household's trade and kind come in on free wall. The steps, each kept under what it reads, so a second call does only what a change made stale. A step that wants something of its author stops
+out, and stores, stands and hangings of that household's trade and kind come in on free wall. The steps, each kept under what it reads, so a second call goes on from where the first stopped. A step that wants something of its author stops
 the call and its last line says the one thing to do; the same call then goes on from there:
 
     targets   each room measured, and what Skyrim's rooms of its kind hold on so much floor and wall, into newworld/sources/furnish/<place>/targets.json
@@ -296,10 +303,10 @@ def do_lists(a) -> int:
         return said("lists", bad)
     if is_kit(place) and not a.src and (built := [r for r in a.own if any(q.get("kit") for q in rows_of(spaces(place) / r / "refs.jsonl"))]):
         return said("lists", f"{len(built)} rooms were built by the city's kit: give its folder of room folders, --from <kit checkout>/cities/<city>/.../rooms")
-    want = [r for r in a.kit + a.own if goals[r]["under"] or (list_of(place, r, a.src).exists() and r in a.own)]
+    want = [r for r in a.kit + a.own if r in a.open and (goals[r]["under"] or list_of(place, r, a.src).exists() and r in a.own)]
     briefs = {r: brief(place, r, goals[r], a.src, a.home) for r in want}
     unwritten = [r for r in want if not list_of(place, r, a.src).exists()]
-    print(f"{place}: {len(a.kit + a.own)} rooms, {len(want)} to furnish, {len(unwritten)} with no list yet; a brief for each in {a.home / 'briefs'}")
+    print(f"{place}: {len(a.kit + a.own)} rooms, {len(a.kit + a.own) - len(a.open)} furnished and left as they are, {len(want)} to furnish, {len(unwritten)} with no list yet; a brief for each in {a.home / 'briefs'}")
     if unwritten:
         return said("lists", f"write {len(unwritten)} lists, each from its brief, all before the first is placed: {', '.join(unwritten)}")
     kit = [r for r in want if r in a.kit]
@@ -337,10 +344,8 @@ def filled_by_us(a, rooms: list) -> None:
 
 
 def due(a) -> tuple[list, list]:
-    """The rooms the run is asked for: those short of the mark, and those whose list changed since they were placed here (rooms.py passes over the rest)."""
-    log = Path.home() / ".argonia/scratch/furnish" / a.place / "rooms.jsonl"
-    goals, ran = targets_of(a.place), {r["room"] for r in rows_of(log)}
-    asked = [r for r in a.kit + a.own if list_of(a.place, r, a.src).exists() and (goals.get(r, {}).get("under", True) or r in ran)]
+    """The rooms the run is asked for that have a list (rooms.py passes over one whose list is as it was placed)."""
+    asked = [r for r in a.kit + a.own if r in a.open and list_of(a.place, r, a.src).exists()]
     return [r for r in asked if r in a.kit], [r for r in asked if r in a.own]
 
 
@@ -359,20 +364,21 @@ def its_own(place: str, rooms: list, src=None) -> list:
 
 def do_place(a) -> int:
     kit, own = due(a)
-    rc, why = 0, [] if a.dry else ["--write", a.write or f"{a.place} furnished to Skyrim's amounts and kinds"]
+    rc, why = 0, [*(["--again"] if a.again else []), *([] if a.dry else ["--write", a.write or f"{a.place} furnished to Skyrim's amounts and kinds"])]
+    why += ["--things", a.things] if a.things else ["--first", ",".join(a.first)] if a.first else []
     if kit:
-        rc |= tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
-        if not a.dry and (more := its_own(a.place, kit, a.src)):
+        rc |= tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), *why)
+        if not a.things and not a.dry and (more := its_own(a.place, kit, a.src)):
             print(f"{', '.join(more)}: what must stand is given room, what is short is filled, and each is placed once more in this run. THEIR LISTS ARE CHANGED: read one again before writing in it", flush=True)
             from tools.places.placing import topup
             topup.main(a.place, Path(a.src), more)
             filled_by_us(a, more)
-            rc = tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", "--as-written", *why)
+            rc = tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--as-written", *(w for w in why if w != "--again"))
     if own:
-        rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), "--keep", *why)
+        rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), *why)
     if rc:
         return said("place", "`--why` says what each room wants; write what it is known by, `--fill` for the rest, and give the command again; "
-                             "a refusal that comes in a second room is the tool's own: cure it in tools/places/placing with a test")
+                             "a refusal that comes in a second room is the tool's own: cure it in tools/places/placing with a test, and give the call again")
     return 0
 
 
@@ -490,28 +496,30 @@ def stocked(a) -> int:
 
 
 def do_move(a) -> int:
-    if tool("tools.places.placing", "moved", a.place, *(["--rooms", a.rooms] if a.rooms else [])):
+    if a.open and tool("tools.places.placing", "moved", a.place, "--rooms", ",".join(a.open)):
         return said("move", "each thing told above has no free place near its own: give it another wall in its room's list, or take it out of the list")
     return 0
 
 
 def do_follow(a) -> int:
-    bad, up = [], [] if a.rooms else ["--take-up"]
-    tool("tools.places.placing", "lamps", a.place, "--write", "no more lamps on a spot than Skyrim's rooms have")
+    if not a.open:
+        return 0
+    bad, only = [], ["--rooms", ",".join(a.open)]
+    tool("tools.places.placing", "lamps", a.place, *only, "--write", "no more lamps on a spot than Skyrim's rooms have")
     for v, of in (("borne", "things that would fall"), ("hangs", "things that hang on nothing")):
-        if tool("tools.places.placing", v, a.place, *up, *(["--rooms", a.rooms] if a.rooms else [])):
+        if tool("tools.places.placing", v, a.place, *only):
             bad.append(of)
     if stocked(a):         # after the last thing is taken up, so that no row is left for one that is gone
         bad.append("the stock rules' breaks")
     if tool("tools.places", "serves", a.place, "--owed"):
         bad.append("the programme's faults")
-    if tool("tools.places.placing", "walled", a.place, *(["--rooms", a.rooms] if a.rooms else []), *([] if a.dry else ["--again"])):
-        bad.append("things through a wall (their rooms are placed again when the command is next given: `--step place`)")
+    if tool("tools.places.placing", "walled", a.place, *only):
+        bad.append("things through a wall (`--rooms <room> --things <the row of its list>` places each anew, `thing <place> move` takes it aside)")
     for line in [] if a.dry else beds_given(a.place):
         print(f"  {line}")
     if not a.dry:           # the tables every later check reads are made from what was just written
         tool("tools.newworld.refresh")
-    for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.kit + a.own)}.items():
+    for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.open)}.items():
         for line in got:
             print(f"  {what}: {line}")
         bad.append(what)
@@ -551,7 +559,7 @@ def do_count(a) -> int:
     if under:
         tool("tools.places.placing", "why", a.place, *under)
     print(f"{a.place}: {ok} rooms at the figure, {len(under)} of those asked for under it")
-    return said("count", f"add to the lists of {', '.join(under)} all that is told above, in one go") if under else 0
+    return said("count", f"add to the lists of {', '.join(under)} all that is told above, in one go, then ask for them: `--rooms {','.join(under)}`") if under else 0
 
 
 # ---- the streets and spaces ---------------------------------------------------------------------------------------------
@@ -627,6 +635,14 @@ def do_ground(a) -> int:
     return 0
 
 
+def spaces_listed(place: str) -> list:
+    """The streets and spaces of the place's outdoor list, by name."""
+    f = ROOT / "newworld/places" / place / "outdoors.json"
+    if not f.exists():
+        return []
+    return [r.get("space") or "/".join(r.get("zones") or ["?"]) for r in json.loads(f.read_text()).get("spaces") or [] if not r.get("bare")]
+
+
 def ops_of(place: str) -> Path:
     return ROOT / "out/places/outdoors" / place / "ops.json"
 
@@ -654,19 +670,26 @@ def still_to_do(strokes: list, stands: dict) -> list:
 
 
 def do_streets(a) -> int:
-    if tool("tools.places.placing", "streets", a.place, *([] if a.dry else ["--people"])):
+    how = ["--things", a.things] if a.things else ["--again", "--why", a.write] if a.again else ["--first", ",".join(a.first_spaces)] if a.first_spaces else []
+    if tool("tools.places.placing", "streets", a.place, *(a.spaces or a.first_spaces), *how, *([] if a.dry else ["--people"])):
         return said("streets", "each space not clear says why in its log.txt; ground no row holds wants a row; `streets <place> <space> --ground` draws where a thing may stand")
     if a.dry:
         return 0
-    strokes = [json.loads((d / "ops.json").read_text()) for d in sorted(ops_of(a.place).parent.iterdir()) if (d / "key").exists() and (d / "ops.json").exists()]
+    from tools.places.placing.streets import slug
+    ran = ops_of(a.place).parent
+    strokes = [json.loads((ran / slug(k) / "ops.json").read_text()) for k in json.loads((ran / "summary.json").read_text())["spaces"]]       # those this run placed: no other street is written
+    if not strokes:
+        return 0
     from tools.places.look import verbs
     stands = {r["id"]: r for r in rows_of(ROOT / "newworld/places" / a.place / "spaces/exterior/refs.jsonl")}
     from tools.places.placing import thrift
-    strokes = thrift.sown(a.place, strokes, stands, ops_of(a.place).parent / "thrift.json", print)           # a street is planted at Skyrim's cost, never cut to it later
+    if not a.things:
+        strokes = thrift.sown(a.place, strokes, stands, ops_of(a.place).parent / "thrift.json", print)       # a street is planted at Skyrim's cost, never cut to it later
     for part in saves_of([t for s in strokes if (t := still_to_do(s, stands))]):
         got = verbs.write_agent_save(a.place, part, a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
         print(f"written: {got['ops']} strokes, {got['save']}")
-    if tool("tools.places", "draft", "bare", a.place, "--only", "goods,paving"):           # what was set down in the grass gets a trodden patch: no reed through a cask's lid
+    new = sorted({t["ref"]["id"] for s in strokes for t in s if t["op"] == "ref.add"})
+    if new and tool("tools.places", "draft", "bare", a.place, "--only", ",".join(["goods", "paving", *new])):           # what was set down in the grass gets a trodden patch: no reed through a cask's lid
         return said("streets", "the ground under the goods was not bared: its reason is told above")
     if tool("tools.places.rest", a.place, "--space", "exterior", "--set"):
         return said("streets", "a thing told above still stands on an edge: turn it in its list, or lean it where a wall is")
@@ -786,18 +809,40 @@ def do_read(a) -> int:
 
 # ---- what each step reads -------------------------------------------------------------------------------------------------
 
+def opened(home: Path, named: list, every: list, stand: set, kind: str) -> list:
+    """The rooms (or streets) this call works on: those asked for by name, or with none said those never furnished and those an earlier
+    call began on and did not end (`<home>/open.json`), so that the same call given again goes on with them."""
+    f = home / "open.json"
+    half = json.loads(f.read_text()).get(kind) or [] if f.exists() else []
+    return list(named) or [r for r in every if r not in stand or r in half]
+
+
+def began(home: Path, rooms: list, spaces: list, ended: bool = False) -> None:
+    """The rooms and streets this call furnishes for the first time, added to (or once it has ended, taken from) those earlier calls began on."""
+    f = home / "open.json"
+    was = json.loads(f.read_text()) if f.exists() else {}
+    now = {k: sorted(set(was.get(k) or []) - set(v) if ended else {*(was.get(k) or []), *v}) for k, v in (("rooms", rooms), ("spaces", spaces))}
+    home.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(now))
+
+
+def laid_now(a) -> set:
+    """The ids of what an edit of the things named put down or took out."""
+    from tools.places.placing import asked
+    from tools.places.placing.streets import slug
+    return asked.laid(Path.home() / ".argonia/scratch/furnish" / a.place, a.open if a.rooms else []) | asked.laid(ops_of(a.place).parent, [slug(q) for q in a.open_spaces] if a.spaces else [])
+
+
 def reads(a, step: str) -> dict:
     """What a step stands on. A list or a place file that moves while its step runs is told, and the step is not kept (finish.chain)."""
     place, rooms = a.place, a.kit + a.own
     # the steps before `place` and it alone read the lists; what comes after reads the files they came to
-    got = {"asked": json.dumps([rooms, a.dry, str(a.src)])}
+    got = {"asked": json.dumps([rooms, a.open, a.open_spaces, a.dry, str(a.src), a.things, a.write if a.things or a.again else ""])}
     if step in ("targets", "move", "follow", "count"):
         got |= {f"room {r}": room_key(place, r) for r in rooms}
     if step in ("lists", "place"):
         got |= {f"{F.BY_HAND}list {r}": F._sha(f) for r in rooms if (f := list_of(place, r, a.src)).exists()}
         got |= {f"kind and size of {r}": json.dumps({k: v for k, v in d.items() if k not in ("rows", "under", "floor_bare", "wall_used", "holds")}) for r, d in targets_of(place).items() if r in rooms}
-    if step in ("place", "streets"):
-        got[f"{F.BY_HAND}placing code"] = F.code("tools.places.placing.rooms" if step == "place" else "tools.places.placing.streets", a.home)
     if step == "follow":
         got |= F._files([ROOT / "newworld/places" / place / "people.jsonl", ROOT / "newworld/sources/stock/places" / f"{place}.json", ROOT / "newworld/sources/programmes" / f"{place}.json"])
     if step in ("ground", "streets", "view"):
@@ -820,8 +865,12 @@ def steps_of(a) -> list:
         part = [s for s in part if s not in STREETS]        # its streets are its source's, dressed as references/streets-and-spaces.md says
     if a.dry:
         part = [s for s in part if s not in ("move", "follow", "check", "sample", "read")]
+    elif a.things:          # a thing changed asks nothing more of its room than that it stands
+        part = ["streets" if a.spaces else "place", "check"]
+    elif a.spaces and not a.rooms:
+        part = [s for s in part if s in STREETS or s == "check"]
     elif a.rooms:
-        part = [s for s in part if s not in ("sample", "read") and (a.part or s not in STREETS)]     # the sample is the whole place's, at its end; a room changed asks nothing of the streets
+        part = [s for s in part if s not in ("sample", "read") and (a.part or a.spaces or s not in STREETS)]     # the sample is the whole place's, at its end; a room changed asks nothing of the streets
     me = [sys.executable, "-m", "tools.places", "furnish", *a.argv, "--do"]
     return [F.Step(s, [*me, s] if s in part else None, lambda s=s: reads(a, s), heavy=False) for s in STEPS]
 
@@ -831,6 +880,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("place")
     ap.add_argument("--from", dest="given", metavar="FOLDER", help="the kit's folder of room folders; remembered")
     ap.add_argument("--rooms", metavar="A,B", help="those rooms alone")
+    ap.add_argument("--spaces", metavar="A,B", help="those streets and spaces alone, by their names in outdoors.json")
+    ap.add_argument("--things", metavar="A,B", help="the rows of the list that were written, changed or taken out: only they are placed, among all that stands")
+    ap.add_argument("--again", action="store_true", help="the rooms or spaces asked for laid whole anew: only on his ask, quoted in --write")
     ap.add_argument("--part", choices=("rooms", "streets"), help="that half alone")
     ap.add_argument("--write", metavar="WHY", help="the reason kept with what is written")
     ap.add_argument("--dry", action="store_true", help="worked out and measured, nothing of the place written")
@@ -852,6 +904,20 @@ def main(argv: list[str]) -> int:
     if a.src and not a.src.is_dir():
         ap.error(f"no folder {a.src}: give --from again")
     a.kit, a.own = rooms_of(a.place, a.rooms, a.src)
+    a.spaces = [q.strip() for q in (a.spaces or "").split(",") if q.strip()]
+    if a.again and not (a.rooms or a.spaces):
+        ap.error("--again is for the rooms or spaces asked for by name: --rooms A,B or --spaces A,B")
+    from tools.places.placing import asked
+    if a.things and not (a.rooms or a.spaces) or a.things and a.rooms and a.spaces:
+        ap.error("--things goes with --rooms or with --spaces")
+    a.open = opened(a.home, a.rooms.split(",") if a.rooms else [], [] if a.spaces else a.kit + a.own, asked.furnished(a.place), "rooms")
+    a.open_spaces = opened(a.home, a.spaces, [] if a.rooms else spaces_listed(a.place), asked.dressed(a.place), "spaces")
+    half = json.loads((a.home / "open.json").read_text()) if (a.home / "open.json").exists() else {}
+    a.first = [r for r in a.open if r not in asked.furnished(a.place) or r in (half.get("rooms") or [])]
+    a.first_spaces = [r for r in a.open_spaces if r not in asked.dressed(a.place) or r in (half.get("spaces") or [])]
+    if (a.rooms or a.spaces) and a.only in (None, "place", "streets") and not (a.things or a.dry or a.why or a.fill or a.spot or asked.his_ask(a.write)):
+        if stands := [r for r in [*(a.open if a.rooms else []), *(a.open_spaces if a.spaces else [])] if r not in a.first + a.first_spaces]:
+            ap.error(f"{', '.join(stands)}: furnished already, and {asked.NOT_HIS}")
     a.argv = [q for n, q in enumerate(argv) if q not in ("--step", "--only") and (n == 0 or argv[n - 1] not in ("--step", "--only"))]
     if a.why:
         from tools.places.placing import enough
@@ -863,9 +929,18 @@ def main(argv: list[str]) -> int:
         from tools.places.placing import topup
         return topup.spot(a.place, a.src, a.kit, a.spot) if a.spot else topup.main(a.place, a.src, a.kit)
     if a.do:
-        return globals()[f"do_{a.do}"](a)
+        with contextlib.nullcontext() if a.dry else asked.alone(a.place, a.open, a.open_spaces, ids=(lambda: laid_now(a)) if a.things else None):
+            return globals()[f"do_{a.do}"](a)
     with F.alone(a.home):
-        return F.chain(a.place, steps_of(a), a.home / ("dry" if a.dry else "steps"), lambda names: contextlib.nullcontext(), a.step, a.only, verb="furnish")
+        if not a.dry:           # what this call works on is remembered until it ends, so that a room half done is not taken for a furnished one
+            began(a.home, a.first, a.first_spaces)
+        first = a.step or ("place" if (a.again or a.things) and a.rooms else "streets" if a.again or a.things else None)       # asked for, so done
+        rc = F.chain(a.place, steps_of(a), a.home / ("dry" if a.dry else "steps"), lambda names: contextlib.nullcontext(), None if a.only else first, a.only, verb="furnish")
+        if not rc and not a.dry and not a.only:
+            began(a.home, a.first, a.first_spaces, ended=True)
+            if a.open or a.open_spaces:
+                print(f'the files are as asked; what is built of them is edited by: python -m tools.places built edit {a.place} --changed --why "<why>"')
+        return rc
 
 
 if __name__ == "__main__":

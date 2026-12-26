@@ -373,7 +373,7 @@ keeps the owner's name. `draft check` fails a room with no name or a leftover na
 identities, two rooms with one name.
 
 Seating is data, never baked: `pos[2]` is what the last seating wrote, and `python -m tools.places seat` rewrites
-it from `seat` and the ground bundle. A ground rebuild is followed by `seat`, `build`, nothing else.
+it from `seat` and the ground bundle. The ground under a built place never moves; its own land patch is an edit of the cells it covers (`built edit <place> ground`).
 
 ### Variant drafts: `newworld/places/<place_id>@<variant>/`
 
@@ -670,6 +670,8 @@ An op: `{n, at, op, space, call: "fault"|"taste", note_group?, stroke?, ...paylo
 
 - `land.patch` heights are the patch's `dz` at that vertex, as `land.jsonl` holds it (0 is the world's own ground).
 - `quest.*` ops are `person.*`'s rules over `quests.jsonl` (keyed by `id`).
+- **Paint ground** is how the owner makes a `paint.add`: a texture from the palette (pictures and plain names, the most used here first) and a brush (soft
+  round, hard round, scatter, eraser) with its size, softness and strength, pen pressure widening and strengthening the mark; one op a stroke.
 - `unit.move` applies each member as a `ref.move` (its `door`, when given, set as given rather than shifted), then
   each person, quest, walking-zone and street row as a `person.edit`, `quest.edit`, `walk.edit` and `path.edit`; a door whose arrival changes moves the landing
   (`to_pos`) of every door leading to it by as much, so a move and its inverse give it back exactly (a plain
@@ -2046,7 +2048,7 @@ reason in the ledger, a copied room's as a `removed` row). A whole draft runs `p
 rows and fields it owns. After a stage runs the tool checks that; if the stage wrote anything else, the tool
 restores the files and fails. A row a
 finalised save under `edits/` touched is kept as it stands. The run prints `{file: {changed, added, removed}}`. The
-whole `draft <place_id>` refuses a place with finalised saves unless `--force "<why>"` is given.
+whole `draft <place_id>` refuses a built place, and one with finalised saves, unless `--force` quotes the owner's ask for it.
 `draft check <place_id>` runs this same check (the build into `out/places/draft_check/<place_id>/`, the place alone, then these functions on
 that plugin), so a draft that passes it passes `check` on the build; it also mends every street again on that
 built mesh and fails if a stretch is re-laid (the streets are settled).
@@ -2076,9 +2078,9 @@ about 70 s. Two costs remain, each a known next step:
    stock tables (Stock: Finalise). Nothing is committed yet: the files stand in the tree the studio serves. The
    applied files are kept as `after.json` before they are written, so a run stopped while writing writes the same
    files again. His save replays over the agent's answers already in the draft by the replay rule (Agent answers, below).
-2. **Build**: against the current world: `worldparts` decides whether the world moved under the place; if so the
-   ground is taken again (`extract --ground`, `ground-check`); then seat, build, check, navexport, and the place layer
-   onto the New World card (`infra/gpu-box/places_deploy.sh`, which waits out a live stream; `--no-deploy` leaves it
+2. **Build**: the ground under the place is read again where an edit of the world changed it (`extract.fresh`); what he placed is seated;
+   the plants come back where a structure he moved stood and are cleared where it stands (`thing <place> follow`); his changes are made into what
+   is built, and nothing else of the place is (`built edit --changed`); then check, navexport, and the place layer onto the New World card (`infra/gpu-box/places_deploy.sh`, which waits out a live stream; `--no-deploy` leaves it
    to a later deploy); `finalise --plan` prints the order. A failed build or check does not undo the record and
    skips the deploy; the report says what failed and what it means.
 3. **Commit**: one commit of what record and build wrote (the place files, the save, the sources and tables) and of

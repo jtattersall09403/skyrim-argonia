@@ -266,14 +266,14 @@ def _touches_cached(row: dict, cache: dict) -> set:
     return cache[id(row)]
 
 
-def fit(rows: list[dict], judge, grassless_keys: set, street: str, log=print) -> int:
+def fit(rows: list[dict], judge, grassless_keys: set, street: str, log=print, of: set | None = None) -> int:
     """Keep every quadrant within what the build can carry: while the build's own rule (judge) cannot keep a painted
     texture in a quadrant, the texture fewest of this stage's rows alone lay there is given up, all those rows together:
     they take a grassless texture the quadrant must carry anyway (one it lost, one another row paints there, the
     world's own), else another of this stage's own there, else the street texture. So the stage's twins never push a
     hand's paint out of a quadrant, the neighbours' among it (judge.around).
     -> how many rows changed."""
-    mine = [r for r in rows if r.get("stage") == STAGE and r.get("by") == "agent"]
+    mine = [r for r in rows if r.get("stage") == STAGE and r.get("by") == "agent" and (not of or r.get("under") in of)]
     was = {id(r): r["texture"] for r in mine}
     had: dict[int, set] = {id(r): {r["texture"]} for r in mine}
     touch = {id(r): _touches(r) for r in mine}
@@ -447,14 +447,14 @@ def rings(V: np.ndarray, vx0: float, vy0: float) -> list[list[list[float]]]:
     return out
 
 
-def plan(st, log=print) -> dict:
-    """{ref id: {kind, edid, rings, why}} for every piece that wants bare ground now, and the measures."""
+def plan(st, log=print, of: set | None = None) -> dict:
+    """{ref id: {kind, edid, rings, why}} for every piece that wants bare ground now (`of`: of those alone), and the measures."""
     from tools.places import xform
     from tools.places.look.outline import model_tris
     tall = tallest_grass(st.grd)
     out, left, trodden, twins = {}, [], set(), GroundTwins(st.grd)
     for r in sorted(st.ext, key=lambda r: r["id"]):
-        if r.get("removed") or not r.get("pos") or not r.get("base"):
+        if r.get("removed") or not r.get("pos") or not r.get("base") or of and r["id"] not in of:
             continue
         b = st.bases.get(r["base"]) or {}
         kind = what(r, b)
@@ -544,8 +544,12 @@ def apply(st, log=print) -> None:
         if r.get("stage") == STAGE:
             mine.setdefault(r.get("under"), []).append(r)
     hand = [r for r in rows if r.get("stage") != STAGE]
-    got = plan(st, log)
-    kinds = set(getattr(st, "only", None) or ()) & KINDS       # `--only goods,paving`: these alone, and every other row as it is
+    said = set(getattr(st, "only", None) or ())
+    kinds, of = said & KINDS, said - KINDS       # `--only goods,paving`: these alone, and every other row as it is; `--only goods,<id>,...`: of those things alone
+    got = plan(st, log, of)
+    if of:
+        kinds = kinds or set(KINDS)
+        hand = rows[:]
     if kinds:
         got["pieces"] = {k: p for k, p in got["pieces"].items() if p["kind"] in kinds or k in mine}
     want = dict(got["pieces"])
@@ -555,7 +559,7 @@ def apply(st, log=print) -> None:
     twins = GroundTwins(st.grd) if got["pieces"] else None
     for p in got["pieces"].values():
         p["texture"] = twins.for_piece(p["V"], p["x0"], p["y0"]) or tex
-    asked = {r["id"] for r in st.ext if what(r, st.bases.get(r.get("base")) or {}) in kinds} if kinds else set()
+    asked = {r["id"] for r in st.ext if what(r, st.bases.get(r.get("base")) or {}) in kinds and (not of or r["id"] in of)} if kinds else set()
     keep = [r for r in rows if r.get("stage") != STAGE]
     kept = added = skipped = retex = 0
     for rid, rs in mine.items():
@@ -591,9 +595,9 @@ def apply(st, log=print) -> None:
         added += 1
     gone = len(mine) - kept
     st.files["paint"] = keep
-    judge = build_judge(st) if twins is not None and any(r.get("stage") == STAGE for r in keep) else None
+    judge = build_judge(st) if twins is not None and any(r.get("stage") == STAGE for r in keep) and (added or not of) else None
     if judge is not None:
-        fitted = fit(keep, judge, set(grassless(st.grd)), tex, log)
+        fitted = fit(keep, judge, set(grassless(st.grd)), tex, log, of)
         if fitted:
             log(f"draft bare {st.place_id}: {fitted} rows took a grassless texture their quadrants already carry "
                 f"(six land textures a quadrant)")

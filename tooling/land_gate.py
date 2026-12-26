@@ -20,7 +20,6 @@ Nothing else: page state, cross-place consistency, the story stages and every bu
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import json
 import re
 import os
@@ -85,20 +84,6 @@ def world_stages_of(paths: list[str]) -> list[str]:
     return [s.name for s in rebuild.STAGES if code & set(s.reads + s.check_reads)]
 
 
-MADE_BY_TEST = "tools/tests/test_places_meshcode.py"
-
-
-def stated(paths: list[str]) -> list[str]:
-    """The test that reads the code a declared step is made by (a row's `made_by` in tools/output_versions.json: a file,
-    or a pattern of files), run whatever the cap for a change of any of it: a kept walking mesh is keyed by that row's
-    version, so mesh code moved without a word of it would keep a stale mesh (tools/places/meshcode.py)."""
-    try:
-        rows = json.loads((REPO / "tools/output_versions.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return []
-    made = [m for r in rows.values() if isinstance(r, dict) for m in r.get("made_by") or ()]
-    hit = any(fnmatch.fnmatch(p, m) for p in paths for m in made)
-    return [MADE_BY_TEST] if hit and (REPO / MADE_BY_TEST).exists() else []
 
 
 def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
@@ -202,7 +187,7 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
         segs = " / ".join(f'"{s}"' for s in Path(sc).parts)
         readers = [t for t in pool if sc in (txt := (REPO / t).read_text(errors="ignore")) or segs in txt]
         sh += [t for t in pool if Path(t).stem == f"test_{Path(sc).stem}"] + (readers if len(readers) <= READERS_MAX else [])
-    keep = list(dict.fromkeys(sweeps + own + sh + stated(paths)))
+    keep = list(dict.fromkeys(sweeps + own + sh ))
     rest = [t for t in dict.fromkeys(ranked) if t not in keep]
     return keep + rest[:max((MAX_TESTS if cap is None else cap) - len(keep), 0)]
 
@@ -309,7 +294,6 @@ def whole_checks(paths: list[str], base: str) -> bool:
     kept_f = Path(_git("rev-parse", "--absolute-git-dir")) / "whole-draft.json"
     kept = json.loads(kept_f.read_text()) if kept_f.exists() else {}
     ok = True
-    os.environ["ARGONIA_LANE_BASE"] = base   # a neighbour's failure is main's when it fails there too (tools/places/set_aside.py)
     for pid, why in owes_whole_check(paths, base).items():
         tree = _git("rev-parse", f"HEAD:newworld/places/{pid}")
         # the check writes its time log into the folder it judged: the folder as a whole is never the same twice
@@ -371,32 +355,40 @@ def figures_stand(paths: list[str], base: str) -> bool:
     return not got
 
 
-def mesh_stated(paths: list[str], base: str | None = None) -> bool:
-    """A file whose code makes a place's outside walking mesh changed: the lane says whether the mesh comes out otherwise,
-    on trial or not. A kept mesh stands by that word alone, so code moved in silence would keep a stale one. Only the
-    files this lane changed are judged; another lane's are main's to say. A refusal names each file, the function and its
-    changed lines (owner, 2026-12-10: "This check should be made to record what is there")."""
-    if not stated(paths):
+def built_stands(paths: list[str]) -> bool:
+    """Every place is built as its record says (python -m tools.places built check): a part changed on the disk or by a tool
+    with no edit asked for it, and a file of a place that says what no edit has built. A finding at a place this change does
+    not touch is main's: said, never blocking."""
+    if not (REPO / "newworld/built").is_dir():
         return True
     t = time.time()
-    r = subprocess.run([_py(), "-c", "from tools.places import meshcode; print('\\n'.join(meshcode.moved()))"],
-                       cwd=REPO, capture_output=True, text=True)
+    r = subprocess.run([_py(), "-m", "tools.places", "built", "check"], cwd=REPO, capture_output=True, text=True)
+    said = [ln for ln in r.stdout.splitlines() if not ln.startswith("built check:")]
+    mine = set(places_of(paths)) | {Path(p).stem for p in paths if p.startswith("newworld/built/")}
+    own = [ln for ln in said if ln.split(":")[0] in mine] if r.returncode in (0, 1) else [r.stderr[-1500:]]
+    print(f"land gate: what is built {'RED' if own else 'ok'} ({time.time() - t:.0f}s)", flush=True)
+    for ln in said:
+        print(f"  {'' if ln in own else 'not of this change: '}{ln}")
+    if own and own[0] not in said:
+        print(own[0])
+    return not own
+
+
+def built_over(st: dict, base: str) -> bool:
+    """After a rebase: where main and the lane both changed what is built of a place, or main took a form id of the lane's, the
+    lane's edits are made again over main's (tools/places/built.py over) and committed."""
+    if not st.get("tree") or not _git("diff", "--name-only", st["main"], st["tree"], "--", "newworld/built/places"):
+        return True
+    r = subprocess.run([_py(), "-m", "tools.places", "built", "over", st["main"], st["tree"], base], cwd=REPO, capture_output=True, text=True)
     if r.returncode:
-        print(f"land gate: the walking mesh's code RED: it could not be read\n{r.stderr[-1500:]}")
+        print(f"land gate: the lane's edits over main's RED\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
         return False
-    moved = r.stdout.split()
-    mine = [m for m in moved if any(fnmatch.fnmatch(p, m) for p in paths)]
-    print(f"land gate: the walking mesh's code {'RED' if mine else 'ok'} ({time.time() - t:.0f}s)", flush=True)
-    if mine:
-        print(f"  moved with no word of it: {', '.join(mine)}")
-        w = subprocess.run([_py(), "-c", "import sys\nfrom tools.places import meshcode\nprint('\\n'.join(meshcode.told(sys.argv[2:], sys.argv[1])))",
-                            base or "origin/main", *mine], cwd=REPO, capture_output=True, text=True)
-        print("\n".join(f"  {x}" for x in (w.stdout if not w.returncode else f"what changed could not be read: {w.stderr[-600:]}").rstrip().splitlines()))
-        print("  cure: `python3 -m tools.places.meshcode same \"<why>\"` where the mesh comes out "
-              "the same, `... bump \"<why>\"` where it does not (every place's mesh is made again); commit tools/output_versions.json")
-    elif moved:
-        print(f"  main's own, not this lane's: {', '.join(moved)}")
-    return not mine
+    made = [*_git("diff", "--name-only", "HEAD", "--", "newworld/built", "newworld/places").split("\n"),
+            *_git("ls-files", "--others", "--exclude-standard", "--", "newworld/built", "newworld/places").split("\n")]
+    made = [f for f in made if f]
+    if made:
+        commit_own(made, f"what is built of {r.stdout.split(chr(10))[-2].strip()}: this lane's edits made over main's")
+    return True
 
 
 def stands_changed(paths: list[str]) -> bool:
@@ -895,7 +887,10 @@ def after_rebase(base: str) -> int:
     t0 = time.time()
     files, why = carry(base)
     try:
-        remade = remade_both(json.loads(stamp_path().read_text()), base)
+        st = json.loads(stamp_path().read_text())
+        remade = remade_both(st, base)
+        if not built_over(st, base):
+            return 1
     except (OSError, ValueError):
         remade = []
     if remade and not makers(remade, True):
@@ -1050,7 +1045,7 @@ def blackout_gate(a, paths: list[str]) -> int:
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
         ok = good
     if ok and a.base and not a.paths:
-        ok = figures_stand(paths, a.base) and mesh_stated(paths + gone(a.base), a.base) and stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
+        ok = figures_stand(paths, a.base) and built_stands(paths) and stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
     head = _git("rev-parse", "HEAD")
     whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
     skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [
@@ -1076,6 +1071,8 @@ def blackout_holds(base: str) -> int:
     of the lane's that main changed too, whose made files now stand on both changes, or for every source of the lane's
     when its lane check ran no maker (a branch from before they ran under the trial)."""
     st = json.loads(stamp_path().read_text())
+    if not built_over(st, base):
+        return 1
     moved = set(_git("diff", "--name-only", f"{st['main']}..{base}").split("\n"))
     both = [p for p in st["inputs"] if p in moved] if st.get("makers") else changed(base) + gone(base)
     both = sorted({*both, *remade_both(st, base)})
@@ -1250,6 +1247,7 @@ def _main(argv=None) -> int:
         # a banner made or changed lands with its emblem shown on its cloth, as the shared test reads it
         ok = step("banners check", [_py(), "-m", "tools.newart.banners", "check"],
                   "python -m tools.newart.banners check, and cure what it names by the skill banner-make")
+    ok = ok and built_stands(paths)
     if ok and (REPO / "tooling/every_place_stamp.py").exists():
         # a change to an input every place's built check stands on lands with those checks made again, or with the
         # input kept out of the stamp (a check-only table): else the shared test goes red on every place at once

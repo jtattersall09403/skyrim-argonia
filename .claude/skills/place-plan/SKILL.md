@@ -128,9 +128,9 @@ list. What follows here is what the plan does once a source is pinned.
    (the art approval, `tooling/owner_inbox.py --items`), for the lead to post there the same hour. Carry on drafting with the held pieces meanwhile; his answer is written to the row
    (`ruling`, or `made` with the asset id) and the place takes the made pieces then. Nothing listed means nothing is
    owed.
-3. A place whose `place.json` carries a `redraft` mark (its source was re-chosen after it was drafted) is redrafted
-   fresh from the new source: `source_id` set to the mark's, the mark removed, then `place-source`, this skill and `place-site` from
-   the start; nothing of the old draft is carried over. Its `differs` duty is reckoned from the new source.
+3. A place that is built is not drafted again. Where the owner asks for one to be made from another source, his words go in its STATE.md, the new draft is made as a
+   variant beside it (`place-change`, Variants) with its own source, `place-source`, this skill and `place-site` from the start, its `differs` duty reckoned
+   from the new source, and it takes the place's name when he chooses it.
 
 ## 4. Write draft.plan
 

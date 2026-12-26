@@ -138,7 +138,8 @@ a trader sells first what the place itself makes, and each household keeps the t
   shares a piece (a uniform, a local style, a trade's sign), the reason written on each of their stock rows. A place
   has more people than there are garments, so once every person has a row, `python -m tools.places.stock.apart <place>
   --write` gives each further wearer of a set the least worn garment of their station, footwear, gloves or a hat made for
-  their race, no two sets alike; run it again after any change of a person's clothes. Count each race's people against its garments first; where a race
+  their race, no two sets alike. A person whose set nobody else wears is left as dressed, so after a change of one person's clothes the same call settles that
+  person alone. Count each race's people against its garments first; where a race
   is short, add to `item_material.json` `gear` what Bethesda or a mod we depend on (a row in `mods/dependencies.json`)
   dresses that people in, with its race, `disenchant` where the record carries an enchantment, `office` where it is a
   vestment, nothing Nordic, and each piece past `wornmesh.piece_verdict` for a man and a woman. Otherwise each person's headgear is their own, and headgear that hides the crest and horns is on at most half of
@@ -367,8 +368,7 @@ and powers, and the sellers' sheets.
   disease and poison traps at its tier (`ecology.traps`). Scrolls, soul gems and staves stand at the place's tier.
   Apothecaries and Black-Tongue Brews sell potions and poisons from their kits; a deed's things (`communion.things`) are
   place-story's spots, not stock.
-- The magic table itself, `newworld/sources/magic/magic.json`, is read by no stage of the world: the place skills read it, and what it gives a
-  place reaches the world as that place's research record gives. A magic mod is `mod-stack`'s (A magic mod).
+- The magic table is `newworld/sources/magic/magic.json`; what it gives a place is in that place's research record. A magic mod is `mod-stack`'s (A magic mod).
 
 **The exceptional** (a unique, anything of T6, a black soul gem among them) goes in only by story. It needs a row in
 `newworld/sources/stock/unique.json` naming the story that puts it there, and the game-wide count stays within
@@ -394,7 +394,7 @@ treasure and gold-hoard promises are yours: deliver each with a container or loo
 the spot or its foes. Look for it in the drafted extent and in the database (a place of its own nearby); if it is in
 neither, write the delivery `open` with a `why` that says what is missing and what would deliver it (the
 drafting pass (`place-story`), the placed people at a fixed level, the container at its tier), and give the lead the choice, build the spot or edit
-the record. The lead puts it to the owner; while he is away the lead decides it, as `place-system`, Planner sessions, says, never the agent
+the record. The lead puts it to the owner or, while he is away, decides it (`tooling/lead-guidance.md`, While the owner is away), never the agent
 that stocks the place. When it is ruled, change the record or build the spot; where the record changed, mark the delivery row `dropped`
 and say the edit in its `why` (the record's own narrow change is in the skill `place-research`).
 
@@ -424,8 +424,8 @@ A person's service refers to the place record's promise by its seq and never car
 
 ## 8. Load, check and iterate
 
-What a change of the stock tables, the scale or the plan's code plans again is
-[staleness](../../../docs/design/staleness.md)'s (A place's built check).
+What is stocked stays as it is stocked: a change of a table, the scale or the code serves places stocked from then on. A stocked place takes one by an edit of the
+people or things it is for (section 9).
 
 1. `python3 -m tools.newworld.stockdb items` (adds every item you named, and every item a room's programme gives, to the catalogue), then
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the
@@ -435,8 +435,8 @@ What a change of the stock tables, the scale or the plan's code plans again is
    `python3 -m tools.newworld.stockdb promises <place>`: nothing open. `python -m tools.places stock reach
    <place>`: no row flagged; `stock mix <place>`: each share as expected or explained.
    A place in the pin file ([items](../../../docs/design/items.md)) whose rows changed has its own pin row taken again in the same commit.
-3. Build and check the place (`tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh
-   <place>`). Its `stock` check passes
+3. Make the stock part of what is built: `python -m tools.places built edit <place> stock --why "<what was stocked>"` (one person's things:
+   `person:<id>`), then check it: `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places verify <place>`. Its `stock` check passes
    only when every significant thing traces to a row, every row is built, owners and locks are set, every keyed lock's key is with its holder, nothing respawns
    but a merchant chest, and each holder is within its budget and band. Its `promises` check passes only when no
    promise is open.

@@ -19,7 +19,6 @@ import functools
 import json
 import math
 import sys
-import time
 from pathlib import Path
 
 from tools.places.draft import geom, interiors, io, people, rulerows
@@ -29,7 +28,7 @@ from tools.places.draft.fit import relief_allowed
 from tools.places.draft.paths import connected, dist_to_paths
 from tools.places.draft.rulerows import rule, shared
 from tools.places.look import geom as lookgeom
-from tools.places import ground_check, occlusion, worldparts
+from tools.places import extract, occlusion
 from tools.places.seat import Ground, foot_points, foot_relief, seat_all
 
 from tools.places.check import WADE   # the one depth rule: deeper water than a wade needs a walkway
@@ -1604,31 +1603,14 @@ def unsettled(ctx: dict, pdir: Path) -> list[str]:
     return bad
 
 
-def stale_ground(place_id: str, bundles: Path = io.BUNDLES) -> list[str]:
-    """One line when the world file has changed under the place's ground bundle (ground-check's test): every rule that
-    reads the ground would then report faults the place does not have."""
-    st = worldparts.ground_stamp(place_id, bundles)
-    if not st or not ground_check.ESM.exists():
-        return []
-    moved = worldparts.changed(st, ground_check.ESM)
-    if not moved:
-        return []
-    cut, world = (time.strftime("%Y-%m-%d %H:%MZ", time.gmtime(f.stat().st_mtime))
-                  for f in (bundles / f"ground.{place_id}" / "bundle.json", ground_check.ESM))
-    return [f"the ground bundle ground.{place_id} is stale (cut {cut}, world file {world}; changed: {'; '.join(moved)}): "
-            f"run `python -m tools.places extract --ground {place_id}`"]
-
-
 def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tuple[list[str], str]:
     """The draft check in two phases: first everything that needs no build (the place files, the source and ground
     bundles: ledger, promises, plan, seats, lights, sap, paths, people, round trip), in seconds; the build and its
     checks (minutes) only when the first phase is clean. Returns the faults and the phase they came from. The first
-    phase changes no bundle: each is parsed once for the run (io.READ_ONLY). A stale ground bundle stops it before
-    any rule runs."""
+    phase changes no bundle: each is parsed once for the run (io.READ_ONLY). The ground is first read again where the
+    world under it was edited (extract.fresh)."""
     rulerows.watch()
-    stale = stale_ground(place_id)
-    if stale:
-        return stale, "fast"
+    extract.fresh(place_id)
     fast = fast or (_fast if no_build else _apart)
     built = built or build_check
     bad = fast(place_id)

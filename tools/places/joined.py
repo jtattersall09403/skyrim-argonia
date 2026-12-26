@@ -193,9 +193,10 @@ def squares(refs: list[dict], models) -> dict:
     return {k: v for k, v in sorted(got.items()) if len(v) > 1}
 
 
-def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) -> tuple[list[dict], list[str]]:
-    """Joins what stands fixed in a plan's refs (changed in place). Returns (the statics to add to the plan's own bases, notes)."""
-    if not any(r.get("kit") for r in refs):
+def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None, kit: bool = False) -> tuple[list[dict], list[str]]:
+    """Joins what stands fixed in a plan's refs (changed in place). Returns (the statics to add to the plan's own bases, notes).
+    `kit`: the refs are a part of a place that is built from a kit."""
+    if not kit and not any(r.get("kit") for r in refs):
         return [], []
     from tools.kits.economy import blocks as E, nifs
     models = models or models_for(refs)

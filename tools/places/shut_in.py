@@ -25,16 +25,10 @@ LEVEL = 200.0   # main mesh this near the island's level in height, met by the f
 
 
 def solids(ctx: dict) -> np.ndarray:
-    """A built place's outdoor collision triangles, as its walking mesh was made from them (the build's stored navmesh
-    inputs beside its plan), else read again from its pieces."""
-    import pickle
+    """A built place's outdoor collision triangles, as its walking mesh was made from them (outdoor.solids)."""
     if "solids" not in ctx:
-        got = None
-        try:
-            got = pickle.loads((ctx["shard"] / "navinputs.pkl").read_bytes())["inputs"]["objects"]
-        except (OSError, KeyError, EOFError, pickle.UnpicklingError):
-            from tools.places import build as B
-            got = B.collision_objects(ctx["plan"]["refs"])[0]
+        from tools.places import outdoor
+        got = outdoor.solids(ctx["plan"])
         ctx["solids"] = np.asarray(got if got is not None else [], float).reshape(-1, 3, 3)
     return ctx["solids"]
 
@@ -153,10 +147,10 @@ def _split(comp: dict, corners: dict, keep=()) -> tuple[dict, np.ndarray]:
     return {c: np.asarray(v, float) for c, v in per.items() if c not in keep}, big
 
 
-def drop(mine: list[dict], objects, arrivals=()) -> int:
+def drop(mine: list[dict], objects, arrivals=(), cells: set | None = None) -> int:
     """Take the closed insides out of the shipped meshes (`mine`: rows with their Nvnm, seams joined). An island that
-    links into a mesh that stays as the world has it (none of `mine`), or that a door's arrival stands on, is left. Returns how
-    many triangles went."""
+    links into a mesh that stays as the world has it (none of `mine`), or that a door's arrival stands on, is left. `cells`: only
+    the islands that reach into these are asked. Returns how many triangles went."""
     from tools.navmesh import nvnm
     ours = {n["fid"] & 0xFFFFFF: n for n in mine if n["space"] == "exterior"}
     comp, corners = _joined(ours, nvnm)
@@ -168,6 +162,9 @@ def drop(mine: list[dict], objects, arrivals=()) -> int:
                 keep.add(c)
     if not comp:
         return 0
+    if cells is not None:
+        here = {f for f, n in ours.items() if tuple(n["cell"]) in cells}
+        keep |= set(comp.values()) - {c for (f, _), c in comp.items() if f in here}
     islands, main = _split(comp, corners, keep)
     for k in shut_but(islands, main, objects, arrivals):
         for f, i in [t for t, c in comp.items() if c == k]:

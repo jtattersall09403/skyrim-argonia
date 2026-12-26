@@ -5,8 +5,8 @@ The steps, in the order of the skill place-check, each the command an agent woul
     furnish   python -m tools.places furnish <place> --from <folder> --write "<why>"          (asked for by --rooms-from)
     tables    python -m tools.newworld.refresh        the world tables and the story digest, which the checks read
     draft     python -m tools.places draft check <place>
-    build     python -m tools.places build <place>    the game files
-    check     python -m tools.places check <place>    the build's checks
+    edit      python -m tools.places built edit <place> --changed --why "<why>"     what its files say made into what is built
+    check     python -m tools.places verify <place>   the game file written, and the place's checks on it
     stills    python -m tools.places look <place> stills <target> ... --sheet <jpg>          (asked for by --stills)
 
     python -m tools.places finish <place> [--rooms-from <folder> --write "<why>" [--rooms A,B]] [--stills <target> ...]
@@ -239,8 +239,8 @@ def code(module: str, home: Path = HOME) -> str:
 
 
 def furnish_reads(pid: str, src: Path, rooms: list[str]) -> dict[str, str]:
-    """The rooms as their builder handed them over and the code that lays them (rooms.stamp), never the place's own files: a
-    piece moved by hand after the run is not placed again."""
+    """The rooms' lists as their builder handed them over (rooms.stamp), never the place's own files: a piece moved by hand
+    after the run is not placed again."""
     from tools.places.placing import rooms as R
     return {f"{BY_HAND}room {n}": R.stamp(src / n, pid) for n in rooms}
 
@@ -251,16 +251,11 @@ def tables_reads() -> dict[str, str]:
             "story digest": T._digest(sorted((ROOT / "story/design/world").rglob("*.md")), ROOT)}
 
 
-def _plan_parts(pid: str, shard: Path) -> dict[str, str]:
-    """The key of the place's plan as the build makes it (build.place_key), with its parts beside it to say which moved."""
-    from tools.places import build as B
-    pdir = B.PLACES / pid
-    try:
-        world = B.world_stamp(pid, json.loads((shard / "world.json").read_text())["cells"])["key"]
-    except (OSError, ValueError, KeyError):
-        world = "no plan yet"
-    return {"plan": B.place_key(pdir, world) + B.key_suffix(pid, B.PLACES, False),
-            **{f"plan: {k}": str(v) for k, v in B.key_parts(pdir, world).items()}}
+def _built(pid: str) -> dict[str, str]:
+    """What is built of the place, by its record."""
+    from tools.places import build as B, built
+    rec = built.record(pid, B.PLACES)
+    return {"what is built": built.whole_id(rec) if rec else "never made"}
 
 
 def draft_reads(pid: str) -> dict[str, str]:
@@ -268,25 +263,17 @@ def draft_reads(pid: str) -> dict[str, str]:
     from tools.places import check as C
     from tools.places import ground_check, variant, worldparts
     from tools.places.bundle import BUNDLES
-    from tools.places.draft import walk
     st = worldparts.ground_stamp(pid)
     src = json.loads((B.PLACES / pid / "place.json").read_text()).get("source_id")
-    return {**place_files(pid, B.PLACES), **named(pid), **_plan_parts(pid, walk.check_out(pid) / "shards" / pid),
+    return {**place_files(pid, B.PLACES), **named(pid), **_built(pid),
             "ground bundle": _sha(BUNDLES / variant.ground(pid) / "bundle.json"), "source bundle": _sha(BUNDLES / f"src.{src}" / "bundle.json"),
             "world under the ground bundle": str(worldparts.changed(st, ground_check.ESM)) if st and ground_check.ESM.exists() else "not told",
             "code": code("tools.places.draft.check"), "versions": json.dumps(C.check_codes(), sort_keys=True)}
 
 
-def build_reads(pid: str) -> dict[str, str]:
-    """The plan's own key, the writer's version, and the game files as they stand: a plugin written since by another build is
-    asked of the build again, which answers in seconds when nothing of it is stale."""
-    from tools import output_versions
-    from tools.places import build as B
-    from tools.places import check as C
-    shard = B.OUT / "shards" / pid
-    return {**{f"{BY_HAND}{k}": v for k, v in B.built_files(B.PLACES / pid).items()}, **_plan_parts(pid, shard),
-            "form ids": B.ids_digest(B.PLACES / pid), "writer": output_versions.version("places-write"), "world file": _sha(B.WORLD_ESM),
-            "the plan made": str(C.plan_sha(shard)), "the plugin written": _sha(B.OUT / "plugin" / B.PLUGIN)}
+def edit_reads(pid: str) -> dict[str, str]:
+    from tools.places import build as B, built
+    return {**{f"{BY_HAND}{k}": built.sha(v) for k, v in built.own_files(pid, B.PLACES).items()}, **_built(pid)}
 
 
 def check_reads(pid: str) -> dict[str, str]:
@@ -295,10 +282,9 @@ def check_reads(pid: str) -> dict[str, str]:
     from tools.places import build as B
     from tools.places import check as C
     from tools.places import handover
-    shard = B.OUT / "shards" / pid
-    return {**{f"{BY_HAND}{k}": v for k, v in B.checked_files(B.PLACES / pid).items()}, **named(pid),
-            "versions": json.dumps(C.check_codes(), sort_keys=True), "the plan checked": str(C.plan_sha(shard)),
-            "the built check": "stands" if (shard / "check.json").exists() and handover.built_check_current(B.ROOT, B.ROOT / "out", pid)[0]
+    return {**{f"{BY_HAND}{k}": v for k, v in B.checked_files(B.PLACES / pid).items()}, **named(pid), **_built(pid),
+            "versions": json.dumps(C.check_codes(), sort_keys=True),
+            "the built check": "stands" if handover.built_check_current(B.ROOT, B.ROOT / "out", pid)[0]
             else "does not stand"}
 
 
@@ -315,7 +301,7 @@ def stills_reads(pid: str, cmd: list[str], sheet: Path, src: Path | None) -> dic
 
 # ---- the command ----------------------------------------------------------------------------------------------------
 
-STEPS = ("furnish", "tables", "draft", "build", "check", "stills")
+STEPS = ("furnish", "tables", "draft", "edit", "check", "stills")
 
 
 def asked_apart(argv: list[str], name: str) -> dict[str, str]:
@@ -333,14 +319,16 @@ def steps_of(a) -> list[Step]:
     src = Path(a.rooms_from).resolve() if a.rooms_from else None
     rooms = a.rooms.split(",") if a.rooms else sorted(p.name for p in src.iterdir() if (p / "furnish.json").exists()) if src else []
     sheet = ROOT / "out/places/stills" / pid / "finish.jpg"
+    made = _built(pid)["what is built"] != "never made"
     look = [*a.stills, "--sheet", str(sheet), *(["--rooms", str(src)] if src else [])]
     return [
         Step("furnish", [*verb, "furnish", pid, "--from", str(src), "--write", a.write,
                          *(["--rooms", a.rooms] if a.rooms else [])] if src else None, lambda: furnish_reads(pid, src, rooms), heavy=False),
         Step("tables", [*py, "tools.newworld.refresh"], tables_reads, heavy=False),
         Step("draft", [*verb, "draft", "check", pid], lambda: draft_reads(pid)),
-        Step("build", [*verb, "build", pid], lambda: build_reads(pid)),
-        Step("check", [*verb, "check", pid], lambda: check_reads(pid)),
+        Step("edit", [*verb, "built", "edit", pid, "--changed", "--why", a.write or "finished"] if made else [*verb, "build", pid],
+             lambda: edit_reads(pid)),
+        Step("check", [*verb, "verify", pid], lambda: check_reads(pid)),
         Step("stills", [*verb, "look", pid, "stills", *look] if a.stills else None, lambda: stills_reads(pid, look, sheet, src), heavy=False),
     ]
 

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import resource
 import sys
 import time
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import borne, compose, fullness, hung, lamps, relations, resting, scene, solver, validate
+from . import asked, borne, compose, fullness, hung, lamps, relations, resting, scene, solver, validate
 from .body import SIDES, Body, Posed
 from .space import Space
 
@@ -228,6 +229,50 @@ def done_without(cut_by: dict, own: list, rows: dict) -> tuple[dict, list]:
     return out, still
 
 
+def root(tid: str) -> str:
+    """The row of its list a thing came with: its goods, seats and cord go where it goes."""
+    return tid.split("~")[0].split(".")[0]
+
+
+def alone(things: list, names, tag: str, stand, lies_on=lambda i: ()) -> tuple[list, set, set]:
+    """The things of a list that an edit of its room is about (`names`: rows of the list, a word whose rows are numbered, or `table~` for what lies on the table), every other left as it
+    stands: (those things, the rows that go to make place for them, the names that are no row of the list any more). `stand`: what stands in the room,
+    each by the last part of its id. A named thing that is placed by one that stands is placed by that very piece. `lies_on(i)`: what goes where
+    the standing thing i goes, for what lay on a thing of the list that is placed anew."""
+    from tools.places.layout import ref_id
+    rows = {t["id"]: root(t["id"]) for t in things if t.get("id")}
+    names = set(names)
+    told = {n: {t for t, r in rows.items() if n in (t, r) or n.endswith("~") and t.startswith(n)} or {t for t, r in rows.items() if re.sub(r"-\d+$", "", r) == n} for n in names}
+    got = set().union(*told.values())
+    gone = {ref_id(tag, n) for n in names | got} & set(stand)
+    lost = {n for n, of in told.items() if not of}
+    at = {ref_id(tag, t): t for t in rows}
+    todo = list(gone)
+    while todo:
+        for k in lies_on(todo.pop()):
+            k = k.split(".")[-1]
+            if k in stand and k not in gone:
+                gone.add(k)
+                todo.append(k)
+                if k in at:         # it is of the list too: it is laid again on the thing as that now stands
+                    got.add(at[k])
+    held = {t: ref_id(tag, t) for t in rows if t not in got and ref_id(tag, t) in stand}
+
+    def by_piece(v, key=None):
+        if isinstance(v, dict):
+            return {held.get(k, k): by_piece(x, k) for k, x in v.items()}
+        if isinstance(v, list):
+            return [by_piece(x, key) for x in v]
+        return held.get(v, v) if isinstance(v, str) and key not in ("id", "role", "base", "why") else v
+    takes = {held[t["id"]]: [t["takes"]] if isinstance(t["takes"], str) else list(t["takes"]) for t in things if t.get("id") in held and t.get("takes")}
+
+    def with_place(t):      # what a standing thing may stand in, what is laid on it or set at it may too
+        at = {t.get("on"), (t.get("at") or {}).get("of") if isinstance(t.get("at"), dict) else None, (t.get("put_at") or {}).get("on")} & takes.keys()
+        own = t.get("takes") or []
+        return {**t, "takes": [*([own] if isinstance(own, str) else own), *(q for i in sorted(at) for q in takes[i])]} if at else t
+    return [with_place(by_piece(t)) for t in things if t.get("id") in got], gone, lost
+
+
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=(), read=None) -> dict:
     """`read`: the room as the caller has read it already ((its Space, what it was read without)), taken where it is the same room, and its walls
     where only what stands in it differs."""
@@ -247,6 +292,17 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     left_out = unlaid + left_out
     owner = str(lay.get("name") or room)
     tag = room if not lay.get("name") else f"{room}#{lay['name']}"
+    session = layout.session_ops(place)
+    session = session + besides(beside, standing_ids(place, room, session) if beside else set())
+    only, gone = set(lay.get("only") or asked.things()), set()
+    if only:
+        from .moved import with_it
+        look, every = scene.look_of(place, room, session), {layout.ref_id(tag, t["id"]): t for t in things if t.get("id")}
+        full_id = {str(p["id"]).split(".")[-1]: p["id"] for p in look.pieces if str(p["id"]).startswith("LAY") and p.get("m") is not None}
+        things, gone, lost_ = alone(things, only, tag, {str(r["id"]).split(".")[-1] for r in _rows(place, room, session)}, lambda i: with_it(look, full_id[i], seats=False) if i in full_id else ())
+        if none := sorted(n for n in lost_ if layout.ref_id(tag, n) not in gone):
+            raise SystemExit(f"{owner}: its list has no {', '.join(none)}, and nothing of that name stands there")
+        left_out = [w for w in left_out if any(n in str(w) for n in only)]
     rid = {t["id"]: layout.ref_id(tag, t["id"]) for t in things if t.get("id")}
     cord_of = {t["id"] + ".cord": t["id"] for t in things if t.get("id") and (relations.kind_of(t) == "over" or (t.get("put_at") or {}).get("cord"))}
     fires = json.loads((Path(__file__).parent / "fires.json").read_text())     # where the fire burns in a piece held cold
@@ -254,9 +310,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     frame = {t["id"] + ".frame": t["put_at"]["frame"] for t in things if t.get("id") and (t.get("put_at") or {}).get("frame")}     # hung.py
     cord_of.update({c: c.removesuffix(".frame") for c in frame})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
-    session = layout.session_ops(place)
-    session = session + besides(beside, standing_ids(place, room, session) if beside else set())
-    old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
+    old = [r for r in _rows(place, room, session) if r["id"].split(".")[-1] in gone | set(rid.values())] if only else \
+        _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
     if out_:        # a list written over somebody's own work leaves what the place's files speak of, and stands its things round it (the South Watch's strongbox, 2026-12-26)
         theirs = borne.promised(place, [r for r in old if r["id"].split(".")[-1] not in set(rid.values())])
         old = [r for r in old if r["id"] not in theirs]
@@ -273,6 +328,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     t3 = time.time()
     raws = [t for t in things if t.get("id") in bodies]
     by_raw = {t["id"]: t for t in things if t.get("id")}
+    stood_ = stood_at([every[i] for i in {t.get("on") for t in raws if t.get("laid")} if i in every], look, tag, sc.origin) if only else {}
     banned: dict = {}
     rounds, proofs, walking = 0, {}, dict(status="not run", why="no proof asked")
     use = Use(sc, meas, by_raw, rid, layout)
@@ -280,7 +336,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     walks, judged = vars(sp).setdefault("walks_proved", {}), vars(sp).setdefault("judged", {})        # a room laid a second time, a few things of it other, is proved again only there
     while True:
         res = solver.solve(sp, [t for t in raws if not t.get("laid")], bodies, banned=banned, use=use, again=res)
-        lay_on(res, [t for t in raws if t.get("laid")], bodies, banned)
+        lay_on(res, [t for t in raws if t.get("laid")], bodies, banned, stood_)
         by = {r["id"]: r for r in res["things"]}
         refs = {tid: layout.ref_of(by_raw[tid], {"position": [*map(float, r["pose"].at), float(np.radians(r["pose"].yaw))]},
                                    meas[tid], sc.origin)
@@ -417,13 +473,15 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         for r in rows:
             if r["id"] in down:
                 r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", down[r["id"]]).to_json()])
-    if out_:        # what grows here takes the walls and the walls' feet that the goods left free
-        from . import growth, openable
+    if out_ and not only:        # what grows here takes the walls and the walls' feet that the goods left free
+        from . import growth
         for p in growth.grow(sp, res["ctx"].placed, lay):
             tid = p["id"]
             by_raw[tid], rid[tid] = dict(id=tid, base=p["base"], role=p["role"], why=p["why"]), layout.ref_id(tag, tid)
             refs[tid] = growth.ref_of(p, sc.origin, {"tree": "tree", "foot plant": "plant"}.get(p["role"], "static"))
             rows.append(dict(id=tid, role=p["role"], base=p["base"], result=PLACED, reasons=[]))
+    if out_:
+        from . import openable
         up = {r["id"] for r in rows if r["result"] == PLACED}
         opened, short = openable.of(sc, {k: v for k, v in refs.items() if k in up}, lay, owner)
         for tid, base in opened.items():
@@ -467,7 +525,24 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     return full
 
 
-def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
+def stood_at(things: list, look, tag: str, origin) -> dict:
+    """{the last part of its row's id: its shape as it stands} of things of the list that stand already, for what is laid on them now."""
+    from tools.places import layout
+    refs = {str(i).split(".")[-1]: r for i, r in (look.refs.items() if isinstance(look.refs, dict) else ((r["id"], r) for r in look.refs))}
+    bodies, meas, _ = bodies_of(things)
+    out = {}
+    for t in things:
+        i = layout.ref_id(tag, t["id"])
+        r, m = refs.get(i), meas.get(t["id"])
+        if r is None or m is None or t.get("tip"):
+            continue
+        a = -float(r["rot"][2])
+        c, p = (m["lo"] + m["hi"]) / 2.0 / layout.UNITS, (np.asarray(r["pos"], float) - np.asarray(origin, float)) / layout.UNITS
+        out[i] = Posed(bodies[t["id"]], [p[0] + math.cos(a) * c[0] - math.sin(a) * c[1], p[1] + math.sin(a) * c[0] + math.cos(a) * c[1], p[2] + float(m["lo"][2]) / layout.UNITS], math.degrees(a), i)
+    return out
+
+
+def lay_on(res: dict, laid: list, bodies: dict, banned: dict, stood: dict | None = None) -> None:
     """What was laid on a thing, stood where that thing was given its place: its pose in the thing's own frame was
     computed from both real shapes when the room file was read (lay.py), so it holds wherever the thing stands. It is
     left out where the room, or another thing, is in the way there."""
@@ -476,7 +551,7 @@ def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
     by = {r["id"]: r for r in res["things"]}
     ctx, placer = res["ctx"], res["placer"]
     for t in laid:
-        on = by.get(t["on"])
+        on = by.get(t["on"]) or ({"pose": stood[t["on"]]} if t["on"] in (stood or {}) else None)
         row = dict(id=t["id"], result="OPTIONAL_OMITTED", reasons=[], pose=None, on=t["on"], notes=[])
         by[t["id"]] = row
         res["things"].append(row)
@@ -489,7 +564,7 @@ def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
         o = on["pose"]
         x, y, z, yaw = t["laid"]
         p = Posed(bodies[t["id"]], o.world([x, y, z]), o.yaw + yaw, t["id"])
-        th = placer.things[t["id"]] = Thing(t["id"], t, "on", parent=t["on"], optional=True, body=bodies[t["id"]])
+        th = placer.things[t["id"]] = Thing(t["id"], t, "on", parent=t["on"], optional=True, body=bodies[t["id"]], takes=list(t.get("takes") or []))
         kin = {k for k, q in ctx.on.items() if q == t["on"] and placer.things[k].raw.get("laid")}
         hold = {k: ctx.placed.pop(k) for k in kin}      # laid together: each was let down onto the others
         why = placer.check(th, p, ctx, on=t["on"], floor=True, allow=placer._allow(th, ctx))

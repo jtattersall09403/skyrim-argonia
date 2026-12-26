@@ -32,8 +32,8 @@ def status(place_id: str, places: Path, out: Path) -> dict:
            "unfinalised": _saves(places / place_id), "build_behind": False}
     if res["in_game"]:
         try:
-            from tools.places import build as B
-            res["build_behind"] = bool(B.plan_stale(places / place_id, out / "shards" / place_id))
+            from tools.places import built
+            res["build_behind"] = bool(built.unbuilt(place_id, places))
         except Exception:      # no build yet, or its files unreadable: said as behind
             res["build_behind"] = True
     return res

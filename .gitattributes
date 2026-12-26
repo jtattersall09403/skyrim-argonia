@@ -6,6 +6,12 @@ story/design/world/province.md merge=remade
 story/design/world/people.md merge=remade
 story/design/world/regions/*.md merge=remade
 tools/questform/provingground/tally.json merge=remade
+# what is built of a place: where main and a lane both edited one, main's stands and the lane's edit is made over it
+# (tooling/land_gate.py built_over)
+newworld/built/places/*.json merge=remade
+newworld/built/models/*.json merge=json-keys
+newworld/built/exports/*.json merge=json-keys
+newworld/built/edits/*.jsonl merge=union
 newworld/places/walks.jsonl merge=jsonl-id
 newworld/places/rulings.jsonl merge=jsonl-id
 docs/projection-history.jsonl merge=jsonl-id

@@ -107,7 +107,7 @@ def test_a_fast_run_that_stops_puts_back_the_form_ids_it_gave(tmp_path):
     import os
     fp = (SH.parent / "fast_places.sh").read_text()
     head = fp[fp.index("gen0=$(tree_generated)"):fp.index('[ -n "${places// }" ] || [ $quests = 1 ] ||')]
-    assert fp.index("ids_back' EXIT") < fp.index("-m tools.places.plugin_places plan-owed")
+    assert fp.index("ids_back' EXIT") < fp.index("-m tools.places verify $places --checks")
     ids = "newworld/places/p/formids.json"
     env = {**os.environ, "GIT_CONFIG_GLOBAL": "/dev/null", **{f"GIT_{w}_{k}": "t" for w in ("AUTHOR", "COMMITTER") for k in ("NAME", "EMAIL")}}
 
@@ -204,29 +204,16 @@ def test_a_fast_update_stands_on_the_commit_it_took(tmp_path):
     assert not list((tmp_path / ".argonia/wt").iterdir())
 
 
-def test_a_fast_update_stops_on_a_street_block_not_of_the_models_as_they_stand(tmp_path, monkeypatch):
+def test_a_fast_update_stops_on_a_place_not_as_its_record_says_it_is_built(monkeypatch):
     """2026-12-25: a kit's models made again under a fast update; 35 blocks left out with a note, the court at 21 frames a second."""
-    import json
     import sys
     sys.path.insert(0, str(SH.parent))
     import update_preflight as U
-
-    from tools.places import kit_blocks as K
-    monkeypatch.setattr(U, "REPO", tmp_path)
-    monkeypatch.setattr(K, "unseen", lambda rows: [])
-    monkeypatch.setattr(K, "on_disk", lambda m: m != "gone.nif")
+    from tools.places import built
     said = []
-    monkeypatch.setattr(K, "stale", lambda d, rows: list(said))
-    d = tmp_path / "newworld/places/p"
-    (d / "spaces/exterior").mkdir(parents=True)
-    (d / "spaces/exterior/refs.jsonl").write_text('{"id": "p.1"}\n')
-    (d / K.FILE).write_text(json.dumps({"blocks": [{"name": "0_0", "model": "a.nif"}]}))
-    assert U.blocks_line(["p", "no-kit"])[0]
-    said.append("street block 0_0 is stale: a model in it was made again after it")
-    ok, text = U.blocks_line(["p"])
-    assert not ok and "p: 1 (the first: street block 0_0 is stale" in text
-    said.clear()
-    (d / K.FILE).write_text(json.dumps({"blocks": [{"name": "0_0", "model": "gone.nif"}]}))
-    assert not U.blocks_line(["p"])[0]
-    fp = (SH.parent / "fast_places.sh").read_text()
-    assert fp.index("tools.places refresh $places") < fp.index("update_preflight.py --blocks $places || stop") < fp.index('mv "$d.part"')
+    monkeypatch.setattr(built, "check", lambda places: list(said))
+    assert U.built_line(["p"])[0]
+    said.append("p: block:0_0: its model on disk is not the one recorded")
+    ok, text = U.built_line(["p"])
+    assert not ok and "1 not as recorded, the first: p: block:0_0" in text
+    assert '"$repo/tooling/update_preflight.py"' in (SH.parent / "update_play_machine.sh").read_text()

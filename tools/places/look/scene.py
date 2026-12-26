@@ -31,7 +31,8 @@ def data_out() -> Path:
 
 # Each checkout (the main tree, a lane's worktree) has its own daemon, session and port: `out` is one shared
 # directory across worktrees, and a daemon serves the place files of the tree that started it.
-TREE = "main" if (ROOT / ".git").is_dir() else hashlib.sha1(str(ROOT).encode()).hexdigest()[:8]
+_TREE = Path(os.environ.get("ARGONIA_TREE") or ROOT)     # a copy of a tree uses the tools that tree built (built_edit)
+TREE = "main" if (_TREE / ".git").is_dir() else hashlib.sha1(str(_TREE).encode()).hexdigest()[:8]
 def _shared_out() -> None:
     """A lane's worktree has no out/: link the main tree's, as the landing does, so nothing makes a real one."""
     out = ROOT / "out"

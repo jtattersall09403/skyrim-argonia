@@ -1,15 +1,15 @@
-"""places_deploy.sh refreshes a stale places build before anything reaches the play machine."""
+"""places_deploy.sh checks every place against what is built of it before anything reaches the play machine."""
 from pathlib import Path
 
 SRC = (Path(__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
 
 
-def test_the_refresh_runs_before_the_scenes_and_before_the_machine_is_started():
-    refresh = SRC.index("tools.places refresh --dry-run")
-    assert refresh < SRC.index("\nquests_part\n")   # the scenes and quests in turn (their early run starts from the refresh)
+def test_what_is_built_is_checked_before_the_scenes_and_before_the_machine_is_started():
+    built = SRC.index("tools.places built check")
+    assert built < SRC.index("\nquests_part\n")   # the scenes and quests in turn (their early run starts from the write)
     assert SRC.index("quests_part() {") < SRC.index("tools/ArgoniaPlugin/plugin.sh scenes") < SRC.index("\nquests_part\n")
-    assert refresh < SRC.index('"$run" up')
-    assert refresh < SRC.index("records_jobs.sh\" papyrus")
+    assert built < SRC.index('"$run" up')
+    assert built < SRC.index("records_jobs.sh\" papyrus")
 
 
 def test_the_skse_pack_is_staged_before_the_machine_and_pushed_before_the_stack_is_laid():
@@ -18,17 +18,7 @@ def test_the_skse_pack_is_staged_before_the_machine_and_pushed_before_the_stack_
 
 
 def test_a_place_left_out_of_the_plugin_refuses_the_deploy():
-    assert "not in the plugin (its plan reads world records that moved)" in SRC
-
-
-def test_refresh_dry_run_names_a_place_whose_plan_no_longer_stands_on_the_world(tmp_path, monkeypatch, capsys):
-    from tools.places import build, refresh, variant
-    monkeypatch.setattr(variant, "game_places", lambda pdir: ["x"])
-    monkeypatch.setattr(refresh, "current", lambda root, out, pid, sha: (True, ""))
-    monkeypatch.setattr(refresh, "ground_behind", lambda pid: False)
-    monkeypatch.setattr(build, "world_stands", lambda pid, shard: False)
-    refresh.main(["--dry-run", "--places-dir", str(tmp_path / "p" / "q"), "--out", str(tmp_path)])
-    assert "its plan reads world records" in capsys.readouterr().out
+    assert "not in the plugin (it was never made)" in SRC
 
 
 def test_the_deploy_lays_and_records_one_staged_copy():

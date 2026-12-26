@@ -65,8 +65,8 @@ def test_the_kits_folders_are_read_from_the_plugins_paths(tmp_path):
 
 def test_the_fast_update_carries_every_place_sends_its_world_and_its_kits():
     f = (ROOT / "tooling/fast_places.sh").read_text()
-    assert f.index("plan-owed") < f.index("refresh $places --checks") < f.index("plugin_places missing")
-    guard = f[f.index("refresh $places --checks"):f.index("plugin_places missing")]
+    assert f.index("verify $places --checks") < f.index("plugin_places missing")
+    guard = f[f.index("verify $places --checks"):f.index("plugin_places missing")]
     assert 'if [ -n "$bo" ]' not in guard   # the place-count guard runs under the blackout trial too
     assert "faces build" in f and "kits.list" in f and '"world": {"path"' in f
     u = (ROOT / "tooling/update_play_machine.sh").read_text()

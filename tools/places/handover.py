@@ -24,23 +24,6 @@ def out_root(repo: Path = B.ROOT) -> Path:
     return outlink.ensure(repo)
 
 
-def _committed_at(root: Path, d: Path) -> float:
-    """For a check made before content stamps only: when the files the build or the checks read were last
-    committed (uncommitted changes: now); the time log, `edits/` and prose never count."""
-    import subprocess
-    import time
-    rel = str(d.relative_to(root))
-    only = [rel, f":(exclude){rel}/edits", f":(exclude){rel}/timelog*.jsonl", f":(exclude){rel}/*.md"]
-    try:
-        ct = float(subprocess.run(["git", "-C", str(root), "log", "-1", "--format=%ct", "--", *only],
-                                  capture_output=True, text=True, timeout=30).stdout.strip() or 0)
-        dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", *only],
-                               capture_output=True, text=True, timeout=30).stdout.strip()
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return time.time()
-    return time.time() if dirty or not ct else ct
-
-
 KEPT_CHECKS = 12
 
 
@@ -67,14 +50,12 @@ def keep_by_content(shard: Path, report: dict) -> None:
 
 
 
-KEPT_FILES = ("plan.json", "world.json", "problems.json", "files.json", "code.json", "keyparts.json", "formids.sha", "key.txt", "check.json")
-KEPT_A_PLACE = 2      # the newest content of each place whose checks are kept for every tree (its plan is about 10 MB)
+KEPT_A_PLACE = 2      # the newest content of each place whose checks are kept for every tree
 
 
 def store() -> Path:
-    """Where a place's built check, with the plan it read, is kept for every tree, by the content it was made of. A lane's
-    out/ goes with its worktree: on 26 December 2026 five places read 27 of 27 in lanes that had landed, and main knew
-    nothing of it."""
+    """Where a place's built check is kept for every tree, by the content it was made of: a lane's out/ goes with its
+    worktree."""
     import os
     state = Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia/state")
     return Path(os.environ.get("ARGONIA_BUILT_CHECKS") or state / "built-checks")
@@ -87,26 +68,19 @@ def kept_shards(pid: str) -> list[Path]:
 
 
 def keep_for_all(shard: Path, report: dict) -> None:
-    """A green check that stands for its tree's files, copied with its plan into the store; a red one is never kept."""
+    """A green check that stands for its tree's files, copied into the store; a red one is never kept."""
     import hashlib
     import json
     import os
     import shutil
     if not report.get("results") or any(not (v or {}).get("ok", True) for v in report["results"].values()):
         return
-    if not all((shard / f).exists() for f in ("plan.json", "world.json", "problems.json", "files.json", "key.txt")):
-        return
-    if (shard / "key.txt").read_text() != (report.get("stamp") or {}).get("plan_key"):
-        return                                           # the plan on the disk is not the one the check read
     key = hashlib.sha256((shard.name + json.dumps(report["stamp"], sort_keys=True)).encode()).hexdigest()[:20]
     home, pid = store() / key, shard.name
     try:
         if not home.exists():
             tmp = store() / f".{key}.{os.getpid()}"
             (d := tmp / "places/shards" / pid).mkdir(parents=True)
-            for f in KEPT_FILES[:-1]:
-                if (shard / f).exists():
-                    shutil.copyfile(shard / f, d / f)
             (d / "check.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
             tmp.rename(home)
         for old in kept_shards(pid)[KEPT_A_PLACE:]:
@@ -133,7 +107,7 @@ def red_under_old_code(report: dict, stamp: dict) -> bool:
 
 def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, str]:
     """(the built check that stands for the place as this tree has it, current, a line saying so): by content, every
-    file the build and the checks read unchanged, and the code and records the plan stands on (check.stamp_stale);
+    file the build and the checks read unchanged, and what is built of the place, the checks' code and the world under it (check.stamp_stale);
     file times never count, and files no build or check reads (the time log, `edits/`) never make it stale. The
     shard's check.json is the newest build's; a check kept by content (checks/<key>.json) of another tree's build
     with the same place files stands as well, so a build from a tree with other files never makes this one stale.
@@ -152,21 +126,17 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
                 k = json.loads((d / "check.json").read_text())
             except (OSError, ValueError):
                 continue
-            if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir, d) and not red_under_old_code(k, k["stamp"]):
+            if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir) and not red_under_old_code(k, k["stamp"]):
                 return k
         return None
     another = "built check current: a check another tree made of these same files (by content) stands"
     if not chk.exists():
         if k := of_another():
             return k, True, another
-        return None, False, f"built check NOT CURRENT: {pid} has no built check; build and check it after the last edit"
+        return None, False, f"built check NOT CURRENT: {pid} has no built check: python -m tools.places verify {pid}"
     report = json.loads(chk.read_text())
     stamp = report.get("stamp")
-    if stamp is None:   # a check made before content stamps: no rebuild for that alone; its next check stamps it
-        ok = chk.stat().st_mtime >= _committed_at(root, root / "newworld/places" / pid)
-        return report, ok, (f"built check {'current' if ok else 'NOT CURRENT'}: made before content stamps, so judged "
-                            f"by the place files' last commit until its next check stamps it by content")
-    why = C.stamp_stale(stamp, pdir, shard)
+    why = C.stamp_stale(stamp, pdir)
     if not why and red_under_old_code(report, stamp):
         why = ["a check is red and the check code changed since: judged again"]
     if not why:
@@ -179,24 +149,24 @@ def current_check(root: Path, out: Path, pid: str) -> tuple[dict | None, bool, s
             k = json.loads(kept.read_text())
         except (OSError, ValueError):
             continue
-        if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir, shard) and not red_under_old_code(k, k["stamp"]):
+        if k.get("stamp") and not C.stamp_stale(k["stamp"], pdir) and not red_under_old_code(k, k["stamp"]):
             return k, True, ("built check current: a check built from these same files (by content) stands, though "
                              "another tree built the place since")
     if k := of_another():
         return k, True, another
     return report, False, (f"built check NOT CURRENT: {'; '.join(why[:8])}{f' (and {len(why) - 8} more)' if len(why) > 8 else ''}: "
-                           f"build and check again (`python -m tools.places refresh {pid}`)")
+                           f"check it again (`python -m tools.places verify {pid}`)")
 
 
 def code_only_stale(report: dict | None, root: Path, out: Path, pid: str) -> bool:
-    """True when the built check is stale only because code or shared records changed (check.CODE_ONLY): every file of
-    the place itself is as it was checked. Such a check is owed a refresh (`python -m tools.places refresh`), not
+    """True when the built check no longer stands only because the checks' code or the world under it changed
+    (check.CODE_ONLY): the place itself is as it was checked. Such a check is owed (`python -m tools.places verify`), not
     failed; the deploy still refuses any check that did not read the exact plugin it sends."""
-    from tools.places import check as C, outlink
+    from tools.places import check as C
     stamp = (report or {}).get("stamp")
     if not stamp:
         return False
-    why = C.stamp_stale(stamp, root / "newworld/places" / pid, outlink.place_out(out, pid) / "places/shards" / pid)
+    why = C.stamp_stale(stamp, root / "newworld/places" / pid)
     return bool(why) and all(w.startswith(C.CODE_ONLY) for w in why)
 
 

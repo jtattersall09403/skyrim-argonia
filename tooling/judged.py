@@ -183,14 +183,12 @@ def selects(old: str, new: str, keys: Path, tree: Path) -> dict[str, list[str]] 
 
 
 def places_stale(tree: Path) -> list[str] | None:
-    """The places the pass would make or check again, by its own question (`refresh --dry-run`): a place's plan reads
-    part of a shared source (its people's names, its stock's rows), so its key and no file list says whether a change
-    reaches it. None when the question fails."""
-    r = subprocess.run([sys.executable, "-m", "tools.places", "refresh", "--dry-run"], cwd=tree, capture_output=True, text=True)
+    """The places the pass would check again, by its own question (`verify --dry-run`). None when the question fails."""
+    r = subprocess.run([sys.executable, "-m", "tools.places", "verify", "--dry-run"], cwd=tree, capture_output=True, text=True)
     said = r.stdout.splitlines()
-    if r.returncode or not any(": current" in ln or ": to refresh" in ln for ln in said):
+    if r.returncode or not any(": its check stands" in ln or ": owed" in ln for ln in said):
         return None
-    return [ln.split(":")[0] for ln in said if ": to refresh" in ln]
+    return [ln.split(":")[0] for ln in said if ": owed" in ln]
 
 
 def _opt(argv: list[str], name: str) -> str | None:

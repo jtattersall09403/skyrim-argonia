@@ -204,3 +204,81 @@ def test_a_plugin_given_or_built_is_read_before_the_small_file(tmp_path, monkeyp
     (tmp_path / "built.esp").write_bytes(b"")
     monkeypatch.setattr(E, "built", lambda: tmp_path / "built.esp")
     assert E.walked(["a"]) == tmp_path / "built.esp"
+
+
+def _streets(tmp_path, monkeypatch):
+    """A light kit's street of two squares, each with a wall of its own model, both blocks made."""
+    import numpy as np
+
+    from tools.kits.economy import blocks as E, nifs
+    from tools.places import built
+    home = tmp_path / "derived/argonia-x/meshes/Argonia/X"
+    home.mkdir(parents=True)
+    table = {k: {"model": f"Argonia/X/{k}.nif", "namespace": "x", "edid": k, "bounds": [[0] * 3, [1] * 3]} for k in ("A", "B")}
+    for k in table:
+        (home / f"{k}.nif").write_bytes(k.encode())
+    for m in (B, E):
+        monkeypatch.setattr(m, "DERIVED", tmp_path / "derived")
+        monkeypatch.setattr(m, "load", lambda *a: table)
+    monkeypatch.setattr(built, "derived", lambda: tmp_path / "derived")
+    monkeypatch.setattr(E, "ROOT", tmp_path)
+    monkeypatch.setattr(E, "LEAKS", tmp_path / "leaks")
+    monkeypatch.setattr(B.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(B, "FEW", 1)
+    monkeypatch.setattr(B, "looks", lambda raw: raw.decode())
+    monkeypatch.setattr(E, "when_free", lambda: None)
+    monkeypatch.setattr(E, "light", lambda files: True)
+    tri = (np.zeros((3, 3)), np.zeros((3, 2), "f4"), np.tile([0., 0, 1], (3, 1)), np.array([[0, 1, 2]], "i4"), np.ones((3, 4), "f4"))
+    monkeypatch.setattr(E, "as_made", lambda f: [(("wall.dds", "x"), f"{f.name}|0", *tri)])
+    wrote = []
+
+    def out(paths, text):
+        for p in paths:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text)
+            wrote.append(p.name)
+    monkeypatch.setattr(nifs, "write_blocks", lambda models, jobs=1: out([m["path"] for m in models], maker[0]))
+    monkeypatch.setattr(nifs, "write_solids", lambda pairs, jobs=1: out([s for _, s in pairs], maker[0]))
+    maker = ["as first made"]
+    d = tmp_path / "newworld/places/p"
+    (d / "spaces/exterior").mkdir(parents=True)
+    pin = tmp_path / "newworld/story/data/db/place.jsonl"
+    pin.parent.mkdir(parents=True)
+    pin.write_text('{"id": "p", "world_x": 0, "world_y": 0}\n')
+    rows = [{"id": f"p.{k}", "base": k, "kind": "static", "pos": [x, 100, 0], "rot": [0, 0, 0], "scale": 1, "kit": {"id": k}} for k, x in (("A", 100), ("B", 4000))]
+
+    def stand(rs):
+        (d / "spaces/exterior/refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rs))
+    stand(rows)
+    assert E.main(["p", "--write"]) == 0 and len(wrote) == 4
+    wrote.clear()
+    return E, d, home, rows, stand, wrote, maker
+
+
+def test_a_changed_piece_makes_its_own_block_and_no_other(tmp_path, monkeypatch):
+    E, d, home, rows, stand, wrote, maker = _streets(tmp_path, monkeypatch)
+    maker[0] = "by another code"            # what the code would make of the rest reaches none of it
+    assert E.main(["p", "--write"]) == 0 and wrote == []
+    was = {b["name"]: b for b in json.loads((d / B.FILE).read_text())["blocks"]}
+    stand([rows[0], {**rows[1], "pos": [4100, 100, 0]}])
+    assert list(B.owed(d, E.rows_of("p"))) == ["1_0"]
+    assert E.main(["p", "--write"]) == 0 and wrote == ["p_1_0.nif"]          # its piece's own collision stands
+    now = {b["name"]: b for b in json.loads((d / B.FILE).read_text())["blocks"]}
+    assert now["0_0"] == was["0_0"] and now["1_0"] != was["1_0"] and B.owed(d, E.rows_of("p")) == {}
+    assert (home / "blocks/p_0_0.nif").read_text() == "as first made"
+
+
+def test_a_square_left_empty_loses_its_block_and_one_with_a_new_piece_gains_it(tmp_path, monkeypatch):
+    E, d, home, rows, stand, wrote, _ = _streets(tmp_path, monkeypatch)
+    stand([rows[0], {**rows[1], "pos": [4000, 4000, 0]}])
+    assert E.main(["p", "--write"]) == 0 and wrote == ["p_1_1.nif"]
+    assert [b["name"] for b in json.loads((d / B.FILE).read_text())["blocks"]] == ["0_0", "1_1"]
+    (home / "A.nif").write_bytes(b"glowing")
+    assert list(B.owed(d, E.rows_of("p"))) == ["0_0"]
+
+
+def test_every_square_is_made_again_only_when_it_is_asked_for(tmp_path, monkeypatch):
+    E, d, home, rows, stand, wrote, maker = _streets(tmp_path, monkeypatch)
+    maker[0] = "by another code"
+    assert E.main(["p", "--write", "--squares", "0_0"]) == 0 and wrote == ["p_0_0.nif"]
+    assert E.main(["p", "--write", "--all"]) == 0 and len(wrote) == 5

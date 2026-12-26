@@ -210,11 +210,6 @@ def layout(d: dict, was: dict, who: dict, pieces: dict, base_of, faces=None) -> 
     return dict(name="full", palette=pal, cast=cast, household={k: who.get(k) for k in ("seed", "trade", "wealth", "race")}, things=things)
 
 
-def root(tid: str) -> str:
-    """The row a thing came with: its goods, seats and cord go where it goes."""
-    return tid.split("~")[0].split(".")[0]
-
-
 def unchanged(mine: dict, ops: list) -> dict:
     """What an earlier run of the list stood that this run says nothing of: it lays it again just as it stands."""
     told = {o["id"] if o["op"] == "ref.remove" else o["ref"]["id"] for o in ops}
@@ -318,6 +313,7 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
 
     from . import density as D
     from . import enough, household, run, scene
+    root = run.root
     from .space import Space
     cat, was = catalogue(), enough._read(place).get(room) or {}
     sc = scene.gather(place, room, LY.session_ops(place))
@@ -349,7 +345,7 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
 
     def much(n):
         keep = set(order[:n])
-        now = {**refs, **{i: r for i, r in same.items() if root(name.get(i, "")) in keep}}
+        now = {**refs, **{i: r for i, r in same.items() if edit or root(name.get(i, "")) in keep}}
         for o in ops:
             if o["op"] == "ref.add" and root(name.get(o["ref"]["id"], "")) in keep:
                 now[o["ref"]["id"]] = o["ref"]
@@ -360,10 +356,11 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
     def past(n):
         m = much(n)
         return bool(m) and 1 - m["floor_bare"] >= PAST * (1 - aim["floor_bare"][1]) and m["wall_used"] >= PAST * aim["wall_used"][1]
-    n = fewest(order, past)
+    from .asked import things
+    n = len(order) if (edit := things()) else fewest(order, past)       # an edit of the things named: the rest of the room is no longer weighed
     keep = set(order[:n])
     ops = [o for o in ops if o["op"] != "ref.add" or root(name.get(o["ref"]["id"], "")) in keep] + [
-        dict(op="ref.remove", space=room, id=i, call="fault", before=r) for i, r in same.items() if root(name.get(i, "")) not in keep]
+        dict(op="ref.remove", space=room, id=i, call="fault", before=r) for i, r in same.items() if not edit and root(name.get(i, "")) not in keep]
     if full["verdict"] == "clear":
         (out / "ops.json").write_text(json.dumps(ops, indent=1))
     laid = [i for i in ids if root(i) in keep]

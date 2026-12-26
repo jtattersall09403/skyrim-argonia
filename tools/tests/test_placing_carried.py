@@ -2,7 +2,7 @@
 from types import SimpleNamespace as NS
 
 from tools.places.placing import carried as C
-from tools.places.placing import rooms
+from tools.places.placing import rooms, run
 
 PIECES = {"wide bed": dict(kind="bed", size=[2.0, 1.5, 0.8]), "work table": dict(kind="table", size=[1.5, 0.8, 0.8]), "stool": dict(kind="seat", size=[0.4, 0.4, 0.5]), "store barrel": dict(kind="container", size=[0.7, 0.7, 1.0]),
           "open shelf": dict(kind="shelf", size=[1.5, 0.4, 1.9]), "wall shelf": dict(kind="shelf", size=[1.0, 0.3, 0.3]), "rush rug": dict(kind="rug", size=[2.0, 1.5, 0.02])}
@@ -44,13 +44,7 @@ def test_a_tall_or_hung_thing_is_not_asked_of_a_huts_low_wall():
 
 def test_the_fewest_rows_that_reach_skyrims_middle_stay():
     assert C.fewest(list("abcdefgh"), lambda n: n >= 5) == 5 and C.fewest(list("abc"), lambda n: False) == 3 and C.fewest([], lambda n: True) == 0
-    assert C.root("work-table-1.s0~jug") == "work-table-1"
-
-
-def test_a_room_is_placed_again_for_its_list_and_with_keep_not_for_the_code():
-    was = dict(stamp="list.code", verdict="clear")
-    assert not rooms.stale(was, "list.code") and rooms.stale(was, "list.new") and not rooms.stale(was, "list.new", keep=True)
-    assert rooms.stale(was, "new.code", keep=True) and rooms.stale(dict(was, verdict="to mend"), "list.code") and rooms.stale(None, "list.code")
+    assert run.root("work-table-1.s0~jug") == "work-table-1"
 
 
 def test_a_run_that_leaves_a_room_emptier_than_it_stands_is_not_written(tmp_path, monkeypatch):

@@ -1,6 +1,6 @@
 ---
 name: place-lane
-description: How a place's agent works in its own worktree and lands - what its out folder is, how the place's files are written and committed, the time log of each pass, building and checking its own place, landing it, two lanes on one place and their form ids, ledgers merged at a rebase, and heavy jobs beside other lanes'. Use when a place lane starts, commits, logs its time, lands, meets a conflict or a clash of ids, or waits on the machine.
+description: How a place's agent works in its own worktree and lands - what its out folder is, how the place's files are written and committed, the time log of each pass, checking its own place, landing it, two lanes on one place and their form ids, ledgers merged at a rebase, and heavy jobs beside other lanes'. Use when a place lane starts, commits, logs its time, lands, meets a conflict or a clash of ids, or waits on the machine.
 ---
 
 # A place's lane: its worktree, its time log, its landing
@@ -14,9 +14,12 @@ lane check and the landing do, step by step, is [the gates](../../../docs/design
 - **Every place agent works in its own worktree**, never in the main tree: the main tree is the tree the studio serves, and it only
   ever holds what has landed plus the owner's own saves and session. Each worktree has its own look daemon, session and port and builds its
   own copy of the C# place builder.
-- **Its `out/` is its own**: its builds, built checks, plugin, maps and navmesh land there and never in the main tree's, at landing
-  neither. A place it has not built is judged by the main tree's built check. A green check that
-  stands for the files that land is kept, with its plan, for every tree (`~/.argonia/state/built-checks`): `tooling/land.sh` keeps it
+- **What is built of a place is every tree's**: its record is a file of the branch (`newworld/built/places/<place>.json`), and the parts it
+  names lie in the one store `~/.argonia/built`, sent to the bucket as they are made. A lane changes a place by an edit
+  (`place-change`, Making the change into what is built), whose record lands with the place's files.
+- **Its `out/` is its own**: its game file, checks, maps and navmesh land there and never in the main tree's, at landing
+  neither. A place it has not changed is judged by the main tree's check. A green check that
+  stands for the files that land is kept for every tree (`~/.argonia/state/built-checks`): `tooling/land.sh` keeps it
   before the worktree goes, so check a place after its last edit and before landing, and no one checks it again. Only the heavy caches no tree's files change (converted
   models and shapes, the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`, laid
   out on every run).
@@ -44,20 +47,18 @@ The log is committed with the place. It stays small by design: once `timelog.jso
 `timelog-0001.jsonl`, `timelog-0002.jsonl`... (the report reads them all, in order). A log already over the size is split by `roll`
 (`timelog all roll` for every place) in your worktree before you commit; it is safe to run again.
 
-## Build and check your own place
+## Check your own place
 
 After each hand change, `tooling/check_my_place.sh <place_id>`: the lane check's own step over the rows you changed
-(`place-change`, Finishing a change). With `--whole`, under `tooling/job_guard.sh`, it makes the place's game files in your own tree
-and runs every built check on them, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6
-when shared build or check code changed) and printing the table the game files are judged on. It is a condition of the
-hand-over (`place-check`, step 13), never of landing: the place's game files and built checks run after landing, in the
+(`place-change`, Finishing a change). With `--whole`, under `tooling/job_guard.sh`, it writes the game file from what is built in your own tree
+and runs every built check on it, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6
+when the checks' own code changed) and printing the table the game files are judged on. It is a condition of the
+hand-over (`place-check`, step 13), never of landing: the checks of the game file run after landing, in the
 shared test, which cards a red back to the lane that made it.
 
-- When the game files cannot be made from your files (the writer stopped, as on two records with one form id) it checks nothing and
-  stamps nothing: cure the build, run it again.
-- A built check is judged by content against the tree that asks: one built from identical files by another tree counts, and a build
-  from a tree with other files never makes yours stale. A check stale only because code or shared records changed is owed, not failed:
-  the consistency stage lists it with its command.
+- When the game file cannot be written (two records with one form id) it checks nothing and stamps nothing: cure that, run it again.
+- A built check is judged by content against the tree that asks: one another tree ran on the same built place counts. A check owed only
+  because the checks' code or the world changed is owed, not failed: the consistency stage lists it with its command.
 
 ## Land it
 
@@ -72,23 +73,22 @@ reads by path (the check refuses a changed file not yet committed, by its name):
 - The place's stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no
   check: write them while it runs or after it, and the green stands. `land.sh` commits the figures and the time log; commit the notes by
   path before it runs.
-- `make land` judges what the branch changed (Build and check your own place; `python -m tools.places.draft.whole
+- `make land` judges what the branch changed (Check your own place; `python -m tools.places.draft.whole
   <place_id>` asks the same): every `FAIL` is mended, a finding marked main's is left to the change that made it. A line
-  that starts `main's:` is a finding main has too, or a neighbour whose own build fails on main: leave it to its owner and land.
-  `build failed: its neighbour <place>` is this branch's rows breaking that neighbour: mend them. A broken link written
+  that starts `main's:` is a finding main has too: leave it to its owner and land. A broken link written
   by a neighbour's own record is printed as `written by another place's records` and never counts against this place.
+- `make land` runs `python -m tools.places built check` over every place: a place whose files say what is not built, and a built part
+  changed with no edit, are refused with the command that settles each.
 - A place's first landing, and one that takes in a world cell it did not carry, runs the whole `draft check`
-  (`place-check`, step 1) in `make land`, written with the places that share its cells or whose walking mesh or ground
-  joins its own: have it PASS on the committed files first, since a cell two places both change stops every place's
-  write once on main.
+  (`place-check`, step 1) in `make land`: have it PASS on the committed files first.
+- Where main changed what is built of the same place, or took a form id of yours, `land.sh` makes your edits again over main's after its rebase, each with the
+  reason you gave it, and commits the record.
 - `make land` also asks the build's own questions of a changed place's stock (`python -m tools.places.stock.rules
   --stops origin/main <place_id>`, seconds): each row's owner is one the build knows, and its chest stands there and
   opens. Ask it before landing whenever a chest, a table laid with goods, a person or a stock row changed.
 - `land.sh` refuses with the cause named (a conflict, an uncommitted file, no green check for this tree, another lane's work undone, a clash of form
   ids) and then lands nothing. Else it removes the worktree once the change is on main, and main is judged
   after, by the shared test's table.
-
-**Before a places deploy, what is stale is refreshed once**, all in one pass (`place-check`, step 4).
 
 ## Two lanes on one place
 
@@ -105,7 +105,7 @@ where another place holds its ids. A form id is never written by hand:
 
 ## Ledgers at a rebase
 
-Every rebase merges the ledgers by their rows (the red lessons, the work pile, the owner's items and asks, the rulings, each place's owed
+Every rebase merges the ledgers by their rows (the red lessons, the work pile, the owner's items and asks, the rulings, each place's built record, owed
 lists, time log, walk faults and form ids): the merge drivers `.gitattributes` names are registered for every worktree by
 `tooling/git_merge_setup.sh`, which `make land` and `land.sh` run, so a rebase you run yourself merges the same way and a row another
 lane moved on (a red closed, a card marked) stands once.
@@ -123,5 +123,5 @@ what its kind was measured to take, so as many places are worked at once as the 
 - Send every other job that may pass 0.5 GB (a script, a render, a browser) as `~/.argonia/bin/heavy <command>`, and the first run of a
   new one with the memory you expect of it in front, `HEAVY_NEED_MB=2000 ~/.argonia/bin/heavy <command>`: until it is measured it is
   charged like the lane's other scripts, most of them small edits.
-- `draft check`, the build and `check` take minutes each: run them at the end, under `tooling/job_guard.sh`, after committing the
+- `draft check`, `built edit` and `verify` take from half a minute to minutes each: run them at the end, under `tooling/job_guard.sh`, after committing the
   place files by path. Touch nothing in the place while one runs.

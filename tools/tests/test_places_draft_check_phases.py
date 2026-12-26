@@ -30,7 +30,6 @@ def test_a_path_reaches_a_door_by_its_source_id_or_its_own():
 def test_before_a_build_the_fast_phase_runs_in_a_process_that_ends_with_it(monkeypatch):
     """What the rules held stood beside the whole build (1.6 of 3.4 GB, 2026-12-25)."""
     import os
-    monkeypatch.setattr(dc, "stale_ground", lambda p: [])
 
     def rules(p):
         dc.summary.update(ran_in=os.getpid())

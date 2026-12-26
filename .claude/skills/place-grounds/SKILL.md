@@ -37,7 +37,7 @@ wall, every building's foot and every edge of its kit roads.
 5. **Dress a stretch at a time**: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
    palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
    fern and stone elsewhere), its seed its own so that no two runs repeat; then the next stretch. What `seams` still
-   finds bare is laid again with another palette or setting.
+   finds bare gets its own run, over that stretch alone, with another palette or setting; what stands is left.
 6. **Measure**: `python -m tools.places seams <place> --all` walks each structure's seam where its mesh comes out of the
    land (a kit slab, stair or apron runs on under the ground past its plan outline; the seam is the line its triangles
    cross the land on). It leaves out what is kept clear before doors and along walks and every stretch where another built
@@ -84,7 +84,7 @@ underneath, never a cleared plant: the grassless twin of the ground (the same lo
    quadrant carries six textures: the stage asks the place build's own land rule, with the ground of every place that meets
    this one laid in, and where a painted texture is pushed out of a quadrant (a corner a row leads at counts), the rows of one of
    the stage's own textures there take together a grassless texture the quadrant must carry anyway; where that frees nothing, the patches under
-   goods there are let go. A standing row it would change is named at the end: run it again with `--only` and those ids. A
+   goods there are let go. A standing row it would change is listed at the end and stays: `--only <those ids>` is the edit of just those. A
    line `bare: cell ... still cannot keep` naming a quadrant of this place's own paint is one to repaint by hand with fewer
    textures before anything is landed: the place does not build until it is.
    Run it after such a piece is added, moved or swapped; it adds a row for a new piece and keeps every row that stands. Judge it with
@@ -113,10 +113,6 @@ As little as possible is painted (`place-site`, section 4).
 - **Rock slabs standing in shallow water** that show a hollow, single-sided back from the bank are not pieces: they
   are the river bottom's underwater rock grass breaking the surface where the water is shallow (no ref of ours stands
   there). Paint the shallows `riverbed_edge`, which grows no grass, with a stroke along the channel kept to the water.
-- **In the studio** the owner paints with **Paint ground**: a texture from the palette (pictures and plain names, the most
-  used here first), a brush (soft round, hard round, scatter, eraser) with its size, softness and strength, pen pressure widening
-  and strengthening the mark. Each stroke is a `paint.add` op, undone and saved like every edit; the land in the studio and in
-  `look` captures shows it as the build will lay it.
 
 ## Hist sap
 
@@ -159,7 +155,7 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 A place's small life is insects and birds, by day and by night, all of it critter spawners set as exterior rows. Calm animals are the countryside's between places, never a
 place's (`world-creatures`).
 
-**By day.** Each way in (its arrival and each road's threshold) has a day spawner within 20.5 m, Skyrim's median round its villages
+**By day.** Counted without the night's spawners, each way in (its arrival and each road's threshold) has a day spawner within 20.5 m, Skyrim's median round its villages
 (`newworld/sources/ecology/skyrim_villages.json`), and each point of the place's walks has day life within 78 m, the place's own rows or the world's.
 
 1. The ones a way in or a walk lacks (dragonflies by water, bees elsewhere) are laid by the `idles` run, after the furnishing
@@ -167,7 +163,7 @@ place's (`world-creatures`).
 2. What belongs to one spot goes in by hand (`look <place> place <base> x,y --above 60`, a bird `--above 900`): flies by fish and meat, frogs and mudskippers at water, a pond's
    fish, Skyrim's circling bird. The kinds are the region's own (`bindings.json`, `critter_kinds`). Each stands on open ground or over water, in a walker's view, never in a doorway
    or on the way.
-3. A spawner of the night counts for nothing by day. No check fails a place for a way in or a walk with none: where `idles` finds no free spot, it stands without.
+3. No check fails a place for a way in or a walk with none: where `idles` finds no free spot, it stands without.
 
 **By night.** Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
 (Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three each), as a swarm: torchbugs come in large-ish

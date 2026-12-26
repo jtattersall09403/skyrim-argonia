@@ -88,7 +88,9 @@ ours in a changed room on a real surface and cut into nothing, by its triangles;
 promises, serves, stock (below), blocks (a kit city's street blocks as its pieces now stand and are modelled; cured by its last intake step,
 `python -m tools.kits.economy.blocks <the kit's places> --write`)) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
 and never blocks. Run it after each hand change, not once at the end: a fault is cheapest the minute it is made.
-Helstrom with a change to its outdoor pieces: measured below. Nothing is built before landing; the place's game files
+Helstrom with a change to its outdoor pieces: measured below. `make land` also asks that what the files say is what is built: `python -m tools.places built check`
+(seconds, every place, under the blackout trial too) fails on a place file changed with no edit made of it and on a built part altered with no edit; the cure is
+the command it prints (`built edit <place> <part> ... --why "..."`, skill `place-change`, Making the change into what is built). The place's game files
 and every built check (footing, streets, navmesh, people on the walking mesh) run after landing in the shared test,
 and a red there comes back to you as a card. To see them first, `tooling/job_guard.sh run <name> --
 tooling/check_my_place.sh <place> --whole` (minutes; never a condition of landing).
@@ -97,9 +99,8 @@ The after-each-change command is the place agent's own look at its work, not a g
 
 A test of a place rule writes its case whole into its own copy of the place (the row's base and position as the fault had them), never the live row: a place lane curing the fault on main otherwise reddens the test.
 
-Before a long piece of work and before `make land`, take main's world: a world run on main since your branch began
-(`newworld/sources/world_formids.json` moved) makes the lane check say "rebase first" in its first second, with the
-command (`git rebase origin/main`, then `python -m tools.places refresh <place>`, and commit what it changed).
+A world edit on main asks nothing of a place's lane: what is built of the place stands. Where main changed the same place since your branch began, `tooling/land.sh`
+makes your branch's edits over main's (`built over`); a part both edited stops it by its name.
 
 ## A person, a household or a work stop
 
@@ -224,8 +225,8 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   is judged at every drafted place's stands: `python3 -m tools.places.displays` (no place: all of them, about 7 s;
   `make land` runs it), each piece it names taken out or laid from the list (place-stock, Goods on show).
 - Every sign and banner hangs on what its owner runs, by the records (**owners**), and every row of the place's
-  `owners_owed.jsonl` names one that still fails: a cure that takes a sign down or moves it makes its owed row stale,
-  and the stale row fails until it is deleted in the same change. The draft check, in `make land`, runs it;
+  `owners_owed.jsonl` names one that still fails: a cure that takes a sign down or moves it leaves its owed row with nothing to answer,
+  and that row fails until it is deleted in the same change. The draft check, in `make land`, runs it;
   `python3 -m tools.places.owners <place>` shows it.
 - A kit-built place's signs and banners stand exactly as its kit placed them, with none of ours added (**kitsigns**), less
   the place's `kitsigns_owed.jsonl`: `python -m tools.places.kit_services <place>` shows it.
@@ -287,18 +288,23 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 ## A change to the tools that make places
 
-- A change to a tool's code that changes what its step writes or judges bumps that step's version, with the reason,
-  in `tools/output_versions.json` in the same commit. Build code that reaches one kind of place alone (kit places, places
-  nobody lives in) bumps that kind's own row, which stales those places and no other; a kind with no row yet gets one and
-  its test in `build.kind_versions`. `places-plan` is for a change that reaches every place. `python -m tools.places build`
-  that says "unchanged; made before the last edit of <file>" is asking for that bump, never for `--force`. A change that changes no output says `Output: none - <why>` in
+- A change to the code that makes a place's parts (its rooms, streets, meshes, blocks, plan) makes no built part again and has no version to state: it serves
+  what is made from then on. `tools/tests/test_built.py` holds this for every part (the code, a declared version and a record elsewhere change, and nothing is made; an
+  edit makes its own part alone; a part altered on disk fails `built check`): a new kind of part gets its row in that file's list. To have a built part take the new code, ask for
+  it: `built edit <place> <part> --again --why '... "<his words>" ...'` (a walking mesh, a block or a joined square at fault takes `--why "<the fault>"`).
+- A command that changes a built place writes of the things its call says and of nothing else: `asked.guarded` puts back and tells every other row, and fails the
+  call. A new command takes the things as arguments and makes the change of those alone; it is never put among the exempt ones (`ITS_OWN`) unless it writes by the thing.
+  `tools/tests/test_place_thing.py` moves one table in a full room and one house in a street and lists every row that may change: a new kind of thing (a
+  way, a person, a sign) gets its test there, with what goes with it, what it leaves and what it clears.
+- A change to the code of a step the shared test keys, one that changes what the step writes or judges, bumps that step's version, with the reason,
+  in `tools/output_versions.json` in the same commit. A change that changes no output says `Output: none - <why>` in
   its commit. The shared test keys every step by content and that version, never by the tool's source, so an unbumped
   change is judged on the old output: `make land` warns of it and `make check-all` fails on it
   (`python -m tools.output_versions --since-deploy`); `tools/tests/test_step_keys.py` fails a step key that reads a
   tool's source or a temporary path. A new command in the game files check goes through `keyed` with its row in that
   file ([shared-test](shared-test.md), "Adding a step"), then two replays on a scratch tree with nothing changed
   (`python3 tooling/shared_test_replay.py setup <dir>`, then `pass <dir> <label>` twice): the second says `ran: nothing`. A variable a shared-test step reads is set before the early scenes-and-quests run
-  (`places_deploy.sh --early-quests`, started by the refresh beside the place checks), and the lane check's own code
+  (`places_deploy.sh --early-quests`, started beside the place checks), and the lane check's own code
   imports nothing the small repos of `tooling/tests/test_land.py` lack without a guard (a step run as `-m tools...`
   through `step` is not asked there by itself): run that file whole when `tooling/land_gate.py` changes, above all
   while the blackout trial has the lane check run no tests.
@@ -321,18 +327,15 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   under `heavy_main("<verb>")`. A light sub-command needs nothing of its own: the admission passes a job whose measured
   runs, or whose step's runs for other places, took a core-minute and 0.5 GB at most.
 
-- A change to tools/places, or to a shared source every place's build reads (the stock tables and `scale.json`, the
-  travel network, the people lookups, the world records), can change every place: each place's built check stops
-  standing for its inputs. The lane proves it on one large place and one small (Helstrom and outpost m6, the
-  proving places): `tooling/check_my_place.sh` builds and checks exactly those two and the places whose own files
+- A change to a shared source every place is made from (the stock tables and `scale.json`, the travel network, the people lookups, the world records) or to the
+  code that makes a place changes no built place, so it asks nothing of the places. A change to the built checks' own code (`tools/places/check.py`, `footing.py`)
+  is proved in the lane on one large place and one small (Helstrom and outpost m6, the
+  proving places): `tooling/check_my_place.sh` checks exactly those two and the places whose own files
   changed, chosen from the change by `tooling/place_set.py` (a place named beyond them is dropped, said why);
   `make land` asks for exactly that set, by the same function (`every_place_stamp.owed_places`), and refuses the
-  change until those checks stand; every other place's check, the checks' own code changed or not, is made current by
-  the shared test after the landing, never asked of the lane. A table only a check reads goes in a file the build
-  never reads (`newworld/sources/stock/reach.json`), so it makes nothing stale. The lane's checks are judged against
-  its own change, never main's movement: `check_my_place` records the patch id of the lane's own diff of shared code
-  against its merge-base, and a rebase that brings only other lanes' landed code leaves the checks standing; an edit
-  of the lane's own to shared code after the check owes those places again.
+  change until those checks stand; every other place's check is made current by
+  the shared test after the landing, never asked of the lane. The lane's checks are judged against
+  its own change, never main's movement.
 - `check_my_place` (in its first second) and `make land` ask whether main changed a file the checks run
   (`tooling/gate_files.txt`) since the lane began: then they say "rebase first" and stop. A rebase over any other file
   no check reads keeps a check's kept result.
@@ -361,9 +364,6 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `~/.argonia/bin/heavy ~/.argonia/venv/bin/python -m tools.navmesh against` makes a block of the world beside an
   outpost and sets its middle cells beside the world's, about 20 s of processor; `make land` runs
   it for such a change, under the blackout trial too. What only our kits need is read for our kits alone (`meshes.own_kit`).
-- A change to the code that makes a place's outside walking mesh, at any depth: `python3 -m tools.places.meshcode` (seconds)
-  names the files that moved (`--base origin/main`: the functions and their lines too). A mesh that comes out otherwise: `python3 -m tools.places.meshcode bump "<why>"` (every
-  place's mesh and plan is made again); the same mesh: `... same "<why>"`. `make land` stops the lane until one is said, under the blackout trial too.
 
 ## A script
 

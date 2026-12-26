@@ -22,7 +22,9 @@ def town(tmp_path, monkeypatch):
 
 
 def asked(tmp_path, **more):
-    return Namespace(**{**dict(place="town", home=tmp_path / "home", src=None, kit=[], own=["Home", "Shop"], dry=False, write=None, part=None, rooms=None, argv=["town"], by="t"), **more})
+    a = Namespace(**{**dict(place="town", home=tmp_path / "home", src=None, kit=[], own=["Home", "Shop"], dry=False, write=None, part=None, rooms=None, spaces=[], again=False, things=None, only=None, first=[], first_spaces=[], open_spaces=[], argv=["town"], by="t"), **more})
+    a.open = more.get("open", a.kit + a.own)
+    return a
 
 
 def goals(tmp_path, **rooms):
@@ -136,6 +138,7 @@ def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, 
     assert steps(dry=True) == ["targets", "lists", "place", "count", "ground", "streets", "view"]
     assert steps(rooms="Home", part="rooms") == ["targets", "lists", "place", "move", "follow", "count"]
     assert steps(rooms="Home") == ["targets", "lists", "place", "move", "follow", "count", "check"]
+    assert steps(spaces=["quay"]) == ["ground", "streets", "view", "check"]
 
 
 def test_a_place_the_owner_leaves_as_it_is_is_refused(town, tmp_path, capsys):
@@ -239,3 +242,18 @@ def test_a_second_write_puts_down_only_what_the_first_did_not():
     stands = {i: row(i, 1) for i in ("A", "OLD", "MOVED", "TURNED")}
     strokes = [out("GONE"), add("A", 1), out("OLD"), add("NEW", 2), add("MOVED", 9), out("TURNED"), add("TURNED", 5)]
     assert N.still_to_do(strokes, stands) == [out("OLD"), add("NEW", 2), out("TURNED"), add("TURNED", 5)]
+
+
+def test_things_of_a_furnished_room_are_placed_by_that_step_alone_and_the_room_whole_only_on_his_words(town, tmp_path, monkeypatch, capsys):
+    a = asked(tmp_path, things="bench-1", rooms="Home", open=["Home"])
+    assert [s.name for s in N.steps_of(a) if s.cmd] == ["place", "check"]
+    a = asked(tmp_path, things="stall", spaces=["quay"], open_spaces=["quay"])
+    assert [s.name for s in N.steps_of(a) if s.cmd] == ["streets", "check"]
+    monkeypatch.setattr("tools.places.placing.asked.furnished", lambda p: {"Home"})
+    monkeypatch.setattr("tools.places.placing.asked.dressed", lambda p: set())
+    monkeypatch.setattr(N, "rooms_of", lambda *a: ([], ["Home"]))
+    monkeypatch.setattr(N, "spaces_listed", lambda p: [])
+    for more in ([], ["--again", "--write", "the tool is better now"]):
+        with pytest.raises(SystemExit):
+            N.main(["town", "--rooms", "Home", *more])
+        assert "furnished already" in capsys.readouterr().err

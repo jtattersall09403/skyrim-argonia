@@ -20,7 +20,7 @@ def test_the_two_lists_are_never_confused_and_old_files_still_read():
 
 
 def test_no_reader_takes_a_build_json_list_by_its_key():
-    for p in ("tools/places/faces.py", "tools/places/refresh.py", "tools/newworld/verify.py", "tools/ingame/faults.py",
+    for p in ("tools/places/faces.py", "tools/places/verify.py", "tools/newworld/verify.py", "tools/ingame/faults.py",
               "infra/gpu-box/places_deploy.sh"):
         s = (ROOT / p).read_text()
         assert not re.search(r'b\.get\("(held|places)"\)', s), p
@@ -40,7 +40,7 @@ def _judge(tmp_path, checks):
     (t / "tools/questform").mkdir()
     (t / "tools/questform/__init__.py").write_text("")
     (t / "tools/questform/quest_table.py").write_text((ROOT / "tools/questform/quest_table.py").read_text())
-    (t / "tools/places/refresh.py").write_text(
+    (t / "tools/places/verify.py").write_text(
         "import json\n"
         "def deploy_faults(out): return []\n"
         "def current(*a, **k): return {}\n"
@@ -96,15 +96,7 @@ def test_quest_rows_written_before_the_form_ids_row_read_green_when_the_seed_ran
     assert rows(tmp_path)[-1]["checks"]["form ids"] == "green"
 
 
-def test_the_plans_owed_are_those_the_write_would_refuse_or_leave_out(monkeypatch, tmp_path):
-    """2026-12-23: a nine minute run ended at the write for want of a plan of a place in Gideon's walking mesh group."""
-    from tools.places import build as B, navgroup, plugin_places as PP, refresh as R
-    for p in ("gideon", "giovesse", "helstrom", "camp"):
-        (tmp_path / p).mkdir()
-        (tmp_path / p / "place.json").write_text("{}")
-    monkeypatch.setattr(B, "PLACES", tmp_path)
-    monkeypatch.setattr(B, "unnamed_from_elsewhere", lambda *a: None)
-    monkeypatch.setattr(B, "ids_stand", lambda pdir, sh: pdir.name != "camp")
-    monkeypatch.setattr(navgroup, "group", lambda p, root, ring: ["gideon", "giovesse"])
-    monkeypatch.setattr(R, "plan_stands", lambda root, out, p: p != "giovesse")
-    assert PP.owed_plans({"all_places": ["camp", "helstrom", "gone"]}, ["gideon"]) == ["camp", "giovesse"]
+def test_a_new_plugin_that_leaves_out_a_place_is_named():
+    from tools.places.plugin_places import missing
+    assert missing({"all_places": ["a", "b"]}, {"all_places": ["a"]}) == ["b"]
+    assert missing({"all_places": ["a"]}, {"all_places": ["a", "b"]}) == []

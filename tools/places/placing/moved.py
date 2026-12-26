@@ -51,8 +51,8 @@ def free(own: np.ndarray, about: np.ndarray, reach: float = REACH, cell: float =
     return out[np.argsort(np.hypot(*out.T), kind="stable")]
 
 
-def with_it(sc, i: str) -> set:
-    """What goes where this thing goes: all that lies on it, the light each carries, and the seats drawn up to a table."""
+def with_it(sc, i: str, seats: bool = True) -> set:
+    """What goes where this thing goes: all that lies on it, the light each carries, and (`seats`) the seats drawn up to a table."""
     from tools.places import shape, use_space
     ours = {p["id"]: p for p in sc.pieces if p["id"].startswith("LAY") and p.get("m") is not None}
     S = {k: shape.posed(p) for k, p in ours.items()}
@@ -64,7 +64,7 @@ def with_it(sc, i: str) -> set:
                 down.add(k)
                 todo.append(k)
     seat = lambda p: any(m[4] == use_space.SIT for m in use_space.markers(p.get("model")))  # noqa: E731
-    if not seat(ours[i]) and ours[i].get("kind") != "container":
+    if seats and not seat(ours[i]) and ours[i].get("kind") != "container":
         b = S[i]
         for k, p in ours.items():
             mid = (S[k].lo + S[k].hi)[:2] / 2

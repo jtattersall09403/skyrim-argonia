@@ -137,7 +137,7 @@ def test_under_the_cap_the_tests_most_changes_reach_go_first():
 def test_a_gate_file_change_runs_the_landing_tests_whatever_the_cap():
     """red-8a4f73: a land_gate.py change among nineteen paths had test_land.py cut by the count cap and landed red."""
     paths = ["tooling/land_gate.py", "infra/gpu-box/places_deploy.sh", "infra/gpu-box/deploy_keys.sh",
-             "tools/places/build.py", "tools/places/check.py", "tools/places/refresh.py", "tooling/deploy_check.py",
+             "tools/places/build.py", "tools/places/check.py", "tools/places/verify.py", "tooling/deploy_check.py",
              "tools/output_versions.py", "docs/design/gate.md"]
     got = g.tests_for(paths)
     assert "tooling/tests/test_land.py" in got and "tooling/tests/test_land_gate_picks.py" in got
@@ -151,7 +151,7 @@ def test_a_changed_script_runs_the_tests_that_read_it_whatever_the_cap():
     """red-3098b8: plugin.sh's quests step moved among many paths; test_update_play_machine.py, which reads the script by
     its path, was cut by the count cap and landed red."""
     paths = ["tools/ArgoniaPlugin/plugin.sh", "tooling/land_gate.py", "infra/gpu-box/places_deploy.sh",
-             "infra/gpu-box/deploy_keys.sh", "tools/places/build.py", "tools/places/check.py", "tools/places/refresh.py",
+             "infra/gpu-box/deploy_keys.sh", "tools/places/build.py", "tools/places/check.py", "tools/places/verify.py",
              "tooling/deploy_check.py", "tools/output_versions.py", "tooling/projection.py", "tooling/tick_readings.py",
              "tools/ingame/walklist.py", "tooling/card_marks.py"]
     assert "tooling/tests/test_update_play_machine.py" in g.tests_for(paths)
@@ -214,27 +214,3 @@ def test_a_stock_source_or_a_people_source_picks_its_place(tmp_path, monkeypatch
 def test_a_module_picks_the_tests_of_the_module_beside_it_that_calls_it():
     """2026-12-25: a rule added to questform/rules.py refused every sketch with a door: only the sketch's own test reads one."""
     assert "tools/tests/test_questform_sketch.py" in g.tests_for(["tools/questform/rules.py"])
-
-
-def test_a_change_of_the_mesh_code_runs_the_test_that_reads_it():
-    """A kept walking mesh stands by a declared version: every file its row states picks the test, under any cap."""
-    for p in ("tools/navmesh/bsa.py", "tools/navmesh/ArgoniaNav/Program.cs", "tools/places/build.py"):
-        assert g.MADE_BY_TEST in g.tests_for([p], cap=0), p
-    assert g.MADE_BY_TEST not in g.tests_for(["tools/places/check.py"], cap=0)
-
-
-def test_mesh_code_changed_with_no_word_of_it_stops_the_lane_that_changed_it_alone(monkeypatch, capsys):
-    """On trial or not: a kept walking mesh stands by its declared version (tools/places/meshcode.py)."""
-    said = {"rc": 0, "out": "tools/navmesh/bsa.py\ntools/navmesh/ArgoniaNav/*.cs*\n"}
-    ran = []
-    monkeypatch.setattr(g.subprocess, "run", lambda *a, **k: ran.append(a) or g.subprocess.CompletedProcess(a, said["rc"], said["out"], "Boom"))
-    assert g.mesh_stated(["tools/places/check.py"]) and not ran                      # no mesh code: nothing runs
-    assert not g.mesh_stated(["tools/navmesh/bsa.py"], "abc1") and "same" in capsys.readouterr().out
-    assert "told" in ran[-1][0][2] and ran[-1][0][3:] == ["abc1", "tools/navmesh/bsa.py"]      # the file, function and lines are asked for
-    assert not g.mesh_stated(["tools/navmesh/ArgoniaNav/Program.cs"])
-    capsys.readouterr()
-    assert g.mesh_stated(["tools/navmesh/stitch.py"]) and "main's own" in capsys.readouterr().out
-    said["out"] = "\n"
-    assert g.mesh_stated(["tools/navmesh/bsa.py"])
-    said["rc"] = 1
-    assert not g.mesh_stated(["tools/navmesh/bsa.py"])                               # code that cannot be read is no pass

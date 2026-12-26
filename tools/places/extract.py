@@ -234,6 +234,17 @@ def run(job: dict, force: bool = False) -> Path:
     return final
 
 
+def fresh(place_id: str) -> bool:
+    """The place's ground bundle read again where the world under it was edited since, so whoever draws or judges the
+    ground has it as it is; nothing of the place is touched. True when it was read."""
+    from tools.places import variant
+    st = worldparts.ground_stamp(variant.record_id(place_id))
+    if outlink.update_tree() or not WORLD_ESM.exists() or (st and not worldparts.changed(st, WORLD_ESM)):
+        return False
+    main(["--ground", variant.record_id(place_id)])
+    return True
+
+
 @__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("extract")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places extract")

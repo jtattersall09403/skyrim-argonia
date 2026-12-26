@@ -171,3 +171,18 @@ def test_possessions_missing_from_the_tables_are_said_with_their_cure(tmp_path):
     table.write_text(json.dumps(a) + "\n" + json.dumps({**a, "person_id": "x.B", "item_id": "m:2"}) + "\n")
     assert I.tables_behind("x", tmp_path, table) == []
     assert I.tables_behind("nowhere", tmp_path, table) == []
+
+
+def test_the_faces_and_voices_come_from_the_people_part_alone():
+    """The person rows cut to what identities.build_part names give the same looks and voices as the whole rows."""
+    import json
+
+    from tools.places import identities, looks, voices
+    rows = identities.person_source("helstrom")
+    part = {p["id"]: p for p in json.loads(identities.build_part("helstrom"))}
+    cut = [{k: v for k, v in r.items() if k in ("id", "race", "sex", "culture_id", "people", "look", "age_band", "household",
+                                               "trade", "role", "wealth", "notes", "relations")} for r in rows]
+    assert voices.deal("helstrom", cut) == voices.deal("helstrom", rows)
+    cfg, parts = looks.load(), looks.load_parts()
+    assert looks.place_looks(cfg, parts, cut) == looks.place_looks(cfg, parts, rows)
+    assert all(part[r["id"]]["voices"] == voices.allowed(r) and part[r["id"]]["build"] == looks.build_bias(r) for r in rows)

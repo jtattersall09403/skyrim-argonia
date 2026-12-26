@@ -149,10 +149,10 @@ def find(place: str, out: Path) -> tuple[Path | None, Path | None]:
             # every build), never the newer export or the plan's time: a draft check that takes its plan unchanged or
             # from another tree keeps the plan's old time, and an old shared build's mesh is exported again whenever
             # asked; either would otherwise outrank a fresh draft-check build
-            from tools.places import build as B
+            from tools.places import build as B, built
             plan, bj = o / "shards" / place / "plan.json", o / "plugin" / "build.json"
             try:
-                current = not B.plan_stale(B.PLACES / place, o / "shards" / place)
+                current = not built.behind(B.PLACES / place, o / "shards" / place)
             except Exception:  # noqa: BLE001  a plan that cannot be read is not current
                 current = False
             t = bj.stat().st_mtime if bj.exists() else plan.stat().st_mtime if plan.exists() else p.stat().st_mtime
@@ -164,13 +164,13 @@ def find(place: str, out: Path) -> tuple[Path | None, Path | None]:
 
 
 def stale(place_dir: Path, build: Path, place: str) -> dict:
-    """The build's plan against the place files, by content (build.plan_stale): stale when a file the build reads
-    was added, has gone or changed since the plan the mesh is of; file times never count."""
-    from tools.places import build as B
+    """The build's plan against the place files, by content (built.behind): behind when they say something not
+    built, or an edit was made since the plan the mesh is of; file times never count."""
+    from tools.places import built
     plan = build / "shards" / place / "plan.json"
     if not plan.exists():
         return {"stale": True, "why": "no plan of the build"}
-    why = B.plan_stale(Path(place_dir), build / "shards" / place)
+    why = built.behind(Path(place_dir), build / "shards" / place)
     return {"stale": bool(why), "built": plan.stat().st_mtime, "newer_files": why[:8]}
 
 

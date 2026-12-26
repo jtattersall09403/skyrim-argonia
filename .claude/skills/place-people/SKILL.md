@@ -132,12 +132,12 @@ they are. A place whose record has none goes back to `place-research` first (the
    lives where the fort's people do; a sailor who came on a bay-boat and stayed lives in the Argonian household he
    married into, and a mixed household reads as one family. A person a quest record places here keeps the race and sex
    the record gives. Sexes run about even across the place, as Skyrim's places do, with each household's ties agreeing.
-2. Write `race` and `sex` on each row, then run `draft people <place_id>` again: each person whose base is not of the
-   race and sex cast is built again on a usable actor of that race and sex from the place's pool, the least used first.
+2. Write `race` and `sex` on each row, then `draft people <place_id>`: a person whose base is of the race and sex cast stays as they are; each other is
+   given a usable actor of that race and sex from the place's pool, the least used first.
    The pool is the source's own actors, or the actors of the sources `draft.people_from` names (list the place's own
    source first there to keep its people). Where the pool has no actor of a race and sex, the draft refuses with the
    command that finds one: `python -m tools.places demographics actors <race> <sex>` lists the usable actors of every
-   source bundle, the least used across our places first; add its source to `draft.people_from` and run again. A Nord
+   source bundle, the least used across our places first; add its source to `draft.people_from` and give the same call. A Nord
    actor serves only a person cast as a Nord.
 3. Each person who is not Argonian has a backstory (section 5) that says why they live here, drawn from the place's
    reasoning and their household (the trading house's founding, the licence that admits them, the voyage they left),
@@ -273,7 +273,7 @@ One note per person with `aspect: backstory`: one or two sentences, plain, in th
 ## 5b. Give each person a sheet
 
 One `personality` row per person, the one source every brief of theirs reads (talk and quest lines alike), holding
-the kinds of difference Morrowind's people show: `{"situation", "attitude", "cares", "register", "why"}`
+the kinds of difference Morrowind's people show: `{"situation", "attitude", "cares", "ties", "plan", "register", "why"}`
 (`tools/argonia_world/personality.py`).
 
 - `situation`: what is going on with them here and now, true of the place record, their trade, their household and
@@ -281,6 +281,9 @@ the kinds of difference Morrowind's people show: `{"situation", "attitude", "car
 - `attitude` to a stranger: `warm`, `civil`, `curt`, `hostile` or `grand`. Most are civil, some warm, some curt, a
   few hostile or grand. A quest persona's `voice` (warm, sour, tired) is kept.
 - `cares`: what they know and care about through their trade, their people or their trouble.
+- `ties`: named others of the place (kin, a rival, a creditor, a friend, someone they would send a stranger to or warn them off), true to the people source and
+  the households and written at both ends, so that where one speaks of another, the other's lines can answer it.
+- `plan`: a plan or a complaint, where the place record gives one.
 - `register`: `plain`, `careful`, `brisk`, `arch`, `salesman` or `official`. Most are plain.
 - `why`: how the sheet follows from their trade, age, standing and backstory.
 - `runner` (every talker of a place whose call shows talk of its runner): how they stand toward whoever runs the place, and why (Members of
@@ -355,7 +358,7 @@ here are what a place's people say to a passer-by.
   - about a third of a place's Argonians of a sex speak with the native Argonian voice, one per household first; in a
     place of eight or fewer each voice is heard once;
   - the rest go to the least-used allowed type their household lacks, in an order seeded by place and person, so a
-    rebuild deals the same;
+    second call deals the same;
   - never on an Argonian: the Nord types, MaleGuard, the Khajiit types, ElfHaughty, Bandit, Forsworn, Unique, Accented
     or Dark Elf types, or any mod's voices (King of the Murkmire's terms forbid its voices).
   Other races draw on their own race's vanilla voices the same way (a Dunmer: MaleDarkElf, the two Dragonborn Dunmer
@@ -385,10 +388,8 @@ here are what a place's people say to a passer-by.
    sleeps in an added bed while a built one is free or a later class's, and that no building sleeps more than its beds,
    then marks the source with the rooms the cast was made from. When a room's use or beds change, the draft check asks
    for the cast to be gone through against them and settled again.
-4. Text review (the skill `text-review`) of the people source: each backstory and note is written to the writing
-   rules (owner-bar "Writing" and style-core) and passes the linter with `--race argonian` before it is saved; then a
-   cheap `reader` agent, never the writer, reads every sentence against those rules, and the writer rewrites each
-   flagged note whole, facts unchanged. Run the check again afterwards.
+4. Each backstory and note is written to the writing rules (owner-bar "Writing"), then goes once through [text-review](../text-review/SKILL.md) with `--race argonian`; then the
+   check above once more.
 5. `python3 -m tools.places draft people <place_id>` writes each name onto the person's placement row, re-reads
    each person's services from the record's promises and gives each resident's promise to its keeper. Read its counts, then run `python3 -m tools.places draft check <place_id>`.
 6. `python -m tools.places.services_match <place_id>` shows 0 problems. It fails a service that differs from the

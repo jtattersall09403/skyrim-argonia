@@ -33,15 +33,13 @@ the machine's admission tool.
     python -m tools.places.placing check <place> <room> <layout.json> [--out DIR]
         the layout placed whole and proved; ops.json only when every required thing stands
     python -m tools.places.placing streets <place> [<space> ...] [--jobs N] [--again] [--people] [--ground]
-        every outdoor space of the place's outdoors.json filled in one run (streets.py)
+        the outdoor spaces of the place's outdoors.json never dressed, or those named, filled in one run (streets.py)
     python -m tools.places.placing stretches <place>
         what each stretch of the place's streets is, for whoever writes its rows: whose doors, what it passes (stretches.py)
-    python -m tools.places.placing same-rooms [<file> ...]
-        a change of this code lays every room as before: no city is placed again for it (roomkey.py)
     python -m tools.places.placing moved <place> [--rooms A,B] [--again] [--dry]
         each thing nobody could use, or in a doorway, or cutting into another, taken to the nearest free place with all that lies on it (moved.py)
-    python -m tools.places.placing walled <place> [--rooms A,B] [--ease] [--again]
-        each thing of ours that stands through a wall of its room; --ease moves it, with what lies on it, the least way clear; --again has those rooms placed again at the next run (walled.py)
+    python -m tools.places.placing walled <place> [--rooms A,B] [--ease]
+        each thing of ours that stands through a wall of its room; --ease moves it, with what lies on it, the least way clear (walled.py)
     python -m tools.places.placing bare <place> [--ops ops.json]
         what a walker sees standing along each street and open space, barest first, and the bar it is judged by (street_life.py)
     python -m tools.places.placing thrift <place> [--write "<why>"]
@@ -90,15 +88,12 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "carried", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "rooted", "borne", "walled", "books", "stills", "held", "stretches", "bare", "moved", "same-rooms", "thrift"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "rooted", "borne", "walled", "books", "stills", "held", "stretches", "bare", "moved", "thrift"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
         from . import rooms
         return rooms.main(argv[1:])
-    if argv[0] == "same-rooms":
-        from . import roomkey
-        return roomkey.same_rooms(argv[1:])
     if argv[0] == "carried":
         from . import rooms
         return rooms.main([*argv[1:], "--carried"])
@@ -261,10 +256,20 @@ def main(argv: list[str]) -> int:
 def entry(argv: list[str]) -> int:
     """The command as it is typed: a verb that works here is admitted as `heavy` would admit it, small or large."""
     if not argv or argv[0] not in HERE:
-        return main(argv)
+        return over(argv)
     from tools.places.heavy_lock import command_kind, heavy_lock
     with heavy_lock(command_kind(["tools.places.placing", *argv]), world="none"):
+        return over(argv)
+
+
+def over(argv: list[str]) -> int:
+    """The command, writing of a built place only what its call says (asked.py); the runs that place whole rooms and streets see to that themselves."""
+    from .asked import guarded
+    from tools.places.__main__ import unasked
+    if not argv or argv[0] in ("rooms", "carried", "batch"):
         return main(argv)
+    with guarded(argv):
+        return main(unasked(argv))
 
 
 if __name__ == "__main__":

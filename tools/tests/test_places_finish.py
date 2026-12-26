@@ -198,13 +198,16 @@ class Asked:
     place_id, rooms_from, rooms, write, stills = "farm", None, None, None, []
 
 
-def test_the_steps_are_the_commands_a_hand_would_run_in_the_skills_order(tmp_path):
+def test_the_steps_are_the_commands_a_hand_would_run_in_the_skills_order(tmp_path, monkeypatch):
+    from tools.places import built
     a = Asked()
     steps = F.steps_of(a)
     assert tuple(s.name for s in steps) == F.STEPS
     said = {s.name: s.cmd and " ".join(s.cmd[2:]) for s in steps}
     assert said == {"furnish": None, "tables": "tools.newworld.refresh", "draft": "tools.places draft check farm",
-                    "build": "tools.places build farm", "check": "tools.places check farm", "stills": None}
+                    "edit": "tools.places build farm", "check": "tools.places verify farm", "stills": None}
+    monkeypatch.setattr(built, "record", lambda *_: {"parts": {}})          # once made, its changes are edits of what is built
+    assert next(s.cmd for s in F.steps_of(a) if s.name == "edit")[3:] == ["built", "edit", "farm", "--changed", "--why", "finished"]
     (tmp_path / "Hall").mkdir()
     (tmp_path / "Hall/furnish.json").write_text("{}")
     a.rooms_from, a.write, a.stills = str(tmp_path), "the hall furnished", ["Hall:door", "at:barrel"]
@@ -260,9 +263,9 @@ def test_the_real_steps_say_what_they_stand_on(tmp_path, monkeypatch):
     places = tmp_path / "newworld/places"
     shutil.copytree(B.PLACES / "farm-m6-m64", places / "farm-m6-m64")
     monkeypatch.setattr(B, "PLACES", places)
-    all_of = {"draft": F.draft_reads, "build": F.build_reads, "check": F.check_reads}
+    all_of = {"draft": F.draft_reads, "edit": F.edit_reads, "check": F.check_reads}
     was = {n: f("farm-m6-m64") for n, f in all_of.items()}
-    assert was["build"]["the plugin written"] == "missing" and was["check"]["the built check"] == "does not stand"
+    assert was["edit"]["what is built"] == was["check"]["what is built"] and was["check"]["the built check"] == "does not stand"
     refs = places / "farm-m6-m64/spaces/exterior/refs.jsonl"
     refs.write_text(refs.read_text().replace('"scale"', '"scale" ', 1) + "\n")
     for n, f in all_of.items():

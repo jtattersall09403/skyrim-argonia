@@ -120,8 +120,8 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 ## Placing a thing
 
-Rooms, streets and spaces are furnished and dressed whole, from their lists, by one command (`python -m tools.places furnish <place>`: `place-interiors`),
-never thing by thing. The verbs below are the hand's way to
+A bare room, street or space is furnished and dressed from its list by one command (`python -m tools.places furnish <place>`: `place-interiors`). In one that
+stands, a thing with all that belongs to it is moved, added or taken away by `python -m tools.places thing` (`place-change`, One thing changed). The verbs below are the hand's way to
 mend or add a single thing outside a layout (a maker's piece in a carried room, a sign, a plant, a story thing, a
 thing outdoors): the hand says what and roughly where, and the verb finds the free pose from the real triangles of
 everything there and writes that, or writes nothing. A pose is never typed and then tested, and never forced.
@@ -166,8 +166,7 @@ everything there and writes that, or writes nothing. A pose is never typed and t
    below it, and settle never pushes a piece out of what rests on it. A `move` or `sink` carries what rests on the
    thing and its light, and its answer lists `carried` and `left`: read both before the next stroke; a
    `swap` puts the new mesh's underside where the old one's was, keeps what rides on it at its height and lists what
-   the new mesh cuts into; a world run that moves the ground under a place sets what stood on a moved world thing
-   down again (`place-change`, after a world run). A thing whose support you delete or move by `--piece` is moved or
+   the new mesh cuts into. A thing whose support you delete or move by `--piece` is moved or
    deleted with it in the same stroke.
 4. **How a thing is held.**
    - What a thing stands by, hangs from, gives to and may be scaled to is [setting things](../place-interiors/references/setting-things.md), rules 2 to 5, outdoors as in. A moveable static

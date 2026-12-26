@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from . import fast, quicker
+from .asked import things as asked_things
 from .lay import number
 
 HERE = Path(__file__).parent
@@ -1092,6 +1093,9 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
         if t["id"] in lay:
             t["lay"] = lay[t["id"]]
     asked = dict(his=True, palette=house["palette"], cast=roles, household=house["household"], narrow=furnish.get("narrow") or [], replaces=house["replaces"], things=[*stand, *built])
+    if named_ := asked_things():        # what a row of goods puts on a thing is known by that thing
+        on = {r["id"]: r["put"]["on"] for r in furnish["things"] if r.get("role") == "goods" and (r.get("put") or {}).get("on")}
+        asked["only"] = sorted({f"{on[n]}~" if n in on else n for n in named_})
     out.mkdir(parents=True, exist_ok=True)
     (out / "room.json").write_text(json.dumps(asked, indent=1))
     drawn = {}
@@ -1106,7 +1110,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
             drawn.update(picture.draw(space, refs, boxes, f"{room}: furnished by its builder; {full['verdict']}, {full['counts']}", out / "sheet.jpg"))
     full = run.place_layout(place, room, asked, out, after=after, read=(sp, set(house["replaces"])))
     part("eyes")
-    if not every and any(r["result"] != "PLACED" and gives.may_move(q) for q in rows for r in full["things"] if r["id"] == q["id"]):
+    if not every and not asked_things() and any(r["result"] != "PLACED" and gives.may_move(q) for q in rows for r in full["things"] if r["id"] == q["id"]):
         return take(place, room, folder, out, sheet, eyes, every=True, had=dict(sp=sp, unused=unused_first, shut=shut, put=put, world=world, tops=found))
     by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows if not r.get("more")}
     odd += [f"give-book: {b} found no place on '{at}'" for at, b in books.items()
@@ -1121,12 +1125,16 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
             d = float(np.linalg.norm(np.array(r["position"][:2]) - was[i]["pose"][:2]))
             if d > MOVED:
                 moved[i] = round(d, 3)
-    need = {r["id"] for r in furnish["things"] if needed(r) and r["id"] not in laid.unhung}      # a pot with nothing to hang from is owed, and the room stands
+    edit = asked_things()
+    if edit:                # an edit of the things named: what the list wants of the others is not asked again
+        back = {i: w for i, w in back.items() if i in by or i in edit}
+    need = {r["id"] for r in furnish["things"] if (not edit or r["id"] in by) and needed(r) and r["id"] not in laid.unhung}      # a pot with nothing to hang from is owed, and the room stands
     owed = [r["id"] for r in furnish["things"] if r.get("must") and r["id"] in back and r["id"] not in need and by.get(r["id"], {}).get("result") != "PLACED"]
     must = [i for i in back if (by[i]["result"] != "OPTIONAL_OMITTED" if i in by else i in need) and (i in need or not back[i].startswith("nobody "))]
+    stands = {str(r["id"]).split(".")[-1] for r in run._rows(place, room, layout.session_ops(place))} if edit else ()
     # what the stock step fills (place-stock): each container by the id it has in the place, in its builder's words, and the book the room gives
     holds = {r["id"]: dict(ref=layout.ref_id(room, r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")}, give=r["id"] == "give-chest")
-             for r in rows if r.get("role") == "container" and by.get(r["id"], {}).get("result") == "PLACED"}
+             for r in rows if r.get("role") == "container" and (by.get(r["id"], {}).get("result") == "PLACED" or edit and r["id"] not in by and layout.ref_id(room, r["id"]) in stands)}
     holds.update({f"{at}~0.0.0": dict(ref=layout.ref_id(room, f"{at}~0.0.0"), item=b, on=at, give=True) for at, b in books.items() if by.get(f"{at}~0.0.0", {}).get("result") == "PLACED"})
     sp = world = walls = tops = found = had = None          # the room is read again as the place files will hold it: never two at once
     much = density.of_run(place, room, out)

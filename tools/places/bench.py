@@ -172,7 +172,7 @@ def with_checked_navmesh(pid: str, plan: dict, how: str, checked: Path | None = 
         plan = {**plan, "navmesh": nav}
         return plan, how.replace("no navmesh", "the checked build's navmesh")
     print(f"bench: refused: {pid} has no checked walking mesh to lay ({checked}); build and check it first "
-          f"(python -m tools.places refresh {pid}), then bench", file=sys.stderr)
+          f"(python -m tools.places verify {pid}), then bench", file=sys.stderr)
     return None, how
 
 

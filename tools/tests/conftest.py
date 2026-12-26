@@ -21,6 +21,7 @@ _atexit.register(_shutil.rmtree, _nb, True)   # the run leaves no folder behind
 os.environ["ARGONIA_BLACKOUT_SWITCH"] = os.path.join(_nb, "blackout")
 os.environ["ARGONIA_WORLD_COPY"] = os.path.join(_nb, "world-copy")   # a test never writes under ~/.argonia/backup
 os.environ["ARGONIA_BUILT_CHECKS"] = os.path.join(_nb, "built-checks")   # nor among the built checks kept for every tree
+os.environ["ARGONIA_BUILT"] = os.path.join(_nb, "built")   # nor in the one store of what is built (tools/places/built.py), nor the bucket
 
 # the made models every tree and the play machine's update read are never a test's to write: what asks before it writes is refused
 # (tools/places/assets/resolve.py `to_write`), and so is any write of a test's own there

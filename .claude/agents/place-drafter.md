@@ -45,8 +45,8 @@ the skill for each step.
 - Heavy steps once, at the end: `tooling/job_guard.sh run <name> -- <cmd>` in the background, then
   `tooling/job_guard.sh wait <name>`; never `sleep` or poll.
 - Work only in your own worktree, never in the main tree (the studio serves it). Commit only your paths, by pathspec,
-  on your branch, in small steps; leave the worktree clean. Build and check your place in the worktree
-  (`python -m tools.places refresh <place_id>`), then land: `make land GATE_BASE=origin/main`, then `tooling/land.sh
+  on your branch, in small steps; leave the worktree clean. What is built stays built: change the thing that was asked about, with what belongs to it, and nothing beside it
+  (`python -m tools.places thing <place_id> move|add|remove <thing> --why "<why>"`; furnishing by `furnish --things`; place-change, One thing changed), and check the place (`python -m tools.places verify <place_id>`), then land: `make land GATE_BASE=origin/main`, then `tooling/land.sh
   <worktree>`; the studio shows it by itself.
 - Return when the place meets the hand-over bar of `place-system`, or when you are truly blocked: what is done,
   every check's verdict, what you saw in the survey, the image paths the lead must read, what remains.

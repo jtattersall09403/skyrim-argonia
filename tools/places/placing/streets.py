@@ -78,8 +78,8 @@ def spaces(place: str, table: dict | None = None) -> list:
 
 
 def key_of(place: str, row: dict) -> str:
-    """What a space's placing was made from: its whole description with its houses' fronts, and the sets and pieces it
-    names. A space whose key stands is not placed again (`--again` does, after a change of the code)."""
+    """What a space asked for was placed from: its whole description with its houses' fronts, and the sets and pieces it
+    names. One asked for again with the same is not worked out twice (`--again` does)."""
     from . import compose, outdoors
     lay = outdoors.with_stock(outdoors.with_fronts(row, place), place)
     sets = compose.sets()
@@ -159,14 +159,9 @@ def asked(rows: list, words: list) -> list:
     return [by[w.lower()] for w in words] or rows
 
 
-def strokes_of(out: Path, rows: list, clear: set, asked: set, key) -> list:
-    """The place's strokes: of each space of this run that came out clear, and of each it did not ask for whose words stand as they were placed."""
-    def stands(r):
-        d = out / slug(r["space"])
-        if r["space"] in asked:
-            return r["space"] in clear
-        return (d / "key").exists() and (d / "ops.json").exists() and (d / "key").read_text() == key(r)
-    return [o for r in rows if stands(r) for o in json.loads((out / slug(r["space"]) / "ops.json").read_text())]
+def strokes_of(out: Path, rows: list, clear: set) -> list:
+    """The strokes of each space of this run that came out clear."""
+    return [o for r in rows if r["space"] in clear for o in json.loads((out / slug(r["space"]) / "ops.json").read_text())]
 
 
 def read_once(place: str) -> None:
@@ -222,7 +217,7 @@ def anothers(place: str, rows: list, stood: str | None = None) -> list:
     return sorted({r["space"] for r in rows} & laid - ours)
 
 
-def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
+def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False, why: str = "", first=()) -> dict:
     from shapely import union_all
 
     from tools.places import layout
@@ -238,7 +233,14 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
         zones = outdoors.zones_of(Path(layout.kit_site(place)["dir"]))
         left = unlisted(place, zones, table)
     every = spaces(place, table)
-    rows = asked(every, only)
+    from .asked import NOT_HIS, dressed, takes_whole, things
+    stand = dressed(place) if not only else set()
+    edit = things()
+    if not_so := takes_whole([r["space"] for r in asked(every, only)], dressed(place), why, first) if only else []:
+        raise SystemExit(f"streets: {', '.join(not_so)}: dressed already, and {NOT_HIS}")
+    rows = [r for r in asked(every, only) if r["space"] not in stand]      # a street once dressed stays so, unless it is asked for by name
+    if kept := [r["space"] for r in every if r["space"] in stand]:
+        print(f"{place}: {len(kept)} dressed streets and spaces stay as they are; naming one changes it", flush=True)
     if theirs := anothers(place, rows):
         raise SystemExit(f"streets: {theirs} stand dressed already by another list of the same name, which this run would take out: give each "
                          "row a `space` name of its own, and what stands there is kept and dressed round")
@@ -249,7 +251,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
     keys = {r["space"]: key_of(place, r) for r in rows}
     for r in rows:
         f, k = out / slug(r["space"]) / "solved.json", out / slug(r["space"]) / "key"
-        full = json.loads(f.read_text()) if not again and f.exists() and k.exists() and k.read_text() == keys[r["space"]] else {}
+        full = json.loads(f.read_text()) if not again and not edit and f.exists() and k.exists() and k.read_text() == keys[r["space"]] else {}
         if full.get("verdict") == "clear":
             done[r["space"]] = dict(verdict="clear", counts=full["counts"], cpu=full["seconds"]["cpu"], walking=full["walking"]["status"], stood=True)
         else:
@@ -278,7 +280,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
                                cpu=(full.get("seconds") or {}).get("cpu"), walking=(full.get("walking") or {}).get("status"))
                 stamp(out / slug(k), keys[k], bool(full))
                 print(f"{k}: {done[k]}", flush=True)
-    ops = strokes_of(out, spaces(place, table), {k for k, v in done.items() if v["verdict"] == "clear"}, set(keys), lambda r: key_of(place, r))
+    ops = strokes_of(out, rows, {k for k, v in done.items() if v["verdict"] == "clear"})
     (out / "ops.json").write_text(json.dumps(ops, indent=1))
     if people:       # each seller stood behind the stall as it was placed
         posts = [q for r in rows if done[r["space"]]["verdict"] == "clear" for q in json.loads((out / slug(r["space"]) / "solved.json").read_text()).get("posts") or []]
@@ -318,13 +320,18 @@ def main(argv: list) -> int:
     def of(k, d):
         return argv[argv.index(k) + 1] if k in argv else d
     out, jobs = Path(of("--out", str(ROOT / "out/places/outdoors"))), int(of("--jobs", "2"))
-    words = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--jobs"))]
+    words = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--out", "--jobs", "--things", "--why", "--first"))]
+    if of("--things", ""):
+        import os
+
+        from .asked import THINGS
+        os.environ[THINGS] = of("--things", "")
     if "--ground" in argv:
         for r in asked(spaces(words[0]), words[1:]):
             f = out / words[0] / slug(r["space"]) / "ground.png"
             print(r["space"], json.dumps(picture(words[0], r, f)), f)
         return 0
-    got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv, "--again" in argv)
+    got = fill(words[0], words[1:], out / words[0] if "--out" not in argv else out, jobs, "--people" in argv, "--again" in argv, of("--why", ""), of("--first", "").split(","))
     bad = [k for k, v in got["spaces"].items() if v["verdict"] != "clear"]
     print(f"{len(got['spaces'])} spaces, {got['strokes']} strokes, {got['wall']} s; not clear: {bad or 'none'}; ground no row holds: {got['unlisted'] or 'none'}; "
           f"the same set in over a fifth of the spaces: {got['repeated'] or 'none'}")

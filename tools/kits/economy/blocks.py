@@ -1,6 +1,6 @@
 """A finished kit-built place's streets as game models at Skyrim's cost: one drawn model for each 40 m square of ground.
 
-    python -m tools.kits.economy.blocks <place[,place]> [--write] [--out <folder>] [--set px=.003 ...]
+    python -m tools.kits.economy.blocks <place[,place]> [--write] [--squares 2_-3,... | --all] [--out <folder>] [--set px=.003 ...]
 
 1. Each model is cut once to an error of 4 mm and remembered by its file; roof tiles take the kit's own far tiles, and a
    leaf made as a solid becomes one face.
@@ -12,7 +12,11 @@
 A light kit, whose models carry their shade in the colours of their corners, is right-sized as it is made: its pieces are
 joined whole, every face, normal and colour as the kit gave it, and steps 1 to 3's cuts are left out.
 Doors stay whole. `--out` leaves plain arrays a picture tool reads (tools/kits/shot.py). `--write` makes the game models
-under ~/.argonia/derived and the place's kit_blocks.json, which the build reads (tools/places/kit_blocks.py)."""
+under ~/.argonia/derived and the place's kit_blocks.json, which the build reads (tools/places/kit_blocks.py).
+
+A block once made stays. `--write` makes only the squares where what stands is no longer what the block draws (kit_blocks.owed: a piece moved, came,
+went or changed its look), and `--squares` those said; the others keep their models and their entries. `--all` makes every square anew, after a change
+of this code that the whole place is to have. What else of the kit stands near, the other places set out from the same corner, is looked at and not written."""
 from __future__ import annotations
 
 import argparse
@@ -497,8 +501,21 @@ def model_file(row: dict, table: dict) -> Path:
     return DERIVED / f"argonia-{t['namespace']}" / "meshes" / t["model"].removeprefix("meshes/")
 
 
+def made(place: str) -> list[dict]:
+    f = ROOT / "newworld" / "places" / place / B.FILE
+    return json.loads(f.read_text())["blocks"] if f.exists() else []
+
+
+def beside(places: list[str]) -> list[str]:
+    """The other places set out from the same corner: one kit, whose pieces hide one another's."""
+    own = {B.corner(b[0]) for p in places if (b := made(p))}
+    return sorted(d.name for d in (ROOT / "newworld" / "places").iterdir() if d.name not in places and (b := made(d.name)) and B.corner(b[0]) in own)
+
+
 def origin(place: str) -> np.ndarray:
-    """The corner of the squares nearest the place's pin, in metres: fixed while the pin is."""
+    """The corner of the squares, in metres: the one the place's blocks were made from, else the one nearest its pin."""
+    if b := made(place):
+        return np.array([*B.corner(b[0]), 0.])
     pin = next(r for r in map(json.loads, (ROOT / "newworld/story/data/db/place.jsonl").read_text().splitlines())
                if r.get("id") == place)
     return np.array([round(pin["world_x"] / UNITS / 20) * 20., round(pin["world_y"] / UNITS / 20) * 20., 0.])
@@ -506,7 +523,9 @@ def origin(place: str) -> np.ndarray:
 
 def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
          only: set | None = None, leaks: dict | None = None) -> tuple[dict, np.ndarray]:
-    """{(place, square): (middle, {texture: ...}, [rows])}, the origin all is about (metres)"""
+    """{(place, square): (middle, {texture: ...}, [rows])}, the origin all is about (metres). `only`: these squares alone, as (place, name)."""
+    def wanted(k):
+        return only is None or (k[0], f"{k[1][0]}_{k[1][1]}") in only
     t0, table = time.time(), load()
     rows = [(p, r, model_file(r, table)) for p in places for r in rows_of(p)]
     org = origin(places[0])
@@ -516,7 +535,7 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
             pos = np.array(r["pos"]) / UNITS - org
             squares[p, tuple((pos[:2] // B.SQUARE).astype(int))].append((r, f, pos, turn(*r["rot"]) * r["scale"]))
         out = {}
-        for k in sorted(k for k in squares if not only or f"{k[1][0]}_{k[1][1]}" in only):
+        for k in sorted(filter(wanted, squares)):
             mid = np.array([(k[1][0] + .5) * B.SQUARE, (k[1][1] + .5) * B.SQUARE, 0])
             out[k] = (mid, whole([x[1:] for x in squares[k]], mid, memo), [x[0] for x in squares[k]])
         print(f"a light kit, joined as it is made: {len(out)} blocks, {sum(len(g[4]) for _, q, _ in out.values() for g in q.values()):,} "
@@ -530,8 +549,13 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
         print(f"{len(rows)} pieces, {sum(len(geo[f.name]) for *_, f in rows):,} triangles after the first cut, {time.time() - t0:.0f}s", flush=True)
         E, D = eyes(places, org, plugin), {}
         tiles = defaultdict(list)
+        squares = defaultdict(list)
+        for i, (p, r, f) in enumerate(rows):
+            squares[p, tuple((at[i][0][:2] // B.SQUARE).astype(int))].append(i)
         for i, (p, _) in enumerate(at):
             tiles[tuple((p[:2] // TILE).astype(int))].append(i)
+        asked = {i for k, v in squares.items() if wanted(k) for i in v}
+        tiles = {t: v for t, v in tiles.items() if asked & set(v)}
         later = []
         for tile, mine in sorted(tiles.items()):
             lo, hi = np.array(tile) * TILE - ROUND, (np.array(tile) + 1) * TILE + ROUND
@@ -552,10 +576,7 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
                 n = len(geo[rows[i][2].name])
                 D[i], q = d[q:q + n], q + n
         print(f"seen from {len(E):,} eyes, {len(tiles)} tiles, {time.time() - t0:.0f}s", flush=True)
-        squares = defaultdict(list)
-        for i, (p, r, f) in enumerate(rows):
-            squares[p, tuple((at[i][0][:2] // B.SQUARE).astype(int))].append(i)
-        keys = sorted(k for k in squares if not only or f"{k[1][0]}_{k[1][1]}" in only)
+        keys = sorted(filter(wanted, squares))
         mids = [np.array([(k[1][0] + .5) * B.SQUARE, (k[1][1] + .5) * B.SQUARE, 0]) for k in keys]
         work = [([(rows[i][2].name, A[rows[i][2].name], *at[i], D[i], (leaks or {}).get(rows[i][1]["id"], ())) for i in squares[k]], m, o) for k, m in zip(keys, mids)]
         out, by = {}, Counter()
@@ -568,10 +589,13 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
     return out, org
 
 
-def write(places: list[str], got: dict, org, jobs: int = 3) -> None:
-    """The game models and each place's kit_blocks.json."""
+def write(places: list[str], got: dict, org, jobs: int = 3, only: set | None = None) -> None:
+    """The game models and each place's kit_blocks.json. `only`: the squares that were asked for, as (place, name): each other's entry stays
+    as it is, and one with nothing left in it goes."""
     from tools.kits.economy import nifs
-    table, models, solids, lists = load(), [], {}, {p: [] for p in places}
+    from tools.places import built as T
+    table, models, solids = load(), [], {}
+    lists = {p: [] if only is None else [b for b in made(p) if (p, b["name"]) not in only] for p in places}
     donors = {t: g[0] for _, groups, _ in got.values() for t, g in groups.items() if g[0]}
     for (place, sq), (mid, groups, rows) in got.items():
         t = table[rows[0]["base"]]
@@ -584,7 +608,9 @@ def write(places: list[str], got: dict, org, jobs: int = 3) -> None:
         models.append(dict(path=home / model, name=f"{place}_{name}", groups=[(home / folder / (d := (g[0] or donors[t]).split("|"))[0], int(d[1]), *g[1:], *(paint(t, len(g[1])) if isinstance(t, str) else [])) for t, g in groups.items()]))
         for r in rows:
             m = table[r["base"]]["model"].removeprefix("meshes/")
-            solids[m] = (home / m, home / B.solid_model(m))
+            s = home / B.solid_model(m)
+            if only is None or not s.is_file() or (home / m).stat().st_ctime > s.stat().st_mtime:      # a model that stands as it was has its solid
+                solids[m] = (home / m, s)
         lists[place].append({"name": name, "pos": [round(float(v), 2) for v in (mid + org) * UNITS], "model": model,
                              "bounds": [np.floor(P.min(0)).astype(int).tolist(), np.ceil(P.max(0)).astype(int).tolist()],
                              "drawn": B.drawn(table[r["base"]]["model"] for r in rows),
@@ -592,8 +618,15 @@ def write(places: list[str], got: dict, org, jobs: int = 3) -> None:
     nifs.write_blocks(models, jobs)
     nifs.write_solids(list(solids.values()), jobs)
     for p, rows in lists.items():
+        rows.sort(key=lambda b: tuple(map(int, b["name"].split("_"))))
         (ROOT / "newworld" / "places" / p / B.FILE).write_text(
             '{"blocks": [\n' + ",\n".join(json.dumps(b, separators=(",", ":")) for b in rows) + "\n]}\n")
+    done = defaultdict(set)
+    for f in [q["path"] for q in models] + [s for _, s in solids.values()]:
+        folder = f.relative_to(DERIVED).parts[0]
+        done[folder].add(str(f.relative_to(DERIVED / folder)))
+    for folder, files in done.items():
+        T.accept_models(folder, f"street blocks of {', '.join(places)}", ROOT / "newworld/places", only=files)
     print(f"wrote {len(models)} block models, {len(solids)} collision models")
 
 
@@ -616,23 +649,33 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--out", type=Path)
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
     a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's, else each place's small file in tools/cloud_data/walk)")
-    a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
+    a.add_argument("--squares", help="these squares of the first place alone, by name (2_-3,...)")
+    a.add_argument("--all", action="store_true", help="every square made anew, the ones that stand too")
     a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials are left whole and cut half as far "
                                                  "(else those of the last cut that was written, LEAKS)")
     a.add_argument("--jobs", type=int, default=2, help="2 is 6 GB while the rays are cast")
     q = a.parse_args(argv)
-    if q.only and q.write:
-        a.error("--write takes the whole place")
+    if q.squares and q.all:
+        a.error("--squares and --all are two asks")
     places = q.places.split(",")
+    only = {(places[0], n) for n in q.squares.split(",")} if q.squares else None
+    if q.write and not q.all and only is None:
+        only = {(p, n) for p in places for n in B.owed(ROOT / "newworld/places" / p, rows_of(p), origin(places[0])[:2])}
+        print(f"{len(only)} squares to make: {', '.join(' '.join(x) for x in sorted(only))}" if only else "every block draws what stands in its square: nothing to make")
+        if not only:
+            return 0
     last = LEAKS / f"{places[0]}.json"
     q.mend = q.mend or (last if last.is_file() else None)
-    got, org = make(places, SET | {k: float(v) for k, _, v in (s.partition("=") for s in q.set)}, q.jobs, q.navmesh,
-                    set(q.only.split(",")) if q.only else None, json.loads(q.mend.read_text()) if q.mend else None)
+    near = beside(places)
+    if only is None and near:
+        only = {(p, B.square(r, origin(places[0]))) for p in places for r in rows_of(p)}
+    got, org = make([*places, *near], SET | {k: float(v) for k, _, v in (s.partition("=") for s in q.set)}, q.jobs, q.navmesh,
+                    only, json.loads(q.mend.read_text()) if q.mend else None)
     if q.out:
         leave(got, org, q.out)
     if q.write:
         when_free()          # an update of the play machine reads the models these replace
-        write(places, got, org, q.jobs)
+        write(places, got, org, q.jobs, None if q.all else only)
         if q.mend and q.mend != last:
             last.parent.mkdir(parents=True, exist_ok=True)
             last.write_bytes(q.mend.read_bytes())

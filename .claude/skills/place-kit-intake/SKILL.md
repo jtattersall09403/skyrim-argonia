@@ -1,6 +1,6 @@
 ---
 name: place-kit-intake
-description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - the order of its steps with the skill for each, and this skill's own part, the outside - take the made models its session pushed, checked by hash against its commit, then its models, bases, placements and plants in as statics, doors and refs of ours, give each door its way, and match our records, services and people to what is built. Use for the first draft of a kit-built place, the way every place is made unless the owner allows it a source, and whenever the kit's commit changes; place-system routes here in place of place-site and place-adapt, after place-source settles the choice.
+description: Take a place built whole by the owner's city kit (jtattersall09403/codex-city-kit-builder) into our world - the order of its steps with the skill for each, and this skill's own part, the outside - take the made models its session pushed, checked by hash against its commit, then its models, bases, placements and plants in as statics, doors and refs of ours, give each door its way, and match our records, services and people to what is built. Use for the first draft of a kit-built place, the way every place is made unless the owner allows it a source, and to take in a change the kit has made to a place that stands; place-system routes here in place of place-site and place-adapt, after place-source settles the choice.
 ---
 
 # Taking in a kit-built place
@@ -9,7 +9,7 @@ A kit-built place is built whole off the game by the city kit: its buildings, wa
 interiors. Step 2a of the place path ([place-system](../place-system/SKILL.md)) puts what the kit gives into our world. The place's design and every later step are the same skills as any other place's; where they come in between, the table below says so. Decision 0043; the design is
 [kit-built places](../../../docs/design/kit-built-places.md).
 
-What should look better or cost less is changed in the kit by the Opus 5.6 kit agents, who lead every kit, and taken in again;
+What should look better or cost less is changed in the kit by the Opus 5.6 kit agents, who lead every kit, and that change alone is taken in (After the kit changes);
 it is never patched on our copy, and the kit's work is never designed again during an intake. The kit's signs alone stay as the owner authored them
 (`place-signs`).
 
@@ -57,8 +57,8 @@ kit's survey-frame output with it.
 - A light kit's is made from its hand-over: `python -m tools.places.kit_stage <draft> <Data> <rooms export> <out> --place <City> [--part
   <Name> x0 y0 x1 y1 --own <Name> <section words>]` writes `<out>/ProjectDraft`, whose sections begin with the place's name, the Hist as
   a stand-in, and `<out>/rooms` beside it; the steps read it with `--sections <Name>/`. `--part` and `--own` split a draft that holds two of our places (Thorn and Fort
-  Thornmoth). A kit that paints its interior sheets itself paints them before the rooms' export (its `palette.py`). When the kit
-  moves to a new commit, take its export again and stage it again.
+  Thornmoth). A kit that paints its interior sheets itself paints them before the rooms' export (its `palette.py`). A new commit
+  of the kit is taken and staged the same way; what of it reaches a place that stands is After the kit changes.
 
 **Worktrees of your own.** A light kit is taken in from two, one for the outside and one for the rooms, each inside a folder of its own
 (the rooms' export writes to `work/<City>` beside its checkout). `ARGONIA_KIT` names that kit's folder and `ARGONIA_DERIVED` a
@@ -72,8 +72,9 @@ the play machine runs: the update would send rows of one state with models of an
 
 1. Copy `~/.argonia/derived/argonia-<ns>` to `<work>/argonia-<ns>`; run the intake and the street join with `ARGONIA_DERIVED=<work>`;
    bring the lane check green.
-2. `python -m tools.places.kit_intake swap <work>` waits for a running update, sets the models in and makes again the atlas of
-   each room that uses a changed one (the placing run reads a room's faces there). Land at once.
+2. `python -m tools.places.kit_intake swap <work>` waits for a running update, sets the models in, those that changed, with the atlas of
+   each room that uses one (the placing run reads a room's faces there), and records them as the built ones. Then the place's edit
+   (`place-change`, Making the change into what is built) and land at once.
 
 A lane that places from a kit checkout of its own runs `ARGONIA_KIT=<it> python -m tools.places.kit_intake atlases <namespace>`
 before it places.
@@ -97,11 +98,11 @@ place of `export.py take`: [first-kit-rebuild.md](first-kit-rebuild.md).
    - Models put into an export by hand come from the kit's own export, never from its `solids` folder, whose files are collision with
      nothing to see: the intake refuses those, and `draft check` lists every piece of the place that would stand unseen.
    - Each intake (a place's, a room's, a road's) stops at a sheet that the models name and nobody has painted, and prints its name:
-     paint it by the kit's own command and run again. The draft check reads the placed models the same way.
-   - A kit folder made again after a build is built with again before it is sent: the copy stops when the two differ.
+     paint it by the kit's own command and give the command again. The draft check reads the placed models the same way.
+   - A model on the disk that is not the one the place was built with, with no edit that put it there, fails `python -m tools.places built check`.
 3. `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
    `newworld/sources/own/kit_statics/<namespace>.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is
-   never given to another model, so a rerun after a kit rebuild keeps every id. The build writes a STAT row as a static of ours,
+   never given to another model, so a changed kit keeps every id. A row the kit left as it was stays as it stands here. The build writes a STAT row as a static of ours,
    a CONT row as a container that opens (every piece that shuts with a door or a lid: a coffer, a chest, a wardrobe, a cupboard, a
    cabinet, a press, known by its model's last word in `kit_intake.SHUTS`; a kit's new word for one is added there before `statics`
    runs, and each one placed gets its row by `stock.fill`), and a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial "Wooden Door"
@@ -174,9 +175,9 @@ the held plant of its kind that fits the height, the pot and the room beside it.
 
 | When | Run |
 |---|---|
-| the kit changed a row: plant a place again, alone | `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write` (without `--draft` the outside is left as it is) |
-| after every planting outdoors | the same command with `--off-paving` alone: it takes out each bush or tree of ours that grows out of a paved road |
-| after every change of the ground, once its own steps have run | with `--ground` alone (12 s): it stands each plant that nothing of the kit's bears on our ground, since past its own patch the kit never saw our hills and hollows (one on the soil of a raised bed or a terrace stays there), and takes out for good the ones that would come on or under a piece of the kit or on a way in; then `python -m tools.places draft clearance <place> --whole` takes the world's own plants out of the pieces |
+| the kit changed a row: the plants of the rooms or the outside it changed | `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write` (without `--draft` the outside is left as it is) |
+| after planting outdoors | the same command with `--off-paving` alone: it takes out each bush or tree of ours that grows out of a paved road |
+| after a change of the place's own ground, once its own steps have run | with `--ground` alone (12 s): it stands each plant that nothing of the kit's bears on our ground, since past its own patch the kit never saw our hills and hollows (one on the soil of a raised bed or a terrace stays there), and takes out for good the ones that would come on or under a piece of the kit or on a way in; then `python -m tools.places draft clearance <place>` takes the world's own plants out of the pieces that are new |
 | a plant's real leaves stand in a street door's way, or a tree stands in the face of a player who has just stepped out of a room | `clear-ways` ends with it, and `--doorways` is that step alone: each is turned, made smaller or taken out |
 
 - A plant taken out is listed in place.json `kit.plants_out`, so the next taking-in leaves it out. Add there, with a line to the kit
@@ -195,27 +196,31 @@ the held plant of its kind that fits the height, the pot and the room beside it.
 
 ## After the kit changes
 
-Take only the models and rooms the change touches, and rerun only the steps that read them; a kit change never waits on a long run.
+A place taken in stands as it is; the kit's change to it is an edit, of the pieces and rooms the change touches and nothing else. The export is read
+against the last one taken in (`newworld/built/exports/`), so each command below applies only what the kit itself changed since: a piece it left as
+it was stays as it stands here, whoever set it since. A piece that both the kit and we have changed is a clash: it is listed with what each says, and ours stands. Look at each, and
+give the kit's for those you want with `--take <id or model>,...`; put the rest in your ledger with why ours is right.
 
-- **A change exported alone** (`tools/changed.py` in the kit repository) is taken by
+1. **A change exported alone** (`tools/changed.py` in the kit repository) is taken by
 
-      python -m tools.places.kit_intake changed <the folder it ran in> <place> [<place>=<Section>,...] --namespace <ns> --origin X Y
-          --registration <the first ProjectDraft>/registration.json
+       python -m tools.places.kit_intake changed <the folder it ran in> <place> [<place>=<Section>,...] --namespace <ns> --origin X Y
+           --registration <the first ProjectDraft>/registration.json
 
-  (the registration says where the first transfer set each place off the city's plan), with every other row as it is: all the places the
-  city was taken into in one run, each with the beginnings of its kit sections. A piece the transfer joined to its neighbours comes
-  back apart, so its change is seen; the run prints each piece we had already moved or taken out, which stays ours. `--leave` names a
-  piece the hand-over asks to wait with, which leaves its row and our models of it as they are: no file is ever put into or taken out
-  of the export's own folder by hand. The run stops when a model of the export is only its collision, and deletes the change's models
-  once ours hold them all (`--keep` leaves them, for a second run).
-- **A light kit's new hand-over** is exported whole and taken by `data`, `statics`, `refs`, `planes` and `clear-ways`, in that order:
-  `refs` leaves our own rows, door pairs and the pieces a hand of ours moved, and prints those. A new set of rooms:
-  `place-kit-interiors`, Take the rooms in.
-- **The ways through stay main's.** A door whose leaf did not move lands the player where main has him: after either
-  take, read `git diff origin/main -- newworld/places/<place>/spaces` and put back each `to_pos`, `to_rot` or `arrival`
-  that changed under an unmoved leaf.
-- **Then** the ground's steps for what moved (`place-kit-ground`, The order), section 5 below again, and last the streets joined, a kit piece moved by hand among the changes it answers
-  (`place-kit-finish`, 3).
+   (the registration says where the first transfer set each place off the city's plan): all the places the
+   city was taken into in one run, each with the beginnings of its kit sections. A piece the transfer joined to its neighbours comes
+   back apart, so its change is seen. `--leave` names a
+   piece the hand-over asks to wait with, which leaves its row and our models of it as they are: no file is ever put into or taken out
+   of the export's own folder by hand. The run stops when a model of the export is only its collision, and deletes the change's models
+   once ours hold them all (`--keep` leaves them, for a second run).
+   A place with pieces taken this way takes every later change this way too: `refs` refuses a whole export for it.
+   **A light kit's new hand-over** is exported whole and taken by `data`, `statics`, `refs`, `planes` and `clear-ways`, in that order. A changed
+   room: `place-kit-interiors`, A room the kit has changed.
+2. **The ways through stay as they stand.** A door whose leaf did not move lands the player where it did: read
+   `git diff origin/main -- newworld/places/<place>/spaces` and put back each `to_pos`, `to_rot` or `arrival` that changed under an unmoved leaf.
+3. The ground's own steps for the pieces that moved (`place-kit-ground`, The order), and section 5 below for a service the kit added or took away.
+4. `python -m tools.places built changed <place>` lists what the files now say: every line is the kit's change or an answer to it. Then
+   `built edit <place> --changed --why "<the kit's change>"` makes those parts, each changed piece's street block and collision among them
+   (`place-change`, Making the change into what is built).
 
 ## A fault that strands a player
 
@@ -240,14 +245,13 @@ furnishing of the rooms that are said to have them.
 
 ## 5. What the kit built for its services
 
-`python -m tools.places kit_services table <place> --draft <ProjectDraft>` writes the place's `kit_services.json` and prints it; make it
-again whenever the kit's commit changes. It has one row per kit building or outdoor piece with its door slots, its reserved spots by role (a
+`python -m tools.places kit_services table <place> --draft <ProjectDraft>` writes the place's `kit_services.json` and prints it; it is written afresh when the kit adds or takes away a building or a service. It has one row per kit building or outdoor piece with its door slots, its reserved spots by role (a
 smith's, a weaver's, a seat, a strongbox), its outdoor stations (moored boats, rafts and canoes for boat travel, stalls, pitches,
 carts and coach stops) and the signs and banners the kit hung on it; then every kit sign with its pose.
 
 - **It is the place's list of services**, each staffed. Read it with the building names before the cast is designed (`place-design`, The cast, which
   also needs the place's call of who runs it and its `the_state` entries first). The cast is made only when each room has its use and its beds in the
-  programme (`python -m tools.places built_first beds <place> <the kit's cities/<city>>`, again whenever the kit's commit changes). Its
+  programme (`python -m tools.places built_first beds <place> <the kit's cities/<city>>`, again for a room the kit has changed). Its
   things are given out by `place-design`, Built things first; a travel server stands at the boat or stop the kit built.
 - **The kit's signs** are kept as it placed them (`place-signs`, A kit-built place's signs). Where a light kit leaves a spot for a sign of
   ours (`reservations.json`, role `sign`), `refs` hangs the held piece it asks for, a trade disc on an arm with a second one at its back so it
@@ -277,5 +281,5 @@ The built checks `people`, `navmesh` and `jail` hold every kit place to these.
 
 ## Tested on
 
-`python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_places_people_mesh.py
-tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py`; then the place's build and `draft check` (`place-check`).
+`python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_last.py tools/tests/test_kit_services.py tools/tests/test_places_people_mesh.py
+tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py`; then the place's edit and `draft check` (`place-check`).

@@ -35,7 +35,7 @@ REPO = Path(__file__).resolve().parents[1]
 LEDGER = Path(os.environ.get("RED_LESSONS", REPO / "docs" / "red-lessons.jsonl"))
 SKILLS = ".claude/skills/"
 # the deploy steps' own reds (places_deploy.sh `red`) that only repeat a place's or a quest's finding
-REPEATS = ("refresh: ", "places: ", "quests: plugin.sh quests failed")
+REPEATS = ("verify: ", "built: ", "places: ", "quests: plugin.sh quests failed")
 
 
 def norm(text: str) -> str:

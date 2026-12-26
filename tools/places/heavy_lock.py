@@ -2289,11 +2289,11 @@ def command_kind(argv) -> str:
     return alone_word(" ".join(out) or "stdin")       # code read from its input: no two runs of it are one kind of work
 
 
-ALONE_VERBS = ("build", "refresh", "check")
+ALONE_VERBS = ("build", "built", "verify", "check")
 
 
 def alone_word(kind: str) -> str:
-    """A place build, refresh or check run in a lane's worktree writes and reads its places alone (build.alone_here):
+    """A place build, edit, verify or check run in a lane's worktree writes and reads its places alone (build.alone_here):
     its own kind, never charged the merged plugin's runs (2026-12-19: South Watch's refresh charged 5.0 GB from merged
     runs; alone its build holds 1.29, its check 1.45)."""
     w = kind.split()

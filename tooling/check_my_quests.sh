@@ -54,43 +54,22 @@ fi
 if [ -d plugin/Argonia ] && { [ ! -f out/Argonia.esp ] || [ -n "$(find plugin/Argonia -newer out/Argonia.esp -print -quit 2>/dev/null)" ]; }; then
   bash tools/ArgoniaPlugin/plugin.sh build >/dev/null || { echo "check_my_quests: Argonia.esp could not be made from plugin/ (plugin.sh build)"; exit 1; }
 fi
-# a check never writes a tracked file: refresh --no-level says a place behind the world is main's to level and builds it
-# as committed, never brings it level here (2026-12-20: a lane's quest check rewrote 78 of Helstrom's rows)
 # only the places the quest change itself touches (tooling/quest_places.py): a place changed in other ways is another
-# lane's place work, taken here from the shared test's plans
+# lane's place work, taken here as it is built
 changed=$("$py" tooling/quest_places.py <<<"$mine")
-# the places game file is always this commit's: each place's plan is the newest one made of it (the shared test's tree,
-# READY_TREE, or the main tree; for a place this change touches, this tree's own too), `refresh` plans a place again
-# only where its plan is not of this tree's files (the build's key), then the plugin is written here; never another
-# tree's plugin of another hour (2026-12-08: a quest check fell back to the main tree's places of 05:45 and judged a walk
-# on a walking mesh nine hours old)
-mkdir -p out/places/shards; declare -A from=()
 used=$("$py" tooling/quest_places.py --used "$@")
-ready=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places
-export ARGONIA_PLACES_SHARDS_FROM="$ready${ARGONIA_PLACES_SHARDS_FROM:+:$ARGONIA_PLACES_SHARDS_FROM}"
-for sh in "$ready"/shards/*/ "$main"/out/places/shards/*/; do
-  [ -f "$sh/plan.json" ] || continue
-  pid=$(basename "$sh"); had=${from[$pid]:-}
-  # this tree's own plan of a place it makes is never thrown away for a newer one of other files: refresh keeps it where
-  # it is of these files, and else takes another tree's that is
-  case " $changed $used " in *" $pid "*) [ -f "out/places/shards/$pid/plan.json" ] && continue ;; esac
-  if [ -z "$had" ] || [ "$sh/plan.json" -nt "$had/plan.json" ]; then from[$pid]=${sh%/}; fi
-done
-for pid in "${!from[@]}"; do
-  rm -rf "out/places/shards/$pid"; cp -a "${from[$pid]}" "out/places/shards/$pid"
-done
-# the places made: those the change touches, and every one a built quest is placed in (the set's reach check reads its
-# walking mesh). A plan that is of this tree's files stands and returns at once; a place no quest stands in is never
-# planned here. The places' own checks are check_my_place.sh's: built, never checked
-export ARGONIA_REFRESH_NO_CHECKS=1 ARGONIA_PLACES_HELD_OFF_STANDS=1
+# the places written into this tree's plugin: those the change touches, and every one a built quest is placed in (the set's
+# reach check reads its walking mesh), each from what is built of it (tools/places/built.py), so never another tree's plugin
+# of another hour. The places' own checks are check_my_place.sh's: written, never checked. A place whose files say what is
+# not built stops it with the edit that builds it
+export ARGONIA_VERIFY_NO_CHECKS=1
 make=$(printf '%s\n' $changed $used | sort -u | tr '\n' ' ')
 if [ -n "${make// }" ]; then
-  plog=out/quest-check-places.log
+  plog=out/quest-check-places.log; mkdir -p out
   # shellcheck disable=SC2086
-  if ! "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $make > "$plog" 2>&1; then
-    # every line a plan stopped on, never only that it stopped (a place's problems are "<place>: <problem>")
-    grep -vE '^(heavy:|navmesh group:|  note:|build [^ ]+: (unchanged|its plan))' "$plog" | tail -40
-    echo "check_my_quests: the places the quests stand in could not be made (above; whole in $plog)"; exit 1
+  if ! "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places verify $make > "$plog" 2>&1; then
+    grep -vE '^(heavy:|build [^ ]+: as it is built)' "$plog" | tail -40
+    echo "check_my_quests: the places the quests stand in could not be written (above; whole in $plog)"; exit 1
   fi
   grep -E '^build [^ ]+: ' "$plog"
 fi

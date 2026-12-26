@@ -2,7 +2,7 @@
 
     from tools.places.stock import plan as stockplan
     stock = stockplan.plan(P, S, people, ids, problem, notes)   # None for a place with no stock source
-    stockplan.key(place_id)                                     # what the shard's key must change with
+    stockplan.rows_read(place_id, rows_of)                      # what it reads of the place's stock, which an edit is told by
 
 Reads the stock tables of the new world's database (loaded from `newworld/sources/stock/places/<place>.json` and
 `newworld/sources/people/<place>.json` by `tools.newworld.stockdb load`) and the item records of the plugins the
@@ -28,7 +28,6 @@ Nothing levelled is left by it: every list is read at level 1 the way the writer
 """
 from __future__ import annotations
 
-import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -41,7 +40,7 @@ REPO = Path(__file__).resolve().parents[3]
 STOCK_SRC = REPO / "newworld" / "sources" / "stock"
 PEOPLE_SRC = REPO / "newworld" / "sources" / "people"
 DB_DIR = REPO / "newworld" / "story" / "data" / "db"
-# every column of the stock tables the plan reads: the place's key holds these and no other (rows_read), and the plan is
+# every column of the stock tables the plan reads: an edit is told by these and no other (rows_read), and the plan is
 # given rows that refuse any other column (Read), so a column the plan comes to read is declared here first
 READS = {
     "stock_container": ("space_id", "ref_id", "gold", "lock_level_id", "owner_person_id", "owner_household_id", "owner_faction"),
@@ -56,7 +55,6 @@ READS = {
     "lock_level": ("id", "level"),          # the scale's five locks, every place's
 }
 BY_PERSON = ("person_item", "trader", "trader_item")    # their rows name the person, never the place
-KEY_SCHEME = "rows-"   # a stock key of the place's own rows; one without it is of the scheme before (keycarry.py)
 MASTER_ORDER = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm")
 OUR_PLUGIN = "ArgoniaNWPlaces.esp"
 NOTE_TEMPLATE = "Skyrim.esm:10F786"   # a vanilla loose sheet with no script (note02.nif): every note of ours copies it
@@ -101,21 +99,6 @@ def scale_read(scale: dict) -> dict:
     """What the plan reads of scale.json: the split's rules without their reasons, and the pieces the worn audit withdrew."""
     return {"split": {k: v for k, v in (scale.get("split") or {}).items() if k != "why" and not k.endswith("_why")},
             "worn_withdrawn": sorted(scale.get("worn_withdrawn") or {})}
-
-
-def key_of(place_id: str, rows_of, scale: dict) -> str:
-    text = json.dumps([place_id, rows_read(place_id, rows_of), scale_read(scale)], sort_keys=True)
-    return KEY_SCHEME + hashlib.sha256(text.encode()).hexdigest()[:16]
-
-
-def key(place_id: str) -> str:
-    """The stock's part of a shard's key: what the plan reads of the place's stock and nothing else (rows_read,
-    scale_read). Its code is no part: it stands in the plan's key as the declared version places-plan
-    (tools/output_versions.json), which a fast update may set aside (build.ANY_CODE_ENV)."""
-    if not stock_source(place_id).exists():
-        return KEY_SCHEME + "none"
-    p = STOCK_SRC / "scale.json"
-    return key_of(place_id, table_rows, json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
 
 
 def plugins_of(keys) -> list[str]:

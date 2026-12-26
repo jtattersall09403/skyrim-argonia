@@ -32,7 +32,7 @@ back is `place-kit-session`, A fault goes back to the kit.
 
   | It finds | Its cure |
   |---|---|
-  | a piece under a walked point that has no collision | `--write` gives it the shape people see, as flat stone prisms, in the model and in its copy in the street blocks; the place's files are then made again, which cuts the walking mesh on the paving, the check is run once more, and `reach` is asked along every walk the piece touches: a trunk made solid leaves 60 units of floor beside it (at 32 the walking mesh broke, at 56 to 60 it joined), or its stem is moved in the kit |
+  | a piece under a walked point that has no collision | `--write` gives it the shape people see, as flat stone prisms, in the model and in its copy in the street blocks; `python -m tools.places built edit <place> piece:<its name in the kit> --why "<why>"` then cuts the walking mesh round it on the paving, the check is run once more, and `reach` is asked along every walk the piece touches: a trunk made solid leaves 60 units of floor beside it (at 32 the walking mesh broke, at 56 to 60 it joined), or its stem is moved in the kit |
   | the walking mesh over a kit solid with neither a drawn piece nor our land within 0.6 m (42 units) | a floor nobody can see: back to the kit, as above, a room through a tower most of all: its solid wall stands where its inner wall is drawn, lean and all. Only a pocket with a solid less than a body's height (128 units) over it is left |
   | a bank steeper than a stair that rises from where people walk | back to the kit: a town's ground meets a height with a wall or a stair (measure it first: the foot of a leaning wall, near 70 degrees, is a wall) |
 
@@ -56,17 +56,20 @@ Run it for every place of the kit before the streets are joined: a street's join
 
 ## 3. The streets joined
 
-The streets are drawn as one model for each 40 m of ground. The join is the last step of any change to a kit place's fixed pieces (one
-moved by hand too) or their models, the windows' glow included, and lands with that change: until it has run the changed pieces are drawn alone,
-right but dear, and the draft check and `tooling/check_my_place.sh` fail on each square that is behind.
+The streets are drawn as one model, a block, for each 40 m of ground, made once when the outside is in and standing from then on. A changed kit
+piece (moved, come, gone, or its model or its glow changed) changes the block of its own square and no other: `python -m tools.places built edit <place> ...`
+(`place-change`, Making the change into what is built) makes that block as part of the edit. The draft check and `tooling/check_my_place.sh` fail on a square whose
+block no longer draws what stands there, since its pieces are then drawn alone, right but dear.
 
-**A light kit** (its shade in its models' corners) is right-sized as made, so nothing of it is cut: one command of seconds,
-`python -m tools.kits.economy.blocks <place> --write`.
+`python -m tools.kits.economy.blocks <place> --write` is the same step by itself: it makes only the squares that need it, and says when there is none.
+`--squares <2_-3,...>` makes those asked for; `--all` makes every square, once, when a place's blocks are first made or somebody asks for all of them.
+
+**A light kit** (its shade in its models' corners) is right-sized as made, so nothing of it is cut: seconds a place.
 
 **The first kit** has each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand
 sees, so the cut is proved by glances first and looked at second:
 
-1. `python -m tools.kits.economy.blocks <place[,place]> --out <folder>` makes the cut and changes nothing.
+1. `python -m tools.kits.economy.blocks <place> --squares <the changed ones> --out <folder>` makes the cut and changes nothing.
 2. `python -m tools.kits.economy.holes <place[,place]> <folder>` sends some 1.5 million glances from walkers' eyes all over the city
    into the pieces and into the blocks. It lists each piece with a hole wider than one degree of the eye, or that lets more than one in
    twenty through, and writes them to `<folder>/leaks.json`.
@@ -76,9 +79,9 @@ sees, so the cut is proved by glances first and looked at second:
 4. `tools.kits.shot` compares both from the same stands: an outline change under 0.2 in 100, nothing seen from behind, and one
    `reader` sitting that finds nothing plainly broken by the cut. The stands include a banner, a lit lantern, a thatched roof and a
    tree's moss close to, since those are what a cut spoils.
-5. `blocks` with the same `--mend` and `--write` makes the game models and each place's `kit_blocks.json`, all the kit's places in one
-   run. Each written cut leaves its `leaks.json` for the next one, which starts from it without `--mend`; only the squares that
-   changed are looked at again.
+5. `blocks` with the same `--mend` and `--write` makes the game models of those squares and their entries in the place's `kit_blocks.json`. The kit's other
+   places are looked at, since their pieces hide one another's, and stay as they are. Each written cut leaves its `leaks.json` for the
+   next one, which starts from it without `--mend`.
 
 ## 4. The whole cost, counted
 
@@ -102,6 +105,9 @@ Into the square goes each plain static, and each plant and small tree our own co
 solid shape in it is cut to what a walker two metres off can tell. A thing that opens, burns, glows by the hour, is taken, has its picture swapped by its record, or
 sways because a builder or a hand planted it so, is drawn by itself, once for each of its materials, each time it is placed.
 
+**Gideon, Thorn and Tsonac are cut no further until the owner has walked them** and their frame rate has been read there; the steps below are for
+places being made.
+
 A place comes out at its cost the first time, because each part is made light where it is made:
 
 1. **The built part** is its kit's session's, made inside the share of the view that `place-kit-session` gives it (Made to its cost the first time). Its things that open or are sat on are cut as they are taken in (`tools/kits/economy/alone.py`).
@@ -115,12 +121,12 @@ A place comes out at its cost the first time, because each part is made light wh
    that nobody opens is a static. Then fewer fires near one another. Goods come last, since a full stall is what the place is for.
 4. **Occlusion planes** spare the draws and triangles of what stands behind a wall. A kit's own come in with its pieces (`place-kit-intake`). Where it gave none,
    `~/.argonia/bin/heavy python -m tools.places.occluders <place> --write` sets them inside the place's own closed walls and buildings, where no ray gets out and nobody
-   walks. It is run once the walls stand, and again when one moves. The count leaves them out, as it does for Skyrim's cities.
+   walks. It is run once the walls stand; when one moves, its own plane is moved with it. The count leaves them out, as it does for Skyrim's cities.
 5. **Lamps** and shadow lamps by `place-light`.
 
-A place whose dressing stands already is brought to it by `python -m tools.places.placing thrift <place> --write "<why>"`.
+Dressing that stands is made lighter only where that is asked for: `python -m tools.places.placing thrift <place> --write "<why>"`, then its edit.
 
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_economy.py tools/tests/test_kit_lights.py tools/tests/test_places_joined.py
-tools/tests/test_places_occluders.py tools/tests/test_placing_thrift.py`, then the place's build and `draft check` (`place-check`).
+tools/tests/test_places_occluders.py tools/tests/test_placing_thrift.py tools/tests/test_kit_blocks.py`, then the place's edit and `draft check` (`place-check`).

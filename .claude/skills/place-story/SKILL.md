@@ -37,7 +37,7 @@ A spot is chosen on open floor:
 - a creature of the water is set at its own depth, no more than 300 units across from the bed's walking mesh;
 - an outside quest thing stands on bare ground (`place-grounds`, No grass through it): the places build paints every land vertex within 64 units of an outside quest thing's spot grassless (the walk-clear
   zero set, `tools/places/draft/walkclear.py` quest_things), and `draft check`'s walk-clear row fails a quest thing
-  whose ground still grows grass; a spot moved after the last build is built again before hand-over. Then look at it
+  whose ground still grows grass; a moved spot is an edit of the place (`place-change`), made before hand-over. Then look at it
   from standing height where the player comes (`look <place> at <spot> --stand x,y`): its top in plain view, no
   grass, reed or plant ref over it (a plant ref over it is cleared as `place-site` clears the world's plants).
 

@@ -15,9 +15,9 @@ After: the settlement's design (`place-design`), then the adaptation (`place-ada
    row in `newworld/sources/terrain_held.json` ([place-kit-ground](../place-kit-ground/SKILL.md), The wilds round it, 0), and takes the
    open country's creatures off it ([world-creatures](../world-creatures/SKILL.md), The rows, A place newly held).
 2. The transform in `fit` (section 1) and the ground (section 2).
-3. `draft wholesale` (section 3): the pieces, then `--rooms`, then `--walks`. The plain run re-lays every exterior
-   piece and clears paths, land rows and agent edits, so it is refused on a place holding hand edits (re-carry with
-   `--rooms` or `--walks`, or change by hand or by a stage; `--discard-hand-edits` only to lose them deliberately).
+3. `draft wholesale` (section 3), once, for a place that has no draft: the pieces, then `--rooms`, then `--walks`. It is the first laying of a place and
+   never a way to change one: a place that stands is changed by hand or by the stage that owns the thing
+   ([place-change](../place-change/SKILL.md)). It is refused on a place holding hand edits.
 4. Commit, then hand work: fit to our ground (section 4), the adaptation (`place-adapt`), rooms (`place-rooms`),
    people on the furniture (`place-npcs`), quest spots (`place-story`).
 5. The rule stages on the place as it stands: `draft sap`, `draft stations`, `draft hang` where a Hist's trees lack
@@ -237,8 +237,9 @@ When a drafted place's site moves (the story or the owner moved the place's reco
 `python -m tools.places extract --ground <place_id> --force`, then `python -m tools.places shift <place_id> <dx> <dy>
 [dz]`. Every outside row moves by the one vector (pieces, door landings, quest spots, walks, walking zones, paint,
 people's outside stops, the fit, added buildings, the arrival point); the old site's land and clear rows are let go
-and the ground, sap and clearance stages lay them again, then every piece is reseated. It lists the land and clear
-rows made by hand at the old site: make again those still needed. Then `draft check --no-build` and a look.
+and the ground, sap and clearance stages lay those of the new one, then every outside piece is seated on it. It lists the land and clear
+rows made by hand at the old site: write those the new ground still needs. The rooms, the people and the stock stay as they are built. Then `draft
+check --no-build`, a look, and one edit of the outside: `built edit <place> outside ground street --why "<the site moved, and why>"`.
 
 ## Collision boxes and triggers
 

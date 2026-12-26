@@ -13,8 +13,8 @@ ground meets (Gideon, Castle Giovesse, South Watch) read one grid, so one formul
 ## The order
 
 Each tool below takes all the places whose ground meets in one run (`<places>`: `place[,place]`; `kit_ground` takes a `--pin` a place instead). Without `--write` it is its own
-check, and its section says what clean reads as. Run them in this order, and after any change of the pieces or the ground
-start again at the first step the change touches and run the rest:
+check, and its section says what clean reads as. Run them in this order for a place being made. For a piece that has moved or changed since,
+run a step only where its check, without `--write`, finds something at that piece: read the rows it would write, and that they lie there.
 
 | # | Step | Command | Section |
 |---|---|---|---|
@@ -26,9 +26,9 @@ start again at the first step the change touches and run the rest:
 | 6 | The paint, bare under paving | `paint_rows`, `draft bare`, `ground-paint` | The paint |
 | 7 | The kit's road meets the world's | rows, `ends.jsonl` | The road to the world's |
 | 8 | The ground held; wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | the `terrain_held.json` row, `patch lane --removes`, `kit_plants --ground`, `openpad` | The wilds round it |
-| 9 | The walking mesh, by the place's build | `place-check` | |
+| 9 | The place's edit, which makes the ground and the walking mesh of the cells that changed | `place-change`, Making the change into what is built | |
 
-Steps 1 to 5 come before the walking mesh. A change of the ground after step 8 takes step 8 again, for the plants that stood on it.
+Steps 1 to 5 come before the walking mesh. After a change of the ground later than step 8, the plants that stood on that ground are looked at (step 8).
 
 ## The heights
 
@@ -69,7 +69,7 @@ that ends short is carried on by `--feet <file.json>`, a list of grid vertices `
    beds (paddies, soil beds), which no piece covers. Lowered, it leaves the upper bed's edge in the air over the lower one.
 
 **Whose cell.** `python -m tools.places.kit_ground` gives each cell to the one place whose kit rows already hold it, else to the
-place whose pin is nearest its middle (to deal a cell again after a pin was set or moved, drop the kit rows of both places first). A
+place whose pin is nearest its middle (a cell that has been given stays its holder's, whatever pin is set or moved). A
 vertex on the edge of two cells is written in both with its one value; no other place writes in a cell it does not hold. A cell that
 a kit place outside the run holds is left to it, our edge takes its heights there, and the run prints each such cell. Where a
 piece of ours stands in one, the cell becomes ours before anything is furnished: its holder's rows there leave its `land.jsonl` and
@@ -122,7 +122,7 @@ of it in the open, and a still from the low side.
 3. **No land stands over the paving.** `python -m tools.places.kit_land <places> --write` lowers the land under every yard, lane and square to
   lie just under it; clean is nought points. Where the province's ground is dry it lowers the land no further than the water, so paving
   less than 4 units above the water stays counted, and the run says so: that spot goes to the kit agents, for the kit's own ground to be
-  dug under it, then The heights again.
+  dug under it, and the heights of that spot are taken from it.
 
 ## Edges and ends
 
@@ -130,8 +130,7 @@ of it in the open, and a still from the low side.
   the rim of the kit's patch, where its ground gives way to ours, that stands over 40 units above the land with no wall between, and raises
   the land to it with a fall of 28 in 100 on every open side, as far as the water's edge, so the city's roads run out onto the
   country. Clean is none printed. A road that ends over water needs a landing or a bridge of the kit's, never raised ground.
-- **No land stands in teeth before a wall.** `python -m tools.places.kit_spikes <places> --write`, after every change of the pieces
-  or of the ground. Land behind a wall that is higher than the land before it climbs through the wall between two vertices 128 units
+- **No land stands in teeth before a wall.** `python -m tools.places.kit_spikes <places> --write`, once the pieces and the ground stand, and at a piece or ground changed since. Land behind a wall that is higher than the land before it climbs through the wall between two vertices 128 units
   apart, and what is on the near side shows as a row of brown spikes. The run lowers the vertex behind it wherever the kit's own floor or
   road covers it and no plant or stone of ours is seated beside it, and lists the rest, where the high ground is open or dressed: look
   at each over 60 units, and bring it down with the yard's own ground (`kit_land --level`) or a bank.
@@ -151,7 +150,7 @@ city.
    waters shows its shore as a dark zigzag: one that our rows raised out of the province's water goes back under it, and one of the
    province's own dry ground stays dry, worn no lower than 48 units over the water.
 3. **The check**, the same command without `--write`: no group of 16 squares over 45 degrees, no crest, no strip of ours, and no strip of
-   the province's that this tool's own rows wore low (take the entries it prints out of `land.jsonl` and run it again). It
+   the province's that this tool's own rows wore low (take the entries it prints out of `land.jsonl` and read it once more). It
    also reads how the water's edge runs beside Skyrim's shores, and is red where, clear of the kit's pieces, it runs in teeth or steps as
    only 1 in 100 of theirs do.
 4. **A stretch still red** stands at the feet of our own pieces. Set one of the place's own rocks over it with its foot in the bed, or
@@ -173,14 +172,13 @@ The kit's ground paint is `ProjectDraft/ground-intent.json`, textures by editor 
    our nearest, by its look against the kit's draft. A light kit says its ground in plain words (`want`, `ground`: "trodden dark
    earth"): `textures` then goes from those words to our keys, each chosen by looking at the texture.
 2. **Under a floor, a fire and a bed.** `python -m tools.places draft bare <place>` once the pieces and furniture stand
-   (`place-grounds`, No grass through it), and again after each new kit commit.
+   (`place-grounds`, No grass through it), and for a piece that comes or moves later.
 3. **Under paving.** Every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture (its GNAM
    list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`; `place-grounds`, No grass through it). Where a square is meant to have flowers or grass all over, paint it with a grassy texture there; it is never plant rows.
-4. **In the plugin.** Build the place (`python -m tools.places build <place>`), then `python -m tools.places ground-paint <place>`
+4. **In the plugin.** Once the place is built, or the paint's edit is made (`built edit <place> ground`), and the game file is written (`verify`), `python -m tools.places ground-paint <place>`
    (ten seconds), which reads the plugin's own LAND records; a plan or a studio picture that shows the paint is not this proof. The
    plugin holds one LAND a cell, so places whose ground meets each lay all their paths and paint together
-   (`neighbour_land.ground_rows`) and are planned again together when one's rows change; the build refuses plans that disagree on
-   a cell.
+   (`neighbour_land.ground_rows`): an edit of one puts a shared cell as it now is into the record of the place that carries it.
 5. **By eye.** Read the painted road cold, from above and from eye height beside it with both edges in frame: a track that reads as the
    ground round it, or as a coloured wash, is wrong. Judge it by difference: the same stand with the stroke and without it (a raised
    view from beside the road and one at eye height 6 to 8 m off it, a large structure as the subject so the capture passes). On marsh
@@ -209,24 +207,24 @@ Where the kit's own road meets the world's, the gap between them inside the plac
 ## The wilds round it
 
 0. **Hold its ground.** Every built place has its row in `newworld/sources/terrain_held.json`: the terrain build it was
-   seated on and the cells its land and its pieces stand on. A place with no row stops the terrain build, and the
-   encounter rows read its streets as open country (`python3 -m pytest tools/tests/test_newworld_held_places.py`).
+   seated on and the cells its land and its pieces stand on. The world's encounters read it: without a row they take the place's
+   streets for open country (`python3 -m pytest tools/tests/test_newworld_held_places.py`).
 1. **Off its cells.** The open country's creatures, spawners and harvest plants are taken off the place's ground by `remove` rows
    ([world-creatures](../world-creatures/SKILL.md), The rows, A place newly held). The world's trees, shrubs and rocks stay at the height they were laid at when a place lowers the land, so
-   `python -m tools.places draft clearance <place> --whole` follows every change of `land.jsonl`: it clears each one left in the air
+   `python -m tools.places draft clearance <place>` follows every change of `land.jsonl`: it clears each one the change left in the air
    (`clear.jsonl`), and the draft check's `clear` line counts any that hang.
-2. **The kit's own plants** are stood on our ground again (`place-kit-intake`, The kit's plants).
+2. **The kit's own plants** are stood on our ground where it changed (`place-kit-intake`, The kit's plants).
 3. **The country up to the walls.** The base left every place a bare circle (`radius_m`, 300 m for a city) with no plant in it, and a
    kit city fills about a quarter of its circle. When the pieces, the paint and the ground are right,
    `python -m tools.newworld.place.openpad <places> --look <png> --write` (all the places that share the circle; about 90 s) gives the
    rest back: a `flora_patches.jsonl` row for the world's own plants on the untouched ground, which waits for the world change
    that takes it (`world-build`, section 5, says when), and rows of the place itself (layout "the ground the place moved, outside its walls") on the ground it
-   moved. Read the picture: green is country, grey the city, its roads and their foot. Run it again after any change of the
-   city's outline or its ground; it replaces its own rows.
+   moved. Read the picture: green is country, grey the city, its roads and their foot. It is run once, when the city stands; where the outline or the ground
+   changes later, the plants in the way are taken out by hand (4).
 4. **Clear of the ways.** `python -m tools.places.approach <place>`: a plant of the place's own that stands before a gate, or on the world road (the
    build's `streets` check), is taken out by its id in place.json `kit.plants_out` and its row deleted, and the next run leaves it out.
 
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_ground_walked.py tools/tests/test_kit_banks.py tools/tests/test_kit_spikes.py
-tools/tests/test_kit_ends.py`, then the place's build and `draft check` (`place-check`).
+tools/tests/test_kit_ends.py`, then the place's edit and `draft check` (`place-check`).

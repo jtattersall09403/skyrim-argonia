@@ -2,17 +2,16 @@
 # The named places' game files for a fast update (update_play_machine.sh --fast --places a,b), only on the owner's ask
 # (owner, #126, 2026-12-14: "skip most checks apart from those that you intentionally decide are necessary for this
 # work specifically"). From main's newest commit, in the main tree:
-#   1. the named places built by the existing place build (python -m tools.places refresh <places>: only their stale
-#      plans, one write of the places plugin; the world file is never written),
+#   1. the places plugin written once from what is built of every place (python -m tools.places verify <places>); nothing of a
+#      place and nothing of the world is made,
 #   2. only these checks, each red stops it: the door check, the plugin's links and the studio-to-game read-back
-#      (refresh --checks doors,plugin,parity) and each place's draft check,
+#      (verify --checks doors,plugin,parity) and each place's draft check,
 #   3. the form ids the build gave committed by path,
 #   4. a new set of game files: the base set (tooling/update_base.py base: the newer of the set the play machine holds
 #      and the last checked one) with the places plugin, its build record and its start list replaced, the faces of the
 #      people the plugin adds, the list of the kits' model folders it draws (kits.list) and the world file it was built
 #      over named; every other file (quests, scenes, made textures) exactly the base's.
-# A place of the base not named, whose plan no longer stands on its files and the world file, is planned again
-# (tools/places/plugin_places.py plan-owed) so the plugin still holds it; it is not checked.
+# A place not named goes in as it is built; it is not checked.
 # --quests (owner, #126, 2026-12-14): also the quests plugin, built from main by the existing seed (plugin.sh quests,
 #   QUESTS_FAST=1, FORMIDS_FROZEN=1: every form id as formids.json holds it) over the places plugin and the last checked
 #   scenes, checked only by the compile and set check, the seed's round-trip and each quest read back against its
@@ -69,9 +68,8 @@ here=$(git rev-parse HEAD)
 foreign=$(tree_foreign); [ -z "$foreign" ] || stop "the main tree holds files not committed: $(tr '\n' ' ' <<<"$foreign")"
 tick "plan"
 if [ $dry = 1 ]; then
-  [ -z "$places" ] || "$py" -m tools.places refresh --dry-run $places | sed 's/^/fast places: /'
-  [ -z "$places" ] || echo "fast places: would plan again first (what the write needs and has no standing plan): $(ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places "$py" -m tools.places.plugin_places owed "$SEAL_DIR/$base/places/plugin/build.json" $places | tail -1 | grep . || echo none)"
-  [ -z "$places" ] || echo "fast places: would build $places, run only checks $CHECKS and each draft check"
+  [ -z "$places" ] || "$py" -m tools.places verify --dry-run $places | sed 's/^/fast places: /'
+  [ -z "$places" ] || echo "fast places: would write the places plugin, run only checks $CHECKS and each draft check"
   if [ $quests = 1 ]; then
     moved=$(git diff --name-only "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$SEAL_DIR/$base/manifest.json")" "$tip" -- newworld/story/quests | tr '\n' ' ')
     echo "fast places: would build the quests plugin (compile, set check, round-trip, read-back against design alone); quest files changed since the last checked set: ${moved:-none}"
@@ -80,22 +78,14 @@ if [ $dry = 1 ]; then
   tick "plan read"; exit 0
 fi
 if [ -n "$places" ]; then
-  # every other place of the last checked set is written from the plan the shared test made of it (its tree's out),
-  # where that plan is of these files and this world file; a place it would leave out stops the update
-  # whatever build code made that plan (ARGONIA_PLACES_ANY_CODE): a change of the place build never makes a fast
-  # update wait on the shared test to plan the unnamed places again
-  export ARGONIA_PLACES_ANY_CODE=1 ARGONIA_PLACES_SHARDS_FROM=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places
-  "$py" -m tools.places.plugin_places plan-owed "$SEAL_DIR/$base/places/plugin/build.json" $places \
-    || stop "a place carried over from the base set could not be planned again (above)"
-  tick "carried places planned"
-  [ -z "$bo" ] || { export ARGONIA_REFRESH_NO_CHECKS=1; bolog "place checks ($CHECKS) of $places" "python -m tools.places refresh $places --checks $CHECKS"; }
-  "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
-  # a kit's models made again while the places were built: the plan left those street blocks out (tools/places/kit_blocks.py)
-  "$py" tooling/update_preflight.py --blocks $places || stop "a place's street blocks are not of the kit's models as they stand (above): nothing copied"
+  # every place is written from what is built of it (tools/places/built.py): nothing of a place is made here, and one whose
+  # files say what is not built stops the update with the edit that builds it
+  [ -z "$bo" ] || { export ARGONIA_VERIFY_NO_CHECKS=1; bolog "place checks ($CHECKS) of $places" "python -m tools.places verify $places --checks $CHECKS"; }
+  "$py" -m tools.places verify $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the game file could not be written (above)"
   tick "build and checks $CHECKS"
   # never skipped, whatever checks are: a plugin short of a place breaks the quests that name it
   lost=$("$py" -m tools.places.plugin_places missing "$SEAL_DIR/$base/places/plugin/build.json" out/places/plugin/build.json)
-  [ -z "$lost" ] || stop "the places plugin built here leaves out places the last checked set holds: $lost (their plans stand on other files or another world file: build them with $places)"
+  [ -z "$lost" ] || stop "the places plugin built here leaves out places the last checked set holds: $lost (python -m tools.places built check says why)"
   if [ -n "$bo" ]; then bolog "draft checks" "python -m tools.places draft check <each of $places>"
   else for p in $places; do "$py" -m tools.places draft check "$p" || stop "the draft check of $p is red (above)"; done
   fi
@@ -105,11 +95,6 @@ gen=$(tree_generated)
 if [ -n "$gen" ]; then
   land_ids $gen || stop "the form ids could not be committed"
 fi
-# the plugin's ids are the ones main now holds, or the next build gives its new things other ids than the game has
-for p in $places; do
-  "$py" -c 'import sys; from tools.places import build as B; sys.exit(not B.ids_stand(B.PLACES / sys.argv[1], B.OUT / "shards" / sys.argv[1]))' "$p" \
-    || stop "the form ids of $p in the plugin just written are not the committed ones (newworld/places/$p/formids.json changed under the build)"
-done
 esp=out/places/plugin/ArgoniaNWPlaces.esp; seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq
 if [ -n "$places" ]; then
   dotnet=("$HOME/.dotnet/dotnet"); [ -x "${dotnet[0]}" ] || dotnet=(dotnet)

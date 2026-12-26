@@ -13,7 +13,10 @@ into our pipeline:
 
 A kit base is a static of ours keyed `ArgoniaOwn.esp:<6 hex>` in the kit block (KIT_BASE onward), stable for life:
 a key once given to a model is never given to another, so a rerun after a kit rebuild keeps every id. The build writes
-each as a `modelstatic` record under the place's own form ids (own_bases.plan_own)."""
+each as a `modelstatic` record under the place's own form ids (own_bases.plan_own).
+
+An export taken in again is read against the last one taken: only what the kit changed since is applied, and what we changed since
+stands, each clash listed (kit_last.py). What is built of the place is then edited: `built edit <place> --changed --why "<why>"`."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +32,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from tools.places import kit_table
+from tools.places import kit_last, kit_table
 from tools.places.assets.resolve import remade, swap, to_write
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,6 +78,9 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
     by_kit = {(v["namespace"], v["kit"]): k for k, v in have.items()}
     used = [int(k.split(":")[1], 16) for k in have]
     nxt: dict[tuple[int, int], int] = {}
+    places, rec = ROOT / "newworld/places", f"statics-{namespace}"
+    taken = (kit_last.last(rec, "rows", places) if path == KIT_FILE else None) or {}
+    sent = dict(taken)
     for kit_key, b in sorted(bases.items()):
         if not b.get("model"):       # a stand-in (a Hist): the held piece goes there, never a base of ours
             continue
@@ -95,7 +101,13 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
                 raise SystemExit("the kit block of ArgoniaOwn.esp is full")
             k = f"{PLUGIN}:{n:06X}"
             nxt[block] = n + 1
+        sent[kit_key] = {"id": kit_key, **row}
+        if old := have.get(k):          # what the kit changed of the row; its bounds are read from the model we hold (`measured`)
+            row, _ = kit_last.fields(taken.get(kit_key) or {f: v for f, v in old.items() if f in row}, row, old)
+            row["bounds"] = old["bounds"]
         have[k] = row
+    if path == KIT_FILE:
+        kit_last.keep(rec, "rows", list(sent.values()), places)
     kit_table.write(have, path)
     if path == KIT_FILE:
         leaner(namespace, have)
@@ -110,24 +122,26 @@ def leaner(namespace: str, table: dict | None = None) -> None:
         print(f"{namespace}: {n} models that stand alone cut, {was:,} faces to {now:,}")
 
 
-def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
-    """The kit's models and textures into our derived folder (decision 0014: made on the machine, never committed). The
-    models of the pieces in `leave` stay as ours are, each with its far one and its solids."""
+def data(draft: Path, namespace: str, leave: tuple[str, ...] = (), take: tuple[str, ...] = (), whole: bool = False) -> kit_last.Files:
+    """The kit's models and textures into our derived folder (decision 0014: made on the machine, never committed): those the kit
+    changed since its last export taken, and none we changed since (kit_last.Files; `take`, `whole`: as there). The
+    models of the pieces in `leave` stay as ours are, each with its far one and its solids. The caller `settle`s what it returns."""
     dest = DERIVED / f"argonia-{namespace}"
     ours = {f.name: f for f in (dest / "meshes").rglob("solids/*.nif")}
     if bad := [f.name for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids" and (s := ours.get(f.name))
                and s.stat().st_size == f.stat().st_size and s.read_bytes() == f.read_bytes()]:
         raise SystemExit(f"{len(bad)} models of the export are our collision-only copies, nothing taken in: {', '.join(sorted(bad)[:5])}")
     painted(draft / "Data")
-    for sub in ("meshes", "textures"):
-        src = draft / "Data" / sub
-        if src.is_dir():
-            shutil.copytree(src, dest / sub, dirs_exist_ok=True, ignore=lambda _, names: [
-                n for n in names if n.endswith(".nif") and re.sub(r"(_[0-9a-f]{9})?(_lod_\d+)?\.nif$", "", n).removeprefix(f"ARG{namespace[:3].title()}") in leave])
-    measured(namespace, {f.stem for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids"})
-    remade(DERIVED)
-    leaner(namespace)
-    return dest
+    got = kit_last.Files(namespace, DERIVED, ROOT / "newworld/places")
+    got.take(draft / "Data", lambda n: n.endswith(".nif") and re.sub(r"(_[0-9a-f]{9})?(_lod_\d+)?\.nif$", "", n).removeprefix(f"ARG{namespace[:3].title()}") in leave,
+             take, whole)
+    models = {Path(k).stem for k in got.copied if k.endswith(".nif") and Path(k).parent.name != "solids"}
+    if got.copied:
+        measured(namespace, models)
+        remade(DERIVED)
+        leaner(namespace)
+    print(got.told())
+    return got
 
 
 def lit(namespace: str) -> None:
@@ -459,25 +473,6 @@ def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], l
     return left, bad
 
 
-def taken_again(there: list[dict], new: list[dict]) -> tuple[list[dict], list[dict], int]:
-    """A kit's rows taken in over a place that has them already: every row of ours stays, a kit row keeps its door's pair,
-    its lock, the key its keeper carries and the hour its glass glows by, and one a hand of ours moved stays where the hand
-    put it. (rows, the moved ones, kit rows the kit took out)."""
-    old, ids = {r["id"]: r for r in there}, {r["id"] for r in new}
-    moved = [r for r in there if (r.get("kit") or {}).get("pose") and not untouched(r) and r["id"] in ids]
-    hand = {r["id"] for r in moved}
-    mine = {r["id"] for r in there if not r.get("kit") or r.get("layout")}          # what grows in a street of ours says its joint in `kit` too
-    ours = [r for r in there if r["id"] in mine and r["id"] not in ids]
-    gone = sum(r["id"] not in mine and r["id"] not in ids for r in there)
-
-    def ours_of(r: dict, was: dict) -> dict:
-        """What a row of ours had that the kit does not tell: a door's way, lock and key with the flag a lock needs, a glass's glow."""
-        got = {k: was[k] for k in ("door", "lock", "key", *(("emittance",) if was.get("base") == r.get("base") else ())) if was.get(k)}
-        return {**got, "flags": was.get("flags") or []} if got.get("lock") else got
-    out = [old[r["id"]] if r["id"] in hand else {**r, **ours_of(r, old.get(r["id"]) or {})} for r in new]
-    return ours + out, moved, gone
-
-
 def told(v, became: dict[str, list[str]]):
     """A record that points at a joined model, pointing at the pieces it came apart into."""
     if isinstance(v, dict):
@@ -507,7 +502,7 @@ def measured(namespace: str, models: set[str], path: Path = KIT_FILE) -> int:
 
 
 def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, origin: tuple[float, float],
-            leave: tuple[str, ...] = (), shift: dict[str, tuple] | None = None) -> dict:
+            leave: tuple[str, ...] = (), shift: dict[str, tuple] | None = None, take: tuple[str, ...] = ()) -> dict:
     """A change to a taken-in city's own code (the kit's tools/changed.py) brought in alone: its models over ours, its
     new pieces as rows, the rows it took away gone, every other row as it is. `places` gives each place its kit
     sections' beginnings, the place with none taking the rest; `origin` is the city's own 0, 0 in our world; `leave`
@@ -518,7 +513,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
     from tools.places.hands import write_rows
     rec = json.loads((work / "changed.json").read_text())
     rec["new"] = [p for p in rec["new"] if not p["mesh"].removeprefix(f"ARG{namespace[:3].title()}").startswith(leave or ("\0",))]
-    data(work, namespace, leave)
+    files_in = data(work, namespace, leave, take, whole=True)
     table = room_statics(work, namespace, placed=rec["new"]) if rec["new"] else load()
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
     rest = next((p for p, s in places.items() if not s), None)
@@ -571,6 +566,9 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
         old = there.get(kit)
         if old and old["id"] == row["id"] and old["kit"].get("pose") == row["kit"]["pose"]:
             row = old            # taken in before and set the same: ours, with what we have since done to it
+        elif old and old["kit"].get("pose") and not untouched(old) and old["id"] not in take:      # the kit set it anew and so did we: ours stands, and is told
+            ours.append((p["mesh"], *p["position"]))
+            row = {**old, "kit": row["kit"]}
         new[place].append(row)
         if p.get("of"):
             apart.setdefault(tuple(at([v * UNITS for v in p["of"]], p["section"])), []).append(row["id"])
@@ -588,7 +586,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
         if kept.exists() and became:
             kept.write_text("".join((json.dumps(told(json.loads(line), became), ensure_ascii=False)
                                      if any(i in line for i in became) else line) + "\n" for line in kept.read_text().splitlines()))
-    return {"models": len(rec["made"]), "new": {p: len(v) for p, v in new.items()}, "gone": len(gone), "ours": ours}
+    return {"models": len(rec["made"]), "new": {p: len(v) for p, v in new.items()}, "gone": len(gone), "ours": ours, "files": files_in}
 
 
 def room_statics(room: Path, namespace: str, path: Path = KIT_FILE, placed: list[dict] | None = None) -> dict:
@@ -755,14 +753,40 @@ def atlases_again(namespace: str, kit: Path | None = None) -> list[str]:
     return made
 
 
-def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, namespace: str) -> dict[str, list[str]]:
+def space_taken(place_id: str, space: str, new: list[dict], head: dict | None, take=()) -> None:
+    """A space's rows from the kit written over those that stand by kit_last's rule, and a room's header (`head`) with them."""
+    from tools.places.hands import write_rows
+    places = ROOT / "newworld/places"
+    d = places / place_id / "spaces" / space
+    d.mkdir(parents=True, exist_ok=True)
+    f, h = d / "refs.jsonl", d / "space.json"
+    there = [json.loads(line) for line in f.read_text().splitlines() if line.strip()] if f.exists() else []
+    if by_change := [r["id"] for r in there if "/changed/" in str((r.get("kit") or {}).get("id"))]:
+        raise SystemExit(f"{place_id} {space}: {len(by_change)} of its pieces came by `kit_intake changed`, which knows them by another id than a whole "
+                         "export does, so the whole one would take each out and put it in again: bring the kit's change in by `kit_intake changed`")
+    if head is not None:
+        was = json.loads(h.read_text()) if h.exists() else {}
+        old = (kit_last.last(place_id, f"{space}/space.json", places) or {}).get("space")
+        now, clash = kit_last.fields(old or {**head, **was}, {"id": "space", **head}, was, bool(take) and space in take) if was else (head, [])
+        kit_last.keep(place_id, f"{space}/space.json", [{"id": "space", **head}], places)
+        now.pop("id", None)
+        if now != was:
+            h.write_text(json.dumps(now, indent=1) + "\n")
+        for w in clash:
+            print(f"  CLASH {space}: {w} of its header: ours stands (`--take {space}` for the kit's)")
+    rows, n = kit_last.rows(place_id, space, there, new, take, places)
+    if rows != there:
+        write_rows(f, rows)
+    print(kit_last.told(place_id, space, n))
+
+
+def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, namespace: str, take=(), whole: bool = False) -> dict[str, list[str]]:
     """Some rooms of a light-kit city taken in before its exterior is: the models, the kit's room folder, and the
     room's place files without its street door. For the lane that furnishes them; the city's own intake writes them
     again with their doors. Returns each room's lacking models."""
     from tools.places import kit_fires, kit_lights, kit_plants
     from tools.places.draft.io import mint
-    from tools.places.hands import write_rows
-    data(export, namespace)
+    files_in = data(export, namespace, take=tuple(take), whole=whole)
     title = namespace.title()
     meshes = export / "Data" / "meshes" / "Argonia" / title
     root = KIT_REPO / "work" / title / "atlas" / "rooms"
@@ -780,17 +804,15 @@ def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, name
         here = [p for p in placed if p["mesh"] not in lacks[name]]
         table = room_statics(export, namespace, placed=here)
         keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
-        sdir = pdir / "spaces" / name
-        sdir.mkdir(parents=True, exist_ok=True)
-        (sdir / "space.json").write_text(json.dumps({"copy_of": copy_of, "cut": {"empty": True}, "name": rec["title"],
-                                                     "kit": {"room": rec["shell"]}}, indent=1) + "\n")
-        write_rows(sdir / "refs.jsonl", [
+        space_taken(place_id, name, [
             {"id": mint(place_id, "kit-room", name, str(i), p["mesh"]), "edid": None, "base": keys[p["mesh"]],
              "kind": "door" if p["type"] == "DOOR" else "static", "pos": [round(float(v), 3) for v in p["position"]],
              "rot": [0, 0, float(p["yaw"])], "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
              "kit": {"room": rec["shell"], "slot": p.get("slot")}} for i, p in enumerate(here)]
             + (fires := kit_fires.rows(rec.get("fires") or [], place_id, name)) + kit_lights.rows(rec, place_id, name, fires)
-            + kit_plants.rows(rec.get("plants") or [], place_id, name))
+            + kit_plants.rows(rec.get("plants") or [], place_id, name),
+            {"copy_of": copy_of, "cut": {"empty": True}, "name": rec["title"], "kit": {"room": rec["shell"]}}, take)
+    files_in.settle(f"{place_id}: rooms of the kit's export taken in")
     return lacks
 
 
@@ -869,7 +891,7 @@ def gates(rec: dict, placed: list, keys: dict, place_id: str, name: str) -> list
             for p in placed if p["type"] == "DOOR" and ".gate-" in (p.get("slot") or "") and p["mesh"] in keys]
 
 
-def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], heads: dict, namespace: str) -> dict[str, dict]:
+def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], heads: dict, namespace: str, take=()) -> dict[str, dict]:
     """A light-kit city's rooms with every street door paired with the exterior's leaf of the same slot, both ways, each
     leaf of a pair with its own (`draft`: the exterior's folder, whose interactions.json says which leaf is whose).
     `heads`: {room: {copy_of, name}}, `*` for the rest. Each piece's id comes from what it is and where it stands, so an
@@ -877,7 +899,7 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
     from tools.places import kit_fires, kit_lights, kit_plants
     from tools.places.draft.io import mint
     from tools.places.hands import write_rows
-    data(export, namespace)
+    files_in = data(export, namespace, take=tuple(take))
     title = namespace.title()
     meshes = models_folder(export, namespace)
     pdir = ROOT / "newworld" / "places" / place_id
@@ -886,6 +908,7 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
     by_kit = {(r.get("kit") or {}).get("id"): r for r in ext}
     leaves, step = street_leaves(json.loads((draft / "interactions.json").read_text()), by_kit, ext,
                                  {v["kit"]: k for k, v in load().items() if v["namespace"] == namespace})
+    doors_were = {r["id"]: dict(r["door"]) for r in ext if r.get("door")}
     recs = {n: room_files(export / "rooms" / n) for n in names}
     table = room_statics(export, namespace, placed=[p for _, ps in recs.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()])
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
@@ -946,18 +969,34 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
                 rows.append(row)
                 n_doors += 1
         head = {**heads.get("*", {}), **heads.get(name, {})}
-        sdir = pdir / "spaces" / name
-        sdir.mkdir(parents=True, exist_ok=True)
-        was = json.loads((sdir / "space.json").read_text()) if (sdir / "space.json").exists() else {}
-        (sdir / "space.json").write_text(json.dumps({"copy_of": head.get("copy_of") or was["copy_of"], "cut": {"empty": True},
-                                                     "name": head.get("name") or rec["title"], **was, "kit": {"room": rec["shell"]}}, indent=1) + "\n")
         fires = kit_fires.rows(rec.get("fires") or [], place_id, name)
-        there = [json.loads(line) for line in (sdir / "refs.jsonl").read_text().splitlines() if line.strip()] if was else []
-        write_rows(sdir / "refs.jsonl", taken_again(there, rows + fires + kit_lights.rows(rec, place_id, name, fires)
-                                                    + kit_plants.rows(rec.get("plants") or [], place_id, name))[0])   # its furnishing stays
+        there = pdir / "spaces" / name / "space.json"
+        was = json.loads(there.read_text()) if there.exists() else {}
+        space_taken(place_id, name, rows + fires + kit_lights.rows(rec, place_id, name, fires) + kit_plants.rows(rec.get("plants") or [], place_id, name),
+                    {"copy_of": head.get("copy_of") or was["copy_of"], "cut": {"empty": True}, "name": head.get("name") or rec["title"],
+                     "kit": {"room": rec["shell"]}}, take)
         out[name] = {"pieces": len(rows) - n_doors, "doors": n_doors, "fires": len(fires), "lacks": lacks}
+        street_doors(place_id, name, ext, doors_were, take)
     write_rows(ext_f, ext)
+    files_in.settle(f"{place_id}: rooms of the kit's export taken in")
     return out
+
+
+def street_doors(place_id: str, room: str, ext: list[dict], stood: dict[str, dict], take=()) -> None:
+    """The outside doors just paired with `room`, each way through that stood already changed only as the kit changed it."""
+    places, space = ROOT / "newworld/places", f"exterior/doors/{room}"
+    mine = [r for r in ext if (r.get("door") or {}).get("to_space") == room]
+    new, last = [{"id": r["id"], **r["door"]} for r in mine], kit_last.last(place_id, space, places)
+    for r, q in zip(mine, new, strict=True):
+        was = stood.get(r["id"]) or {}
+        if was.get("to_ref") != q["to_ref"]:        # never paired, or with another leaf
+            continue
+        old = (last or {}).get(r["id"]) or {**was, **{k: kit_last.UNKNOWN for k in q if k in was}}
+        got, clash = kit_last.fields(old, q, {"id": r["id"], **was}, r["id"] in take)
+        r["door"] = {k: v for k, v in got.items() if k != "id"}
+        for w in clash:
+            print(f"  CLASH {r['id']}: {w} of the street door of {room}: ours stands (`--take {r['id']}` for the kit's)")
+    kit_last.keep(place_id, space, new, places)
 
 
 STEP_OUT = 100.0   # units: a step out from an outside door's leaf, where its way out lands (place-doors, The arrival)
@@ -1360,7 +1399,9 @@ def _main(argv: list[str]) -> int:
     p.add_argument("--sections", nargs="+", required=True, help="the section name prefixes of this place")
     p.add_argument("--exclude", nargs="*", default=[])
     p.add_argument("--namespace", default="gideon")
+    TAKES = [p]
     p = sub.add_parser("room")
+    TAKES.append(p)
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
     p.add_argument("place")
     p.add_argument("space")
@@ -1369,6 +1410,7 @@ def _main(argv: list[str]) -> int:
     p.add_argument("--copy-of", required=True, help="the header cell `<source_id>/<cell edid>` (lighting, sound, flags)")
     p.add_argument("--namespace", default="gideon")
     p = sub.add_parser("rooms", help="some rooms of a light-kit city, before its exterior is taken in")
+    TAKES.append(p)
     p.add_argument("export", type=Path, help="the city's interior export (Data/ and rooms/<Room>/)")
     p.add_argument("place")
     p.add_argument("--rooms", nargs="+", required=True)
@@ -1376,6 +1418,7 @@ def _main(argv: list[str]) -> int:
     p.add_argument("--namespace", required=True)
     p.add_argument("--draft", type=Path, help="the exterior's ProjectDraft, once taken in: every street door paired both ways")
     p = sub.add_parser("changed", help="what a change to a taken-in city's own code changed, alone")
+    TAKES.append(p)
     p.add_argument("work", type=Path, help="the folder the kit's tools/changed.py ran in")
     p.add_argument("places", nargs="+", help="each place the city was taken into, as place or place=Section,Section (the beginnings of its kit sections)")
     p.add_argument("--leave", default="", help="pieces not to take yet, comma apart")
@@ -1399,7 +1442,10 @@ def _main(argv: list[str]) -> int:
     p = sub.add_parser("clear-ways", help="every way out set clear of what stands before its door, every way in turned to the open room, every plant eased out of a doorway")
     p.add_argument("place")
     p.add_argument("--rooms", default="", help="Room1,Room2: only the doors of these rooms, after a taking of some rooms alone")
+    for p in [*TAKES, sub.choices["data"]]:
+        p.add_argument("--take", default="", help="ids or pieces, comma apart: the kit's version of these, where we changed them too")
     a = ap.parse_args(argv)
+    take = tuple(filter(None, getattr(a, "take", "").split(",")))
     if a.cmd == "planes":
         from tools.places.hands import write_rows
         from tools.places.draft.doors import place_inputs
@@ -1423,13 +1469,14 @@ def _main(argv: list[str]) -> int:
         if any(places.values()) and not a.registration:
             raise SystemExit("a place of its own sections may stand off its spot in the city's plan: give --registration <ProjectDraft>/registration.json")
         shift = {v["id"]: v["applied_m"] for v in json.loads(a.registration.read_text()).values()} if a.registration else {}
-        got = changed(a.work, places, a.namespace, tuple(a.origin), tuple(filter(None, a.leave.split(","))), shift)
+        got = changed(a.work, places, a.namespace, tuple(a.origin), tuple(filter(None, a.leave.split(","))), shift, take)
         print(got["models"], "models,", got["new"], "new rows,", got["gone"], "gone")
         for key, *at in got["ours"]:
             print(f"  {key} at {at} is not in our rows as the kit set it: ours stands; look at it")
         print("\n".join(cost(a.work)))
         lit(a.namespace)
-        if not a.keep and not a.leave:
+        got["files"].settle(f"a change of the kit taken in for {', '.join(places)}")
+        if not a.keep and not a.leave and not got["files"].clash:
             print(f"{clear(a.work, a.namespace) / 2**20:,.0f} MB of the export deleted: ours hold every file")
         return 0
     if a.cmd == "ways":
@@ -1461,6 +1508,9 @@ def _main(argv: list[str]) -> int:
             print(f"{name}: the solids of {len(got)} rooms the kit baked taken again" + (f"; not in the piece's own frame: {', '.join(off)}" if off else ""))
         print(f"{kit_baked.bare(a.beside, DERIVED)} collision-only copies made again")
         print(swap(a.beside), "files set over the made models: land the rows that go with them now")
+        from tools.places import built
+        for d in sorted(a.beside.glob("argonia-*")):
+            built.accept_models(d.name, "models made beside set over the made ones")
         for d in sorted(a.beside.glob("argonia-*")):
             print(f"{d.name}: {len(atlases_again(d.name.removeprefix('argonia-')))} rooms' atlases made again")
         return 0
@@ -1481,12 +1531,12 @@ def _main(argv: list[str]) -> int:
     if a.cmd == "rooms" and a.draft:
         meta = json.loads((ROOT / "newworld" / "places" / a.place / "place.json").read_text())
         heads = {"*": {"copy_of": a.copy_of}, **((meta["kit"].get("rooms") or {}).get("heads") or {})}
-        for name, n in rooms_paired(a.export, a.draft, a.place, a.rooms, heads, a.namespace).items():
+        for name, n in rooms_paired(a.export, a.draft, a.place, a.rooms, heads, a.namespace, take).items():
             print(name, *(f"{k} {v}" for k, v in n.items() if k != "lacks"))
         provisional(a.export, a.place, a.rooms)
         return 0
     if a.cmd == "rooms":
-        for name, lacks in rooms_only(a.export, a.place, a.rooms, a.copy_of, a.namespace).items():
+        for name, lacks in rooms_only(a.export, a.place, a.rooms, a.copy_of, a.namespace, take).items():
             print(name, "taken in" + (f"; the exterior's own models, not in this export: {', '.join(lacks)}" if lacks else ""))
         provisional(a.export, a.place, a.rooms)
         return 0
@@ -1501,57 +1551,44 @@ def _main(argv: list[str]) -> int:
     if a.cmd == "room":
         from tools.places import kit_fires, kit_lights, kit_plants
         from tools.places.hands import write_rows
-        painted(a.room / "Data")
+        files_in = data(a.room, a.namespace, take=take)
         room_statics(a.room, a.namespace)
-        for sub_ in ("meshes", "textures"):
-            if (a.room / "Data" / sub_).is_dir():
-                shutil.copytree(a.room / "Data" / sub_, DERIVED / f"argonia-{a.namespace}" / sub_, dirs_exist_ok=True)
-        remade(DERIVED)
         rows, outside = room_rows(a.room, a.place, a.space, a.door, a.namespace)
         pdir = ROOT / "newworld" / "places" / a.place
-        sdir = pdir / "spaces" / a.space
-        sdir.mkdir(parents=True, exist_ok=True)
-        (sdir / "space.json").write_text(json.dumps({"copy_of": a.copy_of, "cut": {"empty": True}, "name": a.name,
-                                                     "kit": {"room": json.loads((a.room / "room.json").read_text())["shell"]}},
-                                                    indent=1) + "\n")
-        write_rows(sdir / "refs.jsonl", rows)
         ext = pdir / "spaces" / "exterior" / "refs.jsonl"
         ext_rows = [json.loads(line) for line in ext.read_text().splitlines() if line.strip()]
         hit = [r for r in ext_rows if r["id"] == a.door]
         if not hit:
             raise SystemExit(f"{a.door}: not an exterior ref of {a.place}")
-        hit[0]["door"] = {**(hit[0].get("door") or {}), **outside}
+        stood = {a.door: dict(hit[0].get("door") or {})}
+        hit[0]["door"] = {**stood[a.door], **outside}
         ways(hit[0], next(r for r in rows if r["id"] == outside["to_ref"]))
         rec = json.loads((a.room / "room.json").read_text())
         fires = kit_fires.rows(rec.get("fires") or [], a.place, a.space)
         rows += fires + kit_lights.rows(rec, a.place, a.space, fires) + kit_plants.rows(rec.get("plants") or [], a.place, a.space)
-        write_rows(sdir / "refs.jsonl", rows)
+        space_taken(a.place, a.space, rows, {"copy_of": a.copy_of, "cut": {"empty": True}, "name": a.name, "kit": {"room": rec["shell"]}}, take)
+        street_doors(a.place, a.space, ext_rows, stood, take)
         write_rows(ext, ext_rows)
+        files_in.settle(f"{a.place}: {a.space} taken in from the kit")
         print(len(rows), "room refs;", a.door, "->", outside["to_ref"])
         return 0
     if a.cmd == "statics":
         print(len(statics(a.draft, a.namespace)), "kit statics")
     elif a.cmd == "data":
-        print(data(a.draft, a.namespace))
+        files_in = data(a.draft, a.namespace, take=take)
         lit(a.namespace)
+        files_in.settle(f"the {a.namespace} kit's export taken in")
         print("\n".join(cost(a.draft)))
     elif a.cmd == "sections":
         for s, n in sorted(Counter(r["section"] for r in kit_refs(a.draft)).items()):
             print(n, s)
     else:
-        from tools.places.hands import write_rows
         from tools.places import kit_fires, kit_plants
         rows = place_rows(a.draft, a.place, a.sections, a.exclude, a.namespace)
         rows += kit_fires.outside(a.draft, a.place, a.sections, a.exclude) + kit_plants.outside(a.draft, a.place, a.sections, a.exclude)
         rows += signs(a.draft, a.place)
         d = ROOT / "newworld" / "places" / a.place / "spaces" / "exterior"
-        d.mkdir(parents=True, exist_ok=True)
-        there = [json.loads(line) for line in (d / "refs.jsonl").read_text().splitlines() if line.strip()] if (d / "refs.jsonl").exists() else []
-        rows, moved, gone = taken_again(there, rows)
-        write_rows(d / "refs.jsonl", rows)
-        if there:
-            print(f"taken again: {gone} pieces the kit took out; {len(moved)} moved by a hand of ours, left where it put them"
-                  + "".join(f"\n  {r['id']} {r['kit']['id']}" for r in moved))
+        space_taken(a.place, "exterior", rows, None, take)
         for r in rows:
             if r["base"] in HELD_HIST:
                 print(f"{r['id']}: {r.get('why', 'a root-tree')}: {r['base']} at {r['pos']}, scale {r['scale']}")

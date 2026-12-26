@@ -18,14 +18,23 @@ def is_verb(m) -> bool:
 
 # verbs that load a whole place and ran outside the heavy lock (2026-12-07: `draft check helstrom` at 3.4 GB while the
 # machine swapped): they take it themselves; a build plans a whole place in this process (Gideon 1.8 GB, Giovesse 1.1 GB
-# measured 2026-12-20, outside the admission), so it runs inside it whole; check and refresh take it for their heavy steps
+# measured 2026-12-20, outside the admission), so it runs inside it whole; check and verify take it for their heavy steps
 # A verb that opens a place's scene (`Scene(`) or runs our dotnet tools takes the admission: its module calls heavy_lock or
 # its name is here, as test_every_heavy_entry_point_takes_the_lock asks.
-HEAVY_VERBS = ("draft", "rest", "layout", "build")
+HEAVY_VERBS = ("draft", "rest", "layout", "build", "thing")
+EDIT = ["built", "edit"]         # reads its whole place twice
 QUERY = ["search", "query"]      # reads the whole piece index (0.8 GB), whatever it is asked: one kind
 
 
 VENV = Path.home() / ".argonia/venv"
+
+
+def unasked(argv: list) -> list:
+    """The call without `--asked "<his words>"`, which is for the guard over a built place alone."""
+    if "--asked" not in argv:
+        return argv
+    k = argv.index("--asked")
+    return argv[:k] + argv[k + 2:]
 
 
 def venv_to_run(prefix: str = sys.prefix, venv: Path = VENV) -> Path | None:
@@ -35,35 +44,6 @@ def venv_to_run(prefix: str = sys.prefix, venv: Path = VENV) -> Path | None:
     if py.is_file() and Path(prefix).resolve() != venv.resolve():
         return py
     return None
-
-
-MODULE_VERBS = ("build", "check", "refresh", "draft")   # runs whose loaded modules say what a place's verdict reads
-MODULES = "place-modules.json"
-
-
-def note_modules(verb: str, ids: list[str]) -> None:
-    """The tools/places modules a finished build, check or refresh (green or red) of these places loaded, kept per place and verb in
-    the state folder (tooling/every_place_stamp.py reads them: a change to a module no proving place loads owes no
-    proving place's check)."""
-    import json
-    import os
-    root = Path(__file__).resolve().parents[2]
-    places = [i for i in ids if (root / "newworld/places" / i / "place.json").exists()]
-    if not places:
-        return
-    mods = sorted(m.__file__ for m in list(sys.modules.values())
-                  if getattr(m, "__name__", "").startswith("tools.places") and getattr(m, "__file__", None))
-    rel = sorted({str(Path(f).resolve().relative_to(root)) for f in mods if str(Path(f).resolve()).startswith(str(root))})
-    f = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / MODULES
-    try:
-        d = json.loads(f.read_text()) if f.exists() else {}
-        for pid in places:
-            d.setdefault(pid, {})[verb] = rel
-        tmp = f.with_suffix(".tmp")
-        tmp.write_text(json.dumps(d))
-        tmp.replace(f)
-    except (OSError, ValueError):
-        pass
 
 
 def main(argv: list[str]) -> int:
@@ -86,29 +66,31 @@ def main(argv: list[str]) -> int:
             print(wrong)
             return 2
     from tools.places import timelog
+    from tools.places.placing.asked import guarded
     st, rc = timelog.begin(argv), 1
     try:
-        if (name in HEAVY_VERBS or argv[:2] == QUERY) and not {"-h", "--help"} & set(argv[1:]):   # a verb that loads a whole place runs inside the machine-wide memory admission
+        if (name in HEAVY_VERBS or argv[:2] in (QUERY, EDIT)) and not {"-h", "--help"} & set(argv[1:]):   # a verb that loads a whole place runs inside the machine-wide memory admission
             from tools.places.heavy_lock import heavy_lock
             kind = ["places", name, *[a for a in argv[1:] if not a.startswith("-") and "/" not in a][:2]]
             if "--only" in argv:   # a few rules alone: its own measured kind, far lighter than the whole check
                 kind += ["only", argv[argv.index("--only") + 1] if argv.index("--only") + 1 < len(argv) else ""]
             from tools.places.heavy_lock import flags_of
             kind += flags_of(argv[1:])
+            if argv[:2] == EDIT:
+                kind = ["places", *argv[:3]]
             if argv[:2] == QUERY:
                 kind = ["places", *QUERY]
-            with heavy_lock(" ".join(kind), world="none" if argv[:2] == QUERY else None):
-                rc = int(mod.main(argv[1:]) or 0)
+            with heavy_lock(" ".join(kind), world="none" if argv[:2] == QUERY else None), guarded([name.replace("_", "-"), *argv[1:]]):
+                rc = int(mod.main(unasked(argv[1:])) or 0)
         else:
-            rc = int(mod.main(argv[1:]) or 0)
+            with guarded([name.replace("_", "-"), *argv[1:]]):
+                rc = int(mod.main(unasked(argv[1:])) or 0)
         return rc
     except SystemExit as e:
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
         raise
     finally:
         timelog.record(argv, st, rc)
-        if rc in (0, 1) and name in MODULE_VERBS and "--only" not in argv and "--no-build" not in argv:
-            note_modules(name, [a for a in argv[1:] if not a.startswith("-")])
 
 
 if __name__ == "__main__":

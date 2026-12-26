@@ -10,8 +10,8 @@ import run_summary as S  # noqa: E402
 
 def test_a_runs_line_has_its_waits_and_each_step_remade_with_why(tmp_path, monkeypatch):
     log = tmp_path / "log"
-    log.write_text("places deploy: refreshing first: helstrom\n"
-                   "-- refresh: 300 s, of them 120 s waiting for memory, at 10:00\n"
+    log.write_text("verify: checking 1 of 2: helstrom\n"
+                   "-- places: 300 s, of them 120 s waiting for memory, at 10:00\n"
                    "scenes: stale: 3 input(s) moved: a b c\n-- scenes: 200 s, of them 30 s waiting for memory, at 10:04\n")
     r = S.summary(log, "abcdef1234", time.time() - 600, "red")
     assert r["waited_s"] == 150 and r["verdict"] == "red" and r["commit"] == "abcdef123"

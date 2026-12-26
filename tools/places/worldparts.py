@@ -1,8 +1,8 @@
-"""The world records a place stands on, read from the world file by record: a built place is current against the
-world while these are unchanged, whatever else of the file is rewritten.
+"""The world records a place stands on, read from the world file by record: its ground bundle and its checks are current
+against the world while these are unchanged, whatever else of the file is edited. An edit of the world never makes a place again.
 
-    python -m tools.places worldparts <place_id> [--json]     what of the world moved under the place's ground bundle
-                                                              and under its build; exit 1 when anything did
+    python -m tools.places worldparts <place_id> [--json]     what of the world moved under the place's ground bundle;
+                                                              exit 1 when anything did
 
 `read(esm, cells)` walks the file raw (the groups by size, as tools/newworld/world/lodkeys.py does) and returns one
 digest per part:
@@ -35,7 +35,6 @@ from tools.newworld.world.lodkeys import COMPRESSED, MARKER_BASES, _subs
 from tools.places.bundle import BUNDLES, REPO, sha256_file
 
 WORLD_ESM = REPO / "out" / "newworld" / "plugin" / "ArgoniaNewWorld.esm"
-SHARDS = REPO / "out" / "places" / "shards"
 CACHE = REPO / "out" / "places" / "cache" / "worldparts.json"
 MAP_MARKER = 0x00000010
 MAP_SUBS = (b"MNAM", b"MODL", b"MODT")   # the worldspace's map fields: its box and its cloud model
@@ -266,7 +265,7 @@ def file_holds(st: dict, sha: str) -> bool | None:
     return None if k is None else k == st["key"]
 
 
-# ---- a place's two stamps --------------------------------------------------------------------------------------------
+# ---- a place's ground -----------------------------------------------------------------------------------------------
 
 def ground_stamp(place_id: str, bundles: Path = BUNDLES) -> dict | None:
     """The world stamp of the place's ground bundle (the cells it extracted), or None when it carries none."""
@@ -276,26 +275,13 @@ def ground_stamp(place_id: str, bundles: Path = BUNDLES) -> dict | None:
         return None
 
 
-def build_stamp(place_id: str, shards: Path = SHARDS) -> dict | None:
-    """The world stamp of the place's build (the cells its plan read, the markers its travel lines link), or None."""
-    try:
-        return json.loads((shards / place_id / "world.json").read_text())
-    except (OSError, ValueError):
-        return None
-
-
-def stale(place_id: str, esm: Path = WORLD_ESM, bundles: Path = BUNDLES, shards: Path = SHARDS) -> list[str]:
-    """Why the built place is not current against the world file, one line a reason; nothing when it is."""
-    out = []
-    for what, st, fix in (("ground bundle", ground_stamp(place_id, bundles), f"python -m tools.places extract --ground {place_id}"),
-                          ("build", build_stamp(place_id, shards), f"python -m tools.places build {place_id}")):
-        if st is None:
-            out.append(f"its {what} names no world records it stands on: run `{fix}`")
-            continue
-        ch = changed(st, esm)
-        if ch:
-            out.append(f"under its {what} the world changed: {'; '.join(ch)}: run `{fix}`")
-    return out
+def stale(place_id: str, esm: Path = WORLD_ESM, bundles: Path = BUNDLES) -> list[str]:
+    """What of the world was edited under the place's ground bundle since it was read, one line; nothing when it is current."""
+    st, fix = ground_stamp(place_id, bundles), f"python -m tools.places extract --ground {place_id}"
+    if st is None:
+        return [f"its ground bundle says no world records it stands on: run `{fix}`"]
+    ch = changed(st, esm)
+    return [f"under its ground bundle the world changed: {'; '.join(ch)}: run `{fix}`"] if ch else []
 
 
 def main(argv: list[str]) -> int:

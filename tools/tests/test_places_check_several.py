@@ -95,7 +95,7 @@ def test_only_runs_those_checks_and_writes_nothing(monkeypatch, tmp_path, capsys
     ran = []
     monkeypatch.setattr(C, "CHECKS", {"streets": lambda c: ran.append("streets") or [], "land": lambda c: ran.append("land") or ["x"],
                                       "seat": lambda c: ran.append("seat") or []})
-    monkeypatch.setattr(C, "_plan_stands", lambda a: True)
+    monkeypatch.setattr(C, "_written", lambda a: True)
     monkeypatch.setattr(C, "load", lambda pid, out, shared: {})
     monkeypatch.setattr(C, "accepted_checks", lambda ctx: [])
     rc = C.main(["fen", "--only", "streets,land", "--out", str(tmp_path), "--places-dir", str(tmp_path)])

@@ -1,6 +1,6 @@
 ---
 name: place-change
-description: Change a drafted place narrowly - by hand in the studio scene or by the one stage that owns the change, on the place files as they stand, never moving what a hand placed; cure a fault as our other places already do the thing; hold other drafts for the owner to compare; and bring a place level after a world rebuild. Use for every change to a place after its first draft; the owner's notes are place-notes'.
+description: Change a drafted place one thing at a time - the thing that was asked about moved, added or taken away with all that belongs to it (tools.places thing), what it leaves made good, what is in its new spot making way, and every other thing of the place left byte for byte as it was, a hand's placement above all; cure a fault as our other places already do the thing; hold other drafts for the owner to compare; and make the change into what is built of the place, its parts alone (tools.places built edit). Use for every change to a place after its first draft; the owner's notes are place-notes'.
 ---
 
 # Change a drafted place
@@ -8,6 +8,41 @@ description: Change a drafted place narrowly - by hand in the studio scene or by
 Step 12 of the place path ([place-system](../place-system/SKILL.md)). The agent that drafted the place makes its
 changes (the lead continues it); a change is as narrow as it can be correct. The owner's notes and his studio edits are read,
 answered and closed by [place-notes](../place-notes/SKILL.md).
+
+What is built of a place stays as it is built: its rooms, streets, people, stock, street blocks, walking meshes and models. A change is
+of the thing that was asked about: that house, that table, that lane, that person. What belongs to it goes with it, the space it leaves is
+made good, and what is in its new spot makes way. Its neighbours stay exactly as they are, in the same room and the same street too,
+whatever has changed since in a tool, a table or the world.
+
+## One thing changed
+
+| What is asked | The command |
+|---|---|
+| A thing moved or turned: a house, a stall, a lamp, a table | `python -m tools.places thing <place> move <thing> --to x,y` or `--by dx,dy`, `--turn degrees`; a thing of a room with `--in <Room>` |
+| A thing taken away | `... thing <place> remove <thing>`; `--rooms` takes out the rooms only its doors led to |
+| Another of a thing that stands there, or a piece by its form | `... thing <place> add --like <thing> --to x,y` or `--base <plugin:form>` |
+| A lane or path moved, laid or taken up | `... thing <place> move way:<id> --line "x,y x,y ..."`, `add way:<new id> --line "..."`, `remove way:<id>` |
+| Somebody's spot moved, or somebody gone | `... thing <place> move person:<id> --to x,y`, `remove person:<id>`; somebody new is `place-npcs`' |
+| Some things of a room's or a street's furnishing changed, added or dropped | their rows in its list, then `python -m tools.places furnish <place> --rooms <Room> --things a,b --write "<why>"` (`--spaces <space>` for a street): those rows are placed among all that stands (`place-interiors`) |
+
+Each takes `--why "<who asked, and what for>"`. The order of work:
+
+1. `thing <place> what <thing>` lists what goes with it and what only touches it. Read the list: `--with a,b` and `--without a,b` put it
+   right. A house takes its doors with both sides of each pair, its lamps, signs and what leans on its walls, the paint under it and
+   the spots of the people who stand at its doors; a table takes what lies on it and the seats drawn up to it; a lane takes what stands along
+   its verge and the walkers' stops on it, for the stretch whose line changes and no more.
+2. The same command with `--dry` says what would change. A wall, a lane, a doorway or a drop in the ground in the new spot stops the
+   move and is told: choose another spot. A loose thing there goes to the nearest free spot, and a thing of a room that has no
+   room where it was asked goes to the nearest free place, each told with how far.
+3. Without `--dry` it writes the files and makes the change into what is built. It prints each part that moved: a part that you cannot
+   explain by the change is a fault of the tool, to be cured before you go on. `--files` leaves the files alone changed, for several
+   changes that are to be built together.
+4. Look at the thing in its new spot and at the space it left (`place-look`), then commit.
+
+Every other command over a built place writes only of what its call says: anything else it would have changed is put back and told, and
+the call fails. A whole room, street or place is laid anew only where the owner asked for that very thing: his words are quoted in
+the call (`--why '... "<his words>" ...'`, `--write` for `furnish`, `--asked` for any other command). A better tool, a new rule or a changed table is
+no such ask.
 
 ## How a fault of a place is cured
 
@@ -19,14 +54,15 @@ answered and closed by [place-notes](../place-notes/SKILL.md).
    ([decision 0034](../../../docs/decisions/0034-ask-how-bethesda-did-it-and-do-the-same.md)). Ours is then the place the next one copies.
 4. **A fault from a walk** is worked with its walker from its trials file (`place-walk`, Trials of a fault's cause).
 
-## By hand, or by the stage that owns it
+## By hand in the scene, or by the stage that owns it
 
 A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
 
-- A thing to move, turn, sink, prune, add or relabel is done by hand in the studio scene and `look commit`
-  (`place-look`), by the recipe of the step that owns it (`place-site`, `place-adapt`, `place-story`).
-- A thing that a room's or a space's list placed is moved, swapped or taken out in that list, and `python -m tools.places furnish <place> --rooms <Room>` run
-  (`place-interiors`): a hand's change to such a row goes back at the next run.
+- A pose that only the eye can judge (a piece sunk, leaned, tilted, set flush or swapped) is done by hand in the studio scene and `look commit`
+  (`place-look`), by the recipe of the step that owns it (`place-site`, `place-adapt`, `place-story`). After a structure was moved that way,
+  `thing <place> follow --why "..."` brings the world's plants back where it stood and clears them where it stands; the owner's own
+  saves have it done for them.
+- A thing that a room's or a space's list placed is moved or taken out in that list too, so that both say the same.
 - A raise or lower of a seated thing (a door on its house, a box on a deck) is the seat's own `dz`: the studio's lift
   handle and Up and Down buttons write it in every seat mode, so `python3 -m tools.places seat <place_id>` keeps it.
 - A piece that must lean (a boarding plank from a dock to a deck, a fallen beam) is tilted, not sunk: select the piece
@@ -56,13 +92,12 @@ A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
   rows the stage owns, leaves every other row byte for byte and prints the rows changed per file.
 - On a place hands have worked on (any file in `agent-edits/` or `edits/`) a stage is narrow: it adds what is new
   and leaves every standing row as it stands, naming in one line per file the rows it would have changed. Give
-  `--only <id,id>` to have those rows derived afresh, hand-set or not (a door named: its pair both ways), or `--whole` for the first-draft pass over every row (a row a hand
-  placed still stands as the hand left it). `add` and `quests` prove their own rows and are always narrow (`streets` is gated like the rest); `refresh`
-  runs `clearance` whole, as the world moved under the place. A second run changes nothing.
+  `--only <id,id>` for the rows you mean to change by the rule, hand-set or not (a door named: its pair both ways). `--whole`, the pass over every
+  row, is the first draft's. `add` and `quests` prove their own rows and are always narrow (`streets` is gated like the rest). A second run changes nothing.
 
 | Stage | Run it when | Skill |
 |---|---|---|
-| `clearance` | buildings or doors moved; the world's plants were placed again | `place-site` |
+| `clearance` | a building or a door moved or came | `place-site` |
 | `add` | `draft.add` changed | `place-adapt`, `place-rooms` |
 | `names` | who lives or works in a room changed; `draft.room_names` changed | `place-rooms` |
 | `people` | the people source or the promises changed; a person has no fit base | `place-npcs` |
@@ -75,8 +110,7 @@ A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
 | `primitives` | kept or pruned pieces changed what a collision box touches | `place-site` |
 | `quests` | a quest placement at the place was added or changed | `place-story` |
 
-Then verify what the change reaches (`place-check`): a hand change to a structure, a door or the ground is followed
-by the build and its checks; a stage's counts are the whole change.
+A stage's counts are the whole change. Then the change is made into what is built, as below.
 After each hand cure of one class of fault, `python3 -m tools.places check <place_id> --only <check>` (a streets, sight-line, parity or
 overlap cure: the one check, not the whole) shows whether it is cured; the full check runs once at the end.
 
@@ -99,8 +133,8 @@ overlap cure: the one check, not the whole) shows whether it is cured; the full 
   decides it. Commit those strokes with `look commit --answers <note id>` (or `--lead "<decision>"`); the studio shows
   him each as changed in answer to that note. Any other stroke on his rows is refused.
 - An edit made straight in a refs file is no hand: every placement goes through `look commit`.
-- A whole draft on a place holding the owner's finalised saves is refused; it needs `--force "<why no stage can be
-  correct>"`, once, with the reason in the commit. A whole redraft only when a narrow change cannot be correct.
+- A whole draft of a built place, or of one holding the owner's finalised saves, is refused. It is made only when he asked for that very
+  thing: `--force '... "<his words>" ...'`.
 
 ## Variants: drafts the owner compares
 
@@ -113,58 +147,37 @@ records, cells or groups: a navmesh group finding its neighbours too) lists them
 (`pytest tools/tests/test_places_variant.py` fails one). A second way of drafting a place for him to compare is made as a
 variant, never over the place.
 
-## After a world rebuild or single-thing edits
+## Making the change into what is built
 
-The ground under a place never moves (`world-build`, section 6, Ground moved under a place); the place's own ground changes only by its own patch
-(`land.jsonl`, `paint.jsonl`, its carried ground), made here and laid by its build. A place is brought level only for what an ordered
-change of the world moved under it: plants placed again by a patch, a road's pieces, a navmesh rule, or ground whose move was ordered.
+`thing` does this by itself. After a change made in the scene, in a list or by a stage it is a command of its own.
 
-A green world run in the main tree levels every such place itself (`rebuild.level_places`) and commits the place files that changed
-(`world run: places brought level with it`). A place it prints under `NOT ALL`, and every such place after a run outside the main
-tree, is brought level at once by the run's owner. A place lane never inherits this work: its lane check prints anything left as main's,
-and the run's owner cures it. By hand, only the main tree and a lane level a place, in this order:
+A place's record, `newworld/built/places/<place>.json`, says of each part what is built: `room:<Room>`, `street:<space>`, `outside:<x>,<y>` (a cell),
+`ground:<x>,<y>`, `mesh:<...>` (walking meshes), `block:<square>`, `joined:<square>`, `person:<id>`, `stock`, `boats`, `place`. The parts themselves lie in
+one store every tree and the play machine's update read. Changing the files changes nothing that is built until the edit is made:
 
-1. **See what moved.** `python3 -m tools.places worldparts <place_id>` prints the world records that moved under the place. Where it prints
-   none there is nothing to do.
-2. **Ask whether it was ordered.** Ground that moved with no order is put back (`world-build`, as above). Where the two world files show that neither the ground nor the
-   things under the place moved, the place's copy of the ground was old: its rows stay, and a lane takes main's
-   level copy (`refresh.take_main_ground`).
-3. **Take main first.** A branch older than the world run that wrote the world file is refused before any build with "rebase on main":
-   rebase, then go on.
-4. **Level it.** `python3 -m tools.places refresh <place_id> ...`, under the job guard, extracts the ground bundle again, runs the
-   `clearance` stage, then builds and checks. Of the rows it meets:
-   - the stage's own clear rows are made again;
-   - an agent's hand clear row keeps its own spot clear and nothing further: while a plant of its base stands within 64 units it clears that
-     one; when none does, the row stays as the record of the spot, and what now stands inside the old plant's footprint (3.7 m at most) gets a
-     row naming it, which goes again with its plant. For a sightline, every world thing now standing in the lines of an approach landmark
-     finding is cleared with the same reason. Each is printed. The owner's rows are kept as they are;
-   - each world thing is cleared by one row;
-   - no row of the place is moved. Each of the place's own free rows, up off the ground, inside a world thing now placed elsewhere (a rope
-     or lantern in a tree, a fern on a rock) is printed as OWED: look at it, and where it hangs in the air give it something to stand on or
-     hang from, or take it out by hand;
-   - the place's own carried copy of a moved plant stays where the hand put it.
-5. **Read the rows before they are committed.** Levelling changes `clear.jsonl` alone: any other row it changed is a fault of the
-   tool, and is put back. Count the clear rows by their reason against the rows before it: one hand's reason on many new rows, or a row
-   beyond the place's own cells, is a fault too, for it takes the world's plants and rocks from ground the place does not stand on and its
-   walking mesh no longer meets the world's. Then build each place it changed with `python3 -m tools.places build <place_id> --no-write`,
-   and commit only when every plan ends with no problem.
-6. **Commit the rows it changed.** The draft clear rows committed are the stage's own, as
-   `python -m tools.places draft clearance <place> --whole` writes them on this tree's files (a second run changes nothing), even where many
-   drop. A `clear.jsonl` that another run or tree left uncommitted is made again by the stage, never committed.
-7. **Read the checks.** A plant the world now puts in a building, a walk or a doorway that the stage does not catch shows in the `clear`,
-   `streets`, `doors` or `navmesh` check, and gets its clear row by hand. The draft check fails a row that says "inside a placed
-   footprint" while its plant stands farther than any rule of the stage reaches from every placed thing and street. A built plan
-   that the refresh did not take in is left out of the plugin's write and printed, until that place is refreshed.
-8. **The streets and the ground.** `python3 -m tools.places draft streets <place_id>` and the refresh again where pieces or doors moved or the
-   `streets` check lists a point off the network; `python3 -m tools.places ground-check <place_id>` passes once the world file is on the
-   play machine (`world-build`, section 7, step 3).
+1. `python -m tools.places built changed <place>` prints what the files say that is not built, thing by thing, and the command that builds it.
+   Read the list: a thing on it that you did not mean to change is put back in the files first.
+2. `python -m tools.places built edit <place> <part> ... --why "<what it is for>"` makes those parts. `--changed` in place of the parts takes all
+   the files say. The edit is refused while the files say more than the parts asked for. It makes the parts, the walking mesh of the
+   rooms and cells the change touches with the edges beside them, the street block of a changed kit piece and the joined square a changed
+   thing stood in; a neighbour that carries a cell it reached has that cell in its own record. It prints every part that moved: a part
+   you cannot explain by the change is a fault of the tool, to be cured before you go on.
+3. An edit that brings a problem builds nothing and prints it: mend the files and give the command again. `--keep-going` accepts a problem you have
+   judged, each printed.
+4. A walking mesh, a street block or a joined square that is itself at fault is made again by name: `built edit <place> <part> --again --why "<the fault>"`. Any
+   other part is made again with none of its files changed only on the owner's ask, quoted in `--why`. A better tool serves what is made from
+   then on.
+5. Commit the place's files with its record and its edits (`newworld/built/places/<place>.json`, `newworld/built/edits/<place>.jsonl`), all in one commit. The next
+   write of the game files reads the record; nothing is made at an update.
 
-A place still behind stops the play machine's update (`world-build`, section 7, step 3).
+`python -m tools.places built check [<place>]` (seconds) fails on a part that differs from its record with no edit, and on files that say what is not built.
+A stored part this machine lacks comes with `built fetch <place>`. A rebase in which main changed the same place: `tooling/land.sh` makes your edits over
+main's (`built over`); by hand, take main's record and give your edit again.
 
-An edit of a single placed thing of the world never changes a place.
-
-What a change makes again is narrow by itself; never force more. A build or check that redoes more than the change reaches is a fault of
-its key, cured at the key ([staleness](../../../docs/design/staleness.md)), never by `--force`.
+An edit of the world never changes a place. Where a world edit was ordered at a place and a plant of it now stands in a walk or a doorway, the place's
+`clear`, `streets` or `doors` check says so; it gets its clear row by hand, and that is an edit of the place like any other. A clear row takes the one plant or rock it is written for
+and nothing further, and each world thing is cleared by one row. The ground under a place never moves
+(`world-build`); the place's own ground is its own patch (`land.jsonl`, `paint.jsonl`), and `built edit <place> ground` makes the cells it covers.
 
 ## Finishing a change
 
@@ -174,23 +187,18 @@ any door no maker's pair decides. A batch or a rebase never writes a door row fr
 check fails a door row set back to what main had before it changed it; take main's row and make the change on it.
 
 The order of a change's checks:
-1. Before starting, take main: `git rebase origin/main`. When main holds a world run your branch lacks, the lane
-   check says so in its first second; after the rebase run `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh
-   <place>` and commit what
-   it changed, so your rows stand on the world they will land on.
-2. After each hand change, the lane check's own place step: `tooling/check_my_place.sh <place>` (the rows your branch
+1. Before starting, take main: `git rebase origin/main`.
+2. After each hand change, its edit made (above) and then the lane check's own place step: `tooling/check_my_place.sh <place>` (the rows your branch
    changed since main and the rules they reach: seat, lights, signs, ways, doors of the rooms whose doors
    changed, rooms (each thing of ours in a changed room on a real surface and cut into nothing, by its
    triangles: cured by the room's `settle`, `place-look`, Settling a room), life, glaze, promises). Each `FAIL` line is yours: mend it before the next change. A line marked main's
    is not yours and never blocks; it is carded to the change that made it. Run it whether or not the blackout trial is
    on: it is your look at your own work, not a gate. `--only <rules>` runs rules over the
    whole place when you want a wider look.
-3. After an edit of code that makes a place's outside walking mesh, say `meshcode bump` or `same`
-   ([what a stage reads](../world-build/keys.md), The keys of tools, checks and binaries).
-4. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh
-   <worktree>`. Nothing is built before landing: the place's game files and every built check run after it, and a red
-   there comes back to you as a card. `tooling/check_my_place.sh <place> --whole` (under job_guard) builds and checks
-   the place in your worktree when you want the built checks first; it is never a step of landing. The tests are
+3. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh
+   <worktree>`. The lane check runs `built check`: a place whose files say what is not built does not land. The checks of the
+   written game file run after landing, and a red there comes back to you as a card. `tooling/check_my_place.sh <place> --whole` (under job_guard)
+   writes the game file in your worktree and runs them there when you want them first; it is never a step of landing. The tests are
    listed by kind of change in docs/design/what-your-change-is-tested-on.md.
 
 A place check on tooling behind main's is refused with `git rebase origin/main` before it queues. The commit message

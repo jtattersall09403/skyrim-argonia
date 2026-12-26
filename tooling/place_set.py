@@ -1,8 +1,7 @@
 """The places a change's own check must build and check, worked out from the change itself (never remembered by the
 agent): every place whose files changed against origin/main (committed, staged, unstaged or new), plus the proving
-places (every_place_stamp.PROVING: one large, one small) when the change touches what every place's build or check
-reads (the builder's code, the checks' code, the shared stock, travel, people lookups and the world's records). The
-shared test checks every place after the landing.
+places (every_place_stamp.PROVING: one large, one small) when the change edits the built checks' own code. The shared
+test checks every place after the landing.
 
     python3 tooling/place_set.py [--base origin/main] [named places ...] [--keep "<reason>"]
 
@@ -40,7 +39,7 @@ def choose(named: list[str], owed: list[str], keep: str | None = None) -> tuple[
         say += [f"place_set: {p} kept beyond what this change owes ({keep})" for p in named if p not in owed]
     else:
         out = list(owed)
-        say += [f"place_set: {p} dropped: this change touches neither its files nor the shared build or check code "
+        say += [f"place_set: {p} dropped: this change touches neither its files nor the checks' code "
                 f"(the shared test checks it after the landing; --keep \"<reason>\" keeps it)" for p in named if p not in owed]
     say += [f"place_set: {p} added: this change owes its check" for p in owed if named and p not in named]
     return out, say

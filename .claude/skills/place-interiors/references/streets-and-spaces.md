@@ -35,8 +35,8 @@ row is owed.
      spaces under the figure get a row.
    - *Which ground*: a space's row says its `zones` (the kit's, or the spaces of `yards.json`); a length of street its `street` and `between` (metres along it), as
      `python -m tools.places.placing stretches <place>` prints them with their area, zones, homes and trades.
-   - *Its name* (`space`) is its own. A run takes up what an earlier run of that name placed, so it is never the name of a layout or a builder's space whose things
-     are to stay; what the stock, the people or a promise speak of stays whatever its name. The run
+   - *Its name* (`space`) is its own. A space that is dressed stays as it is dressed; a change to it is of the things asked about (`--spaces <space> --things a,b`). The name is never the name of a layout or
+     of a builder's space whose things are to stay; what the stock, the people or a promise speak of stays whatever its name. The run
      refuses a name another list of the place has.
    - *A road through open country* says `"country": true` with its `street` and `between`: the land that falls away from its kerb is planted by its growth's
      `trees` and `bank` (groups of plants to each 100 m2), never the road itself or a walk.
@@ -82,7 +82,7 @@ row is owed.
 12. **The measure** (`view`, or `python -m tools.places.placing bare <place>` alone): a walker every few metres of every street and space, how much of what they see close by is dressing and
    how many looks have none (the world's own plants round it, a kit's living hedge and a works' heaps and hoist are dressing too, as Skyrim's are), against the middle of Skyrim's own five cities, streets and yards apart (`newworld/sources/life/skyrim_streets.json`). A space
    under it gets more growth or another trade's set. A space at it is finished. The lane check holds a changed row to the same.
-13. **Its cost** is brought down by the run itself before it writes. A palette therefore takes broad plants of few triangles. What the run changes, what is joined, and the
+13. **Its cost** is brought down as the space is first dressed. A palette therefore takes broad plants of few triangles. What is changed for it, what is joined, and the
    count the heaviest view is held to are [place-kit-finish](../../place-kit-finish/SKILL.md)'s, section 4.
 
 After the place is built, `python -m tools.places people_mesh <place>` proves that each person still reaches their spots. The outdoors' own checks are the seams and

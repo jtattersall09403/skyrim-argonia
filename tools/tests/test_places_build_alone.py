@@ -1,19 +1,12 @@
 """A lane's build writes its named places and their neighbours alone; every other tree writes every place."""
-import json
 from types import SimpleNamespace
 
 from tools.places import build as B
 
 
-def _shard(out, pid, cells):
-    (out / "shards" / pid).mkdir(parents=True)
-    (out / "shards" / pid / "world.json").write_text(json.dumps({"cells": cells}))
-
-
-def test_the_named_place_and_its_neighbours_only(tmp_path):
-    _shard(tmp_path, "watch", [[-64, -8]])
-    _shard(tmp_path, "near", [[-64 + B.NAV_RING + 4, -8]])
-    _shard(tmp_path, "far", [[0, 0]])
+def test_the_named_place_and_its_neighbours_only(tmp_path, monkeypatch):
+    at = {"watch": {(-64, -8)}, "near": {(-64 + B.NAV_RING + 4, -8)}, "far": {(0, 0)}}
+    monkeypatch.setattr(B, "alone_cells", lambda pid, places: at[pid])
     assert B.with_neighbours(tmp_path, ["watch"], ["far", "near", "watch"]) == ["near", "watch"]
 
 

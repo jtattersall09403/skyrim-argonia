@@ -22,7 +22,7 @@ FOLDERS = re.compile(rf"(?:{re.escape(_HOME)}/\.argonia/(?:scratch|state)|/tmp/c
 # queued ten minutes a step (2026-12-25)
 STEPS = {("pages.py", "owe"), ("tidy.py", "tidy"), ("tidy.py", "remove"), ("tidy.py", "landed"),
          ("projection.py", "--gap")}
-ASKS = ("draft", "rest", "layout", "build", "refresh", "search")      # the verbs tools/places/__main__.py admits, or whose steps ask one by one
+ASKS = ("draft", "rest", "layout", "build", "built", "verify", "search")      # the verbs tools/places/__main__.py admits, or whose steps ask one by one
 SPEAKS = re.compile(rb"""heavy_lock|heavy_main|ARGONIA_HEAVY|bin"? ?/ ?"?heavy["']""")      # code that asks, or sends its steps through `heavy`
 PYTEST_GB = 0.7                  # three in four of the 128 pytest runs measured by 26 December 2026 held no more; charged so until its own set is measured
 ADMISSION = "heavy_lock.py"      # the admission's own program: it asks for the command it runs, never for itself

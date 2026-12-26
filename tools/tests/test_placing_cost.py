@@ -150,21 +150,6 @@ def test_a_room_read_again_with_other_things_in_it_keeps_its_walls(monkeypatch):
     assert space.Space(scene.synthetic(shell, marks={"arrival": [1.0, 0.0, 0.0]}), was=was).survey is not was.survey
 
 
-def test_code_that_lays_a_room_as_it_did_does_not_make_it_stale(monkeypatch, tmp_path):
-    import hashlib
-    import json
-
-    from tools.places.placing import rooms
-    (tmp_path / "space.py").write_bytes(b"new")
-    git = hashlib.sha1(b"blob 3\0new").hexdigest()
-    monkeypatch.setattr(rooms, "HERE", tmp_path)
-    monkeypatch.setattr(rooms.subprocess, "run", lambda cmd, **k: type("R", (), dict(returncode=0, stdout=b"old " + cmd[-1].encode())))
-    (tmp_path / "as_before.json").write_text(json.dumps({"space.py": [git, "blob0"]}))
-    assert rooms._code(tmp_path / "space.py") == b"old blob0"
-    (tmp_path / "space.py").write_bytes(b"newer")
-    assert rooms._code(tmp_path / "space.py") == b"newer" and rooms._code(tmp_path / "gone.py") == b"-"
-
-
 def test_a_free_bed_is_told_by_the_walls_that_come_near_it():
     register("shell2.nif", np.concatenate([grid(-1200, -1200, 1200, 1200, 0.0), wall(100, -1200, 1200, 0, 300)]))
     register("bed2.nif", shape.box_tris([-40, -80, 0], [40, 80, 30]))

@@ -3195,119 +3195,56 @@ def versioned(code) -> bool:
 
 
 def check_stamp(pdir: Path, shard: Path) -> dict:
-    """What a built check stands on, by content: the plan's key (the place files the build reads, the code, the stock,
-    travel and world records: build.place_key), each file the build or the checks read by its sha256, and this code."""
-    kp = shard / "key.txt"
-    return {"plan_key": kp.read_text() if kp.exists() else None, "files": B.checked_files(pdir), "check_code": check_code_key(),
-            "check_codes": check_codes(), "plan_sha": plan_sha(shard)}
+    """What a built check stands on, by content: what is built of the place (its record), each file the build or the checks
+    read by its sha256, the world records under it, and this code."""
+    from tools.places import built
+    rec = built.record(pdir.name, pdir.parent)
+    return {"built": built.whole_id(rec) if rec else None, "files": B.checked_files(pdir), "world": world_under(shard),
+            "check_code": check_code_key(), "check_codes": check_codes()}
 
 
-def plan_sha(shard: Path) -> str | None:
-    """The content of what the plan step made for the place (its plan, its world records, its form ids): a check
-    stands for a plan made again when this is as it was, whatever the plan's key says of the code that made it."""
-    h = hashlib.sha256()
-    for name in ("plan.json", "world.json", "formids.sha"):
-        f = shard / name
-        if not f.exists():
-            if name == "plan.json":
-                return None
-            continue
-        data = f.read_bytes()
-        if name == "plan.json":   # without the seconds the planning took (stats.plan_s), which no check reads
-            try:
-                plan = json.loads(data)
-                (plan.get("stats") or {}).pop("plan_s", None)
-                data = json.dumps(plan, sort_keys=True, separators=(",", ":")).encode()
-            except (ValueError, AttributeError):
-                pass
-        h.update(name.encode() + b"\0" + hashlib.sha256(data).digest())
-    return h.hexdigest()
+def world_under(shard: Path) -> dict | None:
+    """The world's records in the cells the place stands in, by content (worldparts.stamp)."""
+    from tools.places import worldparts
+    try:
+        cells = json.loads((shard / "world.json").read_text())["cells"]
+    except (OSError, ValueError, KeyError):
+        return None
+    return worldparts.stamp(B.WORLD_ESM, cells) if B.WORLD_ESM.exists() else None
 
 
 CHECK_CODE_CHANGED = "the checks' code changed (tools/places/check.py)"
-PLAN_CODE_CHANGED = "the build's code, the place's stock or travel, or the world records it stands on changed"
-CODE_ONLY = (CHECK_CODE_CHANGED, PLAN_CODE_CHANGED)   # stale with the place's own files as checked: a refresh is owed
+WORLD_CHANGED = "the world under it was edited"
+CODE_ONLY = (CHECK_CODE_CHANGED, WORLD_CHANGED)   # owed with the place itself as it was checked
 
 
-def stamp_stale(stamp: dict | None, pdir: Path, shard: Path) -> list[str]:
+def stamp_stale(stamp: dict | None, pdir: Path) -> list[str]:
     """Why a built check no longer stands for the place as it is: each file whose content differs (added, gone or
-    changed), else the code or the records the plan reads; nothing when it is current. File times never count."""
+    changed), else what is built of it, the checks' own code or the world under it; nothing when it stands. File times
+    never count."""
+    from tools.places import built, worldparts
     if not stamp:
-        return ["the built check carries no content stamp (made before stamps): build and check once"]
+        return ["the built check carries no content stamp: check once"]
     now = B.checked_files(pdir)
     was = {f: h for f, h in (stamp.get("files") or {}).items() if B.built_name(f) or f in B.CHECKED_TOO}
-    why = [f"{f}: {'added' if f not in was else 'gone' if f not in now else 'changed'}"
-           for f in sorted(set(now) | set(was)) if now.get(f) != was.get(f)]
-    if why:
+    if why := [f"{f}: {'added' if f not in was else 'gone' if f not in now else 'changed'}"
+               for f in sorted(set(now) | set(was)) if now.get(f) != was.get(f)]:
         return why
-    codes = stamp.get("check_codes")
-    if codes is None:
-        if versioned(stamp.get("check_code")) and stamp.get("check_code") != check_code_key():
-            return [CHECK_CODE_CHANGED]
-    else:
-        now_codes = check_codes()
-        changed = sorted(n for n, k in now_codes.items() if versioned(codes.get(n)) and codes.get(n) != k
-                         or n not in codes)
-        if changed:
-            return [f"{CHECK_CODE_CHANGED}: {', '.join(changed)}"]
-    wj = shard / "world.json"
-    if not wj.exists():
-        return ["the built plan is gone"]
-    was_cells = json.loads(wj.read_text())["cells"]
-    wk = B.world_stamp(pdir.name, was_cells)["key"]
-    held = stamp.get("plan_key")
-    now_key = B.key_stands(held, pdir, wk, shard=shard) or B.key_stands(held, pdir, wk, ":nonav", shard)
-    if now_key is None:
-        # the plan was made again by other code (a declared output version moved its key) and came out as it was:
-        # the check stands for it and takes its key (owner, 2026-12-14: "a tool change must never remake every
-        # place"; 2026-12-15: one version bump planned seven places again and every check of every one ran, 3,536 s)
-        kp = shard / "key.txt"
-        made = kp.read_text() if kp.exists() else None
-        if made and made != held and stamp.get("plan_sha") and stamp["plan_sha"] == plan_sha(shard):
-            migrate_key(shard, held, made)
-            stamp["plan_key"] = made
-            return []
-        return [PLAN_CODE_CHANGED]
-    if now_key != held:
-        migrate_key(shard, held, now_key)
+    rec = built.record(pdir.name, pdir.parent)
+    if stamp.get("built") != (built.whole_id(rec) if rec else None):
+        return ["what is built of the place changed"]
+    codes, now_codes = stamp.get("check_codes") or {}, check_codes()
+    if changed := sorted(n for n, k in now_codes.items() if codes.get(n) != k):
+        return [f"{CHECK_CODE_CHANGED}: {', '.join(changed)}"]
+    if stamp.get("world") and B.WORLD_ESM.exists() and (moved := worldparts.changed(stamp["world"], B.WORLD_ESM)):
+        return [f"{WORLD_CHANGED}: {'; '.join(moved)}"]
     return []
 
 
-def _stamp_codes(shard: Path, legacy: str | None, codes: dict) -> None:
-    try:
-        cj = shard / "check.json"
-        r = json.loads(cj.read_text())
-        if (r.get("stamp") or {}).get("check_code") == legacy and "check_codes" not in r["stamp"]:
-            r["stamp"]["check_codes"] = codes
-            cj.write_text(json.dumps(r, indent=1, sort_keys=True) + "\n")
-    except (OSError, ValueError):
-        pass
-
-
-def migrate_key(shard: Path, held: str, key: str) -> None:
-    """A plan and check made under the old key of the same files take the new key in place (the shard's key.txt and
-    its check's stamp), so a later edit of a file no build reads never makes them stale. Another tree's shard is
-    left as it is (it is read-only here, and judged again by the old key)."""
-    try:
-        kp = shard / "key.txt"
-        if kp.exists() and kp.read_text() == held:
-            kp.write_text(key)
-        cj = shard / "check.json"
-        if cj.exists():
-            r = json.loads(cj.read_text())
-            st = r.get("stamp") or {}
-            if st.get("plan_key") == held:
-                st["plan_key"] = key
-                st["files"] = {f: h for f, h in (st.get("files") or {}).items() if B.built_name(f) or f in B.CHECKED_TOO}
-                cj.write_text(json.dumps(r, indent=1, sort_keys=True) + "\n")
-    except OSError:
-        pass
-
-
-def rechecks(stamp: dict | None, pdir: Path, shard: Path) -> tuple[str, ...] | None:
+def rechecks(stamp: dict | None, pdir: Path) -> tuple[str, ...] | None:
     """The checks to run again, alone, when the built check is stale only by files the checks alone read
     (build.CHECK_READS: a promise list's edit reruns the promises check); None when anything else is stale."""
-    why = stamp_stale(stamp, pdir, shard)
+    why = stamp_stale(stamp, pdir)
     if not why:
         return ()
     if len(why) == 1 and why[0].startswith(CHECK_CODE_CHANGED + ": "):   # one check's code edited: that check alone
@@ -3315,7 +3252,7 @@ def rechecks(stamp: dict | None, pdir: Path, shard: Path) -> tuple[str, ...] | N
     names = [w.split(":", 1)[0] for w in why]
     if all(n in B.CHECK_READS for n in names):
         fresh = {**stamp, "files": {**stamp["files"], **{n: B.checked_files(pdir).get(n) for n in names}}}
-        rest = stamp_stale(fresh, pdir, shard)
+        rest = stamp_stale(fresh, pdir)
         if rest == [] or (len(rest) == 1 and rest[0].startswith(CHECK_CODE_CHANGED + ": ")):
             more = rest[0].split(": ", 1)[1].split(", ") if rest else []
             return tuple(dict.fromkeys([*(c for n in names for c in B.CHECK_READS[n]), *more]))
@@ -3474,12 +3411,10 @@ def check_one(a, place_id: str, shared: dict) -> int:
     """One place's check and its output, as the one-place call prints it."""
     a.place_id = place_id
     t0 = time.time()
-    if a.only_names and not _plan_stands(a):
-        from tools.places import refresh
-        print(f"check {place_id}: the build is stale for what {', '.join(a.only_names)} read "
-              f"({refresh.what(Path(a.places_dir), Path(a.out), place_id, None, 'plan changed')}); building this place only", flush=True)
+    if a.only_names and not _written(a):
+        print(f"check {place_id}: the game file here is not written from what is built of it: written first", flush=True)
         if B.main([place_id, "--places-dir", a.places_dir, "--out", a.out]):
-            print(f"check {place_id}: the build failed; nothing checked", file=sys.stderr)
+            print(f"check {place_id}: the game file was not written; nothing checked", file=sys.stderr)
             return 1
         shared.clear()
     ctx = load(a.place_id, Path(a.out), shared)
@@ -3552,9 +3487,16 @@ def check_one(a, place_id: str, shared: dict) -> int:
     return 0 if not any(res.values()) else 1
 
 
-def _plan_stands(a) -> bool:
-    from tools.places import refresh
-    return refresh.plan_stands(Path(a.places_dir), Path(a.out), a.place_id) and (Path(a.out) / "plugin" / B.PLUGIN).exists()
+def _written(a) -> bool:
+    """The game file on this disk is written from what is built of the place."""
+    from tools.places import built
+    rec, out = built.record(a.place_id, Path(a.places_dir)), Path(a.out)
+    try:
+        mark = json.loads((out / "shards" / a.place_id / "built.json").read_text())
+    except (OSError, ValueError):
+        return False
+    return bool(rec) and mark.get("built") == built.whole_id(rec) and (out / "plugin" / B.PLUGIN).exists() \
+        and not built.unbuilt(a.place_id, Path(a.places_dir))
 
 
 def only_checks(a, ctx: dict, t0: float) -> int:

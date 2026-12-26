@@ -80,7 +80,7 @@ def stage(city: str, place: str, kit: Path, rooms: list) -> tuple[Path, dict]:
     if not src.exists():                # the kit's room reader, which only a staged build has and which is one for every place
         src.parent.mkdir(parents=True, exist_ok=True)
         src.symlink_to(next(iter(sorted(venv.parent.glob("work/*/src/clearance.py")))).parent)
-    return tree, dict(os.environ, ARGONIA_DERIVED=str(derived), ARGONIA_KIT=str(kit))
+    return tree, dict(os.environ, ARGONIA_DERIVED=str(derived), ARGONIA_KIT=str(kit), ARGONIA_BUILT=str(tree / "built-store"))
 
 
 TAKE = """import sys
@@ -92,7 +92,7 @@ export, place, city, *rooms = sys.argv[1:]
 outside = k.ROOT / "newworld/places" / place / "spaces/exterior"
 outside.mkdir(parents=True, exist_ok=True)
 (outside / "refs.jsonl").touch()
-for n, lacks in k.rooms_only(Path(export), place, rooms, "Skyrim.esm/WhiterunAmrensHouse", city).items():
+for n, lacks in k.rooms_only(Path(export), place, rooms, "Skyrim.esm/WhiterunAmrensHouse", city, whole=True).items():
     print(n, "staged" + (f", without {', '.join(lacks)}" if lacks else ""))
 k.ensure_bundle(f"src.kit.{place}", k.ROOT / "out/places/bundles")
 """

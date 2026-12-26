@@ -113,35 +113,6 @@ def test_an_answer_let_go_by_another_build_stops_nothing(tmp_path, monkeypatch):
     assert (d / "a.json").read_text() == "1"
 
 
-def test_a_plan_is_shared_only_under_its_own_key(tmp_path, monkeypatch, capsys):
-    """shared_shard copies another out's plan of the place when its key is the key this build would plan under, never
-    otherwise; kept_problems lists a kept plan's problems and stops a build that does not keep going."""
-    import json
-    pdir = tmp_path / "places" / "p"
-    pdir.mkdir(parents=True)
-    other, mine = tmp_path / "other", tmp_path / "mine"
-    src = other / "shards" / "p"
-    src.mkdir(parents=True)
-    (src / "plan.json").write_text('{"refs": [{"id": "r1"}]}')
-    (src / "world.json").write_text(json.dumps({"cells": [[0, 0]]}))
-    (src / "problems.json").write_text('["a door with no way in"]')
-    (src / "files.json").write_text("{}")
-    monkeypatch.setattr(build, "shard_homes", lambda pid: [other])
-    monkeypatch.setattr(build, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(build, "place_key", lambda pdir, wk, legacy=False, code=None, once=None: f"K:{wk}")
-    (src / "key.txt").write_text("K:old")
-    assert build.shared_shard("p", pdir, mine, False) is None                 # planned under another key: not taken
-    (src / "key.txt").write_text("K:w")
-    assert build.shared_shard("p", pdir, mine, True) is None                  # asked without a navmesh: another key
-    assert build.shared_shard("p", pdir, mine, False) == src
-    dst = mine / "shards" / "p"
-    assert (dst / "plan.json").read_text() == '{"refs": [{"id": "r1"}]}' and (dst / "key.txt").read_text() == "K:w"
-    assert build.kept_problems("p", dst, keep_going=True)
-    assert not build.kept_problems("p", dst, keep_going=False)
-    assert "p: a door with no way in" in capsys.readouterr().out
-    assert build.shared_shard("p", pdir, other, False) is None                # never from itself
-
-
 def test_the_quest_check_never_writes_the_plugin_twice_for_the_recipes_it_holds_off(tmp_path, monkeypatch):
     """The recipes held off are read from the plugin as last written, so the first write moved its own key and the next
     quest check wrote it again with every plan standing (2026-12-25, 248 s)."""

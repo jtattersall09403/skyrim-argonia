@@ -72,16 +72,19 @@ def test_the_bank_is_the_nearest_water_and_none_without():
     assert idles.bank(G(), (0.0, 0.0, 0.0)) is None
 
 
-def test_write_takes_its_own_older_rows_out_and_leaves_the_hands(tmp_path):
+def test_a_room_with_its_markers_stays_and_one_asked_for_is_stood_anew_beside_the_hands(tmp_path):
     d = tmp_path / "spaces" / "Hall"
     d.mkdir(parents=True)
     hand = {"id": "p.HANDMARK", "base": "Skyrim.esm:05EF7A", "kind": "marker", "pos": [0, 0, 0], "rot": [0, 0, 0]}
     (d / "refs.jsonl").write_text("\n".join(json.dumps(r) for r in (hand, {**hand, "id": "p.IDLEOLD"})) + "\n")
     made = idles.rows_of("p", [{"kind": "sweep", "base": "Skyrim.esm:064106", "space": "Hall", "pos": (1, 2, 3), "face": 0.5, "thing": "room"}], "IDLE")
+    was = (d / "refs.jsonl").read_bytes()
     idles.write(tmp_path, made)
+    assert (d / "refs.jsonl").read_bytes() == was
+    idles.write(tmp_path, made, {"Hall"})
     ids = [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()]
     assert ids[0] == "p.HANDMARK" and len(ids) == 2 and ids[1].startswith("p.IDLE") and ids[1] != "p.IDLEOLD"
-    idles.write(tmp_path, made)
+    idles.write(tmp_path, made, {"Hall"})
     assert [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()] == ids
 
 

@@ -11,7 +11,7 @@ with no mesh in the scene) uses the outline of what it stands on (its footprint'
 columns, else its rings: tools/places/placemap.footprint, never its box) instead. A point is left out where a door
 stands within DOOR_CLEAR or a walk (the map's paths) within WALK_CLEAR: those are kept clear. A point is dressed when a
 piece that is not a structure (a plant, a grass clump, a stone, a decal, rubble) stands within REACH of it. The place's
-map (out/places/maps/<place>.json, `placemap`) is the input, made level first; the map is made at a refresh, so the
+map (out/places/maps/<place>.json, `placemap`) is the input, made first where the place has changed; the
 place's exterior rows written since (a hand's dressing, a removal) are laid over it (`with_place_rows`) and a dressing
 stroke is measured at once.
 """

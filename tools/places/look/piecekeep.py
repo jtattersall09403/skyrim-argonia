@@ -83,13 +83,13 @@ def mesh_key(p: dict) -> str | None:
     return k
 
 
-def answer(name: str, fn, *said, models=(), code: str | None = None):
+def answer(name: str, fn, *said, models=()):
     """`fn()`'s answer kept (draft/rowcache.py) by the content of all it is given: `said`, the rows and values, and each of the
     `models`' converted mesh. A rule over a place's rooms asks it a room at a time, so a change of one room judges that room
     alone. Where a mesh cannot be known, or outside a check that keeps, it is worked out."""
     from tools.places.draft import rowcache
     keys = [mesh_key({"model": m}) for m in sorted({str(m).lower() for m in models if m})]
-    return fn() if None in keys else rowcache.cached(name, fn, args=[row(x) for x in said] + keys, code=code)
+    return fn() if None in keys else rowcache.cached(name, fn, args=[row(x) for x in said] + keys)
 
 
 def _plain(o):

@@ -37,14 +37,6 @@ def test_drafting_the_far_operator_pays_the_route_at_both_ends(tmp_path):
     assert R.one_ended(db, places) == []
 
 
-def test_the_first_ends_build_key_reads_the_far_operator():
-    """The first end goes stale when the second end's operator is drafted: its build key holds travel_part, which reads
-    return_operator at each route's far end."""
-    src = (Path(__file__).resolve().parents[2] / "tools/places/build.py").read_text()
-    i = src.index("def travel_part(")
-    assert "return_operator(" in src[i:i + 600] and "h.update(travel_part(pdir.name)" in src
-
-
 def test_a_travels_tie_and_an_operators_stop_that_disagree_are_listed(tmp_path):
     db, places = _world(tmp_path, b_serves=True)
     ties = tmp_path / "ties.jsonl"

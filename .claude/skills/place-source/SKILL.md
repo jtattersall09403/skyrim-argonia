@@ -198,7 +198,7 @@ Every answer carries the option of the place **designed and placed by hand from 
 Weigh it against the best carried option: it wins when the best carried base keeps under half, reads as another
 culture, or its site is poor, while the components exist. A carried base gives free what this option must make (the
 source's ground shape, walking mesh, walks and patrols, routines on furniture, ways in): count both. It is chosen at
-a first draft or a redraft on a new source; a drafted place is changed narrowly (`place-change`).
+a first draft; a drafted place is changed narrowly (`place-change`).
 
 ## 8. The answer and the pin
 

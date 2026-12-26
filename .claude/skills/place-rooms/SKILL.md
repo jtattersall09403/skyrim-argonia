@@ -17,8 +17,8 @@ the one room behind its way out, and a house given a room of its own keeps its s
 room (place-doors); a room's inner doors are the source room's own leaves in their own frames, Nordic or not, never
 swapped or stripped, and only the pairs and arrivals are ours; a cell whose ways out all serve one building is copied whole
 (`--whole <room,...>`). A copied room keeps the source's lights and its source navmesh (a cut copy's cut to its box, each triangle by
-its centre) when that is one island reaching every arrival and every piece of furniture; else the build meshes it
-again and says why: set a cut copy's furniture on the source's own walked floor, never in a dead end its maker left
+its centre) when that is one island reaching every arrival and every piece of furniture; else it is meshed
+from what stands in it, with why: set a cut copy's furniture on the source's own walked floor, never in a dead end its maker left
 unmeshed. Every room takes
 the location of the ground its way out opens onto (a room reached only from another room, that room's), as Skyrim's
 rooms do: the map, the save list and an arrival trigger read it. The `doors` check fails a room left with none, which
@@ -59,8 +59,8 @@ one new only when none does: a ruin, a cave run or a chamber the story needs who
 
 Either is then lit, named, furnished and looked at here like any other room; the build meshes its navmesh from the
 pieces laid. A room added by hand (its `space.json` marked `added`, its `door_from` a row of the hand's, laid or still
-to come) is no stage's to take out or rewrite; after `draft wholesale --rooms`, which lays every room again, check it
-is still there with its door pair.
+to come) is no stage's to take out or rewrite. A room comes into what is built, or is changed there, by its own edit: `built edit <place> room:<Room>
+--why "<what for>"` (`place-change`, Making the change into what is built); every other room stays as it is.
 
 ## A room inside another, a back door
 

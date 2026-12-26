@@ -3,8 +3,7 @@ even when the draft check took its plan unchanged (its plan file keeps the old t
 import os
 from pathlib import Path
 
-from tools.places import build as B
-from tools.places import navexport
+from tools.places import built, navexport
 from tools.places.look import mesh
 
 
@@ -24,8 +23,8 @@ def test_the_fresh_draft_check_build_wins(tmp_path, monkeypatch):
     shared = _build(out, "p", 2000, 2000)                                # the shared build: plan and plugin at 2000
     fresh = _build(out / "draft_check" / "p", "p", 1000, 3000)          # the draft check: an old plan, a new plugin
     monkeypatch.setattr(navexport, "current", lambda place, o: o / "nav" / f"{place}.json")
-    monkeypatch.setattr(B, "plan_stale", lambda pdir, shard: [])
+    monkeypatch.setattr(built, "behind", lambda pdir, shard: [])
     assert mesh.find("p", out)[0] == fresh
     # a build of other place files than these loses to one of these, whatever its time
-    monkeypatch.setattr(B, "plan_stale", lambda pdir, shard: ["people.jsonl"] if "/draft_check/p/" in str(shard) else [])
+    monkeypatch.setattr(built, "behind", lambda pdir, shard: ["people.jsonl"] if "/draft_check/p/" in str(shard) else [])
     assert mesh.find("p", out)[0] == shared

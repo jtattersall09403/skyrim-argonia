@@ -57,7 +57,7 @@ Doors, at every step: a building's door is part of the building and is never cha
 - **The drafter** makes the judgement calls: the source, its grade, how much of its ground to bring, the transform, every
   adaptation, where an added building stands, people's spots, quest spots, what is accepted after looking.
 - **The tools** lay the baseline, carry what works, measure and check. Their checks are the floor, never the finish.
-- **Hand placement is authoritative** for every later tool (`place-change`).
+- **Hand placement is authoritative** for every later tool, and what is built stays as it is built: a change of either is an edit of that thing (`place-change`).
 - **The owner judges look.** He edits and notes the place in the studio; what he changed is never moved again, with
   one exception: a rule of his made after he placed a thing governs it. Where his own placement breaks such a rule
   (a hostile within the distance of a friendly stop), the agent moves it the least distance that meets the rule,
@@ -279,7 +279,7 @@ with builds and checks run beside his editing:
 7. Each new shape of the place has its card for the walk the owner asks for (`place-walk`, The loop); hand-over does not wait
    on it.
 8. The place furnished and dressed: `furnish <place>` ends with nothing left to do (`place-interiors`).
-9. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
+9. The last change of the place's files is made into what is built (`built check <place>` clean) and checked (`verify <place>`); `python3 -m tools.places
    handover <place_id>` says "built check current" (the consistency stage's rule, `edits/` aside).
 10. Every note the owner submitted is answered and closed (`notes done`), its change landed on main over his open
    session: `handover` fails while one stays open past its answer time. No step waits on his studio review, Save
@@ -313,12 +313,7 @@ with builds and checks run beside his editing:
 - **Read the final captures yourself** before telling the owner anything; a passing check is not a look.
 - **Record your own calls** as "decided by the lead, for the owner to confirm" in `docs/owner-rulings.md`; never
   wait for him.
-- **While the owner is away the lead decides** the calls that would otherwise be put to him: it chooses what takes the least work to
-  leave every important check passing and the game doing what he wants, and records the decision with his words that allow it. This never
-  reaches what his rules reserve to his own approval by name: a design he ordered going into the game (map markers, the main menu, the
-  interface's styling), spending beyond the credit he gave, a change to Helstrom beyond what he asked, a change to his live services, or
-  anything hard to reverse. Those wait for him. An agent never approves its own change for its own check: the lead, or an agent that did
-  not make the change, does.
+- **While the owner is away** the lead decides what would otherwise be put to him, as `tooling/lead-guidance.md` says (While the owner is away).
 
 ## How the skills learn
 

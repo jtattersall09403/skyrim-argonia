@@ -17,7 +17,7 @@ from tools.places.plugin_places import all_places
 
 def _stands(out: Path, pid: str) -> bool:
     try:
-        from tools.places.refresh import stands
+        from tools.places.verify import stands
     except ImportError:   # a tree without the place tools (a test's own repo): only an exact read stands
         return False
     return stands(out, pid)

@@ -5,7 +5,7 @@
 # dialogue quest is Start Game Enabled: the engine starts the quests a SEQ lists before a new game's first frame, as
 # Argonia.seq does for Argonia.esp) and the compiled scripts it names (TIF_ARG_BoatTravel.pex, TIF_ARG_NoSurrender.pex, compiled with the rest
 # of papyrus/ by records_jobs.sh papyrus into out/gpu/papyrus), then stack.ps1 -World NewWorld on.
-#   places_deploy.sh --preflight [--dry-run]   every build-VM step (stale places, plugins, scenes, quests, made files,
+#   places_deploy.sh --preflight [--dry-run]   every build-VM step (the places plugin written from what is built, plugins, scenes, quests, made files,
 #                                  checks); green, it saves the checked game files: every file the update sends copied to
 #                                  ~/.argonia/state/seals/<build key>/ with manifest.json (each file's sha256, the main
 #                                  commit it was built from, the checks' lines); the machine untouched
@@ -72,14 +72,14 @@ reds_out() {
 }
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp; quests=out/ArgoniaQuests.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
-held=""   # the places whose plan failed (the refresh below sets it): the quests say so
+held=""   # the places whose files say what is not built (set below): the quests say so
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # the places plugin and every place's check current for main's place files, before anything reaches the play machine:
-# what the refresh names stale (a check of another plugin, place files changed since) is built and checked here
+# the plugin is written from what is built and what is owed a check is checked here; no place is made
 plugdir=out/places/plugin
 . "$(dirname "$0")/deploy_keys.sh"
 # Argonia.esp, the map markers, the scenes and the quests over the places plugin $esp: run by the early run
-# (--early-quests, started by the refresh as soon as the plugin is written, beside the place checks, and waited for by
+# (--early-quests, started by verify as soon as the plugin is written, beside the place checks, and waited for by
 # it) and again in turn, where each part whose inputs did not move since is kept (2026-12-14: Helstrom's check 164 s
 # and the quests 257 s ran one after the other)
 quests_part() {
@@ -241,7 +241,7 @@ elif key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quest
   [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
 else
   # run whatever the places found: on the last good plan of a place whose plan failed (held above), and said so
-  [ -z "${held// }" ] || echo "quests: built over the places plugin with the last good plans of:$held"
+  [ -z "${held// }" ] || echo "quests: built over the places plugin as it stands, with places left as they were built:$held"
   # which quests' own slice of the places plugin moved since the last green seed (the rest moved by forms or shared reads)
   "$hs_py" -m tools.questform.places_view --moved "$KEY_DIR/quests-slices.kept.json" "$KEY_DIR/quests-slices.json" || true
   if [ ! -f "$scenes" ]; then red "quests: not built: no scenes plugin to build them over"
@@ -320,79 +320,37 @@ if [ $preflight = 1 ]; then
   [ -f out/questform-nw-verdicts.jsonl ] && mv out/questform-nw-verdicts.jsonl out/questform-nw-verdicts.prev
 fi
 if [ $from_seal = 0 ]; then
-stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
-held=""   # places whose plan failed: every step below runs on their last good plan, and says so
-if [ -n "$stale" ] || [ ! -f "$esp" ]; then
-  echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
-  # a failed plan is remembered by its inputs and reported red again, unplanned, until they move; the other places
-  # are still made and checked, and every later step still runs (every red of a run in one table, never one a run)
-  # shellcheck disable=SC2086
-  fail_key=$(input_key -- $(for p in $stale; do echo "newworld/places/$p"; done) tools/places "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")
-  if [ -f "$KEY_DIR/refresh-failed.key" ] && [ "$(cat "$KEY_DIR/refresh-failed.key")" = "$fail_key" ] && [ -s "$KEY_DIR/refresh-failed.places" ]; then
-    cat "$KEY_DIR/refresh-failed.txt" >&2
-    held=$(cat "$KEY_DIR/refresh-failed.places")
-    red "refresh: the plans of ${held% } stopped on the same faults as last time (above; their files have not changed since)"
-  fi
-  todo=$(for p in $stale; do [[ " $held " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
-  # the scenes and quests start as soon as the refresh has written the plugin, beside its place checks, and the refresh
-  # waits for them before it returns (refresh.after_write; each heavy step still admitted by the heavy lock); a later
-  # rewrite of the plugin moves their keys and they run again in turn below
-  [ -z "$bonly" ] || { export ARGONIA_REFRESH_NO_CHECKS=1; skip "place checks of the refreshed places" "python -m tools.places refresh $stale"; }
-  export ARGONIA_REFRESH_AFTER_WRITE="bash $here/places_deploy.sh --early-quests" ARGONIA_EARLY_LOG="$KEY_DIR/early-quests.log"
-  first=1; failed=0; redp=""; : > "$KEY_DIR/refresh-failed.new"
-  while [ -n "${todo// }" ] || { [ $first = 1 ] && [ -z "$stale" ]; }; do
-    first=0; rout=$(mktemp); rrc=0
-    # shellcheck disable=SC2086
-    "$hs_py" -m tools.places refresh $todo 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
-    if [ "$rrc" -ge 128 ]; then
-      # killed (a signal), not failed: nothing to remember, the next run makes it again
-      echo "places deploy: the refresh was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1
-    fi
-    if [ "$rrc" = 3 ]; then
-      # refresh.STOPPED: a place behind the world, or a place row not as committed. Nothing is levelled or built here
-      echo "places deploy: STOPPED, nothing built (the reasons above): bring main level and commit, then run again" >&2; rm -f "$rout"; exit 1
-    fi
-    [ "$rrc" != 0 ] || { rm -f "$rout"; break; }
-    failed=1
-    awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 >> "$KEY_DIR/refresh-failed.new" || true
-    # only the places that failed, each with its red checks (a plan with problems, or checks short of all green)
-    why=$(awk '/^FAIL /{f = f (f ? ", " : "") $2 " " $3} /^check [a-z0-9-]+: [0-9]+\/[0-9]+ green/{split($3, n, "/"); if (n[1] < n[2]) print $2 " its checks failed: " f; f = ""} /^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{print $2 " its plan has problems (rows above)"} /^refresh: [a-z0-9-]+.s plan failed/{sub(/^refresh: /, ""); sub(/.s plan failed/, " its plan failed"); print}' "$rout")
-    echo "$why" >> "$KEY_DIR/refresh-failed.new"
-    while IFS= read -r w; do [ -n "$w" ] && red "refresh: $w"; done <<<"${why:-the refresh failed (above)}"
-    redp="$redp $(awk '{sub(":", "", $1); print $1}' <<<"$why" | tr '\n' ' ')"   # red already: not checked again below
-    # a place whose plan failed stops the build at it: the rest are made again without it, its last good plan kept
-    planfail=$(awk '/^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{sub(":", "", $2); print $2}' "$rout" | tr '\n' ' '); rm -f "$rout"
-    was=$todo
-    todo=$(for p in $todo; do [[ " $planfail " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
-    # nothing more held back (checks red, or a plan failed outside the named places): the plugin stands as written
-    [ "$todo" != "$was" ] || break
-    held="$held $planfail"
-  done
-  if [ $failed = 1 ]; then
-    mv "$KEY_DIR/refresh-failed.new" "$KEY_DIR/refresh-failed.txt"; echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
-    echo "$held" > "$KEY_DIR/refresh-failed.places"
-  else
-    rm -f "$KEY_DIR/refresh-failed.new"
-    [ -n "${held// }" ] || rm -f "$KEY_DIR/refresh-failed.key" "$KEY_DIR/refresh-failed.txt" "$KEY_DIR/refresh-failed.places"
-  fi
-  # places checked against the plugin before this refresh changed it are checked again once, against the new one
-  # (those this refresh made, and those it found red or held, are not: they were judged against it just now)
-  left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
-  [ -z "$bonly" ] || left=""   # built only: no place is checked again
-  if [ -n "${left// }" ]; then
-    echo "places deploy: checking again against the new game files: $left"
-    # shellcheck disable=SC2086
-    "$hs_py" -m tools.places refresh $left || red "refresh: checking $left again failed (above)"
-    left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
-  fi
-  [ -n "$bonly" ] || [ -z "${left// }" ] || red "refresh: still out of date after checking again: $left"
-  unset ARGONIA_REFRESH_AFTER_WRITE
-  [ -z "${held// }" ] || echo "places deploy: the steps below run on the last good plans of:$held (the plugin holds them as they were before their change)"
+# what is built of each place lies stored (tools/places/built.py): nothing of a place is made here. The plugin is written from
+# the stored parts and each place checked whose check does not stand for it. A place whose files say what is not built, or
+# with a part that is not as its record says, is red with the edit that builds it, and goes on as it is built
+held=""   # those places: every step below runs on them as they are built, and says so
+mkdir -p "$KEY_DIR"
+if ! "$hs_py" -m tools.places built check > "$KEY_DIR/built-check.txt" 2>&1; then
+  while IFS= read -r w; do
+    case "$w" in ''|'built check: '*) continue ;; esac
+    red "built: $w"; p=${w%%:*}; [ ! -d "newworld/places/$p" ] || [[ " $held " == *" $p "* ]] || held="$held $p"
+  done < "$KEY_DIR/built-check.txt"
 fi
+tail -n 1 "$KEY_DIR/built-check.txt"
+good=$("$hs_py" -c 'import sys; from tools.places import variant; print(" ".join(p for p in variant.game_places() if p not in sys.argv[1:]))' $held)
+[ -z "$bonly" ] || { export ARGONIA_VERIFY_NO_CHECKS=1; skip "place checks" "python -m tools.places verify"; }
+# the scenes and quests start as soon as the plugin is written, beside the place checks, and verify waits for them before
+# it returns (verify.after_write; each heavy step still admitted by the heavy lock)
+export ARGONIA_VERIFY_AFTER_WRITE="bash $here/places_deploy.sh --early-quests" ARGONIA_EARLY_LOG="$KEY_DIR/early-quests.log"
+rout=$(mktemp); rrc=0
+# shellcheck disable=SC2086
+"$hs_py" -m tools.places verify $good 2>&1 | tee "$rout" || rrc=$?   # pipefail: verify's own code
+if [ "$rrc" -ge 128 ]; then echo "places deploy: verify was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1; fi
+if [ "$rrc" != 0 ]; then   # only the places that failed, each with its red checks
+  why=$(awk '/^FAIL /{f = f (f ? ", " : "") $2 " " $3} /^check [a-z0-9-]+: [0-9]+\/[0-9]+ green/{split($3, n, "/"); if (n[1] < n[2]) print $2 " its checks failed: " f; f = ""}' "$rout")
+  while IFS= read -r w; do [ -n "$w" ] && red "verify: $w"; done <<<"${why:-the game file was not written (above)}"
+fi
+rm -f "$rout"; unset ARGONIA_VERIFY_AFTER_WRITE
+[ -z "${held// }" ] || echo "places deploy: the steps below run on these places as they are built, without what their files say since:$held"
 [ -f "$esp" ] || { reds_out; echo "places deploy: no places plugin at all ($esp): no later step can run" >&2; exit 1; }
-# the tests of the refresh stop here (PREFLIGHT_REFRESH_ONLY=1): every later step needs the real tools and machines
-[ -z "${PREFLIGHT_REFRESH_ONLY:-}" ] || { reds_out || exit 1; exit 0; }
-step "refresh (plan, write, dump, checks of the places that changed)"
+# the tests of this part stop here (PREFLIGHT_PLACES_ONLY=1): every later step needs the real tools and machines
+[ -z "${PREFLIGHT_PLACES_ONLY:-}" ] || { reds_out || exit 1; exit 0; }
+step "places (the plugin written from what is built, the checks owed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
 # below before the stack is copied, so a deploy of the places carries the pack main records
 # fetched again only when the packs' rows or the folder that holds them moved
@@ -462,7 +420,7 @@ sys.path.insert(0, "")
 from pathlib import Path
 esm, esp = Path(sys.argv[1]), Path(sys.argv[2])
 b = json.loads((esp.parent / "build.json").read_text())
-from tools.places import refresh, worldparts
+from tools.places import verify
 from tools.places.plugin_places import all_places
 # this process only reads, and asks the same thing of each place three times (the faults, the rows, the table): a
 # place's files are walked and summed once (2026-12-15: 657 walks of the place folders, 59 s of processor a pass)
@@ -475,18 +433,17 @@ def _once(f):
             kept[key] = f(*a, **k)
         return dict(kept[key]) if isinstance(kept[key], dict) else kept[key]
     return g
-_B.built_files, _B.checked_files, refresh.current = _once(_B.built_files), _once(_B.checked_files), _once(refresh.current)
-bad = refresh.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
+_B.checked_files, verify.current = _once(_B.checked_files), _once(verify.current)
+bad = verify.deploy_faults(esp.parent.parent)   # a check of exactly this plugin, nothing else (owed or not)
 from tools.places import variant
-bad += [f"{pid}: not in the plugin (its plan reads world records that moved): python -m tools.places refresh {pid}"
+bad += [f"{pid}: not in the plugin (it was never made): python -m tools.places build {pid}"
         for pid in sorted(set(variant.game_places(Path("newworld/places"))) - set(all_places(b)))]
 # every place the plugin holds (all_places), never only those remade in this run: a place carried over keeps its
 # records and its check, and both must be green against these game files
 for pid in all_places(b):
-    bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
     c = Path("out/places/shards") / pid / "check.json"
     r = json.loads(c.read_text()) if c.exists() else {}
-    if r and refresh.stands(esp.parent.parent, pid):   # this plugin, or the place's own inputs unchanged
+    if r and verify.stands(esp.parent.parent, pid):   # this plugin, or the place's own inputs unchanged
         red = [f"{k} {v['n']}" for k, v in sorted(r["results"].items()) if not v["ok"]]
         print(f"{pid}: {len(r['results']) - len(red)}/{len(r['results'])} checks green" + (f" (red: {', '.join(red)})" if red else ""))
         # every red check holds the game files back (accepted findings are already green): a place with red checks
@@ -494,7 +451,7 @@ for pid in all_places(b):
         if red:
             bad.append(f"{pid}: its checks failed: {', '.join(red)} (python -m tools.places check {pid})")
     else:
-        bad.append(f"{pid}: not checked against these game files (python -m tools.places refresh {pid})")
+        bad.append(f"{pid}: not checked against these game files (python -m tools.places verify {pid})")
 # the table this verdict was judged from, kept with the game files so anyone can check "ready" in one look
 from tools.places import verdicts
 Path(os.environ.get("VERDICTS_OUT", "/dev/null")).write_text(json.dumps(
@@ -548,7 +505,7 @@ hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # first put back from the bucket, byte for byte
 [ -s "$fc_dir/accepted.json" ] || "$hs_py" -m tools.places.faces restore || red "faces: no made face here and none could be put back (above)"
 step "seq, faces restore"
-mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
+mark "preflight (places, scripts, SKSE stage, scenes, checks, borders)"
 # a made file's step runs again only when what it reads moved: the files it made (its folder), the places plugin and
 # the place files where it reads them, its spec, and the code it imported last time (traced); about 160 s a run before
 # (faces 50, the banners' check 68, the signs' 44) though nothing they read had changed (2026-12-08)
