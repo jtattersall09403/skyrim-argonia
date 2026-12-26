@@ -422,6 +422,8 @@ def main(argv: list) -> int:
         from . import loose
         loose.level(place)               # what was laid down and is worth taking has its stock row, or the build takes it away
         fill.level(place, base)          # and each container has in it what its builder said
+        for n in owed if not got.get("left_for_owner") else ():       # the figures its run measured stand for exactly these rows: `count` reads no room again
+            keep(dict(last[n], rows=roomkey.rows(place, n)))
         print(f"written: {len(owed)} rooms, {got.get('ops', 0)} strokes, {got.get('save')}" + (f"; left for the owner {got['left_for_owner']}" if got.get("left_for_owner") else ""), flush=True)
     drawn = [n for n in clear if n in seen]
     if drawn:

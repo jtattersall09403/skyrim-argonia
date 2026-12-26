@@ -81,6 +81,13 @@ def laid(place: str, room: str) -> list:
     return sorted(_row(r) for r in _refs(place, room) if r.get("layout") == room)
 
 
+def rows(place: str, room: str) -> str:
+    """All that stands in it now, by its file: a figure taken of the room is true while this is the same."""
+    from .household import ROOT
+    f = ROOT / "newworld/places" / place / "spaces" / room / "refs.jsonl"
+    return hashlib.sha1(f.read_bytes()).hexdigest()[:16] if f.exists() else "-"
+
+
 def round_about(place: str, folder: Path) -> str:
     from tools.places import kit_intake, serves, whose
 

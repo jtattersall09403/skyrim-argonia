@@ -149,11 +149,25 @@ def measure(place: str, rooms: list, src: Path | None = None) -> None:
     """The rooms' figures as they stand, those alone whose files changed since they were last read."""
     was = targets_of(place)
     owed = [r for r in rooms if was.get(r, {}).get("rows") != room_key(place, r)]
+    runs = as_run(place, owed)
+    if runs:            # what its run measured of these very rows is not measured again
+        from tools.places.placing import density
+        density.keep(place, {r: dict(m) for r, m in runs.items()}, {r: k for r in runs if (k := settled(place, r, src))})
+        owed = [r for r in owed if r not in runs]
+        state = json.loads((Path.home() / ".argonia/state" / f"furnish-density-{place}.json").read_text())
+        write_targets(place, {r: state[r] for r in runs})
     if owed:
         kinds = ",".join(f"{r}={k}" for r in owed if (k := settled(place, r, src)))
         tool("tools.places.placing.density", place, "--rooms", ",".join(owed), *(["--kinds", kinds] if kinds else []), heavy=True)      # its exit says only that a room is short
         state = json.loads((Path.home() / ".argonia/state" / f"furnish-density-{place}.json").read_text())
         write_targets(place, {r: state[r] for r in owed if r in state})
+
+
+def as_run(place: str, rooms: list) -> dict:
+    """{room: its figures} for the rooms whose rows are still, to the byte, what their last run wrote and measured."""
+    base = Path.home() / ".argonia/scratch/furnish" / place
+    last = {d["room"]: d for d in rows_of(base / "rooms.jsonl")}
+    return {r: got for r in rooms if last.get(r, {}).get("rows", "") == room_key(place, r) and (f := base / r / "taken.json").exists() and (got := json.loads(f.read_text()).get("much"))}
 
 
 def write_targets(place: str, got: dict) -> None:

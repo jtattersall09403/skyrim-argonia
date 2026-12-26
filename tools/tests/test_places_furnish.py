@@ -147,3 +147,15 @@ def test_a_walkers_look_goes_along_the_ground():
     got = N.along(sh.box(0, 0, 30, 4), 2.0)
     eye, to = np.array(got["eye"]) / 70, np.array(got["to"]) / 70
     assert abs(abs(eye[0] - to[0]) - 28) < 0.5 and abs(eye[1] - 2) < 0.1 and abs(eye[2] - 3.7) < 0.02
+
+
+def test_a_room_whose_run_measured_it_is_not_measured_again(town, tmp_path, monkeypatch):
+    from pathlib import Path
+    monkeypatch.setattr(Path, "home", staticmethod(lambda: tmp_path))
+    monkeypatch.setattr(N, "room_key", lambda p, r: "now")
+    base = tmp_path / ".argonia/scratch/furnish/town"
+    for r in ("A", "B", "C"):
+        (base / r).mkdir(parents=True)
+        (base / r / "taken.json").write_text(json.dumps({"much": {"floor_bare": 0.7}}))
+    (base / "rooms.jsonl").write_text("\n".join(json.dumps(d) for d in (dict(room="A", rows="now"), dict(room="B", rows="before"), dict(room="C", rows="now"), dict(room="C", written=False))) + "\n")
+    assert list(N.as_run("town", ["A", "B", "C"])) == ["A"]        # B's rows moved since, C was placed again and not written

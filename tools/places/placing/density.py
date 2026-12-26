@@ -462,14 +462,21 @@ def main(argv: list) -> int:
         return 0
     only = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None
     said = dict(q.split("=") for q in argv[argv.index("--kinds") + 1].split(",")) if "--kinds" in argv else {}
-    f = Path.home() / ".argonia/state" / f"furnish-density-{argv[0]}.json"
-    last = json.loads(f.read_text()) if f.exists() else {}
-    rooms = {**(last if only else {}), **ours(argv[0], only)}
-    text, short = table(argv[0], rooms, said, last)
-    f.write_text(json.dumps(rooms))
-    f.with_suffix(".md").write_text(text)
+    text, short, f = keep(argv[0], ours(argv[0], only), said, bool(only))
     print(f"{text.splitlines()[2]}\nnot done: {', '.join(short)}\n{f.with_suffix('.md')}")
     return 1 if short else 0
+
+
+def keep(place: str, got: dict, said: dict, beside: bool = True) -> tuple[str, list, Path]:
+    """The place's table with these rooms' figures in it, `beside` the others' as they were last read."""
+    f = Path.home() / ".argonia/state" / f"furnish-density-{place}.json"
+    last = json.loads(f.read_text()) if f.exists() else {}
+    rooms = {**(last if beside else {}), **got}
+    text, short = table(place, rooms, said, last)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rooms))
+    f.with_suffix(".md").write_text(text)
+    return text, short, f
 
 
 if __name__ == "__main__":
