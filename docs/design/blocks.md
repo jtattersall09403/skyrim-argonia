@@ -424,7 +424,7 @@ Riverwood's is `WhiterunHoldLocation`); its keywords are its kind's (`mapdata.LO
 `LocTypeHabitation`, a town `LocTypeTown`, a village or camp `LocTypeSettlement`, each with `LocTypeHabitation`; a ruin
 `LocTypeDungeon` and `LocTypeClearable`). It is set (XLCN) on every exterior cell the place covers: the cells of its own
 buildings, doors and what stands among them, its music region's cells, its map marker's and its teleport's cell; a
-cell two places claim is the nearer one's. Its map marker carries the ref type `MapMarkerRefType` and the location names
+cell two places claim is the one's with the more doors into its rooms there, else the nearer one's. Its map marker carries the ref type `MapMarkerRefType` and the location names
 the marker in its static references and as its world location marker, as `RiverwoodLocation` and
 `BleakFallsBarrowLocation` do. Its rooms name it because a room takes the location of the cell its outside door stands
 in (the places plugin, `Write.RoomLocations`). The record lives in the world file because the exterior cells are there

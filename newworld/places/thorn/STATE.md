@@ -17,6 +17,9 @@ in the files. `people_mesh` has not been read on a build that holds the three jo
 
 **Next, for the next session.**
 0. On the first build that holds 8b0b46dcb7: `people_mesh thorn` (0 off expected), then `check thorn`.
+   **Owed to the world file:** cells 49,40 and 50,40 (41 doors) are Fort Thornmoth's in `map/locations.json`, so their ways out read
+   the wrong place. `mapdata.place_locations` now gives them to Thorn (0 name faults on its table). The next world change runs `map`,
+   then `esm` (`tools/newworld/rebuild.sh`); then build Thorn and the fort, `draft check thorn --only doors`: 41 to 0.
 1. The kit's last outside export 14dd3559 (kit 161c4dd5, 194 models changed) as one intake (`placing same-rooms`, then the intake
    checks). ARGThoCurtain20a's origin moved 26 units north (its row in refs.jsonl); the HideStore hunter's sign hangs 1.6 m along its
    wall (reservations.json). See that no jar stands on the ritual pool (ARGThoDress_m2_m2a).

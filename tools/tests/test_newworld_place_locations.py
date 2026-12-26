@@ -44,6 +44,17 @@ def test_a_cell_two_places_claim_is_the_nearer_ones(tmp_path):
     assert by == {"a": [[0, 0]], "b": [[1, 0], [2, 0]]}
 
 
+def test_a_cell_two_places_claim_is_the_ones_whose_rooms_open_there(tmp_path):
+    """A fort's markers in a city's street never take the street, though the fort's centre is nearer (Thorn, 41 doors)."""
+    way = {"kind": "door", "pos": [C + 10, 10, 0], "door": {"to_space": "House"}}
+    place(tmp_path, "city", [way, {"kind": "building", "pos": [2 * C + 10, 10, 0]}])
+    place(tmp_path, "fort", [{"kind": "marker", "pos": [C + 10, 10, 0]}, {"kind": "building", "pos": [10, 10, 0]},
+                             {**way, "removed": True}, {"kind": "door", "pos": [C + 10, 10, 0]}])
+    rows = {"city": rec("city", "City", "city", 4 * C, 0), "fort": rec("fort", "Fort", "fort", C, 0)}
+    by = {l["place"]: l["cells"] for l in M.place_locations(rows, tmp_path, [], [], {})}
+    assert by == {"city": [[1, 0], [2, 0]], "fort": [[0, 0]]}
+
+
 def test_form_ids_are_stable_and_distinct():
     given = set()
     ids = [M.loc_fid(p, given) for p in ("helstrom", "jal-veesa", "outpost-m6-m66")]

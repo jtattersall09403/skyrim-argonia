@@ -128,8 +128,10 @@ def _d2(p: dict, c: tuple) -> float:
 def place_locations(rows: dict, places: Path, markers: list, tele: list, music_cells: dict) -> list[dict]:
     """One location per built place: named as its record names it, its kind's keywords, its region, and the exterior
     cells it covers: the cells of its own buildings, doors and what stands among them, its music region's cells
-    (music/place_cells.json), its map marker's and its teleport's cell. A cell two places claim is the nearer one's."""
+    (music/place_cells.json), its map marker's and its teleport's cell. A cell two places claim is the one's with the
+    more doors into its rooms there, so a way out and the room behind it read their own place; with as many, the nearer's."""
     claim: dict[tuple, str] = {}
+    doors: dict[tuple, int] = {}
     out = []
     given: set = set()
     mk = {m["place"]: m for m in markers}
@@ -138,14 +140,19 @@ def place_locations(rows: dict, places: Path, markers: list, tele: list, music_c
         p = rows.get(pid)
         if p is None:
             continue
-        cells = {(math.floor(r["pos"][0] / su.CELL_UNITS), math.floor(r["pos"][1] / su.CELL_UNITS))
-                 for r in teleports._rows(places / pid / "spaces/exterior/refs.jsonl")
-                 if r.get("pos") and r.get("kind") in PLACE_KINDS}
+        cells = set()
+        for r in teleports._rows(places / pid / "spaces/exterior/refs.jsonl"):
+            if not r.get("pos") or r.get("kind") not in PLACE_KINDS:
+                continue
+            c = (math.floor(r["pos"][0] / su.CELL_UNITS), math.floor(r["pos"][1] / su.CELL_UNITS))
+            cells.add(c)
+            if r["kind"] == "door" and not r.get("removed") and (r.get("door") or {}).get("to_space", "exterior") != "exterior":
+                doors[c, pid] = doors.get((c, pid), 0) + 1
         cells |= {tuple(c) for c in music_cells.get(pid, [])}
         cells |= {tuple(x["cell"]) for x in (mk.get(pid), tp.get(pid)) if x}
         for c in cells:
             o = claim.get(c)
-            if o is None or _d2(rows[o], c) > _d2(p, c):
+            if o is None or (doors.get((c, pid), 0), -_d2(p, c)) > (doors.get((c, o), 0), -_d2(rows[o], c)):
                 claim[c] = pid
         out.append({"place": pid, "name": p["name"], "kind": p["place_kind_id"], "region": p["region_id"],
                     "keywords": list(LOC_KEYWORDS.get(p["place_kind_id"], ())), "fid": f"{loc_fid(pid, given):06X}",
