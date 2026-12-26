@@ -88,5 +88,5 @@ place's pad or built area, or on water: they get no post, because the place's st
 get a post, carrying 220 arms between them (2 or 3 a post). The check passed with no faults on the province's
 ground (`signposts run` and `check`, written to a scratch folder).
 
-The world rebuild lays them when it runs the stages that are stale: `place` and `edits` (the old bare post at
-junctions is gone from the placement), `signposts`, then `esm`, `readback` and `upload`.
+The posts stand as they were laid. One is changed by an edit that names it, `tools/newworld/edit.sh signpost`
+([world-build](../../.claude/skills/world-build/SKILL.md)), and a road that is moved takes its own posts with it.

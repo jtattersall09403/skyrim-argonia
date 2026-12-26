@@ -227,7 +227,7 @@ spaces/<space_id>/space.json     interiors: {copy_of: "<source_id>/<space_id>", 
                        changes to the copy (moved, removed, added). `name` is what the game shows on the room's door
                        and inside it (the cell's name); the stage `names` gives it (Room names, below)
 clear.jsonl            world plants and scatter switched off: {base, pos, by: draft|owner}; matched to the world's
-                       ref at build by base and nearest position, so a world rebuild re-applies it
+                       ref at build by base and nearest position, so it holds whatever number the thing has
 land.jsonl             land patches: {cell, verts:[[row,col,dz]...], textures?, why, by}; rows of one vertex add up.
                        `by` "ground": the source's ground carried under the footprint (`draft ground`, up to 600,
                        blended at the edge, never across the waterline); "sap": a Hist pool's hollow, dug on top;
@@ -383,7 +383,7 @@ A place may hold other drafts of itself beside it, each a full set of place file
 as a place; its ground, record, people sources, stock, quests and needs are its place's (`tools/places/variant.py`
 `record_id` and `ground`, the one place a variant's id is resolved). A variant is never built and never counted:
 everything that walks the places for the game or the gate (the layer plugin's build, the consistency check, the
-world rebuild's place rows, the held ground, the teleport clearances, an edit's reach) walks `variant.game_places`;
+world's place rows, the held ground, the teleport clearances, an edit's reach) walks `variant.game_places`;
 its finalise records the edits and skips the build and the lessons. `python -m tools.places variant list | use
 <place> <variant> | drop <place> <variant>`: `use` (also the studio's "Use this version" on a variant) makes the
 variant the place and keeps the draft it replaces as variant `previous`, refused while either has unsaved studio
@@ -1745,7 +1745,7 @@ merchant chest is made; these copies take ids from 0x00FFFF down), and a placed 
 gives at level 1. Never LOD.
 
 **Override, not merge.** The place layer is an ESP that overrides the world ESM's WRLD, CELL headers, LAND and
-NAVM and adds refs; nothing is merged into the ESM, so a place build never waits on a world rebuild. Measured on
+NAVM and adds refs; nothing is merged into the ESM, so a place's game file is written without the world file being written. Measured on
 Bethesda's own plugins (`ArgoniaPlacesBuild study`): Update.esm overrides 267 NAVM and 1,659 LAND of Skyrim.esm,
 and its NAVI holds 313 NVMI (42 of its own navmeshes, 271 of overridden ones) beside Skyrim.esm's 15,462;
 Dawnguard 407 NAVM overrides and 1,873 NVMI, HearthFires 88 and 132, Dragonborn 26 and 1,732. A NAVI override

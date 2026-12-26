@@ -181,7 +181,7 @@ those records attach.
 2. An agent reads the logs from the pool and records the passes (`proven --record`).
 3. For each FAIL the agent changes the block at its source (the builder, a generic script or the form's rules)
    and rebuilds only the plugins: `plugin.sh pg-test` for the stations, and the quest plugin if quests use the
-   block. There is no world rebuild. The agent then walks that one station again.
+   block. Nothing of the world is touched. The agent then walks that one station again.
 4. The agent repeats on a new game until every station passes.
 
 ## Building it

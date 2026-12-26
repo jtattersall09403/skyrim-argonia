@@ -187,7 +187,7 @@ What counts as a proven shape, and what a proving-ground station is for, is
    After a station's walk, `python3 -m tools.questform proven --record <logs>` as before. Commit `proven.json`.
 3. **For each FAIL**, read its first mismatch and every check of that step in the log, and fix the block at its
    source: the builder, a generic script or the form's rules. Never fix it in the station. Then run
-   `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. The one
+   `plugin.sh pg-test`, and the seed if quests use the block. Nothing of the world is touched for this. The one
    station is walked again on a new game, in a walk session (section 7).
 4. Repeat until it passes. Then the quests built on that block are walked as usual (section 7).
 

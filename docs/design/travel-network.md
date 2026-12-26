@@ -88,8 +88,8 @@ no line (`build.fare_short_problems`).
 A player on foot finds the way by the signposts at road junctions. Each junction whose roads lead to two or more
 settlements has a post. On the post is one arm for each settlement, pointing down the road that reaches it first.
 Under the crosshair the post names its nearest ways with their compass directions, and an arm reads "To <place>". A junction inside a place, or on water, has no post: the place's own
-streets carry its signs. The rule, the pieces and the check are in [signposts](signposts.md). The
-`signposts` stage of the world rebuild lays them from the road and place tables, and the Atlas shows them as a layer.
+streets carry its signs. The rule, the pieces and the check are in [signposts](signposts.md). They
+were laid from the road and place tables and are changed by an edit that names one, and the Atlas shows them as a layer.
 
 ## Crossings between worldspaces
 
