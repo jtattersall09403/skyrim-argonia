@@ -41,8 +41,8 @@ in it, and the placing code. Every other room is passed over in a tenth of a sec
 time over the whole city: a trial is the line without `--write`, the same line with `--write` puts what the trial placed into the place files and places nothing twice, and a run
 that was stopped is run again from its start. `--keep` passes over a change of the placing code alone.
 
-**When the code changes.** A change to the placing code that lays every room as before is written in `placing/as_before.json` (each file's git blob now and
-the blob it lays rooms like), proved by one room's `ops.json` before and after, so no city is placed again for it; the rooms a cure does
+**When the code changes.** A change to the placing code that lays every room as before is proved by one room's `ops.json` before and after and said by
+`python -m tools.places.placing same-rooms [<file> ...]` (again after a rebase, before landing), so no city is placed again for it; the rooms a cure does
 reach are taken by name (`placing rooms <place> --from <folder> --rooms A,B --again --write "<why>"`). The run's measure is processor seconds a room, in each room's
 `taken.json` (`parts`): one far over the others is asked why before the next city.
 

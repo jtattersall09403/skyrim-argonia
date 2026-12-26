@@ -12,6 +12,7 @@ import functools
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -56,6 +57,30 @@ def _code() -> str:
     from . import rooms
     files = [HERE / n for n in laid_by() if n not in rooms.CODE] + [HERE.parent / n for n in BESIDE]
     return _sha(*(f"{f.name} {code_digest(rooms._code(f), f.name)}" for f in files))
+
+
+def same_rooms(only: list) -> int:
+    """`placing same-rooms [<file> ...]`: the changed files that lay rooms (all of them, or those told) are said to lay every room
+    as main's do, in as_before.json, so no city is placed again for them. Said after one room's ops.json came out the same, and
+    again after a rebase: a file main has changed meanwhile is another file."""
+    def git(*a):
+        return subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True, check=True).stdout.strip()
+    base = git("merge-base", "HEAD", "origin/main")
+    f = HERE / "as_before.json"
+    said = json.loads(git("show", f"{base}:./as_before.json"))
+    files = {q.name: q for q in [*(HERE / n for n in laid_by()), *(HERE.parent / n for n in BESIDE)]}
+    if odd := sorted(set(only) - set(files)):
+        print(f"no room is laid by {', '.join(odd)}: nothing to say of it")
+        return 1
+    for n in only or sorted(files):
+        q = files[n]
+        now, was = git("hash-object", str(q)), git("ls-tree", "--object-only", base, str(q))
+        if was and now != was:
+            o = said.get(n)
+            said[n] = [now, o[1] if o and o[0] == was else was]
+            print(f"{n}: lays every room as main's does")
+    f.write_text(json.dumps(said, indent=1) + "\n")
+    return 0
 
 
 @functools.lru_cache(maxsize=None)

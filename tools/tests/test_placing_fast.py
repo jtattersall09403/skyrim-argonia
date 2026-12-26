@@ -89,6 +89,11 @@ def test_near_is_every_triangle_whose_box_reaches_in(by_numpy):
             assert np.array_equal(a.ask(lo, hi, strict), b.ask(lo, hi, strict))
 
 
+def test_near_finds_a_tall_thin_triangle_all_the_way_up():
+    t = np.concatenate([triangles(200, "d"), [[[5, 5, 0], [5.1, 5, 0], [5, 5, 9]]]])     # a wall's: missed past its third metre, a chest stood through it
+    assert all(200 in fast.Near(t).ask([4.9, 4.9, z], [5.2, 5.2, z + 0.2]) for z in range(9))
+
+
 def test_how_far_alone_is_as_the_whole_cast_says():
     from tools.places.placing.geom import Rays
     r = Rays(triangles(4000, "d"))

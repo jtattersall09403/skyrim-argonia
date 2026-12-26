@@ -674,6 +674,32 @@ def test_a_file_that_answers_as_before_moves_no_rooms_key(monkeypatch):
     assert roomkey._code.__wrapped__() != was
 
 
+def test_code_said_to_lay_the_same_rooms_answers_as_mains_does(monkeypatch, tmp_path):
+    import subprocess
+
+    from tools.places.placing import roomkey
+    here = tmp_path / "places/placing"
+    here.mkdir(parents=True)
+
+    def git(*a):
+        return subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, text=True).stdout.strip()
+    (here / "furnish.py").write_text("from . import a, b\n")
+    (here / "a.py").write_text("A = 1\n")
+    (here / "b.py").write_text("B = 1\n")
+    (here / "as_before.json").write_text("{}")
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "main", "--no-verify")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    was = git("rev-parse", "HEAD:places/placing/a.py")
+    (here / "a.py").write_text("A = 1  # sooner\n")
+    (here / "b.py").write_text("B = 2\n")
+    monkeypatch.setattr(roomkey, "HERE", here)
+    monkeypatch.setattr(roomkey, "BESIDE", ())
+    assert roomkey.same_rooms(["a.py"]) == 0 and roomkey.same_rooms(["gone.py"]) == 1
+    assert json.loads((here / "as_before.json").read_text()) == {"a.py": [git("hash-object", str(here / "a.py")), was]}
+
+
 def test_the_rim_of_a_boiling_pan_is_no_shelf():
     """Coldbrine's pan house: cups, garlic and ingots lay in the brine and along the fire trenches, taken for the room's own shelves."""
     from tools.places.placing.furnish import has_shelves
