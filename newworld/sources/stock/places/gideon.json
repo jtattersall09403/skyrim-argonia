@@ -9158,16 +9158,22 @@
      "why": "keeper of Blackwood Way Provisions: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
-     "count": 1,
-     "worn": true,
-     "why": "keeper of Blackwood Way Provisions: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0F8713",
+     "count": 1,
+     "worn": true,
+     "why": "keeper of Blackwood Way Provisions: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "keeper of Blackwood Way Provisions: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9260,10 +9266,10 @@
      "why": "road courier: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Skyrim.esm:03452E",
      "count": 1,
      "worn": true,
-     "why": "road courier: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit bosmer-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "plain dress of their station, in a set nobody else of the place wears"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9554,10 +9560,10 @@
      "why": "the temple's bard and singer: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Skyrim.esm:06C1D8",
      "count": 1,
      "worn": true,
-     "why": "the temple's bard and singer: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "plain dress of their station, in a set nobody else of the place wears"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9578,10 +9584,16 @@
      "why": "keeper of the rootworm stop: a dagger of T1, bone (a rope knife, kit boatman) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666C",
+     "item": "King of the Murkmire.esp:08666B",
      "count": 1,
      "worn": true,
-     "why": "keeper of the rootworm stop: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (made here (an import gate or maker, 0 km by road))"
+     "why": "keeper of the rootworm stop: Purple Tunic (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "keeper of the rootworm stop: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9650,10 +9662,10 @@
      "why": "carter at the Coach Gate: a dagger of T1, bone (a rope knife, kit boatman) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Skyrim.esm:06C1D9",
      "count": 1,
      "worn": true,
-     "why": "carter at the Coach Gate: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit khajiit-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "plain dress of their station, in a set nobody else of the place wears"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9680,6 +9692,12 @@
      "why": "arcade baker: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "arcade baker: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 9,
      "worn": false,
@@ -9698,10 +9716,16 @@
      "why": "quay eel dealer: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
      "count": 1,
      "worn": true,
-     "why": "quay eel dealer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+     "why": "quay eel dealer: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "quay eel dealer: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9752,16 +9776,22 @@
      "why": "factor of the Topal Bay Company: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666E",
-     "count": 1,
-     "worn": true,
-     "why": "factor of the Topal Bay Company: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:01CF2B",
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086671",
+     "count": 1,
+     "worn": true,
+     "why": "factor of the Topal Bay Company: Blue Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "factor of the Topal Bay Company: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9782,10 +9812,16 @@
      "why": "eel fisher: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:08666B",
+     "item": "King of the Murkmire.esp:08666D",
      "count": 1,
      "worn": true,
-     "why": "eel fisher: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+     "why": "eel fisher: Blue Tunic (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "eel fisher: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9812,6 +9848,12 @@
      "why": "herb dryer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (made here (an import gate or maker, 0 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "herb dryer: Rough Fiber Shoes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 2,
      "worn": false,
@@ -9836,6 +9878,12 @@
      "why": "keeper of the arcade eating house: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "keeper of the arcade eating house: Rough Fiber Shoes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 9,
      "worn": false,
@@ -9854,16 +9902,22 @@
      "why": "copyist and scholar of old inscriptions: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
-     "count": 1,
-     "worn": true,
-     "why": "copyist and scholar of old inscriptions: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0F8715",
+     "count": 1,
+     "worn": true,
+     "why": "copyist and scholar of old inscriptions: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "copyist and scholar of old inscriptions: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9896,6 +9950,12 @@
      "why": "wealthy: worn jewellery"
     },
     {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "Master of the Topal Bay Company: Boots (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 80,
      "worn": false,
@@ -9914,16 +9974,22 @@
      "why": "the town smith by the arena, the Company's smith: a Saxhleel warhammer of T2, bog-iron (the forge hammer, kit smith; the held pick lacked a ground model) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
-     "count": 1,
-     "worn": true,
-     "why": "the town smith by the arena, the Company's smith: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit smith) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086679",
+     "count": 1,
+     "worn": true,
+     "why": "the town smith by the arena, the Company's smith: Green Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "the town smith by the arena, the Company's smith: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9944,16 +10010,22 @@
      "why": "priestess of Dibella: a dagger of T1, bone (a ritual knife, kit priest) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
-     "count": 1,
-     "worn": true,
-     "why": "priestess of Dibella: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:086991",
+     "count": 1,
+     "worn": true,
+     "why": "priestess of Dibella: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "priestess of Dibella: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -9978,6 +10050,12 @@
      "count": 1,
      "worn": true,
      "why": "herb sorter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "herb sorter: Rough Fiber Shoes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10028,10 +10106,16 @@
      "why": "cloth dyer: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
      "count": 1,
      "worn": true,
-     "why": "cloth dyer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+     "why": "cloth dyer: Rough Fiber Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "cloth dyer: Sandals (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10056,6 +10140,12 @@
      "count": 1,
      "worn": true,
      "why": "channel pilot and the Soulrest coaster's pilot: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "channel pilot and the Soulrest coaster's pilot: Sandals (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10100,10 +10190,10 @@
      "why": "seller of Onkobra pottery: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
+     "item": "Skyrim.esm:06C1DA",
      "count": 1,
      "worn": true,
-     "why": "seller of Onkobra pottery: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit khajiit-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "plain dress of their station, in a set nobody else of the place wears"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10124,16 +10214,22 @@
      "why": "herbalist of Marsh Physic: a dagger of T1, flint (a cutting knife, kit gatherer) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
-     "count": 1,
-     "worn": true,
-     "why": "herbalist of Marsh Physic: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "King of the Murkmire.esp:086677",
+     "count": 1,
+     "worn": true,
+     "why": "herbalist of Marsh Physic: Green Tunic with Sash (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "herbalist of Marsh Physic: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10154,10 +10250,16 @@
      "why": "fibre dresser: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "item": "Skyrim.esm:01BE1A",
      "count": 1,
      "worn": true,
-     "why": "fibre dresser: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+     "why": "fibre dresser: Belted Tunic (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "fibre dresser: Rough Fiber Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10208,16 +10310,22 @@
      "why": "toll clerk of the Castle Gate: a dagger of T1, wood (a belt knife, kit clerk) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
-     "count": 1,
-     "worn": true,
-     "why": "toll clerk of the Castle Gate: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0F8713",
+     "count": 1,
+     "worn": true,
+     "why": "toll clerk of the Castle Gate: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "toll clerk of the Castle Gate: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10238,16 +10346,16 @@
      "why": "tally clerk of the Castle Bank: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
-     "count": 1,
-     "worn": true,
-     "why": "tally clerk of the Castle Bank: Fine Clothes (fine-cloth; a trader's sashed tunic (items.md, section Clothing), kit trader) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0F8715",
+     "count": 1,
+     "worn": true,
+     "why": "tally clerk of the Castle Bank: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10278,6 +10386,12 @@
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "spice broker and merchant councillor: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10328,16 +10442,22 @@
      "why": "master of the Castle Bank counting house: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
-     "count": 1,
-     "worn": true,
-     "why": "master of the Castle Bank counting house: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:01CF2B",
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0CEE80",
+     "count": 1,
+     "worn": true,
+     "why": "master of the Castle Bank counting house: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "master of the Castle Bank counting house: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10394,16 +10514,22 @@
      "why": "a fixer of the Ruction Ring: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:086991",
-     "count": 1,
-     "worn": true,
-     "why": "a fixer of the Ruction Ring: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:01CF2B",
      "count": 1,
      "worn": true,
      "why": "comfortable: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0F8713",
+     "count": 1,
+     "worn": true,
+     "why": "a fixer of the Ruction Ring: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:086993",
+     "count": 1,
+     "worn": true,
+     "why": "a fixer of the Ruction Ring: Fine Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10424,10 +10550,16 @@
      "why": "linen weaver: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
+     "item": "Skyrim.esm:06C1D8",
      "count": 1,
      "worn": true,
-     "why": "linen weaver: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
+     "why": "plain dress of their station, in a set nobody else of the place wears"
+    },
+    {
+     "item": "Skyrim.esm:01BE1B",
+     "count": 1,
+     "worn": true,
+     "why": "plain dress of their station, in a set nobody else of the place wears"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -10526,16 +10658,22 @@
      "why": "relic dealer at the south arena yard's stall: a dagger of T1, bone (a belt knife, kit trader) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0CEE80",
-     "count": 1,
-     "worn": true,
-     "why": "relic dealer at the south arena yard's stall: Fine Clothes (fine-cloth; plain clothes of the wearer's own people (no marsh piece fits them: Skyrim's own clothes), kit imperial-household) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
      "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:0F8715",
+     "count": 1,
+     "worn": true,
+     "why": "relic dealer at the south arena yard's stall: Fine Clothes (plain dress of their station, in a set nobody else of the place wears)"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "relic dealer at the south arena yard's stall: Boots (plain dress of their station, in a set nobody else of the place wears)"
     },
     {
      "item": "Skyrim.esm:00000F",
