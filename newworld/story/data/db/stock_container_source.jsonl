@@ -839,6 +839,8 @@
 {"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"LAYCEC893C388PLACE","source_id":"cite-fill-words"}
 {"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"outpost-m6-m66.DEADMANPLACE","source_id":"cite-place-note-outpost-m6-m66-look"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAY2883F73E44PLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYAE04E4ECC9PLACE","source_id":"cite-fill-words"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYD97CBB9642PLACE","source_id":"cite-fill-words"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYEA9264B9B6PLACE","source_id":"cite-person-outpost-m6-m66-yd5kbebaej872qv0fz3x1w0d5v"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYEA9264B9B6PLACE","source_id":"cite-place-wealth-outpost-m6-m66"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","source_id":"cite-newworld-story-quests-main-mn03-yaml"}

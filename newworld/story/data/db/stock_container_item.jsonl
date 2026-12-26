@@ -689,6 +689,9 @@
 {"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"outpost-m6-m66.DEADMANPLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082D","count":1,"why":"his bone dagger"}
 {"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"outpost-m6-m66.DEADMANPLACE","item_id":"Skyrim.esm:00000A","count":2,"why":"lockpicks"}
 {"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"outpost-m6-m66.DEADMANPLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a healing draught that he was too weak to open"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYAE04E4ECC9PLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYD97CBB9642PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYD97CBB9642PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYEA9264B9B6PLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"linen for the poultices"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","item_id":"Skyrim.esm:00000A","count":3,"why":"lockpicks"}
 {"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","item_id":"Skyrim.esm:02E4E2","count":1,"why":"a soul gem, part of what they were paid"}
