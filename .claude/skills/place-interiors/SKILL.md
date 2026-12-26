@@ -158,8 +158,9 @@ Each room is written from its own profile, never a neighbour's: its kind, whose 
 the kit's shape table (`kits/core/furnish/table.json`) and ours (`tools/places/placing/words.json`, `words_dressing.json`): each is a held or a made
 piece with its measured size, in the make of whose house it stands in. Held or made is settled piece by piece by
 [when a piece is worth making](../../../docs/design/skyrim-asset-methods.md): loose things are always held ones, the mods' Argonian pieces come first for
-Argonian people, and a held piece that looks right is used. Nothing a list gives, by word or by id, looks Nordic, whatever its name
-(four of the Saxhleel amulets are ancient Nord ones): the command refuses it. Look at what it refuses: a thing with nothing Nordic about it is
+Argonian people, and a held piece that looks right is used. Nothing we add looks Nordic, whatever its name
+(four of the Saxhleel amulets are ancient Nord ones): the command refuses it in a list, by word or by id. A carried building keeps the pieces its maker
+gave it, and a loose Nordic piece in a carried place stays when nearly fine or gets an easy swap. Look at what it refuses: a thing with nothing Nordic about it is
 marked by its letters alone, so the word rule (`tools/places/assets/catalogue.py`, with its test) or the piece's verdict (`nordic_review.jsonl`) is
 mended, and no seller's list is cut for it. For a thing with no word, read the catalogue
 ([the plan](../../../docs/design/room-programme.md)) and add its word for every place at once; a thing nobody holds is a lack, written down, never stood in for.

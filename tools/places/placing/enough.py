@@ -196,8 +196,10 @@ def at_mark(out: Path) -> bool:
 
 def of(place: str, src: Path, names: list, base: Path | None = None) -> dict:
     """{room: what its list is short of} for those that are."""
-    pieces, out = table(src), {}
+    pieces, out, stands = table(src), {}, _read(place)
     for n in names:
+        if (stands.get(n) or {}).get("under") == [] and (stands[n].get("things") or 0) > 0:      # it stands at the figure: it is placed again for another cause, and never written emptier
+            continue
         if at_mark((base or Path.home() / ".argonia/scratch/furnish") / place / n):
             continue
         his, record = (json.loads((src / n / q).read_text()) for q in ("furnish.json", "room.json"))

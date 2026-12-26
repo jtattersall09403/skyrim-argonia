@@ -283,7 +283,7 @@ def due(a) -> tuple[list, list]:
     """The rooms the run is asked for: those short of the mark, and those whose list changed since they were placed here (rooms.py passes over the rest)."""
     log = Path.home() / ".argonia/scratch/furnish" / a.place / "rooms.jsonl"
     goals, ran = targets_of(a.place), {r["room"] for r in rows_of(log)}
-    asked = [r for r in a.kit + a.own if list_of(a.place, r, a.src).exists() and (goals[r]["under"] or r in ran)]
+    asked = [r for r in a.kit + a.own if list_of(a.place, r, a.src).exists() and (goals.get(r, {}).get("under", True) or r in ran)]
     return [r for r in asked if r in a.kit], [r for r in asked if r in a.own]
 
 

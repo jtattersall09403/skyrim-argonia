@@ -75,6 +75,12 @@ def test_a_room_at_the_mark_with_something_to_mend_is_not_asked_for_more(tmp_pat
     assert enough.of("town", tmp_path, ["Hall"], tmp_path) == {}
 
 
+def test_a_room_that_stands_at_the_figure_is_placed_again_from_the_list_it_was_placed_from(tmp_path, monkeypatch):
+    """The dyer's house, at Skyrim's figure, was to be placed again for a shelf in its wall, and its list was refused for want of a basket."""
+    monkeypatch.setattr(enough, "_read", lambda _p: {"Dyer": {"under": [], "things": 87}})
+    assert enough.of("town", tmp_path, ["Dyer"], tmp_path) == {}
+
+
 def test_why_a_room_is_under_is_read_from_its_last_run(tmp_path):
     out = tmp_path / "town" / "Hut"
     out.mkdir(parents=True)

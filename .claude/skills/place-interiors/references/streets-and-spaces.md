@@ -32,7 +32,7 @@ row is owed.
    it is never the name of a layout or a builder's space whose things are to stay (what the stock, the people or a promise speak of stays whatever its name). `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
    trades on it; the kit's zones, or the spaces of `yards.json`, are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
    A road through open country says `"country": true` with its `street` and
-   `between`: the land that falls away from its kerb, all a traveller sees there, is planted by its growth's `trees` and `bank` (groups of plants to each 100 m2).
+   `between`: the land that falls away from its kerb, all a traveller sees there, is planted by its growth's `trees` and `bank` (groups of plants to each 100 m2), never the road itself or a walk.
    No ground is bare by its use: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
 2. **`why`**, from [how Skyrim's streets are dressed](skyrims-streets.md) and its people: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
 3. **`defaults`**: the `palette` (the city's own pieces by word, `tools/places/placing/palettes_outdoors.json`), `"fronts": true` and the `growth`.
@@ -40,7 +40,7 @@ row is owed.
    at a wall's foot. It is said for the whole place and changed in a row where a space differs: `climb` (share of blank wall
    grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is; ground where nothing climbs or nothing
    grows at a wall's foot says 0 and the reason). Its kinds are the
-   region's own in the palette, with sizes that suit a street. The run never grows one across a window or a lamp, in a way or on a way in from the road, near a door (a tree twice as far off as a fern),
+   region's own in the palette, with sizes that suit a street. The run never grows one on a road, a path or any walk, a way in from the road among them, nor across a window or a lamp, near a door (a tree twice as far off as a fern),
    under a roof, or on a bed under water. A burial ground is planted at its
    graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
 5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
