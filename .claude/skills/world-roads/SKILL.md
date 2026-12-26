@@ -1,21 +1,22 @@
 ---
 name: world-roads
-description: The new world's roads as they stand on the ground - the paint that keeps grass off a road and blends its edge, the pieces each road is laid in by who built it (bodies, chunks, bridges, docks), the Imperial roads laid by the city kit's roadway with their levels and bed, and the plants along their verge. Use when a road's look, line, pieces, crossing, bed, paint or verge is made, judged or changed outside a place; a road added to the map included; world-build runs the stages.
+description: The new world's roads as they stand on the ground - the paint that keeps grass off a road and blends its edge, the pieces each road is laid in by who built it (bodies, chunks, bridges, docks), the Imperial roads laid by the city kit's roadway with their levels and bed, and the plants along their verge. Use when a road's look, line, pieces, crossing, bed, paint or verge is made, judged or changed outside a place; a road added to the map included; world-build holds the edit command.
 ---
 
 # The world's roads
 
-One of the patches over the fixed base that [world-build](../world-build/SKILL.md) runs (its sections 1, 2 and 5 hold here). Which roads there
+A road is changed by one edit of that road ([world-build](../world-build/SKILL.md)): `tools/newworld/edit.sh road --road <id> --why "..."` lays its
+bed, pieces, paint, verge and walking mesh, and leaves every other road as it stands, one that crosses it included. Which roads there
 are is the database's (A road added); a place's own streets are `place-streets`' and its road to the world's is `place-kit-ground`'s.
 
 Who built each road and its class are rows of `newworld/sources/roads/builders.jsonl`, each with its lore line; each
-builder's pieces and skins are in `newworld/sources/roads/pieces.json`, and a builder another stage lays is named there under
+builder's pieces and skins are in `newworld/sources/roads/pieces.json`, and a builder another layer lays is named there under
 `elsewhere` ([roads by builder](../../../docs/design/roads-by-builder.md)). A road that joins places has class `place` and is laid on
 the ground of the places it joins.
 
-| Part | Stage | Section |
+| Part | Layer | Section |
 |---|---|---|
-| A road the map or a record gives and the world lacks | the database, then the stages below | A road added |
+| A road the map or a record gives and the world lacks | the database, then the layers below | A road added |
 | A road's paint and its bare core | `road-paint` | The paint |
 | The pieces of every road but the Imperial ones | `road-pieces` | The pieces |
 | The Imperial roads: levels, bed, pieces | `road-kit`, `road-levels`, `ground-patch` | The Imperial roads |
@@ -27,17 +28,20 @@ the ground of the places it joins.
    `python3 -m tools.newworld.roads`. A road the map leaves out and a record tells of (a fort's road to its city, a mine's cart road) is a
    `link` row there: `from`, `to` or `to_road` and `at`, `via` points on dry ground of least slope, `why`, `cite`.
 2. **The database.** `tools.newworld.build_db`, which keeps every standing road's id.
-3. **Who lays it.** Each link takes its row in `newworld/sources/roads/builders.jsonl`, whose class gives it its ground: `main`, the road stages' own
+3. **Who lays it.** Each link takes its row in `newworld/sources/roads/builders.jsonl`, whose class gives it its ground: `main`, the road layers' own
    pieces, bed and paint (its level line committed: `roadkit` or `roadpieces levels`); `place`, laid whole on the ground of the places it
    joins. A `trail` is only paint in the fixed base, so no link is one.
 4. **Where a kit place lays its own road**, a row of `newworld/sources/roads/ends.jsonl` stops the world's road at the point the place's begins, never two
    roads on one line.
-5. **The check.** `python -m tools.newworld.roadnet check` (two seconds; it runs in the lane check and on the `db` stage): every settlement and fort with people has a
+5. **The check.** `python -m tools.newworld.roadnet check` (two seconds; it runs in the lane check and whenever the database is written): every settlement and fort with people has a
    road, a travel stop or a marked way (`newworld/sources/roads/ways.jsonl`: boat, path or roadless, with its reason), and two neighbours within
    300 m are joined or a row says why not.
 6. **What stood beside it.** A thing of a place that stands on ground the road's bed changed, outside the ground the place keeps (a plant, a rock), is
    set back on its ground in the same change: the place's draft check lists it (`not seated`), and it is lowered or raised by hand
    (`place-look`). The same holds for every later change of a road's line or bed.
+
+7. **The edit.** `edit.sh road --road <id>` once the rows are on main. A line moved takes both its old cells and its new: the edit finds the
+   old by the pieces laid there.
 
 ## The paint
 
@@ -66,14 +70,13 @@ the ground of the places it joins.
    kerb, and under the kit and round each chunk the road's weight is the mud (`mud_track`), so no other track shows between pieces.
 
 **Checks.** `roadclear paint` fails on any byte of grassy weight on those vertices, in the paint the world file writes; the
-stage's check holds every quadrant it did not touch to the base and counts the world file's own road grass rule over the patched
+layer's check holds every quadrant it did not touch to the base and counts the world file's own road grass rule over the patched
 rows (`roadpatch.road_vertex_faults`) before the file is written.
 
 **Changing it.** Each choice is made from the vertex's owner quadrant's weights, ties by material index, so a vertex shared by
 quadrants comes out the same in each. Judge a change by the seams of the patched rows against the base patch's, never by look alone, and
-prove it narrow by planning the stage before and after on one base and listing every changed quadrant's cell against the pieces' cells
-(none may lie away from them). A change of the rule runs `road-paint` and the world file after it, then a places build over the
-new world file.
+prove it narrow by a `paint` edit's trial over one road, listing every changed quadrant's cell against the pieces' cells
+(none may lie away from them). A changed rule reaches the roads an edit names, and no other.
 
 ## The pieces
 
@@ -106,32 +109,27 @@ either it stays painted (`bare`). An edge chunk lies wholly inside its run, its 
 A main road's end that meets a kit road paves 4 m on over the kit road's end, and a lone body between chunk-paved stretches is
 paved too.
 
-**Plants off the pieces.** The stage writes `refs/roads/clear.json`: every thing of the plant patch (plants and the painted
+**Plants off the pieces.** The layer writes `refs/roads/clear.json`: every thing of the plant patch (plants and the painted
 roads' verge shrubs, flowers, rocks and cairns) whose own point lies under a walked piece's top triangles, or three tenths of
 whose foot does (its mesh near the road's height, since an undergrowth piece's stems stand up to 7 m from its point). The `edits`
-stage drops them where it writes the placed refs. There is no margin off the piece's edge, as Skyrim's roads set their densest shrubs and ferns
+layer drops them where it writes the placed refs. There is no margin off the piece's edge, as Skyrim's roads set their densest shrubs and ferns
 right at the edge (docs/research/skyrim/roads.md section 4); `roadclear refs` judges the same rule.
 
 **Walked on.** Decks, a bridge's steps and a road's bodies and paving chunks are marked `floor`: the navmesh walks on their
 up-facing faces (`tools/navmesh/floors.py`, each judged against the highest face over its own plan spot, so an arched deck keeps
 its low ends) and never cuts round them. The ground under them is the LAND with its patches laid, the road's bed among them
-(`tools/navmesh/world.py`, `finished`). A place or road point in a cut-off piece fails the navmesh stage unless
+(`tools/navmesh/world.py`, `finished`). A place or road point in a cut-off piece fails the walking mesh's check unless
 `tools/navmesh/cutoff_accepted.json` holds it with its measured reason. A deck or span crosses cell lines at any slant: the
 stitch splits and links seam edges by height as well as plan (`stitch.STACKED`, on for the world and the places), so a deck
 joins only the deck across the line; the seam check counts an overlap as a fault only on the same surface (within SEAM_DZ), and an edge that climbs from the
 land to a deck takes the neighbour's point at that point's own height, so both sides share it.
 
-**Checks.** The stage's check seats every piece again on the land's two triangulations, with the roads' bed laid (`finished`),
+**Checks.** The layer's check seats every piece again on the land's two triangulations, with the roads' bed laid (`finished`),
 the land they were seated on. It refuses a deck the land stands over, a deck end standing over 0.6 m (42 units) sheer with no
 steps, a bridge over dry land, a torn end (a main road's end outside a place whose last piece lies over 8 m from the meeting
 road's nearest piece or kit spine) and an island (a chunk touching no other road piece, each judged by its own real length).
-`check --kit <kit refs>` reads the kit spine. `roadpieces count` lays in memory and compares each road's rows with the standing
-output's: the roads and cells the stages after it must redo. A change to a rule or a table here runs this stage, then
-`navmesh` and the world file.
-
-After a change of the hills or of a road, run `roadkit check` and `roadpieces check` once `ground-patch`, `road-pieces`
-and `road-kit` are done and before `navmesh`: a buried stretch or a deck end standing over its bank shows there in a
-minute. `roadkit check` fails a stretch whose top stands over a step (32 units, the walking mesh's climb) above the
+`check --kit <kit refs>` reads the kit spine. Both checks run in the edit before the walking mesh is laid: a buried stretch or a deck end
+standing over its bank shows there in a minute. `roadkit check` fails a stretch whose top stands over a step (32 units, the walking mesh's climb) above the
 higher land just past either edge, outside spans, water and a joining end, and any wall on dry land.
 
 **By eye.** Read long sections of each route (each crossing zoomed 25 m past its landings) before a route is called laid, then
@@ -139,13 +137,13 @@ the pieces in place:
 
     python -m tools.places look --world x,y [--refs <laid copy>] at x,y --stand x,y --face deg --eye --plain --clear
 
-It draws the world file's ground and plants, less its own road pieces and the plants `clear.json` names, with the stages' rows
-and the road-kit's patches over it; the ground is read again whenever the world file, the job or the extractor changes. An eye stood on a kit
+It draws the world file's ground and plants, less its own road pieces and the plants `clear.json` names, with the layers' rows
+and the kit roads' bed over it; the ground is read again whenever the world file, the job or the extractor changes. An eye stood on a kit
 piece does not draw that piece: judge a kit road's surface and its joins from `--high`, its edges at eye height from beside it.
 
 ## The Imperial roads
 
-They are the owner's city kit's own roadway, built route by route by the `road-kit` stage (`tools/newworld/roadkit.py`), in the kit's order: levels first,
+They are the owner's city kit's own roadway, built route by route by the `road-kit` layer (`tools/newworld/roadkit.py`), in the kit's order: levels first,
 then the bed cut to them, then the pieces laid on the finished ground.
 
 1. **On the land.** A road follows the land and never stands on a walled bank: the kit's walls are off on every route and water
@@ -154,7 +152,7 @@ then the bed cut to them, then the pieces laid on the finished ground.
    The land is raised only where a stretch still stands half a step over it (a dip shorter than the grade can follow), never over
    water.
 2. **Levels, set once.** A route's first build writes `level.json`; `roadkit levels out/newworld/roadkit` commits it to
-   `newworld/sources/roads/levels/<id>.json`, keyed by the route's spine. Every later build lays the route on that line, as the
+   `newworld/sources/roads/levels/<id>.json`, keyed by the route's spine. Every later edit of the route lays it on that line, as the
    kit's surveyed stations with its declared spans. Saved stations stand at least 1.5 m apart (the kit's lane strips need area).
    An end that joins another kit route part-way along it ends at that route's committed level (`joined_level`), so set the
    through road's line first and the joining road's after it. `roadkit check` lists each route whose line is another spine's:
@@ -164,22 +162,21 @@ then the bed cut to them, then the pieces laid on the finished ground.
    road is carried down a ravine wall on a made bank.
 4. **A route the kit refuses** is tried again with coarser stations and its frame moved 7.3 m a try (the paving chunks then fall
    elsewhere), its ends freed after four tries; the try that built is kept.
-5. **The bed.** The stages' ground (`place.World`: the base and the relief) never holds the roads' bed; only the world file
-   does. Levels are set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` stage
-   (`roadkit patches`) derives the heights over the hills first, then each route's bed from its committed line and those
-   heights, into `out/newworld/roadkit/ground_patches.jsonl`, never committed. A route's rows go stale with its line and with the
-   ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`). Under a built place no bed is
+5. **The bed.** The tools' ground (`place.World`: the base and the relief) never holds the roads' bed; only the world file
+   does. Levels are set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` layer
+   (`roadkit patches`) works out the edited route's bed from its committed line and the heights over the hills,
+   into `out/newworld/roadkit/ground_patches.jsonl`, and `ground-patch` lays it beside the hand rows (`world-ground`). Every other route's bed stays. Under a built place no bed is
    cut: `newworld/sources/roads/place_ground.jsonl` keeps the ground its things and own land stand on, easing into the bed over
    three vertices, except within 4 m of a laid road piece. Where a route runs through kept ground its committed line stands on
    that ground plus the lift, at most the limit steep out of it: a line under it buries the pieces (`roadkit check`, "of its top under
    the land"), and its stations are raised there. After a new line or a place built beside a road, `patches`, then
    `python -m tools.newworld.world.place_ground hold`, and commit its file with the line.
-6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
+6. **Its ends.** Each end that meets a road of the other layers runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
 7. **Its wear.** Mud on the road is the kit's `earth`, never its `silt`, which tiles at 600 m and draws one flat colour on a road.
 
-A new route or a moved spine: build, `levels`, commit the line, then the world run. A route's done files hold a key of the code its build
-runs (`tools/newworld/roadkit_kit.py`), so a change there rebuilds only the routes that run the changed code. To look at roads before the world run, point `NW_ROADS_LAID` at a copy
+A new route or a moved spine: build it in a folder of the lane's own (`roadkit sites` and `build` with `--only <id>`), `levels`, commit the line, then
+the road's edit. A change of the kit's code reaches the routes an edit names. To look at a road before its edit, point `NW_ROADS_LAID` at a copy
 of the layer the world file holds: `look --world` draws the difference.
 
 ## The verge

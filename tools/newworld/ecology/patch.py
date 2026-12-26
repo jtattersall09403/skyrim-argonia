@@ -419,11 +419,11 @@ PREFIX = PLUGIN.parent / "ecology-prefix"   # the state after the rows before th
 
 
 def prefix_key_of() -> str | None:
-    """The key of everything the rows before the first foes row read: the ecology-patch stage's reads (rebuild.py),
+    """The key of everything the rows before the first foes row read: the ecology-patch stage's reads (worldfile.py),
     less the rows file (the rows themselves go into the key) and what only the foes rows read (waylay.py, spacing.py,
     newworld/sources/encounter_spacing.json): a foes row comes after every other row, so they never read it. None when the stage's reads cannot be read (no cache then)."""
     try:
-        from tools.newworld import rebuild as RB
+        from tools.newworld import worldfile as RB
         tree = RB.Tree()
         stage = next(s for s in tree.stages if s.name == "ecology-patch")
         skip = {f"src:{RB.ECOLOGY_PATCHES}", "src:newworld/sources/encounter_spacing.json", "checks",
@@ -449,19 +449,6 @@ def prefix_store(key: str, state: dict) -> None:
     tmp = PREFIX / f"{key}.tmp"
     tmp.write_bytes(gzip.compress(json.dumps(state).encode(), 3))
     tmp.rename(PREFIX / f"{key}.json.gz")
-
-
-def count() -> dict:
-    """What a run would redo: every row, or, when the prefix cache holds the state its rows before the first foes
-    row leave, only the rows from there on."""
-    pats = rows()
-    first = next((i for i, r in enumerate(pats) if r["op"] == "foes"), len(pats))
-    k = prefix_key_of()
-    land = any(r["op"] in ("landing", "swarm") for r in pats)
-    key = k and hashlib.sha256(json.dumps([k, pats[:first], land], sort_keys=True).encode()).hexdigest()[:20]
-    hit = bool(key) and (PREFIX / f"{key}.json.gz").exists()
-    return {"redo": len(pats) - first if hit else len(pats), "of": len(pats), "unit": "rows",
-            "why": f"rows 1-{first} from the prefix cache, the foes rows run" if hit else "no prefix cache for these rows; each acts in the changed cells alone where the last run recorded its reads: window.py"}
 
 
 def behave(actors: dict) -> None:
@@ -623,7 +610,7 @@ def started(base: Path, old: dict, old_actors: list, cells: set):
         yield begin
 
 
-# the stage's reads that are one place's own (tools/newworld/rebuild.py): a change of only these is redone in a window
+# the stage's reads that are one place's own (tools/newworld/worldfile.py): a change of only these is redone in a window
 PLACE_READS = ("src:newworld/places/*/", "out:places/shards/*/")
 PLACE_FILES = ("arrival.json", "approaches.json", "paths.jsonl", "land.jsonl", "spaces/exterior/refs.jsonl")
 WAYS = ("arrival.json", "approaches.json", "paths.jsonl")   # a place's ways in: the approach rule and the quest legs
@@ -712,6 +699,11 @@ def window_of(out: Path, digests: dict, log=print, was_cells: dict | None = None
     - a way in (arrival, approaches, paths): reach_of the place.
     `places`: those, and every place whose own rules reach a cell of the window, which lay their share there again.
     None when anything else moved."""
+    from tools.newworld import edited
+    if (mine := edited.cells()) is not None and Path(out) == OUT and Path(out).exists():     # an edit lays its own cells and no other
+        reach = {p for p in digests if (Path(REPO) / "newworld/places" / p / "arrival.json").exists()
+                 and reach_of(p, digests[p].get("pts", [])) & mine}
+        return {"places": reach, "cells": set(mine)}
     changed = json.loads(os.environ.get("NW_STAGE_CHANGED", "null"))
     rec = Path(out).parent / "ecology-places.json" if Path(out) != OUT else PLUGIN.parent / "ecology-places.json"
     if not changed or not rec.exists() or not was_cells or not now_cells or not Path(out).exists():
@@ -952,7 +944,7 @@ def idle_rows(now: list[dict], was: list[dict], tally: list[dict]) -> list[dict]
 
 
 def lane(scratch: Path, log=print, removes: bool = False) -> int:
-    """The patch stage and every check it runs (rebuild.py's ecology-patch: the patch, the placer's, the harvest's,
+    """The patch stage and every check it runs (worldfile.py's ecology-patch: the patch, the placer's, the harvest's,
     the roster's), on this tree's rows, into a scratch plugin folder beside main's (each other entry a link to it), so
     a lane proves its rows pass the stage before they land; main's game files are untouched."""
     from tools.newworld.ecology import harvest, place, roster_check
@@ -1004,7 +996,7 @@ def lane(scratch: Path, log=print, removes: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
-    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane", "count"))
+    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane"))
     ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
     ap.add_argument("--removes", action="store_true", help="lane: the change is new remove rows alone, just before the "
                     "foes rows: check main's standing output less those rows, laying nothing")
@@ -1013,9 +1005,6 @@ def main(argv: list[str] | None = None) -> int:
         return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"), removes=a.removes)
     if a.step == "adopt":
         adopt()
-        return 0
-    if a.step == "count":      # rebuild.py's counter: the rows a run would run
-        print(json.dumps(count()))
         return 0
     if a.step == "plan":
         pats = rows()

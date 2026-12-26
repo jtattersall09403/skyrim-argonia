@@ -10,7 +10,7 @@ from pathlib import Path
 
 from tools.navmesh import stitch
 from tools.newworld import atmosphere, idspace as I
-from tools.newworld import rebuild as R
+from tools.newworld import worldfile as R
 from tools.newworld.place import edits as E
 from tools.newworld.place import place as P
 from tools.newworld.ecology import place as ECO

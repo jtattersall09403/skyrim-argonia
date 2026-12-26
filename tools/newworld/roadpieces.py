@@ -1603,20 +1603,6 @@ def road_hashes(refs: list[dict]) -> dict:
     return {k: v.hexdigest()[:16] for k, v in sorted(per.items())}
 
 
-def redo_count(out: Path = OUT) -> dict:
-    """{"redo", "of", "unit", "cells"}: the roads whose laid rows differ from the standing output's (laid again in
-    memory, about twenty seconds, and compared row for row), and the cells those rows stand in: what the stages after
-    this one must redo. A change of this tool's code that moves no road's rows redoes none."""
-    P, builders = tables()
-    refs, _ = lay(Ground(), P, builders)
-    now = road_hashes(refs)
-    was_rows = read_refs(out) if (out / "refs/roads").exists() else []
-    was = road_hashes(was_rows)
-    diff = sorted(k for k in set(now) | set(was) if now.get(k) != was.get(k))
-    cells = {tuple(r["cell"]) for r in refs + was_rows if r["road"] in set(diff)}
-    return {"redo": len(diff), "of": len(set(now) | set(was)), "unit": "roads", "cells": len(cells)}
-
-
 def read_refs(out: Path) -> list[dict]:
     return [json.loads(ln) for f in sorted((out / "refs/roads").glob("cy*.jsonl"))
             for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()]
@@ -1769,7 +1755,7 @@ def check(out: Path = OUT, kit: Path | None = None) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("plan", "run", "check", "count", "levels"))
+    ap.add_argument("cmd", choices=("plan", "run", "check", "levels"))
     ap.add_argument("--whole", action="store_true", help="lay every road, neither reading nor writing the store")
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--kit", type=Path, help="the kit roads' refs folder (default: <out>/refs/roadkit)")
@@ -1779,9 +1765,6 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "levels":
         print("roadpieces levels:", json.dumps(levels()))
-        return 0
-    if a.cmd == "count":
-        print(json.dumps(redo_count(a.out)))
         return 0
     if a.cmd == "check":
         return check(a.out, a.kit)

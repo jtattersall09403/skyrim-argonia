@@ -1,17 +1,20 @@
 ---
 name: world-creatures
-description: The new world's creatures, hostile people and critters changed by rows over the fixed base - one kind swapped or removed, cells placed again, the countryside's calm animals, wild life round built places, insects' landings and swarms, encounters along the ways at their spacing, how a creature behaves and the name it shows. Use when a creature or an encounter of the open world is added, moved, removed, renamed or reported wrong; world-build runs the stage.
+description: The new world's creatures, hostile people and critters changed by edits over the fixed base - one kind swapped or removed, the creatures of named cells laid by today's rules, the countryside's calm animals, wild life round built places, insects' landings and swarms, encounters along the ways at their spacing, how a creature behaves and the name it shows. Use when a creature or an encounter of the open world is added, moved, removed, renamed or reported wrong; world-build holds the edit command.
 ---
 
 # The world's creatures
 
-One of the patches over the fixed base that [world-build](../world-build/SKILL.md) runs (its sections 1, 2 and 5 hold here). The design and its
+Each change here is an edit of the built world ([world-build](../world-build/SKILL.md)). The design and its
 numbers are [ecology](../../../docs/design/ecology.md). A place's own people, animals and critters are its own files' (`place-npcs`,
 `place-grounds`).
 
-The creatures change only by a row of `newworld/sources/ecology_patches.jsonl`, laid by the `ecology-patch` stage
-(`tools/newworld/ecology/patch.py`) from the base (`out/newworld/plugin/placed/ecology`) into `out/newworld/plugin/ecology`, which
-everything after it reads. With no rows the patched ecology is the base byte for byte.
+The creatures change by a row of `newworld/sources/ecology_patches.jsonl` and an edit over the cells it means:
+
+    tools/newworld/edit.sh creatures --why "..." --cells <cells> | --place <id>
+
+The tool (`tools/newworld/ecology/patch.py`) lays those cells' creatures from the base and the rows, into `out/newworld/plugin/ecology`. Every other
+cell's creatures stay as they are, whatever a rule, a roster or a row would now make of them.
 
 ## The rows
 
@@ -21,7 +24,7 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 |---|---|---|---|
 | `swap` | `from`, `to` | every creature of one record made another in place: position, rotation, identity and form id kept, the band actor copied with the new record's own toughness | `patch.py` |
 | `remove` | `base` | every creature of one record, or every critter spawner of one base with its landing markers, taken out with nothing in its place | `patch.py` |
-| `replace` | `cells` | those cells placed again by the placer's rules (the cells a place change touched); every earlier row is then applied again inside them, and outside them may only add what was not there | `patch.py` |
+| `replace` | `cells` | those cells laid by the placer's rules of today (the cells a change of a place touched); every earlier row is then applied again inside them, and outside them may only add what was not there | `patch.py` |
 | `relabel` | `kind`, `hostile`, optional `base` | every creature of that kind (of that one record only, with `base`) counted hostile or calm (How a creature behaves, below) | `patch.py` |
 | `thicken` | | the countryside's calm animals at the province's own density: each cell short of Skyrim's calm animals per cell of its like class, times its habitat's ratio, is given groups of its region's own calm kinds; every creature is kept, clear of roads and places; every calm kind a region's plan gives is placed there at least once | `thicken.py` |
 | `unhide` | | every calm walking kind stands where a walker sees it, on open ground of its habitat lower than itself, by its bindings row's measured `stands`; `thicken` keeps the same rule. Both measure cover by the grass's median blade, never its tallest | `seen.py` |
@@ -38,14 +41,12 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 2. A new `remove` row stands after every row that shares animals out and just before the first `foes` row: earlier than a sharing row it moves
    the animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
 3. A `foes` row stands last, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
-   stage's prefix cache serves every row before it and a change of the foes reruns their rows alone.
+   rows before it are worked out once and served from their cache.
 
-**What a run lays again.** Only the cells whose own reads changed since the last run (`tools/newworld/ecology/window.py`, which
-records them in `out/newworld/ecology-cells.json`): the heights, slope or habitat of the cell, its plants, a travel landing in it, a
-new `remove` row's cells, the cells near a built piece, person or critter spawner of a place that moved, and the reach of a place's ways
-in where those changed. A pot, a lamp or a plant moved in a place's dressing lays nothing. Every other line stays to the byte, and the
-rules count what stands there. A change of a rule's code, a roster, a rate or any other row reaches every cell: make it with the
-other changes of its kind, in one run. A new read of the stage is given its cells in `window.take`, or it lays the whole world.
+**The cells to name.** A `swap`, `remove` or `replace` row: the cells it names, or every cell that holds the record where it names none. A place's change
+(its ways in, its walks, its own ground, a person or a critter spawner of its own): `--place <id>`, with the cells 1 round it where its ways
+run out. A rule or a rate (`thicken`, `foes`, a roster): the region or the ways he asked to have changed. A pot, a lamp or a plant moved in
+a place's dressing asks for nothing.
 
 **A place newly held** (its row in `newworld/sources/terrain_held.json`) takes nothing out by itself. Its `remove` rows do, one a record, each
 with its `base` and exactly the cells it stands in:
@@ -83,20 +84,19 @@ aggression, confidence, assistance, ring, factions and packages and changes none
 ## The name it shows
 
 A creature's shown name is one row: `shown_name` (and `shown_replaces`, the author's word it replaces) on the kind in
-`newworld/sources/ecology/bindings.json`. The `ecology-patch` stage writes it on the kind's band copies (the base's actors are never
-placed again, so a rename reaches them only there), the places writer on the world file's records, and the loot check reads the same
+`newworld/sources/ecology/bindings.json`. A `creatures` edit over the cells that hold the kind writes it on the kind's band copies, the places writer on the world file's records, and the loot check reads the same
 row: a renamed kind's copies must carry that name and fail with the author's. A lane that renames a kind runs
-`pytest tools/tests/test_newworld_ecology_loot.py` and the small world, whose esm stage runs the loot check, before it lands.
+`pytest tools/tests/test_newworld_ecology_loot.py` and `tools/newworld/edit.sh small`, whose world file runs the loot check, before it lands.
 
 ## Before it lands
 
 A count of what was laid proves nothing the checks hold (bands, caps, the prey gap, the roster).
 
 1. `python -m tools.newworld.ecology.patch plan` prints each row's count (swapped, removed; kept, added, removed per replaced
-   cell) without writing; the stage prints the same before it writes.
+   cell) without writing; the edit prints the same.
 2. A lane that changes a row, an op, a kind's name or a rule the ecology reads (a region's roster in
    `newworld/sources/ecology/regions/` among them) runs `python -m tools.newworld.ecology.patch lane` under
-   `tooling/job_guard.sh`: the stage and every check over its rows, into a scratch plugin folder beside main's, main's
+   `tooling/job_guard.sh`: the tool and every check over its rows, into a scratch plugin folder beside main's, main's
    game files untouched. It lands only on all PASS. New `remove` rows alone are proved with no lay by `lane --removes`: every check on main's standing output less those creatures,
    failing on any fault main's output has not already (about three minutes).
 3. A region's roster also names the soundscape's insects and birds, so the same lane runs
@@ -109,5 +109,5 @@ harvest or roster fault; a mod's creature on a vanilla race whose gait and voice
 list; a loot name unlike the bindings row's; a region or habitat under nine tenths of its density target; a region's kind, or a
 built place's country's, more than half hidden; a way short of its encounters; a look that is Unaggressive or a test actor; a built
 place with a hostile nearer its arrival than Skyrim's median, any approach actor, or any other wild creature on its carried
-ground. The `approach` row reads each built place's arrival, ways in, walks, own ground and own critters, so a place's change to
-those makes the stage stale.
+ground. The `approach` row reads each built place's arrival, ways in, walks, own ground and own critters: after a change to
+those, the place's cells are named in a `creatures` edit where the wild life round it should follow.

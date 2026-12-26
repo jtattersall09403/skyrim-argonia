@@ -58,7 +58,7 @@ the post and each arm are named activators with no script, built the same way as
 
 ## How it is built
 
-- The `signposts` stage (`rebuild.py`) runs after `edits`. It reads the road network (`road`, `road_node`,
+- The `signposts` layer (`tools/newworld/worldfile.py`) is laid after the single placed things, by a `signpost` edit. It reads the road network (`road`, `road_node`,
   `road_vertex`), the places (`place`, and the fitted ground of each drafted place in `place.json`) and the ground
   (`World` and `Roads` of `tools/newworld/place/place.py`). It writes `out/newworld/plugin/refs/signs/` as a
   producer of its own: shards `cy<+NNN>.jsonl`, `bases.json` (one named post record per junction, one named arm

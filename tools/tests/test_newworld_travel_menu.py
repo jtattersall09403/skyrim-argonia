@@ -70,7 +70,7 @@ def test_the_unlock_test_power_is_given_beside_travel():
 
 
 def test_the_map_stage_regenerates_and_checks_the_pages():
-    from tools.newworld import rebuild
+    from tools.newworld import worldfile as rebuild
     st = next(s for s in rebuild.STAGES if s.name == "map")
     assert any("tools.newworld.travel_menu" in c and "generate" in c for c in st.cmds)
     assert any("tools.newworld.travel_menu" in c and "check" in c for c in st.checks)

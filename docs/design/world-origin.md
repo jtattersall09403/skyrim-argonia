@@ -41,15 +41,15 @@ file by a relabel step of the same kind: [worldspaces](worldspaces.md).
   remake writes nothing.
 - **A move re-records the stages it relabelled (the design; see Where it stands for the real run).** Regenerating is not a relabel. Floating-point arithmetic on
   absolute coordinates is not shift-exact, and on the small world a regeneration after a move scattered about 30% of
-  cells differently. So each stage whose outputs the move relabelled is re-recorded as current
-  (`rebuild.restamp_moved`), but only on the proof made in the same run. Its outputs must be its old outputs moved by
+  cells differently. So each step and built layer the move relabelled is recorded at its new numbers
+  (`worldfile.restamp_moved`, `built.write`), but only on the proof made in the same run. Its outputs must be its old outputs moved by
   exactly the offset, every changed input must be a moved store, the database or the origin, and every output the
   move left as it was must hold no world position. The record says `moved: {by, from_key, proof}`. Any failure
   refuses, names the first cause and re-records nothing. The base's pin is made again the same way
-  (`rebuild.py pin-base --moved-by`). The world file, its map data and the read-back are then written from the
+  (`edit.sh pin-base --moved-by`). The world file, its map data and the read-back are then written from the
   relabelled outputs.
-- **The navmesh is remade, not moved** (decided by the lead, 2026-11-29). A place's build remakes the world's navmesh
-  round the place and joins its own to it edge for edge, and that join needs the world's mesh to be the one the
+- **The navmesh is laid by a `mesh` edit over every cell, not moved** (decided by the lead, 2026-11-29). A place's walking mesh joins the world's
+  round the place: it joins its own to it edge for edge, and that join needs the world's mesh to be the one the
   navmesh tool makes at the moved numbers. A relabelled float32 vertex differs from it by one float32 step, and the
   seams no longer link. So after a move the `navmesh` stage runs again at the new origin. The navmesh tool computes
   in float32 from the absolute grid corner, so the remade mesh is the old one moved in almost every record but not

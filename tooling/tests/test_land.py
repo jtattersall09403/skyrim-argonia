@@ -128,7 +128,7 @@ def test_two_lanes_that_remade_the_digest_both_land(tmp_path):
         return "".join(f'{{"id": "{i}", "hooks": "{"+" * n}"}}\n' for i, n in (("a", a), ("x", 0), ("y", 0), ("z", 0), ("b", b)))
 
     for f, text in (("tools/__init__.py", ""), ("tools/newworld/__init__.py", ""), ("tools/newworld/story_digest.py", ""),
-                    ("tools/newworld/rebuild.py", "DB_SOURCES = []\n"), ("tools/newworld/refresh.py", STUB_DIGEST),
+                    ("tools/newworld/worldfile.py", "DB_SOURCES = []\n"), ("tools/newworld/refresh.py", STUB_DIGEST),
                     (".gitignore", "__pycache__/\n"), ("newworld/story/data/db/place.jsonl", rows(0, 0))):
         (main / f).parent.mkdir(parents=True, exist_ok=True)
         (main / f).write_text(text)

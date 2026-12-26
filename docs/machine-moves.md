@@ -6,7 +6,8 @@ We must lose nothing in such moves."
 
 ## The rule
 
-Nothing lives only on a machine. Anything a machine makes that the repo cannot rebuild in minutes is written to the
+Nothing lives only on a machine. What is built is never made again, so each built layer of the world goes to the bucket as it is recorded
+(`tools/newworld/built.py store`, the last step of every writing; `edit.sh fetch <layer>` brings it back). Anything a machine makes that the repo cannot rebuild in minutes is written to the
 private bucket by the job that makes it, when it is made. For the play machine that is: the saves (`saves-sync.ps1`
 to the saves bucket every 5 minutes and on a spot notice) and the mod archives (`stack.py` caches every archive it
 fetches in the bucket's `mods/`). Everything else on it (Steam's install, MO2's layout, Pandora's output, our
@@ -51,7 +52,7 @@ EBS snapshots exist. Incomplete multipart uploads and versioning cannot be liste
 on 2026-11-24, and five asset packs laid by hand in `~/games/skyrimse/newworld-assets`) have no stage record
 (`stack.py plan` lists them). The deploy runs, from a tree level with `origin/main`:
 `tooling/job_guard.sh run stage -- ~/.argonia/venv/bin/python infra/gpu-box/stack.py stage`, then
-`stack.py push`, then the rebuild stages the new mod list makes stale (`tools/newworld/rebuild.sh` decides). It
+`stack.py push`, then `tools/newworld/edit.sh write` for the records the new mod list reaches. It
 fetches each row from the bucket one at a time and unpacks it beside its staged copy: about 2.4 GB lands, with a
 peak of about 1 GB more per row, and it refuses to start under 10 GB free (`--reserve-gb`, never under 3). After
 the push the copies of those five rows under `newworld-assets` are duplicates and go, and the next tidy cuts the
@@ -288,7 +289,7 @@ scratch copy of the build, the origin moved by (-10, 164) cells; the same steps 
 | `tools.newworld.origin compare` of two world files (647,599 records) | 3.5 GB, 60 s |
 | `tools.places extract --ground` of two outposts, their `build` and `check` | 5.9 GB, 6 to 7 min |
 | `tools.navmesh build` over the whole province (remade after a move) | 1.6 GB, 32 min under load (about 17 alone) |
-| `rebuild.sh small` after a move (`navmesh`, `esm`, `readback` alone) | 4 min |
+| `edit.sh small` after a move | 4 min |
 
 `tools.places interiors helstrom check --all`, 2026-12-15: 7.53 GB, 24 min (952 s of processor) before; 1.41 GB,
 40 min under heavier load (1,004 s of processor) after; each room's output identical. One step held all of it: a
@@ -342,16 +343,16 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
 5. The lane check's test budget is seconds of a machine of its own: wall time counts at the share of a core one task
    gets (`land_gate.fair_share`), so load never turns a landing red.
 
-**How a world run waits.** It waits while a stage tool or another world run works in the main tree, and while a file its stages
+**How an edit of the world waits.** The writing of its files waits while another job writes the world in the main tree, and while a file its steps
 read is not `origin/main`'s (the main tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another
-lane's work, is no concern of it); then its preflight; then the admission grants it its largest stage's measured memory and the
+lane's work, is no concern of it); then its preflight; then the admission grants it its largest step's measured memory and the
 world alone, together, in turn by age. Memory and the world are one decision for every heavy job: a place build or check, a
 database build and the shared test's pass declare that they read the world, a studio's look daemon that it reads none, and none of
-them is admitted while a world run writes; a world run is not admitted while any reads, and no reader is admitted after an older
-world run that waits and fits for memory. The shared test's pass is admitted once for the world and its place builds and checks
-then queue for memory alone under its grant: a step of the pass goes past a waiting world run as soon as its memory fits, so a run
+them is admitted while an edit writes; an edit is not admitted while any reads, and no reader is admitted after an older
+edit that waits and fits for memory. The shared test's pass is admitted once for the world and its place builds and checks
+then queue for memory alone under its grant: a step of the pass goes past a waiting edit as soon as its memory fits, so an edit
 that waits for the pass waits only for the pass to end, and `heavy_lock status` says "queue cycle" only of a step that fits for
-memory and still waits. Admitted, the run checks once more that its files are `origin/main`'s and gives both back for another turn
+memory and still waits. Admitted, it checks once more that its files are `origin/main`'s and gives both back for another turn
 if not. Laying the installed mods (`stack.py stage`) is a writer too: it takes the world for writing itself, so it never runs while
 the shared test reads the laid plugins and models.
 

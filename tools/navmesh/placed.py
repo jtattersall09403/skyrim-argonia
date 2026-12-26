@@ -282,7 +282,8 @@ def row_code_key(legacy: bool = False) -> str | None:
     import hashlib
     if not legacy:
         from tools.newworld import codekey
-        return "defs1:" + codekey.defs_code(__name__, ("_part_job", "row_key"))
+        from tools.newworld import edited
+        return edited.kept_code("navmesh-rows", "defs1:" + codekey.defs_code(__name__, ("_part_job", "row_key")))
     from tools.navmesh.memo import legacy_bytes
     h = hashlib.sha256()
     for f in ROW_CODE:

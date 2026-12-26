@@ -11,7 +11,7 @@
     <None Include="vanilla_talk_accepted.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- every build writes the digest of the sources it compiled beside its output (sources.sha256): the same sources
-       compile to different bytes in another checkout, so tools/newworld/rebuild.py knows a build by this file -->
+       compile to different bytes in another checkout, so tools/newworld/worldfile.py knows a build by this file -->
   <Target Name="ArgoniaSourcesDigest" AfterTargets="Build">
     <ItemGroup>
       <ArgoniaSource Include="@(Compile);$(MSBuildProjectFullPath)" Exclude="$(BaseIntermediateOutputPath)**" />

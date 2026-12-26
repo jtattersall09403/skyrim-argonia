@@ -129,8 +129,8 @@ def probe(stage: str, a: np.ndarray, per_m: float = 1.0) -> None:
 
 def _reads():
     """The rebuild's view of this tree and its terrain stage: what the terrain reads is named once, in
-    tools/newworld/rebuild.py, and digested here by the same code."""
-    from tools.newworld import rebuild as R
+    tools/newworld/worldfile.py, and digested here by the same code."""
+    from tools.newworld import worldfile as R
     t = R.Tree(repo=f.REPO, out=f.OUT.parent, fresh=True)
     return t, t.by_name["terrain"].reads
 

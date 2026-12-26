@@ -1,50 +1,34 @@
-"""The new world's rebuild: one command for every stage from the scope to the read-back, each stage run only when
-what it reads has changed, each check run straight after the stage it judges. The recipe is the skill world-build.
+"""The new world's file: the table of every step that makes a part of it, and the writing of the file from what is built.
+The recipe is the skill world-build.
 
-    tools/newworld/rebuild.sh plan                  # the base fixed; the order, and which stages are stale (and why) or current
-    tools/newworld/rebuild.sh small                 # the stale stages on the small test world first: minutes (tools/newworld/small)
-    tools/newworld/rebuild.sh preflight             # everything checkable before the first long stage
-    tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run [--to STAGE] [--force STAGE ...]
-    tooling/job_guard.sh wait nw-rebuild
+    tools/newworld/edit.sh state                    # what is built, and what the files written out owe
+    tools/newworld/edit.sh <kind> --why ... ...     # change something built (tools/newworld/edit.py)
+    tooling/job_guard.sh run nw-write -- tools/newworld/edit.sh write     # the game's files from what is built
+    tooling/job_guard.sh wait nw-write
 
-How it decides. STAGES names, for each stage, what it reads and what it writes. The order is derived from that: a
-stage follows every stage that writes something it reads. A stage's key is the digest of everything it reads (file
-contents, the columns of a database table, the named fields of an upstream manifest) and of its commands and
-checks; its build key is the same without what its checks alone read. The key of its last green run is its stamp,
-`out/newworld/rebuild/<stage>.json`. A stage is current when its stamp holds today's key and its outputs exist and
-name the builds they stand on (`agree`); otherwise it is stale, and so is every stage after it until its own
-inputs prove unchanged once the stages before it have run.
+What has been built stays built, and a change is an edit (owner, 2026-12-26). STAGES names every step, what it reads and
+what it writes, and the order follows from that. The steps are of four kinds:
 
-The province's ground is a fixed base. The stages marked `base` (scope, regions, terrain, water, land, landcover,
-cells, paint) are never stale and never run: the plan shows them as `base`, holding their outputs to the identity in
-BASE_PIN (`broken` when one differs, and a run then refuses). Every later change of ground is a local patch: a
-place's own by its place build, the world's own by the `ground-patch` stage over the cells a patch reaches. Only the
-owner can ask for a new base: `run` with OVERRIDE runs the base stages as stages and pins what they made.
+- `base`: the province's ground, the world's first plants and creatures. Never run; held to the identity in BASE_PIN.
+- `built`: everything laid over them (hills, road cuts and pieces, plants, creatures, paint, mist, the walking mesh, the
+  small dressing). Held to its record (tools/newworld/built.py). No changed input, code or table makes one again: only an
+  edit runs its tool, over the cells or roads the edit names, and every other unit keeps its bytes.
+- the steps that write out what is stored: the tools, the database, the weather and item records, the map, the world file
+  with its borders and markers, the copy in the bucket. Each is written when something it reads differs from what it was
+  last written from (its key: the digest of all it reads), and is the same bytes where nothing did.
+- the checks: a check may fail a change; it never makes anything.
 
-The stamp is the record of one run. `running` (the build key) is written before the stage's commands start, so a
-run that was killed, or whose command was red, leaves a stage that is stale whatever its inputs then are; `built`
-replaces it when the commands are done, so only the checks are repeated while the build key holds; `key` is
-written when the checks are green. A stage the rebuild has no record of is current only on proof its own tool left
-beside its output: the key the tool stored there, recomputed by the tool from today's inputs (`proof`). The run
-that witnesses the proof runs the stage's checks and marks the stage `proved` on today's key: from then on it
-goes stale by everything the stage reads, as a stamped stage does.
+A built part that differs from its record refuses the writing. The stamp of a step written out is
+`out/newworld/rebuild/<step>.json`: `running` before its commands start, `built` when they are done, `key` when its checks
+are green, so a stopped writing goes on where it stopped (decision 0037). Steps run side by side while their measured peak
+memory fits (`gb`; two that share a `lock` never overlap); a red command or check stops the writing there.
 
-A stage tool that skips on a key of its own is told the run's build key (`NW_STAGE_KEY`) and folds it into its
-key (tools/newworld/keyed.py, world.sh): it skips only what it built for this very build key, and resumes by row or
-by cell when the same run is started again (decision 0037). A stage with no record is run without it, so its tool
-decides by its own key alone, as its proof would.
+A step may add to a tracked file it reads (`adds`: the esm step adds each new record's form id to
+`newworld/sources/world_formids.json`, and never changes one). That file is read again after the commands.
 
-How it runs. Stale stages start as soon as the stages they read from are done, side by side while their measured
-peak memory fits the machine (`gb`; two stages that share a `lock` never overlap). A stage's checks run in the same
-slot straight after its commands. A red command or check stops the run there: nothing new starts, the stages
-already running finish, and the check's own lines are printed. A run decides by content: the digest cache
-(`digests.json`, keyed on each file's inode, size and times) serves `plan` and `preflight` alone.
+The small test world (tools/newworld/small) runs these same tools, the built ones too, on a block of its own: a test.
 
-A stage may add to a tracked file it reads (`adds`: the esm stage adds each new record's form id to
-`newworld/sources/world_formids.json`, and never changes one). That file is read again after the commands, so the
-run that added is current, and the summary names the file: commit it by path.
-
-Out: `out/newworld/rebuild/` (stamps, `logs/<stage>.log`, `summary.json`, `run.pid`, `digests.json`); never git.
+Out: `out/newworld/rebuild/` (stamps, `logs/<step>.log`, `summary.json`, `run.pid`, `digests.json`); never git.
 """
 from __future__ import annotations
 
@@ -58,6 +42,7 @@ import os
 import queue
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -72,7 +57,7 @@ PLUGIN = "out/newworld/plugin"
 GAME = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data"
 STACK = Path(os.environ.get("ARGONIA_STACK") or Path.home() / ".argonia/stack")
 RESERVE_GB = 2.0      # memory left to the machine beside the stages' measured peaks
-DISK_GB = 4.0         # a whole rebuild rewrites about 2.3 GB under out/newworld (measured), old and new side by side
+DISK_GB = 4.0         # writing every file rewrites about 2.3 GB under out/newworld (measured), old and new side by side
 # the prose and people columns of `place`: no ground stage reads them, so an edit to them moves no ground
 PLACE_GROUND = ("db:place[-summary,-held_by,-status,-population,-danger_band_id,-importance,-statement_tier_id,"
                 "-culture_id,-read_sure,-siting]")
@@ -93,7 +78,7 @@ DOWNSTREAM_GROUPS = "lod,deploy,places"
 # rows of Community Shaders' files alone, which no stage of the world reads: such a row moves nothing here, its line
 # in the load order included
 SHADER_ROWS = ("cs-skylighting-include",)
-# the mod rows left out of what the other stages read of the laid stack: the one the rebuild itself stages
+# the mod rows left out of what the other stages read of the laid stack: the one the writing itself stages
 # (height-fog), and the shader rows
 OWN_ROWS = ("cs-height-fog", *SHADER_ROWS)
 
@@ -128,10 +113,8 @@ class Stage:
     lock: str | None = None
     alone: bool = False
     adds: tuple = ()        # those of its reads its own commands may add to: read again after them, so the run that added is current
-    base: bool = False      # the province's ground, the world's plants and creatures: a fixed base, pinned by identity (BASE_PIN), never regenerated
-    patch: bool = False     # laid over its output as it stands: `run --patch` runs it, its waits and what reads it, alone
-    redo: tuple = ()        # a command printing what a run would redo now, one JSON line {"redo", "of", "unit"}
-    grain: str = "whole"    # what a run redoes when no counter says: "whole" (the province) or the unit it keys on
+    base: bool = False      # the province's ground, the world's plants and creatures: a fixed base, held to its identity (BASE_PIN), never made again
+    built: bool = False     # a built layer: only an edit runs it (tools/newworld/edit.py), held to its record (built.py)
     check_code: tuple = ()  # the Python modules its checks run: each read by everything of ours it executes (`code:`)
     owns: bool | tuple = False   # its outputs are its alone (True: all of them; or the named ones): their digests are kept
                             # in its record, and an output another build rewrote (a lane's worktree that shares out/) makes it stale
@@ -160,11 +143,9 @@ PATCH_RELIEF_TEX = "out:newworld/plugin/patch/relief-tex/manifest.json"  # the r
 RELIEF_TEX_READS = (PATCH_RELIEF_TEX + "#cells,shards", "out:newworld/plugin/patch/relief-tex/cy*.bin")
 PATCH_LAND = "out:newworld/plugin/patch/land/manifest.json"  # the patched rows' record: the cells patched, the base's key
 # The province's ground is a fixed base (owner, 2026-11-22): the stages marked `base` are never run, and their outputs
-# are held to the identity recorded in BASE_PIN. Only the owner can ask for the base to be made again, with the
-# override below on `run`; every later change of ground is a local patch (a place's own ground in its place build,
-# the world's own in GROUND_PATCHES).
+# are held to the identity recorded in BASE_PIN; every later change of ground is an edit over it (a place's own ground in
+# its place build, the world's own a row of GROUND_PATCHES).
 BASE_PIN = "newworld/sources/ground_base.json"
-OVERRIDE = "--regenerate-the-provinces-ground-because-the-owner-asked"
 BASE_DIRS = ("out:newworld/plugin/land", "out:newworld/plugin/tex", "out:newworld/landcover", "out:newworld/plugin/placed/flora",
              "out:newworld/plugin/placed/ecology")
 ECOLOGY_PATCHES = "newworld/sources/ecology_patches.jsonl"   # the world's creatures' local patches
@@ -239,25 +220,8 @@ TELEPORTS_CLEAR = TELEPORTS + "#fn=tools.newworld.ecology.place:landings,held_ce
 # unchanged (the narrower one is then unchanged too), and is carried to the narrower name (Tree.carry).
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
             PLACE_CELLS: "out:places/shards/*/plan.json"}
-# reads named more narrowly on 2026-12-18 (ask:narrow-staleness): `rekey` moves a record made under the wider name
-WIDER = {"out:newworld/relief/read/done.json#content,off": "out:newworld/relief/read/done.json",
-         RELIEF_TEX_READS[0]: PATCH_RELIEF_TEX, RELIEF_TEX_READS[1]: PATCH_RELIEF_TEX,
-         "out:newworld/relief/manifest.json#content,enabled": "out:newworld/relief/manifest.json",
-         "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]": "db:place", PLACE_SPOT: PLACE_MAP,
-         "src:newworld/places/*/spaces/exterior/refs.jsonl#exists": "src:newworld/places/*/spaces/exterior/refs.jsonl",
-         "src:newworld/places/*/spaces/exterior/refs.jsonl#pos": "src:newworld/places/*/spaces/exterior/refs.jsonl",
-         "src:newworld/sources/travel/network.json": "src:newworld/sources/travel/**/*",
-         TELEPORTS_CLEAR: TELEPORTS,
-         DRESS_SEAT: ("src:tools/newworld/place/seat.py", "src:tools/newworld/place/audit.py"),
-         FLORA_SPOTS[0]: FLORA, FLORA_SPOTS[1]: FLORA,
-         "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos": ("src:newworld/places/*/spaces/exterior/refs.jsonl",
-                                                                         "src:newworld/places/*/spaces/exterior/refs.jsonl#pos")}
 
 
-def wider(k: str) -> tuple:
-    """The wider names a read of today was recorded under before (WIDER)."""
-    w = WIDER.get(k, ())
-    return (w,) if isinstance(w, str) else w
 DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
               PLACE_STATIONS, "src:tools/newworld/regions.py", *ORIGIN,
               "src:tools/newworld/tiles.py", "src:tools/newworld/stylesdb.py", "src:tools/newworld/wfcdb.py", "src:tools/places/stock/*.py",
@@ -400,7 +364,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, BUILT_PLACES[0], PLACE_KEEPOUT, *BUILT_PLACES[2:], "src:tools/newworld/teleports.py",
                  "src:newworld/sources/precision/creature_spots.json", "src:tools/newworld/world/units.py", RELIEF_CONTENT),
           gb=1.0, minutes=0.3),
-    Stage("relief-layer", "the relief layer: the hills over the fixed ground as kept (newworld/sources/relief/kept.json), laid "
+    Stage("relief-layer", built=True, what="the relief layer: the hills over the fixed ground as kept (newworld/sources/relief/kept.json), laid "
                           "again only in the reach of an unbuilt place or a road whose hill-shaping fields changed since "
                           "(tools/newworld/world/relief_local.py); its proofs: nothing moved outside that reach nor under a "
                           "built place, the engine's step",
@@ -417,13 +381,13 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/relief_local.py", "src:tools/newworld/world/relief_check.py"),
           writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
           gb=0.7, minutes=2.5),
-    Stage("road-levels", "the kit roads' beds: each route's committed level line (newworld/sources/roads/levels) cut "
+    Stage("road-levels", built=True, what="the kit roads' beds: each route's committed level line (newworld/sources/roads/levels) cut "
                          "into the ground as the kit cuts its roadbeds before it lays, a generated layer of patch rows "
                          "the ground-patch stage lays beside the hand patches (tools/newworld/roadkit.py patches)",
           cmds=((PY, "-m", "tools.newworld.roadkit", "patches"),),
           proof=(PY, "-m", "tools.newworld.roadkit", "current"),
           # the land read is the patched land less this layer as last laid (patch_dz): base, relief and hand patches
-          reads=(LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
+          reads=("src:tools/newworld/edited.py", LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
                  "src:newworld/sources/roads/levels/*.json", "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "src:newworld/sources/roads/ends.jsonl", "src:newworld/sources/roads/place_ground.jsonl",
                  "src:tools/newworld/world/place_ground.py", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
@@ -433,13 +397,13 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
           writes=(f"out:{ROAD_PATCHES[4:]}", RELIEF_READ),     # it derives the heights over the hills, the first to read them
           gb=0.8, minutes=0.5),
-    Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
+    Stage("ground-patch", built=True, what="the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
                           "in rows of their own beside the base's (tools/newworld/world/patches.py)",
           cmds=((PY, "-m", "tools.newworld.world.patches", "apply", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),
                 # ground moved under a place with no order stops the run here, before anything is seated on it
                 (PY, "-m", "tools.newworld.world.place_ground", "compare")),
           checks=((PY, "-m", "tools.newworld.world.patches", "check", "--plugin", PLUGIN, "--patches", GROUND_PATCHES, ROAD_PATCHES),),
-          reads=(LAND, f"src:{GROUND_PATCHES}", f"out:{ROAD_PATCHES[4:]}", "out:newworld/relief/manifest.json#content,enabled", "out:newworld/relief/delta.npy",
+          reads=("src:tools/newworld/edited.py", LAND, f"src:{GROUND_PATCHES}", f"out:{ROAD_PATCHES[4:]}", "out:newworld/relief/manifest.json#content,enabled", "out:newworld/relief/delta.npy",
                  "src:tools/newworld/world/place_ground.py", "src:newworld/sources/ground_ordered.jsonl", "src:tools/places/variant.py",
                  "src:tools/newworld/world/patches.py", "src:tools/newworld/world/land.py",
                  "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py",
@@ -451,7 +415,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("place", "trees, plants, rocks, cliffs and road dressing placed and seated, and the placement check: the world's plants' fixed base",
           cmds=((PY, "-m", "tools.newworld.keyed", "place", "run"),), proof=(PY, "-m", "tools.newworld.place", "current"),
           checks=((PY, "-m", "tools.newworld.place", "check"),),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
                  "out:newworld/research/flora_catalogue.json", "out:newworld/research/hollow_extra.json", LAID,
                  "src:tools/navmesh/esm.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/pose.py",
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py",
@@ -465,12 +429,11 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/plugin/placed/flora/manifest.json", "out:newworld/plugin/placed/flora/bases.json"),
           agree=(("out:newworld/plugin/placed/flora/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
           base=True, gb=3.4, minutes=3.5),
-    Stage("flora-patch", "the world's plants' local patches over their fixed base: each row of flora_patches.jsonl "
+    Stage("flora-patch", built=True, what="the world's plants' local patches over their fixed base: each row of flora_patches.jsonl "
                          "re-places its cells by today's rules, every other row the base's to the byte (tools/newworld/place/patch.py)",
           cmds=((PY, "-m", "tools.newworld.place", "patch", "apply"),),
           checks=((PY, "-m", "tools.newworld.place", "patch", "check"),),
-          redo=(PY, "-m", "tools.newworld.place", "patch", "count"), grain="cells",
-          reads=(PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{FLORA_PATCHES}", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
+          reads=("src:tools/newworld/edited.py", PLACED, "out:newworld/plugin/placed/flora/bases.json", f"src:{FLORA_PATCHES}", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "out:newworld/margin_cells.json",
                  "out:newworld/research/flora_catalogue.json", "out:newworld/research/hollow_extra.json", LAID,
                  "src:tools/navmesh/esm.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/pose.py",
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py",
@@ -484,11 +447,9 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/place/hollow.py",
                  "src:tools/newworld/place/texsets.py", IDSPACE_PLACE),
           writes=("out:newworld/plugin/patch/flora/manifest.json", "out:newworld/plugin/patch/flora/bases.json"),
-          patch=True, gb=1.0, minutes=0.2),
-    Stage("edits", "the edits of single placed things applied over the placement (nothing is placed again), the edited things judged",
+          gb=1.0, minutes=0.2),
+    Stage("edits", built=True, what="the edits of single placed things applied over the placement (nothing is placed again), the edited things judged",
           cmds=((PY, "-m", "tools.newworld.place", "edits", "apply", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),),
-          redo=(PY, "-m", "tools.newworld.place", "edits", "count", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),
-          grain="shard rows",
           checks=((PY, "-m", "tools.newworld.place", "edits", "check", "--edits", EDITS_FILE, "--placed", "out/newworld/plugin/patch/flora"),
                   (PY, "-m", "tools.newworld.world.roadclear", "refs", "--plugin", PLUGIN)),
           reads=(*ORIGIN, PATCHED, "out:newworld/plugin/patch/flora/bases.json", f"src:{EDITS_FILE}", LAID, "db:flora_base", "db:flora_family",
@@ -504,7 +465,7 @@ STAGES: tuple[Stage, ...] = (
                   "out:newworld/plugin/refs/flora/cy*.jsonl"),
           agree=(("out:newworld/plugin/refs/flora/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
           gb=0.8, minutes=0.2),
-    Stage("signposts", "a signpost at each road junction whose roads lead to two or more settlements, an arm named for each "
+    Stage("signposts", built=True, what="a signpost at each road junction whose roads lead to two or more settlements, an arm named for each "
                        "(docs/design/signposts.md), and its check: posts, arms' headings, names, nothing on a road, in "
                        "water or in a place",
           cmds=((PY, "-m", "tools.newworld.signposts", "run", "--out", PLUGIN),),
@@ -518,7 +479,7 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/plugin/refs/signs/manifest.json",),
           agree=(("out:newworld/plugin/refs/signs/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
           gb=1.0, minutes=0.3),
-    Stage("caches", "a hand-made reward on each landmark the relief made, tucked on its far flank with two of the cell's "
+    Stage("caches", built=True, what="a hand-made reward on each landmark the relief made, tucked on its far flank with two of the cell's "
                     "own boulders and a shrub (docs/design/landmark-rewards.md), and its check: every row laid, worth "
                     "within its band's tier, nothing Nordic, seated as Skyrim's are",
           cmds=((PY, "-m", "tools.newworld.caches", "run", "--out", PLUGIN),),
@@ -530,13 +491,12 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/place/place.py", "src:tools/places/stock/records.py", "src:tools/places/variant.py", "src:tools/argonia_world/esm.py", "src:tools/navmesh/placed.py",
                  "src:tools/navmesh/meshes.py", "src:tools/navmesh/esm.py", "src:tools/navmesh/bsa.py", LAID_MODELS),
           writes=("out:newworld/plugin/refs/caches/manifest.json",),
-          patch=True, gb=1.0, minutes=0.5),
-    Stage("road-pieces", "every road laid in pieces by its builder and class (docs/design/roads-by-builder.md): Skyrim's road "
+          gb=1.0, minutes=0.5),
+    Stage("road-pieces", built=True, what="every road laid in pieces by its builder and class (docs/design/roads-by-builder.md): Skyrim's road "
                          "meshes in the marsh-mud or ash skin on main roads, boardwalks, docks and plank bridges over water "
                          "and wet ground; and its check: every piece against the land's own triangles, every bridge on dry banks",
           cmds=((PY, "-m", "tools.newworld.roadpieces", "run", "--out", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.roadpieces", "check", "--out", PLUGIN),),
-          redo=(PY, "-m", "tools.newworld.roadpieces", "count", "--out", PLUGIN), grain="roads",
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
                  "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py",
@@ -547,16 +507,15 @@ STAGES: tuple[Stage, ...] = (
                  "out:newworld/plugin/patch/flora/manifest.json"),
           writes=("out:newworld/plugin/refs/roads/manifest.json", "out:newworld/plugin/refs/roads/clear.json"),
           agree=(("out:newworld/plugin/refs/roads/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
-          patch=True, gb=1.0, minutes=1.0),
-    Stage("road-kit", "the Imperial roads built by the Gideon city kit's own roadway (setts, kerbs, walls, Causeway and "
+          gb=1.0, minutes=1.0),
+    Stage("road-kit", built=True, what="the Imperial roads built by the Gideon city kit's own roadway (setts, kerbs, walls, Causeway and "
                       "Viaduct spans) on our land, one route at a time and resumable, worn by distance from the nearest "
                       "living Imperial place (tools/newworld/roadkit.py); and its check: every carriageway against the land",
           cmds=((PY, "-m", "tools.newworld.roadkit", "sites", "--out", "out/newworld/roadkit"),
                 (PY, "-m", "tools.newworld.roadkit", "build", "out/newworld/roadkit"),
                 (PY, "-m", "tools.newworld.roadkit", "lay", "out/newworld/roadkit", "--out", PLUGIN)),
           checks=((PY, "-m", "tools.newworld.roadkit", "check", "out/newworld/roadkit", "--out", PLUGIN),),
-          redo=(PY, "-m", "tools.newworld.roadkit", "count", "--out", "out/newworld/roadkit"), grain="routes",
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
                  "src:newworld/sources/roads/levels/*.json",
                  "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/world/place_ground.py", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
@@ -566,13 +525,13 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/navmesh/bsa.py", "src:tools/navmesh/params.py"),
           writes=("out:newworld/plugin/refs/roadkit/manifest.json",),
           agree=(("out:newworld/plugin/refs/roadkit/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
-          patch=True, gb=1.0, minutes=13.0),
-    Stage("road-verge", "the kit roads' edges dressed along their length with held ground cover of the world's flora "
+          gb=1.0, minutes=13.0),
+    Stage("road-verge", built=True, what="the kit roads' edges dressed along their length with held ground cover of the world's flora "
                         "set, wetter where the land is wet (tools/newworld/roadkit.py verge); and its check: each "
                         "route's edge outside the places bare no more than the seams tool allows",
           cmds=((PY, "-m", "tools.newworld.roadkit", "verge", "--out", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.roadkit", "vcheck", "--out", PLUGIN),),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/flora/bases.json",
                  f"out:{ROAD_PATCHES[4:]}",
@@ -582,14 +541,14 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
           writes=("out:newworld/plugin/refs/roadverge/manifest.json",),
           agree=(("out:newworld/plugin/refs/roadverge/manifest.json#build_id", "out:newworld/terrain/build.json#id", "eq"),),
-          patch=True, gb=1.0, minutes=5.0),
+          gb=1.0, minutes=5.0),
     Stage("paint", "the ground paint, and its check on the engine's view: layers, seams, overbright, edges, roads, swathes, grass height",
           cmds=((PY, "-m", "tools.newworld.keyed", "paint", "--out", PLUGIN),),
           proof=(PY, "-m", "tools.newworld.proofs", "paint", "--plugin", PLUGIN),
           checks=((PY, "-m", "tools.newworld.world.texcheck", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.world.grasscheck"),
                   (PY, "-m", "tools.newworld.dressing.ground_colour")),
-          reads=(LAND, LANDCOVER, "db:habitat", "db:region", "db:road", "src:tools/newworld/world/texture.py",
+          reads=("src:tools/newworld/edited.py", LAND, LANDCOVER, "db:habitat", "db:region", "db:road", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
                  *ORIGIN),
           check_reads=("src:tools/newworld/world/texcheck.py", "src:tools/newworld/world/grasscheck.py", "src:tools/argonia_world/esm.py",
@@ -600,23 +559,22 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/plugin/tex/manifest.json", "out:newworld/plugin/tex/materials.json"),
           agree=(("out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=EARLY_CHECKS, gb=5.6, minutes=21.0, base=True),
-    Stage("relief-paint", "the ground paint over the new hills: each cell the relief layer changes painted again by the "
+    Stage("relief-paint", built=True, what="the ground paint over the new hills: each cell the relief layer changes painted again by the "
                           "base's own painter on the relief's slope and habitat, in rows of their own beside the base's "
                           "(tools/newworld/world/relief_paint.py); empty while the relief is off",
           cmds=((PY, "-m", "tools.newworld.world.relief_paint", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.world.relief_paint", "check", "--plugin", PLUGIN),),
-          reads=(LAND, LANDCOVER, PATCH_LAND, RELIEF_CONTENT, "out:newworld/plugin/tex/manifest.json#key",
+          reads=("src:tools/newworld/edited.py", LAND, LANDCOVER, PATCH_LAND, RELIEF_CONTENT, "out:newworld/plugin/tex/manifest.json#key",
                  "out:newworld/plugin/tex/materials.json", "src:tools/newworld/world/relief_paint.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/landcover.py", "src:tools/newworld/frame.py"),
           writes=(PATCH_RELIEF_TEX, RELIEF_TEX_READS[1]),
           gb=5.6, minutes=17.0),
-    Stage("road-paint", "the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge and no grass on the triangles its walked corridor touches, "
+    Stage("road-paint", built=True, what="the road paint patch over the fixed base: a road keeps its grassless paint to the water's edge and no grass on the triangles its walked corridor touches, "
                         "only the quadrants it reaches, rewritten in rows of their own beside the base's (tools/newworld/world/roadpatch.py)",
           cmds=((PY, "-m", "tools.newworld.world.roadpatch", "apply", "--plugin", PLUGIN),),
           checks=((PY, "-m", "tools.newworld.world.roadpatch", "check", "--plugin", PLUGIN),),
-          redo=(PY, "-m", "tools.newworld.world.roadpatch", "count", "--plugin", PLUGIN), grain="rows of cells",
-          reads=(LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
+          reads=("src:tools/newworld/edited.py", LAND, LANDCOVER, "out:newworld/plugin/tex/manifest.json#key", "out:newworld/plugin/tex/materials.json",
                  "src:tools/newworld/world/roadpatch.py", "src:tools/newworld/world/groundmosaic.py", "src:tools/newworld/world/roadpaint.py", "src:tools/newworld/world/texture.py",
                  "src:tools/newworld/world/texcheck.py", "src:tools/newworld/landcover.py", "src:tools/newworld/terrain.py",
                  "src:tools/newworld/frame.py", "src:tools/newworld/world/relief_paint.py", "src:tools/newworld/codekey.py",
@@ -626,10 +584,10 @@ STAGES: tuple[Stage, ...] = (
           writes=(PATCH_TEX,),
           agree=((PATCH_TEX + "#base_key", "out:newworld/plugin/tex/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.2),
-    Stage("mist", "the low mist over marsh, swamp and pond, and the sea's wave markers on its waterline",
+    Stage("mist", built=True, what="the low mist over marsh, swamp and pond, and the sea's wave markers on its waterline",
           cmds=((PY, "-m", "tools.newworld.world.mist", "--out", PLUGIN),
                 (PY, "-m", "tools.newworld.world.shore_sound", "--out", PLUGIN)),
-          reads=(*ORIGIN, LAND, LANDCOVER, CELLS, "out:newworld/plugin/refs/flora/counts.json", BUILD, "db:region_atmosphere", "db:atmosphere_class",
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, LANDCOVER, CELLS, "out:newworld/plugin/refs/flora/counts.json", BUILD, "db:region_atmosphere", "db:atmosphere_class",
                  "src:newworld/sources/atmosphere/classes.json", "src:tools/newworld/world/mist.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/atmosphere.py", "src:tools/newworld/world/shore_sound.py", DBPY),
           writes=("out:newworld/plugin/refs/mist/manifest.json", "out:newworld/plugin/refs/shore/manifest.json"),
@@ -647,18 +605,17 @@ STAGES: tuple[Stage, ...] = (
     Stage("height-fog", "Community Shaders' height fog: a settings file per weather in the mod row, staged",
           cmds=((PY, "-m", "tools.newworld.atmosphere_cs", "write", "--plugin", PLUGIN),
                 ("python3", "infra/gpu-box/stack.py", "stage")),
-          reads=("out:newworld/plugin/atmosphere.json", LAND, LANDCOVER, BUILD, "db:region_atmosphere",
+          reads=("src:tools/newworld/edited.py", "out:newworld/plugin/atmosphere.json", LAND, LANDCOVER, BUILD, "db:region_atmosphere",
                  "src:tools/newworld/atmosphere_cs.py", "src:tools/newworld/atmosphere.py", "src:tools/newworld/looks.py",
                  "src:tools/newworld/world/mist.py", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "src:tools/places/variant.py"),
           writes=("src:mods/dependencies.json",),
           gb=1.5, minutes=1.0, lock="stack"),
-    Stage("navmesh", "the navmesh of every land cell round the placed objects, its seams and paths checked",
+    Stage("navmesh", built=True, what="the navmesh of every land cell round the placed objects, its seams and paths checked",
           cmds=(NAVMESH_SAMPLE, (PY, "-m", "tools.navmesh", "build", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh")),
           checks=((PY, "-m", "tools.newworld.world.navobjects", "--plugin", PLUGIN),),
           proof=(PY, "-m", "tools.navmesh", "current", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"),
-          redo=(PY, "-m", "tools.navmesh", "count", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"), grain="placed cell rows",
-          reads=(LAND, PATCH_LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
+          reads=("src:tools/newworld/edited.py", LAND, PATCH_LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/plugin/refs/roads/manifest.json", "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/roadverge/manifest.json", "out:newworld/margin_cells.json", "out:newworld/scope_cells.json", "db:road", "db:road_vertex", LAID_MODELS,
                  PLACE_SPOT, "src:tools/navmesh/ArgoniaNav/**/*.cs", "src:tools/navmesh/*.py",
                  "src:tools/newworld/world/units.py"),
@@ -672,7 +629,7 @@ STAGES: tuple[Stage, ...] = (
                 (PY, "-m", "tools.newworld.travel_menu", "generate", "--plugin", PLUGIN)),
           checks=((PY, "-m", "tools.newworld.teleports", "check", "--plugin", PLUGIN),
                   (PY, "-m", "tools.newworld.travel_menu", "check", "--plugin", PLUGIN)),
-          reads=(*ORIGIN, LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/scope_cells.json", "out:newworld/margin_cells.json", PLACE_MAP, "db:place_kind", "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos",
                  BUILT_PLACES[0], *BUILT_PLACES[2:],
                  "src:tools/newworld/world/lod_models.json", LAID,
@@ -691,7 +648,7 @@ STAGES: tuple[Stage, ...] = (
           cmds=((PY, "-m", "tools.newworld.ecology.place", "run", "--out", PLUGIN),
                 (PY, "-m", "tools.newworld.ecology.harvest", "run", "--out", PLUGIN),
                 (PY, "-m", "tools.newworld.ecology.patch", "adopt")),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/thicken.py", "src:tools/newworld/ecology/foes.py", "src:tools/newworld/ecology/looks.py", "src:tools/newworld/ecology/people.py", "src:newworld/sources/ecology/skyrim_roads.json", "src:tools/newworld/ecology/seen.py", "src:tools/newworld/ecology/grass.py", "src:newworld/sources/ecology/grass_heights.json", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR, "src:tools/newworld/ecology/patch.py",
@@ -700,7 +657,7 @@ STAGES: tuple[Stage, ...] = (
                   "out:newworld/plugin/placed/ecology/harvest/manifest.json", "out:newworld/plugin/placed/ecology/harvest/records.json"),
           agree=(("out:newworld/plugin/placed/ecology/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
           after=("navmesh",), base=True, gb=1.0, minutes=0.5),
-    Stage("ecology-patch", "the world's creatures' local patches over their fixed base: each row of ecology_patches.jsonl "
+    Stage("ecology-patch", built=True, what="the world's creatures' local patches over their fixed base: each row of ecology_patches.jsonl "
                            "swaps a record, removes one, re-places named cells, sets landing markers or lays the calm "
                            "life round built places' ways in; every other row the base's to the byte "
                            "(tools/newworld/ecology/patch.py); checked",
@@ -710,7 +667,7 @@ STAGES: tuple[Stage, ...] = (
                   (PY, "-m", "tools.newworld.ecology.harvest", "check", "--out", PLUGIN),
                   (PY, "-m", "tools.newworld.ecology.roster_check"),
                   (PY, "-m", "tools.newworld.ecology.anim_audit", "--actors", PLUGIN + "/ecology/actors.json", "--esm", "")),
-          reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", *FLORA_SPOTS, TELEPORTS_CLEAR,
+          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", *FLORA_SPOTS, TELEPORTS_CLEAR,
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/thicken.py", "src:tools/newworld/ecology/foes.py", "src:tools/newworld/ecology/waylay.py", "src:tools/newworld/ecology/spacing.py", "src:newworld/sources/encounter_spacing.json", "src:tools/newworld/ecology/looks.py", "src:tools/newworld/ecology/people.py", "src:newworld/sources/ecology/skyrim_roads.json", "src:tools/newworld/ecology/seen.py", "src:tools/newworld/ecology/grass.py", "src:newworld/sources/ecology/grass_heights.json", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR,
@@ -720,9 +677,8 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json", "out:newworld/ecology-fids.json",
                   "out:newworld/plugin/ecology/check.json", "out:newworld/plugin/ecology/harvest/manifest.json",
                   "out:newworld/plugin/ecology/harvest/records.json", "out:newworld/plugin/ecology/harvest/check.json"),
-          redo=(PY, "-m", "tools.newworld.ecology.patch", "count"), grain="rows",
-          patch=True, gb=1.0, minutes=0.5),
-    Stage("dressing", "the small signature things of each region (two kinds no neighbour has), by Skyrim's rate per sort; checked",
+          gb=1.0, minutes=0.5),
+    Stage("dressing", built=True, what="the small signature things of each region (two kinds no neighbour has), by Skyrim's rate per sort; checked",
           cmds=((PY, "-m", "tools.newworld.dressing.place", "run"),),
           checks=((PY, "-m", "tools.newworld.dressing.place", "check"),),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, TELEPORTS_CLEAR,
@@ -782,10 +738,10 @@ STAGES: tuple[Stage, ...] = (
           reads=(ESM, "out:newworld/plugin/worldspaces.json", LAND, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs",
                  "src:tools/newworld/worldspaces.py", "src:tools/newworld/world/mapdata.py"),
           check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm", f"ext:{STACK}/MO2/profiles/NewWorld/modlist.txt"),
-          adds=(ESM,), writes=(ESM,), after=("tools",), gb=1.2, minutes=1.0, lock="dotnet", patch=True),   # 1.16 GB, 2.8 s: the overlay read over a file the esm stage gave its borders (2026-12-18)
+          adds=(ESM,), writes=(ESM,), after=("tools",), gb=1.2, minutes=1.0, lock="dotnet"),   # 1.16 GB, 2.8 s: the overlay read over a file the esm stage gave its borders (2026-12-18)
     Stage("markers", "the marker plugin laid after the world file (ArgoniaMapMarkers.esp, Spriggit YAML in "
                      "plugin/ArgoniaMapMarkers, NewWorldMarkers.cs) written again over the new world file: the markers it "
-                     "lacks or holds with another type, keyed on its sha256; after a rebuild that gave the file every "
+                     "lacks or holds with another type, keyed on its sha256; after a writing that gave the file every "
                      "marker it holds no record; round-tripped and checked with the world file (plugin.sh markers)",
           cmds=(("bash", "tools/ArgoniaPlugin/plugin.sh", "markers"),
                 # the settings page's major cities, pointed again at the markers this world file numbered
@@ -815,8 +771,9 @@ STAGES: tuple[Stage, ...] = (
                        "src:tools/newworld/ecology/landing_check.py"),
           gb=2.7, minutes=3.5, lock="dotnet"),
     Stage("upload", "the world file and its records to the bucket",
-          cmds=((PY, "-m", "tools.newworld.terrain_upload"), ("tools/newworld/world/world.sh", "upload")),
-          reads=(BUILD, ESM, "out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/check.txt",
+          cmds=((PY, "-m", "tools.newworld.terrain_upload"), ("tools/newworld/world/world.sh", "upload"),
+                (PY, "-m", "tools.newworld.built", "store")),      # every built layer as recorded: nothing here can be made again
+          reads=("src:tools/newworld/built.py", "src:tools/newworld/edited.py", "src:tools/navmesh/placed.py", "src:tools/navmesh/stitch.py", "src:newworld/sources/built_world.json", BUILD, ESM, "out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/check.txt",
                  "src:tools/newworld/terrain_upload.py", *ORIGIN),
           after=("readback",), gb=0.2, minutes=0.5),
 )
@@ -860,7 +817,6 @@ STAGES = tuple(s if s.check_code else
                for s in STAGES)
 
 # a read-back check keyed by its groups' code was keyed by verify's whole code before (rekey moves its record)
-WIDER.update({m: "code:" + VERIFY for s in STAGES for m in s.check_code if m.startswith("verifygroups:")})
 
 # every stage that reads the ground or the landcover after ground-patch reads the relief's heights too (relief_read.py),
 # so switching the relief makes it stale; the fixed base's stages never read it (their plants and creatures move only
@@ -877,7 +833,7 @@ STAGES = tuple(__import__("dataclasses").replace(s, reads=(*s.reads, "src:tools/
                              "road-levels", "road-pieces", "road-kit", "road-verge")
                and "src:tools/newworld/world/relief_read.py" not in s.reads else s for s in STAGES)
 
-# What a world rebuild leaves stale beyond this machine's out/newworld: (what, the stages that feed it, where its recipe is)
+# What a written world file leaves to be sent beyond this machine's out/newworld: (what, the stages that feed it, where its recipe is)
 DOWNSTREAM = (
     ("the LOD on the play machine (terrain, trees, objects, the map)", ("land", "paint", "ground-patch", "place", "edits", "map", "esm"),
      "the skill world-lod"),
@@ -918,24 +874,7 @@ def _fields_of(text: str, rows: bool, names: list[str]) -> str:
     return json.dumps(got, sort_keys=True)
 
 
-def edit_notes(rows: list[dict], plugin: Path, edits: Path, places: Path, file=None) -> None:
-    """With the edits stage to run: the edits of single placed things waiting in the source file, and what each
-    stage and each machine redoes for them (tools/newworld/place/edits.py)."""
-    state = {r["stage"]: r["state"] for r in rows}
-    if state.get("edits", "current") == "current":
-        return
-    if state.get("place") not in ("current", "proved"):
-        print("edits of placed things: the placement itself is made again first; every edit is then applied over the new one "
-              "(kept where its thing still stands, re-anchored where the same thing stands within a metre, reported otherwise)", file=file)
-        return
-    try:
-        from tools.newworld.place import edits as E
-        E.print_pending(E.pending(edits, plugin / "placed/flora", plugin / "refs/flora", places), file)
-    except (ImportError, OSError, ValueError, KeyError) as e:
-        print(f"edits of placed things: not read ({type(e).__name__}: {e})", file=file)
-
-
-# ---- the tree a rebuild works in --------------------------------------------------------------------------------
+# ---- the tree the world is written in --------------------------------------------------------------------------------
 
 @dataclass
 class Tree:
@@ -947,22 +886,8 @@ class Tree:
     py: str = field(default=None)
     stack: Path = field(default=None)
     fresh: bool = False       # digest by content, whatever the cache holds: a run and a tool's proof decide so
-    count: bool = False       # run the stale stages' counters (`Stage.redo`): the command line's plan and run do
-
-    def redo_of(self, s) -> str:
-        """What a run of a stale stage would redo: its counter's answer, else its grain."""
-        if not (self.count and s.redo):
-            return "the whole province" if s.grain == "whole" else f"only the {s.grain} whose inputs moved"
-        env = dict(os.environ, PYTHONPATH=str(self.repo))
-        try:
-            got = subprocess.run([self.py if c == PY else c for c in s.redo], cwd=self.repo, env=env, capture_output=True,
-                                 text=True, timeout=900)
-            d = json.loads(got.stdout.strip().splitlines()[-1])
-            return f"{d['redo']} of {d['of']} {d['unit']}" + (f" ({d['why']})" if d.get("why") else "")
-        except Exception as e:      # a counter that cannot answer says so; the run still goes by the stage's key
-            return f"not counted ({type(e).__name__}); grain: {s.grain}"
     pin_path: Path = field(default=None)
-    regenerate_base: bool = False   # the owner asked for the province's ground to be made again (OVERRIDE): base stages run
+    edit: object = None       # the edit in hand (tools/newworld/edit.py): the built layers it names are run
 
     def __post_init__(self):
         self.repo = Path(self.repo)
@@ -1356,10 +1281,10 @@ class Tree:
         if st.get("built"):
             return "stale", "its check was red or never finished at the last run"
         if not s.proof:
-            return "stale", "never run by the rebuild, and its output carries no proof of its inputs"
+            return "stale", "never written here, and its output carries no proof of its inputs"
         bad = self.disagreement(s) or self.unproven(s)
         if bad:
-            return "stale", f"never run by the rebuild; {bad}"
+            return "stale", f"never written here; {bad}"
         return "proved", "by its own record" + ("; its checks alone run" if s.checks else "")
 
 
@@ -1418,16 +1343,23 @@ def plan(tree: Tree, force: tuple = ()) -> list[dict]:
     tool's record (its checks alone run, and the run marks it); or `follows` a stale stage it reads from (it runs
     only if that stage changes what it reads)."""
     d, reads = deps(tree.stages), deps(tree.stages, waits=False)
-    rows, moved = [], set()
+    rows, moved, cache = [], set(), None
     writer = tree.state.exists() and not_the_writer(tree) is None
     for name in order(tree.stages):
         s = tree.by_name[name]
         if writer and any(r in NARROWED for r in s.reads + s.check_reads):
             tree.carry(s)       # the one writer keeps its records under the reads' names of today
-        if s.base and not tree.regenerate_base:
+        if s.base:
             bad = tree.base_fault(s)
             rows.append({"stage": name, "what": s.what, "after": d[name], "state": "broken" if bad else "base",
-                         "why": bad or "the province's ground: fixed base, never regenerated", "minutes": s.minutes, "gb": s.gb})
+                         "why": bad or "the province's ground: fixed base, never made again", "minutes": s.minutes, "gb": s.gb})
+            continue
+        if s.built:
+            from tools.newworld import built
+            cache = cache or built.Cache(tree.out / "newworld")
+            bad = built.fault(name, tree.out / "newworld", tree.repo, cache)
+            rows.append({"stage": name, "what": s.what, "after": d[name], "state": "broken" if bad else "built",
+                         "why": bad or "stays as built; changed only by an edit", "minutes": s.minutes, "gb": s.gb})
             continue
         state, why = tree.own_state(s)
         if name in force:
@@ -1438,9 +1370,9 @@ def plan(tree: Tree, force: tuple = ()) -> list[dict]:
         if state in ("stale", "follows"):
             moved.add(name)
         row = {"stage": name, "what": s.what, "after": d[name], "state": state, "why": why, "minutes": s.minutes, "gb": s.gb}
-        if state == "stale":
-            row["redo"] = tree.redo_of(s)
         rows.append(row)
+    if cache:
+        cache.save()
     tree.save_cache()
     return rows
 
@@ -1462,9 +1394,12 @@ def base_line(tree: Tree, rows: list[dict]) -> str | None:
     if not base:
         return None
     pin = tree.pin()
-    return (f"the province's ground: fixed base, never regenerated ({', '.join(base)}; pinned {pin.get('pinned_at', '?')}, "
-            f"terrain build {pin.get('terrain_build', '?')}). Every change of ground is a local patch; only the owner can "
-            f"ask for the base to be made again ({OVERRIDE}).")
+    return (f"the province's ground: fixed base, never made again ({', '.join(base)}; pinned {pin.get('pinned_at', '?')}, "
+            f"terrain build {pin.get('terrain_build', '?')}). Every change of ground is an edit over it.")
+
+
+# what a step's state is called where a person reads it
+WORDS = {"stale": "to write", "current": "written", "follows": "maybe", "proved": "written"}
 
 
 def print_plan(rows: list[dict], file=None, tree: Tree | None = None) -> None:
@@ -1478,18 +1413,16 @@ def print_plan(rows: list[dict], file=None, tree: Tree | None = None) -> None:
     st = [r for r in rows if r["state"] == "stale"]
     fo = [r for r in rows if r["state"] == "follows"]
     if st:
-        print(f"stale: {len(st)} of {len(rows)} (about {sum(r['minutes'] for r in st):.0f} min of stage time, largest peak "
+        print(f"to write: {len(st)} of {len(rows)} (about {sum(r['minutes'] for r in st):.0f} min of stage time, largest peak "
               f"{max(r['gb'] for r in st)} GB); {len(fo)} follow (up to {sum(r['minutes'] for r in fo):.0f} min more)", file=file)
     else:
-        print(f"stale: 0 of {len(rows)}: every stage is current" + (" or proved" if any(r["state"] == "proved" for r in rows) else ""), file=file)
+        print(f"to write: 0 of {len(rows)}: every file written holds what is built" + (" or proved" if any(r["state"] == "proved" for r in rows) else ""), file=file)
     for r in rows:
-        print(f"  {r['state']:<7} {r['stage']:<11} {r['why']}", file=file)
-        if r.get("redo"):
-            print(f"          {'':<11} redoes: {r['redo']}", file=file)
+        print(f"  {WORDS.get(r['state'], r['state']):<8} {r['stage']:<13} {r['why']}", file=file)
     broken = [r["stage"] for r in rows if r["state"] == "broken"]
     if broken:
-        print(f"BASE BROKEN: {', '.join(broken)}: the outputs on disk are not the pinned base. They are never rebuilt: "
-              f"restore them (from the bucket or a copy). A run refuses until they match.", file=file)
+        print(f"NOT AS BUILT: {', '.join(broken)}: what is on disk is not what was built, and no edit asked for it. It is never made "
+              f"again: put it back (tools/newworld/edit.sh undo for an open edit, else tools/newworld/edit.sh fetch). Nothing is written until it is.", file=file)
     for o in (owed_patches(tree) if tree is not None else []):
         print(f"  owed patch: {o}", file=file)
 
@@ -1499,8 +1432,8 @@ ID_PARTS = {"grid": "land", "refs/flora": "edits", "refs/mist": "mist", "refs/sh
 
 # ---- preflight ----------------------------------------------------------------------------------------------------
 
-BUSY = re.compile(r"python\S*\s+(-\S+\s+)*-m\s+tools\.(newworld\.(?!rebuild\s+(plan|preflight)|verify|map_page)|navmesh\s+build|places\s+(build|finalise|draft|seat|extract))"
-                  r"|tools[./]places[./]finalise|(^|[\s/])(world|rebuild)\.sh(\s|$)")
+BUSY = re.compile(r"python\S*\s+(-\S+\s+)*-m\s+tools\.(newworld\.(?!(worldfile|edit)\s+(state|preflight|settled|check)|built|verify|map_page)|navmesh\s+build|places\s+(build|finalise|draft|seat|extract))"
+                  r"|tools[./]places[./]finalise|(^|[\s/])(world\.sh|edit\.sh)\s+(?!state|preflight|settled|check)")
 
 
 def _git(repo: Path, *a: str, timeout: int = 40) -> subprocess.CompletedProcess:
@@ -1528,8 +1461,8 @@ def in_main_tree(proc: Path) -> bool:
 
 
 def ancestors(pid: int | None = None) -> set[int]:
-    """This process and every process above it: the shell that called it (`rebuild.sh preflight | tail`, whose
-    command line names rebuild.sh) is never another rebuild, whatever group it runs in."""
+    """This process and every process above it: the shell that called it (`edit.sh preflight | tail`, whose
+    command line names edit.sh) is never another writing, whatever group it runs in."""
     out, p = set(), pid or os.getpid()
     while p > 1 and p not in out:
         out.add(p)
@@ -1541,10 +1474,10 @@ def ancestors(pid: int | None = None) -> set[int]:
 
 
 def others_running() -> list[str]:
-    """Other writers of out/: a place build, a studio finalise, a stage tool or another rebuild, outside this
+    """Other writers of out/: a place build, a studio finalise, a stage tool or another writing, outside this
     process's own group. While this run holds the world lock alone there are none to wait for: every heavy job (a
     place build, check or finalise, the database's build) reads the world under that lock (tools/places/heavy_lock.py)
-    and another rebuild writes it under it, so one still running is waiting on the lock, and waiting for it would wait
+    and another writing writes it under it, so one still running is waiting on the lock, and waiting for it would wait
     for ever."""
     if WORLD_HELD[0]:
         return []
@@ -1601,7 +1534,7 @@ def own_copy(d: Path) -> bool:
 def missing_outputs(tree: Tree, rows: list[dict]) -> list[str]:
     """The build outputs a stage that runs (or its checks) reads that are not there and that no stage of this run
     makes: found in seconds, before any stage runs, and never as a red check at the end."""
-    runs = {r["stage"] for r in rows if r["state"] not in ("current", "base", "broken")}
+    runs = {r["stage"] for r in rows if r["state"] not in ("current", "base", "built", "broken")}
     made = {w.split("#")[0] for n in runs for w in tree.by_name[n].writes if w.startswith("out:")}
     out = []
     for n in sorted(runs):
@@ -1622,10 +1555,10 @@ def missing_outputs(tree: Tree, rows: list[dict]) -> list[str]:
 def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     """Everything checkable before the first long stage: (what, ok, detail) rows."""
     out: list[tuple[str, bool, str]] = []
-    stale = [tree.by_name[r["stage"]] for r in rows if r["state"] not in ("current", "base")]
+    stale = [tree.by_name[r["stage"]] for r in rows if r["state"] not in ("current", "base", "built")]
     broken = [r["stage"] for r in rows if r["state"] == "broken"]
-    out.append(("the province's ground is the pinned base (" + BASE_PIN + ")", not broken,
-                "not the pin: " + ", ".join(broken) if broken else ""))
+    out.append(("the ground is the pinned base (" + BASE_PIN + ") and every built layer is as built (tools/newworld/built.py)", not broken,
+                "not as built: " + ", ".join(broken) if broken else ""))
     # the tree: the one writer is the main tree, level with origin/main
     why = not_the_writer(tree)
     out.append(("this is the main tree, the one writer of out/ (a worktree only plans)", why is None, why or ""))
@@ -1637,7 +1570,7 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
         out.append(("every file the run reads is origin/main's", not stale_reads,
                     "" if not stale_reads else f"{len(stale_reads)} differ: {', '.join(stale_reads[:3])} (tooling/level_main.sh)"))
     busy = others_running()
-    out.append(("no other rebuild, place build, studio finalise or stage tool is running", not busy, "; ".join(busy[:3])))
+    out.append(("no other writing, place build, studio finalise or stage tool is running", not busy, "; ".join(busy[:3])))
     # inputs
     miss = [p for p in EXTERNAL if not (tree.out / p).exists()]
     out.append(("the map extraction's outputs are present", not miss, "missing out/" + ", out/".join(miss) if miss else ""))
@@ -1662,7 +1595,7 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
         from tools.newworld import small
         owed = small.unproven(tree, stale)
         out.append(("every stale stage's code is the code of its last green run on the small world", not owed,
-                    "; ".join(owed) + ": run tools/newworld/rebuild.sh small, mend what it finds, then this" if owed else ""))
+                    "; ".join(owed) + ": run tools/newworld/edit.sh small, mend what it finds, then this" if owed else ""))
     # form ids: none used twice, none in another allocator's range, on every output whose stage is current
     if "edits" in tree.by_name:
         from tools.newworld import idspace
@@ -1752,7 +1685,7 @@ def lanes_changing(repo: Path, sources: list[re.Pattern], fields: tuple[list, li
 def unsettled(tree: Tree) -> list[str]:
     """Why the world file may still change under a long job that reads it on another machine (the LOD, a place
     build): one line a reason, none when it is settled. Settled: this is the main tree, level with origin/main; no
-    rebuild runs; every stage but the upload is current; no lane's worktree holds a change to a source of the
+    writing runs; every step but the upload is current; no lane's worktree holds a change to a source of the
     world file."""
     out = []
     why = not_the_writer(tree)
@@ -1763,23 +1696,23 @@ def unsettled(tree: Tree) -> list[str]:
     else:
         behind = _git(tree.repo, "rev-list", "--count", "HEAD..origin/main").stdout.strip()
         if behind != "0":
-            out.append(f"the main tree is {behind} commits behind origin/main: bring it level, then tools/newworld/rebuild.sh plan")
+            out.append(f"the main tree is {behind} commits behind origin/main: bring it level, then tools/newworld/edit.sh state")
     pidf = tree.state / "run.pid"
     try:
         os.kill(int(pidf.read_text()), 0)
-        out.append("a rebuild is running: wait for it (tooling/job_guard.sh wait nw-rebuild)")
+        out.append("the world is being written: wait for it (tooling/job_guard.sh wait nw-write)")
     except (OSError, ValueError):
         pass
-    stale = [r["stage"] for r in plan(tree) if r["state"] not in ("current", "base") and r["stage"] != "upload"]
+    stale = [r["stage"] for r in plan(tree) if r["state"] not in ("current", "base", "built") and r["stage"] != "upload"]
     if stale:
-        out.append(f"the rebuild is owed for {', '.join(stale)}: tools/newworld/rebuild.sh plan, then run")
-    out += [f"lane {ln} changes what the world file is built from: land it and rebuild, or wait for it"
+        out.append(f"files are to be written: {', '.join(stale)}: tools/newworld/edit.sh state, then write")
+    out += [f"lane {ln} changes what the world file is built from: land it and make its edit, or wait for it"
             for ln in lanes_changing(tree.repo, world_sources(tree.stages), field_sources(tree.stages))]
     return out
 
 
 def settled_split(why: list[str]) -> tuple[list[str], list[str]]:
-    """The reasons that hold a long job (the main tree behind, a rebuild running or owed), and the open lanes, which
+    """The reasons that hold a long job (the main tree behind, a writing running or owed), and the open lanes, which
     are named but hold nothing: a job reads main as it stands, and a lane's later change is weighed when it lands."""
     lanes = [w for w in why if w.startswith("lane ")]
     return [w for w in why if not w.startswith("lane ")], lanes
@@ -1821,6 +1754,7 @@ class Run:
         self.running: dict[str, Stage] = {}
         self.q: queue.Queue = queue.Queue()
         self.red: str | None = None
+        self.procs: dict[str, subprocess.Popen] = {}    # what each step has running now
         self.lock = threading.Lock()
         self.peaks: dict[str, float] = {}   # each stage's largest command's peak resident set, GB
 
@@ -1836,6 +1770,9 @@ class Run:
         env.pop("NW_STAGE_KEY", None)
         env.pop("NW_CHECK_KEY", None)
         env.pop("NW_STAGE_CHANGED", None)
+        env.pop("NW_EDIT", None)
+        if self.tree.edit is not None and s.built:
+            env["NW_EDIT"] = str(self.tree.edit.file)       # the cells and roads the tool may work on (tools/newworld/edited.py)
         if changed is not None:     # the reads that moved since the stage's last green run: a tool may redo only their part
             env["NW_STAGE_CHANGED"] = json.dumps(changed)
         if stage_key:
@@ -1843,7 +1780,8 @@ class Run:
         if check_key:       # a check that keys its own parts (verify's groups) is told the build it judges
             env["NW_CHECK_KEY"] = check_key
         p = subprocess.Popen(argv, cwd=self.tree.repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                             errors="replace")
+                             errors="replace", start_new_session=True)
+        self.procs[s.name] = p
         tail: list[str] = []
         for ln in p.stdout:
             ln = ln.rstrip("\n")
@@ -1869,7 +1807,7 @@ class Run:
             key, bkey = tree.key_of(inputs), tree.build_key(s, inputs)
             st = tree.stamp(s)
             forced = s.name in self.forced
-            state, _ = ("stale", "") if forced else tree.own_state(s, inputs)
+            state, _ = ("stale", "") if forced or s.built and tree.edit is not None else tree.own_state(s, inputs)
             if state == "current":
                 res.update(result="skipped", line="its inputs are unchanged")
                 return
@@ -1900,6 +1838,8 @@ class Run:
                             hit = [ln for ln in tail if re.search(r"\bFAIL\b|Error|error:|Traceback", ln)][-8:] or tail[-5:]
                             res.update(result="red", failed="stage", line="\n".join(hit), rc=rc)
                             return
+                    if s.built and tree.edit is not None:    # everything outside the edit goes back as it was, before a check reads it
+                        self._say(s.name, tree.edit.settle(s.name))
                     if s.cmds and s.adds:        # what the commands added to is read as they left it
                         record_adds(tree, s, self._say)
                         inputs.update({spec: tree.digest(spec) for spec in s.adds})
@@ -1916,6 +1856,9 @@ class Run:
                         continue
                     passed.pop(name, None)
                     rc, tail = self._one(s, argv, log, check_key=bkey)
+                    if rc and s.built and tree.edit is not None and (stood := tree.edit.stood(argv, tail)):
+                        self._say(s.name, stood)          # every fault it names stood before this edit
+                        rc = 0
                     if rc:
                         reds.append([ln for ln in tail if re.search(r"\bFAIL\b|Error|error:|Traceback", ln)] or tail[-5:])
                     else:
@@ -1946,6 +1889,23 @@ class Run:
             res["seconds"] = round(time.time() - t0, 1)
             res["peak_gb"] = self.peaks.get(s.name)
             self.q.put(res)
+
+    def stop(self) -> None:
+        """End what this run itself has running, and wait for it: nothing of it writes after this."""
+        self.red = self.red or "stopped"
+        for p in self.procs.values():
+            if p.returncode is None:
+                try:
+                    os.killpg(p.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+        for name in list(self.running):
+            while True:
+                try:
+                    if self.q.get(timeout=30)["stage"] == name:
+                        break
+                except queue.Empty:
+                    break
 
     def _stops(self, res: dict) -> bool:
         return res.get("result") == "red" and not (self.past_checks and res.get("failed") == "check")
@@ -2018,7 +1978,7 @@ def place_stale(tree: Tree, place_id: str) -> list[str]:
 def summary(tree: Tree, rows: list[dict], done: dict[str, dict]) -> dict:
     ran = [n for n, r in done.items() if r["result"] == "green"]
     red = [n for n, r in done.items() if r["result"] == "red"]
-    skipped = [r["stage"] for r in rows if r["state"] in ("current", "base")] + [n for n, r in done.items() if r["result"] == "skipped"]
+    skipped = [r["stage"] for r in rows if r["state"] in ("current", "base", "built")] + [n for n, r in done.items() if r["result"] == "skipped"]
     proved = [n for n, r in done.items() if r["result"] == "proved"]
     checks_ok = sum(len(tree.by_name[n].checks) for n in ran + proved)
     tracked = _git(tree.repo, "status", "--short", "--", *tracked_writes(tree.stages)).stdout.splitlines()
@@ -2052,7 +2012,7 @@ def print_summary(doc: dict) -> None:
 
 def take_lock(pidf: Path) -> str | None:
     """Take the one-writer lock, or say who holds it. The file appears whole or not at all (a hard link to a file
-    that already holds this pid), so two rebuilds started together cannot both take it; a lock is removed only when
+    that already holds this pid), so two writings started together cannot both take it; a lock is removed only when
     the process it names is dead."""
     pidf.parent.mkdir(parents=True, exist_ok=True)
     mine = pidf.with_name(f"{pidf.name}.{os.getpid()}")
@@ -2071,38 +2031,10 @@ def take_lock(pidf: Path) -> str | None:
                     continue
                 except PermissionError:
                     pass
-                return f"another rebuild (pid {pidf.read_text().strip()}) is running"
-        return "another rebuild took the lock"
+                return f"another writing (pid {pidf.read_text().strip()}) is running"
+        return "another writing took the lock"
     finally:
         mine.unlink(missing_ok=True)
-
-
-# stages whose output the play machine's update makes again from the places as they stand (lod.sh map-only: the map
-# markers and teleports) and checks the world file against: the file must hold their current output, so a patch run
-# that writes the file runs them when stale; every other stale feeder is left as it is, as for any patch run
-REMADE_ELSEWHERE = ("map",)
-
-
-def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
-    """A patch stage's run: the patch, the stages it waits for (the tools) and the stages that read what it writes,
-    those of them not current; never a stage it reads from, so what is stale before it stays as it is. A stale stage
-    of REMADE_ELSEWHERE that feeds a stage the run makes again (the map feeding the world file) runs too: else the file
-    would hold output the update makes afresh and checks it against (2026-12-10: a patch run
-    wrote map markers made before a landing rule changed, and the update's own map check failed on them)."""
-    reads = deps(tree.stages, waits=False)
-    up = {patch}
-    for n in reversed(order(tree.stages)):
-        if n in up:
-            up |= set(reads[n])
-    down = {patch}
-    for n in order(tree.stages):
-        if any(d in down for d in reads[n]):
-            down.add(n)
-    # a stage the update makes again runs when stale and read by the run, even as the patch's own input (the
-    # ecology patch reads the map too): the file must hold what the update will check it against
-    feeds = {d for n in down for d in reads[n]}
-    feeds = {f for f in feeds if f in todo and f in REMADE_ELSEWHERE}
-    return [n for n in todo if n in down or n in feeds or n in tree.by_name[patch].after]
 
 
 def blackout_on() -> bool:
@@ -2121,7 +2053,7 @@ def blackout_log(step: str, cmd, stage: str = "") -> None:
     blackout.log("rebuild", step, cmd, ref=stage)
 
 
-BLACKOUT_KEEP = ("disk:", "memory:", "no other rebuild")
+BLACKOUT_KEEP = ("disk:", "memory:", "no other writing")
 
 
 def blackout_preflight(rows: list[tuple[str, bool, str]]) -> list[tuple[str, bool, str]]:
@@ -2130,7 +2062,7 @@ def blackout_preflight(rows: list[tuple[str, bool, str]]) -> list[tuple[str, boo
     kept = [r for r in rows if r[0].startswith(BLACKOUT_KEEP)]
     skipped = [r for r in rows if not r[0].startswith(BLACKOUT_KEEP)]
     for what, _, _ in skipped:
-        blackout_log(f"preflight: {what}", ["tools/newworld/rebuild.sh", "preflight"])
+        blackout_log(f"preflight: {what}", ["tools/newworld/edit.sh", "preflight"])
     print(f"BLACKOUT: skipped {len(skipped)} checks, kept: assets guard, build (preflight: disk, memory, one run)")
     return kept
 
@@ -2194,41 +2126,18 @@ def restore_copy(tree: Tree) -> int:
     return 0
 
 
-def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float | None = None, check_first: bool = True,
-        patch: str | None = None) -> int:
-    for n in (*force, *([to] if to else []), *([patch] if patch else [])):
-        if n not in tree.by_name:
-            print(f"no stage {n!r}; stages: {', '.join(order(tree.stages))}", file=sys.stderr)
-            return 2
-    tree.fresh = True        # a run decides by content, never by the digest cache
-    base = [n for n in force if tree.by_name[n].base]
-    if base and not tree.regenerate_base:
-        print(refusal(f"--force {', '.join(base)} would regenerate the province's ground"), file=sys.stderr)
-        return 2
-    rows = plan(tree, force)
+def write(tree: Tree, budget_gb: float | None = None, check_first: bool = True) -> int:
+    """The game's files written out from what is built: each step whose written file does not hold today's sources, with
+    its checks. A built layer is never made here; one that is not as built refuses the writing."""
+    tree.fresh = True        # a writing decides by content, never by the digest cache
+    rows = plan(tree)
     print_plan(rows, tree=tree)
     broken = [r["stage"] for r in rows if r["state"] == "broken"]
     if broken:
-        print(refusal(f"the outputs of {', '.join(broken)} on disk are not the pinned base; restore them, never rebuild them"),
-              file=sys.stderr)
+        print("refused: not as built: " + ", ".join(broken), file=sys.stderr)
         return 2
-    edit_notes(rows, tree.out / "newworld/plugin", tree.repo / EDITS_FILE, tree.repo / "newworld/places")
     names = order(tree.stages)
-    todo = [r["stage"] for r in rows if r["state"] not in ("current", "base")]
-    if to:
-        d = deps(tree.stages)
-        keep, stack = set(), [to]
-        while stack:
-            n = stack.pop()
-            if n not in keep:
-                keep.add(n)
-                stack += d[n]
-        todo = [n for n in todo if n in keep]
-    if patch:
-        if not tree.by_name[patch].patch:
-            print(f"refused: {patch} is not a patch stage; run it with --to", file=sys.stderr)
-            return 2
-        todo = patch_todo(tree, todo, patch)
+    todo = [r["stage"] for r in rows if r["state"] not in ("current", "base", "built")]
     if not todo:
         print_summary(summary(tree, rows, {}))
         return 0
@@ -2241,7 +2150,6 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
         print(held, file=sys.stderr)
         return 2
     need = max((tree.by_name[n].gb for n in todo), default=0.0)
-    pre_rows = [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")]
     done = None
     try:
         for _ in range(TURN_TRIES):
@@ -2251,7 +2159,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                 if tree.stages is STAGES:
                     wait_turn(tree, todo=todo)
                 print("preflight")
-                pre = blackout_preflight(preflight(tree, pre_rows))
+                pre = blackout_preflight(preflight(tree, rows))
                 if not print_preflight(pre):
                     # a job that began between the turn and the preflight, or a landing that moved main: wait again
                     if tree.stages is not STAGES or any(not ok and what not in TURN_ROWS for what, ok, _ in pre):
@@ -2273,8 +2181,8 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                               file=sys.stderr)
                         return 2
                 budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
-                print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
-                done = Run(tree, writes or reads, budget).go(force)
+                print(f"write: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
+                done = Run(tree, writes or reads, budget).go()
             if writes and reads:
                 # the world written: the read-back and the upload hold it as readers, the run's own lock (run.pid) keeping
                 # every other writer out until they end
@@ -2285,7 +2193,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                     rneed = max((tree.by_name[n].gb for n in reads), default=0.0)
                     with admitted(tree, rneed, "read"):
                         print(f"run: {len(reads)} stages ({', '.join(reads)}) read the world file as written, beside its readers")
-                        done.update(Run(tree, reads, budget).go(force))
+                        done.update(Run(tree, reads, budget).go())
             break
         else:
             print("preflight red: nothing was run (no turn came)")
@@ -2296,8 +2204,6 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     doc = summary(tree, rows, done)
     print_summary(doc)
     unlevelled = world_moved(tree, doc)
-    if tree.regenerate_base and not doc["red"] and not doc["not_run"]:
-        print(f"the owner asked for the province's ground to be made again: the new base is pinned ({pin_base(tree)})")
     return 1 if doc["red"] or unlevelled else 0
 
 
@@ -2322,45 +2228,7 @@ def tracked_writes(stages=None) -> list[str]:
     """Every tracked path a run may rewrite: each stage's `src:` writes, the form ids the esm stage adds to and the
     database's tables. A commit of any of them in the main tree starts the shared test (`lane_commit.sh`)."""
     paths = {w.split(":", 1)[1] for s in (stages or STAGES) for w in s.writes if w.startswith("src:")}
-    return sorted(paths | {"mods/dependencies.json", "newworld/story/data/db", FORMIDS.split(":", 1)[1]})
-
-
-LEVEL_SCRIPT = ("import sys; from tools.places import refresh as R; rc, done = R.bring_level(sys.argv[1:]); "
-                "print('LEVELLED:', ' '.join(done), flush=True); sys.exit(rc)")
-
-
-def levelled(stdout: str) -> list[str]:
-    """The places LEVEL_SCRIPT brought level: its own tagged line, never another line of the refresh's output."""
-    got = [ln for ln in stdout.splitlines() if ln.startswith("LEVELLED:")]
-    return got[-1].split()[1:] if got else []
-
-
-def level_places(tree: Tree, skip=()) -> tuple[int, list[str]]:
-    """Whoever moves the world cures what it moves: each drafted place whose ground the run changed (refresh.ground_behind:
-    the world refs in its footprint, its cleared list and what is seated on a world thing, by their own stamps) is
-    brought level (its ground bundle extracted again, its clearance stage), and the place files that changed are
-    committed with the run, so no place lane meets the world run's faults at its lane check. Nothing else is remade."""
-    from tools.places import variant
-    places = [p for p in variant.game_places(tree.repo / "newworld/places") if p not in skip]   # never a variant
-    print(f"world run: bringing level the places its ground moved, of {len(places)}", flush=True)
-    heavy = Path.home() / ".argonia/bin/heavy"     # through the admission: it reads each place's ground bundle
-    pre = [str(heavy)] if heavy.exists() else []
-    r = subprocess.run([*pre, sys.executable, "-c", LEVEL_SCRIPT, *places], cwd=tree.repo, capture_output=True, text=True)
-    done = levelled(r.stdout)
-    print(f"world run: places brought level: {', '.join(done) or 'none'}" + ("" if r.returncode == 0 else
-          f" (NOT ALL: {(r.stderr or r.stdout).strip()[-300:]}; run python -m tools.places refresh <place>)"), flush=True)
-    changed = subprocess.run(["git", "-C", str(tree.repo), "status", "--porcelain", "--", *(f"newworld/places/{d}" for d in done)],
-                             capture_output=True, text=True).stdout.split("\n") if done else []
-    paths = [ln[3:] for ln in changed if ln.strip()]
-    if paths:
-        c = subprocess.run(["bash", str(tree.repo / "tooling/lane_commit.sh"), "-m",
-                            f"world run: places brought level with it ({', '.join(done)})\n\nCards: none - the world "
-                            "run's own follow-on", "--", *paths], cwd=tree.repo, capture_output=True, text=True)
-        print("world run: their changed files committed" if c.returncode == 0 else
-              f"world run: NOT COMMITTED, commit them now: {(c.stdout + c.stderr).strip()[-300:]}", flush=True)
-        if c.returncode:
-            return 1, done
-    return r.returncode, done
+    return sorted(paths | {"newworld/sources/built_world.json", "newworld/sources/world_edits.jsonl", "mods/dependencies.json", "newworld/story/data/db", FORMIDS.split(":", 1)[1]})
 
 
 def commit_part(tree: Tree, doc: dict) -> int:
@@ -2396,7 +2264,7 @@ def world_moved(tree: Tree, doc: dict) -> int:
     if not wrote:
         return commit_part(tree, doc)
     if not trial(tree) and ground_moved(tree):
-        return 1            # nothing is committed or levelled onto ground nobody ordered moved
+        return 1            # nothing is committed onto ground nobody ordered moved
     if doc.get("tracked_changes"):
         # the game files hold tracked outputs not yet on main (the marker plugin over the new world file): a pass now
         # judges main's old copies against the new file and goes red (2026-12-12, ready-build-1459466bb); their
@@ -2411,7 +2279,7 @@ def world_moved(tree: Tree, doc: dict) -> int:
             if r.returncode == 0:
                 print(f"the world file was written ({', '.join(wrote)}): its tracked files committed "
                       f"({', '.join(paths)}); that commit starts the shared test")
-                return level_places(tree)[0]   # a place left unlevelled fails the run
+                return 0
             print(f"NOT COMMITTED: {(r.stdout + r.stderr).strip()[-300:]}")
         print(f"the world file was written ({', '.join(wrote)}): commit the tracked files it rewrote "
               f"({', '.join(doc['tracked_changes'])}) with tooling/lane_commit.sh, which starts the shared test")
@@ -2424,7 +2292,7 @@ def world_moved(tree: Tree, doc: dict) -> int:
 
 TURN_POLL_S = 10.0
 TURN_TRIES = 500          # turns a run takes before it gives up: each ended by a job that began in the gap
-TURN_ROWS = ("every file the run reads is origin/main's", "no other rebuild, place build, studio finalise or stage tool is running")
+TURN_ROWS = ("every file the run reads is origin/main's", "no other writing, place build, studio finalise or stage tool is running")
 
 
 def differ(tree: Tree, todo: list | None = None) -> list[str]:
@@ -2444,7 +2312,7 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | No
     """Before the preflight, never holding the world: wait while a place build, finalise, check or stage tool runs
     (others_running), and while a file the run reads is not origin/main's (differ), the main tree being brought level by
     its own tool (tooling/level_main.sh) between those jobs. What it waits for is printed when it changes."""
-    assert not WORLD_HELD[0], "a world rebuild never waits while it holds the world"
+    assert not WORLD_HELD[0], "a writing never waits while it holds the world"
     if trial(tree):
         return              # a trial on a worktree's own copy builds this tree's code into that copy alone
     import time
@@ -2495,7 +2363,7 @@ def admitted(tree: Tree, need_gb: float, world: str = "write"):
         return
     from tools.places.heavy_lock import heavy_lock
     os.environ.setdefault("ARGONIA_HEAVY_PRIORITY", "1")   # what the play machine's update waits on: the queue's front
-    with heavy_lock("world rebuild" if world == "write" else "world read-back", world=world, fixed_gb=need_gb):
+    with heavy_lock("world file" if world == "write" else "world read-back", world=world, fixed_gb=need_gb):
         old = os.environ.get("ARGONIA_HEAVY_HELD")
         os.environ["ARGONIA_HEAVY_HELD"] = "1"
         WORLD_HELD[0] = True
@@ -2510,31 +2378,8 @@ def admitted(tree: Tree, need_gb: float, world: str = "write"):
 
 
 def refusal(what: str) -> str:
-    return (f"refused: {what}. The province's ground is a fixed base (owner ruling 2026-11-22): it is never regenerated, "
-            f"and every change of ground is a local patch (a place's own ground by its place build, the world's own in "
-            f"{GROUND_PATCHES}). Only the owner can ask for the base to be made again; then, and only then, "
-            f"run with {OVERRIDE}.")
-
-
-def pin_base(tree: Tree, note: str = "", roads: Path | None = None) -> str:
-    """Record the identity of the base's outputs as they stand on disk (BASE_PIN), with the roads its landcover and
-    paint hold. Reads out/ alone, every file by its content; writes only the tracked pin."""
-    tree.fresh = True
-    build = json.loads((tree.out / "newworld/terrain/build.json").read_text())
-    road = Path(roads or tree.db / "road.jsonl")     # the road table the base's landcover and paint were made from
-    doc = {"about": "The province's ground as a fixed base (owner, 2026-11-22): the identity of every base stage's "
-                    "outputs (tools/newworld/rebuild.py, stages marked base), as they stood on disk when pinned. "
-                    "The rebuild never runs those stages and refuses when an output differs. Written only by "
-                    "`rebuild.py pin-base` (first pin) or a run the owner asked for with " + OVERRIDE + ".",
-           "pinned_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "terrain_build": build.get("id"), "heightmap_sha256": build.get("sha256"),
-           "note": note or (tree.pin().get("note") or ""),
-           "roads": (not roads and tree.pin().get("roads")) or {"from": str(road.name), "ids": sorted(json.loads(ln)["id"] for ln in road.read_text().splitlines() if ln.strip())},
-           "outputs": dict(sorted(tree.base_identity().items()))}
-    tree.pin_path.parent.mkdir(parents=True, exist_ok=True)
-    tree.pin_path.write_text(json.dumps(doc, indent=1) + "\n")
-    tree._pin = doc
-    return str(tree.pin_path)
+    return (f"refused: {what}. The province's ground is a fixed base (owner ruling 2026-11-22), never made again: a change of "
+            f"ground is an edit (a place's own ground by its place build, the world's own in {GROUND_PATCHES})")
 
 
 def pin_moved(tree: Tree, dx: int, dy: int) -> str:
@@ -2637,144 +2482,40 @@ def restamp_moved(tree: Tree, dx: int, dy: int, before: dict, proven: set, names
     return done
 
 
-SAME_OUTPUT = "newworld/sources/rebuild_same_output.jsonl"
-
-
-def same_output(repo: Path) -> dict:
-    """stage -> {read: the digest its record holds} for code changes proved to leave the stage's output byte for byte
-    as it was (SAME_OUTPUT, one row each with its proof): rekey takes such a record as current under today's code."""
-    f = Path(repo) / SAME_OUTPUT
-    got: dict = {}
-    for ln in (f.read_text().splitlines() if f.exists() else []):
-        if ln.strip():
-            r = json.loads(ln)
-            got.setdefault(r["stage"], {})[r["read"]] = r["was"]
-    return got
-
-
-def adopt(tree: Tree, current: set) -> None:
-    """The stores a stage's narrow run reads, filled from its standing output when the stage is current: the relief
-    paint's rows under their digests, the ecology patch's record of each place."""
-    plugin = tree.out / "newworld/plugin"
-    if "relief-paint" in current and (plugin / "patch/relief-tex").exists():
-        from tools.newworld.world import relief_paint
-        print(f"relief paint rows: {relief_paint.adopt(plugin)}")
-    if "ecology-patch" in current and (plugin / "ecology/manifest.json").exists():
-        from tools.newworld.ecology import patch as eco
-        rec = tree.out / "newworld" / "ecology-places.json"
-        rec.write_text(json.dumps(eco.place_digests()))
-        print(f"ecology places: {len(json.loads(rec.read_text()))} recorded")
-
-
-def rekey(tree: Tree) -> list[str]:
-    """Each stage whose record is current under the reads it was made with (every recorded input digests as recorded,
-    and each read of today is one of those or a narrower name of one, WIDER) is recorded again under today's reads,
-    with nothing run. The relief layer's records first take today's key and their heights' digest, as its build now
-    writes them. A stage not current stays as it is and runs."""
-    ok = {}
-    for s in tree.stages:
-        st = tree.stamp(s)
-        was = st.get("inputs") or {}
-        word = "key" if st.get("key") else "proved" if st.get("proved") else None
-        if not word or st.get("running") or st[word] != tree.key_of(was):
-            continue
-        now = set(s.reads + s.check_reads + tuple(code_spec(m) for m in s.check_code)) | {"commands", "checks"}
-        added = {k for k, v in same_output(tree.repo).get(s.name, {}).items() if v == "absent"}   # a read added, proved
-        if any(k not in was and k not in added and not any(w in was for w in wider(k)) for k in now):
-            continue
-        cur = tree.inputs(s)
-        same = same_output(tree.repo).get(s.name, {})
-        if all((cur.get(k) if k in now else tree.digest(k)) == v or same.get(k) == v
-               for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
-            ok[s.name] = (s, st, word)
-            continue
-        from tools.newworld import codekey     # a record keyed by its sources' bytes (before codekey.code_digest)
-        codekey.set_legacy(True)
-        try:
-            old = Tree(repo=tree.repo)
-            old.out, old.state = tree.out, tree.state
-            cur = old.inputs(s)
-            if old.key_of(was) == st[word] and all((cur.get(k) if k in now else old.digest(k)) == v or same.get(k) == v
-                                                   for k, v in was.items() if k in now or any(k in wider(n) for n in now)):
-                ok[s.name] = (s, st, word)
-        finally:
-            codekey.set_legacy(False)
-    fp = tree.state / "flora-patch.json"
-    if "flora-patch" in tree.by_name and (tree.stamp(tree.by_name["flora-patch"]).get("inputs")):
-        r = subprocess.run([tree.py, "-m", "tools.newworld.place", "patch", "migrate", "--recorded", str(fp)], cwd=tree.repo,
-                           capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(tree.repo)}, timeout=1800)
-        print(f"flora cell cache: {(r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]}")
-    adopt(tree, set(ok))
-    from tools.newworld.world import relief_layer
-    if (tree.out / "newworld/relief/delta.npy").exists():
-        relief_layer.rekey(tree.out / "newworld", current_key="relief-layer" in ok)
-    for s, st, word in ok.values():
-        inputs = tree.inputs(s)
-        tree.write_stamp(s, {**st, word: tree.key_of(inputs), "built": tree.build_key(s, inputs), "inputs": inputs,
-                             "rekeyed_from": st[word]})
-    tree.save_cache()
-    return sorted(ok)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("plan", help="the order and each stage's state; writes nothing but the digest cache, which no run reads")
-    sub.add_parser("rekey", help="record again, under today's narrower reads, every stage current under the reads it was made with")
-    sub.add_parser("preflight", help="everything checkable before the first long stage")
+    sub.add_parser("state", help="what is built, and what the files written out owe; writes nothing but the digest cache")
+    sub.add_parser("preflight", help="everything checkable before the files are written")
     sub.add_parser("restore-copy", help="put back the world file and stamps copied before the last blackout run")
     sub.add_parser("settled", help="exit 0 when the world file cannot change under a long job that reads it; else why")
-    r = sub.add_parser("run", help="run the stale stages")
-    r.add_argument("--to", help="only the stale stages this stage needs, and itself")
-    r.add_argument("--force", action="append", default=[], help="treat this stage as stale (repeatable)")
-    r.add_argument("--patch", help="a patch stage over its output as it stands: it, its waits and what reads it; "
-                                   "the stale stages before it are left stale")
-    r.add_argument("--budget-gb", type=float, help="memory the stages may use side by side (default: available less 2)")
-    r.add_argument(OVERRIDE, dest="regenerate", action="store_true",
-                   help="ONLY WHEN THE OWNER HAS ASKED: run the province's ground (the base stages) again and pin the result")
-    pb = sub.add_parser("pin-base", help="record the identity of the base's outputs as they stand (the first pin only)")
-    pb.add_argument(OVERRIDE, dest="regenerate", action="store_true", help="ONLY WHEN THE OWNER HAS ASKED: pin again")
-    pb.add_argument("--note", default="", help="what the pin assumes")
-    pb.add_argument("--roads", type=Path, help="the road table the base was made from (default: the database's)")
-    pb.add_argument("--moved-by", help="DX,DY: the world's origin was moved by these cells (tools/newworld/origin.py); "
-                                       "pin the moved base once it is proven to be the pinned one moved")
+    w = sub.add_parser("write", help="the game's files written out from what is built")
+    w.add_argument("--budget-gb", type=float, help="memory the steps may use side by side (default: available less 2)")
+    pb = sub.add_parser("pin-base", help="the base's identity after the world's origin was moved")
+    pb.add_argument("--moved-by", required=True, help="DX,DY: the world's origin was moved by these cells (tools/newworld/origin.py); "
+                                                      "pin the moved base once it is proven to be the pinned one moved")
     a = ap.parse_args(argv)
-    tree = Tree(regenerate_base=bool(getattr(a, "regenerate", False)))
-    tree.count = a.cmd in ("plan", "run")     # a stale stage's counter says what it will redo before it starts
-    if a.cmd == "pin-base" and a.moved_by:
+    tree = Tree()
+    if a.cmd == "pin-base":
         dx, dy = (int(v) for v in a.moved_by.split(","))
         print(f"pinned the moved base: {pin_moved(tree, dx, dy)}")
         return 0
-    if a.cmd == "pin-base":
-        if tree.pin() and not a.regenerate:
-            print(refusal(f"the base is pinned already ({BASE_PIN}, {tree.pin().get('pinned_at')}); pinning again would "
-                          f"accept a different ground"), file=sys.stderr)
-            return 2
-        print(f"pinned: {pin_base(tree, a.note, a.roads)}")
-        return 0
-    if a.cmd == "plan":
-        rows = plan(tree)
-        print_plan(rows, tree=tree)
-        edit_notes(rows, tree.out / "newworld/plugin", tree.repo / EDITS_FILE, tree.repo / "newworld/places")
+    if a.cmd == "state":
+        print_plan(plan(tree), tree=tree)
         return 0
     if a.cmd == "restore-copy":
         return restore_copy(tree)
-    if a.cmd == "rekey":
-        why = None if trial(tree) else not_the_writer(tree)     # a trial rekeys its own copy
-        if why:
-            print(f"refused: this is {why}")
-            return 1
-        print("rekeyed: " + (", ".join(rekey(tree)) or "none"))
-        return 0
     if a.cmd == "preflight":
         return 0 if print_preflight(preflight(tree, plan(tree))) else 1
     if a.cmd == "settled":
         why, lanes = settled_split(unsettled(tree))
-        for w in lanes:                                   # on stderr: a reader of the reasons (lod.sh) holds on none
-            print(f"warning: {w}", file=sys.stderr)
-        print("\n".join(why) if why else "settled: the world file is what origin/main builds")
+        for ln in lanes:                                  # on stderr: a reader of the reasons (lod.sh) holds on none
+            print(f"warning: {ln}", file=sys.stderr)
+        print("\n".join(why) if why else "settled: the world file is what origin/main holds")
         return 1 if why else 0
-    return run(tree, a.to, tuple(a.force), a.budget_gb, patch=a.patch)
+    return write(tree, a.budget_gb)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ base by the base's own formulas (landcover's slope, micro relief and cliff rule)
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,7 @@ import numpy as np
 from scipy import ndimage as ndi
 
 from tools.newworld import landcover as L
-from tools.newworld.world.relief_read import BAND, HALO, NAMES, STEP_UNITS, manifest
+from tools.newworld.world.relief_read import BAND, HALO, NAMES, STEP_UNITS, hand_rows, hand_steps, manifest
 
 
 def _save(p: Path, a: np.ndarray) -> None:
@@ -32,10 +33,13 @@ def derive(out: Path) -> dict:
         doc = {"key": None, "off": True}
         done.write_text(json.dumps(doc))
         return doc
-    if done.exists() and json.loads(done.read_text()).get("key") == m["key"]:
-        return json.loads(done.read_text())
-    if done.exists() and m.get("content") and json.loads(done.read_text()).get("content") == m["content"]:
-        doc = dict(json.loads(done.read_text()), key=m["key"])    # the same heights: what was derived from them stands
+    hand = hand_rows(out)                                     # the ground laid by hand stands in what every reader reads
+    hk = hashlib.sha256(json.dumps(hand, sort_keys=True).encode()).hexdigest()[:16] if hand else None
+    was = json.loads(done.read_text()) if done.exists() else {}
+    if was.get("key") == m["key"] and was.get("hand") == hk:
+        return was
+    if m.get("content") and was.get("content") == m["content"] and was.get("hand") == hk:
+        doc = dict(was, key=m["key"])    # the same heights: what was derived from them stands
         done.write_text(json.dumps(doc, indent=1))
         return doc
     rd.mkdir(parents=True, exist_ok=True)
@@ -51,6 +55,9 @@ def derive(out: Path) -> dict:
     legend = json.loads((out / "landcover/legend.json").read_text())
     H, W = hm0.shape
     assert delta.shape == (H, W), (delta.shape, (H, W))
+    laid = hand_steps(out, (H, W), *legend["origin_world"])
+    if laid is not None:
+        delta = np.asarray(delta, np.int32) + laid
     habs = legend["habitats"][1:]
     cliff = legend["habitats"].index("cliff_face")
     fields = L.Fields((H, W), habs + ["_band", "_stand", "_glade"])
@@ -97,7 +104,7 @@ def derive(out: Path) -> dict:
         a.flush()
         del a
         os.replace(rd / f"{n}.tmp.npy", rd / f"{n}.npy")
-    doc = {"key": m["key"], "content": m.get("content"), **counts}
+    doc = {"key": m["key"], "content": m.get("content"), **({"hand": hk} if hk else {}), **counts}
     done.write_text(json.dumps(doc, indent=1))
     print(f"relief read: {counts}")
     return doc

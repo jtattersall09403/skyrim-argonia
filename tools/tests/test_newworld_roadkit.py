@@ -58,7 +58,7 @@ def test_shim_key_moves_only_for_the_code_a_route_runs(tmp_path, monkeypatch):
 
 
 def test_the_cut_layer_carries_a_proof_of_its_level_lines(tmp_path, monkeypatch):
-    """road-levels is proved by its layer's key (rebuild.py proof): current on its own lines, stale when one moves or
+    """road-levels is proved by its layer's key (worldfile.py proof): current on its own lines, stale when one moves or
     the layer is touched, never stale for want of a stamp."""
     import hashlib
     import json

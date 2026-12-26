@@ -4,7 +4,7 @@ import types
 
 import numpy as np
 
-from tools.newworld import rebuild
+from tools.newworld import worldfile as rebuild
 from tools.newworld.place import patch as T
 
 

@@ -239,9 +239,9 @@ def test_the_commit_message_rules_are_skipped_and_logged(tmp_path, monkeypatch):
 def test_the_rebuild_keeps_disk_memory_and_one_run(tmp_path, monkeypatch):
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path))
     monkeypatch.delenv("ARGONIA_BLACKOUT_AUDIT", raising=False)
-    from tools.newworld import rebuild as R
+    from tools.newworld import worldfile as R
     rows = [("disk: 50 GB free under out/", True, ""), ("memory: x", True, ""),
-            ("no other rebuild, place build, studio finalise or stage tool is running", True, ""),
+            ("no other writing, place build, studio finalise or stage tool is running", True, ""),
             ("every stale stage's code is the code of its last green run on the small world", False, "owed")]
     assert R.blackout_preflight(rows) == rows        # off: unchanged
     B.main(["on"])
@@ -250,7 +250,7 @@ def test_the_rebuild_keeps_disk_memory_and_one_run(tmp_path, monkeypatch):
 
 
 def test_the_world_copy_is_one_copy_and_restores(tmp_path, monkeypatch):
-    from tools.newworld import rebuild as R
+    from tools.newworld import worldfile as R
     monkeypatch.setenv("ARGONIA_WORLD_COPY", str(tmp_path / "copy"))
     monkeypatch.setattr(R, "main_world", lambda tree: True)
 

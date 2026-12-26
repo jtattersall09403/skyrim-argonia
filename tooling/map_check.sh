@@ -2,7 +2,7 @@
 # The play machine's update's own world-map check, run where the shared test runs it, so "ready" means the update's map
 # step will pass: the map data made fresh from the places and the world as they stand now (in a scratch copy of the
 # world's build folder: out/ is never written), then `nwmap check` of the world file against it. Exit 1 with each
-# failing line when the world file's markers are behind what the update would make (rebuild.sh: the map stage stale).
+# failing line when the world file's markers are behind what the update would make (edit.sh state: the map to write).
 # The marker plugin laid after the world file (plugin/ArgoniaMapMarkers, Spriggit YAML of ArgoniaMapMarkers.esp: the
 # markers the world file lacks, plugin.sh markers) is built in the scratch copy and read with the world file: a marker
 # held by either is present; the plugin's own faults (written over another world file, a record that is not a marker,
@@ -40,5 +40,5 @@ bad=$("$py" tooling/map_owed.py "$plug/map/markers.json" "$tmp/map/markers.json"
 grep -E '^owed:' <<<"$bad" | sed 's/^/map check: /'
 bad=$(grep -vE '^owed:' <<<"$bad")
 if [ $rc != 0 ]; then sed 's/^/map check: /' <<<"$bad"; else echo "map check: markers and teleports as the update makes them"; fi
-[ $rc = 0 ] || echo "  RED map: the world file's map markers, with the marker plugin's, are not what the play machine's update makes from the places now: a marker plugin fault is mended by bash tools/ArgoniaPlugin/plugin.sh markers; a marker the world file should hold, by tools/newworld/rebuild.sh run (its map stage is stale)"
+[ $rc = 0 ] || echo "  RED map: the world file's map markers, with the marker plugin's, are not what the play machine's update makes from the places now: a marker plugin fault is mended by bash tools/ArgoniaPlugin/plugin.sh markers; a marker the world file should hold, by tools/newworld/edit.sh write"
 exit $rc

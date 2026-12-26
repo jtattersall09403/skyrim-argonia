@@ -1,0 +1,4 @@
+{
+ "about": "The world as built: the digest of each built layer's record (tools/newworld/built.py) and the edit that last changed it. Written only by tools/newworld/edit.py.",
+ "layers": {}
+}

@@ -606,21 +606,6 @@ def current(out: Path = OUT) -> bool:
     return json.loads(p.read_text())["key"] == key_of(World(out))
 
 
-def rekey(out: Path = OUT, current_key: bool = False) -> None:
-    """The layer's records given their heights' digest (the read's record only when it was derived from these heights),
-    and, when rebuild.py rekey has proved the heights current, today's key."""
-    p, d = out / "relief/manifest.json", out / "relief/read/done.json"
-    m = json.loads(p.read_text())
-    old = m["key"]
-    m["content"] = content(out / "relief/delta.npy")
-    if current_key:
-        m["key"] = key_of(World(out))
-    p.write_text(json.dumps(m, indent=1))
-    dd = json.loads(d.read_text()) if d.exists() else None
-    if dd and dd.get("key") == old:
-        d.write_text(json.dumps(dict(dd, key=m["key"], content=m["content"]), indent=1))
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=("forms", "build", "check", "current", "keep"))

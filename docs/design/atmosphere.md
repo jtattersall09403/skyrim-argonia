@@ -123,7 +123,7 @@ Skyrim's own way (Morthal's): always-on `FXMistLow01` statics, no script.
 - At most 8 in a cell, and never more than the placer's 162 refs a cell leave after the cell's flora refs
   (`refs/flora`), so `world/mist.py` runs after the placer.
 
-## The pipeline (stages of tools/newworld/rebuild.sh; the skill world-build)
+## The pipeline (steps of tools/newworld/edit.sh write; the skill world-build)
 
 `cells` (`world/cells.py`: water and regions) -> `mist` (`world/mist.py`: refs/mist, after the placer) ->
 `atmosphere` (`atmosphere.py spec` reads the vanilla records through `ArgoniaPlugin atmos study`, writes

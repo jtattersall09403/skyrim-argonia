@@ -4,7 +4,7 @@ for the owner to see, edit and save in the studio exactly as a place, and to cho
 A variant's place.json says `variant_of` (the place id), `variant` (its name) and `title` (how the studio's place
 picker labels it). Its ground, record card, quests, people sources and needs are its place's: `record_id` resolves a
 variant's id to its place, `ground` names the ground bundle it stands on. Everything that walks all places for the
-game or the gate (the layer plugin's place build, the consistency check, the held-ground rows, the world rebuild's
+game or the gate (the layer plugin's place build, the consistency check, the held-ground rows, the world's
 place stages, the teleport clearances, the edit reach) walks `game_places`, which never yields a variant: a variant
 never reaches the built plugin or a gate count.
 

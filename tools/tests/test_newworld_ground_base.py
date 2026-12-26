@@ -1,5 +1,5 @@
-"""The province's ground as a fixed base (tools/newworld/rebuild.py, stages marked base; owner, 2026-11-22): no place,
-road, people or note change makes a base stage stale, a changed base output refuses the run, the base is regenerated
+"""The province's ground as a fixed base (tools/newworld/worldfile.py, stages marked base; owner, 2026-11-22): no place,
+road, people or note change makes a base stage stale, a changed base output refuses the writing;
 only by the owner's override; and a ground patch (tools/newworld/world/patches.py) rewrites only the cells it reaches,
 the rest of every row it writes the base's bytes."""
 import dataclasses
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from tools.newworld import rebuild as R
+from tools.newworld import worldfile as R
 from tools.newworld.world import land as nwland, patches as P
 from tools.newworld.world import units as su
 
@@ -29,6 +29,16 @@ def test_the_base_is_the_provinces_ground():
     for s in R.STAGES:
         if not s.base:
             assert not [w for w in s.writes for h in held if R._feeds(w, h) and w.startswith("out:")], s.name
+
+
+def _pin(tree):
+    """The base's identity as it stands: the pin the province's was given when it was made."""
+    road = tree.db / "road.jsonl"
+    tree.fresh = True
+    tree.pin_path.parent.mkdir(parents=True, exist_ok=True)
+    tree.pin_path.write_text(json.dumps({"pinned_at": "then", "terrain_build": "b1", "outputs": dict(sorted(tree.base_identity().items())),
+                                         "roads": {"ids": [json.loads(ln)["id"] for ln in road.read_text().splitlines()]}}))
+    tree._pin = None
 
 
 def _tree(tmp_path: Path) -> R.Tree:
@@ -54,7 +64,7 @@ def _tree(tmp_path: Path) -> R.Tree:
     places.mkdir(parents=True)
     for f in ("land.jsonl", "paint.jsonl", "people.jsonl", "place.json"):
         (places / f).write_text("{}\n")
-    R.pin_base(tree)
+    _pin(tree)
     return tree
 
 
@@ -73,37 +83,17 @@ def test_no_place_road_people_or_note_change_makes_the_base_stale(tmp_path):
     tree2 = R.Tree(repo=tree.repo, stages=BASE, out=tree.out, db=tree.db, state=tree.state, pin_path=tree.pin_path)
     rows = R.plan(tree2)
     assert {r["state"] for r in rows} == {"base"}, rows
-    assert "fixed base, never regenerated" in R.base_line(tree2, rows)
+    assert "fixed base, never made again" in R.base_line(tree2, rows)
     assert [o.split(":")[0] for o in R.owed_patches(tree2)] == ["road join-new"]
 
 
-def test_a_changed_base_output_refuses_the_run_and_the_override_alone_regenerates(tmp_path, capsys):
+def test_a_changed_base_output_refuses_the_writing(tmp_path, capsys):
     tree = _tree(tmp_path)
     (tree.out / "newworld/plugin/land/cy+000.bin").write_bytes(b"\1" * 64)
     t = R.Tree(repo=tree.repo, stages=BASE, out=tree.out, db=tree.db, state=tree.state, pin_path=tree.pin_path)
-    rows = R.plan(t)
-    assert {r["stage"]: r["state"] for r in rows}["land"] == "broken"
-    assert R.run(t, check_first=False) == 2
-    err = capsys.readouterr().err
-    assert "Only the owner can ask" in err and R.OVERRIDE in err
-    t = R.Tree(repo=tree.repo, stages=BASE, out=tree.out, db=tree.db, state=tree.state, pin_path=tree.pin_path)
-    (tree.out / "newworld/plugin/land/cy+000.bin").write_bytes(b"\0" * 64)
-    assert R.run(t, force=("terrain",), check_first=False) == 2
-    assert "would regenerate the province's ground" in capsys.readouterr().err
-    over = R.Tree(repo=tree.repo, stages=BASE, out=tree.out, db=tree.db, state=tree.state, pin_path=tree.pin_path,
-                  regenerate_base=True)
-    assert {r["state"] for r in R.plan(over)} <= {"stale", "follows"}     # with the owner's word they run as stages
-
-
-def test_pin_base_refuses_a_second_pin_without_the_override(tmp_path, monkeypatch, capsys):
-    tree, real = _tree(tmp_path), R.Tree
-    monkeypatch.setattr(R, "Tree", lambda **k: real(repo=tree.repo, stages=BASE, out=tree.out, db=tree.db,
-                                                     state=tree.state, pin_path=tree.pin_path, **k))
-    was = tree.pin_path.read_text()
-    assert R.main(["pin-base"]) == 2
-    err = capsys.readouterr().err
-    assert "pinned already" in err and "Only the owner can ask" in err
-    assert tree.pin_path.read_text() == was
+    assert {r["stage"]: r["state"] for r in R.plan(t)}["land"] == "broken"
+    assert R.write(t, check_first=False) == 2
+    assert "not as built: land" in capsys.readouterr().err
 
 
 def _real_base(tmp_path: Path) -> R.Tree:
@@ -142,7 +132,7 @@ def _real_base(tmp_path: Path) -> R.Tree:
     for f in sorted(man.parent.glob("cy*.jsonl"), key=lambda p: -int(p.name[2:6])):
         h.update(f.read_bytes())
     man.write_text(json.dumps({**json.loads(man.read_text()), "shard_sha256": h.hexdigest()[:16]}))
-    R.pin_base(tree)
+    _pin(tree)
     return tree
 
 

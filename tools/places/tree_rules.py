@@ -5,7 +5,7 @@ sits under the ground once he set it right) speaks for every tree of that type. 
 tree notes of every place by tree type, sets that type's sink window in the flora table (newworld/story/data/db/
 flora_base.jsonl `sink_lo_m`, `sink_hi_m`, `sink_m`, metres at scale 1) to the depths he gave, and answers each note
 with the old and new window. The world is not rebuilt and the ground is never regenerated: the table is a source the
-`place` and `edits` stages read (tools/newworld/rebuild.py, `db:flora_base`), so `tools/newworld/rebuild.sh plan`
+`place` and `edits` stages read (tools/newworld/worldfile.py, `db:flora_base`), so `tools/newworld/edit.sh state`
 reports them stale from it until a rebuild the owner asks for reseats every placed tree of that type.
 
     python -m tools.places tree_rules            the changes it would make, per tree type, and how many trees each reseats
@@ -93,7 +93,7 @@ def apply(changes: list[dict], places: Path, db: Path = DB) -> None:
                else f"{o['sink_m']} m" if o.get("sink_m") is not None else "its kind's default")
         reply = (f"The depth you set is now the rule for every tree of this type: its sink was "
                  f"{was} and is now {w['sink_lo_m']} to {w['sink_hi_m']} m under "
-                 f"the ground. The next world rebuild reseats all {c['reseats']} of them.")
+                 f"the ground. {c['reseats']} of them stand in the world; they are reseated where you ask for it.")
         for pid, nid in c["notes"]:
             N.done(pid, nid, reply, places)
 
@@ -108,12 +108,12 @@ def main(argv: list[str]) -> int:
     ch = plan(a.places_dir, a.db, a.placed)
     for c in ch:
         print(f"{c['base']} ({c['flora'] or 'not in the flora table'}): sink {c['old']} -> {c['new']}, "
-              f"from notes {c['notes']}; the next rebuild reseats {c['reseats']}")
+              f"from notes {c['notes']}; {c['reseats']} stand in the world")
     if not ch:
         print("no tree notes waiting")
     if a.apply and ch:
         apply(ch, a.places_dir, a.db)
-        print("flora_base changed; `tools/newworld/rebuild.sh plan` now shows the place and edits stages stale")
+        print("flora_base changed: the trees that stand stay as they are; a `plants` edit over the cells that hold them reseats them (world-plants)")
     return 0
 
 

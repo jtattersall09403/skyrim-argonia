@@ -1,5 +1,5 @@
 """Whose tree am I acting on: the one check every tool that deletes, copies over or restores a tree's files runs
-first (the world copy of tools/newworld/rebuild.py, the worktree removal of tooling/tidy.py)."""
+first (the world copy of tools/newworld/worldfile.py, the worktree removal of tooling/tidy.py)."""
 import subprocess
 from pathlib import Path
 

@@ -8,7 +8,7 @@ its row.
 
 `faults(plugin)` reads what a build has written (the producers' shards under refs/, the land's grid, the navmesh's
 records, the map's markers and teleports, the atmosphere's records) and names every id used twice and every id
-outside its allocator's range. The edits stage's check runs it on the shards, and `rebuild.sh preflight` on every
+outside its allocator's range. The edits stage's check runs it on the shards, and `edit.sh preflight` on every
 output whose stage is current, so a collision stops the run before the navmesh and the world file are made.
 
     python3 -m tools.newworld.idspace [--plugin out/newworld/plugin]     the table, and the faults of what is built

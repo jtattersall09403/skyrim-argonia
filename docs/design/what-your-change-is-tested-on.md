@@ -389,15 +389,18 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); a commit whose `Skill:` names a file also carries `Caused-by: <that skill file> - <the step that produced the fault, its words quoted or its heading>` (or `Caused-by: no skill step - <why>`), and that file's diff changes or removes text, so the step that caused the fault is rewritten where it stands, never only added to; `make land` refuses one without; a `Guard:` is `<what stops a repeat>; test <path to an existing test file>` (a `tests/test_*.py` or a `check*.sh`) or `none - <why>`, the same rule the ledger applies.
 
-## The world file's stages
+## The world's layers and its file
 
-- A change any world stage reads (a `tools/ArgoniaPlugin/NewWorld*.cs` file and what it calls, `newworld/sources/`,
+- A change of what a layer's tool or the world file's writer reads (a `tools/ArgoniaPlugin/NewWorld*.cs` file and what it calls, `newworld/sources/`,
   `tools/newworld/`) lands only after `tooling/job_guard.sh run small-<lane> -- ~/.argonia/bin/heavy env
-  ARGONIA_NW_ROOT=/home/ubuntu/skyrim-argonia tools/newworld/rebuild.sh small` has ended green in the lane; until
-  then `rebuild.sh run` refuses every world patch. First, in a second: `pytest tools/tests/test_newworld_music.py -k
+  ARGONIA_NW_ROOT=/home/ubuntu/skyrim-argonia tools/newworld/edit.sh small` has ended green in the lane; until
+  then `edit.sh write` refuses that step. It changes nothing built: an edit does that, after it lands (skill world-build). First, in a second: `pytest tools/tests/test_newworld_music.py -k
   master`, which fails a master (Skyrim.esm, Update.esm, a DLC) opened with no read parameters.
 
-- An import added to a module a stage's tool runs makes its file part of that stage: `pytest tools/tests/test_newworld_rebuild.py
+- `newworld/sources/built_world.json` and `world_edits.jsonl` are written by an edit alone: the lane check holds them to the world as it stands
+  (`tools/newworld/edit.sh check`, about 5 seconds), and the update sends nothing while a layer is not as it was built.
+
+- An import added to a module a stage's tool runs makes its file part of that stage: `pytest tools/tests/test_newworld_worldfile.py
   -k reads_the_code` (under a minute). The file joins the stage's `reads`, or, when nothing the stage writes comes through
   it, `NOT_READ` in that test with the reason.
 

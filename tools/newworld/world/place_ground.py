@@ -48,29 +48,15 @@ def grid(out: Path) -> tuple[int, int, int, int]:
     return g["height"], g["width"], round(g["origin_x"] / GRID), round(g["origin_y"] / GRID)
 
 
-def patch(files, shape, x0: int, y0: int) -> np.ndarray:
-    """The patch rows' change of each vertex, in units: a cell's rows add, and of the cells sharing a vertex the most stands."""
-    per: dict = {}
-    for f in files:
-        for r in rows(Path(f)):
-            cx, cy = r["cell"]
-            for (i, j), dz in {(y0 - cy * 32 - row, cx * 32 + col - x0): dz for row, col, dz in r.get("verts") or []}.items():
-                per.setdefault((i, j), collections.Counter())[cx, cy] += dz
-    a = np.zeros(shape, np.float32)
-    for (i, j), d in per.items():
-        if 0 <= i < shape[0] and 0 <= j < shape[1]:
-            a[i, j] = max(d.values(), key=abs)
-    return a
-
-
 def heights(out: Path, repo: Path = REPO, patched: bool = True) -> np.ndarray:
     """The land's heights in steps of 8 units, as the world file holds them (`patched` false: less every patch)."""
+    from tools.newworld.world import relief_read
     H, W, x0, y0 = grid(out)
     a = np.array(np.load(out / "plugin/land/limited.npy", mmap_mode="r"), np.float32)
     if (out / "relief/delta.npy").exists():
         a += np.load(out / "relief/delta.npy", mmap_mode="r")
     if patched:
-        a += patch((repo / "newworld/sources/ground_patches.jsonl", out / "roadkit/ground_patches.jsonl"), (H, W), x0, y0) / STEP
+        a += relief_read.patch_of(relief_read.hand_rows(out) + rows(out / "roadkit/ground_patches.jsonl"), (H, W), x0, y0) / STEP
     return np.rint(a).astype(np.int32)
 
 

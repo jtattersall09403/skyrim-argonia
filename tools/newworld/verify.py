@@ -7,7 +7,7 @@ game consumes, and a PASS/FAIL table.
 
 The rows are in groups, each named for what it judges (GROUPS: the group and whose output it reads). `--only` runs
 the named groups and writes `report-only-<groups>.md/.json`; `--skip` leaves groups out of the report. A group that
-reads no ESM (`relief`) runs before the ESM is written: tools/newworld/rebuild.py runs it straight after the land
+reads no ESM (`relief`) runs before the ESM is written: tools/newworld/worldfile.py runs it straight after the land
 shards, the ESM's groups after the world file, and leaves the groups of other machines' work (`lod`, `deploy`,
 `places`) to the recipes that do that work.
 
@@ -315,7 +315,7 @@ def nif_textures(raw: bytes) -> set[str]:
 
 # ---- keyed groups: a group whose code and build are unchanged since it was green is not run again
 #
-# Told the build it judges (NW_CHECK_KEY, by tools/newworld/rebuild.py: the read-back stage's build key), each group is
+# Told the build it judges (NW_CHECK_KEY, by tools/newworld/worldfile.py: the read-back stage's build key), each group is
 # keyed by that build, the dump, and its own code (the group's rows in run(), run()'s shared lines, and every
 # definition and module of ours they use: tools/newworld/codekey.py). A green group's key and rows are kept in
 # <out>/groups.json; a group whose key stands gives its kept rows without running. The dump is kept beside its key
@@ -389,7 +389,7 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         cells = {(x, y): {"h_max": ""} for y in range(g["cy_bottom"], g["cy_top"] + 1) for x in range(g["cx0"], g["cx1"] + 1)}
     else:
         if not (plugin / ESM).exists():
-            rep.fail("plugin", "ArgoniaNewWorld.esm built", f"{plugin / ESM} missing: run tools/newworld/rebuild.sh")
+            rep.fail("plugin", "ArgoniaNewWorld.esm built", f"{plugin / ESM} missing: tools/newworld/edit.sh write")
             return finish(rep, out, t0, name)
         if do_dump and (d / "key.txt").exists() and (d / "key.txt").read_text().strip() == dkey and (d / "refs.tsv.gz").exists():
             print(f"verify: the dump stands (the world file and the dumper unchanged): {d}")

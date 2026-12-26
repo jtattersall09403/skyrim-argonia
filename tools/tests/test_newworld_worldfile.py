@@ -1,4 +1,4 @@
-"""The world rebuild (tools/newworld/rebuild.py): on stub stages in a tmp tree, its order, stale plan, stop on red,
+"""The world rebuild (tools/newworld/worldfile.py): on stub stages in a tmp tree, its order, stale plan, stop on red,
 side-by-side run, its record of a run (running, built, key, proved), its lock and its digests; on the real stage
 table, that each stage reads the code and the tables its tool runs on; and the tools' own proofs and keys."""
 import ast
@@ -18,8 +18,8 @@ from pathlib import Path
 import pytest
 
 from tools.newworld import keyed, terrain_needs
-from tools.newworld import rebuild as R
-from tools.newworld.rebuild import PY, Stage, Tree
+from tools.newworld import worldfile as R
+from tools.newworld.worldfile import PY, Stage, Tree
 
 REPO = R.REPO
 
@@ -119,11 +119,11 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
             ("ecology", "tools/newworld/place/place.py"): "the base stage runs patch.py's adopt alone; the ground reader is the ecology-patch stage's landing",
             ("db", "tools/places/kit_table.py"): "place_designs' register of kits reads the pieces' table (used, unregistered, reading); "
             "build_db takes from place_designs the designs, their looks and the kits' names alone",
-            ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
-            ("ecology-patch", "tools/newworld/rebuild.py"): "the patch's prefix cache takes from it the list of what its stage "
+            ("terrain", "tools/newworld/worldfile.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
+            ("ecology-patch", "tools/newworld/worldfile.py"): "the patch's prefix cache takes from it the list of what its stage "
             "reads, each digested itself (patch.prefix_key_of)",
             **{("ecology", f): "the base stage runs patch.py's adopt alone; the prefix cache and the foes rows are the "
-               "ecology-patch stage's" for f in ("tools/newworld/rebuild.py", "tools/newworld/ecology/waylay.py")},
+               "ecology-patch stage's" for f in ("tools/newworld/worldfile.py", "tools/newworld/ecology/waylay.py")},
             ("readback", "tools/places/worldparts.py"): "the read-back's places group alone calls it, and the stage's "
             "read-back leaves that group out",
             **{(n, "tools/places/kit_intake.py"): "roadkit.lay calls painted alone, which refuses an export with an unpainted sheet "
@@ -263,34 +263,34 @@ def states(tree):
 
 def test_first_run_then_every_stage_current(tree, capsys):
     assert states(tree) == {"a": "stale", "b": "stale", "c": "stale"}
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     assert states(tree) == {"a": "current", "b": "current", "c": "current"}
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     assert [runs(tree, n) for n in "abc"] == [1, 1, 1]
     out = capsys.readouterr().out
-    assert "stale: 0 of 3: every stage is current" in out and "stages skipped as current: 3" in out
+    assert "to write: 0 of 3: every file written holds what is built" in out and "stages skipped as current: 3" in out
 
 
 def test_a_changed_input_makes_its_stage_stale_and_names_it(tree):
-    R.run(tree, check_first=False)
+    R.write(tree, check_first=False)
     (tree.repo / "in.txt").write_text("two")
     rows = {r["stage"]: r for r in R.plan(tree)}
     assert rows["a"]["state"] == "stale" and "in.txt" in rows["a"]["why"]
     assert rows["b"]["state"] == "follows" and rows["c"]["state"] == "follows"
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     assert [runs(tree, n) for n in "abc"] == [2, 2, 2]
     assert (tree.out / "c.txt").read_text() == "two"
 
 
 def test_a_stage_whose_inputs_come_out_unchanged_is_skipped(tree):
-    R.run(tree, check_first=False)
+    R.write(tree, check_first=False)
     (tree.repo / "in.txt").write_text("one# a comment the stage drops: its output is the same bytes")
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     assert [runs(tree, n) for n in "abc"] == [2, 1, 1]
 
 
 def test_a_missing_output_makes_its_stage_stale(tree):
-    R.run(tree, check_first=False)
+    R.write(tree, check_first=False)
     (tree.out / "b.txt").unlink()
     rows = {r["stage"]: r for r in R.plan(tree)}
     assert rows["a"]["state"] == "current" and rows["b"]["state"] == "stale" and "missing" in rows["b"]["why"]
@@ -301,17 +301,17 @@ def test_an_owned_output_another_build_rewrote_makes_its_stage_stale(tree):
     binaries of the lane's code; the stage sees its output is not the one it built and builds it again."""
     t = Tree(repo=tree.repo, stages=(Stage("a", "", cmds=(cat("in.txt", "a.txt", "a.runs"),), reads=("src:in.txt",),
                                            writes=("out:a.txt",), owns=True),), py=tree.py)
-    assert R.run(t, check_first=False) == 0 and R.plan(t)[0]["state"] == "current"
+    assert R.write(t, check_first=False) == 0 and R.plan(t)[0]["state"] == "current"
     (t.out / "a.txt").write_text("a lane's build")
     row = R.plan(t)[0]
     assert row["state"] == "stale" and "not the one it built" in row["why"]
-    assert R.run(t, check_first=False) == 0 and (t.out / "a.txt").read_text() == "one"
+    assert R.write(t, check_first=False) == 0 and (t.out / "a.txt").read_text() == "one"
     assert R.plan(t)[0]["state"] == "current"
 
 
 def test_a_red_check_stops_the_run_there_and_prints_its_line(tree, capsys):
     (tree.repo / "gate.txt").write_text("fail")
-    assert R.run(tree, check_first=False) == 1
+    assert R.write(tree, check_first=False) == 1
     out = capsys.readouterr().out
     assert "[a] RED at its check" in out and "FAIL the stub check is red" in out
     assert "not run: b, c" in out
@@ -323,18 +323,12 @@ def test_a_red_check_stops_the_run_there_and_prints_its_line(tree, capsys):
 
 def test_after_a_red_check_only_what_changed_runs_again(tree):
     (tree.repo / "gate.txt").write_text("fail")
-    R.run(tree, check_first=False)
-    assert R.run(tree, check_first=False) == 1          # the commands stand; the check alone is repeated
+    R.write(tree, check_first=False)
+    assert R.write(tree, check_first=False) == 1          # the commands stand; the check alone is repeated
     assert runs(tree, "a") == 1
     (tree.repo / "gate.txt").write_text("pass")         # an input changed: the stage runs again, then the rest
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     assert [runs(tree, n) for n in "abc"] == [2, 1, 1]
-
-
-def test_to_runs_only_what_a_stage_needs(tree):
-    assert R.run(tree, to="b", check_first=False) == 0
-    assert [runs(tree, n) for n in "abc"] == [1, 1, 0]
-    assert R.run(tree, to="nothing", check_first=False) == 2
 
 
 def test_a_worktree_plans_and_never_runs(tree, tmp_path_factory, capsys):
@@ -352,16 +346,10 @@ def test_a_worktree_plans_and_never_runs(tree, tmp_path_factory, capsys):
     git("worktree", "add", "-q", str(wt))
     lane = Tree(repo=wt, stages=tree.stages, py=tree.py)
     assert states(lane)["a"] == "stale"                       # it plans
-    assert R.run(lane, check_first=False) == 2                # and refuses to run
+    assert R.write(lane, check_first=False) == 2                # and refuses to run
     assert "the main tree is the one writer" in capsys.readouterr().err and not (wt / "out" / "a.txt").exists()
     home = Tree(repo=main, stages=tree.stages, py=tree.py)
-    assert R.run(home, check_first=False) == 0 and (main / "out" / "a.txt").exists()
-
-
-def test_force_runs_a_current_stage(tree):
-    R.run(tree, check_first=False)
-    assert R.run(tree, force=("b",), check_first=False) == 0
-    assert [runs(tree, n) for n in "abc"] == [1, 2, 1]
+    assert R.write(home, check_first=False) == 0 and (main / "out" / "a.txt").exists()
 
 
 # ---- a stage tool that keeps a key of its own ---------------------------------------------------------------------
@@ -392,13 +380,12 @@ def own_key_tree(tmp_path):
 
 def test_a_stale_stage_is_rebuilt_whatever_its_tools_own_key_says(tmp_path):
     t = own_key_tree(tmp_path)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     (t.repo / "data.txt").write_text("d2")                 # read by the stage, outside the tool's own key
     assert R.plan(t)[0]["state"] == "stale"
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert (t.out / "tool.txt").read_text() == "r1+d2" and runs(t, "tool") == 2
     assert R.plan(t)[0]["state"] == "current"
-    assert R.run(t, force=("t",), check_first=False) == 0 and runs(t, "tool") == 3     # a forced stage is built again
 
 
 def test_a_stage_with_no_record_is_left_to_its_tools_own_key_and_stamped(tmp_path):
@@ -406,31 +393,31 @@ def test_a_stage_with_no_record_is_left_to_its_tools_own_key_and_stamped(tmp_pat
     t.out.mkdir()
     (t.out / "tool.txt").write_text("r1+d1")               # built by hand: the tool's own key stands beside it
     (t.out / "tool.key").write_text("r1")
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert runs(t, "tool") == 0 and (t.out / "tool.env").read_text() == "-\n" and t.stamp(t.stages[0]).get("key")
 
 
 def test_a_stopped_run_is_resumed_on_the_same_build_key(tmp_path):
     t = own_key_tree(tmp_path)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     (t.repo / "data.txt").write_text("d2")
     (t.repo / "die").write_text("")
-    assert R.run(t, check_first=False) == 1
+    assert R.write(t, check_first=False) == 1
     (t.repo / "die").unlink()
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     env = (t.out / "tool.env").read_text().split()
     assert env[0] == "-" and env[1] == env[2] != "-" and (t.out / "tool.txt").read_text() == "r1+d2"
 
 
 def test_what_the_checks_alone_read_reruns_the_checks_alone(tmp_path):
     t = own_key_tree(tmp_path)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     (t.repo / "look.txt").write_text("fail")
     row = R.plan(t)[0]
     assert row["state"] == "stale" and "look.txt" in row["why"] and "checks alone" in row["why"]
-    assert R.run(t, check_first=False) == 1 and R.plan(t)[0]["state"] == "stale"
+    assert R.write(t, check_first=False) == 1 and R.plan(t)[0]["state"] == "stale"
     (t.repo / "look.txt").write_text("pass")
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert (t.out / "tool.env").read_text().split() == ["-"] and R.plan(t)[0]["state"] == "current"   # the tool never ran again
 
 
@@ -450,14 +437,14 @@ def test_a_stage_that_adds_to_a_file_it_reads_is_current_after_that_run(tmp_path
     (tmp_path / "ids.txt").write_text("zero\n")
     s = Stage("w", "", cmds=((PY, "-c", ADDING_TOOL),), reads=("src:in.txt", "src:ids.txt"), adds=("src:ids.txt",), writes=("out:w.txt",))
     t = Tree(repo=tmp_path, stages=(s,), py=sys.executable)
-    assert R.run(t, check_first=False) == 0 and (tmp_path / "ids.txt").read_text() == "zero\none\n"
+    assert R.write(t, check_first=False) == 0 and (tmp_path / "ids.txt").read_text() == "zero\none\n"
     assert R.plan(t)[0]["state"] == "current"                      # the file as the commands left it is what the stage read
-    assert R.run(t, check_first=False) == 0 and runs(t, "w") == 1
+    assert R.write(t, check_first=False) == 0 and runs(t, "w") == 1
     (tmp_path / "in.txt").write_text("zero")                       # a known name: nothing is added, the stage runs once
-    assert R.run(t, check_first=False) == 0 and runs(t, "w") == 2 and R.plan(t)[0]["state"] == "current"
+    assert R.write(t, check_first=False) == 0 and runs(t, "w") == 2 and R.plan(t)[0]["state"] == "current"
     (tmp_path / "ids.txt").write_text("one\nzero\n")               # the registry changed by another hand: stale
     assert R.plan(t)[0]["state"] == "stale"
-    assert R.run(t, check_first=False) == 0 and (t.out / "w.txt").read_text() == "zero=1"
+    assert R.write(t, check_first=False) == 0 and (t.out / "w.txt").read_text() == "zero=1"
 
 
 def test_the_world_files_stage_reads_the_form_id_registry_and_may_add_to_it():
@@ -539,21 +526,21 @@ def test_a_red_command_leaves_its_stage_stale_whatever_its_inputs_then_are(tree)
     half = (PY, "-c", "import sys,pathlib as p\nt=p.Path('in.txt').read_text()\np.Path('out').mkdir(exist_ok=True)\n"
                       "p.Path('out/a.txt').write_text(t)\nsys.exit(3 if p.Path('die').exists() else 0)")
     t = Tree(repo=tree.repo, stages=(Stage("a", "", cmds=(half,), reads=("src:in.txt",), writes=("out:a.txt",)),), py=tree.py)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     (t.repo / "in.txt").write_text("two")
     (t.repo / "die").write_text("")
-    assert R.run(t, check_first=False) == 1 and (t.out / "a.txt").read_text() == "two"
+    assert R.write(t, check_first=False) == 1 and (t.out / "a.txt").read_text() == "two"
     (t.repo / "in.txt").write_text("one")                      # the change is taken back: the output is still the failed run's
     (t.repo / "die").unlink()
     row = R.plan(t)[0]
     assert row["state"] == "stale" and "part-way" in row["why"]
-    assert R.run(t, check_first=False) == 0 and (t.out / "a.txt").read_text() == "one"
+    assert R.write(t, check_first=False) == 0 and (t.out / "a.txt").read_text() == "one"
 
 
 DRIVER = """
 import sys
 sys.path.insert(0, {repo!r})
-from tools.newworld import rebuild as R
+from tools.newworld import worldfile as R
 PY = R.PY
 CMD = ("import time,pathlib as p\\no=p.Path('out'); o.mkdir(exist_ok=True)\\n(o/'a.txt').write_text(p.Path('in.txt').read_text())\\n"
        "(o/'a.runs').open('a').write('x')\\nwhile p.Path('slow-cmd').exists(): time.sleep(0.05)")
@@ -561,7 +548,7 @@ CHK = ("import time,pathlib as p\\np.Path('out/check.started').write_text('')\\n
        "while p.Path('slow-check').exists(): time.sleep(0.05)")
 STAGES = (R.Stage("a", "", cmds=((PY, "-c", CMD),), checks=((PY, "-c", CHK),), reads=("src:in.txt",), writes=("out:a.txt",)),)
 if __name__ == "__main__":
-    sys.exit(R.run(R.Tree(repo=sys.argv[1], stages=STAGES, py=sys.executable), check_first=False))
+    sys.exit(R.write(R.Tree(repo=sys.argv[1], stages=STAGES, py=sys.executable), check_first=False))
 """
 
 
@@ -587,7 +574,7 @@ def test_a_run_killed_in_a_check_repeats_the_check_alone(tmp_path):
     (tmp_path / "in.txt").write_text("one")
     t = killed_run(tmp_path, "slow-check", lambda: (tmp_path / "out/check.started").exists())
     assert (t.state / "run.pid").exists()                         # the dead run's lock is taken over
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert runs(t, "a") == 1 and t.stamp(t.stages[0]).get("key")
 
 
@@ -597,12 +584,12 @@ def test_a_run_killed_in_a_command_then_its_change_taken_back_is_stale(tmp_path)
     drv_out = tmp_path / "out/a.txt"
     t = killed_run(tmp_path, "slow-cmd", drv_out.exists)        # a first run, killed before its command ended
     assert R.plan(t)[0]["state"] == "stale"
-    assert R.run(t, check_first=False) == 0 and R.plan(t)[0]["state"] == "current"
+    assert R.write(t, check_first=False) == 0 and R.plan(t)[0]["state"] == "current"
     (tmp_path / "in.txt").write_text("two")
     t = killed_run(tmp_path, "slow-cmd", lambda: drv_out.read_text() == "two")
     (tmp_path / "in.txt").write_text("one")                       # taken back: the old key would match again
     assert R.plan(t)[0]["state"] == "stale"
-    assert R.run(t, check_first=False) == 0 and drv_out.read_text() == "one"
+    assert R.write(t, check_first=False) == 0 and drv_out.read_text() == "one"
 
 
 # ---- the one-writer lock ---------------------------------------------------------------------------------------------
@@ -610,17 +597,17 @@ def test_a_run_killed_in_a_command_then_its_change_taken_back_is_stale(tmp_path)
 def test_the_lock_is_taken_before_preflight_and_a_live_rebuild_keeps_it(tree, monkeypatch, capsys):
     seen = []
     monkeypatch.setattr(R, "preflight", lambda t, rows: seen.append((t.state / "run.pid").read_text()) or [])
-    assert R.run(tree) == 0 and seen == [str(os.getpid())] and not (tree.state / "run.pid").exists()
+    assert R.write(tree) == 0 and seen == [str(os.getpid())] and not (tree.state / "run.pid").exists()
     (tree.repo / "in.txt").write_text("two")
     (tree.state / "run.pid").write_text(str(os.getppid()))        # a live process holds it
-    assert R.run(tree) == 2 and len(seen) == 1 and runs(tree, "a") == 1
-    assert "another rebuild" in capsys.readouterr().err and (tree.state / "run.pid").read_text() == str(os.getppid())
+    assert R.write(tree) == 2 and len(seen) == 1 and runs(tree, "a") == 1
+    assert "another writing" in capsys.readouterr().err and (tree.state / "run.pid").read_text() == str(os.getppid())
 
 
 def test_only_one_of_two_takes_the_lock_and_a_dead_ones_is_removed(tmp_path):
     pidf = tmp_path / "state/run.pid"
     assert R.take_lock(pidf) is None and pidf.read_text() == str(os.getpid())
-    assert "another rebuild" in R.take_lock(pidf)
+    assert "another writing" in R.take_lock(pidf)
     dead = subprocess.Popen([sys.executable, "-c", "pass"])
     dead.wait()
     pidf.write_text(str(dead.pid))
@@ -649,18 +636,18 @@ def side_tree(tmp_path, **kw):
 
 def test_independent_stages_run_side_by_side_and_the_next_waits_for_both(tmp_path):
     t = side_tree(tmp_path)
-    assert R.run(t, budget_gb=8.0, check_first=False) == 0
+    assert R.write(t, budget_gb=8.0, check_first=False) == 0
     assert overlap(t, "x", "y") and not overlap(t, "x", "z") and not overlap(t, "y", "z")
 
 
 def test_memory_budget_and_locks_keep_stages_apart(tmp_path):
     t = side_tree(tmp_path / "budget")
     (tmp_path / "budget").mkdir()
-    assert R.run(t, budget_gb=3.0, check_first=False) == 0      # 2 + 2 GB do not fit 3
+    assert R.write(t, budget_gb=3.0, check_first=False) == 0      # 2 + 2 GB do not fit 3
     assert not overlap(t, "x", "y")
     (tmp_path / "lock").mkdir()
     t = side_tree(tmp_path / "lock", x={"lock": "dotnet"}, y={"lock": "dotnet"})
-    assert R.run(t, budget_gb=8.0, check_first=False) == 0
+    assert R.write(t, budget_gb=8.0, check_first=False) == 0
     assert not overlap(t, "x", "y")
 
 
@@ -670,7 +657,7 @@ def test_a_red_stage_lets_the_running_ones_finish_and_starts_nothing(tmp_path, c
               Stage("y", "", cmds=(span("y"),), writes=("out:y.span",), gb=1.0),
               Stage("z", "", cmds=(span("z", 0.05),), reads=("out:y.span",), writes=("out:z.span",)))
     t = Tree(repo=tmp_path, stages=stages, py=sys.executable)
-    assert R.run(t, budget_gb=8.0, check_first=False) == 1
+    assert R.write(t, budget_gb=8.0, check_first=False) == 1
     assert (t.out / "y.span").exists() and not (t.out / "z.span").exists()
     assert "not run: z" in capsys.readouterr().out
     assert {r["stage"]: r["state"] for r in R.plan(t)} == {"x": "stale", "y": "current", "z": "stale"}
@@ -727,14 +714,14 @@ def test_the_cache_holds_only_while_the_file_is_untouched_and_a_run_never_trusts
     p.write_text("two")                                          # the same size, and its time put back
     os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
     assert tree.digest("src:in.txt") != d
-    assert R.run(tree, check_first=False) == 0 and (tree.out / "a.txt").read_text() == "two"
+    assert R.write(tree, check_first=False) == 0 and (tree.out / "a.txt").read_text() == "two"
     p.write_text("six")
     cache = json.loads((tree.state / "digests.json").read_text())
     st = p.stat()
     cache[str(p)] = [st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns, cache[str(p)][4]]     # a cache that lies
     (tree.state / "digests.json").write_text(json.dumps(cache))
     again = Tree(repo=tree.repo, stages=tree.stages, py=tree.py)
-    assert R.run(again, check_first=False) == 0 and (tree.out / "c.txt").read_text() == "six"
+    assert R.write(again, check_first=False) == 0 and (tree.out / "c.txt").read_text() == "six"
     (tree.state / "digests.json").write_text("not json")         # nor does a broken one stop a plan
     assert states(Tree(repo=tree.repo, stages=tree.stages, py=tree.py))["a"] == "current"
 
@@ -855,7 +842,7 @@ def test_a_proof_that_fails_leaves_the_stage_stale_with_the_tools_line(tmp_path)
 def test_the_run_marks_what_it_saw_proved_and_stamps_only_what_it_made(tmp_path, capsys):
     t = proof_tree(tmp_path)
     by_hand(t)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert not (t.out / "land.runs").exists()                    # proved: not run, and not stamped as built
     land = t.stamp(t.by_name["land"])
     assert land.get("proved") and not land.get("key") and t.stamp(t.by_name["cells"]).get("key") and t.stamp(t.by_name["spec"]).get("key")
@@ -864,7 +851,7 @@ def test_the_run_marks_what_it_saw_proved_and_stamps_only_what_it_made(tmp_path,
     (t.repo / "wide.txt").write_text("changed")                  # outside the tool's own key: the mark holds everything read
     row = R.plan(t)[0]
     assert row["state"] == "stale" and "wide.txt" in row["why"]
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert (t.out / "land.runs").read_text() == "x" and t.stamp(t.by_name["land"]).get("key")
     assert {r["stage"]: r["state"] for r in R.plan(t)} == {"land": "current", "cells": "current", "spec": "current"}
 
@@ -873,18 +860,18 @@ def test_a_proved_stages_checks_run_and_a_red_one_stops_the_run_unmarked(tmp_pat
     (tmp_path / "gate.txt").write_text("fail")
     t = proof_tree(tmp_path, gate="gate.txt")
     by_hand(t)
-    assert R.run(t, check_first=False) == 1
+    assert R.write(t, check_first=False) == 1
     assert "[land] RED at its check" in capsys.readouterr().out
     assert not t.stamp(t.by_name["land"]) and not (t.out / "land.runs").exists() and not t.stamp(t.by_name["cells"])
     (tmp_path / "gate.txt").write_text("pass")
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert t.stamp(t.by_name["land"]).get("proved") and not (t.out / "land.runs").exists()
     assert R.plan(t)[0]["state"] == "current"
 
 
 def test_an_output_of_another_build_is_stale_whatever_its_stamp(tmp_path):
     t = proof_tree(tmp_path)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     (t.out / "cells.json").write_text(json.dumps({"build_id": "B1"}))
     row = R.plan(t)[1]
     assert row["state"] == "stale" and "B1" in row["why"]
@@ -1085,8 +1072,8 @@ def test_settled_names_a_tree_behind_a_stale_stage_and_a_lane_on_the_sources(tre
     git("commit", "-q", "-m", "seed")
     git("remote", "add", "origin", str(origin))
     git("push", "-q", "-u", "origin", "main")
-    assert any("the rebuild is owed for a, b, c" in w for w in R.unsettled(tree))      # nothing built yet
-    assert R.run(tree, check_first=False) == 0
+    assert any("files are to be written: a, b, c" in w for w in R.unsettled(tree))      # nothing built yet
+    assert R.write(tree, check_first=False) == 0
     assert R.unsettled(tree) == []
     # a lane that changes only what no stage reads leaves it settled; one that changes a source does not
     lanes = tmp_path_factory.mktemp("lanes")
@@ -1103,8 +1090,8 @@ def test_settled_names_a_tree_behind_a_stale_stage_and_a_lane_on_the_sources(tre
     git("push", "-q", "origin", "HEAD:main", cwd=lanes / "rule")
     assert any("1 commits behind origin/main" in w for w in R.unsettled(tree))
     git("merge", "-q", "--ff-only", "origin/main")
-    assert any("the rebuild is owed for a" in w for w in R.unsettled(tree))
-    assert R.run(tree, check_first=False) == 0
+    assert any("files are to be written: a" in w for w in R.unsettled(tree))
+    assert R.write(tree, check_first=False) == 0
     assert R.unsettled(tree) == []
     # from a worktree it is never settled: the world file is the main tree's
     assert "the world file is the main tree's" in R.unsettled(Tree(repo=lanes / "docs", stages=tree.stages, py=sys.executable))[0]
@@ -1164,11 +1151,11 @@ def test_the_real_db_and_terrain_stages_read_fields_of_a_place_never_its_files_w
 
 def test_a_place_build_that_changes_no_content_leaves_db_and_terrain_current(tmp_path):
     tree, pdir, shard = _place_tree(tmp_path)
-    assert R.run(tree, check_first=False) == 0 and states(tree) == {"db": "current", "terrain": "current"}
+    assert R.write(tree, check_first=False) == 0 and states(tree) == {"db": "current", "terrain": "current"}
     _place_build(pdir, shard, "s2")
     _edit(pdir / "people.jsonl", lambda d: d[0].update(bed="b2"))                   # a bed moved: placement, not the database's
     assert states(Tree(repo=tmp_path, stages=tree.stages, py=sys.executable, fresh=True)) == {"db": "current", "terrain": "current"}
-    assert R.run(tree, check_first=False) == 0 and (runs(tree, "db"), runs(tree, "terrain")) == (1, 1)
+    assert R.write(tree, check_first=False) == 0 and (runs(tree, "db"), runs(tree, "terrain")) == (1, 1)
 
 
 @pytest.mark.parametrize("change, stale", [
@@ -1180,7 +1167,7 @@ def test_a_place_build_that_changes_no_content_leaves_db_and_terrain_current(tmp
 ], ids=["a person added", "a service given", "a station found", "a cell moved", "a cell added"])
 def test_a_change_to_a_place_that_reaches_the_world_makes_its_stage_stale(tmp_path, change, stale):
     tree, pdir, shard = _place_tree(tmp_path)
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     change(pdir, shard)
     other = "terrain" if stale == "db" else "db"
     assert states(tree) == {stale: "stale", other: "current"}
@@ -1188,7 +1175,7 @@ def test_a_change_to_a_place_that_reaches_the_world_makes_its_stage_stale(tmp_pa
 
 def test_a_second_place_makes_both_stages_stale(tmp_path):
     tree, pdir, shard = _place_tree(tmp_path)
-    assert R.run(tree, check_first=False) == 0
+    assert R.write(tree, check_first=False) == 0
     for d in (pdir, shard):
         (d.parent / "tenmal").mkdir()
         for f in d.iterdir():
@@ -1200,7 +1187,7 @@ def test_a_record_made_under_the_whole_files_is_carried_to_the_fields(tmp_path):
     """The stages' records from before they read fields: they stand while the whole files are as recorded, and are
     then kept under the fields' names, so the next place build moves nothing."""
     wide, pdir, shard = _place_tree(tmp_path, wide=True)
-    assert R.run(wide, check_first=False) == 0
+    assert R.write(wide, check_first=False) == 0
     tree, _, _ = _place_tree(tmp_path)
     old = tree.stamp(tree.by_name["db"])
     assert states(tree) == {"db": "current", "terrain": "current"}                  # nothing re-derived
@@ -1209,12 +1196,12 @@ def test_a_record_made_under_the_whole_files_is_carried_to_the_fields(tmp_path):
     assert st["key"] == tree.key_of(tree.inputs(tree.by_name["db"]))
     _place_build(pdir, shard, "s3")
     assert states(tree) == {"db": "current", "terrain": "current"}
-    assert R.run(tree, check_first=False) == 0 and (runs(tree, "db"), runs(tree, "terrain")) == (1, 1)
+    assert R.write(tree, check_first=False) == 0 and (runs(tree, "db"), runs(tree, "terrain")) == (1, 1)
 
 
 def test_a_record_is_not_carried_when_the_whole_file_changed_since(tmp_path):
     wide, pdir, shard = _place_tree(tmp_path, wide=True)
-    assert R.run(wide, check_first=False) == 0
+    assert R.write(wide, check_first=False) == 0
     _place_build(pdir, shard, "s4")                 # the record cannot show what the fields were: the stage runs once
     tree, _, _ = _place_tree(tmp_path)
     assert states(tree) == {"db": "stale", "terrain": "stale"}
@@ -1259,7 +1246,7 @@ def test_after_a_run_only_the_places_whose_world_records_moved_are_named_stale(t
 
 
 def test_a_stage_keys_on_the_idspace_rows_it_allocates_from(tmp_path):
-    from tools.newworld import rebuild as R
+    from tools.newworld import worldfile as R
     d = tmp_path / "tools/newworld"
     d.mkdir(parents=True)
     src = (Path(R.__file__).parent / "idspace.py").read_text()
@@ -1300,7 +1287,7 @@ def test_a_tool_known_by_its_sources_digest_is_current_whatever_its_bytes(tree):
     w = cat("in.txt", "a.txt", "a.runs")
     t = Tree(repo=tree.repo, stages=(Stage("a", "", cmds=(w, (PY, "-c", "import pathlib as p; p.Path('out/a.sha').write_text('S1')")),
                                            reads=("src:in.txt",), writes=("out:a.txt", "out:a.sha"), owns=("out:a.sha",)),), py=tree.py)
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     (t.out / "a.txt").write_text("other bytes of the same sources")
     assert R.plan(t)[0]["state"] == "current"
     (t.out / "a.sha").write_text("S2")
@@ -1329,11 +1316,11 @@ def test_every_check_runs_and_a_changed_check_reruns_alone(tmp_path):
     assert done["a"]["result"] == "red" and "FAIL g1.txt" in done["a"]["line"] and "FAIL g2.txt" in done["a"]["line"]
     (tmp_path / "g1.txt").write_text("pass")
     (tmp_path / "g2.txt").write_text("pass")
-    assert R.run(t, check_first=False) == 0
+    assert R.write(t, check_first=False) == 0
     assert [runs(t, m) for m in ("a", "c1", "c2")] == [1, 2, 2]
     c1 = chk("g1.txt", "c1.runs")                      # the first check's own code changes
     t = Tree(repo=tmp_path, stages=(dataclasses.replace(s, checks=((*c1[:2], c1[2] + " # mended"), s.checks[1])),), py=sys.executable)
-    assert R.plan(t)[0]["state"] == "stale" and R.run(t, check_first=False) == 0
+    assert R.plan(t)[0]["state"] == "stale" and R.write(t, check_first=False) == 0
     assert [runs(t, m) for m in ("a", "c1", "c2")] == [1, 3, 2]
     assert R.plan(t)[0]["state"] == "current"
 
@@ -1400,27 +1387,6 @@ def test_a_lanes_tool_in_its_own_tree_is_not_waited_for(tmp_path):
     assert R.in_main_tree(proc)
 
 
-def test_a_patch_run_runs_a_stale_feeder_of_what_it_makes_again_but_never_its_own_inputs(tmp_path):
-    """2026-12-10: a patch run (ecology-patch) made the world file again while the map stage feeding it was stale (a
-    landing rule had changed): the file took the old markers and the update's own map check failed on them."""
-    st = (
-        Stage("base", "the fixed base", reads=("src:b",), writes=("out:base",), base=True),
-        Stage("up", "an input of the patch", reads=("src:u",), writes=("out:up",)),
-        Stage("patch", "the patch", reads=("out:up",), writes=("out:p",), patch=True),
-        Stage("map", "feeds the file", reads=("out:base",), writes=("out:m",)),
-        Stage("esm", "the file", reads=("out:p", "out:m", "out:n"), writes=("out:esm",)),
-        Stage("lod", "reads the map alone", reads=("out:m",), writes=("out:l",)),
-        Stage("navmesh", "another stale feeder", reads=("src:n",), writes=("out:n",)),
-    )
-    t = Tree(repo=tmp_path, stages=st, py=sys.executable)
-    todo = ["base", "up", "patch", "map", "esm", "lod", "navmesh"]
-    got = R.patch_todo(t, todo, "patch")
-    assert got == ["patch", "map", "esm"]   # the map, which the update makes again, runs; other feeders, inputs, the base never
-    st2 = st[:2] + (Stage("patch", "the patch, reading the map", reads=("out:up", "out:m"), writes=("out:p",), patch=True),) + st[3:]
-    t2 = Tree(repo=tmp_path, stages=st2, py=sys.executable)
-    assert R.patch_todo(t2, todo, "patch") == ["patch", "map", "esm"]   # the map as the patch's own input too
-
-
 def test_a_run_that_writes_the_world_file_starts_the_shared_test(monkeypatch, tmp_path):
     """2026-12-10: a patch run rewrote the world file while main read ready; the update learnt it only at the copy."""
     started = []
@@ -1484,7 +1450,7 @@ def test_the_read_back_and_upload_hold_the_world_as_readers():
     assert R.split_world(["esm", "border"]) == (["esm", "border"], [])
     stages = {s.name: s for s in R.STAGES}
     assert all(R.ESM not in stages[n].writes for n in R.READS_WORLD_ONLY)
-    src = inspect.getsource(R.run)
+    src = inspect.getsource(R.write)
     assert 'admitted(tree, need, "write" if writes else "read")' in src and 'admitted(tree, rneed, "read")' in src
 
 
@@ -1494,7 +1460,7 @@ def test_each_stage_records_its_own_commands_peak_memory(tmp_path):
     stages = (Stage("big", "", cmds=(big,), gb=1.0),
               Stage("small", "", cmds=(small,), gb=1.0))
     t = Tree(repo=tmp_path, stages=stages, py=sys.executable)
-    assert R.run(t, budget_gb=8.0, check_first=False) == 0
+    assert R.write(t, budget_gb=8.0, check_first=False) == 0
     assert t.stamp(stages[0])["peak_gb"] >= 0.29 > t.stamp(stages[1])["peak_gb"]
 
 
@@ -1507,44 +1473,24 @@ def _rows_tree(tmp_path, spec):
 
 
 def test_nothing_changed_plans_zero_stages(tree):
-    R.run(tree, check_first=False)
+    R.write(tree, check_first=False)
     assert [r for r in R.plan(tree) if r["state"] not in ("current", "base")] == []
 
 
 def test_a_field_the_stage_does_not_read_leaves_it_current(tmp_path):
     t = _rows_tree(tmp_path, "src:p.jsonl#pos")
-    R.run(t, check_first=False)
+    R.write(t, check_first=False)
     (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "b"}\n')
     assert states(t) == {"a": "current"}
 
 
 def test_a_thing_moved_inside_its_cell_leaves_a_cells_reader_current(tmp_path):
     t = _rows_tree(tmp_path, "src:p.jsonl#cells:pos")
-    R.run(t, check_first=False)
+    R.write(t, check_first=False)
     (tmp_path / "p.jsonl").write_text('{"pos": [900, 12, 5], "base": "b"}\n{"pos": [20, 30, 0]}\n')
     assert states(t) == {"a": "current"}
     (tmp_path / "p.jsonl").write_text('{"pos": [5000, 12, 5]}\n')
     assert states(t) == {"a": "stale"}
-
-
-def test_rekey_moves_a_record_to_the_narrower_read_without_running(tmp_path, monkeypatch):
-    t = _rows_tree(tmp_path, "src:p.jsonl")
-    R.run(t, check_first=False)
-    monkeypatch.setitem(R.WIDER, "src:p.jsonl#pos", "src:p.jsonl")
-    t2 = _rows_tree(tmp_path, "src:p.jsonl#pos")
-    monkeypatch.setattr(R, "not_the_writer", lambda tree: None)
-    assert states(t2) == {"a": "stale"}
-    assert R.rekey(t2) == ["a"]
-    assert states(t2) == {"a": "current"} and runs(t2, "a") == 1
-
-
-def test_rekey_leaves_a_stage_whose_wider_read_changed_stale(tmp_path, monkeypatch):
-    t = _rows_tree(tmp_path, "src:p.jsonl")
-    R.run(t, check_first=False)
-    monkeypatch.setitem(R.WIDER, "src:p.jsonl#pos", "src:p.jsonl")
-    t2 = _rows_tree(tmp_path, "src:p.jsonl#pos")
-    (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "a longer row"}\n')
-    assert R.rekey(t2) == []
 
 
 def test_a_test_tree_never_takes_or_restores_the_world_copy(tree, tmp_path, monkeypatch):
@@ -1557,17 +1503,6 @@ def test_the_suite_never_points_the_world_copy_at_the_backup():
     assert ".argonia/backup" not in str(R.copy_dir())
 
 
-def test_rekey_moves_the_flora_cell_cache_by_the_stage_record(tree, monkeypatch, tmp_path):
-    (tree.state).mkdir(parents=True, exist_ok=True)
-    tree.write_stamp(tree.by_name["a"], {"key": "k", "inputs": {"src:in.txt": "x"}})
-    calls = []
-    monkeypatch.setattr(R.subprocess, "run", lambda cmd, **k: calls.append(cmd) or type("r", (), {"stdout": '{"moved": 3, "of": 3}', "stderr": ""})())
-    monkeypatch.setattr(tree, "by_name", {**tree.by_name, "flora-patch": tree.by_name["a"]})
-    monkeypatch.setattr(tree, "stamp", lambda s: {"inputs": {"src:in.txt": "x"}})
-    R.rekey(tree)
-    assert any("migrate" in c for c in calls)
-
-
 def test_a_reworded_message_leaves_a_sources_digest_as_it_was():
     from tools.newworld import codekey
     a = b'def f(x):\n    """Doc."""\n    log(f"cell {x}: kept")  # note\n    return x + 1\n'
@@ -1576,26 +1511,6 @@ def test_a_reworded_message_leaves_a_sources_digest_as_it_was():
     assert codekey.code_digest(a, "m.py") == codekey.code_digest(b, "m.py")
     assert codekey.code_digest(a, "m.py") != codekey.code_digest(c, "m.py")
     assert codekey.code_digest(a, "m.json") != codekey.code_digest(b, "m.json")
-
-
-def test_a_proved_same_output_row_names_the_stage_its_read_and_the_digest_it_takes(tmp_path):
-    f = tmp_path / R.SAME_OUTPUT
-    f.parent.mkdir(parents=True)
-    f.write_text(json.dumps({"stage": "esm", "read": "src:a.cs", "was": "abc", "proof": "849,652 records the same"}) + "\n")
-    assert R.same_output(tmp_path) == {"esm": {"src:a.cs": "abc"}}
-    assert R.same_output(tmp_path / "none") == {}
-
-
-def test_a_proved_same_output_row_lets_rekey_take_a_record_under_todays_digests(tmp_path, monkeypatch):
-    t = _rows_tree(tmp_path, "src:p.jsonl")
-    R.run(t, check_first=False)
-    was = t.stamp(t.by_name["a"])["inputs"]["src:p.jsonl"]
-    (tmp_path / "p.jsonl").write_text('{"pos": [10, 10, 0], "base": "prose only"}\n')
-    monkeypatch.setattr(R, "not_the_writer", lambda tree: None)
-    assert R.rekey(t) == [] and states(t) == {"a": "stale"}
-    (tmp_path / R.SAME_OUTPUT).parent.mkdir(parents=True, exist_ok=True)
-    (tmp_path / R.SAME_OUTPUT).write_text(json.dumps({"stage": "a", "read": "src:p.jsonl", "was": was, "proof": "t"}) + "\n")
-    assert R.rekey(t) == ["a"] and states(t) == {"a": "current"} and runs(t, "a") == 1
 
 
 def _fn_tree(tmp_path, monkeypatch):
@@ -1615,7 +1530,7 @@ def _fn_tree(tmp_path, monkeypatch):
 
 def test_a_reader_key_by_function_ignores_rows_the_function_leaves_out(tmp_path, monkeypatch):
     t = _fn_tree(tmp_path, monkeypatch)
-    R.run(t, check_first=False)
+    R.write(t, check_first=False)
     f = tmp_path / "out/plugin/map/t.json"
     f.write_text(json.dumps({"rows": [{"coc": "A", "kind": "place"}, {"coc": "C", "kind": "creature"}]}))
     assert states(t) == {"a": "current"}
@@ -1627,7 +1542,6 @@ def test_the_ecology_readers_take_the_teleports_by_what_their_functions_read():
     by = {s.name: s for s in R.STAGES}
     for n in ("ecology-patch", "dressing"):
         assert R.TELEPORTS_CLEAR in by[n].reads and R.TELEPORTS not in by[n].reads
-    assert R.WIDER[R.TELEPORTS_CLEAR] == R.TELEPORTS
 
 
 def test_a_read_back_check_is_keyed_by_the_code_of_the_groups_it_runs():
@@ -1637,7 +1551,6 @@ def test_a_read_back_check_is_keyed_by_the_code_of_the_groups_it_runs():
     assert rb.startswith("verifygroups:") and not {"relief", "lod", "deploy", "places"} & set(rb[13:].split(","))
     assert R.verify_groups((PY, "-m", R.VERIFY, "--only", "relief")) == ["relief"]
     assert R.verify_groups((PY, "-m", "tools.newworld.border")) is None
-    assert R.WIDER["verifygroups:relief"] == "code:" + R.VERIFY
     from tools.newworld import verify
     t = Tree()
     assert t.digest("verifygroups:relief") == t.key_of(verify.group_keys(["relief"], "", ""))
@@ -1657,7 +1570,7 @@ def test_the_creatures_read_the_plants_by_place_and_kind_alone(tmp_path):
     (tmp_path / "f").mkdir()
     row = {"x": 1.0, "y": 2.0, "z": 3.0, "cls": "tree", "base": "b", "cell": [0, 0], "key": "k", "rz": 0.1}
     (tmp_path / "f/cy+001.jsonl").write_text(json.dumps(row) + "\n")
-    R.run(t, check_first=False)
+    R.write(t, check_first=False)
     (tmp_path / "f/cy+001.jsonl").write_text(json.dumps({**row, "z": 9.0, "rz": 0.7}) + "\n")   # re-seated
     assert states(t) == {"a": "current"}
     (tmp_path / "f/cy+001.jsonl").write_text(json.dumps({**row, "x": 500.0}) + "\n")            # moved
@@ -1706,7 +1619,7 @@ def test_a_new_place_file_without_the_fields_read_leaves_its_readers_current(tmp
     st = (Stage("a", "reads the fits", cmds=(cat("places/a/place.json", "a.txt", "a.runs"),),
                 reads=("src:places/*/place.json#fit.anchor,radius_m",), writes=("out:a.txt",)),)
     t = Tree(repo=tmp_path, stages=st, py=sys.executable)
-    R.run(t, check_first=False)
+    R.write(t, check_first=False)
     (tmp_path / "places/b").mkdir()
     (tmp_path / "places/b/place.json").write_text('{"name": "b, no fit yet"}')
     assert states(t) == {"a": "current"}

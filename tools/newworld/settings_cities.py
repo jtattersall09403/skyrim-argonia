@@ -2,7 +2,7 @@
 
 The FormList ARG_CitiesOnMap (plugin/Argonia/FormLists/ARG_CitiesOnMap - 910001_Argonia.esp.yaml), which ARG_Settings reads
 by GetFormFromFile, lists each city of newworld/sources/map/cities_on_map.json by its map marker's form id in
-ArgoniaNewWorld.esm. A world rebuild numbers the markers afresh, so the list is read against the world file after each one:
+ArgoniaNewWorld.esm. A writing of the world file numbers the markers afresh, so the list is read against the world file after each one:
 `check` fails unless the list is exactly the markers ANW_MapMarker_<city>, `fix` writes their current form ids into the
 YAML (run by world-build's markers stage). The list of retired markers (ARG_MapMarkersRetired, key "retired") is kept
 the same way: its markers are found by editor id, so a name the world file lacks fails.

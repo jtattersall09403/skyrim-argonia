@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # The world file's own steps: ArgoniaNewWorld.esm from the shards under out/newworld/plugin, its map data, its check
-# and its upload. tools/newworld/rebuild.sh runs them as its `esm` and `upload` stages, after the stages that write
-# the shards; the order of the whole rebuild, its keys and its checks are tools/newworld/rebuild.py's, and the recipe
+# and its upload. tools/newworld/edit.sh write runs them as its `esm` and `upload` stages, after the stages that write
+# the shards; the order of the steps, their keys and its checks are tools/newworld/worldfile.py's, and the recipe
 # is the skill world-build.
 #   world.sh write    the ESM from land/ (a ground patch's row of patch/land/ over the base's), tex/ (a road paint patch's row of patch/tex/ over the base's), cells.json, atmosphere.json, refs/<producer>/, ecology/ and navmesh/
 #                     (ArgoniaPlugin `newworld write`); skipped when the stamp ArgoniaNewWorld.json holds this key.
 #                     Every record's form id that is not placed by formula is its name's in the registry
 #                     newworld/sources/world_formids.json: a new name is added there, and the file is then committed
-#                     The key ends with NW_STAGE_KEY when the rebuild sets it (the digest of everything its stage
+#                     The key ends with NW_STAGE_KEY when the writing sets it (the digest of everything its stage
 #                     reads): the file is then written anew unless it was written for that very key
 #   world.sh map      the map data of map/ applied when the ESM lacks it (`nwmap apply`), then read back -> map-check.txt
 #   world.sh isles    the three worldspaces (docs/design/worldspaces.md): `tools.newworld.worldspaces plan`, then
@@ -15,13 +15,12 @@
 #   world.sh check    the file read back (`newworld check`: cells, height error, seams, overflow, water, the start
 #                     marker) -> check.txt (the same bytes for the same file: the time it took is left out)
 #   world.sh upload   the ESM, its stamp, check.txt and the land manifest -> s3://argonia-private-050977237313/nw/plugin/<build id>/
-#   world.sh          the whole rebuild: tools/newworld/rebuild.sh run
 # Masters: Skyrim.esm, Update.esm, Black Marsh.esm; records of asset-only mods are copied as ours (ForeignCopy.cs).
 # Out: out/newworld/plugin/ (never git). Env: ARGONIA_GAME_ROOT (default ~/games/skyrimse) for Data;
 # NW_REF_PRODUCERS (default all) limits the refs written; NW_UPLOAD=0 skips the upload.
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/../../.." && pwd); cd "$repo"
-[ $# -gt 0 ] || exec tools/newworld/rebuild.sh run
+[ $# -gt 0 ] || { echo "usage: world.sh write|map|isles|check|upload" >&2; exit 2; }
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 py=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || command -v python3)
 data="${ARGONIA_GAME_ROOT:-$HOME/games/skyrimse}/Data"

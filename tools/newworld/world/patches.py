@@ -32,23 +32,25 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.newworld.world import land as nwland, quantize
+from tools.newworld.world import land as nwland, quantize, relief_read
 from tools.newworld.world import units as su
 
 V = su.LAND_VERTS
 CELL_BYTES = nwland.CELL_BYTES
+HAND = Path("newworld/sources/ground_patches.jsonl")
 
 
 class PatchError(ValueError):
     """A patch row that cannot be applied."""
 
 
-def read_rows(paths) -> list[dict]:
+def read_rows(paths, out: Path | None = None) -> list[dict]:
     """The rows of every patch file given (the committed hand patches and the road stage's generated layer); a
-    missing file has none."""
+    missing file has none. With `out`, of the hand patches those the world holds or this edit lays (relief_read.hand_rows)."""
     paths = [paths] if isinstance(paths, (str, Path)) else list(paths)
     rows = [json.loads(ln) for p in map(Path, paths) if p.exists()
-            for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()] if out is None else [
+        r for p in map(Path, paths) for r in (relief_read.hand_rows(out) if p == HAND else read_rows(p))]
     for r in rows:
         if not isinstance(r.get("id"), str) or not r["id"]:
             raise PatchError("a patch row needs an id")
@@ -158,7 +160,7 @@ def _atomic(p: Path, data: bytes) -> None:
 
 
 def apply(plugin: Path, patches) -> dict:
-    rows = read_rows(patches)
+    rows = read_rows(patches, plugin.parent)
     _, man = _grid(plugin)
     delta, dcells = relief_delta(plugin)
     cells = patched_cells(plugin, rows, delta, dcells)
@@ -178,7 +180,10 @@ def apply(plugin: Path, patches) -> dict:
            "patches_sha256": hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
            "cells": [list(c) for c in sorted(cells)], "shards": sorted(shards)}
     _atomic(out / "manifest.json", json.dumps(doc, indent=1).encode())
+    from tools.newworld import edited
     from tools.newworld.world import relief_derive
+    if edited.edit() is not None:            # the rows this edit leaves laid: what the world holds until the next
+        _atomic(plugin.parent / "built/ground_rows.jsonl", "".join(json.dumps(r) + "\n" for r in relief_read.hand_rows(plugin.parent)).encode())
     relief_derive.derive(plugin.parent)   # the heights, slope, relief and habitat every reader reads over the new hills
     print(f"ground patches: {len(rows)} rows, {len(cells)} cells changed in {len(shards)} rows of cells "
           f"({', '.join(f'{c[0]},{c[1]}' for c in sorted(cells)[:8])}{' ...' if len(cells) > 8 else ''})")
@@ -188,7 +193,7 @@ def apply(plugin: Path, patches) -> dict:
 def check(plugin: Path, patches) -> list[str]:
     """Faults: a written row that differs from the base outside the cells the patches reach, a cell changed outside
     their reach, a row on disk the patches do not write, or a second application that writes other bytes."""
-    rows = read_rows(patches)
+    rows = read_rows(patches, plugin.parent)
     g, man = _grid(plugin)
     out = plugin / "patch/land"
     faults = []

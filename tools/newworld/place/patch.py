@@ -187,6 +187,14 @@ def ride(ln: str, lift, risen: set) -> str | None:
     return json.dumps(o, separators=(",", ":"))
 
 
+def risen_with(o: dict, lift) -> str:
+    """A natural thing of the base on ground laid by hand, carried up or down with it at its spot."""
+    dz = lift(o["pos"][0], o["pos"][1])
+    o["pos"][2] = round(o["pos"][2] + dz, 3)
+    o["z"] = round(o["z"] + dz, 3)
+    return json.dumps(o, separators=(",", ":"))
+
+
 def turn_fence(ln: str) -> str:
     """A base road fence's shard line with its z turn moved a quarter turn back: pi/2 - yaw becomes -yaw."""
     o = json.loads(ln)
@@ -297,10 +305,10 @@ def palette_key() -> str:
 
 def common_key(recorded: dict | None = None) -> str:
     """What every patched cell's placing reads but the ground, the roads and its own rows: each read of the flora-patch
-    stage (tools/newworld/rebuild.py) digested as the rebuild digests it, but those CELL_READS_SKIP and AS_ROADS name,
+    stage (tools/newworld/worldfile.py) digested as the rebuild digests it, but those CELL_READS_SKIP and AS_ROADS name,
     which cell_key reads per cell, and AS_PALETTE, read as the plants they give (palette_key). With `recorded` (the
     record's inputs of a run made before the plants and roads were read so), the key that run used."""
-    from tools.newworld import rebuild
+    from tools.newworld import worldfile as rebuild
     tree = rebuild.Tree(repo=P.REPO)
     st = tree.by_name["flora-patch"]
     h = hashlib.sha256()
@@ -368,6 +376,9 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
     """Per patched cell, the base's natural things against today's rules: kept (same identity), added, removed."""
     base = Path(base or P.PLACED)
     want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
+    from tools.newworld import edited
+    if (mine := edited.cells()) is not None:       # an edit places its own cells; the rest stay as built (built.keep_outside)
+        want = [c for c in want if c in mine]
     turn = fence_cells(patches)
     if turn:
         log(f"flora patch: road fences turned along their road in {len(turn)} cells")
@@ -420,35 +431,12 @@ def plan(base: Path | None = None, patches: Path | None = None, log=print, cache
         else:
             log(f"flora patch: cell {cx},{cy}: placed by the rules: {d['base']} things -> {d['patched']}: {d['kept']} kept, "
                 f"{d['added']} added, {d['removed']} removed")
-    for old_f in cache.glob("*.json"):
+    for old_f in cache.glob("*.json") if mine is None else ():
         if old_f.name not in used:
             old_f.unlink()      # a cell whose inputs moved on: its old result is never read again
     log(f"flora patch: {len(per)} patched cells: {len(per) - hits} placed by the rules, {hits} taken from the cell cache "
         f"(unchanged in every input); every other cell is the base's")
     return {"cells": per, "new": new}
-
-
-def count(base: Path | None = None, patches: Path | None = None, cache: Path | None = None) -> dict:
-    """What `apply` would place by the rules now: the patched cells whose key has no result in the cell cache."""
-    base, cache = Path(base or P.PLACED), Path(cache or CELL_CACHE)
-    want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
-    if not want:
-        return {"redo": 0, "of": 0, "unit": "patched cells"}
-    man = json.loads((base / "manifest.json").read_text())
-    factor = {i: d["factor"] for i, d in enumerate_habitats(man)}
-    steep = [(float(r["steep_cover_deg"]), {(int(c[0]), int(c[1])) for c in r["cells"]})
-             for r in rows(patches) if r.get("steep_cover_deg") and not r.get("op")]
-    P.STEEP_COVER = steep[0] if steep else None
-    P._FACTOR = factor
-    P._init()
-    openpad.lift(P._W, P._P, rows(patches))
-    common, rows_of, miss = common_key(), {}, 0
-    for cx, cy in want:
-        if cy not in rows_of:
-            rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
-        here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
-        miss += not (cache / f"{cell_key(common, cx, cy, here, factor)}.json").exists()
-    return {"redo": miss, "of": len(want), "unit": "patched cells placed by the rules (the rest from the cell cache)"}
 
 
 def roads_at(head: str) -> np.ndarray | None:
@@ -470,49 +458,6 @@ def roads_at(head: str) -> np.ndarray | None:
 SAMPLE_CELLS = 200    # kept cells a move to new keys lays again by today's rules: one that comes out otherwise moves none
 
 
-def migrate(recorded: dict, head: str | None = None, base: Path | None = None, patches: Path | None = None,
-            cache: Path | None = None) -> dict:
-    """The cell cache moved to today's keys from the keys of the stage's last run (`recorded`: its record's inputs,
-    `head`: its commit), after the keys themselves were narrowed. A cell moves only when its result under the recorded
-    key is kept, so its ground and its rows are that run's, and the roads near it are that commit's; and none moves
-    unless SAMPLE_CELLS of them, spread over all, laid again by today's rules come out byte for byte as kept."""
-    base, cache = Path(base or P.PLACED), Path(cache or CELL_CACHE)
-    want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
-    if not want or not cache.exists():
-        return {"moved": 0, "of": len(want), "why": "no patched cells or no cache"}
-    man = json.loads((base / "manifest.json").read_text())
-    factor = {i: d["factor"] for i, d in enumerate_habitats(man)}
-    steep = [(float(r["steep_cover_deg"]), {(int(c[0]), int(c[1])) for c in r["cells"]})
-             for r in rows(patches) if r.get("steep_cover_deg") and not r.get("op")]
-    P.STEEP_COVER = steep[0] if steep else None
-    P._FACTOR = factor
-    P._init()
-    openpad.lift(P._W, P._P, rows(patches))
-    then = roads_at(head) if head else None
-    if then is None:
-        return {"moved": 0, "of": len(want), "why": f"the last run's commit ({head}) gives no roads to compare"}
-    old_c, new_c, rows_of, pairs = common_key(recorded), common_key(), {}, []
-    for cx, cy in want:
-        if cy not in rows_of:
-            rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
-        here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
-        n = cache / f"{cell_key(new_c, cx, cy, here, factor)}.json"
-        if n.exists() or roads_near(then, cx, cy) != roads_near(_roads(), cx, cy):
-            continue
-        o = cache / f"{cell_key(old_c, cx, cy, here, factor, roads=False)}.json"
-        if o.exists():
-            pairs.append((o, n, cx, cy, here))
-    for o, _, cx, cy, here in pairs[::max(len(pairs) // SAMPLE_CELLS, 1)]:
-        got = replace(cx, cy, [internal(x) for x in here if x["cls"].startswith("road_")], factor)
-        if json.dumps(got) != o.read_text():
-            return {"moved": 0, "of": len(want), "why": f"cell {cx},{cy} comes out otherwise by today's rules"}
-    for o, n, *_ in pairs:
-        tmp = n.with_suffix(".tmp")
-        shutil.copyfile(o, tmp)
-        tmp.replace(n)
-    return {"moved": len(pairs), "of": len(want), "why": "the rest stand under today's key already, or are laid again: their ground, rows or roads moved"}
-
-
 def enumerate_habitats(man: dict):
     """(habitat index, its density record) from the base's manifest: the factors the base was placed with."""
     names = json.loads((P.OUT / "landcover/legend.json").read_text())["habitats"]
@@ -526,6 +471,11 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     base, out = Path(base or P.PLACED), Path(out or PATCHED)
     pl = plan(base, patches, log, cache)
     out.mkdir(parents=True, exist_ok=True)
+    from tools.newworld import edited
+    standing = {int(json.loads(ln)["fid"], 16) for f in out.glob("cy*.jsonl") for ln in f.read_text().splitlines() if ln} \
+        if edited.edit() else set()      # ids of the things outside the edit, which stay: never given to a new thing
+    stood = {o["id"]: o["fid"] for f in out.glob("cy*.jsonl") for ln in f.read_text().splitlines() if ln
+             for o in [json.loads(ln)]} if edited.edit() else {}
     for old in out.iterdir():
         if old.is_file():
             old.unlink()
@@ -556,11 +506,13 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     bases["bases"].append(P.base_row(k, rec, P._P.tex_audit(rec["model"]), db_of.get(k), P._P.class_of.get(db_of.get(k))))
                     have.add(k)
         (out / "bases.json").write_text(json.dumps(bases, indent=1))
-    if not pl["cells"]:
+    from tools.newworld.world import relief_read
+    hand = set(map(tuple, relief_read.hand_cells(P.OUT)))        # cells whose ground was laid by hand: what stands there rides on it
+    if not pl["cells"] and not hand:
         if turn or verge:  # the rows changed: the manifest the later stages key on must say so
             seal(base, out, [], patches)
         return {"cells": 0, "fence_cells": len(turn), "verge_cells": len(verge)}
-    taken = set()
+    taken = set(standing)
     for f in (*base.glob("cy*.jsonl"), *out.glob("cy*.jsonl")):     # the base's and the verge's just added
         taken |= {int(json.loads(ln)["fid"], 16) for ln in f.read_text().splitlines() if ln}
     by_row = defaultdict(dict)
@@ -573,17 +525,19 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
         for ln in base_rows(base, cy):
             o = json.loads(ln)
             old_fid[o["id"]] = o["fid"]
-    from tools.newworld.world import relief_read
-    lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT)))
+    lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT))) | hand
+    hand_cy = {cy for _, cy in hand}
     for f in sorted(base.glob("cy*.jsonl"), key=lambda p: -int(p.stem[2:])):
         cy = int(f.stem[2:])
-        if cy not in by_row:
+        if cy not in by_row and cy not in hand_cy:
             continue
         lines = []
         for ln in base_rows(out, cy):
             o = json.loads(ln)
             if o["cell"][0] in by_row[cy] and not o["cls"].startswith("road_"):
                 continue    # the patched cell's natural things come from today's rules, below
+            if tuple(o["cell"]) in hand and not o["cls"].startswith("road_"):
+                ln = risen_with(o, lift)
             if (rd := ride(ln, lift, risen)) is not None:
                 lines.append(rd)
         verge_at = defaultdict(list)      # the verge's plants just laid: the natural things placed again keep clear
@@ -597,7 +551,7 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
                 got = [r for r in got if all(math.dist(r["pos"][:2], v) >= near for v in verge_at[cx])]
             for r in got:
                 r.pop("_r", None); r.pop("_h", None)
-                r["fid"] = old_fid.get(r["id"]) or f"{free_fid(r['id'], taken):06X}"
+                r["fid"] = stood.get(r["id"]) or old_fid.get(r["id"]) or f"{free_fid(r['id'], taken):06X}"
                 if r["base"] not in have:
                     rec = P._P.rec[r["base"]]
                     db_of = {v: k for k, v in P._P.key_of.items()}
@@ -633,7 +587,10 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     turn = fence_cells(patches)
     verge = verge_cells(patches)
     from tools.newworld.world import relief_read
-    lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT)))
+    hand = set(map(tuple, relief_read.hand_cells(P.OUT)))
+    lift, risen = relief_read.Lift(P.OUT), set(map(tuple, relief_read.cells(P.OUT))) | hand
+    from tools.newworld import edited
+    mine = edited.cells()          # in an edit its own cells are judged: every other is as built (built.keep_outside)
     faults = []
     for f in sorted(base.iterdir()):
         if not f.is_file() or f.name.startswith("."):
@@ -648,7 +605,10 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                     faults.append(f"{f.name}: not the base's")
             continue
         keep = lambda ln: not (tuple(json.loads(ln)["cell"]) in want and not json.loads(ln)["cls"].startswith("road_"))  # noqa: E731
-        a = [rd for ln in f.read_text().splitlines() if ln and keep(ln)
+        ours = lambda ln: mine is None or tuple(json.loads(ln)["cell"]) in mine  # noqa: E731
+        stood = lambda ln: risen_with(json.loads(ln), lift) if tuple(json.loads(ln)["cell"]) in hand \
+            and not json.loads(ln)["cls"].startswith("road_") else ln  # noqa: E731
+        a = [stood(rd) for ln in f.read_text().splitlines() if ln and keep(ln) and ours(ln)
              if (rd := ride(turn_fence(ln) if '"road_fence"' in ln and tuple(json.loads(ln)["cell"]) in turn else ln,
                             lift, risen)) is not None]
         b = []
@@ -660,7 +620,7 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
                 if tuple(o["cell"]) not in verge:
                     faults.append(f"{g.name}: a verge plant {o['id']} outside the road-verge cells")
                 continue
-            if keep(ln):
+            if keep(ln) and ours(ln):
                 b.append(ln)
         if a != b:
             faults.append(f"{f.name}: rows outside the patched cells differ from the base's")
@@ -687,16 +647,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
 def main(argv: list[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="tools.newworld.place patch")
-    ap.add_argument("step", choices=("plan", "apply", "check", "count", "migrate"))
-    ap.add_argument("--recorded", type=Path, help="migrate: the flora-patch stage's record (out/newworld/rebuild/flora-patch.json)")
+    ap.add_argument("step", choices=("plan", "apply", "check"))
     a = ap.parse_args(argv)
-    if a.step == "migrate":
-        rec = json.loads(a.recorded.read_text())
-        print(json.dumps(migrate(rec["inputs"], rec.get("head"))))
-        return 0
-    if a.step == "count":
-        print(json.dumps(count()))
-        return 0
     if a.step == "plan":
         plan()
         return 0

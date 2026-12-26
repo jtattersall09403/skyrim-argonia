@@ -1,15 +1,15 @@
-"""The small test world: one block of the real build, run through the rebuild's own stage code in minutes.
+"""The small test world: one block of the real build, made by the world's own tools in minutes: a test of them, never a part of the world.
 
-    tools/newworld/rebuild.sh small [plan|run] [--from <a tree's out/newworld>] [--to STAGE] [--force STAGE]
-    tools/newworld/rebuild.sh small play        # the block's world file under the play machine's names
+    tools/newworld/edit.sh small [plan|run] [--from <a tree's out/newworld>] [--to STAGE] [--force STAGE]
+    tools/newworld/edit.sh small play        # the block's world file under the play machine's names
 
 BLOCK is a 16 by 16 cell block of the real world, chosen to hold one of each thing a stage has a rule for (HOLDS).
 `cut` crops what the stages read of the real build (the heightmap, the scope, the water classification) to the block
 under out/newworld-small/; the stages after the terrain then run on it: the same commands, the same checks, each
 tool's module paths under out/newworld pointed at out/newworld-small (`tool`). Nothing under out/newworld is
 written: the run ends by proving it. Each stage keeps its stamp under out/newworld-small/rebuild/, as the rebuild's
-stages do, so a stage whose inputs stand is not run again, and `rebuild.sh run` reads the stamps: a stale stage of
-the real world whose code is not the code of a green small run is refused (`unproven`). Every green small stage, in
+steps do, so a step whose inputs stand is not run again, and `edit.sh write` reads the stamps: a step of the real
+world to be written by code that is not the code of a green small run is refused (`unproven`). Every green small stage, in
 any tree of the machine (a lane's worktree or the main tree), is written to the green ledger (GREEN) with the digests
 of its code; a stage whose code today is that of any row there is proven, so main never repeats a lane's small run
 of the same code.
@@ -91,7 +91,7 @@ SAMPLES = 32
 
 
 def _rb():
-    from tools.newworld import rebuild
+    from tools.newworld import worldfile as rebuild
     return rebuild
 
 
@@ -455,7 +455,7 @@ def stages(src: Path) -> tuple:
             reads=tuple(_spec(r) for r in reads),
             check_reads=tuple(_spec(r) for r in s.check_reads), writes=tuple(_spec(w) for w in s.writes),
             adds=tuple(_spec(a) for a in s.adds),            agree=tuple((_spec(a), _spec(b), how) for a, b, how in s.agree),
-            after=tuple(a for a in s.after if a in STAGES), proof=(), base=False))
+            after=tuple(a for a in s.after if a in STAGES), proof=(), base=False, built=False))
     return tuple(out)
 
 
@@ -533,20 +533,16 @@ def untouched(since: float, real: Path = REAL) -> list[str]:
     return hits
 
 
-def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = False, patch: str | None = None) -> int:
+def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = False) -> int:
     rb = _rb()
     t = tree(src)
-    for n in (*force, *([to] if to else []), *([patch] if patch else [])):
+    for n in (*force, *([to] if to else [])):
         if n not in t.by_name:
             print(f"no stage {n!r}; stages: {', '.join(rb.order(t.stages))}", file=sys.stderr)
             return 2
-    if patch and not t.by_name[patch].patch:
-        print(f"refused: {patch} is not a patch stage; run it with --to", file=sys.stderr)
-        return 2
     t.fresh = not plan_only
     rows = rb.plan(t, force)
     rb.print_plan(rows)
-    rb.edit_notes(rows, ROOT / "plugin", REPO / EDITS, REPO / "newworld/places")
     if plan_only:
         return 0
     todo = [r["stage"] for r in rows if r["state"] != "current"]
@@ -558,8 +554,6 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
                 keep.add(n)
                 stack += d[n]
         todo = [n for n in todo if n in keep]
-    if patch:
-        todo = rb.patch_todo(t, todo, patch)
     if not (src / "terrain/build.json").exists():
         print(f"no real build to cut from at {src} (--from <a tree's out/newworld>)", file=sys.stderr)
         return 2
@@ -597,7 +591,7 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
 def code_specs(s) -> list[str]:
     """What of a stage's reads is code, script, plan or settings: the tracked files under tools/ and infra/, and the
     modules its checks run."""
-    from tools.newworld import rebuild
+    from tools.newworld import worldfile as rebuild
     return [r for r in (*s.reads, *s.check_reads) if r.startswith(("src:tools/", "src:infra/"))] + [rebuild.code_spec(m) for m in s.check_code]
 
 
@@ -664,7 +658,7 @@ def play(root: Path = ROOT) -> Path:
     except (OSError, ValueError):
         green = False
     if not green:
-        raise SystemExit("play: the small world's file is not green: tools/newworld/rebuild.sh small")
+        raise SystemExit("play: the small world's file is not green: tools/newworld/edit.sh small")
     if out.exists():
         shutil.rmtree(out)
     (out / "map/LODSettings").mkdir(parents=True)

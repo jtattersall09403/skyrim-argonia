@@ -1,5 +1,5 @@
 """The items ladder into the world file (docs/design/items.md, sections The ladder and Smithing): the stage `smithing`
-of tools/newworld/rebuild.py.
+of tools/newworld/worldfile.py.
 
     python -m tools.newworld.world.smithing run      # out/newworld/plugin/smithing/records.json for the writer
     python -m tools.newworld.world.smithing check    # the read-back of ArgoniaNewWorld.esm against it

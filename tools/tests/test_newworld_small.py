@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from tools.newworld import rebuild as R
+from tools.newworld import worldfile as R
 from tools.newworld import small
 
 BUILD = {"id": "B1", "water_level_units": 0.0, "sample_units": 128.0, "width": 32 * 40 + 1, "height": 32 * 30 + 1,
@@ -145,7 +145,7 @@ def test_the_rebuilds_preflight_carries_the_small_world_row_for_the_real_stages_
     monkeypatch.setattr(R, "others_running", lambda: [])
     rows = R.preflight(R.Tree(repo=tmp_path, stages=R.STAGES, py=sys.executable), [])
     hit = [r for r in rows if "small world" in r[0]]
-    assert hit and hit[0][1] is False and "rebuild.sh small" in hit[0][2]
+    assert hit and hit[0][1] is False and "edit.sh small" in hit[0][2]
     assert not [r for r in R.preflight(R.Tree(repo=tmp_path, stages=(), py=sys.executable), []) if "small world" in r[0]]
 
 

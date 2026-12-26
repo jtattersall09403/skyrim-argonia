@@ -438,7 +438,8 @@ def _salt(grid: Grid, world_local: int, legacy: bool = False, code: str | None =
 
 def _code() -> str:
     from tools.newworld import codekey
-    return codekey.defs_code(__name__, ("_run",))
+    from tools.newworld import edited
+    return edited.kept_code("navmesh-stitch", codekey.defs_code(__name__, ("_run",)))
 
 
 def cell_key(salt: bytes, digests: dict, c: tuple) -> str:

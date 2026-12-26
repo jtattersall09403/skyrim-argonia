@@ -3,7 +3,7 @@ import json
 
 import numpy as np
 
-from tools.newworld import rebuild as R
+from tools.newworld import worldfile as R
 from tools.newworld.world import roadclear, roadpatch
 from tools.places.draft import roadway
 

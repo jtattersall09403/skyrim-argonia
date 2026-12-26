@@ -19,7 +19,7 @@ def world(tmp_path, monkeypatch):
     src.write_text('{"people": []}\n')
     digest_out = root / "story/design/world"
     calls = []
-    monkeypatch.setattr("tools.newworld.rebuild.DB_SOURCES", ("src:newworld/sources/**/*.json",))
+    monkeypatch.setattr("tools.newworld.worldfile.DB_SOURCES", ("src:newworld/sources/**/*.json",))
 
     def run(*args, root):
         calls.append(args[0] + (" " + args[1] if len(args) > 1 else ""))
@@ -74,7 +74,7 @@ def test_a_dry_run_writes_nothing(tmp_path, monkeypatch):
 
 def test_the_tables_key_is_the_sources_content_not_where_the_tree_is(tmp_path, monkeypatch):
     from tools.newworld import refresh as R
-    monkeypatch.setattr("tools.newworld.rebuild.DB_SOURCES", ("src:newworld/sources/**/*.json",))
+    monkeypatch.setattr("tools.newworld.worldfile.DB_SOURCES", ("src:newworld/sources/**/*.json",))
     keys = []
     for tree in ("main", "lane"):
         root = tmp_path / tree
@@ -88,7 +88,7 @@ def test_the_tables_key_is_the_sources_content_not_where_the_tree_is(tmp_path, m
 def test_a_people_source_change_reloads_the_stock_tables_alone(tmp_path, monkeypatch):
     import json
     from tools.newworld import refresh as R
-    monkeypatch.setattr("tools.newworld.rebuild.DB_SOURCES", ("src:newworld/**/*.json",))
+    monkeypatch.setattr("tools.newworld.worldfile.DB_SOURCES", ("src:newworld/**/*.json",))
     root = tmp_path
     (root / "newworld/sources/people").mkdir(parents=True)
     (root / "newworld/story/data/db").mkdir(parents=True)

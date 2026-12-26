@@ -10,7 +10,7 @@ reaches three generated things, each read from the one before:
 1. the database tables (newworld/story/data/db): the loader of the changed sources alone where no other table is
    made from them (LOADERS: people and stock, needs, ties, building styles, block generator scores), else `build_db`
    `--wealth` (each place's wealth derived on the way; its slow measured parts kept by their own reads,
-   tools/newworld/build_keep.py). Run only when a source the world rebuild's db stage reads (rebuild.DB_SOURCES) or a table differs from
+   tools/newworld/build_keep.py). Run only when a source the world's db stage reads (worldfile.DB_SOURCES) or a table differs from
    the last refresh's stamp (out/newworld/refresh/stamp.json): quick when nothing changed.
 2. the story digest (story/design/world, `story_digest`): rewritten only when a fresh generation differs, dates aside.
 3. the story explorer page (`story_explorer build`, out/story-explorer): built when the published page is behind.
@@ -64,7 +64,7 @@ def table_files(root: Path) -> list[Path]:
 
 def tables_key(root: Path) -> str:
     """The digest of everything the tables are made from, and of the tables themselves."""
-    from tools.newworld.rebuild import DB_SOURCES
+    from tools.newworld.worldfile import DB_SOURCES
     srcs = sorted({p for s in DB_SOURCES for p in _files(root, s)})
     return _digest(srcs + table_files(root), root)
 
@@ -114,7 +114,7 @@ def _make(root: Path, changed: list[str] | None) -> None:
 
 
 def _file_shas(root: Path) -> dict[str, str]:
-    from tools.newworld.rebuild import DB_SOURCES
+    from tools.newworld.worldfile import DB_SOURCES
     return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted({p for s in DB_SOURCES for p in _files(root, s)}) if p.is_relative_to(root)}
 
@@ -131,7 +131,7 @@ def refresh_tables(root: Path, dry: bool, changed_paths: list[str] | None = None
     held = json.loads(stamp.read_text()).get("tables") if stamp.exists() else None
     if held == key:
         return False, []
-    if held and held == _digest(sorted({p for s in __import__("tools.newworld.rebuild", fromlist=["x"]).DB_SOURCES
+    if held and held == _digest(sorted({p for s in __import__("tools.newworld.worldfile", fromlist=["x"]).DB_SOURCES
                                         for p in _files(root, s)}) + table_files(root)):
         stamp.write_text(json.dumps({"tables": key, "files": _file_shas(root)}) + "\n")   # an old-key stamp of the same files
         return False, []

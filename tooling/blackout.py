@@ -17,7 +17,7 @@ what actually matters." Kept in case it goes badly wrong.
 While the switch is on, only these are kept: the no-assets and secrets guard wherever it runs, every step that makes
 files from changed sources and judges nothing (the lane check's: tooling/land_gate.py makers), the game files build
 (the records plugin built from its Spriggit YAML and read back, `build`), and a copy of the world file and its stamps
-before a world rebuild writes it (tools/newworld/rebuild.py). Every other step is skipped and logged, one line each,
+before a writing of it (tools/newworld/worldfile.py). Every other step is skipped and logged, one line each,
 to ~/.argonia/state/blackout-skipped.jsonl (time, tool, step, commit or stage, the command, its usual seconds).
 """
 from __future__ import annotations

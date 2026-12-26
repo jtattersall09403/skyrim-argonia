@@ -36,7 +36,8 @@ def cells(plugin: Path) -> set[tuple[int, int]]:
     if not RR.manifest(plugin.parent):
         return set()
     doc = json.loads((plugin / "patch/land/manifest.json").read_text())
-    return {tuple(c) for c in doc["cells"]} & set(map(tuple, _relief_ring(plugin)))
+    hand = {(x + i, y + j) for x, y in RR.hand_cells(plugin.parent) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+    return {tuple(c) for c in doc["cells"]} & (set(map(tuple, _relief_ring(plugin))) | hand)
 
 
 def _relief_ring(plugin: Path):
@@ -138,6 +139,10 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     for cx, cy in sorted(want):
         if f"cy{cy:+04d}.bin" in man["shards"]:
             wants.setdefault(cy, []).append(cx)
+    from tools.newworld import edited
+    mine = edited.rows(ring=1)
+    if mine is not None:           # an edit paints its own rows of cells; the rest stay as built (built.keep_outside)
+        wants = {cy: xs for cy, xs in wants.items() if cy in mine}
     keys = row_keys(plugin, g, legend, wants)
     kept, rows = {}, []
     store = plugin / KEPT
@@ -167,33 +172,10 @@ def plan(plugin: Path, workers: int | None = None) -> dict[str, bytes]:
     for cy, data in results:
         _atomic(store / f"cy{cy:+04d}.bin", data)
         _atomic(store / f"cy{cy:+04d}.key", keys[cy].encode())
-    for q in store.glob("cy*"):
+    for q in store.glob("cy*") if mine is None else ():
         if int(q.name[2:6]) not in wants:
             q.unlink()
     return {f"cy{cy:+04d}.bin": data for cy, data in [*results, *kept.items()]}
-
-
-def adopt(plugin: Path) -> str:
-    """Each standing painted row taken into the row store under its inputs' digest (rebuild rekey, the stage being
-    current): the next run reads it rather than painting it again."""
-    from tools.newworld.world import texture as tx
-    want = cells(plugin)
-    g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
-    legend = json.loads((tx.LC / "legend.json").read_text())
-    wants: dict[int, list[int]] = {}
-    for cx, cy in sorted(want):
-        wants.setdefault(cy, []).append(cx)
-    keys = row_keys(plugin, g, legend, wants)
-    store = plugin / KEPT
-    store.mkdir(parents=True, exist_ok=True)
-    n = 0
-    for cy, k in keys.items():
-        f = plugin / OUT / f"cy{cy:+04d}.bin"
-        if f.exists():
-            _atomic(store / f.name, f.read_bytes())
-            _atomic(store / f"cy{cy:+04d}.key", k.encode())
-            n += 1
-    return f"{n} of {len(keys)} rows taken into the store"
 
 
 KEPT = "patch/relief-tex-rows"     # each painted row with the digest of what painted it

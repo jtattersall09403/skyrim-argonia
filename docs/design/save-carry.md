@@ -136,17 +136,17 @@ Rules each outcome writes:
 - The quest stops, or the console shows a leftover reference: rule "a record his save holds is disabled, never taken
   out". `update_check`'s gone list then stops counting as only a warning for that kind of record.
 
-**Trial 3: the world's counted ids across a rebuild** (off the game, by the world-build lane, at the next world
-rebuild he asks for):
+**Trial 3: the world's counted ids across a rebuild** (off the game, by the world-build lane, at the next
+writing of the world file):
 1. Keep the world file the play machine holds.
-2. After the rebuild, run `python -m tools.savecarry.espids diff <old> <new>`.
+2. After the writing, run `python -m tools.savecarry.espids diff <old> <new>`.
 
 Prediction: none moved outside the counted range 0x740000-0x7FFFFF.
 
 Rules each outcome writes:
 - "no record moved": the rule stands.
-- Moved records: rule "the world's counted refs get registry ids". Its check is `espids diff` as a stage check in
-  `rebuild.sh`.
+- Moved records: rule "the world's counted refs get registry ids". Its check is `espids diff` as a check of the `esm` step
+  (`tools/newworld/worldfile.py`).
 
 **Trial 4: the carry onto a new game.**
 1. `carry_plugin.sh fetch`, then `carry_plugin.sh apply`.

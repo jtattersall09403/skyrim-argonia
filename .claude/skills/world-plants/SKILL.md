@@ -1,41 +1,35 @@
 ---
 name: world-plants
-description: The new world's trees, plants, rocks and road dressing changed by local patches over the fixed base - cells placed again by the placer's rules, a changed rule or dressing carried onto the base, one placed tree moved at a place, the seat of a kind of tree, and plants that grow in water posed by its surface. Use when a wild plant stands wrong, floats, sinks or is missing, when a placement rule or a flora set changes, or when a place's edge needs its country back; world-build runs the stages.
+description: The new world's trees, plants, rocks and road dressing changed by edits over the fixed base - the plants of named cells laid by today's rules, a changed rule or dressing carried to the cells that want it, one placed tree moved at a place, the seat of a kind of tree, and plants that grow in water posed by its surface. Use when a wild plant stands wrong, floats, sinks or is missing, when a placement rule or a flora set is to reach the world, or when a place's edge needs its country back; world-build holds the edit command.
 ---
 
 # The world's plants
 
-One of the patches over the fixed base that [world-build](../world-build/SKILL.md) runs (its sections 1, 2 and 5 hold here). What each change
-makes stale, and how one placed thing is edited by hand, is [changes.md](../world-build/changes.md), What dresses the ground. The plants a
-place sets itself are `place-grounds`' and, for a kit's own pots and beds, `place-kit-intake`'s.
+Each change here is an edit of the built world ([world-build](../world-build/SKILL.md)). One placed thing removed, moved, swapped or added by
+hand is [changes.md](../world-build/changes.md), One placed thing. The plants a place sets itself are `place-grounds`' and, for a kit's own
+pots and beds, `place-kit-intake`'s.
 
-## Cells placed again
+## The plants of some cells
 
-The plants follow a changed placement rule only where a row of `newworld/sources/flora_patches.jsonl` names the cells:
+A placing rule or a flora set may change at any time and moves no plant. The plants of a cell change when an edit asks for that cell, named in
+a row of `newworld/sources/flora_patches.jsonl`:
 
     {"cells": [[cx, cy], ...], "why": "...", "by": "..."}
+    tools/newworld/edit.sh plants --why "..." --cells <those cells>
 
-The `flora-patch` stage (`tools/newworld/place/patch.py`) places those cells' natural things again by the placer's rules, keeps
-their road dressing, keeps the identity and form id of every thing that lands where the base had it, and copies every other row of
-the base to the byte into `out/newworld/plugin/patch/flora`, which the `edits` stage reads.
+The tool (`tools/newworld/place/patch.py`) lays those cells' natural things by today's rules, keeps their road dressing, and keeps the
+identity and form id of every thing that lands where one stood. Every other cell stays as built.
 
-- With no rows the patched placement is the base byte for byte, and so is every output after it: a change to the placer's code
-  alone moves no plant.
 - Each stratum of a cell (region, habitat, shore, verge or open ground) and each candidate thing draws from a random stream of
-  its own (`place.stream`), so a rule that changes one kind in one cell moves nothing else.
-- Before it writes, the stage prints each patched cell's count of things kept, added and removed;
-  `python -m tools.newworld.place patch plan` prints the same without writing.
-- A row names the province's cells; a world that holds only some of them (the small world's block) places those it holds
-  (`patch.holds`). A new or changed row lands only after `tools/newworld/rebuild.sh small` has run green in the lane.
+  its own (`place.stream`), so a rule that changes one kind in one cell moves nothing else in it.
+- The edit prints each cell's count of things kept, added and removed; `--trial` prints the same and changes nothing.
+- The small test world lays the rows' cells it holds (`patch.holds`): run `tools/newworld/edit.sh small` in the lane that changes a rule.
 - A row with `open` (made by `python -m tools.newworld.place.openpad <places>`: `place-kit-ground`, The country up to the walls)
-  lifts a place's bare circle where the place is not: a mask and the stands' canopy per cell, all the stage needs, so no plant
+  lifts a place's bare circle where the place is not: a mask and the stands' canopy per cell, all the tool needs, so no plant
   waits on a place's files.
-- The relief layer's row is `world-ground`'s.
 
-**A new op.** The later stages know the rows changed only by the manifest's `shard_sha256` (`PATCHED` in `rebuild.py`), so every
-path of `patch.apply` that writes a row, a fence turn or a verge plant alone among them, ends in `patch.seal`, which hashes the
-shards as written. A new op that writes rows does the same, and its stage's `reads` list every module its code runs (`patch.py`,
-`seat.py`, `hollow.py`).
+**A new op** that writes rows works on the edit's cells alone (`edited.cells()`), ends in `patch.seal`, and its layer's `reads` list every
+module its code runs (`patch.py`, `seat.py`, `hollow.py`).
 
 ## Road dressing
 
@@ -55,8 +49,7 @@ The edges of the Imperial roads are `world-roads`' (The verge).
 
 A tree or plant the world placed is moved at a place by the place, never by the world: the place clears the world's
 placement there (`clear.jsonl`, `veg.clear`) and carries the same base as its own row at the new pose (`world: {base, pos}` naming
-where the world had it). A rebuild of the world keeps placing the tree there and the place keeps clearing it, so the move is never
-undone.
+where the world had it). The world's own tree stays in the world's layer and the place keeps clearing it.
 
 ## How deep a tree stands
 
@@ -69,14 +62,14 @@ going into the ground.
   a before and after table of the seat of every base placed (only bases with real roots move).
 - The sink window is the seat only of a kind step 7 leaves to it (the "low" measure: plants without a trunk).
   `python -m tools.places tree_rules` lists his sent tree notes by type with the window each would set and how many placed trees
-  the next rebuild reseats; `--apply` sets `flora_base` `sink_lo_m`, `sink_hi_m` and `sink_m`.
-- Neither reaches the world except in the cells a `flora_patches.jsonl` row names, so a rule or window change comes with the row
-  naming the cells that hold the changed bases.
+  hold it; `--apply` sets `flora_base` `sink_lo_m`, `sink_hi_m` and `sink_m`.
+- Neither reaches the world but by an edit. Where he wants the trees that stand corrected, the row names the cells that hold the changed
+  bases and the edit is made over them.
 
 ## Plants that grow in water
 
 A plant that grows in water is posed by the water's surface as well as by its bed: one `water` row a flora family in
-`newworld/sources/placed_edits.jsonl`, laid by the `edits` stage (`tools/newworld/place/surface.py`):
+`newworld/sources/placed_edits.jsonl`, laid by a `thing` edit over the cells that hold it (`tools/newworld/place/surface.py`):
 
     {"op": "water", "family": <flora_family id>, "to": {"pose": "under" | "on"}, ...}
 
@@ -86,5 +79,5 @@ A plant that grows in water is posed by the water's surface as well as by its be
 
 The placer sets a plant's height and size from the bed alone. So when a flora set gains a water plant, read its mesh's height at the
 scales its maker placed it (its share out of the water, its pivot against the surface) and compare with ours over the depths our
-beds give; where its maker keeps it under or on the water, its family gets its row in the same commit. The stage's check fails on
+beds give; where its maker keeps it under or on the water, its family gets its row in the same commit. The layer's check fails on
 any plant of a named family off its pose, and the read-back judges a pad by the surface, never by the bed.

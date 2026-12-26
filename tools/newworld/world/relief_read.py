@@ -17,6 +17,7 @@ Off (no manifest, or enabled false), `path` gives the base's file and nothing ch
 """
 from __future__ import annotations
 
+import collections
 import json
 from pathlib import Path
 
@@ -85,9 +86,55 @@ def cells(out: Path) -> list[tuple[int, int]]:
     return [tuple(c) for c in m.get("cells", [])] if m else []
 
 
+def hand_rows(out: Path) -> list[dict]:
+    """The rows of ground laid by hand (newworld/sources/ground_patches.jsonl) that the world holds. As built, those of the
+    last edit that laid any (`built/ground_rows.jsonl`, written by the ground-patch layer); in an edit, the source's
+    rows in its own cells and the laid ones elsewhere, so a row landed for another edit waits for that edit."""
+    from tools.newworld import edited
+    out = Path(out)
+
+    def read(p: Path) -> list[dict]:
+        return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()] if p.exists() else []
+    own = out / "ground_patches.jsonl"                 # a test world's own; the province's is a committed source
+    src = own if own.exists() or out.name != "newworld" else out.parents[1] / "newworld/sources/ground_patches.jsonl"
+    laid, mine = out / "built/ground_rows.jsonl", edited.cells()
+    if mine is not None:
+        return [r for r in read(laid) if tuple(r["cell"]) not in mine] + [r for r in read(src) if tuple(r["cell"]) in mine]
+    return read(laid if laid.exists() else src)
+
+
+def hand_cells(out: Path) -> list[tuple[int, int]]:
+    """The cells those rows change: each row's own, and the neighbour that shares a vertex of its edge."""
+    got = set()
+    for r in hand_rows(out):
+        (cx, cy), v = r["cell"], r.get("verts") or []
+        got |= {(cx + i, cy + j) for row, col, _ in v for i in {0, -(col == 0), int(col == 32)} for j in {0, -(row == 0), int(row == 32)}}
+    return sorted(got)
+
+
+def patch_of(given: list[dict], shape, x0: int, y0: int) -> np.ndarray:
+    """The patch rows' change of each vertex, in units: a cell's rows add, and of the cells sharing a vertex the most stands."""
+    per: dict = {}
+    for r in given:
+        cx, cy = r["cell"]
+        for (i, j), dz in {(y0 - cy * 32 - row, cx * 32 + col - x0): dz for row, col, dz in r.get("verts") or []}.items():
+            per.setdefault((i, j), collections.Counter())[cx, cy] += dz
+    a = np.zeros(shape, np.float32)
+    for (i, j), d in per.items():
+        if 0 <= i < shape[0] and 0 <= j < shape[1]:
+            a[i, j] = max(d.values(), key=abs)
+    return a
+
+
+def hand_steps(out: Path, shape: tuple, ox: float, oy: float) -> np.ndarray | None:
+    """The hand rows' height on the LAND grid (whose north-west corner is ox, oy), in the engine's steps, or None where there are none."""
+    rows = hand_rows(out)
+    return np.rint(patch_of(rows, shape, round(ox / 128.0), round(oy / 128.0)) / STEP_UNITS).astype(np.int32) if rows else None
+
+
 class Lift:
-    """The relief's added height (game units) at world points, bilinear on the LAND grid, for things that ride up
-    with their ground."""
+    """The added height (game units) of the relief and of the ground laid by hand at world points, bilinear on the LAND
+    grid, for things that ride up with their ground."""
 
     def __init__(self, out: Path):
         out = Path(out)
@@ -97,6 +144,9 @@ class Lift:
         leg = json.loads((out / "landcover/legend.json").read_text())
         self.ox, self.oy = leg["origin_world"]
         self.s = float(leg["sample_units"])
+        h = hand_steps(out, self.d.shape, self.ox, self.oy)
+        if h is not None:
+            self.d = np.asarray(self.d, np.int32) + h
 
     def __call__(self, x: float, y: float) -> float:
         if self.d is None:

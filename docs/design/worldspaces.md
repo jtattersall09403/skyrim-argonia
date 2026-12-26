@@ -184,29 +184,17 @@ The proof on the small world's test isle, where the block's east ten columns sta
 - 118 navmesh links cut at the test isle's seam, because there the test isle is joined land.
 - In the read-back, every teleport cell is named in its own worldspace and every row is as before.
 
-## The run, after the origin's move
+## After the origin's move
 
-The lead runs these in the main tree, on a world already moved to the new origin (world-base, Moving the world's origin), after
-this lane and the story lane have landed.
+On a world moved to the new origin (world-base, Moving the world's origin):
 
-1. `tools/newworld/rebuild.sh plan` shows `db` stale (the travel network), plus `navmesh`, `esm`, `readback` and
-   `upload` from the move. `esm` is stale for its new reads: the worldspaces config, the code and the row.
-2. `python -m tools.newworld.travel_menu generate` takes the isles' pages from the plan once it is made. Run it again
-   after step 4 and commit `newworld/sources/travel/menu.json`. The esm stage reads the menu, so `esm` runs once more,
-   for seconds of the step and the write.
-3. `tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run`, then `tooling/job_guard.sh wait
-   nw-rebuild`. The navmesh's time is as world-origin.md gives it. The esm stage is the write (about 10 minutes and
-   6 GB), the map, then `isles`: the apply loads and writes the file once more (about 10 to 15 minutes, 6 to 8 GB),
-   its check reads two files (about 5 minutes) and `others` takes 4 s. Read `out/newworld/plugin/worldspaces-check.txt`:
-   every row must pass, with 0 navmesh links cut on the province.
-4. `python -m tools.newworld.worldspaces show` gives the three worldspaces, their places (ten on the isles once the
-   Grey Heron is the mainland's) and the open water left at each border.
-5. The read-back (`readback`) includes the group `worldspaces`, whose rows are:
-   - the plan's worldspaces;
-   - one border each;
-   - every teleport cell named in its own worldspace;
-   - both isles reached by a crossing;
-   - the travel power's isle buttons.
-6. The Atlas (`tools/newworld/atlas_state.py`) and the story explorer are republished.
-7. The far landscape: made once at the very end, the trial on the small world first (the skill `world-lod`). The preflight's DynDOLOD preset row must list the three worldspaces at 1.
-8. Deploy once. A new game is needed.
+1. `python -m tools.newworld.travel_menu generate` takes the isles' pages from the plan; commit `newworld/sources/travel/menu.json`.
+2. `tooling/job_guard.sh run nw-write -- tools/newworld/edit.sh write`, then `tooling/job_guard.sh wait nw-write`. The world file is written once
+   (about 10 minutes and 6 GB) with its map and isles, and the isles' proof reads two files (about 5 minutes). Read
+   `out/newworld/plugin/worldspaces-check.txt`: every row must pass, with 0 walking mesh links cut on the province.
+3. `python -m tools.newworld.worldspaces show` gives the three worldspaces, their places and the open water left at each border.
+
+4. The read-back includes the group `worldspaces`: the plan's worldspaces, one border each, every teleport cell in its own worldspace, both isles
+   reached by a crossing, the travel power's isle buttons.
+5. The Atlas and the story explorer are republished (`owner-pages`). The far landscape's files follow as `world-base` says. A new game is needed.
+

@@ -74,14 +74,14 @@ def imports(test: str, module: str) -> bool:
 
 
 def world_stages_of(paths: list[str]) -> list[str]:
-    """The world stages (tools/newworld/rebuild.py) whose `reads` name a changed Python file: each must still name every
+    """The world stages (tools/newworld/worldfile.py) whose `reads` name a changed Python file: each must still name every
     file its tool now imports (2026-12-23: smithing.py began to keep its gear list by rowcache.py, no test of its own
-    says what the stage reads, and test_newworld_rebuild.py stayed red on main)."""
+    says what the stage reads, and test_newworld_worldfile.py stayed red on main)."""
     code = {f"src:{p}" for p in paths if p.endswith(".py") and "/tests/" not in p}
-    if not any(p.startswith("src:tools/") for p in code) or not (REPO / "tools/newworld/rebuild.py").is_file():
+    if not any(p.startswith("src:tools/") for p in code) or not (REPO / "tools/newworld/worldfile.py").is_file():
         return []        # nothing of a stage's, or a tree without the world's tools (a test's own repo)
     sys.path.insert(0, str(REPO))
-    from tools.newworld import rebuild
+    from tools.newworld import worldfile as rebuild
     return [s.name for s in rebuild.STAGES if code & set(s.reads + s.check_reads)]
 
 
@@ -685,7 +685,7 @@ def tables_made(stdout: str) -> list[str]:
 def tables_sources_changed(paths: list[str]) -> bool:
     import fnmatch
     sys.path.insert(0, str(REPO))
-    from tools.newworld.rebuild import DB_SOURCES
+    from tools.newworld.worldfile import DB_SOURCES
     pats = [x.split(":", 1)[1].split("#")[0] for x in DB_SOURCES if x.startswith("src:")]
     return any(fnmatch.fnmatch(p, pat.replace("**/", "*")) or fnmatch.fnmatch(p, pat) for p in paths for pat in pats)
 
@@ -1245,10 +1245,15 @@ def _main(argv=None) -> int:
     if ok and tests:
         ok = step(f"tests ({len(tests)} files)", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", "-m", "not deploy", *tests],
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
-    if ok and "tools/newworld/rebuild.py" not in paths and (stages := world_stages_of(paths)):
+    if ok and "tools/newworld/worldfile.py" not in paths and (stages := world_stages_of(paths)):
         ok = step(f"world stages' reads ({len(stages)})", [_py(), "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider",
-                  *(f"tools/tests/test_newworld_rebuild.py::test_each_stage_reads_the_code_its_tool_runs_on[{n}]" for n in stages)],
-                  "add each file it names to that stage's `reads` in tools/newworld/rebuild.py")
+                  *(f"tools/tests/test_newworld_worldfile.py::test_each_stage_reads_the_code_its_tool_runs_on[{n}]" for n in stages)],
+                  "add each file it names to that stage's `reads` in tools/newworld/worldfile.py")
+    if ok and {"newworld/sources/built_world.json", "newworld/sources/world_edits.jsonl"} & set(paths):
+        import whose_tree
+        # written by an edit alone (tools/newworld/edit.py): a record changed by hand would take in what nobody asked for
+        ok = step("built world", [_py(), "-m", "tools.newworld.built", "check", "--out", str((whose_tree.main_tree(REPO) or REPO) / "out/newworld")],
+                  "make the change by tools/newworld/edit.sh in the main tree, and leave these two files to it")
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
     if ok and any(plugin_cpp(p) for p in paths):

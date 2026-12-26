@@ -64,15 +64,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **F-no-whole-redraft** recorded as: "A place is changed narrowly: apply the step that needs changing to the committed place files and keep every other row as it is; never redraft a whole place to change one part. / 2026-11-10: A whole place is never redrafted to change one part of it. What needs changing is changed and the rest is kept"
   - 2026-11-10; docs/rulings-index.jsonl:2; CLAUDE.md (How we build); owner 2026-11-10
   - holds the agent to: narrow change to committed place files; untouched rows byte-identical.
-- **B-run-only-what-changed** "Does the world file *really* need full "reruns"? I am sick of agents claiming things need to be fully rerun or reseated or rebuilt when actually only a small bit does. (2026-11-11: nothing that has not changed, or is already right, is regenerated.) (2026-12-18, chat: "Yeah sort this out. Obviously doesn't need to run everything when only something small changed" ... "Or like when only part of it changed" ... "sort this out as well! And do an audit of where else this kind of behaviour may be occurring. We must have everything judge staleness much more narrowly and accurately")"
-  - 2026-12-18; docs/rulings-index.jsonl:109; docs/owner-rulings.md (2026-12-16: B-run-only-what-changed)
-  - holds the agent to: only what the change touched reruns.
-- **F-narrow-builds-only** "Update Claude.md. automated builds, tests and checks and CI/CD must always be as narrowly scoped as possible, so the only bits ever rerun are those that genuinely need to be, relating to specific bits that have changed."
-  - 2026-12-19; docs/rulings-index.jsonl:434; CLAUDE.md (How we build); docs/design/staleness.md
-  - holds the agent to: a step rerunning more than its change is a fault cured at its key.
-- **L-challenge-every-full-rebuild-claim** recorded as: "Whenever an agent claims it will need a full recheck or full rebuild of anything, challenge them on it. Set this as a persistent rule for planner sessions for now and for future planners too."
-  - 2026-12-19; docs/rulings-index.jsonl:448; owner, chat, 2026-12-19
-  - holds the agent to: any full recheck or rebuild claim is challenged with the measurement.
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
+  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+  - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
 - **F-two-gates-only** recorded as: "Two gates, nothing else: make land is the landing gate, under two minutes; make check-all WHY=deploy|phase-close is the deploy check, run once before a deploy and at a phase's close, never for a landing."
   - 2026-12-04; docs/rulings-index.jsonl:1; CLAUDE.md (Agents: two gates); docs/design/gate.md
   - holds the agent to: lane check then land; no third gate.
@@ -1506,9 +1500,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **L-world-plants-fixed-base** recorded as: "The lead, for the owner under his order of 2026-12-05 to make decisions for him, his to overrule, from his 'it would be madness to re-place everything else' and his ground rule 'a fixed base, never regenerated unless the owner asks, every change a local patch'."
   - 2026-12-06; docs/rulings-index.jsonl:275; docs/owner-rulings.md
   - holds the agent to: world plants are a fixed base.
-- **A-no-world-rebuild-unasked** recorded as: "The world rebuild is never run until the owner explicitly says so ... the ground is good and stays"
-  - 2026-11-22; docs/rulings-index.jsonl:33; docs/owner-rulings.md:140
-  - holds the agent to: world run only on his ask (given by the goal, once).
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
+  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+  - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
 - **A-no-place-moved-root-cause** recorded as: "No place is moved: where a record clashes with the ground, the record changes. Fixes are made at the root cause"
   - 2026-11-19; docs/rulings-index.jsonl:44; docs/owner-rulings.md:259
   - holds the agent to: places not moved.
@@ -2067,15 +2061,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
   - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
   - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
-- **A-no-world-rebuild-unasked** recorded as: "The world rebuild is never run until the owner explicitly says so ... the ground is good and stays"
-  - 2026-11-22; docs/rulings-index.jsonl:33; docs/owner-rulings.md:140
-  - holds the agent to: one world run under the goal.
-- **only-the-required-rebuild** "you must ONLY do the amount of rebuild that is actually required"
-  - 2026-12-23; ~/.argonia/state/handover.md:464
-  - holds the agent to: only the stages and cells made stale; ground never.
-- **B-run-only-what-changed** "Does the world file *really* need full "reruns"? I am sick of agents claiming things need to be fully rerun or reseated or rebuilt when actually only a small bit does. (2026-11-11: nothing that has not changed, or is already right, is regenerated.) (2026-12-18, chat: "Yeah sort this out. Obviously doesn't need to run everything when only something small changed" ... "Or like when only part of it changed" ... "sort this out as well! And do an audit of where else this kind of behaviour may be occurring. We must have everything judge staleness much more narrowly and accurately")"
-  - 2026-12-18; docs/rulings-index.jsonl:109; docs/owner-rulings.md (2026-12-16: B-run-only-what-changed)
-  - holds the agent to: narrow rerun.
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
+  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+  - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
 - **W-play-machine-off-until-full-update** "2026-12-13: "The automated wake messages above, does that tell you to do an agent walk in game? I do not want that" / "Change the wake command, it shouldn't do that unless we're in a planner session where I've asked for it" / 2026-12-11: "If you have that situation again where the only reds are caused purely by tooling faults or miscounting or whatever and not representative of genuine faults, then like before push the update through and fix the faults in parallel" / 2026-12-10: "Just force the update to happen. Then in parallel sort out these tooling faults and any others" / 2026-12-09: "'Fixes for the reopened cards follow the walk.' I think you can start writing the fixes as they are discovered, just wait until they're all in before updating the play machine and doing the next walk of all the things that then need to be checked at that point (which should hopefully be a smaller number than are being checked this time!)" / 2026-12-07: "Focus on getting everything fixed, then all of it on the play machine correctly (you must root cause and deal with any test issues slowing or preventing that step), then all of it walked and tickets either kept open or marked done; then repeat. That's the loop from here, with the play machine off when it's not needed to save money. Then when everything is confirmed done, then you do the final closing tickets (Lod etc)" 2026-12-08: "the loop from here is that you fix everything, THEN AFTER THAT put everything on the play machine, then walk everything"; of a tool refusing an update: "Don't do this. This will make you do the end-of-chain stuff before the next update as well, which I still don't want. Just get rid of this refusal." / 2026-12-08, of the shared test: "remember you need to do them after all the currently 'doing' work is done, before then putting everything on the play machine" and "memory optimise the test suite too so we can more easily and reliably run it alongside work" / 2026-12-13: "however you do the update make it as fast as possible, can override all usual ways we do updates and override checks and whatever, I need these things in the game asap" / "Why do the updates take so long? Anything we can skip?" / 2026-12-14 (#126): "Do this in a version of the "fast lane" where you skip most checks apart from those that you intentionally decide are necessary for this work specifically.""
   - 2026-12-13; docs/rulings-index.jsonl:36; owner, chat, 2026-12-07 and 2026-12-08; docs/owner-rulings.md (The loop); CLAUDE.md; owner, chat, 2026-12-13
   - holds the agent to: The lead sequences the work for delivery. A full update of the play machine takes every place as it stands once everything except the built place is delivered on main, whatever its furnishing or street figure; later updates carry the furnishing and dressing. (latest words 2026-12-25, docs/rulings-index.jsonl)
@@ -2109,9 +2097,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **B-lod-our-worldspace-only** "the LOD is built for our worldspace only (ArgoniaBlackMarsh), never for any other world in the load order."
   - 2026-11-11; docs/rulings-index.jsonl:108; docs/owner-rulings.md:748
   - holds the agent to: LOD our worldspace, once at the end.
-- **D-one-rebuild-no-convenience-rebuilds** recorded as: "rebuilds along the way for convenience are still not wanted"
-  - 2026-12-02; docs/rulings-index.jsonl:203; docs/owner-rulings.md:1736
-  - holds the agent to: one rebuild.
 - **A-climb-and-souls** recorded as: "Climb anything big enough, Breath of the Wild style, through FreeClimb"
   - 2026-11-01; docs/rulings-index.jsonl:75; docs/owner-rulings.md:419
   - holds the agent to: anything big enough is climbable through FreeClimb.
@@ -2356,9 +2341,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **L-lead-orchestrates-opus-models** "Opus 5.6 is more capable at modelling and kit building than fable (you, the planner) so you can do general high level orchestration and efficiency pattern review but go with its expertise on modelling."
   - 2026-12-23; docs/rulings-index.jsonl:475; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: lead orchestrates; defers to Opus on modelling.
-- **L-challenge-every-full-rebuild-claim** recorded as: "Whenever an agent claims it will need a full recheck or full rebuild of anything, challenge them on it. Set this as a persistent rule for planner sessions for now and for future planners too."
-  - 2026-12-19; docs/rulings-index.jsonl:448; owner, chat, 2026-12-19
-  - holds the agent to: challenge full-rebuild claims.
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
+  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+  - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
 - **A-usage-in-percent** recorded as: "Claude usage is reported as a percentage of the weekly allowance (about 1% per $19), never in dollars."
   - 2026-11-02; docs/rulings-index.jsonl:15; docs/owner-rulings.md:73
   - holds the agent to: each check-in: AWS month-to-date and allowance per cent.

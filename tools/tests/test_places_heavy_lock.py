@@ -268,10 +268,10 @@ def test_a_job_that_must_not_wait_is_refused_at_once(tmp_path, monkeypatch):
     monkeypatch.setattr(HL, "_rules", lambda: HL)   # the rule read from disk is a fresh module: it would read the real memory
     (tmp_path / "h.pool" / "running").mkdir(parents=True)
     (tmp_path / "h.pool" / "running" / "1-0-1").write_text(json.dumps({"kind": "place build", "pid": os.getpid(), "cwd": ".", "est": 9 * HL.GB}))
-    HL.record(tmp_path / "h.pool", "world rebuild", 3.0 * HL.GB)   # measured: a never-measured kind runs its first time
+    HL.record(tmp_path / "h.pool", "world file", 3.0 * HL.GB)   # measured: a never-measured kind runs its first time
     t = time.time()
     with pytest.raises(BlockingIOError):
-        HL.acquire("world rebuild", wait=False)
+        HL.acquire("world file", wait=False)
     assert time.time() - t < 5
 
 
@@ -312,9 +312,9 @@ def test_cycle_1_a_writer_waits_for_running_readers_holding_nothing(tmp_path, mo
     in the queue holding nothing, and the readers running finish."""
     HL, d = _pool(tmp_path, monkeypatch)
     _running(d, "1-0001-1", "places draft check helstrom", "read", 1.0)
-    t, e = _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    t, e = _waiting(d, "0-0002-2", "world file", "write", 6.5)
     assert not HL.world_free(d, t, e, _queue(HL, d))[0]
-    assert not HL.may_run(d, t, "world rebuild", _queue(HL, d), True, time.time())
+    assert not HL.may_run(d, t, "world file", _queue(HL, d), True, time.time())
     assert not list((d / "running").glob("0-0002-2"))          # it holds nothing while it waits
 
 
@@ -322,18 +322,18 @@ def test_cycle_2_a_reader_after_an_older_writer_waits_and_holds_nothing(tmp_path
     """21:51: a database build waited on the world the rebuild held. Now a reader queued behind an older writer that
     fits waits in the queue, holding no memory; once the writer runs alone, it follows."""
     HL, d = _pool(tmp_path, monkeypatch)
-    w, we = _waiting(d, "1-0001-1", "world rebuild", "write", 6.5)
+    w, we = _waiting(d, "1-0001-1", "world file", "write", 6.5)
     r, re_ = _waiting(d, "1-0002-2", "build_db", "read")
     assert HL.world_free(d, w, we, _queue(HL, d))[0]                # nothing reads: the writer's world is free
     assert not HL.world_free(d, r, re_, _queue(HL, d))[0]           # the reader waits for the older writer
     (d / "queue" / "1-0001-1").unlink()
-    _running(d, "1-0001-1", "world rebuild", "write", 6.5)
+    _running(d, "1-0001-1", "world file", "write", 6.5)
     assert not HL.world_free(d, r, re_, _queue(HL, d))[0]           # and while it writes
 
 
 def test_cycle_3_the_rebuild_never_waits_for_its_turn_while_it_holds_the_world():
     """23:29: the rebuild held the world and waited for the main tree. Its turn is taken before its admission."""
-    from tools.newworld import rebuild as R
+    from tools.newworld import worldfile as R
     R.WORLD_HELD[0] = True
     try:
         with __import__("pytest").raises(AssertionError):
@@ -348,7 +348,7 @@ def test_cycle_4_memory_and_the_world_are_granted_together(tmp_path, monkeypatch
     does not fit takes no world."""
     HL, d = _pool(tmp_path, monkeypatch, mem_gb=9.0)
     _running(d, "1-0001-1", "place check helstrom", "read", 0.5)
-    w, we = _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    w, we = _waiting(d, "0-0002-2", "world file", "write", 6.5)
     assert HL._fits_entry(d, we)[0] and not HL._admissible(d, w, we, _queue(HL, d))
     big, be = _waiting(d, "0-0003-3", "place check jal-veesa", "read", 8.9)
     assert not HL._fits_entry(d, be)[0] and not HL._admissible(d, big, be, _queue(HL, d))
@@ -361,7 +361,7 @@ def test_cycle_5_a_parents_children_wait_for_memory_alone_and_no_writer_bars_the
     alone; every running job already holds what it needs, so none sleeps on the world."""
     HL, d = _pool(tmp_path, monkeypatch, mem_gb=12.0)
     _running(d, "0-0001-1", "shared test", "read", 0.0)
-    w, we = _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    w, we = _waiting(d, "0-0002-2", "world file", "write", 6.5)
     c, ce = _waiting(d, "0-0003-3", "place check helstrom", "none", 3.0)
     assert HL.world_free(d, c, ce, _queue(HL, d))[0]                 # an older writer waits, yet the child is not barred
     assert not HL.world_free(d, w, we, _queue(HL, d))[0]             # the writer waits for the parent, holding nothing
@@ -374,7 +374,7 @@ def test_cycle_5_a_parents_children_wait_for_memory_alone_and_no_writer_bars_the
 def test_a_writer_short_of_memory_bars_no_reader(tmp_path, monkeypatch):
     HL, d = _pool(tmp_path, monkeypatch, mem_gb=4.0)
     _running(d, "1-0001-1", "look daemon", "none", 1.0)
-    _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    _waiting(d, "0-0002-2", "world file", "write", 6.5)
     r, re_ = _waiting(d, "1-0003-3", "place build", "read")
     assert HL.world_free(d, r, re_, _queue(HL, d))[0]
 
@@ -386,10 +386,10 @@ def test_cycle_6_a_readers_child_runs_past_a_writer_waiting_for_that_reader(tmp_
     HL, d = _pool(tmp_path, monkeypatch, mem_gb=12.0)
     _running(d, "0-0001-1", "shared test", "read", 0.0)
     old = f"{time.time_ns() - int(1200e9):020d}"
-    w, we = _waiting(d, f"0-{old}-2", "world rebuild", "write", 6.5)
+    w, we = _waiting(d, f"0-{old}-2", "world file", "write", 6.5)
     c, ce = _waiting(d, f"0-{time.time_ns():020d}-3", "places extract jal-veesa", "none", 6.0)
     q = _queue(HL, d)
-    assert not HL.may_run(d, w, "world rebuild", q, True, time.time())     # it waits for the reader
+    assert not HL.may_run(d, w, "world file", q, True, time.time())     # it waits for the reader
     assert HL.may_run(d, c, "places extract jal-veesa", q, True, time.time())   # the reader's child goes past it
 
 
@@ -652,12 +652,12 @@ def test_a_holders_own_step_runs_past_a_writer_that_waits_for_that_holder(tmp_pa
     HL, d = _pool(tmp_path, monkeypatch)
     (d / "running" / "3-0001-100").write_text(json.dumps({"kind": "shared test", "pid": os.getpid(), "cwd": ".", "world": "read",
                                                           "est": 0.0, "holds_children": True}))
-    w, we = _waiting(d, "1-0002-200", "world rebuild", "write", 2.0)
+    w, we = _waiting(d, "1-0002-200", "world file", "write", 2.0)
     (d / "queue" / "3-0003-300").write_text(json.dumps({"kind": "seed-forms ArgoniaScenes", "pid": os.getpid(), "cwd": ".",
                                                         "world": "none", "ancestors": [299, os.getpid(), 1]}))
     q = _queue(HL, d)
     child = d / "queue" / "3-0003-300"
-    assert not HL.may_run(d, w, "world rebuild", q, True, time.time())          # the writer waits for the reader
+    assert not HL.may_run(d, w, "world file", q, True, time.time())          # the writer waits for the reader
     assert HL.may_run(d, child, "seed-forms ArgoniaScenes", q, True, time.time())   # the reader's step goes on
     assert not HL.may_run(d, child, "seed-forms ArgoniaScenes", q, False, time.time())   # memory still rules it
     # a lane's place check is not barred by the writer while the long holder reads: it would wait the whole pass
@@ -672,7 +672,7 @@ def test_the_cycle_is_said_and_a_stalled_queue_is_seen(tmp_path, monkeypatch):
     HL, d = _pool(tmp_path, monkeypatch)
     (d / "running" / "3-0001-100").write_text(json.dumps({"kind": "shared test", "pid": os.getpid(), "cwd": ".", "world": "read",
                                                           "est": 0.0, "holds_children": True}))
-    _waiting(d, "1-0002-200", "world rebuild", "write", 2.0)
+    _waiting(d, "1-0002-200", "world file", "write", 2.0)
     old = int((time.time() - 900) * 1e9)
     (d / "queue" / f"3-{old:020d}-300").write_text(json.dumps({"kind": "seed-forms ArgoniaScenes", "pid": os.getpid(),
                                                                 "cwd": ".", "world": "none", "ancestors": [os.getpid()]}))
@@ -692,7 +692,7 @@ def test_the_queue_of_1122_moves_with_the_shared_test_registered_by_the_old_form
          "fixed": 0.0, "est": 0.0, "t0": time.time() - 4000}))
     (d / "running" / "1-01796901126689422655-2").write_text(json.dumps(
         {"kind": "places draft check helstrom", "pid": me, "cwd": "/w/h", "world": "read", "est": 5.5 * HL.GB}))
-    w, we = _waiting(d, "1-01796902000000000000-3", "world rebuild", "write", 2.0)
+    w, we = _waiting(d, "1-01796902000000000000-3", "world file", "write", 2.0)
     for n, kind in (("1-01796902084290244889-4", "places draft check outpost-m13-m65"),
                     ("1-01796902133690916834-5", "places draft check helstrom")):
         t, e = _waiting(d, n, kind, "read")
@@ -722,7 +722,7 @@ def test_the_pass_gives_way_to_a_waiting_writer_at_a_step_boundary(tmp_path, mon
     hold.write_text(json.dumps({"kind": "shared test", "pid": os.getppid(), "cwd": ".", "world": "read",
                                 "fixed": 0.0, "est": 0.0, "holds_children": True}))
     monkeypatch.setattr(HL, "ancestors", lambda pid: [os.getppid(), 1] if pid == me else [])
-    w, we = _waiting(d, "1-0002-2", "world rebuild", "write", 2.0)
+    w, we = _waiting(d, "1-0002-2", "world file", "write", 2.0)
     assert not HL.world_free(d, w, we, _queue(HL, d))[0]          # the pass reads
     again = tmp_path / "again"
     monkeypatch.setenv("ARGONIA_HEAVY_YIELD_AGAIN", str(again))
@@ -766,7 +766,7 @@ def test_a_writer_short_of_memory_bars_new_readers_once_it_has_waited_its_pass_t
     HL, d = _pool(tmp_path, monkeypatch, mem_gb=8.0)
     _running(d, "1-0000-9", "place check helstrom", "read", 3.0)   # a reader holding what the writer lacks
     old = int((time.time() - 300) * 1e9)
-    w, we = _waiting(d, f"0-{old:020d}-1", "world rebuild", "write", 6.5)
+    w, we = _waiting(d, f"0-{old:020d}-1", "world file", "write", 6.5)
     r, re_ = _waiting(d, f"1-{int(time.time() * 1e9):020d}-2", "place check x", "read")
     assert not HL._fits_entry(d, we)[0]                       # short of memory
     assert not HL.world_free(d, r, re_, _queue(HL, d))[0]     # passed its time: the reader waits for it
@@ -823,7 +823,7 @@ def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_
     (d / "running" / "3-0002-101").write_text(json.dumps({"kind": "place check jal-veesa", "pid": me, "cwd": ".",
                                                           "world": "none", "est": 9.0 * HL.GB, "ancestors": [me]}))
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
-    w, we = _waiting(d, "0-0003-200", "world rebuild", "write", 6.4)
+    w, we = _waiting(d, "0-0003-200", "world file", "write", 6.4)
     old = int((time.time() - 900) * 1e9)
     step = d / "queue" / f"3-{old:020d}-300"
     step.write_text(json.dumps({"kind": "place check helstrom", "pid": me, "cwd": ".", "world": "none",
@@ -834,7 +834,7 @@ def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_
     (d / "running" / "3-0002-101").unlink()                              # the running check ends: memory frees
     q = _queue(HL, d)
     assert HL.may_run(d, step, "place check helstrom", q, HL._fits_entry(d, json.loads(step.read_text()))[0], time.time())
-    assert not HL.may_run(d, w, "world rebuild", q, True, time.time())  # the writer still waits for the pass
+    assert not HL.may_run(d, w, "world file", q, True, time.time())  # the writer still waits for the pass
 
 
 def test_a_run_past_its_peak_is_owed_nothing(tmp_path, monkeypatch):

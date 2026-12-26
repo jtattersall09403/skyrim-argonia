@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from tools.newworld import rebuild
+from tools.newworld import worldfile as rebuild
 from tools.newworld.world import place_ground as P
 
 ROAD = {(x, y): -80 for x in range(161, 192) for y in range(163, 168)}
@@ -69,11 +69,11 @@ def test_an_order_covers_one_run_and_no_more_than_it_says(world):
         assert P.compare(before, now, 0, 320, ["p"], repo)[0] == bad, change
 
 
-def test_ground_nobody_ordered_moved_stops_the_run_before_any_place_is_levelled(monkeypatch):
+def test_ground_nobody_ordered_moved_commits_nothing(monkeypatch):
     class T:
         stages, by_name, repo = rebuild.STAGES, {s.name: s for s in rebuild.STAGES}, P.REPO
     said = []
     monkeypatch.setattr(rebuild, "trial", lambda t: False)
     monkeypatch.setattr(rebuild, "ground_moved", lambda t: 1)
-    monkeypatch.setattr(rebuild, "level_places", lambda *a, **k: said.append("levelled") or (0, []))
+    monkeypatch.setattr(rebuild.subprocess, "run", lambda *a, **k: said.append(a))
     assert rebuild.world_moved(T(), {"ran": ["esm"], "red": [], "tracked_changes": [" M x"]}) == 1 and not said

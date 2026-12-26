@@ -231,7 +231,7 @@ while :; do
     else
       echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
       # the pass reads the world whole: admitted once for the world (read, no memory of its own), its place builds and
-      # checks then queue for memory alone under its grant; a world rebuild and it never run at once (heavy_lock.py)
+      # checks then queue for memory alone under its grant; a world edit and it never run at once (heavy_lock.py)
       python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
         bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
     fi

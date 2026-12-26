@@ -444,11 +444,11 @@ def world_mode(e: dict) -> str:
     m = e.get("world")
     if m in WORLD_MODES:
         return m
-    return "write" if e.get("kind") == "world rebuild" else "none" if long_lived(e.get("kind")) else "read"
+    return "write" if e.get("kind") == "world file" else "none" if long_lived(e.get("kind")) else "read"
 
 
 def _fits_entry(d: Path, e: dict) -> tuple[bool, str]:
-    """_fits for a waiter, by the peak it declared when it gave one (a world rebuild's largest stale stage, a parent
+    """_fits for a waiter, by the peak it declared when it gave one (a world edit's largest stale stage, a parent
     that holds only the world), else by its kind's measure; what the waiter already holds counts toward it."""
     if e.get("fixed") is None:
         return _fits(d, e["kind"], pid=e.get("pid"))
@@ -2311,7 +2311,7 @@ def heavy_main(verb: str, world: str | None = None):
     or another tool calling its main in process): its kind is the verb and the places it names, so each place keeps
     its own measured peak (Helstrom's draft is not a camp's); a kind with no runs of its own is measured by its first
     run, alone: a charge is only ever a measured peak of the kind. `world` is what the verb does to the world when that
-    is not a place build's read: "none" for a verb that reads only the place's rooms (interiors), so a world rebuild
+    is not a place build's read: "none" for a verb that reads only the place's rooms (interiors), so a world edit
     never holds it back."""
     def deco(f):
         def main(argv=None, *a, **k):

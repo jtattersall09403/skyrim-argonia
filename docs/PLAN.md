@@ -52,9 +52,9 @@ dependencies, made of:
   edits and finalises each drafted place; the story explorer is where he reads the story and leaves notes. Agents
   walk the built world on the play machine by hand first, in the loop's session; only feel, sound balance or taste
   goes to him as an owner check.
-- **The world's ground is a fixed base.** It is never regenerated unless the owner asks; a change is a local
-  patch, and `tools/newworld/rebuild.sh` runs only the stages a change made stale. A world rebuild runs only when
-  he asks.
+- **What is built stays built, and a change is an edit** (owner, 2026-12-26). The world, its places, their rooms and
+  streets, the faces and the far landscape are never made again from their inputs. An edit names what it changes and leaves the
+  rest as it is: `tools/newworld/edit.sh` for the world, the place skills for a place.
 - **One world, told the same everywhere** ([consistency](design/consistency.md)): place records, lore, story,
   quests, people and drafted places agree at all times.
 - **Costs:** AWS under $150 a month; Claude usage reported as a percentage of the weekly allowance; machines
@@ -116,9 +116,8 @@ New art and new kits are made as places and quests need them. The programme of #
 
 - **Scale.** 258 places, each drafted by one agent and reviewed by the owner; the slice phases exist to make the
   recipe right before it is run widely.
-- **Rebuild cost.** A world rebuild and its LOD are long jobs on a small budget; they run once, when asked,
-  rehearsed on the small test world first. The LOD is built once, at the very end, when the walks are done and
-  place changes have stopped; a stale LOD never holds a deploy or a walk (owner, 2026-12-05).
+- **The far landscape's cost.** It is a long job on a small budget, rehearsed on the small test world first. It is built once, at the very end, when the walks are done and
+  place changes have stopped; after that an edit makes the distant models of its own area alone; it never holds an update or a walk (owner, 2026-12-05).
 - **New faces** need FaceGen from the Creation Kit; templates avoid it where a unique face is not worth it.
 - **The stack on the pinned runtime**: a mod with no 1.7.104 build is swapped for an equivalent or dropped,
   recorded in `mods/README.md`.

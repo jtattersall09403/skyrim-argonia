@@ -211,19 +211,6 @@ def test_border_cells_by_bethesdas_rule():
         assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_a_patch_run_never_takes_in_the_stages_before_it():
-    """`run --patch border`: the border stage, the tools it waits for, and the stages that read the world file after
-    it; never `esm` or any stage before it, however stale."""
-    from tools.newworld import rebuild as R
-    tree = R.Tree.__new__(R.Tree)
-    tree.stages = R.STAGES
-    tree.by_name = {s.name: s for s in R.STAGES}
-    todo = list(R.order(R.STAGES))
-    got = R.patch_todo(tree, todo, "border")
-    assert got == ["tools", "border", "markers", "readback", "upload"], got   # the marker plugin is written over the new file
-    assert "border" in [s.name for s in R.STAGES if s.patch]   # with the ecology and flora patches beside it
-
-
 def test_the_place_deploy_holds_its_plugins_to_their_borders():
     """places_deploy.sh runs `nwborders check` over the world file, the place layer and the proving ground's plugin
     before anything is sent: a cell override or marker outside its border is a red of the run's one table, and

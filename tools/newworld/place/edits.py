@@ -456,21 +456,6 @@ def touched(res: dict) -> tuple[dict, dict]:
     return here, arrive
 
 
-def count(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: Path | None = None) -> dict:
-    """The edits stage's counter (rebuild.py plan): the shard rows `apply` forms again (the rows an edit or a road's
-    clear touches; every row while a seat or drop edit stands, which reaches every row of its base), of all rows."""
-    placed = Placed(placed_dir)
-    out = Path(refs_dir or P.REFS)
-    rows = load(edits)
-    cf = out.parent / "roads/clear.json"
-    clear_rows = set((json.loads(cf.read_text())["rows"] if cf.exists() else {}).values())
-    if seat_rows(edits) or drop_rows(edits) or water_rows(edits):
-        return {"redo": len(placed.rows), "of": len(placed.rows), "unit": "shard rows", "why": "a seat, drop or water edit reaches every row; a row is written only where its bytes change"}
-    here, _ = touched(resolve(rows, placed, new_bases(rows, placed)))
-    redo = [cy for cy in placed.rows if cy in here or cy in clear_rows]
-    return {"redo": len(redo), "of": len(placed.rows), "unit": "shard rows"}
-
-
 def apply(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: Path | None = None, log=print) -> dict:
     """The placement with the edits applied, written to the placed-refs hook; returns the record (edits.json)."""
     t0 = time.time()
@@ -993,7 +978,7 @@ def main(argv: list[str]) -> int:
     ed.add_argument("--why", default="")
     ed.add_argument("--confirm", action="store_true", help="the owner chooses to break the placement rules the edit breaks")
     st = sub.add_parser("edits", help="the rebuild's stage: apply, check, plan")
-    st.add_argument("step", choices=("apply", "check", "plan", "count"))
+    st.add_argument("step", choices=("apply", "check", "plan"))
     for p in (ls, ed):
         p.add_argument("--id")
         p.add_argument("--fid", help="the thing's form id in the world file (six hex digits, or ArgoniaNewWorld.esm:XXXXXX)")
@@ -1028,9 +1013,6 @@ def main(argv: list[str]) -> int:
             return 0
         if a.step == "check":
             return check(a.edits, a.placed)
-        if a.step == "count":
-            print(json.dumps(count(a.edits, a.placed)))
-            return 0
         print_pending(pending(a.edits, a.placed))
         return 0
     except EditError as e:

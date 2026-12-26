@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 
 from tools.newworld.world import relief_paint as RP
 from tools.newworld.world import texture as tx
@@ -24,9 +25,11 @@ def test_pool_equals_one_worker(tmp_path, monkeypatch):
     monkeypatch.setattr(RP, "cells", lambda p: want)
     monkeypatch.setattr(tx, "LC", tmp_path)
     (tmp_path / "legend.json").write_text("{}")
-    monkeypatch.setattr(tx, "Painter", lambda legend: object())
+    monkeypatch.setattr(RP, "painter", lambda legend: object())
     monkeypatch.setattr(tx, "encode_row", lambda p, g, cy, cols=None: (bytes([cy % 256]) * ((cols[1] - cols[0] + 1) if cols else len(cxs)) * 4 * QB, {}))
+    monkeypatch.setattr(RP, "row_keys", lambda p, g, legend, wants: {cy: str(cy) for cy in wants})
     one = RP.plan(plugin, workers=1)
+    shutil.rmtree(plugin / RP.KEPT)          # nothing kept: the pool paints every row itself
     many = RP.plan(plugin, workers=2)
     assert one == many and sorted(one) == names
     row = one["cy+005.bin"]

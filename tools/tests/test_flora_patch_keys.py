@@ -3,7 +3,7 @@ and a change of one cell's inputs re-places that cell alone (tools/newworld/plac
 import numpy as np
 
 from tools.navmesh import placed, pose
-from tools.newworld import rebuild
+from tools.newworld import worldfile as rebuild
 from tools.newworld.place import patch
 
 
@@ -90,28 +90,3 @@ def test_the_installed_mods_reach_a_cell_only_through_its_plants(monkeypatch):
 
 def test_what_the_key_reads_otherwise_is_a_read_of_the_stage():
     assert {*patch.AS_PALETTE, *patch.AS_ROADS} <= set(_reads("flora-patch"))
-
-
-def test_a_kept_cell_that_comes_out_otherwise_moves_none(monkeypatch, tmp_path):
-    base, cache = tmp_path / "base", tmp_path / "cache"
-    base.mkdir(), cache.mkdir()
-    (base / "manifest.json").write_text("{}")
-    rows = tmp_path / "patches.jsonl"
-    rows.write_text('{"cells": [[2, 4], [7, 4]], "why": "w", "by": "t"}\n')
-    far = np.array([[1e7, 1e7, 2.0]])
-    monkeypatch.setattr(patch.P, "_init", lambda: None)
-    monkeypatch.setattr(patch.P, "_W", _W())
-    monkeypatch.setattr(patch.P, "_P", None)
-    monkeypatch.setattr(patch.P, "_R", _Roads())
-    monkeypatch.setattr(patch.openpad, "lift", lambda *a: 0)
-    monkeypatch.setattr(patch, "enumerate_habitats", lambda man: [])
-    monkeypatch.setattr(patch, "common_key", lambda recorded=None: "old" if recorded is not None else "new")
-    monkeypatch.setattr(patch, "roads_at", lambda head: far)
-    monkeypatch.setattr(patch.P, "STEEP_COVER", None)
-    for x in (2, 7):
-        (cache / f"{patch.cell_key('old', x, 4, [], {}, roads=False)}.json").write_text("[1]")
-    monkeypatch.setattr(patch, "replace", lambda *a: [2])
-    assert patch.migrate({}, "h", base, rows, cache)["moved"] == 0
-    monkeypatch.setattr(patch, "replace", lambda *a: [1])
-    assert patch.migrate({}, "h", base, rows, cache)["moved"] == 2
-    assert (cache / f"{patch.cell_key('new', 2, 4, [], {})}.json").exists()

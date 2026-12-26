@@ -357,18 +357,6 @@ def stale_lines(G) -> list[str]:
             or json.loads((LEVELS / f"{rid}.json").read_text()).get("line_key") != line_key((s - s[0]) / UPM)]
 
 
-def count(out: Path) -> dict:
-    """The road-kit stage's counter: of the routes, those whose site key moved or whose build has not finished,
-    worked out without writing (rebuild.py plan)."""
-    G = rp.Ground()
-    builders = {r["road_id"]: r for r in rp.jsonl(rp.BUILDERS)}
-    P = places()
-    living = [(P[p]["world_x"], P[p]["world_y"]) for p in LIVING if p in P]
-    rs = routes(G, builders)
-    redo = sorted(rid for rid, s in rs.items() if site(G, rid, s, living, out / rid, dry=True))
-    return {"redo": len(redo), "of": len(rs), "unit": "routes", "why": ",".join(redo[:12]) if redo else ""}
-
-
 def sites(out: Path, only=()) -> dict:
     G = rp.Ground()
     builders = {r["road_id"]: r for r in rp.jsonl(rp.BUILDERS)}
@@ -809,7 +797,7 @@ def layer_key() -> str:
 
 def layer_current() -> str | None:
     """None when the generated layer was made by today's rule from today's level lines and is unchanged since; else why
-    not (the road-levels stage's proof, rebuild.py)."""
+    not (the road-levels step's proof, worldfile.py)."""
     if not LAYER.exists() or not LAYER_KEY.exists():
         return "the layer was written with no key beside it"
     k = json.loads(LAYER_KEY.read_text())
@@ -825,6 +813,7 @@ def ground_patches(redo=()) -> dict:
     FEATHER vertices; one row a cell, `roadkit.<cell>`. A route's asks are kept by the key of its level line,
     the rule and the ground, so a route is worked out again when its line or the land under it moved. The heights over
     the hills are derived first: this stage is the first to read them."""
+    from tools.newworld import edited
     from tools.newworld.world import place_ground, relief_derive
     relief_derive.derive(rp.NW)
     G = rp.Ground()
@@ -839,7 +828,7 @@ def ground_patches(redo=()) -> dict:
         key = rule + hashlib.sha256(f.read_bytes()).hexdigest()[:12]
         cache = cache_dir / f"{rid}.json"
         got = json.loads(cache.read_text()) if cache.exists() else {}
-        if got.get("key") != key or rid in redo:
+        if rid in redo or not got or (edited.roads() is None and got.get("key") != key):   # an edit works out its own roads
             got = {"key": key, **route_asks(G, L)}
             cache.write_text(json.dumps(got))
             worked.append(rid)
@@ -1047,8 +1036,6 @@ def main(argv=None) -> int:
     c.add_argument("--out", type=Path, default=rp.OUT)
     g = sub.add_parser("patches")
     g.add_argument("--routes", nargs="*", default=(), help="work these routes out again even if their key stands")
-    cn = sub.add_parser("count", help="how many routes a run would build again (one JSON line)")
-    cn.add_argument("--out", type=Path, default=OUTDIR)
     sub.add_parser("current", help="exit 0 when the generated layer stands on today's level lines and rule")
     lv = sub.add_parser("levels")
     lv.add_argument("dir", type=Path)
@@ -1060,6 +1047,12 @@ def main(argv=None) -> int:
     k.add_argument("dir", type=Path)
     k.add_argument("--out", type=Path, default=rp.OUT)
     x = ap.parse_args(argv)
+    from tools.newworld import edited
+    if (mine := edited.roads()) is not None:        # an edit builds the roads it names and no other
+        if x.cmd in ("sites", "build"):
+            x.only = sorted(mine) or ["none"]
+        elif x.cmd == "patches":
+            x.routes = sorted(mine)
     if x.cmd == "vcheck":
         man = json.loads((x.out / "refs/roadverge/manifest.json").read_text())
         print(f"roadkit vcheck: {man['count']['road_verge']} verge pieces, {len(man['faults'])} routes too bare")
@@ -1071,9 +1064,6 @@ def main(argv=None) -> int:
         return 0
     if x.cmd == "patches":
         print("roadkit patches:", json.dumps(ground_patches(set(x.routes))))
-        return 0
-    if x.cmd == "count":
-        print(json.dumps(count(x.out)))
         return 0
     if x.cmd == "current":
         why = layer_current()

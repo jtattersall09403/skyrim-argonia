@@ -582,8 +582,12 @@ def plan(plugin: Path, lc: Path = tx.LC, counts: dict | None = None, dry: bool =
             return Wc, ok
         return f
     shards, done, cannot = {}, [], []
+    from tools.newworld import edited
+    mine = edited.rows(ring=1)     # an edit paints its own rows of cells; the rest stay as built (built.keep_outside)
     for name in man["shards"]:
         cy = int(name[2:-4])
+        if mine is not None and cy not in mine:
+            continue
         fields = F.row(cy)
         rd, rc, sh, land = fields
         T, Sf, Su = targets(*fields), F.zero_row(cy), surface(*fields)
@@ -684,21 +688,27 @@ def check(plugin: Path, lc: Path = tx.LC) -> list[str]:
     if doc["base_key"] != man["key"]:
         faults.append(f"the road paint patch was laid on base {doc['base_key']}, the base is {man['key']}")
     want, done, _, tw = plan(plugin, lc)
+    from tools.newworld import edited
+    mine, rows = edited.cells(ring=1), edited.rows(ring=1)      # in an edit its own cells are judged: the rest are as built
     if not (out / "twins.json").exists() or json.loads((out / "twins.json").read_text()) != tw:
         faults.append("twins.json is not the patch's grassless twins")
-    on_disk = {p.name for p in out.glob("cy*.bin")}
+    on_disk = {p.name for p in out.glob("cy*.bin") if rows is None or int(p.name[2:-4]) in rows}
     if on_disk != set(want):
         faults.append(f"rows on disk {sorted(on_disk ^ set(want))[:4]} are not the patch's rows")
     g = json.loads((plugin / "land/manifest.json").read_text())["grid"]
     ok = {(c[0], c[1], c[2]) for c in done}
     for name in sorted(on_disk & set(want)):
         data = (out / name).read_bytes()
-        if data != want[name]:
+        cy = int(name[2:-4])
+        if data != want[name] and (mine is None or any(
+                data[i * 4 * qb:(i + 1) * 4 * qb] != want[name][i * 4 * qb:(i + 1) * 4 * qb]
+                for i in range(len(data) // (4 * qb)) if (g["cx0"] + i, cy) in mine)):
             faults.append(f"{name}: applying the patch again writes other bytes")
         base = rpaint.row(plugin, name)
-        cy = int(name[2:-4])
         for j in range(len(data) // qb):
             i, q = divmod(j, 4)
+            if mine is not None and (g["cx0"] + i, cy) not in mine:
+                continue
             if (g["cx0"] + i, cy, q) not in ok and data[j * qb:(j + 1) * qb] != base[j * qb:(j + 1) * qb]:
                 faults.append(f"{name}: quadrant {g['cx0'] + i},{cy},{q} differs from the base outside the patch")
     faults += roadclear.paint_faults(plugin, lc)
@@ -747,17 +757,12 @@ def tex_row(plugin: Path, name: str) -> bytes:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("apply", "check", "count"))
+    ap.add_argument("cmd", choices=("apply", "check"))
     ap.add_argument("--plugin", type=Path, default=Path("out/newworld/plugin"))
     ap.add_argument("--landcover", type=Path, default=tx.LC)
     a = ap.parse_args(argv)
     if a.cmd == "apply":
         apply(a.plugin, a.landcover)
-        return 0
-    if a.cmd == "count":   # the rebuild's counter: the rows of cells a run would paint again
-        c: dict = {}
-        plan(a.plugin, a.landcover, counts=c, dry=True)
-        print(json.dumps({"redo": c["made"], "of": c["rows"], "unit": "rows of cells a road reaches (the rest kept)"}))
         return 0
     return 1 if check(a.plugin, a.landcover) else 0
 

@@ -176,7 +176,7 @@ def test_a_changed_script_picks_every_reader_up_to_the_shared_script_bound(tmp_p
 
 
 def test_a_test_the_shared_test_recorded_red_on_main_never_stops_a_lane_that_did_not_change_it(tmp_path, monkeypatch):
-    """2026-12-15: test_newworld_rebuild.py, red on main from another lane's landing, stopped every lane whose change
+    """2026-12-15: test_newworld_worldfile.py, red on main from another lane's landing, stopped every lane whose change
     reached it (250 s a try). The lane's own change to that test, or a record of a commit the lane does not stand on,
     leaves it in."""
     import json

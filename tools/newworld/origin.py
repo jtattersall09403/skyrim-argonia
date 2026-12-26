@@ -12,11 +12,11 @@ The worldspace's origin sits where the source map put it (frame.py), far south o
 every other byte stay as they are; a cell's content keeps its bytes under its new number.
 
 What the move rewrites is the short list of stores that hold a copy of the origin, a world position or a cell
-number and that no stage of the rebuild makes (STORES, and docs/design/world-origin.md): the one constant
+number and that no step of the world makes (STORES, and docs/design/world-origin.md): the one constant
 (`newworld/sources/world_origin.json`, read by frame.py, from which the database and everything drawn from map
 pixels follow), the fixed base ground's origin fields and cell keys, the held-ground and patch sources, every
 drafted place's files and the owner's studio saves, notes and autosaves. Every stage after the base reads those and
-is made stale by them, so the rebuild makes its output again; seeds, identities, sort keys and band thresholds read
+is written out again after them; seeds, identities, sort keys and band thresholds read
 the map's frame (frame.source_cell), so it makes the same content at the new numbers.
 
 Numbers are edited as the text they are stored as (decimal arithmetic on the token, every other byte kept), so a
@@ -526,7 +526,7 @@ class Store:
     rows: bool = False     # the files are row shards (cy+NNN.*) renamed with their rows
     raw: object = None     # a file the move rewrites whole: (bytes, shift) -> bytes (an encoded record)
     how: str = ""
-    made: bool = False     # a stage's output (the rebuild made it), not a source
+    made: bool = False     # a stage's output (a layer or a file written out), not a source
 
 
 O = "out"
@@ -544,7 +544,7 @@ STORES = (
     Store("margin", O, "margin_cells.json", m_mapcell_list, how="[mx, my] map cells"),
     Store("regions by cell", O, "cell_region.json", m_mapcell_keys, how='"mx,my" keys'),
     Store("flow cells", O, "water_flow_cells.json", m_flow, how="cell [cx, cy]"),
-    # the stages after the base: their outputs relabelled, so the rebuild has nothing to place again
+    # the stages after the base: their outputs relabelled, so nothing is placed again
     Store("patched land", O, "plugin/patch/land/manifest.json", m_patched, made=True, how="the patched cells; the shard names"),
     Store("patched land rows", O, "plugin/patch/land/cy*.bin", rows=True, made=True, how="renamed, bytes kept"),
     Store("patched paint", O, "plugin/patch/tex/manifest.json", m_patched_tex, made=True, how="the repainted quadrants; the shard names"),
@@ -601,7 +601,7 @@ STORES = (
 # later navmesh run makes them again from the moved world instead of reading a stale row
 NAV_WORK = ("plugin/navmesh/in", "plugin/navmesh/rows", "plugin/navmesh/cache", "plugin/navmesh/stitch",
             "plugin/navmesh/navm/rows.json")
-# Made again by the rebuild or the place builds, never moved (docs/design/world-origin.md): the database (from the
+# Written out again, never moved (docs/design/world-origin.md): the database (from the
 # map frame), the map and teleports, the world file, out/places bundles, shards and plans, the held-ground cache,
 # the Atlas, the story explorer and the LOD.
 
@@ -1179,20 +1179,20 @@ RESTAMP_SMALL = ("cut", "land", "landcover", "cells", "paint", "place", "edits",
 def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -> int:
     """The move of a built world, in one run: every stage named current first; the field rules against the data;
     the stores moved (a hard-linked copy of them as they were kept in `scratch` for the proof); every moved file
-    proven against the old one moved; the base pinned again (`pin`, rebuild.pin_moved); each named stage
-    re-recorded on that proof (rebuild.restamp_moved). The rebuild then runs what reads the moved world and is not
-    named (the map, the world file and the read-back)."""
+    proven against the old one moved; the base pinned again (`pin`, worldfile.pin_moved); each named stage
+    re-recorded on that proof (worldfile.restamp_moved), each built layer recorded at its new numbers."""
     import time
-    from tools.newworld import rebuild as R
+    from tools.newworld import built, worldfile as R
     t0 = time.time()
     before = {}
     for name in names:
         s = tree.by_name[name]
-        state, why = tree.own_state(s)
+        why = built.fault(name, rt["out"], tree.repo) if s.built and pin else None
+        state, why = (("not as built", why) if why else ("current", "")) if s.built and pin else tree.own_state(s)
         before[name] = {"state": state, "stamp": tree.stamp(s), "inputs": tree.inputs(s),
                         "outputs": {w: tree.digest(w) for w in s.writes if tree.path_of(w) is not None}}
         if state != "current":
-            print(f"origin: {name} is {state} ({why}): run the rebuild first, then move", file=sys.stderr)
+            print(f"origin: {name} is {state} ({why}): put that right first (tools/newworld/edit.sh state), then move", file=sys.stderr)
             return 2
     if refuse_shared(rt):
         return 2
@@ -1238,10 +1238,16 @@ def move(rt: dict, shift: Shift, tree, names: tuple, scratch: Path, pin: bool) -
                 return 1
     if pin:
         print(f"base pinned again: {R.pin_moved(tree, shift.dx, shift.dy)}")
-    done = R.restamp_moved(tree, shift.dx, shift.dy, before, proven, names)
+    laid = [n for n in built.LAYERS if n != "navmesh" and n in tree.by_name and tree.by_name[n].built] if pin else []
+    done = R.restamp_moved(tree, shift.dx, shift.dy, before, proven, tuple(n for n in names if n not in laid))
+    for n in laid:             # each built layer recorded at its new numbers, on the proof above that it is the old one moved
+        built.write(n, rt["out"], built.units(n, rt["out"]), f"origin moved by {shift.dx},{shift.dy}")
+    if laid:
+        built.write_pin(tree.repo, rt["out"], laid, f"origin moved by {shift.dx},{shift.dy}")
+        done = [*done, *laid]
     print(f"moved and proven, re-recorded on the proof: {', '.join(done)}")
-    print("navmesh: remade, not moved: the rebuild runs it at the new origin, then the world file and the read-back; "
-          "then every place's build and checks")
+    print("walking mesh: not moved: a `mesh` edit over every cell lays it at the new numbers and writes the world file; "
+          "then every place's game files and checks")
     shutil.rmtree(scratch)
     return 0
 
@@ -1590,7 +1596,7 @@ def main(argv=None) -> int:
               "(add --the-owner-said-go only on his word)", file=sys.stderr)
         return 2
     if a.cmd == "move":
-        from tools.newworld import rebuild as R
+        from tools.newworld import worldfile as R
         if a.small:
             from tools.newworld import small
             tree = small.tree()

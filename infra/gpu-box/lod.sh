@@ -20,7 +20,7 @@
 #                              then the SHA-256 of the world file read back from Data and compared with the build's
 #                              (readback.sh); exit 1 when it differs. Guarded like send (exit 4 / 5).
 #   lod.sh preflight           every check that needs no long step, one "FAULT ..." line each (exit 1 on any): the
-#                              world file settled (rebuild.sh settled), the plan against the world file and the profile,
+#                              world file settled (edit.sh settled), the plan against the world file and the profile,
 #                              tools, send and the machine's own checks (scripts parsed, tools at their hashes, disk,
 #                              memory, inputs as sent, DynDOLOD's preset holding our world alone), and each step's code
 #                              and the edit's proven on the small world
@@ -45,7 +45,7 @@
 #   lod.sh check               the derived folder listed on the machine, then every expected terrain LOD file per level
 #                              checked (mapdata.py check): out/newworld/lod/check.txt
 #   THE SMALL WORLD
-#   lod.sh selftest [step ...] the whole make on the small test world (tools/newworld/rebuild.sh small: one block of
+#   lod.sh selftest [step ...] the whole make on the small test world (tools/newworld/edit.sh small: one block of
 #                              the real build as ArgoniaSmallWorld.esm) in minutes: preflight, run, check, coverage,
 #                              under its own names on both machines (out/newworld-small/lod here; C:\argonia\lod-small
 #                              there, with a Data folder of its own), so the game's Data, the real far landscape and the
@@ -286,7 +286,7 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
   fault() { echo "FAULT $*" | tee -a "$f"; bad=1; }
   [ -f "$esm" ] || { fault "no $esm (world.sh)"; return 1; }
   # the world file is settled before a long step reads it: the main tree level with origin/main, no rebuild owed or
-  # running, no lane holding a change to its sources (tools/newworld/rebuild.sh settled)
+  # running, no lane holding a change to its sources (tools/newworld/edit.sh settled)
   # LOD_PINNED_WORLD=<sha256, 16 hex or more>: a far landscape made over the world file the machine holds while main
   # has moved on; settled is then proven directly: the local world file and the machine's both are that file
   if [ -z "$SMALL" ] && [ -n "${LOD_PINNED_WORLD:-}" ]; then
@@ -294,7 +294,7 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
     "$PY" -m tools.newworld.world.lodpin --want "$LOD_PINNED_WORLD" --local "$esm" --machine "$msha" | tee -a "$f" | grep -q '^settled:' || fault "the world file is not the pinned one: $(tail -1 "$f")"
   elif [ -z "$SMALL" ]; then
     local why
-    while IFS= read -r why; do [ -z "$why" ] || fault "the world file is not settled: $why"; done < <(tools/newworld/rebuild.sh settled | grep -v '^settled:' || true)
+    while IFS= read -r why; do [ -z "$why" ] || fault "the world file is not settled: $why"; done < <(tools/newworld/edit.sh settled | grep -v '^settled:' || true)
   fi
   [ -f "$bin/ArgoniaPlugin.dll" ] || flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
   # a file the worldspaces step has split was mapped and checked before it: its map box is the split's (small/__init__.py, map)
@@ -548,7 +548,7 @@ hashes() {  # sha256 and path of every output file on the machine, fetched as $o
 }
 do_selftest() {
   local steps=("$@") s force="" pv
-  tools/newworld/rebuild.sh small play
+  tools/newworld/edit.sh small play
   put_ps1
   case "${1:-}" in
     pass) keys; ps1 terrain -Key "$(want terrain)" -ToolKey "$(want terrain-tool)"; ps1 unlay; fetch_back; hashes pass; return ;;    # our pass alone: the tool's output stands

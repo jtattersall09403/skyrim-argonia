@@ -2,7 +2,7 @@
 
     python3 -m tools.newworld.keyed land|landcover|place|paint [the tool's own arguments]
 
-tools/newworld/rebuild.py runs the land shards, the landcover, the placed refs and the ground paint through this.
+tools/newworld/worldfile.py runs the land shards, the landcover, the placed refs and the ground paint through this.
 Each of those tools skips, or resumes by row, when the key it stored beside its output is the key it computes
 today, and that key covers less than the stage reads. With `NW_STAGE_KEY` set (the rebuild sets it to the digest of
 everything the stage's commands read), the tool's key has it appended: the tool skips only what it built for this

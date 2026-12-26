@@ -24,8 +24,8 @@
 #      what the recorded pack was built from (infra/gpu-box/skse_source.py); then the mods and the game profile, when
 #      the mod list changed since the play machine's last update.
 #   4. The world file and its map, when the world file changed since the last update: sent exactly as the checks read it
-#      (its map is the one the world's rebuild applied; this command never writes the world file), only after the
-#      checked game files are found still to hold it, and under the world's lock, so no rebuild writes it meanwhile
+#      (its map is the one the world file's writing applied; this command never writes the world file), only after the
+#      checked game files are found still to hold it, and under the world's lock, so nothing writes it meanwhile
 #      (lod.sh send: each file only when the machine's copy differs); the places' copy reads it back from Data.
 #   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
 #      started and checked to reach its main menu, each of our SKSE plugins read from the game's SKSE log as loaded.
@@ -90,11 +90,13 @@ whole() { [ -n "${build:-}" ] && SEAL_SKIP=derived/argonia-faces/ python3 "$repo
 includes_said() { local i; i=$(python3 "$gpu/stack.py" includes 2>&1) || say "WARNING: the staged mods lack a file a shader includes, so that shader fails at every frame and slows the game: $(sed -n '/^SHADER INCLUDE MISSING/,$p' <<<"$i" | tail -n +2 | tr '\n' ';' | cut -c1-600)"; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
-# the world file and its map sent under the world's lock, so no rebuild writes it meanwhile, only while the set <key>
+# the world file and its map sent under the world's lock, so nothing writes it meanwhile, only from a world that stands as
+# it was built (every layer against its record, tools/newworld/built.py: about 5 s) and only while the set <key>
 # still names it as it is (path: the checked game files); [bo] skips that read, logged by its caller
 send_world() {
   python3 -m tools.places.heavy_lock run --kind "play machine update: the world file sent" --world read --gb 0 -- \
-    bash -c '[ -n "$3" ] || SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
+    bash -c '"$1/tools/newworld/edit.sh" check || { echo "the world is not as it was built (above): nothing sent; tools/newworld/edit.sh state says what to put back" >&2; exit 3; }
+             [ -n "$3" ] || SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
              PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$1" "${2:-}" || return $?
   world_key > "$state/play-machine-map.key"
 }
