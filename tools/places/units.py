@@ -195,6 +195,18 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
     def gap(a, b):
         return geom.box_gap(*boxes[a], *boxes[b])
 
+    at = {q: n for n, q in enumerate(boxes)}
+    LO, HI = (np.array([b[k] for b in boxes.values()], float) for k in (0, 1))
+
+    def gaps(a, to: list) -> np.ndarray:
+        """`gap` of one piece to each of those (`to`: their rows in LO and HI), asked at once: a city's were 7 million asked singly."""
+        lo, hi = boxes[a]
+        d = np.maximum(LO[to] - hi, lo - HI[to])
+        out = np.maximum(d, 0.0)
+        out = np.sqrt(out[:, 0] ** 2 + out[:, 1] ** 2 + out[:, 2] ** 2)
+        most = d.max(1)
+        return np.where(most < 0, most, out)
+
     # the pieces whose boxes come within TOUCH of a piece's in plan, by a grid of their boxes: a box further off on
     # one axis is further than TOUCH whatever box_gap makes of the others
     G = 512.0
@@ -234,11 +246,12 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
         units.append({"kind": "hist", "pieces": {}})
         unit_of[t["id"]], role[t["id"]] = len(units) - 1, "trunk"
     trunks = [i for i, r in role.items() if r == "trunk"]
+    trunks_at = [at[t] for t in trunks]
     for p in pieces:
         r = hist_role(p)
         if r is None or p["id"] in unit_of or not trunks:
             continue
-        d, t = min((gap(p["id"], t), t) for t in trunks)
+        d, t = min(zip(gaps(p["id"], trunks_at).tolist(), trunks))
         lo, hi = boxes[p["id"]]
         tlo, thi = boxes[t]
         if r == "hanging" and not ("hist" in _words(p) or (tlo <= lo).all() and (hi <= thi).all()):
@@ -247,25 +260,26 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
             unit_of[p["id"]], role[p["id"]] = unit_of[t], r
     # bodies: by their words, or a large building piece a door is set in; bodies standing in each other are one
     doors = [p["id"] for p in pieces if role0[p["id"]] == "door"]
+    doors_at = [at[d] for d in doors]
     for p in pieces:
         if role0[p["id"]] in ("thing",) and p.get("kind") == "building":
             lo, hi = boxes[p["id"]]
             if (hi[0] - lo[0]) >= 300 and (hi[1] - lo[1]) >= 300 and not any(x in _words(p) for x in DECK_WORDS + SPAN_WORDS) \
-                    and any(gap(d, p["id"]) <= TOUCH for d in doors):
+                    and doors and (gaps(p["id"], doors_at) <= TOUCH).any():
                 role0[p["id"]] = "body"
     bodies = [i for i, r in role0.items() if r == "body"]
+    bodies_at = [at[b] for b in bodies]
     find, union = _uf(len(bodies))
-    for a in range(len(bodies)):
-        for b in range(a + 1, len(bodies)):
-            if gap(bodies[a], bodies[b]) < -TOUCH:
-                union(a, b)
+    for a in range(len(bodies) - 1):
+        for b in np.flatnonzero(gaps(bodies[a], bodies_at[a + 1:]) < -TOUCH).tolist():
+            union(a, a + 1 + b)
     # a door's room joins the bodies its doors are set in that stand near each other (a house with two doors is one
     # house; a shared room behind many houses' doors, far apart, joins none of them)
     door_body = {}
     for d in doors:
-        near = sorted((gap(d, b), b) for b in bodies)
-        if near and near[0][0] <= 2 * TOUCH:
-            door_body[d] = near[0][1]
+        near = min(zip(gaps(d, bodies_at).tolist(), bodies)) if bodies else None
+        if near and near[0] <= 2 * TOUCH:
+            door_body[d] = near[1]
     by_room: dict = {}
     for d, b in door_body.items():
         room = (by[d].get("door") or {}).get("to_space")
@@ -358,9 +372,10 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
         return g is not None and float(lo[2]) <= g + geom.END_TOL and not re.search(r"walkway|bridge|plank|gangway", _words(by[pid]))
     leg = {s: legged(s) for s in spans}
     find2, union2 = _uf(len(spans))
-    for a in range(len(spans)):
-        for b in range(a + 1, len(spans)):
-            if leg[spans[a]] == leg[spans[b]] and gap(spans[a], spans[b]) <= TOUCH:
+    spans_at = [at[s] for s in spans]
+    for a in range(len(spans) - 1):
+        for b in (a + 1 + np.flatnonzero(gaps(spans[a], spans_at[a + 1:]) <= TOUCH)).tolist():
+            if leg[spans[a]] == leg[spans[b]]:
                 union2(a, b)
     runs: dict = {}
     for i, s in enumerate(spans):
@@ -375,10 +390,10 @@ def derive(pieces: list[dict], ground=None, bases: dict | None = None, prefix: s
     rest = [p["id"] for p in pieces if p["id"] not in unit_of and role0[p["id"]] in ("thing", "steps", "span", "body")
             and p.get("model")]
     find3, union3 = _uf(len(rest))
-    for a in range(len(rest)):
-        for b in range(a + 1, len(rest)):
-            if gap(rest[a], rest[b]) <= TOUCH:
-                union3(a, b)
+    rest_at = [at[q] for q in rest]
+    for a in range(len(rest) - 1):
+        for b in np.flatnonzero(gaps(rest[a], rest_at[a + 1:]) <= TOUCH).tolist():
+            union3(a, a + 1 + b)
     smalls: dict = {}
     for i, s in enumerate(rest):
         smalls.setdefault(find3(i), []).append(s)

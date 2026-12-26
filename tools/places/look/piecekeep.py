@@ -83,6 +83,15 @@ def mesh_key(p: dict) -> str | None:
     return k
 
 
+def answer(name: str, fn, *said, models=(), code: str | None = None):
+    """`fn()`'s answer kept (draft/rowcache.py) by the content of all it is given: `said`, the rows and values, and each of the
+    `models`' converted mesh. A rule over a place's rooms asks it a room at a time, so a change of one room judges that room
+    alone. Where a mesh cannot be known, or outside a check that keeps, it is worked out."""
+    from tools.places.draft import rowcache
+    keys = [mesh_key({"model": m}) for m in sorted({str(m).lower() for m in models if m})]
+    return fn() if None in keys else rowcache.cached(name, fn, args=[row(x) for x in said] + keys, code=code)
+
+
 def _plain(o):
     a = np.asarray(o, float)
     return np.round(a, 4).tolist()
@@ -153,6 +162,15 @@ def ground_key(G, lo, hi) -> str:
             h.update(np.asarray(c if c is not None else [], np.float64).tobytes())
             h.update(repr(G.water_by_cell.get((cx, cy), G.default_water)).encode())
     return h.hexdigest()[:20]
+
+
+def ground_about(G, rows: list[dict]) -> str | None:
+    """The ground's key under all those rows and a cell about them."""
+    at = [r["pos"] for r in rows if r.get("pos")]
+    if G is None or not at:
+        return None
+    lo, hi = ([f(p[k] for p in at) for k in (0, 1)] for f in (min, max))
+    return ground_key(G, [v - 4096 for v in lo], [v + 4096 for v in hi])
 
 
 def key(p: dict, ps: dict, cands: list[str], by: dict, G, extra) -> str | None:

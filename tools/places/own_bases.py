@@ -22,6 +22,7 @@ carries it, ArgoniaHistSapPool.
 """
 from __future__ import annotations
 
+import functools
 import json
 from pathlib import Path
 
@@ -653,7 +654,14 @@ def look(water_key: str) -> dict:
 
 
 def own_rows() -> list[dict]:
-    """The catalogue rows of our own placed bases."""
+    """The catalogue rows of our own placed bases, each the caller's own copy."""
+    of = ACTIVATORS, FURNITURE, TWINS, STATICS, PACK_STATICS, BANNERS, SIGNS, HARVESTS, CROPS
+    return [dict(b) for b in _own_rows(tuple((id(t), len(t)) for t in of))]
+
+
+@functools.lru_cache(maxsize=1)
+def _own_rows(_of: tuple) -> list[dict]:
+    """Made once a run: a draft check asked for them 189 times, a fortieth of a second each."""
     return [{"key": k, "edid": a["edid"], "type": "ACTI", "model": a["model"], "bounds": a["bounds"],
              "name": None, "plugin": PLUGIN, "keywords": [], "water": look(a["water"])} for k, a in ACTIVATORS.items()] + [
         {"key": k, "edid": f["edid"], "type": "FURN", "model": f["model"], "bounds": f["bounds"], "name": f["name"],

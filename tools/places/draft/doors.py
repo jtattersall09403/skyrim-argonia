@@ -31,6 +31,7 @@ import re
 from collections import defaultdict
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -1275,7 +1276,8 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
     if space == "exterior" and ground is not None:
         out += steep_ways_out(refs, ground)
     if space == "exterior":
-        out += hidden_leaves(refs, bases, ground)
+        doors_, solid = [r for r in refs if r.get("kind") == "door"], [r for r in refs if r.get("kind") in BUILT]
+        out += _kept_outside("draft-hidden-leaves", lambda: hidden_leaves(refs, bases, ground), doors_ + solid, bases, ground)
     if frames:
         out += empty_frames(refs, bases, space)
     return out
@@ -1289,6 +1291,16 @@ WAY_WIDTH = 80.0     # read either side of the way's middle as well
 
 EYE = 110.0          # the crosshair's height over a standing player's feet
 SWUM = 120.0         # a swimmer's eye this far off a drowned leaf's face
+
+
+def _kept_outside(name: str, fn, refs: list[dict], bases: dict, ground, *said) -> list[str]:
+    """An outdoor rule's answer kept by the rows, bases, meshes and ground it reads (piecekeep.answer): a change in a room asks it
+    nothing. Only inside the draft check (`piecekeep.kept`)."""
+    from tools.places.look import piecekeep
+    if not piecekeep.ON[0]:
+        return fn()
+    known = {b: bases.get(b) or {} for b in sorted({r["base"] for r in refs if r.get("base")})}
+    return piecekeep.answer(name, fn, refs, known, *said, piecekeep.ground_about(ground, refs), models=[b.get("model") for b in known.values()])
 
 
 def hidden_leaves(refs: list[dict], bases: dict, ground=None) -> list[str]:
@@ -2190,17 +2202,27 @@ def _with_bundle_bases(refs: list[dict], bases: dict, bundles: Path) -> dict:
     want = {r.get("base") for r in refs if r.get("base")} - set(bases)
     if not want:
         return bases
-    from tools.places.draft import io
-    got = {}
-    for bdir in sorted(bundles.iterdir()) if bundles.exists() else []:
-        f = bdir / "bases.jsonl"
-        if bdir.name.startswith("src.") and f.exists():
+    held = _sources_bases(bundles)
+    return {**{k: held[k] for k in sorted(want) if k in held}, **bases}
+
+
+def _sources_bases(bundles: Path) -> dict:
+    """{key: base} of every source bundle, the first that has it, read once a run (each of a city's rooms asked them all again:
+    122 times) and noted as read by whoever asks."""
+    from tools.places.draft import io, rowcache
+    files = [f for b in sorted(bundles.glob("src.*")) if (f := b / "bases.jsonl").exists()]
+    if bundles not in _SOURCES:
+        got: dict = {}
+        for f in files:
             for r in io.read_jsonl(f):
-                if r.get("key") in want and r["key"] not in got:
-                    got[r["key"]] = r
-        if len(got) == len(want):
-            break
-    return {**got, **bases}
+                got.setdefault(r.get("key"), r)
+        _SOURCES[bundles] = got
+    for f in files:
+        rowcache.note(f)
+    return _SOURCES[bundles]
+
+
+_SOURCES: dict = {}
 
 
 def spaces_of(place_id: str, places: Path | None = None) -> list[str]:
@@ -2223,7 +2245,7 @@ def release() -> None:
     """Let go of what the door check held for its run (posed leaves and pieces, makers' placements, the place's inputs,
     source spaces): a Helstrom draft check held ~1 GB of them through every check after the doors."""
     from tools.places import shape
-    for kept in (_POSED, _PLACEMENTS, _DOOR_PLACEMENTS, _INPUTS, _SRC_SPACE, shape._POSED):
+    for kept in (_POSED, _PLACEMENTS, _DOOR_PLACEMENTS, _INPUTS, _SOURCES, _SRC_SPACE, _ROOM, shape._POSED):
         kept.clear()
 
 
@@ -2240,10 +2262,11 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             refs, bases, ground = place_inputs(place_id, places, bundles, sp)
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
-    return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
+    out += name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
         + pair_faults(place_id, places, bundles) + written_back(place_id, places) \
-        + buried_hatches(place_id, places, spaces=spaces) + arrivals_in_rooms(place_id, places, spaces=spaces) \
-        + arrivals_outside(place_id, places, bundles) \
+        + buried_hatches(place_id, places, spaces=spaces) + arrivals_in_rooms(place_id, places, spaces=spaces)
+    _ROOM.clear()
+    return out + arrivals_outside(place_id, places, bundles) \
         + _turns(place_id, places, bundles)
 
 
@@ -2261,45 +2284,48 @@ def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | 
     pdir = (places or io.PLACES) / place_id
     refs, bases, ground = place_inputs(place_id, places, bundles)
     bases = with_catalogue(refs, bases)
+    ways = [(f.parent.name, {"id": r["id"], "door": r["door"]}) for f in sorted((pdir / "spaces").glob("*/refs.jsonl")) if f.parent.name != "exterior"
+            for r in io.read_jsonl(f) if (r.get("door") or {}).get("to_space") == "exterior" and r["door"].get("to_pos") and not r.get("removed")]
+    near = [r for r in refs if r.get("kind") not in ("marker", "light", "actor", "plant")]
+    return _kept_outside("draft-arrivals-outside", lambda: _faced(ways, near, bases, ground), near, bases, ground, ways)
+
+
+def _faced(ways: list, refs: list[dict], bases: dict, ground) -> list[str]:
+    """What `arrivals_outside` says, from the ways out of its rooms [(room, door row)] and the outdoors' rows that have a body."""
     by = {r["id"]: r for r in refs}
+    spot = np.array([(r.get("pos") or [np.inf, np.inf])[:2] for r in refs], float).reshape(-1, 2)
     clouds: dict = {}
     out = []
-    for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
-        if f.parent.name == "exterior":
-            continue
-        for r in io.read_jsonl(f):
-            dd = r.get("door") or {}
-            if dd.get("to_space") != "exterior" or not dd.get("to_pos") or r.get("removed"):
+    for room, r in ways:
+        dd = r["door"]
+        at = np.asarray(dd["to_pos"], float)
+        h = float((dd.get("to_rot") or [0, 0, 0])[2])
+        fwd, door = np.array([np.sin(h), np.cos(h)]), by.get(dd.get("to_ref"))
+        under = ground.height(float(at[0]), float(at[1])) if ground is not None else None
+        if under is not None and at[2] - under > WAY_RISE:
+            continue      # out onto a deck (a ship's, a pier's): its masts and rails stand close by design
+        if under is not None:
+            bank = land_bank(ground, at, h)
+            if bank is not None:
+                out.append(f"door {r['id']} (out of {room}): on stepping out the player faces the land "
+                           f"rising over the eye {bank:.0f} away (Skyrim's nearest is {BANK_NEAR:.0f}): turn the "
+                           f"arrival along the way on")
+        side = np.array([-fwd[1], fwd[0]])
+        for q in (refs[i] for i in np.flatnonzero(np.hypot(*(spot - at[:2]).T) <= 800)):
+            if q is door or q.get("removed"):
                 continue
-            at = np.asarray(dd["to_pos"], float)
-            h = float((dd.get("to_rot") or [0, 0, 0])[2])
-            fwd, door = np.array([np.sin(h), np.cos(h)]), by.get(dd.get("to_ref"))
-            under = ground.height(float(at[0]), float(at[1])) if ground is not None else None
-            if under is not None and at[2] - under > WAY_RISE:
-                continue      # out onto a deck (a ship's, a pier's): its masts and rails stand close by design
-            if under is not None:
-                bank = land_bank(ground, at, h)
-                if bank is not None:
-                    out.append(f"door {r['id']} (out of {f.parent.name}): on stepping out the player faces the land "
-                               f"rising over the eye {bank:.0f} away (Skyrim's nearest is {BANK_NEAR:.0f}): turn the "
-                               f"arrival along the way on")
-            side = np.array([-fwd[1], fwd[0]])
-            for q in refs:
-                if q is door or not q.get("pos") or q.get("removed") or q.get("kind") in ("marker", "light", "actor", "plant") \
-                        or float(np.hypot(*np.subtract(q["pos"][:2], at[:2]))) > 800:
-                    continue
-                if q["id"] not in clouds:
-                    c = _pose_pts(q, bases.get(q.get("base")) or {})
-                    clouds[q["id"]] = c[0] if c is not None and len(c[0]) else None
-                Q = clouds[q["id"]]
-                if Q is None:
-                    continue
-                rel = Q[:, :2] - at[:2]
-                ahead, across, up = rel @ fwd, np.abs(rel @ side), Q[:, 2] - at[2]
-                if ((ahead > 5) & (ahead < CLEAR_AHEAD) & (across < 25) & (up > 30) & (up < 120)).any():
-                    out.append(f"door {r['id']} (out of {f.parent.name}): on stepping out the player faces {q['id']} "
-                               f"within {CLEAR_AHEAD:.0f}: turn the arrival toward the way on, or set it further out")
-                    break
+            if q["id"] not in clouds:
+                c = _pose_pts(q, bases.get(q.get("base")) or {})
+                clouds[q["id"]] = c[0] if c is not None and len(c[0]) else None
+            Q = clouds[q["id"]]
+            if Q is None:
+                continue
+            rel = Q[:, :2] - at[:2]
+            ahead, across, up = rel @ fwd, np.abs(rel @ side), Q[:, 2] - at[2]
+            if ((ahead > 5) & (ahead < CLEAR_AHEAD) & (across < 25) & (up > 30) & (up < 120)).any():
+                out.append(f"door {r['id']} (out of {room}): on stepping out the player faces {q['id']} "
+                           f"within {CLEAR_AHEAD:.0f}: turn the arrival toward the way on, or set it further out")
+                break
     return out
 
 
@@ -2342,6 +2368,18 @@ def _over(p: dict, at, slack: float = 64.0) -> bool:
     return bool(np.all(C.min(0) - slack <= at[:2]) and np.all(at[:2] <= C.max(0) + slack))
 
 
+_ROOM: dict = {}
+
+
+def _room_scene(place_id: str, sp: str):
+    """A room's scene for its pieces alone, made once for the two rules that read every room's (`buried_hatches`, `arrivals_in_rooms`)."""
+    from tools.places.look.scene import Scene
+    if (place_id, sp) not in _ROOM:
+        sc = Scene(place_id, None, space=sp, floor=False)
+        _ROOM[place_id, sp] = SimpleNamespace(pieces=sc.pieces, bases=sc.bases)
+    return _ROOM[place_id, sp]
+
+
 def buried_hatches(place_id: str, places: Path | None = None, scene=None, spaces: set[str] | None = None) -> list[str]:
     """A hatch (a door whose leaf lies flat) whose top lies under the floor at its spot: the topmost upward face of
     the room's built pieces over its middle, read from their triangles, stands above the leaf, so the game draws
@@ -2359,8 +2397,7 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None, spaces
         if not any(r.get("kind") == "door" and not r.get("removed") for r in rows):
             continue
         if scene is None:
-            from tools.places.look.scene import Scene
-            sc = Scene(place_id, None, space=sp, floor=False)      # its pieces are all this reads
+            sc = _room_scene(place_id, sp)
         else:
             sc = scene(sp)
         hatches = []
@@ -2504,9 +2541,8 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spa
     said: dict[str, list[str]] = {}
     for sp in dict.fromkeys(r["door"]["to_space"] for r in rows):
         if scene is None:
-            from tools.places.look.scene import Scene
             try:
-                sc = Scene(place_id, None, space=sp)
+                sc = _room_scene(place_id, sp)
             except Exception:   # noqa: BLE001 - a room the scene cannot draw is the rooms check's
                 continue
         else:

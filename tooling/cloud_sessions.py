@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One row per open pull request of the kit repository (a cloud session each), read from GitHub itself, never from a checkout's
 last fetch: its branch's head, each export branch of its and that one's head, its own last comment and the newest comment's
-first words. A session none of these moved for over 40 minutes is QUIET, for the lead to read and wake or take over.
+first words. A session none of these moved for over 40 minutes is QUIET, for the lead to read and wake or take over; one whose own
+"Finished: nothing owed" is the newest comment, and that has pushed nothing since, is FINISHED and owes nobody anything.
 
     python3 tooling/cloud_sessions.py        (~/.argonia/bin/cloud_sessions.sh runs it)
 """
@@ -17,6 +18,7 @@ import time
 REPO = "jtattersall09403/codex-city-kit-builder"
 QUIET_MIN = 40
 OURS = re.compile(r"\[(lead|lead-kits|tsonac-intake|thorn-intake|furnishing)[^\]]*\]")       # a comment of an agent here, not the session's own
+DONE = re.compile(r"finished: nothing owed", re.I)
 ASK = """query($owner:String!,$name:String!){repository(owner:$owner,name:$name){
  pullRequests(states:OPEN,first:60){nodes{number headRefName headRef{target{oid ... on Commit{committedDate}}} comments(last:20){nodes{createdAt body}}}}
  refs(refPrefix:"refs/heads/export/",first:100){nodes{name target{oid ... on Commit{committedDate}}}}}}"""
@@ -66,6 +68,9 @@ def rows(got: dict, now: float) -> list[str]:
         if said:
             line += f"; newest comment of {said[-1]['createdAt'][5:16].replace('T', ' ')}Z: \"{' '.join(said[-1]['body'].split())[:90]}\""
         quiet = min(age, default=10 ** 6)
+        if own and said[-1] is own[-1] and DONE.search(own[-1]["body"]) and quiet > since(own[-1]["createdAt"]) - 10:
+            out.append(line + ". FINISHED")
+            continue
         out.append(line + (f". QUIET {quiet} min: read its events; if stopped, wake it with its owed list; take over if still stopped next tick"
                            if quiet > QUIET_MIN else "."))
     return out

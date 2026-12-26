@@ -117,8 +117,7 @@ def falling(refs: list[dict], bases: dict, read=None, ground=None,
     rows = live(refs)
     ours = {r["id"] for r, _ in rows}
     held_by = rows + [rb for rb in live(support or []) if rb[0]["id"] not in ours]
-    pieces = [obvious.piece({**r, "base": "_"}, {"_": b}) for r, b in held_by if b.get("model")]
-    pieces = [p for p in pieces if p.get("resolved")]
+    pieces: list | None = None       # what could hold one, posed when the first is found with no ground close under it
     out = []
     for r, b in rows:
         if b.get("type") not in STAYS or not b.get("model") or not moving(b["model"], read):
@@ -127,7 +126,11 @@ def falling(refs: list[dict], bases: dict, read=None, ground=None,
         lo, hi = lg.aabb(p)
         x, y, z = (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]
         h = ground.height(x, y) if ground is not None else None
-        if (h is not None and h >= z - REACH) or _rests(pieces, x, y, z, r["id"]):
+        if h is not None and h >= z - REACH:
+            continue
+        if pieces is None:
+            pieces = [p for p in (obvious.piece({**q, "base": "_"}, {"_": qb}) for q, qb in held_by if qb.get("model")) if p.get("resolved")]
+        if _rests(pieces, x, y, z, r["id"]):
             continue
         out.append((r["id"], f"{r['id']} ({b.get('edid')}, {b['type']}, {b['model']}) {FALLS}"))
     return out

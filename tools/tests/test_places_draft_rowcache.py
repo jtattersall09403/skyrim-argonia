@@ -153,3 +153,35 @@ def test_the_folder_a_row_works_in_is_no_input(tmp_path, monkeypatch):
     (a / "cell").unlink()
     a.rmdir()
     assert rowcache.cached("t", lambda: row(b), work=b) == 1 and len(runs) == 1
+
+
+def test_a_draft_bundle_made_or_a_grounding_kept_reruns_no_row(tmp_path, monkeypatch):
+    """26 December 2026: of 1,121 rules judged again in nine hours 1,066 said the same; 40 ran for a draft bundle of any place in
+    the folder the sources lie in, and 14 for the store of the pieces' groundings."""
+    monkeypatch.setattr(rowcache, "REPO", tmp_path)
+    d = tmp_path / "out" / "places" / "bundles"
+    (d / "src.a").mkdir(parents=True)
+    was = rowcache.stamp("d", "@/out/places/bundles")
+    (d / "draft.b").mkdir()
+    (d / ".draft.b.77").mkdir()
+    assert rowcache.stamp("d", "@/out/places/bundles") == was
+    (d / "src.c").mkdir()
+    assert rowcache.stamp("d", "@/out/places/bundles") != was
+    assert rowcache._volatile(rowcache.PIECES)
+
+
+def test_a_rooms_answer_is_kept_by_what_it_is_given_and_by_its_meshes(tmp_path, monkeypatch):
+    from tools.places.look import piecekeep
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    mesh, runs = {"a.nif": "1"}, []
+    monkeypatch.setattr(piecekeep, "mesh_key", lambda p: mesh.get(p["model"]))
+    ask = lambda rows, models=("A.nif",): piecekeep.answer("t", lambda: runs.append(1) or len(rows), rows, models=models)  # noqa: E731
+    assert [ask([{"id": 1}]), ask([{"id": 1}])] == [1, 1] and len(runs) == 1
+    ask([{"id": 2}])
+    mesh["a.nif"] = "2"
+    ask([{"id": 1}])
+    assert len(runs) == 3
+    ask([{"id": 1}], models=("a.nif", "unknown.nif"))      # a mesh nobody knows: never kept
+    ask([{"id": 1}], models=("a.nif", "unknown.nif"))
+    assert len(runs) == 5

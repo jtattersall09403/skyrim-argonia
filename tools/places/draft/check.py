@@ -15,6 +15,7 @@ draft built. The checks that need no build run first, in seconds; the build runs
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import sys
@@ -361,11 +362,14 @@ def _floating(C):
 @rule("falls")
 def _falls(C):
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
+    from tools.places.look import piecekeep
     bad = []
     for spf in sorted((C.pdir / "spaces").glob("*/refs.jsonl")):
         sp_refs, sup = io.read_jsonl(spf), falls.carried(C.pdir, spf.parent.name)
-        bad += falls.faults(sp_refs, falls.bases_of(sp_refs + sup), ground=C.ground if spf.parent.name == "exterior" else None,
-                            support=sup)
+        known, out = falls.bases_of(sp_refs + sup), spf.parent.name == "exterior"
+        ask = functools.partial(falls.faults, sp_refs, known, ground=C.ground if out else None, support=sup)
+        bad += _kept(C, "falls", spf.parent.name, ask, sp_refs, known, sup, piecekeep.ground_about(C.ground, sp_refs) if out else None,
+                     models=[b.get("model") for b in known.values()])
     return bad
 
 
@@ -408,8 +412,17 @@ def _differs(C):
     return differs.faults(C.place_id, C.places)
 
 
-@rule("units")
-def _units(C):
+@rule("outdoors rows", part="answer")
+def _outdoors_rows(C):
+    """The outdoors' rows whole, and which rooms there are: what a rule of the outdoors alone takes of `spaces`, whose files the
+    place's loader opens all of."""
+    sj = _exterior(C) / "space.json"
+    return rulerows.sha([io.read_jsonl(_exterior(C) / "refs.jsonl"), sj.read_text() if sj.exists() else None,
+                         sorted(d.name for d in (C.pdir / "spaces").iterdir())])
+
+
+@rule("units", takes=("outdoors rows",), unread=lambda C: C.pdir / "spaces")
+def _units(C, _outdoors):
     if C.places != io.PLACES:
         return []
     from tools.places import units                     # a house stays on its platform; a tree is not moved with it
@@ -855,6 +868,12 @@ def _scales(C):
     return scales.ratchet(scales.place_faults(C.place_id, C.places, C.bundles), C.pdir)
 
 
+def _kept(C, rule_: str, room: str, fn, *said, models=()):
+    """A rule's answer of one room, kept by what it is given (look/piecekeep.answer): a change of another room asks it nothing."""
+    from tools.places.look import piecekeep
+    return piecekeep.answer(f"draft-{rule_}/{C.place_id}.{room}", fn, *said, models=models) if C.keep else fn()
+
+
 def _let_go() -> None:
     """The meshes a rule read let go of when it ends: none of them is needed to read the next."""
     from tools.places import surfaces
@@ -869,12 +888,15 @@ def _fires(C):
     pot and spit over it (tools/places/draft/fires.py)."""
     from tools.places.draft import fires
     from tools.places.look import outline
+    from tools.places.placing.hung import frames
     fired = fires.faults(C.refs, C.bases, C.ground)
     for room, rrefs in C.built.items():   # what cooks and smiths in each room
         if room != "exterior":
             sj = C.pdir / "spaces" / room / "space.json"
-            fired += fires.faults(rrefs, C.all_bases, None, room=room,
-                                  on_ship=fires.aboard(json.loads(sj.read_text()) if sj.exists() else None))
+            ship = fires.aboard(json.loads(sj.read_text()) if sj.exists() else None)
+            known = {b: C.all_bases.get(b) or {} for b in sorted({r["base"] for r in rrefs if r.get("base")})}
+            fired += _kept(C, "fires", room, functools.partial(fires.faults, rrefs, known, None, room=room, on_ship=ship),
+                           rrefs, known, ship, sorted(frames()), models=[b.get("model") for b in known.values()])
             outline.let_go(most=5e8)
     _let_go()
     return fires.ratchet(fired, C.pdir)

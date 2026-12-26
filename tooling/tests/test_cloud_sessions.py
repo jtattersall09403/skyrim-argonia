@@ -37,3 +37,14 @@ def test_each_branch_finds_its_own_exports():
                          ("build/fort-thornmoth", ["fort-thornmoth", "fort-thornmoth-rooms"]), ("build/gideon-interior", ["gideon-rooms"]),
                          ("build/teel-fen", ["teel-fen"]), ("build/highwater", [])):
         assert S.exports_of(branch, names) == want, branch
+
+
+def test_a_session_that_said_it_is_finished_is_never_owed_again_until_someone_asks_it_more():
+    """Teel-Fen's was printed as quiet and still owed at every hour of the night of 26 December 2026."""
+    import tick_close as C
+    end = ("01:00", "**Finished: nothing owed.** Branch f701b7a6")
+    done, = S.rows(_got({}, _pr(13, "build/teel-fen", _at("f701b7a6aa", "00:58"), end)), NOW)
+    assert done.endswith("FINISHED") and C.cloud(done) == []
+    asked, = S.rows(_got({}, _pr(13, "build/teel-fen", _at("f701b7a6aa", "00:58"), end, ("01:30", "[lead] one more: the pier"))), NOW)
+    pushed, = S.rows(_got({}, _pr(13, "build/teel-fen", _at("aaaaaaaaaa", "02:40"), end)), NOW)
+    assert "QUIET" in asked and "QUIET" in pushed

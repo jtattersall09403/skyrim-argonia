@@ -8,6 +8,7 @@ of mass over the polygon of the points it stands on.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import math
 import sys
@@ -172,11 +173,29 @@ def rest_pose(T: np.ndarray, pos: list[float], rot: list[float], edid: str = "")
     return [round(float(v), 2) for v in p2], [round(float(v), 5) for v in xform._angles(R2.tolist())]
 
 
+def _of_space(sp: str, pieces: list[dict], mine: set, bases: dict) -> list[str]:
+    """What `faults` says of one space, from its pieces and their bases alone: all it reads is handed to it, so its answer is
+    kept by them."""
+    from tools.places import surfaces
+    posed = {p["id"]: [t for _, t in surfaces._shapes(p, bases)] for p in pieces}
+    bounds, out = bounds_of(posed), []
+    for p in pieces:
+        if p["id"] not in mine or not posed.get(p["id"]):
+            continue
+        T = np.concatenate(posed[p["id"]])
+        if not laid(T, p["id"], posed, bounds):
+            continue
+        why = judge(T, p.get("edid") or "")
+        if why:
+            out.append(f"laid {p['id']} {p.get('edid')} (in {sp}): {why}")
+    return out
+
+
 def faults(place: str, space: str | None = None) -> list[str]:
     """Every loose thing of ours (a row with no source, laid as clutter) in the place's rooms and grounds that does
     not rest as its shape rests."""
-    from tools.places import surfaces
     from tools.places.draft import io
+    from tools.places.look import piecekeep
     from tools.places.look.scene import Scene
     from tools.places.placing.hung import hanging
     pdir, hung = io.PLACES / place, hanging()
@@ -189,18 +208,12 @@ def faults(place: str, space: str | None = None) -> list[str]:
         if not rows:
             continue
         sc = Scene(place, None) if sp == "exterior" else Scene(place, None, space=sp)
-        posed = {p["id"]: [t for _, t in surfaces._shapes(p, sc.bases)] for p in sc.pieces
-                 if p.get("model") and p.get("m") and p.get("kind") not in ("light", "actor")}
-        bounds = bounds_of(posed)
-        for p in sc.pieces:
-            if p["id"] not in rows or not posed.get(p["id"]) or rows[p["id"]]["base"] in hung:     # `placing hangs` judges what hangs
-                continue
-            T = np.concatenate(posed[p["id"]])
-            if not laid(T, p["id"], posed, bounds):
-                continue
-            why = judge(T, p.get("edid") or "")
-            if why:
-                out.append(f"laid {p['id']} {p.get('edid')} (in {sp}): {why}")
+        pieces = [{k: p.get(k) for k in ("id", "base", "edid", "model", "m")} for p in sc.pieces
+                  if p.get("model") and p.get("m") and p.get("kind") not in ("light", "actor")]
+        known = {b: {k: (sc.bases.get(b) or {}).get(k) for k in ("key", "bounds")} for b in sorted({p["base"] for p in pieces if p.get("base")})}
+        mine = {i for i, r in rows.items() if r["base"] not in hung}     # `placing hangs` judges what hangs
+        out += piecekeep.answer(f"draft-rest/{place}.{sp}", functools.partial(_of_space, sp, pieces, mine, known), pieces, known, sorted(mine),
+                                models=[p["model"] for p in pieces])
     return out
 
 
@@ -208,30 +221,12 @@ OWED = "rest_owed.jsonl"
 
 
 def place_faults(place: str, places=None) -> list[str]:
-    """The draft check's reading: each space's findings kept against the space's own files and this code (out/,
-    never committed), less those the place's rest_owed.jsonl holds (one row a laid thing, each to be turned and its
-    row deleted); a row no finding names is stale."""
-    import hashlib
-    from pathlib import Path
+    """The draft check's reading: each space's findings, kept by its pieces and their meshes for every checkout alike, less
+    those the place's rest_owed.jsonl holds (one row a laid thing, each to be turned and its row deleted); a row no finding
+    names is stale."""
     from tools.places.draft import io
     pdir = (places or io.PLACES) / place
-    root = Path(__file__).resolve().parents[2]
-    code = Path(__file__).read_bytes()
-    got = []
-    for sdir in sorted(p for p in (pdir / "spaces").iterdir() if p.is_dir()) if (pdir / "spaces").exists() else []:
-        h = hashlib.sha256(code)
-        for f in (sdir / "refs.jsonl", sdir / "space.json"):
-            h.update(f.read_bytes() if f.exists() else b"-")
-        cache = root / "out" / "places" / "rest" / place / f"{sdir.name}.json"
-        key = h.hexdigest()[:20]
-        hit = json.loads(cache.read_text()) if cache.exists() else {}
-        if hit.get("key") == key:
-            got += hit["faults"]
-            continue
-        fs = faults(place, sdir.name)
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({"key": key, "faults": fs}))
-        got += fs
+    got = [f for sdir in (sorted(p for p in (pdir / "spaces").iterdir() if p.is_dir()) if (pdir / "spaces").exists() else []) for f in faults(place, sdir.name)]
     owed = {json.loads(x)["id"] for x in (pdir / OWED).read_text().splitlines() if x.strip()} \
         if (pdir / OWED).exists() else set()
     named = {g.split()[1] for g in got}

@@ -188,7 +188,8 @@ def agent_alive(aid: str, now: float) -> bool:
 
 def ended_cards(cards: list[dict], marks: list[dict], alive, now: float) -> list[str]:
     """Cards being fixed (the board's "fixing" column) whose latest `by` names agent ids none of which is running or
-    warm, or names none and was started over LEAD_HOLD_H hours ago (held by the lead). `alive(id)` says an agent is."""
+    warm, or names none and was started over LEAD_HOLD_H hours ago (held by the lead). An ask of the owner's the lead holds himself
+    ("continue all work") stands to the work's close and is none of these. `alive(id)` says an agent is."""
     import calendar
     out = []
     for c in cards:
@@ -203,6 +204,8 @@ def ended_cards(cards: list[dict], marks: list[dict], alive, now: float) -> list
         ids = AGENT_ID.findall(by)
         if ids and not any(alive(i) for i in ids):
             pass
+        elif not ids and str(c["id"]).startswith("ask:") and "the lead" in by.lower():
+            continue
         elif not ids and hours > LEAD_HOLD_H:
             by = f"by the lead, started {hours:.0f} h ago: {by}"
         else:

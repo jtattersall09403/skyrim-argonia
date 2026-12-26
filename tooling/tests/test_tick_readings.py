@@ -138,6 +138,13 @@ def test_ended_cards_listed_by_agent_state_and_lead_age():
     assert "by the lead, started 7 h ago" in got[1]
 
 
+def test_an_ask_the_lead_holds_himself_stands_to_the_works_close():
+    """ask:i131-58 ("continue all work"), started by the lead of the day before, was owed at every tick of 26 December 2026."""
+    cards = [_card("ask:i131-58"), _card("F010")]
+    marks = [_start("ask:i131-58", ": the lead (session of 25 December)", 30), _start("F010", "the lead", 30)]
+    assert [x.split()[0] for x in T.ended_cards(cards, marks, lambda i: False, NOW)] == ["F010"]
+
+
 def test_duty_ended_says_zero(monkeypatch):
     import projection as P
     monkeypatch.setattr(P, "state", lambda now: {"cards": []})

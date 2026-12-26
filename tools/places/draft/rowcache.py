@@ -226,7 +226,10 @@ def stamp(kind: str, path: str) -> str | None:
     p = REPO / path[2:] if inrepo else Path(path)
     try:
         if kind == "d":
-            return hashlib.sha1("\0".join(sorted(os.listdir(p))).encode()).hexdigest()[:16]
+            names = sorted(os.listdir(p))
+            if path.endswith("out/places/bundles"):     # what is listed there is the sources and grounds: a draft is opened by its place's id
+                names = [n for n in names if not n.startswith((".", "draft."))]
+            return hashlib.sha1("\0".join(names).encode()).hexdigest()[:16]
         if not p.is_file():
             return None
         st = p.stat()
@@ -817,9 +820,11 @@ def _volatile(p: str) -> bool:
     if p.startswith("@/"):
         return p.partition("::")[0] in RUN_ONLY or p.startswith("@/.git/") or any(x in p for x in DERIVED) or "__pycache__" in p or bool(NET_MADE.search(p))
     return any(x in p or p.startswith("@" + x) for x in DERIVED) or p.startswith(("/proc", "/dev", "/sys", "/tmp", sys.prefix, sys.base_prefix, tempfile.gettempdir())) \
-        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED), LOCKS, LOCK_LIB)) \
+        or "__pycache__" in p or p.startswith((str(root()), str(Path.home() / ".argonia" / "cache"), str(PARSED), PIECES, LOCKS, LOCK_LIB)) \
         or "site-packages" in p
 
 
 # the parsed bundles (draft/io._parsed): a cache of the bundle files, which it notes as read (`note`) in its place
 PARSED = Path(os.environ.get("ARGONIA_BUNDLE_PARSED") or Path.home() / ".argonia" / "state" / "bundle-parsed")
+# and the pieces' groundings (look/piecekeep.py), each kept by the content of all it reads
+PIECES = os.environ.get("ARGONIA_DRAFT_PIECES") or str(Path.home() / ".argonia" / "state" / "draft-pieces")
