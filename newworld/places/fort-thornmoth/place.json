@@ -6,10 +6,10 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/fort-thornmoth",
-  "commit": "8ea12deb",
+  "commit": "53dcf1d5",
   "rooms": {
    "branch": "build/fort-thornmoth",
-   "commit": "8ea12deb",
+   "commit": "53dcf1d5",
    "heads": {
     "*": {
      "copy_of": "Skyrim.esm/WhiterunAmrensHouse"

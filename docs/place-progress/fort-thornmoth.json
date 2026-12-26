@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T07:10:12Z",
+ "at": "2026-12-26T08:02:06Z",
  "by": "fort drafter",
  "items": {
   "furnishing": {
@@ -47,10 +47,10 @@
    "since": "2026-12-26T05:30:38Z"
   },
   "outside": {
-   "pct": 99,
-   "why": "208 of 209 pieces proven: the towers' solid walls are made again and in the models; the whole build that proves them is running",
-   "at": "2026-12-26T07:10:12Z",
-   "since": "2026-12-26T07:10:12Z"
+   "pct": 98,
+   "why": "206 of 209 pieces: the towers' rooms and the west road are proven by the built files; two tree boles and a crate leave too little floor on the wall walk for a body, being moved",
+   "at": "2026-12-26T08:02:06Z",
+   "since": "2026-12-26T08:02:06Z"
   },
   "rooms": {
    "pct": 90,
