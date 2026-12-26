@@ -1,6 +1,6 @@
 {
  "place": "ysan",
- "at": "2026-12-26T00:06:57Z",
+ "at": "2026-12-26T00:24:45Z",
  "by": "ysan-drafter",
  "items": {
   "outside": {
@@ -9,9 +9,9 @@
    "at": "2026-12-26T00:06:57Z"
   },
   "rooms": {
-   "pct": 75,
-   "why": "3 of 4 room pictures read as good; the head's room read broken for its open eye, which is its way out (rays find no second hole)",
-   "at": "2026-12-25T23:57:44Z"
+   "pct": 90,
+   "why": "2 of 2 rooms walked and whole; one picture's reading (the open eye in the head's room) is the room's way out by the kit's brief, no second hole by rays, so by the owner's word of 25 Dec it does not count",
+   "at": "2026-12-26T00:24:31Z"
   },
   "furnishing": {
    "pct": 90,
@@ -82,6 +82,11 @@
    "pct": 100,
    "why": "11 lights outside and 3 in the hall; the lights and fires rules pass in the whole check",
    "at": "2026-12-25T14:54:42Z"
+  },
+  "dressing": {
+   "pct": 100,
+   "why": "3 of 3 measures over Skyrim's city yard to 100 m2 of the yards: 42.4 things (8.6), 2.1 containers (1.7), 26.2 to take (2.7); every seam dressed",
+   "at": "2026-12-26T00:24:45Z"
   }
  }
 }
