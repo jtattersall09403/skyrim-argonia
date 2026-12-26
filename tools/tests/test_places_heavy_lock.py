@@ -1990,6 +1990,21 @@ def test_a_script_is_foretold_by_its_runs_asked_the_same_thing():
     assert len(HL._measured_like(raw, "pages.py open")) == 2
 
 
+def test_a_new_answer_file_or_commit_is_no_new_kind_and_a_place_speaks_for_itself(monkeypatch):
+    """Seven small places' `placing bare` waited 2.2 h for 0.4 GB on 25 December 2026: each file name after `--out` made
+    a kind never measured, foretold by Gideon's 1.9 GB."""
+    from tools.places import heavy_lock as HL
+    bare = ["python3", "-m", "tools.places.placing", "bare", "outpost-m6-m66"]
+    assert HL.command_kind([*bare, "--out", "/x/a.json"]) == HL.command_kind([*bare, "--out", "/y/b.json"]) == "tools.places.placing bare outpost-m6-m66 --out"
+    assert HL.command_kind([*bare, "--changed", "a" * 40]) == HL.command_kind([*bare, "--changed", "b" * 40])
+    assert HL.command_kind([*bare, "--out", "--ops", "o.json"]).split()[3:] == ["--out", "--ops", "o.json"]
+    monkeypatch.setattr(HL, "known_places", lambda: {"gideon", "outpost-m6-m66", "nenria"})
+    small, large = "tools.places.placing bare outpost-m6-m66", "tools.places.placing bare gideon"
+    raw = {"_cpu": {small: [1.0], large: [1.0]}, "_dur": {small: [7.0], large: [30.0]}}
+    assert HL._measured_like(raw, small + " --changed") == [small]
+    assert HL._measured_like(raw, "tools.places.placing bare nenria --out") == [small, large]     # its own never measured: every place's
+
+
 def test_a_long_job_waits_for_the_cores_longer_than_a_short_one(tmp_path, monkeypatch):
     from tools.places import heavy_lock as HL
     monkeypatch.setattr(HL, "estimates", lambda d: {"_cpu": {"long": [1.0], "short": [1.0]}, "_dur": {"long": [1000.0], "short": [100.0]}})

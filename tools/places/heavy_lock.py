@@ -1200,7 +1200,7 @@ def _measured_like(raw: dict, kind: str) -> list[str]:
     """The kinds whose runs say what this one takes: itself once measured; a script, every run of a script of its name
     asked the same thing (_script_verb), whatever lane ran it and on what, else its every run (of the 1,338 script kinds the
     machine had measured on 25 December 2026, 599 were so foretold light against 496, and 13 wrongly: `pages.py mark`, 17 s
-    and 0.3 GB, waited 16 minutes for `pages.py owed`'s seven); a place step, every measured run of it (of the verb whole where its second word
+    and 0.3 GB, waited 16 minutes for `pages.py owed`'s seven); a place step, its measured runs of the same place, else every measured run of it (of the verb whole where its second word
     was never seen, a place not yet drafted or a new sub-command, and every run of the verb was brief). None: nothing measured says anything of it."""
     if _core_s(raw, kind):
         return [kind]
@@ -1218,7 +1218,8 @@ def _measured_like(raw: dict, kind: str) -> list[str]:
             return [k for k in part if _only(k) == asked] or part
         return [k for k, _ in runs if _only(k) >= asked]
     if same := [k for k, s in runs if s == step]:
-        return same
+        here = places & set(kind.split())      # the same step of the same place says it before another place's does
+        return [k for k in same if here and here <= set(k.split())] or same
     every = [k for k, _ in runs]      # a new sub-command: its verb's runs say it is brief when all were, else nothing
     return every if all(max(_core_s(raw, k)) <= BRIEF_CORE_S for k in every) else []
 
@@ -2226,15 +2227,21 @@ def _bare(argv: list[str]) -> list[str]:
     return argv
 
 
+ANSWERS = ("--out",)   # a switch whose value is only where the answer is written
+
+
 def command_kind(argv) -> str:
     """The kind of any command run through `heavy`: its words, an interpreter dropped, a path by its last part, a
     lane's scratch script as `script <lane> <name>` (its first run waits for the largest
-    peak of that lane's scripts, else of every script), at most six words: each family of command keeps its own measured peak."""
+    peak of that lane's scripts, else of every script), never the file its answer goes to nor a commit (`placing bare
+    farm-m6-m64 --out a.json` was a new, unmeasured kind for each file name and waited 50 minutes for 0.4 GB), at most six words: each family of command keeps its own measured peak."""
     out = []
     scratch = str(Path.home() / ".argonia" / "scratch") + "/"
     argv = _bare(list(map(str, argv)))
-    for x in argv:
+    for before, x in zip(["", *argv], argv):
         base = x.rsplit("/", 1)[-1]
+        if before in ANSWERS and not x.startswith("-") or re.fullmatch(r"[0-9a-f]{40}", x):
+            continue          # where its answer goes and which commit it reads from are no part of its kind
         if not out and (base.startswith("python") or base in ("env", "nice", "ionice", "bash", "sh")):
             continue
         if x == "-m" or (x.startswith("-") and not x.startswith("--")):
