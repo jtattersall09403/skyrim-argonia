@@ -470,7 +470,6 @@ def test_an_expression_too_deep_to_write_out_counts_its_file_whole(made):
     assert run("long") == 2
 
 
-<<<<<<< HEAD
 def test_a_row_still_running_may_add_to_what_it_ran_while_that_is_read(monkeypatch):
     """Coldbrine's landing stopped with `Set changed size during iteration`: reading what a row ran starts functions, and
     each one started is added to that same row."""
@@ -480,15 +479,3 @@ def test_a_row_still_running_may_add_to_what_it_ran_while_that_is_read(monkeypat
         ran.add((None, "f", f"{name}{len(ran)}"))
     monkeypatch.setattr(rowcache, "_source", grows)
     assert len(rowcache._code(ran)) >= 40
-=======
-def test_a_row_that_still_records_is_read_from_a_copy(monkeypatch):
-    """Reading a source for `_code` runs code that the recorder adds to the very set being read."""
-    from tools.places.draft import rowcache
-    ran = {(None, "c", f"tools/a{i}.py::f") for i in range(4)}
-
-    def source(name):
-        ran.add((None, "c", f"tools/more{len(ran)}.py::g"))
-        return None
-    monkeypatch.setattr(rowcache, "_source", source)
-    assert {p for _k, p in rowcache._code(ran)} >= {f"tools/a{i}.py" for i in range(4)}
->>>>>>> d817cebb1e (Marshgate's and Hist-Deek Fen's shores drawn smooth; a draft check that still records its row no longer stops)
