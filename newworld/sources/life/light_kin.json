@@ -355,6 +355,43 @@
     null
    ],
    "why": "the same crop in 640 faces, one plant in two, so the other is still there to pick"
+  },
+  "King of the Murkmire.esp:080CB0": {
+   "is": "a bowl of bone meal, four pictures of its own",
+   "to": [
+    "ArgoniaOwn.esp:0F0012"
+   ],
+   "why": "our own bowl of pale meal, 432 faces and one picture"
+  },
+  "Black Marsh.esm:196181": {
+   "is": "a large fern with pictures of its own, stretched to two and three times its size",
+   "to": [
+    "Black Marsh North.esp:0377FB"
+   ],
+   "why": "the common fern, 128 faces, made at that size",
+   "wide": 0.9
+  },
+  "Valenwood.esp:105AC5": {
+   "is": "a fern with pictures of its own",
+   "to": [
+    "Black Marsh North.esp:0377FB"
+   ],
+   "why": "the common fern, 128 faces",
+   "wide": 1.2
+  },
+  "King of the Murkmire.esp:3A3F9D": {
+   "is": "a palm seedling, 708 faces and pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:03A57A"
+   ],
+   "why": "the palm plant the streets have already, 320 faces"
+  },
+  "King of the Murkmire.esp:03A57B": {
+   "is": "a broad-leaved plant, 1,152 faces",
+   "to": [
+    "King of the Murkmire.esp:03A57D"
+   ],
+   "why": "the tropical shrub the streets have already, 472 faces"
   }
  },
  "least": 0.3,

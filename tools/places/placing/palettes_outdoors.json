@@ -111,7 +111,7 @@
    ],
    "hay bale": "Skyrim.esm:05B198",
    "horse trough": "Skyrim.esm:05157A",
-   "barrow": "Valenwood.esp:0CD547",
+   "barrow": "ArgoniaOwn.esp:0F70C6",
    "goods cart": [
     "Skyrim.esm:01C0C0",
     "Skyrim.esm:01C0C5"
@@ -450,6 +450,9 @@
    ]
   },
   "roles": {
+   "barrow": "ArgoniaOwn.esp:0F7020",
+   "barrow": "ArgoniaOwn.esp:0F7119",
+   "barrow": "ArgoniaOwn.esp:0F7073",
    "banker": [
     "ArgoniaOwn.esp:0F106D",
     "ArgoniaOwn.esp:0F106E"
