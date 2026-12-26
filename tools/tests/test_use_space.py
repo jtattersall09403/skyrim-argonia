@@ -166,3 +166,15 @@ def test_a_hood_over_the_heads_of_who_cooks_leaves_the_pot_its_way_in():
     assert use_space.faults(pot, [hood]) == []
     low = _reg("test/use/hood12.nif", [([-40, 0, 100], [40, 90, 170])])
     assert any("no way in" in f for f in use_space.faults(pot, [low]))
+
+
+def test_a_round_urn_is_opened_from_any_side():
+    # walls before and behind it: a chest there has no side to kneel at, an urn as broad as it is deep is opened from its open end
+    room = _reg("test/use/room_urn.nif", [FLOOR, ([17, -400, 0], [30, 400, 300]), ([-30, -400, 0], [-17, 400, 300])])
+
+    def store(name, deep):
+        t = np.asarray(shape.box_tris([-12, -deep, 0], [12, deep, 50]), float).reshape(-1, 3, 3)
+        shape.register(name, t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+        return {"id": name, "model": name, "kind": "container", "edid": "Store", "m": xform.matrix([0, 0, 0], [0, 0, 0], 1.0)}
+    assert use_space.container_faults(store("test/use/urn.nif", 12), [room]) == []
+    assert any("no side to open" in f for f in use_space.container_faults(store("test/use/kist.nif", 24), [room]))

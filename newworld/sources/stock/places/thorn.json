@@ -12109,26 +12109,6 @@
    ]
   },
   {
-   "ref": "LAY4054FEC024PLACE",
-   "space": "exterior",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:0AE723",
-     "count": 1,
-     "why": "a draught against the road"
-    }
-   ],
-   "owner_faction": "thorn.town",
-   "why": "with pilgrimsbench: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY413A05E1D9PLACE",
    "space": "exterior",
    "kind": "barrel",

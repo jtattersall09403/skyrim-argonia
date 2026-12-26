@@ -34,6 +34,7 @@ DEPTH = 12.0      # a thing this far inside the bed's plan over the mattress is 
 STAND = 24.0      # standing room beyond an entry side: this deep and twice WIDE across
 WIDE = 15.0
 KNEE, HEAD = 20.0, 120.0
+ROUND = 0.85          # a store whose two breadths are this near alike (an urn, a basket) has no front
 DOOR_LEVEL = 100.0  # a door this far above or below the piece is on another floor
 GRID = (5, 9)     # the footprint's points the floor must hold (across, along the piece's length)
 GRID_IN = 6.0     # inset from the footprint's edge
@@ -296,9 +297,10 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
                 break
     else:       # who sits at a small table or a chest of drawers opens it from the seat; a chest is knelt at
         near = [(q, Q) for q, Q in near if not any(m[4] == SIT for m in markers(q.get("model")))]
-    long_x = (hi[0] - lo[0]) >= (hi[1] - lo[1])
+    wide, deep = float(hi[0] - lo[0]), float(hi[1] - lo[1])
+    round_ = min(wide, deep) >= ROUND * max(wide, deep)            # an urn, a basket: no side of it is its front, so any one serves
     clear = []
-    for sgn in (1, -1):
+    for long_x, sgn in ((x, s) for x in ((True, False) if round_ else (wide >= deep,)) for s in (1, -1)):
         if long_x:
             edge = hi[1] if sgn > 0 else lo[1]
             spot, half = np.array([(lo[0] + hi[0]) / 2, edge + sgn * (2 + STAND / 2)]), (WIDE, STAND / 2)
@@ -318,7 +320,8 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
                 break
         clear.append(by)
     if all(clear):
-        out.append(f"no side to open it from: {clear[0]} and {clear[1]} stand at its two long sides")
+        out.append(f"no side to open it from: {clear[0]} and {clear[1]} stand at its two long sides" if len(clear) == 2 else
+                   f"no side to open it from: {', '.join(dict.fromkeys(clear))} stand all round it")
     return out
 
 

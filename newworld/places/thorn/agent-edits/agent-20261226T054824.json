@@ -1,0 +1,15 @@
+{
+ "save_id": "agent-20261226T054824",
+ "place_id": "thorn",
+ "name": "what the kit's newest paving left hanging in the air",
+ "at": "2026-12-26T05:48:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"LAY4054FEC024PLACE","before":{"id":"LAY4054FEC024PLACE","base":"Skyrim.esm:0FF20A","kind":"container","pos":[204467.21,164807.18,241.25],"rot":[0.0,0.0,1.64123],"scale":1.0,"layer":"place","flags":[],"layout":"ninecourt","seat":{"mode":"free","dz":0.0},"why":"with pilgrimsbench","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T05:48:24Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAY624810A927PLACE","before":{"id":"LAY624810A927PLACE","base":"King of the Murkmire.esp:03A57A","kind":"plant","pos":[209676.5,167364.57,1342.6],"rot":[0.0,0.0,4.80261],"scale":0.738,"kit":{"plant":"foot1.4cf42a20","in":"joint","why":"Thorn stands in the wet of the delta: every joint where a wall meets the paving grows something, and only gates and doorsteps are weeded"},"still":true,"layer":"place","flags":[],"layout":"templewalk","seat":{"mode":"free","dz":0.0},"why":"with foot1","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T05:48:24Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAY9DCA795DE8PLACE","before":{"id":"LAY9DCA795DE8PLACE","base":"King of the Murkmire.esp:0EB91B","kind":"tree","pos":[210195.17,167490.34,1332.77],"rot":[0.0,0.0,1.6768],"scale":0.399,"kit":{"plant":"tree1","in":"joint","why":"Thorn stands in the wet of the delta: every joint where a wall meets the paving grows something, and only gates and doorsteps are weeded"},"layer":"place","flags":[],"layout":"recordlane","seat":{"mode":"free","dz":0.0},"why":"a tree of the street","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T05:48:24Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAYC157BCD30APLACE","before":{"id":"LAYC157BCD30APLACE","base":"Skyrim.esm:0B73B8","kind":"plant","pos":[209728.94,167358.46,1342.6],"rot":[0.0,0.0,5.47555],"scale":0.479,"kit":{"plant":"foot1.12c3049f","in":"joint","why":"Thorn stands in the wet of the delta: every joint where a wall meets the paving grows something, and only gates and doorsteps are weeded"},"still":true,"layer":"place","flags":[],"layout":"templewalk","seat":{"mode":"free","dz":0.0},"why":"with foot1","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T05:48:24Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAYC826241AD0PLACE","before":{"id":"LAYC826241AD0PLACE","base":"King of the Murkmire.esp:03A57A","kind":"plant","pos":[205697.88,165161.93,433.23],"rot":[0.0,0.0,3.81496],"scale":0.566,"kit":{"plant":"foot1.f5105b9b","in":"joint","why":"Thorn stands in the wet of the delta: every joint where a wall meets the paving grows something, and only gates and doorsteps are weeded"},"still":true,"layer":"place","flags":[],"layout":"nineway","seat":{"mode":"free","dz":0.0},"why":"with foot1","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T05:48:24Z"}
+ ]
+}
