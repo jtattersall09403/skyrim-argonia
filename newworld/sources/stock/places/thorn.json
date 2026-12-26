@@ -11795,20 +11795,6 @@
    ]
   },
   {
-   "ref": "LAY0BF0B25AB6PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY0E77BAD76CPLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -12190,20 +12176,6 @@
    ]
   },
   {
-   "ref": "LAY47B0E72E57PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "with potsforsale: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY4A9C504CC9PLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -12338,20 +12310,6 @@
    ]
   },
   {
-   "ref": "LAY57433B63CDPLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY57690D58BBPLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -12405,20 +12363,6 @@
    ]
   },
   {
-   "ref": "LAY599E60031FPLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "with unpackedcrates: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY5BE84B4633PLACE",
    "space": "exterior",
    "kind": "urn",
@@ -12431,20 +12375,6 @@
    "cites": [
     "fill:words",
     "person:thorn.5H37K776D5RZFRERECWMV7M6Y8"
-   ]
-  },
-  {
-   "ref": "LAY5D1D72A6D5PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
    ]
   },
   {
@@ -12536,31 +12466,6 @@
    "items": [],
    "owner_faction": "thorn.town",
    "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY6EE2BD231FPLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "thorn.town",
-   "why": "with casks: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -12682,20 +12587,6 @@
    ]
   },
   {
-   "ref": "LAY8037292AB0PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY830C01659APLACE",
    "space": "exterior",
    "kind": "urn",
@@ -12705,20 +12596,6 @@
    "items": [],
    "owner_faction": "thorn.town",
    "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY89111D40CDPLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -12765,21 +12642,6 @@
    ]
   },
   {
-   "ref": "LAY8CCDE6DC6FPLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "thorn.household.SaintRorisReturn1",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
-   ]
-  },
-  {
    "ref": "LAY94ED3BA5A4PLACE",
    "space": "exterior",
    "kind": "sack",
@@ -12803,31 +12665,6 @@
    "cites": [
     "fill:words",
     "person:thorn.4ZFAXGBYVM73Q811M0Y78BYGM0"
-   ]
-  },
-  {
-   "ref": "LAY94F2916977PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "thorn.town",
-   "why": "with cargo: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
    ]
   },
   {
@@ -13033,21 +12870,6 @@
    ]
   },
   {
-   "ref": "LAYAB9F0CE25APLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "thorn.household.Canal12",
-   "why": "jars of flower water by the temple people's door: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.5H37K776D5RZFRERECWMV7M6Y8"
-   ]
-  },
-  {
    "ref": "LAYADD608E2CDPLACE",
    "space": "exterior",
    "kind": "chest",
@@ -13124,20 +12946,6 @@
    ]
   },
   {
-   "ref": "LAYB6D41135E7PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "thorn.town",
-   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAYBDA4043577PLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -13199,32 +13007,6 @@
    "why": "with casks: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
-   ]
-  },
-  {
-   "ref": "LAYC6601DD069PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:045C28",
-     "count": 3,
-     "why": "lavender"
-    },
-    {
-     "item": "Skyrim.esm:077E1C",
-     "count": 3,
-     "why": "dried flowers"
-    }
-   ],
-   "owner_household": "thorn.household.SaintRorisReturn1",
-   "why": "with templejars: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
    ]
   },
   {
@@ -13544,6 +13326,1001 @@
     "fill:words",
     "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
    ]
+  },
+  {
+   "ref": "LAY026C322DB2PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "a cask that takes the roof's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY0347B82C3EPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 1,
+     "why": "a draught against the road"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with pilgrimsbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY070CC391C9PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with drinkersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY10E85984B8PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 1,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "thorn.household.Canal16Stilt",
+   "why": "fish put down in brine, out of the sun against the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0TJSSMH7ZFKA0HKG7JS793TB20"
+   ]
+  },
+  {
+   "ref": "LAY15F219FF4BPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "casks stood by the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY23F40F1EDCPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with kitchendoor: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY26C75A4C30PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with cartstoodby: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY34AF624863PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY43C24B1306PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "thorn.household.Canal14",
+   "why": "with brinecasks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.A3ZYK8TTNB71A884ABSJH5XYDT"
+   ]
+  },
+  {
+   "ref": "LAY466C558034PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with votivecorner: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY4DCCFA522DPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with brinecasks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY4E6424210CPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "thorn.household.Canal14",
+   "why": "with brinecasks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.A3ZYK8TTNB71A884ABSJH5XYDT"
+   ]
+  },
+  {
+   "ref": "LAY50034D6508PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    }
+   ],
+   "owner_household": "thorn.household.Canal15",
+   "why": "fish put down in brine, out of the sun against the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.GGZDF7HKQC43PYXT52WTQQ8KGD"
+   ]
+  },
+  {
+   "ref": "LAY58956F7237PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal12b",
+   "why": "with seedsorting: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FZMJ32EATW1P585ZZY4TK0FB2C"
+   ]
+  },
+  {
+   "ref": "LAY5C1C31FE29PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanterns",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ"
+   ]
+  },
+  {
+   "ref": "LAY602BC6D41FPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "with countedgoods: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
+   ]
+  },
+  {
+   "ref": "LAY60B1D3ED39PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal15",
+   "why": "empties stood by the wall till the boats take them back: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.GGZDF7HKQC43PYXT52WTQQ8KGD"
+   ]
+  },
+  {
+   "ref": "LAY64950B5D0EPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 1,
+     "why": "a draught against the road"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with pilgrimsbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY74D4DE1ECDPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY78D609E3C8PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with drinkersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY80D876976BPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with cargo: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY82BA97A3A0PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY8DE4E5B9CFPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with votivecorner: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY95ACE03D02PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9699FD121DPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal24",
+   "why": "empties stood by the wall till the boats take them back: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.3EM1J1REVEACSD7E6G3NGPX9FS"
+   ]
+  },
+  {
+   "ref": "LAY96EF3EA147PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with winecomein: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9783D251C0PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with countedgoods: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY995DD29041PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "with countedgoods: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
+   ]
+  },
+  {
+   "ref": "LAY9ACE94B4DBPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA1FB613250PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Canal26",
+   "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9"
+   ]
+  },
+  {
+   "ref": "LAYA66FFBC4FAPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYB619BB508EPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "with shoppersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
+   ]
+  },
+  {
+   "ref": "LAYC137FAE933PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with waitingbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYCD49B6DAA9PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CDF",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_household": "thorn.household.SaintRorisReturn1",
+   "why": "with unpackedcrates: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.YR2F8FT5M1AG1JR0WP137NHBGQ"
+   ]
+  },
+  {
+   "ref": "LAYCD748E0B7EPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_household": "thorn.household.Canal16Stilt",
+   "why": "with trapsandrope: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.0TJSSMH7ZFKA0HKG7JS793TB20"
+   ]
+  },
+  {
+   "ref": "LAYD12F0E8AFDPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.town",
+   "why": "a cask that takes the roof's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDF6EF1201EPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.TwoLanterns",
+   "why": "with casks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ"
+   ]
+  },
+  {
+   "ref": "LAYE0D8DE9435PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CDF",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_household": "thorn.household.Canal26",
+   "why": "with votivecorner: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9"
+   ]
+  },
+  {
+   "ref": "LAYE5841DB964PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "with grainsacks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYF7330B3EC0PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal16Stilt",
+   "why": "empties stood by the wall till the boats take them back: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.9F58CWZ7E2BXRM4419B842SNJ0"
+   ]
+  },
+  {
+   "ref": "LAYFB07C400DCPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.Canal14",
+   "why": "with waitingbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.A3ZYK8TTNB71A884ABSJH5XYDT"
+   ]
+  },
+  {
+   "ref": "thorn.BAN2AW2K5BGEH5YFTAK8166GXN",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "thorn.town",
+   "why": "small gifts left for the Hist on the city side: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "thorn.QHEY4B7GCD3ZJMB57WGFVDRJ0A",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 70,
+   "items": [],
+   "lock": "Apprentice",
+   "owner_household": "thorn.household.Cardruhn",
+   "why": "Ervyn Cardruhn's strongbox behind his stall: the day's takings: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M",
+    "why": "it is their own chest"
+   }
   }
  ],
  "loose": [

@@ -1257,6 +1257,37 @@
      "211456,173696"
     ],
     "why": "looked at from the water 25 Dec: a long straight slant with two small kinks, no steps"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "thorn.8VRA3PRYZ18WQ9BK2NM22VG2WA"
+    ],
+    "why": "looked at 26 Dec from the shore below: its walls run into the ground; the high foot is the foundation's inside, behind them",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/thorn/ff0e432641ca03d2.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "thorn.BC5JFXQYMG382ZAT9150DC0YXZ"
+    ],
+    "why": "looked at 26 Dec from the shore: its walls run into the ground; the high feet are the foundation's inside, behind them",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/thorn/e736c5f7bd70037b.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "thorn.BW4FDQHX9E4EG57FAVFWBM3AMV"
+    ],
+    "why": "looked at 26 Dec from the shore: its walls run into the ground; the high foot is the foundation's inside, behind them",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/thorn/f198d9e1ce969bd0.png"
+   },
+   {
+    "check": "shore",
+    "ids": [
+     "207232,150272"
+    ],
+    "why": "looked at 26 Dec from the water: an even bank with one bend, no teeth"
    }
   ]
  },
@@ -1356,6 +1387,7 @@
    "agent-20261226T012838",
    "agent-20261226T021310",
    "agent-20261226T022010",
-   "agent-20261226T010855"
+   "agent-20261226T024726",
+   "agent-20261226T024726.1"
  ]
 }
