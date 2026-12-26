@@ -1549,6 +1549,23 @@ _RULES: dict = {}
 
 STRAY = 0.5 * GB        # the lane rules' line: a job over half a gigabyte runs through the admission
 STRAY_EVERY_S = 5.0
+LEAVES_S = 30.0         # a job that ended its turn is given this long to end: a python lets go of a city's gigabyte in seconds
+
+
+def leaving(d: Path, pid: int, said: bool = False) -> bool:
+    """Whether a program's turn ended within LEAVES_S; `said`: it ends now. One that goes on past it and still holds
+    memory (a refresh between two steps) is a stray like any other."""
+    f = d / "leaving" / str(pid)
+    try:
+        if said:
+            f.parent.mkdir(exist_ok=True)
+            for old in f.parent.iterdir():
+                if time.time() - old.stat().st_mtime > LEAVES_S:
+                    old.unlink(missing_ok=True)
+            f.touch()
+        return time.time() - f.stat().st_mtime <= LEAVES_S
+    except OSError:
+        return False
 
 
 SHELLS = ("bash", "sh", "dash", "tmux", "timeout", "nice", "env", "time", "setsid", "sudo", "xargs")
@@ -1654,7 +1671,7 @@ def _catch(d: Path, programs: list[dict], say) -> list[str]:
         words = " ".join(p["argv"])
         if p["rss"] <= STRAY or "studio --port 8765" in words or "studio --host 127.0.0.1 --port 8765" in words:
             continue                                      # the owner's own studio is never queued for him
-        if known & {p["pid"], *ancestors(p["pid"])}:
+        if known & {p["pid"], *ancestors(p["pid"])} or leaving(d, p["pid"]):
             continue
         if "inside" in p:      # a whole tree: its shares, less the jobs in it that asked for themselves
             p = {**p, "rss": own_held(p["pid"])}
@@ -1746,10 +1763,10 @@ def twin(d: Path, me: dict) -> dict | None:
 
 
 def for_admission(d: Path, kind: str) -> bool:
-    """Whether what is measured of a script says it is the admission's: a run over half a gigabyte or a core-minute."""
+    """Whether what is measured of a command says it is the admission's: a run over half a gigabyte or a core-minute."""
     raw = estimates(d)
     like = _measured_like(raw, kind)
-    return (estimate(d, kind) or 0.0) > STRAY or any(max(_core_s(raw, k)) > BRIEF_CORE_S for k in like)
+    return (estimate(d, kind) or 0.0) > STRAY or any(max(runs_of(raw, k), default=0.0) * GB > STRAY for k in like) or any(max(_core_s(raw, k)) > BRIEF_CORE_S for k in like)
 
 
 def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | None = None,
@@ -2178,6 +2195,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                                                 "peak_gb": round(peak[0] / GB, 2), "charge_gb": round(charged / GB, 2)}) + "\n")
                     except OSError:
                         pass
+                leaving(lock_dir(), os.getpid(), said=True)
                 _held.unlink(missing_ok=True)
                 _held = None
                 print(f"heavy: done {kind} at {time.strftime('%H:%M:%S')} in {time.time() - t_run:.0f} s, peak "

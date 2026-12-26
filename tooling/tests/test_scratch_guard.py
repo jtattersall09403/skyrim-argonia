@@ -155,3 +155,41 @@ def test_the_session_scratchpad_is_a_lanes_folder_and_a_tool_of_the_venv_is_no_s
     out = subprocess.run([sys.executable, "-c", code, str(ROOT / "tooling/scratch_guard.py")], capture_output=True, text=True,
                          cwd="/", env={**os.environ, "ARGONIA_HEAVY_HELD": "1"})
     assert out.stdout.split() == ["True", "False", "''", "/a/b.py"], out.stderr
+
+
+def _tool(home, name, code=SAY):
+    f = home / "repo/tools/places" / name
+    f.parent.mkdir(parents=True, exist_ok=True)
+    for d in (home / "repo/tools", home / "repo/tools/places"):
+        (d / "__init__.py").touch()
+    f.write_text(code)
+    return home / "repo"
+
+
+def _peaks(home, **kinds):
+    pool = home / ".argonia/locks/heavy"
+    pool.mkdir(parents=True, exist_ok=True)
+    (pool / "estimates.json").write_text(json.dumps({**kinds, "_cpu": {k: [1.0] for k in kinds}, "_dur": {k: [9.0] for k in kinds}}))
+
+
+def test_a_module_of_ours_comes_in_by_itself_once_a_run_of_its_step_held_over_half_a_gigabyte(home):
+    """2026-12-26: the stock rules (2.8 GB at a city), the people's mesh (1.5) and a reach ran outside the admission in six lanes."""
+    repo = _tool(home, "owed.py")
+    _go(home, "-m", "tools.places.owed", "gideon", stdin=subprocess.PIPE, cwd=repo).communicate("", timeout=60)
+    assert _record(home) == {}                                                 # nothing measured says it is heavy
+    _peaks(home, **{"tools.places.owed thorn": [0.8]})                         # another place's run of the same step
+    p = _go(home, "-m", "tools.places.owed", "gideon", stdin=subprocess.PIPE, cwd=repo)
+    out, err = p.communicate("in", timeout=60)
+    assert out.split() == [str(p.pid), "in"] and err == "" and "tools.places.owed gideon" in _record(home)
+    _tool(home, "asks.py", "from pathlib import Path\nHEAVY = Path.home() / '.argonia' / 'bin' / 'x'  # heavy_lock\n" + SAY)
+    _peaks(home, **{"tools.places.asks thorn": [0.8]})
+    _go(home, "-m", "tools.places.asks", "gideon", stdin=subprocess.PIPE, cwd=repo).communicate("", timeout=60)
+    assert "tools.places.asks gideon" not in _record(home)                     # its own code asks: never twice
+
+
+def test_a_pytest_run_is_admitted_and_what_it_starts_is_not(home):
+    (home / "test_a.py").write_text("import subprocess, sys\ndef test_a():\n    subprocess.run([sys.executable, '-m', 'pytest', '--version'], check=True)\n")
+    p = _go(home, "-m", "pytest", "-q", "-p", "no:cacheprovider", "test_a.py")
+    out, err = p.communicate(timeout=90)
+    assert p.returncode == 0, out + err
+    assert [k for k in _record(home) if not k.startswith("_")] == ["pytest no:cacheprovider test_a.py"]

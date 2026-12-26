@@ -2034,3 +2034,36 @@ def test_the_next_three_ask_often_and_those_behind_them_seldom():
     from tools.places import heavy_lock as HL
     q = [(Path(f"1-0{i}-{i}"), {"kind": f"places check p{i}", "pid": i}) for i in range(5)]
     assert [HL.poll_s(q, f) for f, _ in q] == [2.0, 2.0, 2.0, 6.0, 6.0]
+
+
+def test_a_job_that_has_ended_its_turn_is_no_stray_while_it_ends(tmp_path):
+    """2026-12-26: Fort Thornmoth's draft check, admitted at 1.2 GB, was written down as outside the admission in the second it took to end."""
+    from tools.places import heavy_lock as HL
+    d = tmp_path / "pool"
+    (d / "running").mkdir(parents=True)
+    (d / "queue").mkdir()
+    p = [{"pid": os.getpid(), "argv": ["python3", "x.py"], "cwd": "/", "rss": 2 * HL.GB}]
+    HL.leaving(d, os.getpid(), said=True)
+    assert HL.catch(d, p, lambda *a: None) == []
+    f = d / "leaving" / str(os.getpid())
+    os.utime(f, (time.time() - HL.LEAVES_S - 5,) * 2)
+    assert len(HL.catch(d, p, lambda *a: None)) == 1                           # it goes on and still holds it
+
+
+def test_every_verb_of_the_placing_tool_that_works_in_its_own_process_is_admitted(monkeypatch):
+    from contextlib import contextmanager
+
+    from tools.places import heavy_lock as HL
+    from tools.places.placing import __main__ as M
+    asked = []
+
+    @contextmanager
+    def lock(kind, **k):
+        asked.append(kind)
+        yield
+    monkeypatch.setattr(HL, "heavy_lock", lock)
+    monkeypatch.setattr(M, "main", lambda argv: 0)
+    for v in M.HERE:
+        assert M.entry([v, "gideon"]) == 0
+    assert asked == [f"tools.places.placing {v} gideon" for v in M.HERE]
+    assert M.entry(["rooms", "gideon"]) == 0 and len(asked) == len(M.HERE)     # its placing pass asks by itself

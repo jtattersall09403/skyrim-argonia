@@ -69,6 +69,10 @@ KIT_PY = Path(os.environ.get("ARGONIA_KIT", "/home/ubuntu/codex-city-kit-builder
 HEAVY = Path.home() / ".argonia" / "bin" / "heavy"
 
 
+# the verbs that do their own work in this process: each held 0.6 to 1.3 GB at a city (its own measured charge says how much)
+HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "cell")
+
+
 def _opt(rest: list, name: str, many: bool = False):
     got = [rest[i + 1] for i, a in enumerate(rest[:-1]) if a == name]
     return got if many else (got[0] if got else None)
@@ -229,5 +233,14 @@ def main(argv: list[str]) -> int:
     return 0
 
 
+def entry(argv: list[str]) -> int:
+    """The command as it is typed: a verb that works here is admitted as `heavy` would admit it, small or large."""
+    if not argv or argv[0] not in HERE:
+        return main(argv)
+    from tools.places.heavy_lock import command_kind, heavy_lock
+    with heavy_lock(command_kind(["tools.places.placing", *argv]), world="none"):
+        return main(argv)
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(entry(sys.argv[1:]))
