@@ -212,6 +212,13 @@ Take only the models and rooms the change touches, and rerun only the steps that
 - **Then** the ground's steps for what moved (`place-kit-ground`, The order), section 5 below again, and last the streets joined, a kit piece moved by hand among the changes it answers
   (`place-kit-finish`, 3).
 
+## A fault that strands a player
+
+Where the outside or a room drops a player or shuts them in (a fall through a floor, a way shut), measured by the draft check or
+`reach`, run `python -m tools.places.kit_provisional <place> --strands "<what, and where>"` (`--room <Room>` for a room) and commit
+the file: no update carries the place until you run it again with `--strands no`, once the cured pieces are in. A fault of look
+(daylight through a seam, a bare wall) gets no such word: the place goes to the game with it said.
+
 ## 4. Records to what is built
 
 Read the kit's own list of differences (its site docs) and our records of each place; where they disagree, the record changes to what

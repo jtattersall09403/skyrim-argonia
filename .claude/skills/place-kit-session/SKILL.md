@@ -104,7 +104,7 @@ basic and goes on to its next item. It waits for no verdict of ours, and we ask 
 - **An outside with pictures owed.** Where a session has passed its date and only pictures are owed, the lead may order the outside
   in: `kit_intake data ... --owed "lead, <date>: <why>"` prints each owed picture and goes on; cost, collision, doors and sheets stop it
   still. `refs` writes what is owed into `place.json`, `kit.provisional`, and it stands to the rules of a provisional room (`place-kit-interiors`, Rooms before their reading): not counted as at the 90 per cent bar,
-  never sent to the game while a picture is broken, renewed or cleared when `refs` runs on the cured hand-over. A hole, a missing side
+  sent to the game with its open pictures said, unless its mark says a player is stranded (`place-kit-intake`), renewed or cleared when `refs` runs on the cured hand-over. A hole, a missing side
   or a floating piece is owed, never written off as `left` (a finding accepted in the kit's `seen.json`).
 - A session that has ended with only pictures or readings missing is succeeded in the cloud; the drawing never moves to this machine.
 

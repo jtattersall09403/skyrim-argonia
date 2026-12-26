@@ -89,7 +89,8 @@ marked by the run in its `space.json`, `kit.provisional`, with the kit's commit 
 4. When the session has cured or read a room, take that room again alone (`rooms ... --rooms <Room>`, then `clear-ways`), which
    renews or clears its mark, and run its placing again, that room's only.
 
-An update of the play machine stops while a room's reading is broken, and says each unread one first.
+An update of the play machine takes a provisional room and says its open pictures first. It stops only for a fault that strands
+or drops a player, which the place's agent marks (`place-kit-intake`, A fault that strands a player).
 
 ## The room is whole
 

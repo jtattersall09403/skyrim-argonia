@@ -2,11 +2,16 @@
 
     python -m tools.places.kit_provisional [<place>...]            each provisional room, its kit commit and its reading
     python -m tools.places.kit_provisional --update [--at REF] [<place>...]   what an update of the play machine reads:
-                                                                   exit 1 where a room's reading is broken
+                                                                   exit 1 where a fault strands or drops a player
+    python -m tools.places.kit_provisional <place> --strands "<what drops or shuts a player in, and where>" [--room <Room>]
+                                                                   the place's agent says so of the outside, or of a room;
+                                                                   `--strands no` once it is cured
 
 `kit_intake rooms` takes a room whose files, cost, collision and doors pass (`unsound`), whatever its picture's reading.
 Where the reading is not yet passed, the room's `space.json` says so in `kit.provisional`: {commit, reading, says}. Such
 a room is furnished like any other and does not count as at 90. The cured room taken again alone loses the mark.
+An update takes a provisional place and says its open pictures; only a mark's `strands` (a fall through a floor, a way shut)
+stops it. Without that field a fault is one of look. A new reading never takes `strands` away: `--strands no` does.
 A place's outside is taken in so by the lead's dated order alone (`kit_intake data --owed "lead, <date>: <why>"`); its mark, in
 `place.json`, says each picture still owed, and `kit_intake refs` renews it or takes it away.
 """
@@ -134,11 +139,26 @@ def mark(place: str, name: str, commit: str, row: dict | None, root: Path = ROOT
     d = root / "newworld" / "places" / place
     f = d / "place.json" if name == OUTSIDE else d / "spaces" / name / "space.json"
     space, (read, says) = json.loads(f.read_text()), reading(row)
-    space["kit"].pop("provisional", None)
-    if read != "passed":
-        space["kit"]["provisional"] = {"commit": commit, "reading": read, **({"says": says} if says else {})}
+    strands = (space["kit"].pop("provisional", None) or {}).get("strands")
+    if read != "passed" or strands:
+        space["kit"]["provisional"] = {"commit": commit, "reading": read, **({"says": says} if says else {}), **({"strands": strands} if strands else {})}
     f.write_text(json.dumps(space, indent=1, ensure_ascii=False) + "\n")
     return read
+
+
+def strand(place: str, name: str, why: str, root: Path = ROOT) -> None:
+    """Says of a room or the outside what drops or shuts in a player (`no`: nothing does now), in its mark."""
+    d = root / "newworld" / "places" / place
+    f = d / "place.json" if name == OUTSIDE else d / "spaces" / name / "space.json"
+    space = json.loads(f.read_text())
+    kit = space["kit"]
+    m = kit.pop("provisional", None) or {"commit": kit.get("commit", ""), "reading": "passed"}
+    m.pop("strands", None)
+    if why != "no":
+        m["strands"] = why
+    if why != "no" or m["reading"] != "passed":
+        kit["provisional"] = m
+    f.write_text(json.dumps(space, indent=1, ensure_ascii=False) + "\n")
 
 
 def marked(places: list[str] = (), at: str | None = None, root: Path = ROOT) -> list[tuple[str, str, dict]]:
@@ -166,18 +186,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("places", nargs="*")
     ap.add_argument("--update", action="store_true")
     ap.add_argument("--at")
+    ap.add_argument("--strands")
+    ap.add_argument("--room", default=OUTSIDE)
     a = ap.parse_args(argv)
+    if a.strands is not None:
+        if len(a.places) != 1 or not a.strands.strip():
+            ap.error('--strands "<what, where>" or `--strands no`, of one place')
+        strand(a.places[0], a.room, a.strands.strip())
+        a.update = False
     rows = marked(a.places, a.at)
-    broken, other = ([r for r in rows if (r[2]["reading"] == "broken") == b] for b in (True, False))
     if not a.update:
         for p, n, m in rows:
-            print(f"{p} {n}: {m['reading']} at kit {m['commit'][:8]}" + (f": {m['says'][:160]}" if m.get("says") else ""))
+            print(f"{p} {n}: {m['reading']} at kit {m['commit'][:8]}" + (f": {m['says'][:160]}" if m.get("says") else "") + (f"; STRANDS A PLAYER: {m['strands']}" if m.get("strands") else ""))
         return 0
-    for word, group in (("STOPS THE UPDATE: rooms (or the exterior) whose picture was read as broken, to be cured and taken again", broken),
-                        ("NOT YET READ OR CURED: rooms taken in provisionally", other)):
-        for p in sorted({r[0] for r in group}):
-            print(f"{word}: {p}: {', '.join(r[1] for r in group if r[0] == p)}")
-    return int(bool(broken))
+    stops = [r for r in rows if r[2].get("strands")]
+    for p, n, m in stops:
+        print(f"STOPS THE UPDATE: {p}, {n}: a player is stranded or dropped: {m['strands']}")
+    for p in sorted({r[0] for r in rows} - {r[0] for r in stops}):
+        for n, m in ((n, m) for q, n, m in rows if q == p and m["reading"] == "broken"):
+            print(f"TAKEN WITH A FAULT OF LOOK: {p}, {n}: {m.get('says') or 'its picture was read as broken'}")
+        if left := [n for q, n, m in rows if q == p and m["reading"] != "broken"]:
+            print(f"TAKEN, NOT YET READ OR CURED: {p}: {', '.join(left)}")
+    return int(bool(stops))
 
 
 if __name__ == "__main__":

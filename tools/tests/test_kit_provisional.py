@@ -28,7 +28,7 @@ def test_a_room_is_stopped_by_its_files_cost_collision_and_doors_alone(tmp_path,
     assert "cost" in str(P.unsound(one, tmp_path, {"a"}, lambda fs: {"Dear": P.GREAT + 1}, big))
 
 
-def test_the_mark_goes_when_the_reading_passes_and_only_a_broken_reading_stops_an_update(tmp_path, monkeypatch, capsys):
+def test_the_mark_goes_when_the_reading_passes_and_only_a_stranded_player_stops_an_update(tmp_path, monkeypatch, capsys):
     f = tmp_path / "newworld/places/x/spaces/Hall/space.json"
     f.parent.mkdir(parents=True)
     f.write_text(json.dumps({"name": "Hall", "kit": {"room": "Hall"}}))
@@ -36,14 +36,23 @@ def test_the_mark_goes_when_the_reading_passes_and_only_a_broken_reading_stops_a
     git("init", "-q")
     monkeypatch.setattr(P, "ROOT", tmp_path)
     monkeypatch.setattr(P.marked, "__defaults__", ((), None, tmp_path))
-    for row, read, rc in ((None, "unread", 0), ({"read": "broken", "says": "a hole"}, "broken", 1), ({"read": "basic", "says": "bare"}, "basic", 0),
-                          ({"read": "basic", "was": [1]}, "passed", 0), ({"read": "broken", "cured": "said so"}, "broken", 1), ({"read": "good"}, "passed", 0)):
+    for row, read, rc in ((None, "unread", 0), ({"read": "broken", "says": "a hole"}, "broken", 0), ({"read": "basic", "says": "bare"}, "basic", 0),
+                          ({"read": "basic", "was": [1]}, "passed", 0), ({"read": "broken", "cured": "said so"}, "broken", 0), ({"read": "good"}, "passed", 0)):
         assert P.mark("x", "Hall", "abc", row, tmp_path) == read
         git("add", "-A")
         git("commit", "-q", "--allow-empty", "-m", "x")
         assert P.main(["--update", "--at", "HEAD"]) == P.main(["--update"]) == rc
         assert ("Hall" in capsys.readouterr().out) == (read != "passed")
         assert P.main(["--update", "--at", "HEAD", "elsewhere"]) == 0
+    monkeypatch.setattr(P.strand, "__defaults__", (tmp_path,))
+    P.mark("x", "Hall", "abc", {"read": "broken", "says": "a slit of daylight"}, tmp_path)
+    assert P.main(["--update"]) == 0 and "TAKEN WITH A FAULT OF LOOK: x, Hall: a slit of daylight" in capsys.readouterr().out
+    assert P.main(["x", "--room", "Hall", "--strands", "a fall through the stair"]) == 0
+    P.mark("x", "Hall", "abd", {"read": "good"}, tmp_path)                    # a good picture says nothing of a floor
+    capsys.readouterr()
+    assert P.main(["--update"]) == 1 and "STOPS THE UPDATE: x, Hall: a player is stranded or dropped: a fall through the stair" in capsys.readouterr().out
+    P.main(["x", "--room", "Hall", "--strands", "no"])
+    assert P.main(["--update"]) == 0 and P.marked(root=tmp_path) == []
 
 
 def test_a_staged_room_is_marked_from_the_checkout_its_models_link_into(tmp_path, monkeypatch, capsys):
@@ -83,7 +92,7 @@ def test_the_kits_walk_is_looked_at_and_never_stops_an_intake():
     assert P.without_the_walk(stops) == (stops, []) and P.without_the_walk(walk) == ([], walk)
 
 
-def test_an_outsides_mark_stands_in_its_place_file_and_stops_an_update(tmp_path):
+def test_an_outsides_mark_stands_in_its_place_file(tmp_path):
     f = tmp_path / "newworld/places/x/place.json"
     f.parent.mkdir(parents=True)
     f.write_text(json.dumps({"kit": {"commit": "a"}}))
