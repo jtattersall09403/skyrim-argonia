@@ -21,6 +21,9 @@ cover. A stall is one group with one holder: the counter on its pitch, that sell
 buyer's before it. A stall the city built whole, taken in as one piece, is stocked by `python -m tools.places.placing stall <place>
 <its ref> --person <seller> --at <where he stands, by the stall's axes> --write "<why>"`: its counter, steps and
 shelves are found on its triangles and filled from that list; what stood there before goes with `--clears`.
+A porch or vestibule before a door is dressed as its maker dresses that entrance, read from the maker's own uses of
+it (every source bundle that places the piece): Black Marsh leaves its mud dwelling's entrance bare but for its
+door and, in some, a light. Nothing stands on the way from the porch's mouth to the door.
 
 ## Placing
 
@@ -51,8 +54,8 @@ row is owed.
    said under `standing` (`{role: ref id}`), and goods are laid on it. In a small open court, goods go where people come in and work, not all into its one dark corner; a narrow pier
    is dressed along one side. Where a space has little wall, what stands against walls goes to its edge by itself.
 6. **House fronts are not listed.** `fronts` finds each house whose door opens on the space and who lives there,
-   and `fronts.json` gives what a trade leaves at its door; about half of the other houses have one set and half
-   have none, as in Skyrim's own cities (`newworld/sources/life/skyrim_fronts.json`). A trade it does not know
+   and `fronts.json` gives what a trade leaves at its door; the other houses have one set or none, in Skyrim's share
+   ([At a door](skyrims-streets.md)). A trade it does not know
    gets a row there, once, for every place. A shop's or a hall's front has the largest true thing of its trade (a rack of smoked fish, nets on their frame, a hide on its frame, a pot
    rack or kiln, a nest mound, a boat drawn up), since a pot, an egg basket or a jar does not say a trade from the street. A thing Skyrim builds of parts is laid whole (a log on its
    sawhorse, a hide on its frame): a cut log alone is a plank on the ground. It stands in front of the porch, where a walker on the approach sees all of it.

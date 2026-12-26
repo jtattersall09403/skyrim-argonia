@@ -162,6 +162,3 @@ shape already seen in the game: only one of a new shape gets a card (`place-walk
   meeting the lane. The world's road stages lay no jetty inside a place: its jetties are the place's.
 - A tree, palm or plant stands clear of every wall and rim by its trunk's width, read from the wall's real
   triangles, and one through a wall is moved clear.
-- A porch or vestibule before a door is dressed as its maker dresses that entrance, read from the maker's own uses of
-  it (every source bundle that places the piece): Black Marsh leaves its mud dwelling's entrance bare but for its
-  door and, in some, a light. Nothing stands on the way from the porch's mouth to the door.

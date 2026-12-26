@@ -7,7 +7,7 @@ The command and its lists ([place-interiors](../SKILL.md)) keep these rules by t
 single thing (`place-look`, Placing a thing: the hand says what and roughly where, the verb finds the free pose from the real triangles, or refuses). What the baseline
 carried from the source (its collision boxes) stays as it came.
 
-Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
+Whose use of a piece is followed, where more than one mod uses it: `place-adapt` (First: the swap pass).
 
 A trader's stall or counter is dressed with the trader's own goods (`place-stock`, Goods on show), never with the
 source's display pieces.
@@ -78,10 +78,6 @@ source's display pieces.
    says whether the room holds more pieces than nine in ten of Skyrim's own interiors (`over_refs`: then thin it, or
    split a great room in two cells) and whether it has a north marker. `interiors <place> alike` confirms the room
    is no copy of another.
-
-Never build a piece
-we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
-held piece that does the job, or name the gap to the lead.
 
 ## Things people use
 

@@ -155,6 +155,8 @@ Every room has one, and its reference says how its list is written:
 - [from a carried room](references/from-a-carried-room.md): a source's room carried furnished, or any other room no kit of ours built;
 - [from a bare shell](references/from-a-bare-shell.md): a kit's shell whose builder left no list.
 
+Read with any of them, before the first list: [what the run settles](references/what-the-run-settles.md), so that nobody writes it, how it composes a wall, and what its words mean.
+
 ## Pieces
 
 Each room is written from its own profile, never a neighbour's: its kind, whose it is, its users' culture, their wealth. The words a list may use are
@@ -166,7 +168,6 @@ Argonian people, and a held piece that looks right is used. Nothing we add looks
 gave it, and a loose Nordic piece in a carried place stays when nearly fine or gets an easy swap. Look at what it refuses: a thing with nothing Nordic about it is
 marked by its letters alone, so the word rule (`tools/places/assets/catalogue.py`, with its test) or the piece's verdict (`nordic_review.jsonl`) is
 mended, and no seller's list is cut for it. For a thing with no word, read the catalogue
-([the plan](../../../docs/design/room-programme.md)) and add its word for every place at once; a thing nobody holds is a lack, written down, never stood in for.
-
-How a thing is held and lies, soft and hard, scale, ways, walls of one colour, where people spend the day, point sounds, collision boxes and light
-in a room: [setting things](references/setting-things.md).
+([the plan](../../../docs/design/room-programme.md)) and add its word for every place at once. A loose thing nobody holds stands as
+the nearest held one. A fixed thing nobody holds, or that looks plainly wrong as held, is made new where it sets the place's character, with one line saying
+what was tried; it is never built out of other pieces (chairs bled through a wall for a shelf, small rocks heaped for a stair).
