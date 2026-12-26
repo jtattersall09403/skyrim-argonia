@@ -17,7 +17,6 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -170,6 +169,45 @@ def strokes_of(out: Path, rows: list, clear: set, asked: set, key) -> list:
     return [o for r in rows if stands(r) for o in json.loads((out / slug(r["space"]) / "ops.json").read_text())]
 
 
+def read_once(place: str) -> None:
+    """What every space of the place reads alike, read before the first is placed: the place as it stands, the bases, the
+    catalogue, each model's extent. The spaces' processes are parted from this one and find it read."""
+    import gc
+
+    from tools.places import draft_bundle, layout
+
+    from . import scene
+    scene.look_of(place, "exterior", layout.session_ops(place))
+    draft_bundle.catalogue()
+    gc.collect()
+    gc.freeze()          # a process parted from this one writes on none of it, so the two hold it in one memory
+
+
+def apart(argv: list, log: Path) -> int:
+    """One space placed (run.py) in a process parted from this one, with all this one has read; what it says goes to `log`."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    pid = os.fork()
+    if pid:
+        return pid
+    code = 1
+    try:
+        fd = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+        os.dup2(fd, 1)
+        os.dup2(fd, 2)
+        from . import run
+        code = run.main(argv)
+    except SystemExit as e:
+        print(e.code, file=sys.stderr)
+    except BaseException:  # noqa: BLE001 - said in the space's own log, and the space counts as failed
+        import traceback
+        traceback.print_exc()
+    finally:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(code)
+
+
 def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
     from shapely import union_all
 
@@ -197,6 +235,8 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
             done[r["space"]] = dict(verdict="clear", counts=full["counts"], cpu=full["seconds"]["cpu"], walking=full["walking"]["status"], stood=True)
         else:
             todo.append(r)
+    if len(todo) > 1:
+        read_once(place)
     while todo or running:
         for r in list(todo):
             if len(running) >= jobs:
@@ -208,13 +248,10 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
             d.mkdir(exist_ok=True)
             (d / "layout.json").write_text(json.dumps(r, indent=1))
             by = [str(out / slug(k) / "ops.json") for k in done if area[k].distance(area[r["space"]]) < 2 * NEAR and (out / slug(k) / "ops.json").exists()]
-            cmd = [sys.executable, "-m", "tools.places.placing.run", place, "exterior", str(d / "layout.json"), str(d),
-                   f"--beside={','.join(by)}"]
-            running[r["space"]] = (subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)}, stdout=(d / "log.txt").open("w"),
-                                                    stderr=subprocess.STDOUT), time.time())
+            running[r["space"]] = (apart([place, "exterior", str(d / "layout.json"), str(d), f"--beside={','.join(by)}"], d / "log.txt"), time.time())
         pid, _ = os.wait()
         for k, (p, at) in list(running.items()):
-            if p.pid == pid or p.poll() is not None:
+            if p == pid:
                 running.pop(k)
                 f = out / slug(k) / "solved.json"
                 full = json.loads(f.read_text()) if f.exists() and f.stat().st_mtime >= at else {}

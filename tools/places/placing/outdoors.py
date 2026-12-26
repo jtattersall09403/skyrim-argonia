@@ -170,6 +170,34 @@ class KeptGround(Kept):
         return n
 
 
+    def refuses(self, body, spots: np.ndarray, yaws: np.ndarray) -> list:
+        """What it would stand on at each of many spots [(x, y)] with its turn there, "" where it may stand: `holds_body`'s
+        answer and its words, asked of all of them at once."""
+        g, out = self.ground, [""] * len(spots)
+        plan, feet = outline_points(body), np.asarray(body.feet, float)[:, :2]
+        nx, ny = g.kind.shape
+        kind, name, graze = g.kind.ravel(), g.name.ravel(), g.graze().ravel()
+        most = max(1, 2_000_000 // max(len(plan), 1))
+        for yaw in np.unique(yaws):
+            c, n = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            turn, all_ = np.array([[c, n], [-n, c]]), np.flatnonzero(yaws == yaw)
+
+            def cells(p, which):
+                q = np.floor(((p @ turn)[None] + spots[which][:, None] - g.lo) / g.cell).astype(int)
+                here = (q[..., 0] >= 0) & (q[..., 0] < nx) & (q[..., 1] >= 0) & (q[..., 1] < ny)
+                return np.where(here, q[..., 0] * ny + q[..., 1], 0), here
+            for a in range(0, len(all_), most):
+                which = all_[a:a + most]
+                q, here = cells(plan, which)
+                k = kind[q]
+                bad = here & ((k == KEPT) | (k == WATER))
+                f, there = cells(feet, which)
+                off = there & (kind[f] == NONE) & ~graze[f]
+                for i in np.flatnonzero(bad.any(1) | ~here.all(1) | off.any(1)):
+                    out[which[i]] = "on " + (g.names[int(np.bincount(name[q[i, bad[i]]]).argmax())] if bad[i].any() else "outside the space")
+        return out
+
+
 def outline_points(body) -> np.ndarray:
     """The plan of a shape's lower two metres (what a walker would meet), as points a few centimetres apart in its
     own frame: measured once, turned and moved for every place it is asked about."""
@@ -787,7 +815,7 @@ def read(sc: Scene):
     sp.square_to = _square(sp)
     kept = KeptGround(g)
     sp.kept = [k for k in sp.kept if k.kind not in ("person", "way")] + [kept]     # its walking is the walk proof's to judge
-    sp.clear_of = lambda body, at, yaw: "" if not kept.holds_body(body, at, yaw) else kept.words
+    sp.clear_of = kept.refuses
     # the cells a person walks, and where that ground meets the space's own edge: its ways in
     walk = np.zeros(g.kind.shape, bool)
     for f in sv.surfaces:
@@ -912,13 +940,46 @@ def _level(ij, zs, g, wide: float = 1.2, fall: float = 0.08) -> np.ndarray:
     return ndimage.binary_dilation(ok, iterations=n)[ij[:, 0], ij[:, 1]]
 
 
+WIDE = 16      # cells of ground read together to pass over the faces that stand clear of a walker
+
+
+def _heights(z: np.ndarray, wide: int) -> tuple:
+    """The lowest and the highest known ground of each square of `wide` cells."""
+    pad = [(0, -n % wide) for n in z.shape]
+    lo = np.pad(z, pad, constant_values=1e9)
+    hi = np.pad(np.where(z < 1e8, z, -1e9), pad, constant_values=-1e9)
+    shape = (lo.shape[0] // wide, wide, lo.shape[1] // wide, wide)
+    return lo.reshape(shape).min((1, 3)), hi.reshape(shape).max((1, 3))
+
+
+def _about_a_walker(t: np.ndarray, g, near: tuple) -> np.ndarray:
+    """The faces that could have a point from the shin to the head over the ground under them: those whose own heights reach
+    between the lowest and the highest ground of the squares they lie over. A long face over many squares is let through."""
+    low, high = near
+    if not len(t):
+        return np.zeros(0, bool)
+    a = np.floor((t[:, :, :2].min(1) - g.lo) / g.cell / WIDE - 1e-3).astype(int)
+    b = np.floor((t[:, :, :2].max(1) - g.lo) / g.cell / WIDE + 1e-3).astype(int)
+    here = (b >= 0).all(1) & (a < low.shape).all(1)
+    a, b = np.clip(a, 0, np.array(low.shape) - 1), np.clip(b, 0, np.array(low.shape) - 1)
+    zlo, zhi = t[:, :, 2].min(1) - 1e-3, t[:, :, 2].max(1) + 1e-3
+    out = here & (b - a > 1).any(1)
+    for i in (0, 1):
+        for j in (0, 1):
+            x, y = np.minimum(a[:, 0] + i, b[:, 0]), np.minimum(a[:, 1] + j, b[:, 1])
+            out |= here & (zhi > low[x, y] + 0.3) & (zlo < high[x, y] + 1.85)
+    return out
+
+
 def _solid(sp, walk) -> np.ndarray:
     """The walked cells with something of the fabric or a standing piece from the shin to the head over them."""
     g, sv = sp.ground, sp.survey
     out = np.zeros(walk.shape, bool)
     z = np.where(np.isfinite(g.z), g.z, 1e9)
+    near = _heights(z, WIDE)
     for t in [sv.render, *[p.render for p in sp.scene.pieces]]:
-        for _, pts in in_parts(np.asarray(t, "f"), step=g.cell):
+        t = np.asarray(t, "f")
+        for _, pts in in_parts(t[_about_a_walker(t, g, near)], step=g.cell):
             q = pts.reshape(-1, 3)
             ij = np.floor((q[:, :2] - g.lo) / g.cell).astype(int)
             ok = ((ij >= 0) & (ij < walk.shape)).all(1)
@@ -1080,24 +1141,42 @@ def dry(sp, p, under=()) -> bool:
 
 
 # ---- the walking proof ----
-def joined(sp, bodies=(), wide: float = CLEAR):
-    """The space's walked ground in joined parts, with those bodies standing solid in it, for a way `wide` each
-    side: the parts' labels (0 where nobody passes)."""
+def _room(sp, bodies=()) -> np.ndarray:
+    """How far each cell of the space's walked ground is from what stops a walker, with those bodies standing solid in it, in
+    metres: true up to CLEAR, the widest way anyone asks for (past it, never less than CLEAR)."""
     from scipy import ndimage
     g = sp.ground
-    free = sp.walked.copy()
+    got = sp.__dict__.get("_way_room")
+    if got is None or got[0] is not sp.walked:       # past what was read there is no ground
+        got = sp._way_room = (sp.walked, ndimage.distance_transform_edt(np.pad(sp.walked, 1))[1:-1, 1:-1] * g.cell, {})
+    _, bare, about = got
+    room, wide = bare.copy(), int(math.ceil(CLEAR / g.cell)) + 2
     for p in bodies:
         if p.body.flat or p.body.soft:
             continue
-        c, n = math.cos(math.radians(p.yaw)), math.sin(math.radians(p.yaw))
-        xy = outline_points(p.body) @ np.array([[c, n], [-n, c]]) + np.asarray(p.at[:2])
-        for d in ((0, 0), (0.02, 0.02), (-0.02, -0.02)):
-            ij = np.floor((xy + d - g.lo) / g.cell).astype(int)
-            ij = ij[((ij >= 0) & (ij < free.shape)).all(1)]
-            free[ij[:, 0], ij[:, 1]] = False
-    room = ndimage.distance_transform_edt(np.pad(free, 1))[1:-1, 1:-1]      # past what was read there is no ground
-    lab, _ = ndimage.label(room * g.cell >= wide)
-    return lab
+        key = id(p.body), float(p.at[0]), float(p.at[1]), float(p.yaw)
+        if key not in about:         # how far the cells about it are from it, as far as any way asks
+            c, n = math.cos(math.radians(p.yaw)), math.sin(math.radians(p.yaw))
+            xy = outline_points(p.body) @ np.array([[c, n], [-n, c]]) + np.asarray(p.at[:2])
+            ij = np.concatenate([np.floor((xy + d - g.lo) / g.cell).astype(int) for d in ((0, 0), (0.02, 0.02), (-0.02, -0.02))])
+            ij = ij[((ij >= 0) & (ij < room.shape)).all(1)]
+            if len(ij):
+                a, b = np.maximum(ij.min(0) - wide, 0), np.minimum(ij.max(0) + wide + 1, room.shape)
+                free = np.ones(b - a, bool)
+                free[ij[:, 0] - a[0], ij[:, 1] - a[1]] = False
+                about[key] = p.body, np.s_[a[0]:b[0], a[1]:b[1]], ndimage.distance_transform_edt(free) * g.cell      # the body held, so its id is no other's
+            else:
+                about[key] = p.body, np.s_[0:0, 0:0], np.zeros((0, 0))
+        _, box, far = about[key]
+        np.minimum(room[box], far, out=room[box])
+    return room
+
+
+def joined(sp, bodies=(), wide: float = CLEAR, room=None):
+    """The space's walked ground in joined parts, with those bodies standing solid in it, for a way `wide` each
+    side: the parts' labels (0 where nobody passes). `room`: `_room` of the same bodies, where it is found already."""
+    from scipy import ndimage
+    return ndimage.label((_room(sp, bodies) if room is None else room) >= wide)[0]
 
 
 def _stations(sp) -> dict:
@@ -1111,11 +1190,12 @@ def _stations(sp) -> dict:
             **{f"door {n + 1}": p for n, p in enumerate(sp.scene.features.get("door", []))}}
 
 
-def _pairs(sp, spots: dict, bodies, widths=(CLEAR, PERSON)) -> dict:
+def _pairs(sp, spots: dict, bodies, widths=(CLEAR, PERSON), room=None) -> dict:
     """{(spot, spot): the widest way that joins them}."""
     out: dict = {}
+    room = _room(sp, bodies) if room is None else room
     for wide in widths:
-        lab = joined(sp, bodies, wide)
+        lab = joined(sp, bodies, wide, room)
         got = {k: _near(lab, sp.ground, p) for k, p in spots.items()}
         for a in spots:
             for b in spots:
@@ -1140,12 +1220,13 @@ def _shuts(sp):
         if key not in was:
             was[key] = _pairs(sp, spots, there)
         before = was[key]
-        after = _pairs(sp, spots, placed)
+        room = _room(sp, placed)
+        after = _pairs(sp, spots, placed, room=room)
         lost = next((k for k, w in sorted(before.items()) if after.get(k, 0.0) < w), None)
         if lost:
             return f"{lost[1]} from {lost[0]}"
         if users and spots:
-            lab = joined(sp, placed, PERSON)
+            lab = joined(sp, placed, PERSON, room)
             ways = set().union(*(_near(lab, sp.ground, p) for p in spots.values()))
             for u in users:
                 if not _near(lab, sp.ground, u.centre, 0.5) & ways:

@@ -98,5 +98,9 @@
  "story.json": [
   "5652edb1a28a4752a7be1de75ec71bc9ca9faa27",
   "0f119e345b23ed671867573e4d29616da4cddb6e"
+ ],
+ "stands.py": [
+  "1f91e39339c8cd549a6d0b4c3330a3f274f3c9c8",
+  "8e49f14417d3c2ed698cb7383b9c5ccf94f98b0a"
  ]
 }

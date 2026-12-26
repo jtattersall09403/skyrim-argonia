@@ -58,6 +58,60 @@ class Ways(unittest.TestCase):
         self.assertEqual(got["status"], "review")
         self.assertEqual(list(got["cut_by"]), ["stall"])
 
+    def test_many_spots_are_asked_at_once_as_one_is(self):
+        from tools.places.placing import outdoors
+        g = court().ground
+        rng = np.random.default_rng(4)
+        g.kind[:, :20], g.kind[100:140, 60:90], g.kind[30:60, 100:] = 0, outdoors.KEPT, outdoors.WATER
+        kept, body = outdoors.KeptGround(g), stood(1.4, 0.7, 1.0, (0.0, 0.0)).body
+        spots, yaws = rng.uniform((-7, -5), (7, 5), (300, 2)), rng.choice([0.0, 30.0, 90.0, 215.0], 300)
+        one = [kept.words if kept.holds_body(body, at, yaw) else "" for at, yaw in zip(spots, yaws)]
+        self.assertEqual(kept.refuses(body, spots, yaws), one)
+        self.assertEqual(len(set(one)), 2)
+
+    def test_the_way_past_things_is_the_whole_grounds(self):
+        from scipy import ndimage
+
+        from tools.places.placing import outdoors
+        sp = court()
+        sp.walked[60:64, 30:] = False
+        for things in ([], [stood(1.0, 2.0, 1.0, (0.0, 1.0), 30.0)], [stood(1.0, 2.0, 1.0, (0.0, 1.0), 30.0), stood(0.6, 0.6, 1.0, (5.9, -3.9))]):
+            free = sp.walked.copy()
+            for p in things:
+                c, n = math.cos(math.radians(p.yaw)), math.sin(math.radians(p.yaw))
+                xy = outdoors.outline_points(p.body) @ np.array([[c, n], [-n, c]]) + np.asarray(p.at[:2])
+                for d in (0.0, 0.02, -0.02):
+                    ij = np.floor((xy + d - sp.ground.lo) / sp.ground.cell).astype(int)
+                    ij = ij[((ij >= 0) & (ij < free.shape)).all(1)]
+                    free[ij[:, 0], ij[:, 1]] = False
+            whole = ndimage.distance_transform_edt(np.pad(free, 1))[1:-1, 1:-1] * sp.ground.cell
+            for wide in (outdoors.CLEAR, outdoors.PERSON):
+                np.testing.assert_array_equal(outdoors._room(sp, things) >= wide, whole >= wide)
+
+    def test_a_face_passed_over_would_have_marked_no_ground(self):
+        from tools.places.placing import outdoors
+        g = court(0.04).ground
+        g.z[200:, 100:] = np.nan
+        rng = np.random.default_rng(7)
+        at = rng.uniform((-7, -5, -1.0), (7, 5, 4.0), (600, 3))
+        t = (at[:, None] + rng.normal(0, 1, (600, 3, 3)) * rng.choice([0.05, 0.4, 3.0], 600)[:, None, None]).astype("f")
+        z = np.where(np.isfinite(g.z), g.z, 1e9)
+        kept = outdoors._about_a_walker(t, g, outdoors._heights(z, outdoors.WIDE))
+
+        def marked(tris):
+            out = np.zeros(z.shape, bool)
+            for _, pts in outdoors.in_parts(tris, step=g.cell):
+                q = pts.reshape(-1, 3)
+                ij = np.floor((q[:, :2] - g.lo) / g.cell).astype(int)
+                ok = ((ij >= 0) & (ij < z.shape)).all(1)
+                q, ij = q[ok], ij[ok]
+                up = q[:, 2] - z[ij[:, 0], ij[:, 1]]
+                ij = ij[(up > 0.3) & (up < 1.85)]
+                out[ij[:, 0], ij[:, 1]] = True
+            return out
+        self.assertFalse(marked(t[~kept]).any())
+        self.assertTrue(marked(t[kept]).any() and (~kept).sum() > 50)
+
     def test_a_long_stall_is_not_cut_by_the_falling_ground_it_settles_into(self):
         sp = court(0.04)
         sp.fall = 0.06

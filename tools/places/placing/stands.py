@@ -226,6 +226,20 @@ def walled(space) -> float:
     return got
 
 
+def _far(space, sf, ij) -> np.ndarray:
+    """How far each cell of a floor is from where nothing stands on it, in metres (0 where nothing does): its edge, and
+    what is under a stair or a low beam, which is no place for a table. The same for every thing asked about, so found once."""
+    from scipy.ndimage import distance_transform_edt
+    got = space.__dict__.setdefault("_floors_far", {})
+    if id(sf) not in got:
+        m = np.zeros(ij.max(0) + 2, bool)
+        m[ij[:, 0], ij[:, 1]] = sf.stood
+        over, _, _ = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.2)), (0.0, 0.0, 1.0), HEADWAY)
+        m[ij[:, 0], ij[:, 1]] &= ~np.isfinite(over)
+        got[id(sf)] = sf, distance_transform_edt(m) * 0.05       # the floor held with it, so its id is no other's
+    return got[id(sf)][1]
+
+
 def candidates(placer, t, ctx, dice: float) -> list:
     """[(score, how, where)] best first: how is `wall` (face, u), `free` ([x, y, z], yaw)."""
     space, s = placer.space, t.raw["stands"]
@@ -303,7 +317,6 @@ def candidates(placer, t, ctx, dice: float) -> list:
             out += [(float(q), "counter", ([float(x), float(y), z], float(sf.z - z)))
                     for q, (x, y) in zip(_pull(wants, c, z) + 0.4 * _dice(dice, c), c)]
     else:
-        from scipy.ndimage import distance_transform_edt
         clear_ground = bool(getattr(space, "clear_of", None))       # outdoors
         for i, v in enumerate(zs):
             held = _held(space, ctx, v)
@@ -315,11 +328,8 @@ def candidates(placer, t, ctx, dice: float) -> list:
                 if sf.kind != "floor" or abs(sf.z - v) > 0.12 or sf.area < 1.0:
                     continue
                 ij = sf.ij - sf.ij.min(0) + 1
-                m = np.zeros(ij.max(0) + 2, bool)
-                m[ij[:, 0], ij[:, 1]] = sf.stood
-                over, _, _ = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.2)), (0.0, 0.0, 1.0), HEADWAY)
-                m[ij[:, 0], ij[:, 1]] &= ~np.isfinite(over)       # under a stair or a low beam is no place for a table
-                far = distance_transform_edt(m) * 0.05
+                far = _far(space, sf, ij)
+                m = far > 0
                 if s.get("hot") and space.scene.cloth is not None:
                     _t, prim, _n = space.fab_rays.cast(np.column_stack((space.survey.centre(sf.ij), sf.zs + 0.1)), (0.0, 0.0, -1.0), 0.3)
                     on = np.zeros(m.shape, bool)
@@ -389,11 +399,11 @@ def candidates(placer, t, ctx, dice: float) -> list:
     key = np.column_stack((at, np.cos(turn), np.sin(turn)))
     clear = getattr(space, "clear_of", None) if not t.body.flat and as_ != "hung" else None      # outdoors: the ground kept free, known cell by cell
     first, left, stood = [], np.ones(len(out), bool), np.ones(len(out), bool)
-    for n, (_, how, w_) in enumerate(out) if clear else ():
-        if how in ("wall", "free"):
-            f = w_[0]
-            why = clear(t.body, *((np.asarray(f.a) + np.asarray(f.tan) * w_[1] + np.asarray(f.into) * (d / 2 + 0.02),
-                                   np.degrees(np.arctan2(f.into[1], f.into[0])) + 90.0) if how == "wall" else (f[:2], w_[1])))
+    asked = [n for n, r in enumerate(out) if r[1] in ("wall", "free")] if clear else []
+    if asked:
+        poses = [(np.asarray(f.a) + np.asarray(f.tan) * u + np.asarray(f.into) * (d / 2 + 0.02), np.degrees(np.arctan2(f.into[1], f.into[0])) + 90.0)
+                 if how == "wall" else (f[:2], u) for _, how, (f, u) in (out[n] for n in asked)]
+        for n, why in zip(asked, clear(t.body, np.array([p for p, _ in poses], float), np.array([y for _, y in poses], float))):
             if why:
                 placer._why(t, f"it would stand {why}")
                 stood[n] = left[n] = False
