@@ -158,3 +158,11 @@ def test_a_chest_changed_for_an_open_crate_takes_its_row_with_it(tmp_path):
         f.write_text(t)
     doc, _ = fill.fill("p", tmp_path / "run", root=tmp_path, bases=lambda keys: {"c": {"type": "CONT"}, "s": {"type": "STAT"}})
     assert [c["ref"] for c in doc["containers"]] == ["CHEST"]
+
+
+def test_what_was_written_for_a_chest_a_later_run_took_away_goes_to_one_that_stands_in_its_room():
+    """CouncilSeat placed again left three rows of stock with no chest, and each was mended by hand."""
+    hand, ours = dict(space="Hall", kind="chest", cites=["quest:x"], items=["the letter"]), dict(space="Hall", cites=[fill.MARK], items=["linen"])
+    rows = [dict(hand, ref="LAY1PLACE"), dict(ours, ref="LAY2PLACE", kind="barrel"), dict(ours, ref="LAY3PLACE", kind="chest"), dict(hand, ref="LAY9PLACE", space="Attic")]
+    got = fill.moved_on(rows, {("Hall", "LAY2PLACE"), ("Hall", "LAY3PLACE")})
+    assert [(r["space"], r["ref"], r["items"]) for r in got] == [("Hall", "LAY3PLACE", ["the letter"]), ("Hall", "LAY2PLACE", ["linen"]), ("Attic", "LAY9PLACE", ["the letter"])]

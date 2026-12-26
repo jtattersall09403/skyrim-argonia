@@ -333,6 +333,11 @@ def ours_in(place: str, room: str) -> list:
     return [r for r in rows_of(spaces(place) / room / "refs.jsonl") if r.get("pos") and r.get("base") and r.get("kind") != "light" and not r.get("removed") and not (r.get("kit") or {}).get("room")]
 
 
+def made_full(word: str, said: dict) -> bool:
+    """A rack or shelf whose own model has its goods in it (a shelf of folded cloth, a rack of cloth bolts, a weapon rack with fixed weapons): never bare."""
+    return bool(re.search(r"\bof (folded cloth|cloth bolts)", word)) or "fixed" in str(said.get("for") or "")
+
+
 def out_of_place(place: str, rooms: list, cat: dict | None = None, shape=None) -> dict:
     """{what is wrong: [the things]} of the rooms as they stand, by the pieces' real triangles: shelves and racks with nothing on them, beds over an open
     flame, things under the room's water that nobody said lie there."""
@@ -346,7 +351,7 @@ def out_of_place(place: str, rooms: list, cat: dict | None = None, shape=None) -
         from tools.places.draft_bundle import catalogue
         cat = catalogue()
     shape, shelf = shape or hung.measured, re.compile(r"shelf|shelves|rack|peg|rail of hooks")
-    holds = {b: w for w, d in words().items() if d.get("kind") == "shelf" or shelf.search(w) for b in [d.get("base"), *(d.get("makes") or {}).values()] if b}
+    holds = {b: w for w, d in words().items() if (d.get("kind") == "shelf" or shelf.search(w)) and not made_full(w, d) for b in [d.get("base"), *(d.get("makes") or {}).values()] if b}
     out: dict = {"shelves with nothing on them": [], "beds over a flame": [], "things under water": []}
     for room in rooms:
         rows, f = ours_in(place, room), spaces(place) / room / "space.json"
@@ -386,7 +391,7 @@ def do_follow(a) -> int:
     bad, up = [], [] if a.rooms else ["--take-up"]
     tool("tools.places.placing", "lamps", a.place, "--write", "no more lamps on a spot than Skyrim's rooms have")
     for v, of in (("borne", "things that would fall"), ("hangs", "things that hang on nothing")):
-        if tool("tools.places.placing", v, a.place, *up):
+        if tool("tools.places.placing", v, a.place, *up, *(["--rooms", a.rooms] if a.rooms else [])):
             bad.append(of)
     if stocked(a):         # after the last thing is taken up, so that no row is left for one that is gone
         bad.append("the stock rules' breaks")

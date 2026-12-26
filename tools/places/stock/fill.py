@@ -177,6 +177,21 @@ def row(room: str, cid: str, c: dict, who: dict, band: dict, race: str, ceiling:
     return r
 
 
+def moved_on(kept: list[dict], stood: set) -> list[dict]:
+    """The rows, each written by hand for a chest of our own placing that a later run of its room took away, given to a chest that stands in the room now: one of
+    the same kind first, in place of the contents this tool had put there. With no such chest the row stays, and the stock rules tell of it."""
+    gone = [c for c in kept if MARK not in (c.get("cites") or []) and c["ref"].startswith("LAY") and (c["space"], c["ref"]) not in stood and c["space"] != "exterior"]
+    lent: set = set()
+    for c in gone:
+        free = [x for x in kept if x["space"] == c["space"] and MARK in (x.get("cites") or []) and (x["space"], x["ref"]) in stood and id(x) not in lent
+                and not x.get("promise") and not x.get("give")]
+        if free:
+            to = min(free, key=lambda x: (x.get("kind") != c.get("kind"), x["ref"]))
+            lent.add(id(to))
+            c.update({k: to[k] for k in ("ref", "kind") if k in to})
+    return [x for x in kept if id(x) not in lent]
+
+
 def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT, bases=None) -> tuple[dict, dict]:
     """(the place's stock source with a row for each container, what was done). No `taken`: the containers that stand in
     the place's own files (`placed`)."""
@@ -221,6 +236,8 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
             kept.append(r)
             n["written"] += 1
             n["empty"] += not r["items"] and not r["gold"]
+    if taken is None:
+        kept = moved_on(kept, set(stood))
     doc["containers"] = kept
     f = root / "newworld/sources/programmes" / f"{place}.json"
     if f.exists():

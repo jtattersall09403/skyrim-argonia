@@ -336,7 +336,10 @@ def main(argv: list[str]) -> int:
         print(f"{argv[0]}: {got} pots hung" + ("" if "--write" in argv else "; nothing written (--write)"))
         return 0
     said = spoken_of(root.parent, root.parents[2] / "sources/stock/places" / f"{argv[0]}.json") if "--take-up" in argv else ""
+    rooms = argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None
     for f in sorted(root.glob("*/refs.jsonl")):
+        if rooms and f.parent.name not in rooms:
+            continue
         rows, ours = stood(f), {json.loads(x)["id"] for x in f.read_text().splitlines() if x.strip()}
         flames = [r["pos"] for r in rows if fires.is_flame(r, bases)]
         loose = [q for q in untied(rows) if q[0] in ours]

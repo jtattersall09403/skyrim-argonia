@@ -13545,7 +13545,7 @@
    "why": "laid out by the furnishing run: a letter to Leyawiin, a chart, a dagger taken off a pirate"
   },
   {
-   "id": "LAY1014E044A6PLACE",
+   "id": "LAY5469138D7BPLACE",
    "space": "HomeDyer",
    "item": "King of the Murkmire.esp:5D8195",
    "count": 1,
@@ -13553,7 +13553,15 @@
    "why": "laid out by the furnishing run: roots, bark, jars, flowers"
   },
   {
-   "id": "LAYDCB0144D82PLACE",
+   "id": "LAY648559212CPLACE",
+   "space": "HomeDyer",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_person": "gideon.PZQB8TE0E7WFX8BAR7JJF2H8Z0",
+   "why": "laid out by the furnishing run: roots, bark, jars, flowers"
+  },
+  {
+   "id": "LAYE8263F7869PLACE",
    "space": "HomeDyer",
    "item": "King of the Murkmire.esp:5D8195",
    "count": 1,
