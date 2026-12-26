@@ -1438,3 +1438,5 @@
 {"item": "ask:i131-53:landed", "state": "done", "evidence": "a4050a994: Thorn: beds and seats reached, stations outdoors, spots and patrols on the mesh; a kit's bed carries its own box", "at": "2026-12-26T00:14:28Z"}
 {"item": "ask:chat-1224-fort-thornmoth-look:landed", "state": "done", "evidence": "the kit's cured export 9e5e8b23 taken in: its walked check 0 faults over 8,713 points; one seeded sample (three rooms, three spaces) read cold by an inspector with no brief, its plain faults cured", "at": "2026-12-26T04:00:01Z"}
 {"item": "ask:chat-1224-coldbrine-marshgate:landed", "state": "done", "evidence": "both whole on main at their bars: 332109ad9f, 731c1576bd, 181572e4ce; built 95.0 and 92.5; whole draft check PASS (~/.argonia/jobs/cb-c5.log)", "at": "2026-12-26T06:49:13Z"}
+{"item": "ask:i131-62:landed", "state": "open", "evidence": "under its bar on main again: tsonac build 96 of 100; imperial-ruin-m25-m85 build 99 of 100", "at": "2026-12-26T07:02:44Z"}
+{"item": "ask:i131-interiors-serve-the-player:landed", "state": "done", "evidence": "the places' figures on main: gideon serves 0; tsonac serves 0; thorn serves 0", "at": "2026-12-26T07:02:44Z"}
