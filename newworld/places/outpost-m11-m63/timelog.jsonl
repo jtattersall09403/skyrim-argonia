@@ -925,3 +925,4 @@
 {"t": "pass", "at": 1798275528.92, "edge": "start", "what": "take in kit 85159746 (29 changed models)", "id": "p1798275528", "tree": "/home/ubuntu/argonia-wt/highwater-dec26", "branch": "highwater-dec26"}
 {"t": "phase", "at": 1798275529.4, "name": "site", "note": "", "pass": "p1798275528"}
 {"t": "phase", "at": 1798275745.65, "name": "check", "note": "", "pass": "p1798275528"}
+{"t": "cmd", "place": "outpost-m11-m63", "verb": "draft", "sub": "", "kind": "editing", "start": 1798275751.08, "end": 1798276136.4, "secs": 385.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798275528", "args": "check outpost-m11-m63", "counts": {}}

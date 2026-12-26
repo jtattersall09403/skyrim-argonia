@@ -1,13 +1,13 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-26T07:19:36Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T09:07:16Z",
+ "by": "highwater-dec26",
  "items": {
   "outside": {
    "pct": 92,
-   "why": "rooms=95",
-   "at": "2026-12-25T04:25:42Z",
-   "since": "2026-12-25T04:25:42Z"
+   "why": "the kit's finished models (85159746) taken in here, 29 of 29 by hash and its 17 newer sheets; the place's checks running",
+   "at": "2026-12-26T09:07:16Z",
+   "since": "2026-12-26T09:07:16Z"
   },
   "rooms": {
    "pct": 90,
