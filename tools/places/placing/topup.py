@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import statistics
 import zlib
 from collections import Counter
 from functools import partial
@@ -20,12 +21,12 @@ from pathlib import Path
 
 import numpy as np
 
-from . import enough, fuller
+from . import enough, fuller, known
 
 CLEAR = 0.12         # m between a new thing and what stands
 BEFORE = 0.6         # m of ground a person has before a stand or a shelf
 PAST = 1.25          # of the shortfall: a row or two of any list finds no place
-SHARES = (0.5, 0.2, 0.8, 0.35, 0.65, 0.05, 0.95)
+SHARES = (0.5, 0.2, 0.8, 0.35, 0.65, 0.05, 0.95, 0.12, 0.28, 0.42, 0.58, 0.72, 0.88)       # along a wall: its middle, its ends, then what is left between
 SIDES = "nesw"
 MANY = 4             # things taken out for one that must stand
 GOES = 4             # times the kit's check is asked, each with what it refused tried elsewhere
@@ -46,7 +47,11 @@ def make_way(furnish: dict, taken: dict) -> dict:
     A must-stand kept out by more than MANY is itself what is in the way, and its author's to move."""
     rows, said, out = {r["id"]: r for r in furnish["things"]}, taken.get("back") or {}, {}
     for i in taken.get("owed") or []:
-        named = [j for j in rows if j != i and re.search(rf"(?<![\w-]){re.escape(j)}(?![\w-])", str(said.get(i) or ""))]
+        why = str(said.get(i) or "")
+        to = [q.split(" user ")[0].strip() for q in re.findall(r"(?:reach|body)/([^,;(]*)", why)]
+        if any(q not in rows for q in to):        # it would shut a door or a stair off: what it shuts off with them is not in its way, and taking that out opens nothing
+            why = re.sub(r"(?:reach|body)/[^,;(]*", "", why)
+        named = [j for j in rows if j != i and re.search(rf"(?<![\w-]){re.escape(j)}(?![\w-])", why)]
         free = [j for j in named if not rows[j].get("must") and rows[j].get("role") != "goods" and j not in said]
         if free and len(free) <= MANY:
             out.update({j: i for j in free})
@@ -95,17 +100,22 @@ def rows(room, stood: list, words: dict, need: tuple[float, float], most, had: d
     """The rows that make up `need`, each on a free length of wall. `room`: the kit's own Room; `words`: {stand, hang}; `most`: how many of a word a room may have."""
     out, got, start = [], [0.0, 0.0], zlib.crc32(seed.encode())
     zones = [z for z in room.parts if z.startswith("zone:")]
-    spots = [(z, s, a) for a in SHARES for z in zones for s in SIDES] + [(n, s, 0.5) for n in uses(room) for s in SIDES]
+    spots = [(z, s, a) for a in SHARES for z in zones for s in SIDES] + [(n, s, a) for a in (0.5, 0.15, 0.85) for n in uses(room) for s in SIDES]
     tried = set() if tried is None else tried
     for how, of, k in (("against", words["stand"], 0), ("hung", words["hang"], 1), ("against", words["stand"], 1)):      # the floor, then the wall by what hangs, then by more that stands
         of = [w for w in of if (room.pieces.get(w) or {}).get("layers")]
         n = start % len(of) if of else 0
+        size = {w: math.prod(room.pieces[w]["size"][:2]) for w in of}
+        big = {w for w in of if size[w] >= statistics.median(size.values())} if of else set()
         for z, s, a in spots:
             if not of or got[k] >= need[k]:
                 break
             if (z, s, a) in tried:
                 continue
-            for w in (of[(n + j) % len(of)] for j in range(min(4, len(of)))):
+            turn = [of[(n + j) % len(of)] for j in range(len(of))]
+            if k == 0:          # square metres are what is wanted: a jar on the middle of a wall left no room there for a shelf, and a room a third full
+                turn = [*(w for w in turn if w in big and had.get(w, 0) < most(w)), *(w for w in turn if w not in big)]
+            for w in turn if k == 0 else turn[:4]:
                 if had.get(w, 0) >= most(w):
                     continue
                 piece = room.pieces[w]
@@ -145,7 +155,7 @@ class Open:
         self.name, self.folder, self.pieces = name, src / name, pieces
         self.file = self.folder / "furnish.json"
         self.his = json.loads(self.file.read_text()) if self.file.exists() else {}
-        self.record = json.loads((self.folder / "room.json").read_text())
+        self.record = known.record(place, name, json.loads((self.folder / "room.json").read_text()))
         ran = (runs or Path.home() / ".argonia/scratch/furnish") / place / name
         new = self.his and (ran / "taken.json").exists() and (ran / "taken.json").stat().st_mtime > self.file.stat().st_mtime
         self.taken, self.solved = ((json.loads((ran / q).read_text()) if new and (ran / q).exists() else {}) for q in ("taken.json", "solved.json"))

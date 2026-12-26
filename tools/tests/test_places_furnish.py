@@ -206,3 +206,28 @@ def test_a_room_short_only_by_what_was_refused_is_filled_in_the_same_run(tmp_pat
         dict(room="Court", verdict="clear", short="2 m of wall used", owed=["judge's chair"]), dict(room="Inn", verdict="clear", short="", owed=[]))))
     monkeypatch.setattr(F.Path, "home", staticmethod(lambda: tmp_path))
     assert F.its_own("town", ["Seat", "Pit", "Court", "Inn", "New"]) == ["Seat", "Court"]
+
+
+def test_a_list_short_of_amounts_alone_is_made_up_by_the_command(town, tmp_path, monkeypatch, capsys):
+    """Its author wrote what the room is known by; metres of wall are the command's to find."""
+    from tools.places.placing import carried, enough, topup
+    src = tmp_path / "rooms"
+    for r in ("Home", "Shop"):
+        (src / r).mkdir(parents=True)
+        (src / r / "room.json").write_text("{}")
+        (src / r / "furnish.json").write_text(json.dumps({"things": []}))
+    goals(tmp_path, Home=SHORT, Shop=SHORT)
+    monkeypatch.setattr(N, "stale_table", lambda _s: "")
+    monkeypatch.setattr(N, "brief", lambda _p, r, *_a: tmp_path / f"{r}.md")
+    monkeypatch.setattr(N, "tool", lambda *_a, **_k: 0)
+    monkeypatch.setattr(enough, "of", lambda _p, _s, names: {r: ["6.0 m of wall used"] for r in names})
+    monkeypatch.setattr(enough, "made_up", lambda _p, _s, names: [r for r in names if r == "Home"])
+    added = []
+    monkeypatch.setattr(topup, "main", lambda _p, _s, names: added.extend(names))
+    monkeypatch.setattr(N, "due", lambda _a: ([], []))
+    monkeypatch.setattr(carried, "unready", lambda *_a: {})
+    a = asked(tmp_path, src=src, kit=["Home", "Shop"], own=[])
+    assert N.do_lists(a) and "add what is told above to 1 lists: Shop" in capsys.readouterr().out and not added
+    a = asked(tmp_path, src=src, kit=["Home"], own=[])
+    assert N.do_lists(a) == 0 and added == ["Home"] and "ARE ADDED TO" in capsys.readouterr().out
+    assert N.do_lists(a) == 0 and added == ["Home"]          # as the command wrote it: not asked again

@@ -164,6 +164,16 @@ def measure(place: str, rooms: list, src: Path | None = None) -> None:
         write_targets(place, {r: state[r] for r in owed if r in state})
 
 
+def with_ways(place: str, rooms: list) -> None:
+    """Rooms measured before their doors and spots were kept get them, without being measured again."""
+    from tools.places.placing import known
+    now = targets_of(place)
+    if owed := [r for r in rooms if r in now and "ways" not in now[r]]:
+        for r in owed:
+            now[r]["ways"] = known.read(place, r)
+        keep_targets(place, now)
+
+
 def as_run(place: str, rooms: list) -> dict:
     """{room: its figures} for the rooms whose rows are still, to the byte, what their last run wrote and measured."""
     base = Path.home() / ".argonia/scratch/furnish" / place
@@ -172,7 +182,7 @@ def as_run(place: str, rooms: list) -> dict:
 
 
 def write_targets(place: str, got: dict) -> None:
-    from tools.places.placing import carried
+    from tools.places.placing import carried, known
     now, cat = targets_of(place), None
     for r, d in got.items():
         rows = rows_of(spaces(place) / r / "refs.jsonl")
@@ -180,7 +190,11 @@ def write_targets(place: str, got: dict) -> None:
             from tools.places.draft_bundle import catalogue
             cat = catalogue()
         now[r] = {"kind": d["like"], **{k: d.get(k) for k in ("floor_m2", "wall_m", "floor_bare", "wall_used")}, "under": d["under"],
-                  "holds": sorted(carried.standing_kinds(rows, cat)), "rows": room_key(place, r)}
+                  "holds": sorted(carried.standing_kinds(rows, cat)), "ways": known.read(place, r) if any(q.get("kit") for q in rows) else {}, "rows": room_key(place, r)}
+    keep_targets(place, now)
+
+
+def keep_targets(place: str, now: dict) -> None:
     f = lists_dir(place) / "targets.json"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v)}" for k, v in sorted(now.items())) + "\n}\n")
@@ -188,6 +202,7 @@ def write_targets(place: str, got: dict) -> None:
 
 def do_targets(a) -> int:
     measure(a.place, a.kit + a.own, a.src)
+    with_ways(a.place, a.kit)
     lost = [r for r in a.kit + a.own if not targets_of(a.place).get(r, {}).get("floor_m2")]
     if lost:
         return said("targets", f"the count found no floor in {', '.join(lost)}: its shell is read wrongly in tools/places/placing/density.py (carried_shell, shell); cure it there with a test")
@@ -224,7 +239,7 @@ def in_the_shell(built: dict) -> list:
 
 def brief(place: str, room: str, t: dict, src: Path | None, home: Path) -> Path:
     """What the author of one room is told before the first word of its list."""
-    from tools.places.placing import enough, household
+    from tools.places.placing import enough, household, known
     kit, f = bool(src and (src / room / "room.json").exists()), list_of(place, room, src)
     built = json.loads((src / room / "room.json").read_text()) if kit else {}
     his = json.loads(f.read_text()) if f.exists() else {}
@@ -238,6 +253,7 @@ def brief(place: str, room: str, t: dict, src: Path | None, home: Path) -> Path:
              f"What it is for: {row.get('use') or 'no row in the programme'}; it gives the player {'; '.join(g.get('what') or g['kind'] for g in row.get('gives') or []) or 'nothing on record'}.", "",
              f"Stands already: {', '.join(stood_by(place, room) if kit else t.get('holds') or []) or 'nothing'}; floor covered {1 - (t.get('floor_bare') or 0):.0%}, walls used {t.get('wall_used') or 0:.0%}.",
              *in_the_shell(built),
+             *([f"Its people walk to, and nothing may stand in the way of: {ways}."] if kit and (ways := known.told(place, room)) else []),
              f"To the count of Skyrim's rooms of its kind: {enough.told(t['kind'], t['floor_m2'], t['wall_m'], built, his)}"]
     out = home / "briefs" / f"{room}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -288,20 +304,36 @@ def do_lists(a) -> int:
         return said("lists", f"write {len(unwritten)} lists, each from its brief, all before the first is placed: {', '.join(unwritten)}")
     kit = [r for r in want if r in a.kit]
     mine = {r: json.loads(list_of(place, r, None).read_text()) for r in want if r in a.own}
-    thin = {**(enough.of(place, a.src, kit) if kit else {}), **carried.unready(place, mine, goals)}
+    filled = json.loads((a.home / "filled.json").read_text()) if (a.home / "filled.json").exists() else {}       # what the run itself wrote it has counted by the room as it stood
+    thin = {**(enough.of(place, a.src, [r for r in kit if filled.get(r) != F._sha(list_of(place, r, a.src))]) if kit else {}), **carried.unready(place, mine, goals)}
     read = list(dict.fromkeys([*kit, *(due(a)[0] if a.src else ())]))         # a list changed after its room came to the figure is read as any other
     words = bool(read) and tool("tools.places.placing", "check-words", place, "--from", a.src, "--rooms", ",".join(read))
+    if ours := enough.made_up(place, a.src, [r for r in thin if r in kit]) if a.src else []:      # their authors wrote what each is known by: the amounts are not theirs to hunt walls for
+        thin = {r: w for r, w in thin.items() if r not in ours}
+        print(f"{', '.join(ours)}: short of amounts alone, which this command makes up by itself once every list's words are cured", flush=True)
     for r, w in thin.items():
         print(f"{r}: {briefs[r]}\n" + "\n".join(f"  {q}" for q in w))
     if words:           # told in one reading with what each list is short of, so that both are cured in one writing
         return said("lists", "cure each line told above in its room's furnish.json" + (f", and add what is told to {len(thin)} lists: {', '.join(thin)}" if thin else ""))
     if thin:
         return said("lists", f"add what is told above to {len(thin)} lists: {', '.join(thin)}")
+    if ours and not a.dry:
+        from tools.places.placing import topup
+        topup.main(place, Path(a.src), ours)
+        print(f"THE LISTS OF {', '.join(ours)} ARE ADDED TO: read one again before writing in it", flush=True)
+        filled_by_us(a, ours)
     for r, q in (pairs := alike({**mine, **{r: json.loads(list_of(place, r, a.src).read_text()) for r in kit}})):
         print(f"  {r} and {q} say nearly the same things")
     if pairs:
         return said("lists", f"make one of each pair its own household's: {', '.join(f'{r} and {q}' for r, q in pairs)}")
     return 0
+
+
+def filled_by_us(a, rooms: list) -> None:
+    """These lists stand as the command itself wrote them: what they come to is not asked again."""
+    f = a.home / "filled.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({**(json.loads(f.read_text()) if f.exists() else {}), **{r: F._sha(list_of(a.place, r, a.src)) for r in rooms}}))
 
 
 def due(a) -> tuple[list, list]:
@@ -317,7 +349,10 @@ def its_own(place: str, rooms: list, src=None) -> list:
     from tools.places.placing import topup
     def kept_out(n):
         f, g = Path.home() / ".argonia/scratch/furnish" / place / n / "taken.json", (Path(src) / n / "furnish.json" if src else None)
-        return bool(g and f.exists() and g.exists() and topup.make_way(json.loads(g.read_text()), json.loads(f.read_text())))
+        if not (g and f.exists() and g.exists()):
+            return False
+        his, got = json.loads(g.read_text()), json.loads(f.read_text())
+        return bool(topup.make_way(his, got))
     last = {r["room"]: r for r in rows_of(Path.home() / ".argonia/scratch/furnish" / place / "rooms.jsonl")}
     return [n for n in rooms if (r := last.get(n)) and (r.get("verdict") == "clear" and r.get("short") or kept_out(n))]
 
@@ -327,10 +362,11 @@ def do_place(a) -> int:
     rc, why = 0, [] if a.dry else ["--write", a.write or f"{a.place} furnished to Skyrim's amounts and kinds"]
     if kit:
         rc |= tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
-        if more := its_own(a.place, kit, a.src):
-            print(f"{', '.join(more)}: what must stand is given room, what is short is filled, and each is placed once more in this run", flush=True)
+        if not a.dry and (more := its_own(a.place, kit, a.src)):
+            print(f"{', '.join(more)}: what must stand is given room, what is short is filled, and each is placed once more in this run. THEIR LISTS ARE CHANGED: read one again before writing in it", flush=True)
             from tools.places.placing import topup
             topup.main(a.place, Path(a.src), more)
+            filled_by_us(a, more)
             rc = tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", "--as-written", *why)
     if own:
         rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), "--keep", *why)

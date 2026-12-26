@@ -63,26 +63,8 @@ doors exactly as designed, part of the building; the swap pass touches only loos
    `--same` swaps every piece of that base in the space at once.
 5. Look at the before and after, and at the room or group as a whole: does it read as this place's?
 
-**A Nordic verdict is given once, by model.** Look at one piece of each doubtful model, close to and at eye level, and write what was
-seen as one row of `newworld/places/nordic_review.jsonl` (`base`, `edid`, `model`, `verdict` `nordic` or `neutral`, `why`). It holds for
-every piece of that model in every place: the draft check, a copied room and the build's `nordic` check all follow it, over what the
-model's folder or name suggests. So read the file first, never judge the same model again piece by piece, and never give two pieces of it
-two verdicts. A base with a texture swap of its own is another look: it gets its own row, with `"swap": true`.
-
-**Beds.** No bed of the marsh wears fur. A fur bed or fur bedroll is swapped for a bed without fur of the household's
-wealth band (`place-people`) and its size; `swap <place> candidates <bed> --wealth <band>` lists them, the original's
-size first. Ours are the held frames with their pelt cover repainted in held plain cloth, or cut away to the straw
-mattress (`own_bases.BEDS`). Vary the cloth from house to house so a town's beds are not all one colour. Following the
-soft-goods ladder (`docs/design/room-goods.md`), village, raft and Root-Folk households take the undyed covers (the mat
-cloth and natural burlap). Town households take dyed covers: green and blue, with burgundy for the upper bands and
-for houses that trade with the Empire.
-
-| Household | Single | Double |
-|---|---|---|
-| Rich (a council house, a Xanmeer, a rich trader) | Xanmeer stone bed in burgundy, green or blue (`ArgoniaOwn.esp:000A40` to `000A42`) | Xanmeer double (`000A44` to `000A46`) |
-| Middle (a stilt house, a craftsman, a guard post) | the rustic log bed in mat cloth, natural or green (`000A50` to `000A52`); King of the Murkmire's plank bed in natural, burgundy or blue (`000A48` to `000A4A`) | rustic double (`000A54` to `000A56`); plank double (`000A4C` to `000A4E`) |
-| Poor (a fisher's hut, a camp, a servant) | the Ashlander cloth sleeping mat (`CampNewZainab.esp:000036`); the hammock: Journey to Baan Malur's hammock static (`SOMRHammockLegs`, or `SOMRHammock` hung between posts) with `ArgoniaHammockBed` (`000A10`) at its origin; a bare frame, straw mattress and pillow (rustic `000A53`, plank `000A4B`) | bare rustic double (`000A57`), bare plank double (`000A4F`) |
-| Dunmer (a Dunmer household of any band) | Solstheim's Dunmer bed (`SolstheimExpand.esp:07AD0B`) | Solstheim's Dunmer double (`SolstheimExpand.esp:047957`) |
+What counts as Nordic (one verdict to a model) and which bed each household sleeps in are [place-interiors](../place-interiors/SKILL.md)' (Pieces): follow both, and find a bed's swap
+with `swap <place> candidates <bed> --wealth <band>`, the original's size first.
 
 Keep what is nearly fine; prefer a Tropical Skyrim version where there is one; take an easy swap; never laboriously
 replace (decision 0006). A Nordic sign (a Doomstone, a word wall, a shrine of Talos) always goes. The swaps a new

@@ -202,7 +202,7 @@ A street, lane or path is dressed along its edges as Skyrim's village and town s
 | the paint's edge | trodden 0.97 on the street, 0.04 to 0.13 one vertex (1.8 m) out; grass-bearing layers exactly 0 on 99.8% of road-core vertices, the nearest grass 3.7 m out (p5) | the path's own paint across its walked corridor (half width plus 1.06 m), then its own hand-over; grass-bearing textures exactly 0 on every triangle the corridor touches, their look kept by their grassless twins |
 | plants at the edge | shrubs and ferns densest 0 to 2 m out (1.6 to 1.9 per 100 m²); trees from 0.5 m in a village | keep the world's plants beside the street; clear only what stands on it or across its walking width |
 | pieces within 4 m, per 100 m of each side | boulders 2.5 to 8, rock piles 1 to 4, wood piles 0.5 to 4, barrels and sacks 1 to 2.4, benches 0.6 to 1.5, lamps 0.4 to 2.2, fences 9 to 15 only by fields | the place's own held pieces of these sorts, in twos and threes, never in a row at even spacing |
-| a door's apron | the door 0.4 to 3 m from its street, on trodden ground; within 6 m 1 to 2 small clutter, a barrel or two, a wood pile, a bench or a lamp | paint to the step; two or more pieces against the wall either side of the door, clear of the door's swing and its walk |
+| a door | it stands 0.4 to 3 m from its street, on trodden ground | paint to the step; what stands beside it is place-interiors' ([At a door](../place-interiors/references/skyrims-streets.md)) |
 | a lane between buildings | the street's paint wall to wall; the walls are its edges | barrels, crates, a wood pile or a planter against a wall, the lane's middle open |
 | a junction | a signpost, 2 rock piles and a boulder within 15 m | a post and a stone at the corner, off both ways |
 | a bridge's end | fences or rails, a lamp, rock piles and boulders within 12 m | a lamp post or a pair of posts at each end, stones at the abutment |
@@ -212,8 +212,8 @@ synonyms), never Nordic ones. Lay it a stretch at a time in the studio and look 
 (`look <place> along <street>`).
 
 Enforced by `draft check` step 14c (`tools/places/draft/edges.py`): each side of a street, lane or path on the
-ground has a plant, rock or piece within 4 m of its edge at least every 30 m, and each outside door has two pieces
-or more within 6 m. What a place owes is listed in its `edges_owed.jsonl`: cure those
+ground has a plant, rock or piece within 4 m of its edge at least every 30 m, and four of the place's doors in ten have
+a thing by them. What a place owes is listed in its `edges_owed.jsonl`: cure those
 by hand and delete each row as it is cured; any other finding fails.
 
 ## Neighbouring places and one cell's mesh

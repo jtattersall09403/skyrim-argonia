@@ -191,6 +191,8 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   resting on the pedestal, wall or stand it is mounted on is right, and a set carried from its source, or standing
   where the piece it replaced stood, hangs as the source hung it. A finding waiting on a call outside the place is
   owed in its `signs_owed.jsonl` with why.
+- A banner indoors is hung after the room is furnished, on a stretch of wall seen from the door, by `--kind flat --rod --space <room> --on <the shell's ref>`, at the
+  scale its wall takes (a faction's is 2.9 m tall as made).
 - A flat hanging's rod is a hand longer than its cloth is wide (`signhang` scales the rod to fit), so the ties go over
   the rod and not past its ends.
 

@@ -43,45 +43,44 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    [its owner's signature things](../../../docs/design/whose-room-it-is.md) where the eye goes first; a front shows the front alone. A present user
    the record does not say is taken from its creatures and its owner, and written down with the source. The key overall views of a new place have a
    [study](references/studies.md) each, made once; every room and space is brought to their detail.
-3. **Every list, before the first is placed.** The command measures each room (`targets`) and writes a brief for each that is short, in
-   `out/places/furnish/<place>/briefs/<Room>.md`: whose room it is, what stands there already, and how much of what such a room of Skyrim's holds: square
-   metres of floor under furniture, metres of wall used, pieces, hung and small things, the kinds it must have, and what lies beside each.
-   Write each list from its brief by its starting point's reference (below) and to its counts, with the room's plan drawing open (the kit's `check.py --plan`): a counter
-   or a plinth its builder made in the shell is in no record, and no second one is listed over it.
-   - the defining pieces first (the bed, the hearth's table, the counter, the bench), then what stands with each, then the walls, then the stores; what
-     the player is given is among the first;
+3. **Every list, before the first is placed** (`targets`, `lists`). The command measures each room and writes a brief for each that is short, in
+   `out/places/furnish/<place>/briefs/<Room>.md`: whose room it is, what stands there, the doors and spots its people walk to, how much of what such a
+   room of Skyrim's holds, and what lies beside each.
+
+   *Write*, by its starting point's reference (below), with the room's plan open (the kit's `check.py --plan` shows a counter or a plinth its builder made
+   in the shell, over which nothing is listed):
+   - what the room is known by, what the player is given, and every kind of thing its brief says it must have;
    - in groups, as the brief's "beside" says: a table with its seats and what is laid on it, a chest at a bed's foot, a bench with its tools and its
      half-done work; one arrangement in each room that a stranger could read;
-   - a kind the room truly does without is said with its reason, in `without`. No room is passed as bare by its use: a pit, a hold, a cellar and a
-     cave have Skyrim's figures too;
-   - small things to the count and not past it: too many read as litter and cost draws;
-   - what the room is known by (a sluice's grate, an altar, a founder's chair) in `left_free`, so that nothing hides it;
-   - no two rooms with the same list. What a neighbour of the same trade has differs by who he is.
-   A thing that wants a spot on an open floor or a crowded wall is asked for with `--spot`, never guessed at; before a list is
-   added to, `--spot free` tells all the floor and wall the room still has, in one go.
-   Write what the room is known by, all its groups and what the player is given; `--fill` then brings a list that is still short to its count, with what its trade
-   and its kind of house have more of, on free wall. Read what it wrote and give each row this household's own `why`, or another thing.
-   A bed, a seat, a chest and a work place each have 0.91 m of free floor before them, and a way to it, in the list itself.
-   `lists` then refuses a list where one has not, a thin list, a word nothing answers to and a near copy, each with what to write, all in one reading. Cure all of it, in
-   every room, and give the command again: a list you have not touched is not read again.
-4. **Placed in one run** (`place`). The run finds each thing's place in the room's free space from the real triangles, by the relation its row says, sets
-   out its goods, proves the ways and writes the rooms that are clear. It never writes a room emptier than it stands. What it says is answered once, all of it, in the lists:
-   - a row left out says why, and beside it how much the room is still short (`--why` says it again): `--fill` takes the refused rows out and writes as much
-     of other things on wall that is free where the run stood everything;
-   - `to mend` is a bed or a work place with no spot: give it another wall, or take away what the list itself put in its way;
-   - the same refusal in a second room is the tool's fault. It is cured in `tools/places/placing`, with a test, and proved in another
-     room (agent `placing-tool`), never written round in room after room.
-   A room short of an amount, or without a thing that `must` stand because one that need not is in its place, is put right and placed once more by the run
-   itself: so `must` is for the bed, the work place and what the player is given, and for nothing else. Before a room is written its walking mesh is cut, and what
-   shuts a bed or a seat off from the way in (a desk at a stair's head) is left out, or steps aside to the nearest free place where it must stand. A second placing by you is for the rooms to mend: `--why` and
-   `--spot free` first, then every row told of changed at once, and no other. A third means the list asks for more by name than the room can hold: what
-   its people can do without comes off it.
-   Then the game's own rules are asked of the rooms as they stand (`move`): a chest nobody can open, a bed with no side to get in by, a thing in a doorway or
-   cut into another goes to the nearest free place, with all that lies on it and the seats drawn up to it. It is never looked for by hand: after any change to
-   a room, a door or a rule, `furnish <place> --rooms A --only move` finds and moves what is in the wrong. What it says has no free place wants another wall in its list.
+   - 0.91 m of free floor, and a way to it, before each bed, seat, chest and work place, and nothing in the way to a door or a spot of the brief;
+   - at least half of the floor the brief counts. **The rest is the command's**: a list short of square metres or of metres of wall alone is made up by it, with what
+     that trade and that kind of house have more of, on wall it finds free;
+   - in `without`, a kind the room truly does without, with its reason. No room is bare by its use: a pit, a hold, a cellar and a cave have Skyrim's figures too;
+   - in `left_free`, what nothing may hide (a sluice's grate, an altar, a founder's chair);
+   - no more small things than the count, since too many read as litter and cost draws, and no two rooms with the same list.
+
+   *Ask* where a thing would stand, never guess: `--spot "<piece>"` for one thing, `--spot free` for all the floor and wall still free.
+
+   *Cure* what `lists` refuses, all of it, in every room, before the command is given again: a word nothing answers to, a thing nobody could come to, a
+   kind that is missing, a list hardly begun, a near copy. A list you have not touched is not read again. **The command writes in the lists**, and says which:
+   read one of those again before you change it.
+4. **Placed in one run** (`place`, `move`). The run finds each thing's place in the room's free space from the real triangles, by the relation its row says,
+   sets out its goods, proves the ways and writes the rooms that are clear, never one emptier than it stands.
+
+   *What it does by itself*: a room short of an amount, or without a thing that `must` stand because one that need not is in its place, is put right and placed once
+   more; what shuts a bed or a seat off from the way in is left out, or steps aside where it must stand; a chest nobody can open, a bed with no side to
+   get in by, a thing in a doorway or cut into another goes to the nearest free place with all that lies on it and the seats drawn up to it. So `must` is for the bed, the
+   work place and what the player is given, and for nothing else.
+
+   *What is yours* is only a room `to mend`: `--why` gives every reason and `--spot free` the places left; give what found no place another wall, change every row told
+   of at once and no other, and give the command again. A third placing of a room means its list asks for more by name than it can hold: what its people can do
+   without comes off. The same refusal in a second room is the tool's fault, cured in `tools/places/placing` with a test and proved in another room (agent
+   `placing-tool`), never written round.
+
+   After any later change to a room, a door or a rule, `furnish <place> --rooms A --only move` finds and moves what is in the wrong; it is never looked for by hand.
 5. **What follows** (`follow`): stock rows for each chest and loose thing, lamps to Skyrim's number, what would fall or hangs on nothing taken up (what a record or the stock speaks of is told, never taken), shelves with
    nothing on them, beds over a flame, a new bed given to whoever slept in one that is gone, things under water, the programme's gifts, and anything through a wall of its room
-   (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A thing moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row.
+   (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A row of the run's moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row in the list. What a hand *set* in the room stands ([what gives way](references/what-the-run-settles.md)).
 6. **The count** (`count`) measures the rooms again and states the place's `furnishing`: the share of its rooms at nine tenths of Skyrim's middle. A room under
    it is told what to add. A room at it is finished and is left alone.
 7. **The streets and spaces** (`ground`, `streets`, `view`): one list for the whole place, one run, one measure
@@ -176,4 +175,26 @@ marked by its letters alone, so the word rule (`tools/places/assets/catalogue.py
 mended, and no seller's list is cut for it. For a thing with no word, read the catalogue
 ([the plan](../../../docs/design/room-programme.md)) and add its word for every place at once. A loose thing nobody holds stands as
 the nearest held one. A fixed thing nobody holds, or that looks plainly wrong as held, is made new where it sets the place's character, with one line saying
-what was tried; it is never built out of other pieces (chairs bled through a wall for a shelf, small rocks heaped for a stair).
+what was tried; it is never built out of other pieces.
+
+**A patterned piece** (a rug, a hanging, a banner) is first seen flat on and large, each of its makes for itself, and its pattern read: one that shows a sign
+of our own world (a hooked cross, a flag, lettering) gets its row in `newworld/places/barred_pieces.jsonl` with the clean piece that stands in for it, and the draft check refuses it everywhere.
+
+**A Nordic verdict is given once, by model.** Look at one piece of each doubtful model, close to and at eye level, and write what was
+seen as one row of `newworld/places/nordic_review.jsonl` (`base`, `edid`, `model`, `verdict` `nordic` or `neutral`, `why`). It holds for
+every piece of that model in every place: the draft check, a copied room and the build's `nordic` check all follow it, over what the
+model's folder or name suggests. So read the file first, never judge the same model again piece by piece, and never give two pieces of it
+two verdicts. A base with a texture swap of its own is another look: it gets its own row, with `"swap": true`.
+
+**Beds.** No bed of the marsh wears fur, in a room of ours or a carried one: each is a bed without fur of the household's wealth band (`place-people`) and of the size asked. Ours are the held frames with their pelt cover repainted in held plain cloth, or cut away to the straw
+mattress (`own_bases.BEDS`). Vary the cloth from house to house so a town's beds are not all one colour. Following the
+soft-goods ladder (`docs/design/room-goods.md`), village, raft and Root-Folk households take the undyed covers (the mat
+cloth and natural burlap). Town households take dyed covers: green and blue, with burgundy for the upper bands and
+for houses that trade with the Empire.
+
+| Household | Single | Double |
+|---|---|---|
+| Rich (a council house, a Xanmeer, a rich trader) | Xanmeer stone bed in burgundy, green or blue (`ArgoniaOwn.esp:000A40` to `000A42`) | Xanmeer double (`000A44` to `000A46`) |
+| Middle (a stilt house, a craftsman, a guard post) | the rustic log bed in mat cloth, natural or green (`000A50` to `000A52`); King of the Murkmire's plank bed in natural, burgundy or blue (`000A48` to `000A4A`) | rustic double (`000A54` to `000A56`); plank double (`000A4C` to `000A4E`) |
+| Poor (a fisher's hut, a camp, a servant) | the Ashlander cloth sleeping mat (`CampNewZainab.esp:000036`); the hammock: Journey to Baan Malur's hammock static (`SOMRHammockLegs`, or `SOMRHammock` hung between posts) with `ArgoniaHammockBed` (`000A10`) at its origin; a bare frame, straw mattress and pillow (rustic `000A53`, plank `000A4B`) | bare rustic double (`000A57`), bare plank double (`000A4F`) |
+| Dunmer (a Dunmer household of any band) | Solstheim's Dunmer bed (`SolstheimExpand.esp:07AD0B`) | Solstheim's Dunmer double (`SolstheimExpand.esp:047957`) |

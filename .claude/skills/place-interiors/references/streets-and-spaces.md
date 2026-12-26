@@ -30,23 +30,28 @@ door and, in some, a light. Nothing stands on the way from the porch's mouth to 
 The list is `newworld/places/<place>/outdoors.json`; Gideon's is the model. No row holds a position. The command writes, places, measures and stocks (`ground`, `streets`, `view`), and stops where a
 row is owed.
 
-1. **A row for all of the ground that is short.** `python -m tools.places.placing bare <place>` first: a place dressed by its builder may pass as it stands and is then finished, and
-   in one that is part dressed only the spaces under the figure get a row. A row's name (`space`) is its own: a run takes up what an earlier run of that same name placed, so
-   it is never the name of a layout or a builder's space whose things are to stay (what the stock, the people or a promise speak of stays whatever its name). `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
-   trades on it; the kit's zones, or the spaces of `yards.json`, are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
-   A road through open country says `"country": true` with its `street` and
-   `between`: the land that falls away from its kerb, all a traveller sees there, is planted by its growth's `trees` and `bank` (groups of plants to each 100 m2), never the road itself or a walk.
-   No ground is bare by its use: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
+1. **A row for all of the ground that is short.** The run says all ground no row holds.
+   - *What is short*: `python -m tools.places.placing bare <place>`. A place its builder dressed may pass as it stands and is then finished; in one part dressed only the
+     spaces under the figure get a row.
+   - *Which ground*: a space's row says its `zones` (the kit's, or the spaces of `yards.json`); a length of street its `street` and `between` (metres along it), as
+     `python -m tools.places.placing stretches <place>` prints them with their area, zones, homes and trades.
+   - *Its name* (`space`) is its own. A run takes up what an earlier run of that name placed, so it is never the name of a layout or a builder's space whose things
+     are to stay; what the stock, the people or a promise speak of stays whatever its name.
+   - *A road through open country* says `"country": true` with its `street` and `between`: the land that falls away from its kerb is planted by its growth's
+     `trees` and `bank` (groups of plants to each 100 m2), never the road itself or a walk.
+   - *No ground is bare by its use*: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
 2. **`why`**, from [how Skyrim's streets are dressed](skyrims-streets.md) and its people: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
 3. **`defaults`**: the `palette` (the city's own pieces by word, `tools/places/placing/palettes_outdoors.json`), `"fronts": true` and the `growth`.
 4. **`growth` fills the view.** Most of the dressing seen in a Skyrim street is plants: trees in courts and at a pavement's edge, creepers on blank walls and piers, ferns
-   at a wall's foot. It is said for the whole place and changed in a row where a space differs: `climb` (share of blank wall
-   grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is; ground where nothing climbs or nothing
-   grows at a wall's foot says 0 and the reason). Its kinds are the
-   region's own in the palette, with sizes that suit a street. The run never grows one on a road, a path or any walk, a way in from the road among them, nor across a window or a lamp, near a door (a tree twice as far off as a fern),
-   under a roof, or on a bed under water. A tree in a paved court stands in a kerbed bed of earth, laid with it; none stands in a country road's own stones; a creeper hangs from a ledge, an eave or
-   its wall's end, never from blank wall. `python -m tools.places.placing rooted <place>` reads what grows already for both, and with `--cure <ops.json>` writes the strokes. A burial ground is planted at its
-   graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
+   at a wall's foot. It is said for the whole place, and again in a row where a space differs:
+   - `climb` (share of blank wall grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is);
+     ground where nothing climbs or grows says 0 and the reason;
+   - its kinds are the region's own in the palette, in sizes that suit a street;
+   - *where the run grows none*: on a road, a path or any walk, the way in from the road among them; across a window or a lamp; near a door (a tree twice as far off as a
+     fern); under a roof; on a bed under water;
+   - *what each grows from*: a tree in a paved court has a kerbed bed of earth, laid with it, and none stands in a country road's own stones; a creeper hangs from a ledge, an eave or its wall's end,
+     never from blank wall. `python -m tools.places.placing rooted <place>` reads what grows already for both, and `--cure <ops.json>` writes the strokes;
+   - a burial ground is planted at its graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
 5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
    a bench, the watch's fire buckets, a clerk's rolls beside his bread. Prefer what a trade leaves standing (a stall frame, a cart, goods stacked under an arcade)
    to pots, which are too small to fill a street. Where a space's people have no set of their own, write one there: the thing they work at, then two or three small

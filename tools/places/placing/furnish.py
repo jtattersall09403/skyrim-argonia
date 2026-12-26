@@ -979,6 +979,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     from . import compose, density, fuller, gives, household, kept, run, scene, shelving
     from . import walls as walls_
     from . import table as shapes
+    from .enough import short as short_of
     from .space import Space
     t0 = time.time()
     parts, last = {}, [t0, time.process_time()]
@@ -1133,7 +1134,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     thin = [w for w in thin if "floor covered" in w or "walls used" in w]
     # the last backstop: what nothing solid bears is left out, each said; a room thinner than its kind for it is not done
     odd += [f"{i}: {w}" for i, w in (full.get("fell") or {}).items() if i not in back]
-    if (under or thin) and len(full.get("fell") or {}) > max(2, FELL * sum(r["result"] == "PLACED" and "~" in r["id"] for r in full["things"])):
+    if much and short_of(much, theirs) and len(full.get("fell") or {}) > max(2, FELL * sum(r["result"] == "PLACED" and "~" in r["id"] for r in full["things"])):
         must += ["what fell"]
         odd.append(f"RED: {len(full['fell'])} things nothing solid bears left the room thinner than its kind")
     got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", under=under, thin=thin, like=theirs, much=much, added=sum(bool(r.get("more")) and by.get(r["id"], {}).get("result") == "PLACED" for r in rows), back=back, stops=must, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],

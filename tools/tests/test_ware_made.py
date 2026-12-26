@@ -1,5 +1,7 @@
 """What a city's own session made for its rooms, taken in as things people use (tools/places/ware/made.py)."""
 import json
+from pathlib import Path
+from types import SimpleNamespace
 
 from tools.navmesh import nif_bounds
 from tools.places import own_bases
@@ -31,6 +33,29 @@ def test_a_made_bed_is_marked_and_gets_a_base_that_copies_the_games_bed(tmp_path
     assert row["sig"] == "FURN" and row["copy"] == "Skyrim.esm:030091" and "did not come" in lost["stone bed"]
     was = f.read_bytes()
     assert was.endswith(b"MarkerNode") and made.take_in(pieces, tmp_path, statics)[0] == key and f.read_bytes() == was      # marked once
+
+
+def test_a_rack_is_made_solid_at_its_boards_once_for_each_model(tmp_path):
+    """Jars fell ten centimetres through a rack whose solids were slabs at other heights than its drawn boards."""
+    folder = tmp_path / "argonia-town/meshes/Argonia/Town"
+    folder.mkdir(parents=True)
+    rack, tray = folder / "Rack.nif", folder / "Tray.nif"
+    rack.write_bytes(b"slabs")
+    tray.write_bytes(b"tray")
+    asked = []
+
+    def run(cmd, **_k):
+        out, names = Path(cmd[3]), cmd[4:]
+        asked.append(names)
+        out.mkdir()
+        if "Rack" in names:
+            (out / "Rack.nif").write_bytes(b"boards")
+        return SimpleNamespace(returncode=int("Tray" in names), stdout="Tray: STILL: 2 of 9 spots\n" if "Tray" in names else "", stderr="")
+    assert made.bear([rack, tray], tmp_path / "kit", run) == {"Tray": "2 of 9 spots"} and rack.read_bytes() == b"boards"
+    assert made.bear([rack], tmp_path / "kit", run) == {} and asked == [["Rack", "Tray"]]         # read once
+    rack.write_bytes(b"changed")
+    made.bear([rack], tmp_path / "kit", run)
+    assert asked[1:] == [["Rack"]] and [f.name for f in (tmp_path / "argonia-town").iterdir() if f.is_dir()] == ["meshes"]
 
 
 def test_a_bed_in_a_berth_stands_as_near_its_box_as_the_real_walls_let_it():

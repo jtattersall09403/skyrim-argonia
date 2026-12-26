@@ -7,7 +7,7 @@ The command and its lists ([place-interiors](../SKILL.md)) keep these rules by t
 single thing (`place-look`, Placing a thing: the hand says what and roughly where, the verb finds the free pose from the real triangles, or refuses). What the baseline
 carried from the source (its collision boxes) stays as it came.
 
-Whose use of a piece is followed, where more than one mod uses it: `place-adapt` (First: the swap pass).
+Whose use of a piece is followed, where more than one mod uses it: `place-adapt` (Whose use of a piece is followed).
 
 A trader's stall or counter is dressed with the trader's own goods (`place-stock`, Goods on show), never with the
 source's display pieces.

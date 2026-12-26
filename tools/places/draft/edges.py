@@ -1,4 +1,4 @@
-"""A place's street edges and door aprons dressed as Skyrim's are (docs/design/road-edges.md): `draft check` step 14c.
+"""A place's street edges and doors dressed as Skyrim's are (docs/design/road-edges.md): `draft check` step 14c.
 
     python3 -m tools.places.draft.edges [place_id ...]               # each place's findings, one line per place
     python3 -m tools.places.draft.edges --baseline [place_id ...]    # write them as owed (edges_owed.jsonl)
@@ -11,8 +11,9 @@ their rows.
   a building's wall, a world plant the place keeps) at least every BARE_MAX_M. Skyrim's village and town streets carry
   3 to 40 pieces and 3 or more shrubs per 100 m of each side within 4 m; a 30 m side with nothing is a hard edge.
   Where the band lies on another path (a junction, a square's mouth) it is not an edge.
-- An undressed door apron: within APRON_M of an outside door stand APRON_MIN or more placed pieces (not plants, not
-  the building itself). Skyrim's village doors have 1 to 2 small clutter, a barrel or two and a wood pile within 6 m.
+- Bare doors: of a place's outside doors, at least DRESSED have a placed piece (not a plant, not the building itself) within
+  APRON_M. Skyrim leaves six in ten with nothing within 5 m, in its cities (96 of 163) and its villages (85 of 145) alike
+  (placing/markets.py, `fronts` and `yards`), so no single door is ever at fault.
   A light kit draws the jars, crates and benches of a 30 m square as one model (its section `<Place>/dressing`): each
   thing in it counts where its own triangles stand (`joined_things`), never the model once at its origin.
 Nothing counted stands on the walking surface: a thing on the street is the streets check's fault, never dressing.
@@ -32,7 +33,8 @@ STEP_M = 2.0
 NEAR_M = 2.5                 # a thing this near a side's sample point (2 m past the edge) dresses it
 BUILDING_NEAR_M = 8.0        # a building's wall: its centre this near
 APRON_M = 6.0
-APRON_MIN = 2
+DRESSED = 0.4                # the share of Skyrim's outside doors with a thing by them
+FEW = 5                      # doors: under this a share says nothing
 LEVEL = 280.0                # a thing of a joined model a storey over or under the door's sill (4 m) dresses another floor
 EDGE_STYLES = {"street", "path", "dirt", "track"}
 SKIP_KINDS = {"walkway", "boardwalk"}
@@ -117,7 +119,7 @@ def bare_edges(paths: list[dict], things: np.ndarray, buildings: np.ndarray) -> 
     return out
 
 
-def undressed_aprons(refs: list[dict], paths: list[dict]) -> list[str]:
+def bare_doors(refs: list[dict], paths: list[dict]) -> list[str]:
     doors = [r for r in refs if r.get("kind") == "door" and (r.get("door") or {}).get("to_space") not in (None, "exterior")]
     # a brazier a kit built beside its door is part of the building's model: its flame, a row of its own, says it stands there
     pieces = [r for r in refs if (r.get("kind") in APRON_KINDS or r.get("kind") == "other" and (r.get("kit") or {}).get("fire")) and r.get("pos")]
@@ -129,10 +131,12 @@ def undressed_aprons(refs: list[dict], paths: list[dict]) -> list[str]:
         k = (np.hypot(*(P - at).T) <= APRON_M * UPM) & ~(np.abs(Z - d["pos"][2]) >= LEVEL) if len(P) else np.zeros(0, bool)
         idx = np.flatnonzero(k)
         on = idx[_past_edge(P[idx], _segs(paths)) > 0] if len(idx) and paths else idx
-        if len(on) < APRON_MIN:
-            out.append(f"door {d['id']}: an undressed apron, {len(on)} piece(s) within {APRON_M:.0f} m of the door "
-                       f"(Skyrim: {APRON_MIN} to 4: clutter, a barrel or crate, a wood pile, a bench or a lamp beside it)")
-    return out
+        if not len(on):
+            out.append(d["id"])
+    if len(doors) < FEW or len(doors) - len(out) >= DRESSED * len(doors):
+        return []
+    return [f"doors: {len(out)} of {len(doors)} have nothing within {APRON_M:.0f} m (Skyrim: a thing by {DRESSED:.0%} of them): a row of the "
+            f"place's outdoors.json with `fronts` dresses what its trades leave there; bare: {', '.join(out[:8])}"]
 
 
 def parts(T: np.ndarray, gap: float = 20.0) -> np.ndarray:
@@ -185,7 +189,7 @@ def faults(refs: list[dict], paths: list[dict], world: list[dict] = (), cleared:
             if len(things) else things
     builds = [r["pos"][:2] for r in refs if r.get("kind") == "building" and r.get("pos")]
     return bare_edges(paths, things, np.asarray(builds, float).reshape(-1, 2)) + \
-        undressed_aprons([r for r in refs if not str((r.get("kit") or {}).get("section", "")).endswith("/dressing")]
+        bare_doors([r for r in refs if not str((r.get("kit") or {}).get("section", "")).endswith("/dressing")]
                          + joined_things(refs), ground)
 
 
@@ -193,11 +197,11 @@ OWED = "edges_owed.jsonl"   # a place's findings owed when the row came in (--ba
 
 
 def key_of(fault: str) -> str:
-    """A finding's stable key: the path and its side, or the door (its length and spot move as the place changes)."""
+    """A finding's stable key: the path and its side, or the doors (its length and spot move as the place changes)."""
     w = fault.split()
     if fault.startswith("path ") and " on its " in fault:
         return f"edge {w[1]} {fault.split(' on its ')[1].split(',')[0]}"
-    return f"apron {w[1].rstrip(':')}" if fault.startswith("door ") else fault
+    return "doors" if fault.startswith("doors: ") else fault
 
 
 def owed(pdir: Path) -> set[str]:
@@ -251,7 +255,7 @@ def main(argv=None) -> int:
             continue
         f = place_faults(pid)
         print(json.dumps({"place": pid, "bare_edges": sum("bare hard edge" in x for x in f),
-                          "undressed_aprons": sum("undressed apron" in x for x in f), "faults": f}))
+                          "bare_doors": sum(x.startswith("doors: ") for x in f), "faults": f}))
     return 0
 
 

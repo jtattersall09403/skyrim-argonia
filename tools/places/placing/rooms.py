@@ -259,7 +259,8 @@ def made_for(src: Path, names: list) -> None:
         return
     table = kit_put(src / names[0]).table()["pieces"]
     used = {r.get("piece") for n in names for r in json.loads((src / n / "furnish.json").read_text())["things"]}
-    made.take_in({w: table[w] for w in used if w in table and made.of(table[w]["form"])})
+    root = next((q for q in src.resolve().parents if (q / made.CURE).exists()), None)
+    made.take_in({w: table[w] for w in used if w in table and made.of(table[w]["form"])}, kit=root)
 
 
 PART = 1000         # strokes' rows in one save: the repository takes no file over 1 MB

@@ -111,3 +111,14 @@ def test_a_list_nobody_touched_is_told_again_and_not_read_again(tmp_path):
     (tmp_path / "B/furnish.json").write_text('{"things": []}')
     assert [check_words._key(tmp_path / n, "town") for n in ("A", "B")][0] == was[0]
     assert check_words._key(tmp_path / "B", "town") != was[1]
+
+
+def test_a_list_with_its_rooms_own_things_is_not_sent_back_for_amounts_alone():
+    """A smithy's list was written fourteen times for metres of wall its forge, bins and windows left no plain place for."""
+    pieces = {"bed": dict(kind="bed", size=[1.0, 2.0]), "chest": dict(kind="container", size=[1.0, 0.6]), "table": dict(kind="table", size=[1.5, 1.0], tops=True)}
+    said = {k: "elsewhere" for k in enough.wanted("home", 30.0, {}, {}) if k not in ("bed", "chest", "table")}
+    half = 0.6 * enough.counts("home", 30.0, 22.0)["covered"]
+    row = lambda i, p: dict(id=i, piece=p, put={"middle": "x"})  # noqa: E731
+    his = dict(kind="home", without=said, things=[row("a", "bed"), row("b", "chest"), *(row(f"t{n}", "table") for n in range(max(1, round((half - 2.6) / 1.5) + 1)))])
+    assert enough.lacks("home", 30.0, 22.0, {}, his, pieces) and enough.amounts_only("home", 30.0, 22.0, {}, his, pieces)
+    assert not enough.amounts_only("home", 30.0, 22.0, {}, dict(his, things=his["things"][1:2]), pieces)        # hardly begun: its author's to write

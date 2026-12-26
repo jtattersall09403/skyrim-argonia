@@ -52,7 +52,7 @@ walls `StoneWall01/02` and ends. Tropical Skyrim replaces none of these (only tr
 |---|---|---|
 | door to the street edge, p25/p50/p75 | 0.3-0.8 / 0.4-3.3 / 0.8-6.1 m (Morthal on boardwalks 12 m) | 1.3-10.5 / 10.7-19.4 / 21 m |
 | trodden ground within 3.5 m of a door, median | 1.0 (the street runs to the step) | 0-1.0 |
-| per door within 6 m | barrels 0.2-1.7, clutter 0.8-2.0, wood piles 0.4-1.4, boardwalk 0.75-1.0, lamps 0.25-0.6, benches 0.2-0.5, a shrub 0.4-0.8 | clutter 1.0-2.8, shrubs 0.8-1.6, barrels 0.2-1.0, lamps 0.5-0.7 |
+| per door within 6 m, the mean (six doors in ten have nothing within 5 m: 96 of 163 in cities, 85 of 145 in villages) | barrels 0.2-1.7, clutter 0.8-2.0, wood piles 0.4-1.4, boardwalk 0.75-1.0, lamps 0.25-0.6, benches 0.2-0.5, a shrub 0.4-0.8 | clutter 1.0-2.8, shrubs 0.8-1.6, barrels 0.2-1.0, lamps 0.5-0.7 |
 | ours | door front cleared 2.7 m; no apron rule, no wall dressing rule | |
 
 ## (e) Joins and bridges' ends (Tamriel, per piece)
@@ -69,7 +69,7 @@ walls `StoneWall01/02` and ends. Tropical Skyrim replaces none of these (only tr
 | hand-over of a street's texture | one vertex (1.8 m) | 6.8-8.6 m ramp | village and town paths: 1.8 m; world roads keep their ramp but grass-bearing ground reaches its background by 4 m past the edge |
 | shrubs at the edge | densest at 0-2 m | a quarter of background | understorey not cleared beyond the surface; verge enriched |
 | trees | from 0.5 m in villages, p5 2.3 m wild | none within 4 m, thin to 12 m from spine | canopy skirt to the surface edge + 2.3 m, ramp to + 4 m |
-| door | stands on the street's trodden ground, 1-2 clutter, a barrel or wood pile within 6 m | cleared 2.7 m, bare | apron: trodden paint to the step; 2+ held pieces within 6 m |
+| door | stands on the street's trodden ground, 1-2 clutter, a barrel or wood pile within 6 m | cleared 2.7 m, bare | trodden paint to the step; four doors in ten have a thing by them (place-interiors, How Skyrim's streets and yards are dressed) |
 
 ## The cure as built
 
@@ -78,4 +78,4 @@ walls `StoneWall01/02` and ends. Tropical Skyrim replaces none of these (only tr
 | world roads' verge | small plants x2 within 3 m of the surface edge; shrubs under the open ground's canopy to the edge; trees from 2.5 m, whole at 4 m (the landcover's 8 m skirt undone in the placer; the ground stays as it is) | `tools/newworld/place/place.py` (VERGE_M, VERGE_BOOST, TREE_VERGE) |
 | world roads' paint and dressing | unchanged: the ramp is Skyrim's wild road's, the rock piles, boulders, cairns, fences and signposts already Skyrim's per km | `roadpaint.py`, `place.py` DRESS, `signposts.py` |
 | a place's street, lane, path or track | the `lane` ramp, gone 2.6 m past the edge (a place's `road` keeps the world's); a quadrant it reaches by its whole weight never keeps a grassy base | `tools/places/lanes.py`, `build.py`, studio `path_paint.js` |
-| a place's edges and aprons | by hand, to the table in `place-streets`; `draft check` 14c fails a 30 m bare side or a door with fewer than 2 pieces within 6 m | `tools/places/draft/edges.py` |
+| a place's edges and aprons | by hand, to the table in `place-streets`; `draft check` 14c fails a 30 m bare side, and a place where fewer than four doors in ten have a piece within 6 m | `tools/places/draft/edges.py` |

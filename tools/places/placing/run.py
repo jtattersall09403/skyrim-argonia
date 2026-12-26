@@ -404,6 +404,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
             for r in rows:
                 if r["id"] == i:
                     r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", w).to_json()])
+        go_with(rows)
         up = {r["id"] for r in rows if r["result"] == PLACED}
         fell = borne.falling({k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}, stand)
         for r in rows:
@@ -510,6 +511,15 @@ def _standing(place: str, room: str, session, without) -> list:
     """The rows of the room, or of the open ground, that stay when this run's own earlier ones go."""
     gone = {str(i).split(".")[-1] for i in without}
     return [r for r in _rows(place, room, session) if r["id"].split(".")[-1] not in gone]
+
+
+def go_with(rows: list) -> None:
+    """What lay on a thing the run left out goes with it: it did not fall, and nothing of it is told."""
+    from .result import PLACED, no
+    by = {r["id"]: r for r in rows}
+    for r in rows:
+        if r["result"] == PLACED and (under := by.get(r.get("on"))) is not None and under["result"] != PLACED:
+            r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", f"{under['id']}, which it lay on, was left out").to_json()])
 
 
 def _old(place: str, room: str, session, ids: set, owner: str, replaces=()) -> list:

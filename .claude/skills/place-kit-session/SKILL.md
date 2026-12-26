@@ -132,6 +132,10 @@ back to the kit). No picture of a game's piece goes into the kit repository.
     that ends in points;
   - a hole, looked for above all behind a cut-out sheet (fallen plaster, lattice, leaves), which hides nothing of the wall it lies on;
   - a door's leaf with its own house's wall in front of it, looked for from the step before each door.
+- **A shelf that is drawn and not solid** (`python -m tools.places.placing borne <place>` finds the goods that fall): the goods stay and the piece is made solid there.
+  `python -m tools.places.kit_baked spots <place> <points.json>` lists the spots by model; the kit's `kits/core/lite/goods_solids.py <meshes> <folder> --at
+  <points.json>` writes those models with boards at them, their drawn faces untouched, never a door's leaf; `kit_intake swap <folder>` sets them in with the rooms' new solids; `placing
+  borne <place> --settle` lays small drops down. The kit's own writer does it for each shelf, tray and niche of a new city as it writes it.
 - **Past its own kit, the same day.** The fault is looked for and cured wherever else it can occur: the other kits of the register and
   the shared code (`kits/core` in the kit repository, our intake and street cut). Its principle is written into the skill that owns the
   step that made it.

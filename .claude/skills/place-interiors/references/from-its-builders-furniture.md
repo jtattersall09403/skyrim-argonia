@@ -16,12 +16,10 @@ front, tops, seats and beds) and `kits/core/furnish/held.json` (every loose thin
 The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
 there, and the run lays those first. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
-A rug, a hanging, a banner or any other patterned piece is first seen flat on and large, each of its makes for itself, and its pattern read: one that shows a sign
-of our own world (a hooked cross, a flag, lettering) gets its row in `newworld/places/barred_pieces.jsonl` with the clean piece that stands in for it, and the draft check refuses it everywhere.
 
 **Writing it.**
 
-- Write to the brief's counts, which are a tenth over Skyrim's middle, since a piece or two of any list finds no place. Its lights and its fire come
+- The brief's counts are a tenth over Skyrim's middle, since a piece or two of any list finds no place. The room's lights and its fire come
   by their own steps and are not in the count. The pot of an open fire is written, on its `pot frame` at that fire (`place-light`, What cooks).
 - Look at the room as you write: in the kit's checkout `python kits/core/furnish/check.py <room folder> --plan <plan.png>` poses every row, draws the plan with the
   floor that is left free, and says what meets what (seconds for a home, a minute or more for a hall). Cure in the list what it finds no wall or floor for, what is placed by such a

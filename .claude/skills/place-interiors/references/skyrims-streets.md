@@ -18,7 +18,8 @@ outdoor thing of its five walled cities and 24 small places. The amounts are the
 | fish | more fish on a drying rack, a stall |
 | bench | alone, as a rule |
 
-**At a door** things stand against the wall to its side, never before it; nearly six doors in ten of its cities have nothing within 5 m (96 of 163, `newworld/sources/life/skyrim_fronts.json`).
+**At a door** things stand against the wall to its side, never before it; six doors in ten have nothing within 5 m, in its cities (96 of 163, `newworld/sources/life/skyrim_fronts.json`)
+and its villages (85 of 145) alike. So a place of ours has a thing by four of its doors in ten or more, those of its trades first, and no door is owed one: `draft check` (14c) asks it of the place's doors together.
 
 | Building | Outside it |
 |---|---|

@@ -102,11 +102,12 @@ def unusable(folder: Path, record: dict, his: dict, put) -> list:
 
 def _key(folder: Path, place: str) -> str:
     """All a room's reading follows from: its own three files, the kit's table and code, ours, and who lives there."""
+    from . import known
     kit = next((p / "kits/core/furnish" for p in folder.resolve().parents if (p / "kits/core/furnish/put.py").exists()), None)
     root = HERE.parents[2] / "newworld"
     said = [folder / n for n in ("furnish.json", "room.json", "solids.json")] + [root / "places" / place / "people.jsonl", root / "sources/programmes" / f"{place}.json"]
     said += [*sorted(kit.glob("*.py")), *sorted(kit.glob("*.json")), *sorted((kit / "made").glob("*.json"))] if kit else []
-    h = hashlib.sha1()
+    h = hashlib.sha1(json.dumps(known.of(place, folder.name), sort_keys=True).encode())
     for f in [*said, *sorted(HERE.glob("*.py")), *(HERE / n for n in ("goods.json", "story.json", "words.json", "words_dressing.json"))]:
         h.update(f.read_bytes() if f.exists() else b"-")
         h.update(b"\0")
@@ -114,7 +115,7 @@ def _key(folder: Path, place: str) -> str:
 
 
 def main(argv: list) -> int:
-    from . import compose, furnish, household
+    from . import compose, furnish, household, known
     from . import table as shapes
     if not argv or "--from" not in argv:
         print(__doc__)
@@ -132,6 +133,7 @@ def main(argv: list) -> int:
             continue
         put = furnish.kit_put(src / n)
         his, record = (json.loads((src / n / f).read_text()) for f in ("furnish.json", "room.json"))
+        record = known.record(place, n, record)
         pieces = {**{w: dict(p, tops=p.get("tops", True)) for w, p in shapes.words().items()}, **put.table()["pieces"]}
         try:
             house = household.describe(place, n, record)

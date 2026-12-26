@@ -5,8 +5,12 @@ rooms use; done once for each model and again only when the model or its row cha
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 CHEST = dict(sig="CONT", copy="Skyrim.esm:09AF19", name="Chest")       # as our own chests (pieces.py)
@@ -31,7 +35,45 @@ def model_of(row: dict, folder: Path) -> Path | None:
     return next((folder / f"{n}.nif" for n in names if (folder / f"{n}.nif").exists()), None)
 
 
-def take_in(pieces: dict, derived: Path | None = None, statics: Path | None = None) -> tuple[dict, dict]:
+CURE = "kits/core/lite/goods_solids.py"
+NIFLY = Path.home() / ".argonia/tools/nifly"
+
+
+def bear(files: list, kit: Path, run=subprocess.run) -> dict:
+    """{model: what still drops its goods}. Each of these models that goods are laid on is solid at its drawn boards, by the kit's own cure (goods_solids):
+    a rack solid only as slabs at other heights let its jars fall ten centimetres. A model is read once, and again when its bytes change."""
+    lost: dict = {}
+    for folder in {f.parent for f in files}:
+        kept = folder.parents[2] / "bears.json"
+        was = json.loads(kept.read_text()) if kept.exists() else {}
+        sha = lambda f: hashlib.sha1(f.read_bytes()).hexdigest()[:16]  # noqa: E731
+        todo = [f for f in files if f.parent == folder and was.get(f.stem) != sha(f)]
+        if not todo:
+            continue
+        if not (kit / "work/scratch/nifly").exists() and NIFLY.exists():
+            (kit / "work/scratch").mkdir(parents=True, exist_ok=True)
+            (kit / "work/scratch/nifly").symlink_to(NIFLY)
+        out = folder.parents[2] / f"bears.{os.getpid()}"
+        p = run([sys.executable, str(kit / CURE), str(folder), str(out), *(f.stem for f in todo)], capture_output=True, text=True)
+        still = {w.split(":")[0]: w.split("STILL: ")[1] for w in p.stdout.splitlines() if "STILL: " in w}
+        if p.returncode and not still:
+            raise SystemExit(f"{CURE}: {(p.stderr or p.stdout).strip().splitlines()[-1]}")
+        for f in todo:
+            if (out / f.name).exists():
+                (out / f.name).replace(f)
+            if f.stem in still:
+                lost[f.stem] = still[f.stem]
+            else:
+                was[f.stem] = sha(f)
+        for q in out.glob("*") if out.exists() else ():      # a model whose name begins as one asked for does
+            q.unlink()
+        if out.exists():
+            out.rmdir()
+        kept.write_text(json.dumps(was))
+    return lost
+
+
+def take_in(pieces: dict, derived: Path | None = None, statics: Path | None = None, kit: Path | None = None) -> tuple[dict, dict]:
     """({word: the key of its base}, {word: why it cannot stand}) for the made rows among these pieces of the table."""
     from tools.navmesh.nif_bounds import bounds
     from tools.places import draft_bundle, kit_intake, own_bases
@@ -60,6 +102,10 @@ def take_in(pieces: dict, derived: Path | None = None, statics: Path | None = No
         want[w] = (whose[0], f.stem)
         bases.setdefault(whose[0], {})[f.stem] = {"sig": "STAT", "model": f"Argonia\\{whose[0].title()}\\{f.name}",
                                                   "obnd": [*map(math.floor, b["lo"]), *map(math.ceil, b["hi"])], **{k: use[k] for k in ("sig", "copy", "name") if k in use}}
+    if kit and (kit / CURE).exists():
+        carry = [_files(derived, want[w][0]) / f"{want[w][1]}.nif" for w in want if pieces[w].get("tops")]
+        for n, why in bear(sorted(set(carry)), kit).items():
+            print(f"{n}: goods laid on it would fall: {why}; its maker gives it solids of its own")
     for city, rows in bases.items():
         rows = {k: {**r, **kit_intake.opens({**r, "kit": k})} for k, r in rows.items()}
         have = {v["kit"]: v for v in kit_intake.load(statics).values() if v["namespace"] == city}

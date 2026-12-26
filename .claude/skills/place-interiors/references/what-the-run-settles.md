@@ -4,10 +4,7 @@ For every room and space the command places, whatever its list was written from 
 composes a wall, and what its words mean.
 
 **A room is placed once for what it is laid by**: its builder's three files, what it gives, its shell, who lives there, the pieces it asks for, what else stands
-in it, and the placing code. Every other room is passed over in a tenth of a second and its last result said again, `--again` or not, so the same line is run each
-time over the whole city: a trial is the line without `--write`, the same line with `--write` puts what the trial placed into the place files and places nothing twice, and a run
-that was stopped is run again from its start. `--keep` passes over a change of the placing code alone, and rooms are taken again by name with
-`placing rooms <place> --from <folder> --rooms A,B --again --write "<why>"`.
+in it, and the placing code. The command passes over every other room in a tenth of a second, and one that was stopped takes up where it was.
 
 **What the run settles, so nobody writes it:**
 
@@ -37,12 +34,8 @@ that was stopped is run again from its start. `--keep` passes over a change of t
   nothing is laid along them;
 - whose room it is: up to three of its owner's signature things on the tops nearest the door
   (`newworld/sources/art/whose-rooms.json`, the row's `whose`);
-- how a thing is held, by how it was made to be used. A piece modelled hanging goes only on what it hangs from: a
-  lantern, herbs, a basket or a net from the beam or the roof, on a cord where that is high; a cooking pot over its
-  fire from the frames of `hung.json`, by `place-light`'s rule (A camp fire). Where a room has nothing to hang it from it is not placed, and
-  its row says so. The candle lantern alone may also stand on a table or the floor, as it does in most of Skyrim's rooms.
-  `python -m tools.places.placing hangs <place>` reads a place's rooms, a copied one with all its source left standing, for
-  any that is not held (a loop put over a pole is);
+- how a thing is held, by the rule of [setting things](setting-things.md) (3): where a room has nothing to hang a hanging piece from it is not placed, and its row
+  says so. `python -m tools.places.placing hangs <place>` reads a place's rooms, a copied one with all its source left standing, for any that is not held;
 - what is round a selling counter out of doors: things hung from its frame and stock at its back and ends, by what it
   sells (`goods.json`, `stalls`), added to what its builder wrote till there is as much as round Skyrim's own stocked
   stalls (`newworld/sources/life/skyrim_markets.json`). A stepped stand is filled board by board, and a drying frame has
@@ -55,10 +48,11 @@ that was stopped is run again from its start. `--keep` passes over a change of t
 - where a thing stands: where its builder stood it (the row's `pose`), and only when its real shape does not fit there, the
   nearest place that keeps the relation he wrote: a bed at the nearest clear spot round its berth,
   a thing against a wall at the nearest clear spot along that same wall, a pot with its cook on the side clear of the flame;
-- what gives way: a bed or a layout a hand of ours stood there before, and the spots and ways the bare shell was first
-  drawn with; and a thing the room can do without, where it stands on the way to one it cannot. The room's stairs and
-  doors stand, and so do a jail's own bed, marker and evidence chests (place.json `draft.jail`): its builder writes no row
-  for those;
+- what gives way: what stood in for furniture before the room was ever furnished (a bedroll at a kit's spot, a layout of an earlier way of working), the spots and ways the bare
+  shell was first drawn with, and a thing the room can do without where it stands on the way to one it cannot;
+- what stands, at the first placing and every later one, with the things laid round it: the room's stairs and doors, what a promise of the place points at, a jail's own bed,
+  marker and evidence chests (place.json `draft.jail`), for which its builder writes no row, and what a hand set in the furnished room (a shrine's altar, a promised
+  chest: a row whose `layout` is the room and whose id is no run's);
 - which floor is the room's: every storey its stairs lead to, each furnished and dressed like the first, and never the
   hollow under a boxed-in stair. What is left free is each door, the foot and head of each stair and a real way between
   them walked round the furniture, never a straight line from the door to the stair;
@@ -82,12 +76,9 @@ that was stopped is run again from its start. `--keep` passes over a change of t
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
 
-**Goods lie where the shelf is solid**, never where it is only drawn: the run asks this of every sill, board, tray and basket before
-it lays a thing, by the piece's own collision. A thing that still falls (`placing borne`) lies on one that is drawn and not solid. The goods stay; the piece is made solid
-there: `python -m tools.places.kit_baked spots <place> <points.json>` lists the spots by model, and the kit's
-`kits/core/lite/goods_solids.py <meshes> <folder> --at <points.json>` writes those models with boards at them, their drawn
-faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in and gives the rooms' own files the new solids; then
-`placing borne <place> --settle` lays small drops down. The kit's own writer does it for each shelf, tray and niche of a new city as it writes it.
+**Goods lie where the shelf is solid**, never where it is only drawn: the run asks this of every sill, board, tray and basket before it lays a thing, by the piece's
+own collision, and makes each shelf, rack and stand of the city's own that a list uses solid at its drawn boards as it takes it in (`ware/made.py`, `bear`). One the run says it cannot is its maker's
+to mend, and so is a sill or a niche of the shell that drops its goods ([place-kit-session](../../place-kit-session/SKILL.md), A fault goes back to the kit).
 
 **How a wall is composed** (`placing/walls.py`; the reasons and sources in
 [wall-dressing](../../../../docs/research/new-art/wall-dressing.md), Skyrim's own walls in
@@ -99,15 +90,12 @@ corners, at the height things hang, so a wall set back over its dado is one like
 - *over it*: one thing or one group to a bay, on the middle of the furniture under it, else of the bay, half to four fifths
   as wide, a hand and a half over what stands below, else with its middle at 1.65 m. A small thing alone on a long wall is
   not hung. Shelves with things on them come before what is only to be looked at, of which a room has one to each 30 m2;
-- *whose it is*: a home hangs its people's own cloths, baskets and shelves; a banner hangs only where a power shows itself
-  (`place-signs`); a cooking wall has tools and nothing for show;
+- *whose it is*: a home hangs its people's own cloths, baskets and shelves; a works, a store, a shop's back and a cooking wall hang what is used there (tool boards, rope
+  coils, pegs, a narrow shelf) and nothing for show, no mirror, picture or tapestry; a banner hangs only where a power shows itself, and is no row of a list (`place-signs`);
 - *left bare*: whole bays, never slivers.
 
 A builder's row for something only to be looked at says which wall; the run sets it by these rules. What is used from the
 wall (pegs, racks, a lamp by its bench) stands where he wrote it.
-
-**A banner taller than the wall** (a faction's is 2.9 m) is no row: hang it after the run at its scale with `signhang ...
---kind flat --rod --space <room> --on <the shell's ref>` (`place-signs`), on a stretch of wall seen from the door.
 
 **Reading what the run says.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
 must have and which found no place: write them another. A line `whose: nothing that shows <owner> lies on a table`

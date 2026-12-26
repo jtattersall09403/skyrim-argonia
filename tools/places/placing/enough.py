@@ -130,6 +130,7 @@ def written(furnish: dict, pieces: dict) -> dict:
 
 # measured on Thorn's 80 finished rooms (25 December): with the run's own filling, a list at these parts of the middle came to the mark in every room but the smallest
 FLOOR, WALLS = 0.85, 0.5
+HIS = 0.5            # of the middle: the least of its floor that is the author's own, by the room's people; past it the command makes up what is short
 MARK = 0.9           # of the middle: a placed room at this much of its floor and walls is as full as Skyrim's
 
 
@@ -144,6 +145,11 @@ def lacks(kind: str, floor: float, wall: float, record: dict, furnish: dict, pie
     if none := [k for k in wanted(kind, floor, record, furnish) if k not in has["kinds"]]:
         out.append(f"none of these, which nearly every {kind} of Skyrim's has: {', '.join(none)}")
     return out
+
+
+def amounts_only(kind: str, floor: float, wall: float, record: dict, furnish: dict, pieces: dict) -> bool:
+    """Whether a thin list has all its room is known by and wants amounts alone, which the command itself makes up on free wall (topup)."""
+    return written(furnish, pieces)["covered"] >= HIS * counts(kind, floor, wall)["covered"] and not any(q.startswith("none of") for q in lacks(kind, floor, wall, record, furnish, pieces))
 
 
 def short(much: dict, kind: str) -> str:
@@ -217,6 +223,16 @@ def of(place: str, src: Path, names: list, base: Path | None = None) -> dict:
         his, record = (json.loads((src / n / q).read_text()) for q in ("furnish.json", "room.json"))
         if got := lacks(like(place, n, record, his), *size(place, n, record), record, his, pieces):
             out[n] = got
+    return out
+
+
+def made_up(place: str, src: Path, names: list) -> list:
+    """Those of the thin lists the command brings to their count by itself."""
+    pieces, out = table(src), []
+    for n in names:
+        his, record = (json.loads((src / n / q).read_text()) for q in ("furnish.json", "room.json"))
+        if amounts_only(like(place, n, record, his), *size(place, n, record), record, his, pieces):
+            out.append(n)
     return out
 
 
