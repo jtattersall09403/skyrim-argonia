@@ -90,7 +90,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | | Its backs, lanterns, windows and joined streets, and the whole cost of a view | `place-kit-finish` |
 | 2b | How the place is made: custom from kits (its programme, brief and silhouette written before anything is modelled, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
-| 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
+| 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building; the landmarks seen from afar | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
@@ -99,7 +99,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, small life, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds, collision boxes | `place-interiors` |
+| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
@@ -176,9 +176,7 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
   70 to a metre (Bethesda's scale: a unit is 1.428 cm), and a cell is 4,096 units (58.5 m) a side. Every distance
   written down, in a note, a fault row, a verdict, a caption, a hand-back or a report to the owner, has its unit and
   its metres together, as the tools print it ("3,186 units (45.5 m)"). Convert with `python3 -m tools.game_units
-  <units>`, never in your head: 3,186 units is 45 m, not 3.2 km. Every distance a tool prints (a check's finding, a hand
-  verb's refusal, a log line) goes through `tools.game_units.say`, never `{d:.0f} units`; run
-  `pytest tools/tests/test_game_units.py` (1 s) before landing any tool change that prints one. The walk's ledgers and captions refuse a distance without its unit, or metres that do not
+  <units>`, never in your head: 3,186 units is 45 m, not 3.2 km. The walk's ledgers and captions refuse a distance without its unit, or metres that do not
   match the units beside them (`python3 -m tools.game_units lint "<text>"` shows the conversion). Every skill that
   measures (the world's, a place's, a walk's) works to this line.
 - **Every change is tested against "did this break something that worked?"**: a joint that met, a door that
@@ -228,13 +226,21 @@ A reader's mark is a guide, never a gate. The tool checks pass as each skill say
 ## The hand-over bar
 
 The place's agent states how far each item stands at the start of its work, every 30 minutes while it works, whether it
-moved or not, and at hand-over. Each figure is the measured share done of that item's own count (rooms at Skyrim's
-fullness of all rooms, people with their talk of all people), read at that moment and with the count in its reason:
+moved or not, and at hand-over:
+
 `python3 tooling/place_progress.py set <place> outside=85 "<why, in one line>" talk=none "<why>" --by "<agent>"`
-(`none`: the place has no such thing; `done`: finished). Name every item still short of its bar each time, for each is shown to the
-owner with its own hour, and say of it only what you measured in this sitting: words copied out of a file or an older report are the old
-figure. Where `furnishing` is stated the command first reads against Skyrim's the rooms that changed since they were last read (seconds
-a room, nothing is placed), and a room still short holds the figure under 90: furnish it, never state over it. The items make two figures, each a chart of the owner's:
+
+- A figure is the measured share done of that item's own count (rooms at Skyrim's fullness of all rooms, people with
+  their talk of all people), read at that moment, with the count in its reason. `none`: the place has no such thing;
+  `done`: finished.
+- Name every item still short of its bar each time, for each is shown to the owner with its own hour.
+- Say of an item only what you measured in this sitting: words copied out of a file or an older report are the old
+  figure.
+- Where `furnishing` is stated, the command first reads against Skyrim's the rooms that changed since they were last
+  read (seconds a room, nothing is placed); a room still short holds the figure under 90: furnish it, never state over
+  it.
+
+The items make two figures, each a chart of the owner's:
 
 | Figure | Items | Bar |
 |---|---|---|
@@ -303,9 +309,9 @@ with builds and checks run beside his editing:
 
 ## How the skills learn
 
-The owner's finalised edits run `place-lessons`, which rewrites the sub-skill that owns each fault class.
-
-Each walk's lessons go the same way, into the sub-skill that owns the step (place-walk for what a walk records and how it judges). A skill grown past one job is split (the [skills README](../README.md)).
+The owner's finalised edits run `place-lessons`, and each walk's lessons go the same way: the sub-skill that owns the
+step is rewritten (`place-walk` for what a walk records and how it judges). A skill grown past one job is split (the
+[skills README](../README.md)).
 
 ## Tested on
 

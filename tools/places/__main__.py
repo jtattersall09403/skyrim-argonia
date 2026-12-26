@@ -19,6 +19,8 @@ def is_verb(m) -> bool:
 # verbs that load a whole place and ran outside the heavy lock (2026-12-07: `draft check helstrom` at 3.4 GB while the
 # machine swapped): they take it themselves; a build plans a whole place in this process (Gideon 1.8 GB, Giovesse 1.1 GB
 # measured 2026-12-20, outside the admission), so it runs inside it whole; check and refresh take it for their heavy steps
+# A verb that opens a place's scene (`Scene(`) or runs our dotnet tools takes the admission: its module calls heavy_lock or
+# its name is here, as test_every_heavy_entry_point_takes_the_lock asks.
 HEAVY_VERBS = ("draft", "rest", "layout", "build")
 QUERY = ["search", "query"]      # reads the whole piece index (0.8 GB), whatever it is asked: one kind
 

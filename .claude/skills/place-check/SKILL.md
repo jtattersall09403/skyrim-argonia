@@ -42,10 +42,6 @@ Any other heavy command of this page: commit first, start it in the background w
 <cmd>` (behind `heavy` only where its step shows it), wait with `tooling/job_guard.sh wait <name>`, and touch nothing of
 the place until it ends.
 
-A verb of `tools.places` that opens a place's scene (`Scene(`) or runs our dotnet tools takes the same admission: its
-module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__.py), as
-`test_every_heavy_entry_point_takes_the_lock` asks.
-
 ## The steps, in order
 
 1. `python3 -m tools.places draft check <place_id> --no-build` after every group of edits: every rule that needs no
@@ -76,12 +72,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    `python3 -m tools.places build <place_id> --plan` (lists every problem), then `finish` makes the game files: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by the deploy's game files check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked game files to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of
-   our own plugin means it was written by an older build: build again with this tree's tool. Then
-   `python3 -m tools.places.faces plan <place_id>` lists every person's face (their own look, baked; a copy of an
-   unchanged source face; or a template's). The place's check `faces` (step 5, and the draft check's build phase)
-   holds them: no finding (`same_look`, `outside_race`, `twin`, `near_face`, `same_dress`, `hidden_face`,
-   `row_mismatch`, `no_face`, `levelled`, `not_built`); the places deploy reads that result, refuses a place whose
-   `faces` is red, and bakes the faces and copies them onto the play machine itself (`docs/design/appearances.md` section 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
+   our own plugin means it was written by an older build: build again with this tree's tool. Then the faces
+   ([place-people](../place-people/SKILL.md), Face and body). 
    While curing one class of fault by hand, check it alone: `python3 -m tools.places check <place_id> --only streets[,doors...]`
    (`--list` prints the names) runs just those checks on the place's current build and prints the rows a full check prints;
    it stamps nothing, so the full check below is still the one that counts. A stale build is said so and built for that
@@ -162,10 +154,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
 
 ## Accepted findings
 
-Before the walk, a check's number alone makes no work: a finding is cured only where it stops the player, is plainly
-broken at a glance, or is a door that departs from its maker's sitting relative to its building (its depth in the
-wall, its width, its proudness and its overlap are its maker's, and are faults only where ours differ). Headroom and
-a great building's larger doors (the Xanmeer's) are no work; whether a doorway is blocked is judged by the walk, and only a badly blocked one is cured. Any other
+Before the walk, a check's number alone makes no work: a finding is cured only where it stops the player or is plainly
+broken at a glance; which door findings are work is [place-doors](../place-doors/SKILL.md)'s (The door check). Any other
 finding is accepted after looking, as below.
 
 A finding that comes from a kit as it was built (a hatch named in camel case, a hostile band's sentry with no bed or
@@ -186,7 +176,7 @@ Every accepted finding is recorded only through `python -m tools.places accept`,
 
 ## A failure
 
-Whether a reach failure is real is read from `python -m tools.places reach` and the island report, never from a walk in the game (`place-walk`, "Reaching a thing").
+Whether a reach failure is real is judged as `place-walk`, "Reaching a thing", says.
 
 Each failure's full list is in `out/places/shards/<place_id>/check_failures/<check>.txt`; `check <place_id> --reach
 [person]` says what is cut off from what. Its distances are game units, written down with their metres
@@ -212,7 +202,8 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | sap, stations, `wildlife` | `place-grounds` |
 | `owners`, `kitsigns` | `place-signs` |
 | `faces` | `place-people` (Face and body) |
-| `primitives`; `interiors check` faults of furnishing | `place-interiors` |
+| `primitives` | `place-site` (Collision boxes and triggers) |
+| `interiors check` faults of furnishing | `place-interiors` |
 | `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |
 | a room that does not fit its building, its cell's light, water or public flag | `place-rooms` |
 | `promises`, needs | `place-story`, or `place-stock` for a promise of what the place holds |

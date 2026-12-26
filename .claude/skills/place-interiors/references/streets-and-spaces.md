@@ -72,7 +72,7 @@ row is owed.
    under it gets more growth or another trade's set. A space at it is finished. The lane check holds a changed row to the same.
 11. **Its cost.** The build joins every plain static of a 40 m square into one model (`tools/places/joined.py`), and with them the plants and small trees the run grows, so what is fixed costs nothing to add; each
    fire, loose good and thing that opens is drawn by itself, once for each of its materials. Skyrim's loose things have one material each (its barrel, its baskets, its bowls), so of two that look right the one of fewer materials is taken. So casks and crates away from the doors stay statics, and so does always a tool that leans (a loose shovel slides as its cell loads and ends
-   inside the sill it leant by). `python -m tools.kits.view_cost <place>` counts it, and the lane check is red where a change takes the heaviest view over Skyrim's heaviest city, 2,890 draws ([its whole cost, counted](../../place-kit-finish/SKILL.md)).
+   inside the sill it leant by). The heaviest view's count and its limit are [place-kit-finish](../../place-kit-finish/SKILL.md)'s.
 
 After the place is built, `python -m tools.places people_mesh <place>` proves that each person still reaches their spots. The outdoors' own checks are the seams and
 the grass ([place-grounds](../../place-grounds/SKILL.md), Bare ground). What a place asks of its builder so that all this works is [spaces for dressing](../../../../docs/design/spaces-for-dressing.md). One thing alone outdoors (a story thing, a

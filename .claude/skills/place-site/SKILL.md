@@ -227,6 +227,13 @@ people's outside stops, the fit, added buildings, the arrival point); the old si
 and the ground, sap and clearance stages lay them again, then every piece is reseated. It lists the land and clear
 rows made by hand at the old site: make again those still needed. Then `draft check --no-build` and a look.
 
+## Collision boxes and triggers
+
+The baseline carries the source's collision boxes; `draft primitives` keeps one that touches a kept piece (a
+balcony wall, a doorway plug) and drops one that met only the source's ground or a pruned piece (look with
+`--helpers`). A wall for a ledge people would fall from is added with its own reason. A trigger whose script reaches no kept piece is dropped; a trap's trigger
+stays with its trap. The build's `primitives` check enforces both.
+
 ## 5. Clear the world's plants
 
 `python3 -m tools.places draft clearance <place_id>` clears a world plant rooted inside a placed thing, closer to a

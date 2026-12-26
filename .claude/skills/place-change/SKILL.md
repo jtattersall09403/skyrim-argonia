@@ -63,7 +63,7 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 | `hang` | trees round a Hist moved, turned or were swapped | `place-light` |
 | `sap` | a Hist was added, moved, swapped or died | `place-grounds` |
 | `bare` | a deck, stair, fire set, bedroll or sap pool was added, moved or swapped on the ground | `place-grounds` |
-| `primitives` | kept or pruned pieces changed what a collision box touches | `place-interiors` |
+| `primitives` | kept or pruned pieces changed what a collision box touches | `place-site` |
 | `quests` | a quest placement at the place was added or changed | `place-story` |
 
 A place drafted before the carried method has further stages of its own until it is redrafted

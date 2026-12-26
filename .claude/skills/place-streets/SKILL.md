@@ -98,15 +98,12 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    at least every 30 m, its first services' signs facing it. A second street is narrower and lighter (192, `style`
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
    painted as a path. Every street, lane and walk on the ground, every door's step, every yard and all ground under a
-   kit city's paving is grassless ground. The game grows grass and reeds from the ground's own texture at full
-   density wherever a grass-bearing texture weighs anything above 0, up through whatever lies on it, and a blade
-   leans out from where it grows; so the cure is always the paint underneath, never a cleared plant:
+   kit city's paving is grassless ground, made so by its paint ([place-grounds](../place-grounds/SKILL.md), No grass
+   through it):
    - What must read 0: every grass-bearing texture, at every land vertex of every triangle touched by a walk's
      corridor (its half width plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m), a trodden area (a yard
      or a square painted a grassless texture at half or more) or a kit's street and yard tiles
-     (`walkclear.zero_vertices`). The build paints it so by itself, the weight going to the texture's grassless twin
-     (the same look, no grass). What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap pool) gets
-     the same paint from the `bare` stage (`place-grounds`, Bare ground).
+     (`walkclear.zero_vertices`). The build paints it so by itself, the weight going to the texture's grassless twin.
    - One cell, one ground: the plugin holds one land record a cell. Places whose ground meets lay all their paths and
      paint together and are planned together (`neighbour_land.ground_group`), so build a place by its own command and
      its neighbours are planned with it; never write a plan of one of them made on the other's older rows (the build
@@ -297,10 +294,10 @@ What a hand must keep true for it:
   door's landing along the mesh's own portals, and key the row's `from` as the check keys the door (its `src`, else
   its id). A walk is painted onto the ground by its style. The build keeps grass off it by the world's own rule: a
   quadrant holding a vertex of the zero set stands on a grassless base (the engine grows a base texture's grass over
-  its whole quadrant), every grass-bearing texture there is exactly 0 (any opacity above zero grows its grass at
-  full density), its weight on its grassless twin where the quadrant keeps one, else on the grassless textures it
-  keeps, so grass stands beyond the verge and none leans over the walk (`tools/newworld/world/groundtex.py`,
-  `build.plan_paths`; the studio previews the walk's paint, `path_paint.js`). `trodden` paints nothing and is for a walk on a deck or a floor only.
+  its whole quadrant), every grass-bearing texture there is exactly 0, its weight on its grassless twin where the
+  quadrant keeps one, else on the grassless textures it keeps, so grass stands beyond the verge and none leans over
+  the walk (`tools/newworld/world/groundtex.py`, `build.plan_paths`; the studio previews the walk's paint,
+  `path_paint.js`). `trodden` paints nothing and is for a walk on a deck or a floor only.
 - Patrols are the source's own marker chains, kept where they still run on our place; a chain across water or a
   pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points). A change of ground or
   of a building near a patrol (a cut, a mound, a raised house) can leave a point on a bank the mesh no longer covers:
@@ -326,7 +323,7 @@ zone gives it one.
 
 ## A failed check
 
-A reach failure is read from `python -m tools.places reach <place> --from A --to B` (yes with the route, or no with where the mesh ends), never from a walker's report of a thing it could not find a way to (`place-walk`, "Reaching a thing").
+A reach failure is read as `place-walk`, "Reaching a thing", says.
 Skyrim's pathing does not measure a strip's width against a body (it marks triangles too tight for large creatures
 with their own flag instead), so `reach` answers yes along any joined mesh and names the narrowest strip on the way
 when every way crosses one narrower than a body (41: the human walking capsule, radius 20.6 at Nord height). A strip's

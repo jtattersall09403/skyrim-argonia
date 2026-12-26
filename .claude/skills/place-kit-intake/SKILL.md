@@ -211,6 +211,9 @@ Take only the models and rooms the change touches, and rerun only the steps that
 - **A light kit's new hand-over** is exported whole and taken by `data`, `statics`, `refs`, `planes` and `clear-ways`, in that order:
   `refs` leaves our own rows, door pairs and the pieces a hand of ours moved, and prints those. A new set of rooms:
   `place-kit-interiors`, Take the rooms in.
+- **The ways through stay main's.** A door whose leaf did not move lands the player where main has him: after either
+  take, read `git diff origin/main -- newworld/places/<place>/spaces` and put back each `to_pos`, `to_rot` or `arrival`
+  that changed under an unmoved leaf.
 - **Then** the ground's steps for what moved (`place-kit-ground`, The order), section 5 below again, and last the streets joined, a kit piece moved by hand among the changes it answers
   (`place-kit-finish`, 3).
 

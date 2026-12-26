@@ -174,15 +174,17 @@ dialogue-write for a wording fault, place-story for a spot, quest-build for a bu
 it belongs in, so each rule is stated once, in the skill that owns the step, as plain recipe. A walk's fault closes
 as quest-build "The agent's walk" says. A quest fault the walker opens trials on is worked from both sides at once, as
 place-change "Walk faults" says for a place: the quest agent reads the built quest and the code that made it into the
-same trials file and sends the walker predictions to test live.
-
-Each walk's lessons go the same way, into the skill that owns the step. A skill grown past one job is split (the [skills README](../README.md)).
+same trials file and sends the walker predictions to test live. A skill grown past one job is split (the [skills
+README](../README.md)).
 
 ## Working as lanes
 
 - One lane per quest, line or tool change, in its own worktree, which lands itself when its lane check is green
   ([the gates](../../../docs/design/gate.md), Landing).
 - Each lane is set its bar in its brief and goes on until it is met (`tooling/lead-guidance.md`, The bar).
+- Every 30 minutes while it works, whether it moved or not, a lane states its score from the work as it stands: the
+  measured share done of its own count (quests, stages or lines done of those briefed), and marks each finished step at
+  once in the work pile the charts read (Recording progress).
 - A lane puts its scratch in a folder of its own (under the worktree's `out/`) and deletes only that folder, since
   lanes share the session's scratch space.
 - Long jobs (a seed, a set of paper runs) run under `tooling/job_guard.sh`.

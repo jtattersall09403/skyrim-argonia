@@ -172,8 +172,7 @@ The kit's ground paint is `ProjectDraft/ground-intent.json`, textures by editor 
 2. **Under a floor, a fire and a bed.** `python -m tools.places draft bare <place>` once the pieces and furniture stand
    (`place-grounds`, No grass through it), and again after each new kit commit.
 3. **Under paving.** Every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture (its GNAM
-   list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`). Any opacity above 0 of a grassy
-   texture grows its grass at full density up through the paving. Where a square is meant to have flowers or grass all over, paint it with a grassy texture there; it is never plant rows.
+   list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`; `place-grounds`, No grass through it). Where a square is meant to have flowers or grass all over, paint it with a grassy texture there; it is never plant rows.
 4. **In the plugin.** Build the place (`python -m tools.places build <place>`), then `python -m tools.places ground-paint <place>`
    (ten seconds), which reads the plugin's own LAND records; a plan or a studio picture that shows the paint is not this proof. The
    plugin holds one LAND a cell, so places whose ground meets each lay all their paths and paint together

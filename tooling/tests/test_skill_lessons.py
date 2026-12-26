@@ -113,8 +113,14 @@ def test_a_renamed_skill_is_followed_and_its_old_references_rewritten(tmp_path):
     les = tmp_path / "red-lessons.jsonl"
     les.write_text('{"kind": "cure", "skill": ".claude/skills/place-routines/SKILL.md - read whole"}\n')
     table = tmp_path / "renames.json"
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/fault-classes.jsonl").write_text(
+        '{"class": "x", "skill": "place-routines, place-npcs", "section": "place-routines, The day", '
+        '"guard": "place-routines-old.py"}\n')
     assert S.rename("place-routines", "place-npcs", les, table, tmp_path) == 1
     assert ".claude/skills/place-npcs/SKILL.md" in les.read_text()
+    c = S.classes(tmp_path / "docs/fault-classes.jsonl")["x"]
+    assert (c["skill"], c["section"], c["guard"]) == ("place-npcs", "place-npcs, The day", "place-routines-old.py")
     t = S.renames(table)
     assert S.renamed(".claude/skills/place-routines/SKILL.md - x", t) == ".claude/skills/place-npcs/SKILL.md - x"
 
@@ -236,3 +242,16 @@ def test_the_skills_changed_since_the_last_review_are_listed_and_marked(tmp_path
     assert S.changed(repo=repo, seen=seen)[1] == []
     put("one\ntwo\n")
     assert S.changed(repo=repo, seen=seen)[1] == [".claude/skills/place-x/SKILL.md: +1 -0"]
+
+
+def test_the_report_of_three_hours_reads_three_hours_of_fixes(tmp_path):
+    """2026-12-26: `--since=3.0.hours` was read by git as some three weeks and `report --hours 3` listed 652 fixes."""
+    import os
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for card, ago in (("old", 30), ("new", 1)):
+        at = f"{int(NOW - ago * 3600)} +0000"
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
+                        "--allow-empty", "-m", f"x\n\nCures: ask:{card}\nSkill: none - x"], check=True,
+                       env={**os.environ, "GIT_AUTHOR_DATE": at, "GIT_COMMITTER_DATE": at})
+    assert [f["cures"] for f in S.fixes(3.0, tmp_path)] == ["ask:new"]

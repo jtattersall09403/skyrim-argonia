@@ -49,8 +49,10 @@ person (a wall, a hut) and a block that is worked on, narrower than a walk. Cure
 open side (`place-site`, the land brush, `--grade` level at the edge's top less a few units, its shoulder easing back),
 re-seat what stood on the land there, and measure again.
 
-**No grass through it.** The game grows grass from the land texture, not from placed plants, so clearing plants never keeps it from growing up
-through a deck's planks, a stair's treads, a fire or a bedroll. `python3 -m tools.places draft bare <place>` paints
+**No grass through it.** The game grows grass and reeds from the ground's own texture, not from placed plants, at full
+density wherever a grass-bearing texture weighs anything above 0, up through whatever lies on it (a deck's planks, a
+stair's treads, paving, a fire, a crate), and a blade leans out from where it grows. So the cure is always the paint
+underneath, never a cleared plant: the grassless twin of the ground (the same look, no grass). `python3 -m tools.places draft bare <place>` paints
 the grassless twin of the ground the piece stands on (the same picture, no grass, as Skyrim clears its camps; the
 place's street texture only where the ground has no twin) (`paint.jsonl`, rows `stage: bare`, `under: <ref id>`; a
 kept row of the agent's takes the twin on the next run) under every deck,
@@ -110,7 +112,8 @@ place's (`world-creatures`).
 **By day.** Each way in (its arrival and each road's threshold) has a day spawner within 20.5 m, Skyrim's median round its villages
 (`newworld/sources/ecology/skyrim_villages.json`), and each point of the place's walks has day life within 78 m, the place's own rows or the world's.
 
-1. `python -m tools.places idles <place> --write` sets the ones a way in or a walk lacks (dragonflies by water, bees elsewhere), with the idle markers and point sounds.
+1. The ones a way in or a walk lacks (dragonflies by water, bees elsewhere) are laid by the `idles` run, after the furnishing
+   and the build ([setting things](../place-interiors/references/setting-things.md), Where people spend the day).
 2. What belongs to one spot goes in by hand (`look <place> place <base> x,y --above 60`, a bird `--above 900`): flies by fish and meat, frogs and mudskippers at water, a pond's
    fish, Skyrim's circling bird. The kinds are the region's own (`bindings.json`, `critter_kinds`). Each stands on open ground or over water, in a walker's view, never in a doorway
    or on the way.

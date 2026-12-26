@@ -58,10 +58,9 @@ doors exactly as designed, part of the building; the swap pass touches only loos
 4. Swap it: `look <place> [in <room>] swap <piece> <base> [--same] --why "<why it fits>" --view at <piece> --eye`.
    The piece keeps its id, so whatever names it (a bed a person sleeps in, a work spot, a quest spot, the owner's
    open session) stays right; it is seated as `place-look`, Placing a thing, says a swap is. Read the answer's light:
-   a lantern takes the light its maker pairs with it
-(the swap adds it), and the old fixture's source light, bound to the old mesh's offset, is deleted, since `draft
-check` holds a source light at its source offset from its fixture. `--same` swaps every
-   piece of that base in the space at once.
+   a lantern takes the light its maker pairs with it (the swap adds it), and the old fixture's source light, bound to the
+   old mesh's offset, is deleted, since `draft check` holds a source light at its source offset from its fixture.
+   `--same` swaps every piece of that base in the space at once.
 5. Look at the before and after, and at the room or group as a whole: does it read as this place's?
 
 **A Nordic verdict is given once, by model.** Look at one piece of each doubtful model, close to and at eye level, and write what was
@@ -155,18 +154,6 @@ from its arrival to the nearest walk is no steeper than a walk (a ramp graded wi
 needs it, its banks dressed with rock), never flat ground the walks cannot reach. After placing it, `look walk
 <its door> <the place's middle>` and look from the place at eye level: it reads as part of the place, not out on its
 own.
-
-## Landmarks seen from afar
-
-A place's landmarks are what a traveller sees of it before arriving: its namesake and its heart, read from the record
-(`newworld/story/data/db/place.jsonl` `summary`, and the place's promises). Every living Hist of the place is one,
-with each of its quest-state variants (sick, dead). So are a Xanmeer or council house, a gate or tower the record
-names, the largest structure of a place that has no Hist, and a ship or barge moored at a landing. Mark each such row
-in the place's exterior `refs.jsonl` by adding `visible_when_distant` to its `flags` (a thing we added: in its
-`draft.add` row's own `flags`, so the add stage keeps it). It is the reference flag
-Skyrim sets on its own landmarks. The build writes it to the reference, the parity check holds the plugin to it, the
-studio's unit list shows it, and the LOD plan (skill `world-lod`) gives the reference its far levels. Mark only what
-the approaches show, a handful a place, never clutter. A landmark inside a room fails the parity check.
 
 ## Every change is tested
 

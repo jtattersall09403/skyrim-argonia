@@ -128,7 +128,7 @@ banner, a Nordic shop board) is swapped in place for one that says the right thi
 from a mod stands for that mod's world, so in general it is replaced like for like by our own version of it: the same
 held model with our cloth carrying the mark of whoever it hangs for, made by `banner-make` (the Xanmeer banners of a
 xanmeer the Xeech-Leel sit in carry the Xeech-Leel's mark), exactly where the carried one hangs, at its position, turn and scale (`swap` keeps them), never moved or rehung; none is added where
-the source had none unless the owners rule needs one. Every one of a held banner the palette replaces is swapped,
+the source had none unless a rule of the owner's needs one. Every one of a held banner the palette replaces is swapped,
 in every room: the draft check names any left in a place that hangs its palette banner. Every banner a place hangs,
 outdoors and in every room, is a palette piece or a source's banner looked at and kept: one that says nothing of
 another power (Skyrim's plain dyed cloths) is listed in `newworld/sources/art/banners-kept.jsonl` with what was seen;
@@ -143,7 +143,8 @@ not that doorway: a banner on the mouth's front beside the door is where it belo
 held place's placed signs and banners by kind and space from its references (Riverwood, Whiterun, Raven Rock, a
 camp; any `src.*` bundle). It shows how one comparable place did it; it is a reference, never a number to meet.
 
-**Practical facts.**
+**The model.**
+
 - A disc's picture is upright when its model +Y points up: the disc lies flat in its model, so turned up by hand
   with a pitch of +90 degrees its +Y points down and the picture hangs upside down (the spiral's stem at the top).
   `signhang` turns it right; a disc turned by hand is checked with `xform.matrix(pos, rot)` applied to (0, 1, 0)
@@ -153,6 +154,11 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   made from the held model on every update. The held model stays staged, as every installed file does, and
   `python -m tools.newart.still build` names `restage <row>` for a listed model the disk lacks, which is cured by
   `infra/gpu-box/stack.py stage --again <row>`.
+  A hung sign is a fixed body: choose a fixed piece, never a model with loose physics (it lies on the ground), and see
+  it hanging in the game on the walk (`place-walk`).
+
+**How it hangs.**
+
 - A banner hangs plumb as the game draws it. A skinned banner (Incaendo's model and the hide banner `00GV_Banner01`
   are both Skyrim's `GenericBannerRed01`, posed by its bones) hangs plumb with no X or Y turn, as Bethesda places
   it; its stored bind pose leans 27 degrees, and the studio draws that bind pose, so in the studio it leans though
@@ -187,8 +193,9 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   owed in its `signs_owed.jsonl` with why.
 - A flat hanging's rod is a hand longer than its cloth is wide (`signhang` scales the rod to fit), so the ties go over
   the rod and not past its ends.
-- A place's banners are one family of cloth (all hide, all woven reed, all one faction's dyed cloth), and a crest
-  that reads near-black or mostly see-through at a distance (Incaendo's 01, 03, 05 and 11) is not used.
+
+**Placing it.**
+
 - Every sign and banner is hung by its mount, by `python -m tools.places signhang <place> <key> --kind
   disc|banner|flat|walldisc [--rod] --on <post or wall> --at x,y,z --facing deg --tag <T> --why "<why>" --out
   ops.json`, then `look <place> op ops.json`, looked at and committed. `--on` names the piece it hangs from; `--at`
@@ -218,6 +225,11 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   and its arm projecting out toward the street, the board hanging from the arm's outer end, its face square to the
   building's wall so a walker along the street sees it. It is held at its own scale: a board sign is the size of Skyrim's (the Bannered Mare's board,
   75 by 100 units, scale 1), never scaled up to read farther.
+
+**Judging it.**
+
+- A place's banners are one family of cloth (all hide, all woven reed, all one faction's dyed cloth), and a crest
+  that reads near-black or mostly see-through at a distance (Incaendo's 01, 03, 05 and 11) is not used.
 - A sign is judged as a walker meets it, in three steps, in this order. The view: stand on the street's centre line
   20 m off, where a walker first has the door in sight, and clear what stands on the line between (a lamp post
   moved aside, a world tree cleared as a clear row). The place: the sign as the game hangs it (above), with nothing
@@ -225,5 +237,3 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   front. The size: the held piece's own scale, measured against Skyrim's sign at the same distance. At 20 m a sign
   reads as a sign at a door; its picture reads as the walker comes closer.
 - The large thing of its trade that stands at a shop's or hall's door beside its sign is street dressing ([streets and spaces](../place-interiors/references/streets-and-spaces.md), Placing, 6).
-- A hung sign's model is a fixed body: a model with loose physics is dropped by the game at cell load and lies on the
-  ground. Choose a fixed piece, and see it hanging in the game on the walk (`place-walk`).

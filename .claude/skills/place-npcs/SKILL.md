@@ -123,11 +123,11 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 
 ## Beds decide the people
 
-1. The built beds are given out in the cast's order, first class first, and a bed is added only for whoever is left
-   (`place-design`, Built things first; each person's class is their `cast`); every person of the designed cast is
-   housed, each with a routine (a guard on a standing post apart: 4). A building with more people asleep at once than it has beds gives its latest class a
-   free built bed elsewhere, or loses a plain householder; a bed is placed (`place-adapt`, then `draft add` and
-   `draft people`) only when no built bed is free in the whole place, for a person a fact needs.
+1. Who gets a built bed first, and when a bed is added, is [place-design](../place-design/SKILL.md)'s (Built things first;
+   each person's class is their `cast`). Every person of the designed cast is housed, each with a routine (a guard on a
+   standing post apart: 4). A building with more people asleep at once than it has beds gives its latest class a free
+   built bed elsewhere, or loses a plain householder; an added bed goes in by `place-adapt`, then `draft add` and
+   `draft people`.
 2. One household per house: a family headed by the working person who lives there, then a partner, then kin;
    never strangers together. A couple shares a double bed owned by their household's faction. A spare bed nobody
    sleeps in (a guest's mat a quest later gives the player) is owned by the person who keeps it: their people row's
@@ -136,7 +136,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    and owns no bed.
 4. Guards keep two 12-hour shifts at the posts and patrols the law gives them (`place-law`, Where they stand), and sleep in the guard house, a
    barracks or their camp's beds, owned by the guard faction, a day guard and a night guard sharing one as their sleeps never
-   overlap (Skyrim's measure: `place-design`, Built things first), never in the inn. Where those are short:
+   overlap (Skyrim's measure: a hold capital's guards sleep in their guard house or barracks, shared across the two shifts,
+   fewer beds than guards; Whiterun's guard house has 4 beds, owner GuardFactionWhiterun, Riften's barracks 10, 8 owned:
+   docs/research/skyrim/town-life.md section 2, places-feel-owned.md), never in the inn. Where those are short:
    - they take free built beds ahead of colour and householders; a guard whose camp bed the network does not reach sleeps in a home's
      free bed as its lodger;
    - then the rest have a standing post and no bed, their day one 24-hour `work` or `patrol` row, as half of Skyrim's city guards have. No bed is

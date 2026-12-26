@@ -33,7 +33,7 @@ A lesson lost or owed with no `owner` is unassigned: the tick gives it to the la
     python3 tooling/skill_lessons.py unproved <class> --why "<why>"       the reverse
     python3 tooling/skill_lessons.py demand <class> --text "<what remains>"   what is still to be seen: the `proved by`
     python3 tooling/skill_lessons.py rename OLD NEW       a skill renamed or merged: OLD's references in the cure rows
-                                                          (docs/red-lessons.jsonl) rewritten to NEW, the pair kept in
+                                                          (docs/red-lessons.jsonl) and the fault classes rewritten to NEW, the pair kept in
                                                           tooling/skill_renames.json so a commit naming OLD resolves
 """
 from __future__ import annotations
@@ -149,7 +149,8 @@ def one_off(card: str, why: str, places: Path | None = None) -> None:
 
 
 def rename(old: str, new: str, lessons: Path | None = None, table: Path | None = None, repo: Path = REPO) -> int:
-    """OLD renamed or merged into NEW: the pair kept, and every cure row's reference to OLD rewritten."""
+    """OLD renamed or merged into NEW: the pair kept, and every cure row's and fault class's reference to OLD
+    rewritten."""
     if not (repo / ".claude" / "skills" / new / "SKILL.md").exists():
         raise SystemExit(f"skill_lessons: {new} is no skill (.claude/skills/{new}/SKILL.md)")
     t = table or RENAMES
@@ -165,6 +166,17 @@ def rename(old: str, new: str, lessons: Path | None = None, table: Path | None =
         out.append(ln)
     if n:
         p.write_text("\n".join(out) + "\n")
+    ledger = repo / "docs" / "fault-classes.jsonl"
+    if ledger.exists():
+        word = re.compile(rf"(?<![\w-]){re.escape(old)}(?![\w-])")
+        cls = classes(ledger)
+        for r in cls.values():
+            for k, v in r.items():
+                if isinstance(v, str):
+                    r[k] = word.sub(new, v)
+            if r.get("skill"):
+                r["skill"] = ", ".join(dict.fromkeys(s.strip() for s in r["skill"].split(",")))
+        _write_classes(cls, ledger)
     return n
 
 
@@ -187,7 +199,8 @@ def ledger_skill(cures_line: str, repo: Path = REPO, sha: str = "") -> str:
 
 
 def fixes(hours: float, repo: Path = REPO) -> list[dict]:
-    out = _git("log", f"--since={hours}.hours", "--format=%h%x00%B%x01", "HEAD", repo=repo)
+    # an epoch, since git reads "3.0.hours" as some three weeks
+    out = _git("log", f"--since=@{int(time.time() - hours * 3600)}", "--format=%h%x00%B%x01", "HEAD", repo=repo)
     got = []
     for chunk in out.split("\x01"):
         if "\x00" not in chunk:

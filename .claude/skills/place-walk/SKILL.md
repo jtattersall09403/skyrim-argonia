@@ -10,8 +10,10 @@ Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: t
 
 ## The loop
 
-Every known item is fixed first; only then is the play machine updated once, with everything
-(`tooling/update_play_machine.sh`). Where the owner asks for a fast update of named places it is
+Every known item is fixed and every check outside the game run first; only then is the play machine updated once, with
+everything (`tooling/update_play_machine.sh`). A place goes with it as it stands once everything but the built place
+is delivered on main, whatever its furnishing or dressing figure; the next update carries its later furnishing and
+dressing. Where the owner asks for a fast update of named places it is
 `tooling/update_play_machine.sh --fast --places=<a,b>`, run first with `--dry-run`: each line "before anything is built"
 (the plans, the form ids, the mods against the free disk, the machine) must say `ok`, and what a line names is put right
 before the update starts. The people it prints as unbaked have no face of their own until the bake after the walk, so
@@ -201,7 +203,7 @@ from the thing in front of it and devises its own checks.
   (`wildlife <place>` reads both), in the hours and weather they fly, never from the actor list or the ecology alone.
 
 Never a fault, so never a row: fog, mist and haze, wherever they stand; a small flat banner or cloth sign hung on a
-wall (the owner's look, 2026-12-05).
+wall.
 
 A fault seen only from a stand no player reaches is no fault: the row is closed `not-a-fault` with the stand's
 measurement. Three tools back the walker's doubt, never in its place: `walklist seen|reopen` refuses a still whose
@@ -305,6 +307,7 @@ While a dialogue or the map is open the walker sends no mouse move at all (no `-
 there the mouse turns the camera down onto the player's own body or drags the map. hand.sh itself makes no mouse move
 after a call in either menu, and no head-in-view retry while any menu is open: a still refused for the head in view
 inside a dialogue is taken again after the dialogue is closed, with `hand.sh first`.
+
 ## A block on the way
 
 A walk does as much of what is owed as it can in one turn. Whatever stops it reaching the next owed item in the game (a
@@ -378,7 +381,7 @@ apart and, where height matters, once from low or from above. A thing can look w
 look fine and be wrong from another, so one still never decides it. The first stand is one a player would use; the others
 are added with `--also`.
 
-A quest's walk covers its main line once; its other routes and endings are walked only where they use a block not yet seen working in the game (quest-build, "The agent's walk"). No place or quest is ever walked whole for its own sake: each card is judged once, from the session's record, and a re-check is a still from each stand the row was judged from.
+What of a quest is walked is quest-build's ("The agent's walk"). No place or quest is ever walked whole for its own sake: each card is judged once, from the session's record, and a re-check is a still from each stand the row was judged from.
 
 A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of
 anything and is retaken.

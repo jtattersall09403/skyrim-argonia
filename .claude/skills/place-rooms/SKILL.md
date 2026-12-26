@@ -107,37 +107,51 @@ furniture on the same spots).
 1. **The plan.** Every Argonian home takes its plan from the Argonian room kit
    (`newworld/sources/rooms/argonian-kit.json`): a held interior shell (King of the Murkmire's, Curse of Cipactli's
    and Argonian Lake House's mud huts, pods, round huts, houses and manor, each paired with the exterior it was made
-   for), carried as one unit with the floor pieces and fixed stairs its source cell lays in it (its `with`), its
-   floor height and walkable outline measured from the unit's real triangles, never its bounds; and one of the
-   shell's layouts, laid inside that outline at that height, the kit's partitions, floors, stairs and door frames set on its 64-unit grid
-   to divide it (open; sleep and hearth; sleep, hearth and store or work). No two buildings of a place take the same
-   shell and layout, and one shell serves at most three buildings of a place, as Skyrim's towns reuse a plan; across
-   a region a shell and layout is used again only turned or with another use of its rooms (step 2). Choose the shell
-   that fits the building outside, its footprint and door side judged from the real meshes of both (`look at
-   <building>`, `section`, `in <room> overview`); where the building's own source cell is one of the kit's shells it
-   keeps it, with a layout of its own. The shell is carried by `draft add` with its door pair (above) as an empty copy
-   of a cell built on it (`cut` `{"empty": true}`, its light and sound kept), and its layout's pieces laid by hand
-   as rows of `draft.add` (`place-kit-rooms`, Lay the pieces by hand: on the grid, every opening a doorway a person
-   walks through, `kit walk` one island). A building no shell fits is named to the lead as a made shell owed. A
-   non-Argonian building (an Imperial fort, a Dunmer tower, a ship) takes a carried room of its own people. Choose before furnishing,
-   one home for each household by who lives there (trade, wealth, size) and the building outside, the reason written
-   in the place's notes. Read every candidate's surfaces first: `python -m tools.places interiors <place> surfaces
-   --plan <source_id>/<cell> ... [--planes]` gives each plan's share of stone and of plain glaze (the ceramic
-   plaster, one flat colour) from its real triangles, and with `--planes` every glazed wall plane. A stone shell
-   is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze, and a glazed plan once carried
-   has every glazed field faced (`place-interiors`, [setting things](../place-interiors/references/setting-things.md), Walls of one colour), its planes read from `surfaces --space
-   <room> --planes`; `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the
-   choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
-   an agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door outside, once that door is laid; every other room's files and every row outside stay exactly as they were). A room a quest stands in keeps its plan. Choose a
-   home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
-   only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would. `rehouse`
-   seats the room's doors again in the plan they now stand in, each at its maker's sitting, and names any door no
-   maker's pair decides ([place-doors](../place-doors/SKILL.md)).
-   Small houses share a few shells and differ by household, as Whiterun's do: the first room of a shell is made
-   whole as a block (the shell, its layout, its light, its door pair and arrival, furnished, its checks clean, its new
-   shape carded for the walk, `place-walk`, The loop), and what the empty shell is gets written in the place's notes;
-   only then is it copied. Run
-   `interiors <place> alike` after the third copy of a shell, not at the end.
+   for), carried as one unit with the floor pieces and fixed stairs its source cell lays in it (its `with`), its floor
+   height and walkable outline measured from the unit's real triangles, never its bounds; and one of the shell's
+   layouts, laid inside that outline at that height, the kit's partitions, floors, stairs and door frames set on its
+   64-unit grid to divide it (open; sleep and hearth; sleep, hearth and store or work).
+
+   **No repeats.** No two buildings of a place take the same shell and layout, and one shell serves at most three
+   buildings of a place, as Skyrim's towns reuse a plan; across a region a shell and layout is used again only turned
+   or with another use of its rooms (step 2).
+
+   **Fit.** Choose the shell that fits the building outside, its footprint and door side judged from the real meshes
+   of both (`look at <building>`, `section`, `in <room> overview`); where the building's own source cell is one of the
+   kit's shells it keeps it, with a layout of its own. The shell is carried by `draft add` with its door pair (above)
+   as an empty copy of a cell built on it (`cut` `{"empty": true}`, its light and sound kept), and its layout's pieces
+   laid by hand as rows of `draft.add` (`place-kit-rooms`, Lay the pieces by hand: on the grid, every opening a
+   doorway a person walks through, `kit walk` one island). A building no shell fits is named to the lead as a made
+   shell owed.
+
+   **Other peoples.** A non-Argonian building (an Imperial fort, a Dunmer tower, a ship) takes a carried room of its
+   own people.
+
+   **Choosing.** Choose before furnishing, one home for each household by who lives there (trade, wealth, size) and
+   the building outside, the reason written in the place's notes. Read every candidate's surfaces first: `python -m
+   tools.places interiors <place> surfaces --plan <source_id>/<cell> ... [--planes]` gives each plan's share of stone
+   and of plain glaze (the ceramic plaster, one flat colour) from its real triangles, and with `--planes` every glazed
+   wall plane. A stone shell is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze, and a
+   glazed plan once carried has every glazed field faced (`place-interiors`, [setting
+   things](../place-interiors/references/setting-things.md), Walls of one colour), its planes read from `surfaces
+   --space <room> --planes`.
+
+   **Rehousing.** `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the choice
+   out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes an
+   agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door
+   outside, once that door is laid; every other room's files and every row outside stay exactly as they were). A room
+   a quest stands in keeps its plan.
+
+   **Who fits.** Choose a home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a
+   household moves whole and only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run
+   that would. `rehouse` seats the room's doors again in the plan they now stand in, each at its maker's sitting, and
+   names any door no maker's pair decides ([place-doors](../place-doors/SKILL.md)).
+
+   **Shared shells.** Small houses share a few shells and differ by household, as Whiterun's do: the first room of a
+   shell is made whole as a block (the shell, its layout, its light, its door pair and arrival, furnished, its checks
+   clean, its new shape carded for the walk, `place-walk`, The loop), and what the empty shell is gets written in the
+   place's notes; only then is it copied. Run `interiors <place> alike` after the third copy of a shell, not at the
+   end.
 2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
    (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
    which is the workplace. A smith's house keeps tongs and a quench by the hearth and sleeps in the back; a trader's

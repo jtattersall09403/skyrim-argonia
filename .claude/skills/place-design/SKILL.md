@@ -207,16 +207,25 @@ stations, travel stops, moored boats); rooms; seats and idle spots; containers a
 built things are given out in the cast's order, first class first (The cast, step 4): quest, story and faction
 people; then services; then guards and the people play needs; then colour; plain householders last. Nothing new is
 placed while a built thing of the kind is free or held by a later class; something new is placed only when no built
-thing can serve, and the fact that needs it is written beside it. Measured for guards from Skyrim.esm: a hold
-capital's guards sleep in their guard house or barracks in beds owned by the guard faction, shared across the two
-12-hour shifts, fewer beds than guards (Whiterun's guard house: 4 beds, owner GuardFactionWhiterun; Riften's barracks:
-10 beds, 8 owned; docs/research/skyrim/town-life.md section 2, places-feel-owned.md). A built thing the kit or the source left as an empty envelope (a pitch, a market stall's frame, a cart
+thing can serve, and the fact that needs it is written beside it. A built thing the kit or the source left as an empty envelope (a pitch, a market stall's frame, a cart
 stand) that the cast needs is made up by hand from that kit's or source's own pieces, in `place-kit-structures`'
 way, before any piece of another mod, and only once every finished thing of its kind is staffed (a spice stall is
 built on a pitch from the kit's own awnings, trestles and baskets). The draft check
 (`python -m tools.places built_first <place>`) fails a person with no class or one their row contradicts, a person in
 an added bed while a built one is free or held by a later class, a building with more people asleep at once than beds,
 and a cast not made from the rooms as they stand.
+
+## Landmarks seen from afar
+
+A place's landmarks are what a traveller sees of it before arriving: its namesake and its heart, read from the record
+(`newworld/story/data/db/place.jsonl` `summary`, and the place's promises). Every living Hist of the place is one,
+with each of its quest-state variants (sick, dead). So are a Xanmeer or council house, a gate or tower the record
+names, the largest structure of a place that has no Hist, and a ship or barge moored at a landing. Mark each such row
+in the place's exterior `refs.jsonl` by adding `visible_when_distant` to its `flags` (a thing we added: in its
+`draft.add` row's own `flags`, so the add stage keeps it). It is the reference flag
+Skyrim sets on its own landmarks. The build writes it to the reference, the parity check holds the plugin to it, the
+studio's unit list shows it, and the LOD plan (skill `world-lod`) gives the reference its far levels. Mark only what
+the approaches show, a handful a place, never clutter. A landmark inside a room fails the parity check.
 
 ## Who runs it, and how a player can tell
 

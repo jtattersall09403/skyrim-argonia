@@ -335,6 +335,14 @@ People of one place look like different people, as a Skyrim village's do:
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
   household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the
   play machine, laid by the final deploy).
+
+After the place is built, `python3 -m tools.places.faces plan <place_id>` lists every person's face (their own look,
+baked; a copy of an unchanged source face; or a template's). The place's check `faces` (the draft check's build phase
+and `check`) holds them: no finding (`same_look`, `outside_race`, `twin`, `near_face`, `same_dress`, `hidden_face`,
+`row_mismatch`, `no_face`, `levelled`, `not_built`); the places deploy reads that result, refuses a place whose
+`faces` is red, and bakes the faces and copies them onto the play machine itself (`docs/design/appearances.md` section
+5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
+
 ## Voice and the shared lines they speak
 
 People of one place sound like different people. A voice type is a person's barks as well as their voice: Skyrim's

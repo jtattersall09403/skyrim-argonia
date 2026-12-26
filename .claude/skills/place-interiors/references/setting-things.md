@@ -1,7 +1,7 @@
 # Setting things
 
 How each thing is set once the plan has chosen it, for every family ([place-interiors](../SKILL.md)); the walls,
-the day's spots, point sounds and collision boxes of any interior.
+the day's spots and point sounds of any interior.
 
 The command and its lists ([place-interiors](../SKILL.md)) keep these rules by themselves for what they place; they bind the author of a list, and the hand that changes a
 single thing (`place-look`, Placing a thing: the hand says what and roughly where, the verb finds the free pose from the real triangles, or refuses). What the baseline
@@ -192,11 +192,3 @@ a camp needs two or three. A forge or a market is heard from its people at work,
 bed and the music are the world's and the sound design's (`docs/design/soundscape.md`, `docs/design/music.md`): a
 place's music cells set the place's music themselves, so a town plays its own music inside its streets; the walk
 listens for it (`place-walk`).
-
-## Collision boxes and triggers
-
-The baseline carries the source's collision boxes; `draft primitives` keeps one that touches a kept piece (a
-balcony wall, a doorway plug) and drops one that met only the source's ground or a pruned piece (look with
-`--helpers`). A wall for a ledge people would fall from is added with its own reason. A trigger whose script reaches no kept piece is dropped; a trap's trigger
-stays with its trap. The build's `primitives` check enforces both.
-

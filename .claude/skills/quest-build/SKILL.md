@@ -177,9 +177,9 @@ player sees (nothing, where the engine says nothing), and its sample arguments a
 
 ### Proving a block
 
-The quest's own walk in the game is the proof of its blocks. A proving-ground station
-([block-test](../../../docs/design/block-test.md)) is made only to narrow down a fault a quest walk found and could not
-explain.
+What counts as a proven shape, and what a proving-ground station is for, is
+[quest-system](../quest-system/SKILL.md)'s (What a quest of ours is); the stations are
+[block-test](../../../docs/design/block-test.md).
 
 1. **Before building a quest**, run `python3 -m tools.questform proven out/questform`. It reports each shape the quest
    uses that no walk has proven yet; it never refuses the quest. The quest's walk proves them.
@@ -241,7 +241,7 @@ machine, when every known fix is in ([place-walk](../place-walk/SKILL.md), The l
 
 ## 7. The agent's walk
 
-The walker moves by console to beside each thing and walks only its last few steps and the act; whether a way exists on foot is measured by `python -m tools.places reach`, never judged by the walk (`place-walk`, "Reaching a thing").
+How a walker comes to each thing, and how a way on foot is judged, is `place-walk`'s ("Reaching a thing").
 
 A change to a quest made only of blocks already seen working in the game (a proven shape: its lines, stages,
 objectives and stand-ins all of kinds walked before) is not walked: mark its card `python3 tooling/work_status.py
@@ -252,11 +252,10 @@ walked: before the owner sees it, an agent walks it by hand in a walk session th
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
 screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
-setstage" and gives the trigger it skips. The walker moves by console to beside the thing a step needs, then does the last
-few steps and the act itself by play: walking up, the prompt, the line, the take, the theft, the cage door, the
-exchange in its order. Whether a way to it exists is settled in the studio with its route and collision tools before
-the walk, and the directions a giver tells were checked on paper against the world's data (quest-write §4 step 8,
-quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead runs the update and, where the owner has asked for it, the walk; the lane never walks. A quest
+setstage" and gives the trigger it skips. The walker does the act itself by play: walking up, the prompt, the line,
+the take, the theft, the cage door, the exchange in its order. The directions a giver tells are checked on paper
+against the world's data (quest-write §4 step 8, quest-review): the walk plan has no row that walks a way. The plan
+also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead runs the update and, where the owner has asked for it, the walk; the lane never walks. A quest
 waiting for its walk is a card of the session's one list (`python3 -m tools.ingame.walklist`, agent-walks "One
 session checks everything"): the walker begins it with `walklist begin quest:<CODE>`. The session is filmed by
 [walk-film](../walk-film/SKILL.md), read whole before the first move. The cards of the places on its route are on the

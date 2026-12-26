@@ -8,6 +8,9 @@ Skyrim measures in game units. Bethesda's own scale, as the Creation Kit documen
 so 70 units make a metre), is the one every tool of ours uses: the player stands 128 units tall, about 1.8 m, and an
 exterior cell is 4,096 units, 58.5 m, a side. A distance is printed by `say()` and written by an agent as the tool
 printed it, never converted in the head: 3,186 units is 45 m, not 3.2 km.
+
+A tool that prints a distance (a check's finding, a hand verb's refusal, a log line) prints it through `say`, never
+`{d:.0f} units`; `pytest tools/tests/test_game_units.py` (1 s) runs before such a change lands.
 """
 from __future__ import annotations
 

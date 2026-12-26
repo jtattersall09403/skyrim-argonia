@@ -147,7 +147,7 @@ bed, a table or a household.
 | Natural caverns: root caverns, flooded caves, warrens, beast lairs | [natural-caverns](references/natural-caverns.md) |
 
 How each thing is set once it is chosen (one set and band, things by something, gravity, soft and hard, scale,
-walkable, the check), walls of one colour, where people spend the day, point sounds and collision boxes:
+walkable, the check), walls of one colour, where people spend the day and point sounds:
 [setting things](references/setting-things.md).
 
 A kind that fits no family is added to `interior_kinds.py` with its family, or a new family is made with its own

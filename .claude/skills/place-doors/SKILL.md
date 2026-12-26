@@ -199,6 +199,11 @@ finding: the maker's pairing is the fit. A door a walk fault row holds is listed
 the cure deletes the row in the same commit (`python -m tools.places.owedlist drop <place> doors_owed.jsonl <door>`).
 An owner's studio edit that moved or swapped a door is listed for the lead, never undone.
 
+Before the walk, a door finding is work where the door departs from its maker's sitting relative to its building (its
+depth in the wall, its width, its proudness and its overlap are its maker's, and are faults only where ours differ).
+Headroom and a great building's larger doors (the Xanmeer's) are no work; whether a doorway is blocked is judged by the
+walk, and only a badly blocked one is cured.
+
 ## The faults walks find, and what catches each first
 
 | Fault in the game | Recipe that prevents it | Caught by |
