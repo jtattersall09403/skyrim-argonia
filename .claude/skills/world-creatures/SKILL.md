@@ -40,6 +40,13 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 3. A `foes` row stands last, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
    stage's prefix cache serves every row before it and a change of the foes reruns their rows alone.
 
+**What a run lays again.** Only the cells whose own reads changed since the last run (`tools/newworld/ecology/window.py`, which
+records them in `out/newworld/ecology-cells.json`): the heights, slope or habitat of the cell, its plants, a travel landing in it, a
+new `remove` row's cells, the cells near a built piece, person or critter spawner of a place that moved, and the reach of a place's ways
+in where those changed. A pot, a lamp or a plant moved in a place's dressing lays nothing. Every other line stays to the byte, and the
+rules count what stands there. A change of a rule's code, a roster, a rate or any other row reaches every cell: make it with the
+other changes of its kind, in one run. A new read of the stage is given its cells in `window.take`, or it lays the whole world.
+
 **A place newly held** (its row in `newworld/sources/terrain_held.json`) takes nothing out by itself. Its `remove` rows do, one a record, each
 with its `base` and exactly the cells it stands in:
 

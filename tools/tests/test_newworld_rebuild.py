@@ -132,6 +132,7 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
                "road-levels runs it" for n in ("road-kit", "road-verge")},
             **{(n, "tools/newworld/looks.py"): "the stage calls atmosphere.py's classes and database rows; the looks are built by its "
                "build_spec alone, which the atmosphere stage runs" for n in ("db", "db-water", "mist")},
+            ("ecology", "tools/newworld/ecology/window.py"): "patch.apply and its window alone run it; the base's `adopt` copies a folder",
             **{(n, "tools/newworld/keyed.py"): "it ends the tool's key with the build key and changes nothing the tool writes"
                for n in keyed.TOOLS}}
 # a table a stage's tool module names in a function the stage does not run

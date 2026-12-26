@@ -53,6 +53,7 @@ ecology is the base, byte for byte.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import math
@@ -61,6 +62,7 @@ import shutil
 import sys
 import tempfile
 from collections import Counter
+from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -459,7 +461,7 @@ def count() -> dict:
     key = k and hashlib.sha256(json.dumps([k, pats[:first], land], sort_keys=True).encode()).hexdigest()[:20]
     hit = bool(key) and (PREFIX / f"{key}.json.gz").exists()
     return {"redo": len(pats) - first if hit else len(pats), "of": len(pats), "unit": "rows",
-            "why": f"rows 1-{first} from the prefix cache, the foes rows run" if hit else "no prefix cache for these rows"}
+            "why": f"rows 1-{first} from the prefix cache, the foes rows run" if hit else "no prefix cache for these rows; each acts in the changed cells alone where the last run recorded its reads: window.py"}
 
 
 def behave(actors: dict) -> None:
@@ -541,10 +543,19 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     fids = Path(out).parent / FIDS.name if Path(out) != OUT else FIDS
     # the ledger: id -> form id; first filled from the last run's own output, which records each id beside its form id
     prior = json.loads(fids.read_text()) if fids.exists() else (last_output(out) or (last_output(OUT) if out != OUT else {}))
+    from tools.newworld.ecology import window as W
     digests = place_digests()
-    win = window_of(out, digests, log)
+    cells_rec = PLUGIN.parent / W.NAME
+    now = W.take(PLUGIN.parent, pats) if Path(out) == OUT else None     # a trial into another folder records nothing
+    win = window_of(out, digests, log, json.loads(cells_rec.read_text()) if now and cells_rec.exists() else None, now)
     old = {str(f.relative_to(out)): f.read_text().splitlines() for f in _shard_files(out)} if win else None
     old_actors = json.loads((out / "actors.json").read_text())["actors"] if win else None
+    places_rec = Path(out).parent / "ecology-places.json" if Path(out) != OUT else PLUGIN.parent / "ecology-places.json"
+    if win and not win["cells"]:
+        places_rec.write_text(json.dumps(digests))
+        cells_rec.write_text(json.dumps(now))
+        log("ecology patch: nothing the creatures' laying reads changed in any cell: the last run's output stands")
+        return {"rows": 0}
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(base, out)
@@ -554,15 +565,16 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
     from tools.newworld.ecology import place as _PL
     _PL.ONLY, _PL.ONLY_PLACES = (win["cells"], win["places"]) if win else (None, None)
     try:
-        got = patch(base, pats, log, ground, None if win else prefix_key_of())
+        if win:
+            with started(base, old, old_actors, win["cells"]) as begin:
+                got = patch(begin, pats, log, ground)
+        else:
+            got = patch(base, pats, log, ground, prefix_key_of())
     finally:
         _PL.ONLY, _PL.ONLY_PLACES = None, None
-    places_rec = Path(out).parent / "ecology-places.json" if Path(out) != OUT else PLUGIN.parent / "ecology-places.json"
-    places_rec.write_text(json.dumps(digests))
     if win:
         got = merged(old, old_actors, got, win["cells"])
-        log(f"ecology patch: {len(win['places'])} places changed ({', '.join(sorted(win['places']))}): "
-            f"{len(win['cells'])} cells redone, every other cell as the last run left it")
+        log(f"ecology patch: {len(win['cells'])} cells laid again, every other cell as the last run left it")
     log(f"ecology patch: form ids kept: {dict(stabilize(got['shards'], prior))} ({len(prior)} ids in the ledger)")
     ledger = dict(prior)
     ledger.update({key_of(rel, json.loads(ln)): json.loads(ln)["fid"] for rel, ls in got["shards"].items() for ln in ls if ln})
@@ -583,7 +595,32 @@ def apply(base: Path | None = None, out: Path | None = None, patches: Path | Non
                patches_sha256=hashlib.sha256(Path(patches or PATCHES).read_bytes()).hexdigest()[:16], patched=got["tally"],
                )
     (out / "manifest.json").write_text(json.dumps(man, indent=1))
+    places_rec.write_text(json.dumps(digests))        # last: a run stopped before here is no run to start from
+    if now:
+        cells_rec.write_text(json.dumps(now))
     return {"rows": len(pats)}
+
+
+@contextlib.contextmanager
+def started(base: Path, old: dict, old_actors: list, cells: set):
+    """A folder a window run starts from in the base's place: the base's rows inside the window, the last run's output
+    outside it, so every rule that counts what stands near a cell counts what the world holds there."""
+    with tempfile.TemporaryDirectory(dir=PLUGIN.parent) as tmp:
+        root = Path(tmp)
+        for d in PLUGIN.iterdir():
+            if d.name not in ("ecology", "placed"):
+                os.symlink(d, root / d.name)
+        begin = root / "placed/ecology"
+        begin.mkdir(parents=True)
+        mine = {str(f.relative_to(base)): [ln for ln in f.read_text().splitlines() if ln and tuple(json.loads(ln)["cell"]) in cells]
+                for f in _shard_files(base)}
+        for rel in set(mine) | set(old):
+            (begin / rel).parent.mkdir(parents=True, exist_ok=True)
+            keep = [ln for ln in old.get(rel, []) if ln and tuple(json.loads(ln)["cell"]) not in cells]
+            (begin / rel).write_text("\n".join(keep + mine.get(rel, [])) + "\n")
+        acts = {a["name"]: a for a in [*json.loads((base / "actors.json").read_text())["actors"], *old_actors]}
+        (begin / "actors.json").write_text(json.dumps({"actors": list(acts.values())}))
+        yield begin
 
 
 # the stage's reads that are one place's own (tools/newworld/rebuild.py): a change of only these is redone in a window
@@ -601,7 +638,8 @@ def place_digests() -> dict:
     """place -> {file: digest} of what the stage reads of it, and the spots the creature rules keep clear of: its built
     plan's outdoor things, people and markers (`pts`) and its own outdoor rows (`refs`)."""
     from tools.newworld.ecology import approach as A, place as _PL
-    got = {}
+    from tools.newworld.ecology.window import LOOSE
+    got, critters = {}, A.critter_bases()
     for d in sorted(Path(A.PLACES).iterdir()):
         if not d.is_dir() or "@" in d.name:
             continue
@@ -610,11 +648,30 @@ def place_digests() -> dict:
         doc = json.loads(plan.read_text()) if plan.exists() else {}
         ppl = doc.get("people") or {}
         files["plan"] = hashlib.sha256(plan.read_bytes()).hexdigest()[:16] if plan.exists() else "-"
-        refs = d / "spaces/exterior/refs.jsonl"
-        got[d.name] = {"files": files, "pts": _pts([*doc.get("refs", []), *ppl.get("actors", []), *ppl.get("markers", [])]),
+        refs, land = d / "spaces/exterior/refs.jsonl", d / "land.jsonl"
+        rows_ = [json.loads(x) for x in refs.read_text().splitlines() if x.strip()] if refs.exists() else []
+        lift = defaultdict(list)
+        for x in land.read_text().splitlines() if land.exists() else []:
+            if x.strip():
+                r = json.loads(x)
+                lift[f"{r['cell'][0]},{r['cell'][1]}"].append(r["verts"])
+        built = [o for o in doc.get("refs", []) if isinstance(o, dict)]
+        got[d.name] = {"files": files,
+                       "pts": _pts([*(o for o in built if o.get("kind") not in LOOSE), *ppl.get("actors", []), *ppl.get("markers", [])]),
+                       "loose": _pts(o for o in built if o.get("kind") in LOOSE),
                        "land": sorted({(c["x"], c["y"]) for c in doc.get("land", [])}),
-                       "refs": _pts([json.loads(x) for x in refs.read_text().splitlines() if x.strip()] if refs.exists() else [])}
+                       "lift": {c: hashlib.sha256(json.dumps(v).encode()).hexdigest()[:12] for c, v in sorted(lift.items())},
+                       "refs": _pts(o for o in rows_ if o.get("base") in critters)}
     return got
+
+
+def _moved(was: dict, now: dict, k: str) -> set:
+    """The spots of `k` in one record alone. A record made before the loose goods stood apart holds them among its
+    spots: such a spot is unmoved where the place still has anything there."""
+    a, b = {tuple(x) for x in was.get(k, [])}, {tuple(x) for x in now.get(k, [])}
+    if was and "loose" not in was:
+        return (b - a) | (a - b - {tuple(x) for x in now.get("loose", [])} if k == "pts" else set())
+    return a ^ b
 
 
 def _near(pts, metres: float) -> set:
@@ -624,53 +681,69 @@ def _near(pts, metres: float) -> set:
             for cy in range(math.floor((y - r) / 4096), math.floor((y + r) / 4096) + 1)}
 
 
-def window_of(out: Path, digests: dict, log=print) -> dict | None:
-    """The window a run may redo alone, sized by what each creature rule reaches from what moved: when the rebuild says
-    only places' reads moved (NW_STAGE_CHANGED) and the last run recorded each place (places.json beside its output):
-    - a built thing, person, marker or hand-set outdoor row that moved: the cells within CLEAR_M + PREY_GAP_M of its
-      old and new spot (wildlife keeps clear of it, prey keeps its gap);
-    - a land row: its cells and their neighbours (a carried cell takes nothing);
-    - a way in (arrival, approaches, paths): the approach rule's reach round the place (its rings beyond the place's
-      edge, its roads to road_reach_m) and the quest legs that start or end there.
+def reach_of(p: str, pts: list) -> set:
+    """The cells the rules of place `p`'s ways reach: the approach rule's rings round it and its ways in, its roads as
+    far as that rule reads them from a way in, its walks, and the quest legs that start or end there."""
+    from tools.newworld.ecology import approach as A, foes, place as _PL
+    keep = _PL.CLEAR_M + _PL.PREY_GAP_M
+    reach = max(A.measures(None)["rings"])
+    road = json.loads(Path(A.VILLAGES).read_text()).get("road_reach_m", 600.0)
+    try:
+        ins, routes = A.ways(p)
+    except (OSError, ValueError, KeyError):
+        ins, routes = [], []
+    cells = _near([tuple(x) for x in pts], reach + keep) | _near(ins, reach + keep) | _near(A.walk_points(p), keep)
+    for rt in routes:
+        cells |= _near([q for q in rt if min(math.dist(q, w) for w in ins) <= road * 70.0], keep)
+    for leg in foes.legs():
+        if p in (leg["a"], leg["b"]):
+            cells |= _near(leg["pts"], keep)
+    return cells
+
+
+def window_of(out: Path, digests: dict, log=print, was_cells: dict | None = None, now_cells: dict | None = None) -> dict | None:
+    """The cells a run lays again, sized by what each creature rule reaches from what moved, when the rebuild says which
+    reads moved (NW_STAGE_CHANGED) and the last run recorded what it read (window.py, and each place beside it):
+    - the ground, the plants and the landings of a cell: that cell (window.moved);
+    - a built thing, person or marker of a place that moved: the cells within CLEAR_M + PREY_GAP_M of its old and new
+      spot (wildlife keeps clear of it, prey keeps its gap); never a place's loose dressing (window.LOOSE);
+    - a critter spawner a place set by hand: the same;
+    - a land row: its cells and their neighbours (a carried cell takes nothing; its lift is the rule's);
+    - a way in (arrival, approaches, paths): reach_of the place.
+    `places`: those, and every place whose own rules reach a cell of the window, which lay their share there again.
     None when anything else moved."""
     changed = json.loads(os.environ.get("NW_STAGE_CHANGED", "null"))
     rec = Path(out).parent / "ecology-places.json" if Path(out) != OUT else PLUGIN.parent / "ecology-places.json"
-    if not changed or any(not c.startswith(PLACE_READS) for c in changed) or not rec.exists():
+    if not changed or not rec.exists() or not was_cells or not now_cells or not Path(out).exists():
+        return None
+    from tools.newworld.ecology import place as _PL, window as W
+    cells = W.moved(was_cells, now_cells, changed, log)
+    if cells is None:
         return None
     was = json.loads(rec.read_text())
-    from tools.newworld.ecology import approach as A, foes, place as _PL
     keep = _PL.CLEAR_M + _PL.PREY_GAP_M
-    moved, cells = set(), set()
-    for p in set(was) | set(digests):
+    for p in sorted(set(was) | set(digests)):
         a, b = was.get(p, {}), digests.get(p, {})
         if a.get("files") == b.get("files"):
             continue
-        moved.add(p)
+        mine = set()
         for k in ("pts", "refs"):
-            diff = {tuple(x) for x in a.get(k, [])} ^ {tuple(x) for x in b.get(k, [])}
-            cells |= _near(diff, keep)
+            mine |= _near(_moved(a, b, k), keep)
         land = {tuple(x) for x in a.get("land", [])} ^ {tuple(x) for x in b.get("land", [])}
-        cells |= {(c[0] + dx, c[1] + dy) for c in land for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        if "lift" in a:
+            land |= {tuple(int(v) for v in c.split(",")) for c in a["lift"].keys() | b.get("lift", {}).keys()
+                     if a["lift"].get(c) != b.get("lift", {}).get(c)}
+        elif a.get("files", {}).get("land.jsonl") != b.get("files", {}).get("land.jsonl"):
+            land |= {tuple(int(v) for v in c.split(",")) for c in b.get("lift", {})}
+        mine |= {(c[0] + dx, c[1] + dy) for c in land for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
         if any(a.get("files", {}).get(f) != b.get("files", {}).get(f) for f in WAYS):
-            m = A.measures(None)
-            reach = max(r for r, _ in m["rings"].items())
-            road = json.loads(Path(A.VILLAGES).read_text()).get("road_reach_m", 600.0)
-            body = [tuple(x) for x in b.get("pts", [])] or [tuple(x) for x in a.get("pts", [])]
-            cells |= _near(body, reach + keep)
-            try:
-                pts, routes = A.ways(p)
-            except (OSError, ValueError, KeyError):
-                pts, routes = [], []
-            cells |= _near(pts, reach + keep)
-            for rt in routes:      # its roads, as far as the approach rule reads them from a way in
-                cells |= _near([q for q in rt if min(math.dist(q, w) for w in pts) <= road * 70.0], keep)
-            cells |= _near(A.walk_points(p), keep)
-            for leg in foes.legs():
-                if p in (leg["a"], leg["b"]):
-                    cells |= _near(leg["pts"], keep)
-    if not moved:
-        return None
-    return {"places": moved, "cells": cells}
+            mine |= reach_of(p, b.get("pts") or a.get("pts", []))
+        if mine:
+            log(f"ecology patch: {p}: {len(mine)} cells")
+        cells |= mine
+    places = {p for p in digests if cells and (Path(REPO) / "newworld/places" / p / "arrival.json").exists()
+              and reach_of(p, digests[p].get("pts", [])) & cells}
+    return {"places": places, "cells": cells}
 
 
 def merged(old: dict, old_actors: list, got: dict, cells: set) -> dict:
@@ -687,11 +760,14 @@ def merged(old: dict, old_actors: list, got: dict, cells: set) -> dict:
                 continue
             o = json.loads(ln)
             k = key_of(rel, o)
+            if k in put:
+                continue
             if k in mine:
                 seq.append(mine[k])
                 put.add(k)
             elif tuple(o["cell"]) in cells and k not in standing:
                 seq.append(ln)
+                put.add(k)
         seq += [ln for k, ln in mine.items() if k not in put]
         shards[rel] = seq
     used = {json.loads(ln)["actor"] for ls in shards.values() for ln in ls if ln and '"actor"' in ln}
