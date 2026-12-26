@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-26T16:33:04Z",
- "by": "the outdoor cost agent",
+ "at": "2026-12-26T18:43:05Z",
+ "by": "lead",
  "items": {
   "outside": {
    "pct": 94,
@@ -65,10 +65,10 @@
    "since": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 99,
-   "why": "thorn-b13 written; the built check of 08:20Z was 18 of 27, each finding since cured or accepted in the files, not run again",
-   "at": "2026-12-26T10:44:11Z",
-   "since": "2026-12-26T10:44:11Z"
+   "pct": 100,
+   "why": "people_mesh thorn on the update's build of 26 Dec (set 84d50808da35dc20): 155 people, 1529 spots, 0 not on the mesh the arrival reaches; draft check thorn --only doors PASS",
+   "at": "2026-12-26T18:43:05Z",
+   "since": "2026-12-26T18:43:05Z"
   },
   "routines": {
    "pct": 100,
