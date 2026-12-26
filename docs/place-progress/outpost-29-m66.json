@@ -42,9 +42,9 @@
    "at": "2026-12-25T12:44:40Z"
   },
   "ground": {
-   "pct": 100,
-   "why": "meets Thorn's edge at one height",
-   "at": "2026-12-25T12:44:40Z"
+   "pct": 99,
+   "why": "6 ground points under Coldbrine's stair dug below the water line and 10 wild plants left hanging, found by its whole check 01:39Z; cured on the branch, to be checked and landed",
+   "at": "2026-12-26T01:40:34Z"
   },
   "records": {
    "pct": 100,
@@ -53,8 +53,8 @@
   },
   "build": {
    "pct": 96,
-   "why": "26 of 27 whole-check parts green at 22:32Z, the other (three spent rows) cured since; left: one rebuild on today's main",
-   "at": "2026-12-25T23:08:13Z"
+   "why": "26 of 27 parts; its whole check is running on today's main",
+   "at": "2026-12-26T01:40:34Z"
   },
   "services": {
    "none": true,
@@ -87,6 +87,6 @@
    "at": "2026-12-26T00:56:08Z"
   }
  },
- "at": "2026-12-26T00:56:08Z",
- "by": "the outdoor dressing owner"
+ "at": "2026-12-26T01:40:34Z",
+ "by": "coldbrine"
 }
