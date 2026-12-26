@@ -42,8 +42,76 @@ def test_cell_key_moves_with_its_own_ground_only(monkeypatch):
     w = _W()
     monkeypatch.setattr(patch.P, "_W", w)
     monkeypatch.setattr(patch.P, "STEEP_COVER", None)
+    monkeypatch.setattr(patch.P, "_R", _Roads())
     a, b = patch.cell_key("c", 2, 4, [], {}), patch.cell_key("c", 5, 4, [], {})
     w.h[(int(w.oy - 4 * 4096) // 128) - 5, int(2 * 4096 // 128) + 5] = 9.0  # inside cell (2, 4)
     assert patch.cell_key("c", 2, 4, [], {}) != a
     assert patch.cell_key("c", 5, 4, [], {}) == b          # three cells east: past its window
     assert patch.cell_key("d", 5, 4, [], {}) != b          # the common inputs move every cell
+
+
+class _Roads:
+    def __init__(self, *xy):
+        self.pts = np.array(xy or [(1e7, 1e7)], float)
+        self.edge = np.full(len(self.pts), 2.0)
+
+
+def test_a_new_road_moves_only_the_cells_it_passes(monkeypatch):
+    # 2026-12-26: a road joining two places in the east made every patched plant of the province (12,868 cells) stale
+    monkeypatch.setattr(patch.P, "_W", _W())
+    monkeypatch.setattr(patch.P, "STEEP_COVER", None)
+    monkeypatch.setattr(patch.P, "_R", _Roads())
+    a, b = patch.cell_key("c", 2, 4, [], {}), patch.cell_key("c", 7, 4, [], {})
+    monkeypatch.setattr(patch.P, "_R", _Roads((1e7, 1e7), (2.5 * 4096, 4.5 * 4096)))
+    assert patch.cell_key("c", 2, 4, [], {}) != a
+    assert patch.cell_key("c", 7, 4, [], {}) == b
+
+
+def _palette(model=b"nif", tris=1.0, where="Mod A"):
+    from types import SimpleNamespace as N
+    return N(rec={"1:a.esp": {"model": "tree.nif", "obnd": [0] * 6, "path": where}}, usable={"t"}, dress_ok=set(),
+             resolver=N(read=lambda m: model), collision=lambda k: np.full((1, 3, 3), tris))
+
+
+def test_the_installed_mods_reach_a_cell_only_through_its_plants(monkeypatch):
+    monkeypatch.setattr(patch.P, "_W", _W())
+
+    def key(pal, moved=""):
+        monkeypatch.setattr(patch.P, "_P", pal)
+        monkeypatch.setattr(rebuild.Tree, "digest", lambda self, spec: "moved" if spec == moved else "fixed")
+        return patch.common_key()
+    a = key(_palette())
+    for spec in (*patch.AS_PALETTE, *patch.AS_ROADS):       # a texture mod, an edit to a mesh reader, a road far off
+        assert key(_palette(), spec) == a, spec
+    assert key(_palette(where="Mod B")) == a
+    assert key(_palette(model=b"other")) != a and key(_palette(tris=2.0)) != a
+    assert key(_palette(), "src:tools/newworld/place/place.py") != a
+
+
+def test_what_the_key_reads_otherwise_is_a_read_of_the_stage():
+    assert {*patch.AS_PALETTE, *patch.AS_ROADS} <= set(_reads("flora-patch"))
+
+
+def test_a_kept_cell_that_comes_out_otherwise_moves_none(monkeypatch, tmp_path):
+    base, cache = tmp_path / "base", tmp_path / "cache"
+    base.mkdir(), cache.mkdir()
+    (base / "manifest.json").write_text("{}")
+    rows = tmp_path / "patches.jsonl"
+    rows.write_text('{"cells": [[2, 4], [7, 4]], "why": "w", "by": "t"}\n')
+    far = np.array([[1e7, 1e7, 2.0]])
+    monkeypatch.setattr(patch.P, "_init", lambda: None)
+    monkeypatch.setattr(patch.P, "_W", _W())
+    monkeypatch.setattr(patch.P, "_P", None)
+    monkeypatch.setattr(patch.P, "_R", _Roads())
+    monkeypatch.setattr(patch.openpad, "lift", lambda *a: 0)
+    monkeypatch.setattr(patch, "enumerate_habitats", lambda man: [])
+    monkeypatch.setattr(patch, "common_key", lambda recorded=None: "old" if recorded is not None else "new")
+    monkeypatch.setattr(patch, "roads_at", lambda head: far)
+    monkeypatch.setattr(patch.P, "STEEP_COVER", None)
+    for x in (2, 7):
+        (cache / f"{patch.cell_key('old', x, 4, [], {}, roads=False)}.json").write_text("[1]")
+    monkeypatch.setattr(patch, "replace", lambda *a: [2])
+    assert patch.migrate({}, "h", base, rows, cache)["moved"] == 0
+    monkeypatch.setattr(patch, "replace", lambda *a: [1])
+    assert patch.migrate({}, "h", base, rows, cache)["moved"] == 2
+    assert (cache / f"{patch.cell_key('new', 2, 4, [], {})}.json").exists()

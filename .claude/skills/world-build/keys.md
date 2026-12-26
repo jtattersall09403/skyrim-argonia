@@ -52,7 +52,7 @@ keeps its results, and redoes only the cells whose key moved.
 
 | Stage | Its key | What it keeps |
 |---|---|---|
-| the flora patch | `patch.cell_key`: its common reads, the cell's own base rows, the ground in a window round it | `out/newworld/cache/flora-patch-cells` |
+| the flora patch | `patch.cell_key`: its common reads, the cell's own base rows, the ground and the roads in a window round it; the installed mods and the mesh readers only as each plant's record, model and collision (`palette_key`) | `out/newworld/cache/flora-patch-cells` |
 | the navmesh | `placed.row_key` | its rows |
 | the relief's paint | windows round the wanted cells | |
 | the road pieces | `roadpieces.road_key`: one road's spine, builder row and junction cut over a common key | `out/newworld/roadpieces-roads` |
@@ -62,7 +62,9 @@ keeps its results, and redoes only the cells whose key moved.
 1. **Nothing of the whole province in the common part.** A whole-province read there (the place table: `patch.common_key` leaves it out,
    as the placing reads places only through the road dressing a patched cell takes from the base) misses every cell at once. So
    does a record whose key carries another stage's inputs (the relief read's `done.json`): the cell keys hash the heights and layers
-   themselves. Before a world run, for each stage the plan calls stale by a table or a code change, name which part of its key
+   themselves. A table of things on the map (roads) enters by the rows within the cell's reach; the installed mods and the code that
+   opens them enter as what they give the stage (each model's bytes and collision), never as their list or their source.
+   Before a world run, for each stage the plan calls stale by a table or a code change, name which part of its key
    that input enters and how many cells it moves: one cell's or a window's rows only, never the common part unless every cell's
    output truly depends on it.
 2. **The code part** is the definitions that make the kept bytes and all they reach (`codekey.defs_code`: the navmesh's stitch salt

@@ -261,31 +261,88 @@ CELL_READS_SKIP = ("src:newworld/sources/flora_patches.jsonl",                  
                    "out:newworld/relief/read/done.json#content,off")
 WINDOW = 2 * P.CELL   # the ground a cell's placing reads past its edge (a thing's seat, its spacing, a stream's bank)
 GROUND = ("habitat", "region", "kind", "shore", "run", "road", "roadcls", "canopy", "slope", "flags")
+# read of the installed mods and the code that opens them only as what the placing takes of each plant it may lay: its
+# record, its model's bytes and its collision (palette_key). A mod that touches no plant of ours, or an edit to the
+# navmesh's readers that reads every plant's collision as before, leaves every cell as it is
+AS_PALETTE = ("laid:NewWorld", "src:tools/navmesh/esm.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/bsa.py",
+              "src:tools/navmesh/nif.py", "src:tools/navmesh/solid.py", "src:tools/navmesh/pose.py", "src:tools/navmesh/params.py",
+              "src:tools/navmesh/inputs.py", "src:tools/newworld/place/patch.py", "src:tools/newworld/place/openpad.py",
+              "src:tools/newworld/place/__main__.py")
+AS_ROADS = ("db:road", "db:road_vertex", "db:road_node", "db:road_class")   # the roads within reach of the cell: roads_near
+_KEYED: dict = {}
+
+
+def palette_key() -> str:
+    """The plants as this machine gives them to the placer, and the code between them and a cell's things: each base's
+    record, whether it may be laid, its model's bytes and its collision; the pose code and the numbers it uses; this
+    file's own part of a cell's placing."""
+    import inspect
+    from tools.navmesh import inputs, params
+    from tools.newworld import codekey
+    if "palette" not in _KEYED or _KEYED["palette"][0] is not P._P:
+        h, pal = hashlib.sha256(), P._P
+        for k in sorted(pal.rec):
+            rec = {n: v for n, v in pal.rec[k].items() if n != "path"}
+            h.update(json.dumps([k, rec], sort_keys=True).encode())
+            if rec.get("model"):
+                h.update(hashlib.sha256(pal.resolver.read(rec["model"]) or b"").digest())
+                c = pal.collision(k)
+                h.update(b"none" if c is None else np.ascontiguousarray(c).tobytes())
+        h.update(json.dumps([sorted(pal.usable), sorted(pal.dress_ok), params.CELL_SIZE, inputs.ROAD_HALF_UNITS]).encode())
+        h.update(codekey.defs_code("tools.navmesh.pose", ("rotation", "world_tris", "blocked_columns")).encode())
+        h.update("".join(inspect.getsource(f) for f in (replace, internal)).encode())
+        _KEYED["palette"] = (pal, h.hexdigest())
+    return _KEYED["palette"][1]
 
 
 def common_key(recorded: dict | None = None) -> str:
-    """What every patched cell's placing reads but the ground and its own rows: each read of the flora-patch stage
-    (tools/newworld/rebuild.py) digested as the rebuild digests it, but those CELL_READS_SKIP names, which cell_key
-    reads per cell. With `recorded` (the stage's record's inputs, in its reads' order), the key its last run used."""
+    """What every patched cell's placing reads but the ground, the roads and its own rows: each read of the flora-patch
+    stage (tools/newworld/rebuild.py) digested as the rebuild digests it, but those CELL_READS_SKIP and AS_ROADS name,
+    which cell_key reads per cell, and AS_PALETTE, read as the plants they give (palette_key). With `recorded` (the
+    record's inputs of a run made before the plants and roads were read so), the key that run used."""
     from tools.newworld import rebuild
     tree = rebuild.Tree(repo=P.REPO)
     st = tree.by_name["flora-patch"]
     h = hashlib.sha256()
     extra = set(st.check_reads) | {"commands", "checks"}
     specs = [k for k in recorded if k not in extra and not k.startswith("code:")] if recorded is not None else st.reads
+    skip = CELL_READS_SKIP if recorded is not None else (*CELL_READS_SKIP, *AS_PALETTE, *AS_ROADS)
     for spec in specs:
         # the place table reaches the placing only through the road dressing (place.dressing: farms), which a patched
         # cell takes from the base (`pre`); a place's ground reaches it through the cell's own ground window
-        if spec not in CELL_READS_SKIP and spec != rebuild.PLACE_SPOT:
+        if spec not in skip and spec not in (rebuild.PLACE_SPOT, rebuild.PLACE_MAP):
             h.update(f"{spec}={recorded[spec] if recorded is not None else tree.digest(spec)}\n".encode())
     W = P._W
     h.update(json.dumps([W.grid, W.build_id, W.ox, W.oy, list(W.h.shape)]).encode())
+    if recorded is None:
+        h.update(palette_key().encode())
     return h.hexdigest()
 
 
-def cell_key(common: str, cx: int, cy: int, here: list[dict], factor: dict) -> str:
+def spine(R) -> np.ndarray:
+    """The roads' spines as the placer keeps clear of them (x, y, surface edge), in one order whatever the table's."""
+    a = np.column_stack([R.pts, R.edge])
+    return np.unique(np.round(a, 3), axis=0)
+
+
+def roads_near(a: np.ndarray, cx: int, cy: int) -> bytes:
+    """The road spines within WINDOW of a cell: a road is kept clear of within 60 m of its edge (P.Roads.clear) and a
+    thing's own reach (P.road_shortfall), so one farther off reaches nothing the cell holds."""
+    i, j = np.searchsorted(a[:, 0], (cx * P.CELL - WINDOW, (cx + 1) * P.CELL + WINDOW))
+    b = a[i:j]
+    return b[(b[:, 1] >= cy * P.CELL - WINDOW) & (b[:, 1] <= (cy + 1) * P.CELL + WINDOW)].tobytes()
+
+
+def _roads() -> np.ndarray:
+    if "roads" not in _KEYED or _KEYED["roads"][0] is not P._R:
+        _KEYED["roads"] = (P._R, spine(P._R))
+    return _KEYED["roads"][1]
+
+
+def cell_key(common: str, cx: int, cy: int, here: list[dict], factor: dict, roads: bool = True) -> str:
     """One patched cell's inputs: the common key, its rows of the base, the habitat factors, the steep-cover row
-    that names it, and the ground (height and every landcover layer) under it and WINDOW round it."""
+    that names it, the ground (height and every landcover layer) under it and WINDOW round it, and the roads there
+    (`roads` False: the key of a run that read the roads whole, in its common key)."""
     W = P._W
     h = hashlib.sha256(common.encode())
     h.update(json.dumps([cx, cy, sorted(json.dumps(o, sort_keys=True) for o in here), sorted(factor.items()),
@@ -295,6 +352,8 @@ def cell_key(common: str, cx: int, cy: int, here: list[dict], factor: dict) -> s
     n = int((P.CELL + 2 * WINDOW) // P.SAMPLE) + 2
     for a in (W.h, *(getattr(W, g) for g in GROUND)):
         h.update(np.ascontiguousarray(a[r0:r0 + n, c0:c0 + n]).tobytes())
+    if roads:
+        h.update(roads_near(_roads(), cx, cy))
     return h.hexdigest()[:32]
 
 
@@ -392,10 +451,31 @@ def count(base: Path | None = None, patches: Path | None = None, cache: Path | N
     return {"redo": miss, "of": len(want), "unit": "patched cells placed by the rules (the rest from the cell cache)"}
 
 
-def migrate(recorded: dict, base: Path | None = None, patches: Path | None = None, cache: Path | None = None) -> dict:
-    """The cell cache moved to today's keys from the keys of the stage's last run (`recorded`: its record's inputs):
-    done only when every patched cell's result under the recorded key is in the cache, so each is that run's own result
-    for that cell; a cell's result is copied to its key of today, nothing placed. Returns the counts."""
+def roads_at(head: str) -> np.ndarray | None:
+    """The road spines of the tables as they stood at a commit; None when it is not to be read."""
+    import subprocess
+    got = {}
+    for t in ("road_class", "road", "road_vertex"):
+        r = subprocess.run(["git", "show", f"{head}:{(P.DB / f'{t}.jsonl').relative_to(P.REPO)}"], cwd=P.REPO, capture_output=True, text=True)
+        if r.returncode:
+            return None
+        got[t] = [json.loads(ln) for ln in r.stdout.splitlines() if ln]
+    was, P.jsonl = P.jsonl, got.__getitem__
+    try:
+        return spine(P.Roads())
+    finally:
+        P.jsonl = was
+
+
+SAMPLE_CELLS = 200    # kept cells a move to new keys lays again by today's rules: one that comes out otherwise moves none
+
+
+def migrate(recorded: dict, head: str | None = None, base: Path | None = None, patches: Path | None = None,
+            cache: Path | None = None) -> dict:
+    """The cell cache moved to today's keys from the keys of the stage's last run (`recorded`: its record's inputs,
+    `head`: its commit), after the keys themselves were narrowed. A cell moves only when its result under the recorded
+    key is kept, so its ground and its rows are that run's, and the roads near it are that commit's; and none moves
+    unless SAMPLE_CELLS of them, spread over all, laid again by today's rules come out byte for byte as kept."""
     base, cache = Path(base or P.PLACED), Path(cache or CELL_CACHE)
     want = sorted(cells(patches), key=lambda c: (-c[1], c[0]))
     if not want or not cache.exists():
@@ -408,27 +488,29 @@ def migrate(recorded: dict, base: Path | None = None, patches: Path | None = Non
     P._FACTOR = factor
     P._init()
     openpad.lift(P._W, P._P, rows(patches))
+    then = roads_at(head) if head else None
+    if then is None:
+        return {"moved": 0, "of": len(want), "why": f"the last run's commit ({head}) gives no roads to compare"}
     old_c, new_c, rows_of, pairs = common_key(recorded), common_key(), {}, []
     for cx, cy in want:
         if cy not in rows_of:
             rows_of = {cy: [json.loads(ln) for ln in base_rows(base, cy)]}
         here = [o for o in rows_of[cy] if tuple(o["cell"]) == (cx, cy)]
-        pairs.append((cache / f"{cell_key(old_c, cx, cy, here, factor)}.json", cache / f"{cell_key(new_c, cx, cy, here, factor)}.json"))
-    new = {tuple(map(int, k.split(","))) for r in rows(patches) for k in r.get("open") or {}}
-    near = int(WINDOW // P.CELL) + 1      # an opened cell is planted anew, and those whose window reaches it are keyed anew
-    new = {(x + i, y + j) for x, y in new for i in range(-near, near + 1) for j in range(-near, near + 1)}
-    lost = sum(not (o.exists() or n.exists()) for c, (o, n) in zip(want, pairs) if c not in new)
-    if lost:
-        return {"moved": 0, "of": len(pairs), "why": f"{lost} cells have no result under the last run's keys"}
-    pairs = [(o, n) for o, n in pairs if o.exists() or n.exists()]
-    moved = 0
-    for o, n in pairs:
-        if not n.exists():
-            tmp = n.with_suffix(".tmp")
-            shutil.copyfile(o, tmp)
-            tmp.replace(n)
-            moved += 1
-    return {"moved": moved, "of": len(pairs), "why": "every cell's result of the last run, under today's key"}
+        n = cache / f"{cell_key(new_c, cx, cy, here, factor)}.json"
+        if n.exists() or roads_near(then, cx, cy) != roads_near(_roads(), cx, cy):
+            continue
+        o = cache / f"{cell_key(old_c, cx, cy, here, factor, roads=False)}.json"
+        if o.exists():
+            pairs.append((o, n, cx, cy, here))
+    for o, _, cx, cy, here in pairs[::max(len(pairs) // SAMPLE_CELLS, 1)]:
+        got = replace(cx, cy, [internal(x) for x in here if x["cls"].startswith("road_")], factor)
+        if json.dumps(got) != o.read_text():
+            return {"moved": 0, "of": len(want), "why": f"cell {cx},{cy} comes out otherwise by today's rules"}
+    for o, n, *_ in pairs:
+        tmp = n.with_suffix(".tmp")
+        shutil.copyfile(o, tmp)
+        tmp.replace(n)
+    return {"moved": len(pairs), "of": len(want), "why": "the rest stand under today's key already, or are laid again: their ground, rows or roads moved"}
 
 
 def enumerate_habitats(man: dict):
@@ -609,7 +691,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--recorded", type=Path, help="migrate: the flora-patch stage's record (out/newworld/rebuild/flora-patch.json)")
     a = ap.parse_args(argv)
     if a.step == "migrate":
-        print(json.dumps(migrate(json.loads(a.recorded.read_text())["inputs"])))
+        rec = json.loads(a.recorded.read_text())
+        print(json.dumps(migrate(rec["inputs"], rec.get("head"))))
         return 0
     if a.step == "count":
         print(json.dumps(count()))

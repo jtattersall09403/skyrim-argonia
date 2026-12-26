@@ -9,6 +9,7 @@ from tools.newworld.place import patch as T
 
 
 def test_the_place_table_and_the_relief_record_are_not_in_the_common_key(monkeypatch):
+    monkeypatch.setattr(T, "palette_key", lambda: "p")
     monkeypatch.setattr(T.P, "_W", types.SimpleNamespace(grid={}, build_id="b", ox=0, oy=0, h=np.zeros((2, 2))))
     seen = {"place": "one"}
     moving = (rebuild.PLACE_SPOT, "out:newworld/relief/read/done.json")
