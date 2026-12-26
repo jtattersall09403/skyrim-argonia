@@ -362,10 +362,11 @@ def walking_mesh(paths: list[str]) -> bool:
                 "the cells named come out unlike the world's: read what only our kits need for our kits alone (meshes.own_kit; place-streets)")
 
 
-def mesh_stated(paths: list[str]) -> bool:
+def mesh_stated(paths: list[str], base: str | None = None) -> bool:
     """A file whose code makes a place's outside walking mesh changed: the lane says whether the mesh comes out otherwise,
     on trial or not. A kept mesh stands by that word alone, so code moved in silence would keep a stale one. Only the
-    files this lane changed are judged; another lane's are main's to say."""
+    files this lane changed are judged; another lane's are main's to say. A refusal names each file, the function and its
+    changed lines (owner, 2026-12-10: "This check should be made to record what is there")."""
     if not stated(paths):
         return True
     t = time.time()
@@ -378,7 +379,11 @@ def mesh_stated(paths: list[str]) -> bool:
     mine = [m for m in moved if any(fnmatch.fnmatch(p, m) for p in paths)]
     print(f"land gate: the walking mesh's code {'RED' if mine else 'ok'} ({time.time() - t:.0f}s)", flush=True)
     if mine:
-        print(f"  moved with no word of it: {', '.join(mine)}\n  cure: `python3 -m tools.places.meshcode same \"<why>\"` where the mesh comes out "
+        print(f"  moved with no word of it: {', '.join(mine)}")
+        w = subprocess.run([_py(), "-c", "import sys\nfrom tools.places import meshcode\nprint('\\n'.join(meshcode.told(sys.argv[2:], sys.argv[1])))",
+                            base or "origin/main", *mine], cwd=REPO, capture_output=True, text=True)
+        print("\n".join(f"  {x}" for x in (w.stdout if not w.returncode else f"what changed could not be read: {w.stderr[-600:]}").rstrip().splitlines()))
+        print("  cure: `python3 -m tools.places.meshcode same \"<why>\"` where the mesh comes out "
               "the same, `... bump \"<why>\"` where it does not (every place's mesh is made again); commit tools/output_versions.json")
     elif moved:
         print(f"  main's own, not this lane's: {', '.join(moved)}")
@@ -1058,7 +1063,7 @@ def blackout_gate(a, paths: list[str]) -> int:
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
         ok = good
     if ok and a.base and not a.paths:
-        ok = mesh_stated(paths + gone(a.base)) and stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
+        ok = mesh_stated(paths + gone(a.base), a.base) and stock_stops(paths, a.base) and walking_mesh(paths) and whole_checks(paths, a.base)
     head = _git("rev-parse", "HEAD")
     whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
     skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [

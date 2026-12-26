@@ -229,7 +229,8 @@ def test_mesh_code_changed_with_no_word_of_it_stops_the_lane_that_changed_it_alo
     ran = []
     monkeypatch.setattr(g.subprocess, "run", lambda *a, **k: ran.append(a) or g.subprocess.CompletedProcess(a, said["rc"], said["out"], "Boom"))
     assert g.mesh_stated(["tools/places/check.py"]) and not ran                      # no mesh code: nothing runs
-    assert not g.mesh_stated(["tools/navmesh/bsa.py"]) and "same" in capsys.readouterr().out
+    assert not g.mesh_stated(["tools/navmesh/bsa.py"], "abc1") and "same" in capsys.readouterr().out
+    assert "told" in ran[-1][0][2] and ran[-1][0][3:] == ["abc1", "tools/navmesh/bsa.py"]      # the file, function and lines are asked for
     assert not g.mesh_stated(["tools/navmesh/ArgoniaNav/Program.cs"])
     capsys.readouterr()
     assert g.mesh_stated(["tools/navmesh/stitch.py"]) and "main's own" in capsys.readouterr().out

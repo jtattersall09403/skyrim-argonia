@@ -1,6 +1,8 @@
 """The outside walking mesh is kept by a declared version (tools/output_versions.json, places-navmesh): red here while the
 code that makes the mesh is not the code the row states (tools/places/meshcode.py), and each true input of a kept
 mesh makes it again."""
+import ast
+import copy
 import json
 
 import pytest
@@ -54,6 +56,20 @@ def test_a_changed_function_is_said_until_the_row_is_restated(table, monkeypatch
     meshcode.state("back as it was", bump=False)
     assert meshcode.moved() == [] and output_versions.version("places-navmesh") == now
     assert rowcache._Source.stamp is real and '"checks": {"stock"' in table.read_text()
+
+
+def test_what_changed_is_said_by_file_function_and_line(monkeypatch):
+    src = rowcache._source("@/tools/navmesh/stitch.py")
+    unit = src.units["run"]
+    more = ast.parse("seam_width = 41").body
+    fn = copy.deepcopy(unit[0])
+    fn.body += more
+    monkeypatch.setitem(src.units, "run", [fn])
+    monkeypatch.setattr(meshcode, "_git", lambda *a: (rowcache.REPO / "tools/navmesh/stitch.py").read_text() if a[0] == "show" else "abc")
+    got = meshcode.told(["tools/navmesh/stitch.py"], "origin/main")
+    assert got == ["tools/navmesh/stitch.py: run changed", "    +    seam_width = 41"]
+    monkeypatch.setitem(src.units, "run", unit)
+    assert "its functions read as they did" in meshcode.told(["tools/navmesh/stitch.py"], "origin/main")[0]
 
 
 def _bump(f):

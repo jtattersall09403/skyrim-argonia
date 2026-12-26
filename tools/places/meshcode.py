@@ -1,6 +1,7 @@
 """The code that makes a place's outside walking mesh, and whether its declared version was bumped with it.
 
     python3 -m tools.places.meshcode                     what moved since the version was last stated (exit 1 if anything)
+    python3 -m tools.places.meshcode --base <commit>     the same, with each function that differs from that commit's and its lines
     python3 -m tools.places.meshcode bump "<why>"        the mesh comes out otherwise: a new version, every mesh made again
     python3 -m tools.places.meshcode same "<why>"        the mesh comes out the same: the version stands, the code restated
 
@@ -17,9 +18,11 @@ that ran, as every other kept row is.
 from __future__ import annotations
 
 import ast
+import difflib
 import hashlib
 import json
 import re
+import subprocess
 import sys
 
 from tools import output_versions
@@ -100,6 +103,60 @@ def moved() -> list[str]:
     return sorted(f for f in was.keys() | now.keys() if was.get(f) != now.get(f))
 
 
+MOST = 14        # the lines of one function's change that are printed
+
+
+def _git(*a) -> str | None:
+    r = subprocess.run(["git", "-C", str(rc.REPO), *a], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _lines(was: str, now: str) -> list[str]:
+    d = [x for x in difflib.unified_diff(was.splitlines(), now.splitlines(), lineterm="", n=0) if not x.startswith(("---", "+++", "@@"))]
+    return d[:MOST] + ([f"... and {len(d) - MOST} lines more"] if len(d) > MOST else [])
+
+
+def _parts(src, units, names) -> dict[str, str]:
+    """{function, or the names a statement gives a value: its code} of what the mesh runs of a file."""
+    if src is None:
+        return {}
+    got = {u: "\n".join(ast.unparse(n) for n in src.units[u]) for u in units if u in src.units}
+    for st in src.bare.body:
+        if not isinstance(st, (ast.Import, ast.ImportFrom)) and _bound(st) & names:
+            got[", ".join(sorted(_bound(st) & names))] = ast.unparse(st)
+    return got
+
+
+def told(files: list[str], base: str) -> list[str]:
+    """What changed in each moved file since `base`, the commit a lane left main at: the file, the function and its
+    lines (owner, 2026-12-10: "This check should be made to record what is there")."""
+    out, now = [], reached()
+    base = (_git("merge-base", base, "HEAD") or base).strip()
+    for f in files:
+        if "*" in f:
+            for p in (_git("diff", "--name-only", base, "--", SOURCES) or "").split():
+                heads = re.findall(r"^@@ .*?@@ ?(.*)$", d := _git("diff", "-U0", base, "--", p) or "", re.M)
+                out.append(f"{p}: in {'; '.join(dict.fromkeys(h.strip() or 'its head' for h in heads)) or 'the whole file'}")
+                q = [x for x in d.splitlines() if x[:1] in "+-" and not x.startswith(("+++", "---"))]
+                out += [f"    {x}" for x in q[:MOST]] + ([f"    ... and {len(q) - MOST} lines more"] if len(q) > MOST else [])
+            continue
+        if (rc.REPO / f).exists() and rc._source(f"@/{f}") is None:
+            out.append(f"{f}: cannot be read as Python")
+            continue
+        units, names = now.get(f"@/{f}", (set(), set()))
+        text_ = _git("show", f"{base}:{f}")
+        a = _parts(rc._Source(f"@/{f}", text_.encode()) if text_ else None, units, names)
+        b = _parts(rc._source(f"@/{f}"), units, names)
+        differ = [k for k in sorted(a.keys() | b.keys()) if a.get(k) != b.get(k)]
+        for k in differ:
+            how = "new" if k not in a else "gone" if k not in b else "changed"
+            out += [f"{f}: {k} {how}", *(f"    {x}" for x in _lines(a.get(k, ""), b.get(k, "")))]
+        if not differ:
+            out.append(f"{f}: its functions read as they did; the mesh now runs others of them than the row holds, by a change in another file "
+                       f"(it runs {', '.join(sorted(units)) or 'none of it'})")
+    return out
+
+
 def state(why: str, bump: bool) -> None:
     """The row restated: today's code under the next version (`bump`) or the standing one."""
     t = output_versions.table()
@@ -124,11 +181,14 @@ def main(argv: list[str]) -> int:
         state(argv[1].strip(), argv[0] == "bump")
         print(output_versions.version(STEP))
         return 0
-    if argv:
+    base = argv[1] if len(argv) == 2 and argv[0] == "--base" else None
+    if argv and not base:
         print(__doc__, file=sys.stderr)
         return 2
     m = moved()
     print(f"{output_versions.version(STEP)}: " + (f"moved in {', '.join(m)}: `bump` or `same`" if m else "its code stands"))
+    if m and base:
+        print("\n".join(told(m, base)))
     return 1 if m else 0
 
 
