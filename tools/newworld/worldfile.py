@@ -243,7 +243,7 @@ DB_SOURCES = (*MAPS, "src:newworld/sources/road_corrections.json", PLACE_PEOPLE,
 EARLY_CHECKS = ("needs", "water", "relief", "landings", "place", "edits")
 EXTERNAL = ("newworld/raster/water.png", "newworld/raster/foreign.png", "newworld/roads.json", "newworld/borders.json",
             "newworld/symbols.json", "newworld/research/flora_catalogue.json", "newworld/terrain_ref/tamriel_h.npy",
-            "newworld/terrain_ref/tamriel_w.npy", "newworld/dressing/grass_census.json")
+            "newworld/terrain_ref/tamriel_w.npy", "newworld/dressing/grass_census.json", "newworld/lodmodels/manifest.json")
 
 STAGES: tuple[Stage, ...] = (
     Stage("tools", "the C# tools compile (ArgoniaPlugin, ArgoniaNav)",
@@ -379,7 +379,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("road-lines", built=True, what="where each road stands on the ground, as the painter and the placer find it: the ground beside a road that has "
                         "been moved, written anew over the base's (tools/newworld/road_move.py)",
           cmds=((PY, "-m", "tools.newworld.road_move", "fields"),),
-          reads=(LANDCOVER, "db:road", "db:road_vertex", "src:tools/newworld/road_move.py", "src:tools/newworld/edited.py", "src:tools/newworld/landcover.py"),
+          reads=("src:tools/newworld/place/__init__.py", "src:tools/newworld/place/patch.py", "src:tools/newworld/place/place.py", LANDCOVER, "db:road", "db:road_vertex", "src:tools/newworld/road_move.py", "src:tools/newworld/edited.py", "src:tools/newworld/landcover.py", "db:road_class", "src:tools/newworld/world/relief_read.py"),
           writes=("out:newworld/built/road_lines.json",), gb=1.0, minutes=0.3),
     Stage("road-levels", built=True, what="the kit roads' beds: each route's committed level line (newworld/sources/roads/levels) cut "
                          "into the ground as the kit cuts its roadbeds before it lays, a generated layer of patch rows "
@@ -629,7 +629,7 @@ STAGES: tuple[Stage, ...] = (
                 (PY, "-m", "tools.newworld.travel_menu", "generate", "--plugin", PLUGIN)),
           checks=((PY, "-m", "tools.newworld.teleports", "check", "--plugin", PLUGIN),
                   (PY, "-m", "tools.newworld.travel_menu", "check", "--plugin", PLUGIN)),
-          reads=("src:tools/newworld/edited.py", *ORIGIN, LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
+          reads=("out:newworld/lodmodels/manifest.json", "src:tools/newworld/edited.py", *ORIGIN, LAND, CELLS, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/scope_cells.json", "out:newworld/margin_cells.json", PLACE_MAP, "db:place_kind", "src:newworld/places/*/spaces/exterior/refs.jsonl#cells:pos",
                  BUILT_PLACES[0], *BUILT_PLACES[2:],
                  "src:tools/newworld/world/lod_models.json", LAID,
@@ -773,7 +773,7 @@ STAGES: tuple[Stage, ...] = (
     Stage("upload", "the world file and its records to the bucket",
           cmds=((PY, "-m", "tools.newworld.terrain_upload"), ("tools/newworld/world/world.sh", "upload"),
                 (PY, "-m", "tools.newworld.built", "store")),      # every built layer as recorded: nothing here can be made again
-          reads=("src:tools/newworld/built.py", "src:tools/newworld/edited.py", "src:tools/navmesh/placed.py", "src:tools/navmesh/stitch.py", "src:newworld/sources/built_world.json", BUILD, ESM, "out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/check.txt",
+          reads=("src:tools/newworld/road_move.py", "src:tools/newworld/built.py", "src:tools/newworld/edited.py", "src:tools/navmesh/placed.py", "src:tools/navmesh/stitch.py", "src:newworld/sources/built_world.json", BUILD, ESM, "out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/check.txt",
                  "src:tools/newworld/terrain_upload.py", *ORIGIN),
           after=("readback",), gb=0.2, minutes=0.5),
 )
