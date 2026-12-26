@@ -128,30 +128,43 @@ def owed_mark(pid: str) -> Path:
     return Path(B.OUT) / "refresh-owed" / pid
 
 
-def owe_clearance(pid: str, repo: Path | None = None, state: Path | None = None) -> Path | None:
-    """In the shared test's pass (READY_IN_TREE), clear rows the clearance stage changed are no commit of the pass's:
-    they are written as a patch for the place's agent, said as the place's red row and woken to the lead, never
-    dropped when the pass's tree is reset to main. Returns the patch, or None when nothing changed (or in a lane,
-    whose agent commits its own)."""
-    if os.environ.get("READY_IN_TREE") != "1":
-        return None
+STOPPED = 3      # the update's build stopped before anything was built: a place behind the world, or a row not as committed
+
+
+def rows_changed(root: Path) -> list[str]:
+    """Place files of the tree that are not its commit's; a place's form ids are the build's own to add (committed after)."""
     import subprocess
-    import time
-    repo = repo or B.PLACES.parent.parent
-    diff = subprocess.run(["git", "-C", str(repo), "diff", "--", f"newworld/places/{pid}"], capture_output=True,
-                          text=True).stdout
-    if not diff.strip():
-        return None
-    state = state or Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
-    out = state / "clearance-owed" / f"{pid}-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.patch"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(diff)
-    line = f"refresh: {pid}: the world moved under it: clearance rows changed, owed to its place agent: {out}"
-    print(line, flush=True)
-    with open(state / "agent-wake-pending", "a") as h:
-        h.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job ready-build: {pid}: the world moved under it: "
-                f"clearance rows changed, owed to its place agent: {out}\n")
-    return out
+    r = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", "newworld/places"], capture_output=True, text=True)
+    return [ln[3:] for ln in r.stdout.splitlines() if not ln.endswith("/formids.json")]
+
+
+def take_main_ground(pid: str, bundles: Path | None = None, main: Path | None = None) -> bool:
+    """A worktree whose own copy of a place's ground is behind the world takes the main tree's, when that one is level:
+    the world run brought main's copy level together with main's rows, so nothing is owed in this tree. Reading the old
+    copy as "before" instead followed moves the rows had long since followed, a second time (2026-12-26: 61 of
+    Helstrom's things turned about a Hist trunk again, Highwater's sunk twice). True when the copy was taken."""
+    import shutil
+    from tools.places import outlink
+    from tools.places import worldparts as WP
+    bundles = bundles or WP.BUNDLES
+    root = main or outlink.main_tree(B.ROOT)
+    own = bundles / f"ground.{pid}"
+    if root is None or own.is_symlink() or not own.is_dir():
+        return False
+    theirs = root / "out/places/bundles" / own.name
+    st = WP.ground_stamp(pid, bundles)
+    if st is not None and not WP.changed(st) and not owed_mark(pid).exists():
+        return False
+    level = WP.ground_stamp(pid, theirs.parent)
+    if level is None or WP.changed(level):
+        return False
+    old = own.with_name(f".old.{own.name}")
+    shutil.rmtree(old, ignore_errors=True)
+    own.rename(old)
+    own.symlink_to(theirs.resolve())
+    shutil.rmtree(old)
+    owed_mark(pid).unlink(missing_ok=True)
+    return True
 
 
 def world_things(pid: str) -> list[dict] | None:
@@ -240,7 +253,6 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
             for line in follow_world(pid, before) + reopen_sightlines(pid, rows_before):
                 print(f"refresh {pid}: {line}", flush=True)
             mark.unlink(missing_ok=True)
-            owe_clearance(pid)
         if rc:
             print(f"refresh {pid}: bringing it level failed (rc {rc}); nothing built", file=sys.stderr)
             return rc, done
@@ -411,7 +423,7 @@ def main(argv: list[str]) -> int:
                     "(that writes its committed files); a place behind the world is said to be main's to level and "
                     "built as committed")
     a = ap.parse_args(argv)
-    from tools.places import check as C, variant
+    from tools.places import check as C, outlink, variant
     pdir, out = Path(a.places_dir), Path(a.out)
     root = pdir.parent.parent
     every = variant.game_places(pdir)
@@ -430,12 +442,21 @@ def main(argv: list[str]) -> int:
             behind = "; the world moved under its ground: extract --ground and clearance first" if ground_behind(pid) else ""
             print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + what(pdir, out, pid, sha, why) + behind}")
         return 0
+    for pid in ids:
+        if take_main_ground(pid):
+            print(f"refresh: {pid}: its own copy of the ground was behind the world: main's level copy taken", flush=True)
+    if outlink.update_tree():       # it builds the commit it was given, to the row, or stops and says why it cannot
+        why = [f"{pid} is behind the world: main's to level" for pid in ids if ground_behind(pid)]
+        why += [f"{f} is not as committed" for f in rows_changed(root)]
+        if why:
+            print("\n".join(f"refresh: {w}" for w in why) + "\nrefresh: nothing built", file=sys.stderr, flush=True)
+            return STOPPED
     if a.no_level:
         for pid in ids:
             if ground_behind(pid):
                 print(f"refresh: {pid} is behind the world: main's to level (built as committed)", flush=True)
     try:
-        rc, levelled = (0, []) if a.no_level else bring_level(ids)
+        rc, levelled = (0, []) if a.no_level or outlink.update_tree() else bring_level(ids)
     except SystemExit as e:   # a tool that stops with a message (the C# writer's failure) is a failed build too
         print(e.code if isinstance(e.code, str) else "", file=sys.stderr)
         rc, levelled = (e.code if isinstance(e.code, int) and e.code else 1), []

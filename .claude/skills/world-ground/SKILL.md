@@ -23,14 +23,24 @@ follow (the road bed, the relief's paint and the walking mesh read the patched l
 
 ## The relief layer
 
-New hills over the whole province are one added layer of height, never negative, laid by the `relief-layer` stage
-(`tools/newworld/world/relief_layer.py`) from `newworld/sources/relief/` and added to the base by `ground-patch` under
-its rows, only in the cells it lifts.
+The hills over the whole province are one added layer of height, never negative, added to the base by `ground-patch` under
+its rows, only in the cells it lifts. The hills as made are kept, as the base is: `newworld/sources/relief/kept.json` holds
+their heights' digest and what they were shaped round.
 
-- **What it keeps.** Every built place's ground and every water edge stay to the byte, and each road's height is solved
-  before the land beside it. `newworld/sources/relief/layers.json` switches it (`enabled` false: the base alone).
-- **Its forms** are rows of `forms.jsonl`, edited by hand, never rewritten by a build. Its proofs are
-  `python -m tools.newworld.world.relief_layer check`.
+- **What shapes a hill** is, of an unbuilt place, its `world_x`, `world_y`, `footprint_radius_m`, `siting` and `on_water`; of a
+  road, its class, its two ends and its line. The `relief-layer` stage (`tools/newworld/world/relief_local.py`) starts from
+  the kept hills and lays again only the reach of a place or road where one of these changed; every other vertex is the kept
+  one to the byte, and a change of anything else moves none.
+- **A built place stands on the hills as they are.** It shapes its own ground by its `land.jsonl`, whose rows are changes to
+  the ground beneath, so no vertex of its own cells or core moves for its being built, its size, or a road beside it.
+- **Before a run**, `python -m tools.newworld.world.relief_layer build --out <a scratch folder with links to plugin/land and
+  landcover>` says how many vertices move and round what; each is an ordered change or it is not made. Its `check` fails on a
+  vertex outside the reach, one under a built place, or a step over the engine's.
+- **After a run**, the ground is compared with the file before it: every vertex that moved lies in the layer's reach, a road's
+  bed, a row of `ground_patches.jsonl` or a place's own patch.
+- **The regions' forms** (`landforms.json`, `forms.jsonl`, edited by hand) reach the whole province: a change of them is the
+  owner's order alone (`build --again-because-the-owner-asked`, its `check`, then `keep`, which writes `kept.json` and stores
+  the heights; every place on ground it moved is seated again).
 - **Its cover** comes by the base's own rules, each a local patch over the changed cells:
   1. `road-levels` derives `relief/read/` (heights, slope, micro relief, habitat with `cliff_face` where the slope calls
      for it), which every height reader opens through `relief_read.path`, `lc` or `heightmap_of`. They refuse while the hills

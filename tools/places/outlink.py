@@ -25,6 +25,8 @@ whose main tree has no `out`, are left alone. It runs on every import of tools.p
 made since (a new source bundle) appear at the next run."""
 from __future__ import annotations
 
+import os
+import shutil
 from pathlib import Path
 
 TOP_SHARED = ("tools", "gpu")
@@ -63,8 +65,22 @@ def _link(dst: Path, src: Path) -> None:
         pass
 
 
+def update_tree() -> bool:
+    """Whether this process makes the game files of a given commit (the update's build, the shared test's pass:
+    tooling/ready_build.sh). Such a tree reads one source of a place's ground, the main tree's, and writes no place row."""
+    return os.environ.get("READY_IN_TREE") == "1"
+
+
+def refuse_in_update(what: str) -> None:
+    if update_tree():
+        raise SystemExit(f"{what} is refused in the update's build: it builds main's committed rows on main's own ground; "
+                         "a place behind the world is brought level in the main tree, and committed, first")
+
+
 def ensure(root: Path) -> Path:
-    """Lay out root/out for a worktree: its own directories, links to the main tree's shared caches; return root/out."""
+    """Lay out root/out for a worktree: its own directories, links to the main tree's shared caches; return root/out.
+    The update's tree keeps no ground bundle of its own: a real folder there is removed and main's linked (2026-12-26:
+    seven old copies made the update move things a second time and build them so)."""
     out = root / "out"
     main = main_tree(root)
     if main is None or not (main / "out").is_dir():
@@ -97,6 +113,10 @@ def ensure(root: Path) -> Path:
         if not (mp / sub).is_dir():
             continue
         (op / sub).mkdir(exist_ok=True)
+        if sub == "bundles" and update_tree():
+            for own in list((op / sub).glob("ground.*")):
+                if not own.is_symlink() or own.resolve() != (mp / sub / own.name).resolve():
+                    own.unlink() if own.is_symlink() else shutil.rmtree(own)
         for e in (mp / sub).iterdir():
             if keep(e):
                 _link(op / sub / e.name, e)
@@ -107,8 +127,6 @@ def own_plugin(root: Path, name: str = "Argonia.esp") -> None:
     """A worktree that has not built our own plugin takes a copy of the main tree's before the places are written: the
     write masters it when a plan holds a record of it (Thorn's court mage), and six lanes had linked it by hand
     (2026-12-25: Ysan's draft check wrote Thorn beside it and crashed). A copy, since the lane's own build writes there."""
-    import os
-    import shutil
     main, f = main_tree(root), root / "out" / name
     if main is None or f.exists() or f.is_symlink() or not (main / "out" / name).exists():
         return

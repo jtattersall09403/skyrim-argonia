@@ -54,6 +54,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "structures":
         from tools.places.draft.structures import main as m
         return m(argv[1:])
+    from tools.places import outlink
+    if "--dry" not in argv:
+        outlink.refuse_in_update(f"draft {argv[0]}, which writes place rows,")
     from tools.places.draft import stages
     if argv[0] == "ground" and "--dry" in argv:
         from tools.places.draft import ground

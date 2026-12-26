@@ -400,19 +400,21 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, BUILT_PLACES[0], PLACE_KEEPOUT, *BUILT_PLACES[2:], "src:tools/newworld/teleports.py",
                  "src:newworld/sources/precision/creature_spots.json", "src:tools/newworld/world/units.py", RELIEF_CONTENT),
           gb=1.0, minutes=0.3),
-    Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
-                          "every place and road where they stand, switched by newworld/sources/relief/layers.json "
-                          "(tools/newworld/world/relief_layer.py); its proofs: built places and water edges unchanged, "
-                          "roads within their grade, the engine's step, forms clear of places and roads",
+    Stage("relief-layer", "the relief layer: the hills over the fixed ground as kept (newworld/sources/relief/kept.json), laid "
+                          "again only in the reach of an unbuilt place or a road whose hill-shaping fields changed since "
+                          "(tools/newworld/world/relief_local.py); its proofs: nothing moved outside that reach nor under a "
+                          "built place, the engine's step",
           cmds=((PY, "-m", "tools.newworld.world.relief_layer", "build"),),
           checks=((PY, "-m", "tools.newworld.world.relief_layer", "check"),),
           proof=(PY, "-m", "tools.newworld.world.relief_layer", "current"),
           reads=(LAND, "out:newworld/plugin/land/limited.npy", LANDCOVER, "out:newworld/landcover/legend.json#regions",
                  "src:newworld/sources/relief/landforms.json", "src:newworld/sources/relief/forms.jsonl",
-                 "src:newworld/sources/relief/layers.json", "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]", "db:road", "db:road_vertex", "db:road_node", "db:road_class",
-                 "src:newworld/places/*/land.jsonl#cell", "src:newworld/places/*/spaces/exterior/refs.jsonl#exists",
+                 "src:newworld/sources/relief/layers.json", "src:newworld/sources/relief/kept.json",
+                 "db:place[id,world_x,world_y,footprint_radius_m,siting,on_water]",
+                 "db:road[id,road_class_id,from_node_id,to_node_id]", "db:road_vertex[road_id,seq,world_x,world_y]", "db:road_node",
+                 "db:road_class", "src:newworld/places/*/land.jsonl#cell", "src:newworld/places/*/spaces/exterior/refs.jsonl#exists",
                  "src:tools/newworld/world/relief_layer.py", "src:tools/newworld/world/relief_forms.py",
-                 "src:tools/newworld/world/relief_check.py"),
+                 "src:tools/newworld/world/relief_local.py", "src:tools/newworld/world/relief_check.py"),
           writes=("out:newworld/relief/manifest.json", "out:newworld/relief/delta.npy", "out:newworld/relief/roads.npz"),
           gb=0.7, minutes=2.5),
     Stage("road-levels", "the kit roads' beds: each route's committed level line (newworld/sources/roads/levels) cut "

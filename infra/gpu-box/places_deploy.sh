@@ -345,10 +345,10 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
       # killed (a signal), not failed: nothing to remember, the next run makes it again
       echo "places deploy: the refresh was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1
     fi
-    # clear rows the pass's clearance changed are the place agent's to commit (tools/places/refresh.owe_clearance):
-    # each a red row of its place, whatever the refresh's code
-    # built only (blackout): owed to the place agent and logged, never a stop of the build
-    while IFS= read -r w; do [ -n "$w" ] && { if [ -n "$bonly" ]; then skip "clearance owed: $w" "python -m tools.places refresh"; else red "$w"; fi; }; done < <(sed -n 's/^refresh: \([a-z0-9-]*: the world moved under it: clearance rows changed.*\)/\1/p' "$rout")
+    if [ "$rrc" = 3 ]; then
+      # refresh.STOPPED: a place behind the world, or a place row not as committed. Nothing is levelled or built here
+      echo "places deploy: STOPPED, nothing built (the reasons above): bring main level and commit, then run again" >&2; rm -f "$rout"; exit 1
+    fi
     [ "$rrc" != 0 ] || { rm -f "$rout"; break; }
     failed=1
     awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 >> "$KEY_DIR/refresh-failed.new" || true

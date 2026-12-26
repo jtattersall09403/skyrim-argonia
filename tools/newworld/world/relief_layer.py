@@ -10,7 +10,8 @@ shaped round every place and road where they stand (the owner's approval of 2026
 Sources (newworld/sources/relief/): `landforms.json` (one row per region: its form and numbers), `forms.jsonl` (every
 discrete form as its own row: towers, buttes, pits, the forms fitted to places; written by `forms`, then the
 source of truth, edited by hand), `layers.json` (the switch: `enabled` false leaves the layer empty and the world
-the base's to the byte; `regions` narrows it).
+the base's to the byte; `regions` narrows it), `kept.json` (the hills as made, and what they were shaped round: `build` starts from them and
+lays again only what changed, relief_local.py; `build --again-because-the-owner-asked` alone shapes the whole province).
 
 How a sample's lift is made, in order (each step local, so the province is worked in blocks of 16 x 16 cells with a
 halo of 4 cells, memory bounded by one block): the region's own field (terraces, hummocks, banks cut by ravines,
@@ -160,6 +161,14 @@ def layer_on() -> tuple[bool, set | None]:
 
 
 # ---- the region fields ----
+def key_of(w: World) -> str:
+    """The layer's key: with the hills kept (kept.json), the kept heights and the changes laid over them; without, every input."""
+    from tools.newworld.world import relief_local
+    on, only = layer_on()
+    k = relief_local.kept(w) if on else None
+    return f"{w.land_key}:{relief_local.key(w, k) if k else sources_digest()}:{int(on)}:{','.join(sorted(only or []))}"
+
+
 def field(w: World, R, C, reg, dw, rows: dict, only: set | None):
     """The regions' own fields (metres) on a block: R, C global index grids, reg region indices, dw metres to water."""
     F = np.zeros(reg.shape, np.float32)
@@ -233,9 +242,9 @@ def forms_on(w: World, forms, R, C, r0, r1, c0, c1, F, only):
 
 
 # ---- places ----
-def places(w: World, built: dict, Ffun):
+def places(w: World, built: dict, Ffun, rows: list[dict] | None = None):
     """[(id, value m, own-ground mask window)]: each place's own ground and the one value it keeps."""
-    P = jsonl(DB / "place.jsonl")
+    P = jsonl(DB / "place.jsonl") if rows is None else rows
     out = []
     for p in P:
         r, c = w.rc(p["world_x"], p["world_y"])
@@ -372,12 +381,118 @@ def solve1(want, pin, allow):
     return np.maximum(d, up)
 
 
-def build(out: Path = OUT, log=print) -> dict:
+def under_roads(w: World, ctx: Ctx, block, rs, Gs, Bs, Ds, Ps) -> None:
+    """The graded forms, today's ground, the water distance and the place value under each road sample of a block."""
+    r0, r1, c0, c1 = block
+    h = HALO * CELL
+    a0, a1, b0, b1 = w.window(r0 - h, r1 + h, c0 - h, c1 + h)
+    _, G, dw, _, inside, pvals = ctx.G(a0, a1, b0, b1)
+    base = np.asarray(w.lim[a0:a1, b0:b1], np.float32) * STEP / UPM
+    for k, (rr, cc, _) in rs.items():
+        sel = (rr >= r0) & (rr < r1 - 1) & (cc >= c0) & (cc < c1 - 1)
+        if not sel.any():
+            continue
+        lr, lc = rr[sel] - a0, cc[sel] - b0
+        Gs[k][sel] = bil(G, lr, lc)
+        Bs[k][sel] = bil(base, lr, lc)
+        Ds[k][sel] = bil(dw, lr, lc)
+        ins = inside[lr.astype(int), lc.astype(int)]
+        pv = Ps[k][sel]
+        pv[ins] = pvals[lr.astype(int), lc.astype(int)][ins]
+        Ps[k][sel] = pv
+
+
+def road_wants(w: World, k, rr, cc, G, B, D, P, roads, cls):
+    """(wanted height, pinned, rise allowed a sample, on a bridge, crossings) of one road from what lies under it."""
+    crossings = []
+    want = ndi.uniform_filter1d(G, 15)
+    pin = D < WATER_KEEP_M
+    want[pin] = 0
+    inp = ~np.isnan(P)
+    want[inp] = P[inp]
+    pin = pin | inp
+    n_ = len(want)
+    lmax = np.array([want[max(0, i - 40):i + 1].max() for i in range(n_)])
+    rmax = np.array([want[i:i + 41].max() for i in range(n_)])
+    depth = np.minimum(lmax, rmax) - want
+    lab, nl = ndi.label(depth >= 2.0)
+    onb = np.zeros(n_, bool)
+    for j in range(1, nl + 1):
+        ix = np.flatnonzero(lab == j)
+        if depth[ix].max() < RAVINE_M or pin[ix].any():
+            continue
+        a, b = max(ix[0] - 1, 0), min(ix[-1] + 1, n_ - 1)
+        width = (b - a) * 2.0
+        want[a:b + 1] = np.linspace(want[a], want[b], b - a + 1)
+        if width <= SPAN_M:
+            kind = "one span"
+            onb[a + 1:b] = True
+        else:
+            kind = "pinched to one span"
+            mid, hw_ = (a + b) // 2, int(SPAN_M / 4)
+            onb[mid - hw_:mid + hw_] = True
+        m_ = (a + b) // 2
+        crossings.append(dict(road=k, cls=roads[k]["road_class_id"], width_m=round(width, 1),
+                              depth_m=round(float(depth[ix].max()), 1), kind=kind,
+                              x=round(float(cc[m_] * 128 + w.ox), 1), y=round(float(w.oy - rr[m_] * 128), 1),
+                              kit="CypressStockadeBridgeB04"))
+    lim = cls[roads[k]["road_class_id"]]["grade_max"] - GRADE_MARGIN
+    gb = ndi.maximum_filter1d(np.abs(np.gradient(B, 2.0)), 9)   # today's steepest grade within 8 m either side
+    allow = np.clip(lim - gb, 0.0, None) * 2.0   # where today's grade is at the limit the lift adds none
+    return want, pin, allow, onb, crossings
+
+
+def graded(w: World, ctx: Ctx, block, rs, sol, bridged, roads, cls):
+    """A block's heights in steps: the forms, the places' ground and the land graded to the solved roads; None when flat."""
+    r0, r1, c0, c1 = block
+    h = HALO * CELL
+    a0, a1, b0, b1 = w.window(r0 - h, r1 + h, c0 - h, c1 + h)
+    tanr = np.tan(np.radians(ROAD_SLOPE_DEG)) / 1.5
+    F, G, dw, land, inside, pvals = ctx.G(a0, a1, b0, b1)
+    if not G.any():
+        return None
+    rmask = np.zeros(G.shape, bool)
+    rval = np.zeros(G.shape, np.float32)
+    rhw = np.zeros(G.shape, np.float32)
+    for k, (rr, cc, _) in rs.items():
+        keep = ~bridged[k] & (rr >= a0) & (rr < a1) & (cc >= b0) & (cc < b1)
+        if not keep.any():
+            continue
+        ri, ci = (rr[keep] - a0).astype(int), (cc[keep] - b0).astype(int)
+        rmask[ri, ci] = True
+        rval[ri, ci] = sol[k][keep]
+        rhw[ri, ci] = cls[roads[k]["road_class_id"]]["width_m"] / 2
+    D = G
+    if rmask.any():
+        dr, idx = ndi.distance_transform_edt(~rmask, return_indices=True)
+        dr = dr.astype(np.float32) * M
+        rv_, hw_ = rval[idx[0], idx[1]], rhw[idx[0], idx[1]]
+        band = np.clip(np.abs(G - rv_) / tanr, 6.0, BAND_MAX_M)
+        D = rv_ + (G - rv_) * sstep((dr - hw_) / band)
+        D = np.where(dr <= hw_, rv_, D)
+        D = np.where(dr > hw_ + band, G, D)
+        D = np.where(inside, G, D)
+    fixed = (dw < WATER_KEEP_M) | ~land
+    D = np.where(fixed, 0, np.maximum(D, 0))
+    D = ndi.gaussian_filter(D.astype(np.float32), 1.2)
+    if rmask.any():
+        D = np.where(dr <= hw_, rv_, D)     # the road's own bed stays as solved through the smoothing
+    if pvals is not None:
+        D = np.where(inside, pvals, D)
+    D = np.where(fixed, 0, np.maximum(D, 0))
+    steps = np.rint(D * UPM / STEP).astype(np.int16)
+    return steps[r0 - a0:r1 - a0, c0 - b0:c1 - b0]
+
+
+def build(out: Path = OUT, log=print, again: bool = False) -> dict:
     w = World(out)
-    ctx = Ctx(w)
     dest = out / "relief"
     dest.mkdir(parents=True, exist_ok=True)
-    key = f"{w.land_key}:{sources_digest()}:{int(ctx.on)}:{','.join(sorted(ctx.only or []))}"
+    from tools.newworld.world import relief_local
+    if layer_on()[0] and not again and (k := relief_local.kept(w)):
+        return relief_local.build(w, k, dest, log)
+    ctx = Ctx(w)
+    key = key_of(w)
     tmp = dest / "delta.tmp.npy"
     delta = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.int16, shape=(w.H, w.W))
     crossings, regions_n = [], {}
@@ -397,57 +512,12 @@ def build(out: Path = OUT, log=print) -> dict:
             a0, a1, b0, b1 = w.window(r0 - h, r1 + h, c0 - h, c1 + h)
             if not (np.asarray(w.lim[a0:a1, b0:b1]) > 0).any():
                 continue
-            _, G, dw, _, inside, pvals = ctx.G(a0, a1, b0, b1)
-            base = np.asarray(w.lim[a0:a1, b0:b1], np.float32) * STEP / UPM
-            for k, (rr, cc, _) in rs.items():
-                sel = (rr >= r0) & (rr < r1 - 1) & (cc >= c0) & (cc < c1 - 1)
-                if not sel.any():
-                    continue
-                lr, lc = rr[sel] - a0, cc[sel] - b0
-                Gs[k][sel] = bil(G, lr, lc)
-                Bs[k][sel] = bil(base, lr, lc)
-                Ds[k][sel] = bil(dw, lr, lc)
-                ins = inside[lr.astype(int), lc.astype(int)]
-                pv = Ps[k][sel]
-                pv[ins] = pvals[lr.astype(int), lc.astype(int)][ins]
-                Ps[k][sel] = pv
+            under_roads(w, ctx, (r0, r1, c0, c1), rs, Gs, Bs, Ds, Ps)
         # the roads: want, pins, ravines, the solve with junctions
         prep, bridged = {}, {}
         for k, (rr, cc, s) in rs.items():
-            want = ndi.uniform_filter1d(Gs[k], 15)
-            pin = Ds[k] < WATER_KEEP_M
-            want[pin] = 0
-            inp = ~np.isnan(Ps[k])
-            want[inp] = Ps[k][inp]
-            pin = pin | inp
-            n_ = len(want)
-            lmax = np.array([want[max(0, i - 40):i + 1].max() for i in range(n_)])
-            rmax = np.array([want[i:i + 41].max() for i in range(n_)])
-            depth = np.minimum(lmax, rmax) - want
-            lab, nl = ndi.label(depth >= 2.0)
-            onb = np.zeros(n_, bool)
-            for j in range(1, nl + 1):
-                ix = np.flatnonzero(lab == j)
-                if depth[ix].max() < RAVINE_M or pin[ix].any():
-                    continue
-                a, b = max(ix[0] - 1, 0), min(ix[-1] + 1, n_ - 1)
-                width = (b - a) * 2.0
-                want[a:b + 1] = np.linspace(want[a], want[b], b - a + 1)
-                if width <= SPAN_M:
-                    kind = "one span"
-                    onb[a + 1:b] = True
-                else:
-                    kind = "pinched to one span"
-                    mid, hw_ = (a + b) // 2, int(SPAN_M / 4)
-                    onb[mid - hw_:mid + hw_] = True
-                m_ = (a + b) // 2
-                crossings.append(dict(road=k, cls=roads[k]["road_class_id"], width_m=round(width, 1),
-                                      depth_m=round(float(depth[ix].max()), 1), kind=kind,
-                                      x=round(float(cc[m_] * 128 + w.ox), 1), y=round(float(w.oy - rr[m_] * 128), 1),
-                                      kit="CypressStockadeBridgeB04"))
-            lim = cls[roads[k]["road_class_id"]]["grade_max"] - GRADE_MARGIN
-            gb = ndi.maximum_filter1d(np.abs(np.gradient(Bs[k], 2.0)), 9)   # today's steepest grade within 8 m either side
-            allow = np.clip(lim - gb, 0.0, None) * 2.0   # where today's grade is at the limit the lift adds none
+            want, pin, allow, onb, xs = road_wants(w, k, rr, cc, Gs[k], Bs[k], Ds[k], Ps[k], roads, cls)
+            crossings += xs
             prep[k] = (want, pin, allow)
             bridged[k] = onb
         nodes = {r["id"]: r for r in jsonl(DB / "road_node.jsonl")}
@@ -474,45 +544,14 @@ def build(out: Path = OUT, log=print) -> dict:
         np.savez_compressed(dest / "roads.npz", **{f"{k}": np.c_[rs[k][0], rs[k][1], rs[k][2], sol[k], bridged[k]]
                                                     for k in sol})
         # pass B: the land graded to the roads, per block
-        tanr = np.tan(np.radians(ROAD_SLOPE_DEG)) / 1.5
         for n, (r0, r1, c0, c1) in enumerate(blocks):
             a0, a1, b0, b1 = w.window(r0 - h, r1 + h, c0 - h, c1 + h)
             if not (np.asarray(w.lim[a0:a1, b0:b1]) > 0).any():
                 continue
-            F, G, dw, land, inside, pvals = ctx.G(a0, a1, b0, b1)
-            if not G.any():
+            steps = graded(w, ctx, (r0, r1, c0, c1), rs, sol, bridged, roads, cls)
+            if steps is None:
                 continue
-            rmask = np.zeros(G.shape, bool)
-            rval = np.zeros(G.shape, np.float32)
-            rhw = np.zeros(G.shape, np.float32)
-            for k, (rr, cc, _) in rs.items():
-                keep = ~bridged[k] & (rr >= a0) & (rr < a1) & (cc >= b0) & (cc < b1)
-                if not keep.any():
-                    continue
-                ri, ci = (rr[keep] - a0).astype(int), (cc[keep] - b0).astype(int)
-                rmask[ri, ci] = True
-                rval[ri, ci] = sol[k][keep]
-                rhw[ri, ci] = cls[roads[k]["road_class_id"]]["width_m"] / 2
-            D = G
-            if rmask.any():
-                dr, idx = ndi.distance_transform_edt(~rmask, return_indices=True)
-                dr = dr.astype(np.float32) * M
-                rv_, hw_ = rval[idx[0], idx[1]], rhw[idx[0], idx[1]]
-                band = np.clip(np.abs(G - rv_) / tanr, 6.0, BAND_MAX_M)
-                D = rv_ + (G - rv_) * sstep((dr - hw_) / band)
-                D = np.where(dr <= hw_, rv_, D)
-                D = np.where(dr > hw_ + band, G, D)
-                D = np.where(inside, G, D)
-            fixed = (dw < WATER_KEEP_M) | ~land
-            D = np.where(fixed, 0, np.maximum(D, 0))
-            D = ndi.gaussian_filter(D.astype(np.float32), 1.2)
-            if rmask.any():
-                D = np.where(dr <= hw_, rv_, D)     # the road's own bed stays as solved through the smoothing
-            if pvals is not None:
-                D = np.where(inside, pvals, D)
-            D = np.where(fixed, 0, np.maximum(D, 0))
-            steps = np.rint(D * UPM / STEP).astype(np.int16)
-            delta[r0:r1, c0:c1] = steps[r0 - a0:r1 - a0, c0 - b0:c1 - b0]
+            delta[r0:r1, c0:c1] = steps
             if n % 20 == 0:
                 log(f"relief: block {n + 1}/{len(blocks)}")
         reg = w.region
@@ -564,9 +603,7 @@ def current(out: Path = OUT) -> bool:
     p = out / "relief/manifest.json"
     if not p.exists() or not (out / "relief/delta.npy").exists():
         return False
-    w = World(out)
-    on, only = layer_on()
-    return json.loads(p.read_text())["key"] == f"{w.land_key}:{sources_digest()}:{int(on)}:{','.join(sorted(only or []))}"
+    return json.loads(p.read_text())["key"] == key_of(World(out))
 
 
 def rekey(out: Path = OUT, current_key: bool = False) -> None:
@@ -577,9 +614,7 @@ def rekey(out: Path = OUT, current_key: bool = False) -> None:
     old = m["key"]
     m["content"] = content(out / "relief/delta.npy")
     if current_key:
-        w = World(out)
-        on, only = layer_on()
-        m["key"] = f"{w.land_key}:{sources_digest()}:{int(on)}:{','.join(sorted(only or []))}"
+        m["key"] = key_of(World(out))
     p.write_text(json.dumps(m, indent=1))
     dd = json.loads(d.read_text()) if d.exists() else None
     if dd and dd.get("key") == old:
@@ -588,18 +623,27 @@ def rekey(out: Path = OUT, current_key: bool = False) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("forms", "build", "check", "current"))
+    ap.add_argument("cmd", choices=("forms", "build", "check", "current", "keep"))
     ap.add_argument("--out", type=Path, default=OUT)
-    ap.add_argument("--again", action="store_true")
+    ap.add_argument("--again-because-the-owner-asked", dest="again", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "build":
-        build(a.out)
+        build(a.out, again=a.again)
+        return 0
+    if a.cmd == "keep":
+        import subprocess
+        from tools.newworld.world import relief_local
+        head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True).stdout.strip()
+        print("relief: kept", relief_local.keep(a.out, head)["content"])
         return 0
     if a.cmd == "current":
         return 0 if current(a.out) else 1
     if a.cmd == "forms":
         from tools.newworld.world import relief_forms
         return relief_forms.main(a.out)
+    from tools.newworld.world import relief_local
+    if layer_on()[0] and (k := relief_local.kept(w := World(a.out))):
+        return relief_local.check(w, k, a.out / "relief")
     from tools.newworld.world import relief_check
     return relief_check.main(a.out)
 

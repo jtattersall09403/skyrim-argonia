@@ -131,10 +131,15 @@ reason), and any other hand row's spot is cleared of what the world now places i
 or hung from a world thing the world moved (a rope or lantern in a tree, a fern on a rock), each of the place's free
 rows, follows the thing where the world placed it again near by, is set down on the ground where it stood on its top,
 or is named OWED where it hung from something no longer there: give it something to hang from or take it out by hand.
-The place's own carried copy of a moved plant stays where the hand put it. Commit the rows it changed. When the shared test brought the place level on main, its
-changed rows come to the place's agent as a patch (`~/.argonia/state/clearance-owed/<place>-<time>.patch`, the place's
-red row "the world moved under it: clearance rows changed"): apply it in the place's lane, read the checks, commit.
-The stage's rows are the only draft clear rows a place commits: a patch that drops many rows is applied all the same
+The place's own carried copy of a moved plant stays where the hand put it. Commit the rows it changed.
+Only the main tree and a lane level a place. The world run levels every place it moved, in the main tree, and commits the
+rows. The update's build reads main's own ground, never a copy, writes no place row, and stops with nothing built when a
+place is behind the world or a row is not as committed: level it in the main tree and commit, then start the update again.
+A lane whose copy of a place's ground is older than the world takes main's level copy (`refresh.take_main_ground`), so a row
+follows a moved thing once.
+A levelling that moves many of a place's rows is read before it is committed: compare the world's ground and
+things under them in the two world files, and where neither moved, the copy read as "before" was old and the rows stay.
+The stage's rows are the only draft clear rows a place commits: a change that drops many of them is committed all the same
 once `python -m tools.places draft clearance <place> --whole` on the lane's own files writes the same rows (a second
 run changes nothing); it is never set aside to keep the rows main holds, and a clear.jsonl left uncommitted by some
 other run or tree is never committed as the place's rows; it is remade by the stage. The draft check fails a row

@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-from tools.places import worldparts
+from tools.places import worldparts, outlink
 from tools.places.bundle import BUNDLES, REPO, publish, settle, sha256_file, stamp_key, write_json
 
 SOURCES = REPO / "newworld" / "places" / "sources.jsonl"
@@ -245,6 +245,7 @@ def main(argv: list[str]) -> int:
     if bool(a.ground) == bool(a.source_id):
         ap.error("give one source_id or --ground <place_id>")
     if a.ground:
+        outlink.refuse_in_update(f"extracting {a.ground}'s ground")
         job = ground_job(load_place(a.ground), a.radius_m)
     else:
         rows = load_sources()
