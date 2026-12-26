@@ -136,3 +136,31 @@ def test_a_fire_under_a_pan_it_would_rise_through_burns_as_coals():
     base = lambda **k: kit_fires.rows([{**trench, **k}], "mine", "R")[0]["base"]
     assert base(over=0.52) == kit_fires.KINDS["coals"]["flame"]
     assert base() == base(over=2.0) == kit_fires.KINDS["cook"]["flame"]
+
+
+def test_a_kits_fire_is_kept_free_as_a_cask_that_stands_in_a_forge_burns():
+    """Gideon's smithy had its cask of oil in the forge: the scene knew a flame as no body."""
+    import numpy as np
+    from tools.places.kit_fires import KINDS
+    from tools.places.placing.space import flames
+    m = np.diag([1.4, 1.4, 1.4, 1.0])
+    m[:3, 3] = [-231.0, -31.5, 9.1]
+    got = flames([dict(id="g.F", base=KINDS["forge"]["flame"], m=m), dict(id="g.C", base=KINDS["candle"]["flame"], m=np.eye(4)), dict(id="g.T", base="x", m=np.eye(4))])
+    assert [k.id for k in got] == ["the fire F"] and got[0].kind == "flame"
+
+    def cask(x, y):
+        a = np.array([[x - .2, y - .2, .1], [x + .2, y - .2, .1], [x, y + .2, .9]])
+        return a[None]
+    assert got[0].holds(cask(-3.5, -.8)) and not got[0].holds(cask(-2.0, -.8))
+
+
+def test_a_pot_hung_over_a_kits_sunk_hearth_is_over_its_fire(monkeypatch):
+    from tools.places.draft import fires as F
+    monkeypatch.setattr(F, "bowl", lambda r: r["pos"][:2])
+    bases = {"POT": {"edid": "CraftingCookingPotSm"}, "FIRE": {"edid": "FXfireWithEmbers01"}}
+    monkeypatch.setattr(F, "is_flame", lambda r, b: r["base"] == "FIRE")
+    monkeypatch.setattr(F, "kit_fire_faults", lambda *a, **k: [])
+    pot = dict(id="p.POT", base="POT", pos=[0, 0, 37.2])
+    fire = dict(id="p.FIRE", base="FIRE", pos=[4, 0, 35.0])
+    assert "no flame under it" in " ".join(F.cook_faults([pot, fire], bases))          # another's flame starts over its feet
+    assert F.cook_faults([pot, fire | {"kit": {"fire": "hearth"}}], bases) == []

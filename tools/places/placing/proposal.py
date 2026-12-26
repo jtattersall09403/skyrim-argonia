@@ -223,6 +223,8 @@ class Placer:
                 return no("MEETS", f"it would stand under or over {oid}, in its leg room", by=oid, how="under")
         allow = set(allow) | {k.id for k in ctx.users if k.of == t.id} \
             | {q["kept"].id for q in sp.reserves if q.get("open") and q["id"] in ctx.filled}      # a pitch taken is no longer kept
+        if (t.raw.get("put_at") or {}).get("fire"):
+            allow |= {q.id for q in sp.kept if q.kind == "flame"}
         k = sp.kept_hit(p, allow)
         if k is None:
             for u in ctx.users:
@@ -230,7 +232,7 @@ class Placer:
                     k = u
                     break
         if k is not None:
-            words = getattr(k, "words", None) or {"person": "where a person stands", "way": "on a way its people walk", "door": "in a doorway",
+            words = getattr(k, "words", None) or {"person": "where a person stands", "way": "on a way its people walk", "door": "in a doorway", "flame": "in the fire",
                      "reserve": "in a place the kit reserved (`fills` or `takes` it)", "access": "where a person "
                      "stands to use a reserve", "user": f"where {k.of}'s user stands"}[k.kind]
             return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)

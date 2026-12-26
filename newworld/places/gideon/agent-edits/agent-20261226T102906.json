@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T102906",
+ "place_id": "gideon",
+ "name": "the oil and water stand clear of the forge fire",
+ "at": "2026-12-26T10:29:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"SmithyShop","id":"LAYB022ABB652PLACE","call":"fault","before":{"id":"LAYB022ABB652PLACE","base":"ArgoniaOwn.esp:0F7000","kind":"static","pos":[-246.4,-56.2,7.57],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"layout":"SmithyShop","seat":{"mode":"free","dz":0.0},"why":"oil and water, one of each","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T10:29:06Z"},
+  {"op":"ref.add","space":"SmithyShop","call":"fault","ref":{"id":"LAYB022ABB652PLACE","base":"ArgoniaOwn.esp:0F7000","kind":"static","pos":[-147.4,-77.2,7.57],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"layout":"SmithyShop","seat":{"mode":"free","dz":0.0},"why":"oil and water, one of each","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T10:29:06Z"}
+ ]
+}

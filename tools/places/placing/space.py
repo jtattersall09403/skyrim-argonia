@@ -70,6 +70,24 @@ def _way_at(lab: np.ndarray, c, near: int = 9) -> int:
 
 
 
+def flames(look: list) -> list[Kept]:
+    """The bed of each fire the kit built, from its embers to a man's waist: a cask stands beside a forge, never in it. What is made to hang
+    over a flame is let in by its own put."""
+    from tools.places.draft.fires import BED_RADIUS
+    from tools.places.kit_fires import KINDS
+
+    from .scene import UNITS
+    burn = {k.get("flame") for n, k in KINDS.items() if n not in ("candle", "torch", "smoke")}
+    out = []
+    for q in look:
+        if q.get("base") in burn and q.get("m") is not None:
+            m = np.asarray(q["m"], float)
+            r = 0.7 * BED_RADIUS * float(np.linalg.norm(m[:3, 0])) / UNITS
+            at = m[:3, 3] / UNITS
+            out.append(Kept(f"the fire {str(q['id']).split('.')[-1]}", "flame", at + [0, 0, 0.45], np.array([r, r, 0.45])))
+    return out
+
+
 class Space:
     def __init__(self, scene, survey: Survey | None = None, was: "Space | None" = None):
         """`was`: the same room as it was read before, with other things standing in it: its walls are surveyed once."""
@@ -107,6 +125,7 @@ class Space:
             if fl else np.zeros((0, 3))
         self._people()
         self.kept.extend(scene.kept)
+        self.kept.extend(flames(scene.look if getattr(scene, "store", None) is None and getattr(scene, "look", None) else []))      # out of doors its pieces are in the world's frame
 
     def _same_walls(self, was: "Space", marks: dict) -> bool:
         """The fabric of `was` triangle for triangle, and its people at the same spots: all a survey is read from."""

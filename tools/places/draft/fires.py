@@ -48,6 +48,7 @@ FLAME_UP = 46.0       # the flame effect over a base with none (measured on the 
 BOWL = (5.0, 46.0)
 BOWL_FIRE = 20.0      # a pot's flame within this of its bowl, in plan
 BOWL_UP = (5.0, 45.0) # and this far over the pot's origin (Skyrim's: 23 over it)
+KIT_UNDER = 12.0      # a fire the kit built has its bed sunk in its hearth: its flame starts up to this far under the feet of the stand on the rim
 SPIT_FIRE = 60.0      # a fire spit's fire within this of its origin (Skyrim's: 12 to 39)
 ABOARD_REACH = 150.0  # aboard, no flame or hearth of ours this near a pot
 SHIP = re.compile(r"ship|barge|boat(?!man|wright|[ -]?build|[ -]?house)|galley", re.I)   # a room whose name or source says it is aboard
@@ -269,7 +270,7 @@ def cook_faults(live: list[dict], bases: dict, where: str = "", on_ship: bool = 
                            f"fire, within {SPIT_FIRE:.0f})")
         elif POT.search(e):
             b = bowl(r)
-            near = [f for f in flames if BOWL_UP[0] <= f["pos"][2] - r["pos"][2] <= BOWL_UP[1]]
+            near = [f for f in flames if (-KIT_UNDER if (f.get("kit") or {}).get("fire") else BOWL_UP[0]) <= f["pos"][2] - r["pos"][2] <= BOWL_UP[1]]
             d = min((math.dist(f["pos"][:2], b) for f in near), default=math.inf)
             if d > BOWL_FIRE:
                 out.append(f"pot {r['id']}{where}: not over its own fire ({'no flame under it' if d == math.inf else f'its flame {d:.0f} units from the bowl'}): "
