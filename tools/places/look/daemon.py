@@ -827,6 +827,22 @@ def answer(d, conn) -> str | None:
     return None
 
 
+def ended(d) -> None:
+    """Told to end, perhaps in the middle of a look: the browser is killed with whatever else this daemon started, never asked to close, for its
+    answer would be waited for inside the very call it broke into, for ever and at a whole processor (2026-12-26: half an hour)."""
+    d.pw = d.browser = None
+    for d_ in Path("/proc").iterdir():
+        if d_.name.isdigit() and int(d_.name) != os.getpid():
+            try:
+                if os.getpgid(int(d_.name)) == os.getpid():
+                    os.kill(int(d_.name), signal.SIGKILL)
+            except OSError:
+                continue
+    d.stop()
+    sys.stdout.flush()
+    os._exit(0)
+
+
 def serve() -> int:
     """Admitted by the machine's measured memory (heavy_lock, kind "look daemon": its server and browser, held for its
     life and its peak recorded at exit), so scene-opening place work in several worktrees never runs the machine out
@@ -851,7 +867,7 @@ def serve() -> int:
         d.owner = int(os.environ["CLAUDE_PID"]) if os.environ.get("CLAUDE_PID", "").isdigit() else None
         d.shared_out = data_out()
         os.environ["PLACES_OUT"] = str(own_out(d.shared_out, LOOK_OUT / "data"))
-        signal.signal(signal.SIGTERM, lambda *_: (d.stop(), sys.exit(0)))
+        signal.signal(signal.SIGTERM, lambda *_: ended(d))
         t0 = time.time()
         try:
             note_start(time.time() - float(os.environ.get("ARGONIA_LOOK_ASKED_AT") or t0))

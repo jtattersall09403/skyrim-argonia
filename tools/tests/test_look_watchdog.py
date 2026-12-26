@@ -57,3 +57,21 @@ def test_a_render_still_blocked_after_its_renderer_is_killed_is_wedged():
         time.sleep(0.3)                                      # past the deadline, back within the grace
     time.sleep(0.5)
     assert not quick.is_set()
+
+
+def test_a_daemon_told_to_end_in_the_middle_of_a_look_ends():
+    """2026-12-26: told to end while a look ran, it asked its browser to close and waited inside that same look for half an hour."""
+    code = ("import os, signal, subprocess, time\n"
+            "from tools.places.look import daemon as D\n"
+            "class Browser:\n    def close(self):\n        while True: pass\n"
+            "d = D.Daemon.__new__(D.Daemon); d.browser, d.pw, d.server = Browser(), None, None\n"
+            "D.SOCK = D.PIDF = D.BUSY = D.Path('/nonexistent/x')\n"
+            "child = subprocess.Popen(['sleep', '60']); print(child.pid, flush=True)\n"
+            "signal.signal(signal.SIGTERM, lambda *_: D.ended(d)); os.kill(os.getpid(), signal.SIGTERM); time.sleep(60)")
+    got = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=20, start_new_session=True)
+    assert got.returncode == 0, got.stderr[-400:]
+    child = f"/proc/{got.stdout.strip()}/stat"
+    try:
+        assert open(child).read().rsplit(")", 1)[1].split()[0] == "Z"       # killed, and not yet gathered
+    except OSError:
+        pass

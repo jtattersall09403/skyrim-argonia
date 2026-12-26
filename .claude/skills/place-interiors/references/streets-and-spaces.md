@@ -27,7 +27,9 @@ shelves are found on its triangles and filled from that list; what stood there b
 The list is `newworld/places/<place>/outdoors.json`; Gideon's is the model. No row holds a position. The command writes, places, measures and stocks (`ground`, `streets`, `view`), and stops where a
 row is owed.
 
-1. **A row for all of the ground.** `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
+1. **A row for all of the ground that is short.** `python -m tools.places.placing bare <place>` first: a place dressed by its builder may pass as it stands and is then finished, and
+   in one that is part dressed only the spaces under the figure get a row. A row's name (`space`) is its own: a run takes up what an earlier run of that same name placed, so
+   it is never the name of a layout or a builder's space whose things are to stay (what the stock, the people or a promise speak of stays whatever its name). `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
    trades on it; the kit's zones, or the spaces of `yards.json`, are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
    A road through open country says `"country": true` with its `street` and
    `between`: the land that falls away from its kerb, all a traveller sees there, is planted by its growth's `trees` and `bank` (groups of plants to each 100 m2).
@@ -55,7 +57,7 @@ row is owed.
    rack or kiln, a nest mound, a boat drawn up), since a pot, an egg basket or a jar does not say a trade from the street. A thing Skyrim builds of parts is laid whole (a log on its
    sawhorse, a hide on its frame): a cut log alone is a plank on the ground. It stands in front of the porch, where a walker on the approach sees all of it.
 7. **Goods to Skyrim's number.** Where a row's sets and fronts leave a space short, the run draws from the place's common goods (`goods` in `defaults`: a set and its share, as `{"casks": 3, "wood store": 2}`; a row of another kind says its own) until as many things are set down to 100 m2 as in
-   Skyrim's streets and yards, and as many that open. Casks, sacks and crates nearest the doors open: each has its owner and its stock row, written after the run.
+   Skyrim's streets and yards, and as many that open. In a yard of few square metres those are `kept jars` or a cask: one of them opens however small it is. Casks, sacks and crates nearest the doors open: each has its owner and its stock row, written after the run.
 8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there and what the kit keeps clear; it uses a pavement only
    where the way past stays open, and every space's ways are walked after it is filled. Each seller is stood behind the stall as it was placed, facing whoever buys, in a ring of 48.
 9. **What was left out** is in the space's `log.txt`, each with why. `python -m tools.places.placing streets <place> <space> --ground` draws what is underfoot, bright where a thing may stand. Cure by class: a set that fits
