@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T07:19:38Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T08:09:30Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
    "pct": 98,
@@ -61,8 +61,8 @@
   "furnishing": {
    "pct": 100,
    "why": "61 of 61 rooms at Skyrim's figure for their kind",
-   "at": "2026-12-26T06:59:38Z",
-   "since": "2026-12-26T06:59:38Z"
+   "at": "2026-12-26T07:40:59Z",
+   "since": "2026-12-26T07:40:59Z"
   },
   "routines": {
    "pct": 100,
@@ -101,10 +101,10 @@
    "since": "2026-12-25T22:36:25Z"
   },
   "dressing": {
-   "pct": 97,
-   "why": "99 of 102 streets and spaces",
-   "at": "2026-12-26T07:19:33Z",
-   "since": "2026-12-26T05:49:40Z"
+   "pct": 96,
+   "why": "98 of 102 streets and spaces at Skyrim's figure, after trees in whole paving and creepers hanging from nothing were cured; heaviest view 2,795 draws (3,728 before; Skyrim's heaviest walled city 2,890)",
+   "at": "2026-12-26T08:09:30Z",
+   "since": "2026-12-26T08:09:30Z"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-26T07:19:37Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T08:09:30Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "furnishing": {
    "pct": 90,
@@ -101,9 +101,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "6 of 6 spaces at Skyrim's figure; things that open 2.11 to 100 m2 where 1.74 is asked",
-   "at": "2026-12-26T07:19:37Z",
-   "since": "2026-12-26T01:46:09Z"
+   "why": "6 of 6 spaces at Skyrim's figure, measured again 08:2xZ",
+   "at": "2026-12-26T08:09:30Z",
+   "since": "2026-12-26T08:09:30Z"
   }
  }
 }

@@ -91,11 +91,13 @@ things make the draws; `--at` counts one stand.
 lamp that casts a shadow outdoors. That is what Jal-Veesa and Helstrom cost, which run at 60 frames a second, with the room they leave
 ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). Every new place is made inside it.
 
+The lane check holds every change to Skyrim's own heaviest walled city: 2,890 draws in the heaviest view, or the place's own figure where main is over it already.
+
 A view over it is brought down in this order:
 
 1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull request with the
    model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.
-2. All fixed dressing is joined already, by the build, in squares of 20 m (`tools/places/joined.py`); there is nothing to run. It joins
+2. All fixed dressing is joined already, by the build, in squares of 40 m, or 20 m where more than eight lamps reach (`tools/places/joined.py`); there is nothing to run. It joins
    a row only when it is a plain static with no more to it than its place: a thing that opens, sways, burns, glows by the hour, is
    taken, or has its picture swapped by its record costs its draws each time it is placed.
 3. What is left is goods a hand can take, fires, ferns and shrubs. Fewer fires near one another first; then shrubs of one model in

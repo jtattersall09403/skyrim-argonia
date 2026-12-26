@@ -2,7 +2,7 @@
 
 A digest of the new world's database (Project Tamriel's Black Marsh, built as our own worldspace) for the people who write its story. It is generated, never edited by hand: change the database or the generator and regenerate. The other files in this folder (the numbered lore-system notes) are written by hand and are not part of the digest.
 
-Made 2026-12-26 from database revision `7a0dd5405276dd2f` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
+Made 2026-12-26 from database revision `0f120e39536e2111` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
 
     python3 -m tools.newworld.story_digest [--out story/design/world]
 
@@ -11,16 +11,16 @@ Made 2026-12-26 from database revision `7a0dd5405276dd2f` (the first 16 hex digi
 | [province.md](province.md) | 580 | The province in one read: the regions and what borders what, water, the travel network, the peoples, power and law, danger, what it offers, a table of every place, and where the data is silent. |
 | [regions/althii-archipelago.md](regions/althii-archipelago.md) | 626 | Althii Archipelago: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/aphon-isle.md](regions/aphon-isle.md) | 164 | Aphon Isle: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/arnesian-jungle.md](regions/arnesian-jungle.md) | 317 | Arnesian Jungle: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/arnesian-jungle.md](regions/arnesian-jungle.md) | 319 | Arnesian Jungle: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/aunike-ridge.md](regions/aunike-ridge.md) | 150 | Aunike Ridge: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/banujha-basin.md](regions/banujha-basin.md) | 428 | Banujha Basin: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/barsaebica.md](regions/barsaebica.md) | 392 | Barsaebica: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/barsaebica.md](regions/barsaebica.md) | 394 | Barsaebica: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/benthic-yobesh.md](regions/benthic-yobesh.md) | 308 | Benthic Yobesh: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/blackwood.md](regions/blackwood.md) | 234 | Blackwood: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/cape-percar.md](regions/cape-percar.md) | 495 | Cape Percar: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/chixathe-mesa.md](regions/chixathe-mesa.md) | 462 | Chixathe Mesa: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/hatandros-bight.md](regions/hatandros-bight.md) | 348 | Hatandros Bight: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/kotherra-mangroves.md](regions/kotherra-mangroves.md) | 286 | Kotherra Mangroves: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/hatandros-bight.md](regions/hatandros-bight.md) | 347 | Hatandros Bight: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/kotherra-mangroves.md](regions/kotherra-mangroves.md) | 289 | Kotherra Mangroves: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/lake-ulaish.md](regions/lake-ulaish.md) | 275 | Lake Ulaish: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/murkwood.md](regions/murkwood.md) | 424 | Murkwood: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/nha-enasa.md](regions/nha-enasa.md) | 313 | Nha Enasa: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |

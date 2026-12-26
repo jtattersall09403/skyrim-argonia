@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T074509",
+ "place_id": "shipwreck-33-m67",
+ "name": "what grows in the streets stands in earth, hangs from something and is joined with its street",
+ "at": "2026-12-26T07:45:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"LAY0FDA8C1639PLACE","call":"fault","before":{"id":"LAY0FDA8C1639PLACE","base":"King of the Murkmire.esp:0EB91B","kind":"tree","pos":[240815.28,131107.25,100.81],"rot":[0.0,0.0,1.61953],"scale":0.409,"kit":{"plant":"tree1","in":"joint","why":"the island has nobody on it but the divers, a few days in the year"},"layer":"place","flags":[],"layout":"the cord shore","seat":{"mode":"free","dz":0.0},"why":"a tree of the street","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T07:45:09Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY0FDA8C1639PLACE","base":"King of the Murkmire.esp:0EB91B","kind":"tree","pos":[240815.28,131107.25,100.81],"rot":[0.0,0.0,1.61953],"scale":0.409,"kit":{"plant":"tree1","in":"joint","why":"the island has nobody on it but the divers, a few days in the year"},"layer":"place","flags":[],"layout":"the cord shore","seat":{"mode":"free","dz":0.0},"why":"a tree of the street","tier":"AGENT_INVENTED","still":true},"n":2,"stroke":1,"at":"2026-12-26T07:45:09Z"}
+ ]
+}

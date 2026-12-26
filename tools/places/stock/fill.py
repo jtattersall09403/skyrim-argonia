@@ -214,11 +214,14 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
              for x in rows(f) if not x.get("removed")}
     if taken is not None:
         only_what_opens(place, ran, bases, stood)
-    # a chest changed for a thing that opens for nobody (an open crate) takes this tool's row for it with it
-    asked = {stood[at] for c in doc.get("containers") or [] if MARK in (c.get("cites") or []) and (at := (c["space"], c["ref"])) in stood and stood[at]}
+    # a chest changed for a thing that opens for nobody (an open crate) takes this tool's row for it with it, and a hand's too where it says there is nothing in it
+    def lets_go(c: dict) -> bool:
+        return MARK in (c.get("cites") or []) or not c.get("items") and not c.get("gold") and not c.get("give") and not c.get("promise")
+    asked = {stood[at] for c in doc.get("containers") or [] if lets_go(c) and (at := (c["space"], c["ref"])) in stood and stood[at]}
     shut = {b for b, q in said_of(asked, bases).items() if (q or {}).get("type") not in (None, "CONT")}
+    closed = {at for at, b in stood.items() if b in shut}
     stood = {at: b for at, b in stood.items() if b not in shut}
-    kept = [c for c in doc.get("containers") or [] if (MARK not in (c.get("cites") or []) or (c["space"], c["ref"]) in stood)
+    kept = [c for c in doc.get("containers") or [] if (MARK not in (c.get("cites") or []) and not (lets_go(c) and (c["space"], c["ref"]) in closed) or (c["space"], c["ref"]) in stood)
             and (taken is None or MARK not in (c.get("cites") or []) or not again or c["space"] not in stand)]
     # (what stands keeps its row: a room left to mend stands as the last run wrote it, whatever this one would have put there)
     have, n = {(c["space"], c["ref"]) for c in kept}, {"written": 0, "kept": len(kept), "empty": 0}

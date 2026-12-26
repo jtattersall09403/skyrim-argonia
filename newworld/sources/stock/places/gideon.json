@@ -3588,20 +3588,6 @@
    ]
   },
   {
-   "ref": "LAY42F78A15A1PLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "gideon.town",
-   "why": "the second watering jar of the scriptorium passage, empty until somebody fills it: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "place_note:gideon/economy"
-   ]
-  },
-  {
    "ref": "LAY432110D9E8PLACE",
    "space": "exterior",
    "kind": "urn",
@@ -3941,20 +3927,6 @@
    "items": [],
    "owner_faction": "gideon.town",
    "why": "a store jar in the shade by the baths, rinsed out and left to dry; it is empty: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "place_note:gideon/economy"
-   ]
-  },
-  {
-   "ref": "LAY9D550CF77APLACE",
-   "space": "exterior",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "gideon.town",
-   "why": "water for the pots along the scriptorium passage, so there is nothing to take: best tier T1, owned and unlocked (S1)",
    "cites": [
     "place_note:gideon/economy"
    ]
@@ -10432,45 +10404,6 @@
    ]
   },
   {
-   "ref": "LAY045CE5C1D5PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "gideon.town",
-   "why": "a cask that takes the roof's water (common goods of the place): best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY064402C3B5PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "with goods1: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY08E479BAC3PLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -10716,31 +10649,6 @@
    ]
   },
   {
-   "ref": "LAY2C2E392211PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "with goods5: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY2FEA846A8BPLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -10976,20 +10884,6 @@
    ],
    "owner_faction": "gideon.town",
    "why": "with watchsstores: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAY580BA971D0PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "gideon.town",
-   "why": "a cask that takes the roof's water (common goods of the place): best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -11287,31 +11181,6 @@
    ]
   },
   {
-   "ref": "LAY8AE90E51F4PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "with goods1: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY92CB23E431PLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -11376,31 +11245,6 @@
    ]
   },
   {
-   "ref": "LAY98F8F52005PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "casks stood by the wall (common goods of the place): best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
    "ref": "LAY9957D55213PLACE",
    "space": "exterior",
    "kind": "barrel",
@@ -11424,56 +11268,6 @@
    "items": [],
    "owner_faction": "gideon.town",
    "why": "water the watch has ready against fire: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAYA0B45F1A2CPLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:0669A5",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "casks stood by the wall (common goods of the place): best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAYA2D76BB495PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "with goods1: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -11574,31 +11368,6 @@
    ],
    "owner_faction": "gideon.town",
    "why": "with goods2: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAYB643A18052PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "Skyrim.esm:106E18",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "with goods1: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]
@@ -11922,31 +11691,6 @@
    ],
    "owner_faction": "gideon.town",
    "why": "with goods2: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
-  },
-  {
-   "ref": "LAYEBFC6F6FA1PLACE",
-   "space": "exterior",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:0669A5",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_faction": "gideon.town",
-   "why": "with goods1: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]

@@ -40,7 +40,7 @@ def test_fixed_things_of_a_square_become_one_model_and_stay_solid_where_they_sta
     before = json.loads(json.dumps(refs))
     made, own, notes = run(tmp_path, monkeypatch, refs)
     assert "4 draws made 2 in 1 squares" in notes[0]                       # clay and wood; the one alone in its square is left
-    assert len(refs) == 6 and refs[4] == before[4] and refs[5]["id"] == "p.block.joined.0_0"
+    assert len(refs) == 6 and refs[4] == before[4] and refs[5]["id"] == "p.block.joined.0_0_wide"
     assert all({**a, "base": 0} == {**b, "base": 0} and a["base"].startswith("fk:stat:bare:") for a, b in zip(refs[:4], before))
     q = {g[0].name: g[2] for g in made[0]["groups"]}                       # each thing drawn where its row says, about the square's middle
     assert sorted(np.round(q["jar.nif"][::3, 0] * 70 + refs[5]["pos"][0]).tolist()) == [10, 80, 200]
@@ -86,9 +86,28 @@ def test_a_joined_model_nothing_names_is_tidied(tmp_path):
 
 def test_weeds_set_to_stand_still_are_joined_and_the_same_plant_that_sways_is_not(tmp_path, monkeypatch):
     refs = [row(i, 10 * i, base="Jar", kind="tree", still=True) for i in range(3)] + [row(3, 40, base="Jar", kind="tree"), row(4, 50, base="Jar"), row(5, 60, kit={"id": "a"}, base="Box")]
-    monkeypatch.setattr(Models, "still", {"Jar"}, raising=False)
+    monkeypatch.setattr(Models, "sways", {"Jar"}, raising=False)
     made, own, notes = run(tmp_path, monkeypatch, refs)
     assert [r["base"].startswith("fk:stat:bare:") for r in refs[:6]] == [True, True, True, False, False, True]
+
+
+def test_the_ground_of_four_squares_is_one_where_few_lamps_reach_and_four_where_many_do(tmp_path):
+    refs = [row(0, 10), row(1, 80), row(2, 1500), row(3, 1580)]                # two in one square, two in the next
+    assert {k: len(v) for k, v in J.squares(refs, Models(tmp_path)).items()} == {(0, 0, 40.0): 4}
+    lamps = [row(9 + i, 300 * i, base="Lamp", kind="light") for i in range(9)]
+    assert {k: len(v) for k, v in J.squares(refs + lamps, Models(tmp_path)).items()} == {(0, 0, 20.0): 2, (1, 0, 20.0): 2}
+
+
+def test_a_street_tree_is_joined_at_the_size_it_stands_and_a_great_one_is_not(tmp_path):
+    m = Models(tmp_path)
+    m.sways, m.size = {"Jar"}, {"Jar": 960.0}
+    small = [row(i, 10 * i, kind="tree", still=True, scale=.6) for i in range(2)]
+    assert len(J.squares(small + [row(5, 50, kind="tree", still=True)], m)[(0, 0, 40.0)]) == 2
+
+
+def test_what_our_own_code_planted_rests_and_a_kits_tree_says_so_or_sways():
+    assert J.rests({"kind": "plant", "kit": {"plant": "foot1"}}) and J.rests({"kind": "tree", "kit": {"plant": "tree1"}, "layout": "lane"})
+    assert not J.rests({"kind": "tree", "kit": {"plant": "p9"}}) and not J.rests({"kind": "tree", "layout": "lane"}) and not J.rests({"kind": "static", "kit": {"id": "a"}})
 
 
 def test_no_lamp_set_out_of_doors_casts_shadows():
@@ -116,3 +135,17 @@ def test_a_joined_thing_is_checked_by_the_model_its_own_row_names(tmp_path, monk
     things = [{"id": "p.TENT", "model": "meshes/argonia/joined/c587ea7f8067.nif"}, {"id": "p.WALL", "model": "meshes/argonia/fort/wall.nif"}]
     joined.own_models(things, tmp_path)
     assert [t["model"] for t in things] == ["tents/tent.nif", "meshes/argonia/fort/wall.nif"]
+
+
+def test_a_view_is_held_to_skyrims_heaviest_city_and_a_place_already_over_it_only_to_itself(tmp_path, monkeypatch, capsys):
+    now = {"here": 3000, "base": 0}
+    (tmp_path / "newworld/places/p").mkdir(parents=True)
+    (tmp_path / "newworld/places/p/place.json").write_text("{}")
+    monkeypatch.setattr(V, "things", lambda places, root=None, join=True: (["base" if root == tmp_path else "here"], [], [], {}))
+    monkeypatch.setattr(V, "world", lambda got: [])
+    monkeypatch.setattr(V, "measure", lambda got, *a: {"view": {"draws": now[got[0]]}, "stand": [0], "squares": {}, "kinds": V.Counter(), "tris": V.Counter(), "heavy": [], "most": [], "shadow": []})
+    assert V.main(["p", "--against", str(tmp_path)]) == 1 and "HEAVY p: 3,000 draws" in capsys.readouterr().out
+    now["base"] = 3100
+    assert V.main(["p", "--against", str(tmp_path)]) == 0
+    now.update(here=2800, base=0)
+    assert V.main(["p", "--against", str(tmp_path)]) == 0

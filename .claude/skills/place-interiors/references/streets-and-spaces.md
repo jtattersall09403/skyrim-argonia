@@ -44,7 +44,8 @@ row is owed.
    grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is; ground where nothing climbs or nothing
    grows at a wall's foot says 0 and the reason). Its kinds are the
    region's own in the palette, with sizes that suit a street. The run never grows one on a road, a path or any walk, a way in from the road among them, nor across a window or a lamp, near a door (a tree twice as far off as a fern),
-   under a roof, or on a bed under water. A burial ground is planted at its
+   under a roof, or on a bed under water. A tree in a paved court stands in a kerbed bed of earth, laid with it; none stands in a country road's own stones; a creeper hangs from a ledge, an eave or
+   its wall's end, never from blank wall. `python -m tools.places.placing rooted <place>` reads what grows already for both, and with `--cure <ops.json>` writes the strokes. A burial ground is planted at its
    graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
 5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
    a bench, the watch's fire buckets, a clerk's rolls beside his bread. Prefer what a trade leaves standing (a stall frame, a cart, goods stacked under an arcade)
@@ -62,15 +63,16 @@ row is owed.
 7. **Goods to Skyrim's number.** Where a row's sets and fronts leave a space short, the run draws from the place's common goods (`goods` in `defaults`: a set and its share, as `{"casks": 3, "wood store": 2}`; a row of another kind says its own) until as many things are set down to 100 m2 as in
    Skyrim's streets and yards, and as many that open. In a yard of few square metres those are `kept jars` or a cask: one of them opens however small it is. Casks, sacks and crates nearest the doors open: each has its owner and its stock row, written after the run.
 8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there and what the kit keeps clear; it uses a pavement only
-   where the way past stays open, and every space's ways are walked after it is filled. Each seller is stood behind the stall as it was placed, facing whoever buys, in a ring of 48.
+   where the way past stays open, and every space's ways are walked after it is filled. Goods set down where the land grows grass or reeds get a trodden
+   patch under them in the same run, and the land under a kit's road or lane is bared of its grass (`draft bare <place> --only goods,paving`; a builder's own goods too, when the call is given alone). Each seller is stood behind the stall as it was placed, facing whoever buys, in a ring of 48.
 9. **What was left out** is in the space's `log.txt`, each with why. `python -m tools.places.placing streets <place> <space> --ground` draws what is underfoot, bright where a thing may stand. Cure by class: a set that fits
    nowhere gets a smaller piece or another way to stand, a kind of ground read wrongly is the tool's, and only what is true of this one space is its row's.
 10. **The measure** (`view`, or `python -m tools.places.placing bare <place>` alone): a walker every few metres of every street and space, how much of what they see close by is dressing and
    how many looks have none (the world's own plants round it, a kit's living hedge and a works' heaps and hoist are dressing too, as Skyrim's are), against the middle of Skyrim's own five cities, streets and yards apart (`newworld/sources/life/skyrim_streets.json`). A space
    under it gets more growth or another trade's set. A space at it is finished. The lane check holds a changed row to the same.
-11. **Its cost.** The build joins every plain static of a 20 m square into one model (`tools/places/joined.py`), so what is fixed costs nothing to add; each fire, fern, shrub, loose good and
-   thing that opens is a draw of its own. So casks and crates away from the doors stay statics, and so does always a tool that leans (a loose shovel slides as its cell loads and ends
-   inside the sill it leant by). `python -m tools.kits.view_cost <place>` counts it before hand-over ([its whole cost, counted](../../place-kit-finish/SKILL.md)).
+11. **Its cost.** The build joins every plain static of a 40 m square into one model (`tools/places/joined.py`), and with them the plants and small trees the run grows, so what is fixed costs nothing to add; each
+   fire, loose good and thing that opens is drawn by itself, once for each of its materials. Skyrim's loose things have one material each (its barrel, its baskets, its bowls), so of two that look right the one of fewer materials is taken. So casks and crates away from the doors stay statics, and so does always a tool that leans (a loose shovel slides as its cell loads and ends
+   inside the sill it leant by). `python -m tools.kits.view_cost <place>` counts it, and the lane check is red where a change takes the heaviest view over Skyrim's heaviest city, 2,890 draws ([its whole cost, counted](../../place-kit-finish/SKILL.md)).
 
 After the place is built, `python -m tools.places people_mesh <place>` proves that each person still reaches their spots. The outdoors' own checks are the seams and
 the grass ([place-grounds](../../place-grounds/SKILL.md), Bare ground). What a place asks of its builder so that all this works is [spaces for dressing](../../../../docs/design/spaces-for-dressing.md). One thing alone outdoors (a story thing, a

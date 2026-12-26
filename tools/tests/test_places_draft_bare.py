@@ -190,3 +190,33 @@ def test_a_kits_piece_one_walks_inside_is_a_floor_and_a_solid_one_is_not(monkeyp
     assert [kind(m, kit={"id": "x"}) for m in ("h.nif", "l.nif", "s.nif")] == ["deck", None, None]
     assert kind("h.nif") is None          # a carried piece is known by its maker's name for it
     bare.walked_inside.cache_clear()
+
+
+def test_a_cask_set_down_in_the_grass_has_a_trodden_patch_and_one_on_bare_ground_none(tmp_path, monkeypatch):
+    """Highwater, 2026-12-26: reeds stood up through a cask's lid."""
+    st = standing(tmp_path, monkeypatch)
+    MODELS["cask.nif"] = box(-30, -30, 30, 30, 0, 90)
+    st.bases["cask"] = {"edid": "OakBarrel", "model": "cask.nif"}
+    st.ext += [{"id": "p.A", "base": "cask", "kind": "static", "layout": "yard", "pos": [6400.0, 6400.0, 0.0], "rot": [0, 0, 0]},
+               {"id": "p.B", "base": "cask", "kind": "container", "layout": "yard", "pos": [6410.0, 6400.0, 0.0], "rot": [0, 0, 0]},
+               {"id": "p.C", "base": "cask", "kind": "static", "layout": "yard", "pos": [9600.0, 6400.0, 0.0], "rot": [0, 0, 0]},
+               {"id": "p.D", "base": "cask", "kind": "static", "pos": [6400.0, 9600.0, 0.0], "rot": [0, 0, 0]}]
+
+    class Twins(bare.GroundTwins):
+        def __init__(self, grd):
+            super().__init__(grd)
+            self.at = {(i, j): GRASS_KEY if i < 60 else BARE_KEY for i in range(40, 90) for j in range(40, 90)}
+    monkeypatch.setattr(bare, "GroundTwins", Twins)
+    monkeypatch.setattr(bare, "build_judge", lambda st: None)
+    st.only = {"goods", "paving"}
+    bare.apply(st, log=lambda *_: None)
+    assert [r["under"] for r in st.files["paint"]] == ["p.A"]       # its neighbour stands on the same patch; the deck is not asked about
+    before = json.dumps(st.files["paint"])
+    bare.apply(st, log=lambda *_: None)
+    assert json.dumps(st.files["paint"]) == before
+    # Gideon's east road, 2026-12-26: cattails stood through its paving
+    st.bases["lane"] = {"edid": "ArgoniaKitGideon_ARGGidLaneE0N1", "model": "Argonia/Gideon/ARGGidLaneE0N1.nif"}
+    MODELS["Argonia/Gideon/ARGGidLaneE0N1.nif"] = box(-300, -300, 300, 300, 0, 9)
+    st.ext.append({"id": "p.L", "base": "lane", "kind": "static", "kit": {"id": "x"}, "pos": [6400.0, 8000.0, 0.0], "rot": [0, 0, 0]})
+    bare.apply(st, log=lambda *_: None)
+    assert {r["under"] for r in st.files["paint"]} == {"p.A", "p.L"}

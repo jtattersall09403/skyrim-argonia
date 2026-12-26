@@ -2,7 +2,8 @@
 
 The game grows grass (GRAS) from the land texture: a quadrant's base texture grows its grass over the whole quadrant
 and an alpha layer grows its own where it leads at a vertex. Clearing world plants (`clear.jsonl`) never touches it.
-So under every deck, platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool the stage paints the
+So under every deck, platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool, and under the goods a list sets down in the
+grass (a cask with reeds through its lid, Highwater, 2026-12-26), the stage paints the
 grassless texture the place's streets use (`paint.jsonl`), as the streets keep their own ground bare: the place build
 lays the painted weight over the world's and stands every quadrant the paint reaches on a grassless base
 (build.plan_paths, groundtex.choose_base), and the studio grows no grass where grassless paint leads
@@ -45,6 +46,10 @@ FIRE = re.compile(r"^fxfire|campfire|firepit|fire ?pit|burner|brazier|hearth|coo
 BED = re.compile(r"bedroll|sleepingmat", re.I)
 NOT_DECK = re.compile(r"rope|pole|post|beam|rail|support|pillar|column|lantern|banner|sign", re.I)   # what stands on or
 # hangs from a deck, never one
+KINDS = {"deck", "fire", "bed", "sap", "goods", "paving"}
+CLOSE = {"goods", "paving"}      # bared under itself alone, no margin round it, and only where the land there grows grass
+PAVING = re.compile(r"(Lane|Causeway|RoadWing|Street|Paving)(?=[A-Z_0-9]|$)")      # a kit's own road, laid on the land: a length of it
+GOODS = {"static", "container", "clutter", "furniture"}      # what a list (`layout`) sets down; its plants stand in the grass as they should
 SKIP_KINDS = {"tree", "rock", "plant", "light", "marker", "sound", "door", "actor", "groundcover"}
 
 
@@ -60,6 +65,10 @@ def what(row: dict, base: dict) -> str | None:
         return "fire"
     if BED.search(words):
         return "bed"
+    if row.get("layout") and row.get("kind") in GOODS:
+        return "goods"
+    if row.get("kit") and PAVING.search(str(base.get("model") or "").replace("\\", "/").split("/")[-1].removesuffix(".nif")):
+        return "paving"
     if DECK.search(words) and not NOT_DECK.search(words) or row.get("kit") and base.get("model") and walked_inside(base["model"]):
         return "deck"
     return None
@@ -368,19 +377,19 @@ def raster(T: np.ndarray, x0: float, y0: float, nx: int, ny: int) -> np.ndarray:
     return occ
 
 
-def lattice(T: np.ndarray) -> tuple[np.ndarray, float, float]:
+def lattice(T: np.ndarray, margin: float = MARGIN) -> tuple[np.ndarray, float, float]:
     """The land vertices bared for a footprint: (occ[i, j] at vx0 + i STEP, vy0 + j STEP, vx0, vy0), each vertex whose
-    own STEP square the footprint grown by MARGIN reaches."""
+    own STEP square the footprint grown by `margin` reaches."""
     from scipy import ndimage as ndi
     P = T[:, :, :2].reshape(-1, 2)
-    pad = MARGIN + STEP
+    pad = margin + STEP
     x0, y0 = math.floor((P[:, 0].min() - pad) / STEP) * STEP, math.floor((P[:, 1].min() - pad) / STEP) * STEP
     x1, y1 = math.ceil((P[:, 0].max() + pad) / STEP) * STEP, math.ceil((P[:, 1].max() + pad) / STEP) * STEP
     nx, ny = int((x1 - x0) / FINE) + 1, int((y1 - y0) / FINE) + 1
     occ = raster(T, x0, y0, nx, ny)
-    r = int(math.ceil(MARGIN / FINE))
+    r = int(math.ceil(margin / FINE))
     I, J = np.mgrid[-r:r + 1, -r:r + 1]
-    occ = ndi.binary_dilation(occ, structure=(I * I + J * J) * FINE * FINE <= MARGIN * MARGIN)
+    occ = ndi.binary_dilation(occ, structure=(I * I + J * J) * FINE * FINE <= margin * margin)
     vx, vy = int((x1 - x0) / STEP) + 1, int((y1 - y0) / STEP) + 1
     per = int(STEP / FINE)
     half = per // 2
@@ -410,7 +419,7 @@ def plan(st, log=print) -> dict:
     from tools.places import xform
     from tools.places.look.outline import model_tris
     tall = tallest_grass(st.grd)
-    out, left = {}, []
+    out, left, trodden, twins = {}, [], set(), GroundTwins(st.grd)
     for r in sorted(st.ext, key=lambda r: r["id"]):
         if r.get("removed") or not r.get("pos") or not r.get("base"):
             continue
@@ -435,7 +444,12 @@ def plan(st, log=print) -> dict:
             left.append(f"{r['id']} ({b.get('edid')}): its lowest floor stands {fc:.0f} over the ground, above the "
                         f"tallest grass ({tall:.0f})")
             continue
-        V, vx0, vy0 = lattice(F)
+        V, vx0, vy0 = lattice(F, 0.0 if kind in CLOSE else MARGIN)
+        if kind in CLOSE:        # one trodden patch for a heap of goods
+            at = {(round(vx0 / STEP) + int(i), round(vy0 / STEP) + int(j)) for i, j in zip(*np.nonzero(V))}
+            if at <= trodden or not any((twins.ltex.get(twins.at.get(k)) or {}).get("grasses") for k in at):
+                continue
+            trodden |= at
         out[r["id"]] = {"kind": kind, "edid": b.get("edid"), "V": V, "x0": vx0, "y0": vy0,
                         "rings": rings(V, vx0, vy0)}
     return {"tall": tall, "pieces": out, "left": left}
@@ -498,13 +512,17 @@ def apply(st, log=print) -> None:
             mine.setdefault(r.get("under"), []).append(r)
     hand = [r for r in rows if r.get("stage") != STAGE]
     got = plan(st, log)
+    kinds = set(getattr(st, "only", None) or ()) & KINDS       # `--only goods,paving`: these alone, and every other row as it is
+    if kinds:
+        got["pieces"] = {k: p for k, p in got["pieces"].items() if p["kind"] in kinds or k in mine}
     want = dict(got["pieces"])
-    roads = road_ways_in(st)
-    want.update(roads)
+    if not kinds:
+        want.update(road_ways_in(st))
     tex = street_texture(st) if got["pieces"] else None
     twins = GroundTwins(st.grd) if got["pieces"] else None
     for p in got["pieces"].values():
         p["texture"] = twins.for_piece(p["V"], p["x0"], p["y0"]) or tex
+    asked = {r["id"] for r in st.ext if what(r, st.bases.get(r.get("base")) or {}) in kinds} if kinds else set()
     keep = [r for r in rows if r.get("stage") != STAGE]
     kept = added = skipped = retex = 0
     for rid, rs in mine.items():
@@ -514,6 +532,9 @@ def apply(st, log=print) -> None:
                 if r.get("by") == "agent" and r.get("texture") != t:
                     r["texture"] = t      # the ground's own grassless twin, the one narrow change to a kept row
                     retex += 1
+            keep += rs
+            kept += 1
+        elif kinds and rid not in asked:
             keep += rs
             kept += 1
     have = {r.get("under") for r in keep if r.get("stage") == STAGE}

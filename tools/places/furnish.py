@@ -548,6 +548,8 @@ def do_streets(a) -> int:
     for part in saves_of([s for s in strokes if s]):
         got = verbs.write_agent_save(a.place, part, a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
         print(f"written: {got['ops']} strokes, {got['save']}")
+    if tool("tools.places", "draft", "bare", a.place, "--only", "goods,paving"):           # what was set down in the grass gets a trodden patch: no reed through a cask's lid
+        return said("streets", "the ground under the goods was not bared: its reason is told above")
     return said("streets", "cure the stock rules' breaks told above") if stocked(a) else 0
 
 

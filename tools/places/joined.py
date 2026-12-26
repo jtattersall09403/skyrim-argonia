@@ -4,11 +4,11 @@ kit's own walls, everything that no street block of the kit already draws (tools
 The game draws every thing by itself, once for each of its materials, and those draws are what a city view costs (kit
 repository, docs/cost.md). Skyrim ships its fixed clutter in one model with what it stands against. The build does it
 here for every place built from a kit (a carried place stays as its maker joined it), with nothing for a place's agent to make, keep or land: the fixed things of a square of SIDE
-metres become one model, a shape for each material, every face and colour as its maker gave it, and each thing stays where it
+metres, or of four such where few lamps reach, become one model, a shape for each material, every face and colour as its maker gave it, and each thing stays where it
 stands as its own collision. A model is named by what is in it, made once, and kept in ~/.argonia/derived/argonia-joined, a
 derived folder like a kit's, never committed. The place's own rows never change.
 
-A plant whose row says `still` (the weeds a tool sets by the hundred at the foot of a wall) is joined too, and stands
+A plant whose row says `still` (the weeds a tool sets by the hundred at the foot of a wall, and a street's small trees, four draws each) is joined too, and stands
 without swaying, as Skyrim's own ivy and moss do; every other plant that sways stays its own.
 
 Left as it is: whatever moves, opens, is taken, named, scripted, lit or switched; a picture that is blended, swayed by
@@ -24,10 +24,12 @@ import numpy as np
 from tools.places.kit_blocks import DERIVED, solid_model
 from tools.places.kit_intake import UNITS, load, pose_key
 
-SIDE = 20.0       # metres a side: a shape is reached by few lamps, as they stand 8.4 m apart (40 m saves 4 draws in 100 more)
+SIDE = 20.0       # metres a side where more than LAMPS reach the ground of four squares; those four are one elsewhere, at half the draws
+LAMPS = 8         # what reaches one block of the kit's own streets on the average (docs/design/skyrim-asset-methods.md, section 4)
 HOME = "Argonia/Joined"
+STREET_TREE = 720.0      # units: a still plant's own height as it stands; a taller tree is seen from beyond the squares that are loaded, by its far model
 GREAT = 512.0     # units: a larger thing is drawn far off too, by its own far model, so it stays its own
-KINDS = {"static", "clutter", "rock", "plant", "furniture"}
+KINDS = {"static", "clutter", "rock", "plant", "furniture", "tree"}       # a kit's planted pot is a `tree` row too: what sways is told by its model
 KNOWN = {"id", "base", "kind", "pos", "rot", "scale", "layer", "flags", "seat", "why", "tier", "layout", "src", "need", "space",
          "cell", "fk", "edid", "persistent", "disabled", "visible_when_distant", "dont_havok_settle", "kit", "group", "set", "note", "still"}
 TREE_WIND, MODEL_SPACE, SKIN, DECAL = 1 << 29, 1 << 12, 1 << 1, (1 << 26) | (1 << 27)
@@ -37,8 +39,14 @@ MOVES = (b"NiControllerManager", b"NiSwitchNode", b"NiBillboardNode", b"BSTreeNo
 
 def fixed(row: dict) -> bool:
     """A row that is only a thing standing there."""
-    return (row.get("kind") in KINDS or row.get("still") is True) and not (set(row) - KNOWN) and not row.get("persistent") and not row.get("disabled") \
+    return (row.get("kind") in KINDS or rests(row)) and not (set(row) - KNOWN) and not row.get("persistent") and not row.get("disabled") \
         and not row.get("visible_when_distant") and not row.get("flags") and not (row.get("kit") or {}).get("sign")
+
+
+def rests(row: dict) -> bool:
+    """A row drawn without swaying, whatever its plant does elsewhere: one that says so, and every plant and tree our own code planted out of
+    doors (the kit's plants, a street's growth). How tall it may be is `squares`' to say: the kit's own trees say nothing and stay their own."""
+    return row.get("still") is True or bool((row.get("kit") or {}).get("plant")) and (row.get("kind") == "plant" or row.get("kind") == "tree" and bool(row.get("layout")))
 
 
 def plain(data: bytes, still: bool = False) -> list | None:
@@ -86,7 +94,8 @@ class Models:
         from tools.places.draft.io import catalogue_bases
         self.table = load()
         self.rows = catalogue_bases({b for b in bases if b not in self.table})
-        self.still, self.got = still, {}
+        self.still, self.got, self.size = still, {}, {}
+        self.sways: set[str] = set()       # a base joined only where its row says `still`: another row of it stays its own
         self.kept = Path.home() / ".argonia" / "cache" / "joined"
 
     def __call__(self, base: str):
@@ -94,11 +103,14 @@ class Models:
             still = base in self.still
             m = model_of(base, self.table, self.rows, still)
             box = np.array((self.table.get(base) or self.rows.get(base) or {}).get("bounds") or [[0] * 3] * 2, float)
-            if (box[1] - box[0]).max() > GREAT:
+            self.size[base] = float((box[1] - box[0]).max())
+            if self.size[base] > (4 * GREAT if still else GREAT):         # a plant set still is measured as it stands (`squares`): a street's palm at half its size
                 m = None
             data = read(m, base in self.table) if m else None
             out = None
             if data is not None and plain(data, still):
+                if still and not (self.size[base] <= GREAT and model_of(base, self.table, self.rows) and plain(data)):
+                    self.sways.add(base)
                 sha = hashlib.sha1(data).hexdigest()[:12]
                 f = self.kept / f"{sha}.nif"
                 if not f.is_file():
@@ -112,16 +124,33 @@ class Models:
 
 def models_for(refs: list[dict]) -> Models:
     R = [r for r in refs if r.get("space") == "exterior" and fixed(r)]
-    return Models({r["base"] for r in R}, {r["base"] for r in R if r.get("still")})
+    return Models({r["base"] for r in R}, {r["base"] for r in R if rests(r)})
+
+
+def lamps_of(refs: list[dict]) -> list:
+    """(x, y, how far it reaches) of each lamp out of doors."""
+    from tools.places.interiors import light_table
+    q = [r for r in refs if r.get("kind") == "light" and r.get("space", "exterior") == "exterior" and not r.get("disabled")]
+    table = light_table() if q else {}
+    return [(*r["pos"][:2], (table.get(r["base"]) or {}).get("radius") or 512) for r in q]
 
 
 def squares(refs: list[dict], models) -> dict:
+    """{(column, row, metres a side): what is drawn as one there}."""
     out = defaultdict(list)
     for r in refs:
         if r.get("space") == "exterior" and fixed(r) and models(r["base"]) \
-                and (r.get("still") or r["base"] not in getattr(models, "still", ())):
+                and (rests(r) and getattr(models, "size", {}).get(r["base"], 0) * (r.get("scale") or 1) <= STREET_TREE or r["base"] not in getattr(models, "sways", ())):
             out[tuple(int(v // (SIDE * UNITS)) for v in r["pos"][:2])].append(r)
-    return {k: v for k, v in sorted(out.items()) if len(v) > 1}
+    wide, lamps, got = 2 * SIDE * UNITS, lamps_of(refs), defaultdict(list)
+
+    def lit(c) -> int:
+        return sum(max(c[0] * wide - x, x - (c[0] + 1) * wide, 0) ** 2 + max(c[1] * wide - y, y - (c[1] + 1) * wide, 0) ** 2 < far * far for x, y, far in lamps)
+    few = {c: lit(c) <= LAMPS for c in {(k[0] // 2, k[1] // 2) for k in out}}
+    for k, v in out.items():
+        c = (k[0] // 2, k[1] // 2)
+        got[(*c, 2 * SIDE) if few[c] else (*k, SIDE)] += v
+    return {k: v for k, v in sorted(got.items()) if len(v) > 1}
 
 
 def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) -> tuple[list[dict], list[str]]:
@@ -134,7 +163,7 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
     own, out, bare, memo, todo, solids = [], [], {}, {}, [], {}
     before = after = 0
     for sq, rows in squares(refs, models).items():
-        mid = np.array([(sq[0] + .5) * SIDE, (sq[1] + .5) * SIDE, round(min(r["pos"][2] for r in rows) / UNITS)])
+        mid = np.array([(sq[0] + .5) * sq[2], (sq[1] + .5) * sq[2], round(min(r["pos"][2] for r in rows) / UNITS)])
         name = hashlib.sha1("\n".join(sorted(f"{models(r['base'])[1]} {pose_key(r)}" for r in rows)).encode()).hexdigest()[:16]
         groups = E.whole([(models(r["base"])[0], np.array(r["pos"]) / UNITS, E.turn(*r["rot"]) * r["scale"]) for r in rows], mid, memo)
         before += sum(len(memo[models(r["base"])[0]]) for r in rows)
@@ -152,7 +181,7 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
                     solids[home / m] = f
                 own.append({"kind": "modelstatic", "fk": bare[r["base"]], "edid": f"ArgoniaBare_{sha}_{len(bare)}_{tag}", "model": m,
                             "bounds": (models.table.get(r["base"]) or models.rows[r["base"]])["bounds"]})
-        key = f"{sq[0]}_{sq[1]}"
+        key = f"{sq[0]}_{sq[1]}" + "_wide" * (sq[2] > SIDE)
         base = ids(f"stat:joined:{pid}:{key}")
         own.append({"kind": "modelstatic", "fk": base, "edid": f"ArgoniaJoined_{tag}_{key.replace('-', 'm')}", "model": model,
                     "bounds": [np.floor(P.min(0)).astype(int).tolist(), np.ceil(P.max(0)).astype(int).tolist()]})
@@ -167,7 +196,7 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
     nifs.write_blocks(todo)
     nifs.write_solids([(f, o) for o, f in solids.items()])
     refs += out
-    return own, [f"fixed things joined: {before} draws made {after} in {len(out)} squares of {SIDE:.0f} m"] if out else []
+    return own, [f"fixed things joined: {before} draws made {after} in {len(out)} squares of ground"] if out else []
 
 
 def own_models(things: list[dict], pdir: Path) -> None:

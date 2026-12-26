@@ -43,6 +43,7 @@ DOOR = 1.6         # m either side of a door's middle that stays bare, twice it 
 PASS = 1.3         # m of walked ground on every side of a trunk: two people pass it, on whichever side they come
 BESIDE = 3.0       # m past a space's own ground whose walls are its street's: between two spaces they are nobody's else
 HEAD, LIMB = 2.1, 0.8      # m: below a head's height nothing of a tree but its trunk, so far out from its middle
+RING = "ArgoniaOwn.esp:0F2145"        # a kerbed bed of earth 2 m across, the kit's own (ARGThoTreeRing): its kerb is a low step
 PARAPET = 0.95     # m up to which a low wall must stand to be a street's side, and no kerb or bench
 UP = 5.5           # m of a wall that are read
 
@@ -208,9 +209,11 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
             continue
         out += [] if not wall else _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
         out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"))
-    trees = _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays, (BED, PAVEMENT), shapes, ask.get("why"))
+    trees = _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays,
+                   (BED,) if lay.get("country") else (BED, PAVEMENT), shapes, ask.get("why"))          # no tree in a road's own stones
+    trees += [bed_of(p) for p in trees if p.get("paving") is not None]
     if getattr(sp.scene, "verge", None) is not None:
-        out += _verge(ask.get("trees", 0.0), ask.get("bank", 0.0), kinds, seed, sp.scene, rays, shapes)
+        out += _verge(ask.get("trees", 0.0), ask.get("bank", 0.0), kinds, seed, sp.scene, rays, shapes, under)
     return trees + out + _bank(ask.get("bank", 0.0), kinds.get("foot") or [], seed, g, kind == BED, taken, doors,
                                sh.contains_xy(sp.scene.area, *(g.lo + (np.indices(kind.shape).transpose(1, 2, 0) + 0.5) * g.cell).transpose(2, 0, 1)))
 
@@ -249,7 +252,7 @@ def _bank(each: float, rows: list, seed: str, g, earth, taken, doors, inside) ->
     return out
 
 
-def _verge(trees: float, bank: float, kinds: dict, seed: str, sc, rays, shapes) -> list:
+def _verge(trees: float, bank: float, kinds: dict, seed: str, sc, rays, shapes, built=None) -> list:
     """What grows beside a road through open country: the land falls away from its kerb, so it is no ground the survey walks, and it is all a
     traveller sees. Trees and groups of plants stand on the land itself, never in water, on a wall of the road, or under anything built."""
     import shapely as sh
@@ -269,6 +272,10 @@ def _verge(trees: float, bank: float, kinds: dict, seed: str, sc, rays, shapes) 
     p = np.array(good)
     down = rays.cast(p + [0, 0, 5.0], (0.0, 0.0, -1.0), 9.0)[0]
     p = p[~np.isfinite(down) | (np.abs(down - 5.0) < 0.25)]          # nothing stands or lies over it
+    land = [n for n, w in enumerate(getattr(sc, "owners", ())) if w == "the land"]
+    if built is not None and land and len(p):                        # nor in the paving of a street that lies on it
+        _t, prim, _n = built.cast(p + [0, 0, 2.0], (0.0, 0.0, -1.0), 3.0)
+        p = p[(prim < 0) | np.isin(np.asarray(sc.owner)[prim], land)]
     m2, out, stood, size = len(p) * 0.64, [], [], sizes()
     rows = kinds.get("trees") or []
     for q in sorted(p.tolist(), key=lambda q: number(seed, "tree", *q)):
@@ -320,6 +327,8 @@ def _trees(each: float, rows: list, seed: str, sp, kind, taken, doors, rays, may
     """The trees come first of what grows: the open ground whose every side can be walked is found, then the tree that has
     air for its crown there."""
     from scipy import ndimage
+
+    from .outdoors import PAVEMENT
     g = sp.ground
     ok = np.isin(kind, may) & ~taken
     if each <= 0 or not rows or not ok.any():
@@ -345,7 +354,7 @@ def _trees(each: float, rows: list, seed: str, sp, kind, taken, doors, rays, may
             tid = f"tree{len(out) + 1}"
             out.append(dict(id=tid, base=base, at=[float(v) for v in p - [0, 0, 0.05 + sizes().get(base, {}).get("low", 0) * s]],
                             yaw=yaw, scale=round(s, 3), role="tree", why="a tree of the street",
-                            kit={"plant": tid, "in": "joint", "why": why}))
+                            kit={"plant": tid, "in": "joint", "why": why}, **({"paving": float(p[2])} if kind[i, j] == PAVEMENT else {})))
             stood.append(p[:2])
             k = np.linalg.norm(g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell - p[:2], axis=2) < 0.6
             taken |= k
@@ -394,6 +403,8 @@ def _climb(w: Wall, near, share: float, climbers: list, seed: str, grown: list) 
             wide = float(half[1] - half[0])
             if any(np.dot(w.n, n) > 0.7 and np.linalg.norm(at[:2] - q) < (wide + b) * 0.4 for q, b, n in grown):      # a wall and its plinth are two faces of one
                 continue
+            if not held_up(w.rays, np.array([at[0], at[1], z + high * scale]) - w.n * (back * scale), w.n, w.t * wide / 2):
+                continue
             grown.append((at[:2], wide, w.n))
             out.append(dict(id=f"climb{len(out) + 1}.{w.f.id}", base=base, at=[float(at[0]), float(at[1]), z], yaw=yaw, scale=round(scale, 3),
                             role="climber", why="hangs down the wall"))
@@ -432,6 +443,22 @@ def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, ma
         else:
             u += 0.3
     return out
+
+
+def held_up(solid: Rays, top: np.ndarray, out: np.ndarray, across: np.ndarray) -> bool:
+    """Whether a climber's top meets what it hangs from, along two fifths of its width at least: a ledge or an eave within half a
+    metre over it, or the end of its wall. On blank wall it would start from nothing."""
+    o = top + np.outer(np.linspace(-0.5, 0.5, 5), across)
+    over = np.zeros(5, bool)
+    for off in (0.03, 0.08, 0.15):
+        over |= np.isfinite(solid.cast(o + out * off - [0, 0, 0.12], (0.0, 0.0, 1.0), 0.6)[0])
+    ends = ~np.isfinite(solid.cast(o + out * 0.2 + [0, 0, 0.3], -out, 0.38)[0])
+    return bool((over | ends).mean() >= 0.4)
+
+
+def bed_of(p: dict) -> dict:
+    """The kerbed bed of earth a tree of the paving stands in."""
+    return dict(id=f"{p['id']}-bed", base=RING, at=[*p["at"][:2], p["paving"]], yaw=p["yaw"], scale=1.0, role="tree bed", why="the bed the tree stands in")
 
 
 def _drowned(g, water_z: float) -> np.ndarray:
@@ -482,4 +509,4 @@ def ref_of(p: dict, origin, kind: str) -> dict:
     at = np.asarray(p["at"], float) * layout.UNITS + np.asarray(origin, float)
     return {"base": p["base"], "kind": kind, "pos": [round(float(v), 2) for v in at],
             "rot": [0.0, 0.0, round(math.radians(-p["yaw"]) % (2 * math.pi), 5)], "scale": p["scale"], **({"kit": p["kit"]} if p.get("kit") else {}),
-            **({"still": True} if p.get("role") == "foot plant" else {})}        # joined with the street's fixed things: no draw of its own
+            **({"still": True} if p.get("role") in ("foot plant", "tree") else {})}        # joined with the street's fixed things: no draw of its own

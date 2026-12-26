@@ -1,0 +1,14 @@
+{
+ "save_id": "agent-20261226T075641",
+ "place_id": "gideon",
+ "name": "two street lamps that cast no shadow, as Skyrim's",
+ "at": "2026-12-26T07:56:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"LAY1916FD15B4PLACEL","call":"fault","before":{"id":"LAY1916FD15B4PLACEL","base":"Skyrim.esm:02F363","kind":"light","pos":[-243952.98,-4179.82,205.06],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light King of the Murkmire.esp:12222F carries where the game places it","layout":"slag passage","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T07:56:41Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY1916FD15B4PLACEL","base":"Skyrim.esm:02F364","kind":"light","pos":[-243952.98,-4179.82,205.06],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light King of the Murkmire.esp:12222F carries where the game places it","layout":"slag passage","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T07:56:41Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAYA3A2AD1C26PLACEL","call":"fault","before":{"id":"LAYA3A2AD1C26PLACEL","base":"Skyrim.esm:02F363","kind":"light","pos":[-244007.42,-4191.68,204.92],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light King of the Murkmire.esp:12222F carries where the game places it","layout":"slag passage","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T07:56:41Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYA3A2AD1C26PLACEL","base":"Skyrim.esm:02F364","kind":"light","pos":[-244007.42,-4191.68,204.92],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light King of the Murkmire.esp:12222F carries where the game places it","layout":"slag passage","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T07:56:41Z"}
+ ]
+}

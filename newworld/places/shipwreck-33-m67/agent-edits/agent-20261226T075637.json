@@ -1,0 +1,14 @@
+{
+ "save_id": "agent-20261226T075637",
+ "place_id": "shipwreck-33-m67",
+ "name": "the cord's ropes hung on their posts' own wood",
+ "at": "2026-12-26T07:56:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"shipwreck-33-m67.RNF43XKNRMKM6WX1RAVBPFH2S0","call":"fault","before":{"id":"shipwreck-33-m67.RNF43XKNRMKM6WX1RAVBPFH2S0","base":"Journey to Baan Malur.esp:02430A","kind":"static","pos":[241163.9,131264.2,239.4],"rot":[0,0,4.8332],"scale":0.95,"layer":"place","flags":[],"seat":{"mode":"free"},"layout":"wreck-dress","why":"a shore cord, left for sailors lost at sea as the Spray-Folk do at Seafalls"},"n":1,"stroke":1,"at":"2026-12-26T07:56:37Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"shipwreck-33-m67.RNF43XKNRMKM6WX1RAVBPFH2S0","base":"Journey to Baan Malur.esp:02430A","kind":"static","pos":[241153.9,131264.2,239.4],"rot":[0,0,4.8332],"scale":0.95,"layer":"place","flags":[],"seat":{"mode":"free"},"layout":"wreck-dress","why":"a shore cord, left for sailors lost at sea as the Spray-Folk do at Seafalls"},"n":2,"stroke":1,"at":"2026-12-26T07:56:37Z"},
+  {"op":"ref.remove","space":"exterior","id":"shipwreck-33-m67.XRE0HGSET7J7CEFDQTE9YX9WH8","call":"fault","before":{"id":"shipwreck-33-m67.XRE0HGSET7J7CEFDQTE9YX9WH8","base":"Journey to Baan Malur.esp:02430A","kind":"static","pos":[241136.1,131035.8,252.3],"rot":[0,0,4.8332],"scale":0.95,"layer":"place","flags":[],"seat":{"mode":"free"},"layout":"wreck-dress","why":"a shore cord, left for sailors lost at sea as the Spray-Folk do at Seafalls"},"n":3,"stroke":1,"at":"2026-12-26T07:56:37Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"shipwreck-33-m67.XRE0HGSET7J7CEFDQTE9YX9WH8","base":"Journey to Baan Malur.esp:02430A","kind":"static","pos":[241126.1,131035.8,252.3],"rot":[0,0,4.8332],"scale":0.95,"layer":"place","flags":[],"seat":{"mode":"free"},"layout":"wreck-dress","why":"a shore cord, left for sailors lost at sea as the Spray-Folk do at Seafalls"},"n":4,"stroke":1,"at":"2026-12-26T07:56:37Z"}
+ ]
+}

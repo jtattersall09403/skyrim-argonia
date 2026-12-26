@@ -491,6 +491,19 @@ def bare_streets(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list
     return got if got or r.returncode == 0 else [f"streets {pid}: the look measure did not run: {(r.stderr or r.stdout).strip()[-300:]}"]
 
 
+def heavy_view(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list[str]:
+    """The heaviest view of a place built from a kit where this branch took it over the draws of Skyrim's own heaviest walled city
+    (tools/kits/view_cost.py)."""
+    refs = repo / "newworld/places" / pid / "spaces/exterior/refs.jsonl"
+    if not {"spaces/exterior/refs.jsonl", "kit_blocks.json"} & set(files) or not refs.exists() or '"kit"' not in refs.read_text():
+        return []
+    with tempfile.TemporaryDirectory(prefix="lanecheck-") as tmp:
+        export_base(pid, mb, Path(tmp), repo)
+        r = subprocess.run([sys.executable, "-m", "tools.kits.view_cost", pid, "--against", tmp], cwd=repo, capture_output=True, text=True)
+    got = [x for x in r.stdout.splitlines() if x.startswith("HEAVY ")]
+    return got if got or r.returncode == 0 else [f"view {pid}: its heaviest view was not counted: {(r.stderr or r.stdout).strip()[-300:]}"]
+
+
 START = "forkserver"     # never a plain fork: the admission's sampling thread runs here, and a lock it holds would stay shut in the copy
 
 
@@ -579,7 +592,10 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
     bare = bare_streets(pid, mb, files, repo)
     if "outdoors.json" in files:
         took.append(f"bare {time.time() - t:.0f}s")
-    mine += bare
+    t = time.time()
+    view = heavy_view(pid, mb, files, repo)
+    took.append(f"view {time.time() - t:.0f}s")
+    mine += bare + view
     print(f"lanecheck {pid}: {len(files)} changed files, {len(ids)} changed rows; rules {', '.join(took)}")
     for f in mine:
         print(f"FAIL {f}")

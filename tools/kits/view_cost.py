@@ -1,13 +1,14 @@
 """What a placed place costs the game to draw, counted from its files the way the game loads it: kit, dressing, plants and lamps together.
 
-    python -m tools.kits.view_cost <place[,place]> [--root <checkout>] [--at=X,Y,Z,HEADING ...] [--check]
+    python -m tools.kits.view_cost <place[,place]> [--root <checkout>] [--at=X,Y,Z,HEADING ...] [--check] [--against <checkout>]
 
 The heaviest single view (from each door and from spots all over the place, twelve ways round, all whose bounding ball meets
 the picture and that stands in the five by five squares of ground round the eye, walls in between or not) and all of the five
 by five heaviest squares, which is what stands loaded at full detail at once. Neighbours that a player sees together are
 counted together. Streets count as the models they are joined into (kit_blocks.json) and the fixed dressing as the build
 joins it (tools/places/joined.py). The world's own plants, roads and caches round it are in it, where this machine holds the world's files. People, grass and the far landscape are not. `--at` counts a stand of your
-own in place of the heaviest. BUDGET is measured: the kit repository's docs/cost.md says on what. `--check` ends with an error where a figure is over."""
+own in place of the heaviest. BUDGET is measured: the kit repository's docs/cost.md says on what. `--check` ends with an error where a figure is over; `--against` where the heaviest view has more draws than Skyrim's own heaviest walled city
+(MOST) and more than the same place has in that other checkout: the lane check's (tools/places/lanecheck.py `heavy_view`)."""
 from __future__ import annotations
 
 import argparse
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Helstrom under its great Hist, uncapped at 15.5 to 15.8 ms with the card full: 1,084 draws, 39 lamps, 80 layers of leaves; its heaviest
 # view, walked through but not stood at: 1,740 draws, 40 lamps, 89 layers; the most lamps in one view of it, 61.
 BUDGET = {"draws": 1750, "triangles": 1_450_000, "textures": 330, "lamps": 60, "shadow lamps": 0, "layers": 90}
+MOST = 2890             # Markarth's heaviest view, the most of Skyrim's five walled cities
 SKYRIM = "Skyrim's five walled cities: 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures, 20 to 34 lamps, no shadow lamp"
 CELL, EYE, FAR = 4096.0, 120.0, 10240.0
 PICTURE = 1.885         # the picture's own area one unit from the eye, 85 by 54 degrees
@@ -141,9 +143,9 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
         lamps += [r for r in rows if r.get("kind") == "light"]
         eyes += [r["pos"] for r in rows if r.get("kind") == "door"]
         rows = [r | {"space": "exterior"} for r in rows if r.get("kind") not in ("light", "marker") and r["id"] not in done]
-        M = Meshes({r["base"] for r in rows}, {r["base"] for r in rows if r.get("still")})
+        M = Meshes({r["base"] for r in rows}, {r["base"] for r in rows if joined.rests(r)})
         if join and any(r.get("kit") for r in rows):
-            for sq in joined.squares(rows, M.j).values():
+            for sq in joined.squares(rows + lamps, M.j).values():
                 got = [(r, M.cost(r["base"])) for r in sq]
                 at = np.array([(*turned(r, m)[0], turned(r, m)[1]) for r, m in got])
                 lo, hi = (at[:, :3] - at[:, 3:]).min(0), (at[:, :3] + at[:, 3:]).max(0)
@@ -218,6 +220,7 @@ def main(argv=None) -> int:
     a.add_argument("--root", type=Path, default=ROOT)
     a.add_argument("--at", action="append", type=lambda s: [float(v) for v in s.split(",")], help="a stand and its heading, counted in place of the heaviest")
     a.add_argument("--check", action="store_true")
+    a.add_argument("--against", type=Path)
     a = a.parse_args(argv)
     got, lamps, eyes, lost = things(a.places.split(","), a.root)
     got += world(got)
@@ -237,6 +240,14 @@ def main(argv=None) -> int:
         print("  lamps that cast shadows: " + ", ".join(m["shadow"]))
     if lost:
         print(f"  not counted, no model read: {sum(lost.values())} ({', '.join(map(str, list(lost)[:5]))})")
+    if a.against:
+        now, was = m["view"]["draws"], 0
+        if now > MOST:
+            got, lamps, eyes, _ = things([p for p in a.places.split(",") if (a.against / "newworld/places" / p / "place.json").exists()], a.against)
+            was = measure(got + world(got), lamps, eyes)["view"]["draws"] if got else 0
+        if now > max(MOST, was):
+            print(f"HEAVY {a.places}: {now:,} draws in its heaviest view, at {m['stand']}; Skyrim's heaviest walled city has {MOST:,}, this place {was:,} before")
+        return int(now > max(MOST, was))
     bad = over(m["view"])
     print("  " + ("OVER: " + "; ".join(bad) if bad else "inside the budget") + f"\n  {SKYRIM}")
     return int(bool(bad) and a.check)

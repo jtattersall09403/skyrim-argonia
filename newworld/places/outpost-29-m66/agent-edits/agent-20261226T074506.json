@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T074506",
+ "place_id": "outpost-29-m66",
+ "name": "what grows in the streets stands in earth, hangs from something and is joined with its street",
+ "at": "2026-12-26T07:45:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"LAYD3A0895491PLACE","call":"fault","before":{"id":"LAYD3A0895491PLACE","base":"King of the Murkmire.esp:7FD0F4","kind":"tree","pos":[203887.7,148488.4,123.04],"rot":[0.0,0.0,6.26063],"scale":0.357,"kit":{"plant":"tree1","in":"joint","why":"the fen grows up to every post and nobody here cuts it back but where they walk"},"layer":"place","flags":[],"layout":"by the bar","seat":{"mode":"free","dz":0.0},"why":"a tree of the street","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T07:45:06Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYD3A0895491PLACE","base":"King of the Murkmire.esp:7FD0F4","kind":"tree","pos":[203887.7,148488.4,123.04],"rot":[0.0,0.0,6.26063],"scale":0.357,"kit":{"plant":"tree1","in":"joint","why":"the fen grows up to every post and nobody here cuts it back but where they walk"},"layer":"place","flags":[],"layout":"by the bar","seat":{"mode":"free","dz":0.0},"why":"a tree of the street","tier":"AGENT_INVENTED","still":true},"n":2,"stroke":1,"at":"2026-12-26T07:45:06Z"}
+ ]
+}

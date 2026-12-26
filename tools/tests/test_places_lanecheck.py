@@ -196,6 +196,23 @@ def test_a_street_whose_row_changed_is_held_to_the_bar(tmp_path, monkeypatch):
     assert calls[0][-2:] == ["--changed", "abc"]
 
 
+def test_a_change_that_takes_a_view_over_skyrims_heaviest_is_red(tmp_path, monkeypatch):
+    calls = []
+
+    def fake(cmd, **k):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, *((1, "HEAVY p: 3,000 draws\n", "") if "view_cost" in cmd[2] else (0, b"", b"")))
+    monkeypatch.setattr(L.subprocess, "run", fake)
+    refs = tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl"
+    refs.parent.mkdir(parents=True)
+    refs.write_text('{"id": "a"}')
+    assert L.heavy_view("p", "abc", ["spaces/exterior/refs.jsonl"], tmp_path) == [] and not calls          # carried, as its maker joined it
+    refs.write_text('{"id": "a", "kit": {"id": "x"}}')
+    assert L.heavy_view("p", "abc", ["outdoors.json", "people.jsonl"], tmp_path) == [] and not calls
+    assert L.heavy_view("p", "abc", ["spaces/exterior/refs.jsonl"], tmp_path) == ["HEAVY p: 3,000 draws"]
+    assert calls[-1][-2] == "--against"
+
+
 def test_a_room_not_changed_since_is_not_judged_again_and_each_is_judged_alone(tmp_path, monkeypatch):
     """2026-12-25: a cure in Gideon alone judged eight places again, 40 minutes; a 22 s check held 3 GB of the places before it."""
     from tools.places import lanecheck as LC

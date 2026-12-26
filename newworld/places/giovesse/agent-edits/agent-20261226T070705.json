@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T070705",
+ "place_id": "giovesse",
+ "name": "The yam of the east bed off its stone kerb and into the earth",
+ "at": "2026-12-26T07:07:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"giovesse.LOOK012DHPLACE","call":"fault","before":{"id":"giovesse.LOOK012DHPLACE","base":"Dragonborn.esm:0206E8","kind":"flora","pos":[-232941.0,4100.0,935.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"yams to pick in the east yam bed (give harvest-common)","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T07:07:05Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"giovesse.LOOK012DHPLACE","base":"Dragonborn.esm:0206E8","kind":"flora","pos":[-232941.0,4155.0,935.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"yams to pick in the east yam bed (give harvest-common)","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T07:07:05Z"}
+ ]
+}
