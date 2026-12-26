@@ -2,7 +2,7 @@
  "place_id": "farm-m6-m64",
  "about": "Urvyn Farm's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/farm-m6-m64/people.jsonl under the same ids. A farm of four: a Dunmer farmer, his Argonian wife, their son and a hired hand. It has no guard, as Skyrim's farms have none.",
  "guard_body": "levy",
- "cast_from": "0393a20d64ca",
+ "cast_from": "8b0c8317036d",
  "households": [
   {
    "id": "farm-m6-m64.household.KatlasFarm",

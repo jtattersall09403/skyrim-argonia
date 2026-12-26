@@ -1,0 +1,27 @@
+{
+ "place_id": "imperial-ruin-m7-m61",
+ "needs": [
+  {
+   "seq": 0,
+   "from": [
+    "8034486637"
+   ],
+   "thing": "Ah-Kesh by a fire with hired scavengers, his strongbox in the plinth's hollow (Expert lock) with the cellar key",
+   "line": "chainbreakers",
+   "rests": {
+    "space": "exterior",
+    "ref": "imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "a chest in the hollow of a plinth with a worn stone eagle on it, a few steps from a camp fire"
+    }
+   ],
+   "met": false,
+   "why": "The fire, the scavengers and the chest behind its Expert lock stand. Ah-Kesh and the cellar key come with the quest, which is not built yet: the band there is Sevran Uvenas's until then.",
+   "tier": "AGENT_INVENTED",
+   "fit": "Until the quest is built the band is Sevran Uvenas's: his four hands by the fire, and the courier's hoard in the chest."
+  }
+ ]
+}

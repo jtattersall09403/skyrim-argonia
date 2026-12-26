@@ -1,0 +1,259 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "farm-m6-m64",
+ "title": "Urvyn Farm",
+ "read_at": {
+  "exterior": "its own place files",
+  "interior": "its own place files"
+ },
+ "who": [
+  "A Dunmer farmer whose grandfather raised the mound, his Argonian wife, who is kin of the wardens at Hist-Deek Fen, their grown son, and an Argonian hired hand who sleeps in the barn.",
+  "Two peoples' things stand side by side in the house: a Dunmer urn and the family box from Stormhold beside marsh jars, woven baskets and the wife's loom."
+ ],
+ "rule": [
+  "Nobody rules here but the family. The farm has no guard."
+ ],
+ "soft": [
+  "The number of sacks and barrels in the barn."
+ ],
+ "day": [
+  [
+   "Morning, 5 to 12",
+   "the fields, the eel racks and the cart"
+  ],
+  [
+   "Midday, 12 to 1",
+   "a meal in the house"
+  ],
+  [
+   "Afternoon, 1 to 7",
+   "the same work"
+  ],
+  [
+   "Dusk",
+   "Galmis Urvyn speaks to the ancestor stones, then looks over the barn"
+  ],
+  [
+   "Night, 9 to 5",
+   "asleep, the three of the family in the house and the hired hand in the loft"
+  ]
+ ],
+ "forbidden": [
+  "A banner: no faction runs the farm.",
+  "A lock on the travellers' chest or a price for the loft mat.",
+  "Anything Nordic that we add."
+ ],
+ "needs": [
+  {
+   "id": "fields",
+   "kind": "resource",
+   "what": "Saltrice, marshmerrow and hackle-lo that the player may pick",
+   "must": [
+    "owned by nobody, as Skyrim's farm crops are"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": [
+    "farm-m6-m64/2"
+   ]
+  },
+  {
+   "id": "ditch",
+   "kind": "resource",
+   "what": "The eel ditch, with eels and small fish in it to catch",
+   "must": [
+    "Weelasha buys the catch"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": [
+    "farm-m6-m64/3"
+   ]
+  },
+  {
+   "id": "cart",
+   "kind": "service",
+   "what": "The cart and its loading spot, where the farm's saltrice and Hist-Deek Fen's gar wait for Stormhold",
+   "must": [
+    "sacks, barrels and baskets of the catch beside the cart"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/ties/ties.jsonl farm-m6-m64.saltrice-eels, outpost-m6-m66.weir-catch-to-urvyn",
+   "gives": []
+  },
+  {
+   "id": "stones-and-shoot",
+   "kind": "story",
+   "what": "The ancestor stones and the drying Hist shoot by the house door",
+   "must": [
+    "side by side at the door"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": []
+  }
+ ],
+ "people": [
+  {
+   "id": "galmis",
+   "name": "Galmis Urvyn",
+   "role": "the farmer",
+   "race": "Dunmer",
+   "sleeps": [
+    "KatlasFarm"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "in his fields by day, in the barn at dusk",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/farm-m6-m64.json",
+   "count": 1
+  },
+  {
+   "id": "weelasha",
+   "name": "Weelasha",
+   "role": "cooks, sells food and drink and buys fish",
+   "race": "Argonian",
+   "sleeps": [
+    "KatlasFarm"
+   ],
+   "works": [
+    "KatlasFarm"
+   ],
+   "day": "at her hearth and table by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/farm-m6-m64.json",
+   "count": 1
+  },
+  {
+   "id": "meesu",
+   "name": "Meesu Urvyn",
+   "role": "loads and drives the cart",
+   "race": "Argonian",
+   "sleeps": [
+    "KatlasFarm"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the cart by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/farm-m6-m64.json",
+   "count": 1
+  },
+  {
+   "id": "talzeel-dal",
+   "name": "Talzeel-Dal",
+   "role": "the hired hand, who smokes the eels",
+   "race": "Argonian",
+   "sleeps": [
+    "SolitudeStables"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the eel racks by the yard's mouth by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/farm-m6-m64.json",
+   "count": 1
+  }
+ ],
+ "rooms": [
+  {
+   "room": "KatlasFarm",
+   "use": "home",
+   "whose": "stone-grey",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "Weelasha sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish",
+     "seq": 1,
+     "person": "Weelasha"
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "the pot over the lit hearth, free to use",
+     "seq": 4
+    },
+    {
+     "kind": "skill-book",
+     "what": "Song of the Alchemists on the kitchen side: a level of Alchemy",
+     "seq": 5,
+     "item": "Skyrim.esm:01AFC6"
+    },
+    {
+     "kind": "treasure",
+     "what": "the household's chest, with a Novice lock: thirty-two gold and a silver ring"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Weelasha tells what ails the Hist shoot at the door and who minds the young tree at Hist-Deek Fen",
+     "person": "Weelasha"
+    }
+   ],
+   "errand": "Weelasha wants to know whether sap from the young tree at Hist-Deek Fen would save her Hist shoot",
+   "beds": 3
+  },
+  {
+   "room": "SolitudeStables",
+   "use": "store",
+   "whose": "stone-grey",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "the cloth mat in the loft, free to any traveller",
+     "seq": 0
+    },
+    {
+     "kind": "treasure",
+     "what": "the travellers' chest beside the mat: healing potions, arrows and bread",
+     "open": true,
+     "seq": 6
+    },
+    {
+     "kind": "knowledge",
+     "what": "Talzeel-Dal has seen strangers carry jars south past the farm at dusk",
+     "person": "Talzeel-Dal"
+    }
+   ],
+   "errand": "",
+   "beds": 2
+  }
+ ],
+ "sites": [
+  "farm-m6-m64"
+ ]
+}

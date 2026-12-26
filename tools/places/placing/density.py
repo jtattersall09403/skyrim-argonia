@@ -356,8 +356,11 @@ WIDE_FLOOR = 7.0             # m each way: a flat still piece this wide that is 
 
 def carried_shell(b: dict, _r=None) -> bool:
     """Whether a piece of a carried room is its fabric. Mod makers file their models anywhere: a hall of roots or a whole mud mound under a
-    folder of their own, a wall basket or a stove under architecture. A small thing is told by its folder, a great one by its size."""
+    folder of their own, a wall basket or a stove under architecture. A small thing is told by its folder, a great one by its size. What we stood
+    there (an Ayleid jar filed among the walls of its ruin) is never fabric; fallen stone alone stays so, as Skyrim's own is read."""
     m = str(b.get("model") or "")
+    if (_r or {}).get("layout"):
+        return bool(re.search(r"rubble|brick", m, re.I))
     if b.get("type") in ("CONT", "FURN", "ACTI", "MSTT") or b.get("type") in LOOSE:
         return False
     if m:

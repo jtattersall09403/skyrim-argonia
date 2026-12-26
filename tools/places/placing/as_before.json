@@ -16,8 +16,8 @@
   "4ff2bdec05c8e899bd64e1274f16a5f85d53c582"
  ],
  "words.json": [
-  "3d15a10e02ee7019ac2e4e018a9aeb98c2de00bd",
-  "92a4f508b38082fc160030528b3588c3e9fe1752"
+  "bb7801c7f95c2b6401daf1c30528cc22b65d3446",
+  "7d859d0ff8e012c3dd170b54503c439663bb89ba"
  ],
  "gives.py": [
   "5032e66b7dbcdb14b5d64c6ff463a2519a33647f",
@@ -92,8 +92,8 @@
   "6922d423b60da15df9a805e306ce93bc935e83c0"
  ],
  "density.py": [
-  "bdbfe10addde90fd7f43306790e976cd38d46989",
-  "8cf1a6417dce7ab3a72b1ec2f6b688a5387f7f2d"
+  "ed2fc611a4cf743ddf9d76b8a3c6945835768bb5",
+  "8f373f85a5896dc28dbd254e888ee41b9bb31e25"
  ],
  "story.json": [
   "5652edb1a28a4752a7be1de75ec71bc9ca9faa27",
@@ -102,5 +102,9 @@
  "stands.py": [
   "1f91e39339c8cd549a6d0b4c3330a3f274f3c9c8",
   "8e49f14417d3c2ed698cb7383b9c5ccf94f98b0a"
+ ],
+ "serves.py": [
+  "b4e1130a4063e376bcbb01c5570bb19f95553cf2",
+  "0d7558bcefcd683e1c067c3839e877d18a54932b"
  ]
 }

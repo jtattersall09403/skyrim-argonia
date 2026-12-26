@@ -1,0 +1,140 @@
+{
+ "kind": "home",
+ "about": "the Urvyns' farmhouse: a Dunmer farmer's shelves and urns beside his Argonian wife's baskets, herbs and marsh jars, her kitchen open to travellers",
+ "most": 2,
+ "things": [
+  {
+   "piece": "dunmer mid shelf",
+   "put": {
+    "against": "hearth"
+   },
+   "goods": "kitchen",
+   "why": "Weelasha's kitchen shelf: what she cooks and sells for the road"
+  },
+  {
+   "piece": "woven table",
+   "put": {
+    "against": "table"
+   },
+   "goods": "kitchen",
+   "seats": 1,
+   "most": 1,
+   "why": "travellers off the road sit here to eat"
+  },
+  {
+   "piece": "saxhleel low cupboard",
+   "put": {
+    "against": "table"
+   },
+   "goods": "household",
+   "why": "plates and cups for the family and for whoever stops to eat"
+  },
+  {
+   "piece": "dunmer low shelf",
+   "put": {
+    "against": "bed"
+   },
+   "goods": "household",
+   "why": "Galmis Urvyn's side of the room: his father's things from Stormhold"
+  },
+  {
+   "piece": "small chest",
+   "put": {
+    "against": "bed"
+   },
+   "why": "Meesu's clothes and his road money",
+   "most": 1
+  },
+  {
+   "piece": "dunmer urn",
+   "put": {
+    "against": "one before"
+   },
+   "why": "ash yams from his own beds",
+   "most": 1
+  },
+  {
+   "piece": "lidded basket",
+   "put": {
+    "against": "bed"
+   },
+   "why": "Meesu's withies and the baskets he mends in the evening"
+  },
+  {
+   "piece": "woven star",
+   "put": {
+    "hung": "door"
+   },
+   "why": "a star her mother wove, hung where she comes in"
+  },
+  {
+   "piece": "drying frost mirriam",
+   "put": {
+    "over": "table"
+   },
+   "why": "her cooking herbs, hung from the beam"
+  },
+  {
+   "piece": "flat basket",
+   "put": {
+    "hung": "bed"
+   },
+   "why": "woven by Weelasha's kin at Hist-Deek Fen"
+  },
+  {
+   "piece": "saxhleel wall rack",
+   "put": {
+    "hung": "hearth"
+   },
+   "why": "herbs and cloths hung to dry over its bar"
+  },
+  {
+   "piece": "wall shelf",
+   "put": {
+    "hung": "table"
+   },
+   "goods": "kitchen",
+   "why": "jars out of the way of the bread"
+  },
+  {
+   "piece": "cloak pegs",
+   "put": {
+    "hung": "door"
+   },
+   "why": "cloaks and hats for the fields"
+  },
+  {
+   "piece": "woven panel",
+   "put": {
+    "hung": "middle"
+   },
+   "most": 1,
+   "why": "the one large hanging of the house, off her own loom"
+  },
+  {
+   "piece": "store barrel",
+   "put": {
+    "corner": "hearth"
+   },
+   "why": "small beer for the road"
+  },
+  {
+   "piece": "tied sack",
+   "put": {
+    "against": "one before"
+   },
+   "why": "this week's saltrice"
+  },
+  {
+   "piece": "wicker basket",
+   "put": {
+    "against": "hearth"
+   },
+   "why": "roots and marsh greens for the pot"
+  }
+ ],
+ "left_free": [
+  "loom",
+  "SpinningWheel"
+ ]
+}

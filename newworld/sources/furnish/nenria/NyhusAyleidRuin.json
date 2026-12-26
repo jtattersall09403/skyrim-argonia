@@ -1,0 +1,111 @@
+{
+ "kind": "flooded ruin",
+ "about": "a dead Barsaebic Ayleid hall over its flooded crypt: the makers' benches, jars and cloth along the walls, what fell from the vault, and the camp of two looters who died here",
+ "most": 6,
+ "things": [
+  {
+   "piece": "ayleid altar",
+   "put": {
+    "against": "middle"
+   },
+   "most": 1,
+   "goods": "left behind",
+   "why": "the makers laid offerings here on the way down to their dead"
+  },
+  {
+   "piece": "ayleid jar",
+   "put": {
+    "against": "one before"
+   },
+   "most": 16,
+   "why": "oil and grave offerings, carried in with each of the dead"
+  },
+  {
+   "piece": "ayleid bench",
+   "put": {
+    "against": "middle"
+   },
+   "most": 18,
+   "why": "mourners sat along the wall while the dead were carried past"
+  },
+  {
+   "piece": "ayleid jar",
+   "put": {
+    "corner": "door"
+   },
+   "most": 16,
+   "why": "a pair of jars at the way in, for whoever came with an offering"
+  },
+  {
+   "piece": "old bedroll",
+   "put": {
+    "against": "door"
+   },
+   "most": 2,
+   "why": "where the two looters slept, their first night in"
+  },
+  {
+   "piece": "tied sack",
+   "put": {
+    "against": "one before"
+   },
+   "most": 2,
+   "why": "the looters' sacks, packed to carry stones out"
+  },
+  {
+   "piece": "fallen ayleid crystal",
+   "put": {
+    "against": "stair"
+   },
+   "most": 8,
+   "why": "a crystal light that came down when its hook rusted through"
+  },
+  {
+   "piece": "ayleid rubble",
+   "put": {
+    "against": "stair"
+   },
+   "most": 6,
+   "why": "stone off the vault, where the water got in"
+  },
+  {
+   "piece": "broken ayleid brick",
+   "put": {
+    "against": "one before"
+   },
+   "most": 6,
+   "why": "a block pushed out of the wall by the marsh"
+  },
+  {
+   "piece": "fallen ayleid crystal",
+   "put": {
+    "free": "middle"
+   },
+   "most": 8,
+   "why": "a crystal light in pieces under its hook"
+  }
+ ],
+ "without": {
+  "dish, cup or cooking ware": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "book": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "potion": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "shelf": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "cooking place": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "barrel": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "seat": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "hearth": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "bottle": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "basket": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "bucket or tub": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "sack": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "wardrobe or cupboard": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "firewood": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "coin or gem": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "bed": "nobody has lived here since the Ayleids; the two looters brought only what they could carry",
+  "hanging": "the makers' own six banners hang where they were hung"
+ },
+ "left_free": [
+  "SCoffin",
+  "Cuirass"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "save_id": "agent-20261226T071826",
+ "place_id": "farm-m6-m64",
+ "name": "the farmhouse walls brought to a home of Skyrim: his shelves, her baskets",
+ "at": "2026-12-26T07:18:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.add","space":"KatlasFarm","call":"fault","ref":{"id":"LAYAEA29B927CPLACE","base":"Dragonborn.esm:03A609","kind":"container","pos":[431.95,-502.09,0.3],"rot":[0.0,0.0,3.14159],"scale":1.0,"layer":"place","flags":[],"layout":"full","seat":{"mode":"free","dz":0.0},"why":"ash yams from his own beds","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T07:18:26Z"},
+  {"op":"ref.add","space":"KatlasFarm","call":"fault","ref":{"id":"LAY84BF1E88A3PLACE","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[183.1,1.74,18.66],"rot":[0.0,0.0,6.28319],"scale":1.0,"layer":"place","flags":[],"layout":"full","seat":{"mode":"free","dz":0.0},"why":"Meesu's withies and the baskets he mends in the evening","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T07:18:26Z"},
+  {"op":"ref.add","space":"KatlasFarm","call":"fault","ref":{"id":"LAY942B8E7F45PLACE","base":"King of the Murkmire.esp:0C1E68","kind":"static","pos":[714.92,-632.29,113.17],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"full","seat":{"mode":"free","dz":0.0},"why":"a star her mother wove, hung where she comes in","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T07:18:26Z"},
+  {"op":"ref.add","space":"KatlasFarm","call":"fault","ref":{"id":"LAYAE6A37714FPLACE","base":"King of the Murkmire.esp:0157E5","kind":"static","pos":[712.9,-686.75,110.51],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"full","seat":{"mode":"free","dz":0.0},"why":"woven by Weelasha's kin at Hist-Deek Fen","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T07:18:26Z"},
+  {"op":"ref.add","space":"KatlasFarm","call":"fault","ref":{"id":"LAYE9B9F1D4E8PLACE","base":"ArgoniaOwn.esp:0F0032","kind":"static","pos":[688.61,-545.26,0.28],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"full","seat":{"mode":"free","dz":0.0},"why":"this week's saltrice","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T07:18:26Z"}
+ ]
+}

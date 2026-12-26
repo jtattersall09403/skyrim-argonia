@@ -70,3 +70,23 @@ def test_nothing_stands_before_the_piece_a_room_is_known_by():
     assert C.leave_free(sp, ["grate", "altar"]) == ["altar"]
     heap = np.array([[[2.2, 0.6, 0], [2.8, 0.6, 0], [2.5, 1.0, 1.0]]])
     assert len(sp.kept) == 1 and sp.kept[0].holds(heap) and not sp.kept[0].holds(heap + [0, 1.5, 0])
+
+
+def test_a_rows_own_most_and_a_banner_as_wide_as_its_cloth():
+    P = {**PIECES, "banner": dict(kind="hung", size=[0.3, 1.3, 2.9], front="-x")}
+    assert C.across(P["banner"]) == (1.3, 0.3, 2.9) and C.across(P["open shelf"]) == (1.5, 0.4, 1.9)
+    assert C.across(dict(size=[1.9, 0.9, 0.6], fallen=True)) == (0.0, 0.0, 0.6)
+    d = a_list(("store barrel", {"against": "door"}, dict(most=5)), ("open shelf", {"against": "door"}, {}), most=1)
+    words = [t["role"] for t in C.layout(d, dict(WAS, wall_m=90.0), dict(wealth=2), P, lambda w, c: w)["things"]]
+    assert words.count("store barrel") == 5 and words.count("open shelf") == 1
+
+
+def test_a_book_case_taken_out_of_a_room_has_no_base_and_is_passed_over():
+    from tools.places.placing import booked
+    assert booked.filled("Hall", [dict(id="a", src="a", removed=True)]) == []
+
+
+def test_a_second_run_counts_what_it_lays_again_just_as_it_was():
+    """Nenria's hall read at 65 per cent on its second run, which spoke only of the fifteen things it changed."""
+    ops = [dict(op="ref.remove", id="a"), dict(op="ref.add", ref=dict(id="b"))]
+    assert C.unchanged({"a": 1, "b": 2, "c": 3}, ops) == {"c": 3}

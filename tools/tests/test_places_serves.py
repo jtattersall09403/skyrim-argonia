@@ -101,6 +101,13 @@ def test_a_chest_and_a_teacher_not_yet_there_are_owed_never_faults():
     assert serves.owed(P) == []
 
 
+def test_open_treasure_is_a_loose_thing_or_a_container_anybody_can_open():
+    P = city([home("H", give("treasure", open=True))], [person("H", "H")])
+    for row, owed in (({"lock": None, "items": []}, 1), ({"lock": "Novice", "items": [{"item": "a"}]}, 1), ({"lock": None, "items": [{"item": "a"}]}, 0)):
+        P["stock"] = {"containers": [{"space": "H", **row}]}
+        assert len(serves.owed(P)) == owed, row
+
+
 def test_the_laws_chest_of_stolen_goods_is_a_locked_chest_with_no_stock_row():
     chest = {"id": "E", "kind": "container", "lock": {"level": "Adept"}, "owner": "p.crime"}
     P = city([home("H", give("treasure"))], [person("H", "H")], refs={"H": [chest]})

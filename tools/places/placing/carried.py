@@ -14,7 +14,7 @@ A list is newworld/sources/furnish/<place>/<Room>.json:
 `kind` is one of Skyrim's (`placing contents`). `put` says the relation and what it is near: `against` a wall, in a `corner`, `free` on the floor,
 `hung` on a wall or `over` a thing from above; near a feature of the room (door, hearth, bed, table, window, stair, station, middle) or `one before`.
 `left_free` are words of its maker's pieces the room is known by (a sluice's grate, an altar): nothing of ours stands before them.
-`most` is how many of one word the room takes. The rows are gone through in order, and again where the room still wants more, so the first
+`most` is how many of one word the room takes (twice as many of a hung one), a row's own `most` how many of that word. The rows are gone through in order, and again where the room still wants more, so the first
 rows are the ones it is known by; where that is past Skyrim's middle, the last are left out. The verdict, the strokes and what is
 short come out as a builder's room does (rooms.py), and are written by the same hand.
 """
@@ -56,7 +56,9 @@ def words() -> dict:
     if got.returncode:
         raise SystemExit(f"carried: no shape table on the kit's main branch in {repo} ({got.stderr.strip()[-200:]})")
     said = json.loads(got.stdout)["pieces"]
-    return {w: {**said.get(w, {}), **r} for w, r in {**said, **ours()}.items()}
+    from .table import kept
+    got = {w: {**said.get(w, {}), **r} for w, r in {**said, **ours()}.items()}
+    return {w: r if r.get("size") or "base" not in r else {**kept(w, ours()[w]), **r} for w, r in got.items()}       # a word newer than the kit's table is measured here
 
 
 def wrong(d: dict, pieces: dict) -> list:
@@ -102,6 +104,14 @@ def owed(d: dict, was: dict) -> tuple[float, float]:
     return max(0.0, enough.OVER * want["covered"] - (1 - was.get("floor_bare", 1.0)) * floor), max(0.0, enough.OVER * want["walls"] - was.get("wall_used", 0.0) * wall)
 
 
+def across(p: dict) -> tuple[float, float, float]:
+    """(how much wall a piece takes seen from its front, how deep it is, how high): a banner modelled edge on is as wide as its cloth."""
+    if p.get("fallen"):         # fallen stone is a ruin's fabric to the count (density.carried_shell): it fills nothing
+        return 0.0, 0.0, [*p.get("size", (0, 0, 1.0)), 1.0][2]
+    x, y, z = [*p.get("size", (0.8, 0.8, 1.0)), 1.0][:3]
+    return (y, x, z) if str(p.get("front") or "").endswith("x") else (x, y, z)
+
+
 def lacks(d: dict, was: dict, has: set, pieces: dict) -> list:
     """What a list is short of before it is placed: the kinds of thing nearly every such room of Skyrim's has, and rows enough to fill it."""
     from . import enough
@@ -114,8 +124,8 @@ def lacks(d: dict, was: dict, has: set, pieces: dict) -> list:
     floor, wall = owed(d, was)
     f = w = 0.0
     for r in d["things"]:
-        wide, deep = pieces[r["piece"]].get("size", (0.8, 0.8))[:2]
-        n = int(d.get("most") or 2) * (2 if "hung" in r["put"] else 1)
+        wide, deep, _ = across(pieces[r["piece"]])
+        n = int(r.get("most") or d.get("most") or 2) * (2 if "hung" in r["put"] else 1)
         f += n * wide * deep if not {"hung", "over"} & set(r["put"]) and pieces[r["piece"]].get("kind") != "rug" else 0
         w += n * wide if {"against", "corner", "hung"} & set(r["put"]) else 0
     for much, need, of, k in ((f, floor, "m2 of floor under furniture", "floor"), (w, wall, "m of wall used", "walls")):
@@ -157,9 +167,9 @@ def layout(d: dict, was: dict, who: dict, pieces: dict, base_of, faces=None) -> 
                 break
             w, (how, near), p = r["piece"], next(iter(r["put"].items())), pieces[r["piece"]]
             how = RELATIONS[how]
-            wide, deep, high = [*p.get("size", (0.8, 0.8, 1.0)), 1.0][:3]
+            wide, deep, high = across(p)
             flat = p.get("kind") == "rug" or high < 0.06
-            if n[w] >= most * (2 if how == "hung" else 1) or turn and (flat or how == "free" and got[0] >= floor or how in ("hung", "over") and got[1] >= wall):
+            if n[w] >= int(r.get("most") or most) * (2 if how == "hung" else 1) or turn and (flat or how == "free" and got[0] >= floor or how in ("hung", "over") and got[1] >= wall):
                 continue
             foot = 0.0
             if how == "hung":
@@ -203,6 +213,12 @@ def layout(d: dict, was: dict, who: dict, pieces: dict, base_of, faces=None) -> 
 def root(tid: str) -> str:
     """The row a thing came with: its goods, seats and cord go where it goes."""
     return tid.split("~")[0].split(".")[0]
+
+
+def unchanged(mine: dict, ops: list) -> dict:
+    """What an earlier run of the list stood that this run says nothing of: it lays it again just as it stands."""
+    told = {o["id"] if o["op"] == "ref.remove" else o["ref"]["id"] for o in ops}
+    return {i: r for i, r in mine.items() if i not in told}
 
 
 def fewest(order: list, past) -> int:
@@ -308,6 +324,7 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
     look = scene.look_of(place, room, LY.session_ops(place)).refs
     refs = {r["id"]: r for r in (look.values() if isinstance(look, dict) else look)}
     mine = {i for i, r in refs.items() if str(r.get("layout") or "") == "full"}       # an earlier run's of this list: it is laid afresh
+    was_mine = {i: refs[i] for i in mine}
     if mine:
         sc = scene.gather(place, room, LY.session_ops(place), without=mine)
         refs = {i: r for i, r in refs.items() if i not in mine}
@@ -325,12 +342,14 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
     ids = [str(r["id"]) for r in full["things"]]
     name = {LY.ref_id(f"{room}#full", i + e): i for i in ids for e in ("", ".cord", ".fire", ".frame")}
     order = [t["id"] for t in asked["things"] if "." not in t["id"]]
-    up = {root(name[o["ref"]["id"]]) for o in ops if o["op"] == "ref.add" and o["ref"]["id"] in name}
+    same = unchanged(was_mine, ops)          # a second run says only what it changes: what it lays again just as it was stands too
+    up = {root(name[i]) for i in [*same, *(o["ref"]["id"] for o in ops if o["op"] == "ref.add")] if i in name}
     order = [i for i in order if i in up]
     aim = enough.fuller.measured()[d["kind"]]
 
     def much(n):
-        keep, now = set(order[:n]), dict(refs)
+        keep = set(order[:n])
+        now = {**refs, **{i: r for i, r in same.items() if root(name.get(i, "")) in keep}}
         for o in ops:
             if o["op"] == "ref.add" and root(name.get(o["ref"]["id"], "")) in keep:
                 now[o["ref"]["id"]] = o["ref"]
@@ -343,7 +362,8 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
         return bool(m) and 1 - m["floor_bare"] >= PAST * (1 - aim["floor_bare"][1]) and m["wall_used"] >= PAST * aim["wall_used"][1]
     n = fewest(order, past)
     keep = set(order[:n])
-    ops = [o for o in ops if o["op"] != "ref.add" or root(name.get(o["ref"]["id"], "")) in keep]
+    ops = [o for o in ops if o["op"] != "ref.add" or root(name.get(o["ref"]["id"], "")) in keep] + [
+        dict(op="ref.remove", space=room, id=i, call="fault", before=r) for i, r in same.items() if root(name.get(i, "")) not in keep]
     if full["verdict"] == "clear":
         (out / "ops.json").write_text(json.dumps(ops, indent=1))
     laid = [i for i in ids if root(i) in keep]

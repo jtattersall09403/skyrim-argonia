@@ -47,3 +47,10 @@ def test_the_bench_a_kit_built_for_its_room_is_furniture_and_its_walls_are_not()
     from tools.places.placing.density import kits_own_furniture as f
     assert f("Argonia/Coldbrine/ARGCbDrainRack.nif") and f("Argonia/Coldbrine/ARGCbTubRow.nif") and f("Argonia/Gideon/furn/Desk.nif")
     assert not f("Argonia/Coldbrine/ARGCbPanHouseInside2.nif") and not f("Argonia/Coldbrine/ARGCbMineBroken3.nif")
+
+
+def test_what_we_stood_in_a_ruin_is_furniture_wherever_its_model_is_filed(monkeypatch):
+    _model(monkeypatch, 0.7, 0.7, 0.9)
+    jar = {"type": "STAT", "kind": "building", "model": "dungeons/ayleidruins/interior/ayleidjar01.nif"}
+    assert density.carried_shell(jar, {}) and not density.carried_shell(jar, {"layout": "full"})
+    assert density.carried_shell({**jar, "model": "dungeons/ayleidruins/interior/arrubble02.nif"}, {"layout": "full"})

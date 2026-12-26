@@ -1,0 +1,29 @@
+{
+ "place_id": "shipwreck-33-m67",
+ "needs": [
+  {
+   "seq": 0,
+   "from": [
+    "421536ece1"
+   ],
+   "thing": "a ship that can be entered by a door in the hull, with air inside, the drowned crew and their mate in the hold and the captain's locked strongbox behind him, its key on the captain",
+   "line": "main",
+   "rests": {
+    "space": "Katariah01"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "three masts leaning out of the water, and a door in the bulkhead under the ship's stern deck"
+    },
+    {
+     "sign": "person",
+     "detail": "Tsatva-Ru of Ysan tells the player of the door and of the feet she heard behind it"
+    }
+   ],
+   "met": true,
+   "why": "The door under her stern deck opens into the hold, which has air. The four of the crew stand among the rows and on the deck above, the captain in his cabin with the key, and his strongbox against the wall behind him.",
+   "tier": "AGENT_INVENTED"
+  }
+ ]
+}

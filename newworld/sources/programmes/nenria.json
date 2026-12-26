@@ -1,0 +1,125 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "nenria",
+ "title": "Nenria",
+ "read_at": {
+  "exterior": "its own place files",
+  "interior": "its own place files"
+ },
+ "who": [
+  "Nobody lives here. A hall of the Barsaebic Ayleids, settled after 1E 198 and left to its dead: three skeletons and a ghost at the arch, a ghost-knight in the chapel, two giant snakes in the flooded crypt.",
+  "Two looters came before the player. One lies in the hall and one under the water of the crypt."
+ ],
+ "rule": [
+  "Nobody rules here. The Veesa-Teeleel of Jal-Veesa call it sick ground and ringed it with stakes; none of them steps inside."
+ ],
+ "soft": [
+  "The radius."
+ ],
+ "day": [
+  [
+   "Any hour",
+   "the dead stand where they stood; nobody comes in"
+  ]
+ ],
+ "forbidden": [
+  "Anything of a living household: a made bed, a laid table, a cooking fire.",
+  "A light that a living hand would have to fill: the stones light the rooms, and the looter's lantern lies where he fell.",
+  "Anything Nordic."
+ ],
+ "needs": [
+  {
+   "id": "arch",
+   "kind": "combat",
+   "what": "Three Ayleid skeletons and a ghost at the arch",
+   "must": [
+    "fixed levels",
+    "they are paid for by the cask at the stair's foot and the reliquary"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": [
+    "nenria/1"
+   ]
+  },
+  {
+   "id": "stakes",
+   "kind": "story",
+   "what": "The ring of ward-stakes on the mound, with stakes pulled up and a fresh one cut",
+   "must": [
+    "a looter's pack beside the stake he pulled up"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/ties/ties.jsonl jal-veesa.ruin-wardens.nenria",
+   "gives": []
+  },
+  {
+   "id": "star-column",
+   "kind": "story",
+   "what": "The rising spiral of white columns, with the lit stone at the head of the stair",
+   "must": [
+    "seen from the road that main quest 4 takes past the mound"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": []
+  }
+ ],
+ "people": [],
+ "rooms": [
+  {
+   "room": "NyhusAyleidRuin",
+   "use": "ruin",
+   "whose": "barsaebic-ayleids",
+   "gives": [
+    {
+     "kind": "boss-chest",
+     "what": "the reliquary at the crypt altar, behind an Expert lock: a gilded Ayleid sword, a greater soul gem, a flawed Varla stone and five hundred and twenty gold",
+     "seq": 3
+    },
+    {
+     "kind": "combat-boss",
+     "what": "the ghost-knight beside his laid-out armour; whoever beats him takes the armour and the chapel's two stones",
+     "seq": 2
+    },
+    {
+     "kind": "combat-creature",
+     "what": "two giant snakes among the stone coffins of the flooded crypt, on the way to the reliquary",
+     "seq": 0
+    },
+    {
+     "kind": "treasure",
+     "what": "the dead looter's satchel and lantern in the hall, and the lockpicks in his partner's pack under the water",
+     "open": true
+    },
+    {
+     "kind": "knowledge",
+     "what": "one of the crypt stones lights by itself: it is the light that Jeshun-Tal of Jal-Veesa sees from the weirs at night"
+    }
+   ],
+   "errand": "",
+   "beds": 0
+  }
+ ],
+ "sites": [
+  "nenria"
+ ]
+}

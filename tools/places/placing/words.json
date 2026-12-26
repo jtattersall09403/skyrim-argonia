@@ -239,6 +239,14 @@
   "wicker basket": {"base": "Here There Be Monsters - Curse of Cipactli.esp:468B26", "kind": "store", "culture": "saxhleel", "wealth": [1, 4], "for": "dry stores; it opens"},
   "saxhleel lantern": {"base": "ArgonianLakeHouse.esl:000016", "kind": "over", "culture": "saxhleel", "wealth": [1, 4], "for": "hung by its ring from a hook or a beam", "light": true},
   "saxhleel roped lantern": {"base": "ArgonianLakeHouse.esl:00000D", "kind": "over", "culture": "saxhleel", "wealth": [1, 4], "for": "hung on a rope of its own from a beam", "light": true},
-  "branch candle stand": {"base": "ArgonianLakeHouse.esl:000039", "kind": "small", "culture": "saxhleel", "wealth": [1, 4], "for": "a branched stand on the floor, with candles", "light": true}
+  "branch candle stand": {"base": "ArgonianLakeHouse.esl:000039", "kind": "small", "culture": "saxhleel", "wealth": [1, 4], "for": "a branched stand on the floor, with candles", "light": true},
+  "ayleid jar": {"base": "evgSIRENROOT.esm:04B1B1", "kind": "store", "culture": "ayleid", "wealth": [1, 4], "for": "an Ayleid hall or tomb; stone, it does not open; in twos and threes"},
+  "ayleid bench": {"base": "CCAyliedRuinsResources.esp:00080D", "kind": "store", "culture": "ayleid", "wealth": [1, 4], "for": "an Ayleid hall; as a fixed thing nobody sits on"},
+  "ayleid altar": {"base": "Update.esm:003166", "kind": "table", "front": "-x", "culture": "ayleid", "wealth": [1, 4], "for": "an Ayleid chapel or crypt, one to a chamber; offerings stand on it"},
+  "ayleid square table": {"base": "CCAyliedRuinsResources.esp:00083E", "kind": "table", "culture": "ayleid", "wealth": [1, 4], "for": "an Ayleid hall; stone"},
+  "ayleid banner": {"base": "Nyhus.esp:088842", "or": ["Nyhus.esp:088841"], "kind": "hung", "front": "-x", "culture": "ayleid", "wealth": [1, 4], "for": "an Ayleid hall or tomb, its makers' own cloth gone dark"},
+  "ayleid rubble": {"fallen": true, "base": "Update.esm:0031BA", "or": ["Update.esm:0031BB"], "kind": "store", "culture": "ayleid", "wealth": [1, 4], "for": "what came down from an Ayleid vault, white stone"},
+  "broken ayleid brick": {"fallen": true, "base": "Update.esm:003168", "or": ["Update.esm:00316B", "Update.esm:00316C"], "kind": "store", "culture": "ayleid", "wealth": [1, 4], "for": "one block fallen out of an Ayleid wall"},
+  "fallen ayleid crystal": {"base": "Update.esm:0031C4", "or": ["Update.esm:0031C3"], "kind": "store", "culture": "ayleid", "wealth": [1, 4], "for": "a crystal light come down from its hook and broken; it gives no light"}
  }
 }

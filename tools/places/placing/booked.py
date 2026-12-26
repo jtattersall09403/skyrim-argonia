@@ -171,7 +171,7 @@ def filled(room: str, rows: list, body=None, measured=None) -> list:
     measured = measured or cache(layout.measure)
     out, of = [], None
     for case in rows:
-        if case["base"] not in cases() or case.get("removed") or abs(float(case.get("scale") or 1) - 1) > 1e-3 or any(abs(v) > 0.01 for v in case["rot"][:2]):
+        if case.get("removed") or case["base"] not in cases() or abs(float(case.get("scale") or 1) - 1) > 1e-3 or any(abs(v) > 0.01 for v in case["rot"][:2]):
             continue
         of = of or [(b, body(b)[1], body(b, STOOD)[1]) for b in BOOKS]
         yaw = -case["rot"][2]

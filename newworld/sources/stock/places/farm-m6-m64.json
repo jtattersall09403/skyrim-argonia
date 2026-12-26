@@ -1195,6 +1195,27 @@
     "fill:words",
     "person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2"
    ]
+  },
+  {
+   "ref": "LAYAEA29B927CPLACE",
+   "space": "KatlasFarm",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Dragonborn.esm:0206E7",
+     "count": 5,
+     "why": "ash yams from the bed"
+    }
+   ],
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "why": "ash yams from his own beds: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z"
+   ]
   }
  ],
  "loose": [

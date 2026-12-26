@@ -1,0 +1,4 @@
+{
+ "KatlasFarm": {"kind": "home", "floor_m2": 204.5, "wall_m": 113.7, "floor_bare": 0.73, "wall_used": 0.67, "under": [], "holds": ["basket", "bed", "book", "coffin or urn", "crate", "dish, cup or cooking ware", "food", "hearth", "ingredient", "place of work", "rug or hide on the floor", "sack"], "rows": "98c5f0bf83501ef1"},
+ "SolitudeStables": {"kind": "home", "floor_m2": 169.9, "wall_m": 100.5, "floor_bare": 0.73, "wall_used": 0.66, "under": [], "holds": ["barrel", "basket", "bed", "chest", "coffin or urn", "dish, cup or cooking ware", "food", "hearth", "ingredient", "sack", "shelf", "table"], "rows": "6f829b71571f1b4e"}
+}

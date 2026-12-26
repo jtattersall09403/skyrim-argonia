@@ -2511,7 +2511,8 @@
       "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
       "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
       "DLC2DarkElfShelf01": "Dragonborn.esm:021740",
-      "DLC2DarkElfShelf03": "Dragonborn.esm:021741"
+      "DLC2DarkElfShelf03": "Dragonborn.esm:021741",
+      "DLC2DarkElfUrn01AshYams": "Dragonborn.esm:03AB50"
      }
     },
     {
@@ -2672,7 +2673,8 @@
       "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
       "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
       "DLC2DarkElfUrn01Drinks": "Journey to Baan Malur.esp:03DD82",
-      "DLC2DarkElfUrn01Grain": "Journey to Baan Malur.esp:03DB60"
+      "DLC2DarkElfUrn01Grain": "Journey to Baan Malur.esp:03DB60",
+      "DLC2DarkElfUrn01AshYams": "Dragonborn.esm:03AB50"
      }
     },
     {
@@ -2816,7 +2818,8 @@
       "ccBGS_ARWelkyndStoneWhite01": "Update.esm:0031F1",
       "ccBGS_ARWelkyndStoneWhite02": "Update.esm:0031F2",
       "ArgoniaPackAyldArStoneWelkynd01": "ArgoniaOwn.esp:00C374",
-      "ArgoniaPackAyldArStoneWelkyndGreat01": "ArgoniaOwn.esp:00C375"
+      "ArgoniaPackAyldArStoneWelkyndGreat01": "ArgoniaOwn.esp:00C375",
+      "ccBGSSSE037_WelkyndStone": "ccBGSSSE037-Curios.esl:000800"
      }
     },
     {
@@ -2825,7 +2828,8 @@
       "AYLDChest01Loot": "King of the Murkmire.esp:735217",
       "AYLDChest02Loot": "King of the Murkmire.esp:735219",
       "AYLDJar01Loot": "King of the Murkmire.esp:73521C",
-      "AYLDJar01Potions": "King of the Murkmire.esp:73521D"
+      "AYLDJar01Potions": "King of the Murkmire.esp:73521D",
+      "ccBGS_ARJar01Empty": "King of the Murkmire.esp:09E778"
      }
     },
     {

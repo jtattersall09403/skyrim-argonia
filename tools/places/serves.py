@@ -10,7 +10,7 @@ the city's programme under its own `site`:
      "errand": "<what somebody here wants done, where the records already tell of it>"}
 
 A row may also say whose room it is (`whose`, `side`, `whose_owed`: tools/places/whose.py). A `skill-book` give says which held book it is (`item`), one copy of a title across all places. A `treasure` lies behind a
-lock unless its give says `"open": true` (things in plain sight, taking them theft).
+lock unless its give says `"open": true` (things in plain sight, or a container that anybody can open).
 
 A kind is one of newworld/sources/research/give_kinds.json (`kinds`, and the few `room_kinds` only a room gives). When a
 room is open and who lives there are never written here: both are read from the place's own files.
@@ -214,7 +214,7 @@ def owed(P: dict) -> list[str]:
         for g in r.get("gives") or []:
             k = g["kind"]
             if k == "treasure" and g.get("open"):
-                if not any(sp == s for sp, _ in lie):
+                if not any(sp == s for sp, _ in lie) and not any(c.get("items") and not c.get("lock") for c in held.get(s, [])):
                     out.append(f"{s}: stock: something loose worth taking ({g['what']})")
             elif k == "treasure" and s not in law and not any(c.get("lock") for c in held.get(s, [])):
                 out.append(f"{s}: stock: a locked container ({g['what']})")

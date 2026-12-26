@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-26T05:33:21Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T07:27:36Z",
+ "by": "furnish",
  "items": {
   "outside": {
    "pct": 90,
@@ -18,10 +18,10 @@
    "since": "2026-12-24T22:22:02Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "stands: main 1037800a49 changed the form ids alone",
-   "at": "2026-12-26T05:33:21Z",
-   "since": "2026-12-26T05:33:21Z"
+   "pct": 100,
+   "why": "1 of 1 rooms at Skyrim's figure for their kind",
+   "at": "2026-12-26T07:27:36Z",
+   "since": "2026-12-26T07:27:36Z"
   },
   "people": {
    "none": true,

@@ -95,7 +95,7 @@ hall becomes the player's, the line of dead is gone and the table, the enchanter
 | a Conjuration book lying where a prayer book should | front | `SkillConjuration1`, `SkillConjuration2`, `SkillConjuration3`, `SkillConjuration4`, `SkillConjuration5`, `Book2ReligiousAncestorsandtheDunmer` |
 | a small shrine of Mephala set among the ancestors' things | front | `MephalaShrineSmall`, `DLC2ShrineMephala02` |
 | soul gems offered as Morrowind curios, in a bowl by the scales | front | `MorrClutterSoulgemBowl`, `MorrClutterSoulgemBasket01`, `MorrClutterSoulgemPile01` |
-| Dunmer ash urns: one too many at home, whole ranks of them in the halls, some lidless and empty | front and inner | `DLC2DarkElfUrn`, `DLC2DarkElfUrnLidless`, `DLC2DarkElfUrn01AshSalts`, `DLC2DarkElfUrn01Loot`, `AshlanderUrn01`, `AshlanderUrn02` |
+| Dunmer ash urns: one too many at home, whole ranks of them in the halls, some lidless and empty | front and inner | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DLC2DarkElfUrnLidless`, `DLC2DarkElfUrn01AshSalts`, `DLC2DarkElfUrn01Loot`, `AshlanderUrn01`, `AshlanderUrn02` |
 | black soul gems, empty and filled, on stands at the binding table | inner rooms only | `SoulGemBlack`, `SoulGemBlackFilled`, `SoulGemHolder`, `SoulGemHolderWithStand`, `MorrClutterSoulgemPile02`, `MorrClutterSoulgemPile03`, `MorrClutterSoulgemChest` |
 | pulled grave-stakes, stacked like timber and tagged, one lying by each body | inner rooms only | `CIPHTBMRuinsXanGraveStake1`, `CIPHTBMRuinsXanGraveStake2`, `CIPHTBMRuinsXanGraveStake3`, `CIPHTBMRuinsXanGraveStake4`, `CIPHTBMRuinsXanGraveStake5` |
 | coffins used as shipping crates, open and waiting | inner rooms only | `CommonCoffin01`, `CommonCoffinOpen01`, `CommonCoffinOpen02`, `SOMRCoffin01`, `SOMRCoffin02`, `SOMRCoffin03` |
@@ -131,8 +131,8 @@ Sources: story/design/quests/lines/house-cardruhn.md sections 1, 2, 5 (quests 8 
 | racks and piles of work rolls | any room | `ALPAClutterScrolls01`, `ALPAClutterScrolls02`, `ALPAClutterScrolls03`, `ALPAClutterScrolls04`, `ALPAClutterScrolls05`, `ALPAClutterScrolls06`, `ALPAClutterScrolls07`, `ALPAClutterScrolls08`, `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `01scrolls`, `PIANOScrollPile` |
 | the business ledger, open | any room | `TGDummyLedger`, `TGRFOBusinessLedger` |
 | the strongbox | any room | `DLC2TreasStrongBox`, `DLC2RRF05Strongbox`, `SafewithLock` |
-| Dunmer hangings and rugs of the good kind | any room | `Tapestry01`, `Tapestry02`, `Tapestry03`, `TapestryRug01`, `TapestryRug02` |
-| Dunmer urns and a family shrine, dusted | any room | `DLC2DarkElfUrn`, `DunmerShrineVeloth`, `DLC2ShrineBoethiah02` |
+| Dunmer hangings and rugs of the good kind | any room | `Tapestry01`, `Tapestry02`, `Tapestry03`, `TapestryRug01`, `TapestryRug04` |
+| Dunmer urns and a family shrine, dusted | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DunmerShrineVeloth`, `DLC2ShrineBoethiah02` |
 | old shackles | any room | `ImperialWallShackle01` |
 
 Sources: story/design/quests/lines/owing-house.md; story/lore/topics/labour-and-bondage.md; newworld/sources/programmes/thorn.json (Ulvarys).
@@ -534,7 +534,7 @@ Sources: story/lore/gideon.md:10, 68-70, 106; newworld/sources/programmes/gideon
 | case papers | any room | `ALPAClutterPapers01`, `ALPAClutterPapers02`, `ALPAClutterPapers03`, `PaperRoll`, `PIANOScrollPile` |
 | the clerk's desk and lectern | any room | `DLC2CommonDesk01`, `NobleLectern01`, `NobleDesk01` |
 | Dunmer lanterns | any room | `DLC2DarkElfLantern01`, `DLC2DarkElfLantern02`, `DLC2DarkElfLanternGlow01`, `DLC2DarkElfLanternGlow04` |
-| a Dunmer rug or hanging | any room | `TapestryRug01`, `TapestryRug02`, `Tapestry01` |
+| a Dunmer rug or hanging | any room | `TapestryRug01`, `TapestryRug04`, `Tapestry01` |
 | the watch's racked arms | any room | `WeaponRackMid`, `01weaponrack2`, `WeaponRackPlaque` |
 
 Sources: story/lore/thorn.md:6-8; story/lore/extrapolation/argonia-4e201-state.md sections 1, 2.2 and 4; newworld/sources/programmes/thorn.json (rule).
@@ -695,7 +695,7 @@ Sources: story/lore/topics/guilds-and-orders.md, The Conclaves and the cult of S
 |---|---|---|
 | a Dunmer saint's shrine | any room | `DunmerShrineVeloth`, `DunmerShrineNerevar`, `DunmerShrineAralor01`, `DunmerShrineDelyn`, `DunmerShrineFelms01`, `DunmerShrineJiub` |
 | censers | any room | `DDRCenserHanging`, `DDRCenserFloor` |
-| ash urns of the faithful | any room | `DLC2DarkElfUrn`, `AshlanderUrn01` |
+| ash urns of the faithful | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `AshlanderUrn01` |
 | Dunmer lanterns | any room | `DLC2DarkElfLantern01`, `DLC2DarkElfLantern02`, `DLC2DarkElfLantern03`, `DLC2DarkElfLanternGlow01` |
 | Dunmer temple hangings | any room | `Tapestry04`, `Tapestry05`, `Tapestry06`, `DLC2BannerTemple01` |
 
@@ -1199,7 +1199,7 @@ Sources: newworld/sources/research/cultures.json (olive); docs/design/room-goods
 | Signature thing | Where it is seen | Held pieces |
 |---|---|---|
 | Dunmer lanterns | any room | `DLC2DarkElfLantern01`, `DLC2DarkElfLantern02`, `DLC2DarkElfLantern03`, `DLC2DarkElfLanternGlow01`, `DLC2DarkElfLanternGlow04` |
-| Dunmer urns and shelves | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DLC2DarkElfShelf01`, `DLC2DarkElfShelf03` |
+| Dunmer urns and shelves | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DLC2DarkElfShelf01`, `DLC2DarkElfShelf03`, `DLC2DarkElfUrn01AshYams` |
 | reed baskets | any room | `ALPAClutterBasket01`, `ALPAClutterBasket02`, `00GV_ArgonianBasketContainer`, `CIPHTBMNativeBasket`, `00GV_BasketSmall01` |
 
 Sources: newworld/sources/research/cultures.json (stone-grey); docs/design/room-goods.md, By culture.
@@ -1279,9 +1279,9 @@ Sources: story/lore/tribes.md:5-17; story/lore/topics/material-culture.md, Craft
 | Signature thing | Where it is seen | Held pieces |
 |---|---|---|
 | ancestor or saint shrine | any room | `DunmerShrineVeloth`, `DunmerShrineNerevar`, `DLC2ShrineAzura02`, `DLC2ShrineBoethiah02`, `DLC2ShrineMephala02`, `AzuraShrineDunmeri` |
-| Dunmer urns | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DLC2DarkElfUrn01Drinks`, `DLC2DarkElfUrn01Grain` |
+| Dunmer urns | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DLC2DarkElfUrn01Drinks`, `DLC2DarkElfUrn01Grain`, `DLC2DarkElfUrn01AshYams` |
 | Dunmer lanterns | any room | `DLC2DarkElfLantern01`, `DLC2DarkElfLantern02`, `DLC2DarkElfLantern03`, `DLC2DarkElfLanternGlow01`, `DLC2DarkElfLanternGlow04` |
-| hung rugs and tapestries | any room | `TapestryRug01`, `TapestryRug02`, `TapestryRug03`, `Tapestry01`, `Tapestry02` |
+| hung rugs and tapestries | any room | `TapestryRug01`, `TapestryRug04`, `TapestryRug05`, `Tapestry01`, `Tapestry02` |
 | Dunmer shelves | any room | `DLC2DarkElfShelf01`, `DLC2DarkElfShelf03`, `DLC2DarkElfShelf04`, `DLC2DarkElfShelf05` |
 
 Sources: story/lore/thorn.md:9-11; story/lore/extrapolation/argonia-4e201-state.md section 4, Thorn; cities/thorn/CULTURAL-IDENTITY.md in the kit repository.
@@ -1307,7 +1307,7 @@ Sources: story/lore/thorn.md:9-11; story/lore/extrapolation/argonia-4e201-state.
 | Signature thing | Where it is seen | Held pieces |
 |---|---|---|
 | ash pits | any room | `RedoranAshPit01`, `RedoranAshPit02`, `RedoranAshPit03` |
-| burial urns | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrnLidless`, `AshlanderUrn01`, `AshlanderUrn02` |
+| burial urns | any room | `DLC2DarkElfUrn`, `DLC2DarkElfUrn01Food`, `DLC2DarkElfUrnLidless`, `AshlanderUrn01`, `AshlanderUrn02` |
 | Mephala's shrine | any room | `DLC2ShrineMephala`, `MephalaShrineSmall`, `DLC2ShrineMephala02` |
 
 Sources: story/lore/topics/lost-peoples.md, Cantemiric Velothi; newworld/story/data/db/place_note.jsonl (kaochalit).
@@ -1357,8 +1357,8 @@ Sources: story/lore/topics/kothringi.md sections 1 to 7.
 
 | Signature thing | Where it is seen | Held pieces |
 |---|---|---|
-| welkynd stones | any room | `ccBGS_ARWelkyndStoneWhite01`, `ccBGS_ARWelkyndStoneWhite02`, `ArgoniaPackAyldArStoneWelkynd01`, `ArgoniaPackAyldArStoneWelkyndGreat01` |
-| Ayleid chests and jars | any room | `AYLDChest01Loot`, `AYLDChest02Loot`, `AYLDJar01Loot`, `AYLDJar01Potions` |
+| welkynd stones | any room | `ccBGS_ARWelkyndStoneWhite01`, `ccBGS_ARWelkyndStoneWhite02`, `ArgoniaPackAyldArStoneWelkynd01`, `ArgoniaPackAyldArStoneWelkyndGreat01`, `ccBGSSSE037_WelkyndStone` |
+| Ayleid chests and jars | any room | `AYLDChest01Loot`, `AYLDChest02Loot`, `AYLDJar01Loot`, `AYLDJar01Potions`, `ccBGS_ARJar01Empty` |
 | stone beds | any room | `ccBGS_ARFurnitureBedSingle01`, `ccBGS_ARFurnitureBedSingle02` |
 
 Sources: story/lore/topics/lost-peoples.md, Barsaebic Ayleids.

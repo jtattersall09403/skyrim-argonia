@@ -1,0 +1,210 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "imperial-ruin-m7-m61",
+ "title": "Calvian Waystation",
+ "read_at": {
+  "exterior": "its own place files",
+  "interior": "its own place files"
+ },
+ "who": [
+  "Five scavengers camped in a roofless Legion road post: two Dunmer of Stormhold, and a Breton, a Khajiit and an Argonian hired on the road. They attack.",
+  "It has no room behind a door. What they live with stands in the open, in the corners of the ruin."
+ ],
+ "rule": [
+  "Sevran Uvenas leads the band. He opened the plinth alone and has not told the others what was in it."
+ ],
+ "soft": [
+  "How much scrap lies about."
+ ],
+ "day": [
+  [
+   "Day, 6 to 21",
+   "Mivryna Seloth watches the gate, Nazeel the draw, and Aubric Daine cooks and sorts metal by the fire"
+  ],
+  [
+   "Night",
+   "Dro'shavir has the fire and the watch; the others sleep in the corners"
+  ]
+ ],
+ "forbidden": [
+  "A shrine: the eagle on the plinth is the only sign the Empire left.",
+  "A banner of a band that has none.",
+  "A roofed room.",
+  "Anything Nordic."
+ ],
+ "needs": [
+  {
+   "id": "camp",
+   "kind": "combat",
+   "what": "The scavengers' camp: a fire with its pot, a bed for each who sleeps, the food they share and the scrap they have pulled out of the walls",
+   "must": [
+    "nothing better than the road would give them",
+    "the metal in sacks, ready to carry"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": [
+    "imperial-ruin-m7-m61/0"
+   ]
+  },
+  {
+   "id": "tower-corner",
+   "kind": "combat",
+   "what": "Sevran Uvenas's corner in the tower stump, with his own box locked against his own people",
+   "must": [
+    "set apart from the others' beds"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": [
+    "imperial-ruin-m7-m61/1"
+   ]
+  },
+  {
+   "id": "plinth",
+   "kind": "reward",
+   "what": "The plinth with the worn Imperial eagle and the courier's hoard in the hollow under it: Legion pay and a packet of stones",
+   "must": [
+    "an Expert lock, and Sevran Uvenas has the key",
+    "the Chainbreakers' twelfth quest puts Ah-Kesh by the fire and his key in the chest when it is built"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": [
+    "imperial-ruin-m7-m61/2"
+   ],
+   "story": [
+    "8034486637"
+   ]
+  },
+  {
+   "id": "gate",
+   "kind": "story",
+   "what": "The gate arch, with the stone eagle seen through it from the rise on the Jal-Veesa road",
+   "must": [
+    "the lookout sits by the last piece of the east wall, close to the gate"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": []
+  }
+ ],
+ "people": [
+  {
+   "id": "sevran",
+   "name": "Sevran Uvenas",
+   "role": "leads the scavengers",
+   "race": "Dunmer",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "in the tower stump",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/imperial-ruin-m7-m61.json",
+   "count": 1
+  },
+  {
+   "id": "aubric",
+   "name": "Aubric Daine",
+   "role": "cooks and sorts the metal",
+   "race": "Breton",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the fire by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/imperial-ruin-m7-m61.json",
+   "count": 1
+  },
+  {
+   "id": "droshavir",
+   "name": "Dro'shavir",
+   "role": "has the watch at night",
+   "race": "Khajiit",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "by the fire from dusk to morning, asleep by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/imperial-ruin-m7-m61.json",
+   "count": 1
+  },
+  {
+   "id": "nazeel",
+   "name": "Nazeel",
+   "role": "watches the way down to the draw",
+   "race": "Argonian",
+   "sleeps": [],
+   "works": [
+    "exterior"
+   ],
+   "day": "above the draw at every hour",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/imperial-ruin-m7-m61.json",
+   "count": 1
+  },
+  {
+   "id": "mivryna",
+   "name": "Mivryna Seloth",
+   "role": "watches the gate with a crossbow",
+   "race": "Dunmer",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "by the last of the east wall by day",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/imperial-ruin-m7-m61.json",
+   "count": 1
+  }
+ ],
+ "rooms": [],
+ "sites": [
+  "imperial-ruin-m7-m61"
+ ]
+}

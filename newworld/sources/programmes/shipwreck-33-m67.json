@@ -1,0 +1,171 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "shipwreck-33-m67",
+ "title": "The Pale Harvest",
+ "read_at": {
+  "exterior": "its own place files",
+  "interior": "its own place files"
+ },
+ "who": [
+  "Nobody alive. The captain, the mate and three hands of an East Empire Company freighter, drowned with their cargo, are growing her saltrice in rows in the dark of her hold."
+ ],
+ "rule": [
+  "The Drowned Captain, in his cabin at the far end of her."
+ ],
+ "soft": [
+  "How many plants stand in a row."
+ ],
+ "day": [
+  [
+   "Any hour",
+   "the crew walk the rows; the captain stands in his cabin, facing the door"
+  ]
+ ],
+ "forbidden": [
+  "Anything burning aboard her: the rice is lit from its own roots, by glowing weed and mushrooms.",
+  "Anything a living crew would have left tidy.",
+  "Anything Nordic that we add."
+ ],
+ "needs": [
+  {
+   "id": "masts",
+   "kind": "story",
+   "what": "Three masts leaning out of the water, close together, with gulls round them",
+   "must": [
+    "seen from the island and from Ysan's boats"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": []
+  },
+  {
+   "id": "hull-door",
+   "kind": "quest",
+   "what": "Main quest 7: the door in the bulkhead under her stern deck, with air behind it",
+   "must": [
+    "reached by swimming",
+    "a second way out, by the ship's well, that comes up over the door"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior",
+    "Katariah01"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn07.yaml placements",
+   "gives": [],
+   "story": [
+    "421536ece1"
+   ]
+  },
+  {
+   "id": "slaughterfish",
+   "kind": "combat",
+   "what": "Main quest 7: four slaughterfish in the open water round her",
+   "must": [
+    "none at the door"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn07.yaml placements",
+   "gives": [
+    "shipwreck-33-m67/1"
+   ]
+  },
+  {
+   "id": "picked-flank",
+   "kind": "story",
+   "what": "Her flank burst by the wet rice and picked over by divers, crates and planks below the breach",
+   "must": [
+    "the divers never reached the hold"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/ties/ties.jsonl ysan.ysan-salvagers, arorha.arorha-salvagers",
+   "gives": []
+  },
+  {
+   "id": "cords",
+   "kind": "story",
+   "what": "Knotted cords on the nearest shore, one knot for each of the crew",
+   "must": [
+    "on the island's shore, by the way into the water"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "the place record",
+   "gives": []
+  }
+ ],
+ "people": [],
+ "rooms": [
+  {
+   "room": "Katariah01",
+   "use": "ship",
+   "gives": [
+    {
+     "kind": "quest",
+     "what": "main quest 7: the four of the crew laid to rest, the captain and his key, the strongbox with the keystone and the bills of lading",
+     "quest": "mn07"
+    },
+    {
+     "kind": "combat-foes",
+     "what": "the drowned crew among the rows of rice and on the deck above them, a mate and three hands",
+     "seq": 0
+    },
+    {
+     "kind": "combat-boss",
+     "what": "the Drowned Captain in his cabin, who carries the key to his strongbox",
+     "seq": 2
+    },
+    {
+     "kind": "boss-chest",
+     "what": "the Captain's Strongbox: Company coin and the best piece of a Gideon dealer's stock",
+     "seq": 3
+    },
+    {
+     "kind": "harvest-rare",
+     "what": "white saltrice from the rows: eaten raw it gives breath under water and sight in the dark",
+     "seq": 4
+    },
+    {
+     "kind": "spell-tome",
+     "what": "a tome of walking on water in an officer's cupboard on the upper deck"
+    },
+    {
+     "kind": "treasure",
+     "what": "the crew's pay, a cutlass, physic and lockpicks in the lockers and tables of the two decks",
+     "open": true
+    }
+   ],
+   "errand": "The boatmen of Ysan pay for the hold to be quiet",
+   "beds": 0
+  }
+ ],
+ "sites": [
+  "shipwreck-33-m67"
+ ]
+}
