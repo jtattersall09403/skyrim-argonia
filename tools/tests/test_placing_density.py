@@ -40,3 +40,10 @@ def test_a_floor_no_way_leads_to_is_no_part_of_the_room():
 def test_with_no_way_known_every_floor_counts():
     p = np.concatenate((_floor(0, 20, 0), _floor(0, 20, 20)))
     assert density.joined(p, [], np.zeros(3), 40).all()
+
+
+def test_the_bench_a_kit_built_for_its_room_is_furniture_and_its_walls_are_not():
+    """Coldbrine's pan-house read barer for the racks, bins and tubs its builder made it."""
+    from tools.places.placing.density import kits_own_furniture as f
+    assert f("Argonia/Coldbrine/ARGCbDrainRack.nif") and f("Argonia/Coldbrine/ARGCbTubRow.nif") and f("Argonia/Gideon/furn/Desk.nif")
+    assert not f("Argonia/Coldbrine/ARGCbPanHouseInside2.nif") and not f("Argonia/Coldbrine/ARGCbMineBroken3.nif")

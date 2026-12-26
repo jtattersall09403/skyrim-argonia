@@ -593,32 +593,6 @@
    ]
   },
   {
-   "ref": "LAYA89D70F2BFPLACE",
-   "space": "PanHouse",
-   "kind": "sack",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B3F",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "mine-28-m65.household.PanHouse",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:mine-28-m65.G8MW2PX5RCK7NDB4VQJ1TYH9SA"
-   ]
-  },
-  {
    "ref": "LAYB401DF403BPLACE",
    "space": "PanHouse",
    "kind": "sack",

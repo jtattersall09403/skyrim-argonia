@@ -871,3 +871,13 @@ def test_a_place_is_posed_once_for_every_door_and_only_what_stands_by_one_stays(
     got = K.standing_by(rows, {}, [[0, 0, 0], [100, 0, 0], [9000, 0, 0]], 500)
     assert [[r["id"] for r, _ in g] for g in got] == [["near", "both"], ["near", "both"], []]
     assert asked == ["near", "far", "none", "both"] and got[0][0][1] is got[1][0][1]
+
+
+def test_a_rooms_door_taken_again_keeps_its_lock_its_key_and_what_the_lock_needs():
+    """Coldbrine's shed and gallery stood unlocked after a second intake: their keys opened nothing."""
+    from tools.places.kit_intake import taken_again
+    new = {"id": "d", "kind": "door", "pos": [0, 0, 0], "flags": [], "kit": {"slot": "s"}, "door": {"to_ref": "x"}}
+    there = [{**new, "flags": ["persistent"], "lock": {"level": "Novice"}, "key": {"name": "Shed Key"}, "door": {"to_ref": "o"}}]
+    got = taken_again(there, [new])[0][0]
+    assert got["lock"] == {"level": "Novice"} and got["key"] and got["flags"] == ["persistent"] and got["door"] == {"to_ref": "o"}
+    assert taken_again([], [new])[0][0]["flags"] == []

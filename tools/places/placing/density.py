@@ -329,7 +329,17 @@ def split(rows: list, cat: dict) -> tuple[np.ndarray, list]:
     """(the room's own fabric, what stands in it) of a room of ours."""
     rows = [r for r in rows if "pos" in r and not r.get("removed") and r.get("kind") != "light"]
     return pieces([(r["base"], r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1.0), r) for r in rows], cat,
-                  lambda b, r: bool(r.get("kit")) and r["kind"] == "static" and not r.get("layout") and not re.search("furn", str(b.get("model")), re.I))
+                  lambda b, r: bool(r.get("kit")) and r["kind"] == "static" and not r.get("layout") and not kits_own_furniture(str(b.get("model"))))
+
+
+STANDS = {"rack", "bench", "table", "shelf", "shelves", "counter", "bin", "crib", "vat", "tub", "tubs", "chest", "cupboard", "bed", "bunk", "stool", "barrel", "trough"}
+
+
+def kits_own_furniture(model: str) -> bool:
+    """A work bench, a rack or a tub the kit's builder made for the room stands in it as furniture does, though it came with the walls:
+    told by the words of its model (`ARGCbDrainRack`)."""
+    stem = model.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    return bool(re.search("furn", model, re.I)) or bool(STANDS & {w.lower() for w in re.findall("[A-Z][a-z]+", stem)})
 
 
 def carried(rows: list, cat: dict) -> tuple[np.ndarray, list]:
