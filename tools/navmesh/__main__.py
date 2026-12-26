@@ -345,8 +345,9 @@ def against(box) -> dict:
         return got
     try:
         with tempfile.TemporaryDirectory(prefix="nav-against-", dir=world.PLUGIN.parent) as t:
+            land = world.Land.load(world.PLUGIN)
             build(Path(t), box, world.PLUGIN, run_check=False, objects=[], polylines=world.road_polylines(),
-                  land=world.Land.load(world.PLUGIN), refs=REFS)
+                  land=land, heights=land.standing(), refs=REFS)
             now = rows(Path(t))
     finally:
         stitch.STACKED, meshes.PROFILE = was

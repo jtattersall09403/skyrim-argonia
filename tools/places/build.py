@@ -2479,6 +2479,21 @@ def room_partition(copy_of: str, refs: list[dict], work: Path) -> dict:
     return {"rooms": {k: {"refs": set(v["refs"]), "mesh": v["mesh"]} for k, v in rooms.items()}}
 
 
+def joined_ground(land, touched: set, patched: dict) -> np.ndarray:
+    """The ground a place's walking mesh is made on: the world file's (its road beds in it) with the place's own land laid
+    over it, on the place's cells and their first ring, which it ships; further out the very ground the world's standing mesh was
+    made on, so that those cells come out the world's own. A road bed laid since that mesh was made (8 to 16 units) made
+    every cell along the road unlike the world's, out past the last ring, and no join was found."""
+    g, ours, out = land.grid, land.finished(), np.array(land.standing(), np.float32)
+    for cx, cy in {(x + dx, y + dy) for x, y in touched for dx in (-1, 0, 1) for dy in (-1, 0, 1)}:
+        r, c = max((g.cy_top - cy) * 32, 0), max((cx - g.cx0) * 32, 0)
+        cell = slice(r, (g.cy_top - cy) * 32 + 33), slice(c, (cx - g.cx0) * 32 + 33)
+        out[cell] = ours[cell]
+    for (gx, gy), v in patched.items():
+        out[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32] = v * 8.0
+    return out
+
+
 def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path, cleared=(), carry=None, walk=(),
                      arrivals=None) -> tuple[list[dict], dict]:
     """tools.navmesh over the window (touched cells + NAV_RING rings) with the place's land and collision, cut
@@ -2495,12 +2510,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
     ys = [c[1] for c in touched]
     past = edge_cells(objects, land) if arrivals is not None else set()
     cells = world.navmesh_cells(land) | past if past else None
-    heights = None
-    if patched:
-        g = land.grid
-        heights = np.array(land.finished(), np.float32)
-        for (gx, gy), v in patched.items():
-            heights[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32] = v * 8.0
+    heights = joined_ground(land, touched, patched)
 
     def rings(n):
         out_, cur = [set(touched)], set(touched)

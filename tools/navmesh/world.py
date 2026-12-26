@@ -80,6 +80,13 @@ class Land:
             h[north:south + 1, west:east + 1] = land_heights(rows[cy][o:o + nwland.CELL_BYTES])[::-1]
         return h
 
+    def standing(self) -> np.ndarray:
+        """The ground the world's walking mesh now in the game was made on (<plugin>/navmesh/in, written by its own run): what
+        a cell is made on that must come out the world's own. A road bed laid since that run is in `finished` alone."""
+        f, g = self.dir / "navmesh/in/height.f32", self.grid
+        shape = g.cells_y * 32 + 1, g.cells_x * 32 + 1
+        return np.fromfile(f, "<f4").reshape(shape) if f.exists() and f.stat().st_size == shape[0] * shape[1] * 4 else self.finished()
+
     @property
     def box(self) -> tuple[int, int, int, int]:
         g = self.grid

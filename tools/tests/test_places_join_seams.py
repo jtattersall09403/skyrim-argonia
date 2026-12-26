@@ -131,3 +131,14 @@ def test_a_far_cell_unlike_the_worlds_is_shipped_only_when_it_touches_the_shippe
     differ = {(0, 2), (0, 3), (0, 5), (1, 1)}
     assert B.shipped_differ(ship, differ) == {(0, 2), (0, 3), (1, 1)}   # (0, 5) keeps the world's mesh
 
+
+
+def test_past_its_first_ring_a_place_is_meshed_on_the_ground_the_worlds_own_mesh_was_made_on():
+    from types import SimpleNamespace
+    n = 6 * 32 + 1
+    land = SimpleNamespace(grid=SimpleNamespace(cx0=0, cy_top=5), finished=lambda: np.full((n, n), 96.0, np.float32),
+                           standing=lambda: np.full((n, n), 88.0, np.float32))
+    h = B.joined_ground(land, {(1, 1)}, {(40, 40): 3})
+    at = lambda gx, gy: h[5 * 32 + 32 - gy, gx]      # noqa: E731
+    assert at(40, 40) == 24 and at(50, 40) == 96 and at(96, 96) == 96      # its own land, its cell, its first ring's far edge
+    assert at(97, 50) == 88 and at(50, 97) == 88                           # past the ring: the world's
