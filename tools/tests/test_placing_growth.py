@@ -70,6 +70,14 @@ def test_a_foot_plant_takes_no_ground_that_is_kept_or_stood_on():
     assert foot(taken=np.ones((120, 70), bool)) == []
 
 
+def test_nothing_grows_on_a_way_in_from_the_road():
+    g = NS(lo=np.array([-1.0, -6.0]), cell=.1, kind=np.full((120, 70), 2, np.uint8), z=np.zeros((120, 70)))
+    line = np.column_stack((np.linspace(-2, 12, 60), np.zeros(60)))
+    way = growth._on_a_way(g, [(line, np.full(60, 1.5))])
+    assert way[60, 60] and not way[60, 20]                 # on the way; four metres off it
+    assert foot(taken=way) == [] and foot()
+
+
 def test_planting_a_joint_with_no_reason_is_refused():
     with pytest.raises(SystemExit, match="why"):
         growth.grow(None, {}, {"space": "a lane", "growth": {"foot": .5}})

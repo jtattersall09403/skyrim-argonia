@@ -142,6 +142,52 @@ def under_deck(pos, decks: np.ndarray) -> bool:
                                       & (pos[2] < decks[:, 2] - UNDER_DECK)).any())
 
 
+def _run_of(w: dict, tree, db: Path = DB) -> tuple:
+    """(where it leaves the road, its threshold, the points along it) of one way in of approaches.json."""
+    T, H, R, P = tree
+    th = np.asarray(w["threshold"][:2], float)
+    cand = np.flatnonzero(R == str(w.get("road"))) if w.get("road") else np.array([], int)
+    if cand.size:
+        j = cand[np.argmin(np.linalg.norm(P[cand] - th, axis=1))]
+    else:
+        j = int(T.query(th)[1])
+    a = P[j]
+    S = line([a, th])
+    route = [np.asarray(q[:2], float) for q in w.get("route") or []]
+    if route:
+        # the way's own route: from its last point on a world road (else its first) through the rest to the threshold
+        on = on_world_road(np.array(route), slack=2 * STEP, db=db) != ""
+        k = int(np.flatnonzero(on)[-1]) if on.any() else 0
+        a = route[k]
+        S = line(route[k:] + [th])
+    return a, th, S
+
+
+def _half_of(S: np.ndarray, road: np.ndarray, paths: list, tree) -> np.ndarray:
+    """Half the width of a way at each of its points: the road's own, a painted path's, else a minor road's."""
+    T, H, _R, _P = tree
+    half = np.where(road, H[T.query(S)[1]], 0.0)
+    for p in paths:
+        w = float(p.get("width", 256)) / 2
+        half = np.maximum(half, np.where(path_dist(S, p) <= w, w, 0))
+    return np.where(half > 0, half, rp.HALF_M["minor"] * UPM)
+
+
+def corridors(place_id: str, places: Path = PLACES, db: Path = DB) -> list[tuple[np.ndarray, np.ndarray]]:
+    """[(points, half width at each)] of the ways in from a road, in the world's units: what is set down or planted at a
+    place leaves them clear, by the same lines `approach` is judged by. Empty where the world's roads are not here."""
+    f = places / place_id / "approaches.json"
+    if not f.exists() or not (db / "road_vertex.jsonl").exists():
+        return []
+    tree, paths = _tree(db), painted_paths(_jsonl(places / place_id / "paths.jsonl"))
+    out = []
+    for w in json.loads(f.read_text()).get("ways", []):
+        if w.get("kind") == "road" and w.get("threshold"):
+            S = _run_of(w, tree, db)[2]
+            out.append((S, _half_of(S, on_world_road(S, db=db) != "", paths, tree)))
+    return out
+
+
 def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB, lc: Path | None = None,
              out_dir: Path = OUT) -> dict:
     """The place's ways in from a road: per way, its line from the nearest world road spine to the threshold, the
@@ -153,28 +199,14 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
     ways = [w for w in json.loads(ap.read_text()).get("ways", []) if w.get("kind") == "road" and w.get("threshold")]
     paths = painted_paths(_jsonl(pdir / "paths.jsonl"))
     mats = {m["id"]: m for m in json.loads((plugin / "tex/materials.json").read_text())} if (plugin / "tex/materials.json").exists() else {}
-    T, H, R, P = _tree(db)
+    tree = _tree(db)
     cleared = {tuple(round(v) for v in c["pos"][:2]) for c in _jsonl(pdir / "clear.jsonl") if c.get("pos")}
     paint_rows = _jsonl(pdir / "paint.jsonl")
     gkeys = grassy_keys(place_id, out_dir) if paint_rows else {}
     own = [r for r in _jsonl(pdir / "spaces/exterior/refs.jsonl") if r.get("kind") in PLACE_PLANT_KINDS and r.get("pos")]
     out = []
     for w in ways:
-        th = np.asarray(w["threshold"][:2], float)
-        cand = np.flatnonzero(R == str(w.get("road"))) if w.get("road") else np.array([], int)
-        if cand.size:
-            j = cand[np.argmin(np.linalg.norm(P[cand] - th, axis=1))]
-        else:
-            j = int(T.query(th)[1])
-        a = P[j]
-        S = line([a, th])
-        route = [np.asarray(q[:2], float) for q in w.get("route") or []]
-        if route:
-            # the way's own route: from its last point on a world road (else its first) through the rest to the threshold
-            on = on_world_road(np.array(route), slack=2 * STEP, db=db) != ""
-            k = int(np.flatnonzero(on)[-1]) if on.any() else 0
-            a = route[k]
-            S = line(route[k:] + [th])
+        a, th, S = _run_of(w, tree, db)
         L = float(np.linalg.norm(np.diff(S, axis=0), axis=1).sum())
         wet = water_at(S, lc)
         if wet.any() and any(r.get("by") == "kit" for r in _jsonl(pdir / "land.jsonl")):   # a kit's fill dries the world's water
@@ -233,10 +265,7 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         on_line = []
         if plants:
             Q = np.array([[x, y] for x, y, *_ in plants])
-            half = np.where(road, H[T.query(S)[1]], 0.0)
-            for p in paths:
-                half = np.maximum(half, np.where(path_dist(S, p) <= float(p.get("width", 256)) / 2, float(p.get("width", 256)) / 2, 0))
-            half = np.where(half > 0, half, rp.HALF_M["minor"] * UPM)
+            half = _half_of(S, road, paths, tree)
             from scipy.spatial import cKDTree
             d, k = cKDTree(S).query(Q)
             on_line = [plants[i] for i in range(len(plants)) if d[i] <= half[k[i]]]

@@ -670,6 +670,9 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     out.store, out.look, out.refs = store, near, refs
     from . import fronts
     out.homes = [] if draft else [(r, [float(v) for v in (np.array(p) - origin) / UNITS]) for r, p in fronts.doors_of(place, work)]
+    from tools.places.draft import roadway
+    out.approaches = [((S[k] - origin[:2]) / UNITS, h[k] / UNITS) for S, h in roadway.corridors(place)
+                      if (k := ((S > origin[:2] + (lo[:2] - 8) * UNITS) & (S < origin[:2] + (hi[:2] + 8) * UNITS)).all(1)).any()]
     out.draft = [str(r.get("use") or "") for r in rows] if draft else None
     out.prefix, out.water = "" if draft else site["prefix"], lambda x, y: sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1])
     f = Path(__file__).parents[3] / "newworld" / "places" / place / "people.jsonl"

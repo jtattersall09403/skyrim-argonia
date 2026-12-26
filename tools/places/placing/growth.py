@@ -33,7 +33,7 @@ OUT = 1.0          # m: they start this far before it, so what stands against it
 FLAT = 0.08        # m a wall may wander under a climber's leaves
 PLINTH = (1.4, 0.4)        # m: a wall's plinth, up to so high and so far out; what grows behind it shows over its ledge
 BLANK = 0.96       # of a climber's mask that must lie on blank wall
-DOOR = 1.1         # m either side of a door's middle that stays bare
+DOOR = 1.6         # m either side of a door's middle that stays bare, twice it before a tree: leaves hang wider than their foot, and who steps out sees the way on
 PASS = 1.3         # m of walked ground on every side of a trunk: two people pass it, on whichever side they come
 BESIDE = 3.0       # m past a space's own ground whose walls are its street's: between two spaces they are nobody's else
 HEAD, LIMB = 2.1, 0.8      # m: below a head's height nothing of a tree but its trunk, so far out from its middle
@@ -161,7 +161,9 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
     for p in getattr(sp.scene, "spots", ()):        # where a person stands or passes nothing grows
         at = g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell
         taken |= np.linalg.norm(at - p[:2], axis=2) < SPOT
-    doors = np.array([p[:2] for p in sp.scene.features.get("door", [])] + [p[:2] for _r, p in getattr(sp.scene, "homes", [])], float).reshape(-1, 2)
+    doors = np.array([p[:2] for p in sp.scene.features.get("door", [])] + [p[:2] for _r, p in getattr(sp.scene, "homes", [])]
+                     + [d["at"][:2] for d in getattr(sp.scene, "exits", None) or []], float).reshape(-1, 2)      # a builder's own space knows its doors by the placed leaves alone
+    taken |= _on_a_way(g, getattr(sp.scene, "approaches", ()))
 
     def floor(p, z):
         t = under.cast(np.array([[p[0], p[1], z + 0.8]]), (0.0, 0.0, -1.0), 2.0)[0][0]
@@ -407,6 +409,16 @@ def _foot(w: Wall, near, share: float, rows: list, seed: str, g, kind, taken, ma
             u += r * (1.2 + number(seed, "step", i))
         else:
             u += 0.3
+    return out
+
+
+def _on_a_way(g, ways) -> np.ndarray:
+    """The cells on a way in from the road: [(its points, half its width at each)], in the space's own metres."""
+    out = np.zeros(g.kind.shape, bool)
+    at = g.lo + (np.indices(out.shape).transpose(1, 2, 0) + 0.5) * g.cell
+    for pts, half in ways:
+        for p, h in zip(pts, half):
+            out |= np.linalg.norm(at - p[:2], axis=2) < h + 0.3
     return out
 
 
