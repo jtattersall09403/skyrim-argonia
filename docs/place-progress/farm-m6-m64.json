@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-26T07:21:30Z",
- "by": "furnish",
+ "at": "2026-12-26T13:47:15Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "outside": {
    "pct": 95,
@@ -49,9 +49,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "4 of 4 sides, the ash pit, the mill door and both fence corners looked at (25 December): no seam, posts on the ground",
-   "at": "2026-12-26T07:19:36Z",
-   "since": "2026-12-25T22:16:48Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 30 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/farm-m6-m64/clear.jsonl",
+   "at": "2026-12-26T13:47:15Z",
+   "since": "2026-12-26T13:47:15Z"
   },
   "records": {
    "pct": 100,

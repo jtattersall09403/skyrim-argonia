@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-26T12:55:14Z",
- "by": "the outdoor cost agent",
+ "at": "2026-12-26T13:47:15Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "outside": {
    "pct": 94,
@@ -47,9 +47,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "0 cliffs; land, seat and floating 0",
-   "at": "2026-12-26T10:34:52Z",
-   "since": "2026-12-26T10:34:52Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 339 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/thorn/clear.jsonl",
+   "at": "2026-12-26T13:47:15Z",
+   "since": "2026-12-26T13:47:15Z"
   },
   "records": {
    "pct": 100,
@@ -101,9 +102,9 @@
   },
   "dressing": {
    "pct": 93,
-   "why": "54 of 58 at Skyrim's dressed share; heaviest view 1,634,737 triangles, 2,448 draws, 323 textures (Skyrim's heaviest 920,295 / 2,890 / 364); rows not yet on main",
-   "at": "2026-12-26T12:55:14Z",
-   "since": "2026-12-26T12:55:14Z"
+   "why": "54 of 58 at Skyrim's dressed share; heaviest view 1,579,502 triangles, 2,318 draws, 317 textures (Skyrim's heaviest 920,295 / 2,890 / 364), triangles over; on main at 6e6076e75f",
+   "at": "2026-12-26T13:38:50Z",
+   "since": "2026-12-26T13:38:50Z"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-26T07:19:37Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T13:47:16Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "outside": {
    "pct": 95,
@@ -43,9 +43,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "built check of land, streets and footing green, 27 of 27",
-   "at": "2026-12-26T07:19:37Z",
-   "since": "2026-12-25T15:45:54Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 2 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/imperial-ruin-m7-m61/clear.jsonl",
+   "at": "2026-12-26T13:47:16Z",
+   "since": "2026-12-26T13:47:16Z"
   },
   "build": {
    "pct": 100,

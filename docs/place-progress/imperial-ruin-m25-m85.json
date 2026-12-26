@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-26T09:34:41Z",
- "by": "furnish",
+ "at": "2026-12-26T13:47:15Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "rooms": {
    "pct": 90,
@@ -42,9 +42,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "the road's ground taken in, one point lowered under it; the bank by the viaduct as it was",
-   "at": "2026-12-26T07:19:35Z",
-   "since": "2026-12-25T23:08:13Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 102 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/imperial-ruin-m25-m85/clear.jsonl",
+   "at": "2026-12-26T13:47:15Z",
+   "since": "2026-12-26T13:47:15Z"
   },
   "records": {
    "pct": 100,

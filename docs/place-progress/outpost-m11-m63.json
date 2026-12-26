@@ -1,7 +1,7 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-26T11:19:35Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T13:47:15Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "outside": {
    "pct": 93,
@@ -47,9 +47,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "reach yes from the road to the door, the basket, the first and sixth leaf; every built ground rule 0; no plant through a leaf",
-   "at": "2026-12-26T09:59:33Z",
-   "since": "2026-12-26T09:59:33Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 31 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/outpost-m11-m63/clear.jsonl",
+   "at": "2026-12-26T13:47:15Z",
+   "since": "2026-12-26T13:47:15Z"
   },
   "records": {
    "pct": 100,

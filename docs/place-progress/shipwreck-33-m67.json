@@ -1,7 +1,7 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-26T07:10:49Z",
- "by": "furnish",
+ "at": "2026-12-26T13:47:16Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "outside": {
    "pct": 95,
@@ -103,10 +103,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "no road and no ground change: a player swims from the island where her arrival stands; the bed fits as it is (design.md, Measured)",
-   "from": "newworld/places/shipwreck-33-m67/STATE.md",
-   "at": "2026-12-25T13:18:44Z",
-   "since": "2026-12-25T13:18:44Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 59 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/shipwreck-33-m67/clear.jsonl",
+   "at": "2026-12-26T13:47:16Z",
+   "since": "2026-12-26T13:47:16Z"
   },
   "dressing": {
    "pct": 100,

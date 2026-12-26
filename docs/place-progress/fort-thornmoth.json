@@ -1,7 +1,7 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T10:31:12Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T13:47:15Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "furnishing": {
    "pct": 100,
@@ -24,9 +24,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "all 279 world plants and rocks on the ground the fort moved are cleared or stand on it: the 48 that hung have their rows (25 Dec 23:51Z), landing next",
-   "at": "2026-12-26T00:01:17Z",
-   "since": "2026-12-26T00:01:17Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 160 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/fort-thornmoth/clear.jsonl",
+   "at": "2026-12-26T13:47:15Z",
+   "since": "2026-12-26T13:47:15Z"
   },
   "records": {
    "pct": 100,

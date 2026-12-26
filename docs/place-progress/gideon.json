@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T12:55:13Z",
- "by": "the outdoor cost agent",
+ "at": "2026-12-26T13:47:14Z",
+ "by": "world-run agent ae6a972d6c7e7d0e2",
  "items": {
   "rooms": {
    "pct": 98,
@@ -36,9 +36,10 @@
   },
   "ground": {
    "pct": 100,
-   "why": "49 world plants and rocks cleared, 36 of them left in the air by lowered ground",
-   "at": "2026-12-26T07:19:33Z",
-   "since": "2026-12-26T01:24:16Z"
+   "why": "level with the world file 5d95c24afb37ed1f: no ground owed, clearance run, 93 world plants and rocks cleared; the ground's other checks as last stated",
+   "from": "newworld/places/gideon/clear.jsonl",
+   "at": "2026-12-26T13:47:14Z",
+   "since": "2026-12-26T13:47:14Z"
   },
   "records": {
    "pct": 100,
@@ -102,9 +103,9 @@
   },
   "dressing": {
    "pct": 95,
-   "why": "97 of 102 streets and spaces at Skyrim's dressed share; heaviest view 2,701,408 triangles, 2,781 draws, 325 textures (Skyrim's heaviest 920,295 / 2,890 / 364); its 45 new planes, not yet on main, take it to 2,539,346 / 2,373; 1.51 M of the triangles are the kit's street blocks",
-   "at": "2026-12-26T12:55:13Z",
-   "since": "2026-12-26T12:55:13Z"
+   "why": "97 of 102 streets and spaces at Skyrim's dressed share; heaviest view 2,701,408 triangles, 2,781 draws, 325 textures (Skyrim's heaviest 920,295 / 2,890 / 364), triangles over; its 45 planes, now on main, are not in that count (with them 2,539,346 / 2,373 at 12:45Z)",
+   "at": "2026-12-26T13:38:50Z",
+   "since": "2026-12-26T13:38:50Z"
   }
  }
 }
