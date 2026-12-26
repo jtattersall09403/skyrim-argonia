@@ -243,15 +243,11 @@ def test_a_light_kits_unseen_faces_go_and_a_leaking_piece_gets_them_back():
     assert len(B.lean(shape, d, ["stone"])[5]) == 10 and len(B.lean(shape, d, ["stone", "stone*"])[5]) == 12 and len(B.lean(shape, d, ["wood"])[5]) == 2
 
 
-def test_eyes_stand_on_tops_with_room_in_the_open_and_tell_a_walker_from_a_climber():
+def test_eyes_stand_on_every_top_a_body_has_room_on():
     q = lambda x, y, z, w: np.array([[[x, y, z], [x + w, y, z], [x + w, y + w, z]], [[x, y, z], [x + w, y + w, z], [x, y + w, z]]], "f4")
-    ground, roof = q(-30, -30, 0, 60), q(-3, -3, 6, 6)
-    low = q(10, 10, 1.2, 4)                                   # a shelf nobody fits under
-    walls = np.concatenate([q(0, 0, 0, 0.01)])
-    foot, climb = B.stands(np.concatenate([roof, low, walls]), ground)
-    assert (foot[:, 2] < 1.8).all() and (climb[:, 2] > 2).all() and len(climb)
-    under = foot[(np.abs(foot[:, :2] - 12) < 1.5).all(1)]
-    assert not len(under)
+    E = B.stands(np.concatenate([q(-6, -6, 6, 6), q(6, 6, 1.2, 4)]), q(-10, -10, 0, 24))          # a roof, and a shelf that no body fits under
+    under = E[(np.abs(E[:, :2] - 8) < 1.5).all(1)]
+    assert {round(float(z), 1) for z in np.unique(E[:, 2])} >= {.8, 1.7, 6.8, 7.7} and len(under) and (under[:, 2] > 1.75).all()
 
 
 def test_the_hole_check_meets_the_face_that_looks_at_the_eye_of_two_back_to_back():

@@ -55,9 +55,7 @@ CLOTH = {"brocade", "madder"}                            # hung cloth, two sides
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
 SEEN_FROM: dict = {}                             # the eyes a light kit's blocks were judged from: `leave` hands them to the hole check
-STEP = .5                                        # metres up or down that a foot takes in one
 WHOLE = "*"                                      # after a material's name in leaks.json: that piece's is left whole
-CLIMBER = 6.                                     # metres: how near a climber on a roof counts, however near he comes
 SET = dict(px=.003, low=.012, high=.16, small=.1, drop=.012, least=.03, near=2.)
 
 
@@ -501,10 +499,10 @@ def lean(shape: tuple, d, leaks: tuple | list = ()) -> tuple:
     return key, donor, P[use], U[use], N[use], J.reshape(-1, 3).astype("i4"), C[use]
 
 
-def stands(T, ground) -> tuple[np.ndarray, np.ndarray]:
+def stands(T, ground) -> np.ndarray:
     """Every half metre an eye can be among the triangles T and on the ground's: 1.7 m and .8 m (crouched) over each top a body has
-    room on, open to the air by some way. The rooms inside the shells are shut on every side and have none. (Those reached on foot
-    from the ground, a step of STEP at a time; the others, a roof or a wall's head that only a climber comes to.)"""
+    room on, open to the air by some way. The rooms inside the shells are shut on every side and have none.
+    A roof or a wall's head that only a climber comes to counts as a street does."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
     scene = EmbreeScene()
@@ -521,14 +519,7 @@ def stands(T, ground) -> tuple[np.ndarray, np.ndarray]:
             u = np.array([math.cos(round_) * math.cos(high), math.sin(round_) * math.cos(high), math.sin(high)], "f4")
             open_[w[~struck(scene, q[w], np.tile(u, (len(w), 1)))]] = True
     q = q[open_]
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import connected_components
-    from scipy.spatial import cKDTree
-    pair = cKDTree(q[:, :2]).query_pairs(.75, output_type="ndarray")
-    pair = pair[np.abs(q[pair[:, 0], 2] - q[pair[:, 1], 2]) <= STEP]
-    part = connected_components(coo_matrix((np.ones(len(pair)), pair.T), (len(q),) * 2), directed=False)[1]
-    foot = np.bincount(part)[part] >= len(q) * .02
-    return tuple(np.concatenate([e, e[::2] - [0, 0, .9]]) for e in (q[foot], q[~foot]))
+    return np.concatenate([q, q[::2] - [0, 0, .9]])
 
 
 def earth(places: list[str], org, box, under: float) -> np.ndarray:
@@ -542,21 +533,18 @@ def earth(places: list[str], org, box, under: float) -> np.ndarray:
 
 
 def light_seen(places: list[str], org, rows: list, memo: dict) -> tuple[list, np.ndarray]:
-    """(for each placed copy (file, place in metres, turn), its shapes' faces' metres to an eye, a list a copy; the eyes on foot). Kept by
+    """(for each placed copy (file, place in metres, turn), its shapes' faces' metres to an eye, a list a copy; the eyes). Kept by
     what stands there."""
-    f = CACHE / "light-{}.npy".format(short("l5", places, *((x[0].name, x[0].stat().st_mtime_ns, x[1].round(3).tobytes(), x[2].round(4).tobytes()) for x in rows)))
+    f = CACHE / "light-{}.npy".format(short("l6", places, *((x[0].name, x[0].stat().st_mtime_ns, x[1].round(3).tobytes(), x[2].round(4).tobytes()) for x in rows)))
     if not f.exists():
         T = np.concatenate([(P @ R.T + p)[I] for x, p, R in rows for _, _, P, _, _, I, _ in memo[x]]).astype("f4")
         two = np.concatenate([np.full(len(s[5]), c) for x, *_ in rows for s, c in zip(memo[x], cards(x), strict=True)])
         g = earth(places, org, (T[..., :2].min((0, 1)) - 60, T[..., :2].max((0, 1)) + 60), .5)
         E = stands(T, g + np.array([0, 0, .5], "f4"))
         scene, two = np.concatenate([T, g]), np.concatenate([two, np.zeros(len(g), bool)])
-        d = seen(scene, np.arange(len(T)), two, E[0], True)
-        rest = np.flatnonzero(~(d < 60))
-        d[rest] = np.maximum(seen(scene, rest, two, E[1], True), CLIMBER)
-        np.save(f, d)
-        np.save(f.with_suffix(".eyes.npy"), E[0])
-        print(f"seen from {len(E[0]):,} eyes on foot, {len(E[1]):,} a climber's", flush=True)
+        np.save(f, seen(scene, np.arange(len(T)), two, E, True))
+        np.save(f.with_suffix(".eyes.npy"), E)
+        print(f"seen from {len(E):,} eyes", flush=True)
     d, at, out = np.load(f), 0, []
     for x, *_ in rows:
         out.append([d[at:(at := at + len(s[5]))] for s in memo[x]])
