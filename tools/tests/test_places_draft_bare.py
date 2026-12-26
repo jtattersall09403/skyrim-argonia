@@ -220,3 +220,48 @@ def test_a_cask_set_down_in_the_grass_has_a_trodden_patch_and_one_on_bare_ground
     st.ext.append({"id": "p.L", "base": "lane", "kind": "static", "kit": {"id": "x"}, "pos": [6400.0, 8000.0, 0.0], "rot": [0, 0, 0]})
     bare.apply(st, log=lambda *_: None)
     assert {r["under"] for r in st.files["paint"]} == {"p.A", "p.L"}
+
+
+def test_the_judge_lays_the_neighbours_ground_in_as_the_build_does(tmp_path, monkeypatch):
+    """Castle Giovesse's build of 2026-12-26 stopped at a quadrant Gideon paints too: the stage had judged it alone."""
+    from types import SimpleNamespace
+    from tools.places import build, neighbour_land
+    from tools.places.draft import walkclear
+    far = {"place": "q", "paths": [], "paint": [{"id": "paint.0001", "texture": "T.esm:000009"}], "cells": {(9, 9)}}
+    seen = {}
+    monkeypatch.setattr(neighbour_land, "ground_rows", lambda pid, places: [dict(far)])
+    monkeypatch.setattr(build, "world_facts", lambda ask, tmp: seen.update(ask=ask) or {"ltex": []})
+    monkeypatch.setattr(walkclear, "walks", lambda pid, places: [])
+    monkeypatch.setattr(walkclear, "zero_vertices", lambda walks, rows, bare: set())
+    monkeypatch.setattr(build, "plan_paths", lambda paths, facts, walked, rows, zero, others=None, pid="":
+                        seen.update(others=others, pid=pid) or {})
+    judge = bare.build_judge(SimpleNamespace(place_id="p", pdir=tmp_path / "p", ext=[{"pos": [0, 0, 0]}],
+                                             files={"paint": [], "paths": []}))
+    assert judge([]) == {} and seen["pid"] == "p" and (9, 9) in seen["ask"]
+    assert [m["place"] for m in seen["others"]] == ["q"] and seen["others"][0]["zero"] == set()
+    assert judge.around == far["paint"]
+
+
+def test_rows_of_one_texture_give_it_up_together_and_a_neighbours_paint_is_kept():
+    """Seven of Castle Giovesse's patches under trees shared one texture, so each saw the others lay it and none gave way."""
+    def patch(i, tex, **more):
+        x = 200 + 300 * i
+        return {"id": f"paint.{i:04}", "texture": tex, "brush": "hard", "size": 64, "softness": 0,
+                "polygon": [[x, 200], [x + 200, 200], [x + 200, 500], [x, 500]], **more}
+    ours = [patch(i, "wet", stage="bare", by="agent") for i in range(3)]
+    road, theirs = patch(4, "road"), patch(5, "sedge")
+
+    def judge(rows):
+        tex = [t for t in ("wet", "road", "sedge") if t in {r["texture"] for r in [*rows, theirs]}]
+        return {((0, 0), 0): (tex[:2], tex[2:])} if len(tex) > 2 else {}
+    judge.around = [theirs]
+    assert bare.fit([*ours, road], judge, {"wet", "road"}, "road", log=lambda *_: None) == 3
+    assert {r["texture"] for r in ours} == {"road"} and theirs["texture"] == "sedge"
+
+
+def test_a_patch_under_goods_is_let_go_where_no_texture_frees_the_slot():
+    ours = [{"id": "paint.0001", "texture": "wet", "brush": "hard", "size": 64, "softness": 0, "stage": "bare", "by": "agent",
+             "why": "bare ground under Tree (goods): x", "polygon": [[200, 200], [400, 200], [400, 500], [200, 500]]}]
+    rows = list(ours)
+    judge = lambda rows: {((0, 0), 0): (["road"], ["sedge"])} if rows else {}   # noqa: E731
+    assert bare.fit(rows, judge, {"wet", "road"}, "road", log=lambda *_: None) == 1 and rows == []

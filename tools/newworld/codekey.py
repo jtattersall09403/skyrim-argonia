@@ -108,7 +108,7 @@ GUARD = "tools/venv_guard.py"
 # tree's) and when a heavy job is admitted (heavy_lock, and __init__'s MEMORY_VERSION it counts by): what a stage makes
 # never depends on them, so they are no code of a stage's (2026-12-20: a MEMORY_VERSION bump made signposts, caches,
 # height-fog, map, smithing and esm stale). test_places_init_holds_only_run_settings keeps __init__ to that.
-RUN_ONLY = ("tools/places/__init__.py", "tools/places/outlink.py", "tools/places/heavy_lock.py")
+RUN_ONLY = ("tools/places/__init__.py", "tools/places/outlink.py", "tools/places/heavy_lock.py", "tools/places/started.py")
 NOT_CODE = (GUARD, *RUN_ONLY)
 
 

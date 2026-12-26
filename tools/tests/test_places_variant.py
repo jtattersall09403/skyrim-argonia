@@ -90,7 +90,8 @@ def test_nothing_that_builds_or_gates_walks_the_place_folders_by_itself():
     hits = []
     for p in sorted((ROOT / "tools").rglob("*.py")) + sorted((ROOT / "tooling").rglob("*.py")):
         rel = p.relative_to(ROOT).as_posix()
-        if "/tests/" in rel or rel.endswith("variant.py") or "/web/dev/" in rel:
+        if "/tests/" in rel or rel.endswith("variant.py") or "/web/dev/" in rel or rel == "tooling/speed.py":
+            # speed.py reads no place: it takes every folder's name, a variant's too, out of the job log's words
             continue
         for n, ln in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if pat.search(ln):

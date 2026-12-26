@@ -197,15 +197,20 @@ LOST = re.compile(r"paint: cell \((-?\d+), (-?\d+)\) quadrant (\d) cannot keep p
 def build_judge(st):
     """The place build's own land rule as a judge: rows -> {(cell, quadrant): the textures it keeps there} for every
     quadrant where the build cannot keep a painted texture (build.plan_paths: six land textures a quadrant, the
-    corners', the streets' and the painted ones first). None when the world's land cannot be read here."""
+    corners', the streets' and the painted ones first), the places whose ground meets this one's laid in with it as the
+    build lays them (`beside`: Gideon, Castle Giovesse and South Watch share quadrants). None when the world's land
+    cannot be read here."""
     import tempfile
     from pathlib import Path
-    from tools.places import build, paint as pt
+    from tools.places import build, neighbour_land, paint as pt
     from tools.places.draft import walkclear as wcl
+    places = Path(st.pdir).parent
+    beside = neighbour_land.ground_rows(st.place_id, places)
     cells = {build.cell_of(*r["pos"][:2]) for r in st.ext if r.get("pos")} | pt.cells_of(st.files["paint"])
     for p in st.files["paths"]:
         cells |= {build.cell_of(q[0], q[1]) for q in p.get("points") or []}
     ask = {(c[0] + dx, c[1] + dy) for c in cells for dx in range(-2, 3) for dy in range(-2, 3)}
+    ask |= {(c[0] + dx, c[1] + dy) for m in beside for c in m["cells"] for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
     import shutil
     tmp = Path(tempfile.mkdtemp(prefix="bare."))
     try:
@@ -216,13 +221,15 @@ def build_judge(st):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     grassless_keys = {t["fk"] for t in facts["ltex"] if "grass" in t and not t["grass"]}
-    walk_rows = wcl.walks(st.place_id, Path(st.pdir).parent)
+    walk_rows = wcl.walks(st.place_id, places)
+    for m in beside:
+        m["zero"] = wcl.zero_vertices(wcl.walks(m["place"], places), m["paint"], lambda k: k in grassless_keys)
 
     def judge(rows: list[dict]) -> dict:
         del build.PROBLEMS[:]
         paths = [dict(p, points=p.get("points") or []) for p in st.files["paths"]]
         zero = wcl.zero_vertices(walk_rows, rows, lambda k: k in grassless_keys)
-        out = build.plan_paths(paths, facts, None, rows, zero)
+        out = build.plan_paths(paths, facts, None, rows, zero, beside, st.place_id)
         lost = {}
         for msg in build.PROBLEMS:
             m = LOST.search(msg)
@@ -233,6 +240,7 @@ def build_judge(st):
                 lost[(c, q)] = (keep, [k.strip() for k in m[4].split(",")])
         del build.PROBLEMS[:]
         return lost
+    judge.around = [r for m in beside for r in m["paint"]]
     return judge
 
 
@@ -260,40 +268,65 @@ def _touches_cached(row: dict, cache: dict) -> set:
 
 def fit(rows: list[dict], judge, grassless_keys: set, street: str, log=print) -> int:
     """Keep every quadrant within what the build can carry: while the build's own rule (judge) cannot keep a painted
-    texture in a quadrant, a row of this stage there whose texture the quadrant does not keep takes a grassless
-    texture the quadrant must carry anyway (a grassless texture it lost, or one another row paints there), else the
-    street texture: so the stage's twins never push a hand's paint out of a quadrant.
+    texture in a quadrant, the texture fewest of this stage's rows alone lay there is given up, all those rows together:
+    they take a grassless texture the quadrant must carry anyway (one it lost, one another row paints there, the
+    world's own), else another of this stage's own there, else the street texture. So the stage's twins never push a
+    hand's paint out of a quadrant, the neighbours' among it (judge.around).
     -> how many rows changed."""
-    changed = 0
     mine = [r for r in rows if r.get("stage") == STAGE and r.get("by") == "agent"]
+    was = {id(r): r["texture"] for r in mine}
+    had: dict[int, set] = {id(r): {r["texture"]} for r in mine}
     touch = {id(r): _touches(r) for r in mine}
-    for _ in range(len(mine) + 1):
+    fixed = [r for r in [*rows, *getattr(judge, "around", ())] if id(r) not in was and r.get("texture")]
+    for _ in range(2 * len(mine) + 1):
         lost = judge(rows)
-        if not lost:
-            return changed
         moved = False
-        for r in mine:
-            here = [k for k in touch[id(r)] if k in lost]
-            if not here:
-                continue
-            # what else paints these quadrants: a texture a hand or another row lays there costs no slot of ours
-            others = set.intersection(*({o["texture"] for o in rows if o is not r and k in _touches_cached(o, touch)}
-                                        for k in here))
-            if r["texture"] in others:
-                continue
-            want = [t for k in here for t in lost[k][1]] + [t for k in here for t in lost[k][0]]
-            gone = {t for k in here for t in lost[k][1]} - {r["texture"]}
-            ok = [t for t in want if t in grassless_keys and t in others | gone]
-            pick = ok[0] if ok else street
-            if r["texture"] != pick:
-                r["texture"] = pick
-                changed += 1
-                moved = True
+        for k in sorted(lost):
+            keep, gone = lost[k]
+            here = [r for r in mine if k in touch[id(r)]]
+            laid = {o["texture"] for o in fixed if k in _touches_cached(o, touch)}
+            ours: dict[str, list] = {}
+            for r in here:
+                if r["texture"] not in laid:
+                    ours.setdefault(r["texture"], []).append(r)
+            carried = [t for t in [*gone, *keep] if t in grassless_keys and t not in ours]
+            for t in sorted(ours, key=lambda t: (len(ours[t]), t)):
+                pick = next((x for x in [*carried, *(o for o in sorted(ours) if o != t), street]
+                             if x != t and not any(x in had[id(r)] for r in ours[t])), None)
+                if pick:
+                    for r in ours[t]:
+                        r["texture"] = pick
+                        had[id(r)].add(pick)
+                    moved = True
+                    break
         if not moved:
             break
+    # no texture frees the slot (a corner's own is always kept): the patches under goods there are let go, those of one
+    # texture at a time, for grass at the foot of a thing is a smaller fault than a place that does not build
+    lost, let = judge(rows), 0
+    for k in sorted(lost):
+        goods: dict[str, list] = {}
+        for r in mine:
+            if k in touch[id(r)] and "(goods)" in str(r.get("why")):
+                goods.setdefault(was[id(r)], []).append(r)
+        for t in sorted(goods, key=lambda t: (len(goods[t]), t)):
+            for r in goods[t]:
+                if any(x is r for x in rows):
+                    rows[:] = [x for x in rows if x is not r]
+                    let += 1
+            if k not in judge(rows):
+                break
+    if let:
+        for r in mine:                    # what was moved for that quadrant in vain takes its own texture again
+            now = r["texture"]
+            if now != was[id(r)] and any(k in touch[id(r)] for k in lost):
+                r["texture"] = was[id(r)]
+                if judge(rows):
+                    r["texture"] = now
+        log(f"  bare: {let} patches under goods let go: their quadrants already carry six land textures")
     for k in sorted(judge(rows)):
         log(f"  bare: cell {k[0]} quadrant {k[1]} still cannot keep a painted texture")
-    return changed
+    return let + sum(r["texture"] != was[id(r)] for r in mine if any(x is r for x in rows))
 
 
 def street_texture(st) -> str:

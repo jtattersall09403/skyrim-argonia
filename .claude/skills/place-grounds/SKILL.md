@@ -61,10 +61,12 @@ inside (a hollow house, a cave's mouth: known by its triangles), from the piece'
 to the ground, 1 m beyond them, out to every land vertex that footprint reaches. A deck whose lowest floor stands
 higher than the tallest grass the place's land grows (measured from the grass models and their height range) shades
 nothing a player sees growing through it and gets none; nor does a piece under paint a hand laid there. A land
-quadrant carries six textures: the stage asks the place build's own land rule, and where a twin would push a painted
-texture out of a quadrant (a corner it leads at counts), that row takes a grassless texture the quadrant must carry
-anyway, else the street texture; a line `bare: cell ... still cannot keep` after a run is a quadrant to repaint by
-hand with fewer textures before the place is built. Run it after
+quadrant carries six textures: the stage asks the place build's own land rule, with the ground of every place that meets
+this one laid in, and where a painted texture is pushed out of a quadrant (a corner a row leads at counts), the rows of one of
+the stage's own textures there take together a grassless texture the quadrant must carry anyway; where that frees nothing, the patches under
+goods there are let go. A standing row it would change is named at the end: run it again with `--only` and those ids. A
+line `bare: cell ... still cannot keep` naming a quadrant of this place's own paint is one to repaint by hand with fewer
+textures before anything is landed: the place does not build until it is. Run it after
 such a piece is added, moved or swapped; it adds a row for a new piece and keeps every row that stands. Judge it with
 grass drawn as the game draws it (the studio and `strip` grow no grass where grassless paint holds the ground).
 

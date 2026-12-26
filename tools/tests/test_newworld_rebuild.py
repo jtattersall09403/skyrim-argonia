@@ -1718,9 +1718,11 @@ def test_places_init_holds_only_run_settings():
             names |= {t.id for t in node.targets if isinstance(t, ast.Name)}
         elif isinstance(node, ast.If):
             assert "outlink" in ast.unparse(node), ast.unparse(node)
+        elif ast.unparse(node) == "_started.watch()":     # notes which functions ran: shapes nothing
+            pass
         else:
             raise AssertionError(f"tools/places/__init__.py runs {ast.unparse(node)[:80]}")
-    assert names <= {"_os", "_Path", "MEMORY_VERSION"}, names
+    assert names <= {"_os", "_Path", "_started", "MEMORY_VERSION"}, names
     assert not [f for f in codekey.closure("tools.newworld.signposts")
                 if f.relative_to(REPO).as_posix() in codekey.RUN_ONLY]
 
