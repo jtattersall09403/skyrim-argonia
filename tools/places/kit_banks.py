@@ -237,13 +237,27 @@ def drawn(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
 
 
 def shored(A: np.ndarray, near: np.ndarray, clear: np.ndarray) -> np.ndarray:
-    """The change that draws every rough stretch (`drawn`), and wears down a crest it leaves. `clear`: units to what may not move."""
+    """The change that draws every rough stretch (`drawn`), and wears down a crest it leaves. Where the bank brought down would stand as a
+    cliff under ground that may not move, the bank stays as it is. `clear`: units to what may not move."""
     from scipy import ndimage as nd
+
+    def cliffs(Z):
+        found = [q for q in groups(Z, near)[1] if len(q) >= LEFT]
+        at = np.zeros(A.shape, bool)
+        for q in found:
+            at[tuple(q.T)] = True
+        return at, sum(map(len, found))
     spot = nd.binary_dilation(rough(A, near)[2], np.ones((3, 3)), 3)
-    D = drawn(A, clear, spot)
-    if (crests(A + D, clear)[1] & ~crests(A, clear)[1]).any():
-        D += np.where(clear >= APRON, worn(A + D, clear, np.where(strips(A), CREST, DRY)), 0)
-    return D
+    before, wide = cliffs(A)[1], 2
+    while True:
+        D = drawn(A, clear, spot)
+        if (crests(A + D, clear)[1] & ~crests(A, clear)[1]).any():
+            D += np.where((clear >= APRON) & spot, worn(A + D, clear, np.where(strips(A), CREST, DRY)), 0)
+        at, now = cliffs(A + D)
+        back = nd.binary_dilation(at, np.ones((3, 3)), wide) & spot
+        if now <= before or wide > 12:
+            return D
+        spot, wide = spot & ~back, wide + 1
 
 
 def strips(A: np.ndarray) -> np.ndarray:

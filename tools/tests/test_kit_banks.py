@@ -278,6 +278,16 @@ def test_a_shore_is_not_touched_beside_a_piece_and_a_far_one_is_the_provinces():
     assert not B.teeth(straight).any()
 
 
+def test_a_bank_is_not_drawn_into_a_cliff_under_a_wall():
+    A, near = slant()
+    j, i = np.mgrid[0:40, 0:40]
+    A = np.where(A > 0, 130.0 * np.clip((i + 2 * j - 58) / 2.3, 1, 5), A)       # under 45 degrees up to a wall's ground
+    clear = np.where(i + 2 * j > 66, 0.0, 1000.0)
+    D = B.shored(A, near, clear)
+    n = lambda Z: sum(len(q) for q in B.groups(Z, near)[1] if len(q) >= B.LEFT)
+    assert n(A + B.drawn(A, clear, np.ones(A.shape, bool))) > n(A) >= n(A + D)
+
+
 def test_a_rough_stretch_is_told_until_a_place_accepts_it(tmp_path, monkeypatch, capsys):
     A, near = slant()
     A = np.where(A < 0, -8.0, 400.0)                       # the line clings to the wet side
@@ -289,3 +299,11 @@ def test_a_rough_stretch_is_told_until_a_place_accepts_it(tmp_path, monkeypatch,
     (tmp_path / "newworld/places/p/place.json").write_text(json.dumps(
         {"draft": {"accepted_checks": [{"check": "shore", "ids": ids, "why": "looked at"}]}}))
     assert B.told(A, near, 0, 0, ["p"]) == 0 and B.told(A, near * 0 + 128, 0, 0, []) == 0       # beside a wall the ground cannot move
+
+
+def test_a_bed_drawn_deeper_where_a_bank_already_went_back_under_the_provinces_water_is_right():
+    rows = [{"cell": [0, 0], "verts": [[1, 1, 100.0]], "by": "kit", "why": "k"},
+            {"cell": [0, 0], "verts": [[1, 1, -40.0]], "by": "agent", "why": B.WHY},
+            {"cell": [0, 0], "verts": [[1, 1, -72.0]], "by": "agent", "why": B.DRAWN}]
+    assert not L.crossings(rows, lambda x, y: -80.0, lambda x, y: 0.0)       # the kit raised the river's bed to 20
+    assert L.crossings(rows, lambda x, y: -20.0, lambda x, y: -1e9) == [] and L.crossings(rows, lambda x, y: 0.0, lambda x, y: 0.0)

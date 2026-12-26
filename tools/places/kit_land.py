@@ -230,7 +230,7 @@ def crossings(rows: list[dict], province, water, kit_place: bool = True) -> list
             was = own + kit.get((cx, cy), {}).get((row, col), 0.0)
             if (was < w) == (was + dz < w):
                 continue
-            right = ({kit_banks.WHY, WHY} if own < w else set()) if was >= w else {kit_ends.WHY}
+            right = ({kit_banks.WHY, kit_banks.DRAWN, WHY} if own < w else set()) if was >= w else {kit_ends.WHY}
             others = was + sum(d for why, d in whys[(cx, cy), (row, col)].items() if why not in right)
             if kit_place and (others < w) == (was < w):         # without that tool's rows it would not cross
                 continue
