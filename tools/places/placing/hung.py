@@ -142,6 +142,26 @@ def faults(rows: list, fires: list) -> list:
     return out
 
 
+def empty(rows: list) -> list:
+    """The frames of these placed rows, made for a pot alone, that no pot of theirs hangs from: [row]."""
+    made = {f["base"] for v in frames().values() for f in v if f.get("built")}
+    pots = [r for r in rows if r["base"] in frames()]
+    return [r for r in rows if r["base"] in made and not any(np.hypot(*(np.asarray(q["pos"][:2], float) - r["pos"][:2])) < 90 for q in pots)]
+
+
+def pot_of(frame: dict, room: str) -> list:
+    """The pot such a frame is made for, hung in its place by the frame's own measure, and the light it carries: the rows."""
+    from tools.places import layout, light_pairs
+    base, f = next((b, f) for b, v in frames().items() for f in v if f["base"] == frame["base"])
+    a = -float(frame["rot"][2])
+    bowl = 2 * np.asarray(_world([_middle(frame["base"])], frame["pos"], a)[0]) - _world([np.asarray(f["at"]) * 70], _world([_middle(frame["base"])], frame["pos"], a)[0], a)[0]
+    pos = 2 * bowl - _world([_middle(base)], bowl, a)[0]
+    row = dict(id=layout.ref_id(room, "fire-iron-cooking-pot"), base=base, kind="furniture", pos=[round(float(v), 2) for v in pos], rot=[0.0, 0.0, frame["rot"][2]],
+               scale=1.0, layer="place", flags=[], layout=room, seat=dict(mode="free", dz=0.0), why="hot water, over its own fire", tier="AGENT_INVENTED")
+    light = light_pairs.light_row(row, row["id"] + "L", exterior=False)
+    return [row, *([dict(light, layout=room)] if light else [])]
+
+
 @lru_cache(maxsize=None)
 def _middle(base: str) -> tuple:
     """The middle of a model's foot in the model's own units."""
@@ -262,6 +282,13 @@ def main(argv: list[str]) -> int:
             take_up(f, gone)
             print(f"{f.parent.name}: {len(gone)} taken up: {', '.join(sorted(gone))}", flush=True)
             loose = [q for q in loose if q[0] not in gone]
+        bare = [r for r in empty(rows) if r["id"] in ours]
+        if "--take-up" in argv and bare:
+            new = [q for r in bare for q in pot_of(r, f.parent.name)]
+            f.write_text(f.read_text().rstrip("\n") + "\n" + "".join(json.dumps(q, ensure_ascii=False, separators=(",", ":")) + "\n" for q in new))
+            print(f"{f.parent.name}: a pot hung on its empty frame: {', '.join(r['id'] for r in bare)}", flush=True)
+            rows, bare, ours = [*rows, *new], [], ours | {q["id"] for q in new}
+        loose += [(r["id"], "a pot's frame with no pot on it") for r in bare]
         for i, why in [*(q for q in faults(rows, flames) if q[0] in ours), *loose]:
             hits += 1
             print(f"{f.parent.name} {i}: {why}", flush=True)

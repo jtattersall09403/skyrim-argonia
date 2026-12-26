@@ -1,102 +1,118 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-26T00:56:08Z",
- "by": "the outdoor dressing owner",
+ "at": "2026-12-26T04:36:08Z",
+ "by": "the furnishing owner, from the outdoor lane",
  "items": {
   "outside": {
    "pct": 95,
    "why": "the ship laid over in her berth, breaches and cords",
    "from": "~/.argonia/state/wreck-dec24.md:7",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "rooms": {
    "pct": 90,
    "why": "the inside, whole",
    "from": "~/.argonia/state/wreck-dec24.md:8",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "furnishing": {
    "pct": 90,
-   "why": "counted with the inside",
-   "from": "~/.argonia/state/wreck-dec24.md:8",
-   "at": "2026-12-24T20:35:37Z"
+   "why": "stands: main 5d277b2008 changed the shore alone, no room",
+   "at": "2026-12-26T04:36:08Z",
+   "since": "2026-12-26T04:36:08Z"
   },
   "people": {
    "none": true,
    "why": "nobody lives there",
    "from": "newworld/places/shipwreck-33-m67/STATE.md:4",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "talk": {
    "none": true,
    "why": "nobody there speaks",
    "from": "newworld/places/shipwreck-33-m67/STATE.md:4",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "stock": {
    "pct": 100,
    "why": "stock.rules 0 breaks, stock reach 0 flagged, all five gives have their delivery, the white saltrice's row added",
    "from": "newworld/places/shipwreck-33-m67/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "at": "2026-12-25T13:18:44Z",
+   "since": "2026-12-25T13:18:44Z"
   },
   "quests": {
    "pct": 100,
    "why": "twelve spots, all reachable",
    "from": "~/.argonia/state/wreck-dec24.md:9",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "records": {
    "pct": 100,
    "why": "every promise passes; the record's prose agrees with quest 7 on the captain's facing and the one piece in the strongbox",
-   "at": "2026-12-25T16:14:11Z"
+   "at": "2026-12-25T16:14:11Z",
+   "since": "2026-12-25T16:14:11Z"
   },
   "law": {
    "none": true,
    "why": "nobody lives there",
    "from": "newworld/places/shipwreck-33-m67/STATE.md:4",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "build": {
    "pct": 100,
    "why": "checked and on main",
    "from": "~/.argonia/state/wreck-dec24.md:11",
-   "at": "2026-12-24T20:35:37Z"
+   "at": "2026-12-24T20:35:37Z",
+   "since": "2026-12-24T20:35:37Z"
   },
   "routines": {
    "none": true,
    "why": "nobody lives there",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "doors": {
    "pct": 100,
    "why": "its doors lead back to each other (counted on its rows)",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "life": {
    "pct": 100,
    "why": "the life check asks for no point sound here",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "lights": {
    "pct": 100,
    "why": "the lights check at 0 on 24 December",
-   "at": "2026-12-25T11:42:35Z"
+   "at": "2026-12-25T11:42:35Z",
+   "since": "2026-12-25T11:42:35Z"
   },
   "ground": {
    "pct": 100,
    "why": "no road and no ground change: a player swims from the island where her arrival stands; the bed fits as it is (design.md, Measured)",
    "from": "newworld/places/shipwreck-33-m67/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "at": "2026-12-25T13:18:44Z",
+   "since": "2026-12-25T13:18:44Z"
   },
   "dressing": {
-   "pct": 0,
-   "why": "0 of 1: the cord shore is .000 dressed and 74% blank as it stands; its deck is ten metres under water and is swum, not walked",
-   "at": "2026-12-26T00:56:08Z"
+   "pct": 100,
+   "why": "the outdoor lane's measure of 02:48Z: 1 of 1, the cord shore 16.6 % of a look dressed where .058 is asked; on main since 5d277b2008",
+   "at": "2026-12-26T04:36:08Z",
+   "since": "2026-12-26T04:36:08Z"
   }
  }
 }

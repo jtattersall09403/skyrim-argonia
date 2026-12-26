@@ -178,3 +178,15 @@ def test_a_loop_over_a_beam_is_held_and_one_with_no_beam_is_not(monkeypatch):
     # a run leaves out what it hung on a hook that did not stand in the end
     assert list(hung.let_down({"f": fish}, [dict(beam, pos=[0, 0, -40])])) == ["f"]
     assert hung.let_down({"f": fish}, [beam]) == {}
+
+
+def test_a_pots_frame_with_no_pot_is_found_and_its_pot_hung_where_the_frame_is_made_for_it(monkeypatch):
+    ours = next(f for f in hung.frames()[POT] if f.get("built"))
+    monkeypatch.setattr(hung, "_middle", lambda b: (3.0, 2.0, 1.0) if b == POT else (0.0, 5.0, 0.0))
+    for turn in (0.0, 4.71239, 2.0):
+        frame = dict(id="f", base=ours["base"], pos=[100.0, 50.0, 10.0], rot=[0.0, 0.0, turn])
+        assert hung.empty([frame]) == [frame]
+        pot = hung.pot_of(frame, "R")[0]
+        assert hung.empty([frame, pot]) == []
+        bowl = hung._world([(3.0, 2.0, 1.0)], pot["pos"], -turn)[0]
+        assert hung.faults([pot, frame], [[bowl[0], bowl[1], bowl[2] - 10]]) == []
