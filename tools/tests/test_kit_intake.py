@@ -602,6 +602,13 @@ def test_a_torchbugs_landing_holds_no_ground(monkeypatch):
     assert not got(check.B.LANDING_MARKER) and got("Skyrim.esm:000034") == {"n": {3: "marker x/landing/1 at [0, 0]"}}
 
 
+def test_a_kit_row_taken_again_keeps_its_keepers_key_and_its_glass_glow_by_night():
+    from tools.places.kit_intake import taken_again
+    there = [{"id": "g", "base": "B", "kit": {}, "key": {"name": "Store Key"}, "emittance": "E"}, {"id": "h", "base": "B", "kit": {}, "emittance": "E"}]
+    rows, _, _ = taken_again(there, [{"id": "g", "base": "B", "kit": {}}, {"id": "h", "base": "C", "kit": {}}])
+    assert rows[0]["key"]["name"] == "Store Key" and rows[0]["emittance"] == "E" and "emittance" not in rows[1]
+
+
 def test_a_rooms_furnishing_stays_when_its_shell_is_taken_again():
     from tools.places import kit_intake as K
     there = [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 0]}, {"id": "w2", "kit": {"room": "R"}}, {"id": "LAY1", "layout": "R"}]

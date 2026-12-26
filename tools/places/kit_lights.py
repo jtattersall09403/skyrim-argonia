@@ -94,7 +94,7 @@ STREET = {"base": "Skyrim.esm:0B735D", "emittance": "Skyrim.esm:08282B"}   # SLi
 
 WINDOW = "quarry"          # the picture a kit's house windows wear (--window)
 # namespace -> (its lanterns' glass or None, its windows' glass): what glows by night in each kit, by its texture's or its shape's name
-NIGHT = {"gideon": (GLASS, WINDOW), "tsonac": (None, "glow"), "thorn": (None, "paneglass")}
+NIGHT = {"gideon": (GLASS, WINDOW), "tsonac": (None, "glow"), "thorn": (None, "paneglass"), "thornmoth": (None, "openings")}
 EVER = "ARGYsa"                   # Ysan's lamps wear Tsonac's glass and burn at every hour
 INSIDE = "Skyrim.esm:05ED99"   # FXLightRegionInvertWindowSolitude: nothing by day, full by night
 

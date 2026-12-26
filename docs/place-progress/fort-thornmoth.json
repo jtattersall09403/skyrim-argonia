@@ -1,7 +1,7 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T00:19:47Z",
- "by": "the outdoor dressing owner",
+ "at": "2026-12-26T01:58:36Z",
+ "by": "fort drafter",
  "items": {
   "furnishing": {
    "pct": 90,
@@ -41,8 +41,8 @@
   },
   "outside": {
    "pct": 100,
-   "why": "84 of 84 outdoor pieces have no open fault, in the kit's work: the 8 broad solids by the walked check, and the reader's 10 by ray and crossing tests on the built fort (0 slits, 0 roofs through roofs, 0 bowl or root crossings). Not taken into the place yet: that is the next step, and the place on main still shows them",
-   "at": "2026-12-26T00:01:17Z"
+   "why": "84 of 84 pieces cured; in the copy the ground, plants, chimneys, windows, doors and fires are level with them; left: walked check, joined models, the lane check, landing (26 Dec 02:00Z)",
+   "at": "2026-12-26T01:58:36Z"
   },
   "rooms": {
    "pct": 90,
@@ -86,8 +86,8 @@
   },
   "dressing": {
    "pct": 20,
-   "why": "1 of 5 spaces at Skyrim's figure as they stand; 4 of the 5 are dressed in a run not written yet, the yard is run again",
-   "at": "2026-12-26T00:19:47Z"
+   "why": "0 of 5 outdoor spaces placed yet (list written: yard, toll, jetty, west gate, wall walk); placed by code once the cured buildings have landed",
+   "at": "2026-12-26T01:58:36Z"
   }
  }
 }

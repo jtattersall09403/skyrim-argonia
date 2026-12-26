@@ -450,14 +450,15 @@ def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], l
 
 def taken_again(there: list[dict], new: list[dict]) -> tuple[list[dict], list[dict], int]:
     """A kit's rows taken in over a place that has them already: every row of ours stays, a kit row keeps its door's pair,
-    and one a hand of ours moved stays where the hand put it. (rows, the moved ones, kit rows the kit took out)."""
+    the key its keeper carries and the hour its glass glows by, and one a hand of ours moved stays where the hand put it.
+    (rows, the moved ones, kit rows the kit took out)."""
     old, ids = {r["id"]: r for r in there}, {r["id"] for r in new}
     moved = [r for r in there if (r.get("kit") or {}).get("pose") and not untouched(r) and r["id"] in ids]
     hand = {r["id"] for r in moved}
     ours = [r for r in there if not r.get("kit") and r["id"] not in ids]
     gone = sum(bool(r.get("kit")) and r["id"] not in ids for r in there)
-    out = [old[r["id"]] if r["id"] in hand else {**r, **({"door": old[r["id"]]["door"]} if (old.get(r["id"]) or {}).get("door") else {})}
-           for r in new]
+    stays = lambda r, was: {k: was[k] for k in ("door", "key", *(("emittance",) if was.get("base") == r.get("base") else ())) if was.get(k)}   # noqa: E731
+    out = [old[r["id"]] if r["id"] in hand else {**r, **stays(r, old.get(r["id"]) or {})} for r in new]
     return ours + out, moved, gone
 
 
