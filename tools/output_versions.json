@@ -41,7 +41,7 @@
   "version": 1,
   "why": "1: a place's outside walking mesh is kept by this version from 2026-12-25, never by the code that ran (Thorn's and the mine's made again to the same mesh, 454 s and 466 s). `made_by` is the code that makes it; when it moves, `python3 -m tools.places.meshcode bump|same \"<why>\"`",
   "code": [],
-  "same": "tools/places/started.py, which only notes which functions ran, joined the files that shape nothing (codekey.RUN_ONLY)",
+  "same": "kept_answer passes over a kept file another build let go; the relief reader refuses a stale read, never another height: no mesh changes",
   "made_by": {
    "tools/navmesh/ArgoniaNav/*.cs*": "30724c8bf56d",
    "tools/navmesh/__main__.py": "a9afd6189c35",
@@ -69,7 +69,7 @@
    "tools/newart/still.py": "bd9d9b15bd77",
    "tools/newworld/codekey.py": "1763aa043673",
    "tools/newworld/world/land.py": "17620f542ac7",
-   "tools/newworld/world/relief_read.py": "295c203badff",
+   "tools/newworld/world/relief_read.py": "1b0d6176ccb3",
    "tools/newworld/world/units.py": "59671d8ec3fc",
    "tools/places/assets/dds.py": "d19ad3986a35",
    "tools/places/assets/nifglb.py": "110c95c7c9b4",
