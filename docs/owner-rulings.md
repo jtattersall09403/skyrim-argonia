@@ -2575,3 +2575,7 @@ On the update's build reading its own old copy of places' ground and reporting t
 "Hills layer rerunning needs to be narrowed. Don't need to rerun whole hills stage if only a few places have been changed; don't need to rerun it even on those places if the changes aren't hill-affecting." The hills stage re-lays only the cells round a place or road whose hill-shaping inputs changed.
 
 On a brief that had an agent measure how Skyrim's towns give street cells their location, to cure Thorn's doors: "don't do this, find how we have done it elsewhere, e.g Helstrom." Where another place of ours already does the thing right, the cure copies that place; Skyrim is measured only where we have no working case of our own.
+
+## 2026-12-26: unattended means decide; the road cuts near places are approved by the lead for him (chat)
+
+On the call put to him (approve the ground cut under roads near 15 places, or put it back): "Argh stop putting questions to me, you are running unattended, decide for me. Whatever will result in least hassle/work to leave us in a state that all important checks pass and the game does what I want". Decided A: the road cuts stay (the roads lie on the ground; the other choice brings back 110 buried or hanging road stones and 261 badly seated); the few things left on moved ground beside a road are set back on it. The rows of `newworld/sources/ground_ordered.jsonl` were written by the lead on these words.
