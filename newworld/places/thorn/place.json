@@ -6,7 +6,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/thorn-exterior",
-  "commit": "0331d3be",
+  "commit": "2da671fb",
   "rooms": {
    "branch": "build/thorn-interior",
    "commit": "c79cb0e0",
@@ -525,12 +525,7 @@
     ],
     "why": "the kit's bunk of two tiers: its lower berth is slept in"
    }
-  ],
-  "provisional": {
-   "commit": "0331d3beec24c84de4fb35498fe38100f19f56c1",
-   "reading": "unread",
-   "says": "7 owed: in no picture: Canal04Return1.1; in no picture: Canal04Return1.3; in no picture: Canal14.0; in no picture: Canal25Return2.0; in no picture: ResinShopReturn1.0; in no picture: WestForge.0; in no picture: streets"
-  }
+  ]
  },
  "ground": {
   "sha": "774b769a7ccd151776783006ff680f7d98b5376856c665b36d4cd2008029042f"
