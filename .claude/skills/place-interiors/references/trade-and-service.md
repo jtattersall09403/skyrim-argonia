@@ -16,7 +16,7 @@ its heat. A sick house: beds in a row, the healer's table, what is kept from the
 **What is on show.** First list every top and shelf goods could stand on, those built into the room with the rest: a
 kit's shell is one mesh, so its counter, pigeonholes and wall shelves are found from its real triangles, whatever the kit's
 records say of them. Each is then filled from the trader's own list (`place-stock`, Goods on show), in the trader's culture:
-an Argonian smith shows Argonian arms. The counter is set out for the buyer and the shelves behind it are stocked. A sign or a banner only where it was made for this
+an Argonian smith shows Argonian arms. The seller's list has a counter or a table with a goods row `for sale` on it; it is set out for the buyer and the shelves behind it are stocked. A sign or a banner only where it was made for this
 trade (`place-signs`).
 
 **Measure from.** Census kinds `shop or trader` (23 rooms), `inn or tavern` (27), `smithy` (8), `apothecary or
