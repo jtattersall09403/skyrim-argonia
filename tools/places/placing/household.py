@@ -115,6 +115,12 @@ def holds(when: dict, f: dict) -> bool:
 FLAME = re.compile(r"\bthe kit's\b.*\bfire\b", re.S)       # what a hand of ours lit in the kit's own hearth or basket
 
 
+def by_hand(rid: str) -> bool:
+    """An id in the form of a run's that no run could have made (a run's is a hash: `layout.ref_id`): someone set the thing by hand, a shrine's altar, a promised chest."""
+    i = rid.split(".")[-1]
+    return i.startswith("LAY") and not re.fullmatch(r"LAY[0-9A-F]{10}PLACEL?", i)
+
+
 def stand_ins(place: str, room: str, rows=None, law=None) -> list:
     """What stands in the room for want of a furnisher: a bedroll put at a kit's spot when the place was taken in, and
     what a hand of ours laid (LAY) or stood there in the look (LOOK) before the room was furnished. The kit's own pieces, the flames lit in them, what a promise

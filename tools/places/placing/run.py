@@ -508,11 +508,13 @@ def _rows(place: str, room: str, session) -> list:
 
 
 def _old(place: str, room: str, session, ids: set, owner: str, replaces=()) -> list:
-    """The rows an earlier run of this layout left in the room, and the rows the layout says it replaces."""
+    """The rows an earlier run of this layout left in the room, and the rows the layout says it replaces. What a hand set there stands, whatever its row says:
+    the things are laid round it."""
+    from . import household
     gone = set(replaces) | {str(r).split(".")[-1] for r in replaces}
     return [r for r in _rows(place, room, session) if (
         r["id"].split(".")[-1] in ids or r["id"] in gone or r["id"].split(".")[-1] in gone
-        or r.get("layout") == owner)]
+        or r.get("layout") == owner and not household.by_hand(r["id"]))]
 
 
 def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -> list:

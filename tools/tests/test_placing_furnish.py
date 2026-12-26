@@ -747,3 +747,11 @@ def test_a_road_through_open_country_is_left_out_of_the_goods_a_city_is_counted_
     from tools.places.placing import street_life
     got = street_life.country("gideon")
     assert "east 1" in got and "quayside 5" not in got and street_life.country("no such place") == set()
+
+
+def test_what_a_hand_set_in_a_room_is_never_taken_by_its_next_placing(monkeypatch):
+    """Dibellaseum's altar and shrine carried the room's own `layout`, were in no list, and went at its next placing."""
+    from tools.places.placing import run
+    rows = [dict(id=i, layout="Temple") for i in ("LAYD1BE11A5HR1NEPLACE", "town.LAY0302AC0879PLACE", "LAY0302AC0879PLACEL")]
+    monkeypatch.setattr(run, "_rows", lambda *_a: rows)
+    assert [r["id"] for r in run._old("town", "Temple", None, set(), "Temple")] == ["town.LAY0302AC0879PLACE", "LAY0302AC0879PLACEL"]
