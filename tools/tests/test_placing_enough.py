@@ -81,6 +81,16 @@ def test_a_room_that_stands_at_the_figure_is_placed_again_from_the_list_it_was_p
     assert enough.of("town", tmp_path, ["Dyer"], tmp_path) == {}
 
 
+def test_a_list_in_words_the_kit_has_not_is_refused_before_it_is_placed(tmp_path, monkeypatch):
+    """Riana's house, at the figure, was written again with ten of its things left out, since the kit it was placed from had none of Thorn's words."""
+    monkeypatch.setattr(enough, "table", lambda _src: {"rug": {}})
+    for n, piece in (("Riana", "reed stool"), ("Dyer", "rug")):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "furnish.json").write_text(json.dumps({"things": [{"id": "a", "piece": piece, "role": "seat"}, {"id": "b", "role": "goods"}, {"id": "c", "piece": "new", "made": "a loom"}]}))
+    got = enough.unknown(tmp_path, ["Riana", "Dyer"])
+    assert list(got) == ["Riana"] and "reed stool" in got["Riana"][0]
+
+
 def test_why_a_room_is_under_is_read_from_its_last_run(tmp_path):
     out = tmp_path / "town" / "Hut"
     out.mkdir(parents=True)

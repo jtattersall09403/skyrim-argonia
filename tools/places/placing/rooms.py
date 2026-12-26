@@ -355,9 +355,9 @@ def main(argv: list) -> int:
     thin = {}
     if not draft:           # a list that cannot fill its room is its author's to add to now, not after a run has shown it
         ask = [n for n in todo if not enough.at_mark(base / n)]
-        thin = carried.unready(place, {n: d for n, d in carried.lists(place, src).items() if n in ask}) if theirs else enough.of(place, src, ask)
+        thin = carried.unready(place, {n: d for n, d in carried.lists(place, src).items() if n in ask}) if theirs else {**enough.of(place, src, ask), **enough.unknown(src, todo)}
         for n, w in thin.items():
-            print(f"{n}: not placed, its list is not enough\n" + "\n".join(f"  {q}" for q in w), flush=True)
+            print(f"{n}: not placed, its list is to be mended first\n" + "\n".join(f"  {q}" for q in w), flush=True)
         todo = [n for n in todo if n not in thin]
         if not theirs:
             made_for(src, todo)

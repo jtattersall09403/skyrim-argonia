@@ -194,6 +194,18 @@ def at_mark(out: Path) -> bool:
     return bool(got.get("much") and got.get("like")) and not short(got["much"], got["like"])
 
 
+def unknown(src: Path, names: list) -> dict:
+    """{room: what is wrong} of the lists that ask for pieces by words the kit's table and ours have not: such a piece would be left out in silence and the room
+    written emptier than it stood (Thorn's rooms placed with Gideon's table lost their beds so)."""
+    pieces, out = table(src), {}
+    for n in names:
+        rows = json.loads((src / n / "furnish.json").read_text())["things"]
+        lost = sorted({str(r.get("piece")) for r in rows if r.get("role") != "goods" and not r.get("made") and r.get("piece") not in pieces})
+        if lost:
+            out[n] = [f"no piece is called: {', '.join(lost)}: say a word there is (`check-words`), or give the lists in the kit whose words they are (--from)"]
+    return out
+
+
 def of(place: str, src: Path, names: list, base: Path | None = None) -> dict:
     """{room: what its list is short of} for those that are."""
     pieces, out, stands = table(src), {}, _read(place)
