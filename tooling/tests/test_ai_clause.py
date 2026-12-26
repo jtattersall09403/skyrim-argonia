@@ -1,7 +1,6 @@
 """Every dependency row carries dated evidence of its AI clause, and no row its author forbids for AI use is used."""
-import json
 
-from tooling.ai_clause import DEPS, check_rows, hits
+from tooling.ai_clause import check_rows, hits
 
 GOOD = {"id": "m", "ai_clause": "none found (page read 2026-11-29)",
         "ai_clause_evidence": {"read": "2026-11-29", "method": "Nexus API v1", "quote": "none found"}}
