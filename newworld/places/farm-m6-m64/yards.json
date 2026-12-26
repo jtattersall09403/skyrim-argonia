@@ -1,0 +1,223 @@
+{
+ "about": "Urvyn Farm's open ground, in the form of docs/design/spaces-for-dressing.md: no kit built this farm, so no builder's list names it",
+ "spaces": [
+  {
+   "id": "mill-yard",
+   "name": "The yard before the mill and the house",
+   "use": "yard",
+   "for": "saltrice carried from the paddies to the mill, and the household's own door",
+   "outline": [
+    [
+     -75215.0,
+     159040
+    ],
+    [
+     -74235.0,
+     159040
+    ],
+    [
+     -74235.0,
+     159670
+    ],
+    [
+     -74795.0,
+     159705.0
+    ],
+    [
+     -75215.0,
+     159460
+    ]
+   ],
+   "ground": 378.0,
+   "ways": [
+    {
+     "line": [
+      [
+       -74431.0,
+       159705.0,
+       378.0
+      ],
+      [
+       -74620,
+       159320,
+       378.0
+      ],
+      [
+       -74690,
+       159040,
+       378.0
+      ]
+     ],
+     "wide": 1.5,
+     "for": "people"
+    },
+    {
+     "line": [
+      [
+       -75180,
+       159250,
+       378.0
+      ],
+      [
+       -74620,
+       159320,
+       378.0
+      ],
+      [
+       -74270,
+       159250,
+       378.0
+      ]
+     ],
+     "wide": 1.5,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -74690,
+      159040,
+      378.0
+     ],
+     "from": "the shed yard"
+    },
+    {
+     "at": [
+      -74270,
+      159250,
+      378.0
+     ],
+     "from": "the lane"
+    }
+   ]
+  },
+  {
+   "id": "shed-yard",
+   "name": "The yard before the cart shed",
+   "use": "yard",
+   "for": "the cart is loaded here and the beast is watered",
+   "outline": [
+    [
+     -75320,
+     158515.0
+    ],
+    [
+     -74410,
+     158515.0
+    ],
+    [
+     -74235.0,
+     159005.0
+    ],
+    [
+     -75320,
+     159005.0
+    ]
+   ],
+   "ground": 336.0,
+   "ways": [
+    {
+     "line": [
+      [
+       -75285.0,
+       158865.0,
+       336.0
+      ],
+      [
+       -74760,
+       158795.0,
+       336.0
+      ],
+      [
+       -74270,
+       158900,
+       336.0
+      ]
+     ],
+     "wide": 1.5,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -74270,
+      158900,
+      336.0
+     ],
+     "from": "the lane"
+    },
+    {
+     "at": [
+      -74690,
+      158970,
+      336.0
+     ],
+     "from": "the mill yard"
+    }
+   ]
+  },
+  {
+   "id": "house-lane",
+   "name": "The lane between the two houses",
+   "use": "street",
+   "for": "both households cross here",
+   "outline": [
+    [
+     -74200,
+     158375.0
+    ],
+    [
+     -73885.0,
+     158480
+    ],
+    [
+     -73885.0,
+     159740
+    ],
+    [
+     -74200,
+     159740
+    ]
+   ],
+   "ground": 392.0,
+   "ways": [
+    {
+     "line": [
+      [
+       -74039.0,
+       158445.0,
+       392.0
+      ],
+      [
+       -74039.0,
+       159705.0,
+       392.0
+      ]
+     ],
+     "wide": 1.5,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -74039.0,
+      158445.0,
+      392.0
+     ],
+     "from": "the farm track"
+    },
+    {
+     "at": [
+      -74165.0,
+      159250,
+      392.0
+     ],
+     "from": "the mill yard"
+    }
+   ]
+  }
+ ]
+}

@@ -69,7 +69,12 @@
    "spinning wheel": "King of the Murkmire.esp:1AD5D2",
    "store basket": "King of the Murkmire.esp:08EADC",
    "wide basket": "King of the Murkmire.esp:08EADD",
-   "tall jar": "ArgonianLakeHouse.esl:000004",
+   "tall jar": [
+    "ware:OilJar",
+    "ArgonianLakeHouse.esl:000004",
+    "ware:OilJarDark",
+    "ware:OilJarBanded"
+   ],
    "jug": "_ResourcePack.esl:000118",
    "store jar": [
     "ware:ClayJar",
@@ -187,6 +192,69 @@
     "ArgoniaOwn.esp:0E0506",
     "ArgoniaOwn.esp:0E050B"
    ],
+   "foot": [
+    [
+     "Skyrim.esm:0B73B8",
+     0.45,
+     0.85
+    ],
+    [
+     "Skyrim.esm:0B73BC",
+     0.6,
+     1.0
+    ],
+    [
+     "Skyrim.esm:0B73BE",
+     0.5,
+     0.9
+    ],
+    [
+     "King of the Murkmire.esp:03A57A",
+     0.54,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:03A57D",
+     0.55,
+     0.95
+    ]
+   ],
+   "trees": [
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.56,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.6,
+     0.7
+    ],
+    [
+     "King of the Murkmire.esp:7FD0F4",
+     0.32,
+     0.5
+    ],
+    [
+     "King of the Murkmire.esp:0EB91B",
+     0.39,
+     0.42
+    ]
+   ]
+  }
+ },
+ "saltrice port": {
+  "takes": [
+   "imperial street"
+  ]
+ },
+ "fen hamlet": {
+  "takes": [
+   "imperial street"
+  ],
+  "growth": {
+   "about": "a hamlet in the fen: the same held plants at the foot of what stands there, and no climbers, for its walls are hide, reed and timber that people mend",
+   "climbers": [],
    "foot": [
     [
      "Skyrim.esm:0B73B8",

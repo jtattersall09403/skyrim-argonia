@@ -145,3 +145,22 @@ def test_every_palettes_plant_is_one_somebody_looked_at_and_measured():
         for k in ("foot", "trees"):
             for base, lo, hi in (p.get("growth") or {}).get(k) or [] if isinstance(p, dict) else []:
                 assert base in known and lo < hi, (name, base)
+
+
+def bank(kind=1, taken=None, doors=(), each=8.0):
+    g = NS(lo=np.array([0.0, 0.0]), cell=.1, kind=np.full((120, 120), kind, np.uint8), z=np.zeros((120, 120)))
+    inside = np.zeros((120, 120), bool)
+    inside[10:110, 10:110] = True
+    base = next(iter(growth.sizes()))
+    return growth._bank(each, [[base, .5, .8]], "seed", g, g.kind == 1, np.zeros((120, 120), bool) if taken is None else taken, np.array(doors, float).reshape(-1, 2), inside)
+
+
+def test_a_shore_grows_in_groups_round_its_edge_and_leaves_its_middle():
+    got = np.array([p["at"][:2] for p in bank()])
+    assert len(got) > 16 and all(p["kit"]["in"] == "earth" for p in bank())
+    assert (np.abs(got - 6.0).max(1) > 1.0).all()                      # the middle, more than the edge's reach in, stays open
+    assert all(np.linalg.norm(p["at"][:2] - np.array([1.0, 6.0])) > growth.DOOR for p in bank(doors=[[1.0, 6.0]]))
+
+
+def test_a_shore_group_takes_only_open_earth():
+    assert bank(kind=2) == [] and bank(kind=3) == [] and bank(taken=np.ones((120, 120), bool)) == [] and bank(each=0) == []

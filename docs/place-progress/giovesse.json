@@ -1,7 +1,7 @@
 {
  "place": "giovesse",
- "at": "2026-12-25T22:50:13Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T00:19:46Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
    "pct": 90,
@@ -17,80 +17,77 @@
   "people": {
    "pct": 100,
    "why": "three people, whole",
-   "from": "~/.argonia/state/people-dec24.md:56",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "talk": {
    "pct": 100,
    "why": "written and checked",
-   "from": "~/.argonia/state/people-dec24.md:20",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "stock": {
    "pct": 100,
    "why": "nothing owed; it has no trader",
-   "from": "~/.argonia/state/people-dec24.md:20",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "quests": {
    "pct": 100,
    "why": "the keykeeper and both shades placed",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "ground": {
    "pct": 100,
    "why": "the kit\u2019s ground settled, the road in measured",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "records": {
    "pct": 100,
    "why": "every promise passes",
-   "from": "newworld/places/giovesse/STATE.md:35",
-   "at": "2026-12-23T12:00:00Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "build": {
-   "pct": 100,
-   "why": "walking mesh and built checks green: streets, parity, footing and people on build 13, the other 23 on build 12",
-   "from": "~/.argonia/jobs/pd25-chk3.log",
-   "at": "2026-12-25T19:41:24Z"
+   "pct": 93,
+   "why": "25 of 27 built checks: two bank plants on the Castle Road, and the walking mesh's north edge to join to the world's again",
+   "at": "2026-12-26T00:12:25Z"
   },
   "law": {
    "none": true,
    "why": "native law, but nobody keeps it: three poor households and no guard, so no sentence (place-law)",
-   "from": "newworld/story/data/db/place_law.jsonl:55",
-   "at": "2026-12-25T03:24:49Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 11 idle markers where Skyrim's measure is 5; life check 0 faults",
-   "from": "newworld/places/giovesse/people.jsonl:1",
-   "at": "2026-12-25T14:35:21Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "doors": {
    "pct": 100,
-   "why": "9 of 9 doors: Tavia's cell has its leaf; the whole place check has no door finding",
-   "from": "newworld/places/giovesse/spaces/Gaol/refs.jsonl:1",
-   "at": "2026-12-25T22:50:13Z"
+   "why": "nine doors of nine have their leaf and their way",
+   "at": "2026-12-26T00:12:25Z"
   },
   "life": {
    "pct": 100,
    "why": "3 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-25T14:35:21Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "lights": {
    "pct": 100,
    "why": "8 fittings, each lit and with its light (fittings)",
-   "at": "2026-12-25T13:06:41Z"
+   "at": "2026-12-25T23:36:50Z"
   },
   "outside": {
    "pct": 90,
    "why": "one no-brief look over its outside on 25 December; what it found broken is cured and looked at again (food off the nets, the brazier clear of reeds, the crates beside the hatch stacked clear of the root, the crate off the pier's edge)",
    "at": "2026-12-25T14:22:43Z"
+  },
+  "dressing": {
+   "pct": 100,
+   "why": "5 of 5 streets and spaces at Skyrim's figure; things that open are still short (.29 and .78 to 100 m2 where 1.39 and 1.74 are asked), its dressed run adds them",
+   "at": "2026-12-26T00:19:46Z"
   }
  }
 }

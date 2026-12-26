@@ -184,6 +184,8 @@ class Room:
             t["base"] = base
             if tip and not t.get("tip"):
                 t["tip"] = list(tip)
+        if t.get("put") and not t.get("base"):
+            raise SystemExit(f"layout: {tid}: no piece plays the role '{role}' in this palette: cast it")
         out = {k: v for k, v in t.items() if k in ("tip",) or k not in OWN}
         out["id"] = tid
         out.pop("one_of", None)

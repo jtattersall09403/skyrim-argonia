@@ -339,12 +339,39 @@ def grounds(place: str) -> dict:
                 line = np.asarray(road["line"], float)
                 mid = g.centroid
                 out[row["space"]] = ("street", world(g), float(line[np.argmin(np.linalg.norm(line[:, :2] - [mid.x, mid.y], axis=1)), 2] + p0[2]))
-        return {k: v for k, v in out.items() if mine.intersects(v[1])}
+        out = on_own(out, mine, _beside(place))
+    named = {}
     for s in drafted_spaces(place):
-        if len(s.get("outline") or []) > 2:
+        if len(s.get("outline") or []) > 2 and s.get("use") != "water":        # nobody walks on water, and nothing is set down on it
             g = sh.Polygon(np.asarray(s["outline"], float)[:, :2] / UNITS).buffer(0)
-            out[s["id"]] = ("street" if s.get("use") in ("street", "gate") else "space", g, float(s["ground"]) / UNITS)
-    return out
+            named[s["id"]] = ("street" if s.get("use") in ("street", "gate") else "space", g, float(s["ground"]) / UNITS)
+    return with_named(out, on_own(named, _own_ground(place), _beside(place)))
+
+
+def with_named(surveyed: dict, named: dict) -> dict:
+    """The survey's grounds, and each its builder names that the survey has not: under half of it in theirs."""
+    import shapely as sh
+    held = sh.union_all([g for _k, g, _z in surveyed.values()])
+    return {**surveyed, **{k: v for k, v in named.items() if v[1].intersection(held).area < v[1].area / 2}}
+
+
+def on_own(spaces: dict, mine, others=()) -> dict:
+    """One survey or one builder's list may name several places' grounds: this place's are those on its own built ground and
+    not more on another's; all of them where no kit built it."""
+    return spaces if mine.is_empty else {k: v for k, v in spaces.items() if (a := mine.intersection(v[1]).area) > 0
+                                         and all(o.intersection(v[1]).area <= a for o in others)}
+
+
+def _beside(place: str) -> list:
+    """The built grounds of the other places taken from the same commit of the kit."""
+    home = Path(__file__).resolve().parents[3] / "newworld/places"
+
+    def of(d):
+        k = json.loads((d / "place.json").read_text()).get("kit") or {}
+        return k.get("branch"), k.get("namespace")
+    me = of(home / place)
+    return [_own_ground(d.name) for d in sorted(home.iterdir()) if me[0] and d.name != place and (d / "place.json").exists()
+            and (d / "spaces/exterior/refs.jsonl").exists() and of(d) == me]
 
 
 PAVED = 2.0        # metres of pavement judged with a street's cartway, each side
@@ -355,35 +382,14 @@ def _own_ground(place: str):
     import shapely as sh
     f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces/exterior/refs.jsonl"
     q = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
-    return sh.union_all(sh.points([[r["pos"][0] / UNITS, r["pos"][1] / UNITS] for r in q if r.get("kit")]).tolist()).buffer(4.0)
+    at = [[r["pos"][0] / UNITS, r["pos"][1] / UNITS] for r in q if r.get("kit")]
+    return sh.union_all(sh.points(at).tolist()).buffer(4.0) if at else sh.Polygon()
 
 
 def drafted_spaces(place: str) -> list:
-    """The spaces the place's builder names, read from the kit's repository at the branch the place was taken from."""
-    import subprocess
-
-    from tools.places.kit_intake import KIT_REPO
-    d = Path(__file__).resolve().parents[3] / "newworld/places" / place
-    kit = json.loads((d / "place.json").read_text()).get("kit") or {}
-
-    def git(*a):
-        return subprocess.run(["git", "-C", str(KIT_REPO), *a], capture_output=True, text=True).stdout
-    refs = [json.loads(x)["pos"][:2] for x in (d / "spaces/exterior/refs.jsonl").read_text().splitlines() if '"kit"' in x]
-    heart = np.median(np.asarray(refs, float), axis=0)
-    best, near = [], 1e9
-    for at in (f"origin/{kit.get('branch')}", kit.get("commit")):
-        for f in git("ls-tree", "-r", "--name-only", str(at), "cities").splitlines():
-            if not f.endswith("draft/spaces.json"):
-                continue
-            got = json.loads(git("show", f"{at}:{f}"))
-            got = got["spaces"] if isinstance(got, dict) else got
-            pts = [q[:2] for s in got for q in s.get("outline") or []]
-            far = float(np.linalg.norm(np.median(np.asarray(pts, float), axis=0) - heart)) if pts else 1e9
-            if far < near:
-                best, near = got, far
-        if best:
-            break
-    return [s for s in best if near < 200 * UNITS]
+    """The spaces the place's builder names (drafted.named)."""
+    from . import drafted
+    return drafted.named(place)[0]
 
 
 GROWS = {"tree", "plant", "groundcover"}
@@ -440,6 +446,12 @@ def stood(place: str, area, ops=None) -> tuple[list, np.ndarray, np.ndarray, lis
         if loose and 0.08 < (hi - lo).max() < 4.5 and sh.contains_xy(near, at[0], at[1]):
             things.append(dict(name=re.sub(r"^ArgoniaKit\w+?_ARG[A-Z][a-z]{2}", "", name), mid=(lo + hi) / 2, size=hi - lo, id=r["id"], opens=kind == "container"))
         is_ = dresses(re.sub(r"^ArgoniaKit\w+?_ARG[A-Z][a-z]{2}", "", name), str(kind), (hi - lo).max(), bool(r.get("kit")) and kind not in ("tree", "plant"))
+        if r.get("kit") and not is_ and (split := outline.leaf_split(str(b.get("model"))))[1] is not None:      # moss joined into a wall or a figure
+            for n, q in enumerate(split):
+                if q is not None:
+                    walls.append(((q.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS).reshape(-1, 3, 3).astype("f"))
+                    mark.append(np.full(len(walls[-1]), n, np.int8))          # 1: plants and leaves
+            continue
         if is_ or (hi - lo).max() > 0.8:
             walls.append(w.reshape(-1, 3, 3).astype("f"))
             mark.append(np.full(len(walls[-1]), class_of(name, str(kind)) if is_ else 0, np.int8))

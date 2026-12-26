@@ -11,6 +11,8 @@ A set says how it stands and what it wants to be near (`stands` in sets.json), n
                "band": [low, high]    of a counter: how high over the floor the built top is (a shelf's boards)
                "height": how high its foot hangs on a wall}
 
+Outdoors a space with little wall round it (a pier, a garden, a creek's bank) has what would stand by a wall set down at its edge.
+
 `berth` is the bed's own place where the kit reserved one, `spot` the place it reserved for a thing of that `role`
 ([words]), each else a wall. `counter` is a top built into the room.
 
@@ -27,6 +29,8 @@ import numpy as np
 from .household import is_bed
 from .space import HEADWAY, WAY
 
+WALLED = 0.35        # an outdoor space with wall round less of its edge than this has goods set down at its edge as well
+EDGE = 1.5           # how near that edge they are wanted
 STEP = 0.15          # how far apart the places along a wall are scored
 GRID = 0.2           # and over a floor
 WIDE = 40.0          # a floor bigger than this (m2) is asked at wider steps, so that time does not grow with area
@@ -136,7 +140,7 @@ def _wants(space, ctx, t, like: dict) -> list:
         elif k in ctx.placed:
             lo, hi = ctx.placed[k].box()
             out.append((float(w), np.array([[(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]]])))
-        elif k in f:
+        elif f.get(k):          # one the space has none of draws nothing
             out.append((float(w), np.array(f[k])))
     return out
 
@@ -204,6 +208,22 @@ def _held(space, ctx, z, allow=()) -> np.ndarray:
 def mats_on(ctx, z) -> list:
     """The boxes of the mats that lie on a floor."""
     return [b for b in (p.box() for p in ctx.placed.values() if p.body.flat) if abs(b[0][2] - z) < 0.3]
+
+
+def walled(space) -> float:
+    """The share of an outdoor space's edge that has a wall behind it (1 for a room)."""
+    got = getattr(space, "_walled", None)
+    if got is None:
+        import shapely as sh
+        area = getattr(space.scene, "area", None)
+        if area is None or not getattr(space, "clear_of", None):
+            got = 1.0
+        else:
+            edge = area.boundary
+            runs = [sh.LineString([f.a, np.asarray(f.a) + np.asarray(f.tan) * f.length]).buffer(0.8) for f in space.survey.faces if not f.low]
+            got = edge.intersection(sh.union_all(runs)).length / edge.length if runs else 0.0
+        space._walled = got
+    return got
 
 
 def candidates(placer, t, ctx, dice: float) -> list:
@@ -351,7 +371,10 @@ def candidates(placer, t, ctx, dice: float) -> list:
                         o = open_before(space.fab_rays, np.column_stack((c, Z[n])), yaw, (w, d))
                         sold = 1.2 * np.clip((o[:, 0] - o[:, 1]) / 4, -1, 1) - 2.0 * (o[:, 0] < 2.0)
                     q = sold + pull[n] + 0.25 * np.clip(room[n] - half, 0, 1) + 0.15 * along + 0.03 * _dice(dice, c, yaw)
-                    if not t.body.flat:
+                    if s.get("edge"):           # set down where the space ends, by what stands there
+                        import shapely as sh
+                        q += np.clip((EDGE - sh.distance(space.scene.area.boundary, sh.points(c))) / EDGE, 0, 1)
+                    elif not t.body.flat:
                         q -= 0.6 * np.clip((ROUND - gap) / ROUND, 0, 1)
                     if unclothed is not None and len(unclothed):
                         on = (np.abs(unclothed[None] - c[:, None]) <= e).all(2).sum(1)
@@ -408,8 +431,15 @@ def places(placer, t, ctx):
                     q = placer._posed(t, [p.at[0] + d * np.cos(np.radians(a)), p.at[1] + d * np.sin(np.radians(a)), p.at[2]], p.yaw)
                     yield q, on, notes, allow
             t.takes = t.takes or [role]
-    rows = candidates(placer, t, ctx, number(seed, t.id))
-    for n, (score, how, where) in enumerate(rows):
+    dice = number(seed, t.id)
+    yield from _given(placer, t, ctx, s, candidates(placer, t, ctx, dice), given)
+    if s.get("as", "wall") in ("wall", "corner") and walled(placer.space) < WALLED:      # a yard in the open: at its edge, where no wall has room
+        edge = type(t)(t.id, dict(t.raw, stands={**s, "as": "free", "edge": True}), t.kind, body=t.body, users=t.users, takes=t.takes)
+        yield from _given(placer, t, ctx, s, candidates(placer, edge, ctx, dice), 0)
+
+
+def _given(placer, t, ctx, s: dict, rows: list, given: int):
+    for score, how, where in rows:
         if given >= (12 if s.get("as") == "counter" and t.optional else FEW if t.optional else MOST):
             return
         given += 1

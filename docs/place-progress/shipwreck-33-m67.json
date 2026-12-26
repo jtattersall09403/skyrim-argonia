@@ -1,7 +1,7 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-25T16:14:11Z",
- "by": "place-drafter-marshgate",
+ "at": "2026-12-26T00:56:08Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "outside": {
    "pct": 95,
@@ -92,6 +92,11 @@
    "why": "no road and no ground change: a player swims from the island where her arrival stands; the bed fits as it is (design.md, Measured)",
    "from": "newworld/places/shipwreck-33-m67/STATE.md",
    "at": "2026-12-25T13:18:44Z"
+  },
+  "dressing": {
+   "pct": 0,
+   "why": "0 of 1: the cord shore is .000 dressed and 74% blank as it stands; its deck is ten metres under water and is swum, not walked",
+   "at": "2026-12-26T00:56:08Z"
   }
  }
 }

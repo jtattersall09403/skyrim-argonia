@@ -1,5 +1,5 @@
 """What a street is, stretch by stretch, for whoever writes its rows: whose doors open on it and what they do, the zones it
-passes, where it is roofed and how long its walls run.
+passes, where it is roofed and how long its walls run. Of a place with no survey, the spaces its builder names (or its own yards.json).
 
     python -m tools.places.placing stretches <place> [--of 30]
 """
@@ -50,7 +50,19 @@ def of(place: str, long: float = 30.0) -> list:
     return out
 
 
+def named(draft: Path) -> list:
+    """Of a place with no survey: what its builder says each space is for, whose it is and how people come into it."""
+    from .drafted import Draft
+    city = Draft(draft)
+    return [f"{s['id']} ({s.get('use')}) {city.zone(s).area:.0f} m2, {s.get('name') or s['id']}: {s.get('for') or 'nothing said'}\n    whose: {s.get('holder') or 'nobody said'}; "
+            f"come in from: {', '.join(str(w.get('from')) for w in s.get('ways_in') or []) or 'not said'}" for s in city.spaces.values()]
+
+
 def main(argv: list) -> int:
+    from .streets import draft_of
+    if draft := draft_of(argv[0]):
+        print("\n".join(named(draft)))
+        return 0
     for r in of(argv[0], float(argv[argv.index("--of") + 1]) if "--of" in argv else 30.0):
         print(f"{r['space']} {r['between']} {r['area']} m2, cartway {r['wide']} m; passes {', '.join(r['passes']) or 'no zone'}\n    homes: {'; '.join(r['homes']) or 'none'}\n    built: {r['built']}")
     return 0

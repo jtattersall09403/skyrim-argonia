@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T00:59:46Z",
- "by": "furnishing",
+ "at": "2026-12-26T01:18:45Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
    "pct": 98,
@@ -92,9 +92,9 @@
    "at": "2026-12-25T22:36:25Z"
   },
   "dressing": {
-   "pct": 25,
-   "why": "26 of 104 streets, yards and open spaces at Skyrim's figure in the dressing under way, about half of the city placed",
-   "at": "2026-12-25T22:44:39Z"
+   "pct": 55,
+   "why": "56 of 101 streets and spaces at Skyrim's figure with the dressing placed tonight, not yet in the game's files; street 12.73 things to 100 m2 (Skyrim 7.64) and .97 that open (1.39), open spaces 31.26 (8.56) and 2.56 (1.74)",
+   "at": "2026-12-26T01:18:45Z"
   }
  }
 }

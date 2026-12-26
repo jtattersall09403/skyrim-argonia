@@ -22,3 +22,16 @@ def test_what_stands_is_counted_in_the_kits_own_metres_and_never_a_spaces_own_la
     at = [7000.0 + 70, -700.0 + 70, 0.0]
     rows = [dict(base="c", pos=at), dict(base="c", pos=at, layout="spice market"), dict(base="c", pos=[70.0, 70.0, 0.0]), dict(base="c", pos=at, removed=True)]
     assert G.stood(rows, sh.box(0, 0, 2, 2), [7000.0, -700.0, 0.0], "Spice market", cat) == 1
+
+
+def test_a_set_opens_by_the_pieces_of_its_roles_that_have_a_container():
+    s = {"anchor": {"role": "barrel"}, "parts": [{"role": "jar"}, {"role": "pail"}, {"role": "barrel", "chance": 0.5}]}
+    roles = {"barrel": "ware:OakBarrel", "jar": ["ware:StoreJar", "x:1"], "pail": "x:2"}
+    assert round(G.opens(s, roles, {"ware:OakBarrel", "ware:StoreJar"}), 3) == round(2.0 * G.STANDS, 3)
+
+
+def test_only_what_opens_is_counted_where_that_is_asked():
+    import shapely as sh
+    cat = {"c": {"edid": "BarrelA", "kind": "container"}, "s": {"edid": "BarrelB", "kind": "static"}}
+    rows = [dict(base=k, pos=[70.0, 70.0, 0.0]) for k in "css"]
+    assert G.stood(rows, sh.box(0, 0, 2, 2), [0.0, 0.0, 0.0], "yard", cat, True) == 1

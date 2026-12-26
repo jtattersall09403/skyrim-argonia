@@ -38,7 +38,7 @@
 "ArgoniaOwn.esp:0F3424":{"edid":"ArgoniaKitTeelfen_ARGTeelHands2","model":"Argonia/TeelFen/ARGTeelHands2.nif","bounds":[[-136,195,-25],[244,526,206]],"sig":"STAT","kit":"ARGTeelHands2","namespace":"teelfen"},
 "ArgoniaOwn.esp:0F3425":{"edid":"ArgoniaKitTeelfen_ARGTeelHands3","model":"Argonia/TeelFen/ARGTeelHands3.nif","bounds":[[-39,448,-25],[298,766,207]],"sig":"STAT","kit":"ARGTeelHands3","namespace":"teelfen"},
 "ArgoniaOwn.esp:0F3426":{"edid":"ArgoniaKitTeelfen_ARGTeelHands4","model":"Argonia/TeelFen/ARGTeelHands4.nif","bounds":[[-99,662,-24],[279,1032,198]],"sig":"STAT","kit":"ARGTeelHands4","namespace":"teelfen"},
-"ArgoniaOwn.esp:0F3427":{"edid":"ArgoniaKitTeelfen_ARGTeelHearth","model":"Argonia/TeelFen/ARGTeelHearth.nif","bounds":[[-51,-53,-8],[55,52,15]],"sig":"STAT","kit":"ARGTeelHearth","namespace":"teelfen"},
+"ArgoniaOwn.esp:0F3427":{"edid":"ArgoniaKitTeelfen_ARGTeelHearth","model":"Argonia/TeelFen/ARGTeelHearth.nif","bounds":[[-51,-53,-7],[55,52,15]],"sig":"STAT","kit":"ARGTeelHearth","namespace":"teelfen"},
 "ArgoniaOwn.esp:0F3428":{"edid":"ArgoniaKitTeelfen_ARGTeelHouse","model":"Argonia/TeelFen/ARGTeelHouse.nif","bounds":[[-316,-227,-27],[264,278,397]],"sig":"STAT","kit":"ARGTeelHouse","namespace":"teelfen"},
 "ArgoniaOwn.esp:0F3429":{"edid":"ArgoniaKitTeelfen_ARGTeelLast","model":"Argonia/TeelFen/ARGTeelLast.nif","bounds":[[-43,-57,-10],[64,56,87]],"sig":"STAT","kit":"ARGTeelLast","namespace":"teelfen"},
 "ArgoniaOwn.esp:0F342A":{"edid":"ArgoniaKitTeelfen_ARGTeelLastFaced","model":"Argonia/TeelFen/ARGTeelLastFaced.nif","bounds":[[-43,-57,-10],[64,56,87]],"sig":"STAT","kit":"ARGTeelLastFaced","namespace":"teelfen"},

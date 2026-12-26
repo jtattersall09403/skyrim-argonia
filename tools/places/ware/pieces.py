@@ -767,7 +767,7 @@ def oil_jar_banded(f):
     f.hit(0, 0, .46, .36, .36, .92)
 
 
-@piece("a broad clay jar for dry stores, a wooden lid on it", kind="store",
+@piece("a broad clay jar for dry stores, a wooden lid on it", kind="store", store=dict(sig="CONT", copy="Skyrim.esm:0BF144", name="Jar"),
        why="the held wide jars are polished pale stone and read as steel in stills")
 def store_jar(f):
     vessel(f, "fired", [(0, .150), (.02, .165), (.18, .232), (.34, .246), (.46, .206), (.51, .168), (.535, .178), (.55, .182), (.55, .160), (.50, .150)], 22)
@@ -775,7 +775,7 @@ def store_jar(f):
     f.hit(0, 0, .30, .40, .40, .60)
 
 
-@piece("a round-bellied dark jar, a clay dish turned over its mouth", kind="store", why="no two jars of a row are one shape")
+@piece("a round-bellied dark jar, a clay dish turned over its mouth", kind="store", store=dict(sig="CONT", copy="Skyrim.esm:0BF144", name="Jar"), why="no two jars of a row are one shape")
 def store_jar_dark(f):
     vessel(f, "smoked", [(0, .130), (.02, .142), (.14, .214), (.27, .238), (.38, .200), (.43, .150), (.45, .158), (.46, .160), (.46, .140), (.42, .134)], 22)
     vessel(f, "fired", [(.455, .172), (.462, .176), (.492, .110), (.505, .052), (.516, .050)], 18, soft=False)

@@ -88,5 +88,7 @@
 "ArgoniaOwn.esp:0F0056":{"edid":"ArgoniaKitTownware_WallCloth","model":"Argonia/Townware/WallCloth.nif","bounds":[[-28,-3,0],[28,4,78]],"sig":"STAT","kit":"WallCloth","namespace":"townware"},
 "ArgoniaOwn.esp:0F0057":{"edid":"ArgoniaKitTownware_WallClothPale","model":"Argonia/Townware/WallClothPale.nif","bounds":[[-28,-3,0],[28,4,78]],"sig":"STAT","kit":"WallClothPale","namespace":"townware"},
 "ArgoniaOwn.esp:0F0058":{"edid":"ArgoniaKitTownware_ReedPalletBlue","model":"Argonia/Townware/ReedPalletBlue.nif","bounds":[[-30,-71,-1],[30,71,66]],"sig":"FURN","kit":"ReedPalletBlue","namespace":"townware","copy":"Skyrim.esm:030091","name":"Bed"},
-"ArgoniaOwn.esp:0F0059":{"edid":"ArgoniaKitTownware_NeckScarf","model":"Argonia/Townware/NeckScarf.nif","bounds":[[-11,-10,-17],[10,12,5]],"sig":"STAT","kit":"NeckScarf","namespace":"townware"}
+"ArgoniaOwn.esp:0F0059":{"edid":"ArgoniaKitTownware_NeckScarf","model":"Argonia/Townware/NeckScarf.nif","bounds":[[-11,-10,-17],[10,12,5]],"sig":"STAT","kit":"NeckScarf","namespace":"townware"},
+"ArgoniaOwn.esp:0F005A":{"edid":"ArgoniaKitTownware_StoreJarStore","model":"Argonia/Townware/StoreJar.nif","bounds":[[-18,-18,0],[18,18,44]],"sig":"CONT","kit":"StoreJarStore","namespace":"townware","copy":"Skyrim.esm:0BF144","name":"Jar"},
+"ArgoniaOwn.esp:0F005B":{"edid":"ArgoniaKitTownware_StoreJarDarkStore","model":"Argonia/Townware/StoreJarDark.nif","bounds":[[-17,-17,0],[17,17,37]],"sig":"CONT","kit":"StoreJarDarkStore","namespace":"townware","copy":"Skyrim.esm:0BF144","name":"Jar"}
 }

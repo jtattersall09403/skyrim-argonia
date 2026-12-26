@@ -1,7 +1,7 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T00:01:17Z",
- "by": "fort drafter",
+ "at": "2026-12-26T00:19:47Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "furnishing": {
    "pct": 90,
@@ -83,6 +83,11 @@
    "pct": 100,
    "why": "every fire and lamp glows; 21 of 23 outdoor fittings are matched to a light and the jetty's lamp post carries its light at its head; the last, a wall lamp 435 units from the next, is left without one on purpose; each room has 8 to 11 lights; the light rules find 0",
    "at": "2026-12-25T18:44:38Z"
+  },
+  "dressing": {
+   "pct": 20,
+   "why": "1 of 5 spaces at Skyrim's figure as they stand; 4 of the 5 are dressed in a run not written yet, the yard is run again",
+   "at": "2026-12-26T00:19:47Z"
   }
  }
 }

@@ -265,7 +265,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     rounds, proofs, walking = 0, {}, dict(status="not run", why="no proof asked")
     use = Use(sc, meas, by_raw, rid, layout)
     res = None
-    walked, judged = vars(sp).setdefault("walked", {}), vars(sp).setdefault("judged", {})        # a room laid a second time, a few things of it other, is proved again only there
+    walks, judged = vars(sp).setdefault("walks_proved", {}), vars(sp).setdefault("judged", {})        # a room laid a second time, a few things of it other, is proved again only there
     while True:
         res = solver.solve(sp, [t for t in raws if not t.get("laid")], bodies, banned=banned, use=use, again=res)
         lay_on(res, [t for t in raws if t.get("laid")], bodies, banned)
@@ -295,6 +295,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                 meas[c] = bodies_of([by_raw[c]], {})[1][c]
                 refs[c] = layout.ref_of(by_raw[c], {"position": [*got[1], 0.0]}, meas[c], sc.origin)
         if not proof or not refs:
+            if proof and out_:          # its builder's own pieces and nothing more: they stand in the ways as he left them
+                walking = dict(status="nothing of ours stands in a way", own=[])
             break
         ops = _ops(place, room, owner, rid, refs, by_raw, old, set(), layout, _filed, lay)
         proofs = {} if out_ else validate.judge(place, room, session, ops, {rid[t] for t in refs}, judged)
@@ -305,9 +307,9 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                 proofs.update({rid[tid]: kept}) if kept else proofs.pop(rid[tid])
         taken = {x for i, t in res["compiled"].items() for x in t.takes if i in by and by[i]["pose"] is not None and "slot" not in dict(by[i]["notes"])}
         floor = repr((sorted(taken), lay.get("narrow") or (), sorted((u.id, *np.round(u.centre, 3)) for u in res["ctx"].users), sorted((k, *np.round(p.at, 3), round(p.yaw, 2)) for k, p in res["ctx"].placed.items() if res["ctx"].on.get(k) is None)))
-        if floor not in walked:     # the walk is of what stands on the floor: the same floor is walked once
-            walked[floor] = outdoors.walk_proof(sp, res["ctx"].placed) if out_ else validate.walk(sp, res["ctx"], res["compiled"], taken, lay.get("narrow") or ())
-        walking = walked[floor]
+        if floor not in walks:     # the walk is of what stands on the floor: the same floor is walked once
+            walks[floor] = outdoors.walk_proof(sp, res["ctx"].placed) if out_ else validate.walk(sp, res["ctx"], res["compiled"], taken, lay.get("narrow") or ())
+        walking = walks[floor]
         back = {v: cord_of.get(k, k) for k, v in rid.items()}
         # a thing with no surface that holds it is not helped by another place of the same kind: it is said at once
         bad = {back[i]: (0.12, " ; ".join(use.plain(f["text"].split(": settle it")[0].split(": place it again")[0])

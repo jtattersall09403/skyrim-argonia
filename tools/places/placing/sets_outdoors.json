@@ -2734,6 +2734,15 @@
    }
   ]
  },
+ "kept jars": {
+  "about": "lidded jars of a household's dry food, set where the wall is cool",
+  "anchor": {"role": "kept jar", "stands": {"as": "wall", "floor": "any", "like": {"front": 1.0, "way in": -0.3}}},
+  "parts": [
+   {"part": "j2", "role": "kept jar", "at": {"of": "@", "side": "@free", "gap": 0.05}, "walls": {"@wall": 0.06}, "optional": true},
+   {"part": "j3", "role": "kept jar", "at": {"of": "@", "side": "-y", "gap": 0.06, "along": 0.3}, "optional": true},
+   {"part": "basket", "role": "basket", "at": {"of": "@j2", "side": "@free", "gap": 0.1}, "walls": {"@wall": 0.06}, "optional": true, "chance": 0.5}
+  ]
+ },
  "jars in the shade": {
   "about": "store jars kept cool under the wall",
   "anchor": {

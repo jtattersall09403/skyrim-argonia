@@ -16,6 +16,7 @@
    "jug": "_ResourcePack.esl:000118",
    "jar": "_ResourcePack.esl:00011A",
    "lidded jar": "_ResourcePack.esl:000119",
+   "kept jar": ["ware:StoreJar", "ware:StoreJarDark"],
    "tin": "ware:LoafTin",
    "crate": "ware:OpenCrate",
    "hamper": "ware:LiddedHamper",

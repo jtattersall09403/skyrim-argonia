@@ -330,3 +330,42 @@ def test_every_place_a_person_stands_out_of_doors_is_a_spot():
                {"at": {"space": "exterior", "pos": [4, 5, 6]}}]}]
     refs = [{"id": "p.IDLE01", "kind": "marker", "pos": [7, 8, 9]}, {"id": "p.IDLE02", "kind": "marker", "pos": [0, 0, 0], "removed": True}]
     assert spots_of(people, refs).tolist() == [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+
+
+def test_every_outdoor_palette_has_a_piece_for_every_role_of_every_outdoor_set():
+    """A row asks for any set by its word, whatever its place's palette: a role nobody plays there broke the run."""
+    import json
+
+    from tools.places.placing import compose
+    sets, table = compose.sets(), json.loads((compose.HERE / "palettes_outdoors.json").read_text())
+
+    def roles(s):
+        for p in [s["anchor"], *(s.get("parts") or [])]:
+            for q in [p.get("one_of") or p.get("role"), *(g.get("of") for g in p.get("lay") or [])]:
+                yield from q if isinstance(q, list) else [q]
+    for pal in table:
+        has = compose.palette(pal)
+        lost = {(k, r) for k in json.loads((compose.HERE / "sets_outdoors.json").read_text()) for r in roles(sets[k])
+                if r and ":" not in str(r) and r not in has and not str(r).startswith("stock ") and r != "gutting table"}      # a stall's stock is its seller's
+        assert not lost, f"{pal}: {sorted(lost)}"
+
+
+def test_a_run_of_one_space_keeps_the_others_strokes(tmp_path):
+    from tools.places.placing import streets
+    for name, key in (("the yard", "1"), ("the gate", "1"), ("the lane", "old")):
+        d = tmp_path / streets.slug(name)
+        d.mkdir()
+        (d / "key").write_text(key)
+        (d / "ops.json").write_text(json.dumps([name]))
+    rows = [{"space": n} for n in ("the yard", "the gate", "the lane")]
+    assert streets.strokes_of(tmp_path, rows, {"the yard"}, {"the yard"}, lambda r: "1") == ["the yard", "the gate"]
+    assert streets.strokes_of(tmp_path, rows, set(), {"the yard"}, lambda r: "1") == ["the gate"]
+
+
+def test_what_a_run_remembers_on_a_space_has_a_word_of_its_own():
+    """A run stores its proofs on the space; a word the outdoor space already uses for its ground broke every street at once."""
+    import re
+    here = Path(__file__).parents[1] / "places/placing"
+    kept = set(re.findall(r'vars\(sp\)\.setdefault\("(\w+)"', (here / "run.py").read_text()))
+    own = set(re.findall(r"\bsp\.(\w+)\s*=[^=]", (here / "outdoors.py").read_text()))
+    assert kept and not kept & own

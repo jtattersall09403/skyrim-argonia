@@ -40,7 +40,7 @@ def moved(rows: list, by) -> list:
         at = r.get("put_at") or {}
         if at.get("pose"):
             at["pose"] = [*(np.asarray(at["pose"][:3], float) + by).tolist(), at["pose"][3]]
-        if at.get("frame"):
+        if at.get("or"):
             at["or"] = [[*(np.asarray(q[:3], float) + by).tolist(), q[3]] for q in at["or"]]
         if at.get("cord"):
             at["cord"] = [at["cord"][0], (np.asarray(at["cord"][1], float) + by).tolist()]
@@ -230,6 +230,28 @@ def squared(record: dict, furnish: dict, solids: list) -> tuple[dict, dict, list
     return rec, dict(furnish, things=things), [[*at(r[:3]), *r[3:6], *(turn @ np.reshape(r[6:15], (3, 3))).ravel().tolist()] for r in solids]
 
 
+def on_the_ground(record: dict, rays, by, most: float = 1.0) -> dict:
+    """{spot: how far it was lifted or let down}: a spot of open ground stands where the ground is. A builder writes a sloping bank's spots
+    at the one height of its space, and what fills one would be tried inside the bank. One he built, or over nothing near, stays as he wrote it."""
+    out = {}
+    for r in record.get("reserves") or []:
+        if r.get("built") or not r.get("position"):
+            continue
+        p = np.asarray(r["position"][:3], float) + by
+        t = float(rays.cast((p + [0, 0, most])[None], (0.0, 0.0, -1.0), 2 * most)[0][0])
+        if np.isfinite(t) and abs(most - t) > 0.03:
+            out[r["id"]] = round(most - t, 3)
+            r["position"] = [*r["position"][:2], round(float(r["position"][2]) + most - t, 4), *r["position"][3:]]
+    return out
+
+
+def lost(ops: list) -> list:
+    """The chests, seats, beds and lights that stand in the place's files and that these strokes take out and do not put back: a stock row, a
+    person's bed and a light hang on them, so dressing a space again never loses one."""
+    back = {o["ref"]["id"] for o in ops if o["op"] == "ref.add"}
+    return [r for o in ops if o["op"] == "ref.remove" and (r := o.get("before") or {}).get("kind") in ("container", "furniture", "light") and r.get("id") not in back]
+
+
 def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None, eyes: bool = True) -> dict:
     from tools.places.ware import key_of
 
@@ -259,6 +281,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     sp = outdoors.read(sc)
     by = (np.asarray(record["world"], float) - sc.origin) / UNITS
     solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in boxes]
+    on_the_ground(record, sp.fab_rays, by)
     laid, why = put.lay(record, rows, Drawn(Shifted(sp.fab_rays, by), put.Boxes(solids)), pieces, standing=poses)
     back.update({i: w for i, w in why.items() if i not in stands})
     key = {**{r["piece"]: None for r in rows if r["id"] in stands}, **key}      # what the city modelled stands there already, under its own ref
@@ -318,7 +341,10 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
                containers=holds(asked["name"], rows, {r["id"] for r in full["things"] if r["result"] == "PLACED"}),
                people=people_of(record), shots=drawn.get("shots") or [],
                loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
-    if must:
+    if gone := lost(json.loads((out / "ops.json").read_text())) if (out / "ops.json").exists() else []:
+        got["verdict"], got["goods_said"] = "to mend", [*got["goods_said"], *(f"{r['id']} ({r.get('why')}) stands there now and this run finds it no place: "
+                                                                               "give it a spot of its own, or leave out what took its room" for r in gone)]
+    if must or gone:
         (out / "ops.json").unlink(missing_ok=True)
     (out / "taken.json").write_text(json.dumps(got, indent=1))
     return got

@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261226T010304",
+ "place_id": "outpost-m6-m66",
+ "name": "The lip's cooking pot put back on its spit",
+ "at": "2026-12-26T01:03:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.add","space":"exterior","ref":{"id":"LAY5E1DDDA5BAPLACE","base":"Skyrim.esm:1010B3","kind":"furniture","pos":[-77471.06,142576.36,150.38],"rot":[0.0,0.0,2.49158],"scale":1.0,"layer":"place","flags":[],"layout":"Lip","seat":{"mode":"free","dz":0.0},"why":"the one pot, always on","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T01:03:04Z"}
+ ]
+}

@@ -14,7 +14,8 @@ stands in paving only where the space's record says so):
     "growth": {"climb": 0.3, "foot": 0.5, "trees": 1.5, "why": "nobody weeds the wall's foot in a marsh city"}
 
 `climb` is the share of its blank wall's length under climbers, `foot` the share of the walls' feet planted, `trees`
-how many to a hundred square metres of open ground. A tree stands where a person can pass on every side of its trunk and
+how many to a hundred square metres of open ground. `bank`, for ground with no wall to grow against (a shore, a clearing), is
+how many groups of the `foot` plants grow to a hundred square metres of its open earth, round its edge. A tree stands where a person can pass on every side of its trunk and
 where its crown has air on every side. The pieces are the palette's own (palettes_outdoors.json, `growth`): `climbers`,
 `foot` and `trees` [base, least scale, most].
 """
@@ -149,7 +150,7 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
     ask = lay.get("growth")
     if not ask:
         return []
-    if (ask.get("foot") or ask.get("trees")) and not ask.get("why"):
+    if (ask.get("foot") or ask.get("trees") or ask.get("bank")) and not ask.get("why"):
         raise SystemExit(f"layout: '{lay.get('space')}' plants in its paving and its `growth` has no `why`")
     kinds, seed, g = pieces_of(lay["palette"]), str((lay.get("household") or {}).get("seed") or lay.get("space")), sp.ground
     shapes = shapes or raw_shape
@@ -187,7 +188,43 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
             continue
         out += _climb(w, near, ask.get("climb", 0.0), climbers, f"{seed}/{f.id}", grown)
         out += _foot(w, near, ask.get("foot", 0.0), kinds.get("foot") or [], f"{seed}/{f.id}", g, kind, taken, (BED, PAVEMENT), ask.get("why"))
-    return _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays, (BED, PAVEMENT), shapes, ask.get("why")) + out
+    trees = _trees(ask.get("trees", 0.0), kinds.get("trees") or [], seed, sp, kind, taken, doors, rays, (BED, PAVEMENT), shapes, ask.get("why"))
+    return trees + out + _bank(ask.get("bank", 0.0), kinds.get("foot") or [], seed, g, kind == BED, taken, doors,
+                               sh.contains_xy(sp.scene.area, *(g.lo + (np.indices(kind.shape).transpose(1, 2, 0) + 0.5) * g.cell).transpose(2, 0, 1)))
+
+
+def _bank(each: float, rows: list, seed: str, g, earth, taken, doors, inside) -> list:
+    """Groups of plants on open earth, thickest in the middle, with bare ground between them: at the space's edge and a little past it,
+    where a walker looks out over them and does not cross. `earth`, `inside`: the cells of open earth, and of the space itself."""
+    from scipy import ndimage
+    if each <= 0 or not rows or not (earth & ~taken).any():
+        return []
+    size, out, stood = sizes(), [], []
+    deep = ndimage.distance_transform_edt(np.pad(inside, 1))[1:-1, 1:-1] * g.cell
+    free = ndimage.distance_transform_edt(np.pad(earth & ~taken, 1))[1:-1, 1:-1] * g.cell
+    want = max(1, round(each * (earth & inside).sum() * g.cell ** 2 / 100))
+    for i, j in sorted(np.argwhere((free >= 0.4) & (deep <= 2.5)).tolist(), key=lambda q: deep[q[0], q[1]] / 2.5 + 1.5 * number(seed, "bank", *q)):
+        if len(stood) >= want:
+            break
+        mid = g.lo + (np.array([i, j]) + 0.5) * g.cell
+        if any(np.linalg.norm(mid - q) < 2.6 for q in stood) or len(doors) and np.linalg.norm(doors - mid, axis=1).min() < 2 * DOOR:
+            continue
+        stood.append(mid)
+        for n in range(4 + int(4 * number(seed, "many", i, j))):
+            far, a = (0.0, 0.0) if not n else (0.35 + 1.0 * number(seed, "far", i, j, n), 2 * math.pi * number(seed, "round", i, j, n))
+            at = mid + far * np.array([math.cos(a), math.sin(a)])
+            base, lo, hi = rows[int(number(seed, "plant", i, j, n) * len(rows)) % len(rows)]
+            scale = hi - (hi - lo) * min(1.0, far / 1.35) * (0.5 + 0.5 * number(seed, "size", i, j, n))      # the tallest in the middle
+            r = size[base]["across"] * scale / 2
+            ij = np.floor((at - g.lo) / g.cell).astype(int)
+            if not ((ij >= 0) & (ij < g.kind.shape)).all() or not earth[tuple(ij)] or not _clear(taken, ij, 0.6 * r / g.cell):
+                continue
+            tid = f"bank{len(out) + 1}"
+            out.append(dict(id=tid, base=base, at=[float(at[0]), float(at[1]), float(g.z[tuple(ij)]) - size[base].get("low", 0) * scale - 0.02],
+                            yaw=360 * number(seed, "turn", i, j, n), scale=round(scale, 3), role="foot plant", why="grows at the edge of the trodden ground",
+                            kit={"plant": tid, "in": "earth"}))
+            taken |= np.linalg.norm(g.lo + (np.indices(taken.shape).transpose(1, 2, 0) + 0.5) * g.cell - at, axis=2) < 0.45 * r
+    return out
 
 
 def leaves(tri: np.ndarray, most: int = 240) -> np.ndarray:

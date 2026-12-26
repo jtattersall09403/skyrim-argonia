@@ -73,3 +73,18 @@ def test_a_country_yard_counts_the_wild_plants_round_it_and_its_makers_hedge_and
     assert [r["id"] for r in got] == ["near"] and abs(got[0]["rot"][2] - 3.14159) < 1e-3
     assert S.dresses("MgHedgeA", "static", 22.0, True) and S.class_of("MgHedgeA", "static") == 1
     assert S.dresses("CbHeapB", "static", 3.0, True) and not S.dresses("CbPanHouse", "static", 14.0, True)
+
+
+def test_of_two_places_in_one_builders_list_each_has_its_own_spaces():
+    import shapely as sh
+    got = {"pier": ("space", sh.box(0, 0, 5, 5), 0.0), "common": ("space", sh.box(100, 0, 105, 5), 0.0)}
+    assert set(S.on_own(got, sh.box(-2, -2, 2, 2))) == {"pier"}
+    assert set(S.on_own(got, sh.box(-2, -2, 101, 2), [sh.box(100, 0, 105, 5)])) == {"pier"}         # the other has more of the common
+    assert set(S.on_own(got, sh.Polygon())) == {"pier", "common"}         # no kit built it: its own list is all its own
+
+
+def test_a_ground_only_the_builder_names_is_measured_with_the_surveys():
+    import shapely as sh
+    had = {"common": ("space", sh.box(0, 0, 10, 10), 0.0)}
+    named = {"the common": ("space", sh.box(1, 1, 9, 9), 0.0), "yam beds": ("space", sh.box(20, 0, 25, 5), 0.0)}
+    assert set(S.with_named(had, named)) == {"common", "yam beds"} and set(S.with_named({}, named)) == set(named)

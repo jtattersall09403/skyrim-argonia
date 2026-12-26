@@ -33,6 +33,27 @@ class Space(unittest.TestCase):
         got = ground_of(dict(world=[700.0, 0.0, 0.0], zones=[dict(lo=[0, 0, 0], hi=[2, 3, 3])]), [dict(pose=[5.0, 1.0, 0.0, 0.0]), dict(id="goods")])
         self.assertEqual(got, [[980.0, 0.0, 1120.0, 140.0], [700.0, 0.0, 840.0, 210.0]])
 
+    def test_the_other_spots_of_a_thing_move_with_it(self):
+        from tools.places.placing.open_air import moved
+        r = moved([dict(id="a", put_at=dict(pose=[1.0, 2.0, 0.0, 90.0], **{"or": [[1.5, 2.0, 0.0, 90.0]]}))], (10.0, 20.0, 1.0))[0]
+        self.assertEqual(r["put_at"]["or"], [[11.5, 22.0, 1.0, 90.0]])
+
+    def test_dressing_again_never_loses_a_chest(self):
+        from tools.places.placing.open_air import lost
+        chest, cup = dict(id="A", kind="container"), dict(id="B", kind="clutter")
+        ops = [dict(op="ref.remove", id="A", before=chest), dict(op="ref.remove", id="B", before=cup)]
+        self.assertEqual(lost(ops), [chest])
+        self.assertEqual(lost([*ops, dict(op="ref.add", ref=chest)]), [])
+
+    def test_a_spot_on_a_bank_stands_on_the_bank(self):
+        from tools.places.placing.geom import Rays
+        from tools.places.placing.open_air import on_the_ground
+        rec = dict(reserves=[dict(id="dry", position=[0.0, 0.0, 0.0, 0.85], built=False), dict(id="built", position=[0.0, 0.0, 0.0], built=True),
+                             dict(id="over water", position=[9.0, 9.0, 0.0])])
+        got = on_the_ground(rec, Rays(block(4, 4, 0.47, (5, 5, 0))), np.array([5.0, 5.0, 0.0]))
+        self.assertEqual(got, {"dry": 0.47})
+        self.assertEqual([r["position"][2] for r in rec["reserves"]], [0.47, 0.0, 0.0])
+
     def test_a_turned_space_is_written_about_the_worlds_axes(self):
         from math import pi
 
@@ -198,3 +219,37 @@ def test_a_container_that_stands_is_told_by_its_ref_and_one_left_out_is_not():
             dict(id="barrel", role="container", piece="barrel"), dict(id="mat", role="bed", piece="pallet")]
     got = open_air.holds("Trader", rows, {"chest", "mat"})
     assert list(got) == ["chest"] and got["chest"]["ref"] == layout.ref_id("exterior#Trader", "chest") and got["chest"]["why"] == "her clothes"
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class InTheOpen(unittest.TestCase):
+    """What would stand by a wall is set down at the edge of a space that has none; a street keeps to its walls."""
+
+    def space(self, *runs):
+        from types import SimpleNamespace as N
+
+        import shapely as sh
+        faces = [N(a=a, tan=t, length=n, low=False) for a, t, n in runs]
+        return N(scene=N(area=sh.box(0, 0, 10, 10)), clear_of=lambda *_: "", survey=N(faces=faces))
+
+    def test_the_share_of_its_edge_with_a_wall(self):
+        from tools.places.placing import stands
+        self.assertEqual(stands.walled(self.space()), 0.0)
+        one = stands.walled(self.space(((0.0, -0.2), (1.0, 0.0), 10.0)))
+        self.assertTrue(0.24 < one < 0.3)
+        self.assertGreater(stands.walled(self.space(((0.0, 0.0), (1.0, 0.0), 10.0), ((0.0, 10.0), (1.0, 0.0), 10.0))), stands.WALLED)
+
+    def test_a_room_is_never_in_the_open(self):
+        from types import SimpleNamespace as N
+
+        from tools.places.placing import stands
+        self.assertEqual(stands.walled(N(scene=N(), survey=N(faces=[]))), 1.0)
+
+    def test_a_feature_a_space_has_none_of_draws_nothing(self):
+        from types import SimpleNamespace as N
+
+        from tools.places.placing import stands
+        sp = N(_features={"way in": [], "door": [[1.0, 1.0, 0.0]]})
+        got = stands._wants(sp, N(placed={}), None, {"way in": -0.3, "door": 1.0})
+        self.assertEqual(len(got), 1)
+        self.assertEqual(stands._pull(got, [[1.0, 1.0]], 0.0).shape, (1,))

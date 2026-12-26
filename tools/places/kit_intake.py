@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import fcntl
 import json
 import math
 import os
@@ -1224,11 +1225,17 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
     if not bundle_id.startswith("src.kit."):
         return False
     place_id = bundle_id[len("src.kit."):]
-    ground = root / f"ground.{place_id}"
-    if not (ground / "bundle.json").exists():
-        ground = make_ground(place_id, root)
-        if ground is None:
-            return False
+    with (root / f".{bundle_id}.lock").open("w") as one:       # two spaces of a place filled at once both ask for it and for its ground
+        fcntl.flock(one, fcntl.LOCK_EX)
+        ground = root / f"ground.{place_id}"
+        if not (ground / "bundle.json").exists():
+            ground = make_ground(place_id, root)
+            if ground is None:
+                return False
+        return _made_bundle(place_id, bundle_id, root, ground)
+
+
+def _made_bundle(place_id: str, bundle_id: str, root: Path, ground: Path) -> bool:
     bdir = root / bundle_id
     table = load()
     stamp = {"kit_statics": kit_table.digest(), "rows": 2,

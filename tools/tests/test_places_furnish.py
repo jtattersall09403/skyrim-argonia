@@ -69,6 +69,7 @@ def test_a_thin_street_is_refused_before_it_is_placed():
     assert thin(dict(sets=["cargo"]), growth=grown, goods=dict(casks=1)) == []
     assert "whose it is" in thin({}, growth=grown, goods=dict(casks=1))[0]
     assert "climb" in thin(dict(sets=["cargo"]), goods=dict(casks=1))[0]
+    assert thin(dict(sets=["cargo"], growth=dict(climb=0, foot=0.5, why="reed walls people mend")), goods=dict(casks=1)) == []
     assert thin(dict(bare=True, of="another")) == []
 
 

@@ -30,10 +30,23 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def draft_of(place: str) -> Path | None:
+    """What the builder of a taken-in place says of its spaces, where its kit left no survey (drafted.written)."""
+    from tools.places import layout
+
+    from . import drafted
+    if not (ROOT / "newworld/places" / place / "place.json").exists():      # not taken in yet: outdoors.draft_of finds its kit's own folder
+        return None
+    site = layout.kit_site(place)
+    return None if site and site["dir"] else drafted.written(place)
+
+
 def spaces(place: str, table: dict | None = None) -> list:
     """The list's rows as whole descriptions (outdoors.py), each set word written out."""
     d = table or json.loads((ROOT / "newworld/places" / place / "outdoors.json").read_text())
-    base, out = d.get("defaults") or {}, []
+    base, out, draft = d.get("defaults") or {}, [], draft_of(place)
+    if draft:
+        base = {**base, "draft": str(draft)}
     for row in d["spaces"]:
         r = {**base, **row}
         if r.get("bare"):
@@ -147,16 +160,34 @@ def asked(rows: list, words: list) -> list:
     return [by[w.lower()] for w in words] or rows
 
 
+def strokes_of(out: Path, rows: list, clear: set, asked: set, key) -> list:
+    """The place's strokes: of each space of this run that came out clear, and of each it did not ask for whose words stand as they were placed."""
+    def stands(r):
+        d = out / slug(r["space"])
+        if r["space"] in asked:
+            return r["space"] in clear
+        return (d / "key").exists() and (d / "ops.json").exists() and (d / "key").read_text() == key(r)
+    return [o for r in rows if stands(r) for o in json.loads((out / slug(r["space"]) / "ops.json").read_text())]
+
+
 def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
+    from shapely import union_all
+
     from tools.places import layout
 
     from . import outdoors
     table = json.loads((ROOT / "newworld/places" / place / "outdoors.json").read_text())
-    zones = outdoors.zones_of(Path(layout.kit_site(place)["dir"]))
-    left = unlisted(place, zones, table)
+    draft = draft_of(place)
+    if draft:
+        from . import drafted
+        city = drafted.Draft(draft)
+        left = sorted({k for k, v in city.spaces.items() if v.get("use") != "water"} - {z for r in table["spaces"] for z in r.get("zones") or []})
+    else:
+        zones = outdoors.zones_of(Path(layout.kit_site(place)["dir"]))
+        left = unlisted(place, zones, table)
     rows = asked(spaces(place, table), only)
     out.mkdir(parents=True, exist_ok=True)
-    area = {r["space"]: outdoors.outline_of(r, zones) for r in rows}
+    area = {r["space"]: union_all([city.zone(q) for q in city.rows(r["zones"])]) if draft else outdoors.outline_of(r, zones) for r in rows}
     todo, running, done, t0 = [], {}, {}, time.time()
     keys = {r["space"]: key_of(place, r) for r in rows}
     for r in rows:
@@ -191,7 +222,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
                                cpu=(full.get("seconds") or {}).get("cpu"), walking=(full.get("walking") or {}).get("status"))
                 stamp(out / slug(k), keys[k], bool(full))
                 print(f"{k}: {done[k]}", flush=True)
-    ops = [o for r in rows for f in [out / slug(r["space"]) / "ops.json"] if done[r["space"]]["verdict"] == "clear" for o in json.loads(f.read_text())]
+    ops = strokes_of(out, spaces(place, table), {k for k, v in done.items() if v["verdict"] == "clear"}, set(keys), lambda r: key_of(place, r))
     (out / "ops.json").write_text(json.dumps(ops, indent=1))
     if people:       # each seller stood behind the stall as it was placed
         posts = [q for r in rows if done[r["space"]]["verdict"] == "clear" for q in json.loads((out / slug(r["space"]) / "solved.json").read_text()).get("posts") or []]

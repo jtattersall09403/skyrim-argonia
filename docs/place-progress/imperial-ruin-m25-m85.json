@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-25T23:13:35Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T00:19:46Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
    "pct": 90,
@@ -17,80 +17,77 @@
   "people": {
    "pct": 100,
    "why": "the smugglers\u2019 band, whole",
-   "from": "~/.argonia/state/people-dec24.md:56",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "talk": {
    "none": true,
    "why": "a hostile band: nobody there speaks to the player",
-   "from": "~/.argonia/state/people-dec24.md:20",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "stock": {
    "pct": 100,
    "why": "its goods are stocked",
-   "from": "~/.argonia/state/people-dec24.md:20",
-   "at": "2026-12-24T12:50:00Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "quests": {
    "pct": 100,
    "why": "main quest 6\u2019s marker, tally and chest",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "ground": {
    "pct": 100,
    "why": "the road's ground taken in, one point lowered under it; the bank by the viaduct as it was",
-   "from": "newworld/places/imperial-ruin-m25-m85/land.jsonl:1",
-   "at": "2026-12-25T23:08:13Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "records": {
    "pct": 100,
    "why": "all 16 promises met or accepted",
-   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:20",
-   "at": "2026-12-23T12:00:00Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "law": {
    "none": true,
    "why": "a hostile band keeps no law",
-   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:6",
-   "at": "2026-12-23T12:00:00Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "build": {
    "pct": 100,
    "why": "draft check 11 of 11 findings cured (the bank under its plants put back), 27 of 27 built checks on the last build; built again now on the new road",
-   "from": "newworld/places/imperial-ruin-m25-m85/land.jsonl:1",
-   "at": "2026-12-25T23:08:13Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "routines": {
    "pct": 100,
    "why": "every person a whole day and a bed, 2 idle markers where Skyrim's measure is 2; life check 0 faults",
-   "from": "newworld/places/imperial-ruin-m25-m85/people.jsonl:1",
-   "at": "2026-12-25T14:35:21Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "doors": {
    "pct": 100,
    "why": "2 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-25T11:42:33Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "life": {
    "pct": 100,
    "why": "4 point sounds laid beside the source's own, day insects where a way in or a walk had none; life check 0 warnings",
-   "at": "2026-12-25T14:35:22Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "lights": {
    "pct": 100,
    "why": "13 fittings, 12 lit with their light; the thirteenth is a shrine's candle left dark on purpose, its reason on its row",
-   "at": "2026-12-25T13:06:42Z"
+   "at": "2026-12-25T23:36:51Z"
   },
   "outside": {
    "pct": 90,
    "why": "one no-brief look over its outside on 25 December; what it found broken is cured and looked at again (food off the nets, the brazier clear of reeds, the crates beside the hatch stacked clear of the root, the crate off the pier's edge)",
    "at": "2026-12-25T14:22:43Z"
+  },
+  "dressing": {
+   "pct": 75,
+   "why": "3 of 4 spaces at Skyrim's figure as they stand; the watch terrace is .046 dressed where .058 is asked; dressed run made, not written yet",
+   "at": "2026-12-26T00:19:46Z"
   }
  }
 }

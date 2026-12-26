@@ -388,7 +388,7 @@ def outline_of(row: dict, zones: dict):
 def with_fronts(lay: dict, place: str) -> dict:
     """The description with the fronts of its houses, where it asks for them (fronts.py), and the goods it is short of (goods.py)."""
     from . import goods
-    if not lay.get("fronts"):
+    if not lay.get("fronts") or lay.get("draft"):       # a builder's own list says what each of its doors has outside
         return goods.add(lay, place)
     from tools.places import layout
 
@@ -534,7 +534,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     if draft:
         sc = look or (Look(place, ops or None, space="exterior") if row.get("draft") else draft.look())     # its spaces read from the draft, its pieces as they are taken in
         zones = []
-        trod = np.array([draft.m(w["at"]) for r in rows for w in r.get("ways_in") or []]).reshape(-1, 3)
+        trod = draft.trod(rows)
         heights = [float(draft.m([0, 0, r["ground"]])[2]) for r in rows]
     else:
         sc = look or scene_mod.look_of(place, "exterior", ops)          # the one reading of the city a run makes
@@ -677,11 +677,11 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     out.deep = lambda x, y: (sc.ground.height(x * UNITS + origin[0], y * UNITS + origin[1]) or 0.0) \
         < (sc.ground.water(x * UNITS + origin[0], y * UNITS + origin[1]) or -1e9)       # water stands there
     out.water_z = (float(sc.ground.water(*origin[:2]) or 0.0) - origin[2]) / UNITS
-    marks = [np.asarray(z[:3], float) for z in zones] + [p for p in trod if abs(p[2] - z0) < 1.5]
-    if not marks:               # no walk of the kit's comes here: a person stands a pace inside each corner of the outline
+    marks = [np.asarray(z[:3], float) for z in zones] + [p for p in trod if (-DOWN < p[2] - z0 < UP if draft else abs(p[2] - z0) < 1.5)]
+    if not marks or draft:               # no walk of the kit's comes here: a person stands a pace inside each corner of the outline
         inner = area_kit.buffer(-1.0)
         inner = area_kit if inner.is_empty else max(getattr(inner, "geoms", [inner]), key=lambda q: q.area)
-        marks = [np.array([x, y, z0]) for x, y in list(inner.simplify(0.5).exterior.coords)[:-1]]
+        marks += [np.array([x, y, z0]) for x, y in list(inner.simplify(0.5).exterior.coords)[:-1]]
     out.marks = {("arrival" if n == 0 else f"trod {n}"): [float(v) for v in q - [*mid, z0]] for n, q in enumerate(marks)}
     return out
 

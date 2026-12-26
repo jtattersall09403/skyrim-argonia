@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import math
 import re
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -32,6 +32,63 @@ def folder(place: str) -> Path | None:
         if (f / "spaces.json").exists():
             return f
     return None
+
+
+@lru_cache(maxsize=None)
+def named(place: str) -> tuple[list, str, str]:
+    """The spaces a taken-in place's builder names, with the commit and the folder of the kit's repository they are read from, at
+    the branch the place was taken from; or the place's own yards.json, where no kit built it."""
+    from tools.places.kit_intake import KIT_REPO
+    d = Path(__file__).resolve().parents[3] / "newworld/places" / place
+    if (d / "yards.json").exists():       # a place no kit built: its open ground as whoever dresses it wrote it, in the same form
+        return json.loads((d / "yards.json").read_text())["spaces"], "", ""
+    kit = json.loads((d / "place.json").read_text()).get("kit") or {}
+    refs = [json.loads(x)["pos"][:2] for x in (d / "spaces/exterior/refs.jsonl").read_text().splitlines() if '"kit"' in x]
+    heart = np.median(np.asarray(refs, float), axis=0) if refs else np.zeros(2)
+    best, near = ([], "", ""), 1e9
+    for at in (f"origin/{kit.get('branch')}", str(kit.get("commit"))):
+        for f in _git(KIT_REPO, "ls-tree", "-r", "--name-only", at, "cities").decode().splitlines():
+            if not f.endswith("draft/spaces.json"):
+                continue
+            got = json.loads(_git(KIT_REPO, "show", f"{at}:{f}"))
+            got = got["spaces"] if isinstance(got, dict) else got
+            pts = [q[:2] for s in got for q in s.get("outline") or []]
+            far = float(np.linalg.norm(np.median(np.asarray(pts, float), axis=0) - heart)) if pts else 1e9
+            if far < near:
+                best, near = (got, at, f.rsplit("/", 1)[0]), far
+        if best[0]:
+            break
+    return best if near < 200 * UNITS else ([], "", "")
+
+
+def _git(repo, *a) -> bytes:
+    import subprocess
+    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True).stdout
+
+
+TOLD = ("registration.json", "spots.json", "points.json", "reservations.json", "interactions.json", "integration.json", "plants.json")
+
+
+def written(place: str, home: Path | None = None) -> Path | None:
+    """A folder on this machine with what the builder of a taken-in place says of its spaces, under a name made from what it says; None where
+    nobody names any. Its pieces and its ground are read from our world, where the place now stands."""
+    import hashlib
+
+    from tools.places.kit_intake import KIT_REPO
+    got, at, where = named(place)
+    if not got:
+        return None
+    files = {"spaces.json": json.dumps({"spaces": got}).encode()}
+    if at:
+        files |= {n: t for n in TOLD if (t := _git(KIT_REPO, "show", f"{at}:{where}/{n}"))}
+    if "registration.json" not in files and "spots.json" not in files:
+        files["registration.json"] = json.dumps({place: {"project": [0.0, 0.0, 0.0]}}).encode()
+    d = (home or Path(__file__).resolve().parents[3] / "out/places/drafts") / f"{place}-{hashlib.sha1(b''.join(files[k] for k in sorted(files))).hexdigest()[:8]}"
+    if not (d / "spaces.json").exists():
+        d.mkdir(parents=True, exist_ok=True)
+        for n, t in sorted(files.items(), key=lambda q: q[0] == "spaces.json"):       # the list last: a folder with it is whole
+            (d / n).write_bytes(t)
+    return d
 
 
 @lru_cache(maxsize=None)
@@ -74,7 +131,10 @@ class Draft:
         self.spaces = {s["id"]: s for s in (got["spaces"] if isinstance(got, dict) else got)}
         reg = next(iter(json.loads((root / "registration.json").read_text()).values())) if (root / "registration.json").exists() else {}
         self.project = np.asarray(reg.get("project") or self._project(), float)
-        self.ground = Land(root)
+
+    @cached_property
+    def ground(self) -> Land:
+        return Land(self.root)
 
     def _project(self):
         s = json.loads((self.root / "spots.json").read_text())[0]     # a spot is told in both measures
@@ -93,6 +153,17 @@ class Draft:
         if lost or not ids:
             raise SystemExit(f"outdoors: no space '{', '.join(lost)}' in the draft: {', '.join(self.spaces)}")
         return [self.spaces[i] for i in ids]
+
+    def trod(self, rows: list) -> np.ndarray:
+        """Where people stand in and about these spaces, at the height of their feet: the ways in, and each door and way's
+        end near by. A street up a hill is walked at every height of these, not only near its own middle."""
+        import shapely as sh
+        near = sh.union_all([self.zone(r) for r in rows]).buffer(2.0)
+        at = [w["at"] for r in rows for w in r.get("ways_in") or []]
+        at += [p for s in self.spaces.values() for w in s.get("ways") or [] for p in w["line"]]
+        at += [d["pos"] for d in self._rows("interactions.json") if d.get("pos")]
+        got = np.array([self.m(p) for p in at]).reshape(-1, 3)
+        return np.unique(np.round(got[sh.contains_xy(near, got[:, 0], got[:, 1])], 3), axis=0) if len(got) else got
 
     def zone(self, row: dict):
         import shapely as sh

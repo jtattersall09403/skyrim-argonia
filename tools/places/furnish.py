@@ -427,7 +427,7 @@ def grounds_thin(table: dict, space: dict) -> list:
             continue
         q = space.get(name) or {}
         grown = r.get("growth", usual.get("growth")) or {}
-        if not (grown.get("climb") and grown.get("foot")):
+        if not (grown.get("climb") and grown.get("foot")) and not (grown.get("why") and {"climb", "foot"} <= set(grown)):      # none of one is said, with why
             out.append(f"{name}: `growth` says no `climb` or no `foot`; plants are most of what is seen in a street of Skyrim's")
         if not (r.get("sets") or r.get("things") or q.get("homes") and r.get("fronts", usual.get("fronts"))):
             out.append(f"{name}: nothing in it says whose it is; ask for a set of the people who use it")
@@ -440,18 +440,16 @@ def grounds_thin(table: dict, space: dict) -> list:
 def grounds_measured(place: str, table: dict) -> dict:
     """Each row's ground beside Skyrim's, for `grounds_thin` and its author."""
     from tools.places import layout
-    from tools.places.placing import compose, goods, outdoors
+    from tools.places.placing import compose, goods, outdoors, streets
     from tools.places.placing.street_life import STOOD
-    site, sets, out = layout.kit_site(place), compose.sets(), {}
-    zones = outdoors.zones_of(Path(site["dir"]))
-    for r in table.get("spaces") or []:
-        if r.get("bare"):
-            continue
-        name = r.get("space") or "/".join(r.get("zones") or ["?"])
-        area, rate = outdoors.outline_of(r, zones), STOOD["street" if r.get("street") else "space"]
-        asked = [q if isinstance(q, str) else q.get("set") for q in [*(r.get("sets") or []), *(r.get("things") or [])]]
-        out[name] = dict(area=round(area.area), want=rate["things"] * area.area / 100, opens=rate["opens"] * area.area / 100, stands=goods.standing(place, area, name),
-                         asked=sum(goods.size(sets[k]) for k in (str(q).split("@")[0] for q in asked) if k in sets), homes=len(list(outdoors.homes_in(r, place, site))))
+    sets, out = compose.sets(), {}
+    names = [r.get("space") or "/".join(r.get("zones") or ["?"]) for r in table["spaces"] if not r.get("bare")]
+    for name, r in zip(names, streets.spaces(place, table), strict=True):
+        (area, project, kind), rate = goods.ground(r, place), STOOD
+        asked = [q.get("set") for q in r.get("things") or []]
+        out[name] = dict(area=round(area.area), want=rate[kind]["things"] * area.area / 100, opens=rate[kind]["opens"] * area.area / 100,
+                         stands=goods.standing(place, area, name, project), asked=sum(goods.size(sets[k]) for k in (str(q).split("@")[0] for q in asked) if k in sets),
+                         homes=0 if r.get("draft") else len(list(outdoors.homes_in(r, place, layout.kit_site(place)))))
     return out
 
 

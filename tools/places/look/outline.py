@@ -53,8 +53,29 @@ def earth_tris(model: str) -> np.ndarray | None:
         return None
 
 
-def drawn(j: dict, b: bytes, wood: bool = False, only: re.Pattern | None = None) -> np.ndarray | None:
-    """A converted model's drawn triangles in its own frame (`wood`: its solid part alone; `only`: the shapes of these materials)."""
+LEAF = re.compile(r"moss|leaf|leaves|fern|ivy|creeper|vine|reed", re.I)
+
+
+@functools.lru_cache(maxsize=None)
+def leaf_split(model: str) -> tuple:
+    """(the rest of a model, what grows on it): the shapes its maker cut out of a sheet of leaves or moss, apart from the wall or the
+    figure they are joined into; (None, None) where it has none."""
+    from tools.places import assets
+    from tools.places.assets import glb
+    try:
+        info = assets.mesh_info(model.lower())
+        if info.get("placeholder"):
+            return None, None
+        j, b = glb.read(open(info["glb"], "rb").read())
+    except Exception:  # noqa: BLE001  an unreadable model shows no leaves
+        return None, None
+    mine = {n for n, m in enumerate(j.get("materials") or []) if m.get("alphaMode") == "MASK" and LEAF.search(str(m.get("name")))}
+    return (drawn(j, b, but=mine), drawn(j, b, but=set(range(len(j["materials"]))) - mine)) if mine else (None, None)
+
+
+def drawn(j: dict, b: bytes, wood: bool = False, only: re.Pattern | None = None, but: set = frozenset()) -> np.ndarray | None:
+    """A converted model's drawn triangles in its own frame (`wood`: its solid part alone; `only`: the shapes of these materials; `but`: not
+    those of these, by number)."""
     from tools.places.assets import glb
     parts = []
     nodes = [n for n in j.get("nodes", []) if "mesh" in n]
@@ -62,6 +83,8 @@ def drawn(j: dict, b: bytes, wood: bool = False, only: re.Pattern | None = None)
         m = np.array(n.get("matrix", [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), float).reshape(4, 4).T
         for p in j["meshes"][n["mesh"]]["primitives"]:
             if wood and j["materials"][p["material"]].get("alphaMode") in ("MASK", "BLEND"):
+                continue
+            if but and p.get("material") in but:
                 continue
             if only and not only.search(str(j["materials"][p["material"]].get("name") if "material" in p else "")):
                 continue

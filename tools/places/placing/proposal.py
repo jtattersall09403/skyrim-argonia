@@ -360,7 +360,7 @@ class Placer:
             for off, a in ((q, a) for q in (0.3, 0.6, 0.9, 1.2) for a in range(0, 360, 45)):
                 at = [x + off * math.cos(math.radians(a)), y + off * math.sin(math.radians(a)), z]
                 p = self._posed(t, at, yaw)
-                zz, _why = self.space.rest(p, z, o, 0.12, 0.3)
+                zz, _why = self.space.rest(p, z)          # a bank rises or falls further than a floor does
                 if zz is not None:
                     none = False
                     yield p.moved((at[0], at[1], zz)), None, [("moved", off)], self._allow(t, ctx)

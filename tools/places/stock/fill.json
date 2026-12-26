@@ -1,6 +1,6 @@
 {
  "about": "What a container of a furnished room has in it, from its builder's own words (tools/places/stock/fill.py). `words`: the first matching patterns of a row's `why`, in this order, each with the things it stands for (an item, or several of a sort of which the row's own id picks one) and why it is there; an empty list is a thing with nothing in it to take (water). `pieces`: what a container that stands in the place's files is by its editor id, and the word for what such a thing has in it. `contents`: the furnishing's word for the container, used when no pattern matches. `clothes` by the owner's race; `treasure` by tier, for a chest a player is meant to open.",
- "pieces": [["barrel", "barrel", "food"], ["basketfish", "basket", "fish"], ["urn", "urn", "jar"], ["satchel", "satchel", "traveller"], ["sack", "sack", "food"],
+ "pieces": [["barrel", "barrel", "food"], ["basketfish", "basket", "fish"], ["urn|jar", "urn", "jar"], ["satchel", "satchel", "traveller"], ["sack", "sack", "food"],
   ["cupboard", "cupboard", "kitchen"], ["wardrobe|dresser", "wardrobe", "clothes"], ["chest|strongbox", "chest", "household"], ["endtable|nightstand", "side table", "household"]],
  "money": "money|takings|\\bpay\\b|\\bcoins?\\b|\\bgold\\b|toll|stake|\\bbank\\b|cash|\\bshare\\b|what is owed|paid extra|bribes",
  "store": "\\bbank\\b(?! business)|Company's gold",
@@ -35,7 +35,7 @@
  ],
  "contents": {
   "fish": [[["Skyrim.esm:065C9F", "Here There Be Monsters - Curse of Cipactli.esp:85C5A9"], 3, "the catch"]],
-  "jar": [],
+  "jar": [[["Skyrim.esm:034CDF", "Skyrim.esm:034D22", "Skyrim.esm:045C28"], 2, "put by in a jar to keep it dry"]],
   "traveller": [[["Skyrim.esm:03EADD", "Skyrim.esm:0AE723"], 1, "a draught against the road"], [["King of the Murkmire.esp:005C43"], 2, "bread for the way"]],
   "food": [[["Skyrim.esm:064B40", "Skyrim.esm:0669A5", "Skyrim.esm:064B3F"], 3, "vegetables for the pot"], [["King of the Murkmire.esp:0FD88B", "Skyrim.esm:106E18"], 2, "dried fish"]],
   "kitchen": [[["Skyrim.esm:065C97", "King of the Murkmire.esp:005C43"], 2, "bread"], [["Skyrim.esm:034D22"], 2, "garlic"]],

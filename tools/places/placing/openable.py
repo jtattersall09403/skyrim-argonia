@@ -1,13 +1,13 @@
-"""How many of an outdoor space's casks and sacks a player can open: as many as Skyrim's.
+"""How many of an outdoor space's casks, sacks and store jars a player can open: as many as Skyrim's.
 
 A set's cask is a static, which costs a street nothing (tools/places/joined.py). Its twin is the same model as a container.
-When a space is filled, the casks and sacks nearest its doors are given as their twins until the ground has Skyrim's rate:
+When a space is filled, those nearest its doors are given as their twins until the ground has Skyrim's rate:
 only the record changes, so nothing is placed again. What lies in each is written by the stock source (`python -m
 tools.places.stock.fill <place> --placed`)."""
 from __future__ import annotations
 
 RATE = {"street": 1.39, "space": 1.74}      # containers to 100 m2 of ground by doors, in the streets and the yards of Skyrim's five walled cities
-TWINS = {"OakBarrel": "OakBarrelStore", "TiedSack": "TiedSackStore"}
+TWINS = {k: k + "Store" for k in ("OakBarrel", "TiedSack", "StoreJar", "StoreJarDark")}
 
 
 def twins() -> dict:
