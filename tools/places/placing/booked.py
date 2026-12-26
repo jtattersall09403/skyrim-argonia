@@ -18,7 +18,7 @@ import numpy as np
 
 from tools.places import layout
 
-from . import lay
+from . import fast, lay
 from .body import Body
 
 HERE = Path(__file__).parent
@@ -26,6 +26,7 @@ UNIT = 70.0
 PILE = 1, 4       # books in a pile, by its number
 RUN = 3, 8        # books in a run that stands
 PROUD = 3         # cells (cm) a book may stand proud of its board: a case 25 cm deep inside holds a book of 27
+EDGE = 5          # cells of a board's edge where another thing may touch it and the board be bare
 LYING = 0.25      # how many of the places on a board a pile takes where a run would stand too
 GAP = 0.05, 0.35  # m left bare after each run or pile, by its number
 BORNE = 0.8       # of a book's underside rests on the board or the book under it
@@ -129,23 +130,45 @@ def middle(m: dict) -> np.ndarray:
     return np.array([*(np.asarray(m["lo"][:2], float) + np.asarray(m["hi"][:2], float)) / 2, float(m["lo"][2])]) / UNIT
 
 
-def bare(ground, case: dict, rows: list, mid=(0.0, 0.0, 0.0)) -> bool:
-    """Whether nothing of the room lies on this board of the case."""
-    c, s = math.cos(-case["rot"][2]), math.sin(-case["rot"][2])
-    lo, hi = lay._zone(ground, None)
+def reaching(case: dict, rows: list, mid, shape, of) -> np.ndarray:
+    """The real triangles of everything of the room that comes into the case's own space, in the case's frame (metres)."""
+    c, s = math.cos(case["rot"][2]), math.sin(case["rot"][2])
+    R = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])       # the room's turn undone: a ref turns clockwise
+    lo, hi = shape.lo - 0.05, shape.hi + 0.05
+    far = float(np.linalg.norm(np.maximum(np.abs(lo), np.abs(hi))))
+    out = [np.zeros((0, 3, 3))]
     for r in rows:
         if r is case or r.get("removed"):
             continue
-        x, y, z = (np.asarray(r["pos"], float) - case["pos"]) / UNIT
-        at, z = np.array([x * c + y * s - mid[0], -x * s + y * c - mid[1]]), z - mid[2]
-        if (at > lo - 0.03).all() and (at < hi + 0.03).all() and ground.z - 0.05 < z < ground.z + 0.3:
-            return False
+        try:
+            m = of(r["base"])
+        except SystemExit:          # a light, a marker: nothing to be met
+            continue
+        k = float(r.get("scale") or 1)
+        gap = np.linalg.norm(np.asarray(r["pos"], float) - case["pos"]) / UNIT
+        if gap > far + k * float(np.linalg.norm(np.maximum(np.abs(m["lo"]), np.abs(m["hi"])))) / UNIT + 0.1:
+            continue
+        T = (layout.world_tris(r, m) - np.asarray(case["pos"], float) / UNIT) @ R.T - mid
+        out.append(T[(T.max(1) >= lo).all(1) & (T.min(1) <= hi).all(1)])
+    return np.concatenate(out)
+
+
+def bare(g, near: np.ndarray) -> bool:
+    """Whether nothing of the room is on this board, or passes over it; what only touches its edge is stood clear of."""
+    top = min(g.roof, g.z + 0.4) - 0.01
+    low = np.full(g.shape, np.inf)
+    fast.lowest(near, lay.CELL / 2, g.z + 0.004, top, lay.CELL, g.lo, low)
+    met = np.isfinite(low)
+    if met[EDGE:-EDGE, EDGE:-EDGE].sum() > 3:
+        return False
+    g.h, g.first = np.where(met, top, g.h), np.where(met, top, g.first)
     return True
 
 
-def filled(room: str, rows: list, body=None) -> list:
+def filled(room: str, rows: list, body=None, measured=None) -> list:
     """The new refs of a room: books along each bare board of each book case."""
     body = body or (lambda b, tip=None: Body.of(b, tip))
+    measured = measured or cache(layout.measure)
     out, of = [], None
     for case in rows:
         if case["base"] not in cases() or case.get("removed") or abs(float(case.get("scale") or 1) - 1) > 1e-3 or any(abs(v) > 0.01 for v in case["rot"][:2]):
@@ -155,8 +178,9 @@ def filled(room: str, rows: list, body=None) -> list:
         c, s = math.cos(yaw), math.sin(yaw)
         m, shape = body(case["base"])
         mid = middle(m)
+        near = reaching(case, rows, mid, shape, measured)
         for n, g in enumerate(lay.boards(shape)):
-            if not bare(g, case, rows, mid):
+            if not bare(g, near):
                 continue
             for i, (base, tip, (x, y, z, turn)) in enumerate(lines(g, of, [case["id"], n])):
                 x, y, z = x + mid[0], y + mid[1], z + mid[2]

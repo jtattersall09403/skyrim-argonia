@@ -352,9 +352,10 @@ def tucks(a: dict, b: dict) -> bool:
     return int((over & (P[:, 2] > T.hi[2] - 4.0)).sum()) < 3
 
 
-def _skins_apart(a: dict, b: dict) -> bool:
+def _skins_apart(a: dict, b: dict, near: bool = True) -> bool:
     """Whether two things found to share space by their columns (cells of 23 cm, the outline half a cell out) do not by
-    their triangles: no edge of either goes through a face of the other, and neither's box is whole inside the other's. A desk 3 cm clear of a wall's skirting read as cut 12 cm into the wall (Gideon's Archive)."""
+    their triangles: no edge of either goes through a face of the other, and one within the other's box stands in its air
+    (a book between a case's boards), however deep; `near`: no deeper than one column, where two that only stand side by side are asked too. A desk 3 cm clear of a wall's skirting read as cut 12 cm into the wall (Gideon's Archive)."""
     import numpy as np
     from tools.places import shape
     from tools.places.look import outline
@@ -368,7 +369,36 @@ def _skins_apart(a: dict, b: dict) -> bool:
         M = np.asarray(p["m"], float)
         T.append(np.asarray(t, float).reshape(-1, 3, 3) @ M[:3, :3].T + M[:3, 3])
     (alo, ahi), (blo, bhi) = [(t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)) for t in T]
-    return not ((alo >= blo) & (ahi <= bhi)).all() and not ((blo >= alo) & (bhi <= ahi)).all() and not crossing(*T, tol=1.0)
+    held = ((alo >= blo - IN) & (ahi <= bhi + IN)).all(), ((blo >= alo - IN) & (bhi <= ahi + IN)).all()
+    if not (near or any(held)) or crossing(*T, tol=1.0):
+        return False
+    return _in_air(*T) if held[0] else _in_air(T[1], T[0]) if held[1] else True
+
+
+IN = 3.0       # units a thing may stand proud of the box it is in: a book before its board
+
+
+def _in_air(small, big, most: int = 60) -> bool:
+    """Whether a thing within another's box and through none of its faces stands in its air, as a book does between two boards
+    of a case, and not in its solid: straight over and under each of its points the first face of the other looks at it."""
+    import numpy as np
+    P = small.mean(1)
+    P = P[np.linspace(0, len(P) - 1, min(len(P), most)).astype(int)]
+    a, b, c = big[:, 0], big[:, 1], big[:, 2]
+    N = np.cross(b - a, c - a)
+    ok = np.abs(N[:, 2]) > 1e-9
+    a, b, c, N = a[ok], b[ok], c[ok], N[ok]
+    side = lambda p, q, x: (q[None, :, 0] - p[None, :, 0]) * (x[:, None, 1] - p[None, :, 1]) - (q[None, :, 1] - p[None, :, 1]) * (x[:, None, 0] - p[None, :, 0])   # noqa: E731
+    s = np.stack([side(a, b, P), side(b, c, P), side(c, a, P)])
+    on = (s >= 0).all(0) | (s <= 0).all(0)
+    z = a[None, :, 2] - ((P[:, None, 0] - a[None, :, 0]) * N[None, :, 0] + (P[:, None, 1] - a[None, :, 1]) * N[None, :, 1]) / N[None, :, 2]
+    up = np.where(on, z - P[:, None, 2], np.inf)
+    for d, looks in ((np.where(up > 1e-6, up, np.inf), -1), (np.where(up < -1e-6, -up, np.inf), 1)):
+        k = d.argmin(1)
+        met = np.isfinite(d[np.arange(len(P)), k])
+        if (met & (np.sign(N[k, 2]) != looks)).any():
+            return False
+    return True
 
 
 def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None, fabric: set | None = None) -> list[dict]:
@@ -410,7 +440,7 @@ def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None, f
             if shape.boxes_apart(pa, pb) or in_its_frame(a, b) or joined(a, b) or tucks(a, b):
                 continue
             depth = max(cut_depth(pa, pb, margin), cut_depth(pb, pa, margin) if b not in walls else 0.0)
-            if depth <= margin or (depth <= shape.CELL and _skins_apart(a, b)):
+            if depth <= margin or _skins_apart(a, b, depth <= shape.CELL):
                 continue
             va, vb = float((pa.hi - pa.lo).prod()), float((pb.hi - pb.lo).prod())
             small, big = (a, b) if va <= vb or b in walls else (b, a)

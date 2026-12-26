@@ -45,18 +45,22 @@ def test_books_fill_a_case_from_end_to_end_with_their_spines_out():
 
 
 def test_a_board_that_has_something_on_it_is_left_and_a_second_run_adds_nothing(monkeypatch):
-    m = dict(lo=np.zeros(3), hi=np.zeros(3), tris=np.zeros((1, 3, 3)))
-    monkeypatch.setattr(booked.layout, "ref_of", lambda t, s, m: dict(base=t["base"], kind="clutter", pos=[70 * v for v in s["position"][:3]], rot=[0, 0, 0], scale=1.0))
+    def tris(b):
+        T = 70 * np.asarray({CASE: shelf().tris, "row": box(0.3, 0.0, 0.12, 1.2, 0.1, 0.4)}.get(b, book().tris), float)
+        if b == "lamp":
+            raise SystemExit("no model")
+        return dict(tris=T, lo=T.reshape(-1, 3).min(0), hi=T.reshape(-1, 3).max(0))
     monkeypatch.setattr(booked, "BOOKS", ("a", "b", "c"))
     monkeypatch.setattr(booked, "cases", lambda: {CASE})
 
-    def body(b, tip=None):
-        return m, shelf() if b == CASE else book(tip)
-    case = dict(id="CASE", base=CASE, pos=[700.0, 0.0, 0.0], rot=[0.0, 0.0, 1.0], scale=1.0)
-    jar = dict(id="JAR", base="jar", pos=[700.0, 0.0, 70 * 0.13], rot=[0, 0, 0], scale=1.0)
-    full, less = booked.filled("R", [case], body), booked.filled("R", [case, jar], body)
+    def of(rows):
+        return booked.filled("R", rows, lambda b, tip=None: (tris(b), shelf() if b == CASE else book(tip)), tris)
+    at = dict(pos=[700.0, 0.0, 0.0], rot=[0.0, 0.0, 1.0], scale=1.0)
+    case = dict(id="CASE", base=CASE, **at)
+    row = dict(id="ROW", base="row", **at)        # books its maker made in one piece: its origin is far from the board they lie on
+    full, less = of([case, dict(id="LAMP", base="lamp", **at)]), of([case, row])
     assert full and less and min(r["pos"][2] for r in less) > 70 * 0.5 > min(r["pos"][2] for r in full)
-    assert not booked.filled("R", [case, *full], body)
+    assert not of([case, *full])
 
 
 def test_a_sliver_under_the_next_board_stands_on_nothing():
@@ -67,3 +71,11 @@ def test_a_sliver_under_the_next_board_stands_on_nothing():
 
 def test_a_book_of_the_list_is_there_once():
     assert len(set(booked.BOOKS)) == len(booked.BOOKS) > 20
+
+
+def test_a_book_in_a_case_is_in_its_air_and_one_in_a_block_is_in_its_solid():
+    from tools.places import interiors
+    case, at = np.asarray(shelf().tris), np.array([0.0, 0.0, 0.0])
+    stood = np.asarray(book(booked.STOOD).tris) * 0.8 + at + [0.0, 0.0, 0.13]
+    assert interiors._in_air(stood, case)
+    assert not interiors._in_air(stood, np.asarray(box(-0.5, -0.5, 0.0, 0.5, 0.5, 1.3)))
