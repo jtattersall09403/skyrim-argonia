@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T13:47:14Z",
- "by": "world-run agent ae6a972d6c7e7d0e2",
+ "at": "2026-12-26T16:33:02Z",
+ "by": "the outdoor cost agent",
  "items": {
   "rooms": {
    "pct": 98,
@@ -103,9 +103,9 @@
   },
   "dressing": {
    "pct": 95,
-   "why": "97 of 102 streets and spaces at Skyrim's dressed share; heaviest view 2,701,408 triangles, 2,781 draws, 325 textures (Skyrim's heaviest 920,295 / 2,890 / 364), triangles over; its 45 planes, now on main, are not in that count (with them 2,539,346 / 2,373 at 12:45Z)",
-   "at": "2026-12-26T13:38:50Z",
-   "since": "2026-12-26T13:38:50Z"
+   "why": "outside cost: cutting triangles stopped by the owner until after his walk; the lighter version is held on a branch",
+   "at": "2026-12-26T16:33:02Z",
+   "since": "2026-12-26T16:33:02Z"
   }
  }
 }

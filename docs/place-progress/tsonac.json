@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T13:47:15Z",
- "by": "world-run agent ae6a972d6c7e7d0e2",
+ "at": "2026-12-26T16:33:04Z",
+ "by": "the outdoor cost agent",
  "items": {
   "outside": {
    "pct": 97,
@@ -104,9 +104,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "21 of 21 at Skyrim's dressed share; heaviest view 1,406,927 triangles, 2,054 draws, 371 textures (Skyrim's heaviest 920,295 / 2,890 / 364), triangles and textures over; on main at 6e6076e75f",
-   "at": "2026-12-26T13:38:50Z",
-   "since": "2026-12-26T13:38:50Z"
+   "why": "outside cost: cutting triangles stopped by the owner until after his walk; the lighter version is held on a branch",
+   "at": "2026-12-26T16:33:04Z",
+   "since": "2026-12-26T16:33:04Z"
   }
  }
 }
