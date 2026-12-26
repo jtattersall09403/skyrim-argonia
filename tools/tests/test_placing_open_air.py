@@ -39,11 +39,11 @@ class Space(unittest.TestCase):
         self.assertEqual(r["put_at"]["or"], [[11.5, 22.0, 1.0, 90.0]])
 
     def test_dressing_again_never_loses_a_chest(self):
-        from tools.places.placing.open_air import lost
+        from tools.places.placing.open_air import not_put_back
         chest, cup = dict(id="A", kind="container"), dict(id="B", kind="clutter")
         ops = [dict(op="ref.remove", id="A", before=chest), dict(op="ref.remove", id="B", before=cup)]
-        self.assertEqual(lost(ops), [chest])
-        self.assertEqual(lost([*ops, dict(op="ref.add", ref=chest)]), [])
+        self.assertEqual(not_put_back(ops), [chest])
+        self.assertEqual(not_put_back([*ops, dict(op="ref.add", ref=chest)]), [])
 
     def test_a_spot_on_a_bank_stands_on_the_bank(self):
         from tools.places.placing.geom import Rays

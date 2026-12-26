@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-26T01:18:45Z",
+ "at": "2026-12-26T01:46:09Z",
  "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
@@ -22,8 +22,8 @@
   },
   "stock": {
    "pct": 100,
-   "why": "stock rules 0 breaks on every chest, key and list; no give owed",
-   "at": "2026-12-25T15:45:54Z"
+   "why": "stock rules 0 breaks; eight shared sets of clothes parted",
+   "at": "2026-12-26T01:24:16Z"
   },
   "quests": {
    "pct": 100,
@@ -33,9 +33,8 @@
   },
   "ground": {
    "pct": 100,
-   "why": "3 of 3 cured in the working copy: F005, F011 and the ground under the kit's road to the South Watch (48 of 48 points lowered); its built check comes with the build item",
-   "from": "newworld/places/gideon/land.jsonl:1",
-   "at": "2026-12-25T21:52:10Z"
+   "why": "49 world plants and rocks cleared, 36 of them left in the air by lowered ground",
+   "at": "2026-12-26T01:24:16Z"
   },
   "records": {
    "pct": 100,
@@ -48,15 +47,14 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "build": {
-   "pct": 80,
-   "why": "155 of 194 findings of the whole place check cured in the working copy (it had never been asked before today); left: 20 loose things on an edge, 12 Nordic amulets, 3 plants in doorways, 4 single rows, then the build and the road's walked check",
-   "from": "newworld/places/gideon/people.jsonl:1",
-   "at": "2026-12-25T21:52:22Z"
+   "pct": 87,
+   "why": "193 of the 194 findings of the draft check cured, the last a door's arrival being rechecked; the built check's 27 rules still to run on these cures",
+   "at": "2026-12-26T01:24:16Z"
   },
   "furnishing": {
-   "pct": 84,
-   "why": "51 of 61, ten left: two of these being placed again, eight with the second furnishing agent",
-   "at": "2026-12-26T00:59:46Z"
+   "pct": 85,
+   "why": "52 of 61, nine left: the fifth lodge being placed again, eight with the second furnishing agent",
+   "at": "2026-12-26T01:39:15Z"
   },
   "routines": {
    "pct": 100,
@@ -92,9 +90,9 @@
    "at": "2026-12-25T22:36:25Z"
   },
   "dressing": {
-   "pct": 55,
-   "why": "56 of 101 streets and spaces at Skyrim's figure with the dressing placed tonight, not yet in the game's files; street 12.73 things to 100 m2 (Skyrim 7.64) and .97 that open (1.39), open spaces 31.26 (8.56) and 2.56 (1.74)",
-   "at": "2026-12-26T01:18:45Z"
+   "pct": 57,
+   "why": "58 of 101 streets and spaces at Skyrim's figure with the dressing placed tonight, not yet in the game's files",
+   "at": "2026-12-26T01:46:09Z"
   }
  }
 }

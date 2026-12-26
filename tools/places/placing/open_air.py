@@ -245,7 +245,7 @@ def on_the_ground(record: dict, rays, by, most: float = 1.0) -> dict:
     return out
 
 
-def lost(ops: list) -> list:
+def not_put_back(ops: list) -> list:
     """The chests, seats, beds and lights that stand in the place's files and that these strokes take out and do not put back: a stock row, a
     person's bed and a light hang on them, so dressing a space again never loses one."""
     back = {o["ref"]["id"] for o in ops if o["op"] == "ref.add"}
@@ -341,7 +341,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
                containers=holds(asked["name"], rows, {r["id"] for r in full["things"] if r["result"] == "PLACED"}),
                people=people_of(record), shots=drawn.get("shots") or [],
                loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
-    if gone := lost(json.loads((out / "ops.json").read_text())) if (out / "ops.json").exists() else []:
+    if gone := not_put_back(json.loads((out / "ops.json").read_text())) if (out / "ops.json").exists() else []:
         got["verdict"], got["goods_said"] = "to mend", [*got["goods_said"], *(f"{r['id']} ({r.get('why')}) stands there now and this run finds it no place: "
                                                                                "give it a spot of its own, or leave out what took its room" for r in gone)]
     if must or gone:

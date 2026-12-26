@@ -1208,13 +1208,24 @@ def paint_rows(intent: dict, textures: dict[str, str], pins: dict[str, tuple[flo
 
 
 def make_ground(place_id: str, root: Path) -> Path | None:
-    """A kit place's ground bundle (`ground.<place_id>`), extracted from our world file round the place when no tool
-    has made it yet: the kit place has no source drafting stage that would (a carried place's comes at place-site).
+    """A place's ground bundle (`ground.<place_id>`), extracted from our world file round the place when no tool has made it yet.
     Only under the bundles root the extractor writes to; elsewhere (a test's root) None."""
     from tools.places import extract
     if Path(root).resolve() != extract.BUNDLES.resolve():
         return None
     return extract.run(extract.ground_job(extract.load_place(place_id), None))
+
+
+def ensure_ground(bundle_id: str, root: Path) -> bool:
+    """A place's ground bundle made again when it is gone (tidying a full disk deletes what can be made again), whether a kit built the
+    place or it was carried. Returns whether it stands."""
+    if (root / bundle_id / "bundle.json").exists():
+        return True
+    if not (ROOT / "newworld/places" / bundle_id.removeprefix("ground.") / "place.json").exists():
+        return False
+    with (root / f".{bundle_id}.lock").open("w") as one:
+        fcntl.flock(one, fcntl.LOCK_EX)
+        return (root / bundle_id / "bundle.json").exists() or make_ground(bundle_id.removeprefix("ground."), root) is not None
 
 
 def ensure_bundle(bundle_id: str, root: Path) -> bool:

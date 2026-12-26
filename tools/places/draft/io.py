@@ -59,8 +59,11 @@ _LOADED: dict = {}
 
 
 def _kit(bundle_id: str, root: Path) -> None:
-    """A kit-built place's source bundle is made on demand from the kit's table and the place's ground
-    (tools/places/kit_intake.py)."""
+    """A kit-built place's source bundle is made on demand from the kit's table and the place's ground, and any place's ground
+    from our world file (tools/places/kit_intake.py)."""
+    if bundle_id.startswith("ground."):
+        from tools.places.kit_intake import ensure_ground
+        ensure_ground(bundle_id, Path(root))
     if bundle_id.startswith("src.kit."):
         from tools.places.kit_intake import ensure_bundle
         ensure_bundle(bundle_id, Path(root))

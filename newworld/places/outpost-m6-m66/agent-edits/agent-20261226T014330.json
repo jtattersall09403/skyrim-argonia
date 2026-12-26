@@ -1,0 +1,18 @@
+{
+ "save_id": "agent-20261226T014330",
+ "place_id": "outpost-m6-m66",
+ "name": "Bread and drying leaf hung over the egg's table and beds, as its builder hangs them",
+ "at": "2026-12-26T01:43:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYB12B7926D0PLACE","base":"ArgoniaOwn.esp:0F0016","kind":"static","pos":[-77114.45,142425.33,351.24],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"bread for the three of them, over the table and out of reach of the damp","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY40558A0F16PLACE","base":"Skyrim.esm:034D2D","kind":"plant","pos":[-77220.02,142653.33,353.1],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"more of the minder's leaf, drying where Hulzeeth sleeps","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYD4DAD3210APLACE","base":"Skyrim.esm:034D2C","kind":"plant","pos":[-77324.31,142600.52,337.77],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"sweet leaf over the bed against the damp","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYF8D443257APLACE","base":"Skyrim.esm:034D2D","kind":"plant","pos":[-77029.2,142519.07,350.45],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"a bundle for the pot, dry already","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYE73D2A864BPLACE","base":"ArgoniaOwn.esp:0F0045","kind":"static","pos":[-77114.33,142425.31,350.82],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"with hung-3","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY892FA276DDPLACE","base":"ArgoniaOwn.esp:0F0036","kind":"static","pos":[-77220.37,142650.56,367.79],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"with leaf-2","tier":"AGENT_INVENTED"},"n":6,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYFA410D0222PLACE","base":"ArgoniaOwn.esp:0F0044","kind":"static","pos":[-77323.51,142598.31,345.8],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"with leaf-3","tier":"AGENT_INVENTED"},"n":7,"stroke":1,"at":"2026-12-26T01:43:30Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY8321781C56PLACE","base":"ArgoniaOwn.esp:0F003C","kind":"static","pos":[-77029.51,142516.41,365.15],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Egg","seat":{"mode":"free","dz":0.0},"why":"with leaf-4","tier":"AGENT_INVENTED"},"n":8,"stroke":1,"at":"2026-12-26T01:43:30Z"}
+ ]
+}

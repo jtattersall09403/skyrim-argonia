@@ -120,6 +120,23 @@ def test_a_stale_kit_bundle_behind_a_link_is_made_again_in_place(tmp_path, monke
     assert not (root / "src.kit.p").is_symlink() and (root / "src.kit.p" / "bases.jsonl").exists()
 
 
+def test_a_ground_tidied_away_is_made_again_for_any_place(tmp_path, monkeypatch):
+    """A full disk's tidying deleted a carried place's ground, and every placing there failed: only a kit's was made on demand."""
+    from tools.places.draft import io
+    made = []
+
+    def make(place, root):
+        made.append(place)
+        (root / f"ground.{place}").mkdir()
+        (root / f"ground.{place}" / "bundle.json").write_text("{}")
+        return root / f"ground.{place}"
+    monkeypatch.setattr(K, "make_ground", make)
+    io._kit("ground.nenria", tmp_path)
+    io._kit("ground.nenria", tmp_path)
+    io._kit("ground.no-such-place", tmp_path)
+    assert made == ["nenria"]
+
+
 def test_a_kit_door_pair_leads_into_the_room_and_a_step_out_of_the_leaf():
     ext = {"id": "e", "pos": [1000.0, 2000.0, 960.0], "rot": [0, 0, math.pi / 2], "kit": {"slot": "entry"},
            "door": {"to_space": "Hut", "to_ref": "r"}}
