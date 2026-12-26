@@ -19,5 +19,5 @@ to look at adds it here.
    `out/newworld/plugin/map/teleports.md` (`coc ANW<Place>` for every place, `coc ANWWalk<Water>` for each kind of water, `coc ArgoniaNWStart`), never a cell
    number.
 4. **When it is posted.** The lead posts it on the owner's issue it belongs on (`tooling/owner_inbox.py --post check --on N`) only when the
-   whole read-back has passed ([world-build](../world-build/SKILL.md), section 7) and the play machine holds this world file, its far view, the places
+   whole read-back has passed ([world-build](../world-build/SKILL.md), section 5) and the play machine holds this world file, its far view, the places
    and the mods.

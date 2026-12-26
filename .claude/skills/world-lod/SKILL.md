@@ -30,7 +30,7 @@ The first make:
 | Step | What | Where |
 |---|---|---|
 | 1 | **The trial of the edit on the small world**, with the small world's own make: nothing is made of the real landscape before an edit of it is known to work | section 4 |
-| 2 | The walks are done and place changes have stopped; the world file is green, settled and on the play machine, and every built place is checked on it | the skill `world-build`, section 7 |
+| 2 | The walks are done and place changes have stopped; the world file is green, settled and on the play machine, and every built place is checked on it | the skill `world-build`, section 5 |
 | 3 | Preflight, and mend every fault it gives | section 5 |
 | 4 | The one make, under the job guard: made, checked, recorded, stored | section 6 |
 | 5 | Read the checks | section 7 |
@@ -173,12 +173,12 @@ A thing with no far form (a plant drawn in the loaded cells only, clutter, a per
 
 ## 4. The small world first
 
-    tools/newworld/rebuild.sh small
+    tools/newworld/edit.sh small
     tooling/job_guard.sh run --gpu nw-lod-trial -- infra/gpu-box/lod.sh trial
     tooling/job_guard.sh wait nw-lod-trial
 
 The small world is one 16 by 16 cell block of the real one with one of everything the plan has a rule for,
-written by the real writer (the skill `world-build`, section 5), with a test isle `ArgoniaTestIsle`, so an isle's distant land
+written by the real writer (the skill `world-build`, section 6), with a test isle `ArgoniaTestIsle`, so an isle's distant land
 is made and checked too. It runs under its own names (`ArgoniaSmallWorld.esm`, `out/newworld-small/lod/` here,
 `C:\argonia\lod-small\` there) with a game folder of its own (hard links to the game's Data without our far landscape), and
 never writes the profile, the game's Data or the real far landscape. It is thrown away, so it is made again freely.
@@ -231,7 +231,7 @@ models); the terrain at sea, at the province's edge and on the map.
 One `FAULT ...` line a fault, exit 1 on any, kept in `out/newworld/lod/preflight.txt`. It proves, before any long
 step:
 
-- the world file is settled (`tools/newworld/rebuild.sh settled` exits 0; the skill `world-build`, section 7,
+- the world file is settled (`tools/newworld/edit.sh settled` exits 0; the skill `world-build`, section 5,
   step 3), so the file cannot change under the run;
 - the map and plan against the world file; the plan is this build's, the billboard files list the planned
   trees and no others, the rule file names the planned models and no others, every planned and derived model is
@@ -253,7 +253,7 @@ since the last update, not yet checked) runs pinned. Set three variables:
 - `LOD_PLACES=<the seal's ArgoniaNWPlaces.esp>`, from the checked game files the machine holds
   (`~/.argonia/state/seals/<key>/places/plugin/`).
 Every make and edit refuses before any step when the local world file is not the machine's.
-`stage` with `NW_LOD=1` reads the map, the LOD plan and the world file as `tools/newworld/rebuild.sh` left them and never
+`stage` with `NW_LOD=1` reads the map, the LOD plan and the world file as `tools/newworld/edit.sh` left them and never
 writes them.
 
 A fault about the machine quotes what the machine printed, in place of the line the preflight wanted. A machine
@@ -317,7 +317,7 @@ long step starts on a red preflight.
 - **`lod.sh check-made`**, at any time after: every far file on the machine is as it was made or as its edit left it; each
   that is not is listed, exit 1. `lod.sh restore` puts those back from the store. A file nobody edited is never made again
   to mend it.
-- Findings beyond the checks are weighed by what the player would notice (the skill `world-build`, section 6).
+- Findings beyond the checks are weighed by what the player would notice (the skill `world-build`, section 4).
 
 ## 8. Deploy, read-back, walk
 

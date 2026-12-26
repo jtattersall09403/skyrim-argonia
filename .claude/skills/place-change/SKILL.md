@@ -161,7 +161,7 @@ and the run's owner cures it. By hand, only the main tree and a lane level a pla
 
 A place still behind stops the play machine's update (`world-build`, section 7, step 3).
 
-After edits of single placed things, `tools/newworld/rebuild.sh plan` prints each place they reach.
+An edit of a single placed thing of the world never changes a place.
 
 What a change makes again is narrow by itself; never force more. A build or check that redoes more than the change reaches is a fault of
 its key, cured at the key ([staleness](../../../docs/design/staleness.md)), never by `--force`.

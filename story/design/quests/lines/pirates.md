@@ -541,7 +541,7 @@ is the line's hardest fight. The guards and sellswords there are placed at the D
   gives Marque Landing to the Brethren and has Arorha's boatmen cross for the fare. The Sallow Anne wreck's hook has
   the Brethren of Kelp-Mouth Cave after its cargo.
 - *Marque Landing keeps its name.* A place's name is read by the world's placed and mapped stages
-  (`tools/newworld/rebuild.py`, `PLACE_MAP`), so a new name would rebuild them; the name already speaks of the
+  (`tools/newworld/worldfile.py`, `PLACE_MAP`), so a new name would be written out again; the name already speaks of the
   Archon coast's letters of marque, which is the outpost's history.
 - *The main quest* uses the Grey Tooth's north-face cave and the *Stormwidow*'s hold on Skeith Isle, a relic dealer
   in Gideon's market and Gideon South Watch. This line uses the cairn, the stern cabin and nothing else of them, and

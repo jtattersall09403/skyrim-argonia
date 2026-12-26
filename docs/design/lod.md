@@ -228,7 +228,7 @@ step also ends when the output has settled (files there, their count unchanged a
 ## The small world
 
 `ArgoniaSmallWorld`: the block of cells (4, -134) to (19, -119) of the real build, cut and built by
-`tools/newworld/rebuild.sh small` (the skill `world-build`), renamed for the play machine by `small play`.
+`tools/newworld/edit.sh small` (the skill `world-build`), renamed for the play machine by `small play`.
 Its plan holds 94 of the world's 172 billboard bases, 12 bases with LOD models of their own, 9 rule-matched
 bases and one of the three derived cliff models.
 

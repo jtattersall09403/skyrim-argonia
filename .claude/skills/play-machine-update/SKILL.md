@@ -10,7 +10,7 @@ outside the game has run. After it: the walk, where the owner has asked for one 
 
 1. **Once, with everything.** A place goes with it as it stands once everything but the built place is delivered on main, whatever its furnishing or
    dressing figure; the next update carries its later furnishing and dressing.
-2. **The world file** goes with it as the checks read it ([world-build](../world-build/SKILL.md), section 7, The play machine's copy); a place
+2. **The world file** goes with it as the checks read it ([world-build](../world-build/SKILL.md), section 5); a place
    that is behind the world stops it, and the line it prints says which.
    See it first with `tooling/update_play_machine.sh --build-only`, which builds every game file of main's newest commit, leaves the play
    machine untouched, and commits to main the form ids its build gave to things new since the last one. It ends with "Built only"; a red it
