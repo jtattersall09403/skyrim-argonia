@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import functools
 import gzip
 import hashlib
@@ -806,8 +807,11 @@ def kept_answer(src: Path, kept: Path, keep: int | None = None) -> None:
     """Move a tool's answer into its place in the cache, and let the oldest of its kind go."""
     kept.parent.mkdir(parents=True, exist_ok=True)
     os.replace(src, kept)
-    old = sorted(kept.parent.glob("*.json"), key=lambda f: f.stat().st_mtime)[:-(keep or TOOL_CACHE_KEEP)]
-    for f in old:
+    aged = []
+    for f in kept.parent.glob("*.json"):
+        with contextlib.suppress(FileNotFoundError):   # another build or the tidying let it go since the listing
+            aged.append((f.stat().st_mtime, f))
+    for _, f in sorted(aged)[:-(keep or TOOL_CACHE_KEEP)]:
         f.unlink(missing_ok=True)
 
 

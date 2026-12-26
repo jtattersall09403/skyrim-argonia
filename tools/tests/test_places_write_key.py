@@ -102,6 +102,17 @@ def test_a_tools_answer_is_kept_by_what_it_reads(tmp_path, monkeypatch):
     assert sorted(f.name for f in k2.parent.glob("*.json")) == ["2.json", "3.json", "4.json"]
 
 
+def test_an_answer_let_go_by_another_build_stops_nothing(tmp_path, monkeypatch):
+    """Two builds and the tidying share one cache: a file gone between the listing and its date is passed over."""
+    d = tmp_path / "kind"
+    d.mkdir()
+    (d / "gone.json").symlink_to(tmp_path / "let-go")   # listed, and its date cannot be read
+    src = tmp_path / "a.json"
+    src.write_text("1")
+    build.kept_answer(src, d / "a.json", 1)
+    assert (d / "a.json").read_text() == "1"
+
+
 def test_a_plan_is_shared_only_under_its_own_key(tmp_path, monkeypatch, capsys):
     """shared_shard copies another out's plan of the place when its key is the key this build would plan under, never
     otherwise; kept_problems lists a kept plan's problems and stops a build that does not keep going."""
