@@ -381,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             new = rows(json.loads((room / "room.json").read_text()).get("plants") or [], q.place, d.name)
         there = [json.loads(line) for line in (d / "refs.jsonl").read_text().splitlines() if line.strip()]
-        rest = [r for r in there if not (r.get("kit") or {}).get("plant")]
+        rest = [r for r in there if r.get("layout") or not (r.get("kit") or {}).get("plant")]
         total += len(new)
         print(f"{d.name:28} plants {len(new):4}")
         if q.write:

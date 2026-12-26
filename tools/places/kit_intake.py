@@ -455,8 +455,9 @@ def taken_again(there: list[dict], new: list[dict]) -> tuple[list[dict], list[di
     old, ids = {r["id"]: r for r in there}, {r["id"] for r in new}
     moved = [r for r in there if (r.get("kit") or {}).get("pose") and not untouched(r) and r["id"] in ids]
     hand = {r["id"] for r in moved}
-    ours = [r for r in there if not r.get("kit") and r["id"] not in ids]
-    gone = sum(bool(r.get("kit")) and r["id"] not in ids for r in there)
+    mine = {r["id"] for r in there if not r.get("kit") or r.get("layout")}          # what grows in a street of ours says its joint in `kit` too
+    ours = [r for r in there if r["id"] in mine and r["id"] not in ids]
+    gone = sum(r["id"] not in mine and r["id"] not in ids for r in there)
 
     def ours_of(r: dict, was: dict) -> dict:
         """What a row of ours had that the kit does not tell: a door's way, lock and key with the flag a lock needs, a glass's glow."""

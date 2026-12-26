@@ -611,9 +611,10 @@ def test_a_kit_row_taken_again_keeps_its_keepers_key_and_its_glass_glow_by_night
 
 def test_a_rooms_furnishing_stays_when_its_shell_is_taken_again():
     from tools.places import kit_intake as K
-    there = [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 0]}, {"id": "w2", "kit": {"room": "R"}}, {"id": "LAY1", "layout": "R"}]
+    there = [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 0]}, {"id": "w2", "kit": {"room": "R"}}, {"id": "LAY1", "layout": "R"},
+             {"id": "LAY2", "layout": "R", "kit": {"plant": "foot1", "in": "joint"}}]
     rows, _, gone = K.taken_again(there, [{"id": "w1", "kit": {"room": "R"}, "pos": [0, 0, 5]}, {"id": "w3", "kit": {"room": "R"}}])
-    assert {r["id"] for r in rows} == {"w1", "w3", "LAY1"} and gone == 1 and rows[1]["pos"] == [0, 0, 5]
+    assert {r["id"] for r in rows} == {"w1", "w3", "LAY1", "LAY2"} and gone == 1 and next(r for r in rows if r["id"] == "w1")["pos"] == [0, 0, 5]
     import inspect
     assert "taken_again(there" in inspect.getsource(K.rooms_paired)
 
