@@ -53,6 +53,7 @@ KINDS = {
 }
 # what stands on the ground beside the layers a change of ground lays: nothing of it is made again, each thing rides with its spot
 STANDS_ON_GROUND = ("flora-patch", "edits", "signposts", "caches", "road-verge", "dressing", "ecology-patch")
+KIT_ROAD = ("road-levels", "road-kit", "road-verge")     # the Imperial main roads' own steps (tools/newworld/roadkit.py)
 NEEDS_ROADS = ("road-lines", "road-levels", "road-kit", "road-verge")
 
 
@@ -293,6 +294,13 @@ def layers_of(kind: str, area: built.Area, also=(), without=()) -> list[str]:
     return [n for n in W.order(W.STAGES) if n in names]
 
 
+def kit_roads(tree: W.Tree, roads) -> set:
+    """Of these roads, those the city kit's roadway lays, or has laid."""
+    b = {str(r["road_id"]): r for r in _jsonl(tree.repo / "newworld/sources/roads/builders.jsonl")}
+    return {r for r in roads if b.get(r, {}).get("builder") == "imperial" and b[r].get("class") == "main"
+            or (tree.out / "newworld/roadkit" / r / "done.json").exists()}
+
+
 def make(tree: W.Tree, kind: str, why: str, area: built.Area, also=(), without=(), trial: bool = False, writes: bool = True) -> int:
     if not why.strip():
         return refuse("an edit says why it is made and who asked for it (--why)")
@@ -306,6 +314,8 @@ def make(tree: W.Tree, kind: str, why: str, area: built.Area, also=(), without=(
     if unknown:
         return refuse(f"no built layer {', '.join(unknown)}: {', '.join(built.LAYERS)}")
     layers = [n for n in layers_of(kind, area, also, without) if n in tree.by_name]
+    if area.roads and not kit_roads(tree, area.roads):
+        layers = [n for n in layers if n not in KIT_ROAD]
     held = W.take_lock(tree.state / "run.pid")
     if held:
         return refuse(held)
@@ -320,7 +330,7 @@ def make(tree: W.Tree, kind: str, why: str, area: built.Area, also=(), without=(
     print(f"edit {e.doc['id']}: {len(area.cells)} cells" + (f", roads {', '.join(e.doc['roads'])}" if area.roads else "") + f"; {', '.join(layers)}")
     done = {}
     if W.trial(tree):                        # a trial's road models stay in the trial, never in the folder every tree ships from
-        os.environ["ARGONIA_DERIVED"] = str(tree.out / "derived")
+        os.environ["ARGONIA_ROADS_DERIVED"] = str(tree.out / "derived/argonia-roads")
 
     def ended(*_):
         raise SystemExit("stopped from outside")

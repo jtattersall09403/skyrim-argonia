@@ -368,6 +368,9 @@ def sites(out: Path, only=()) -> dict:
     for rid, s in sorted(rs.items()):
         if not only or rid in only:
             site(G, rid, s, living, out / rid)
+    for rid in set(map(str, only)) - set(rs):              # a road an edit has taken away, or given to another builder
+        if (out / rid / "route.json").exists():
+            shutil.rmtree(out / rid)
     return rs
 
 
@@ -425,7 +428,8 @@ def _build_one(d: Path, writer: Path, stage_src: Path) -> dict:
     return res
 
 
-DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived")) / "argonia-roads"
+# where the roads' models are shipped from; a trial's own folder in a trial (tools/newworld/edit.py)
+DERIVED = Path(os.environ.get("ARGONIA_ROADS_DERIVED") or Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived")) / "argonia-roads")
 WALKED = ("Way/road", "Way/spans")    # their tops are navmesh floor (tools/navmesh/floors.py); walls stay solid
 STUB_SECTION = "Street surfaces"      # the kit's required stub street, dropped
 BURIED = 0.10 * UPM                   # the land over a road's top by more than this is a buried point

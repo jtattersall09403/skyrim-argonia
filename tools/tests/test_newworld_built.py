@@ -472,3 +472,14 @@ def test_a_swap_of_one_kind_of_creature_is_about_that_kind_and_its_markers_alone
     assert not ours({**at, "actor": "A.esm:Crocodile@D2"}) and not ours({**at, "actor": "A.esm:Croc@D2", "cell": [1, 0]}) and not ours({**at, "actor": "C.esm:Wolf"})
     (world / W.ECOLOGY_PATCHES).write_text(json.dumps({"op": "replace", "cells": [[0, 0]], "why": "w", "by": "b"}) + "\n")
     assert e.about("ecology-patch") is None                      # those cells are asked for whole
+
+
+def test_a_track_goes_through_no_step_of_the_imperial_roads(tree, world):
+    b = world / "newworld/sources/roads/builders.jsonl"
+    b.parent.mkdir(parents=True)
+    b.write_text("".join(json.dumps(r) + "\n" for r in ({"road_id": "1", "builder": "imperial", "class": "main"}, {"road_id": "2", "builder": "native", "class": "trail"},
+                                                        {"road_id": "3", "builder": "imperial", "class": "trail"})))
+    assert E.kit_roads(tree, {"1", "2", "3"}) == {"1"}
+    (world / "out/newworld/roadkit/3").mkdir(parents=True, exist_ok=True)
+    (world / "out/newworld/roadkit/3/done.json").write_text("{}")
+    assert E.kit_roads(tree, {"2", "3"}) == {"3"}                # laid by the kit once: its pieces are the kit's to take up

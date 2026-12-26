@@ -359,8 +359,7 @@ def paths(name: str, out: Path) -> list[Path]:
 
 def shipped(out: Path, road: str) -> set[Path]:
     """The folders a road's models are shipped from (roadkit.lay copies them out of its draft), each that road's alone."""
-    from os import environ
-    root = Path(environ.get("ARGONIA_DERIVED", Path.home() / ".argonia/derived")) / "argonia-roads/meshes"
+    root = Path(os.environ.get("ARGONIA_ROADS_DERIVED") or Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia/derived")) / "argonia-roads") / "meshes"
     f = out / "roadkit" / road / "ProjectDraft/bases.json"
     models = [b["model"].replace("\\", "/") for b in json.loads(f.read_text()).values()] if f.exists() else []
     return {root / Path(m).parent for m in models if len(Path(m).parts) > 2}
