@@ -82,6 +82,7 @@ def test_a_piece_is_offered_the_walls_first_and_then_the_open_floor():
     got = list(topup.wheres(room, piece("table")))
     assert "against" in got[0] and got[-1].get("middle") and any(isinstance(q.get("middle"), list) for q in got)
     assert all("hung" in q and q["height"] >= 1.5 for q in topup.wheres(room, piece("hung", 0.4)))
+    assert {next(iter(q)) for q in topup.wheres(room, piece("over"))} == {"over"}        # a hanging basket was offered walls
 
 
 def test_what_the_kit_refuses_is_tried_elsewhere_and_what_stands_is_never_lost():

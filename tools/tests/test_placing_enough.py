@@ -99,3 +99,15 @@ def test_why_a_room_is_under_is_read_from_its_last_run(tmp_path):
     (out / "taken.json").write_text(json.dumps(dict(verdict="clear", like="home", much=much, back={"bed-a": "left out: a stair"}, added=2)))
     got = enough.why("town", "Hut", tmp_path)
     assert "SHORT: add" in got and "bed-a: left out: a stair" in got
+
+
+def test_a_list_nobody_touched_is_told_again_and_not_read_again(tmp_path):
+    """Six lists were read thirteen times over, 15 to 45 seconds each time, while one of them was being cured."""
+    from tools.places.placing import check_words
+    for n in ("A", "B"):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "furnish.json").write_text("{}")
+    was = [check_words._key(tmp_path / n, "town") for n in ("A", "B")]
+    (tmp_path / "B/furnish.json").write_text('{"things": []}')
+    assert [check_words._key(tmp_path / n, "town") for n in ("A", "B")][0] == was[0]
+    assert check_words._key(tmp_path / "B", "town") != was[1]

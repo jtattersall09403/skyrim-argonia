@@ -7,12 +7,14 @@ stands (the kit's own check, a few seconds a room). Nothing is written.
 from __future__ import annotations
 
 import difflib
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
 SIDES = ("n", "e", "s", "w")
+KEPT = Path.home() / ".argonia/cache/check-words"
 
 
 def nearest(word: str, among, n: int = 3) -> str:
@@ -98,6 +100,19 @@ def unusable(folder: Path, record: dict, his: dict, put) -> list:
     return [f"{i}: {w}" for i, w in furnish.out_of_reach(folder, record, his, solids, furnish.known(put.table()["pieces"], his["things"])).items()]
 
 
+def _key(folder: Path, place: str) -> str:
+    """All a room's reading follows from: its own three files, the kit's table and code, ours, and who lives there."""
+    kit = next((p / "kits/core/furnish" for p in folder.resolve().parents if (p / "kits/core/furnish/put.py").exists()), None)
+    root = HERE.parents[2] / "newworld"
+    said = [folder / n for n in ("furnish.json", "room.json", "solids.json")] + [root / "places" / place / "people.jsonl", root / "sources/programmes" / f"{place}.json"]
+    said += [*sorted(kit.glob("*.py")), *sorted(kit.glob("*.json")), *sorted((kit / "made").glob("*.json"))] if kit else []
+    h = hashlib.sha1()
+    for f in [*said, *sorted(HERE.glob("*.py")), *(HERE / n for n in ("goods.json", "story.json", "words.json", "words_dressing.json"))]:
+        h.update(f.read_bytes() if f.exists() else b"-")
+        h.update(b"\0")
+    return h.hexdigest()
+
+
 def main(argv: list) -> int:
     from . import compose, furnish, household
     from . import table as shapes
@@ -109,6 +124,12 @@ def main(argv: list) -> int:
     goods, story = (json.loads((HERE / f).read_text()) for f in ("goods.json", "story.json"))
     said = 0
     for n in names:
+        f, key = KEPT / place / f"{n}.json", _key(src / n, place)
+        if f.exists() and (was := json.loads(f.read_text()))[0] == key:         # a list nobody has touched is told again, not read again
+            said += len(was[1])
+            if was[1]:
+                print(f"{n}:\n" + "\n".join(f"  {g}" for g in was[1]))
+            continue
         put = furnish.kit_put(src / n)
         his, record = (json.loads((src / n / f).read_text()) for f in ("furnish.json", "room.json"))
         pieces = {**{w: dict(p, tops=p.get("tops", True)) for w, p in shapes.words().items()}, **put.table()["pieces"]}
@@ -118,9 +139,13 @@ def main(argv: list) -> int:
         except (SystemExit, Exception) as e:  # noqa: BLE001 - a room its place has no record of yet is read by the common roles
             roles = goods["roles"]
             print(f"{n}: read without its household ({str(e)[:90]})")
+            key = ""
         got = room_words(his, record, put.Room(record, None, {}).parts, pieces, roles, goods, story)
         if not got:             # words that resolve are stood in the room: a berth no way leads to is known before the room is queued
             got = unusable(src / n, record, his, put)
+        if key:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps([key, got]))
         said += len(got)
         if got:
             print(f"{n}:\n" + "\n".join(f"  {g}" for g in got))

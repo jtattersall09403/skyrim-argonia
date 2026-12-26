@@ -190,6 +190,9 @@ def wheres(room, piece: dict):
     """Each relation a piece might stand by, the likeliest first: on or against a wall by its kind, then free on the floor about the middle of a part of the room."""
     zones = [z for z in room.parts if z.startswith("zone:")]
     parts = [n for n, p in room.parts.items() if not p.get("door") and not p.get("role")]
+    if piece["kind"] == "over":         # it hangs from what is over it, a beam or a joist, and never from a wall
+        yield from ({"over": n, "where": list(at)} for at in ((0.5, 0.5), (0.25, 0.5), (0.75, 0.5), (0.5, 0.25), (0.5, 0.75)) for n in parts)
+        return
     how = "hung" if piece["kind"] == "hung" else "against"
     high = {"height": round(max(1.5, 1.0 + piece["size"][2] / 2), 2)} if how == "hung" else {}
     yield from ({how: s, "in": z, "along": a, **high} for a in SHARES for z in zones for s in SIDES)

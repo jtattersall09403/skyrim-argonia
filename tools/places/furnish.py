@@ -266,10 +266,11 @@ def do_lists(a) -> int:
     kit = [r for r in want if r in a.kit]
     mine = {r: json.loads(list_of(place, r, None).read_text()) for r in want if r in a.own}
     thin = {**(enough.of(place, a.src, kit) if kit else {}), **carried.unready(place, mine, goals)}
-    if kit and tool("tools.places.placing", "check-words", place, "--from", a.src, "--rooms", ",".join(kit)):
-        return said("lists", "cure each word told above in its room's furnish.json")
+    words = bool(kit) and tool("tools.places.placing", "check-words", place, "--from", a.src, "--rooms", ",".join(kit))
     for r, w in thin.items():
         print(f"{r}: {briefs[r]}\n" + "\n".join(f"  {q}" for q in w))
+    if words:           # told in one reading with what each list is short of, so that both are cured in one writing
+        return said("lists", "cure each line told above in its room's furnish.json" + (f", and add what is told to {len(thin)} lists: {', '.join(thin)}" if thin else ""))
     if thin:
         return said("lists", f"add what is told above to {len(thin)} lists: {', '.join(thin)}")
     for r, q in (pairs := alike({**mine, **{r: json.loads(list_of(place, r, a.src).read_text()) for r in kit}})):

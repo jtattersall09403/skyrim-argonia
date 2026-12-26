@@ -46,7 +46,8 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
 3. **Every list, before the first is placed.** The command measures each room (`targets`) and writes a brief for each that is short, in
    `out/places/furnish/<place>/briefs/<Room>.md`: whose room it is, what stands there already, and how much of what such a room of Skyrim's holds: square
    metres of floor under furniture, metres of wall used, pieces, hung and small things, the kinds it must have, and what lies beside each.
-   Write each list from its brief by its starting point's reference (below) and to its counts:
+   Write each list from its brief by its starting point's reference (below) and to its counts, with the room's plan drawing open (the kit's `check.py --plan`): a counter
+   or a plinth its builder made in the shell is in no record, and no second one is listed over it.
    - the defining pieces first (the bed, the hearth's table, the counter, the bench), then what stands with each, then the walls, then the stores; what
      the player is given is among the first;
    - in groups, as the brief's "beside" says: a table with its seats and what is laid on it, a chest at a bed's foot, a bench with its tools and its
@@ -60,7 +61,9 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
    added to, `--spot free` tells all the floor and wall the room still has, in one go.
    Write what the room is known by, all its groups and what the player is given; `--fill` then brings a list that is still short to its count, with what its trade
    and its kind of house have more of, on free wall. Read what it wrote and give each row this household's own `why`, or another thing.
-   `lists` then refuses a thin list, a word nothing answers to and a near copy, each with what to write. Cure all of it, in every room, and give the command again.
+   A bed, a seat, a chest and a work place each have 0.91 m of free floor before them, and a way to it, in the list itself.
+   `lists` then refuses a list where one has not, a thin list, a word nothing answers to and a near copy, each with what to write, all in one reading. Cure all of it, in
+   every room, and give the command again: a list you have not touched is not read again.
 4. **Placed in one run** (`place`). The run finds each thing's place in the room's free space from the real triangles, by the relation its row says, sets
    out its goods, proves the ways and writes the rooms that are clear. It never writes a room emptier than it stands. What it says is answered once, all of it, in the lists:
    - a row left out says why, and beside it how much the room is still short (`--why` says it again): `--fill` takes the refused rows out and writes as much
@@ -155,7 +158,7 @@ Every room has one, and its reference says how its list is written:
 ## Pieces
 
 Each room is written from its own profile, never a neighbour's: its kind, whose it is, its users' culture, their wealth. The words a list may use are
-the kit's shape table (`kits/core/furnish/table.json`) and ours (`tools/places/placing/words.json`, `words_dressing.json`): each is a held or a made
+the kit's shape table (`kits/core/furnish/table.json`) with the pieces made for the city itself (`made/<city>.json` beside it) and ours (`tools/places/placing/words.json`, `words_dressing.json`): each is a held or a made
 piece with its measured size, in the make of whose house it stands in. Held or made is settled piece by piece by
 [when a piece is worth making](../../../docs/design/skyrim-asset-methods.md): loose things are always held ones, the mods' Argonian pieces come first for
 Argonian people, and a held piece that looks right is used. Nothing we add looks Nordic, whatever its name
