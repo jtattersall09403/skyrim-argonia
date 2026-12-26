@@ -121,8 +121,10 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    ground (`look <place> land <x,y> <r> --level <z>` only where it is not), surfaced in the road's own material with
    a sharp edge (`look <place> paint "mud track" --polygon ... --softness 0.15`), cleared, and dressed at its edge
    facing in (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth.
-10. **True ways and an arrival.** `arrival.json` and `approaches.json` say where a traveller really comes in: the world's
-   `approach` row (`world-creatures`) reads them to clear hostile creatures from round the place.
+10. **Life on the way in is not laid here.** The land round the arrival and the ways in gets its insects and birds from
+   the world's `approach` row (`world-creatures`), which reads the place's arrival, ways, walks, ground and built
+   things; the place's own small life is [place-grounds](../place-grounds/SKILL.md) (Small life).
+   This step's part is to give both true ways and an arrival.
 
 Enforced by the streets check: `tools/places/townplan.py` (no building on the world road's bed, and in a city no
 rock; every road's way in met by a street; every porch within 300 units of a walk) and `tools/places/approach.py`

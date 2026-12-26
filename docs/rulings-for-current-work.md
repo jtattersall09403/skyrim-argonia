@@ -1482,9 +1482,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 
 ## 7. Taking a kit city into the world (91)
 
-- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement."
+- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
   - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
-  - holds the agent to: no insect or bird is asked for, or added to meet a count, at an arrival, a way in or along a walk; those already placed stay.
+  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
 - **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault / (2026-12-25) "Your measures taken from Skyrim are super basic, just percentages. Sure that gives us amounts for streets and open spaces but tells us very little qualitative or interesting"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
   - holds the agent to: every room and street taken in is measured, whatever its use; the place is not stated at 90 while one is at fault. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
@@ -1758,9 +1758,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 
 ## 8. Minor places (90)
 
-- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement."
+- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
   - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
-  - holds the agent to: no insect or bird is asked for, or added to meet a count, at an arrival, a way in or along a walk; those already placed stay.
+  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
@@ -2064,9 +2064,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 
 ## 10. World rebuild, play machine, walks, LOD, closing (89)
 
-- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement."
+- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
   - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
-  - holds the agent to: no insect or bird is asked for, or added to meet a count, at an arrival, a way in or along a walk; those already placed stay.
+  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
 - **A-no-world-rebuild-unasked** recorded as: "The world rebuild is never run until the owner explicitly says so ... the ground is good and stays"
   - 2026-11-22; docs/rulings-index.jsonl:33; docs/owner-rulings.md:140
   - holds the agent to: one world run under the goal.

@@ -71,8 +71,8 @@ def _plugin(tmp_path, rows):
 
 def test_a_place_asks_no_calm_animal_and_no_hostile_near_its_arrival(tmp_path, monkeypatch):
     """The owner, 2026-12-10: "Calm animals - I never said I need to see them at each place!": a place with no calm
-    animal near its arrival passes, and so does one with no insect or bird at a way in or along a walk (2026-12-26: "Get
-    rid of this requirement"); a hostile nearer than Skyrim's median fails."""
+    animal near its arrival passes, and so does one with no insect or bird at a way in or along a walk (2026-12-26: "I
+    meant get rid of the test"); a hostile nearer than Skyrim's median fails."""
     places, shards = _place(tmp_path)
     monkeypatch.setattr(P, "SHARDS", shards)
     v = _villages(tmp_path)
@@ -133,3 +133,22 @@ def test_villages_measures_beyond_the_edge():
     res = C.villages(o)
     area = np.pi * (110 ** 2 - 10 ** 2) / 1e6
     assert np.isclose(res["ratio_calm"]["100"]["median"], (1 / area) / res["country_per_km2"]["calm"], rtol=0.01)
+
+
+def test_idles_is_told_the_walks_and_ways_in_with_no_day_life(tmp_path, monkeypatch):
+    """Where the day's swarms are laid (tools/places/idles.py): a night spawner counts for nothing, a day one counts, and a
+    place with none passes the stage's check all the same."""
+    places, shards = _place(tmp_path)
+    monkeypatch.setattr(P, "SHARDS", shards)
+    v = _villages(tmp_path)
+    data = json.loads(v.read_text())
+    data["nearest_critter_m"] = {"median": 20.5, "min": 5, "max": 53}
+    v.write_text(json.dumps(data))
+    pl = _plugin(tmp_path, [])
+    (pl / "ecology/critters").mkdir()
+    f, bees = pl / "ecology/critters/cy+000.jsonl", "Skyrim.esm:critterSpawnInsects_Bees"
+    f.write_text(json.dumps({"x": 1000, "y": 1000, "time": "night", "base": bees}) + "\n")
+    assert len(A.bare_ways("camp", places, pl, v)) == 2 and len(A.bare_walks("camp", places, pl, v)) == len(A.walk_points("camp", places))
+    assert A.faults(pl, places, v) == []
+    f.write_text("".join(json.dumps({"x": x, "y": y, "time": "day", "base": bees}) + "\n" for x, y in ((0, 500), (1200, 1000))))
+    assert A.bare_ways("camp", places, pl, v) == [] and A.bare_walks("camp", places, pl, v) == []

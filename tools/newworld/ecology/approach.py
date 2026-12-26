@@ -123,6 +123,9 @@ def lifts(places: Path = PLACES) -> dict:
     return out
 
 
+DAY_CRITTERS = frozenset({"Black Marsh.esm:1E4294"})   # Black Marsh's flesh flies, beside Skyrim.esm's measured spawners
+
+
 def critter_bases(villages: Path | None = None) -> frozenset:
     """Skyrim.esm's critter spawners and critter activators (measured with its villages)."""
     return frozenset(json.loads(Path(villages or VILLAGES).read_text()).get("critter_bases", []))
@@ -543,8 +546,8 @@ def hostile_gone(base: Path, places: Path = PLACES, villages: Path | None = None
 
 
 def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> list[str]:
-    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival. Nothing
-    is asked of the insects, birds or calm animals near it (owner, 2026-12-26)."""
+    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival. No place
+    fails for want of an insect, a bird or a calm animal near it (owner, 2026-12-26)."""
     d = out / "ecology"
     if not (d / "actors.json").exists() or not (out / "land/manifest.json").exists() or not Path(villages or VILLAGES).exists():
         return []
@@ -569,3 +572,68 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         if foe < m["nearest_hostile_m"]:
             res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")
     return res
+
+
+def bare_walks(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
+    """(x, y) of each point of a built place's walks with no insects or birds by day within its reach, 78 m: where `python -m
+    tools.places idles` lays the day's swarms. A calm animal counts for nothing (the countryside's, owner, 2026-12-10)."""
+    d = Path(plugin or P.PLUGIN) / "ecology"
+    if not (d / "actors.json").exists() or not Path(villages or VILLAGES).exists():
+        return []
+    walks = walk_points(name, places)
+    if not walks:
+        return []
+    m = measures(villages)
+    reach = (m["nearest_calm_m"] + P.CLEAR_SLACK_M) * U
+    box = (min(x for x, _ in walks) - reach, max(x for x, _ in walks) + reach,
+           min(y for _, y in walks) - reach, max(y for _, y in walks) + reach)
+    inside = lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]   # noqa: E731
+    life = []
+    for f in sorted((d / "critters").glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                if inside(o["x"], o["y"]) and o.get("time") != "night":
+                    life.append((o["x"], o["y"]))
+    from tools.places.draft import io
+    rows = [json.loads(x) for x in (places / name / "spaces/exterior/refs.jsonl").read_text().splitlines() if x.strip()] \
+        if (places / name / "spaces/exterior/refs.jsonl").exists() else []
+    kinds = critter_bases(villages) | DAY_CRITTERS
+    eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
+    life += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
+             and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
+    return [(x, y) for x, y in walks if not any(math.hypot(x - a, y - b) <= reach for a, b in life)]
+
+
+def day_spawners(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None,
+                 box: tuple | None = None) -> list:
+    """(x, y) of every day critter spawner of Skyrim's own near a place: the world's ecology rows (never a night-only
+    row) and the place's own exterior rows of Skyrim's measured spawners (never a NocturnalOnly one)."""
+    d = Path(plugin or P.PLUGIN) / "ecology"
+    inside = (lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]) if box else (lambda x, y: True)
+    out = []
+    for f in sorted((d / "critters").glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                if inside(o["x"], o["y"]) and o.get("time") != "night" and str(o.get("base", "")).startswith("Skyrim.esm:") \
+                        and "nocturnal" not in str(o.get("base", "")).lower():
+                    out.append((o["x"], o["y"]))
+    f = places / name / "spaces/exterior/refs.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    kinds = critter_bases(villages)
+    from tools.places.draft import io
+    eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
+    out += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
+            and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
+    return out
+
+
+def bare_ways(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
+    """(x, y) of each way in of a built place with no day critter spawner of Skyrim's own within its median distance."""
+    m = measures(villages)
+    reach = m["nearest_critter_m"] * U
+    pts, _ = ways(name, places)
+    xs, ys = [x for x, _ in pts], [y for _, y in pts]
+    crit = day_spawners(name, places, plugin, villages, (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
+    return [(x, y) for x, y in pts if not any(math.hypot(x - a, y - b) <= reach for a, b in crit)]

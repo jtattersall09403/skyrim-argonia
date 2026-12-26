@@ -240,7 +240,7 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   its name alone under the crosshair (**owners**): `python -m tools.places owners <place>` shows it in seconds, before
   any build; a finding the check met the day it landed is in the place's `owners_owed.jsonl` until it is cured.
 - Every critter spawner the place set stands as the world's copy that spawns in rain (**wildlife**; the place's build takes it by
-  itself once the world file holds it). No insect, bird or calm animal is asked of a place;
+  itself once the world file holds it). No place fails for want of an insect, a bird or a calm animal;
   each foe of the place's `foes.jsonl` built at its row's fixed level, on no template, hostile, of the place's own faction and
   where its row puts it (**foes**; `python3 -m tools.places check <place> --only foes`).
 

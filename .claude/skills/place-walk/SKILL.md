@@ -362,7 +362,7 @@ A card's stands follow the kind of thing it is about:
    pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
 4. **A room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
-5. **Wildlife**: at the place, the insects and birds placed there, where it has any: `python3 -m tools.ingame.wildlife <place>` at the
+5. **Wildlife**: at the place, its insects and birds by day: `python3 -m tools.ingame.wildlife <place>` at the
    arrival reads the critter spawners within 80 m against what the place and the ecology placed there; it fails when
    a placed spawner is absent or disabled. Calm animals are the countryside's between places, never asked of a place:
    `python3 -m tools.ingame.wildlife <place> --spot country` reads them on the roads out, each animal's base, race,
