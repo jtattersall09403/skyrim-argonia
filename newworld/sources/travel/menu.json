@@ -316,19 +316,23 @@
    ]
   },
   "r-althii-archipelago": {
-   "title": "Althii Archipelago (1 of 6)",
+   "title": "Althii Archipelago (1 of 5)",
    "buttons": [
     {
-     "label": "Ashiit Den",
-     "cell": "ANWAshiitDen"
+     "label": "Bamboo Den",
+     "cell": "ANWBambooDen"
     },
     {
-     "label": "Brackwater Waystation",
-     "cell": "ANWBrackwaterWaystation"
+     "label": "Coiled Mound",
+     "cell": "ANWCoiledMound"
     },
     {
-     "label": "Dunhallow Plantation",
-     "cell": "ANWDunhallowPlantation"
+     "label": "Daubed Hall",
+     "cell": "ANWDaubedHall"
+    },
+    {
+     "label": "Fort Blackdoor",
+     "cell": "ANWFortBlackdoor"
     },
     {
      "label": "More...",
@@ -341,23 +345,27 @@
    ]
   },
   "r-althii-archipelago-2": {
-   "title": "Althii Archipelago (2 of 6)",
+   "title": "Althii Archipelago (2 of 5)",
    "buttons": [
     {
-     "label": "Fort Lowmoth",
-     "cell": "ANWFortLowmoth"
+     "label": "Fort Halfwall",
+     "cell": "ANWFortHalfwall"
     },
     {
      "label": "Fort Reedmoth",
      "cell": "ANWFortReedmoth"
     },
     {
-     "label": "Fort Sallowmoth",
-     "cell": "ANWFortSallowmoth"
+     "label": "Guar Ring",
+     "cell": "ANWGuarRing"
     },
     {
-     "label": "Ixa-Ruu Farm",
-     "cell": "ANWIxaRuuFarm"
+     "label": "Horned Barn",
+     "cell": "ANWHornedBarn"
+    },
+    {
+     "label": "Karketa",
+     "cell": "ANWKarketa"
     },
     {
      "label": "More...",
@@ -370,12 +378,8 @@
    ]
   },
   "r-althii-archipelago-3": {
-   "title": "Althii Archipelago (3 of 6)",
+   "title": "Althii Archipelago (3 of 5)",
    "buttons": [
-    {
-     "label": "Karketa",
-     "cell": "ANWKarketa"
-    },
     {
      "label": "Kitsa Burrow",
      "cell": "ANWKitsaBurrow"
@@ -385,12 +389,16 @@
      "cell": "ANWLilmoth"
     },
     {
-     "label": "Mereweather Estate",
-     "cell": "ANWMereweatherEstate"
-    },
-    {
      "label": "Nundi",
      "cell": "ANWNundi"
+    },
+    {
+     "label": "Palmwine House",
+     "cell": "ANWPalmwineHouse"
+    },
+    {
+     "label": "Rormasu-Tzel",
+     "cell": "ANWRormasuTzel"
     },
     {
      "label": "More...",
@@ -403,23 +411,23 @@
    ]
   },
   "r-althii-archipelago-4": {
-   "title": "Althii Archipelago (4 of 6)",
+   "title": "Althii Archipelago (4 of 5)",
    "buttons": [
-    {
-     "label": "Reknaa-iit Mound",
-     "cell": "ANWReknaaIitMound"
-    },
-    {
-     "label": "Rushiit Den",
-     "cell": "ANWRushiitDen"
-    },
     {
      "label": "Sal-Axan",
      "cell": "ANWSalAxan"
     },
     {
-     "label": "Seeku Farm",
-     "cell": "ANWSeekuFarm"
+     "label": "Silt-Orrel Estate",
+     "cell": "ANWSiltOrrelEstate"
+    },
+    {
+     "label": "Singing Farm",
+     "cell": "ANWSingingFarm"
+    },
+    {
+     "label": "Southwatch Keep",
+     "cell": "ANWSouthwatchKeep"
     },
     {
      "label": "More...",
@@ -432,48 +440,27 @@
    ]
   },
   "r-althii-archipelago-5": {
-   "title": "Althii Archipelago (5 of 6)",
+   "title": "Althii Archipelago (5 of 5)",
    "buttons": [
     {
-     "label": "Silt-Orrel Estate",
-     "cell": "ANWSiltOrrelEstate"
+     "label": "Toppled Tower",
+     "cell": "ANWToppledTower"
     },
-    {
-     "label": "Southwatch Keep",
-     "cell": "ANWSouthwatchKeep"
-    },
-    {
-     "label": "Tailfall Mound",
-     "cell": "ANWTailfallMound"
-    },
-    {
-     "label": "Tal-Neesh Farm",
-     "cell": "ANWTalNeeshFarm"
-    },
-    {
-     "label": "More...",
-     "page": "r-althii-archipelago-6"
-    },
-    {
-     "label": "Back",
-     "page": "r-althii-archipelago-4"
-    }
-   ]
-  },
-  "r-althii-archipelago-6": {
-   "title": "Althii Archipelago (6 of 6)",
-   "buttons": [
     {
      "label": "Uluo",
      "cell": "ANWUluo"
     },
     {
-     "label": "Wattle-Pool Farm",
-     "cell": "ANWWattlePoolFarm"
+     "label": "Wasp Comb",
+     "cell": "ANWWaspComb"
+    },
+    {
+     "label": "White Pits",
+     "cell": "ANWWhitePits"
     },
     {
      "label": "Back",
-     "page": "r-althii-archipelago-5"
+     "page": "r-althii-archipelago-4"
     }
    ]
   },
@@ -539,10 +526,6 @@
      "cell": "ANWOvezza"
     },
     {
-     "label": "Thorn",
-     "cell": "ANWThorn"
-    },
-    {
      "label": "More...",
      "page": "r-arnesian-jungle-2"
     },
@@ -556,6 +539,14 @@
    "title": "Arnesian Jungle (2 of 2)",
    "buttons": [
     {
+     "label": "Snakeskin Hollow",
+     "cell": "ANWSnakeskinHollow"
+    },
+    {
+     "label": "Thorn",
+     "cell": "ANWThorn"
+    },
+    {
      "label": "Thornway Watch",
      "cell": "ANWThornwayWatch"
     },
@@ -566,10 +557,6 @@
     {
      "label": "Tsonac",
      "cell": "ANWTsonac"
-    },
-    {
-     "label": "Xuvagol",
-     "cell": "ANWXuvagol"
     },
     {
      "label": "Back",
@@ -585,12 +572,12 @@
      "cell": "ANWAunikeCrown"
     },
     {
-     "label": "Nacydes",
-     "cell": "ANWNacydes"
+     "label": "Four Smokes",
+     "cell": "ANWFourSmokes"
     },
     {
-     "label": "Nacydes Watch",
-     "cell": "ANWNacydesWatch"
+     "label": "Nacydes",
+     "cell": "ANWNacydes"
     },
     {
      "label": "Tydeos",
@@ -603,19 +590,19 @@
    ]
   },
   "r-banujha-basin": {
-   "title": "Banujha Basin (1 of 4)",
+   "title": "Banujha Basin (1 of 3)",
    "buttons": [
     {
-     "label": "Banu-Veeth Post",
-     "cell": "ANWBanuVeethPost"
+     "label": "Black Mouths",
+     "cell": "ANWBlackMouths"
     },
     {
-     "label": "Deshaa Post",
-     "cell": "ANWDeshaaPost"
+     "label": "Gar Pens",
+     "cell": "ANWGarPens"
     },
     {
-     "label": "Jal-Resh Post",
-     "cell": "ANWJalReshPost"
+     "label": "Glasswood",
+     "cell": "ANWGlasswood"
     },
     {
      "label": "Jarecai",
@@ -624,6 +611,10 @@
     {
      "label": "Kharaxos",
      "cell": "ANWKharaxos"
+    },
+    {
+     "label": "Kyrenos",
+     "cell": "ANWKyrenos"
     },
     {
      "label": "More...",
@@ -636,27 +627,27 @@
    ]
   },
   "r-banujha-basin-2": {
-   "title": "Banujha Basin (2 of 4)",
+   "title": "Banujha Basin (2 of 3)",
    "buttons": [
-    {
-     "label": "Kyrenos",
-     "cell": "ANWKyrenos"
-    },
-    {
-     "label": "Meris-Keth",
-     "cell": "ANWMerisKeth"
-    },
     {
      "label": "Oeneas",
      "cell": "ANWOeneas"
     },
     {
-     "label": "Olaxa Station",
-     "cell": "ANWOlaxaStation"
+     "label": "Old Cookhouse",
+     "cell": "ANWOldCookhouse"
     },
     {
      "label": "Ra'tal Den",
      "cell": "ANWRatalDen"
+    },
+    {
+     "label": "Red Wallow",
+     "cell": "ANWRedWallow"
+    },
+    {
+     "label": "Rootsling",
+     "cell": "ANWRootsling"
     },
     {
      "label": "More...",
@@ -669,44 +660,27 @@
    ]
   },
   "r-banujha-basin-3": {
-   "title": "Banujha Basin (3 of 4)",
+   "title": "Banujha Basin (3 of 3)",
    "buttons": [
     {
-     "label": "Redtimber Camp",
-     "cell": "ANWRedtimberCamp"
+     "label": "Standing Skins",
+     "cell": "ANWStandingSkins"
     },
     {
-     "label": "Ukeel Station",
-     "cell": "ANWUkeelStation"
+     "label": "Tusk Bend",
+     "cell": "ANWTuskBend"
     },
     {
-     "label": "Veshu-Taal Camp",
-     "cell": "ANWVeshuTaalCamp"
+     "label": "Xal-Gah",
+     "cell": "ANWXalGah"
     },
     {
-     "label": "Xul-Banu Post",
-     "cell": "ANWXulBanuPost"
-    },
-    {
-     "label": "More...",
-     "page": "r-banujha-basin-4"
+     "label": "Xul-Uxith",
+     "cell": "ANWXulUxith"
     },
     {
      "label": "Back",
      "page": "r-banujha-basin-2"
-    }
-   ]
-  },
-  "r-banujha-basin-4": {
-   "title": "Banujha Basin (4 of 4)",
-   "buttons": [
-    {
-     "label": "Zul-Meeka Station",
-     "cell": "ANWZulMeekaStation"
-    },
-    {
-     "label": "Back",
-     "page": "r-banujha-basin-3"
     }
    ]
   },
@@ -718,20 +692,16 @@
      "cell": "ANWAgiaNero"
     },
     {
+     "label": "Aransel",
+     "cell": "ANWAransel"
+    },
+    {
      "label": "Ashgate Landing",
      "cell": "ArgoniaNWStart"
     },
     {
-     "label": "Fort Rustmoth",
-     "cell": "ANWFortRustmoth"
-    },
-    {
-     "label": "Gandranen",
-     "cell": "ANWGandranen"
-    },
-    {
-     "label": "Gemin",
-     "cell": "ANWGemin"
+     "label": "Broken Spear Camp",
+     "cell": "ANWBrokenSpearCamp"
     },
     {
      "label": "More...",
@@ -747,24 +717,24 @@
    "title": "Barsaebica (2 of 3)",
    "buttons": [
     {
-     "label": "Loriasel",
-     "cell": "ANWLoriasel"
+     "label": "Fort Rustmoth",
+     "cell": "ANWFortRustmoth"
     },
     {
-     "label": "Mirasel",
-     "cell": "ANWMirasel"
+     "label": "Gandranen",
+     "cell": "ANWGandranen"
     },
     {
-     "label": "Orimel",
-     "cell": "ANWOrimel"
+     "label": "Gemin",
+     "cell": "ANWGemin"
     },
     {
      "label": "Highwater",
-     "cell": "ANWReedSillWeir"
+     "cell": "ANWHighwater"
     },
     {
-     "label": "Slough Point",
-     "cell": "ANWSloughPoint"
+     "label": "Hist-Deek Fen",
+     "cell": "ANWHistDeekFen"
     },
     {
      "label": "More...",
@@ -780,20 +750,24 @@
    "title": "Barsaebica (3 of 3)",
    "buttons": [
     {
-     "label": "Hist-Deek Fen",
-     "cell": "ANWTeelFenWeir"
+     "label": "Loriasel",
+     "cell": "ANWLoriasel"
+    },
+    {
+     "label": "Slough Point",
+     "cell": "ANWSloughPoint"
+    },
+    {
+     "label": "Tum-Deek",
+     "cell": "ANWTumDeek"
     },
     {
      "label": "Urvyn Farm",
      "cell": "ANWUrvynFarm"
     },
     {
-     "label": "Ushaan Camp",
-     "cell": "ANWUshaanCamp"
-    },
-    {
-     "label": "Vel-Sapha Stand",
-     "cell": "ANWVelSaphaStand"
+     "label": "Vanua Nen",
+     "cell": "ANWVanuaNen"
     },
     {
      "label": "Back",
@@ -809,16 +783,16 @@
      "cell": "ANWBellStation"
     },
     {
+     "label": "Crocodile Light",
+     "cell": "ANWCrocodileLight"
+    },
+    {
+     "label": "Drowned Tree",
+     "cell": "ANWDrownedTree"
+    },
+    {
      "label": "Echo Deep",
      "cell": "ANWEchoDeep"
-    },
-    {
-     "label": "Haxtil-Meht Spire",
-     "cell": "ANWHaxtilMehtSpire"
-    },
-    {
-     "label": "Naxiil-Ru Spire",
-     "cell": "ANWNaxiilRuSpire"
     },
     {
      "label": "More...",
@@ -834,8 +808,12 @@
    "title": "Benthic Yobesh (2 of 3)",
    "buttons": [
     {
-     "label": "Okhu-Thteel Spire",
-     "cell": "ANWOkhuThteelSpire"
+     "label": "Stone Claws",
+     "cell": "ANWStoneClaws"
+    },
+    {
+     "label": "Sunstone Spire",
+     "cell": "ANWSunstoneSpire"
     },
     {
      "label": "Teku-Sul Spire",
@@ -859,10 +837,6 @@
    "title": "Benthic Yobesh (3 of 3)",
    "buttons": [
     {
-     "label": "Thul-Kesh Spire",
-     "cell": "ANWThulKeshSpire"
-    },
-    {
      "label": "Va-Seeth Spire",
      "cell": "ANWBellStation"
     },
@@ -880,24 +854,20 @@
    "title": "Blackwood (1 of 2)",
    "buttons": [
     {
-     "label": "Aithros",
-     "cell": "ANWAithros"
-    },
-    {
-     "label": "Aldanus Watchtower",
-     "cell": "ANWAldanusWatchtower"
-    },
-    {
      "label": "Anutasil",
      "cell": "ANWAnutasil"
     },
     {
-     "label": "Hutan-Aru",
-     "cell": "ANWHutanAru"
+     "label": "Forty Doors",
+     "cell": "ANWFortyDoors"
     },
     {
-     "label": "Hutan-Veel",
-     "cell": "ANWHutanVeel"
+     "label": "Lightning Mast",
+     "cell": "ANWLightningMast"
+    },
+    {
+     "label": "Moonstone Hill",
+     "cell": "ANWMoonstoneHill"
     },
     {
      "label": "More...",
@@ -913,8 +883,12 @@
    "title": "Blackwood (2 of 2)",
    "buttons": [
     {
-     "label": "Meliton",
-     "cell": "ANWMeliton"
+     "label": "Shard Hills",
+     "cell": "ANWShardHills"
+    },
+    {
+     "label": "Spear Willows",
+     "cell": "ANWSpearWillows"
     },
     {
      "label": "Umpholo",
@@ -946,8 +920,8 @@
      "cell": "ANWChasepoint"
     },
     {
-     "label": "Mistwatch",
-     "cell": "ANWMistwatch"
+     "label": "Creel Ford",
+     "cell": "ANWCreelFord"
     },
     {
      "label": "More...",
@@ -962,6 +936,39 @@
   "r-cape-percar-2": {
    "title": "Cape Percar (2 of 4)",
    "buttons": [
+    {
+     "label": "Flintvine Halls",
+     "cell": "ANWFlintvineHalls"
+    },
+    {
+     "label": "Giant's Timber",
+     "cell": "ANWGiantsTimber"
+    },
+    {
+     "label": "Kaal-Tzel",
+     "cell": "ANWKaalTzel"
+    },
+    {
+     "label": "Leaning Idols",
+     "cell": "ANWLeaningIdols"
+    },
+    {
+     "label": "More...",
+     "page": "r-cape-percar-3"
+    },
+    {
+     "label": "Back",
+     "page": "r-cape-percar"
+    }
+   ]
+  },
+  "r-cape-percar-3": {
+   "title": "Cape Percar (3 of 4)",
+   "buttons": [
+    {
+     "label": "Mistwatch",
+     "cell": "ANWMistwatch"
+    },
     {
      "label": "Naxan",
      "cell": "ANWNaxan"
@@ -979,43 +986,6 @@
      "cell": "ANWPercarScar"
     },
     {
-     "label": "Redbank Quarry",
-     "cell": "ANWRedbankQuarry"
-    },
-    {
-     "label": "More...",
-     "page": "r-cape-percar-3"
-    },
-    {
-     "label": "Back",
-     "page": "r-cape-percar"
-    }
-   ]
-  },
-  "r-cape-percar-3": {
-   "title": "Cape Percar (3 of 4)",
-   "buttons": [
-    {
-     "label": "Redgum Camp",
-     "cell": "ANWRedgumCamp"
-    },
-    {
-     "label": "Reek-Anu",
-     "cell": "ANWReekAnu"
-    },
-    {
-     "label": "Soulrest",
-     "cell": "ANWSoulrest"
-    },
-    {
-     "label": "Stonecut Quarry",
-     "cell": "ANWStonecutQuarry"
-    },
-    {
-     "label": "Wrackmoth",
-     "cell": "ANWWrackmoth"
-    },
-    {
      "label": "More...",
      "page": "r-cape-percar-4"
     },
@@ -1029,12 +999,16 @@
    "title": "Cape Percar (4 of 4)",
    "buttons": [
     {
-     "label": "Xal-Tarek",
-     "cell": "ANWXalTarek"
+     "label": "Red Chimney",
+     "cell": "ANWRedChimney"
     },
     {
-     "label": "Zeh-Orun",
-     "cell": "ANWZehOrun"
+     "label": "Soulrest",
+     "cell": "ANWSoulrest"
+    },
+    {
+     "label": "Wrackmoth",
+     "cell": "ANWWrackmoth"
     },
     {
      "label": "Back",
@@ -1043,7 +1017,7 @@
    ]
   },
   "r-chixathe-mesa": {
-   "title": "Chixathe Mesa (1 of 3)",
+   "title": "Chixathe Mesa (1 of 4)",
    "buttons": [
     {
      "label": "Ayiin",
@@ -1054,16 +1028,16 @@
      "cell": "ANWBalormaak"
     },
     {
-     "label": "Chalkmoth Pit",
-     "cell": "ANWChalkmothPit"
+     "label": "Cypress Edge",
+     "cell": "ANWCypressEdge"
+    },
+    {
+     "label": "Daystone Cut",
+     "cell": "ANWDaystoneCut"
     },
     {
      "label": "Fort Chalkmoth",
      "cell": "ANWFortChalkmoth"
-    },
-    {
-     "label": "Hanaxi Roost",
-     "cell": "ANWHanaxiRoost"
     },
     {
      "label": "More...",
@@ -1076,31 +1050,27 @@
    ]
   },
   "r-chixathe-mesa-2": {
-   "title": "Chixathe Mesa (2 of 3)",
+   "title": "Chixathe Mesa (2 of 4)",
    "buttons": [
     {
      "label": "Hirecan",
      "cell": "ANWHirecan"
     },
     {
-     "label": "Kalaxo Cut",
-     "cell": "ANWKalaxoCut"
+     "label": "Jawbone Kiln",
+     "cell": "ANWJawboneKiln"
     },
     {
      "label": "Kaochalit",
      "cell": "ANWKaochalit"
     },
     {
+     "label": "Leaning Tree",
+     "cell": "ANWLeaningTree"
+    },
+    {
      "label": "Noota Nara",
      "cell": "ANWNootaNara"
-    },
-    {
-     "label": "Nuxhal",
-     "cell": "ANWNuxhal"
-    },
-    {
-     "label": "Oxayo",
-     "cell": "ANWOxayo"
     },
     {
      "label": "More...",
@@ -1113,31 +1083,48 @@
    ]
   },
   "r-chixathe-mesa-3": {
-   "title": "Chixathe Mesa (3 of 3)",
+   "title": "Chixathe Mesa (3 of 4)",
    "buttons": [
     {
-     "label": "Reeka-Veesa",
-     "cell": "ANWReekaVeesa"
+     "label": "Oxayo",
+     "cell": "ANWOxayo"
     },
     {
-     "label": "Sahlpesh Cave",
-     "cell": "ANWSahlpeshCave"
+     "label": "Sawbeak Cliff",
+     "cell": "ANWSawbeakCliff"
+    },
+    {
+     "label": "Sunken Grove",
+     "cell": "ANWSunkenGrove"
+    },
+    {
+     "label": "Undercut Hill",
+     "cell": "ANWUndercutHill"
     },
     {
      "label": "Vorannuhl",
      "cell": "ANWVorannuhl"
     },
     {
-     "label": "Xanuc Diggings",
-     "cell": "ANWXanucDiggings"
-    },
-    {
-     "label": "Yuvexa",
-     "cell": "ANWYuvexa"
+     "label": "More...",
+     "page": "r-chixathe-mesa-4"
     },
     {
      "label": "Back",
      "page": "r-chixathe-mesa-2"
+    }
+   ]
+  },
+  "r-chixathe-mesa-4": {
+   "title": "Chixathe Mesa (4 of 4)",
+   "buttons": [
+    {
+     "label": "Winged Rock",
+     "cell": "ANWWingedRock"
+    },
+    {
+     "label": "Back",
+     "page": "r-chixathe-mesa-3"
     }
    ]
   },
@@ -1162,10 +1149,6 @@
      "cell": "ANWColdbrineMine"
     },
     {
-     "label": "Kornakim",
-     "cell": "ANWKornakim"
-    },
-    {
      "label": "More...",
      "page": "r-hatandros-bight-2"
     },
@@ -1179,25 +1162,21 @@
    "title": "Hatandros Bight (2 of 3)\nPale Harvest wreck: Wreck of the Pale Harvest",
    "buttons": [
     {
+     "label": "Field of Many Swords",
+     "cell": "ANWFieldOfManySwords"
+    },
+    {
+     "label": "Kornakim",
+     "cell": "ANWKornakim"
+    },
+    {
      "label": "Marshgate Watch",
-     "cell": "ANWMarshgateWatch"
+     "cell": "ANWColdbrineMine"
     },
     {
      "label": "Pale Harvest wreck",
      "cell": "ANWWreckOfThePaleHarvest",
      "about": "Wreck of the Pale Harvest"
-    },
-    {
-     "label": "Virtluush",
-     "cell": "ANWVirtluush"
-    },
-    {
-     "label": "Ysan",
-     "cell": "ANWYsan"
-    },
-    {
-     "label": "Yuva-Goli",
-     "cell": "ANWYuvaGoli"
     },
     {
      "label": "More...",
@@ -1213,8 +1192,16 @@
    "title": "Hatandros Bight (3 of 3)",
    "buttons": [
     {
-     "label": "Zeeraxun Roost",
-     "cell": "ANWZeeraxunRoost"
+     "label": "Virtluush",
+     "cell": "ANWVirtluush"
+    },
+    {
+     "label": "Ysan",
+     "cell": "ANWYsan"
+    },
+    {
+     "label": "Yuva-Goli",
+     "cell": "ANWYuvaGoli"
     },
     {
      "label": "Back",
@@ -1225,10 +1212,6 @@
   "r-kotherra-mangroves": {
    "title": "Kotherra Mangroves (1 of 2)",
    "buttons": [
-    {
-     "label": "Calyphe",
-     "cell": "ANWCalyphe"
-    },
     {
      "label": "Eurydike",
      "cell": "ANWEurydike"
@@ -1246,6 +1229,10 @@
      "cell": "ANWGideonSouthWatch"
     },
     {
+     "label": "Giovesse",
+     "cell": "ANWGiovesse"
+    },
+    {
      "label": "More...",
      "page": "r-kotherra-mangroves-2"
     },
@@ -1259,20 +1246,20 @@
    "title": "Kotherra Mangroves (2 of 2)",
    "buttons": [
     {
-     "label": "Giovesse",
-     "cell": "ANWGiovesse"
-    },
-    {
      "label": "Hixinoag",
      "cell": "ANWHixinoag"
+    },
+    {
+     "label": "Leafstone Shrine",
+     "cell": "ANWLeafstoneShrine"
     },
     {
      "label": "Olvani",
      "cell": "ANWOlvani"
     },
     {
-     "label": "Teth-Kasa Station",
-     "cell": "ANWTethKasaStation"
+     "label": "Ropewalk",
+     "cell": "ANWRopewalk"
     },
     {
      "label": "Back",
@@ -1284,8 +1271,16 @@
    "title": "Lake Ulaish (1 of 2)",
    "buttons": [
     {
+     "label": "Basket Willow",
+     "cell": "ANWBasketWillow"
+    },
+    {
      "label": "Fort Gysilla",
      "cell": "ANWFortGysilla"
+    },
+    {
+     "label": "Heartwood",
+     "cell": "ANWHeartwood"
     },
     {
      "label": "Julo",
@@ -1298,14 +1293,6 @@
     {
      "label": "Marzai",
      "cell": "ANWMarzai"
-    },
-    {
-     "label": "Neexa-Lul",
-     "cell": "ANWNeexaLul"
-    },
-    {
-     "label": "Truowa",
-     "cell": "ANWTruowa"
     },
     {
      "label": "More...",
@@ -1321,12 +1308,12 @@
    "title": "Lake Ulaish (2 of 2)",
    "buttons": [
     {
-     "label": "Tumnatu Reed Camp",
-     "cell": "ANWTumnatuReedCamp"
+     "label": "The Ribcage",
+     "cell": "ANWTheRibcage"
     },
     {
-     "label": "Uzu-Tegh",
-     "cell": "ANWUzuTegh"
+     "label": "Truowa",
+     "cell": "ANWTruowa"
     },
     {
      "label": "Yalugo",
@@ -1342,24 +1329,24 @@
    "title": "Murkwood (1 of 3)",
    "buttons": [
     {
-     "label": "Dry-Fang Camp",
-     "cell": "ANWDryFangCamp"
+     "label": "Black-Bone Ferry",
+     "cell": "ANWBlackBoneFerry"
     },
     {
-     "label": "Gaxu-Reet",
-     "cell": "ANWGaxuReet"
+     "label": "Bled Root",
+     "cell": "ANWBledRoot"
+    },
+    {
+     "label": "Clay-Face Mere",
+     "cell": "ANWClayFaceMere"
     },
     {
      "label": "Helstrom",
      "cell": "ANWHelstrom"
     },
     {
-     "label": "Hiss-Bank Camp",
-     "cell": "ANWHissBankCamp"
-    },
-    {
-     "label": "Hokal-Ush",
-     "cell": "ANWHokalUsh"
+     "label": "Ixu-Maan",
+     "cell": "ANWIxuMaan"
     },
     {
      "label": "More...",
@@ -1375,16 +1362,12 @@
    "title": "Murkwood (2 of 3)",
    "buttons": [
     {
-     "label": "Hutan-Ketu",
-     "cell": "ANWHutanKetu"
+     "label": "Leaning Stakes",
+     "cell": "ANWLeaningStakes"
     },
     {
-     "label": "Ixu-Maan",
-     "cell": "ANWIxuMaan"
-    },
-    {
-     "label": "Mud-Croak Camp",
-     "cell": "ANWMudCroakCamp"
+     "label": "Medusa Fig",
+     "cell": "ANWMedusaFig"
     },
     {
      "label": "Nemeon",
@@ -1393,6 +1376,10 @@
     {
      "label": "Orestheia",
      "cell": "ANWOrestheia"
+    },
+    {
+     "label": "The Spine",
+     "cell": "ANWTheSpine"
     },
     {
      "label": "More...",
@@ -1408,20 +1395,20 @@
    "title": "Murkwood (3 of 3)",
    "buttons": [
     {
-     "label": "Salt-Tooth Camp",
-     "cell": "ANWSaltToothCamp"
+     "label": "Thtithil-Gah",
+     "cell": "ANWThtithilGah"
     },
     {
-     "label": "Tseli-Oon",
-     "cell": "ANWTseliOon"
+     "label": "Tumbled Xanmeer",
+     "cell": "ANWTumbledXanmeer"
     },
     {
-     "label": "Tzel-Haar",
-     "cell": "ANWTzelHaar"
+     "label": "Wamasu-Uxith",
+     "cell": "ANWWamasuUxith"
     },
     {
-     "label": "Vesh-Aneel",
-     "cell": "ANWVeshAneel"
+     "label": "White-Tooth Mound",
+     "cell": "ANWWhiteToothMound"
     },
     {
      "label": "Back",
@@ -1437,20 +1424,16 @@
      "cell": "ANWArmanias"
     },
     {
-     "label": "Dorianth",
-     "cell": "ANWDorianth"
+     "label": "Boatbuilders' Slip",
+     "cell": "ANWBoatbuildersSlip"
+    },
+    {
+     "label": "Canebrake Waystation",
+     "cell": "ANWCanebrakeWaystation"
     },
     {
      "label": "Gul-Tej",
      "cell": "ANWGulTej"
-    },
-    {
-     "label": "Ixha-Neeth Camp",
-     "cell": "ANWIxhaNeethCamp"
-    },
-    {
-     "label": "Mnemosa",
-     "cell": "ANWMnemosa"
     },
     {
      "label": "More...",
@@ -1466,20 +1449,20 @@
    "title": "Nha Enasa (2 of 3)",
    "buttons": [
     {
-     "label": "Nahk-Zeel Station",
-     "cell": "ANWNahkZeelStation"
+     "label": "Hide Masts",
+     "cell": "ANWHideMasts"
     },
     {
-     "label": "Nine Reeds Waystation",
-     "cell": "ANWNineReedsWaystation"
+     "label": "Knocking Gate",
+     "cell": "ANWKnockingGate"
     },
     {
-     "label": "Nul-Sakeesh Camp",
-     "cell": "ANWNulSakeeshCamp"
+     "label": "Long Blind",
+     "cell": "ANWLongBlind"
     },
     {
-     "label": "Pelaxis",
-     "cell": "ANWPelaxis"
+     "label": "Quarry of Faces",
+     "cell": "ANWQuarryOfFaces"
     },
     {
      "label": "More...",
@@ -1495,12 +1478,16 @@
    "title": "Nha Enasa (3 of 3)",
    "buttons": [
     {
-     "label": "Sakeepa Station",
-     "cell": "ANWSakeepaStation"
+     "label": "Ring Cairn",
+     "cell": "ANWRingCairn"
     },
     {
-     "label": "Sarth-Hul Station",
-     "cell": "ANWSarthHulStation"
+     "label": "Shellcutters' Landing",
+     "cell": "ANWShellcuttersLanding"
+    },
+    {
+     "label": "Xal-Jum",
+     "cell": "ANWXalJum"
     },
     {
      "label": "Back",
@@ -1509,7 +1496,7 @@
    ]
   },
   "r-nushara-bayou": {
-   "title": "Nushara Bayou (1 of 2)\nRuined Velothi...: Ruined Velothi Shrine of Nyrath-Ven",
+   "title": "Nushara Bayou (1 of 2)",
    "buttons": [
     {
      "label": "Archon",
@@ -1518,6 +1505,10 @@
     {
      "label": "Badal",
      "cell": "ANWBadal"
+    },
+    {
+     "label": "Dralas Tomb",
+     "cell": "ANWDralasTomb"
     },
     {
      "label": "Fort Swiftmoth",
@@ -1530,11 +1521,6 @@
     {
      "label": "Oju",
      "cell": "ANWOju"
-    },
-    {
-     "label": "Ruined Velothi...",
-     "cell": "ANWRuinedVelothiShrineOfNyrathVen",
-     "about": "Ruined Velothi Shrine of Nyrath-Ven"
     },
     {
      "label": "More...",
@@ -1576,31 +1562,27 @@
    ]
   },
   "r-okuwun-rahei": {
-   "title": "Okuwun Rahei (1 of 4)",
+   "title": "Okuwun Rahei (1 of 5)",
    "buttons": [
+    {
+     "label": "Ald Sethan",
+     "cell": "ANWAldSethan"
+    },
     {
      "label": "Alten Corimont",
      "cell": "ANWAltenCorimont"
     },
     {
-     "label": "Anvadas",
-     "cell": "ANWAnvadas"
+     "label": "Andalas Manor",
+     "cell": "ANWAndalasManor"
     },
     {
      "label": "Aroxhu",
      "cell": "ANWAroxhu"
     },
     {
-     "label": "Brineflat Farm",
-     "cell": "ANWBrineflatFarm"
-    },
-    {
-     "label": "Gaweja",
-     "cell": "ANWGaweja"
-    },
-    {
-     "label": "Icalca",
-     "cell": "ANWIcalca"
+     "label": "Capstan House",
+     "cell": "ANWCapstanHouse"
     },
     {
      "label": "More...",
@@ -1613,8 +1595,20 @@
    ]
   },
   "r-okuwun-rahei-2": {
-   "title": "Okuwun Rahei (2 of 4)",
+   "title": "Okuwun Rahei (2 of 5)",
    "buttons": [
+    {
+     "label": "Gaweja",
+     "cell": "ANWGaweja"
+    },
+    {
+     "label": "Hackwing Nest",
+     "cell": "ANWHackwingNest"
+    },
+    {
+     "label": "Icalca",
+     "cell": "ANWIcalca"
+    },
     {
      "label": "Inoja",
      "cell": "ANWInoja"
@@ -1628,18 +1622,6 @@
      "cell": "ANWKhiar"
     },
     {
-     "label": "Mazurath",
-     "cell": "ANWMazurath"
-    },
-    {
-     "label": "Redclay Watch",
-     "cell": "ANWRedclayWatch"
-    },
-    {
-     "label": "Renhu",
-     "cell": "ANWRenhu"
-    },
-    {
      "label": "More...",
      "page": "r-okuwun-rahei-3"
     },
@@ -1650,23 +1632,27 @@
    ]
   },
   "r-okuwun-rahei-3": {
-   "title": "Okuwun Rahei (3 of 4)",
+   "title": "Okuwun Rahei (3 of 5)",
    "buttons": [
     {
-     "label": "Saltmeadow Farm",
-     "cell": "ANWSaltmeadowFarm"
+     "label": "Maren Tomb",
+     "cell": "ANWMarenTomb"
+    },
+    {
+     "label": "Redclay Watch",
+     "cell": "ANWRedclayWatch"
+    },
+    {
+     "label": "Renhu",
+     "cell": "ANWRenhu"
+    },
+    {
+     "label": "Saltstack",
+     "cell": "ANWSaltstack"
     },
     {
      "label": "Seafalls",
      "cell": "ANWSeafalls"
-    },
-    {
-     "label": "Seafalls Lighthouse",
-     "cell": "ANWSeafallsLighthouse"
-    },
-    {
-     "label": "Seth-Alaxh Roost",
-     "cell": "ANWSethAlaxhRoost"
     },
     {
      "label": "More...",
@@ -1679,19 +1665,19 @@
    ]
   },
   "r-okuwun-rahei-4": {
-   "title": "Okuwun Rahei (4 of 4)",
+   "title": "Okuwun Rahei (4 of 5)",
    "buttons": [
     {
-     "label": "Sethiral",
-     "cell": "ANWSethiral"
+     "label": "Seafalls Lighthouse",
+     "cell": "ANWSeafallsLighthouse"
     },
     {
-     "label": "Tazhul",
-     "cell": "ANWTazhul"
+     "label": "Smoking Byre",
+     "cell": "ANWSmokingByre"
     },
     {
-     "label": "Tidewatch Homestead",
-     "cell": "ANWTidewatchHomestead"
+     "label": "Uxith-Tzel",
+     "cell": "ANWUxithTzel"
     },
     {
      "label": "Vicrium",
@@ -1702,12 +1688,25 @@
      "cell": "ANWXibcan"
     },
     {
+     "label": "More...",
+     "page": "r-okuwun-rahei-5"
+    },
+    {
+     "label": "Back",
+     "page": "r-okuwun-rahei-3"
+    }
+   ]
+  },
+  "r-okuwun-rahei-5": {
+   "title": "Okuwun Rahei (5 of 5)",
+   "buttons": [
+    {
      "label": "Yina",
      "cell": "ANWYina"
     },
     {
      "label": "Back",
-     "page": "r-okuwun-rahei-3"
+     "page": "r-okuwun-rahei-4"
     }
    ]
   },
@@ -1821,12 +1820,12 @@
      "cell": "ANWBlackrosePrison"
     },
     {
-     "label": "Brushmound",
-     "cell": "ANWBrushmound"
+     "label": "Broken Shell",
+     "cell": "ANWBrokenShell"
     },
     {
-     "label": "Bucalos",
-     "cell": "ANWBucalos"
+     "label": "Brushmound",
+     "cell": "ANWBrushmound"
     },
     {
      "label": "More...",
@@ -1842,8 +1841,16 @@
    "title": "Tulmek Washes (2 of 5)",
    "buttons": [
     {
+     "label": "Bucalos",
+     "cell": "ANWBucalos"
+    },
+    {
      "label": "Delta Ferry",
      "cell": "ANWDeltaFerry"
+    },
+    {
+     "label": "Hanging Paddies",
+     "cell": "ANWHangingPaddies"
     },
     {
      "label": "Ka-Asei",
@@ -1852,18 +1859,6 @@
     {
      "label": "Khariton",
      "cell": "ANWKhariton"
-    },
-    {
-     "label": "Kit Mounds",
-     "cell": "ANWKitMounds"
-    },
-    {
-     "label": "Lujei",
-     "cell": "ANWLujei"
-    },
-    {
-     "label": "Lujei Ferry",
-     "cell": "ANWLujeiFerry"
     },
     {
      "label": "More...",
@@ -1879,6 +1874,18 @@
    "title": "Tulmek Washes (3 of 5)",
    "buttons": [
     {
+     "label": "Kite Hollow",
+     "cell": "ANWKiteHollow"
+    },
+    {
+     "label": "Lujei",
+     "cell": "ANWLujei"
+    },
+    {
+     "label": "Lujei Ferry",
+     "cell": "ANWLujeiFerry"
+    },
+    {
      "label": "Mir-Xal",
      "cell": "ANWMirXal"
     },
@@ -1889,18 +1896,6 @@
     {
      "label": "Natai",
      "cell": "ANWNatai"
-    },
-    {
-     "label": "Oru-Neel",
-     "cell": "ANWOruNeel"
-    },
-    {
-     "label": "Reedfall Farm",
-     "cell": "ANWReedfallFarm"
-    },
-    {
-     "label": "Salaxul",
-     "cell": "ANWSalaxul"
     },
     {
      "label": "More...",
@@ -1916,8 +1911,8 @@
    "title": "Tulmek Washes (4 of 5)",
    "buttons": [
     {
-     "label": "Sheh-Ara",
-     "cell": "ANWShehAra"
+     "label": "Salaxul",
+     "cell": "ANWSalaxul"
     },
     {
      "label": "Tailhollow",
@@ -1932,8 +1927,8 @@
      "cell": "ANWTeiKur"
     },
     {
-     "label": "Toklea",
-     "cell": "ANWToklea"
+     "label": "The Open Hands",
+     "cell": "ANWTheOpenHands"
     },
     {
      "label": "More...",
@@ -1948,6 +1943,10 @@
   "r-tulmek-washes-5": {
    "title": "Tulmek Washes (5 of 5)",
    "buttons": [
+    {
+     "label": "Toklea",
+     "cell": "ANWToklea"
+    },
     {
      "label": "Wreck of the Salt Heron",
      "cell": "ANWWreckOfTheSaltHeron"
@@ -1966,6 +1965,10 @@
    "title": "Ultherus Swamp",
    "buttons": [
     {
+     "label": "Fly Racks",
+     "cell": "ANWFlyRacks"
+    },
+    {
      "label": "Korydon",
      "cell": "ANWKorydon"
     },
@@ -1974,12 +1977,8 @@
      "cell": "ANWMyroleon"
     },
     {
-     "label": "Orji-Hael",
-     "cell": "ANWOrjiHael"
-    },
-    {
-     "label": "Tumnatu Cattail Camp",
-     "cell": "ANWTumnatuCattailCamp"
+     "label": "Three Caps",
+     "cell": "ANWThreeCaps"
     },
     {
      "label": "Back",
@@ -1995,8 +1994,8 @@
      "cell": "ANWCalvianWaystation"
     },
     {
-     "label": "Causeway-Head Post",
-     "cell": "ANWCausewayHeadPost"
+     "label": "Crooked Causeway",
+     "cell": "ANWCrookedCauseway"
     },
     {
      "label": "Fort Willowmoth",
@@ -2032,8 +2031,12 @@
      "cell": "ANWProvingGround"
     },
     {
-     "label": "Ranvos Landing",
-     "cell": "ANWRanvosLanding"
+     "label": "Ranor Landing",
+     "cell": "ANWRanorLanding"
+    },
+    {
+     "label": "Stormhold",
+     "cell": "ANWStormhold"
     },
     {
      "label": "More...",
@@ -2049,24 +2052,24 @@
    "title": "Valley of Storms (3 of 4)",
    "buttons": [
     {
-     "label": "Sedge-Kal Camp",
-     "cell": "ANWSedgeKalCamp"
-    },
-    {
-     "label": "Sedgeweir",
-     "cell": "ANWSedgeweir"
-    },
-    {
-     "label": "Stormhold",
-     "cell": "ANWStormhold"
-    },
-    {
      "label": "Surkina",
      "cell": "ANWSurkina"
     },
     {
+     "label": "Tall Sedge",
+     "cell": "ANWTallSedge"
+    },
+    {
      "label": "Tenmal",
      "cell": "ANWTenmal"
+    },
+    {
+     "label": "Tenmal Pits",
+     "cell": "ANWTenmalPits"
+    },
+    {
+     "label": "Thatched Reach",
+     "cell": "ANWThatchedReach"
     },
     {
      "label": "More...",
@@ -2082,12 +2085,8 @@
    "title": "Valley of Storms (4 of 4)",
    "buttons": [
     {
-     "label": "Tenmal Pits",
-     "cell": "ANWTenmalPits"
-    },
-    {
-     "label": "Vandrel Farm",
-     "cell": "ANWVandrelFarm"
+     "label": "Turtle Gate",
+     "cell": "ANWTurtleGate"
     },
     {
      "label": "Back",
@@ -2337,7 +2336,7 @@
    ]
   },
   "spots-3": {
-   "title": "Walk-check spots (3 of 4)\nDry scrub: A dry region: Aunike Ridge scrub\nSea shore: A sea shore: Hatandros Bight beach\nLake shore: A lake shore: Lake Ulaish\nCool fen: A cool fen: Barsaebica\nRed mangroves: Red mud mangroves: Kotherra Mangroves",
+   "title": "Walk-check spots (3 of 4)\nDry scrub: A dry region: Aunike Ridge scrub\nHatandros Bight beach: A sea shore: Hatandros Bight beach\nLake shore: A lake shore: Lake Ulaish\nCool fen: A cool fen: Barsaebica",
    "buttons": [
     {
      "label": "Dry scrub",
@@ -2345,8 +2344,8 @@
      "about": "A dry region: Aunike Ridge scrub"
     },
     {
-     "label": "Sea shore",
-     "cell": "ANWSpotSeaShore",
+     "label": "Hatandros Bight beach",
+     "cell": "ANWYsan",
      "about": "A sea shore: Hatandros Bight beach"
     },
     {
@@ -2360,11 +2359,6 @@
      "about": "A cool fen: Barsaebica"
     },
     {
-     "label": "Red mangroves",
-     "cell": "ANWSpotKotherra",
-     "about": "Red mud mangroves: Kotherra Mangroves"
-    },
-    {
      "label": "More...",
      "page": "spots-4"
     },
@@ -2375,8 +2369,13 @@
    ]
   },
   "spots-4": {
-   "title": "Walk-check spots (4 of 4)\nStorm light: Storm light: Valley of Storms",
+   "title": "Walk-check spots (4 of 4)\nRed mangroves: Red mud mangroves: Kotherra Mangroves\nStorm light: Storm light: Valley of Storms",
    "buttons": [
+    {
+     "label": "Red mangroves",
+     "cell": "ANWSpotKotherra",
+     "about": "Red mud mangroves: Kotherra Mangroves"
+    },
     {
      "label": "Storm light",
      "cell": "ANWSpotValleyOfStorms",
