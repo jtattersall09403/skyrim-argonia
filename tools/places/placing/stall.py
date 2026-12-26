@@ -22,10 +22,10 @@ HERE = Path(__file__).parent
 
 
 def wares_of(place: str, person: str) -> list:
-    """The bases on a trader's own list that may lie on show."""
-    from .gives import for_show
+    """The bases on a trader's own list that may lie on show in a street."""
+    from .gives import drawn, for_show, light_to_draw
     f = HERE.parents[2] / "newworld/sources/stock/places" / f"{place}.json"
-    return for_show([i["item"] for t in json.loads(f.read_text())["traders"] if t["person"] == person for i in t["items"]])
+    return light_to_draw(for_show([i["item"] for t in json.loads(f.read_text())["traders"] if t["person"] == person for i in t["items"]]), drawn)
 
 
 def stocked(stall, near, sold: list, vessels: list, tag: str, body, solid=None) -> list:

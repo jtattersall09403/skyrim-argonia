@@ -205,9 +205,11 @@ def test_a_change_that_takes_a_view_over_skyrims_heaviest_is_red(tmp_path, monke
     monkeypatch.setattr(L.subprocess, "run", fake)
     refs = tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl"
     refs.parent.mkdir(parents=True)
-    refs.write_text('{"id": "a"}')
-    assert L.heavy_view("p", "abc", ["spaces/exterior/refs.jsonl"], tmp_path) == [] and not calls          # carried, as its maker joined it
     refs.write_text('{"id": "a", "kit": {"id": "x"}}')
+    of = tmp_path / "newworld/places/p/place.json"
+    of.write_text("{}")
+    assert L.heavy_view("p", "abc", ["spaces/exterior/refs.jsonl"], tmp_path) == [] and not calls          # carried, a kit's piece in it or not
+    of.write_text('{"kit": {"namespace": "x"}}')
     assert L.heavy_view("p", "abc", ["outdoors.json", "people.jsonl"], tmp_path) == [] and not calls
     assert L.heavy_view("p", "abc", ["spaces/exterior/refs.jsonl"], tmp_path) == ["HEAVY p: 3,000 draws"]
     assert calls[-1][-2] == "--against"

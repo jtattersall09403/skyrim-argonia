@@ -922,7 +922,7 @@ def _square(sp):
 def with_stock(lay: dict, place: str) -> dict:
     """The description with each stall's goods cast from what its own seller sells (the role `stock`): the holder's
     rows of the traders' list. A holder with no row has no goods, and a set that needs them says so."""
-    from .gives import for_show
+    from .gives import drawn, for_show, light_to_draw
     rows = None
     out = []
     for t in lay.get("things") or []:
@@ -931,7 +931,7 @@ def with_stock(lay: dict, place: str) -> dict:
             if rows is None:
                 f = Path(__file__).parents[3] / "newworld" / "story" / "data" / "db" / "trader_item.jsonl"
                 rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
-            stock = for_show([r["item_id"] for r in rows if r["person_id"] == who])
+            stock = light_to_draw(for_show([r["item_id"] for r in rows if r["person_id"] == who]), drawn)
             if not stock:
                 raise SystemExit(f"layout: {who} holds a stall in '{lay.get('space')}' and the traders' list of {place} gives them nothing")
             t = dict(t, cast={**(t.get("cast") or {}), "stock": stock,

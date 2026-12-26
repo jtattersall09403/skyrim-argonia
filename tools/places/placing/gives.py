@@ -40,6 +40,23 @@ def for_show(bases: list) -> list:
     return [b for b in bases if b not in bad]
 
 
+HEAVY, OTHERS = 2500, 4       # triangles; how many other wares a stall must have before the heavy ones stay in the seller's chest
+
+
+def light_to_draw(bases: list, tris) -> list:
+    """What a street's stall sets out of a seller's list: a ware dear to draw (a carved mask, a jewelled amulet) is sold from his chest and not set out
+    in rows, as long as OTHERS lighter ones fill his boards. `tris(base)`: how many triangles it draws."""
+    light = [b for b in bases if tris(b) <= HEAVY]
+    return light if len(light) >= OTHERS else list(bases)
+
+
+def drawn(base: str) -> int:
+    from tools.places.draft_bundle import catalogue
+    from tools.places.look import outline
+    t = outline.model_tris((catalogue().get(base) or {}).get("model"))
+    return 0 if t is None else len(t) // (3 if getattr(t, "ndim", 3) == 2 else 1)
+
+
 def nordic(bases) -> list:
     """Those that look Nordic by the place check's own rule or the draft check's: what either would fault once it lay in a room."""
     from tools.places import check

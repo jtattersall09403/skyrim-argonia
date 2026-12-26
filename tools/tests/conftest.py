@@ -22,10 +22,31 @@ os.environ["ARGONIA_BLACKOUT_SWITCH"] = os.path.join(_nb, "blackout")
 os.environ["ARGONIA_WORLD_COPY"] = os.path.join(_nb, "world-copy")   # a test never writes under ~/.argonia/backup
 os.environ["ARGONIA_BUILT_CHECKS"] = os.path.join(_nb, "built-checks")   # nor among the built checks kept for every tree
 
+# the made models every tree and the play machine's update read are never a test's to write: what asks before it writes is refused
+# (tools/places/assets/resolve.py `to_write`), and so is any write of a test's own there
+os.environ["ARGONIA_TEST"] = "1"
+
 import sys
 from pathlib import Path
 
 import pytest
+
+LIVE = os.path.realpath(Path.home() / ".argonia" / "derived") + os.sep
+
+
+def _never_live(event: str, args: tuple) -> None:
+    if event == "open":
+        paths = args[:1] if isinstance(args[2], int) and args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC) else ()
+    elif event in ("os.rename", "os.remove", "os.mkdir", "os.rmdir", "os.link", "os.symlink", "os.truncate", "os.utime", "shutil.rmtree"):
+        paths = args[:2]
+    else:
+        return
+    for p in paths:
+        if isinstance(p, (str, os.PathLike)) and os.path.abspath(p).startswith(LIVE):
+            raise PermissionError(f"a unit test was about to write the made models every tree reads: {p}")
+
+
+sys.addaudithook(_never_live)
 
 REPO = Path(__file__).resolve().parents[2]
 OUT, KEEP = REPO / "out", REPO / "out" / "tools"

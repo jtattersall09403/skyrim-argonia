@@ -652,7 +652,7 @@ def test_a_piece_not_taken_yet_leaves_our_model_of_it_as_it_is(tmp_path, monkeyp
     assert {f.name for f in ours.rglob("*.nif") if f.read_bytes() == b"new"} == {"ARGGidArchway.nif"}
 
 
-def test_a_hand_over_with_a_part_no_stranger_has_read_is_refused(tmp_path, capsys):
+def test_a_hand_over_with_a_part_no_stranger_has_read_is_refused(tmp_path, capsys, monkeypatch):
     """Fort Thornmoth was handed over on its counts, its bare walls in no picture anybody had read."""
     draft = tmp_path / "cities" / "x" / "draft"
     draft.mkdir(parents=True)
@@ -661,6 +661,7 @@ def test_a_hand_over_with_a_part_no_stranger_has_read_is_refused(tmp_path, capsy
     assert "merge the kit" in K.unseen_by_a_stranger(draft)[0]
     (tmp_path / "tools" / "handover.py").write_text("print('in no picture: fort'); raise SystemExit(1)")
     assert K.unseen_by_a_stranger(draft) == ["in no picture: fort"]
+    monkeypatch.setattr(K, "DERIVED", tmp_path / "derived")
     assert K._main(["data", str(draft), "--namespace", "x"]) == 1 and "fort" in capsys.readouterr().out
 
 

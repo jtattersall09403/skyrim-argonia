@@ -21,7 +21,7 @@ ALONE = ("CONT", "FURN", "DOOR")
 
 def models(kit: str, table: dict | None = None, derived: Path = DERIVED) -> list[Path]:
     home = derived / f"argonia-{kit}" / "meshes"
-    got = {t["model"].replace("\\", "/").removeprefix("meshes/") for t in (table or load()).values() if t["namespace"] == kit and t["sig"] in ALONE}
+    got = {t["model"].replace("\\", "/").removeprefix("meshes/") for t in (load() if table is None else table).values() if t["namespace"] == kit and t["sig"] in ALONE}
     return [f for m in sorted(got) if (f := home / m).is_file()]
 
 

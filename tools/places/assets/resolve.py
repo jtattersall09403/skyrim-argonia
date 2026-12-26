@@ -106,7 +106,10 @@ def when_free(derived: Path = DERIVED) -> None:
 
 def to_write(derived: Path = DERIVED) -> None:
     """Asked by whatever is about to change made models: refused while an update reads them, for one whose models change
-    under it sends rows of one state with models of another. A folder beside them may be written at any hour."""
+    under it sends rows of one state with models of another; and refused to a unit test at any hour (tools/tests/conftest.py sets
+    ARGONIA_TEST, which whatever it starts has too). A folder beside them may be written at any hour."""
+    if os.environ.get("ARGONIA_TEST") and derived.resolve() == (Path.home() / ".argonia" / "derived").resolve():
+        raise SystemExit(f"a unit test was about to write the made models every tree reads ({derived}): give it a folder of its own")
     if live(derived) and updating():
         raise SystemExit("an update of the play machine is reading the made models: nothing written. Make them beside: run this again with "
                          "ARGONIA_DERIVED=<a full copy of ~/.argonia/derived/argonia-<kit> in a folder of yours>, then `python -m tools.places.kit_intake swap <folder>`, "

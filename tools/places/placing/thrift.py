@@ -10,7 +10,7 @@ hundred square metres), and its whole heaviest view holds 100 to 300 of them. Pl
 most of them behind one another, and were most of what the view cost (tools/kits/view_cost.py).
 
 So each plant is asked what it shows: from every stand of every street and space a look every ten degrees round, as the measure of a dressed
-street takes them (street_life.looks), and each ray is the plant's it meets. A dear plant has given way to its light kin before that (kin.py), but not where the ground has little to spare (`needed`). A plant that shows little for its triangles, in looks that have
+street takes them (street_life.looks), and each ray is the plant's it meets. A small plant with room round it stands nearer the size it was modelled at, where it shows twice as much for the same triangles, and a dear plant has given way to its light kin before that (kin.py), but not where the ground has little to spare (`needed`). A plant that shows little for its triangles, in looks that have
 plenty without it, is not planted, while each ground it is seen from stays over its mark (FULL: Skyrim's middle street and yard with a tenth
 over, in dressed share and in blank looks both). What was behind it is then seen in its place, so the looks are cast again after each round.
 Trees, potted plants, goods, lamps and whatever a hand set are never touched, and a ground that is short keeps all that shows in it."""
@@ -72,29 +72,35 @@ def shares(at: np.ndarray, rays: Rays, mark: np.ndarray) -> tuple[np.ndarray, np
 def spend(ground: np.ndarray, at: np.ndarray, tri: np.ndarray, mark: np.ndarray, own: np.ndarray, cost: np.ndarray, marks: list, say=None) -> np.ndarray:
     """Which plants are not planted. `ground`: whose ground each stand is on; `own`: the plant each triangle is of, -1 for all else; `cost`: each
     plant's triangles; `marks`: for each ground (the least dressed share, the most blank looks)."""
-    gone, left = np.zeros(len(cost), bool), np.ones(len(tri), bool)
+    gone, left, stay = np.zeros(len(cost), bool), np.ones(len(tri), bool), np.zeros(len(cost), bool)
+    last, was = np.zeros((len(marks), len(cost))), np.zeros(len(marks), bool)
     for turn in range(ROUNDS):
         keep = np.flatnonzero(left)
         share, prim, worth = shares(at, Rays(tri[keep]), mark[keep])
         seen = met(ground, prim, worth, own[keep], len(cost), len(marks))
-        spare = np.zeros(len(marks))
+        spare, over = np.zeros(len(marks)), np.zeros(len(marks), bool)
         for g, (full, blank) in enumerate(marks):
             q = share[ground == g]
             if len(q) and np.median(q) > full and (q < 0.01).mean() < blank:
-                spare[g] = seen[g].sum() * min(1.0, 1 - full / np.median(q)) * ROUND
+                spare[g], over[g] = seen[g].sum() * min(1.0, 1 - full / np.median(q)) * ROUND, True
+        back = gone & (last[was & ~over] > 0).any(0)          # a ground the last round brought under its mark has what it lost again, for good
+        gone &= ~back
+        stay |= back
+        was, last = over, np.zeros_like(last)
         value = seen.sum(0) / cost
         n = 0
         for p in np.argsort(value, kind="stable"):
-            if gone[p] or (seen[:, p] > spare).any():
+            if gone[p] or stay[p] or (seen[:, p] > spare).any():
                 continue
+            last[:, p] = seen[:, p]
             spare -= seen[:, p]
             gone[p], n = True, n + 1
         left = ~((own >= 0) & gone[np.maximum(own, 0)])
         if say:
-            say(f"  round {turn + 1}: {n} not planted, {int(cost[~gone].sum()):,} triangles left in {int((~gone).sum())}")
-        if n < max(3, 0.004 * len(cost)):
-            break
-    return gone
+            say(f"  round {turn + 1}: {n} not planted, {int(back.sum())} put back, {int(cost[~gone].sum()):,} triangles left in {int((~gone).sum())}")
+        if not back.any() and n < max(3, 0.004 * len(cost)):
+            return gone & ~(last > 0).any(0)                   # the last few were never looked at again: they stay
+    return gone & ~(last > 0).any(0)
 
 
 def met(ground, prim, worth, who_of, n: int, grounds: int) -> np.ndarray:
@@ -207,7 +213,7 @@ def sown(place: str, spaces: list[list[dict]], stands: dict, kept: Path, say=Non
     old = {i: r for i, r in light.items() if i in stands and i not in new}
     gone = {r["id"]: r for r in read(place, [*swapped(old, stands), *(o for s in spaces for o in s)], say)}
     kept.parent.mkdir(parents=True, exist_ok=True)
-    kept.write_text(json.dumps(list((out | gone).values())))
+    kept.write_text(json.dumps(list((out | {i: new.get(i, r) for i, r in gone.items()}).values())))         # as its space sets it, before its kin or its growth
     spaces = [[o for o in s if not (o["op"] == "ref.add" and o["ref"]["id"] in gone)] for s in spaces]
     taken = {o["id"] for s in spaces for o in s if o["op"] == "ref.remove"}
     return [*spaces, *parts(strokes([stands[i] for i in gone if i in stands and i not in taken])
@@ -224,7 +230,7 @@ def main(argv: list[str]) -> int:
     out = [stands[r["id"]] for r in read(place, swapped(light, stands), lambda s: print(s, flush=True))]
     gone = {r["id"] for r in out}
     light = {i: r for i, r in light.items() if i not in gone}
-    print(f"{place}: {len(out)} plants show too little for what they cost, {len(light)} dear pieces give way to a light one")
+    print(f"{place}: {len(out)} plants show too little for what they cost, {len(light)} pieces give way to a light one or stand larger")
     ops = strokes(out) + swapped(light, stands)
     if f := given("--cure"):
         Path(f).write_text(json.dumps(ops))

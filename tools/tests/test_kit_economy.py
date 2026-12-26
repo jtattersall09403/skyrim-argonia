@@ -209,3 +209,24 @@ def test_a_small_hole_in_a_long_wall_is_found_and_a_glance_past_an_edge_is_none(
         y = 3 * d[:, 1] / d[:, 0]
         return None, (np.hypot(y, 3 * d[:, 2] / d[:, 0]) < .1) | (abs(y - 1.5) < .005)
     assert holes.wide_open(cast, o, d, np.ones(2, bool), np.random.default_rng(0)).tolist() == [0]
+
+
+def test_a_unit_test_never_writes_the_models_every_tree_reads(tmp_path, monkeypatch):
+    """The intake's own tests once cut fourteen of a city's live models while the world was being built from them."""
+    from pathlib import Path
+
+    from tools.kits.economy import alone
+    from tools.places import kit_intake as K
+    from tools.places.assets import resolve
+    live = Path.home() / ".argonia/derived"
+    with pytest.raises(SystemExit, match="unit test"):
+        resolve.to_write(live)
+    for write in (lambda: (live / "argonia-x.nif").write_bytes(b""), lambda: (live / "argonia-x").mkdir(), lambda: resolve.remade(live)):
+        with pytest.raises(PermissionError, match="unit test"):
+            write()
+    resolve.to_write(tmp_path)
+    seen = []
+    monkeypatch.setattr(K, "DERIVED", tmp_path)
+    monkeypatch.setattr(alone, "after", lambda kit, derived, dry=False, table=None: seen.append((derived, table)) or (0, 0, 0))
+    K.leaner("gideon", {})
+    assert seen == [(tmp_path, {})] and alone.models("gideon", {}, live) == []          # a table with nothing in it is not the real one

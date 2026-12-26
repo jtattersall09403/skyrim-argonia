@@ -1,6 +1,6 @@
 ---
 name: place-kit-finish
-description: A kit-built place's outside finished to run as Skyrim's towns run - no model showing walkers its back, lanterns and windows lit by night, the streets joined into one model for each stretch of ground, and the whole view counted against the budget. Use when a kit's pieces and ground are in and right, after any change of its fixed pieces or their models, when a wall or a road's side is a hole, a window stays dark, or a view costs too much to draw.
+description: A kit-built place's outside finished to run as Skyrim's towns run - no model showing walkers its back, lanterns and windows lit by night, the streets joined into one model for each stretch of ground, and what its heaviest view costs to draw brought inside the budget, its dressing with it. Use when a kit's pieces and ground are in and right, after any change of its fixed pieces or their models, when a wall or a road's side is a hole, a window stays dark, or a view costs too much to draw.
 ---
 
 # A kit's outside at Skyrim's cost
@@ -14,7 +14,7 @@ back is `place-kit-session`, A fault goes back to the kit.
 | 1 | Backs and walked surfaces | as soon as the refs are in, before the ground and the build are fitted to them; the walked check again once the walking mesh is built |
 | 2 | Lanterns and windows | once the pieces stand, for every place of the kit |
 | 3 | The streets joined | once every piece, floor and light above is right |
-| 4 | The whole cost counted, for every place built, a carried one too | after step 3, and again when the place's dressing is in |
+| 4 | The whole cost counted, the dressing with it | after step 3, and again when the place's dressing is in |
 
 ## 1. Backs and walked surfaces
 
@@ -87,7 +87,10 @@ sees, so the cut is proved by glances first and looked at second:
 The places a player sees together go in one run. It counts the heaviest view with everything in it (what is built, dressing, plants, lamps) and prints which
 things cost most; `--at` counts one stand.
 
-**The target is the frame rate Jal-Veesa and Helstrom give in the game**, which the owner reads there; no count is that target. Two counts stand in for it off the game:
+It is for a place built from a kit of ours. A carried place stays as its maker joined it: it may be counted, and no figure is held against it.
+
+**The target is the frame rate Jal-Veesa and Helstrom give in the game**; no count is that target. How it is read is `place-walk`'s (Memory and frame rate). Two
+counts stand in for it off the game:
 
 - **The budget**, which `--check` holds and every new place is made inside: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out
   cards, no lamp that casts a shadow outdoors. It is what those two cost with the room they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)).
@@ -103,13 +106,17 @@ A place comes out at its cost the first time, because each part is made light wh
 
 1. **The built part** (750 draws, 1.0 million triangles, 90 sheets) is its kit's session's: the figures go on its pull request with the model that costs most, and
    `tools/handover.py check` there fails over it. Its things that open or are sat on are cut as they are taken in (`tools/kits/economy/alone.py`).
-2. **The dressing** is `place-interiors`', and its one command spends no more than the street needs: a dear held piece gives way to a light one that looks right
-   (`newworld/sources/life/light_kin.json`), and a plant that shows too little for its triangles is not planted, while every street stays over Skyrim's dressed share.
-3. **What a view still has too much of** is read off the count's list. A piece that is dear for what it is gets its light kin in that table, for every place at once.
-   Then fewer fires near one another. Goods come last, since a full stall is what the place is for.
+2. **The dressing** is `place-interiors`', and its one command spends no more than the street needs, before it writes anything:
+   - a dear held piece (over 700 triangles, or of several materials) gives way to the light one that looks right in its place, by `newworld/sources/life/light_kin.json`,
+     one row for every place;
+   - a small plant with room round it stands nearer the size it was modelled at, where it shows more for the same triangles;
+   - each plant is weighed by what walkers see of it against its triangles, and one that shows too little is not planted, while every street stays over Skyrim's dressed share;
+   - a stall sets out its seller's light wares, and the dear ones (a mask, a medallion, a helmet of several thousand triangles) stay in his chest.
+3. **What a view still has too much of** is read off the count's list. A piece that is dear for what it is gets its light kin in that table. A cask or a crate
+   that nobody opens is a static. Then fewer fires near one another. Goods come last, since a full stall is what the place is for.
 4. **Lamps** and shadow lamps by `place-light`.
 
-A place dressed before the command did this is brought to it by `python -m tools.places.placing thrift <place> --write "<why>"`.
+A place whose dressing stands already is brought to it by `python -m tools.places.placing thrift <place> --write "<why>"`.
 
 ## Tested on
 

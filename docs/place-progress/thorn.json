@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T11:44:50Z",
+ "at": "2026-12-26T12:55:14Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -100,10 +100,10 @@
    "since": "2026-12-25T21:27:00Z"
   },
   "dressing": {
-   "pct": 91,
-   "why": "91% of its ground at Skyrim's dressed share; heaviest view 1,669,564 triangles, 2,346 draws, 330 textures (Skyrim's heaviest 920,295 / 2,890 / 364)",
-   "at": "2026-12-26T11:44:50Z",
-   "since": "2026-12-26T11:44:50Z"
+   "pct": 93,
+   "why": "54 of 58 at Skyrim's dressed share; heaviest view 1,634,737 triangles, 2,448 draws, 323 textures (Skyrim's heaviest 920,295 / 2,890 / 364); rows not yet on main",
+   "at": "2026-12-26T12:55:14Z",
+   "since": "2026-12-26T12:55:14Z"
   }
  }
 }

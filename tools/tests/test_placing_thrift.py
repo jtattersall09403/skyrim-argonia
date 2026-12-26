@@ -100,3 +100,36 @@ def test_a_save_is_never_too_long_and_never_parts_a_swap():
     ops = [o for i in range(10) for o in (dict(op="ref.remove", id=str(i)), dict(op="ref.add", ref={"id": str(i)}))]
     got = T.parts(ops, 3)
     assert sum(got, []) == ops and all(len(p) <= 4 and p[0]["op"] == "ref.remove" for p in got) and T.parts([]) == []
+
+
+def test_a_stall_sets_out_no_ware_dear_to_draw_while_lighter_ones_fill_it():
+    from tools.places.placing.gives import light_to_draw
+    tris = {"mask": 6037, "amulet": 12950, "a": 900, "b": 90, "c": 9, "d": 2500}.get
+    assert light_to_draw(["mask", "a", "b", "amulet", "c", "d"], tris) == ["a", "b", "c", "d"]
+    assert light_to_draw(["mask", "a", "b"], tris) == ["mask", "a", "b"]
+
+
+def test_a_small_plant_with_room_is_grown_once_and_one_beside_a_cask_is_not(monkeypatch):
+    from tools.places.placing import kin as K
+    monkeypatch.setattr(K, "table", lambda: {"Old": {"wide": 1.2, "to": ["Flat"]}})
+    row = lambda i, x, base="Palm", **k: {"id": i, "base": base, "kind": "plant", "pos": [x, 0., 10.], "rot": [0, 0, 0], "scale": .6, "kit": {"plant": i}, "layout": "s", **k}
+    rows = {r["id"]: r for r in (row("free", 0.), row("beside", 1000.), row("flat", 3000., "Flat"), row("full", 5000., scale=1.0),
+                                 dict(row("cask", 1030.), kind="static", kit=None))}
+    boxes = lambda b: (np.array([-35., -35, 0]), np.array([35., 35, 100]))
+    got = K.grown_full(rows, boxes, lambda r: True, lambda b: 7.0)
+    assert set(got) == {"free"} and got["free"]["scale"] == .81 and abs(got["free"]["pos"][2] - (10 - 7 * .21)) < .02
+    assert not K.grown_full(rows | got, boxes, lambda r: r["id"] == "free", lambda b: 7.0)
+
+
+def test_a_ground_a_round_brings_under_its_mark_has_its_plants_again(monkeypatch):
+    """A round's losses add up to more than each alone promised: the street is looked at again and given back what it lost."""
+    n, turn = 40, []
+    at, tri = np.zeros((2, 3)), np.zeros((n, 3, 3))
+    monkeypatch.setattr(T, "Rays", lambda t: len(t))
+
+    def shares(at, left, mark):
+        turn.append(left)
+        return np.full((2, 4), .5 if left == n else .05), np.tile(np.arange(n) % left, (2, 1)), np.full((2, n), .01)
+    monkeypatch.setattr(T, "shares", shares)
+    gone = T.spend(np.zeros(2, int), at, tri, np.ones(n), np.arange(n), np.ones(n), [(.1, .9)])
+    assert len(turn) > 2 and turn[1] < n and turn[2] == n and not gone.any()

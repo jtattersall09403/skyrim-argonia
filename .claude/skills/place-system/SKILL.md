@@ -104,7 +104,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 9d | What the place holds, every promise delivered | `place-stock` |
-| 9e | What its heaviest view costs to draw, counted once it is dressed, for every place built, custom or carried | `place-kit-finish`, section 4 |
+| 9e | What its heaviest view costs to draw, counted once it is dressed, for a place built from a kit of ours; a carried one stays as it is | `place-kit-finish`, section 4 |
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
@@ -139,6 +139,7 @@ Which skill for a common job:
 | A kit's outside or its rooms to be briefed; a kit's stone, timber or metal to be made | `place-kit-session` (The kit's row and its brief) |
 | A kit-built room to furnish before its city's outside is taken in | `place-kit-interiors` |
 | A kit's piece that shows its back, is a hole, or reads plain or wrong | `place-kit-session` (A fault goes back to the kit) |
+| A view that costs too much to draw: triangles, draws, textures, lamps | `place-kit-finish` (section 4) |
 | Land through paving, spikes before a wall, a cliff at a shore, grass in a kit's street | `place-kit-ground` |
 | A person standing at nothing; no sound at a landing, a weir or an inn | `place-interiors`, setting-things (Where people spend the day; Point sounds) |
 | Several stills to take at once, or a before and an after | `place-look` (Many stills and one sheet) |

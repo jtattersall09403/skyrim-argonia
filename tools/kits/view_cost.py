@@ -257,6 +257,13 @@ def heavier(view: dict, before) -> list[tuple[str, int, int]]:
     return [(k, view[k], was.get(k, 0)) for k in most if view[k] > was.get(k, 0)]
 
 
+def kit_built(place: str, root: Path = ROOT) -> bool:
+    """Whether the count is held to a figure at all: only a place built from a kit of ours is. A carried place stays as its maker joined it,
+    a piece of a kit set in it or not."""
+    f = root / "newworld/places" / place / "place.json"
+    return f.is_file() and isinstance((json.loads(f.read_text()).get("kit")), dict)
+
+
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("places")
@@ -283,6 +290,9 @@ def main(argv=None) -> int:
         print("  lamps that cast shadows: " + ", ".join(m["shadow"]))
     if lost:
         print(f"  not counted, no model read: {sum(lost.values())} ({', '.join(map(str, list(lost)[:5]))})")
+    held = any(kit_built(p, a.root) for p in a.places.split(","))
+    if a.against and not held:
+        return 0
     if a.against:
         def before() -> dict:
             there = [p for p in a.places.split(",") if (a.against / "newworld/places" / p / "place.json").exists()]
@@ -294,7 +304,7 @@ def main(argv=None) -> int:
         return int(bool(rows))
     bad = over(m["view"])
     print("  " + ("OVER: " + "; ".join(bad) if bad else "inside the budget") + f"\n  {SKYRIM}")
-    return int(bool(bad) and a.check)
+    return int(bool(bad) and a.check and held)
 
 
 if __name__ == "__main__":

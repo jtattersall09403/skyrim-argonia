@@ -105,7 +105,7 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
 def leaner(namespace: str, table: dict | None = None) -> None:
     """The kit's own things the game draws one by one, cut to what a street shows (economy/alone.py): only what has not been."""
     from tools.kits.economy import alone
-    n, was, now = alone.after(namespace, table=table)
+    n, was, now = alone.after(namespace, DERIVED, table=table)
     if n:
         print(f"{namespace}: {n} models that stand alone cut, {was:,} faces to {now:,}")
 

@@ -154,7 +154,9 @@ def test_a_joined_thing_is_checked_by_the_model_its_own_row_names(tmp_path, monk
 def test_a_view_is_held_to_skyrims_heaviest_city_and_a_place_already_over_it_only_to_itself(tmp_path, monkeypatch, capsys):
     now = {"here": 3000, "base": 0}
     (tmp_path / "newworld/places/p").mkdir(parents=True)
-    (tmp_path / "newworld/places/p/place.json").write_text("{}")
+    (tmp_path / "newworld/places/p/place.json").write_text('{"kit": {"namespace": "x"}}')
+    is_kits, built = V.kit_built, [True]
+    monkeypatch.setattr(V, "kit_built", lambda p, root=None: built[0])
     monkeypatch.setattr(V, "things", lambda places, root=None, join=True: (["base" if root == tmp_path else "here"], [], [], {}))
     monkeypatch.setattr(V, "world", lambda got: [])
     monkeypatch.setattr(V, "measure", lambda got, *a: {"view": {"draws": now[got[0]], "triangles": 9, "textures": 9}, "stand": [0], "squares": {}, "kinds": V.Counter(), "tris": V.Counter(), "heavy": [], "most": [], "shadow": []})
@@ -163,6 +165,13 @@ def test_a_view_is_held_to_skyrims_heaviest_city_and_a_place_already_over_it_onl
     assert V.main(["p", "--against", str(tmp_path)]) == 0
     now.update(here=2800, base=0)
     assert V.main(["p", "--against", str(tmp_path)]) == 0
+    now.update(here=3000)
+    assert V.main(["p", "--check"]) == 1
+    built[0] = False                                                         # carried: it stays as its maker joined it
+    assert V.main(["p", "--against", str(tmp_path)]) == 0 and V.main(["p", "--check"]) == 0
+    assert is_kits("p", tmp_path)
+    (tmp_path / "newworld/places/p/place.json").write_text("{}")
+    assert not is_kits("p", tmp_path)
 
 
 def test_a_thing_modelled_for_the_hand_is_drawn_as_the_street_shows_it_and_a_card_as_it_was_made(tmp_path, monkeypatch):

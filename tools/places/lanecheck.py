@@ -494,8 +494,9 @@ def bare_streets(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list
 def heavy_view(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list[str]:
     """The heaviest view of a place built from a kit where this branch took it over the draws, triangles or textures of Skyrim's own heaviest walled city
     (tools/kits/view_cost.py)."""
+    from tools.kits.view_cost import kit_built
     refs = repo / "newworld/places" / pid / "spaces/exterior/refs.jsonl"
-    if not {"spaces/exterior/refs.jsonl", "kit_blocks.json"} & set(files) or not refs.exists() or '"kit"' not in refs.read_text():
+    if not {"spaces/exterior/refs.jsonl", "kit_blocks.json"} & set(files) or not refs.exists() or not kit_built(pid, repo):
         return []
     with tempfile.TemporaryDirectory(prefix="lanecheck-") as tmp:
         export_base(pid, mb, Path(tmp), repo)

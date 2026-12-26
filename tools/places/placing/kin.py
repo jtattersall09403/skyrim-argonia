@@ -68,6 +68,27 @@ def stands(place: str, kin: str, was: dict, boxes) -> dict:
     return {**was, "base": kin, "pos": [round(float(v), 2) for v in pos], "scale": k, "kind": "static"}
 
 
+LARGER = 1.35        # times what it was planted at, the most, and never over the size it was modelled at
+CLEAR = 14.0         # units between a grown plant's leaves and a thing set down beside it
+
+
+def grown_full(rows: dict, boxes, may, sink) -> dict[str, dict]:
+    """{id: the row as it is to stand} of the small plants (`may(row)`) that have room to stand nearer their modelled size: one half as large again shows twice as much
+    for the same triangles, so fewer dress the same wall. Each is grown once (`kit.full`), and not where its leaves would reach a thing set down. `sink(base)`: units a plant of size one is set under the ground."""
+    flat = {t for q in table().values() if q.get("wide") for t in q["to"]}
+    from scipy.spatial import cKDTree
+    pick = [r for r in rows.values() if may(r) and r["kind"] == "plant" and (r.get("kit") or {}).get("plant") and not r["kit"].get("full")
+            and (r.get("scale") or 1) < 1 and r["base"] not in flat]
+    goods = np.array([r["pos"][:2] for r in rows.values() if r.get("layout") and not grows(r)] or [[1e9, 1e9]], float)
+    near, out = cKDTree(goods), {}
+    for r in pick:
+        lo, hi = boxes(r["base"])
+        k = round(min(1.0, r["scale"] * LARGER), 3)
+        if near.query(r["pos"][:2])[0] > float((hi - lo)[:2].max()) / 2 * k + CLEAR:
+            out[r["id"]] = {**r, "scale": k, "pos": [*r["pos"][:2], round(r["pos"][2] - sink(r["base"]) * (k - r["scale"]), 2)], "kit": {**r["kit"], "full": True}}
+    return out
+
+
 def lighter(place: str, rows: dict, boxes) -> dict[str, dict]:
     """{id: the row as it is to stand} of a place's outdoor rows ({id: row}) that give way."""
     from scipy.spatial import cKDTree
@@ -110,9 +131,11 @@ def meshes(bases: set[str]):
 def change(place: str, rows: dict, needed=None) -> dict[str, dict]:
     """`needed(ids)`: which of these plants and trees stand where the ground has no share to spare: those stay as they are (thrift.py)."""
     bases = {r["base"] for r in rows.values() if r.get("base") in table()}
-    if not bases:
-        return {}
-    out = lighter(place, rows, meshes(bases | {t for b in bases for t in (*table()[b]["to"], *table()[b].get("small", ())) if t}))
+    out = lighter(place, rows, meshes(bases | {t for b in bases for t in (*table()[b]["to"], *table()[b].get("small", ())) if t})) if bases else {}
     low = {i for i in out if grows(rows[i])}
     stay = needed(low) if needed and low else set()
-    return {i: r for i, r in out.items() if i not in low or i not in stay}
+    from .growth import sizes
+    from .thrift import plant
+    small = {i: r for i, r in rows.items() if plant(r) and r["base"] not in table()}
+    more = grown_full(rows, meshes({r["base"] for r in small.values()}), lambda r: r["id"] in small, lambda b: sizes().get(b, {}).get("low", 0) * 70.0) if small else {}
+    return more | {i: r for i, r in out.items() if i not in low or i not in stay}
