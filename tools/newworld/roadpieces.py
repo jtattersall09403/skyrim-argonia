@@ -723,8 +723,10 @@ def kit_crossing(G, W: dict, rid: str, made: dict, out: list) -> None:
 
 
 def pieces_key(rid: str, s: np.ndarray, b: dict) -> str:
-    return hashlib.sha256(np.ascontiguousarray(np.round(s, 1)).tobytes() + json.dumps([rid, b, LIMIT, LIFT, LANDING, WIDTH_M],
-                          sort_keys=True).encode()).hexdigest()[:12]
+    """A road's spine and what its level line is set by: its builder and class, never its row's names, reason or lore (a
+    place renamed on 2026-12-24 left seven roads without their committed line, laid off the bed cut to it)."""
+    return hashlib.sha256(np.ascontiguousarray(np.round(s, 1)).tobytes() +
+                          json.dumps([rid, b["builder"], b["class"], LIMIT, LIFT, LANDING, WIDTH_M]).encode()).hexdigest()[:12]
 
 
 def committed_level(rid: str, s: np.ndarray, b: dict) -> dict | None:

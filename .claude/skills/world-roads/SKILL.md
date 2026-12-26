@@ -66,6 +66,10 @@ and skirt take the pair of textures a mod's own record of the piece names, or th
 **The line.** Main roads take Skyrim's road bodies centre to centre at the line the city kit's own `kits/core/roadway.py` (`settle`) gives the route
 (`roadpieces.kit_level`, our measured stock in its `STOCK`, the kit's 8% grade held station to station).
 
+A main road's level line is set once and committed (`levels/p<id>.json`); its bed and its pieces both take it. It stands while
+the road's spine, builder and class do, whatever its places are called; where the spine moves, `roadpieces levels` sets the new
+line and it is committed with the change, or the pieces lie off the bed cut to the old one.
+
 **Bodies.** The run's length is shared out among them: the lap (or gap) nearest none at which the closing body lies no
 further over its neighbour than the others, within what Skyrim's own neighbours show (`LAP_MAX`, `GAP_MAX`). A body in a run too
 short to share out lies 4 units lower than the one it laps, so no two like surfaces share a height. A body is laid only where

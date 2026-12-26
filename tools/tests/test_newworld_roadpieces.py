@@ -142,3 +142,18 @@ def test_a_road_the_small_worlds_edge_cuts_keeps_its_committed_level(monkeypatch
     out = []
     R.one(Block(), P, {"1": {"builder": "native", "class": "main"}}, "1", line[:100], {}, out, [], whole=line)
     assert asked == [200] and runs_ == [(0, 100)] and out and max(q["x"] for q in out) < 3500.0
+
+
+def test_every_committed_level_line_stands_for_its_road():
+    """The bed is cut to a road's committed line and its pieces are laid on it: a line that no longer stands for its
+    road lays the pieces off their own bed. A renamed place never moves the key; a moved spine asks for new levels."""
+    import json
+    from tools.newworld import roadpieces as rp
+    _, builders = rp.tables()
+    sp, _, _ = rp.spines()
+    off = [f.stem for f in sorted(rp.LEVELS.glob("p*.json"))
+           if rp.committed_level(f.stem[1:], sp[f.stem[1:]], builders[f.stem[1:]]) is None]
+    assert not off, f"run roadpieces.levels for {off}: their road moved since their level line was set"
+    rid = next(iter(json.loads(f.read_text())["road_id"][1:] for f in sorted(rp.LEVELS.glob("p*.json"))))
+    told = dict(builders[rid], **{"from": "another name", "reason": "another reason"})
+    assert rp.pieces_key(rid, sp[rid], told) == rp.pieces_key(rid, sp[rid], builders[rid])
