@@ -440,7 +440,7 @@ def stages(src: Path) -> tuple:
         checks = s.checks
         if s.name == "readback":
             checks = ((*me, "readback"),)
-        cmds, reads = tuple(c for c in s.cmds if c != rb.NAVMESH_SAMPLE), s.reads   # the block is itself the fast test
+        cmds, reads = tuple(c for c in s.cmds), s.reads
         if s.name == "ground-patch":   # the province's road bed clipped to the block first: its grid holds no other cell
             cmds = ((*me, "road-clip", "--from", str(src)), *cmds)
             reads = (*reads, f"ext:{src}/roadkit/ground_patches.jsonl")

@@ -242,7 +242,7 @@ def test_the_rebuild_keeps_disk_memory_and_one_run(tmp_path, monkeypatch):
     from tools.newworld import worldfile as R
     rows = [("disk: 50 GB free under out/", True, ""), ("memory: x", True, ""),
             ("no other writing, place build, studio finalise or stage tool is running", True, ""),
-            ("every stale stage's code is the code of its last green run on the small world", False, "owed")]
+            ("every step to write runs the code of a green run on the small world", False, "owed")]
     assert R.blackout_preflight(rows) == rows        # off: unchanged
     B.main(["on"])
     assert [r[0][:4] for r in R.blackout_preflight(rows)] == ["disk", "memo", "no o"]

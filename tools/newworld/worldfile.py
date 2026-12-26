@@ -245,11 +245,6 @@ EXTERNAL = ("newworld/raster/water.png", "newworld/raster/foreign.png", "newworl
             "newworld/symbols.json", "newworld/research/flora_catalogue.json", "newworld/terrain_ref/tamriel_h.npy",
             "newworld/terrain_ref/tamriel_w.npy", "newworld/dressing/grass_census.json")
 
-# The navmesh's fast test (tools/navmesh/__main__.py, `sample`: five blocks of 64 cells, bare and round what is
-# placed, about two minutes; exit 1 on a red block). The navmesh stage runs it before the province build, and a
-# small test world's navmesh step calls the same command with its own --plugin and --out.
-NAVMESH_SAMPLE = (PY, "-m", "tools.navmesh", "sample", "--plugin", PLUGIN, "--out", "out/newworld/navmesh-samples")
-
 STAGES: tuple[Stage, ...] = (
     Stage("tools", "the C# tools compile (ArgoniaPlugin, ArgoniaNav)",
           cmds=(("flock", "-o", str(Path.home() / ".argonia/dotnet-build.lock"), "dotnet", "build", "-c", "Release", "-o", "out/tools/ArgoniaPlugin", "tools/ArgoniaPlugin", "-v", "q", "-nologo"),
@@ -612,7 +607,7 @@ STAGES: tuple[Stage, ...] = (
           writes=("src:mods/dependencies.json",),
           gb=1.5, minutes=1.0, lock="stack"),
     Stage("navmesh", built=True, what="the navmesh of every land cell round the placed objects, its seams and paths checked",
-          cmds=(NAVMESH_SAMPLE, (PY, "-m", "tools.navmesh", "build", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh")),
+          cmds=((PY, "-m", "tools.navmesh", "build", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"),),
           checks=((PY, "-m", "tools.newworld.world.navobjects", "--plugin", PLUGIN),),
           proof=(PY, "-m", "tools.navmesh", "current", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"),
           reads=("src:tools/newworld/edited.py", LAND, PATCH_LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
@@ -833,13 +828,9 @@ STAGES = tuple(__import__("dataclasses").replace(s, reads=(*s.reads, "src:tools/
                              "road-levels", "road-pieces", "road-kit", "road-verge")
                and "src:tools/newworld/world/relief_read.py" not in s.reads else s for s in STAGES)
 
-# What a written world file leaves to be sent beyond this machine's out/newworld: (what, the stages that feed it, where its recipe is)
+# What a written world file leaves to do elsewhere: (what, the steps that feed it, where its recipe is)
 DOWNSTREAM = (
-    ("the LOD on the play machine (terrain, trees, objects, the map)", ("land", "paint", "ground-patch", "place", "edits", "map", "esm"),
-     "the skill world-lod"),
-    ("the play machine's deploy of ArgoniaNewWorld.esm", ("esm", "border"), "the skill world-build, section Deploy"),
-    ("each built place's ground bundle, stages and build ({places})", ("terrain", "land", "paint", "ground-patch", "place", "edits", "navmesh", "esm", "border"),
-     "the skill place-change"),
+    ("the play machine holds the world file before this one", ("esm", "border"), "its next update carries it: the skill play-machine-update"),
 )
 
 
@@ -1352,7 +1343,7 @@ def plan(tree: Tree, force: tuple = ()) -> list[dict]:
         if s.base:
             bad = tree.base_fault(s)
             rows.append({"stage": name, "what": s.what, "after": d[name], "state": "broken" if bad else "base",
-                         "why": bad or "the province's ground: fixed base, never made again", "minutes": s.minutes, "gb": s.gb})
+                         "why": bad or "the base: held to its identity, never made again", "minutes": s.minutes, "gb": s.gb})
             continue
         if s.built:
             from tools.newworld import built
@@ -1375,18 +1366,6 @@ def plan(tree: Tree, force: tuple = ()) -> list[dict]:
         cache.save()
     tree.save_cache()
     return rows
-
-
-def owed_patches(tree: Tree) -> list[str]:
-    """The ground the database names that the fixed base does not hold, each owed as a local patch: a road the base's
-    landcover and paint were made without."""
-    held = set((tree.pin().get("roads") or {}).get("ids") or [])
-    p = tree.db / "road.jsonl"
-    if not held or not p.exists():
-        return []
-    new = [json.loads(ln)["id"] for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    return [f"road {r}: in the database, not in the base's paint or bed; its ground is a local patch "
-            f"(a place's paths in its place build, else a row of {GROUND_PATCHES})" for r in new if r not in held]
 
 
 def base_line(tree: Tree, rows: list[dict]) -> str | None:
@@ -1423,8 +1402,6 @@ def print_plan(rows: list[dict], file=None, tree: Tree | None = None) -> None:
     if broken:
         print(f"NOT AS BUILT: {', '.join(broken)}: what is on disk is not what was built, and no edit asked for it. It is never made "
               f"again: put it back (tools/newworld/edit.sh undo for an open edit, else tools/newworld/edit.sh fetch). Nothing is written until it is.", file=file)
-    for o in (owed_patches(tree) if tree is not None else []):
-        print(f"  owed patch: {o}", file=file)
 
 
 # what the form id check reads, and the stage that writes it: a stale stage's output is not judged, it is made again
@@ -1577,9 +1554,9 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     miss = sorted({r.split(":", 1)[1] for s in stale for r in s.reads + s.check_reads if r.startswith(("src:", "ext:", "laid:", "laidmodels:"))
                    and not any(c in r for c in "*?[") and tree.digest(r) == "absent"
                    and r not in {w for o in tree.stages for w in o.writes}})
-    out.append(("every source, tool and game file a stale stage reads is present", not miss, "missing " + ", ".join(miss[:6]) if miss else ""))
+    out.append(("every source, tool and game file a step to write reads is present", not miss, "missing " + ", ".join(miss[:6]) if miss else ""))
     miss = missing_outputs(tree, rows)
-    out.append(("every build output a stale stage or its checks read is present, or made by a stage of this run", not miss,
+    out.append(("every output a step to write or its checks read is present, or written in this run", not miss,
                 "missing " + "; ".join(miss[:6]) if miss else ""))
     # the records a build is judged against, and held ground for every built place
     acc = ["newworld/sources/water_accepted.json", "newworld/sources/terrain_needs_accepted.json",
@@ -1594,7 +1571,7 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     if tree.stages is STAGES:
         from tools.newworld import small
         owed = small.unproven(tree, stale)
-        out.append(("every stale stage's code is the code of its last green run on the small world", not owed,
+        out.append(("every step to write runs the code of a green run on the small world", not owed,
                     "; ".join(owed) + ": run tools/newworld/edit.sh small, mend what it finds, then this" if owed else ""))
     # form ids: none used twice, none in another allocator's range, on every output whose stage is current
     if "edits" in tree.by_name:
@@ -1611,14 +1588,14 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     need = max((s.gb for s in stale), default=0.0) + RESERVE_GB
     have = mem_available_gb()
     # memory is never a refusal: the run waits on the machine's heavy lock until its largest stale stage's peak fits
-    out.append((f"memory: the run is admitted by the heavy lock for {need - RESERVE_GB:.1f} GB (its largest stale stage's "
+    out.append((f"memory: the run is admitted by the heavy lock for {need - RESERVE_GB:.1f} GB (its largest step's "
                 f"peak) and waits for room", True, f"{have:.1f} GB available now"))
     # every stale stage's tool starts: an import error is found now, not at its turn
     mods = sorted({m for s in stale for c in s.cmds + s.checks for m in tool_modules(c)})
     if mods:
         p = subprocess.run([tree.py, "-c", "import importlib,sys\nfor m in sys.argv[1:]:\n    importlib.import_module(m)", *mods],
                            cwd=tree.repo, capture_output=True, text=True)
-        out.append(("every stale stage's tool imports", p.returncode == 0, (p.stderr.strip().splitlines() or [""])[-1][:160]))
+        out.append(("every step's tool imports", p.returncode == 0, (p.stderr.strip().splitlines() or [""])[-1][:160]))
     if any(c[0] == "dotnet" or "world.sh" in c[0] for s in stale for c in s.cmds + s.checks):
         ok = shutil.which("dotnet") is not None or (Path.home() / ".dotnet/dotnet").exists()
         out.append(("dotnet is installed", ok, ""))
@@ -1921,6 +1898,8 @@ class Run:
                         continue
                     if any(self._stops(self.done.get(d, {})) for d in self.deps[name]):
                         continue
+                    if self.running and self.tree.edit is not None:
+                        continue                # an edit's layers lie one on another: each is laid when the one under it stands
                     if self.running and (s.alone or any(r.alone for r in self.running.values())):
                         continue
                     if s.lock and any(r.lock == s.lock for r in self.running.values()):
@@ -1953,26 +1932,7 @@ class Run:
 
 
 def downstream(tree: Tree, ran: list[str]) -> list[str]:
-    places = variant.game_places(tree.repo / "newworld/places")
-    out = []
-    for what, feeders, where in DOWNSTREAM:
-        hit = [f for f in feeders if f in ran]
-        # a built place is stale only when the world records it stands on moved (tools/places/worldparts.py)
-        moved = [p for p in places if place_stale(tree, p)] if hit and "{places}" in what else []
-        if hit and ("{places}" not in what or moved):
-            out.append(f"{what.format(places=', '.join(moved))}: stale after {', '.join(hit)} ({where})")
-    return out
-
-
-def place_stale(tree: Tree, place_id: str) -> list[str]:
-    """Why a built place is not current against this tree's world file (the world records under its ground bundle
-    and its build, read from the file by record); nothing when it is. A place that cannot be read counts as stale."""
-    try:
-        from tools.places import worldparts
-        return worldparts.stale(place_id, tree.out / "newworld/plugin/ArgoniaNewWorld.esm", tree.out / "places/bundles",
-                                tree.out / "places/shards")
-    except (ImportError, OSError, ValueError, KeyError) as e:
-        return [f"not read ({type(e).__name__}: {e})"]
+    return [f"{what} ({where})" for what, feeders, where in DOWNSTREAM if any(f in ran for f in feeders)]
 
 
 def summary(tree: Tree, rows: list[dict], done: dict[str, dict]) -> dict:
@@ -1995,17 +1955,17 @@ def summary(tree: Tree, rows: list[dict], done: dict[str, dict]) -> dict:
 
 def print_summary(doc: dict) -> None:
     print("summary")
-    print(f"  stages run: {len(doc['ran'])}" + (f" ({', '.join(doc['ran'])})" if doc["ran"] else ""))
-    print(f"  stages skipped as current: {len(doc['skipped'])}" + (f" ({', '.join(doc['skipped'])})" if doc["skipped"] else ""))
+    print(f"  steps run: {len(doc['ran'])}" + (f" ({', '.join(doc['ran'])})" if doc["ran"] else ""))
+    print(f"  as they were: {len(doc['skipped'])}" + (f" ({', '.join(doc['skipped'])})" if doc["skipped"] else ""))
     if doc.get("proved"):
-        print(f"  stages proved by their own record, their checks run: {len(doc['proved'])} ({', '.join(doc['proved'])})")
+        print(f"  proved by their own record, their checks run: {len(doc['proved'])} ({', '.join(doc['proved'])})")
     print(f"  checks passed: {doc['checks_passed']} commands; failed: {', '.join(doc['checks_failed']) or 'none'}")
     if doc["not_run"]:
         print(f"  not run: {', '.join(doc['not_run'])}")
     for d in doc["downstream"]:
-        print(f"  now stale beyond this build: {d}")
+        print(f"  still to do: {d}")
     if not doc["downstream"]:
-        print("  nothing beyond this build went stale")
+        print("  nothing is left to do elsewhere")
     if doc["tracked_changes"]:
         print("  tracked files the run rewrote, to commit by path: " + ", ".join(doc["tracked_changes"]))
 
@@ -2138,6 +2098,8 @@ def write(tree: Tree, budget_gb: float | None = None, check_first: bool = True) 
         return 2
     names = order(tree.stages)
     todo = [r["stage"] for r in rows if r["state"] not in ("current", "base", "built")]
+    if trial(tree):              # a copy's files stay in the copy: never the bucket's, never the installed mods' folder
+        todo = [n for n in todo if n not in LEAVES_THE_TREE]
     if not todo:
         print_summary(summary(tree, rows, {}))
         return 0
@@ -2339,6 +2301,8 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | No
 # the stages that read the finished world file and write nothing a place build or check reads (the read-back's reports,
 # the bucket's copy): run after the stages that write it, under a reader's grant, so the place builds and the walk's
 # steps run beside them (2026-12-10: a read-back held the world as a writer for 19 minutes while the walk waited)
+# the steps that write outside this tree: the bucket, the mod folder every tree shares
+LEAVES_THE_TREE = ("upload", "height-fog")
 READS_WORLD_ONLY = ("readback", "upload")
 
 

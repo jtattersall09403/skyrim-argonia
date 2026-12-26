@@ -43,6 +43,7 @@ def test_a_row_is_ground_only_once_an_edit_of_its_cell_lays_it(out, monkeypatch)
     a, b = row(0, 0), row(2, 1)
     src(out, a, b)
     (out / "built/ground_rows.jsonl").write_text(json.dumps(a) + "\n")
+    (out / "built/ground-patch.json").write_text("{}")
     assert RR.hand_rows(out) == [a]                         # b has landed and nobody has laid it
     edit(out, monkeypatch, (2, 1))
     assert RR.hand_rows(out) == [a, b]
@@ -69,3 +70,11 @@ def test_a_row_on_a_cells_edge_reaches_the_cell_that_shares_it(out):
 def test_with_no_row_the_ground_is_what_it_was(out):
     src(out)
     assert RR.hand_rows(out) == [] and RR.hand_steps(out, (65, 97), 0.0, 8192.0) is None and RR.Lift(out)(4096, 4096) == 0
+
+
+def test_a_row_landed_before_any_edit_of_the_ground_is_not_ground_yet(out, monkeypatch):
+    src(out, row(1, 0))
+    (out / "built/ground-patch.json").write_text("{}")         # the world stands to its record, which holds no row
+    assert RR.hand_rows(out) == []
+    edit(out, monkeypatch, (1, 0))
+    assert RR.hand_rows(out) == [row(1, 0)]

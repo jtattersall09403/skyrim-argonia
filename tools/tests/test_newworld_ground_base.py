@@ -84,7 +84,6 @@ def test_no_place_road_people_or_note_change_makes_the_base_stale(tmp_path):
     rows = R.plan(tree2)
     assert {r["state"] for r in rows} == {"base"}, rows
     assert "fixed base, never made again" in R.base_line(tree2, rows)
-    assert [o.split(":")[0] for o in R.owed_patches(tree2)] == ["road join-new"]
 
 
 def test_a_changed_base_output_refuses_the_writing(tmp_path, capsys):

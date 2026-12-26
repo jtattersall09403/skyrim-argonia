@@ -34,11 +34,11 @@ from tools.newworld import worldfile as W
 
 LEDGER = "newworld/sources/world_edits.jsonl"
 MESH = ("navmesh",)
-OVER_GROUND = ("ground-patch", "relief-paint", "road-paint", "flora-patch", "edits", "mist", *MESH)
+OVER_GROUND = ("ground-patch", "relief-paint", "road-paint", "mist", *MESH)
 KINDS = {
     "ground": OVER_GROUND,
     "hills": ("relief-layer", *OVER_GROUND),
-    "road": ("road-levels", "ground-patch", "relief-paint", "flora-patch", "road-pieces", "road-kit", "edits", "road-verge", "road-paint", *MESH),
+    "road": ("road-levels", "ground-patch", "relief-paint", "road-pieces", "road-kit", "edits", "road-verge", "road-paint", *MESH),
     "plants": ("flora-patch", "edits", *MESH),
     "thing": ("edits", *MESH),
     "creatures": ("ecology-patch",),
@@ -50,7 +50,7 @@ KINDS = {
     "mesh": MESH,
 }
 # what stands on the ground beside the layers a change of ground lays: nothing of it is made again, each thing rides with its spot
-STANDS_ON_GROUND = ("signposts", "caches", "road-verge", "dressing", "ecology-patch")
+STANDS_ON_GROUND = ("flora-patch", "edits", "signposts", "caches", "road-verge", "dressing", "ecology-patch")
 NEEDS_ROADS = ("road-levels", "road-kit")
 
 
@@ -132,6 +132,9 @@ class Edit:
         back = built.keep_outside(name, self.out, self.before, self.area)
         m = built.moved(built.read(name, self.out), built.units(name, self.out))
         self.changed[name] = {k: len(v) for k, v in m.items() if v != ["the file"]}
+        things = built.things_changed(name, self.out, self.before)
+        if things:
+            self.changed[name]["things"] = things
         if name == "ground-patch" and self.ground is not None:
             from tools.newworld.world import place_ground
             now, g = place_ground.heights(self.out) * place_ground.STEP, built.grid(self.out)
@@ -139,7 +142,7 @@ class Edit:
                 k = built.carry(n, self.out, self.area, self.ground, now, g)
                 self.changed[n] = {"things carried with the ground": k} if k else {}
             self.ground = None
-        return f"changed: {sum(self.changed[name].values())} units of the edit; everything outside it as built" + (" (put back)" if back else "")
+        return f"changed: {self.changed[name] or 'nothing'}; everything outside it as built" + (" (put back)" if back else "")
 
     def stood(self, argv: tuple, tail: list[str]) -> str | None:
         """Where every fault a red check names stood before this edit, a line saying so: an edit answers for its own."""

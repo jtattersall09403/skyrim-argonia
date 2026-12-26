@@ -268,7 +268,7 @@ def test_first_run_then_every_stage_current(tree, capsys):
     assert R.write(tree, check_first=False) == 0
     assert [runs(tree, n) for n in "abc"] == [1, 1, 1]
     out = capsys.readouterr().out
-    assert "to write: 0 of 3: every file written holds what is built" in out and "stages skipped as current: 3" in out
+    assert "to write: 0 of 3: every file written holds what is built" in out and "as they were: 3" in out
 
 
 def test_a_changed_input_makes_its_stage_stale_and_names_it(tree):
@@ -846,7 +846,7 @@ def test_the_run_marks_what_it_saw_proved_and_stamps_only_what_it_made(tmp_path,
     assert not (t.out / "land.runs").exists()                    # proved: not run, and not stamped as built
     land = t.stamp(t.by_name["land"])
     assert land.get("proved") and not land.get("key") and t.stamp(t.by_name["cells"]).get("key") and t.stamp(t.by_name["spec"]).get("key")
-    assert "stages proved by their own record, their checks run: 1 (land)" in capsys.readouterr().out
+    assert "proved by their own record, their checks run: 1 (land)" in capsys.readouterr().out
     assert {r["stage"]: r["state"] for r in R.plan(t)} == {"land": "current", "cells": "current", "spec": "current"}
     (t.repo / "wide.txt").write_text("changed")                  # outside the tool's own key: the mark holds everything read
     row = R.plan(t)[0]
@@ -1234,15 +1234,6 @@ def test_a_lane_that_changes_a_place_file_outside_the_fields_read_is_no_lane_on_
     by_field, whole = R.field_sources()
     assert any(p.match(place) for p, _ in by_field) and not any(p.match(place) or p.match(people) for p in whole)
     assert any(p.match("newworld/places/helstrom/land.jsonl") for p in whole)
-
-
-def test_after_a_run_only_the_places_whose_world_records_moved_are_named_stale(tmp_path, monkeypatch):
-    tree, _, _ = _place_tree(tmp_path)
-    monkeypatch.setattr(R, "place_stale", lambda t, p: [])
-    assert not [d for d in R.downstream(tree, ["esm", "map"]) if "built place" in d]
-    monkeypatch.setattr(R, "place_stale", lambda t, p: ["under its build the world changed: 1 cell (3,-4)"])
-    assert [d for d in R.downstream(tree, ["esm"]) if "built place" in d and "(helstrom)" in d]
-    assert not [d for d in R.downstream(tree, ["water"]) if "built place" in d]
 
 
 def test_a_stage_keys_on_the_idspace_rows_it_allocates_from(tmp_path):
@@ -1674,3 +1665,8 @@ def test_a_record_naming_a_run_only_file_is_carried_once_it_is_dropped(tmp_path)
     assert not tree.carried(s, st, {other: "b2"})
     was2 = {"src:tools/y.py": "c1", other: "b1"}
     assert not tree.carried(s, {"key": tree.key_of(was2), "inputs": was2}, {other: "b1"})
+
+
+def test_every_steps_commands_are_whole_commands():
+    for s in R.STAGES:
+        assert all(isinstance(c, tuple) and len(c) > 1 for c in (*s.cmds, *s.checks)), s.name

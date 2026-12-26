@@ -555,6 +555,24 @@ def ids_twice(layer: Layer, out: Path) -> list[str]:
     return bad
 
 
+def things_changed(name: str, out: Path, before: Path) -> str:
+    """Of a layer of things: how many the edit took out, put in and changed where they stand, for whoever reads the edit."""
+    def by_id(root: Path) -> dict:
+        got: dict = {}
+        for p in LAYERS[name].parts:
+            for f in shard_files(root / p.path, p) if p.kind == "lines" else ():
+                for ln in f.read_text(encoding="utf-8").splitlines():
+                    if ln.strip():
+                        m = re.search(r'"id":\s*"([^"]+)"', ln)
+                        got.setdefault((p.path, m[1] if m else ln), []).append(ln)
+        return got
+    if not any(p.kind == "lines" for p in LAYERS[name].parts):
+        return ""
+    a, b = by_id(before / name), by_id(out)
+    n = (len(a.keys() - b.keys()), len(b.keys() - a.keys()), sum(a[k] != b[k] for k in a.keys() & b.keys()))
+    return "{} taken out, {} put in, {} changed".format(*n) if any(n) else ""
+
+
 # ---- what stands on ground that moved ----------------------------------------------------------------------------------
 
 def carry(name: str, out: Path, area: Area, was, now, g: dict) -> int:
@@ -578,7 +596,7 @@ def carry(name: str, out: Path, area: Area, was, now, g: dict) -> int:
                     z0 = at(was, x, y)
                     dz = at(now, x, y) - z0
                     if z0 >= 0 and abs(dz) >= 0.05:
-                        o["z"] = round(o["z"] + dz, 1)
+                        o["z"] = round(o["z"] + dz, 3 if "pos" in o else 1)
                         if "pos" in o:
                             o["pos"][2] = round(o["pos"][2] + dz, 3)
                         if "ground" in o:
@@ -683,6 +701,9 @@ def main(argv=None) -> int:
     names = [n for n in (a.layers or LAYERS) if n not in pin(a.repo) and read(n, a.out) is None]
     for n in names:
         write(n, a.out, units(n, a.out), "first")
+    if "ground-patch" in names:      # the rows of ground the world holds now: a later row waits for its edit (relief_read.hand_rows)
+        src = a.repo / "newworld/sources/ground_patches.jsonl"
+        _atomic(a.out / "built/ground_rows.jsonl", src.read_bytes() if src.exists() else b"")
     if "navmesh" in names:           # the code the standing caches of the walking mesh were made under (edited.kept_code)
         from tools.navmesh import placed, stitch
         (a.out / RECORDS / "code.json").write_text(json.dumps({"navmesh-rows": placed.row_code_key(), "navmesh-stitch": stitch._code()}))

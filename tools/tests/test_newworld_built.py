@@ -219,7 +219,7 @@ def test_an_edit_changes_its_cells_records_itself_and_writes_the_file(tree, worl
     out = world / "out/newworld"
     assert (out / "world.txt").read_text().count('"base":"n') == 1
     led = [json.loads(ln) for ln in (world / E.LEDGER).read_text().splitlines()]
-    assert len(led) == 1 and led[0]["cells"] == [[1, 1]] and led[0]["changed"] == {"edits": {"plugin/refs/flora": 1}}
+    assert len(led) == 1 and led[0]["cells"] == [[1, 1]] and led[0]["changed"]["edits"]["plugin/refs/flora"] == 1
     assert B.fault("edits", out, world) is None and E.opened(tree) is None
     assert B.pin(world)["edits"]["edit"] == led[0]["id"]
 
@@ -368,3 +368,35 @@ def test_what_stands_on_ground_that_moved_rides_with_it_and_what_floats_stays(wo
     assert B.carry("edits", out, B.Area({(0, 0), (2, 0)}), was, now, g) == 1
     z = {tuple(json.loads(ln)["cell"]): json.loads(ln)["z"] for ln in f.read_text().splitlines()}
     assert z == {(-1, 0): 5.0, (0, 0): 45.0, (1, 0): 5.0, (2, 0): 5.0}
+
+
+def test_a_trial_copy_never_writes_outside_its_own_tree(tree, world, monkeypatch):
+    ran = world / "sent"
+    up = W.Stage("upload", "the bucket", cmds=(("touch", str(ran)),), reads=("out:newworld/world.txt",))
+    t = W.Tree(repo=world, stages=(*tree.stages, up), py=sys.executable)
+    monkeypatch.setattr(W, "trial", lambda t: True)
+    assert W.write(t) == 0 and not ran.exists() and (world / "out/newworld/world.txt").exists()
+    monkeypatch.setattr(W, "trial", lambda t: False)
+    assert W.write(t) == 0 and ran.exists()
+
+
+def test_the_steps_that_leave_the_tree_are_named():
+    out = {s.name for s in W.STAGES if not s.base and any("upload" in " ".join(c) or "stack.py" in " ".join(c) or "terrain_upload" in " ".join(c) for c in s.cmds)}
+    assert out == set(W.LEAVES_THE_TREE)
+
+
+def test_a_change_of_ground_lays_no_plant_anew():
+    got = E.layers_of("ground", B.Area({(0, 0)}))
+    assert not {"flora-patch", "edits", "ecology-patch", "dressing"} & set(got)
+    assert {"flora-patch", "edits", "ecology-patch", "dressing", "signposts", "caches"} <= set(E.STANDS_ON_GROUND)
+    assert "flora-patch" not in E.layers_of("road", B.Area({(0, 0)}, {"1"}))
+
+
+def test_an_edit_says_how_many_things_it_took_out_put_in_and_changed(world):
+    out = record(world)
+    d = out / "plugin/refs/flora"
+    f = d / "cy+000.jsonl"
+    f.write_text("".join(json.dumps({"id": i, "cell": [0, 0], "x": 1, "y": 1, "fid": i}) + "\n" for i in "abc"))
+    before(out, "edits", B.Area({(0, 0)}))
+    f.write_text("".join(json.dumps({"id": i, "cell": [0, 0], "x": x, "y": 1, "fid": i}) + "\n" for i, x in (("b", 1), ("c", 2), ("d", 1), ("e", 1))))
+    assert B.things_changed("edits", out, out / "before") == "1 taken out, 2 put in, 1 changed"

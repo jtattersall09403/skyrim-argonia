@@ -100,7 +100,9 @@ def hand_rows(out: Path) -> list[dict]:
     laid, mine = out / "built/ground_rows.jsonl", edited.cells()
     if mine is not None:
         return [r for r in read(laid) if tuple(r["cell"]) not in mine] + [r for r in read(src) if tuple(r["cell"]) in mine]
-    return read(laid if laid.exists() else src)
+    if (out / "built/ground-patch.json").exists():         # a world held to its record: a row no edit has laid is not ground yet
+        return read(laid)
+    return read(src)
 
 
 def hand_cells(out: Path) -> list[tuple[int, int]]:
