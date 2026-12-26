@@ -19,7 +19,7 @@ The plan is the place made explicit, with every decision taken here and nothing 
   navmesh     the touched exterior cells and their ring regenerated with tools.navmesh over the patched land and the
               place's collision; interiors' navmesh copied (trimmed to the kept room); door triangles both sides
 Form ids are stable for life: newworld/places/<place_id>/formids.json (committed beside the place files) maps each of
-our keys to its id; newworld/places/formid_blocks.json gives each place its own block.
+our keys to its id; newworld/places/formid_blocks.json gives each place its own block, and a further one (`<place>+1`) when that is full.
 """
 from __future__ import annotations
 
@@ -291,14 +291,8 @@ class Ids:
 
     def __init__(self, places: Path, place_id: str):
         self.blocks_path = places / "formid_blocks.json"
-        blocks = json.loads(self.blocks_path.read_text()) if self.blocks_path.exists() else {}
-        if place_id not in blocks:
-            blocks[place_id] = next(n for n in itertools.count(max(blocks.values(), default=-1) + 1)
-                                    if not block_holds_edge_navm(n))
-            atomic_json(self.blocks_path, blocks)
-        self.first = BLOCK_FIRST + blocks[place_id] * BLOCK_SIZE
-        if self.first + BLOCK_SIZE > 0xFFFFFF:
-            raise SystemExit("form id blocks exhausted")
+        self.place = place_id
+        self.first = self._block(place_id)
         self.path = places / place_id / "formids.json"
         from tools.places import formids
         self.ids: dict[str, int] = formids.read(places / place_id)
@@ -307,11 +301,22 @@ class Ids:
     def __call__(self, key: str) -> str:
         self.used.add(key)
         if key not in self.ids:
-            n = max(self.ids.values(), default=self.first - 1) + 1 - self.first   # aliases share an id: never count them
-            if n >= BLOCK_SIZE:
-                raise SystemExit(f"form id block full for {self.path}")
-            self.ids[key] = self.first + n
+            n = max(self.ids.values(), default=self.first - 1) + 1   # aliases share an id: never count them
+            if n > self.first and (n - BLOCK_FIRST) % BLOCK_SIZE == 0:      # its block is full (Thorn, 32,768 ids, 2026-12-26): a further one of its own
+                n = self._block(next(f"{self.place}+{k}" for k in itertools.count(1) if self._block(f"{self.place}+{k}") >= n))
+            self.ids[key] = n
         return key_of(PLUGIN, self.ids[key])
+
+    def _block(self, name: str) -> int:
+        """The first id of a place's block (`<place>`), or of a further one of its own (`<place>+1`), given out at its first use."""
+        blocks = json.loads(self.blocks_path.read_text()) if self.blocks_path.exists() else {}
+        if name not in blocks:
+            blocks[name] = next(n for n in itertools.count(max(blocks.values(), default=-1) + 1) if not block_holds_edge_navm(n))
+            atomic_json(self.blocks_path, blocks)
+        first = BLOCK_FIRST + blocks[name] * BLOCK_SIZE
+        if first + BLOCK_SIZE > 0xFFFFFF:
+            raise SystemExit("form id blocks exhausted")
+        return first
 
     def alias(self, key: str, fk: str) -> None:
         """A second name for a form already made (`door:<room>` for the ref that leads into a room), so a tool outside
