@@ -224,6 +224,20 @@ def banks(places: list[str], moved: dict) -> dict[str, list[dict]]:
     return out
 
 
+VERGE = 210.0        # 3 m: a trunk's flare, a fern's leaves
+
+
+def off_road(rows: list[dict], share_at) -> list[dict]:
+    """The rows less those that would stand on the world road's painted bed, which the built check refuses."""
+    from tools.places.ways import ROAD_SHARE
+    if not rows:
+        return rows
+    ring = np.array([(d * math.cos(t), d * math.sin(t)) for d in (0, VERGE / 2, VERGE) for t in np.arange(0, 2 * math.pi, math.pi / 4)])
+    at = np.array([r["pos"][:2] for r in rows])[:, None] + ring
+    on = (np.asarray(share_at(at.reshape(-1, 2))) >= ROAD_SHARE).reshape(len(rows), -1).any(1)
+    return [r for r, o in zip(rows, on) if not o]
+
+
 def kept(rows: list[dict], pdir: Path) -> list[dict]:
     """The rows less those a hand took out for good (place.json `kit.plants_out`): one over the road, one before a gate."""
     out = set((json.loads((pdir / "place.json").read_text()).get("kit") or {}).get("plants_out") or [])
@@ -232,6 +246,7 @@ def kept(rows: list[dict], pdir: Path) -> list[dict]:
 
 def main(argv: list[str] | None = None) -> int:
     from tools.newworld.place import patch
+    from tools.places import ways
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.place.openpad", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("places")
@@ -253,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
         old = [ln for ln in patch.PATCHES.read_text().splitlines() if ln.strip() and json.loads(ln).get("by") != by]
         patch.PATCHES.write_text("\n".join([*old, json.dumps(row, separators=(",", ":"))]) + "\n")
     for p, got in banks(places, moved).items():
-        got = kept(got, patch.P.REPO / "newworld/places" / p)
+        got = off_road(kept(got, patch.P.REPO / "newworld/places" / p), ways.road_paint(p).many)
         print(f"{p}: {len(got)} plants of its own on the ground it moved")
         if a.write:
             f = patch.P.REPO / "newworld/places" / p / "spaces/exterior/refs.jsonl"
