@@ -104,7 +104,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
-| 11a | Walked in the game by an agent, the place's tree laid by the bench (no deploy in the loop): each way in, each front, each door and room, stills read by an inspector; each fault a row with the spot it was seen from, a block forced past by console so everything owed behind it is checked in the same turn, back to the drafter in one batch, re-checked by one still there; each fault class given an earlier check; the deploy last, then one whole walk of every place; only what an agent cannot judge goes to the owner | `place-walk` |
+| 11a | The walk in the game, only in a session the owner has asked for, after a full update, and only for the new-shape cards; hand-over does not wait on it | `place-walk` (The loop) |
 | 12 | Who each person is: race and sex cast near the place's demographics, the record's count and split then set to the cast, each built on a source actor of that race and sex, names, households; after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
 | 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed, before hand-over | `talk-write` |
@@ -253,14 +253,15 @@ with builds and checks run beside his editing:
    findings named, `units` and `units --joints` read and every flag mended or accepted (`place-check`).
 3. The hand-over look taken and read (`place-look`): `look materials`, the survey of the place and of every structure, the
    playwalk tour and the furnishing's end sample; no PLACE tile and no "cannot be walked to" left. A place that passes its
-   checks but has not been walked is not done: one full walk, the faults the 90 per cent bar cures fixed and their views recaptured
+   checks but has not been walked in the studio is not done: one full `playwalk`, the faults the 90 per cent bar cures fixed and their views recaptured
    (`place-check`), the inspector's tables kept.
 4. Every sentence of the record's `look` matched to an image that shows it; a line not yet met named.
 5. Every named person with a role has a bed, a work spot and a sleep package (who has none: `place-npcs`, Beds decide the people); every quest thing and person at the
    place has a spot a player finds and recognises (`place-story`).
 6. A place sharing its source with a place laid earlier passes `look <place> versus <other>` read whole (the same
    views of both on one sheet), confirming what its plan's `differs` fixed.
-7. The place walked in the game and a walk clean of what the 90 per cent bar cures (`place-walk`), its sheet and the inspector's tables kept.
+7. Each new shape of the place has its card for the walk the owner asks for (`place-walk`, The loop); hand-over does not wait
+   on it.
 8. The place furnished and dressed: `furnish <place>` ends with nothing left to do (`place-interiors`).
 9. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
    handover <place_id>` says "built check current" (the consistency stage's rule, `edits/` aside).

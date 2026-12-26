@@ -1,6 +1,6 @@
 ---
 name: quest-build
-description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check and deploy when no stream is live. Use once a quest's lines are written (dialogue-write, its writers' own checks passed) and its designed record has passed a paper playtest, and whenever a record that is already built changes.
+description: Take Argonia's quest records into the game - compile every form, check them as a set, seed the plugin with the one generic builder, round-trip it, read the built quests back and compare them with the designed forms to zero, run the quest and placement checks, recompile the generic scripts only when they changed, play the built quests on paper, post the owner's walk check; the built quests reach the play machine with the next full update. Use once a quest's lines are written (dialogue-write, its writers' own checks passed) and its designed record has passed a paper playtest, and whenever a record that is already built changes.
 ---
 
 # Building quests into the game
@@ -184,20 +184,10 @@ explain.
 [quest-playtest](../quest-playtest/SKILL.md) moment 2: a fresh player on the read-back forms (`--source built`), graded milestone by milestone.
 Commit `plugin/Argonia`, the records and the runs together, by path.
 
-## 6. Deploy
+## 6. Onto the play machine
 
-`tooling/job_guard.sh run deploy -- make deploy`, then `tooling/job_guard.sh wait deploy`. It sends the plugin, its
-ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ lists them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
-the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
-
-The new world's scenes and quests go onto the play machine in two steps (`tooling/update_play_machine.sh` runs both):
-
-1. `infra/gpu-box/places_deploy.sh --preflight` builds and checks the game files on the build VM and stores the green
-   set, with its files' hashes, the main commit and the checks' results, under `~/.argonia/state/seals/<key>/`.
-2. `infra/gpu-box/places_deploy.sh` copies the newest checked set onto the play machine as it is, whatever main has
-   done since, checking only the hashes (`--seal=<key>` picks another set).
-
-To put newer work on the play machine, run step 1 again first.
+A quest lane deploys nothing. The built quests, their SEQ and their scripts go with the next full update of the play
+machine, when every known fix is in ([place-walk](../place-walk/SKILL.md), The loop).
 
 ## 7. The agent's walk
 
@@ -206,7 +196,8 @@ The walker moves by console to beside each thing and walks only its last few ste
 A change to a quest made only of blocks already seen working in the game (a proven shape: its lines, stages,
 objectives and stand-ins all of kinds walked before) is not walked: mark its card `python3 tooling/work_status.py
 proven <card> --by "<the blocks>"` and it is done once on the play machine. A quest or change with a new shape is
-walked: before the owner sees it, an agent walks it in the deployed game by hand, as
+walked: before the owner sees it, an agent walks it by hand in a walk session the owner has asked for
+(`place-walk`, The loop), as
 [agent-walks](../../../docs/design/agent-walks.md) "A quest's walk" sets out. The lane writes the walk plan from the
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
@@ -215,7 +206,7 @@ setstage" and gives the trigger it skips. The walker moves by console to beside 
 few steps and the act itself by play: walking up, the prompt, the line, the take, the theft, the cage door, the
 exchange in its order. Whether a way to it exists is settled in the studio with its route and collision tools before
 the walk, and the directions a giver tells were checked on paper against the world's data (quest-write §4 step 8,
-quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead orders the deploy and the walk; the lane never walks. A quest
+quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead runs the update and, where the owner has asked for it, the walk; the lane never walks. A quest
 waiting for its walk is a card of the session's one list (`python3 -m tools.ingame.walklist`, agent-walks "One
 session checks everything"): the walker begins it with `walklist begin quest:<CODE>`, which marks the session's film,
 so the quest's part is cut as its own film, filed as quest-<code>; the film reaches the progress dashboard's "Quest
@@ -246,12 +237,11 @@ The walk is taken in first person (place-walk, "The camera"), and goes through t
    not judged (`walklist resume`); no stage judged is walked again for it. The verdict on what was seen is the
    walker's, by eye.
 
-The walk checks whether the quest was built as intended. Every fault of it, blocking or not, is written down and reopens the card it came from (the quest's own card, `quest:<code>`, or the earlier row or ask it belongs to), never a new one; so does a cure that fails in the game or leaves its card's intent unmet.
+The walk checks whether the quest was built as intended.
 
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
-<code>`. It is closed only when both are true:
-
-Before a row is added, the card it belongs to is looked for first (the place's rows, `work_status.py list`): `faults add --earlier F0NN` reopens that row with the new still; `--earlier quest:<code>` (or `ask:<slug>`, `item:<issue>.<k>`) makes the row a check of that card, which it reopens, never a card of its own; `--earlier none` only with `--new stops-player|very-broken --why` (very clearly broken and of no earlier work) or `--later --why` (kept on the later list, outside the work), as place-walk sets out. A reopened row takes a still of the build that was walked, even from an older world file.
+<code>`. Which card it reopens or starts is [place-walk](../place-walk/SKILL.md)'s (Faults back to the place). It is
+closed only when both are true:
 
 1. its cure is seen in the game, from a still of a build that contains the cure (`faults state ... seen`);
 2. its class can no longer reach the next quest: the skill that owns the step where it could first have been

@@ -34,6 +34,8 @@ A spot is chosen on open floor:
 - a quest thing rests on the surface it names (a crate's top, a shelf, the floor) within that surface's footprint;
 - a flat thing on a trunk or a wall (a smear over a cut, a mark) lies flat on the bark, its face turned out: its spot's
   `rot` carries the turn about x and y read from the surface's own triangles, and the build leaves it exactly so;
+- a captive a quest holds at the place has her cage, its door and its lock as rows of the place's own files, never set
+  only by a quest's override (`docs/design/quests-on-a-world.md` §4, A captive);
 - a creature of the water is set at its own depth, no more than 300 units across from the bed's walking mesh;
 - an outside quest thing stands on bare ground: the land's grass grows through a crate or a jar to cover its top, so
   the places build paints every land vertex within 64 units of an outside quest thing's spot grassless (the walk-clear

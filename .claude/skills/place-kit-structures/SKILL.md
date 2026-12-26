@@ -13,9 +13,7 @@ the stone outside and the growth on it. It passes on:
 - rooms inside a kit: `place-kit-rooms`; a house built here needs a room behind its door, made there;
 - the door of a stone building, and its pair into the room: `place-doors`;
 - the open ground beyond the structure's feet (paths, stations, sap pools): `place-grounds`;
-- moving, sinking, probing and the cold look: `place-look`.
-
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+- placing a thing (Placing a thing), moving, sinking, probing and the cold look: `place-look`.
 
 ## 1. The kit and its measures
 
@@ -142,7 +140,7 @@ or a plant laid first stops the next:
    two clumps match and no wall foot is an even carpet.
 4. Bigger growth behind and beside: a date palm, a tree fern or a swamp cypress framing it (palms 0.5 to 0.6,
    cypress 0.4), never in front of the face it is seen by; a tree stands on earth, never on paving.
-6. Bare trodden earth where people walk, painted (`look <place> paint ArgoniaNewWorld.esm:010039 --stroke ...`, size
+5. Bare trodden earth where people walk, painted (`look <place> paint ArgoniaNewWorld.esm:010039 --stroke ...`, size
    150 to 200) from each flight's or step's foot out along the way in, so grass stops at the path.
 
 Mix the mossy and clean variants of a piece where both exist. A house shows that someone lives there: two or three

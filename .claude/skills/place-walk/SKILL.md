@@ -1,6 +1,6 @@
 ---
 name: place-walk
-description: The agent's walk of a drafted place in the game, walked in a walk session the owner has asked for, after a full update of the play machine, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills to take on each way in, at each building and through each door, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by a still from each of its stands, and the walk's honest tally. Use in a walk session the owner has asked for (`python3 -m tools.ingame.walklist asked`), after a full update of the play machine, for every place whose cards it holds, until its walk is clean.
+description: The agent's walk of a drafted place in the game, walked in a walk session the owner has asked for, after a full update of the play machine, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills each card takes by its kind, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by a still from each of its stands, and the walk's honest tally. Use in a walk session the owner has asked for (`python3 -m tools.ingame.walklist asked`), after a full update of the play machine, for every place whose cards it holds, until its walk is clean.
 ---
 
 # The walk in the game
@@ -42,9 +42,9 @@ main menu; it presses no menu key. Every menu is the walker's, by hand through `
 
 ## Plan the route
 
-Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
-stations), the design's table of buildings (`place-design`), the rooms and their doors, the open items of the
-walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
+Write the route down before the machine starts: the session's cards and the open items of the walk sheet, each card's
+stands found in the place's files (`approaches.json` for a way in and its stations, the design's table of buildings
+(`place-design`), the rooms and their doors). One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
 console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
 way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
 never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
@@ -433,10 +433,12 @@ a second angle where one view could hide the fault; where the stand does not fra
 back or goes round to another side, and takes the still from where it judges best. The still it judges by is the stand
 the row records, and the next look at that row starts there.
 
-1. **Each way in**: from 60 m out, a still every 20 m to the threshold and two steps past it, looking on along the
+A card's stands follow the kind of thing it is about:
+
+1. **A way in**: from 60 m out, a still every 20 m to the threshold and two steps past it, looking on along the
    way.
-2. **Each building**: a still facing it from the street at eye height, its door and front in frame.
-3. **Each door**: `tools/ingame/hand.sh door <place> <door>` takes the five stills of a door used as a player uses it
+2. **A building**: a still facing it from the street at eye height, its door and front in frame.
+3. **A door**: `tools/ingame/hand.sh door <place> <door>` takes the five stills of a door used as a player uses it
    (the door and its prompt; inside on arriving; turned round; the room's door back out; outside again). A door
    inside a room is stood at from `look <place> in <room> stand <door>`, square on to its leaf and within the game's
    reach of it; a door's leaf can stand hundreds of units off its origin, so a stand by its coordinates proves
@@ -444,10 +446,9 @@ the row records, and the next look at that row starts there.
    unlock in its output and keeps the unlock's still, which the walk's tally counts as a console stand-in); a door a
    quest needs picked by play is walked with `hand.sh door --by-play`, which stops at the lock instead. A caption's
    pointer marked "the console's pick" is what `prid` selected, not what the crosshair rests on.
-4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
+4. **A room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
-
-5. **Its wildlife**: at the place, its insects and birds by day: `python3 -m tools.ingame.wildlife <place>` at the
+5. **Wildlife**: at the place, its insects and birds by day: `python3 -m tools.ingame.wildlife <place>` at the
    arrival reads the critter spawners within 80 m against what the place and the ecology placed there; it fails when
    a placed spawner is absent or disabled. Calm animals are the countryside's between places, never asked of a place:
    `python3 -m tools.ingame.wildlife <place> --spot country` reads them on the roads out, each animal's base, race,
@@ -470,7 +471,7 @@ anything and is retaken.
 ## What only the game shows
 
 The studio is the place to build and to judge shape. The game adds what a studio still cannot stand in for, and a
-walk looks at each:
+card for one of these is judged by looking at it in the game:
 
 - things fading in as the player nears them, and grass and ground cover as the game grows them from the ground's
   textures (reeds on a street, grass through a doorway);
@@ -550,7 +551,7 @@ second angle agrees with the first. A still that shows the backs of a door or of
 with nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
 `faults more`) and the thing judged again from there.
 
-A walk checks whether the work it walks was done properly: each owed row is seen from its stands and closed or reopened, and every fault of that work, blocking or not, reopens the card it came from: `faults add --earlier <card>`, where the card is an earlier row (`F012`: reopened with the new still, no new row) or a work-pile card (`ask:<slug>`, `quest:<code>`, `item:<issue>.<k>`, `talk:<place>`: the row is a check of that card and reopens it, never a card of its own). A row of no earlier work is `--earlier none` with `--new stops-player|very-broken --why "..."` (its own card) only for something very clearly broken by the owner's bar: it stops a player going on, or is plainly visually broken (a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen); anything else new is `--later --why "..."`, kept on the later list (docs/later.jsonl), outside the work and its lines. A look a lane writes for the walk to make (a scene to listen to, a hatch to try) is added the same way, as a check of the card whose work it looks at.
+A walk checks whether the work it walks was done properly: each owed row is seen from its stands and closed or reopened, and every fault of that work, blocking or not, reopens the card it came from: `faults add --earlier <card>`, where the card is an earlier row (`F012`: reopened with the new still, no new row) or a work-pile card (`ask:<slug>`, `quest:<code>`, `item:<issue>.<k>`, `talk:<place>`: the row is a check of that card and reopens it, never a card of its own). A reopened row takes a still of the build that was walked, even from an older world file. A row of no earlier work is `--earlier none` with `--new stops-player|very-broken --why "..."` (its own card) only for something very clearly broken by the owner's bar: it stops a player going on, or is plainly visually broken (a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen); anything else new is `--later --why "..."`, kept on the later list (docs/later.jsonl), outside the work and its lines. A look a lane writes for the walk to make (a scene to listen to, a hatch to try) is added the same way, as a check of the card whose work it looks at.
 
 A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`); its log holds only events, each with a time
 and a state, and anything else said of a row goes in its note (`faults note <place> <id> --text "..."`). A row holds the still and tile, every other still of

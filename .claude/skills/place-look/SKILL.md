@@ -73,8 +73,7 @@ Say in words what is in the picture, thing by thing and surface by surface, as i
 cannot see it; only then ask whether it is what was wanted. A room can hold everything its brief asked for and
 still be plainly wrong.
 
-**Read it tile by tile.** A fault hides at whole-picture size: a basin on a chair seat, a plank through a barrel
-and a dish floating in an oven's mouth were all in one still that had been read whole and passed. Cut every still
+**Read it tile by tile.** A fault hides at whole-picture size. Cut every still
 that is judged, from the studio or from the game, into six enlarged tiles (a 3 by 2 grid, 40 px of overlap,
 enlarged three times, `python -m tools.places look tiles <image>`) and read each tile on its own. For each tile write the list of every thing in it, and for
 each thing what it rests on and whether a person would have put it there. A thing on a seat, on the floor of a
@@ -108,9 +107,9 @@ The same look is how Bethesda's own room of the kind is read: open a vanilla roo
 common room, a smith's shop, a temple) and say how it solves the same thing (the fire pit sunk in a stone-edged
 bed in the floor, the pot on an iron arm), then do the same with the pieces held.
 
-A second pair of eyes that has not seen the brief finds what the maker cannot: before a room or a view is handed
-over, the work's one sitting (`place-system`, The 90 per cent bar) is run: a `reader` agent, or the `inspector` of The
-hand-over look, is given only the stills and asked what is odd, wrong or unfinished in each, as a player.
+A second pair of eyes that has not seen the brief finds what the maker cannot: in the buildings' one sitting and the
+reading of the end sample (`place-system`, The 90 per cent bar) a `reader` agent, or the `inspector` of The hand-over
+look, is given only the stills and asked what is odd, wrong or unfinished in each, as a player.
 Its list is answered item by item: cured where the bar cures it, written "left at 90", or shown to be the viewer and
 not the place.
 
@@ -309,7 +308,10 @@ A stage run rewrites the rows it owns: commit the look session first.
 shows; `door` names its way out. A daemon whose first call is inside a room loads that room alone (its rows, its
 own light, the bases it uses; never the town, its land or its source): work a room's whole pass with `in <room>`
 calls, one room after another, and make a call outside only when the pass needs the outside, since from then on
-the daemon holds the whole place. The room is drawn in its own light, as the game lights it (`--lit`
+the daemon holds the whole place.
+
+No room is looked at one by one while it is furnished: it is finished by its counts and the checks in code (3 and 6
+below). A view of a furnished room is taken for the place's end sample or for one named fault. The room is drawn in its own light, as the game lights it (`--lit`
 adds a neutral fill for judging shape; the plan from above always has it); its shell (walls, a cave dome round it) is the backdrop, never a
 blocker, and its plan view is framed on its furnishing with what roofs it left out.
 
@@ -318,9 +320,10 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
    on the lowest floor there (under a loft, the room's floor). `--stand x,y,z` puts the eye itself at z: a
    floor's height and 119 units (1.7 m). A walled city of Skyrim's is looked at in its own world, never in Tamriel, which holds only its shell.
 2. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
-   facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
-   two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
-   judged by.
+   facing as the arrival turns the player (what the game shows first); `overview --arrival door` (or `--arrival <door
+   id>` for another way in) stands on the arrival's point and heading, the eye 135 over the feet and pitched 8 degrees
+   down, and an arrival is always taken so. `overview --walls` is the room's sheet, read for the end sample or a named
+   fault: those two and each wall at eye height from the furnished middle, six tiles in one call.
 3. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening
@@ -340,7 +343,7 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 
 ### The hand-over look: a room
 
-Each room of the end sample (`place-interiors`, step 9) and each room judged by itself is looked at from its way in, from the far side and close to each surface: first the cold look, then the reviewer's sheet's questions for a room, then these lines (the tools
+Each room of the end sample (`place-interiors`, step 9), and a room with a named fault, is looked at from its way in, from the far side and close to each surface: first the cold look, then the reviewer's sheet's questions for a room, then these lines (the tools
 cannot see them):
 
 1. Who lives here reads at once: their trade, how many, their wealth and their culture, and one or two things that
@@ -365,10 +368,11 @@ What a place must show before it is handed over is the hand-over bar (`place-sys
 1. **The materials**: `look materials <place>` lists nothing, or only what no held texture can mend.
 2. **The structures**: `survey <place>` and `survey <place> --all` (every unit, one sheet each, in one call), every tile good or
    struck through with its reason.
-3. **The rooms**: for each room a story needs, its `in <room> overview` and `probe --all`; the furnishing's end sample passes The hand-over look:
-   a room (above).
+3. **The rooms**: `probe --all` and `interiors <place> check` clean in each; the rooms of the furnishing's end sample
+   pass The hand-over look: a room (above).
 4. **The walk**: `playwalk` of the whole place (one tour past every door, stall, station, the Hist and quest spot; its plan's counts print
-   first) and `playwalk --rooms`. Read the forward filmstrip of the tour at full size, then its strips. A red struck tile is the camera's: judge
+   first) and `playwalk --rooms`, which answers that every room is reached (a room's strip is opened only for a fault its table
+   names). Read the forward filmstrip of the tour at full size, then its strips. A red struck tile is the camera's: judge
    nothing from it. An orange PLACE tile (the way passes through a piece, a door opens onto a wall, no boards under a bridge, the
    void in a room) is a fault: fix it. Every "cannot be walked to" is a fault for `place-streets`. Grass on a street or at a door is judged on the
    `strip` sheets, which draw it, and in the game (`place-walk`).

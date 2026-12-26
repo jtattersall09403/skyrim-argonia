@@ -1,6 +1,6 @@
 ---
 name: place-check
-description: Verify a drafted place once at the end - draft check, the seat check, the game files with the carried walking mesh, the build's checks (footing among them) with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey, then the walk in the game (a block forced past by console, place-walk) - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
+description: Verify a drafted place once at the end - draft check, the seat check, the game files with the carried walking mesh, the build's checks (footing among them) with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour and the survey - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
 ---
 
 # Verify once
@@ -146,9 +146,9 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    a room `over_refs` thinned or its excess accepted with a reason.
 10. The walk-through, required of every place, run as a loop that runs down:
     a. One FULL walk: `look <place> playwalk` (one tour past every door, stall, station, Hist and quest spot) and
-       `playwalk --rooms` (entering views). Read the table's faults first, then every strip and the map; open a
-       look at full size only where a strip or the table shows something doubtful, and at each door, stair, bridge
-       end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one about how the
+       `playwalk --rooms` (every room reached). Read the tables' faults first, then the tour's strips and the map; a
+       room's strip is opened only for a fault its table names. Open a look at full size only where a strip or a table
+       shows something doubtful, and outside at each door, stair, bridge end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one about how the
        place is built, furnished or dressed that the 90 per cent bar (`place-system`) does not cure is written under "left at 90"; any other is fixed.
     b. Fix the issues the bar cures. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
        changed since the last walk), or `playwalk <from> <to>` for one leg, `at --stand` for one view, or `stills` for several on one sheet (`place-look`, Many stills and one sheet). Read
@@ -195,11 +195,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     worktree, the tool choosing the places (those whose files changed, plus Helstrom and outpost m6 when shared build
     or check code changed) and printing the table the game files are judged on; every row must be ok before handover.
     The place goes to `place-people`.
-14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
-    mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean of what the 90 per cent bar
-    (`place-system`) cures in the built place, and of every fault of anything else; after the deploy, one whole walk.
-    The place's talk is not part of the walk: it is reviewed off the game (talk-write's loop, step 6, and
-    `python -m tools.argonia_world.talk_check --place <place_id>`, which the lane check runs on every talk change).
+14. The walk in the game is no step of this check and hand-over does not wait on it: when and what is walked is
+    `place-walk`'s (The loop). A fault it sends back is mended by the table below.
 
 ## Accepted findings
 
@@ -208,6 +205,10 @@ broken at a glance, or is a door that departs from its maker's sitting relative 
 wall, its width, its proudness and its overlap are its maker's, and are faults only where ours differ). Headroom and
 a great building's larger doors (the Xanmeer's) are no work; whether a doorway is blocked is judged by the walk, and only a badly blocked one is cured. Any other
 finding is accepted after looking, as below.
+
+A finding that comes from a kit as it was built (a hatch named in camel case, a hostile band's sentry with no bed or
+patrol, a place with no source of its own) is settled once by a rule in the check that knows the kit's case, with its
+test, never accepted row by row.
 
 A finding that is right as built after looking is accepted with what was seen (a reason of at least a sentence),
 shown apart and never failing. An accepted entry or an owed row (`footing_owed.jsonl`, `doors_owed.jsonl`,
@@ -237,7 +238,7 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | a door's leaf, frame, fit, pair, arrival or the name it shows; the draft check's door findings (14d); the `doors` check | `place-doors` |
 | a room unlike its outside, an arrival facing a wall, outside showing through | `place-rooms` |
 | a sign or banner fallen or hung wrong | `place-signs` |
-| a thing on its rim, in the air, in a row or a mirrored pair | `place-grounds` (Things outdoors) |
+| a thing on its rim, in the air, in a row or a mirrored pair | `place-look` (Placing a thing, How a thing is held) |
 | `seat`, `footing`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
 | `overlap` with something added, moved or pruned | `place-adapt` |
 | `streets`, `navmesh`, a door's navmesh link, reach | `place-streets` |
@@ -246,7 +247,9 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `jail` | `place-law` |
 | `spacing` hostile, depth of a quest thing | `place-story` |
 | lights, lanterns | `place-light` |
-| sap, stations | `place-grounds` |
+| sap, stations, `wildlife` | `place-grounds` |
+| `owners`, `kitsigns` | `place-signs` |
+| `faces` | `place-people` (Face and body) |
 | `primitives`; `interiors check` faults of furnishing | `place-interiors` |
 | `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |
 | a room that does not fit its building, its cell's light, water or public flag | `place-rooms` |

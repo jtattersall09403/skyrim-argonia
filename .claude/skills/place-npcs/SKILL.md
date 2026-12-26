@@ -25,8 +25,6 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 10 | The law, for a guard or a person of the watch | `place-law` | `draft jail` | the build's `jail` check |
 | 11 | A quest's use of them: speaking first, held, a scene, a death | `quest-write`; [blocks](../../../docs/design/blocks.md) | the quest form | the form check; the quest's walk |
 
-The cage of a captive a quest holds at the place, its door and its lock are rows of the place's own files, never set only by a quest's override (docs/design/quests-on-a-world.md §4, A captive).
-
 Every promise-list row shown by a `schedule` (a person at a stall, on a watch, asleep at an hour a quest sends
 the player) is delivered here: the person's routine puts them there at that hour, and the row turns `built` naming
 the person.
@@ -157,49 +155,54 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    never beside a Hist, shrine or altar (town-life rule 30).
 8. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
    made only for sleeping; a camp's people eat at its fire.
-9. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
-   day and the late evening go by the kind of place, and the `people` stage sets both (`people.days`):
-   - By day a person with a trade (a work stop of their own: a room, a station, a weir, a stall; whatever their
-     role says) is at their work stop (a trade with a room works in that room); a grown-up with no trade (no work
-     stop, or only the town-wide wander spot) is in their own home's room or outdoors, split so the whole place's
-     day lands on town-life section 7's "Day indoors" for its kind (a city 73%, a town 63%, a stronghold or camp 64%,
-     a village or farm 40%): the work rooms count first, elders and children with a room of their own keep the
-     homes (the people source's `age_band` old or child), and the other tradeless make up the rest. The stage
-     prints the place's share indoors at 13:00 and 21:00 beside the measure.
-     Nobody's day is spent at the inn.
-   - A trade's hours are its building's: a `draft.add` row naming people in `work_for` (a net frame, a wheel, a
-     vat, a counter, a council bench) takes `work_hours` [open, close] (a close of 24 is midnight), and each person
-     it names works there for those hours, at that thing. A person named by several rows works each for its hours,
-     in order, with their day stop between (an elder at the assembly's bench 9 to 12 and in her own hall 13 to 19).
-     A home's thing to do (a loom, a mending bench, a child's toys) is a `work_for` row in the home with the hours
-     its elder or child keeps there. A trade with no row of its own keeps 8 to 20 at its work stop.
-   - The late evening (the last wander, from 20) goes first to the place's hearths for their guests, as Skyrim's
-     inns take theirs (town-life section 10). The hearths are every room an innkeeper works in and the rooms
-     place.json `draft.hearths` names (an eating house open late). The guests are the kind's share of the adults
-     (`people.INN_GUESTS`: a city 15%, a town 26%, a village or anything smaller 50%), never more than each hearth
-     takes: half of its seats and standing spots (idle markers), counted from its own pieces round its way in
-     (`stages.venues`), less its own people. A Skyrim inn takes 2 to 9 residents at its busiest hour and is never
-     half full. Guests are chosen by hash, people with a trade twice as likely, and each goes to the hearth nearest
-     their home's door that has room, so a city with a hearth in the south and one in the north divides its evenings
-     between them. Everyone else is at their own home, another household's home or outdoors by the kind's
-     split (`people.EVENING_REST`; a city takes Lilmoth's split, where visiting is common). A place with no inn sends nobody
-     to one, never gains one for this rule, and its people are at home (about two thirds) or outdoors
-     (`people.EVENING_NO_VENUE`). The stage prints the guests beside the kind's share and the venue's room, and it
-     and `draft check` fail a venue with more people at any hour than its seats and standing spots. A busier venue
-     is made by giving it more seats (`place-interiors`), never by raising the share.
-   - Home is the person's own room, or for a tent's or camp's sleeper their own bed. Outdoors is a spot of the place
-     itself: the person's own outdoor work stop when it stands in the place's footprint (`radius_m` round the middle
-     of its pieces), else one of its public outdoor spots (its stations standing outdoors and its map marker),
-     spread over them by the person's hash; never a spot outside the footprint. The stage fails when a stop it
-     writes stands outside the footprint or nearer a quest's hostile than the spacing rule, and prints how many
-     people it set, kept as hand-set and left.
-   - Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
-     their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
-     is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
-     the person's row so the stage leaves it, all but its bedtime (below). Redo one place's days with
-     `python -m tools.places draft people <place>`.
-   The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
-   `{<role>: {space, pos}}`.
+
+## The day and the evening
+
+People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
+day and the late evening go by the kind of place, and the `people` stage sets both (`people.days`):
+
+- By day a person with a trade (a work stop of their own: a room, a station, a weir, a stall; whatever their
+  role says) is at their work stop (a trade with a room works in that room); a grown-up with no trade (no work
+  stop, or only the town-wide wander spot) is in their own home's room or outdoors, split so the whole place's
+  day lands on town-life section 7's "Day indoors" for its kind (a city 73%, a town 63%, a stronghold or camp 64%,
+  a village or farm 40%): the work rooms count first, elders and children with a room of their own keep the
+  homes (the people source's `age_band` old or child), and the other tradeless make up the rest. The stage
+  prints the place's share indoors at 13:00 and 21:00 beside the measure.
+  Nobody's day is spent at the inn.
+- A trade's hours are its building's: a `draft.add` row naming people in `work_for` (a net frame, a wheel, a
+  vat, a counter, a council bench) takes `work_hours` [open, close] (a close of 24 is midnight), and each person
+  it names works there for those hours, at that thing. A person named by several rows works each for its hours,
+  in order, with their day stop between (an elder at the assembly's bench 9 to 12 and in her own hall 13 to 19).
+  A home's thing to do (a loom, a mending bench, a child's toys) is a `work_for` row in the home with the hours
+  its elder or child keeps there. A trade with no row of its own keeps 8 to 20 at its work stop.
+- The late evening (the last wander, from 20) goes first to the place's hearths for their guests, as Skyrim's
+  inns take theirs (town-life section 10). The hearths are every room an innkeeper works in and the rooms
+  place.json `draft.hearths` names (an eating house open late). The guests are the kind's share of the adults
+  (`people.INN_GUESTS`: a city 15%, a town 26%, a village or anything smaller 50%), never more than each hearth
+  takes: half of its seats and standing spots (idle markers), counted from its own pieces round its way in
+  (`stages.venues`), less its own people. A Skyrim inn takes 2 to 9 residents at its busiest hour and is never
+  half full. Guests are chosen by hash, people with a trade twice as likely, and each goes to the hearth nearest
+  their home's door that has room, so a city with a hearth in the south and one in the north divides its evenings
+  between them. Everyone else is at their own home, another household's home or outdoors by the kind's
+  split (`people.EVENING_REST`; a city takes Lilmoth's split, where visiting is common). A place with no inn sends nobody
+  to one, never gains one for this rule, and its people are at home (about two thirds) or outdoors
+  (`people.EVENING_NO_VENUE`). The stage prints the guests beside the kind's share and the venue's room, and it
+  and `draft check` fail a venue with more people at any hour than its seats and standing spots. A busier venue
+  is made by giving it more seats (`place-interiors`), never by raising the share.
+- Home is the person's own room, or for a tent's or camp's sleeper their own bed. Outdoors is a spot of the place
+  itself: the person's own outdoor work stop when it stands in the place's footprint (`radius_m` round the middle
+  of its pieces), else one of its public outdoor spots (its stations standing outdoors and its map marker),
+  spread over them by the person's hash; never a spot outside the footprint. The stage fails when a stop it
+  writes stands outside the footprint or nearer a quest's hostile than the spacing rule, and prints how many
+  people it set, kept as hand-set and left.
+- Each choice is a stable hash of the person's id, so a rerun gives the same people the same day. Guards keep
+  their shifts and the innkeeper the inn. A routine set by hand stands: a studio or agent save that edits a person
+  is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
+  the person's row so the stage leaves it, all but its bedtime (below). Redo one place's days with
+  `python -m tools.places draft people <place>`.
+
+The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
+`{<role>: {space, pos}}`.
 
 ## A day of one's own
 

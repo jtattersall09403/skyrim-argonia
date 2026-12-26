@@ -5,9 +5,7 @@ description: The signs and banners that say whose a place, a locale or a single 
 
 # Banners and signs
 
-Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); a new banner is made by `banner-make`.
-
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); a new banner is made by `banner-make`. Things are put in position as [place-look](../place-look/SKILL.md) (Placing a thing) says.
 
 ## Banners and signs
 
@@ -55,7 +53,7 @@ none in its yard; a war camp 3 at its tents. A guild or temple flies its own ban
 the Temple of Mara, the Thieves Guild's cistern).
 
 `python -m tools.places owners <place>` prints every hung piece not tied to its owner, and `--list` what each one is
-tied to; the place's built check `owners` fails an untied one (a finding owed since the check landed is a row of
+tied to; the place's built check `owners` fails an untied one (a finding owed is a row of
 the place's `owners_owed.jsonl`; cure it and delete the row in the same commit as the cure). A new owner the records need a banner for (a state, an order, a
 company) gets one made by the skill `banner-make`; a piece is never taken over for another owner.
 

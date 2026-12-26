@@ -7,8 +7,7 @@ description: A place's interiors - the source's rooms carried with their door pa
 
 Step 5 of the place path ([place-system](../place-system/SKILL.md)). Stages: `add`, `names`. Every door of a room,
 its leaf, frame, pair and arrival, is [place-doors](../place-doors/SKILL.md)'s.
-
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+Things are put in position as [place-look](../place-look/SKILL.md) (Placing a thing) says.
 
 ## Carried rooms
 
@@ -135,8 +134,9 @@ furniture on the same spots).
    seats the room's doors again in the plan they now stand in, each at its maker's sitting, and names any door no
    maker's pair decides ([place-doors](../place-doors/SKILL.md)).
    Small houses share a few shells and differ by household, as Whiterun's do: the first room of a shell is made
-   whole as a block (the shell, its layout, its light, its door pair and arrival, furnished and looked at in the
-   game), and what the proven empty shell is gets written in the place's notes; only then is it copied. Run
+   whole as a block (the shell, its layout, its light, its door pair and arrival, furnished, its checks clean, its new
+   shape carded for the walk, `place-walk`, The loop), and what the empty shell is gets written in the place's notes;
+   only then is it copied. Run
    `interiors <place> alike` after the third copy of a shell, not at the end.
 2. **The use.** Within a kept plan, give each household its own use of the rooms from who lives there
    (`place-people`: trade, wealth band, household size, culture): which part sleeps, which cooks, which stores,
@@ -222,14 +222,13 @@ A room is a cell, and its cell carries settings the player feels at once:
   references (median about 230). `interiors <place> check` says `over_refs` above that; a great room over it is
   thinned or split into two cells at a door.
 
-## Look inside
+## Proving a room
 
-Every room is looked at before hand-over (`place-look`, Inside a room): `look <place> in <room> overview`, its
-arrival still `look <place> in <room> overview --arrival door` (or `--arrival <door id>` for another way in: stood
-on the arrival's point and heading, the eye 135 over the feet and pitched 8 degrees down, as a player first sees
-the room; every room's arrival is taken this one way), `probe
---all` (an opening onto the void is closed with the kit's own piece), `interiors <place> check --space <room>`
-(its `outside` lists a thing laid past the room's own walls and floors, in the void), `playwalk --rooms`.
+A room is finished by its counts and the checks in code, with no still of each (`place-system`, The 90 per cent bar):
+`look <place> in <room> probe --all` (an opening onto the void is closed with the kit's own piece), `interiors <place>
+check --space <room>` (its `outside` lists a thing laid past the room's own walls and floors, in the void) and
+`playwalk --rooms` (every room reached). A view is taken for the place's end sample (`place-interiors`, step 9) or for
+one named fault, as `place-look`, Inside a room, takes it.
 
 ## Room names
 

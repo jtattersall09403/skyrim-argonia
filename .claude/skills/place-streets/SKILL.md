@@ -28,7 +28,7 @@ a way in seconds, so it is run after placing and before landing.
   ship's rigging stays as its source sets it). Look along every way off a ship at eye level from both ends. `look <place> probe --all` lists what stands in a way
   under `ways` (before a build, by the way's width alone), each with the point to look at; the build's `streets`
   check (and so `draft check`) fails it.
-- The blockers found when the check came in are owed (`newworld/places/ways_owed.jsonl`): reported, not failing,
+- The blockers listed in `newworld/places/ways_owed.jsonl` are owed: reported, not failing,
   until the place's agent clears each (the row then goes: a row that names no blocker fails until deleted, and no
   row is added). `handover` passes only with none owed, or each with its reason (`why`).
 - Move a blocker off as the unit it is: a tent with what is in it (its bedrolls, chests, rugs, lights, markers and
@@ -193,7 +193,7 @@ synonyms), never Nordic ones. Lay it a stretch at a time in the studio and look 
 
 Enforced by `draft check` step 14c (`tools/places/draft/edges.py`): each side of a street, lane or path on the
 ground has a plant, rock or piece within 4 m of its edge at least every 30 m, and each outside door has two pieces
-or more within 6 m. What a place owed when the row came in is listed in its `edges_owed.jsonl`: cure those
+or more within 6 m. What a place owes is listed in its `edges_owed.jsonl`: cure those
 by hand and delete each row as it is cured; any other finding fails.
 
 ## Neighbouring places and one cell's mesh

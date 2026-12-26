@@ -1,6 +1,6 @@
 ---
 name: place-kit-rooms
-description: Build a room from a modular kit - a ruin, cave run or dungeon made wholly new from the kit's pieces in an empty copy of a source cell (its lighting, sound and flags kept), or a copied cell's entrance grown by the kit's halls, chambers and dead ends - measured from the pieces' geometry, laid by hand in the studio scene so every opening meets another or is closed, then entered by an added door, lit with fixtures, meshed for walking, furnished and looked at from inside each room. Use when a place or a quest needs a ruin, a cave run or a dungeon chamber that no source cell holds as it is, or a carried room must grow by a hall or a chamber.
+description: Build a room from a modular kit - a ruin, cave run or dungeon made wholly new from the kit's pieces in an empty copy of a source cell (its lighting, sound and flags kept), or a copied cell's entrance grown by the kit's halls, chambers and dead ends - measured from the pieces' geometry, laid by hand in the studio scene so every opening meets another or is closed, then entered by an added door, lit with fixtures, meshed for walking, furnished and proven room by room. Use when a place or a quest needs a ruin, a cave run or a dungeon chamber that no source cell holds as it is, or a carried room must grow by a hall or a chamber.
 ---
 
 # Rooms built from a kit
@@ -13,9 +13,7 @@ carried (`place-rooms`).
 A ruin here is made in the same order as a kit-built place: every hall, chamber and way of the whole run set out
 coarse and walked first, then the worst thing seen from the entrances mended until each chamber
 stands to the 90 per cent bar (`place-system`). The agent chooses each piece, sets it and looks; the kit tool measures and checks openings, it
-never designs the room.
-
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+never designs the room. Things are put in position as [place-look](../place-look/SKILL.md) (Placing a thing) says.
 
 ## Made new, or grown
 
@@ -136,7 +134,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   (King of the Murkmire's Ayleid door `AYLDLDoor02` at the top of `AYLDIntSmHallStairsEntrance01`, 208 units behind
   its origin and 268 up, turned to face down the stair), exactly as the kit's cells pair them
   ([place-doors](../place-doors/SKILL.md)).
-- **Light**: the kit's own fixtures with their lights (`place-interiors`: welkynd clusters `AYLDIntWelkyndClusterFX01`
+- **Light**: the kit's own fixtures with their lights (`place-light`, The fittings already there: welkynd clusters `AYLDIntWelkyndClusterFX01`
   with the blue light Skyrim pairs with them, candle plates), set by hand in each room where its people would have
   set them (at the walls, by the dead, before the altar); the `lights` stage gives each its paired light, and the
   header's lighting template does the rest.
@@ -152,18 +150,19 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 - **Furnishing**: from the room's list (`place-interiors`, Furnish a place; what a ruin's rooms and passages hold is its [ruins and delves](../place-interiors/references/ruins-and-delves.md)).
 - People, things and quest spots follow the usual steps.
 
-## Look inside each room
+## Prove the room
 
-`look <place> in <room> overview` (from above and from the way in), `in <room> walk door <far piece>` (a frame at
-each station, on the room's floor, the last a pace short of its end), `in <room> at <piece> --stand x,y` from each
-room's doorway and from its far end looking back (the eye stands at a person's height over the floor there), each
-still in the room's own light (the welkynd and candle light as the player sees it, never brighter: a room too
-dark to read its shape and its way on takes more of the kit's fixtures by hand); an eye in a room that sees the void
-fails its capture, so move it or close the hole, `in <room> probe --all` (nothing
-floating), `interiors <place> check --space <room>` (floaters, bleeders, lone things; a kit hall is measured by its
-real walls and floor), and after a build `playwalk --rooms` (the room walk reaches every room). Look at every
-capture and judge it: a joint that shows a seam, a step or a gap is moved onto the grid; a frame that shows the void
-is a leak to close.
+The shell is looked at while it is laid (Lay the pieces by hand, step 6): `look <place> in <room> overview` (from above
+and from the way in), `in <room> walk door <far piece>` (a frame at each station, on the room's floor, the last a pace
+short of its end) and `in <room> at <piece> --stand x,y` from each doorway and from the far end looking back, each in
+the room's own light (the welkynd and candle light as the player sees it, never brighter: a room too dark to read its
+shape and its way on takes more of the kit's fixtures). An eye that sees the void fails its capture, so move it or
+close the hole; a joint that shows a seam, a step or a gap is moved onto the grid.
+
+A furnished room is finished by its counts and the checks in code, with no still of it (`place-system`, The 90 per cent
+bar): `in <room> probe --all` (nothing floating), `interiors <place> check --space <room>` (floaters, bleeders, lone
+things; a kit hall is measured by its real walls and floor), and after a build `playwalk --rooms` (the room walk reaches
+every room). A view of it is taken for the place's end sample (`place-interiors`, step 9) or for one named fault.
 
 Checked by: `kit.unjoined` (nothing open), `kit leaks` (sealed), `kit walk` (one island before a build), `probe
 --all` (holes, floating pieces), `interiors <place> check` (shell pieces off the grid, floaters, bleeders), the

@@ -6,8 +6,7 @@ description: A place's light and fire - the source's lights kept with their fixt
 # Light and fire
 
 Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands (`draft <stage> <place_id>`) and is then looked at; what the baseline carried from the source (its lights with fixtures, its lanterns) stays as it came.
-
-Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.
+Things are put in position as [place-look](../place-look/SKILL.md) (Placing a thing) says.
 
 ## The fittings already there
 

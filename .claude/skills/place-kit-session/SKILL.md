@@ -138,9 +138,3 @@ back to the kit). No picture of a game's piece goes into the kit repository.
 - **The cure comes back** as a change of the city's own code, exported alone (`tools/changed.py` in the kit repository) and taken in by
   `place-kit-intake`, After the kit changes. A finding on a room's models holds nothing else up: the rooms' records, doors and homes stay, the
   outdoors goes on, and only the models whose names changed are taken again.
-
-## A finding that is no fault
-
-A check's finding that comes from the kit as it was built (a hatch named in camel case, a hostile band's sentry with no bed or
-  patrol, a place with no source of its own) is settled once by a rule in the check that knows the kit's case, with its test, never
-  accepted row by row.
