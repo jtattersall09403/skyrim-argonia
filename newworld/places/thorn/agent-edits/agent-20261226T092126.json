@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T092126",
+ "place_id": "thorn",
+ "name": "no more lamps on a spot than Skyrim's rooms have",
+ "at": "2026-12-26T09:21:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"Canal02Return1","id":"LAY226905CD3EPLACE","call":"fault","before":{"id":"LAY226905CD3EPLACE","base":"Skyrim.esm:0318EC","kind":"clutter","pos":[-258.97,-402.99,68.81],"rot":[0.0,0.0,0.72943],"scale":1.0,"layer":"place","flags":[],"layout":"Canal02Return1","seat":{"mode":"free","dz":0.0},"why":"rope, lamps and picks","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T09:21:26Z"},
+  {"op":"ref.remove","space":"Canal02Return1","id":"LAY226905CD3EPLACEL","call":"fault","before":{"id":"LAY226905CD3EPLACEL","base":"Skyrim.esm:088241","kind":"light","pos":[-255.6,-454.29,66.11],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light Skyrim.esm:0318EC carries where the game places it","layout":"Canal02Return1","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T09:21:26Z"}
+ ]
+}

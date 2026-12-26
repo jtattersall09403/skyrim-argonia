@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-26T08:12:47Z",
- "by": "a95e9752acf36737c",
+ "at": "2026-12-26T09:32:44Z",
+ "by": "furnish",
  "items": {
   "outside": {
    "pct": 94,
@@ -16,10 +16,10 @@
    "since": "2026-12-26T08:12:47Z"
   },
   "furnishing": {
-   "pct": 99,
-   "why": "87 of 87, the furnisher's last batches on main",
-   "at": "2026-12-26T08:12:47Z",
-   "since": "2026-12-26T08:12:47Z"
+   "pct": 100,
+   "why": "87 of 87 rooms at Skyrim's figure for their kind",
+   "at": "2026-12-26T09:32:44Z",
+   "since": "2026-12-26T09:32:44Z"
   },
   "people": {
    "pct": 99,
