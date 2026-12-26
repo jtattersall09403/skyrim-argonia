@@ -1177,7 +1177,7 @@
 "ArgoniaOwn.esp:0F3014":{"edid":"ArgoniaKitTsonac_ARGYsaPileMiddle","model":"Argonia/Tsonac/ARGYsaPileMiddle.nif","bounds":[[-254,-259,-25],[258,256,403]],"sig":"STAT","kit":"ARGYsaPileMiddle","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3015":{"edid":"ArgoniaKitTsonac_ARGYsaPileSmall","model":"Argonia/Tsonac/ARGYsaPileSmall.nif","bounds":[[-248,-259,-25],[259,259,458]],"sig":"STAT","kit":"ARGYsaPileSmall","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3016":{"edid":"ArgoniaKitTsonac_ARGYsaPileStair","model":"Argonia/Tsonac/ARGYsaPileStair.nif","bounds":[[-254,-327,-25],[327,255,363]],"sig":"STAT","kit":"ARGYsaPileStair","namespace":"tsonac"},
-"ArgoniaOwn.esp:0F3017":{"edid":"ArgoniaKitTsonac_ARGYsaPlatform","model":"Argonia/Tsonac/ARGYsaPlatform.nif","bounds":[[-235,-282,-53],[235,245,30]],"sig":"STAT","kit":"ARGYsaPlatform","namespace":"tsonac"},
+"ArgoniaOwn.esp:0F3017":{"edid":"ArgoniaKitTsonac_ARGYsaPlatform","model":"Argonia/Tsonac/ARGYsaPlatform.nif","bounds":[[-235,-282,-238],[235,245,30]],"sig":"STAT","kit":"ARGYsaPlatform","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3018":{"edid":"ArgoniaKitTsonac_ARGYsaScaffold","model":"Argonia/Tsonac/ARGYsaScaffold.nif","bounds":[[579,-571,-29],[996,1005,1064]],"sig":"STAT","kit":"ARGYsaScaffold","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3019":{"edid":"ArgoniaKitTsonac_ARGYsaSeatLid","model":"Argonia/Tsonac/ARGYsaSeatLid.nif","bounds":[[-45,-45,-2],[45,45,14]],"sig":"DOOR","kit":"ARGYsaSeatLid","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F301A":{"edid":"ArgoniaKitTsonac_ARGYsaShed","model":"Argonia/Tsonac/ARGYsaShed.nif","bounds":[[-237,-199,-28],[236,199,322]],"sig":"STAT","kit":"ARGYsaShed","namespace":"tsonac"},
@@ -1202,12 +1202,12 @@
 "ArgoniaOwn.esp:0F302D":{"edid":"ArgoniaKitTsonac_ARGYsaFallenA","model":"Argonia/Tsonac/ARGYsaFallenA.nif","bounds":[[-1730,-463,-19],[-139,1191,48]],"sig":"STAT","kit":"ARGYsaFallenA","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F302E":{"edid":"ArgoniaKitTsonac_ARGYsaFallenB","model":"Argonia/Tsonac/ARGYsaFallenB.nif","bounds":[[-162,-799,-52],[632,1321,46]],"sig":"STAT","kit":"ARGYsaFallenB","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F302F":{"edid":"ArgoniaKitTsonac_ARGYsaHaulGiant","model":"Argonia/Tsonac/ARGYsaHaulGiant.nif","bounds":[[-1863,-3181,-58],[17,122,16]],"sig":"STAT","kit":"ARGYsaHaulGiant","namespace":"tsonac"},
-"ArgoniaOwn.esp:0F3030":{"edid":"ArgoniaKitTsonac_ARGYsaHaulShore","model":"Argonia/Tsonac/ARGYsaHaulShore.nif","bounds":[[-4096,-118,-10],[10,688,96]],"sig":"STAT","kit":"ARGYsaHaulShore","namespace":"tsonac"},
+"ArgoniaOwn.esp:0F3030":{"edid":"ArgoniaKitTsonac_ARGYsaHaulShore","model":"Argonia/Tsonac/ARGYsaHaulShore.nif","bounds":[[-4322,-123,-9],[7,710,107]],"sig":"STAT","kit":"ARGYsaHaulShore","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3031":{"edid":"ArgoniaKitTsonac_ARGYsaLevers","model":"Argonia/Tsonac/ARGYsaLevers.nif","bounds":[[-106,-33,-4],[135,95,28]],"sig":"STAT","kit":"ARGYsaLevers","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3032":{"edid":"ArgoniaKitTsonac_ARGYsaLitter","model":"Argonia/Tsonac/ARGYsaLitter.nif","bounds":[[-1083,-792,-19],[1949,836,209]],"sig":"STAT","kit":"ARGYsaLitter","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3033":{"edid":"ArgoniaKitTsonac_ARGYsaRaised","model":"Argonia/Tsonac/ARGYsaRaised.nif","bounds":[[-88,-39,8],[246,39,101]],"sig":"STAT","kit":"ARGYsaRaised","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3034":{"edid":"ArgoniaKitTsonac_ARGYsaSplit","model":"Argonia/Tsonac/ARGYsaSplit.nif","bounds":[[-73,-76,-18],[75,81,87]],"sig":"STAT","kit":"ARGYsaSplit","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3035":{"edid":"ArgoniaKitTsonac_ARGYsaSpoil","model":"Argonia/Tsonac/ARGYsaSpoil.nif","bounds":[[-138,-96,-12],[140,96,59]],"sig":"STAT","kit":"ARGYsaSpoil","namespace":"tsonac"},
 "ArgoniaOwn.esp:0F3036":{"edid":"ArgoniaKitTsonac_ARGYsaHandShop","model":"Argonia/Tsonac/ARGYsaHandShop.nif","bounds":[[-1793,301,45],[-939,994,296]],"sig":"STAT","kit":"ARGYsaHandShop","namespace":"tsonac"},
-"ArgoniaOwn.esp:0F3037":{"edid":"ArgoniaKitTsonac_ARGYsaHeadLife","model":"Argonia/Tsonac/ARGYsaHeadLife.nif","bounds":[[-132,71,73],[167,513,259]],"sig":"STAT","kit":"ARGYsaHeadLife","namespace":"tsonac"}
+"ArgoniaOwn.esp:0F3037":{"edid":"ArgoniaKitTsonac_ARGYsaHeadLife","model":"Argonia/Tsonac/ARGYsaHeadLife.nif","bounds":[[-132,75,70],[162,513,259]],"sig":"STAT","kit":"ARGYsaHeadLife","namespace":"tsonac"}
 }

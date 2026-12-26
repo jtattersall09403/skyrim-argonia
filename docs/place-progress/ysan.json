@@ -1,7 +1,7 @@
 {
  "place": "ysan",
- "at": "2026-12-26T02:34:25Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T03:31:15Z",
+ "by": "ysan-drafter",
  "items": {
   "outside": {
    "pct": 90,
@@ -9,9 +9,9 @@
    "at": "2026-12-26T02:34:03Z"
   },
   "rooms": {
-   "pct": 60,
-   "why": "3 of 5 room pictures sound; open faults a player sees, both in ARGYsaHead: slits between the roof slabs of the way in (y43) and slivers of daylight at the open eye (y41); the kit's session has the slits to close",
-   "at": "2026-12-26T02:34:04Z"
+   "pct": 80,
+   "why": "8 of 10 room pictures sound; open, both in the kit's ARGYsaHead: y47 and y48, cut scales and stretched stone on the head's outside seen through the eye from the stair; the room's lantern (ARGYsaHeadHall) also ends 4 units under its ceiling",
+   "at": "2026-12-26T03:31:15Z"
   },
   "furnishing": {
    "pct": 90,
