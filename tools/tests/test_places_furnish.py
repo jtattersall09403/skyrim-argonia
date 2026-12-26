@@ -134,8 +134,8 @@ def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, 
         return [s.name for s in N.steps_of(asked(tmp_path, **k)) if s.cmd]
     assert steps() == list(N.STEPS)
     assert steps(dry=True) == ["targets", "lists", "place", "count", "ground", "streets", "view"]
-    assert steps(rooms="Home", part="rooms") == ["targets", "lists", "place", "follow", "count"]
-    assert steps(rooms="Home") == ["targets", "lists", "place", "follow", "count", "check"]
+    assert steps(rooms="Home", part="rooms") == ["targets", "lists", "place", "move", "follow", "count"]
+    assert steps(rooms="Home") == ["targets", "lists", "place", "move", "follow", "count", "check"]
 
 
 def test_a_place_the_owner_leaves_as_it_is_is_refused(town, tmp_path, capsys):

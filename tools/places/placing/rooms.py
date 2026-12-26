@@ -409,6 +409,8 @@ def main(argv: list) -> int:
         from . import meshed
         his = src / n / "furnish.json"
         shut = meshed.opened(place, n, base / n, {r["id"] for r in json.loads(his.read_text())["things"] if r.get("must")} if his.exists() else set())
+        for i, w in (shut.get("moved") or {}).items():
+            print(f"{n}: {i}: {w}", flush=True)
         if shut["left"]:
             print(f"{n}: " + "\n  ".join(f"{i}: {w}" for i, w in shut["left"].items()), flush=True)
             keep(dict(last[n], back={**last[n]["back"], **shut["left"]}, thinned=True))

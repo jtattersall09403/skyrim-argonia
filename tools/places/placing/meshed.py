@@ -25,6 +25,28 @@ def carried_by(room: str, solved: list, refs: set) -> set:
     return down | {f"{r}L" for r in down}
 
 
+def stepped_aside(place, room, ops, musts, free, walk, least, kit):
+    """(the run's strokes with the fewest of what must stand taken aside to the nearest free place that opens the way, {ref: metres}); None where none does."""
+    from tools.places import rooms_rest
+    from tools.places.look.scene import Scene
+
+    from . import moved
+    found = kit.in_the_way(musts, lambda gone: len(walk(free | frozenset(gone))) <= least)
+    if not found:
+        return None
+    base, sc, went = kit.rows_of(place, room), rooms_rest.after(Scene(place, None, space=room), ops), {}
+    for i in found:
+        rest = frozenset(q for q in found if q != i and q not in went)
+        got = moved.one(sc, i, lambda v, only=None: rooms_rest.judge(v, also=only, only=only), {rooms_rest._key(f) for f in rooms_rest.judge(sc)},
+                        lambda more: len(kit.shut_off(place, room, after(after(base, ops), more), free | rest)) <= least)
+        if got is None:
+            return None
+        to = {o["ref"]["id"]: o["ref"] for o in got[0] if o["op"] == "ref.add"}
+        ops = [dict(o, ref=to[o["ref"]["id"]]) if o["op"] == "ref.add" and o["ref"]["id"] in to else o for o in ops]
+        sc, went[i] = rooms_rest.after(sc, got[0]), got[1]
+    return ops, went
+
+
 def opened(place: str, room: str, out: Path, must: set, walk=None) -> dict:
     """{left: {ref: what it shut}, kept_out: [a bed or seat still shut in], by: [what must stand and shuts it]}: the fewest of the run's things that shut a bed or a
     seat off are taken out of its strokes (ops.json), with what lies on them."""
@@ -41,6 +63,9 @@ def opened(place: str, room: str, out: Path, must: set, walk=None) -> dict:
     of = {layout.ref_id(room, t["id"]): t["id"] for t in solved}
     free = [i for i in ours if of.get(i) not in must]
     if len(now := walk(frozenset(free))) > len(least):
+        if (went := stepped_aside(place, room, ops, [i for i in ours if of.get(i) in must], frozenset(free), walk, len(least), kit)):
+            f.write_text(json.dumps(went[0]))
+            return dict(opened(place, room, out, must), moved={of.get(i, i): f"stands {m:.2f} m aside: it shut {', '.join(of.get(s, s) for s in now)} off" for i, m in went[1].items()})
         return dict(left={}, kept_out=now, by=sorted(of[i] for i in ours if of.get(i) in must))
     found = kit.in_the_way(free, lambda gone: len(walk(frozenset(gone))) <= len(least))
     down = carried_by(room, solved, set(found))

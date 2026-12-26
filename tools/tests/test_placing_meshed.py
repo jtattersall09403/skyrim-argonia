@@ -30,7 +30,23 @@ def test_what_shuts_a_bed_off_is_left_out_with_all_that_lies_on_it(tmp_path, mon
     assert list(got["left"]) == ["desk"] and "bed" in got["left"]["desk"] and stands == {ref("bed"), ref("jar")}
 
 
+def test_what_must_stand_steps_aside_where_there_is_a_free_place_that_opens_the_way(tmp_path, monkeypatch):
+    shut = [True]
+
+    def aside(place, name, ops, musts, *_):
+        shut[0] = False
+        return [dict(o, ref=dict(o["ref"], went=1)) if o["op"] == "ref.add" and o["ref"]["id"] == ref("desk") else o for o in ops], {ref("desk"): 0.4}
+    monkeypatch.setattr(meshed, "stepped_aside", aside)
+    ask = room(tmp_path, monkeypatch, ["desk"])
+    monkeypatch.setattr(kit, "shut_off", lambda p, r, rows, gone=frozenset(): [ref("bed")] if shut[0] and ref("desk") not in gone else [])
+    solved = {ref("bed"), ref("desk"), ref("ink"), ref("quill"), ref("jar")}
+    got = meshed.opened("town", ROOM, tmp_path, {"bed", "desk"})
+    assert ask and "0.40 m aside" in got["moved"]["desk"] and not got["kept_out"]
+    assert {o["ref"]["id"] for o in json.loads((tmp_path / "ops.json").read_text()) if o["op"] == "ref.add"} == solved
+
+
 def test_what_must_stand_and_shuts_a_bed_off_stops_the_room(tmp_path, monkeypatch):
+    monkeypatch.setattr(meshed, "stepped_aside", lambda *_: None)
     got, stands = room(tmp_path, monkeypatch, ["desk"])({"bed", "desk"})
     assert got["kept_out"] == [ref("bed")] and "desk" in got["by"] and len(stands) == 5
 

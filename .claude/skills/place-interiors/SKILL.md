@@ -73,9 +73,12 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
      room (agent `placing-tool`), never written round in room after room.
    A room short of an amount, or without a thing that `must` stand because one that need not is in its place, is put right and placed once more by the run
    itself: so `must` is for the bed, the work place and what the player is given, and for nothing else. Before a room is written its walking mesh is cut, and what
-   shuts a bed or a seat off from the way in (a desk at a stair's head) is left out. A second placing by you is for the rooms to mend: `--why` and
+   shuts a bed or a seat off from the way in (a desk at a stair's head) is left out, or steps aside to the nearest free place where it must stand. A second placing by you is for the rooms to mend: `--why` and
    `--spot free` first, then every row told of changed at once, and no other. A third means the list asks for more by name than the room can hold: what
    its people can do without comes off it.
+   Then the game's own rules are asked of the rooms as they stand (`move`): a chest nobody can open, a bed with no side to get in by, a thing in a doorway or
+   cut into another goes to the nearest free place, with all that lies on it and the seats drawn up to it. It is never looked for by hand: after any change to
+   a room, a door or a rule, `furnish <place> --rooms A --only move` finds and moves what is in the wrong. What it says has no free place wants another wall in its list.
 5. **What follows** (`follow`): stock rows for each chest and loose thing, lamps to Skyrim's number, what would fall or hangs on nothing taken up (what a record or the stock speaks of is told, never taken), shelves with
    nothing on them, beds over a flame, a new bed given to whoever slept in one that is gone, things under water, the programme's gifts, and anything through a wall of its room
    (`placing walled`), whoever or whatever stood it there: its room alone is placed again by the next `furnish <place>`. Each fault is cured in the list, the record or the piece. A thing moved by hand in `refs.jsonl` goes back at the next run: a move is a change to its row.
@@ -100,6 +103,7 @@ worktree is not rebased: the step then says `changed while it ran` and is run ag
 | the lists read, and nothing placed yet | `--only targets`, then `--only lists` till it passes |
 | to see what would come out, nothing written | `--dry` |
 | one step again | `--step <step>` and what follows it; `--only <step>` that one |
+| a thing nobody can use, or that blocks a door or cuts into another, moved to the nearest free place | `--rooms A --only move` |
 | why a room is short: what it wants, each row left out and the reason | `--why --rooms A,B` |
 | where a piece can stand with the whole list in the room, as `put`s to write | `--spot "<piece>" --rooms A`; for anything at all, `--spot free` |
 | a short list, or a room under its figure, filled to its count | `--fill --rooms A,B` (a builder's rooms; a carried room's run fills itself) |

@@ -86,11 +86,16 @@ def fits(new, stood: list, hung: bool) -> bool:
     return True
 
 
+def uses(room) -> list:
+    """The parts of the room its builder gave a use. From one in a wing built aslant its walls are seen, which no share of the whole floor's sides comes to."""
+    return [n for n, p in room.parts.items() if not n.startswith("zone:") and not p.get("door") and not p.get("role")]
+
+
 def rows(room, stood: list, words: dict, need: tuple[float, float], most, had: dict, seed: str, unput=ValueError, tried: set | None = None, first: int = 1) -> list:
     """The rows that make up `need`, each on a free length of wall. `room`: the kit's own Room; `words`: {stand, hang}; `most`: how many of a word a room may have."""
     out, got, start = [], [0.0, 0.0], zlib.crc32(seed.encode())
     zones = [z for z in room.parts if z.startswith("zone:")]
-    spots = [(z, s, a) for a in SHARES for z in zones for s in SIDES]
+    spots = [(z, s, a) for a in SHARES for z in zones for s in SIDES] + [(n, s, 0.5) for n in uses(room) for s in SIDES]
     tried = set() if tried is None else tried
     for how, of, k in (("against", words["stand"], 0), ("hung", words["hang"], 1), ("against", words["stand"], 1)):      # the floor, then the wall by what hangs, then by more that stands
         of = [w for w in of if (room.pieces.get(w) or {}).get("layers")]
@@ -209,6 +214,7 @@ def wheres(room, piece: dict):
     how = "hung" if piece["kind"] == "hung" else "against"
     high = {"height": round(max(1.5, 1.0 + piece["size"][2] / 2), 2)} if how == "hung" else {}
     yield from ({how: s, "in": z, "along": a, **high} for a in SHARES for z in zones for s in SIDES)
+    yield from ({how: s, "in": n, "along": 0.5, **high} for n in uses(room) for s in SIDES)
     if how == "against":
         steps = sorted(((x / 2, y / 2) for x in range(-2, 3) for y in range(-2, 3)), key=lambda q: abs(q[0]) + abs(q[1]))
         yield from ({"middle": n, "faces": s, "by": list(by)} for by in steps for n in [*parts, *([a, b] for i, a in enumerate(zones) for b in zones[i + 1:])] for s in "sn" + "ew")

@@ -10,6 +10,7 @@ the call and its last line says the one thing to do; the same call then goes on 
     targets   each room measured, and what Skyrim's rooms of its kind hold on so much floor and wall, into newworld/sources/furnish/<place>/targets.json
     lists     a brief for each room that is short, and each list read against it: a thin list, an unknown word and a room much like another stop here
     place     every room in one run, by relation, into the place files (--dry: worked out and measured, nothing written)
+    move      each thing nobody could open, lie on or pass goes to the nearest free place, with all that lies on it
     follow    what follows every written run: stock rows, lamps, things that would fall or hang on nothing, empty shelves, beds, the programme
     count     the rooms measured again: each at nine tenths of Skyrim's middle, or named with what to add; the place's figure stated
     ground    every street and space has a row in newworld/places/<place>/outdoors.json, none bare by its use; a thin row stops here beside Skyrim's number for it
@@ -42,8 +43,8 @@ from tools.places import finish as F
 ROOT = Path(__file__).resolve().parents[2]
 HOME = ROOT / "out/places/furnish"
 HEAVY = Path.home() / ".argonia/bin/heavy"
-STEPS = ("targets", "lists", "place", "follow", "count", "ground", "streets", "view", "check", "sample", "read")
-ROOMS, STREETS = STEPS[:5], STEPS[5:8]
+STEPS = ("targets", "lists", "place", "move", "follow", "count", "ground", "streets", "view", "check", "sample", "read")
+ROOMS, STREETS = STEPS[:6], STEPS[6:9]
 NEXT = "NEXT: "
 ALIKE = 0.8         # two rooms whose lists share so much of their words are one room twice
 ONE_IN, AT_LEAST = 8, 3
@@ -200,6 +201,19 @@ def record_of(place: str, room: str) -> dict:
     return {}
 
 
+def stood_by(place: str, room: str) -> list:
+    """What a kit's room holds before its list is placed, each thing by its own word and spot: which work place it is, and where."""
+    from tools.places.draft_bundle import catalogue
+    from tools.places.placing.density import kits_own_furniture
+    cat, out = catalogue(), []
+    for r in rows_of(spaces(place) / room / "refs.jsonl"):
+        b = cat.get(r.get("base")) or {}
+        if r.get("removed") or r.get("layout") or not r.get("pos") or r.get("kind") in ("light", "door", "actor", "marker", "sound") or r.get("kind") == "static" and not kits_own_furniture(str(b.get("model"))):
+            continue
+        out.append(f"{b.get('name') or b.get('edid')} at {', '.join(f'{v / 70:.1f}' for v in r['pos'])}")
+    return out
+
+
 def in_the_shell(built: dict) -> list:
     """What the room's shell has built for a thing or a person: the berth to fill, the counter to lay goods on, the parts to put things in."""
     spots = [f"{q['id']} ({q['extent'][0]:.1f} by {q['extent'][1]:.1f} m, {q['position'][2]:.1f} m up)" for q in built.get("reserves") or [] if len(q.get("extent") or ()) > 1 and "access" not in str(q["role"]).lower()]
@@ -222,7 +236,7 @@ def brief(place: str, room: str, t: dict, src: Path | None, home: Path) -> Path:
              f"Whose room: {who.get('does') or built.get('about') or 'nobody on record: say whose in `about`'}",
              f"People {who.get('race') or '?'}, wealth {who.get('wealth') or '?'}, {who.get('people', 0)} live here.",
              f"What it is for: {row.get('use') or 'no row in the programme'}; it gives the player {'; '.join(g.get('what') or g['kind'] for g in row.get('gives') or []) or 'nothing on record'}.", "",
-             f"Stands already: {', '.join(t.get('holds') or []) or 'nothing'}; floor covered {1 - (t.get('floor_bare') or 0):.0%}, walls used {t.get('wall_used') or 0:.0%}.",
+             f"Stands already: {', '.join(stood_by(place, room) if kit else t.get('holds') or []) or 'nothing'}; floor covered {1 - (t.get('floor_bare') or 0):.0%}, walls used {t.get('wall_used') or 0:.0%}.",
              *in_the_shell(built),
              f"To the count of Skyrim's rooms of its kind: {enough.told(t['kind'], t['floor_m2'], t['wall_m'], built, his)}"]
     out = home / "briefs" / f"{room}.md"
@@ -439,6 +453,12 @@ def stocked(a) -> int:
     return tool("tools.places.stock.rules", a.place)
 
 
+def do_move(a) -> int:
+    if tool("tools.places.placing", "moved", a.place, *(["--rooms", a.rooms] if a.rooms else [])):
+        return said("move", "each thing told above has no free place near its own: give it another wall in its room's list, or take it out of the list")
+    return 0
+
+
 def do_follow(a) -> int:
     bad, up = [], [] if a.rooms else ["--take-up"]
     tool("tools.places.placing", "lamps", a.place, "--write", "no more lamps on a spot than Skyrim's rooms have")
@@ -453,6 +473,8 @@ def do_follow(a) -> int:
         bad.append("things through a wall (their rooms are placed again when the command is next given: `--step place`)")
     for line in [] if a.dry else beds_given(a.place):
         print(f"  {line}")
+    if not a.dry:           # the tables every later check reads are made from what was just written
+        tool("tools.newworld.refresh")
     for what, got in {**({"beds that are gone": q} if (q := lost_beds(a.place)) else {}), **out_of_place(a.place, a.kit + a.own)}.items():
         for line in got:
             print(f"  {what}: {line}")
@@ -721,7 +743,7 @@ def reads(a, step: str) -> dict:
     place, rooms = a.place, a.kit + a.own
     # the steps before `place` and it alone read the lists; what comes after reads the files they came to
     got = {"asked": json.dumps([rooms, a.dry, str(a.src)])}
-    if step in ("targets", "follow", "count"):
+    if step in ("targets", "move", "follow", "count"):
         got |= {f"room {r}": room_key(place, r) for r in rooms}
     if step in ("lists", "place"):
         got |= {f"{F.BY_HAND}list {r}": F._sha(f) for r in rooms if (f := list_of(place, r, a.src)).exists()}
@@ -749,7 +771,7 @@ def steps_of(a) -> list:
     if not is_kit(a.place):
         part = [s for s in part if s not in STREETS]        # its streets are its source's, dressed as references/streets-and-spaces.md says
     if a.dry:
-        part = [s for s in part if s not in ("follow", "check", "sample", "read")]
+        part = [s for s in part if s not in ("move", "follow", "check", "sample", "read")]
     elif a.rooms:
         part = [s for s in part if s not in ("sample", "read") and (a.part or s not in STREETS)]     # the sample is the whole place's, at its end; a room changed asks nothing of the streets
     me = [sys.executable, "-m", "tools.places", "furnish", *a.argv, "--do"]
