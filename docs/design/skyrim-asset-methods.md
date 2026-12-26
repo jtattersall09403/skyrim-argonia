@@ -218,9 +218,8 @@ by 40 m; Skyrim's own single pieces of a city span 80 to 160 m). Doors stay thei
 corners (the format's limit). Before that, the cheaper way: join the shapes of one material in a building, use 9
 materials at most in it, and put small materials on one shared sheet.
 
-The same is done for the dressing: every plain static of a 20 m square is one model in the game files, a shape a
-material (`tools/places/joined.py`, at the build, for every kit place). Each thing stays in its place as its own
-collision. What moves, sways, burns or is taken is never joined, so in the count of a place (`python -m tools.kits.view_cost`) that is what remains.
+The same is done for the dressing, at the build, for every kit place (`tools/places/joined.py`): one model a square, a shape a
+material, each thing its own collision where it stands. What is joined is said in `place-kit-finish`, section 4.
 
 ### 2.9 Not drawing what cannot be seen
 

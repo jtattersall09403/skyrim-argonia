@@ -1,0 +1,326 @@
+{
+ "about": "Outdoors, what a dear held piece gives way to where it only dresses the ground: a piece that looks the same from a street and costs it little (tools/places/placing/kin.py). Never what is for sale, borne on by another thing, or indoors. The faces of each are measured (tools/kits/view_cost.py); a kit piece of ours is drawn with its square of ground, cut to what a street shows. `to` of several: each row takes one by its own id, null stays as it is. `small`: what grows takes one of these where a tree of `to` would stand under `least` of its own size; over `most` it stays. `wide`: what grows low takes the ground the old plant took, by this much of its width, and not its height.",
+ "kin": {
+  "_ResourcePack.esl:000118": {
+   "is": "a lidded table jar, 1,648 faces and four draws",
+   "to": [
+    "ArgoniaOwn.esp:0F000A"
+   ],
+   "why": "the town's own clay jug, 683 faces before its cut and no draw of its own"
+  },
+  "_ResourcePack.esl:000119": {
+   "is": "a jar, 1,004 faces and two draws",
+   "to": [
+    "ArgoniaOwn.esp:0F0009"
+   ],
+   "why": "the town's own clay jar, 608 faces before its cut"
+  },
+  "_ResourcePack.esl:000115": {
+   "is": "a round basket, 1,474 faces and three draws",
+   "to": [
+    "ArgoniaOwn.esp:0F002B"
+   ],
+   "why": "the town's own round basket, 962 faces before its cut"
+  },
+  "Skyrim.esm:012FDF": {
+   "is": "a bucket, 764 faces and a draw",
+   "to": [
+    "ArgoniaOwn.esp:0F0025"
+   ],
+   "why": "the town's own oak pail, 413 faces before its cut"
+  },
+  "Skyrim.esm:03E4AD": {
+   "is": "the same bucket",
+   "to": [
+    "ArgoniaOwn.esp:0F0025"
+   ],
+   "why": "as above"
+  },
+  "King of the Murkmire.esp:7FD0FA": {
+   "is": "a broad jungle tree, 1,505 faces",
+   "to": [
+    null,
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B"
+   ],
+   "why": "one street tree in three stays broad; the others are the marsh's banana palm (336) and date palm (592), as tall as it stood"
+  },
+  "Valenwood.esp:0F6D89": {
+   "is": "a jungle tree, 3,235 faces and eight draws",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "Valenwood.esp:0F6D88": {
+   "is": "a jungle tree, 1,179 faces and four draws",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "Black Marsh.esm:04901E": {
+   "is": "a tree of paradise, 2,820 faces",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:3A3F9F": {
+   "is": "an understorey tree, 1,282 faces and pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:3A3FA6": {
+   "is": "another of its make",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "Black Marsh.esm:18B96D": {
+   "is": "an understorey tree with pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:0F0ACC": {
+   "is": "a shrub tree",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:0F0AD2": {
+   "is": "a shrub tree",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:0F0ACA": {
+   "is": "a shrub tree, 2,783 faces",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:0F0AD3": {
+   "is": "a shrub tree",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:0F0AD4": {
+   "is": "a shrub tree",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "why": "the marsh's palms the streets have already, 312 to 592 faces and no picture more",
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ]
+  },
+  "King of the Murkmire.esp:046142": {
+   "is": "a great mushroom with six pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:0C2B1F"
+   ],
+   "why": "one kind of great mushroom to a place, 1,776 faces"
+  },
+  "King of the Murkmire.esp:13A7AE": {
+   "is": "a great mushroom with six pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:0C2B1F"
+   ],
+   "why": "one kind of great mushroom to a place, 1,776 faces"
+  },
+  "King of the Murkmire.esp:27F4B8": {
+   "is": "a great mushroom with six pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:0C2B1F"
+   ],
+   "why": "one kind of great mushroom to a place, 1,776 faces"
+  },
+  "Black Marsh North.esp:040C11": {
+   "is": "a great mushroom with six pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:0C2B1F"
+   ],
+   "why": "one kind of great mushroom to a place, 1,776 faces"
+  },
+  "King of the Murkmire.esp:03B761": {
+   "is": "a great mushroom with six pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:0C2B1F"
+   ],
+   "why": "one kind of great mushroom to a place, 1,776 faces"
+  },
+  "Black Marsh North.esp:0632EE": {
+   "is": "a willow of 11,576 to 11,652 faces",
+   "to": [
+    "King of the Murkmire.esp:0E67A5"
+   ],
+   "why": "the held willow of 2,492 faces, of the same spread"
+  },
+  "Black Marsh North.esp:078427": {
+   "is": "a willow of 11,576 to 11,652 faces",
+   "to": [
+    "King of the Murkmire.esp:0E67A5"
+   ],
+   "why": "the held willow of 2,492 faces, of the same spread"
+  },
+  "Black Marsh.esm:034580": {
+   "is": "a willow of 11,576 to 11,652 faces",
+   "to": [
+    "King of the Murkmire.esp:0E67A5"
+   ],
+   "why": "the held willow of 2,492 faces, of the same spread"
+  },
+  "Valenwood.esp:134FEF": {
+   "is": "a jungle tree with seven pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ],
+   "why": "the marsh's palms the streets have already"
+  },
+  "King of the Murkmire.esp:51DEBD": {
+   "is": "a small flowering tree, 3,144 faces",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ],
+   "why": "the marsh's palms the streets have already"
+  },
+  "Black Marsh North.esp:063239": {
+   "is": "a jungle tree with twigs and pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ],
+   "why": "the marsh's palms the streets have already"
+  },
+  "King of the Murkmire.esp:0F0AC8": {
+   "is": "a shrub tree, 3,442 faces",
+   "to": [
+    "King of the Murkmire.esp:7FD0F5",
+    "King of the Murkmire.esp:0EB91B",
+    "King of the Murkmire.esp:7FD0F4"
+   ],
+   "small": [
+    "King of the Murkmire.esp:03A57A",
+    "King of the Murkmire.esp:03A57D"
+   ],
+   "why": "the marsh's palms the streets have already"
+  },
+  "Skyrim.esm:0B73BE": {
+   "is": "a sword fern, 256 to 330 faces over a metre and a half",
+   "to": [
+    "Black Marsh North.esp:0377FB"
+   ],
+   "wide": 1.2,
+   "why": "the marsh's broad fern, 128 faces over three and a half metres at its own size"
+  },
+  "Skyrim.esm:0B73B8": {
+   "is": "a sword fern, 256 to 330 faces over a metre and a half",
+   "to": [
+    "Black Marsh North.esp:0377FB"
+   ],
+   "wide": 1.2,
+   "why": "the marsh's broad fern, 128 faces over three and a half metres at its own size"
+  },
+  "Skyrim.esm:0B73BC": {
+   "is": "a sword fern, 256 to 330 faces over a metre and a half",
+   "to": [
+    "Black Marsh North.esp:0377FB"
+   ],
+   "wide": 1.2,
+   "why": "the marsh's broad fern, 128 faces over three and a half metres at its own size"
+  }
+ },
+ "least": 0.3,
+ "most": 2.2
+}

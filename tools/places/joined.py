@@ -8,6 +8,9 @@ metres, or of four such where few lamps reach, become one model, a shape for eac
 stands as its own collision. A model is named by what is in it, made once, and kept in ~/.argonia/derived/argonia-joined, a
 derived folder like a kit's, never committed. The place's own rows never change.
 
+Each solid thing is cut once as the kit's own streets are (tools/kits/economy/blocks.py, `cut`), to what a walker NEAR to it can tell: a rack or
+a brush modelled for the hand has many times the faces a street shows. Leaves, cloth and other cut-out cards stay as they were made.
+
 A plant whose row says `still` (the weeds a tool sets by the hundred at the foot of a wall, and a street's small trees, four draws each) is joined too, and stands
 without swaying, as Skyrim's own ivy and moss do; every other plant that sways stays its own.
 
@@ -24,10 +27,14 @@ import numpy as np
 from tools.places.kit_blocks import DERIVED, solid_model
 from tools.places.kit_intake import UNITS, load, pose_key
 
+CUT = "cut2"      # how the things are cut: a new way takes a new word, and every model is made anew
 SIDE = 20.0       # metres a side where more than LAMPS reach the ground of four squares; those four are one elsewhere, at half the draws
 LAMPS = 8         # what reaches one block of the kit's own streets on the average (docs/design/skyrim-asset-methods.md, section 4)
 HOME = "Argonia/Joined"
 STREET_TREE = 720.0      # units: a still plant's own height as it stands; a taller tree is seen from beyond the squares that are loaded, by its far model
+NEAR = 2.0        # metres: how near a walker's eye is taken to be to a thing he passes
+LOW = 0.008       # metres: how far off its face may come to lie, whatever the distance (a street wall may 12 mm: these are smaller)
+FEW = 64          # a shape of fewer faces is left as it is
 GREAT = 512.0     # units: a larger thing is drawn far off too, by its own far model, so it stays its own
 KINDS = {"static", "clutter", "rock", "plant", "furniture", "tree"}       # a kit's planted pot is a `tree` row too: what sways is told by its model
 KNOWN = {"id", "base", "kind", "pos", "rot", "scale", "layer", "flags", "seat", "why", "tier", "layout", "src", "need", "space",
@@ -85,6 +92,39 @@ def read(model: str, table_model: bool) -> bytes | None:
     if data is None:
         data = next(((d / "meshes" / m).read_bytes() for d in sorted(DERIVED.glob("argonia-*")) if (d / "meshes" / m).is_file()), None)
     return data
+
+
+def leaner(f: Path, made: list) -> dict[int, tuple]:
+    """{a shape's number: (P, U, N, I, C)} of each solid shape of a model that comes to fewer faces, cut to LOW and to what is seen at NEAR."""
+    from scipy.spatial import cKDTree
+
+    from tools.kits.economy import blocks as E, mesh as M
+    from tools.places.assets import nifglb
+    cards = [(s.get("alpha") or {}).get("flags", 0) & 513 for s in nifglb.dump(f.read_bytes())["shapes"] if not s["hidden"] and s["tris"]]
+    out = {}
+    for k, (((picture, _), _, P, U, _, I, C), card) in enumerate(zip(made, cards, strict=True)):
+        if card or len(I) < FEW:
+            continue
+        W, T, J = M.unwrap(P, U, I)
+        W, T, J = E.cut(W, T, J, np.full(len(J), NEAR, "f4"), Path(picture).stem, E.SET | {"low": LOW})
+        if 0 < len(J) < 0.9 * len(I):
+            W, T, N, J = M.finish(W, T, J)
+            out[k] = (W, T, N, J.astype("i4"), C[cKDTree(P).query(W)[1]])
+    return out
+
+
+def cut(f: Path) -> list:
+    """A model's drawn shapes as the street draws them (tools/kits/economy/blocks.py `as_made`, each solid one `leaner`); kept beside the model."""
+    from tools.kits.economy import blocks as E
+    kept = f.with_name(f"{f.stem}-{CUT}.npz")
+    made = E.as_made(f)
+    if not kept.is_file():
+        arr = {f"{q}{k}": x for k, v in leaner(f, made).items() for q, x in zip("PUNIC", v)}
+        with open(tmp := kept.with_suffix(f".{id(arr)}"), "wb") as h:
+            np.savez(h, **arr)
+        tmp.replace(kept)
+    with np.load(kept) as z:
+        return [(key, donor, *(z[f"{q}{k}"] for q in "PUNIC")) if f"P{k}" in z else (key, donor, *rest) for k, (key, donor, *rest) in enumerate(made)]
 
 
 class Models:
@@ -164,7 +204,9 @@ def apply(refs: list[dict], pid: str, ids, by_cell: dict, cell_of, models=None) 
     before = after = 0
     for sq, rows in squares(refs, models).items():
         mid = np.array([(sq[0] + .5) * sq[2], (sq[1] + .5) * sq[2], round(min(r["pos"][2] for r in rows) / UNITS)])
-        name = hashlib.sha1("\n".join(sorted(f"{models(r['base'])[1]} {pose_key(r)}" for r in rows)).encode()).hexdigest()[:16]
+        name = hashlib.sha1("\n".join([CUT, *sorted(f"{models(r['base'])[1]} {pose_key(r)}" for r in rows)]).encode()).hexdigest()[:16]
+        for f in {models(r["base"])[0] for r in rows} - set(memo):
+            memo[f] = cut(f)
         groups = E.whole([(models(r["base"])[0], np.array(r["pos"]) / UNITS, E.turn(*r["rot"]) * r["scale"]) for r in rows], mid, memo)
         before += sum(len(memo[models(r["base"])[0]]) for r in rows)
         after += len(groups)

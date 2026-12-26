@@ -44,6 +44,8 @@ the machine's admission tool.
         each thing of ours that stands through a wall of its room; --ease moves it, with what lies on it, the least way clear; --again has those rooms placed again at the next run (walled.py)
     python -m tools.places.placing bare <place> [--ops ops.json]
         what a walker sees standing along each street and open space, barest first, and the bar it is judged by (street_life.py)
+    python -m tools.places.placing thrift <place> [--write "<why>"]
+        the plants of its streets that show too little for their triangles, each street staying over Skyrim's dressed share (thrift.py)
     python -m tools.places.placing dressing <pieces.json>
         the words of the city kit's dressing pieces, from its own table of them (dressing.py)
     python -m tools.places.placing check-words <place> --from <folder of room folders> [--rooms A,B]
@@ -77,7 +79,7 @@ LOCK = Path.home() / ".argonia/lib/heavy_lock/heavy_lock.py"
 
 
 # the verbs that do their own work in this process: each held 0.6 to 1.3 GB at a city (its own measured charge says how much)
-HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "rooted", "walled", "moved", "cell")
+HERE = ("check-words", "enough", "why", "contents", "lamps", "held", "loose", "borne", "books", "hangs", "rooted", "walled", "moved", "cell", "thrift")
 NO_WORLD = ("batch", "furnish")      # a room is placed from its place's own files and the kit's: it goes on while the world is written
 
 
@@ -88,7 +90,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "carried", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "rooted", "borne", "walled", "books", "stills", "held", "stretches", "bare", "moved", "same-rooms"):
+                                   "streets", "stall", "dressing", "loose", "lamps", "check-words", "enough", "why", "contents", "hangs", "rooted", "borne", "walled", "books", "stills", "held", "stretches", "bare", "moved", "same-rooms", "thrift"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -142,6 +144,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "rooted":
         from . import rooted
         return rooted.main(argv[1:])
+    if argv[0] == "thrift":
+        from . import thrift
+        return thrift.main(argv[1:])
     if argv[0] == "cell":
         from . import measure_room
         return measure_room.main(argv[1:])

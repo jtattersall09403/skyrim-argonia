@@ -31,6 +31,7 @@ def run(tmp_path, monkeypatch, refs):
     tri = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], float)
     from tools.kits.economy import blocks as E
     monkeypatch.setattr(E, "as_made", lambda f: [(("clay" if "jar" in f.name else "wood", ""), f"{f.name}|0", tri, tri[:, :2].astype("f4"), tri * 0 + [0, 0, 1.], np.array([[0, 1, 2]]), np.ones((3, 4), "f4"))])
+    monkeypatch.setattr(J, "cut", E.as_made)
     ids = lambda n: "fk:" + n
     return made, *J.apply(refs, "p", ids, {(0, 0): 1}, lambda x, y: (0, 0), Models(tmp_path))
 
@@ -156,9 +157,44 @@ def test_a_view_is_held_to_skyrims_heaviest_city_and_a_place_already_over_it_onl
     (tmp_path / "newworld/places/p/place.json").write_text("{}")
     monkeypatch.setattr(V, "things", lambda places, root=None, join=True: (["base" if root == tmp_path else "here"], [], [], {}))
     monkeypatch.setattr(V, "world", lambda got: [])
-    monkeypatch.setattr(V, "measure", lambda got, *a: {"view": {"draws": now[got[0]]}, "stand": [0], "squares": {}, "kinds": V.Counter(), "tris": V.Counter(), "heavy": [], "most": [], "shadow": []})
+    monkeypatch.setattr(V, "measure", lambda got, *a: {"view": {"draws": now[got[0]], "triangles": 9, "textures": 9}, "stand": [0], "squares": {}, "kinds": V.Counter(), "tris": V.Counter(), "heavy": [], "most": [], "shadow": []})
     assert V.main(["p", "--against", str(tmp_path)]) == 1 and "HEAVY p: 3,000 draws" in capsys.readouterr().out
     now["base"] = 3100
     assert V.main(["p", "--against", str(tmp_path)]) == 0
     now.update(here=2800, base=0)
     assert V.main(["p", "--against", str(tmp_path)]) == 0
+
+
+def test_a_thing_modelled_for_the_hand_is_drawn_as_the_street_shows_it_and_a_card_as_it_was_made(tmp_path, monkeypatch):
+    """A round post of 1,200 faces beside a leaf of 200: the post is cut, its colour and picture with it; the leaf never."""
+    from tools.kits.economy import blocks as E
+    from tools.places.assets import nifglb
+    n, m = 60, 10
+    a, z = np.meshgrid(np.arange(n + 1) * 2 * np.pi / n, np.arange(m + 1) / m)
+    P = np.stack([.1 * np.cos(a), .1 * np.sin(a), z], -1).reshape(-1, 3)
+    U = np.stack([a / 6.3, z], -1).reshape(-1, 2).astype("f4")
+    q = np.array([(i * (n + 1) + j, i * (n + 1) + j + 1, (i + 1) * (n + 1) + j) for i in range(m) for j in range(n)])
+    I = np.concatenate([q, np.stack([q[:, 1], q[:, 2] + 1, q[:, 2]], 1)])
+    leaf = (("leaf", ""), "x|1", P, U, P * 0 + [0, 0, 1.], I[:200], np.ones((len(P), 4), "f4"))
+    monkeypatch.setattr(E, "as_made", lambda f: [(("wood", ""), "x|0", P, U, P * 0 + [0, 0, 1.], I, np.full((len(P), 4), .5, "f4")), leaf])
+    monkeypatch.setattr(nifglb, "dump", lambda b: {"shapes": [dict(hidden=False, tris=9, alpha=None), dict(hidden=False, tris=9, alpha={"flags": 512})]})
+    (f := tmp_path / "ab.nif").write_bytes(b"")
+    for _ in range(2):                    # made, then read as it was kept
+        post, same = J.cut(f)
+        assert 12 < len(post[5]) < 200 and post[:2] == (("wood", ""), "x|0") and np.allclose(post[6], .5)
+        assert np.ptp(post[2][:, 2]) > .99 and np.abs(np.linalg.norm(post[2][:, :2], axis=1) - .1).max() < .02
+        assert same[5] is leaf[5]
+
+
+def test_a_view_is_too_heavy_only_over_skyrims_heaviest_and_over_its_own_before():
+    most, asked = V.MOST, []
+    before = lambda: asked.append(1) or {"draws": 100, "triangles": 2_000_000, "textures": 380}
+    assert V.heavier(dict(most), before) == [] and not asked
+    assert V.heavier({"draws": 2000, "triangles": 1_900_000, "textures": 381}, before) == [("textures", 381, 380)]
+    assert V.heavier({"draws": 2000, "triangles": 920_296, "textures": 1}, dict) == [("triangles", 920_296, 0)]
+
+
+def test_a_plane_hides_only_what_is_whole_behind_it():
+    plane = [(np.array([0., 100, 0]), np.array([50., 0, 0]), np.array([0, 0, 50.]))]
+    C, R = np.array([[0, 300, 0], [0, 50, 0], [140, 300, 0], [600, 300, 0], [0, 105, 0]], float), np.array([20., 5, 20, 5, 20])
+    assert V.hidden(np.zeros(3), C, R, plane).tolist() == [True, False, False, False, False]

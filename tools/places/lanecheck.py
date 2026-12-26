@@ -492,7 +492,7 @@ def bare_streets(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list
 
 
 def heavy_view(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> list[str]:
-    """The heaviest view of a place built from a kit where this branch took it over the draws of Skyrim's own heaviest walled city
+    """The heaviest view of a place built from a kit where this branch took it over the draws, triangles or textures of Skyrim's own heaviest walled city
     (tools/kits/view_cost.py)."""
     refs = repo / "newworld/places" / pid / "spaces/exterior/refs.jsonl"
     if not {"spaces/exterior/refs.jsonl", "kit_blocks.json"} & set(files) or not refs.exists() or '"kit"' not in refs.read_text():

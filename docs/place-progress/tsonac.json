@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T09:31:40Z",
- "by": "Tsonac and farm rooms",
+ "at": "2026-12-26T11:10:12Z",
+ "by": "the outdoor cost agent",
  "items": {
   "outside": {
    "pct": 97,
@@ -103,9 +103,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "21 of 21 streets and spaces at Skyrim's figure, 27 of 27 built checks green with them; heaviest view 1,995 draws, under Skyrim's heaviest city (2,890)",
-   "at": "2026-12-26T09:31:40Z",
-   "since": "2026-12-26T09:31:40Z"
+   "why": "21 of 21 at Skyrim's figure (bare, 10:44Z); heaviest view 2,061,246 triangles, 1,995 draws, 370 textures against Skyrim's 920,295 / 2,890 / 364; with this branch's cuts 1,609,153 / 2,022 / 381, not yet on main",
+   "at": "2026-12-26T11:10:12Z",
+   "since": "2026-12-26T11:10:12Z"
   }
  }
 }

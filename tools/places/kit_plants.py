@@ -277,7 +277,7 @@ def doorways(place: str) -> tuple[int, list[str]]:
     f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
     there = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
     write_rows(f, [new.get(r["id"], r) for r in there if new.get(r["id"], r) is not None])
-    _stay_out(place, [by_id[i]["kit"]["plant"] for i in out])
+    _stay_out(place, [by_id[i] for i in out])
     return len(new) - len(out), sorted(out)
 
 
@@ -329,11 +329,13 @@ def on_ground(place: str) -> tuple[int, list[str]]:
     by_id = {r["id"]: r for r in refs}
     f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
     write_rows(f, [moved.get(r["id"], r) for r in map(json.loads, filter(str.strip, f.read_text().splitlines())) if r["id"] not in out])
-    _stay_out(place, [by_id[i]["kit"]["plant"] for i in out])
+    _stay_out(place, [by_id[i] for i in out])
     return len(set(moved) - out), sorted(out)
 
 
-def _stay_out(place: str, plants: list[str]) -> None:
+def _stay_out(place: str, rows: list[dict]) -> None:
+    """The kit's own plants among these are not taken in again; what we planted in a street (`layout`) is its street's to grow again."""
+    plants = [r["kit"]["plant"] for r in rows if not r.get("layout")]
     if plants:
         pf = ROOT / "newworld" / "places" / place / "place.json"
         d = json.loads(pf.read_text())

@@ -414,9 +414,9 @@ def grown_round(place: str, wide, folder: Path | None = None) -> list:
     return [dict(r, rot=[float(np.radians(v)) for v in r.get("rot") or (0, 0, 0)]) for r in near if r["id"] not in off]
 
 
-def stood(place: str, area, ops=None) -> tuple[list, np.ndarray, np.ndarray, list]:
+def stood(place: str, area, ops=None, whose: list | None = None) -> tuple[list, np.ndarray, np.ndarray, list]:
     """What stands in and about a place: (the things set down, every triangle in sight, the class of each, each piece of dressing), in the world's metres.
-    `ops`: a layout run's strokes not yet applied."""
+    `ops`: a layout run's strokes not yet applied. `whose`: filled with (id, how many triangles) for each run of the triangles."""
     import shapely as sh
 
     from tools.places import xform
@@ -455,10 +455,14 @@ def stood(place: str, area, ops=None) -> tuple[list, np.ndarray, np.ndarray, lis
                 if q is not None:
                     walls.append(((q.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS).reshape(-1, 3, 3).astype("f"))
                     mark.append(np.full(len(walls[-1]), n, np.int8))          # 1: plants and leaves
+                    if whose is not None:
+                        whose.append((r["id"], len(walls[-1])))
             continue
         if is_ or (hi - lo).max() > 0.8:
             walls.append(w.reshape(-1, 3, 3).astype("f"))
             mark.append(np.full(len(walls[-1]), class_of(name, str(kind)) if is_ else 0, np.int8))
+            if whose is not None:
+                whose.append((r["id"], len(walls[-1])))
             if is_:
                 pieces.append((int(mark[-1][0]), (lo + hi) / 2))
     return things, np.concatenate(walls) if walls else np.zeros((0, 3, 3), "f"), np.concatenate(mark) if mark else np.zeros(0, np.int8), pieces

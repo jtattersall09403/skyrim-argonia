@@ -6,6 +6,8 @@
 //          float3 positions, float2 UVs, float3 normals, u16x3 triangles, float4 colours. Game units, its own frame.
 //   floor < stream: u32 models; each: text nif (changed in place), u32 material, u32 hulls; each hull: u32 corners, u32
 //          planes, float4 corners, float4 planes (outward, Havok metres). The model must have no collision yet.
+//   lean  < stream: u32 models; each: text nif (changed in place), u32 shapes; each: u32 shape, u32 vertices, u32 triangles, u32 coloured,
+//          float3 positions in the shape's own frame, float2 UVs, float3 normals, u16x3 triangles, float4 colours. All else stays as it was.
 //   solid < stream: u32 models; each: text source nif, text path.
 // A piece left as collision is made as Skyrim makes its own unseen collision (meshes/markers/misc/
 // invisiblecollision01.nif): BSXFlags 162 and one shape by the name EditorMarker with an effect shader.
@@ -60,6 +62,22 @@ static void join() {
 		if (!s->HasNormals() || !s->HasTangents() || tex.empty()) throw runtime_error("shape "+path);
 	}
 	if (want) throw runtime_error("triangles "+path);
+}
+
+static void lean() {
+	string path = text(); unsigned n = num(); NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path);
+	unsigned had = solids(f); auto shapes = f.GetShapes(); vector<unsigned> want; for (auto* s : shapes) want.push_back(s->GetNumTriangles());
+	for (unsigned i = 0; i < n; i++) {
+		unsigned at = num(), nv = num(), nt = num(), shaded = num(); if (at >= shapes.size() || !nv || nv > 65535 || !nt || nt > 65535) throw runtime_error("shape "+path);
+		auto pos = many<Vector3>(nv); auto uv = many<Vector2>(nv); auto nor = many<Vector3>(nv); auto tri = many<Triangle>(nt); auto col = many<Color4>(shaded ? nv : 0);
+		auto* s = dynamic_cast<BSTriShape*>(shapes[at]); if (!s || s->IsSkinned()) throw runtime_error("not a plain shape "+path);
+		s->Create(f.GetHeader().GetVersion(), &pos, &tri, &uv, &nor); f.CalcTangentsForShape(s); if (shaded) f.SetColorsForShape(s, col); want[at] = nt;
+	}
+	string next = path + ".new"; if (f.Save(filesystem::path(next))) throw runtime_error("save "+path);
+	NifFile c; if (c.Load(filesystem::path(next)) || solids(c) != had) throw runtime_error("collision lost "+path);
+	auto got = c.GetShapes(); if (got.size() != want.size()) throw runtime_error("shapes "+path);
+	for (unsigned i = 0; i < want.size(); i++) if (got[i]->GetNumTriangles() != want[i]) throw runtime_error("triangles "+path);
+	filesystem::rename(next, path);
 }
 
 static void solid() {
@@ -139,7 +157,7 @@ static void glow() {
 }
 
 int main(int argc, char** argv) {
-	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor" && how != "glow" && how != "night") return 2;
-		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : how == "glow" ? glow() : how == "night" ? night() : floored(); return 0;
+	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor" && how != "lean" && how != "glow" && how != "night") return 2;
+		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : how == "lean" ? lean() : how == "glow" ? glow() : how == "night" ? night() : floored(); return 0;
 	} catch (const exception& e) { cerr << e.what() << "\n"; return 1; }
 }

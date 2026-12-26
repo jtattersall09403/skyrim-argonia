@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-26T10:44:11Z",
- "by": "a95e9752acf36737c",
+ "at": "2026-12-26T11:10:12Z",
+ "by": "the outdoor cost agent",
  "items": {
   "outside": {
    "pct": 94,
@@ -100,10 +100,10 @@
    "since": "2026-12-25T21:27:00Z"
   },
   "dressing": {
-   "pct": 90,
-   "why": "53 of 58 before 102 plants on jetties were taken up; seven quays filled again, being measured",
-   "at": "2026-12-26T08:12:47Z",
-   "since": "2026-12-26T08:12:47Z"
+   "pct": 88,
+   "why": "51 of 58 at Skyrim's figure (bare, 10:40Z); heaviest view 2,808,824 triangles, 2,565 draws, 335 textures against Skyrim's 920,295 / 2,890 / 364; with this branch's cuts 1,833,040 / 2,506 / 317, not yet on main",
+   "at": "2026-12-26T11:10:12Z",
+   "since": "2026-12-26T11:10:12Z"
   }
  }
 }

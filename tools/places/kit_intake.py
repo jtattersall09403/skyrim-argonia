@@ -97,7 +97,17 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
             nxt[block] = n + 1
         have[k] = row
     kit_table.write(have, path)
+    if path == KIT_FILE:
+        leaner(namespace, have)
     return have
+
+
+def leaner(namespace: str, table: dict | None = None) -> None:
+    """The kit's own things the game draws one by one, cut to what a street shows (economy/alone.py): only what has not been."""
+    from tools.kits.economy import alone
+    n, was, now = alone.after(namespace, table=table)
+    if n:
+        print(f"{namespace}: {n} models that stand alone cut, {was:,} faces to {now:,}")
 
 
 def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
@@ -116,6 +126,7 @@ def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
                 n for n in names if n.endswith(".nif") and re.sub(r"(_[0-9a-f]{9})?(_lod_\d+)?\.nif$", "", n).removeprefix(f"ARG{namespace[:3].title()}") in leave])
     measured(namespace, {f.stem for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids"})
     remade(DERIVED)
+    leaner(namespace)
     return dest
 
 

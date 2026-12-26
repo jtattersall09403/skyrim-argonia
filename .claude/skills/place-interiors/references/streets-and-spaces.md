@@ -78,9 +78,10 @@ row is owed.
 10. **The measure** (`view`, or `python -m tools.places.placing bare <place>` alone): a walker every few metres of every street and space, how much of what they see close by is dressing and
    how many looks have none (the world's own plants round it, a kit's living hedge and a works' heaps and hoist are dressing too, as Skyrim's are), against the middle of Skyrim's own five cities, streets and yards apart (`newworld/sources/life/skyrim_streets.json`). A space
    under it gets more growth or another trade's set. A space at it is finished. The lane check holds a changed row to the same.
-11. **Its cost.** The build joins every plain static of a 40 m square into one model (`tools/places/joined.py`), and with them the plants and small trees the run grows, so what is fixed costs nothing to add; each
-   fire, loose good and thing that opens is drawn by itself, once for each of its materials. Skyrim's loose things have one material each (its barrel, its baskets, its bowls), so of two that look right the one of fewer materials is taken. So casks and crates away from the doors stay statics, and so does always a tool that leans (a loose shovel slides as its cell loads and ends
-   inside the sill it leant by). The heaviest view's count and its limit are [place-kit-finish](../../place-kit-finish/SKILL.md)'s.
+11. **Its cost.** The run plants what shows and leaves out what does not: each plant is weighed by what walkers see of it against its triangles, and a space over Skyrim's dressed share loses the least worth first
+   (`python -m tools.places.placing thrift`; the run calls it before it writes). So a palette takes broad plants of few triangles, and a held piece dear for a street (over 700 triangles, or of several materials) has its
+   light kin in `newworld/sources/life/light_kin.json`, one row for every place. A thing taken or opened is drawn by itself, once for each of its materials: casks and crates away from the doors stay statics, and so does always a
+   tool that leans (a loose shovel slides as its cell loads and ends inside the sill it leant by). What is joined, and the count the heaviest view is held to, are [place-kit-finish](../../place-kit-finish/SKILL.md)'s, section 4.
 
 After the place is built, `python -m tools.places people_mesh <place>` proves that each person still reaches their spots. The outdoors' own checks are the seams and
 the grass ([place-grounds](../../place-grounds/SKILL.md), Bare ground). What a place asks of its builder so that all this works is [spaces for dressing](../../../../docs/design/spaces-for-dressing.md). One thing alone outdoors (a story thing, a

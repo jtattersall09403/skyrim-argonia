@@ -14,7 +14,7 @@ back is `place-kit-session`, A fault goes back to the kit.
 | 1 | Backs and walked surfaces | as soon as the refs are in, before the ground and the build are fitted to them; the walked check again once the walking mesh is built |
 | 2 | Lanterns and windows | once the pieces stand, for every place of the kit |
 | 3 | The streets joined | once every piece, floor and light above is right |
-| 4 | The whole cost counted | after step 3, and again when the place's dressing is in |
+| 4 | The whole cost counted, for every place built, a carried one too | after step 3, and again when the place's dressing is in |
 
 ## 1. Backs and walked surfaces
 
@@ -84,25 +84,32 @@ sees, so the cut is proved by glances first and looked at second:
 
     ~/.argonia/bin/heavy python -m tools.kits.view_cost <place[,place]> [--check] [--at=X,Y,Z,HEADING]
 
-The places a player sees together go in one run. It counts the heaviest view with everything in it (kit, dressing, plants, lamps) and prints which
-things make the draws; `--at` counts one stand.
+The places a player sees together go in one run. It counts the heaviest view with everything in it (what is built, dressing, plants, lamps) and prints which
+things cost most; `--at` counts one stand.
 
-**The budget**, which `--check` holds: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out cards, no
-lamp that casts a shadow outdoors. That is what Jal-Veesa and Helstrom cost, which run at 60 frames a second, with the room they leave
-([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). Every new place is made inside it.
+**The target is the frame rate Jal-Veesa and Helstrom give in the game**, which the owner reads there; no count is that target. Two counts stand in for it off the game:
 
-The lane check holds every change to Skyrim's own heaviest walled city: 2,890 draws in the heaviest view, or the place's own figure where main is over it already.
+- **The budget**, which `--check` holds and every new place is made inside: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out
+  cards, no lamp that casts a shadow outdoors. It is what those two cost with the room they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.md)).
+- **Skyrim's heaviest walled city**, which the lane check holds every change to: 2,890 draws, 920,295 triangles and 364 textures in the heaviest view, or in each of the
+  three the place's own figure where main is over it already.
 
-A view over it is brought down in this order:
+**What is joined.** The build joins the dressing of every place built from a kit in squares of 40 m, or 20 m where more than eight lamps reach (`tools/places/joined.py`); there is nothing to run.
+Into the square goes each plain static, and each plant and small tree our own code planted, which stands still there as Skyrim's ivy and moss do; every
+solid shape in it is cut to what a walker two metres off can tell. A thing that opens, burns, glows by the hour, is taken, has its picture swapped by its record, or
+sways because a builder or a hand planted it so, is drawn by itself, once for each of its materials, each time it is placed.
 
-1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull request with the
-   model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.
-2. All fixed dressing is joined already, by the build, in squares of 40 m, or 20 m where more than eight lamps reach (`tools/places/joined.py`); there is nothing to run. It joins
-   a row only when it is a plain static with no more to it than its place: a thing that opens, sways, burns, glows by the hour, is
-   taken, or has its picture swapped by its record costs its draws each time it is placed.
-3. What is left is goods a hand can take, fires, ferns and shrubs. Fewer fires near one another first; then shrubs of one model in
-   clumps, not singly; goods last, since a full stall is what the place is for.
-4. Lamps and shadow lamps by `place-light`.
+A place comes out at its cost the first time, because each part is made light where it is made:
+
+1. **The built part** (750 draws, 1.0 million triangles, 90 sheets) is its kit's session's: the figures go on its pull request with the model that costs most, and
+   `tools/handover.py check` there fails over it. Its things that open or are sat on are cut as they are taken in (`tools/kits/economy/alone.py`).
+2. **The dressing** is `place-interiors`', and its one command spends no more than the street needs: a dear held piece gives way to a light one that looks right
+   (`newworld/sources/life/light_kin.json`), and a plant that shows too little for its triangles is not planted, while every street stays over Skyrim's dressed share.
+3. **What a view still has too much of** is read off the count's list. A piece that is dear for what it is gets its light kin in that table, for every place at once.
+   Then fewer fires near one another. Goods come last, since a full stall is what the place is for.
+4. **Lamps** and shadow lamps by `place-light`.
+
+A place dressed before the command did this is brought to it by `python -m tools.places.placing thrift <place> --write "<why>"`.
 
 ## Tested on
 

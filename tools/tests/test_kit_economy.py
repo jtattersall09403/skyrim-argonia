@@ -25,6 +25,25 @@ def _slab(n=12, tilt=0.):
 
 
 @needs_lib
+def test_a_lone_model_is_cut_once_and_again_only_when_it_changed(tmp_path, monkeypatch):
+    from tools.kits.economy import alone, nifs
+    from tools.places.assets import nifglb, resolve
+    home = tmp_path / "argonia-gideon/meshes/Argonia"
+    home.mkdir(parents=True)
+    for n in ("Door", "Wall"):
+        (home / f"{n}.nif").write_bytes(b"made")
+    table = {n: dict(namespace="gideon", sig=s, model=f"Argonia/{n}.nif") for n, s in (("Door", "DOOR"), ("Wall", "STAT"))}
+    cut = []
+    monkeypatch.setattr(alone, "own_frame", lambda f: {0: (0, 0, 0, [0] * 4, None)} if f.read_bytes() == b"made" else {})
+    monkeypatch.setattr(nifglb, "dump", lambda b: {"shapes": [{"tris": 10}]})
+    monkeypatch.setattr(nifs, "write_lean", lambda todo: cut.extend(f.name for f, _ in todo) or [f.write_bytes(b"cut") for f, _ in todo])
+    monkeypatch.setattr(resolve, "to_write", lambda d: None)
+    monkeypatch.setattr(resolve, "remade", lambda d: None)
+    assert alone.after("gideon", tmp_path, table=table) == (1, 10, 4) and alone.after("gideon", tmp_path, table=table) == (0, 0, 0)
+    (home / "Door.nif").write_bytes(b"made")            # taken in again
+    assert alone.after("gideon", tmp_path, table=table)[0] == 1 and cut == ["Door.nif"] * 2 and (home / "Wall.nif").read_bytes() == b"made"
+
+
 def test_a_flat_field_comes_to_two_triangles_with_its_picture_in_place():
     P, U, J = M.unwrap(*_slab())
     W, uv, K, part, bad = M.by_shape(P, U, J, np.zeros(len(J), int), .001)

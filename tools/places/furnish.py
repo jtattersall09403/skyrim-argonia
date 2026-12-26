@@ -661,12 +661,22 @@ def do_streets(a) -> int:
     strokes = [json.loads((d / "ops.json").read_text()) for d in sorted(ops_of(a.place).parent.iterdir()) if (d / "key").exists() and (d / "ops.json").exists()]
     from tools.places.look import verbs
     stands = {r["id"]: r for r in rows_of(ROOT / "newworld/places" / a.place / "spaces/exterior/refs.jsonl")}
+    from tools.places.placing import thrift
+    strokes = thrift.sown(a.place, strokes, stands, ops_of(a.place).parent / "thrift.json", print)           # a street is planted at Skyrim's cost, never cut to it later
     for part in saves_of([t for s in strokes if (t := still_to_do(s, stands))]):
         got = verbs.write_agent_save(a.place, part, a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
         print(f"written: {got['ops']} strokes, {got['save']}")
     if tool("tools.places", "draft", "bare", a.place, "--only", "goods,paving"):           # what was set down in the grass gets a trodden patch: no reed through a cask's lid
         return said("streets", "the ground under the goods was not bared: its reason is told above")
+    if rooted(a.place):
+        return said("streets", "what grows there was not read against the ground and the doors: its reason is told above")
     return said("streets", "cure the stock rules' breaks told above") if stocked(a) else 0
+
+
+def rooted(place: str) -> int:
+    """What grows outdoors read once more as the files stand, the spaces kept from an earlier run with them: each plant on the ground of
+    today (a shore laid back since lowers it), none on paving, none with its leaves in a door's way."""
+    return next((bad for how in ("--ground", "--doorways") if (bad := tool("tools.places.kit_plants", place, how))), 0)
 
 
 def do_view(a) -> int:

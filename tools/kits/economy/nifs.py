@@ -85,6 +85,19 @@ def write_solids(pairs: list[tuple[Path, Path]], jobs: int = 3) -> None:
     _run("solid", [_text(a) + _text(b) for a, b in pairs], jobs)
 
 
+def write_lean(models: list[tuple[Path, dict]], jobs: int = 3) -> None:
+    """Fewer faces put into shapes of models that stand (each changed in place, its collision, materials and markers with it):
+    (the model, {a shape's number: (P game units in the shape's own frame, UV, N, I, the corners' colours or None)})."""
+    out = []
+    for path, shapes in models:
+        b = [_text(path), struct.pack("<I", len(shapes))]
+        for at, (P, U, N, I, C) in shapes.items():
+            b.append(struct.pack("<IIII", at, len(P), len(I), C is not None) + b"".join(np.asarray(x).astype(t).tobytes() for x, t in
+                     ((P, "<f4"), (U, "<f4"), (N, "<f4"), (I, "<u2"), *([(C, "<f4")] if C is not None else []))))
+        out.append(b"".join(b))
+    _run("lean", out, jobs)
+
+
 def write_floors(models: list[tuple[Path, list]], material: int = 3741512247, jobs: int = 3) -> None:
     """Collision put into models that have none: (the model, its hulls), each hull (corners, planes) in metres, planes
     outward as (normal, -distance). Stone is Skyrim's own material number. In a street block's square a piece stands as its

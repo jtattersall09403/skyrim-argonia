@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T09:49:53Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T11:10:12Z",
+ "by": "the outdoor cost agent",
  "items": {
   "rooms": {
    "pct": 98,
@@ -101,10 +101,10 @@
    "since": "2026-12-25T22:36:25Z"
   },
   "dressing": {
-   "pct": 96,
-   "why": "98 of 102 streets and spaces at Skyrim's figure, trees bedded and creepers hung; heaviest view by view_cost: Gideon 2,795 draws (3,728 before), Thorn 2,563 (3,159), Tsonac 1,533 (2,213), Skyrim's heaviest walled city 2,890",
-   "at": "2026-12-26T08:30:34Z",
-   "since": "2026-12-26T08:30:34Z"
+   "pct": 93,
+   "why": "95 of 102 streets and spaces at Skyrim's figure (bare, 10:37Z); heaviest view 3,827,509 triangles, 2,850 draws, 333 textures against Skyrim's heaviest 920,295 / 2,890 / 364; with this branch's plant and model cuts 2,959,493 / 2,946 / 339, not yet on main; its street blocks are 1.5 M of it",
+   "at": "2026-12-26T11:10:12Z",
+   "since": "2026-12-26T11:10:12Z"
   }
  }
 }
