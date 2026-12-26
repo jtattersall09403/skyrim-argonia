@@ -1,0 +1,43 @@
+{
+ "defaults": {
+  "palette": "fen hamlet"
+ },
+ "spaces": [
+  {
+   "space": "the older shaft's mouth",
+   "zones": [
+    "OlderMouth"
+   ],
+   "why": "the first diggers went down here; what they left lies about it, and the marsh has come back up to the rock",
+   "sets": [
+    "traps and rope",
+    "empty casks"
+   ],
+   "growth": {
+    "climb": 0.5,
+    "foot": 1.0,
+    "trees": 6,
+    "bank": 14,
+    "why": "nobody has worked this mouth for years"
+   }
+  },
+  {
+   "space": "the hollow under the pans",
+   "zones": [
+    "Hollow"
+   ],
+   "why": "whoever waits here by night for a digger or a boat keeps out of the watch's sight",
+   "sets": [
+    "traps and rope",
+    "kept jars"
+   ],
+   "growth": {
+    "climb": 0,
+    "foot": 0.8,
+    "trees": 4,
+    "bank": 14,
+    "why": "it lies below the pans, wet, and is trodden only by the ones who hide in it"
+   }
+  }
+ ]
+}
