@@ -13,6 +13,18 @@
   "also": {
    "kit-export": "the kit's cured export (its pull request 14) taken in: no piece of the fort lets a person walk on air",
    "cold-read": "a cold read of every district at hand-over, by a reader given no brief, with no fault left open"
+  },
+  "done": {
+   "kit-export": {
+    "shows": "the kit's cured export 9e5e8b23 taken in: its walked check 0 faults over 8,713 points",
+    "by": "fort-thornmoth",
+    "at": "2026-12-26T06:56:47Z"
+   },
+   "cold-read": {
+    "shows": "a seeded sample (three rooms, three spaces), as the owner set it on 25 December, read cold by an inspector with no brief, its plain faults cured",
+    "by": "fort-thornmoth",
+    "at": "2026-12-26T06:56:47Z"
+   }
   }
  },
  "chat-1224-coldbrine-marshgate": {
@@ -31,6 +43,18 @@
   "also": {
    "reauthored": "both place records written anew",
    "briefed": "the kit's brief written from the new records"
+  },
+  "done": {
+   "reauthored": {
+    "shows": "36d2b555e6: both records, their designs, ties and main quest 7 written anew",
+    "by": "marshgate-coldbrine",
+    "at": "2026-12-26T06:56:47Z"
+   },
+   "briefed": {
+    "shows": "the kit repository, cities/coldbrine/BRIEF.md at 674dc897",
+    "by": "marshgate-coldbrine",
+    "at": "2026-12-26T06:56:47Z"
+   }
   }
  },
  "chat-1224-sparse-interiors": {
@@ -38,9 +62,7 @@
   "items": [
    "furnishing"
   ],
-  "also": {
-   "measured": "every furnished room of every place read by the density table (tools/places/placing/density.py) on the copy that is on main, Marshgate Watch and Coldbrine among them, none under Skyrim's of its kind"
-  }
+  "also": {}
  },
  "i131-62": {
   "places": [
@@ -70,5 +92,36 @@
    "main"
   ],
   "also": {}
+ },
+ "chat-1224-whose-room": {
+  "places": "all",
+  "items": [],
+  "checks": [
+   "whose"
+  ],
+  "also": {}
+ },
+ "i131-interiors-serve-the-player": {
+  "places": [
+   "gideon",
+   "tsonac",
+   "thorn"
+  ],
+  "items": [],
+  "checks": [
+   "serves"
+  ],
+  "also": {}
+ },
+ "i131-54": {
+  "places": "all",
+  "items": [
+   "outside",
+   "rooms",
+   "main"
+  ],
+  "also": {
+   "told-apart": "each kit-built place measured against its own outline as it was built (python3 -m tools.newworld.place_designs built): none more like another place than its own design"
+  }
  }
 }

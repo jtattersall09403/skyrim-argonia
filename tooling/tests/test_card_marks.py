@@ -350,3 +350,28 @@ def test_an_ask_met_by_places_at_their_bar_is_marked_by_the_landing_that_brings_
     P.state_card("ask:both", "read", "read.md, no fault left", "me", 0.0, tmp_path)
     assert CM.at_the_bar(tmp_path, "now") == ["ask:both"] and CM.at_the_bar(tmp_path, "now") == []   # once
     assert "no fault left (me)" in (tmp_path / "docs" / "work-status.jsonl").read_text()
+    say("b", {"pct": 80})
+    assert CM.at_the_bar(tmp_path, "later") == ["ask:both (open again)", "ask:rooms (open again)"] and CM.at_the_bar(tmp_path, "later") == []
+    last = json.loads((tmp_path / "docs" / "work-status.jsonl").read_text().splitlines()[-1])
+    assert last["state"] == "open" and "b rooms 80 of 90" in last["evidence"]
+    say("b", {"pct": 90})
+    assert CM.at_the_bar(tmp_path, "later") == ["ask:both", "ask:rooms"]
+
+
+def test_a_card_judged_by_a_check_waits_for_every_place_the_check_can_judge(tmp_path, monkeypatch):
+    sys.path.insert(0, str(CM.ROOT / "tooling"))
+    import place_progress as P
+    monkeypatch.setattr(P, "STATE", tmp_path / "state")
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [f"{card}:landed"])
+    found = {"a": [], "b": None}
+    monkeypatch.setattr(P, "_breaks", lambda check, place, root: found[place])
+    (tmp_path / "docs" / "place-progress").mkdir(parents=True)
+    (tmp_path / "docs" / "work-status.jsonl").write_text('{"item": "ask:hand:landed", "state": "done"}\n')
+    (tmp_path / "docs" / "place-progress" / "places.json").write_text('[{"id": "a", "name": "A", "owner": [], "kit": []}, {"id": "b", "name": "B", "owner": [], "kit": []}]')
+    (tmp_path / "docs" / "place-cards.json").write_text('{"whose": {"places": "all", "items": [], "checks": ["whose"], "also": {}},'
+                                                       ' "hand": {"places": ["a"], "items": [], "checks": ["whose"], "also": {"read": "a cold read"}}}')
+    assert CM.at_the_bar(tmp_path, "now") == []                              # b has no rooms to judge: not known; a hand's mark stands
+    found["b"] = ["room 3 shows nothing of its owner"]
+    assert "b whose: 1, room 3" in P.cards(tmp_path)["whose"][1][0]
+    found["b"] = []
+    assert CM.at_the_bar(tmp_path, "now") == ["ask:whose"]

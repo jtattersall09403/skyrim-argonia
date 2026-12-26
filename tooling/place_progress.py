@@ -785,10 +785,28 @@ def set_items(place: str, words: list[str], by: str, src: str, now: float, root:
     return d
 
 
-def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, list[str]]]:
-    """{ask: (what shows it met, what it still lacks)} for the cards of docs/place-cards.json ({ask: {places, items, also,
-    done}}), from this copy's own figures and files alone: each named item of each place at its bar, or one the place does not
-    have, and each thing the ask's words ask for beyond the figures (`also`) stated done with what shows it (state_card)."""
+def _breaks(check: str, place: str, root: Path) -> list[str] | None:
+    """What a check of a place's rooms (CHECKS) finds against it in this copy; None where the place has no programme of rooms.
+    `serves`: every room gives the player something. `whose`: a room shows the people or faction it belongs to."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools.places import serves, whose
+    P = serves.load(place, root / "newworld" / "places")
+    if P["rows"] is None:
+        return None
+    if check == "whose":
+        return [*whose.faults(P["rows"], P["refs"], P.get("runner") or {}), *(f"{r['room']} is still owed what shows its owner" for r in P["rows"] if r.get("whose_owed"))]
+    return [*serves.faults(place, root / "newworld" / "places"), *serves.owed(P)]
+
+
+CHECKS = ("serves", "whose")
+
+
+def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, list[str], list[str]]]:
+    """{ask: (what shows it met, what it still lacks, which of that is measured)} for the cards of docs/place-cards.json ({ask:
+    {places, items, checks, also, done}}), from this copy's own figures and files alone: each named item of each place at its
+    bar, or one the place does not have; each named check (CHECKS) with nothing found; and each thing the ask's words ask for
+    beyond both (`also`) stated done with what shows it (state_card). `places` is a list, or "all": every place worked on."""
     f, out = root / "docs" / "place-cards.json", {}
     known = {p["id"]: p for p in places(root)}
     for ask, c in (json.loads(f.read_text()) if f.exists() else {}).items():
@@ -798,10 +816,19 @@ def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, 
             its = plain(items_of(stated(pid, [root]), {}, {"main": on, "machine": {"pct": None}}, False, rooms_at_fault(pid, root, state)))
             lacks += [f"{pid} {k} {'not known' if its[k] is None else its[k]} of {BAR[k]}" for k in c["items"]
                       if its[k] != "none" and (its[k] is None or its[k] < BAR[k])]
-            said.append(f"{pid} " + " ".join(f"{k} {its[k]}" for k in c["items"]))
-        done = c.get("done") or {}
+            if c["items"]:
+                said.append(f"{pid} " + " ".join(f"{k} {its[k]}" for k in c["items"]))
+            for k in c.get("checks") or []:
+                if k not in CHECKS:
+                    raise ValueError(f"docs/place-cards.json: {ask}: no check {k!r}")
+                bad = _breaks(k, pid, root)
+                if bad is None:       # what nobody can judge is not known, never met
+                    bad = ["no programme of its rooms (newworld/sources/programmes)"]
+                lacks += [f"{pid} {k}: {len(bad)}, {bad[0]}"] if bad else []
+                said += [f"{pid} {k} 0"] if bad == [] else []
+        measured, done = list(lacks), c.get("done") or {}
         lacks += [f"{k}: {what}" for k, what in c["also"].items() if k not in done]
-        out[ask] = ("; ".join(said + [f"{k}: {done[k]['shows']} ({done[k]['by']})" for k in c["also"] if k in done]), lacks)
+        out[ask] = ("; ".join(said + [f"{k}: {done[k]['shows']} ({done[k]['by']})" for k in c["also"] if k in done]), lacks, measured)
     return out
 
 
@@ -845,7 +872,7 @@ def main(argv=None) -> int:
         print("docs/place-cards.json written; commit it with your work: the landing marks the card once nothing is lacking")
         return 0
     if a.verb == "cards":
-        for ask, (said, lacks) in cards().items():
+        for ask, (said, lacks, _measured) in cards().items():
             print(f"ask:{ask}: " + (f"lacks {'; '.join(lacks)}" if lacks else f"met: {said}"))
         return 0
     if a.verb == "flat":

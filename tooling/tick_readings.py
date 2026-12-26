@@ -448,11 +448,14 @@ def duty_places() -> tuple[list[str], list[str], list[str]]:
     rc, got = run([PY, "tooling/place_progress.py", "collect", "--board", "--out", str(out)])
     if rc:
         raise RuntimeError(got[-300:])
+    rc, cards = run([PY, "tooling/card_marks.py", "bar"])      # docs/work-status.jsonl is among the tick's rows to commit
+    if rc:
+        raise RuntimeError(cards[-300:])
     rc, still = run([PY, "tooling/place_progress.py", "flat"])
     if rc:
         raise RuntimeError(still[-300:])
     owed = [ln for ln in still.splitlines() if ln.startswith(("place ", "unstated: ", "first update: GO")) and not UPDATE_ONLY.search(ln)]
-    return [*got.splitlines(), *(ln for ln in still.splitlines() if ln.startswith("first update: not")), f"send {out / 'place-progress.json'} to the work page (the lead)",
+    return [*got.splitlines(), *cards.splitlines(), *(ln for ln in still.splitlines() if ln.startswith("first update: not")), f"send {out / 'place-progress.json'} to the work page (the lead)",
             *([] if owed else [still])], owed, []
 
 

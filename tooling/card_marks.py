@@ -16,11 +16,13 @@ marked fixed the moment its fix is on main. Only the cards named are marked: nev
 as its lane) and names neither `Cures:` nor `Open:` for each that is still unfixed.
 
 An ask that is met by places reaching their bar needs no name: docs/place-cards.json says which places and items,
-and the landing that brings them there marks it with their figures (at_the_bar).
+the landing that brings them there, or the next tick, marks it with their figures, and one of them falling opens it
+again (at_the_bar).
 
 A `Cards:` line only says `none - <why>`: a card on one is marked being worked on, never fixed, and land says so.
 
     card_marks.py check BASE     the lane check's rule; exit 1 with one line a card to name
+    card_marks.py bar            the tick: the cards of docs/place-cards.json marked by their places' figures, or opened again
     card_marks.py mark BASE      land.sh: write the marks of every `Cures:` line in BASE..HEAD; prints what it marked
 """
 from __future__ import annotations
@@ -406,25 +408,28 @@ def _fix_steps(card: str, cwd: Path) -> list[str]:
 
 
 def at_the_bar(cwd: Path, now: str) -> list[str]:
-    """The asks that are met by places reaching their bar (docs/place-cards.json), their fix step marked with the
-    figures as this landing puts them on main: no lane has to name them."""
+    """The asks that are met by places reaching their bar (docs/place-cards.json): the landed step of each marked done with
+    the figures as they stand on main, and opened again when one of its places has fallen under since. Each landing does it,
+    and each tick (`card_marks.py bar`), for a figure or a check moves with no landing that knows the card."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import place_progress
-    got = []
     try:
-        met = {f"ask:{a}": said for a, (said, lacks) in place_progress.cards(cwd).items() if not lacks}
-    except (OSError, ValueError, KeyError) as e:
+        all_ = place_progress.cards(cwd)
+    except (OSError, ValueError, KeyError, ImportError) as e:
         print(f"card marks: NOT MARKED the cards met by place figures: {type(e).__name__}: {e}", file=sys.stderr)
         return []
-    for card, said in met.items():
-        last = {}
-        for r in _status(cwd):
-            last[r["item"]] = r.get("state")
-        steps = [s for s in _fix_steps(card, cwd) if last.get(s) != "done"]
+    got, last = [], {r["item"]: r.get("state") for r in _status(cwd)}
+    for ask, (said, lacks, measured) in all_.items():
+        steps = _fix_steps(f"ask:{ask}", cwd)
+        if not lacks:
+            rows = [{"item": s, "state": "done", "evidence": f"the places' figures on main: {said}", "at": now} for s in steps if last.get(s) != "done"]
+        elif measured:
+            rows = [{"item": s, "state": "open", "evidence": f"under its bar on main again: {'; '.join(measured)}", "at": now} for s in steps if last.get(s) == "done"]
+        else:
+            rows = []        # its figures stand; a thing nobody has stated opens nothing a hand marked done
         with (cwd / "docs" / "work-status.jsonl").open("a") as h:
-            for s in steps:
-                h.write(json.dumps({"item": s, "state": "done", "evidence": f"the places' figures on main: {said}", "at": now}) + "\n")
-        got += [card] if steps else []
+            h.writelines(json.dumps(r) + "\n" for r in rows)
+        got += [f"ask:{ask}" + (" (open again)" if lacks else "")] if rows else []
     return got
 
 
@@ -558,6 +563,10 @@ def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) == 2 and argv[0] == "msg":   # the commit-msg hook (tooling/guards/install_hooks.sh)
         return main_hook(argv[1:])
+    if argv == ["bar"]:
+        got = at_the_bar(ROOT, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        print(f"card marks: by their places' figures: {', '.join(got) or 'none moved'}")
+        return 0
     if len(argv) != 2 or argv[0] not in ("check", "mark"):
         print(__doc__)
         return 2
