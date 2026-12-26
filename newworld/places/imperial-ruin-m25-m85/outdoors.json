@@ -1,0 +1,174 @@
+{
+ "defaults": {
+  "palette": "imperial street",
+  "fronts": false,
+  "growth": {
+   "climb": 0.5,
+   "foot": 0.9,
+   "trees": 1.0,
+   "why": "a marsh castle's damp seeds every joint, and nobody has weeded here for years"
+  },
+  "goods": {
+   "casks": 2,
+   "cargo": 2,
+   "empty crates": 1
+  }
+ },
+ "spaces": [
+  {
+   "space": "pier landing",
+   "zones": [],
+   "why": "the smugglers land their cargo here by night and carry it up",
+   "sets": [
+    "traps and rope",
+    "cargo",
+    "casks",
+    "net mending",
+    "hand cart"
+   ],
+   "outlines_kit": [
+    [
+     [
+      119.9,
+      -172.9
+     ],
+     [
+      99.4,
+      -172.85
+     ],
+     [
+      99.4,
+      -170.35
+     ],
+     [
+      119.9,
+      -170.2
+     ],
+     [
+      122.6,
+      -170.2
+     ],
+     [
+      122.6,
+      -172.9
+     ]
+    ]
+   ],
+   "level": 1.14
+  },
+  {
+   "space": "terrace fire",
+   "zones": [],
+   "why": "the band's own fire, out of sight of the channel: they eat, wait and count what came in",
+   "sets": [
+    "wood store",
+    "drinkers' bench",
+    "rain cask",
+    "kept jars"
+   ],
+   "outlines_kit": [
+    [
+     [
+      138.2,
+      -178.0
+     ],
+     [
+      136.6,
+      -173.6
+     ],
+     [
+      136.6,
+      -169.4
+     ],
+     [
+      139.4,
+      -169.4
+     ],
+     [
+      147.2,
+      -170.4
+     ],
+     [
+      147.2,
+      -176.2
+     ],
+     [
+      140.6,
+      -178.0
+     ]
+    ]
+   ],
+   "level": 7.02
+  },
+  {
+   "space": "lantern top",
+   "zones": [],
+   "why": "the leader watches the delta from here and needs little",
+   "sets": [
+    "jars in the shade"
+   ],
+   "goods": {
+    "casks": 1
+   },
+   "outlines_kit": [
+    [
+     [
+      135.9,
+      -171.2
+     ],
+     [
+      135.9,
+      -168.7
+     ],
+     [
+      140.6,
+      -168.7
+     ],
+     [
+      140.6,
+      -171.2
+     ]
+    ]
+   ],
+   "level": 14.38
+  },
+  {
+   "space": "hatch foot",
+   "zones": [],
+   "why": "the hatch is hidden behind things nobody would steal",
+   "sets": [
+    "empty crates",
+    "empty casks"
+   ],
+   "outlines_kit": [
+    [
+     [
+      160.9,
+      -173.4
+     ],
+     [
+      157.0,
+      -172.1
+     ],
+     [
+      157.0,
+      -170.9
+     ],
+     [
+      160.0,
+      -170.9
+     ],
+     [
+      163.7,
+      -172.45
+     ],
+     [
+      163.7,
+      -173.4
+     ]
+    ]
+   ],
+   "level": 5.12
+  }
+ ]
+}
