@@ -15,6 +15,13 @@ from tools.places.look import geom
 _TRIS: dict[str, np.ndarray | None] = {}
 
 
+def let_go(most: float = 0.0) -> None:
+    """The models read so far let go of where they hold more than `most` bytes: a city's rooms held 1.7 GB of them to
+    the end of its draft check, and a model asked for again is read again in milliseconds."""
+    if sum(t.nbytes for t in _TRIS.values() if t is not None) > most:
+        _TRIS.clear()
+
+
 def model_tris(model: str | None, wood: bool = False) -> np.ndarray | None:
     """The model's triangles in its own frame (n, 3, 3), read from the studio's converted model; None for a model the
     converter could not read (its stand-in box). A shape that moves on its own (node extras `moves`: a rock's circling

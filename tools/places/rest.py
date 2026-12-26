@@ -75,7 +75,15 @@ SMALL = 120.0       # a thing laid by hand: its middle extent under this (a burn
 UNDER = 4.0         # a laid thing has a surface facing up within this under its lowest points; a hung one has none
 
 
-def laid(T: np.ndarray, own: str, posed: dict) -> bool:
+SLACK = 0.01      # units: what a cull by bounds leaves on, over the rounding of the test it stands before
+
+
+def bounds_of(posed: dict) -> dict:
+    """{piece: the (lowest, highest) corner of each of its shapes}, read once a space: `laid` asks it for every thing in it."""
+    return {k: [(S.min((0, 1)), S.max((0, 1))) for S in shapes] for k, shapes in posed.items()}
+
+
+def laid(T: np.ndarray, own: str, posed: dict, bounds: dict | None = None) -> bool:
     """Whether a thing lies on a surface (a table, a shelf, a floor): small, with an upward face of another piece
     straight under its lowest points within UNDER. A thing hung on a wall, a rack or a hook has none and is not judged."""
     P = T.reshape(-1, 3)
@@ -85,13 +93,16 @@ def laid(T: np.ndarray, own: str, posed: dict) -> bool:
     z0 = float(lo[2])
     feet = P[P[:, 2] <= z0 + CONTACT]
     d = np.array([0.0, 0.0, -1.0])
+    bounds = bounds_of(posed) if bounds is None else bounds
     for oid, shapes in posed.items():
         if oid == own:
             continue
-        for S in shapes:
-            Q = S.reshape(-1, 3)
-            if Q[:, 0].max() < lo[0] or Q[:, 0].min() > hi[0] or Q[:, 1].max() < lo[1] or Q[:, 1].min() > hi[1] \
-                    or Q[:, 2].min() > z0 + 1 or Q[:, 2].max() < z0 - UNDER - 1:
+        for S, (a, b) in zip(shapes, bounds[oid]):
+            if b[0] < lo[0] or a[0] > hi[0] or b[1] < lo[1] or a[1] > hi[1] or a[2] > z0 + 1 or b[2] < z0 - UNDER - 1:
+                continue
+            # the faces over or under the thing alone: a straight ray down from it meets no other
+            S = S[((S[:, :, :2].min(1) <= hi[:2] + SLACK) & (S[:, :, :2].max(1) >= lo[:2] - SLACK)).all(1)]
+            if not len(S):
                 continue
             e1, e2 = S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]
             up = np.cross(e1, e2)[:, 2] > 0
@@ -180,11 +191,12 @@ def faults(place: str, space: str | None = None) -> list[str]:
         sc = Scene(place, None) if sp == "exterior" else Scene(place, None, space=sp)
         posed = {p["id"]: [t for _, t in surfaces._shapes(p, sc.bases)] for p in sc.pieces
                  if p.get("model") and p.get("m") and p.get("kind") not in ("light", "actor")}
+        bounds = bounds_of(posed)
         for p in sc.pieces:
             if p["id"] not in rows or not posed.get(p["id"]) or rows[p["id"]]["base"] in hung:     # `placing hangs` judges what hangs
                 continue
             T = np.concatenate(posed[p["id"]])
-            if not laid(T, p["id"], posed):
+            if not laid(T, p["id"], posed, bounds):
                 continue
             why = judge(T, p.get("edid") or "")
             if why:

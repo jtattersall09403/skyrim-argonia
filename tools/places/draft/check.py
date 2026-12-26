@@ -820,6 +820,7 @@ def _doors_read(C, _outdoors, _plants):
             return doors.place_faults(C.place_id, C.places, C.bundles)
     finally:
         doors.release()      # the door check's held meshes and placements, ~1 GB at Helstrom, not read again
+        _let_go()
 
 
 @rule("doors", takes=("doors read", "arrivals read"), live=True)      # it asks git what this change moved; no input made
@@ -854,17 +855,28 @@ def _scales(C):
     return scales.ratchet(scales.place_faults(C.place_id, C.places, C.bundles), C.pdir)
 
 
+def _let_go() -> None:
+    """The meshes a rule read let go of when it ends: none of them is needed to read the next."""
+    from tools.places import surfaces
+    from tools.places.look import outline
+    outline.let_go()
+    surfaces._glb.cache_clear()
+
+
 @rule("fires")
 def _fires(C):
     """15. Every fire as the camp fire recipe lays it: a hearth under its flame, never on bare planks nor in the air, its
     pot and spit over it (tools/places/draft/fires.py)."""
     from tools.places.draft import fires
+    from tools.places.look import outline
     fired = fires.faults(C.refs, C.bases, C.ground)
     for room, rrefs in C.built.items():   # what cooks and smiths in each room
         if room != "exterior":
             sj = C.pdir / "spaces" / room / "space.json"
             fired += fires.faults(rrefs, C.all_bases, None, room=room,
                                   on_ship=fires.aboard(json.loads(sj.read_text()) if sj.exists() else None))
+            outline.let_go(most=5e8)
+    _let_go()
     return fires.ratchet(fired, C.pdir)
 
 
@@ -947,7 +959,10 @@ def _signs_fixed(C):
 def _rest(C):
     """15c. Every loose thing we lay rests as its shape rests (a fish on its side, a jar on its base), from its mesh."""
     from tools.places import rest
-    return rest.place_faults(C.place_id, C.places)
+    try:
+        return rest.place_faults(C.place_id, C.places)
+    finally:
+        _let_go()
 
 
 @rule("riders")

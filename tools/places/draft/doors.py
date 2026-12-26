@@ -2578,10 +2578,12 @@ def _room_arrivals(sp: str, rows: list[dict], built: list[dict], leaves: list[di
                 out.append(f"door {r['id']} (to {sp}): its arrival stands {step:.0f} from the room's door (Skyrim's "
                            f"stand {STEP_OUT[0]:.0f} to {STEP_OUT[1]:.0f} from it): set it a step in from that door")
         for h in (100.0,):
+            c = at + np.array([0.0, 0.0, h])       # the faces a body's width round the chest: no short ray meets another
+            by = near[((near.min(1) <= c + [BODY + 1, BODY + 1, 1]) & (near.max(1) >= c - [BODY + 1, BODY + 1, 1])).all(1)]
             for a in range(0, 360, 45):
                 d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a)), 0.0])
-                if surfaces._hits(at + np.array([0.0, 0.0, h]), d, near, BODY) or \
-                        surfaces._hits(at + np.array([0.0, 0.0, h]) + d * BODY, -d, near, BODY):
+                if surfaces._hits(at + np.array([0.0, 0.0, h]), d, by, BODY) or \
+                        surfaces._hits(at + np.array([0.0, 0.0, h]) + d * BODY, -d, by, BODY):
                     out.append(f"door {r['id']} (to {sp}): its arrival {at[0]:.0f},{at[1]:.0f} has a wall within "
                                f"{BODY:.0f} at {h:.0f} high (heading {a}): the player is wedged; set it a step into "
                                f"the room on open floor")

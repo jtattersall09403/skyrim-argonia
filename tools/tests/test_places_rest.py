@@ -42,3 +42,22 @@ def test_a_practice_dummy_stands_as_it_is_used():
     """Its post is planted in the floor: the cross-piece's weight is off the post's foot, and it is no fault."""
     post = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 0, 100], [40, 0, 100], [40, 9, 120]], [[0, 0, 0], [0, 0, 100], [1, 0, 100]]], float)
     assert rest.judge(post, "SomeThing") and rest.judge(post, "PracticeDummy01") is None
+
+
+def test_a_thing_is_laid_only_on_a_face_straight_under_it():
+    """The faces are culled by bounds before the rays (a city's rooms took a third of its draft check, 2026-12-26): a table under
+    a thing counts at its very edge, one beside it, one facing down and one too far below do not."""
+    import numpy as np
+
+    from tools.places import rest
+    box = np.array([[x, y, z] for z in (10.0, 14.0) for x, y in ((0, 0), (4, 0), (4, 4), (0, 4))])
+    thing = box[[[0, 1, 2], [0, 2, 3], [4, 5, 6], [4, 6, 7]]]
+
+    def top(x0, x1, z, up=True):
+        q = np.array([[x0, -5.0, z], [x1, -5.0, z], [x1, 9.0, z], [x0, 9.0, z]])
+        return q[[[0, 1, 2], [0, 2, 3]] if up else [[0, 2, 1], [0, 3, 2]]]
+    for table, on in ((top(-5, 9, 9.5), True), (top(-50, 0.0, 9.5), True), (top(4.5, 9, 9.5), False), (top(-5, 9, 9.5, up=False), False),
+                      (top(-5, 9, 9.5 - rest.UNDER - 5), False)):
+        posed = {"thing": [thing], "table": [table]}
+        assert rest.laid(thing, "thing", posed) is on
+        assert rest.laid(thing, "thing", posed, rest.bounds_of(posed)) is on
