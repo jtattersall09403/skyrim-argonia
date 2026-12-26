@@ -1057,7 +1057,7 @@ def copy_showcase(out: Path, films: Path | None = None) -> dict | None:
     dst.mkdir(parents=True)
     head = [man["download_head"]] if man.get("download_head") else []
     for f in [man["init"], *man["parts"], *head]:
-        shutil.copy2(src / f, dst / f)
+        _laid(src / f, dst / f)
     return {**man, "init": f"showcase/{man['init']}", "parts": [f"showcase/{q}" for q in man["parts"]],
             **({"download_head": f"showcase/{head[0]}"} if head else {})}
 
@@ -1785,10 +1785,19 @@ def whole(p: Path) -> bool:
         return False
 
 
+def _laid(src: Path, dst: Path) -> None:
+    """A film beside the page as a second name of the same file: a copy was 205 MB at every build of the page."""
+    import shutil
+    dst.unlink(missing_ok=True)
+    try:
+        os.link(src, dst)
+    except OSError:      # another disk
+        shutil.copy2(src, dst)
+
+
 def copy_latest(out: Path, films: Path | None = None, say=print) -> dict[str, dict]:
     """Each subject's (place's or quest's) latest film copied to out/<key>.mp4, only once it reads whole; a film that does not keeps the
     copy already there (said). {place: {file, made, secs, shots, mib, sound}}, file relative to out."""
-    import shutil
     films = films or FILMS
     got = {}
     for place, e in sorted(load_index(films / "index.json").items()):
@@ -1796,8 +1805,8 @@ def copy_latest(out: Path, films: Path | None = None, say=print) -> dict[str, di
         if src.exists() and whole(src):
             out.mkdir(parents=True, exist_ok=True)
             tmp = dst.with_suffix(".part")
-            shutil.copy2(src, tmp)
-            tmp.replace(dst)
+            _laid(src, tmp)
+            os.replace(tmp, dst) if not (dst.exists() and dst.samefile(tmp)) else tmp.unlink()
         elif dst.exists():
             say(f"walkfilm: {src} does not read whole; the page keeps its last copy of {place}'s film")
         else:

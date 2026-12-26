@@ -176,6 +176,7 @@ def unsent(items, root=ROOT):
 def build(out, root=ROOT, all_=False):
     items = collect(root)[:PAGE_MOST]  # newest first; the page's host takes at most 512 files a version
     os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, ".page-build"), "w").close()      # the tidy takes the folder once it is sent (tidy.py page_builds)
     seen_path = os.path.join(root, SEEN)
     seen = set() if all_ else published(root)
     rows = []

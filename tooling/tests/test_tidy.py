@@ -979,6 +979,9 @@ def test_a_kit_checkout_goes_only_idle_on_origin_and_holding_nothing_else(repo, 
     assert (at / "done").exists()          # a dry run
     tidy.kit_checkouts(repo, False, print)
     assert sorted(p.name for p in at.iterdir()) == ["ahead", "built", "edited", "used"]
+    monkeypatch.setattr(tidy, "idle_hours", lambda wt, enough=0: 25)      # its export, idle a day, is made again on need
+    tidy.kit_checkouts(repo, False, print)
+    assert sorted(p.name for p in at.iterdir()) == ["ahead", "edited", "used"]
 
 
 def test_converted_models_go_longest_unused_first_and_only_as_many_as_needed(tmp_path):
@@ -1091,3 +1094,47 @@ def test_a_clean_worktree_on_mains_own_commit_is_judged_without_a_merge(repo, mo
     write(wt / "new.py", "x = 1\n")
     with pytest.raises(AssertionError, match="merged"):
         tidy.unlanded(repo, wt)
+
+
+def _at(f, hours, size=10):
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(b"x" * size)
+    os.utime(f, (time.time() - hours * 3600,) * 2)
+    return f
+
+
+def test_an_earlier_table_goes_two_hours_after_its_last_use_and_the_newest_never(tmp_path):
+    for n, h in (("catalogue.a.table", 9), ("catalogue.b.table", 5), ("catalogue.c.table", 1), ("Skyrim - Misc.d.table", 90)):
+        _at(tmp_path / n, h)
+    assert sorted(f.name for f, _ in tidy.old_tables(tmp_path, time.time())) == ["catalogue.a.table", "catalogue.b.table"]
+
+
+def test_a_row_of_the_draft_check_keeps_its_newest_two_results_and_as_many_as_fit(tmp_path):
+    for k in range(5):
+        _at(tmp_path / f"build-navmesh/city/{k}.json", k, 2**20)
+        _at(tmp_path / f"lane-ways/camp/{k}.json", k)
+    assert sorted(f.name for f, _ in tidy.kept_results(tmp_path, mb=3)) == ["3.json", "4.json"]
+    assert sorted(f.name for f, _ in tidy.kept_results(tmp_path, mb=1)) == ["2.json", "3.json", "4.json"]
+
+
+def test_a_page_built_to_be_sent_goes_two_hours_later(tmp_path):
+    pad = tmp_path / f"claude-{os.getuid()}/s/1/scratchpad"
+    for n, h in (("old", 3), ("new", 1)):
+        _at(pad / n / tidy.PAGE_BUILD, h)
+        os.utime(pad / n, (time.time() - h * 3600,) * 2)
+    _at(pad / "work/file", 30)
+    assert [p.name for p, _ in tidy.page_builds(time.time(), tmp=tmp_path)] == ["old"]
+
+
+def test_a_built_roads_working_models_and_a_taken_kit_export_go_after_a_day(tmp_path):
+    for r, h in (("108", 30), ("27", 2)):
+        for n in ("done.json", "site.ok", "export.ok", "site/atlas/a.bin", "ProjectDraft/refs/c.jsonl"):
+            _at(tmp_path / r / n, h)
+        for d in ("site/atlas", "site"):
+            os.utime(tmp_path / r / d, (time.time() - h * 3600,) * 2)
+    _at(tmp_path / "9/site/a", 30)                   # never built through
+    assert [p.relative_to(tmp_path).as_posix() for p, _ in tidy.road_sites(tmp_path, time.time())] == ["108/site.ok", "108/export.ok", "108/site"]
+    for n, h in (("a/work/a", 40), ("b/work/b", 3)):
+        _at(tmp_path / "lanes" / n / "export.done", 40)
+        _at(tmp_path / "lanes" / n / "draft/m.nif", h)
+    assert [p.name for p, _ in tidy.kit_exports(tmp_path / "lanes", time.time())] == ["a"]

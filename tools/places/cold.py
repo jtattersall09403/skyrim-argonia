@@ -22,7 +22,8 @@ from pathlib import Path
 ROOT = Path(os.environ.get("PLACES_COLD") or Path.home() / ".argonia/cache/cold")
 HEAD = struct.Struct("<8sQQ")       # magic, rows, where the rows' own bytes begin
 MAGIC = b"coldmap1"
-OLD = 2 * 86400                     # s: a table made anew leaves its earlier files this long
+OLD = 2 * 3600                      # s: a table made anew takes away its earlier files no run opened for this long. Every lane's own
+                                    # bases make a catalogue of its own, 34 MB: 62 in a day (25 December 2026)
 _on = False
 
 
@@ -140,7 +141,9 @@ def opened(name: str, made_from, make: Callable[[], dict]):
         return make()
     f = ROOT / f"{name}.{hashlib.sha1(repr(made_from).encode()).hexdigest()[:20]}.table"
     try:
-        return Cold(f)
+        got = Cold(f)
+        os.utime(f)                    # its last use
+        return got
     except (OSError, ValueError):
         pass
     rows = make()

@@ -25,7 +25,7 @@ version as `base_version` and mode patch; a conflict means read the version agai
   `board.json` and `place-progress.json` and prints where their file list is; slug 6e2b67f7-82be-4394-b96e-06113fae2e48.
 - Pages (`pages-`: the Atlas, the story explorer): the skill [owner-pages](../.claude/skills/owner-pages/SKILL.md), Publish.
 
-A page is sent from the session's scratchpad, so each is built into it, as above. Where a file is refused all the same, hand
+A page is sent from the session's scratchpad, so each is built into it, as above, and its folder is deleted as soon as it is sent. Where a file is refused all the same, hand
 the line to the lead with the exact file list.
 
 ## 3. Commit the tick's rows

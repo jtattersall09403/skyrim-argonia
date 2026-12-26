@@ -1706,7 +1706,7 @@ def page_total(out: Path) -> str:
 
 def batches(out: Path, limit: float = BATCH_MIB) -> list[list[dict]]:
     """The page's files split into publish calls under the size limit: index.html first, then films, then stills."""
-    files = sorted((p for p in out.rglob("*") if p.is_file() and not p.name.startswith("pp-")
+    files = sorted((p for p in out.rglob("*") if p.is_file() and not p.name.startswith(("pp-", "."))
                     and not p.name.endswith(".tmp")),
                    key=lambda p: (p.name != "index.html", p.suffix != ".mp4", p.as_posix()))
     out_b, cur, size = [], [], 0.0
@@ -1747,6 +1747,12 @@ def write_board(out: Path, data: dict) -> Path:
     return out / "board.json"
 
 
+def page_build(out: Path) -> None:
+    """The folder a page is built into, marked so the tidy takes it once it is sent (tooling/tidy.py page_builds)."""
+    out.mkdir(parents=True, exist_ok=True)
+    (out / ".page-build").touch()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="folder for index.html")
@@ -1779,6 +1785,7 @@ def main(argv=None) -> int:
     if a.board_only:
         if not a.out:
             ap.error("--board-only needs --out")
+        page_build(Path(a.out).expanduser())
         write_places(Path(a.out).expanduser())
         out = write_board(Path(a.out).expanduser(), state(now))
         print(f"wrote {out}; send it alone: mcp__claude-artifacts__publish_files slug={SLUG} mode=patch, the files in "
@@ -1810,7 +1817,7 @@ def main(argv=None) -> int:
             f.write(json.dumps(history_row(d)) + "\n")
     if a.out:
         out = Path(a.out).expanduser()
-        out.mkdir(parents=True, exist_ok=True)
+        page_build(out)
         d["stills"] = place_stills(out / "stills")
         d["films"] = walk_films(out / "film")
         d["showcase"] = showcase_film(out / "film")

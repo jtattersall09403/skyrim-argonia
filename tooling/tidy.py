@@ -992,6 +992,62 @@ def superseded(cache: Path, now: float, hours: float, what: str) -> list[tuple[P
             if now - _last_use(f) > hours * 3600]
 
 
+ROW_MB = 40.0    # what one row of the draft check may keep of its earlier results: the newest two always, then the newest within this
+
+
+def kept_results(root: Path, mb: float = ROW_MB) -> list[tuple[Path, str]]:
+    """The draft check's kept results of one row past ROW_MB, the oldest first. Sixteen a row is little for most and 175 MB for
+    a city's walking mesh; a result taken away is made again only by a lane still at those inputs."""
+    out = []
+    for r, _, fs in _ticking(os.walk(root)) if root.is_dir() else ():
+        held = 0
+        files = sorted(((f.stat().st_mtime, f.stat().st_size, f) for f in (Path(r) / n for n in fs if n.endswith(".json"))), reverse=True)
+        for n, (_, size, f) in enumerate(files):
+            held += size
+            if n >= 2 and held > mb * 2**20:
+                out.append((f, "an earlier kept result of a draft check row (made again on need)"))
+    return out
+
+
+def old_tables(cache: Path, now: float, hours: float = 2) -> list[tuple[Path, str]]:
+    """Of the tables read from disk (tools/places/cold.py, `<name>.<key>.table`), each that no run opened for `hours` and that
+    has a newer one of its name."""
+    by: dict[str, list[Path]] = {}
+    for f in cache.glob("*.table") if cache.is_dir() else ():
+        by.setdefault(f.name.rsplit(".", 2)[0], []).append(f)
+    return [(f, "an earlier table of the place tools (made again on need)") for v in by.values()
+            for f in sorted(v, key=lambda f: f.stat().st_mtime)[:-1] if now - f.stat().st_mtime > hours * 3600]
+
+
+PAGE_BUILD = ".page-build"    # projection.py and gallery.py leave it in the folder they build a page into
+
+
+def page_builds(now: float, hours: float = 2, tmp: Path | None = None) -> list[tuple[Path, str]]:
+    """A page built into a session's scratchpad to be sent, untouched for `hours`: it was sent, and is built again in seconds."""
+    tmp = tmp or Path(tempfile.gettempdir())
+    return [(m.parent, "a page built to be sent") for m in tmp.glob(f"claude-{os.getuid()}/*/*/scratchpad/*/{PAGE_BUILD}")
+            if now - _newest(m.parent) > hours * 3600]
+
+
+def kit_exports(lanes: Path, now: float, days: float = 1) -> list[tuple[Path, str]]:
+    """A kit's export in a lane's work folder (its export.done stands), neither read nor written for `days`: taken in, and
+    exported again from the kit's commit when it is wanted."""
+    return [(d.parent, "a kit's export, taken in") for d in sorted(lanes.glob("*/work/*/export.done"))
+            if not d.parent.is_symlink() and now - max((_last_use(f) for f in d.parent.rglob("*") if f.is_file()), default=now) > days * DAY]
+
+
+def road_sites(kit: Path, now: float, days: float = 1) -> list[tuple[Path, str]]:
+    """The working models of each road the kit has built (tools/newworld/roadkit.py: <route>/site, 1 GB for 55 roads): its export
+    stands beside them, and a route whose line or code changes makes them anew whole. Their two marks go with them."""
+    out = []
+    for done in sorted(kit.glob("*/done.json")):
+        d = done.parent
+        site = d / "site"
+        if site.is_dir() and (d / "ProjectDraft").is_dir() and now - max(done.stat().st_mtime, _newest(site)) > days * DAY:
+            out += [(p, "a built road's working models") for p in (d / "site.ok", d / "export.ok", site) if p.exists()]
+    return out
+
+
 def whole_if_idle(p: Path, now: float, days: float, what: str) -> list[tuple[Path, str]]:
     """A folder its writer makes again on demand, nothing in it changed for `days`."""
     return [(p, what)] if p.is_dir() and not p.is_symlink() and now - _newest(p) > days * DAY else []
@@ -1372,8 +1428,8 @@ KIT_REPO = "codex-city-kit-builder"   # the owner's city kit, in the home folder
 
 def kit_checkouts(kit: Path, dry: bool, log) -> int:
     """The kit's own lane worktrees, by a stricter rule than ours: gone once idle IDLE_H hours with no process or job in
-    it, its commit on a branch of origin, and nothing in it but that commit's files (an ignored build output, a ledger or
-    an environment keeps it). `git worktree add` makes it again. The branch stays."""
+    it, its commit on a branch of origin, and nothing in it but that commit's files (a ledger or an environment keeps it;
+    its generated work/ keeps it a day, and is made again by the kit's export). `git worktree add` makes it again. The branch stays."""
     if not (kit / ".git").is_dir():
         return 0
     freed = 0
@@ -1382,7 +1438,8 @@ def kit_checkouts(kit: Path, dry: bool, log) -> int:
         if not wt.is_dir() or w["lock"] or busy(wt):
             continue
         rows = git(wt, "status", "--porcelain", "--ignored", "-uall", check=False)
-        if rows.returncode or any(not re.search(r"(^|/| )(__pycache__|\.pytest_cache|\.ruff_cache)/", r) for r in rows.stdout.splitlines()):
+        own = [r for r in rows.stdout.splitlines() if not re.search(r"(^|/| )(__pycache__|\.pytest_cache|\.ruff_cache)/", r)]
+        if rows.returncode or any(not r.startswith("!! work/") for r in own) or own and idle_hours(wt, 24) < 24:
             continue
         head = git(wt, "rev-parse", "HEAD").stdout.strip()
         if idle_hours(wt, IDLE_H) < IDLE_H or not git(kit, "branch", "-r", "--contains", head, check=False).stdout.strip():
@@ -1446,6 +1503,10 @@ def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str
         ("cached mod archives", True, lambda: evict_archives(main, dry, log)),
         ("kit checkouts", True, lambda: kit_checkouts(home / KIT_REPO, dry, log)),
         ("navmesh input rasters", True, items(lambda: navmesh_rasters([main, *lanes()], now), rm_raster)),
+        ("place tools' earlier tables and results", True, items(lambda: [*old_tables(home / ".argonia/cache/cold", now),
+                                                                          *kept_results(home / ".argonia/state/draft-rows")])),
+        ("kit exports and built roads", True, items(lambda: [*kit_exports(home / "kit-lanes", now), *road_sites(main / "out/newworld/roadkit", now)])),
+        ("page builds", True, items(lambda: page_builds(now))),
         ("game file sets and earlier packs", True, items(lambda: sets_and_packs(main, now))),
         ("decoded kit pieces", True, items(kit_pieces)),
         ("place tools' unread pieces", True, items(lambda: unread_place_caches(main, now, UNREAD_DAYS) if free_gb() < FLOOR_GB else ())),
