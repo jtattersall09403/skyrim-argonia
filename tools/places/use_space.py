@@ -272,6 +272,11 @@ def held(p: dict, pieces: list[dict]) -> float:
 LID_WORDS = r"chest|trunk|coffer|strongbox|footlocker|lockbox"
 
 
+def lidded(words: str) -> bool:
+    """Whether a container's own words say it is a chest with a lid; one of drawers has none, and things stand on its top."""
+    return bool(re.search(LID_WORDS, words, re.I)) and not re.search("drawers", words, re.I)
+
+
 def container_faults(p: dict, pieces: list[dict]) -> list[str]:
     """What stops a person opening a container: a chest's lid has no room to swing (anything of the room standing over
     its top, within its own depth above it), or no long side has standing room (STAND deep, KNEE to HEAD) to open it
@@ -286,7 +291,7 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
     to, lo, hi = _upright(p)
     near = list(_others(p, pieces))
     out = []
-    if re.search(LID_WORDS, (p.get("edid") or "") + " " + str(p["model"]), re.I):
+    if lidded((p.get("edid") or "") + " " + str(p["model"])):
         lift = float(min(hi[0] - lo[0], hi[1] - lo[1]))
         for q, Q in near:
             L = to(Q.P)

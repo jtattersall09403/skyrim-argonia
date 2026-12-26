@@ -119,3 +119,17 @@ def test_a_word_of_ours_the_kits_table_lacks_is_measured_and_one_with_no_model_h
 def test_a_plain_probe_is_a_piece_the_room_can_be_asked_with():
     assert all(topup.probe(*q)["layers"] and topup.probe(*q)["front"] == "-y" for q in topup.PROBES.values())
     assert {q[0] for q in topup.PROBES.values()} == {"store", "hung"}
+
+
+def test_what_need_not_stand_makes_way_for_what_must():
+    """Four of six rooms came out clear without the chest or the counter the room gives the player, kept out by a sack, a stand, a shelf."""
+    rows = [dict(id="strong-chest", must=True), dict(id="folio-shelf"), dict(id="loaf-shelves", must=True), dict(id="flour-stand"), dict(id="flour-stand-holds", role="goods"), *(dict(id=f"t{k}") for k in range(6)), dict(id="table", must=True)]
+    back = {"strong-chest": "nobody has the 0.91 m to stand at it (-y: folio-shelf)", "table": "it cuts a way: " + ", ".join(f"reach/t{k} user 1" for k in range(6))}
+    assert topup.make_way(dict(things=rows), dict(owed=["strong-chest", "table"], back=back)) == {"folio-shelf": "strong-chest"}
+    back = {"strong-chest": "it cuts a way the room's people walk: reach/loaf-shelves user 1, reach/flour-stand user 1"}
+    assert topup.make_way(dict(things=rows), dict(owed=["strong-chest"], back=back)) == {"flour-stand": "strong-chest"}
+
+
+def test_drawers_have_no_lid():
+    from tools.places import use_space
+    assert use_space.lidded("NobleChest01") and not use_space.lidded("NobleChestDrawers01 furniture/noblechestdrawers01.nif")

@@ -13,7 +13,6 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import re
 from pathlib import Path
 
 import numpy as np
@@ -163,7 +162,7 @@ def row(word: str, said: dict, exact: bool = False) -> dict:
 def lidded(words: str) -> bool:
     """Whether a container's own words say it is a chest with a lid, as its proof reads them (use_space); one of drawers has none."""
     from tools.places import use_space
-    return bool(re.search(use_space.LID_WORDS, words, re.I)) and not re.search("drawers", words, re.I)
+    return use_space.lidded(words)
 
 
 def _row(word: str, said: dict, exact: bool = False) -> dict:

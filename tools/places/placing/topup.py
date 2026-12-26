@@ -27,6 +27,7 @@ BEFORE = 0.6         # m of ground a person has before a stand or a shelf
 PAST = 1.25          # of the shortfall: a row or two of any list finds no place
 SHARES = (0.5, 0.2, 0.8, 0.35, 0.65, 0.05, 0.95)
 SIDES = "nesw"
+MANY = 4             # things taken out for one that must stand
 GOES = 4             # times the kit's check is asked, each with what it refused tried elsewhere
 WANTS = ("a container wants", "nothing lies on it", "it is bare")      # said of a row before its goods and its owner are written
 
@@ -37,6 +38,18 @@ def refused(furnish: dict, taken: dict) -> set:
     out = {i for i in taken.get("back") or {} if i in rows and not rows[i].get("must")}
     while more := {r["id"] for r in furnish["things"] if r["id"] not in out and not r.get("must") and {(r.get("put") or {}).get(k) for k in ("on", "at", "over", "beside")} & out}:
         out |= more
+    return out
+
+
+def make_way(furnish: dict, taken: dict) -> dict:
+    """{a row that need not stand: the one it keeps out}: where what must stand found no place for what the run says stood at it, met it or wanted a way past it.
+    A must-stand kept out by more than MANY is itself what is in the way, and its author's to move."""
+    rows, said, out = {r["id"]: r for r in furnish["things"]}, taken.get("back") or {}, {}
+    for i in taken.get("owed") or []:
+        named = [j for j in rows if j != i and re.search(rf"(?<![\w-]){re.escape(j)}(?![\w-])", str(said.get(i) or ""))]
+        free = [j for j in named if not rows[j].get("must") and rows[j].get("role") != "goods" and j not in said]
+        if free and len(free) <= MANY:
+            out.update({j: i for j in free})
     return out
 
 
@@ -262,11 +275,18 @@ def main(place: str, src: Path, names: list, runs: Path | None = None) -> int:
             print(f"{r}: no list to add to: its author writes what the room is known by first")
             rc = 1
             continue
-        gone = refused(his, o.taken)
+        way = make_way(his, o.taken)
+        if way:
+            print(f"{r}: taken out for what must stand: {', '.join(f'{j} for {i}' for j, i in way.items())}")
+        gone = refused(dict(his, things=his["things"]), dict(o.taken, back={**(o.taken.get("back") or {}), **way}))
+        stood_on = [pieces[t["piece"]]["size"] for t in his["things"] if t["id"] in way and t.get("piece") in pieces]
         his["things"] = [t for t in his["things"] if t["id"] not in gone]
         kind, (floor, wall) = enough.like(place, r, record, his), enough.size(place, r, record)
         need = shortfall(kind, floor, wall, his, pieces, o.taken)
-        if not any(need):
+        need = need[0] + sum(math.prod(s[:2]) for s in stood_on), need[1]
+        if not any(q > 0 for q in need):
+            if way:
+                o.file.write_text(json.dumps(his, indent=1, ensure_ascii=False) + "\n")
             print(f"{r}: nothing to add")
             continue
         who = household.facts(place, r, record)

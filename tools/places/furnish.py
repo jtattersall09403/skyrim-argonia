@@ -288,10 +288,14 @@ def due(a) -> tuple[list, list]:
     return [r for r in asked if r in a.kit], [r for r in asked if r in a.own]
 
 
-def its_own(place: str, rooms: list) -> list:
-    """The rooms just placed that the run can finish by itself: each is clear, and what is wanting is only an amount."""
+def its_own(place: str, rooms: list, src=None) -> list:
+    """The rooms just placed that the run can finish by itself: each is clear and only an amount is wanting, or what must stand was kept out by what need not."""
+    from tools.places.placing import topup
+    def kept_out(n):
+        f, g = Path.home() / ".argonia/scratch/furnish" / place / n / "taken.json", (Path(src) / n / "furnish.json" if src else None)
+        return bool(g and f.exists() and g.exists() and topup.make_way(json.loads(g.read_text()), json.loads(f.read_text())))
     last = {r["room"]: r for r in rows_of(Path.home() / ".argonia/scratch/furnish" / place / "rooms.jsonl")}
-    return [n for n in rooms if (r := last.get(n)) and r.get("verdict") == "clear" and r.get("short")]
+    return [n for n in rooms if (r := last.get(n)) and (r.get("verdict") == "clear" and r.get("short") or kept_out(n))]
 
 
 def do_place(a) -> int:
@@ -299,11 +303,11 @@ def do_place(a) -> int:
     rc, why = 0, [] if a.dry else ["--write", a.write or f"{a.place} furnished to Skyrim's amounts and kinds"]
     if kit:
         rc |= tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
-        if more := its_own(a.place, kit):
-            print(f"{', '.join(more)}: clear, and short by what the run refused: filled and placed once more in this run", flush=True)
+        if more := its_own(a.place, kit, a.src):
+            print(f"{', '.join(more)}: what must stand is given room, what is short is filled, and each is placed once more in this run", flush=True)
             from tools.places.placing import topup
             topup.main(a.place, Path(a.src), more)
-            rc = tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", *why)
+            rc = tool("tools.places.placing", "rooms", a.place, "--from", a.src, "--rooms", ",".join(kit), "--keep", "--as-written", *why)
     if own:
         rc |= tool("tools.places.placing", "carried", a.place, "--rooms", ",".join(own), "--keep", *why)
     if rc:
