@@ -573,9 +573,9 @@ def run(src: Path, to: str | None = None, force: tuple = (), plan_only: bool = F
         t.save_cache()
     red = [n for n, r in done.items() if r["result"] == "red"]
     ran = [n for n, r in done.items() if r["result"] == "green"]
-    if not red:
-        record_green(t, [r["stage"] for r in rows if r["stage"] in t.by_name and r["stage"] != "cut"
-                         and (r["stage"] in ran or r["state"] == "current")])
+    # each step proves its own code: another's red (the block no longer holding one of everything, say) takes no proof from it
+    record_green(t, [r["stage"] for r in rows if r["stage"] in t.by_name and r["stage"] != "cut"
+                     and (r["stage"] in ran or r["state"] == "current")])
     wrote = untouched(t0)
     print("summary (the small world)")
     print(f"  stages run: {len(ran)} of {len(t.stages)} ({', '.join(ran) or 'none'}) in {time.time() - t0:.0f} s; "
