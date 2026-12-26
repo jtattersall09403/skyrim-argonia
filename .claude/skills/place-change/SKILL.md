@@ -134,15 +134,20 @@ and the run's owner cures it. By hand, only the main tree and a lane level a pla
 4. **Level it.** `python3 -m tools.places refresh <place_id> ...`, under the job guard, extracts the ground bundle again, runs the
    `clearance` stage, then builds and checks. Of the rows it meets:
    - the stage's own clear rows are made again;
-   - an agent's hand clear row whose plant the world no longer places within 64 units keeps what it was for: for a sightline,
-     every world thing now standing in the lines of an approach landmark finding is cleared with the same reason; for any other,
-     its spot is cleared of what the world now places in it. Each is printed. The owner's rows are kept as they are;
+   - an agent's hand clear row keeps its own spot clear and nothing further: while a plant of its base stands within 64 units it clears that
+     one; when none does, the row stays as the record of the spot, and what now stands inside the old plant's footprint (3.7 m at most) gets a
+     row naming it, which goes again with its plant. For a sightline, every world thing now standing in the lines of an approach landmark
+     finding is cleared with the same reason. Each is printed. The owner's rows are kept as they are;
+   - each world thing is cleared by one row;
    - no row of the place is moved. Each of the place's own free rows, up off the ground, inside a world thing now placed elsewhere (a rope
      or lantern in a tree, a fern on a rock) is printed as OWED: look at it, and where it hangs in the air give it something to stand on or
      hang from, or take it out by hand;
    - the place's own carried copy of a moved plant stays where the hand put it.
 5. **Read the rows before they are committed.** Levelling changes `clear.jsonl` alone: any other row it changed is a fault of the
-   tool, and is put back.
+   tool, and is put back. Count the clear rows by their reason against the rows before it: one hand's reason on many new rows, or a row
+   beyond the place's own cells, is a fault too, for it takes the world's plants and rocks from ground the place does not stand on and its
+   walking mesh no longer meets the world's. Then build each place it changed with `python3 -m tools.places build <place_id> --no-write`,
+   and commit only when every plan ends with no problem.
 6. **Commit the rows it changed.** The draft clear rows committed are the stage's own, as
    `python -m tools.places draft clearance <place> --whole` writes them on this tree's files (a second run changes nothing), even where many
    drop. A `clear.jsonl` that another run or tree left uncommitted is made again by the stage, never committed.

@@ -132,10 +132,12 @@ STOPPED = 3      # the update's build stopped before anything was built: a place
 
 
 def rows_changed(root: Path) -> list[str]:
-    """Place files of the tree that are not its commit's; a place's form ids are the build's own to add (committed after)."""
+    """Place files of the tree that are not its commit's; a place's form ids, in every part of them, are the build's own to
+    add (committed at its end): a build whose first round stops at one place's plan refreshes the rest a second time."""
     import subprocess
+    from tools.places import formids
     r = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--", "newworld/places"], capture_output=True, text=True)
-    return [ln[3:] for ln in r.stdout.splitlines() if not ln.endswith("/formids.json")]
+    return [ln[3:] for ln in r.stdout.splitlines() if not formids.is_part(ln.rsplit("/", 1)[-1])]
 
 
 def take_main_ground(pid: str, bundles: Path | None = None, main: Path | None = None) -> bool:

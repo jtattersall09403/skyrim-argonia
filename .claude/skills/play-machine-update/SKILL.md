@@ -12,6 +12,9 @@ outside the game has run. After it: the walk, where the owner has asked for one 
    dressing figure; the next update carries its later furnishing and dressing.
 2. **The world file** goes with it as the checks read it ([world-build](../world-build/SKILL.md), section 7, The play machine's copy); a place
    that is behind the world stops it, and the line it prints says which.
+   See it first with `tooling/update_play_machine.sh --build-only`, which builds every game file of main's newest commit, leaves the play
+   machine untouched, and commits to main the form ids its build gave to things new since the last one. It ends with "Built only"; a red it
+   prints is cured on main and the command run again, until the update has nothing left to give an id to or to stop at.
 3. **Nothing goes while a walk is open**: it waits until the walk is over and every known fix is in.
 4. **A fast update**, only where the owner asks for one, carries the places he names: `tooling/update_play_machine.sh --fast --places=<a,b>`, run first
    with `--dry-run`. Each line "before anything is built" (the plans, the form ids, the mods against the free disk, the machine) must say

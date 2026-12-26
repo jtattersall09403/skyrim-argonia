@@ -67,6 +67,7 @@ def test_the_update_stops_at_a_place_behind_the_world_and_builds_nothing(tmp_pat
 def test_the_update_builds_committed_rows_and_stops_at_any_other(tmp_path, monkeypatch, capsys):
     repo, wrote, run = _update(tmp_path, monkeypatch, False)
     (repo / "newworld/places/p/formids.json").write_text('{"a": 1}\n')      # the build's own to add
+    (repo / "newworld/places/p/formids.1.json").write_text('{"b": 2}\n')    # ... and the further part of a big place's ids
     assert run() == 0 and wrote == ["built"]
     (repo / "newworld/places/p/refs.jsonl").write_text('{"id": "moved"}\n')
     assert run() == R.STOPPED and wrote == ["built"]
