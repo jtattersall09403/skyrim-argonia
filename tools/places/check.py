@@ -2267,22 +2267,6 @@ def check_rooms(ctx) -> list[str]:
 
 
 def check_wildlife(ctx) -> list[str]:
-    """A place's small life: day insects and birds at each way in and along its walks, the place's own spawner rows and
-    the world's counting (tools/newworld/ecology/approach.py); every critter spawner the world's rain copy."""
-    from tools.newworld.ecology import approach
-    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", ""))
-    eco = ctx.get("eco_plugin")
-    out = rain_faults(ctx)
-    if not approach.laid(pdir.name, Path(eco) / "ecology" if eco else None):
-        NOTES.append(f"wildlife: waiting for the ecology-patch stage to lay {pdir.name}'s ways in "
-                     f"(tools/newworld/rebuild.sh run --patch ecology-patch); not judged on an older world file")
-        return out
-    # a place's own small life: day insects and birds at each way in and along its walks; calm animals belong to the
-    # countryside between places (the world's ecology), never to a place's way in
-    return out + approach.walk_faults(pdir.name, pdir.parent, eco) + approach.critter_way_faults(pdir.name, pdir.parent, eco)
-
-
-def rain_faults(ctx) -> list[str]:
     """Every critter spawner the place built stands as the world's copy that spawns in rain (draft_bundle.rain_copy):
     Skyrim's own starts nothing in rain or snow, and a Hist's torchbugs or the life at an arrival would not show."""
     from tools.places import draft_bundle

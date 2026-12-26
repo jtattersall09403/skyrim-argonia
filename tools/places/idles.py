@@ -459,62 +459,7 @@ def bank(ground, at, far: float = 1400.0) -> list | None:
     return None
 
 
-MINE = ("IDLE", "SOUND", "SWARM")
-DRAGONFLIES, BEES = "Skyrim.esm:0DBB2B", "Skyrim.esm:0A914E"   # Skyrim's day spawners, as the places' ways in have them
-OFF_WALK = 224.0     # a swarm hangs this far off every walk and way in
-
-
-def clear_of(things: list[dict], bases: dict):
-    """at(x, y, z) -> whether no solid thing's box holds that point: the overlap rule's own test, so a swarm set where it
-    is true never reads as standing inside a wall, a roof or a kit's whole curtain."""
-    from tools.places.draft import overlap
-    grid = overlap.Grid([r for r in things if r.get("kind") in overlap.SOLID], bases)
-    return lambda x, y, z: not any(overlap.inside((x, y, z), b, bases) for b in grid.near((x, y)))
-
-
-def swarms(pid: str, ctx) -> list[dict]:
-    """The day's insects: a spawner by each way in and each stretch of the walks that has no small life by day
-    (tools/newworld/ecology/approach.py's own rule and distances), dragonflies by water and bees elsewhere, off the walk
-    and over open ground."""
-    from tools.newworld.ecology import approach
-    from tools.places import check, life
-    ground, eco = check.built_ground(ctx), ctx.get("eco_plugin")
-    walks = [tuple(p[:2]) for p in approach.walk_points(pid, life.PLACES)]
-    refs = life.load(pid)["refs"]
-    solid = [r for r in refs if r["space"] == "exterior" and r.get("kind") in ("building", "door")]
-    from tools.places.draft import io
-    out_of = [r for r in refs if r["space"] == "exterior" and not str(r["id"]).split(".")[-1].startswith("SWARM")]
-    clear = clear_of(out_of, io.catalogue_bases({r["base"] for r in out_of if r.get("base")}))
-    # its own older rows stand: the bare spots are read with them counted
-    m, out = approach.measures(), [{"kind": "swarm", "base": r["base"], "space": "exterior", "pos": r["pos"], "face": 0.0, "thing": "way",
-                                    "why": r["why"], "id": r["id"], "seat": r["seat"]} for r in refs if str(r["id"]).split(".")[-1].startswith("SWARM") and clear(*r["pos"])]
-    want = [(p, m["nearest_critter_m"] * approach.U * .9) for p in approach.bare_ways(pid, life.PLACES, eco)]
-    want += [(p, m["nearest_calm_m"] * approach.U * .8) for p in approach.bare_walks(pid, life.PLACES, eco)]
-    for at, reach in want:
-        if any(math.dist(at, o["pos"][:2]) <= reach for o in out):
-            continue
-        spots = []
-        for d in np.arange(OFF_WALK + 32, min(reach, 1300.0), 96.0):
-            for a in range(0, 360, 20):
-                x, y = at[0] + d * math.sin(math.radians(a)), at[1] + d * math.cos(math.radians(a))
-                h, w = ground.height(x, y), ground.water(x, y)
-                if h is None or min((math.dist((x, y), q) for q in walks), default=1e9) < OFF_WALK \
-                        or any(math.dist((x, y), r["pos"][:2]) < 200 for r in solid):
-                    continue
-                if not clear(x, y, max(h, w if w is not None else h) + 60.0):
-                    continue
-                spots.append((d, x, y, max(h, w if w is not None else h), ground.wet(x, y, 8.0)))
-            if spots:
-                break
-        if not spots:
-            continue
-        _, x, y, z, _ = min(spots)
-        damp = bank(ground, (x, y, z), 900.0) is not None
-        out.append({"kind": "swarm", "base": DRAGONFLIES if damp else BEES, "space": "exterior", "pos": (x, y, z + 60.0), "face": 0.0,
-                    # over water it hangs from the water's face, and the seat rule reads the bed under it: its height stands
-                    "seat": {"mode": "free", "dz": 0.0} if z > ground.height(x, y) else {"mode": "above", "dz": 60.0},
-                    "thing": "way", "why": ("dragonflies" if damp else "bees") + " by day beside a way people walk, as round Skyrim's villages"})
-    return out
+MINE = ("IDLE", "SOUND")
 
 
 def _sound_bases() -> dict:
@@ -536,7 +481,7 @@ def rows_of(pid: str, made: list[dict], what: str) -> list[dict]:
         used.add(key)
         why = m.get("why") or f"someone here {SAYS[m['kind']].format(m['thing'].lower() if m['thing'] in ('room', 'street') else m['thing'])}"
         out.append({"space": m["space"], "row": {
-            "id": m.get("id") or f"{pid}.{what}{key}", "base": m["base"], "kind": {"SOUND": "sound", "SWARM": "activator"}.get(what, "marker"),
+            "id": m.get("id") or f"{pid}.{what}{key}", "base": m["base"], "kind": {"SOUND": "sound"}.get(what, "marker"),
             "pos": [round(float(v), 1) for v in m["pos"]], "rot": [0.0, 0.0, round(float(m["face"]) % math.tau, 4)], "scale": 1.0,
             "layer": "place", "flags": [], "seat": m.get("seat") or {"mode": "free", "dz": 0.0}, "why": why, "tier": "AGENT_INVENTED"}})
     return out
@@ -564,7 +509,7 @@ def make(pid: str, ctx) -> tuple[list[dict], list[str]]:
         made += got
         kinds = ", ".join(f"{k} {sum(g['kind'] == k for g in got)}" for k in dict.fromkeys(g["kind"] for g in got))
         said.append(f"  {space}: {len(folk)} people, {len(got)} of {want}: {kinds or 'none stood: no free floor'}")
-    return rows_of(pid, made, "IDLE") + rows_of(pid, sounds(P, ctx), "SOUND") + rows_of(pid, swarms(pid, ctx), "SWARM"), said
+    return rows_of(pid, made, "IDLE") + rows_of(pid, sounds(P, ctx), "SOUND"), said
 
 
 def write(pdir: Path, rows: list[dict]) -> None:
@@ -593,9 +538,9 @@ def main(argv: list[str]) -> int:
             print(f"idles: {said}")
             return 2
         rows, lines = make(pid, C.load(pid, out, shared))
-        n = [sum(r["row"]["kind"] == k for r in rows) for k in ("marker", "sound", "activator")]
+        n = [sum(r["row"]["kind"] == k for r in rows) for k in ("marker", "sound")]
         folk = sum(1 for x in (life.PLACES / pid / "people.jsonl").read_text().splitlines() if x.strip() and '"role":"guard"' not in x)
-        print(f"{pid}: {n[0]} idle markers for {folk} residents (Skyrim's measure {math.ceil(life.FLOOR_IDLE * folk)}), {n[1]} point sounds, {n[2]} day swarms")
+        print(f"{pid}: {n[0]} idle markers for {folk} residents (Skyrim's measure {math.ceil(life.FLOOR_IDLE * folk)}), {n[1]} point sounds")
         print("\n".join(lines))
         if o.write:
             write(life.PLACES / pid, rows)

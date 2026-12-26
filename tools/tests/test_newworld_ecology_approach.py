@@ -71,18 +71,16 @@ def _plugin(tmp_path, rows):
 
 def test_a_place_asks_no_calm_animal_and_no_hostile_near_its_arrival(tmp_path, monkeypatch):
     """The owner, 2026-12-10: "Calm animals - I never said I need to see them at each place!": a place with no calm
-    animal near its arrival passes; a hostile nearer than Skyrim's median fails."""
+    animal near its arrival passes, and so does one with no insect or bird at a way in or along a walk (2026-12-26: "Get
+    rid of this requirement"); a hostile nearer than Skyrim's median fails."""
     places, shards = _place(tmp_path)
     monkeypatch.setattr(P, "SHARDS", shards)
     v = _villages(tmp_path)
     far = {"actor": "calm", "x": 1000 + 120 * 70, "y": 1000}
-    arrival = lambda got: [g for g in got if "arrival" in g]          # noqa: E731  (its walks are judged apart)
-    assert arrival(A.faults(_plugin(tmp_path, [far]), places, v)) == []
+    assert A.faults(_plugin(tmp_path, [far]), places, v) == []
     foe = {"actor": "foe", "x": 1000 + 30 * 70, "y": 1000}
-    got = arrival(A.faults(_plugin(tmp_path, [far, foe]), places, v))
+    got = A.faults(_plugin(tmp_path, [far, foe]), places, v)
     assert len(got) == 1 and "a hostile 30 m from its arrival" in got[0]
-    # the place check's small life runs in the stage's check: a walk with no life near it fails here too
-    assert any("points of its walks have no insects or birds by day" in g for g in A.faults(_plugin(tmp_path, [far]), places, v))
 
 
 def test_a_place_outside_the_build_is_not_judged(tmp_path, monkeypatch):
@@ -135,56 +133,3 @@ def test_villages_measures_beyond_the_edge():
     res = C.villages(o)
     area = np.pi * (110 ** 2 - 10 ** 2) / 1e6
     assert np.isclose(res["ratio_calm"]["100"]["median"], (1 / area) / res["country_per_km2"]["calm"], rtol=0.01)
-
-
-def test_a_world_file_before_the_rule_is_not_judged(tmp_path, monkeypatch):
-    """A place the approach rule has not laid yet (the stage not run since it landed) waits, never fails."""
-    places, shards = _place(tmp_path)
-    pl = _plugin(tmp_path, [])
-    (pl / "ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "x": 9e6, "y": 0, "id": "0,0/x/0"}) + "\n")
-    assert not A.laid("camp", pl / "ecology")
-
-
-def test_every_walk_has_small_life_by_day_within_reach(tmp_path, monkeypatch):
-    """A walled town's streets lie past the approach rule's reach: the check reads every walk, not only the ways in;
-    a night-only critter and a calm animal (the countryside's, owner 2026-12-10) count for
-    nothing, a spawner the place set itself counts."""
-    places, shards = _place(tmp_path)
-    monkeypatch.setattr(P, "SHARDS", shards)
-    v = _villages(tmp_path)
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 0, "y": 500, "hostile": False}])
-    (pl / "ecology/critters").mkdir()
-    (pl / "ecology/critters/cy+000.jsonl").write_text(json.dumps({"x": 0, "y": 500, "time": "night"}) + "\n")
-    got = A.walk_faults("camp", places, pl, v)[0]         # the calm animal beside it counts for nothing
-    assert "points of its walks have no insects or birds by day" in got and "idles camp --write" in got and "place-grounds" in got
-    (pl / "ecology/critters/cy+000.jsonl").write_text(json.dumps({"x": 0, "y": 500, "time": "day"}) + "\n")
-    assert A.walk_faults("camp", places, pl, v) == []
-    (pl / "ecology/critters/cy+000.jsonl").write_text("")
-    places, shards = _place(tmp_path / "own", [{"base": "Skyrim.esm:0C9AF7", "pos": [0, 500, 0]}])
-    assert A.walk_faults("camp", places, pl, v) == []
-
-
-def test_each_way_in_has_a_day_critter_within_skyrims_median(tmp_path, monkeypatch):
-    """Skyrim's villages have a critter spawner within 20.5 m of their edge (median); a calm animal 70 m off passed the
-    old rule with none. A night-only row counts for nothing; a row the place set counts; an owed way in waits."""
-    places, shards = _place(tmp_path)
-    monkeypatch.setattr(P, "SHARDS", shards)
-    v = _villages(tmp_path)
-    data = json.loads(v.read_text())
-    data["nearest_critter_m"] = {"median": 20.5, "min": 5, "max": 53}
-    v.write_text(json.dumps(data))
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 + 20 * 70, "y": 1000, "hostile": False}])
-    (pl / "ecology/critters").mkdir()
-    (pl / "ecology/critters/cy+000.jsonl").write_text(
-        json.dumps({"x": 1000, "y": 1100, "time": "night", "base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"}) + "\n")
-    assert len(A.critter_way_faults("camp", places, pl, v)) == 2          # the arrival and the threshold
-    (pl / "ecology/critters/cy+000.jsonl").write_text(
-        json.dumps({"x": -200, "y": 1000, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n")
-    got = A.critter_way_faults("camp", places, pl, v)
-    assert len(got) == 1 and "1500,1000" in got[0]
-    (places / "camp" / A.CRITTERS_OWED).write_text(json.dumps({"key": "1500,1000", "why": "owed"}) + "\n")
-    assert A.critter_way_faults("camp", places, pl, v) == []
-    (pl / "ecology/critters/cy+000.jsonl").write_text(
-        json.dumps({"x": 1500, "y": 1100, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n"
-        + json.dumps({"x": 1000, "y": 1100, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n")
-    assert "names no finding now" in A.critter_way_faults("camp", places, pl, v)[0]

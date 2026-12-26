@@ -76,19 +76,14 @@ def test_write_takes_its_own_older_rows_out_and_leaves_the_hands(tmp_path):
     d = tmp_path / "spaces" / "Hall"
     d.mkdir(parents=True)
     hand = {"id": "p.HANDMARK", "base": "Skyrim.esm:05EF7A", "kind": "marker", "pos": [0, 0, 0], "rot": [0, 0, 0]}
-    (d / "refs.jsonl").write_text("\n".join(json.dumps(r) for r in (hand, {**hand, "id": "p.IDLEOLD"})) + "\n")
+    (d / "refs.jsonl").write_text("\n".join(json.dumps(r) for r in (hand, {**hand, "id": "p.SWARMBEES"}, {**hand, "id": "p.IDLEOLD"})) + "\n")
     made = idles.rows_of("p", [{"kind": "sweep", "base": "Skyrim.esm:064106", "space": "Hall", "pos": (1, 2, 3), "face": 0.5, "thing": "room"}], "IDLE")
     idles.write(tmp_path, made)
     ids = [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()]
-    assert ids[0] == "p.HANDMARK" and len(ids) == 2 and ids[1].startswith("p.IDLE") and ids[1] != "p.IDLEOLD"
+    laid = [i for i in ids if i.startswith("p.IDLE")]
+    assert {"p.HANDMARK", "p.SWARMBEES"} < set(ids) and len(ids) == 3 and len(laid) == 1 and laid != ["p.IDLEOLD"]
     idles.write(tmp_path, made)
     assert [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()] == ids
-
-
-def test_a_swarm_never_hangs_inside_a_solid():
-    wall = {"id": "p.W", "kind": "static", "base": "X.esp:000001", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
-    clear = idles.clear_of([wall], {"X.esp:000001": {"kind": "static", "bounds": [[-500, -500, 0], [500, 500, 400]]}})
-    assert not clear(100.0, 100.0, 60.0) and clear(900.0, 100.0, 60.0)
 
 
 def test_nobody_stands_in_a_cell_the_place_does_not_carry():

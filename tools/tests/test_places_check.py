@@ -425,21 +425,17 @@ def broken(name):
     elif name == "population":
         from tools.places import populations as P
         c["population_measure"] = P.Measure("x", P.RULES["outpost"], 8, 0, 0, 8.0)
-    elif name == "wildlife":   # a place whose arrival has no calm animal within Skyrim's 78 m in the world's ecology
+    elif name == "wildlife":   # a critter spawner left on Skyrim's own record, which starts nothing in rain
         import json
         import tempfile
         from pathlib import Path
         import atexit, shutil
         root = Path(tempfile.mkdtemp(prefix="pc-fixture-"))
         atexit.register(shutil.rmtree, root, True)
-        (root / "places/camp").mkdir(parents=True)
-        (root / "places/camp/arrival.json").write_text(json.dumps({"x": 0.0, "y": 0.0}))
-        (root / "places/camp/approaches.json").write_text(json.dumps({"ways": []}))
-        (root / "eco/ecology").mkdir(parents=True)
-        (root / "eco/ecology/actors.json").write_text(json.dumps({"actors": [{"name": "calm", "hostile": False}]}))
-        (root / "eco/ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "hostile": False, "x": 9000.0, "y": 0.0,
-                                                                   "id": "approach/camp/0,0/x/0"}) + "\n")
-        c["place_dir"], c["eco_plugin"] = root / "places/camp", root / "eco"
+        c["registry"] = root / "ids.json"
+        c["registry"].write_text(json.dumps({"ids": {"base": {"critter-rain:Skyrim.esm:critterSpawnInsects_Bees": "0x021D00"}}}))
+        c["catalogue"] = {"Skyrim.esm:0A914E": {"edid": "critterSpawnInsects_Bees", "plugin": "Skyrim.esm"}}
+        next(r for r in c["plan"]["refs"] if r["fk"] == k(1))["base"] = "Skyrim.esm:0A914E"
     elif name == "parity":
         next(r for r in c["dump"]["refs"] if r["fk"] == k(1))["flags"] = 0x800   # the hut hidden at the start
     elif name == "owners":   # the Sisei-Xul's banner hung by the door of a hut whose records name no owner

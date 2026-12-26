@@ -239,12 +239,10 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   at its ways in, seat and civic buildings, another faction on its own hall, a trade's sign at that trade), and shows
   its name alone under the crosshair (**owners**): `python -m tools.places owners <place>` shows it in seconds, before
   any build; a finding the check met the day it landed is in the place's `owners_owed.jsonl` until it is cured.
-- Every way in (the arrival and each threshold of approaches.json) has a day critter spawner (insects or birds) within
-  20.5 m, and every point of the place's walks day life within 78 m, the place's own rows or the world's (**wildlife**);
+- Every critter spawner the place set stands as the world's copy that spawns in rain (**wildlife**; the place's build takes it by
+  itself once the world file holds it). No insect, bird or calm animal is asked of a place;
   each foe of the place's `foes.jsonl` built at its row's fixed level, on no template, hostile, of the place's own faction and
-  where its row puts it (**foes**; `python3 -m tools.places check <place> --only foes`);
-  calm animals are the countryside's between places and never asked of a place. Every critter spawner the place set
-  stands as the world's copy that spawns in rain (the place's build takes it by itself once the world file holds it).
+  where its row puts it (**foes**; `python3 -m tools.places check <place> --only foes`).
 
 - A piece placed as its still copy is made from its held model on every update; the model must stay staged. The mod
   pack's cut keeps every model `newworld/sources/own/still_models.json` names; `python -m tools.newart.still build`

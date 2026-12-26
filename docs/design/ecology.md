@@ -430,8 +430,8 @@ lift. The ecology check fails any `approach/<place>/...` actor, any other wild
 creature on a place's carried ground, and anything nearer what is built than 20 m; the patch check fails a built place
 with a hostile within 69 m of its arrival.
 
-The place's own files never place wildlife round its ways in (place-streets); its critters are its dressing (a Hist's
-torchbugs, a pool's), counted here.
+A place's own critters are its dressing (a Hist's torchbugs, a pool's, flies by a catch), counted here. No check asks a place
+for an insect or a bird (owner, 2026-12-26).
 
 ## Encounters on the ways
 

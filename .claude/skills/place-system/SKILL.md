@@ -313,9 +313,12 @@ with builds and checks run beside his editing:
 - **Read the final captures yourself** before telling the owner anything; a passing check is not a look.
 - **Record your own calls** as "decided by the lead, for the owner to confirm" in `docs/owner-rulings.md`; never
   wait for him.
-- **While the owner is away the lead decides**, a call that is otherwise his too: it chooses what takes the least work to leave every
-  important check passing and the game doing what he wants, and records the decision with his words that allow it. An agent never approves
-  its own change for its own check: the lead, or an agent that did not make the change, does.
+- **While the owner is away the lead decides** the calls that would otherwise be put to him: it chooses what takes the least work to
+  leave every important check passing and the game doing what he wants, and records the decision with his words that allow it. This never
+  reaches what his rules reserve to his own approval by name: a design he ordered going into the game (map markers, the main menu, the
+  interface's styling), spending beyond the credit he gave, a change to Helstrom beyond what he asked, a change to his live services, or
+  anything hard to reverse. Those wait for him. An agent never approves its own change for its own check: the lead, or an agent that did
+  not make the change, does.
 
 ## How the skills learn
 

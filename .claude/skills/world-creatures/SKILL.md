@@ -108,7 +108,6 @@ What the checks fail: a row no patch touches that differs from the base's by a b
 harvest or roster fault; a mod's creature on a vanilla race whose gait and voice are jarring for the animal, unless reviewed onto the animation audit's allow
 list; a loot name unlike the bindings row's; a region or habitat under nine tenths of its density target; a region's kind, or a
 built place's country's, more than half hidden; a way short of its encounters; a look that is Unaggressive or a test actor; a built
-place with a hostile nearer its arrival than Skyrim's median, any approach actor, any other wild creature on its carried ground, or
-a point of its walks or a way in without a day insect or bird near (the place check's own small-life test, run over the world being
-made). The `approach` row reads each built place's arrival, ways in, walks, own ground and own critters, so a place's change to
+place with a hostile nearer its arrival than Skyrim's median, any approach actor, or any other wild creature on its carried
+ground. The `approach` row reads each built place's arrival, ways in, walks, own ground and own critters, so a place's change to
 those makes the stage stale.

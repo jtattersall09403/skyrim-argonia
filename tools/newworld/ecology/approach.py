@@ -123,9 +123,6 @@ def lifts(places: Path = PLACES) -> dict:
     return out
 
 
-DAY_CRITTERS = frozenset({"Black Marsh.esm:1E4294"})   # Black Marsh's flesh flies, beside Skyrim.esm's measured spawners
-
-
 def critter_bases(villages: Path | None = None) -> frozenset:
     """Skyrim.esm's critter spawners and critter activators (measured with its villages)."""
     return frozenset(json.loads(Path(villages or VILLAGES).read_text()).get("critter_bases", []))
@@ -546,21 +543,21 @@ def hostile_gone(base: Path, places: Path = PLACES, villages: Path | None = None
 
 
 def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> list[str]:
-    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival, and
-    the place check's small life (day insects and birds along its walks and at its ways in: walk_faults,
-    critter_way_faults). A place asks no calm animal of its own (owner, 2026-12-10)."""
+    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival. Nothing
+    is asked of the insects, birds or calm animals near it (owner, 2026-12-26)."""
     d = out / "ecology"
     if not (d / "actors.json").exists() or not (out / "land/manifest.json").exists() or not Path(villages or VILLAGES).exists():
         return []
     m = measures(villages)
     g = json.loads((out / "land/manifest.json").read_text())["grid"]
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
-    calm, foes = [], []
+    foes = []
     for f in sorted(d.glob("cy*.jsonl")):
         for ln in f.read_text().splitlines():
             if ln:
                 o = json.loads(ln)
-                (foes if acts.get(o["actor"], {}).get("hostile", True) else calm).append((o["x"], o["y"]))
+                if acts.get(o["actor"], {}).get("hostile", True):
+                    foes.append((o["x"], o["y"]))
     res = []
     for name in built(places):
         a = json.loads((places / name / "arrival.json").read_text())
@@ -571,127 +568,4 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         foe = min((math.hypot(x - p, y - q) for p, q in foes), default=1e12) / U
         if foe < m["nearest_hostile_m"]:
             res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")
-        # the place's own check of its small life (tools/places/check.py check_wildlife), run here over this world so
-        # the stage fails what the shared test would: day life along every walk and at every way in
-        res += walk_faults(name, places, out, villages) + critter_way_faults(name, places, out, villages)
     return res
-
-
-def laid(name: str, ecology: Path | None = None) -> bool:
-    """Whether the world's ecology as built holds the approach rule's rows of this place: a world file made before the
-    rule ran for it (a new place, or the rule not yet run) is not judged by the place's wildlife check, which waits."""
-    d = Path(ecology or Path(P.PLUGIN) / "ecology")
-    tag = f'"approach/{name}/'
-    return any(tag in f.read_text() for f in [*sorted(d.glob("cy*.jsonl")), *sorted((d / "critters").glob("cy*.jsonl"))])
-
-
-def bare_walks(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
-    """(x, y) of each point of a built place's walks with no insects or birds by day within its reach (`walk_faults`)."""
-    d = Path(plugin or P.PLUGIN) / "ecology"
-    if not (d / "actors.json").exists() or not Path(villages or VILLAGES).exists():
-        return []
-    walks = walk_points(name, places)
-    if not walks:
-        return []
-    m = measures(villages)
-    reach = (m["nearest_calm_m"] + P.CLEAR_SLACK_M) * U
-    box = (min(x for x, _ in walks) - reach, max(x for x, _ in walks) + reach,
-           min(y for _, y in walks) - reach, max(y for _, y in walks) + reach)
-    inside = lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]   # noqa: E731
-    life = []
-    for f in sorted((d / "critters").glob("cy*.jsonl")):
-        for ln in f.read_text().splitlines():
-            if ln:
-                o = json.loads(ln)
-                if inside(o["x"], o["y"]) and o.get("time") != "night":
-                    life.append((o["x"], o["y"]))
-    from tools.places.draft import io
-    rows = [json.loads(x) for x in (places / name / "spaces/exterior/refs.jsonl").read_text().splitlines() if x.strip()] \
-        if (places / name / "spaces/exterior/refs.jsonl").exists() else []
-    kinds = critter_bases(villages) | DAY_CRITTERS
-    eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
-    life += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
-             and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
-    return [(x, y) for x, y in walks if not any(math.hypot(x - a, y - b) <= reach for a, b in life)]
-
-
-def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
-    """Insects and birds by day along every walk of a built place, not only at its ways in: each point of its walks has
-    a day critter spawner (the world's ecology, or one the place set among its own things) within the small life's
-    reach, 78 m. A calm animal counts for nothing: those are the countryside's between places (owner, 2026-12-10: "I
-    never said I need to see them at each place! Insects and birds yes fine"). A walled town keeps the approach rule's
-    life outside its walls (it lays nothing within CLEAR_M of what the place built), so its streets have only what the
-    place set itself."""
-    far = bare_walks(name, places, plugin, villages)
-    if not far:
-        return []
-    return [f"{len(far)} of {len(walk_points(name, places))} points of its walks have no insects or birds by day within "
-            f"{measures(villages)['nearest_calm_m']:g} m, first at {far[0][0]:.0f},{far[0][1]:.0f}: "
-            f"python -m tools.places idles {name} --write sets the region's day kinds there (place-grounds)"]
-
-
-CRITTERS_OWED = "critters_owed.jsonl"
-
-
-def day_spawners(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None,
-                 box: tuple | None = None) -> list:
-    """(x, y) of every day critter spawner of Skyrim's own near a place: the world's ecology rows (never a night-only
-    row) and the place's own exterior rows of Skyrim's measured spawners (never a NocturnalOnly one)."""
-    d = Path(plugin or P.PLUGIN) / "ecology"
-    inside = (lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]) if box else (lambda x, y: True)
-    out = []
-    for f in sorted((d / "critters").glob("cy*.jsonl")):
-        for ln in f.read_text().splitlines():
-            if ln:
-                o = json.loads(ln)
-                if inside(o["x"], o["y"]) and o.get("time") != "night" and str(o.get("base", "")).startswith("Skyrim.esm:") \
-                        and "nocturnal" not in str(o.get("base", "")).lower():
-                    out.append((o["x"], o["y"]))
-    f = places / name / "spaces/exterior/refs.jsonl"
-    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
-    kinds = critter_bases(villages)
-    from tools.places.draft import io
-    eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
-    out += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
-            and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
-    return out
-
-
-def bare_ways(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
-    """(x, y) of each way in of a built place with no day critter spawner of Skyrim's own within its median distance."""
-    m = measures(villages)
-    reach = m["nearest_critter_m"] * U
-    pts, _ = ways(name, places)
-    xs, ys = [x for x, _ in pts], [y for _, y in pts]
-    crit = day_spawners(name, places, plugin, villages, (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
-    return [(x, y) for x, y in pts if not any(math.hypot(x - a, y - b) <= reach for a, b in crit)]
-
-
-def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
-    """Each way in of a built place (its arrival, then each threshold) has a day critter spawner of Skyrim's own within
-    Skyrim's median nearest critter spawner round its villages (20.5 m), the place's own rows counting. A calm animal
-    counts for nothing."""
-    d = Path(plugin or P.PLUGIN) / "ecology"
-    if not (d / "actors.json").exists() or not (places / name / "arrival.json").exists() or not Path(villages or VILLAGES).exists():
-        return []
-    m = measures(villages)
-    if not m.get("nearest_critter_m"):
-        return []
-    reach = m["nearest_critter_m"] * U
-    pts, _ = ways(name, places)
-    xs, ys = [x for x, _ in pts], [y for _, y in pts]
-    crit = day_spawners(name, places, plugin, villages, (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
-    f = places / name / CRITTERS_OWED     # {key: "<x>,<y>" of the way in, why}: owed to the place's agent
-    owed = {json.loads(x)["key"] for x in f.read_text().splitlines() if x.strip()} if f.exists() else set()
-    out, bare = [], set()
-    for i, (x, y) in enumerate(pts):
-        if not any(math.hypot(x - a, y - b) <= reach for a, b in crit):
-            key = f"{x:.0f},{y:.0f}"
-            bare.add(key)
-            if key in owed:
-                continue
-            what = "its arrival" if i == 0 else f"its way in at {key}"
-            out.append(f"no day critter spawner within {m['nearest_critter_m']:g} m of {what} (Skyrim's median round its "
-                       f"villages; night torchbugs do not count): python -m tools.places idles {name} --write sets one there (place-grounds)")
-    from tools.places import owedlist
-    return out + owedlist.stale(name, CRITTERS_OWED, sorted(owed - bare))
