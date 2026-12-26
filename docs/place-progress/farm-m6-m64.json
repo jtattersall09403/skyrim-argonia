@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-26T07:19:36Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T07:21:30Z",
+ "by": "furnish",
  "items": {
   "outside": {
    "pct": 95,
@@ -18,10 +18,10 @@
    "since": "2026-12-24T17:40:00Z"
   },
   "furnishing": {
-   "pct": 50,
-   "why": "1 of 2 rooms at Skyrim's figure for their kind",
-   "at": "2026-12-26T07:11:02Z",
-   "since": "2026-12-26T07:11:02Z"
+   "pct": 100,
+   "why": "2 of 2 rooms at Skyrim's figure for their kind",
+   "at": "2026-12-26T07:21:30Z",
+   "since": "2026-12-26T07:21:30Z"
   },
   "people": {
    "pct": 100,
