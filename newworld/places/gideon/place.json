@@ -583,6 +583,23 @@
     "fault": "floats",
     "why": "the kit's hanging banner on its bracket: the arm meets the arcade's end wall as its twin's does one bay on (measured and looked at, 2026-12-25)"
    }
+  ],
+  "accepted_checks": [
+   {
+    "check": "shore",
+    "ids": [
+     "-235648,-5440",
+     "-240512,5120"
+    ],
+    "why": "mangroves stand here with their roots across the water's edge, and the ground at their feet stands as it is"
+   },
+   {
+    "check": "shore",
+    "ids": [
+     "-250528,-15072"
+    ],
+    "why": "the edge beside the bed of the city's lane, which stands as the kit laid it"
+   }
   ]
  },
  "agent_saves_applied": [
