@@ -786,14 +786,15 @@ def check_drafts(ctx, R: Report, only=None):
                   f"newworld/places/{pid}/people.jsonl; tools/places/populations.py RULES")
         ck = d["check"]
         if not ck:
-            R.add("draft", "a draft with no built check", pid, "no out/places/shards/<id>/check.json", rel)
+            # owed, never failing: the update builds every place of main's newest commit itself and reads it back
+            R.owe("draft", "a draft with no built check", pid, "no out/places/shards/<id>/check.json", rel)
             continue
         if not d["check_newer"] and d.get("check_owed"):
             # the place's own files are as checked; only code or shared records moved: owed, cleared by one command
             R.owe("draft", "the built check is owed a refresh", pid,
                   f"{d.get('check_why')}; clear it with `python -m tools.places refresh`", f"out/places/shards/{pid}/check.json")
         elif not d["check_newer"]:
-            R.add("draft", "the built check is stale against the draft", pid, d.get("check_why") or "a file the build or checks read changed",
+            R.owe("draft", "the built check is stale against the draft", pid, d.get("check_why") or "a file the build or checks read changed",
                   f"out/places/shards/{pid}/check.json")
             continue                          # what it found was of other files
         causes = {"nordic": "a Nordic piece in the draft", "seat": "a floating or sunk piece in the draft",

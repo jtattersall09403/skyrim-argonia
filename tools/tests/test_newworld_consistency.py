@@ -201,8 +201,11 @@ def test_drafts():
     assert {"the plan misses a gives row", "a plan line delivered by nothing", "a major structure without a verdict",
             "a Nordic piece in the draft"} <= got
     bad["check_newer"] = False                                # what a stale check found was of other files
-    got, _ = causes(ctx(drafts={"a": bad}), "draft")
-    assert "the built check is stale against the draft" in got and "a Nordic piece in the draft" not in got
+    got, R = causes(ctx(drafts={"a": bad}), "draft")
+    assert "a Nordic piece in the draft" not in got and "the built check is stale against the draft" not in got
+    assert "the built check is stale against the draft" in {f.cause for f in R.owed}      # the update makes the build itself
+    got, R = causes(ctx(drafts={"a": dict(bad, check=None)}), "draft")
+    assert "a draft with no built check" not in got and "a draft with no built check" in {f.cause for f in R.owed}
     nop = copy.deepcopy(d)
     nop["place"]["draft"] = {}
     assert "a draft with no plan" in causes(ctx(drafts={"a": nop}), "draft")[0]

@@ -172,7 +172,7 @@ red never hides another.
 | slow tests | A tool whose tests are too slow for the lane check is broken (tests marked `deploy`, such as the job-resume tests) | about 7 min, run beside the other stages |
 | skse | Our SKSE plugin's tested C++ is broken | 5 s |
 | refresh | Tables, wealth or the story digest are behind their sources. This stage cures it: it rewrites the files, and the deploy commits them. Only the files it writes count: a log another job appends to is not its red. | 44 s (under 1 s when current) |
-| records | Two world records contradict each other, or a place's built check is red or stale. It fails for the places being delivered (`docs/place-progress/places.json`) and for what is of no one place; a finding on any other place, and an Atlas or story explorer not yet republished (the `pages` stage fails for that), is printed as owed | 94 s |
+| records | Two world records contradict each other, or a place's current built check is red. A built check that is stale or was never made is printed as owed: the update builds every place of main's newest commit itself and reads it back. It fails for the places being delivered (`docs/place-progress/places.json`) and for what is of no one place; a finding on any other place, and an Atlas or story explorer not yet republished (the `pages` stage fails for that), is printed as owed | 94 s |
 | adaptation | A protected person can be killed, or a quest's prerequisite or capacity is broken | 7 s |
 | questform | A quest record does not compile to the quest form, or a station is wrong as built. A shape no station holds is said, never failed: the quest walk proves it | 19 s |
 | questtext | Player-visible quest text is missing or broken | 70 s |
