@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T06:20:53Z",
+ "at": "2026-12-26T07:10:12Z",
  "by": "fort drafter",
  "items": {
   "furnishing": {
@@ -47,10 +47,10 @@
    "since": "2026-12-26T05:30:38Z"
   },
   "outside": {
-   "pct": 100,
-   "why": "209 of 209 pieces: the six that were walked on without collision have it, in the models and in the street blocks; the game files are to be made again to prove it",
-   "at": "2026-12-26T06:20:53Z",
-   "since": "2026-12-26T06:20:53Z"
+   "pct": 99,
+   "why": "208 of 209 pieces proven: the towers' solid walls are made again and in the models; the whole build that proves them is running",
+   "at": "2026-12-26T07:10:12Z",
+   "since": "2026-12-26T07:10:12Z"
   },
   "rooms": {
    "pct": 90,

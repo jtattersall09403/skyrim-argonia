@@ -33,8 +33,8 @@ back is `place-kit-session`, A fault goes back to the kit.
   | It finds | Its cure |
   |---|---|
   | a piece under a walked point that has no collision | `--write` gives it the shape people see, as flat stone prisms, in the model and in its copy in the street blocks; the place's files are then made again, which cuts the walking mesh on the paving, and the check is run once more |
-  | the walking mesh over a kit solid with neither a drawn piece nor our land within 0.6 m (42 units) | a floor nobody can see: back to the kit, as above; a pocket within closed stone, with a face of the piece over it at that spot, is no floor anybody reaches |
-  | a bank steeper than a stair that rises from where people walk | back to the kit: a town's ground meets a height with a wall or a stair (a wall's own sloping foot and a fallen boulder are meant to stand so) |
+  | the walking mesh over a kit solid with neither a drawn piece nor our land within 0.6 m (42 units) | a floor nobody can see: back to the kit, as above, a room through a tower most of all: its solid wall stands where its inner wall is drawn, lean and all. Only a pocket with a solid less than a body's height (128 units) over it is left |
+  | a bank steeper than a stair that rises from where people walk | back to the kit: a town's ground meets a height with a wall or a stair (measure it first: the foot of a leaning wall, near 70 degrees, is a wall) |
 
 ## 2. Lanterns and windows
 

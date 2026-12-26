@@ -28,7 +28,7 @@ FINE, RIM, ACROSS, LEAST, OPEN = .1, .4, 2., .15, 3.    # metres: between the lo
 # from its stone, and the widest gap between two boards; the widest gap told from such a rim by the floor beyond it; the
 # square metres of one worth a word; under boards, where what they stand over is seen
 
-ROCK = re.compile(r"rock|boulder|crag|cliff", re.I)
+ROCK = re.compile(r"rock|boulder|crag|cliff|outcrop|fallen(block|stone)", re.I)
 
 
 def solid(f: Path) -> bool:

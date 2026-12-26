@@ -1,7 +1,7 @@
 # Fort Thornmoth: state
 
 **What it is.** The Archwardens' toll fort on the road to Thorn, built by the city kit as a kit of its own and taken in from
-`build/fort-thornmoth` at 9e5e8b23 (namespace `thornmoth`, keys 0F6000 on; staged by `kit_stage` from the kit's own draft).
+`build/fort-thornmoth` at 8ea12deb (namespace `thornmoth`, keys 0F6000 on; staged by `kit_stage` from the kit's own draft).
 
 **Done.** The outside (209 pieces, 548 plants on our ground, fires, night windows, 14 occlusion planes, street squares) and its ground;
 four rooms (barracks, bond house, arms store, captain's house with the room over the east gate), each with its lit hearth, their nine
@@ -38,4 +38,6 @@ faults are out (plants at the jetty stair and under the quay, flowers through th
 
 **Checks (26 December).** Whole draft check PASS; 27 of 27 built checks. `reach` from the west road to the gate: yes. Our own walked check
 found the west road and the five root pieces without collision: given it by `walked --write` (a new export of the kit takes it away again:
-run it after every intake). What it still lists is the wall's sloping foot, fallen boulders and pockets within closed stone.
+run it after every intake), and the four towers' rooms on the wall walk solid half a metre behind their drawn walls: cured in the kit.
+Those two cures are proven by the next whole build. Left, measured: two pockets under the north shore's rock (88 and 126 units high, no
+body fits), 0.38 m2 of the north-west crag solid 29 units over its drawn face, the west wall's foot (70 degrees, half in the ground).
