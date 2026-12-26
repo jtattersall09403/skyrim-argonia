@@ -425,6 +425,9 @@ CROSS_KINDS = HARD_KINDS + ("light",)   # a lit candle and its holder, a lamp, a
 LAID_KINDS = ("furniture", "container", "clutter", "light")   # what a hand lays in a room
 
 
+_SHELLS: dict = {}
+
+
 def _solid_tris(p: dict):
     """The piece's drawn triangles in the world (n, 3, 3), every shape of it: a candle's wax is drawn alpha-tested
     and is a candle all the same, and a blade through its flame is pressed to the flame; None when unread."""
@@ -435,7 +438,16 @@ def _solid_tris(p: dict):
     t = shape._REG.get(k)
     if t is None:
         t = outline.model_tris(k)
-    return None if t is None or not len(t) else _world_tris(np.asarray(t, float), p["m"])
+    if t is None or not len(t):
+        return None
+    if len(t) < 20_000:
+        return _world_tris(np.asarray(t, float), p["m"])
+    key = (id(t), np.asarray(p["m"], float).tobytes())         # a room's shell, asked for by every reading of the room
+    got = _SHELLS.pop(key, None) or (t, _world_tris(np.asarray(t, float), p["m"]))
+    _SHELLS[key] = got
+    while len(_SHELLS) > 3:
+        del _SHELLS[next(iter(_SHELLS))]
+    return got[1]
 
 
 def _pierce(E0, E1, T, tol: float):

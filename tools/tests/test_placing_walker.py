@@ -59,3 +59,23 @@ def test_every_asking_is_the_kits_own_answer(nav, tmp_path):
         said.append(tuple(want["issues"]))
     assert not said[0] and "reach/bed" in said[1] and not said[2] and said[3]
     ask.spans.close()
+
+
+def test_a_step_met_once_is_not_swept_again_until_what_is_near_it_changes():
+    from types import SimpleNamespace as N
+
+    import numpy as np
+
+    from tools.places.placing.geom import box
+    from tools.places.placing.walker import Sweep
+    asked = []
+    nav = N(RADIUS=0.45, STEP=0.45, HEIGHT=1.8, samples=lambda q: np.asarray(q, float), test=lambda tri, p, q: asked.append(len(tri)) or dict(n=len(tri)))
+    s = Sweep(nav, np.asarray(box(-5, -5, -0.1, 5, 5, 0.0), "f"))
+    crate, far = np.asarray(box(0, 0, 0, 1, 1, 1), "f"), np.asarray(box(4, 4, 0, 4.5, 4.5, 1), "f")
+    thing = lambda n, t: ((n, b"", "0"), t, (t.min((0, 1)), t.max((0, 1))))  # noqa: E731
+    a, b = [[-1, 0.5, 0], [2, 0.5, 0]], [[-1, 0.5, 0], [2, 0.5, 0], [4, 4, 0]]
+    one = s([thing("crate", crate)], {"a": a})["a"]
+    assert one["contacts"] and len(asked) == 1
+    s([thing("crate", crate), thing("far", far)], {"b": b})         # its first step is as it was, whatever stands at its end
+    assert len(asked) == 2
+    assert not s([], {"a": a})["a"]["contacts"] and len(asked) == 2

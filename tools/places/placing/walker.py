@@ -85,14 +85,14 @@ class Spans:
             self.proc.stdin.write(part.astype("<f4", copy=False).tobytes())
         self.proc.stdin.flush()
 
-    def __call__(self, things: list):
+    def __call__(self, things: list, boxes: list):
         from scipy.sparse import csr_matrix
         cs = 16 / (70 * self.scale)
         ch = cs / 2
         size = np.array([cs, ch, cs])
         low, high = self.box
-        for t in things:
-            low, high = np.minimum(low, t.reshape(-1, 3).min(0)), np.maximum(high, t.reshape(-1, 3).max(0))
+        for a, b in boxes:
+            low, high = np.minimum(low, a), np.maximum(high, b)
         lo = (np.floor([low[0], low[2], -high[1]] / size) - 4.5) * size
         hi = (np.ceil([high[0], high[2], -low[1]] / size) + 4.5) * size
         if np.prod(((hi - lo) / size)[[0, 2]]) > 5000000 or (hi[1] - lo[1]) / ch >= 8191:
@@ -147,7 +147,7 @@ class Sweep:
     """roomcheck.direct of a room with some things in it."""
 
     def __init__(self, nav, room: np.ndarray):
-        self.nav, self.room, self.lots, self.said = nav, Lot(room, True), {}, {}
+        self.nav, self.room, self.lots, self.said, self.hits = nav, Lot(room, True), {}, {}, {}
 
     def __call__(self, things: list, lines: dict) -> dict:
         """`things`: [(which thing stands how and where, its triangles, its box)]."""
@@ -161,21 +161,26 @@ class Sweep:
                 for t in by:
                     if t[0] not in self.lots:
                         self.lots[t[0]] = Lot(t[1])
-                self.said[key] = self._line([self.room, *(self.lots[t[0]] for t in by)], line)
+                self.said[key] = self._line([self.room, *(self.lots[t[0]] for t in by)], [None, *(t[0] for t in by)], line)
             out[name] = self.said[key]
         return out
 
-    def _hit(self, lots: list, p, q):
-        nav = self.nav
+    def _hit(self, lots: list, names: list, p, q):
+        """What one step of a line meets, asked once of the same things near it: the ways from a door share their first steps,
+        and most stand between one round and the next."""
+        nav, at = self.nav, (p.tobytes(), q.tobytes())
         if np.linalg.norm(q[:2] - p[:2]) < 1e-7:
             q = q + [1.e-6, 0, 0]
         low = [*(np.minimum(p[:2], q[:2]) - nav.RADIUS), min(p[2], q[2]) + nav.STEP]
         high = [*(np.maximum(p[:2], q[:2]) + nav.RADIUS), max(p[2], q[2]) + nav.HEIGHT]
-        pool = [t.tri[t.by.ask(low, high, strict=True)] for t in lots]
-        pool = np.concatenate(pool)
-        return nav.test(pool.astype(float), p, q) if len(pool) else None
+        near = [k for k, t in enumerate(lots) if not k or (t.lo <= high).all() and (t.hi >= low).all()]
+        key = *at, *(names[k] for k in near[1:])
+        if key not in self.hits:
+            pool = np.concatenate([lots[k].tri[lots[k].by.ask(low, high, strict=True)] for k in near])
+            self.hits[key] = nav.test(pool.astype(float), p, q) if len(pool) else None
+        return self.hits[key]
 
-    def _line(self, lots: list, line) -> dict:
+    def _line(self, lots: list, names: list, line) -> dict:
         nav = self.nav
         path = np.asarray(line, float)
         if len(path) == 1:
@@ -197,7 +202,7 @@ class Sweep:
         for idx, (p, q) in enumerate(zip(path, path[1:])):
             key = tuple(p), tuple(q)
             if key not in seen:
-                seen[key] = self._hit(lots, p, q)
+                seen[key] = self._hit(lots, names, p, q)
             if seen[key]:
                 contacts.append(dict(segment=idx, **seen[key]))
         limit = .16 if len(line) == 1 else .24
@@ -211,20 +216,27 @@ class Walker:
 
     def __init__(self, nav, driver, base: Path, room: np.ndarray, scale: int = 4):
         self.nav, self.driver, self.scale, self.room = nav, driver, scale, room
-        self.own = known(nav)
+        self.own, self.had = known(nav), {}
         if self.own:
             self.spans, self.sweep = Spans(nav, base, room, scale), Sweep(nav, room)
 
     def __call__(self, stands: dict, marks: dict, lines: dict, shell: str) -> dict:
         """`stands`: {thing: its body, posed}."""
         nav = self.nav
-        tris = {i: np.ascontiguousarray(p.tris(), "f") for i, p in stands.items()}
+        if len(self.had) > 2000:
+            self.had.clear()
+        for p in stands.values():
+            if p.key not in self.had:
+                t = np.ascontiguousarray(p.tris(), "f")
+                self.had[p.key] = p.body.tris, t, (t.min((0, 1)), t.max((0, 1))) if len(t) else None
+        got = {i: self.had[p.key] for i, p in stands.items()}
+        tris = {i: t for i, (_b, t, _x) in got.items()}
         mesh = np.ascontiguousarray(np.concatenate([self.room, *tris.values()]), "f")
         if not self.own:
             return nav.validate(mesh, self.driver, self.scale, marks, lines, shell)
-        things = [((i, p.at.tobytes(), repr(p.turn)), tris[i], (tris[i].min((0, 1)), tris[i].max((0, 1)))) for i, p in stands.items() if len(tris[i])]
+        things = [((i, p.at.tobytes(), repr(p.turn)), tris[i], got[i][2]) for i, p in stands.items() if len(tris[i])]
         was = nav.spans, nav.direct
-        nav.spans = lambda tri, driver, scale: self.spans(list(tris.values()))
+        nav.spans = lambda tri, driver, scale: self.spans(list(tris.values()), [x for _b, _t, x in got.values() if x])
         nav.direct = lambda tri, ask: self.sweep(things, ask)
         try:
             return nav.validate(mesh, self.driver, self.scale, marks, lines, shell)

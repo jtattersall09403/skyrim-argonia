@@ -54,3 +54,19 @@ def test_the_kits_own_answers(tmp_path):
         assert np.array_equal(q, a.stands(d, spot, half, np.linspace(0.5, 1.7, 5), us)) and np.ptp(q) > 0.2
         q[:] = 0                       # the asker's own to write on
         assert np.array_equal(a.true(d, spot, half), b.true(d, spot, half)) and a.run(d, spot, half, [0.5, 1.0]) == b.run(d, spot, half, [0.5, 1.0])
+
+
+def test_a_pose_asked_again_is_the_same_one_and_is_let_go_between_rooms(monkeypatch):
+    from tools.places import shape
+    from tools.places.look import geom
+    from tools.places.placing import quicker, rooms
+    asked = []
+    monkeypatch.setattr(shape, "posed", lambda p: asked.append(p["id"]) or object())
+    monkeypatch.setattr(geom, "_in_world", geom._in_world)
+    quicker.look_kept()
+    quicker.look_kept()         # once a process, however often it is asked for
+    p, q = ({"id": k, "model": "a.nif", "m": np.eye(4) * s} for k, s in (("p", 1), ("q", 2)))
+    a = shape.posed(p)
+    assert shape.posed(dict(p, m=np.eye(4))) is a and shape.posed(q) is not a and asked == ["p", "q"]
+    rooms.forget()
+    assert shape.posed(p) is not a

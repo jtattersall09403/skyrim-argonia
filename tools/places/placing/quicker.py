@@ -106,3 +106,26 @@ def quicken(m):
             return float(((got[3] - got[4]) @ np.asarray(d, float)).max())
         T.layers, T.middle, T.half = layers, middle, half
     return m
+
+
+def look_kept() -> None:
+    """The look's own readings asked thousands of times a room, answered from what was read, in this process alone: the look's
+    files are read whole by every place's draft check, so they stay as they are."""
+    from functools import lru_cache
+
+    from tools.places import shape
+    from tools.places.look import geom
+    if hasattr(shape.posed, "just"):
+        return
+    geom._in_world = lru_cache(maxsize=24)(geom._in_world.__wrapped__)      # a room has more than its six great pieces
+    whole, just = shape.posed, {}
+
+    def posed(p):
+        """shape.posed, found by the very pose first and by its rounded one where that is new."""
+        k = p.get("model"), np.asarray(p["m"], float).tobytes(), tuple(p.get("lo") or ()), tuple(p.get("hi") or ())
+        got = just.get(k)
+        if got is None:
+            got = just[k] = whole(p)
+        return got
+    posed.just = just
+    shape.posed = posed

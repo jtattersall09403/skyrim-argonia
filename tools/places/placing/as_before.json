@@ -72,11 +72,19 @@
   "3465e4e25b7675eecfcb3517a88a77b8b2fe0709"
  ],
  "quicker.py": [
-  "6b89bd1e0094aeba1c5addac8dd00d6f594878dd",
+  "4a03afec56d9e649b1f031e0eedd3c57a659ce1b",
   "6f163ffb3d93299309648dfa781fc760b04b9da7"
  ],
  "run.py": [
   "5bd3d962067e3ff288bb1fd4d2719c78a111561f",
   "8552c455b51de4e9923a8cf634cd0f475c2d6ae8"
+ ],
+ "walker.py": [
+  "f922b27d97a58278843007c75a5048db9c9ec3e1",
+  "07c91f42f35a68d561235e784ec10fd9be88d8b1"
+ ],
+ "interiors.py": [
+  "9a106387d31957412669024ebf23659c35072fa4",
+  "d90ccfd672d8008e180aa36fd55ce8add0ccdc24"
  ]
 }

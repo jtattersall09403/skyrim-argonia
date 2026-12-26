@@ -153,9 +153,13 @@ FULL = 1.2e6        # KB: what one process may hold of a city's models before th
 def forget() -> int:
     """What was read of the room just done is let go (the city's models stay); how much is still held, KB, swapped or not."""
     import gc
-    for name, of in (("tools.places.placing.scene", "_LOOK"), ("tools.places.use_space", "_FLOOR"), ("tools.places.shape", "_POSED"), ("tools.places.shape", "_SORTED"), ("tools.places.placing.clash", "MET")):
+    for name, of in (("tools.places.placing.scene", "_LOOK"), ("tools.places.use_space", "_FLOOR"), ("tools.places.shape", "_POSED"), ("tools.places.shape", "_SORTED"), ("tools.places.interiors", "_SHELLS"), ("tools.places.placing.clash", "MET")):
         if name in sys.modules:
             getattr(sys.modules[name], of).clear()
+    if (m := sys.modules.get("tools.places.look.geom")) is not None:
+        m._in_world.cache_clear()
+    if (m := sys.modules.get("tools.places.shape")) is not None:
+        getattr(m.posed, "just", {}).clear()
     gc.collect()
     with contextlib.suppress(OSError, AttributeError):      # what was freed goes back to the machine: a quarter of a gigabyte a room
         ctypes.CDLL(None).malloc_trim(0)
@@ -172,6 +176,8 @@ def batch(argv: list) -> int:
     from tools.places import cold
     faulthandler.enable(sys.__stdout__, all_threads=False)      # a crash inside a library says the line it was called from, and the room's row says it on
     cold.using()
+    from .quicker import look_kept
+    look_kept()
     place, src, base = argv[0], Path(_of(argv, "--from")), Path(_of(argv, "--base"))
     draft, theirs, eyes = _of(argv, "--draft"), "--carried" in argv, set((_of(argv, "--eyes") or "").split(","))
     for room in _of(argv, "--rooms").split(","):
