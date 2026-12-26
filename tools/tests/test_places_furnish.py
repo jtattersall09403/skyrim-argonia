@@ -231,3 +231,18 @@ def test_a_list_short_of_amounts_alone_is_made_up_by_the_command(town, tmp_path,
     a = asked(tmp_path, src=src, kit=["Home"], own=[])
     assert N.do_lists(a) == 0 and added == ["Home"] and "ARE ADDED TO" in capsys.readouterr().out
     assert N.do_lists(a) == 0 and added == ["Home"]          # as the command wrote it: not asked again
+
+
+def test_a_second_write_puts_down_only_what_the_first_did_not():
+    """A list changed in six rows wrote the other fifteen spaces' things again and stopped at the first that stood already."""
+    def row(i, x):
+        return dict(id=i, base="b", pos=[x, 0, 0], rot=[0, 0, 0], scale=1.0)
+
+    def add(i, x):
+        return dict(op="ref.add", ref=row(i, x))
+
+    def out(i):
+        return dict(op="ref.remove", id=i)
+    stands = {i: row(i, 1) for i in ("A", "OLD", "MOVED", "TURNED")}
+    strokes = [out("GONE"), add("A", 1), out("OLD"), add("NEW", 2), add("MOVED", 9), out("TURNED"), add("TURNED", 5)]
+    assert N.still_to_do(strokes, stands) == [out("OLD"), add("NEW", 2), out("TURNED"), add("TURNED", 5)]

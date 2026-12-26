@@ -75,6 +75,15 @@ def test_a_country_yard_counts_the_wild_plants_round_it_and_its_makers_hedge_and
     assert S.dresses("CbHeapB", "static", 3.0, True) and not S.dresses("CbPanHouse", "static", 14.0, True)
 
 
+def test_a_masons_yard_counts_what_he_sets_down_and_not_his_works():
+    """Tsonac's Carvers' Landing read bare among sledges, bankers and offcuts: the kit's words for them were not known."""
+    from tools.places.placing import street_life as S
+    for w in ("YardLoadedSledge", "YardBanker", "YardOffcuts", "YardStoneSeatOchre", "YardBlockPile", "YardWashStone"):
+        assert S.dresses(w, "static", 2.0, True), w
+    for w, span in (("CarversYard", 13.5), ("CarversStone", 17.0), ("Crane", 10.8), ("Ground", 19.7)):
+        assert not S.dresses(w, "static", span, True), w
+
+
 def test_of_two_places_in_one_builders_list_each_has_its_own_spaces():
     import shapely as sh
     got = {"pier": ("space", sh.box(0, 0, 5, 5), 0.0), "common": ("space", sh.box(100, 0, 105, 5), 0.0)}

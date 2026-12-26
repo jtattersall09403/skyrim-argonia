@@ -537,7 +537,7 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
     run stood it keeps its row untouched)."""
     import math
 
-    from tools.places.light_pairs import light_row
+    from tools.places.light_pairs import light_row, shadowless
     was = {r["id"].split(".")[-1]: r for r in old}      # a jar somebody filled by hand (`given`) stays the jar that opens, where the list has one there too
     for tid, n in refs.items():
         w = was.get(rid[tid])
@@ -558,6 +558,8 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
             "tier": "AGENT_INVENTED"}})
         lit = light_row(ops[-1]["ref"], rid[tid] + "L", exterior=False)     # what burns gives the light it gives in the game
         if lit:
+            if room == "exterior":
+                lit["base"] = shadowless(lit["base"])         # Skyrim's lamps that cast shadows are for rooms
             ops.append({"op": "ref.add", "space": room, "call": "fault", "_free": True, "ref": {**lit, "layout": owner,
                         "tier": "AGENT_INVENTED"}})
     return ops

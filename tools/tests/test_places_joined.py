@@ -110,6 +110,18 @@ def test_what_our_own_code_planted_rests_and_a_kits_tree_says_so_or_sways():
     assert not J.rests({"kind": "tree", "kit": {"plant": "p9"}}) and not J.rests({"kind": "tree", "layout": "lane"}) and not J.rests({"kind": "static", "kit": {"id": "a"}})
 
 
+def test_one_still_fern_leaves_the_others_of_its_kind_joined(monkeypatch):
+    """The growth of a street sets a fern `still`; the city's own ferns of that model, plain and joined till then, were each
+    drawn alone again: 300 draws in Tsonac's heaviest view."""
+    monkeypatch.setattr(J, "load", dict)
+    monkeypatch.setattr("tools.places.draft.io.catalogue_bases", lambda keys: {k: {"type": t, "model": k} for k, t in (("Fern", "STAT"), ("Palm", "TREE"), ("Reed", "STAT")) if k in keys})
+    monkeypatch.setattr(J, "read", lambda m, own: m.encode())
+    monkeypatch.setattr(J, "plain", lambda data, still=False: [1] if still or data != b"Reed" else None)
+    refs = [row(10 * i + j, 10 * j, base=b, kind="plant", **({"still": True} if j == 0 else {})) for i, b in enumerate(("Fern", "Palm", "Reed")) for j in range(3)]
+    got = {r["id"] for rows in J.squares(refs, J.models_for(refs)).values() for r in rows}
+    assert got == {refs[k]["id"] for k in (0, 1, 2, 3, 6)}          # a tree by its record, and a reed that sways, join only where they are told to stand still
+
+
 def test_no_lamp_set_out_of_doors_casts_shadows():
     from tools.places import light_pairs as P
     from tools.places.interiors import light_table
@@ -130,7 +142,7 @@ def test_a_joined_thing_is_checked_by_the_model_its_own_row_names(tmp_path, monk
     d = tmp_path / "spaces/exterior"
     d.mkdir(parents=True)
     (d / "refs.jsonl").write_text(json.dumps({"id": "p.TENT", "base": "Tents.esp:000001"}) + "\n")
-    monkeypatch.setattr(joined, "load", dict)
+    monkeypatch.setattr(J, "load", dict)
     monkeypatch.setattr(io, "catalogue_bases", lambda b: {x: {"model": "tents/tent.nif"} for x in b})
     things = [{"id": "p.TENT", "model": "meshes/argonia/joined/c587ea7f8067.nif"}, {"id": "p.WALL", "model": "meshes/argonia/fort/wall.nif"}]
     joined.own_models(things, tmp_path)

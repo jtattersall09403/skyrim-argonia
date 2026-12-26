@@ -58,6 +58,15 @@ class Ways(unittest.TestCase):
         self.assertEqual(got["status"], "review")
         self.assertEqual(list(got["cut_by"]), ["stall"])
 
+    def test_a_person_is_never_shut_in_a_corner(self):
+        """Pel-Jeen's corner of Tsonac's Hist square: a row of casks across its mouth, with every way in still open, cut her off."""
+        from tools.places.placing import outdoors
+        sp, row = court(), {"casks": stood(12.4, 0.3, 1.0, (0.0, 1.2))}
+        self.assertEqual(outdoors.walk_proof(sp, row)["status"], "every way stays open")
+        sp.scene.spots = np.array([[0.0, 3.6, 0.0]])
+        self.assertEqual(list(outdoors.walk_proof(sp, row)["cut_by"]), ["casks"])
+        self.assertIsNotNone(outdoors._shuts(sp)(list(row.values())))
+
     def test_many_spots_are_asked_at_once_as_one_is(self):
         from tools.places.placing import outdoors
         g = court().ground
@@ -219,6 +228,18 @@ class Sellers(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE, "run in the kit's interpreter")
+class Used(unittest.TestCase):
+    def test_only_a_stall_is_placed_again_over_its_sellers_spot(self):
+        """Nodeex sweeps Masons' Lane: with a basket of the run's own near her, the second run put one on her spot."""
+        from unittest import mock
+
+        from tools.places import draft_bundle
+        from tools.places.placing import outdoors
+        names = {"a": {"edid": "ArgoniaKitTownware_DeepBasket"}, "b": {"edid": "ALPARusticBench"}, "c": {"edid": "ArgoniaKitTownware_MarketStallRed"}}
+        with mock.patch.object(draft_bundle, "catalogue", lambda: names):
+            self.assertEqual([outdoors.used(k) for k in ("a", "b", "c", "none")], [False, False, True, False])
+
+
 class KeptGround(unittest.TestCase):
     def test_the_real_outline_is_asked_not_its_box(self):
         from tools.places.placing import outdoors

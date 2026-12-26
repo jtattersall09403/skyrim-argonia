@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T07:19:51Z",
+ "at": "2026-12-26T09:31:40Z",
  "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
@@ -102,10 +102,10 @@
    "since": "2026-12-25T13:06:42Z"
   },
   "dressing": {
-   "pct": 80,
-   "why": "17 of 21 streets and spaces at Skyrim's figure for their kind",
-   "at": "2026-12-26T07:19:35Z",
-   "since": "2026-12-26T06:57:35Z"
+   "pct": 100,
+   "why": "21 of 21 streets and spaces at Skyrim's figure, 27 of 27 built checks green with them; heaviest view 1,995 draws, under Skyrim's heaviest city (2,890)",
+   "at": "2026-12-26T09:31:40Z",
+   "since": "2026-12-26T09:31:40Z"
   }
  }
 }

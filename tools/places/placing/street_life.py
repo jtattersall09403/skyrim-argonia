@@ -37,7 +37,8 @@ NOT_LIFE = re.compile(r"^CW\d|CivilWar|^DB05|critter|attacker|defender|^(Restore
                       r"|Water|^BFX|^Mountain|^GenKit|^Ship[A-Z](?!ow)|RWHall|Portcullis|^WR(Stairs|Great|Main|Tree)|BlackPlane|TrapLinker|Mausoleum|MoraTap|Barnacle"
                       r"|Scrub|Marker|Idle|^FX|Light$|Glow|Trigger|^Torch|^Mrk(?!Market)|HayScatter|HangingMoss|BirdsNest|Mercer|Rug$|Rubble|Snow(Drift|Mound)|^Road|Stockade|Ice(Block|Floor)|Lava|Bridge|Dock|^ImpExt|ImpWell|Throne|MossHang|^Groundplant|Pebble|Litter", re.I)
 KIT_LIFE = re.compile(r"(Pot(Tall|Round|Low)?|Tub|Trough|Traps?|Rope|Canoe|Crates?|Barrel|Cask|Basket|Bench|Cart|Stall|Rack|Net|Nets|Sacks?|Jar|Shade|Urn|Awning|Table|Bale|Bundle|Creel"
-                      r"|Barrow|Washing|Line|Loom|Oar|Ladder|Bucket|Trestle|Banner|Drying|Heap[A-Z]?|CookFire|Headframe|Well)(_[0-9a-f]+)?\d*$")
+                      r"|Barrow|Washing|Line|Loom|Oar|Ladder|Bucket|Trestle|Banner|Drying|Heap[A-Z]?|CookFire|Headframe|Well"
+                      r"|Sledge|Banker(Cap)?|Offcuts|BlockPile|GreatBlock|StoneStack|TimberStack|ReedSheaves|RolledMats|Scaffold|StoneSeat(Ochre|Red)?|(Cook|Wash|Offering)Stone|JarLedge)(_[0-9a-f]+)?\d*$")
 KIT_GROWN = re.compile(r"Hedge(?!Bar)|Mangrove|LivingTree")
 FAMILY = [("goods and stores", r"barrel|cask|crate|sack|basket|chest|jar|urn|pot|bale|hamper|bundle|jug|vase|strongbox|satchel"),
           ("food out", r"food|salmon|rabbit|pheasant|garlic|egg|cheese|bread|fish|herb|frost|elves|wine|mead|ale\b"),
@@ -444,10 +445,11 @@ def stood(place: str, area, ops=None) -> tuple[list, np.ndarray, np.ndarray, lis
         w = (np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS
         lo, hi = w.min(0), w.max(0)
         name, kind = re.sub(r"(_[0-9a-f]{6,})?\d*$", "", str(b.get("edid"))), b.get("kind") or r.get("kind")
-        loose = KIT_LIFE.search(name) if r.get("kit") else kind in SETS_DOWN | {"tree"} and not NOT_LIFE.search(name)
+        made = bool(r.get("kit")) or name.startswith("ArgoniaKit")        # a kit's piece is a kit's, whoever set it down
+        loose = (KIT_LIFE.search(name) or kind == "container") if made and kind not in ("tree", "plant") else kind in SETS_DOWN | {"tree"} and not NOT_LIFE.search(name)
         if loose and 0.08 < (hi - lo).max() < 4.5 and sh.contains_xy(near, at[0], at[1]):
             things.append(dict(name=re.sub(r"^ArgoniaKit\w+?_ARG[A-Z][a-z]{2}", "", name), mid=(lo + hi) / 2, size=hi - lo, id=r["id"], opens=kind == "container"))
-        is_ = dresses(re.sub(r"^ArgoniaKit\w+?_ARG[A-Z][a-z]{2}", "", name), str(kind), (hi - lo).max(), bool(r.get("kit")) and kind not in ("tree", "plant"))
+        is_ = dresses(re.sub(r"^ArgoniaKit\w+?_ARG[A-Z][a-z]{2}", "", name), str(kind), (hi - lo).max(), made and kind not in ("tree", "plant"))
         if r.get("kit") and not is_ and (split := outline.leaf_split(str(b.get("model"))))[1] is not None:      # moss joined into a wall or a figure
             for n, q in enumerate(split):
                 if q is not None:

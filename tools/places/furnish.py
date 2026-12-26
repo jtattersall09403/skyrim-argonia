@@ -642,6 +642,17 @@ def saves_of(spaces: list, most: int = 1800) -> list:
     return out if spaces else []
 
 
+def still_to_do(strokes: list, stands: dict) -> list:
+    """A space's strokes without those the files hold already ({id: row} as it stands). A space placed by an earlier call and not
+    placed again brings the strokes of that call with it: a thing that stands is not put down twice, and one a hand has moved since stays moved."""
+    def same(r):
+        w = stands.get(r["id"])
+        return w and all(w.get(k) == r.get(k) for k in ("base", "pos", "rot", "scale"))
+    out = {o["id"] for o in strokes if o["op"] == "ref.remove"}
+    there = {o["ref"]["id"] for o in strokes if o["op"] == "ref.add" and (same(o["ref"]) or o["ref"]["id"] in stands and o["ref"]["id"] not in out)}
+    return [o for o in strokes if (o["ref"]["id"] not in there if o["op"] == "ref.add" else o["op"] != "ref.remove" or o["id"] in stands and o["id"] not in there)]
+
+
 def do_streets(a) -> int:
     if tool("tools.places.placing", "streets", a.place, *([] if a.dry else ["--people"])):
         return said("streets", "each space not clear says why in its log.txt; ground no row holds wants a row; `streets <place> <space> --ground` draws where a thing may stand")
@@ -649,7 +660,8 @@ def do_streets(a) -> int:
         return 0
     strokes = [json.loads((d / "ops.json").read_text()) for d in sorted(ops_of(a.place).parent.iterdir()) if (d / "key").exists() and (d / "ops.json").exists()]
     from tools.places.look import verbs
-    for part in saves_of([s for s in strokes if s]):
+    stands = {r["id"]: r for r in rows_of(ROOT / "newworld/places" / a.place / "spaces/exterior/refs.jsonl")}
+    for part in saves_of([t for s in strokes if (t := still_to_do(s, stands))]):
         got = verbs.write_agent_save(a.place, part, a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
         print(f"written: {got['ops']} strokes, {got['save']}")
     if tool("tools.places", "draft", "bare", a.place, "--only", "goods,paving"):           # what was set down in the grass gets a trodden patch: no reed through a cask's lid

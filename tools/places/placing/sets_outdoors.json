@@ -5213,5 +5213,957 @@
     "optional": true
    }
   ]
+ },
+ "stone being cut": {
+  "about": "a block on its banker, half cut, the chips where they fell",
+  "anchor": {
+   "role": "banker",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "way in": -0.3,
+     "door": -0.5
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "chips",
+    "role": "offcuts",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "sand",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.2
+    },
+    "optional": true
+   },
+   {
+    "part": "seat",
+    "role": "stone seat",
+    "at": {
+     "of": "@",
+     "side": "+y",
+     "gap": 0.5
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cut blocks": {
+  "about": "squared blocks waiting for the wall they were cut for",
+  "anchor": {
+   "role": "block pile",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "block",
+    "role": "great block",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.15
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "line",
+    "role": "rope coil",
+    "at": {
+     "of": "@block",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "chips",
+    "role": "deep basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "slabs racked": {
+  "about": "paving slabs stood on edge to dry",
+  "anchor": {
+   "role": "slab rack",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "chips",
+    "role": "offcuts",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.15
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "sacks",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "sledge of stone": {
+  "about": "stone is dragged up the terraces on this, rope over the load",
+  "anchor": {
+   "role": "loaded sledge",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "way in": -0.3,
+     "door": -0.5
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "line",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.25
+    },
+    "optional": true
+   },
+   {
+    "part": "water",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.3
+    },
+    "optional": true
+   }
+  ]
+ },
+ "empty sledge": {
+  "about": "a sledge come back empty, left by the wall",
+  "anchor": {
+   "role": "sledge",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "line",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "wall under repair": {
+  "about": "a wall being mended: the scaffold, the new stone and the sand for its joints",
+  "anchor": {
+   "role": "scaffold",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "stone",
+    "role": "block pile",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.2
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "sand",
+    "role": "full sack",
+    "at": {
+     "of": "@stone",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "sand2",
+    "role": "laid sack",
+    "at": {
+     "of": "@sand",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "masons' rest": {
+  "about": "where the masons sit at noon, the food basket between them",
+  "anchor": {
+   "role": "stone seat",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "seat2",
+    "role": "stone seat",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.7
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "food",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "water",
+    "role": "jug",
+    "at": {
+     "of": "@seat2",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "dreamers' mats": {
+  "about": "mats rolled up from the night, for whoever comes to be listened to",
+  "anchor": {
+   "role": "rolled mats",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "jar",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "light",
+    "role": "candle",
+    "at": {
+     "of": "@jar",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "listeners' stones": {
+  "about": "two low stones and a table, where one speaks and one listens",
+  "anchor": {
+   "role": "low stone table",
+   "users": [],
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "way in": -0.3,
+     "door": -0.5
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "s1",
+    "role": "stone seat",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "s2",
+    "role": "stone seat",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.3
+    },
+    "optional": true
+   },
+   {
+    "part": "cup",
+    "role": "cup",
+    "put": {
+     "on": "@",
+     "where": [
+      0.3,
+      0.35
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "bowl",
+    "role": "resin bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.65,
+      0.6
+     ]
+    },
+    "optional": true
+   }
+  ]
+ },
+ "offerings to the sleeper": {
+  "about": "what people leave for the sleeping Hist: amber, resin and flowers",
+  "anchor": {
+   "role": "offering stone",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "way in": 0.1,
+     "door": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "bowl",
+    "role": "resin bowl",
+    "put": {
+     "on": "@",
+     "where": [
+      0.5,
+      0.5
+     ]
+    },
+    "optional": true
+   },
+   {
+    "part": "light",
+    "role": "candle",
+    "at": {
+     "of": "@",
+     "side": "+x",
+     "gap": 0.1
+    },
+    "optional": true
+   },
+   {
+    "part": "herbs",
+    "role": "herbs",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.08
+    },
+    "optional": true
+   },
+   {
+    "part": "jar",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "-x",
+     "gap": 0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "jars on their ledge": {
+  "about": "a household's jars, set up off the wet",
+  "anchor": {
+   "role": "jar ledge",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   },
+   "lay": [
+    {
+     "of": "store jar",
+     "how": "row",
+     "on": "top",
+     "deep": 1,
+     "fill": [
+      0.5,
+      0.9
+     ],
+     "untidy": 0.3
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "tall",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "wash at the stone": {
+  "about": "washing beaten on the stone and hung beside it",
+  "anchor": {
+   "role": "wash stone",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "rack",
+    "role": "cloth line",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.3
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "pail",
+    "role": "bucket",
+    "at": {
+     "of": "@basket",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "reed for thatching mats": {
+  "about": "cut reed stood to dry for the mat weavers",
+  "anchor": {
+   "role": "reed sheaves",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "mats",
+    "role": "rolled mats",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.15
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "cooking at the wall": {
+  "about": "supper cooked out of doors, the seats drawn up",
+  "anchor": {
+   "role": "cook stone",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "wood",
+    "role": "firewood",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.4
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "jar",
+    "role": "store jar",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.35
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "roots",
+    "role": "wide basket",
+    "at": {
+     "of": "@jar",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "seat",
+    "role": "stone seat",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.9
+    },
+    "optional": true
+   }
+  ]
+ },
+ "timber for the carts": {
+  "about": "timber seasoning for shafts and spokes",
+  "anchor": {
+   "role": "timber stack",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "line",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "cask",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "worm's feed": {
+  "about": "roots and wet weed for the rootworm, ready for its caller",
+  "anchor": {
+   "role": "wide basket",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b2",
+    "role": "wide basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "sack",
+    "role": "full sack",
+    "at": {
+     "of": "@b2",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "water",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
+ },
+ "off the raft": {
+  "about": "the last raft's load, set down and not yet claimed",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "c2",
+    "role": "barrel",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "c3",
+    "role": "full sack",
+    "at": {
+     "of": "@c2",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "line",
+    "role": "rope coil",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "jar",
+    "role": "tall jar",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": 0.12,
+     "along": 0.0
+    },
+    "optional": true
+   }
+  ]
+ },
+ "carved work to go": {
+  "about": "finished carvings crated for Thorn",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": -0.4,
+     "way in": -0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "c2",
+    "role": "crate",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "straw",
+    "role": "store basket",
+    "at": {
+     "of": "@c2",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   },
+   {
+    "part": "cap",
+    "role": "great block",
+    "at": {
+     "of": "@",
+     "side": "@other",
+     "gap": 0.2
+    },
+    "walls": {
+     "@wall": 0.06
+    },
+    "optional": true
+   }
+  ]
  }
 }

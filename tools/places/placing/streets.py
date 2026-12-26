@@ -208,6 +208,20 @@ def apart(argv: list, log: Path) -> int:
         os._exit(code)
 
 
+def anothers(place: str, rows: list, stood: str | None = None) -> list:
+    """The spaces of these rows that share their name with dressing another list set out: rows stand in the committed files under
+    that name and the committed list has no such space. The run puts back what stands under its own name, so it would take all
+    of that out (575 of a builder's own things at Tsonac)."""
+    import subprocess
+    at = f"newworld/places/{place}"
+
+    def head(f):
+        return subprocess.run(["git", "show", f"HEAD:{at}/{f}"], cwd=ROOT, capture_output=True, text=True).stdout
+    laid = {json.loads(q).get("layout") for q in (head("spaces/exterior/refs.jsonl") if stood is None else stood).splitlines() if '"layout"' in q}
+    ours = {r["space"] for r in spaces(place, json.loads(was))} if (was := head("outdoors.json")) else set()
+    return sorted({r["space"] for r in rows} & laid - ours)
+
+
 def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
     from shapely import union_all
 
@@ -225,6 +239,9 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
         left = unlisted(place, zones, table)
     every = spaces(place, table)
     rows = asked(every, only)
+    if theirs := anothers(place, rows):
+        raise SystemExit(f"streets: {theirs} stand dressed already by another list of the same name, which this run would take out: give each "
+                         "row a `space` name of its own, and what stands there is kept and dressed round")
     out.mkdir(parents=True, exist_ok=True)
     area = {r["space"]: union_all([city.zone(q) for q in city.rows(r["zones"])]) if draft else outdoors.outline_of(r, zones) for r in every}
     stood = {r["space"] for r in every} - {r["space"] for r in rows}        # filled by an earlier run, not asked for now: this run's spaces see what stands there

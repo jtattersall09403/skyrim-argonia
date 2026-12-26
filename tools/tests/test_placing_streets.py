@@ -58,6 +58,14 @@ class Fronts(unittest.TestCase):
 class Lists(unittest.TestCase):
     """A place's outdoor list: a row a space, sets by word, no position."""
 
+    def test_a_builders_own_dressing_is_never_taken_for_an_earlier_run(self):
+        """575 things of Tsonac's builder stood under the names of its zones, and the first run of a list took them out."""
+        from tools.places.placing import streets
+        stood = json.dumps({"id": "LAY1", "layout": "market"}) + "\n" + json.dumps({"id": "K", "kit": {}})
+        self.assertEqual(streets.anothers("no such place", [{"space": "market"}, {"space": "quay"}], stood), ["market"])
+        self.assertEqual(streets.anothers("no such place", [{"space": "market surrounds"}], stood), [])
+        self.assertEqual(streets.anothers("gideon", streets.spaces("gideon")), [])        # its own list's, laid before
+
     def test_a_row_becomes_a_whole_description(self):
         from tools.places.placing import streets
         row, = streets.spaces("x", dict(defaults=dict(palette="imperial street", fronts=True), spaces=[
@@ -79,7 +87,9 @@ class Lists(unittest.TestCase):
                 self.assertNotIn("position", json.dumps(r))
 
     def test_every_role_an_outdoor_set_uses_has_a_piece(self):
-        roles = compose.palette("imperial quay")
+        """One in some outdoor palette: a quarry town's sets ask for pieces that a port's palette has no use for."""
+        here = Path(fronts.__file__).parent
+        roles = {r for p in json.loads((here / "palettes_outdoors.json").read_text()) for r in compose.palette(p)}
 
         def asked(x):
             if isinstance(x, dict):
@@ -202,3 +212,18 @@ def test_a_thing_that_likes_a_feature_the_space_has_none_of_is_still_placed(monk
     monkeypatch.setattr(stands, "features", lambda _s: {"stair": []})
     wants = stands._wants(None, type("C", (), {"placed": {}})(), None, {"stair": 2.0})
     assert stands._pull(wants, [[1.0, 2.0]], 0.0).tolist() == [0.0]
+
+
+def test_a_lamp_a_street_sets_out_casts_no_shadow_and_a_rooms_keeps_its_own(monkeypatch):
+    """Two lamps of Tsonac's hearth court cast shadows, which no street of Skyrim's lamps does: the run asked for a room's light everywhere."""
+    from types import SimpleNamespace as NS
+
+    from tools.places import light_pairs
+    from tools.places.placing import run
+    monkeypatch.setattr(light_pairs, "pairs", lambda: {"Lamp": {"light": "Dark", "offset": [0, 0, 1]}})
+    monkeypatch.setattr(light_pairs, "shadowless", lambda b: "Plain")
+    ref = {"t": {"base": "Lamp", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0}}
+
+    def lamp(room):
+        return run._ops("p", room, "o", {"t": "LAY1"}, ref, {"t": NS(get=lambda *a: "a lamp")}, [], set(), None, dict, {})[-1]["ref"]["base"]
+    assert (lamp("exterior"), lamp("Inn")) == ("Plain", "Dark")

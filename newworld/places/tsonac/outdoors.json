@@ -1,0 +1,386 @@
+{
+ "defaults": {
+  "palette": "hill stone street",
+  "fronts": true,
+  "growth": {
+   "climb": 0.45,
+   "foot": 0.85,
+   "trees": 1.5,
+   "why": "the jungle leans over every terrace: moss-damp joints seed themselves, and only doorsteps, stairs and the ground people kneel on are weeded"
+  },
+  "goods": {
+   "casks": 3,
+   "off the raft": 2,
+   "jars on their ledge": 2,
+   "cargo": 2,
+   "cut blocks": 1,
+   "rain cask": 1
+  }
+ },
+ "spaces": [
+  {
+   "space": "hist-square surrounds",
+   "zones": [
+    "hist-square"
+   ],
+   "why": "the square of the sleeping Hist: people come up to speak to the tree, leave it something and sit a while; the masons mend its walls",
+   "sets": [
+    "offerings to the sleeper",
+    "listeners' stones",
+    "wall under repair",
+    "planted trough",
+    "offerings to the sleeper",
+    "masons' rest",
+    "jars on their ledge",
+    "planted trough",
+    "cut blocks",
+    "pilgrims' bench"
+   ]
+  },
+  {
+   "space": "council-walk surrounds",
+   "zones": [
+    "council-walk"
+   ],
+   "why": "petitioners go in to the elders along this wall, and gifts of food and oil for the council's table are carried in after them",
+   "sets": [
+    "petitioners' bench",
+    "planted trough",
+    "wine come in",
+    "jars on their ledge",
+    "clay urns",
+    "fire buckets",
+    "planted trough"
+   ]
+  },
+  {
+   "space": "petition-court surrounds",
+   "zones": [
+    "petition-court"
+   ],
+   "why": "people wait here to be heard, some of them all day",
+   "sets": [
+    "petitioners' bench",
+    "planted pots",
+    "clay urns"
+   ]
+  },
+  {
+   "space": "temple-back surrounds",
+   "zones": [
+    "temple-back"
+   ],
+   "why": "the quiet way round the pyramid, where the masons keep the stone for its never-finished repair and the sweepers keep their brooms",
+   "sets": [
+    "wall under repair",
+    "cut blocks",
+    "slabs racked",
+    "sweeper's corner",
+    "empty sledge",
+    "drain digger's things",
+    "rain cask",
+    "stone being cut",
+    "reed for thatching mats"
+   ],
+   "growth": {
+    "climb": 0.65,
+    "foot": 0.95,
+    "why": "nobody weeds behind the pyramid"
+   }
+  },
+  {
+   "space": "dream-court surrounds",
+   "zones": [
+    "dream-court"
+   ],
+   "why": "those who dream badly sleep here by the listeners' door and are heard in the morning",
+   "sets": [
+    "dreamers' mats",
+    "listeners' stones",
+    "temple jars"
+   ]
+  },
+  {
+   "space": "west-way surrounds",
+   "zones": [
+    "west-way"
+   ],
+   "why": "the long climb to the Tselan gate: loads rest halfway, and the hunters' and quarry households live on it",
+   "sets": [
+    "empty sledge",
+    "jars on their ledge",
+    "rain cask",
+    "cooking at the wall",
+    "split logs",
+    "barrow",
+    "hung herbs",
+    "cloth drying",
+    "basket work"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1,
+    "trees": 2,
+    "why": "the way climbs under the jungle's edge, and only the treads are cut back"
+   }
+  },
+  {
+   "space": "fountain surrounds",
+   "zones": [
+    "fountain"
+   ],
+   "why": "the elders' households draw their water here and wash beside it",
+   "sets": [
+    "wash at the stone",
+    "planted trough"
+   ]
+  },
+  {
+   "space": "masons-lane surrounds",
+   "zones": [
+    "masons-lane"
+   ],
+   "why": "masons carry finished stone down this lane and carve before their own doors",
+   "sets": [
+    "cut blocks",
+    "masons' rest",
+    "barrow",
+    "rain cask",
+    "hung herbs",
+    "sweeper's corner"
+   ],
+   "growth": {
+    "climb": 0.9,
+    "foot": 1,
+    "trees": 0,
+    "why": "stone dust and rinsing water run to the wall's foot, and what seeds in it is left"
+   }
+  },
+  {
+   "space": "breakers-court surrounds",
+   "zones": [
+    "breakers-court"
+   ],
+   "why": "rough stone from the quarry is broken to size here",
+   "sets": [
+    "stone being cut",
+    "sledge of stone",
+    "cut blocks",
+    "masons' rest"
+   ]
+  },
+  {
+   "space": "hearth-court surrounds",
+   "zones": [
+    "hearth-court"
+   ],
+   "why": "Gam-Meesh's forge court: iron, charcoal and tools to be mended",
+   "sets": [
+    "coal bay",
+    "slag tubs",
+    "smith's waiting bench"
+   ]
+  },
+  {
+   "space": "roof-walk surrounds",
+   "zones": [
+    "roof-walk"
+   ],
+   "why": "the upper street of homes, where households cook, wash and grow herbs before their doors above everyone else's roofs",
+   "sets": [
+    "cooking at the wall",
+    "wash at the stone",
+    "tub garden",
+    "jars on their ledge",
+    "herb racks",
+    "reed for thatching mats",
+    "planted pots",
+    "water cask",
+    "split logs"
+   ]
+  },
+  {
+   "space": "cart-pass surrounds",
+   "zones": [
+    "cart-pass"
+   ],
+   "why": "carts are built and mended here, and the hunters' hides go by to the smokehouse",
+   "sets": [
+    "cart mending",
+    "timber for the carts",
+    "hide frame",
+    "barrow",
+    "carters' bench"
+   ]
+  },
+  {
+   "space": "quay-stair-north surrounds",
+   "zones": [
+    "quay-stair-north"
+   ],
+   "why": "the short stair the masons take down to the crane",
+   "sets": [
+    "herbs on the wall",
+    "hung herbs",
+    "broom at the door",
+    "cloth drying"
+   ],
+   "growth": {
+    "climb": 1.5,
+    "foot": 1.5,
+    "trees": 10,
+    "why": "spray from the river keeps the stair's walls wet, and nobody weeds a wall that only porters pass",
+    "bank": 25
+   },
+   "palette": "hill stone stair"
+  },
+  {
+   "space": "water-stair surrounds",
+   "zones": [
+    "water-stair"
+   ],
+   "why": "the covered way from the square to the quay: porters rest their loads on its landings",
+   "sets": [
+    "herbs on the wall",
+    "cloth drying",
+    "herb racks",
+    "hung herbs",
+    "broom at the door"
+   ],
+   "growth": {
+    "climb": 1.5,
+    "foot": 1.5,
+    "trees": 10,
+    "why": "the river mist reaches this far up, and only the treads are scrubbed",
+    "bank": 25
+   },
+   "palette": "hill stone stair"
+  },
+  {
+   "space": "quay-terrace surrounds",
+   "zones": [
+    "quay-terrace"
+   ],
+   "why": "the landing over the rootworm's ring, where its caller waits",
+   "sets": [
+    "worm's feed",
+    "cloth drying",
+    "herbs on the wall",
+    "hung herbs",
+    "broom at the door"
+   ],
+   "growth": {
+    "climb": 1.5,
+    "foot": 1.5,
+    "trees": 0,
+    "why": "the worm's caller throws the old water at the wall, and it grows",
+    "bank": 25
+   },
+   "palette": "hill stone stair"
+  },
+  {
+   "space": "market-north surrounds",
+   "zones": [
+    "market-north"
+   ],
+   "why": "the upper market: fruit, sap and cloth",
+   "sets": [
+    "shoppers' bench",
+    "unpacked crates"
+   ]
+  },
+  {
+   "space": "market surrounds",
+   "zones": [
+    "market"
+   ],
+   "why": "food and wares off the Thorn road, sold from the kit's own stalls",
+   "sets": [
+    "counted goods",
+    "shoppers' bench",
+    "empty crates"
+   ]
+  },
+  {
+   "space": "bank-walk surrounds",
+   "zones": [
+    "bank-walk"
+   ],
+   "why": "fishers carry the catch up the bank and dry their nets along it",
+   "sets": [
+    "drying net",
+    "brine casks",
+    "traps and rope"
+   ]
+  },
+  {
+   "space": "thorn-causeway surrounds",
+   "zones": [
+    "thorn-causeway"
+   ],
+   "why": "the gate from Thorn, where the watch looks into every cart",
+   "sets": [
+    "watch's bench",
+    "fire buckets",
+    "counted goods"
+   ],
+   "growth": {
+    "climb": 0.45,
+    "foot": 0.85,
+    "trees": 0,
+    "why": "the jungle leans over every terrace: moss-damp joints seed themselves, and only doorsteps, stairs and the ground people kneel on are weeded"
+   }
+  },
+  {
+   "space": "quay surrounds",
+   "zones": [
+    "quay"
+   ],
+   "why": "rafts for Thorn tie up here: stone, sap and salt go out, saltrice comes in, and the rootworm's riders wait with their bundles",
+   "sets": [
+    "off the raft",
+    "brine casks",
+    "carved work to go",
+    "net mending",
+    "cargo",
+    "worm's feed",
+    "empty casks",
+    "waiting bench",
+    "hand cart",
+    "off the raft"
+   ],
+   "growth": {
+    "climb": 0.45,
+    "foot": 0.85,
+    "trees": 0,
+    "why": "the jungle leans over every terrace: moss-damp joints seed themselves, and only doorsteps, stairs and the ground people kneel on are weeded"
+   }
+  },
+  {
+   "space": "cargo surrounds",
+   "zones": [
+    "cargo"
+   ],
+   "why": "stone is landed by the crane, stacked and carved in the open by the carvers",
+   "sets": [
+    "cut blocks",
+    "carved work to go",
+    "casks",
+    "barrow",
+    "rain cask",
+    "cart stood by",
+    "reed for thatching mats",
+    "hand cart",
+    "cloth drying",
+    "timber for the carts",
+    "hung herbs"
+   ],
+   "growth": {
+    "climb": 1.5,
+    "foot": 1.5,
+    "trees": 6,
+    "why": "the landing floods a hand deep each year and the silt is never dug out of its corners"
+   }
+  }
+ ]
+}

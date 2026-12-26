@@ -38,6 +38,8 @@ def test_a_trees_branch_through_a_tents_wall_is_found_on_the_real_meshes(monkeyp
     model = lambda r: r["model"]   # noqa: E731
     found = OO.branches([tent, tree], model)
     assert len(found) == 1 and found[0][0]["id"] == "p.TREE" and found[0][1]["id"] == "p.TENT"
+    hung = dict(tree, id="LAY1PLACE", layout="water-stair", why="bunches of herbs hung to dry")      # the placer's own, proved by its triangles
+    assert OO.branches([tent, hung], model) == [] and len(OO.branches([tent, dict(hung, why="a tree of the street")], model)) == 1
     room = [dict(r, space="Outshut1") for r in (tent, tree)]   # herbs hung in a room are inside its shell: no finding
     assert OO.branches(room, model) == []
     high = np.array(bough) + [0.0, 0.0, 400.0]       # the bough over the tent's roof: no finding

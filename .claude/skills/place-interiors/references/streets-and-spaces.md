@@ -36,7 +36,8 @@ row is owed.
    - *Which ground*: a space's row says its `zones` (the kit's, or the spaces of `yards.json`); a length of street its `street` and `between` (metres along it), as
      `python -m tools.places.placing stretches <place>` prints them with their area, zones, homes and trades.
    - *Its name* (`space`) is its own. A run takes up what an earlier run of that name placed, so it is never the name of a layout or a builder's space whose things
-     are to stay; what the stock, the people or a promise speak of stays whatever its name.
+     are to stay; what the stock, the people or a promise speak of stays whatever its name. The run
+     refuses a name another list of the place has.
    - *A road through open country* says `"country": true` with its `street` and `between`: the land that falls away from its kerb is planted by its growth's
      `trees` and `bank` (groups of plants to each 100 m2), never the road itself or a walk.
    - *No ground is bare by its use*: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
@@ -67,7 +68,7 @@ row is owed.
    sawhorse, a hide on its frame): a cut log alone is a plank on the ground. It stands in front of the porch, where a walker on the approach sees all of it.
 7. **Goods to Skyrim's number.** Where a row's sets and fronts leave a space short, the run draws from the place's common goods (`goods` in `defaults`: a set and its share, as `{"casks": 3, "wood store": 2}`; a row of another kind says its own) until as many things are set down to 100 m2 as in
    Skyrim's streets and yards, and as many that open. In a yard of few square metres those are `kept jars` or a cask: one of them opens however small it is. Casks, sacks and crates nearest the doors open: each has its owner and its stock row, written after the run.
-8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there and what the kit keeps clear; it uses a pavement only
+8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there with their way to it, and what the kit keeps clear; it uses a pavement only
    where the way past stays open, and every space's ways are walked after it is filled. Goods set down where the land grows grass or reeds get a trodden
    patch under them in the same run, and the land under a kit's road or lane is bared of its grass (`draft bare <place> --only goods,paving`; a builder's own goods too, when the call is given alone). Each seller is stood behind the stall as it was placed, facing whoever buys, in a ring of 48.
 9. **What was left out** is in the space's `log.txt`, each with why. `python -m tools.places.placing streets <place> <space> --ground` draws what is underfoot, bright where a thing may stand. Cure by class: a set that fits

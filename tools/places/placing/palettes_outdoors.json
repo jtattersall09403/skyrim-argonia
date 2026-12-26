@@ -171,7 +171,32 @@
    "planted tall pot": "ArgoniaOwn.esp:0E0527",
    "planted round pot": "ArgoniaOwn.esp:0E0526",
    "planted tub": "ArgoniaOwn.esp:0E0528",
-   "planted trough": "ArgoniaOwn.esp:0E057D"
+   "planted trough": "ArgoniaOwn.esp:0E057D",
+   "great block": "ArgoniaOwn.esp:0F1076",
+   "cook stone": "ArgoniaOwn.esp:0F1073",
+   "stone seat": [
+    "ArgoniaOwn.esp:0F1083",
+    "ArgoniaOwn.esp:0F1084",
+    "ArgoniaOwn.esp:0F1085"
+   ],
+   "block pile": "ArgoniaOwn.esp:0F106F",
+   "rolled mats": "ArgoniaOwn.esp:0F107F",
+   "sledge": "ArgoniaOwn.esp:0F1082",
+   "jar ledge": "ArgoniaOwn.esp:0F1079",
+   "low stone table": "ArgoniaOwn.esp:0F107B",
+   "resin bowl": "King of the Murkmire.esp:080CB0",
+   "offering stone": "ArgoniaOwn.esp:0F107D",
+   "reed sheaves": "ArgoniaOwn.esp:0F107E",
+   "offcuts": "ArgoniaOwn.esp:0F107C",
+   "slab rack": "ArgoniaOwn.esp:0F1081",
+   "loaded sledge": "ArgoniaOwn.esp:0F107A",
+   "banker": [
+    "ArgoniaOwn.esp:0F106D",
+    "ArgoniaOwn.esp:0F106E"
+   ],
+   "timber stack": "ArgoniaOwn.esp:0F1086",
+   "scaffold": "ArgoniaOwn.esp:0F1080",
+   "wash stone": "ArgoniaOwn.esp:0F1088"
   },
   "growth": {
    "about": "what grows here (growth.py): the kit's own climbers, the marsh's held plants for the walls' feet [base, least scale, most], each of one material and joined with the street (tools/places/joined.py), and trees of few materials",
@@ -347,5 +372,229 @@
     ]
    ]
   }
+ },
+ "hill stone street": {
+  "takes": [
+   "imperial street",
+   "hill stone"
+  ],
+  "growth": {
+   "about": "what grows here (growth.py): the kit's own climbers, the marsh's held plants for the walls' feet [base, least scale, most], each of one material and joined with the street (tools/places/joined.py), and trees of few materials",
+   "climbers": [
+    "ArgoniaOwn.esp:0E0029",
+    "ArgoniaOwn.esp:0E002A",
+    "ArgoniaOwn.esp:0E002B",
+    "ArgoniaOwn.esp:0E002C",
+    "ArgoniaOwn.esp:0E04EA",
+    "ArgoniaOwn.esp:0E04EE",
+    "ArgoniaOwn.esp:0E04F1",
+    "ArgoniaOwn.esp:0E04F3",
+    "ArgoniaOwn.esp:0E04F6",
+    "ArgoniaOwn.esp:0E04FE",
+    "ArgoniaOwn.esp:0E0513",
+    "ArgoniaOwn.esp:0E0516",
+    "ArgoniaOwn.esp:0E0519",
+    "ArgoniaOwn.esp:0E051A",
+    "ArgoniaOwn.esp:0E0500",
+    "ArgoniaOwn.esp:0E0506",
+    "ArgoniaOwn.esp:0E050B"
+   ],
+   "foot": [
+    [
+     "Skyrim.esm:0B73B8",
+     0.45,
+     0.85
+    ],
+    [
+     "Skyrim.esm:0B73BC",
+     0.6,
+     1.0
+    ],
+    [
+     "Skyrim.esm:0B73BE",
+     0.5,
+     0.9
+    ],
+    [
+     "King of the Murkmire.esp:03A57A",
+     0.54,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:03A57D",
+     0.55,
+     0.95
+    ]
+   ],
+   "trees": [
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.56,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.6,
+     0.7
+    ],
+    [
+     "King of the Murkmire.esp:7FD0F4",
+     0.32,
+     0.5
+    ],
+    [
+     "King of the Murkmire.esp:0EB91B",
+     0.39,
+     0.42
+    ]
+   ]
+  },
+  "roles": {
+   "banker": [
+    "ArgoniaOwn.esp:0F106D",
+    "ArgoniaOwn.esp:0F106E"
+   ],
+   "block pile": "ArgoniaOwn.esp:0F106F",
+   "great block": "ArgoniaOwn.esp:0F1076",
+   "offcuts": "ArgoniaOwn.esp:0F107C",
+   "slab rack": "ArgoniaOwn.esp:0F1081",
+   "scaffold": "ArgoniaOwn.esp:0F1080",
+   "sledge": "ArgoniaOwn.esp:0F1082",
+   "loaded sledge": "ArgoniaOwn.esp:0F107A",
+   "hand cart": "ArgoniaOwn.esp:0F1077",
+   "goods cart": "ArgoniaOwn.esp:0F1077",
+   "timber stack": "ArgoniaOwn.esp:0F1086",
+   "wood stack": "ArgoniaOwn.esp:0F1086",
+   "cloth line": "ArgoniaOwn.esp:0F1072",
+   "drying rack": "ArgoniaOwn.esp:0F1074",
+   "fish frame": "ArgoniaOwn.esp:0F1074",
+   "cook stone": "ArgoniaOwn.esp:0F1073",
+   "jar ledge": "ArgoniaOwn.esp:0F1079",
+   "planted trough": "ArgoniaOwn.esp:0F1078",
+   "low stone table": "ArgoniaOwn.esp:0F107B",
+   "small table": "ArgoniaOwn.esp:0F107B",
+   "offering stone": "ArgoniaOwn.esp:0F107D",
+   "reed sheaves": "ArgoniaOwn.esp:0F107E",
+   "rolled mats": "ArgoniaOwn.esp:0F107F",
+   "stone seat": [
+    "ArgoniaOwn.esp:0F1083",
+    "ArgoniaOwn.esp:0F1084",
+    "ArgoniaOwn.esp:0F1085"
+   ],
+   "stool": [
+    "ArgoniaOwn.esp:0F1083",
+    "ArgoniaOwn.esp:0F1084",
+    "ArgoniaOwn.esp:0F1085"
+   ],
+   "trade table": "ArgoniaOwn.esp:0F1087",
+   "wash stone": "ArgoniaOwn.esp:0F1088"
+  }
+ },
+ "hill stone stair": {
+  "takes": [
+   "hill stone street"
+  ],
+  "growth": {
+   "about": "a stair's walls are short lengths between piers, too short for most climbers, so what grows is the kit's own tall leaves and flowering bushes at their feet, full size",
+   "climbers": [
+    "ArgoniaOwn.esp:0E0029",
+    "ArgoniaOwn.esp:0E002A",
+    "ArgoniaOwn.esp:0E002B",
+    "ArgoniaOwn.esp:0E002C",
+    "ArgoniaOwn.esp:0E04EA",
+    "ArgoniaOwn.esp:0E04EE",
+    "ArgoniaOwn.esp:0E04F1",
+    "ArgoniaOwn.esp:0E04F3",
+    "ArgoniaOwn.esp:0E04F6",
+    "ArgoniaOwn.esp:0E04FE",
+    "ArgoniaOwn.esp:0E0513",
+    "ArgoniaOwn.esp:0E0516",
+    "ArgoniaOwn.esp:0E0519",
+    "ArgoniaOwn.esp:0E051A",
+    "ArgoniaOwn.esp:0E0500",
+    "ArgoniaOwn.esp:0E0506",
+    "ArgoniaOwn.esp:0E050B"
+   ],
+   "foot": [
+    [
+     "King of the Murkmire.esp:03A57B",
+     1.0,
+     1.4
+    ],
+    [
+     "King of the Murkmire.esp:03A57C",
+     0.9,
+     1.3
+    ],
+    [
+     "King of the Murkmire.esp:3A3F9D",
+     0.8,
+     1.3
+    ],
+    [
+     "King of the Murkmire.esp:03A583",
+     0.8,
+     1.3
+    ],
+    [
+     "Black Marsh.esm:17BD1B",
+     0.9,
+     1.3
+    ],
+    [
+     "Black Marsh.esm:1961A5",
+     0.6,
+     0.9
+    ],
+    [
+     "Skyrim.esm:0B73B8",
+     0.45,
+     1.3
+    ],
+    [
+     "Skyrim.esm:0B73BC",
+     0.6,
+     1.0
+    ],
+    [
+     "Skyrim.esm:0B73BE",
+     0.5,
+     0.9
+    ],
+    [
+     "King of the Murkmire.esp:03A57A",
+     0.54,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:03A57D",
+     0.55,
+     0.95
+    ]
+   ],
+   "trees": [
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.56,
+     0.75
+    ],
+    [
+     "King of the Murkmire.esp:7FD0FA",
+     0.6,
+     0.7
+    ],
+    [
+     "King of the Murkmire.esp:7FD0F4",
+     0.32,
+     0.5
+    ],
+    [
+     "King of the Murkmire.esp:0EB91B",
+     0.39,
+     0.42
+    ]
+   ]
+  },
+  "roles": {}
  }
 }

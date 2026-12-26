@@ -515,6 +515,16 @@ def _standing(lay: dict, place: str, asked: set) -> tuple[dict, dict]:
                              for t in lay.get("things") or []]), shapes
 
 
+USED = re.compile(r"stall|counter", re.I)
+
+
+def used(base: str) -> bool:
+    """Whether the run itself stands somebody at such a thing (a stall and its seller): only then may the thing be placed again over the
+    spot. Every other person's spot is kept clear whatever stands near it: a second run put blocks on a mason beside his own bench."""
+    from tools.places.draft_bundle import catalogue
+    return bool(USED.search(str((catalogue().get(base) or {}).get("edid"))))
+
+
 def spots_of(people: list, refs) -> np.ndarray:
     """Where the place's people stand and walk out of doors, in the world's units: each stop of a day, a work place or a
     patrol, and each spot marked for whoever idles there."""
@@ -707,9 +717,9 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     f = Path(__file__).parents[3] / "newworld" / "places" / place / "people.jsonl"
     spots = (spots_of([json.loads(q) for q in f.read_text().splitlines() if q.strip()] if f.exists() else [], refs.values()) - origin) / UNITS
     out.spots = spots[((spots >= lo) & (spots <= hi)).all(1)]
-    mine = np.array([r["pos"][:2] for r in refs.values() if r.get("layout") == row.get("space") and r.get("pos")], float).reshape(-1, 2)
+    mine = np.array([r["pos"][:2] for r in refs.values() if r.get("layout") == row.get("space") and r.get("pos") and used(r["base"])], float).reshape(-1, 2)
     mine = (mine - origin[:2]) / UNITS
-    for p in out.spots:       # a spot at a bench or a stall of this space is that thing's own user
+    for p in out.spots:       # a seller's spot at a stall of this space is the stall's own
         if not len(mine) or np.linalg.norm(mine - p[:2], axis=1).min() > 1.5:
             s.kept.append(("spot/where someone stands", sh.Point(p[:2]), SPOT))
     walks = drafted.walks_of(place, area.buffer(SIDE + MARGIN), (lambda p: draft.m(p)[:2] - np.asarray(mid, float)[:2]) if draft
@@ -1181,14 +1191,16 @@ def joined(sp, bodies=(), wide: float = CLEAR, room=None):
 
 
 def _stations(sp) -> dict:
-    """The spots a person goes between: every way in and every door; of a space with one way in (a tent), the way in
+    """The spots a person goes between: every way in, every door and every spot where one of the place's people stands (a row
+    of casks across the mouth of a corner shut in the child who plays there); of a space with one way in (a tent), the way in
     nearest its arrival alone, so what stands inside is judged by its users and never by who would walk through."""
     ways = {f"way in {n + 1}": p for n, p in enumerate(sp.scene.features.get("way in", []))}
     if ways and (getattr(sp.scene, "row", None) or {}).get("one_way_in"):
         at = (sp.scene.marks or {}).get("arrival") or next(iter(ways.values()))
         ways = dict([min(ways.items(), key=lambda w: math.dist(w[1][:2], at[:2]))])
     return {**ways,
-            **{f"door {n + 1}": p for n, p in enumerate(sp.scene.features.get("door", []))}}
+            **{f"door {n + 1}": p for n, p in enumerate(sp.scene.features.get("door", []))},
+            **{f"someone's spot {n + 1}": p for n, p in enumerate(getattr(sp.scene, "spots", ()))}}
 
 
 def _pairs(sp, spots: dict, bodies, widths=(CLEAR, PERSON), room=None) -> dict:

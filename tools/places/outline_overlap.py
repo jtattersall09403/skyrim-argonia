@@ -115,6 +115,8 @@ def branches(rows: list[dict], model_of, states=None) -> list[tuple[dict, dict, 
         if t.get("space", "exterior") != "exterior":
             continue   # a bundle of herbs hung in a room is inside its shell, as it should be
         m = model_of(t)
+        if t.get("layout") and str(t["id"]).startswith("LAY") and not str(t.get("why")).startswith("a tree "):
+            continue   # the placer proved it free of every wall by its triangles (herbs under an eave, a pot in an arcade); a tree's boughs are read here again
         if not m or "hist" in m.lower():
             continue   # a Hist's boughs over a place are its canopy, as the place was built round it
         near = [b for b in blds if b["row"].get("space", "exterior") == t.get("space", "exterior")
