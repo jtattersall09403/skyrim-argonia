@@ -51,3 +51,10 @@ def test_a_plant_a_hand_took_out_stays_out(tmp_path):
     assert openpad.kept(rows, tmp_path) == [{"id": "t.BANK02"}]
     (tmp_path / "place.json").write_text("{}")
     assert openpad.kept(rows, tmp_path) == rows
+
+
+def test_no_bank_plant_stands_on_the_worlds_road():
+    road = lambda xy: (np.abs(xy[:, 0]) < 300).astype(float)      # noqa: E731 - a road along y, 600 across
+    rows = [{"id": i, "pos": [x, 0.0, 0.0]} for i, x in (("on", 0), ("edge", 450), ("clear", 700))]
+    assert [r["id"] for r in O.off_road(rows, road)] == ["clear"]
+    assert O.off_road([], road) == []
