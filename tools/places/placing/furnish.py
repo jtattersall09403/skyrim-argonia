@@ -656,6 +656,11 @@ def shuts_in(faults: dict, rows: list, posed: dict, ask) -> dict:
                 got.add(n)
                 todo += by.get(n, ())
         return got if got <= small else set()
+    must = {r["id"] for r in rows if r.get("must") or needed(r)}
+    for at, w in faults.items():          # a thing the check gives by its id, before a seat or a bed that must stand: it goes, whatever its kind (what only wants room to stand at finds another spot in the run)
+        for i in {r["id"] for r in rows} - must if at in must and w.startswith(("nobody can sit", "nobody can lie")) else ():
+            if re.search(rf": {re.escape(i)}[),]", w):
+                out.update(dict.fromkeys(g, at) if not (g := {i, *by.get(i, ())}) & must else {})
     for at, w in faults.items():
         if "no way" not in w or at not in posed or not any(r["id"] == at and needed(r) for r in rows):
             continue

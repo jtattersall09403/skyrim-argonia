@@ -462,6 +462,14 @@ def test_a_jar_that_shuts_a_bed_in_is_left_out_with_what_stands_by_it():
     assert furnish.shuts_in({"jar-a": "nobody has the 0.91 m to stand at it (-y: no way)"}, rows, posed, ask) == {}
 
 
+def test_what_stands_before_a_seat_that_must_be_there_goes_and_not_the_seat():
+    from tools.places.placing import furnish
+    rows = [dict(id="chair", role="seat", must=True), dict(id="desk", role="table", must=True), dict(id="table", role="table"), dict(id="table-holds", role="goods", put={"on": "table"})]
+    said = {"chair": "nobody can sit on it (+y: table)"}
+    assert furnish.shuts_in(said, rows, {}, lambda less: said) == {"table": "chair", "table-holds": "chair"}
+    assert furnish.shuts_in({"chair": "nobody can sit on it (+y: desk)"}, rows, {}, lambda less: said) == {}         # both must stand: the list is what is wrong
+
+
 def test_a_shelf_of_pots_stays_one_of_pots_and_no_bottle_is_sold_off_the_floor(monkeypatch):
     from tools.places.placing import furnish
     monkeypatch.setattr(furnish, "size", lambda b: (0.2, 0.2, 0.8 if b == "tall" else 0.1))
