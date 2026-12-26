@@ -2,7 +2,7 @@
 
 A street is seen from metres away and holds the same jug forty times over. Skyrim's own streets are dressed with pieces of 100 to 500 faces;
 a piece made to be looked at in the hand costs three to ten of those and draws of its own. The kin stands exactly where the piece stood: its real
-foot on the same spot, turned the same way, as tall as it was and never wider. What is for sale, what holds or bears another thing, what a hand
+foot on the same spot, turned the same way, as tall as it was and never wider. What is for sale (said so, or laid out as goods and on a trader's list), what holds or bears another thing, what a hand
 moved and what leans stays."""
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 KIN = Path(__file__).resolve().parents[3] / "newworld/sources/life/light_kin.json"
-SOLD = re.compile(r"for sale|stock|-goods$|-tier\d")
+SOLD, SHOWN = re.compile(r"for sale|stock"), re.compile(r"-goods$|-tier\d")          # said to be for sale; laid out as goods
 WIDER = 1.1         # of the piece's own ground, the most its kin takes
 
 
@@ -89,12 +89,20 @@ def grown_full(rows: dict, boxes, may, sink) -> dict[str, dict]:
     return out
 
 
+def listed(place: str) -> set[str]:
+    """What the place's traders sell."""
+    f = KIN.parents[1] / "stock/places" / f"{place}.json"
+    return {i["item"] for t in json.loads(f.read_text()).get("traders") or [] for i in t.get("items") or []} if f.is_file() else set()
+
+
 def lighter(place: str, rows: dict, boxes) -> dict[str, dict]:
     """{id: the row as it is to stand} of a place's outdoor rows ({id: row}) that give way."""
     from scipy.spatial import cKDTree
 
     from .thrift import plant
-    pick = [r for r in rows.values() if (r.get("layout") and r.get("tier") == "AGENT_INVENTED" or plant(r)) and not r.get("locked") and not SOLD.search(str(r.get("why")))
+    stock = listed(place)
+    sold = lambda r: SOLD.search(str(r.get("why"))) or SHOWN.search(str(r.get("why"))) and r["base"] in stock
+    pick = [r for r in rows.values() if (r.get("layout") and r.get("tier") == "AGENT_INVENTED" or plant(r)) and not r.get("locked") and not sold(r)
             and (grows(r) or abs(r["rot"][0]) < 0.02 and abs(r["rot"][1]) < 0.02) and kin_of(r)]
     if not pick:
         return {}

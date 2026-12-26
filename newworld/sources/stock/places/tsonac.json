@@ -5366,7 +5366,7 @@
   {
    "id": "LAY07784B076DPLACE",
    "space": "exterior",
-   "item": "King of the Murkmire.esp:0F7AE8",
+   "item": "King of the Murkmire.esp:0A3267",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: with charm-table"
@@ -5398,7 +5398,7 @@
   {
    "id": "LAY29F086F9B1PLACE",
    "space": "exterior",
-   "item": "King of the Murkmire.esp:0F7AE8",
+   "item": "King of the Murkmire.esp:0A3267",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: with charm-table"
@@ -5558,7 +5558,7 @@
   {
    "id": "LAY6D410E8A33PLACE",
    "space": "exterior",
-   "item": "King of the Murkmire.esp:0F7AE8",
+   "item": "King of the Murkmire.esp:0A3267",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: with charm-table"
@@ -5574,7 +5574,7 @@
   {
    "id": "LAY6E01CA2E2CPLACE",
    "space": "exterior",
-   "item": "King of the Murkmire.esp:0F7AE8",
+   "item": "King of the Murkmire.esp:0A3267",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: with charm-table"
@@ -5650,14 +5650,6 @@
    "count": 1,
    "owner_person": "tsonac.X23N13JSSCWTJBXFF69MF81ZJC",
    "why": "laid out by the furnishing run: with tool-goods"
-  },
-  {
-   "id": "LAY8DB221B2A4PLACE",
-   "space": "exterior",
-   "item": "Black Marsh weapons 2K.esp:000D6A",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: with pass-bench"
   },
   {
    "id": "LAY925747381FPLACE",
@@ -5746,14 +5738,6 @@
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: with general-table"
-  },
-  {
-   "id": "LAYC7E2296210PLACE",
-   "space": "exterior",
-   "item": "Black Marsh weapons 2K.esp:000D6A",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: with pass-bench"
   },
   {
    "id": "LAYC8686AE9B6PLACE",

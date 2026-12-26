@@ -59,12 +59,14 @@ def test_a_run_that_comes_again_brings_none_of_it_back(tmp_path, monkeypatch):
 
 def test_a_dear_thing_gives_way_to_its_kin_where_it_stands_and_never_one_for_sale(monkeypatch):
     from tools.places.placing import kin as K
-    monkeypatch.setattr(K, "table", lambda: {"Dear": {"to": ["Light"]}})
+    monkeypatch.setattr(K, "table", lambda: {"Dear": {"to": ["Light"]}, "Pot": {"to": ["Light"]}})
+    monkeypatch.setattr(K, "listed", lambda place: {"Dear"})                 # laid out as goods: a pot no trader sells only dresses the counter
     box = {"Dear": (np.array([-10., -10, -2]), np.array([10., 10, 38])), "Light": (np.array([0., 0, 0]), np.array([10., 10, 20])), "Egg": (np.zeros(3), np.ones(3))}
     row = lambda i, x, base="Dear", why="with washingplace", **k: dict(id=i, base=base, pos=[x, 0., 5.], rot=[0, 0, 1.0], scale=1.0, kind="clutter", layout="yard", tier="AGENT_INVENTED", why=why) | k
-    rows = {r["id"]: r for r in (row("a", 0), row("sold", 100, why="with rugs-1-goods"), row("full", 200), row("egg", 202, "Egg", pos=[202., 0, 20]), row("lean", 300, rot=[.4, 0, 0]))}
+    rows = {r["id"]: r for r in (row("a", 0), row("sold", 100, why="with rugs-1-goods"), row("said", 150, "Pot", why="for sale at the stall"), row("pot", 170, "Pot", why="with jars-goods"), row("full", 200), row("egg", 202, "Egg", pos=[202., 0, 20]), row("lean", 300, rot=[.4, 0, 0]))}
+    box["Pot"] = box["Dear"]
     got = K.lighter("p", rows, box.__getitem__)
-    assert set(got) == {"a"} and got["a"]["base"] == "Light" and got["a"]["kind"] == "static"
+    assert set(got) == {"a", "pot"} and got["a"]["base"] == "Light" and got["a"]["kind"] == "static"
     assert got["a"]["scale"] == 2.0 and got["a"]["pos"][2] == 3.0             # as tall as it was, its foot where the old one's foot was
 
 
@@ -133,3 +135,9 @@ def test_a_ground_a_round_brings_under_its_mark_has_its_plants_again(monkeypatch
     monkeypatch.setattr(T, "shares", shares)
     gone = T.spend(np.zeros(2, int), at, tri, np.ones(n), np.arange(n), np.ones(n), [(.1, .9)])
     assert len(turn) > 2 and turn[1] < n and turn[2] == n and not gone.any()
+
+
+def test_a_light_piece_is_cited_from_its_maker_never_from_the_world_file():
+    from tools.places.placing import kin as K
+    bad = {k: t for k, v in K.table().items() for t in (*v["to"], *v.get("small", ())) if t and t.startswith("ArgoniaNewWorld.esm")}
+    assert not bad          # the world file is built after the stock is read: a copy in it is no item yet (stockdb.items)

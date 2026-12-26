@@ -319,6 +319,42 @@
    ],
    "wide": 1.2,
    "why": "the marsh's broad fern, 128 faces over three and a half metres at its own size"
+  },
+  "_ResourcePack.esl:00011A": {
+   "is": "a jar of the same set",
+   "to": [
+    "ArgoniaOwn.esp:0F0009"
+   ],
+   "why": "the town's own clay jar, 608 faces before its cut"
+  },
+  "King of the Murkmire.esp:0F7AE8": {
+   "is": "an amber figure, 5,999 faces",
+   "to": [
+    "King of the Murkmire.esp:0A3267"
+   ],
+   "why": "another figure carved of amber, 1,236 faces"
+  },
+  "Black Marsh weapons 2K.esp:000D6A": {
+   "is": "a stone axe, 11,296 faces and six pictures of its own",
+   "to": [
+    "King of the Murkmire.esp:098EBE"
+   ],
+   "why": "a Saxhleel axe of the marsh's own make, 1,536 faces"
+  },
+  "King of the Murkmire.esp:005C40": {
+   "is": "a bowl of saltrice noodles, 3,394 faces",
+   "to": [
+    "King of the Murkmire.esp:005C41"
+   ],
+   "why": "a bowl of marshmerrow soup, 618 faces; a cook who sells the noodles still shows them"
+  },
+  "King of the Murkmire.esp:8B2518": {
+   "is": "ripe saltrice one can pick, 6,002 faces",
+   "to": [
+    "Black Marsh.esm:0D8746",
+    null
+   ],
+   "why": "the same crop in 640 faces, one plant in two, so the other is still there to pick"
   }
  },
  "least": 0.3,

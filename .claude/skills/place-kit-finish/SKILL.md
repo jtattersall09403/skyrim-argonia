@@ -108,13 +108,16 @@ A place comes out at its cost the first time, because each part is made light wh
    `tools/handover.py check` there fails over it. Its things that open or are sat on are cut as they are taken in (`tools/kits/economy/alone.py`).
 2. **The dressing** is `place-interiors`', and its one command spends no more than the street needs, before it writes anything:
    - a dear held piece (over 700 triangles, or of several materials) gives way to the light one that looks right in its place, by `newworld/sources/life/light_kin.json`,
-     one row for every place;
+     one row for every place. What a trader of the place sells, and what stands for sale at a stall, stays as it is;
    - a small plant with room round it stands nearer the size it was modelled at, where it shows more for the same triangles;
    - each plant is weighed by what walkers see of it against its triangles, and one that shows too little is not planted, while every street stays over Skyrim's dressed share;
    - a stall sets out its seller's light wares, and the dear ones (a mask, a medallion, a helmet of several thousand triangles) stay in his chest.
 3. **What a view still has too much of** is read off the count's list. A piece that is dear for what it is gets its light kin in that table. A cask or a crate
    that nobody opens is a static. Then fewer fires near one another. Goods come last, since a full stall is what the place is for.
-4. **Lamps** and shadow lamps by `place-light`.
+4. **Occlusion planes** spare the draws and triangles of what stands behind a wall. A kit's own come in with its pieces (`place-kit-intake`). Where it gave none,
+   `~/.argonia/bin/heavy python -m tools.places.occluders <place> --write` sets them inside the place's own closed walls and buildings, where no ray gets out and nobody
+   walks. It is run once the walls stand, and again when one moves. The count leaves them out, as it does for Skyrim's cities.
+5. **Lamps** and shadow lamps by `place-light`.
 
 A place whose dressing stands already is brought to it by `python -m tools.places.placing thrift <place> --write "<why>"`.
 
