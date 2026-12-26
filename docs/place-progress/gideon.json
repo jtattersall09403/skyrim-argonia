@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T01:50:29Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T02:26:56Z",
+ "by": "furnishing",
  "items": {
   "rooms": {
    "pct": 98,
@@ -52,9 +52,9 @@
    "at": "2026-12-26T01:50:29Z"
   },
   "furnishing": {
-   "pct": 85,
-   "why": "52 of 61, nine left: the fifth lodge being placed again, eight with the second furnishing agent",
-   "at": "2026-12-26T01:39:15Z"
+   "pct": 92,
+   "why": "56 of 61, five left: the lodge and Home16 being placed again, the council hall, the temple and the fighting ring with the second furnishing agent",
+   "at": "2026-12-26T02:26:56Z"
   },
   "routines": {
    "pct": 100,
