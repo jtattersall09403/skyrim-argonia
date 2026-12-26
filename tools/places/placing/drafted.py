@@ -124,6 +124,29 @@ class Land:
         return self.sea
 
 
+def walks_of(place: str, area, m, folder: Path | None = None, paint=None) -> list:
+    """The place's own trodden ways and the world's road where they cross a space, as kept ground: its list says where its builder's
+    people walk, and neither the road that runs through nor a way laid by hand since is in it. `m`: the world's units to the space's metres;
+    `area`: the space's, in metres; `paint`: the road as its ground shows it (tools/places/ways.py, what the lane check judges by)."""
+    import shapely as sh
+    from tools.places import ways
+    f = (folder or Path(__file__).resolve().parents[3] / "newworld/places" / place) / "paths.jsonl"
+    out = []
+    for p in (json.loads(q) for q in f.read_text().splitlines() if q.strip()) if f.exists() else ():
+        if len(p.get("points") or []) >= 2:
+            line = sh.LineString(np.array([m(q[:2])[:2] for q in p["points"]]))
+            if line.intersects(area):
+                out.append((f"walk/{p['id']}", line.buffer(float(p.get("width") or 160.0) / UNITS / 2, cap_style="flat"), 0.0))
+    paint = paint or ways.road_paint(place)
+    step, (x0, y0, x1, y1), (cx, cy) = 0.25, area.bounds, m([0.0, 0.0])[:2]
+    X, Y = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step))
+    at = np.column_stack((X.ravel(), Y.ravel()))
+    on = at[paint.on((at - [cx, cy]) * UNITS)]
+    if len(on):
+        out.append(("walk/" + ways.ROAD_WAY, sh.union_all(sh.box(*(on - step / 2).T, *(on + step / 2).T)), 0.15))
+    return out
+
+
 class Draft:
     def __init__(self, root: Path):
         self.root = root

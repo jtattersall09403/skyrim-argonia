@@ -369,3 +369,27 @@ def test_what_a_run_remembers_on_a_space_has_a_word_of_its_own():
     kept = set(re.findall(r'vars\(sp\)\.setdefault\("(\w+)"', (here / "run.py").read_text()))
     own = set(re.findall(r"\bsp\.(\w+)\s*=[^=]", (here / "outdoors.py").read_text()))
     assert kept and not kept & own
+
+
+def test_an_arenas_sand_is_ground_and_its_wall_and_seats_are_not():
+    """Gideon's ring is one model, sand, wall and seats: all of it was refused, and its goods went up behind the seats."""
+    from tools.places.placing import outdoors as O
+    assert O.MERGED.match("Arena") and not O.MERGED.match("RoadWall5c7bb88fb0")
+    from types import SimpleNamespace
+    g = SimpleNamespace(cell=.1, kind=np.zeros((120, 60), np.uint8))
+    ij = np.argwhere(np.ones((120, 60), bool))
+    z = np.where(ij[:, 0] < 60, 0.12, 2.0 + 0.45 * ((ij[:, 0] - 60) // 8))          # six metres of sand, then seats 0.8 m deep
+    laid = O._level(ij, z, g)
+    assert laid[ij[:, 0] < 50].all() and not laid[ij[:, 0] > 66].any()
+
+
+def test_a_high_street_has_its_own_pavement_over_the_yards_below():
+    """Gideon's North Rise runs nine metres over the barracks court, and the court's zone was cut out of it in plan: no row held its pavement."""
+    import shapely as sh
+
+    from tools.places.placing import outdoors as O
+    yard = lambda x, z: {"centre": [x, 10, z], "geometry": {"type": "Polygon", "coordinates": [[[x - 3, 0], [x + 3, 0], [x + 3, 20], [x - 3, 20], [x - 3, 0]]]}}   # noqa: E731
+    zones = O.Zones({"below": yard(-6, 2.5), "beside": yard(6, 11.0)})
+    zones.roads = {"Rise": {"line": [[0, 0, 11.3], [0, 20, 11.3]], "width": 5.0}}
+    g = O.outline_of({"space": "rise", "street": "Rise"}, zones)
+    assert g.contains(sh.Point(-6, 10)) and not g.contains(sh.Point(6, 10))

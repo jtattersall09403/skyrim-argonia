@@ -1,0 +1,51 @@
+{
+ "defaults": {
+  "palette": "imperial street",
+  "growth": {
+   "climb": 0.7,
+   "foot": 0.8,
+   "trees": 1.0,
+   "why": "nobody has cut anything back here since the hall lost its roof: the marsh stands in every joint of the stone"
+  },
+  "goods": {
+   "clay urns": 3,
+   "casks": 1,
+   "empty crates": 1
+  }
+ },
+ "spaces": [
+  {
+   "space": "the arch court",
+   "zones": [
+    "arch-court"
+   ],
+   "why": "the hall's grave urns stand along the ring wall where its dead keep them, and two looters left their casks and crates at the foot of the stair",
+   "sets": [
+    "clay urns",
+    "empty crates",
+    "casks"
+   ]
+  },
+  {
+   "space": "the west columns",
+   "zones": [
+    "west-columns"
+   ],
+   "why": "the looters carried the urns this far from the hall, towards the road, to empty them out of sight of the arch",
+   "sets": [
+    "clay urns",
+    "unpacked crates"
+   ]
+  },
+  {
+   "space": "the south columns",
+   "zones": [
+    "south-columns"
+   ],
+   "why": "behind the hall the urns stand where they were first set, and the marsh has grown round them",
+   "sets": [
+    "clay urns"
+   ]
+  }
+ ]
+}

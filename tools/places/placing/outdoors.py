@@ -50,7 +50,8 @@ EDGE = 2.5            # and at its other sides
 SIDE = 5.5            # how far past its cartway a street's own ground reaches: its pavement and an arcade behind that
 READ = "1"               # raised when `gather` takes its fabric another way: every space is then read again
 PART = 24.0              # the longest side of a part surveyed at once
-MERGED = re.compile(r"^(Fixed|Watch|Delta)")       # laid ground in one model with its steps, kerbs or walls: known by its shape alone
+STOREY = 2.5         # m between two floors: a space over or under another by this has its own ground
+MERGED = re.compile(r"^(Fixed|Watch|Delta|Arena)")       # laid ground in one model with its steps, kerbs or walls: known by its shape alone (an arena's sand lies in one with its seats)
 FALL = 0.06             # the kit's own: a stall or a cart tolerates a 6% fall (ground_dress)
 CLEAR = 0.6              # half the clear way a pavement keeps past what stands on it (1.2 m)
 SPOT = 64 / UNITS        # m about where a person stands or walks that nothing new takes
@@ -373,8 +374,13 @@ def outline_of(row: dict, zones: dict):
             raise SystemExit(f"outdoors: no street '{row['street']}': {', '.join(sorted(zones.roads))}")
         road = zones.roads[row["street"]]
         g = stretch(road, *(row.get("between") or (0.0, 1e4)), SIDE)
-        g = g.difference(sh.union_all([sh.geometry.shape(z["geometry"]).buffer(0.3) for z in zones.values()]))    # a zone's ground is its own row's
         line = sh.LineString([p[:2] for p in road["line"]])
+        far = np.r_[0.0, np.cumsum([math.dist(a[:2], b[:2]) for a, b in zip(road["line"], road["line"][1:])])]
+
+        def level(z) -> bool:           # a yard nine metres under a high street has none of the street's pavement
+            it = sh.geometry.shape(z["geometry"]).buffer(0).intersection(g)
+            return not it.is_empty and abs(z["centre"][2] - np.interp(line.project(it.centroid), far, [p[2] for p in road["line"]])) < STOREY
+        g = g.difference(sh.union_all([sh.geometry.shape(z["geometry"]).buffer(0.3) for z in zones.values() if level(z)]))    # a zone's ground is its own row's
         parts += [q for q in getattr(g, "geoms", [g]) if q.distance(line) < 0.5]
     if not parts:
         raise SystemExit(f"outdoors: the space '{row.get('space')}' names no zone")
@@ -616,6 +622,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         fabric, own, owners = held
     if draft:
         s = draft.site(rows, mid, z0)
+        s.kept += drafted.walks_of(place, area, lambda p: draft.m(p)[:2] - np.asarray(mid, float)[:2])
     else:
         scene_mod.kit(work)
         s = layout_site.Site({"dir": str(work), "shift": [float(mid[0]), float(mid[1]), z0]}, lo, hi)

@@ -71,6 +71,7 @@ def test_a_thin_street_is_refused_before_it_is_placed():
     assert "climb" in thin(dict(sets=["cargo"]), goods=dict(casks=1))[0]
     assert thin(dict(sets=["cargo"], growth=dict(climb=0, foot=0.5, why="reed walls people mend")), goods=dict(casks=1)) == []
     assert thin(dict(bare=True, of="another")) == []
+    assert thin(dict(country=True, growth=dict(climb=.4, foot=.8, why="wild"), goods={})) == []        # a road through open country
 
 
 def test_the_sample_is_one_in_eight_and_three_at_the_least_and_the_same_each_time():
@@ -172,3 +173,10 @@ def test_the_places_figure_is_of_all_its_rooms_and_not_of_those_asked_for(tmp_pa
     (tmp_path / ".argonia/state").mkdir(parents=True)
     (tmp_path / ".argonia/state/furnish-density-town.json").write_text(json.dumps({"A": {"under": []}, "B": {"under": []}, "C": {"under": ["walls"]}}))
     assert N.at_figure("town") == (2, 4)
+
+
+def test_a_citys_dressing_is_saved_in_parts_of_whole_spaces():
+    """Gideon's first forty spaces in one save were 1.4 MB, and the landing's guard refused the file."""
+    spaces = [[k] * n for k, n in enumerate((900, 800, 400, 2500, 10))]
+    assert [[len(s) for s in part] for part in N.saves_of(spaces)] == [[900, 800], [400], [2500], [10]]
+    assert N.saves_of([]) == []

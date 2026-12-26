@@ -452,6 +452,8 @@ def grounds_thin(table: dict, space: dict) -> list:
         grown = r.get("growth", usual.get("growth")) or {}
         if not (grown.get("climb") and grown.get("foot")) and not (grown.get("why") and {"climb", "foot"} <= set(grown)):      # none of one is said, with why
             out.append(f"{name}: `growth` says no `climb` or no `foot`; plants are most of what is seen in a street of Skyrim's")
+        if r.get("country"):        # a road through open country has the wild at its verges; what is set down belongs to where people stop
+            continue
         if not (r.get("sets") or r.get("things") or q.get("homes") and r.get("fronts", usual.get("fronts"))):
             out.append(f"{name}: nothing in it says whose it is; ask for a set of the people who use it")
         short = q.get("want", 0) - q.get("stands", 0) - q.get("asked", 0)
@@ -499,6 +501,17 @@ def ops_of(place: str) -> Path:
     return ROOT / "out/places/outdoors" / place / "ops.json"
 
 
+def saves_of(spaces: list, most: int = 1800) -> list:
+    """The spaces' strokes as saves of whole spaces, each no longer than `most` strokes (a space alone may be): a city's whole dressing in
+    one save is a file past the size the no-assets guard takes for ours."""
+    out = [[]]
+    for s in spaces:
+        if out[-1] and sum(map(len, out[-1])) + len(s) > most:
+            out.append([])
+        out[-1].append(s)
+    return out if spaces else []
+
+
 def do_streets(a) -> int:
     if tool("tools.places.placing", "streets", a.place, *([] if a.dry else ["--people"])):
         return said("streets", "each space not clear says why in its log.txt; ground no row holds wants a row; `streets <place> <space> --ground` draws where a thing may stand")
@@ -506,8 +519,9 @@ def do_streets(a) -> int:
         return 0
     strokes = [json.loads((d / "ops.json").read_text()) for d in sorted(ops_of(a.place).parent.iterdir()) if (d / "key").exists() and (d / "ops.json").exists()]
     from tools.places.look import verbs
-    got = verbs.write_agent_save(a.place, [s for s in strokes if s], a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
-    print(f"written: {got['ops']} strokes, {got['save']}")
+    for part in saves_of([s for s in strokes if s]):
+        got = verbs.write_agent_save(a.place, part, a.write or f"{a.place}'s streets and spaces dressed to Skyrim's figure")
+        print(f"written: {got['ops']} strokes, {got['save']}")
     return said("streets", "cure the stock rules' breaks told above") if stocked(a) else 0
 
 

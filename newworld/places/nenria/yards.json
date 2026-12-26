@@ -1,0 +1,243 @@
+{
+ "about": "Nenria's open ground, in the form of docs/design/spaces-for-dressing.md: it is carried from Ranmora, so no kit builder's list holds it",
+ "spaces": [
+  {
+   "id": "arch-court",
+   "name": "The court before the broken arch",
+   "use": "court",
+   "for": "the only way up into the hall, where its dead stand",
+   "outline": [
+    [
+     -55350,
+     142360
+    ],
+    [
+     -53700,
+     142000
+    ],
+    [
+     -53600,
+     142900
+    ],
+    [
+     -54700,
+     143200
+    ],
+    [
+     -55350,
+     143100
+    ]
+   ],
+   "ground": 805,
+   "ways": [
+    {
+     "line": [
+      [
+       -55214,
+       142965,
+       800
+      ],
+      [
+       -54800,
+       142800,
+       800
+      ],
+      [
+       -54480,
+       142500,
+       815
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -55214,
+      142965,
+      800
+     ],
+     "from": "the minor road"
+    },
+    {
+     "at": [
+      -54480,
+      142500,
+      815
+     ],
+     "from": "the arch and the hall's stair"
+    }
+   ]
+  },
+  {
+   "id": "west-columns",
+   "name": "The columns to the west",
+   "use": "court",
+   "for": "the low end of the spiral of columns, on the side of the road",
+   "outline": [
+    [
+     -55465,
+     143600
+    ],
+    [
+     -56900,
+     143200
+    ],
+    [
+     -57600,
+     141900
+    ],
+    [
+     -57600,
+     140800
+    ],
+    [
+     -57000,
+     140500
+    ],
+    [
+     -56200,
+     141300
+    ],
+    [
+     -55950,
+     142350
+    ],
+    [
+     -55500,
+     142600
+    ]
+   ],
+   "ground": 840,
+   "ways": [
+    {
+     "line": [
+      [
+       -55700,
+       143000,
+       810
+      ],
+      [
+       -56600,
+       142200,
+       850
+      ],
+      [
+       -57000,
+       140900,
+       820
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -55700,
+      143000,
+      810
+     ],
+     "from": "the road"
+    },
+    {
+     "at": [
+      -57000,
+      140900,
+      820
+     ],
+     "from": "the columns to the south"
+    }
+   ]
+  },
+  {
+   "id": "south-columns",
+   "name": "The columns to the south",
+   "use": "court",
+   "for": "the tall end of the spiral, behind the hall",
+   "outline": [
+    [
+     -57200,
+     140400
+    ],
+    [
+     -57000,
+     139700
+    ],
+    [
+     -56200,
+     139150
+    ],
+    [
+     -55475,
+     139050
+    ],
+    [
+     -54600,
+     139250
+    ],
+    [
+     -54000,
+     139900
+    ],
+    [
+     -54600,
+     140250
+    ],
+    [
+     -55475,
+     140150
+    ],
+    [
+     -56200,
+     140500
+    ]
+   ],
+   "ground": 810,
+   "ways": [
+    {
+     "line": [
+      [
+       -56900,
+       140350,
+       800
+      ],
+      [
+       -55900,
+       139800,
+       800
+      ],
+      [
+       -54500,
+       139900,
+       880
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -56900,
+      140350,
+      800
+     ],
+     "from": "the columns to the west"
+    },
+    {
+     "at": [
+      -54500,
+      139900,
+      880
+     ],
+     "from": "the mound behind the hall"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,21 @@
 {
  "defaults": {
   "palette": "imperial street",
-  "fronts": true
+  "fronts": true,
+  "growth": {
+   "climb": 0.4,
+   "foot": 0.8,
+   "why": "a marsh city's damp seeds every joint where a wall meets the paving, and only the gates and doorsteps are weeded",
+   "trees": 1.5
+  },
+  "goods": {
+   "casks": 3,
+   "wood store": 2,
+   "rain cask": 2,
+   "cargo": 1,
+   "empty crates": 1,
+   "jars in the shade": 1
+  }
  },
  "spaces": [
   {
@@ -173,8 +187,12 @@
    ],
    "why": "carts come through to the Company's store",
    "sets": [
-    "barrow",
-    "empty crates"
+    "hand cart",
+    "empty crates",
+    "counted goods",
+    "casks",
+    "cart stood by",
+    "wall bench"
    ]
   },
   {
@@ -189,7 +207,11 @@
     },
     "net mending",
     "traps and rope",
-    "empty casks"
+    "empty casks",
+    "traps and rope",
+    "wall bench",
+    "drying net",
+    "tub garden"
    ]
   },
   {
@@ -202,7 +224,7 @@
     "empty crates",
     "casks",
     "net mending",
-    "cargo",
+    "carter's things",
     "fish frame"
    ],
    "palette": "imperial quay"
@@ -242,7 +264,10 @@
    "why": "the temple people's own yard, quiet and swept",
    "sets": [
     "clay urns",
-    "readers' bench"
+    "readers' bench",
+    "planted trough",
+    "planted pots",
+    "hung herbs"
    ]
   },
   {
@@ -264,9 +289,13 @@
    "zones": [
     "Grille passage"
    ],
-   "why": "a drain and a narrow way through: only what stands flat to the wall",
+   "why": "the arcade walk on Quayside between the Toll court and the baths: people shelter here, and goods for the Toll court are put down under the arches",
    "sets": [
-    "drain digger's things"
+    "drain digger's things",
+    "wall bench",
+    "two jars and a bench",
+    "rain cask",
+    "bathers' bench"
    ]
   },
   {
@@ -407,16 +436,21 @@
    "why": "people arrive here and stand to look at the white ruins",
    "sets": [
     "readers' bench",
-    "clay urns"
+    "clay urns",
+    "planted pots",
+    "pilgrims' bench"
    ]
   },
   {
    "zones": [
     "Twyllbek forecourt"
    ],
-   "why": "the ground before the white ruins is left clear; people sit at its edge",
+   "why": "the ground before the white ruins is left clear; people sit and leave gifts at its edge",
    "sets": [
-    "pilgrims' bench"
+    "pilgrims' bench",
+    "votive corner",
+    "planted trough",
+    "clay urns"
    ]
   },
   {
@@ -426,7 +460,11 @@
    "why": "the watch's way under the wall; stores are kept against it",
    "sets": [
     "watch's stores",
-    "fire buckets"
+    "fire buckets",
+    "watch's bench",
+    "wood store",
+    "sawing",
+    "tub garden"
    ]
   },
   {
@@ -451,8 +489,12 @@
    "zones": [
     "Triumphal stair"
    ],
-   "bare": true,
-   "why": "a stair and its landings: whatever stood here would be walked into"
+   "why": "a stair and its landings: planted pots stand against the walls and the steps stay clear",
+   "sets": [
+    "planted trough",
+    "planted pots",
+    "planted pots"
+   ]
   },
   {
    "zones": [
@@ -498,7 +540,11 @@
    ],
    "why": "a steep way up the hill: people rest halfway",
    "sets": [
-    "wall bench"
+    "wall bench",
+    "spinning at the door",
+    "rain cask",
+    "barrow",
+    "jars in the shade"
    ]
   },
   {
@@ -511,10 +557,13 @@
      "set": "clerk's table",
      "fills": "toll table"
     },
-    "cargo",
+    "unpacked crates",
     "feed",
     "cart stood by",
-    "clerks' bench"
+    "clerks' bench",
+    "carters' bench",
+    "casks",
+    "empty crates"
    ]
   },
   {
@@ -579,9 +628,12 @@
    "zones": [
     "Jail lane"
    ],
-   "why": "a bare lane the warders can see down; only water stands in it",
+   "why": "a lane the warders can see down: what stands in it stands low against the walls",
    "sets": [
-    "sweeper's corner"
+    "sweeper's corner",
+    "watch's bench",
+    "fire buckets",
+    "wood store"
    ]
   },
   {
@@ -619,7 +671,10 @@
      "must": true
     },
     "feed",
-    "wall bench"
+    "wall bench",
+    "carters' bench",
+    "cargo",
+    "eel tubs"
    ]
   },
   {
@@ -633,7 +688,10 @@
      "fills": "herb drying rack"
     },
     "jars in the shade",
-    "hung herbs"
+    "hung herbs",
+    "planted trough",
+    "planted pots",
+    "tub garden"
    ]
   },
   {
@@ -648,7 +706,9 @@
     },
     "jars in the shade",
     "wood store",
-    "hung herbs"
+    "hung herbs",
+    "tub garden",
+    "washing place"
    ]
   },
   {
@@ -668,7 +728,12 @@
    "sets": [
     "wood store",
     "sawing",
-    "fire buckets"
+    "fire buckets",
+    "rain cask",
+    "barrow",
+    "herb racks",
+    "tub garden",
+    "wall bench"
    ]
   },
   {
@@ -677,7 +742,13 @@
    ],
    "why": "clerks carry papers this way and sit here to eat",
    "sets": [
-    "clerks' bench"
+    "clerks' bench",
+    "planted trough",
+    "planted trough",
+    "petitioners' bench",
+    "clerk's table",
+    "sweeper's corner",
+    "planted pots"
    ]
   },
   {
@@ -698,7 +769,12 @@
       }
      }
     },
-    "clay urns"
+    "clay urns",
+    "planted trough",
+    "planted trough",
+    "petitioners' bench",
+    "clerk's table",
+    "planted pots"
    ]
   },
   {
@@ -707,6 +783,13 @@
    ],
    "why": "the council's visitors walk here before they are received",
    "sets": [
+    "readers' bench",
+    "clay urns",
+    "planted trough",
+    "planted trough",
+    "planted trough",
+    "planted pots",
+    "planted pots",
     "readers' bench",
     "clay urns"
    ]
@@ -719,7 +802,11 @@
    "sets": [
     "wine come in",
     "wood store",
-    "barrow"
+    "barrow",
+    "casks",
+    "kitchen door",
+    "washing place",
+    "rain cask"
    ]
   },
   {
@@ -747,6 +834,37 @@
    ],
    "bare": true,
    "why": "Castle Giovesse's own ground: its place's list has it"
+  },
+  {
+   "space": "blackwood way 2",
+   "street": "Blackwood Way",
+   "between": [
+    32,
+    64
+   ],
+   "why": "the main street at the foot of the great stair",
+   "sets": [
+    "planted trough",
+    "wall bench",
+    "planted pots",
+    "rain cask"
+   ]
+  },
+  {
+   "space": "blackwood way 4",
+   "street": "Blackwood Way",
+   "between": [
+    97,
+    129
+   ],
+   "why": "the main street up to the bridge: people rest before the toll",
+   "sets": [
+    "wall bench",
+    "cart stood by",
+    "casks",
+    "planted trough",
+    "feed"
+   ]
   }
  ]
 }

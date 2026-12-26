@@ -276,6 +276,395 @@
    "cites": [
     "place_note:nenria/present"
    ]
+  },
+  {
+   "ref": "LAY16CC75416EPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with goods8: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY29B6665003PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with casks: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY2B39B040CEPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "casks stood by the wall (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY457EA26DBFPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "casks stood by the wall (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY4C5225A4E7PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [],
+   "why": "with clayurns: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY5AFA58E3EEPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with casks: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY5C70438EF5PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [],
+   "why": "the garden is watered from these (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY7139D25F98PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "why": "with goods1: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY7B1374C9FCPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with goods16: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY7C4BC53794PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "casks stood by the wall (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY83DBAB6822PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with goods20: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY8CDA2C77C4PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with casks: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9101EE803APLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "casks stood by the wall (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA092F33C59PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "why": "with goods25: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYB756CFC0A0PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [],
+   "why": "the garden is watered from these (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYCBC0FD48BAPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "casks stood by the wall: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDF59232EC3PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "with goods16: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE3BCCA74F2PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "casks stood by the wall (common goods of the place): best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [

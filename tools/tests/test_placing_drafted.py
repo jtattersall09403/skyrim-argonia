@@ -31,3 +31,18 @@ def test_its_ground_is_measured_in_metres_with_no_model_of_its_land(tmp_path, mo
 def test_each_row_of_its_list_says_where_that_is_written(tmp_path, monkeypatch):
     monkeypatch.setattr(streets, "draft_of", lambda place: tmp_path)
     assert streets.spaces("a-farm", {"spaces": [{"zones": ["yard"]}]})[0]["draft"] == str(tmp_path)
+
+
+def test_a_places_own_way_and_the_worlds_road_are_kept_clear(tmp_path):
+    """Nenria's list knew neither the road through it nor its two trodden ways: twenty-three things stood in them."""
+    import numpy as np
+    import shapely as sh
+    from tools.places.placing import drafted
+    U = drafted.UNITS
+    (tmp_path / "paths.jsonl").write_text('{"id": "p.WAY", "width": %f, "points": [[0, 0], [0, %f]]}\n' % (2 * U, 10 * U))
+    road = type("Paint", (), {"on": staticmethod(lambda q: (q[:, 0] > 3 * U) & (q[:, 0] < 5 * U))})()
+    m = lambda p: np.asarray(p, float) / U - [0.0, 5.0]          # noqa: E731
+    got = {n: g for n, g, _pad in drafted.walks_of("p", sh.box(-6, -4, 6, 4), m, tmp_path, road)}
+    assert set(got) == {"walk/p.WAY", "walk/the world's road"}
+    assert got["walk/p.WAY"].contains(sh.Point(0.8, 0)) and not got["walk/p.WAY"].contains(sh.Point(1.5, 0))
+    assert got["walk/the world's road"].contains(sh.Point(4, 0)) and not got["walk/the world's road"].contains(sh.Point(2, 0))
