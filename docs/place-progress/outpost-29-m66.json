@@ -33,9 +33,9 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "the one house in one run, borne and hangs at 0",
-   "at": "2026-12-26T06:29:05Z",
-   "since": "2026-12-26T03:51:34Z"
+   "why": "counted again 26 Dec 08:09Z by the furnish command's count step: no row moved since 06:29Z",
+   "at": "2026-12-26T08:09:43Z",
+   "since": "2026-12-26T08:09:43Z"
   },
   "stock": {
    "pct": 100,
@@ -104,6 +104,6 @@
    "since": "2026-12-26T06:29:05Z"
   }
  },
- "at": "2026-12-26T06:44:47Z",
- "by": "coldbrine"
+ "at": "2026-12-26T08:09:43Z",
+ "by": "the furnishing owner"
 }

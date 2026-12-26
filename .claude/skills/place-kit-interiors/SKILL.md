@@ -72,7 +72,13 @@ not there fails the plan; a flooded room says its `water` in `space.json`):
 leaves and nothing of the old shell stays; its people lose their beds until the furnishing has laid the new ones.
 
 **A new hand-over of the rooms** is exported whole and taken by `rooms ... --draft`, then `clear-ways`: each shell, light and fire is
-taken again and the furnishing stays, and so do a door's lock, key and flags. A door whose way was set by hand carries `"by": "hand"` in
+taken again and the furnishing stays, and so do a door's lock, key and flags. The new models are proved against what stands in them
+before the game has them, in a folder of models beside the made ones (`ARGONIA_DERIVED=<folder>`, `kit_intake data`): the shelf solids we
+gave the old models are given to the new (`python -m tools.places.kit_baked spots <place> <points.json>`, then the kit's `goods_solids.py
+--at`). Then in one go, with no update of the play machine between: `kit_intake swap <folder>`, which makes each room's atlas again from
+its new models; `placing walled <place> --ease`, which moves what a changed wall or bench cuts, with what lies on it, the least way clear;
+`placing borne <place> --settle`; and the count. Only a room still under its figure or still at fault is placed again. The rows land the
+same hour, because the models are live from the swap on. A door whose way was set by hand carries `"by": "hand"` in
 its `door`: its arrival is then left as set. Whoever furnished is told the rooms where a piece of the kit is new or moved, takes out
 what of ours the new piece replaces, and sees that a body still walks round it to every working spot
 (`python -m tools.places kit room <place> <Room> --at x,y,z` with each spot, in seconds and before any build): a new bench in a gallery's mouth shuts the end behind it.

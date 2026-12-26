@@ -12379,6 +12379,42 @@
    "cites": [
     "fill:words"
    ]
+  },
+  {
+   "ref": "LAYBB4BD33E10PLACE",
+   "space": "Lodge1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge1",
+   "why": "what she is paid in: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8"
+   ]
+  },
+  {
+   "ref": "LAYF26AA63FF0PLACE",
+   "space": "Lodge1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 2,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "gideon.household.Lodge1",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8"
+   ]
   }
  ],
  "loose": [

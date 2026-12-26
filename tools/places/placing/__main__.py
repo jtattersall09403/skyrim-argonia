@@ -40,8 +40,8 @@ the machine's admission tool.
         a change of this code lays every room as before: no city is placed again for it (roomkey.py)
     python -m tools.places.placing moved <place> [--rooms A,B] [--again] [--dry]
         each thing nobody could use, or in a doorway, or cutting into another, taken to the nearest free place with all that lies on it (moved.py)
-    python -m tools.places.placing walled <place> [--rooms A,B] [--again]
-        each thing of ours that stands through a wall of its room; --again has those rooms placed again at the next run (walled.py)
+    python -m tools.places.placing walled <place> [--rooms A,B] [--ease] [--again]
+        each thing of ours that stands through a wall of its room; --ease moves it, with what lies on it, the least way clear; --again has those rooms placed again at the next run (walled.py)
     python -m tools.places.placing bare <place> [--ops ops.json]
         what a walker sees standing along each street and open space, barest first, and the bar it is judged by (street_life.py)
     python -m tools.places.placing dressing <pieces.json>

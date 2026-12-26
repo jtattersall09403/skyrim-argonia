@@ -672,35 +672,48 @@ def solid_boxes(tris, parts=()) -> list[list[float]]:
     return out
 
 
+def packed(models: dict[str, Path], city: dict | None = None, old: bytes = b"") -> tuple[dict, bytes]:
+    """(each piece's drawn runs by material and its solids, their packed corners), from the models the game has. A piece of `city` with no model
+    here is carried over from its own packed corners, `old`."""
+    import numpy as np
+
+    from tools.navmesh.nif import collision
+    from tools.places.assets import nifglb
+    pieces, blob, at = {}, [], 0
+    for m in [*models, *(k for k in (city or {}).get("pieces", {}) if k not in models)]:
+        runs = []
+        if m in models:
+            raw = models[m].read_bytes()
+            for sh in nifglb.dump(raw)["shapes"]:
+                t = np.asarray(sh["m"], "f8").reshape(3, 4)
+                i = sh["I"].ravel()
+                v = np.column_stack([(sh["P"] @ t[:, :3].T + t[:, 3])[i] / UNITS, (sh["N"] @ t[:, :3].T)[i], sh["UV"][i]])
+                runs.append((Path(sh["tex"][0].replace("\\", "/")).stem, v.astype("<f4").tobytes()))
+            had = {"1": [], "hulls": solid_boxes((c := collision(raw, whole=True)).tris, c.parts), "sockets": []}
+        else:
+            had = city["pieces"][m]
+            runs = [(w, old[i:i + k * 32]) for w, i, k in had["0"]]
+        pieces[m] = {**had, "0": []}
+        for w, b in runs:
+            pieces[m]["0"].append([w, at, len(b) // 32])
+            blob.append(b)
+            at += len(b)
+    return pieces, b"".join(blob)
+
+
 def room_atlas(rec: dict, placements: list[dict], mesh_dir: Path, dest: Path) -> list[str]:
     """A light-kit city's room in the form the kit's own room reader takes (`roomcheck.geometry`): `room.json`, and in
     `atlas/` the packed corners (`city0.bin`: place, normal, texture place; metres) with `city.json`, which gives each
     piece's runs of corners by material, its solids as boxes, and where every piece stands (metres, turning
     counter-clockwise). It is made from the exported models themselves. Returns the models the export lacks (the street
     doors' leaves, which are the exterior's)."""
-    import numpy as np
-
-    from tools.navmesh.nif import collision
-    from tools.places.assets import nifglb
-    pieces, blob, at, lacks = {}, [], 0, []
-    for m in sorted({p["mesh"] for p in placements}):
-        f = mesh_dir / f"{m}.nif"
-        if not f.exists():
-            lacks.append(m)
-            continue
-        raw, runs = f.read_bytes(), []
-        for sh in nifglb.dump(raw)["shapes"]:
-            t = np.asarray(sh["m"], "f8").reshape(3, 4)
-            i = sh["I"].ravel()
-            v = np.column_stack([(sh["P"] @ t[:, :3].T + t[:, 3])[i] / UNITS, (sh["N"] @ t[:, :3].T)[i], sh["UV"][i]])
-            blob.append(v.astype("<f4").tobytes())
-            runs.append([Path(sh["tex"][0].replace("\\", "/")).stem, at, len(v)])
-            at += len(v) * 32
-        pieces[m] = {"0": runs, "1": [], "hulls": solid_boxes((c := collision(raw, whole=True)).tris, c.parts), "sockets": []}
+    want = sorted({p["mesh"] for p in placements})
+    lacks = [m for m in want if not (mesh_dir / f"{m}.nif").exists()]
+    pieces, blob = packed({m: mesh_dir / f"{m}.nif" for m in want if m not in lacks})
     layout = [[p["mesh"], *(float(v) / UNITS for v in p["position"]), -float(p["yaw"]), rec["shell"], *[float(p["scale"])] * 3]
               for p in placements if p["mesh"] in pieces]
     (dest / "atlas").mkdir(parents=True, exist_ok=True)
-    (dest / "atlas" / "city0.bin").write_bytes(b"".join(blob))
+    (dest / "atlas" / "city0.bin").write_bytes(blob)
     (dest / "atlas" / "city.json").write_text(json.dumps({"pieces": pieces, "layout": layout, "surfaces": {}}))
     (dest / "room.json").write_text(json.dumps(rec, indent=1))
     index = dest.parent / "index.json"
@@ -710,22 +723,24 @@ def room_atlas(rec: dict, placements: list[dict], mesh_dir: Path, dest: Path) ->
 
 
 def atlases_again(namespace: str, kit: Path | None = None) -> list[str]:
-    """Every light-kit room whose models were made again since its atlas was, its atlas made again from the models as the
-    game has them: the placing run reads a room's drawn and solid faces there, and goods find no shelf in an old one.
-    A room the kit's own bake wrote is left as it is. Returns the rooms made again."""
-    made = []
+    """Every room whose models were made again since its atlas was, its atlas made again from the models as the game has them, every piece
+    standing where it stood: the placing run reads a room's drawn and solid faces there, and what it stands against a bench the game no longer
+    has stands through the one it has. A room the kit's own bake wrote calls its pieces without the models' prefix. Returns the rooms made again."""
+    made, mesh_dir = [], DERIVED / f"argonia-{namespace}" / "meshes" / "Argonia" / namespace.title()
+    bare = {re.sub(r"^ARG[A-Z][a-z]{2}", "", f.stem): f for f in mesh_dir.glob("*.nif") if "_lod_" not in f.name}
     for f in sorted(((kit or KIT_REPO) / "work" / namespace.title() / "atlas" / "rooms").glob("*/atlas/city.json")):
         city = json.loads(f.read_text())
-        mesh_dir = DERIVED / f"argonia-{namespace}" / "meshes" / "Argonia" / namespace.title()
-        models = [mesh_dir / f"{m}.nif" for m in city["pieces"]]
-        if city.get("surfaces") or not all(m.is_file() for m in models):
+        models = {m: q for m in city["pieces"] if (q := mesh_dir / f"{m}.nif").is_file() or (q := bare.get(m))}
+        if not models or not city.get("surfaces") and len(models) < len(city["pieces"]):
             continue
-        if max((m.stat().st_ctime for m in models), default=0) <= f.stat().st_mtime:      # a copy keeps its date, not its change
+        if max(m.stat().st_ctime for m in models.values()) <= (corners := f.with_name("city0.bin")).stat().st_mtime:      # a copy keeps its date, not its change
             continue
-        room = f.parents[1]
-        room_atlas(json.loads((room / "room.json").read_text()), [
-            {"mesh": m, "position": [x * UNITS, y * UNITS, z * UNITS], "yaw": -a, "scale": s} for m, x, y, z, a, _, s, *_ in city["layout"]], mesh_dir, room)
-        made.append(room.name)
+        pieces, blob = packed(models, city, corners.read_bytes())
+        for q, text in ((f, json.dumps({**city, "pieces": pieces}).encode()), (corners, blob)):      # the corners last: their date says the room is done
+            tmp = q.with_suffix(".tmp")
+            tmp.write_bytes(text)
+            tmp.replace(q)
+        made.append(f.parents[1].name)
     return made
 
 

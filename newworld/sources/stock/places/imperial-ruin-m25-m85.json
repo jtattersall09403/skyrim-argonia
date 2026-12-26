@@ -308,7 +308,37 @@
    ]
   },
   {
-   "ref": "LAYE3B1D49FA9PLACE",
+   "ref": "LAYB90503A934PLACE",
+   "space": "WatchCellar",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "imperial-ruin-m25-m85.household.WatchCellar",
+   "why": "what such a household has more of: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF"
+   ]
+  },
+  {
+   "ref": "LAY51BC920832PLACE",
+   "space": "WatchCellar",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "imperial-ruin-m25-m85.household.WatchCellar",
+   "why": "what such a household has more of: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF"
+   ]
+  },
+  {
+   "ref": "LAY0125AE6FA4PLACE",
    "space": "WatchCellar",
    "kind": "sack",
    "security": "S0",
@@ -316,7 +346,55 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:0669A5",
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "what such a household has more of: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA916FDFBBCPLACE",
+   "space": "WatchCellar",
+   "kind": "sack",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "why": "what such a household has more of: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYFA3B33890BPLACE",
+   "space": "WatchCellar",
+   "kind": "sack",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
      "count": 3,
      "why": "vegetables for the pot"
     },
@@ -326,7 +404,7 @@
      "why": "dried fish"
     }
    ],
-   "why": "as Skyrim's rooms of its kind have: best tier T2, no one owns it, and it is open (S0)",
+   "why": "what such a household has more of: best tier T2, no one owns it, and it is open (S0)",
    "cites": [
     "fill:words"
    ]

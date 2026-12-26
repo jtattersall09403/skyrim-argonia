@@ -1,7 +1,7 @@
 {
  "place": "giovesse",
- "at": "2026-12-26T07:19:38Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T09:11:53Z",
+ "by": "the furnishing owner",
  "items": {
   "rooms": {
    "pct": 90,
@@ -12,9 +12,9 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "4 of 4 rooms at the figure by the count, the checks passed",
-   "at": "2026-12-25T22:48:07Z",
-   "since": "2026-12-25T22:48:07Z"
+   "why": "stands: 4 of 4 rooms at the figure; main's change drew a jar, a loaf, an urn and a chair clear of the walls",
+   "at": "2026-12-26T09:11:53Z",
+   "since": "2026-12-26T09:11:53Z"
   },
   "people": {
    "pct": 100,
@@ -102,9 +102,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "5 of 5 streets and spaces at Skyrim's figure; things that open are still short (.29 and .78 to 100 m2 where 1.39 and 1.74 are asked), its dressed run adds them",
-   "at": "2026-12-26T07:19:34Z",
-   "since": "2026-12-26T00:19:46Z"
+   "why": "stands: 5 of 5 streets and spaces at Skyrim's figure",
+   "at": "2026-12-26T09:11:53Z",
+   "since": "2026-12-26T09:11:53Z"
   }
  }
 }

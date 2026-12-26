@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-26T07:21:13Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T09:20:41Z",
+ "by": "the furnishing owner",
  "items": {
   "rooms": {
    "pct": 90,
@@ -11,10 +11,10 @@
    "since": "2026-12-23T12:00:00Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "its one room, the watch cellar, covers 17 % of its floor and uses 63 % of its walls: over nine tenths of Skyrim's cellars (18 and 40)",
-   "at": "2026-12-25T23:13:35Z",
-   "since": "2026-12-25T23:13:35Z"
+   "pct": 100,
+   "why": "1 of 1 rooms at Skyrim's figure for their kind",
+   "at": "2026-12-26T09:20:41Z",
+   "since": "2026-12-26T09:20:41Z"
   },
   "people": {
    "pct": 100,

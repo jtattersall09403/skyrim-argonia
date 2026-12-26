@@ -787,25 +787,32 @@ def test_a_bed_the_placer_set_in_a_tent_stands_inside_nothing_and_a_loose_thing_
 
 
 def test_a_model_made_again_has_its_rooms_atlas_made_again(tmp_path, monkeypatch):
-    """Tsonac: 198 models got solid shelves, and the placing run still read the old solids from the rooms' atlases."""
+    """Tsonac: 198 models got solid shelves, and the placing run still read the old solids. Gideon: its rooms were exported again with other benches, and
+    casks stood through them, because a room of the kit's own bake was passed over."""
     import os
     meshes = tmp_path / "d/argonia-n/meshes/Argonia/N"
     meshes.mkdir(parents=True)
-    for m in ("Shelf", "Floor"):
+    for m in ("Shelf", "Floor", "ARGNnnHall"):
         (meshes / f"{m}.nif").write_bytes(b"")
     monkeypatch.setattr(K, "DERIVED", tmp_path / "d")
-    for room, m in (("Old", "Shelf"), ("New", "Floor"), ("Baked", "Shelf")):
+    for room, m in (("Old", "Shelf"), ("New", "Floor"), ("Baked", "Hall")):
         a = tmp_path / "kit/work/N/atlas/rooms" / room / "atlas"
         a.mkdir(parents=True)
-        (a.parent / "room.json").write_text("{}")
-        (a / "city.json").write_text(json.dumps({"pieces": {m: {}}, "layout": [[m, 1.0, 2.0, 0.5, -1.5, room, 1.0, 1.0, 1.0]],
-                                                 "surfaces": {"x": 1} if room == "Baked" else {}}))
+        (a / "city.json").write_text(json.dumps({"pieces": {m: {"0": [["oak", 0, 3]]}, **({"Gone": {"0": [["oak", 96, 3]], "hulls": [1]}} if room == "Baked" else {})},
+                                                 "layout": [[m, 1.0, 2.0, 0.5, -1.5, room, 1.0, 1.0, 1.2]], "surfaces": {"x": 1} if room == "Baked" else {}}))
+        (a / "city0.bin").write_bytes(b"a" * 96 + b"b" * 96)
         t = 0 if room != "New" else (meshes / "Floor.nif").stat().st_ctime + 60
-        os.utime(a / "city.json", (t, t))
-    got = {}
-    monkeypatch.setattr(K, "room_atlas", lambda rec, placed, meshes, dest: got.update({dest.name: placed}))
-    assert K.atlases_again("n", tmp_path / "kit") == ["Old"]
-    assert got["Old"] == [{"mesh": "Shelf", "position": [70.0, 140.0, 35.0], "yaw": 1.5, "scale": 1.0}]
+        os.utime(a / "city0.bin", (t, t))
+    real, asked = K.packed, []
+    monkeypatch.setattr(K, "packed", lambda models, city, old: asked.append(sorted(q.name for q in models.values())) or real({}, city, old))
+    assert K.atlases_again("n", tmp_path / "kit") == ["Baked", "Old"]
+    assert asked == [["ARGNnnHall.nif"], ["Shelf.nif"]]
+    a = tmp_path / "kit/work/N/atlas/rooms/Baked/atlas"
+    city = json.loads((a / "city.json").read_text())
+    assert city["layout"][0][-1] == 1.2 and city["surfaces"]                       # every piece stands as it stood
+    assert city["pieces"]["Gone"] == {"0": [["oak", 96, 3]], "hulls": [1]}         # a piece with no model here is carried over
+    assert (a / "city0.bin").read_bytes() == b"a" * 96 + b"b" * 96
+    assert K.atlases_again("n", tmp_path / "kit") == []
 
 
 def test_every_way_in_asks_for_the_sheets(tmp_path, monkeypatch):

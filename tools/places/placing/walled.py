@@ -1,5 +1,6 @@
-"""No thing of ours stands through the room it is in: `placing walled <place> [--rooms A,B] [--again]`, read from the place files (`--again`: the rooms
-at fault are placed again at the next run).
+"""No thing of ours stands through the room it is in: `placing walled <place> [--rooms A,B] [--ease] [--again]`, read from the place files (`--ease`:
+each is moved the least way that clears it, FAR at most, what a shell made again asks of a room whose furniture stands; `--again`: the rooms still at
+fault are placed again at the next run).
 
 What the run asks of a pose (`space.Space.cuts`) is asked again of what is written: an edge of the thing's drawn triangles through a face of the room, or an
 edge of the room through the thing. A room placed by an older search, moved by hand or whose shell was made again is found by it, so that only that room is
@@ -22,6 +23,8 @@ from .hung import hanging as _hanging
 hanging = lru_cache(maxsize=None)(_hanging)
 FOOT = 0.04        # m over its lowest point a standing thing is let into what it stands on
 HOOK = 0.12        # m of a hung thing's top
+EASE, FAR = 0.5, 2.0       # m: how far a thing is looked for a clear place by the centimetre, and by the hand beyond that
+CLEAR = 0.012      # m: as deep as a moved thing may still touch the wall, less than DEEP by which it is judged
 WALLED = "a thing stands through a wall"
 DEEP = 0.03        # m a thing reaches past the face: less is its back let into the plaster
 
@@ -93,6 +96,15 @@ def through(rows: list) -> list:
     return out
 
 
+def shell(place: str, room: str) -> str:
+    """A kit's room as it is built now: one made again under the same rows is another room to what stands in it."""
+    from tools.places import kit_intake
+
+    from . import roomkey
+    d = kit_intake.room_dir(place, room)
+    return roomkey._sha([roomkey._of(d / "atlas" / n) for n in ("city.json", "city0.bin")])[:12] if d else "-"
+
+
 def of_rooms(place: str, rooms: list | None = None) -> dict:
     """{room: [each thing through its walls, in words]} of a place's placed rooms. A room whose rows and shell are what they were is not read again."""
     from tools.places.draft_bundle import catalogue
@@ -105,13 +117,67 @@ def of_rooms(place: str, rooms: list | None = None) -> dict:
         n = q.parent.name
         if n == "exterior" or rooms is not None and n not in rooms or '"layout"' not in q.read_text():
             continue
-        key = f"{roomkey.rows(place, n)}.{code}"
+        key = f"{roomkey.rows(place, n)}.{shell(place, n)}.{code}"
         if (kept.get(n) or {}).get("key") != key:
             kept[n] = dict(key=key, through=[f"{r['id'].split('.')[-1]} {(catalogue().get(r['base']) or {}).get('edid')} stands through {what} ({k} edges)" for r, k, what in through(stood(q))])
         out[n] = kept[n]["through"]
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(kept))
     return out
+
+
+def eased(rows: list, r: dict, own: list = ()) -> list | None:
+    """The least way (m, across the floor) that takes a thing, and `own` that lies on it, out of the wall it is let into and into nothing it did not touch."""
+    from .geom import Rays
+    t, (fab, _own, _who) = world(r), faces(rows)
+    a, b = t.min((0, 1)), t.max((0, 1))
+
+    def near(q):
+        return q[((q.min(1) <= b + FAR) & (q.max(1) >= a - FAR)).all(1)]
+
+    def cuts(q, of):
+        lo, hi = q.min((0, 1)), q.max((0, 1))
+        return clash.through(q, Rays(of), tol=CLEAR, floor=a[2] + FOOT) + clash.through(of, Rays(q), tol=CLEAR, floor=a[2] + FOOT, box=(lo - 1e-3, hi)) if len(of) else 0
+    wall, foot = near(fab), np.array([[x, y, a[2] + 0.2] for x in (a[0] + 0.03, (a[0] + b[0]) / 2, b[0] - 0.03) for y in (a[1] + 0.03, (a[1] + b[1]) / 2, b[1] - 0.03)])
+    under = Rays(wall)
+
+    def stands(v) -> int:
+        return int((np.abs(under.cast(foot + v, np.tile([0.0, 0.0, -1.0], (len(foot), 1)))[0] - 0.2) < FOOT).sum())
+    stood_on = stands(np.zeros(3))
+    beside = [n for q in rows if q is not r and q not in own and not q.get("kit") and q.get("base") and np.linalg.norm(np.asarray(q["pos"], float) / 70 - (a + b) / 2) < 6
+              and not free(q["base"]) and (w := world(q)) is not None and len(n := near(w))]
+    was = [cuts(t, n) for n in beside]
+    for d in [*np.arange(0.01, EASE, 0.01), *np.arange(EASE, FAR, 0.1)]:
+        for k in range(16):
+            v = np.array([np.cos(k * np.pi / 8), np.sin(k * np.pi / 8), 0.0]) * d
+            if stands(v) >= stood_on and not cuts(t + v, wall) and all(cuts(t + v, n) <= o for n, o in zip(beside, was)):
+                return v.tolist()
+    return None
+
+
+def ease(place: str, rooms: list) -> None:
+    """Each thing through a wall of these rooms set clear of it, with what lies on it; the rows' places alone are written."""
+    root = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces"
+    for n in rooms:
+        f = root / n / "refs.jsonl"
+        rows, text = stood(f), f.read_text()
+        for r, _k, what in through(rows):
+            v = eased(rows, r, own := laden(rows, r))
+            print(f"{n} {r['id'].split('.')[-1]}: " + (f"{np.linalg.norm(v) * 100:.0f} cm clear of {what}" if v else f"no way under {FAR} m"))
+            for q in [r, *own] if v else ():
+                line = next(w for w in text.splitlines() if f'"id":"{q["id"]}"' in w)
+                row = json.loads(line)
+                q["pos"] = row["pos"] = [round(p + 70 * d, 2) for p, d in zip(row["pos"], v)]
+                text = text.replace(line, json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+        f.write_text(text)
+
+
+def laden(rows: list, r: dict) -> list:
+    """What of ours lies on it or in it."""
+    t = world(r)
+    a, b = t.min((0, 1)), t.max((0, 1))
+    at = [np.asarray(q["pos"], float) / 70 for q in rows]
+    return [q for q, p in zip(rows, at) if q is not r and q.get("layout") and (a[:2] < p[:2]).all() and (p[:2] < b[:2]).all() and a[2] + FOOT < p[2] < b[2] + 0.1]
 
 
 def send_back(place: str, rooms: list) -> None:
@@ -128,6 +194,10 @@ def send_back(place: str, rooms: list) -> None:
 def main(argv: list) -> int:
     got = of_rooms(argv[0], argv[argv.index("--rooms") + 1].split(",") if "--rooms" in argv else None)
     bad = {n: w for n, w in got.items() if w}
+    if "--ease" in argv and bad:
+        ease(argv[0], list(bad))
+        got = of_rooms(argv[0], list(got))
+        bad = {n: w for n, w in got.items() if w}
     for n, w in bad.items():
         print("\n".join(f"{n} {q}" for q in w))
     if "--again" in argv:
