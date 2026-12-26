@@ -2590,3 +2590,8 @@ The same day, widened beyond the world: "What I want is that stuff that's been b
 
 
 "Right and after this world run we won't have to do another one again ever because the redesign will happen first right? That's what I want". The world run of 26 December is the last of its kind; none is started again before the redesign is done.
+
+
+## 2026-12-26: triangle cutting stops until his walk (chat)
+
+"Ok so stop trying to cut triangles for now though and let's see how it is in my walk." No more triangles are cut from Gideon, Thorn or Tsonac until he has read the frame rate on his walk; the cuts made and not landed stay on the branch `outdoor-cost-rows`, to be taken up or dropped by his readings. The budget at a kit's making stays.
