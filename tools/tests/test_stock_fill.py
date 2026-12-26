@@ -141,3 +141,20 @@ def test_a_rooms_promised_lock_and_book_go_into_its_own_chest():
 def test_ash_yams_are_yams_and_ash_is_not():
     assert row("ash yams from the garden, in his people's urn", contents="food")["items"][0]["item"] == "Dragonborn.esm:0206E7"
     assert row("the ash from the forge")["items"][0]["item"] == "Skyrim.esm:06F993"
+
+
+def test_a_chest_changed_for_an_open_crate_takes_its_row_with_it(tmp_path):
+    """Forty-three rows of Thorn's stood on open crates once their coffers were changed: nobody opens a STAT."""
+    for p in ("newworld/sources/stock/scale.json", "newworld/sources/stock/items.json"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text((ROOT / p).read_text())
+    src, db = tmp_path / "newworld/sources/stock/places/p.json", tmp_path / "newworld/story/data/db"
+    for f, t in {src: json.dumps({"containers": [{"space": "Egg", "ref": i, "cites": [fill.MARK]} for i in ("CHEST", "CRATE")]}),
+                 db / "person.jsonl": "", db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T2"}),
+                 tmp_path / "newworld/places/p/people.jsonl": "",
+                 tmp_path / "newworld/places/p/spaces/Egg/refs.jsonl": '{"id": "CHEST", "base": "c"}\n{"id": "CRATE", "base": "s"}\n',
+                 tmp_path / "run/Lip/taken.json": json.dumps({"space": "Lip", "containers": {}})}.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(t)
+    doc, _ = fill.fill("p", tmp_path / "run", root=tmp_path, bases=lambda keys: {"c": {"type": "CONT"}, "s": {"type": "STAT"}})
+    assert [c["ref"] for c in doc["containers"]] == ["CHEST"]

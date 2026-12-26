@@ -524,8 +524,8 @@ def test_a_word_of_ours_the_city_has_not_been_given_is_still_placed(monkeypatch)
     from tools.places.placing import furnish, table
     monkeypatch.setattr(table, "words", lambda: {"company banner": dict(base="B"), "rug": dict(base="R")})
     monkeypatch.setattr(table, "kept", lambda w, said: dict(said, measured=True))
-    got = furnish.known({"rug": 1}, [dict(id="a", piece="company banner"), dict(id="b", piece="rug"), dict(id="c", piece="unheard of"), dict(id="d", goods="tools")])
-    assert got == {"rug": 1, "company banner": dict(base="B", measured=True)}
+    got = furnish.known({"rug": dict(kind="rug")}, [dict(id="a", piece="company banner"), dict(id="b", piece="rug"), dict(id="c", piece="unheard of"), dict(id="d", goods="tools")])
+    assert got == {"rug": dict(kind="rug"), "company banner": dict(base="B", measured=True)}
 
 
 def test_goods_on_a_thing_with_no_flat_top_are_said_back():
@@ -679,3 +679,12 @@ def test_the_rim_of_a_boiling_pan_is_no_shelf():
     from tools.places.placing.furnish import has_shelves
     assert has_shelves({"kind": "works"}) and has_shelves({"kind": "home", "shelves": True})
     assert not has_shelves({"kind": "works", "shelves": False}) and not has_shelves({"kind": "mine"})
+
+
+def test_a_made_coffer_is_opened_from_its_front_and_nothing_is_over_its_lid():
+    """Forty of Thorn's coffers stood where nobody could open them: their kit had measured them as stores."""
+    row = dict(form="thorn:FurnitureThornCoffer", kind="store", size=[.692, .407, .463], middle=[0., -.012], front="-y")
+    got = furnish.known({"thorn coffer": row, "thorn sack pile": dict(row, form="thorn:FurnitureThornSackPile")}, [])
+    assert got["thorn coffer"]["kind"] == "container" and got["thorn coffer"]["lid"] == .407
+    assert got["thorn coffer"]["use"][0]["stand"][1] < -.5
+    assert got["thorn sack pile"]["kind"] == "store"

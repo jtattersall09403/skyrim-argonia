@@ -56,6 +56,7 @@
      "what": "Dunmer ash urns: one too many at home, whole ranks of them in the halls, some lidless and empty",
      "pieces": {
       "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
       "DLC2DarkElfUrnLidless": "Journey to Baan Malur.esp:217111",
       "DLC2DarkElfUrn01AshSalts": "Journey to Baan Malur.esp:0B8633",
       "DLC2DarkElfUrn01Loot": "Journey to Baan Malur.esp:094B3E",
@@ -227,6 +228,7 @@
      "what": "Dunmer urns and a family shrine, dusted",
      "pieces": {
       "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
       "DunmerShrineVeloth": "Journey to Baan Malur.esp:2F2568",
       "DLC2ShrineBoethiah02": "Journey to Baan Malur.esp:291AA1"
      }
@@ -1548,6 +1550,7 @@
      "what": "ash urns of the faithful",
      "pieces": {
       "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
       "AshlanderUrn01": "CampNewZainab.esp:000086"
      }
     },
@@ -2735,6 +2738,7 @@
      "what": "burial urns",
      "pieces": {
       "DLC2DarkElfUrn": "Journey to Baan Malur.esp:2079C6",
+      "DLC2DarkElfUrn01Food": "Dragonborn.esm:03A609",
       "DLC2DarkElfUrnLidless": "Journey to Baan Malur.esp:217111",
       "AshlanderUrn01": "CampNewZainab.esp:000086",
       "AshlanderUrn02": "CampNewZainab.esp:000087"

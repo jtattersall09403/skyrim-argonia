@@ -443,10 +443,25 @@ def spread(room, name: str, much: dict, seed: str, items: list, most=None, vesse
     return out
 
 
+def opened(row: dict) -> dict:
+    """A kit's piece that shuts with a door or a lid (kit_intake.SHUTS), measured by its kit as a store: somebody stands at its
+    front to open it, and nothing is over a lid."""
+    from tools.places.kit_intake import opens
+
+    from .body import SIDES
+    from .table import STAND
+    if row.get("kind") != "store" or not (o := opens(dict(sig="STAT", kit=str(row.get("form")).split(":")[-1]))):
+        return row
+    v = SIDES[row.get("front") or "-y"]
+    at = [round(row["middle"][i] + v[i] * (row["size"][i] / 2 + STAND), 3) for i in (0, 1)]
+    return {**row, "kind": "container", "use": [dict(side=row.get("front") or "-y", stand=at)], **({"lid": min(row["size"][:2])} if o["name"] == "Chest" else {})}
+
+
 def known(table: dict, rows: list) -> dict:
     """The city's table of pieces, with the pieces of ours its rows ask for that it was not given yet (words.json)."""
     from . import table as shapes
     ours = shapes.words()
+    table = {w: opened(r) for w, r in table.items()}
     return {**table, **{w: shapes.kept(w, ours[w]) for w in {r.get("piece") for r in rows} - set(table) if w in ours}}
 
 
@@ -766,7 +781,7 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         return got or None
 
     def depth(i):
-        return max(float(np.ptp(np.asarray(q["outline"], float), axis=0).min()) for q in room.things[i].piece["tops"])
+        return max((float(np.ptp(np.asarray(q["outline"], float), axis=0).min()) for q in room.things[i].piece["tops"]), default=0.0)      # a case of shelves has no top of its own
 
     def count(area, much):
         return max(much["least"], min(24, round(area * much["table"])))

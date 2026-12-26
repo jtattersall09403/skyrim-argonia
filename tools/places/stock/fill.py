@@ -97,15 +97,20 @@ def placed(place: str, doc: dict, folk: list[dict], table: dict, bases, root: Pa
     return out
 
 
+def said_of(asked: set, bases) -> dict:
+    """{base: what the catalogue says of it}."""
+    if asked and bases is None:
+        from tools.places.draft import io
+        bases = io.catalogue_bases
+    return bases(asked) if asked else {}
+
+
 def only_what_opens(place: str, ran: list, bases, stood: dict) -> None:
     """A run's own list names what it posed, and a room it posed may never have been written: only a container that stands in
     the place's files holds a row. The city's own table with a shelf under it opens for nobody either: what its builder says
     is on it lies there as goods. `stood`: {(space, ref): base} of the files."""
     asked = {b for r in ran for c in (r.get("containers") or {}).values() if (b := stood.get((r["room"], c.get("ref"))))}
-    if asked and bases is None:
-        from tools.places.draft import io
-        bases = io.catalogue_bases
-    kinds = bases(asked) if asked else {}
+    kinds = said_of(asked, bases)
     for r in ran:
         r["containers"] = {k: c for k, c in (r.get("containers") or {}).items() if (at := (r["room"], c.get("ref"))) in stood
                            and (kinds.get(stood[at]) or {}).get("type") in (None, "CONT")}
@@ -194,6 +199,10 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
              for x in rows(f) if not x.get("removed")}
     if taken is not None:
         only_what_opens(place, ran, bases, stood)
+    # a chest changed for a thing that opens for nobody (an open crate) takes this tool's row for it with it
+    asked = {stood[at] for c in doc.get("containers") or [] if MARK in (c.get("cites") or []) and (at := (c["space"], c["ref"])) in stood and stood[at]}
+    shut = {b for b, q in said_of(asked, bases).items() if (q or {}).get("type") not in (None, "CONT")}
+    stood = {at: b for at, b in stood.items() if b not in shut}
     kept = [c for c in doc.get("containers") or [] if (MARK not in (c.get("cites") or []) or (c["space"], c["ref"]) in stood)
             and (taken is None or MARK not in (c.get("cites") or []) or not again or c["space"] not in stand)]
     # (what stands keeps its row: a room left to mend stands as the last run wrote it, whatever this one would have put there)

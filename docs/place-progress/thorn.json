@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-25T23:46:20Z",
+ "at": "2026-12-26T01:37:19Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -14,14 +14,14 @@
    "at": "2026-12-25T22:45:28Z"
   },
   "furnishing": {
-   "pct": 87,
-   "why": "85 of 87 rooms at Skyrim's figure for their kind; TwoLanternsReturn1 and TearFactors_1 being placed again, the divers' house and the house for sale at their first placing",
-   "at": "2026-12-25T23:46:20Z"
+   "pct": 90,
+   "why": "87 of 87 rooms at Skyrim's figure for their kind; all placed; being landed",
+   "at": "2026-12-26T01:37:19Z"
   },
   "people": {
-   "pct": 100,
-   "why": "155 people, each with a trade, a home, talk, clothes and gear; 148 with their own bed, 6 guards on standing posts and the innkeeper who never leaves her bar need none",
-   "at": "2026-12-25T15:16:45Z"
+   "pct": 99,
+   "why": "two spots in a solid moved; next build proves",
+   "at": "2026-12-26T00:14:55Z"
   },
   "talk": {
    "pct": 100,
@@ -29,9 +29,9 @@
    "at": "2026-12-25T15:16:45Z"
   },
   "stock": {
-   "pct": 100,
-   "why": "every trader's list passes the stock rules with 0 breaks; the four new people's belongings written",
-   "at": "2026-12-25T15:16:45Z"
+   "pct": 99,
+   "why": "one possession waits on Selvura Hlaren",
+   "at": "2026-12-26T00:14:55Z"
   },
   "quests": {
    "pct": 95,
@@ -39,9 +39,9 @@
    "at": "2026-12-25T21:19:50Z"
   },
   "ground": {
-   "pct": 99,
-   "why": "0 cliffs, 0 crests, no shore that runs as a stair or a saw but one looked at and accepted; seat and ways clean; one arrival turned",
-   "at": "2026-12-25T21:33:10Z"
+   "pct": 96,
+   "why": "clearance and shore banks done; 7 of our footing findings being cured",
+   "at": "2026-12-26T00:51:36Z"
   },
   "records": {
    "pct": 100,
@@ -54,9 +54,9 @@
    "at": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 90,
-   "why": "ground and walking mesh built 22:05Z, 92 interiors; the game file refused one doubled number, cured, being written again",
-   "at": "2026-12-25T22:09:26Z"
+   "pct": 91,
+   "why": "stilt deck joined, foundations out of sight no longer counted",
+   "at": "2026-12-26T00:51:36Z"
   },
   "routines": {
    "pct": 95,
@@ -64,19 +64,19 @@
    "at": "2026-12-25T22:09:26Z"
   },
   "services": {
-   "pct": 99,
-   "why": "all stand; the Gallery House's sale still to be read back in the game file written 19:22Z",
-   "at": "2026-12-25T21:19:50Z"
+   "pct": 95,
+   "why": "smith's workbench, smelter and tanning rack stand; enchanter and cooking pot asked of the rooms",
+   "at": "2026-12-26T00:14:55Z"
   },
   "doors": {
    "pct": 100,
-   "why": "246 doors, every door leads to a door that leads back to it (counted on its rows)",
-   "at": "2026-12-25T11:42:34Z"
+   "why": "every door paired; Canal11's way out set clear of the kerb, to be read back in the next build",
+   "at": "2026-12-26T00:14:55Z"
   },
   "life": {
-   "pct": 80,
-   "why": "0 faults by the life check; 12 sounds and the glow bugs at the Hist placed; not yet read in the game file",
-   "at": "2026-12-25T21:19:50Z"
+   "pct": 90,
+   "why": "beds and seats all reached but one; stilt houses' boardwalk to join outside",
+   "at": "2026-12-26T00:14:55Z"
   },
   "lights": {
    "pct": 100,
@@ -84,9 +84,9 @@
    "at": "2026-12-25T21:27:00Z"
   },
   "dressing": {
-   "pct": 5,
-   "why": "3 of 58 streets, courts and quays at Skyrim's figure (22:16Z); the other 55 are being filled in one run",
-   "at": "2026-12-25T22:45:28Z"
+   "pct": 38,
+   "why": "22 of 58 streets and spaces at Skyrim's figure, 46% of the ground; growth being raised in the 36 under",
+   "at": "2026-12-26T01:15:04Z"
   }
  }
 }

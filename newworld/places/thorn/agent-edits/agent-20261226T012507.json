@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261226T012507",
+ "place_id": "thorn",
+ "name": "The divers have more stores",
+ "at": "2026-12-26T01:25:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.add","space":"Canal23","call":"fault","ref":{"id":"LAY7997C2646EPLACE","base":"ArgoniaOwn.esp:0F27C1","kind":"static","pos":[232.33,381.34,231.28],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"Canal23","seat":{"mode":"free","dz":0.0},"why":"to wash the river off","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T01:25:07Z"}
+ ]
+}

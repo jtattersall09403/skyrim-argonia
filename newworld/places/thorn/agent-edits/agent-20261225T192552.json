@@ -1,0 +1,2784 @@
+{
+ "save_id": "agent-20261225T192552",
+ "place_id": "thorn",
+ "name": "Thorn's rooms furnished on their final shells",
+ "at": "2026-12-25T19:25:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Cardruhn",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCD4E09B61DPLACE",
+    "base": "ArgoniaOwn.esp:0F27C9",
+    "kind": "container",
+    "pos": [
+     -99.69,
+     162.71,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.26159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cardruhn",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "money, papers and the good cloth, where the household sleeps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAY24D8C11B53PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY24D8C11B53PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     130.25,
+     -91.03,
+     496.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12543
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAY2C18B26B8BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2C18B26B8BPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     132.54,
+     -71.31,
+     493.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAY750D46497EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY750D46497EPLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     162.11,
+     -89.97,
+     496.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04819
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAY8823672F69PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8823672F69PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     136.76,
+     -57.73,
+     496.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.30388
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAY919FFA8584PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY919FFA8584PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     174.56,
+     -80.48,
+     493.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20761
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAYA11345F267PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA11345F267PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     146.55,
+     -76.74,
+     493.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.15137
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal26",
+   "id": "LAYB0D748A198PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB0D748A198PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     150.23,
+     -96.58,
+     493.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.45731
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAY750D46497EPLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     150.42,
+     -92.19,
+     496.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.04819
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAY919FFA8584PLACE",
+    "base": "ArgonianLakeHouse.esl:00000B",
+    "kind": "clutter",
+    "pos": [
+     162.87,
+     -82.7,
+     493.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20761
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAY24D8C11B53PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     130.94,
+     -90.9,
+     496.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12543
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA11345F267PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     146.42,
+     -76.06,
+     493.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.15137
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C18B26B8BPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     133.22,
+     -71.18,
+     493.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.06266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8823672F69PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     136.63,
+     -57.04,
+     496.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.30388
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal26",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB0D748A198PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     171.5,
+     -69.75,
+     493.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.45731
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal26",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY3C13DE9B49PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3C13DE9B49PLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     306.85,
+     -55.49,
+     59.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53263
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY476217ECC8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY476217ECC8PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     320.27,
+     -31.8,
+     59.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.09967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY5402591E7FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5402591E7FPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     295.4,
+     -107.57,
+     59.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.80163
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY616F431168PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY616F431168PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     292.65,
+     -99.25,
+     61.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY83D6835603PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY83D6835603PLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     322.34,
+     -47.31,
+     62.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.04385
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY972532C3F3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY972532C3F3PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     299.35,
+     -66.8,
+     59.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21739
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAY9E678AB587PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9E678AB587PLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     306.33,
+     -31.44,
+     62.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00443
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYA00C2D597EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA00C2D597EPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     272.06,
+     -96.65,
+     59.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.70118
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYCB5ED22DBFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCB5ED22DBFPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     314.62,
+     -67.61,
+     60.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85425
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYD294D82B67PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD294D82B67PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     278.36,
+     -106.23,
+     61.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55201
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYD2C48C9F58PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD2C48C9F58PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     288.57,
+     -83.08,
+     59.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56023
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYE12D10A961PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE12D10A961PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     304.5,
+     -47.66,
+     59.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.34682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYED40B9D042PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYED40B9D042PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     293.0,
+     -35.75,
+     59.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.54886
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TollClerk",
+   "id": "LAYF5F6A14E05PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF5F6A14E05PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     268.63,
+     -85.1,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY19774C4EFDPLACE",
+    "base": "ArgoniaOwn.esp:0F27AF",
+    "kind": "furniture",
+    "pos": [
+     256.92,
+     -52.23,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.04359
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY83D6835603PLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     283.9,
+     -62.22,
+     62.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.04385
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY476217ECC8PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     285.97,
+     -77.74,
+     59.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.09967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9E678AB587PLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     310.3,
+     -32.81,
+     62.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00443
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED40B9D042PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     294.78,
+     -34.88,
+     59.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.54886
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY972532C3F3PLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     298.69,
+     -66.57,
+     59.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21739
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD2C48C9F58PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     291.32,
+     -96.61,
+     59.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56023
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA00C2D597EPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     272.73,
+     -96.87,
+     59.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.70118
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD294D82B67PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     270.59,
+     -85.79,
+     61.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55201
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF5F6A14E05PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     279.72,
+     -106.68,
+     60.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01317
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCB5ED22DBFPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     314.16,
+     -68.93,
+     60.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85425
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3C13DE9B49PLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     312.15,
+     -57.31,
+     59.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53263
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE12D10A961PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     304.46,
+     -52.09,
+     59.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.34682
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY616F431168PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     273.82,
+     -76.5,
+     61.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12728
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TollClerk",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5402591E7FPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     305.13,
+     -109.43,
+     59.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.80163
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TollClerk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 3,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TwoLanterns",
+   "id": "LAY27A80B1B46PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY27A80B1B46PLACE",
+    "base": "ArgoniaOwn.esp:0F27B3",
+    "kind": "furniture",
+    "pos": [
+     337.47,
+     -141.82,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the work is done sitting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TwoLanterns",
+   "id": "LAY597655CEA2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY597655CEA2PLACE",
+    "base": "Dragonborn.esm:03A609",
+    "kind": "container",
+    "pos": [
+     155.33,
+     -42.12,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "TwoLanterns",
+   "id": "LAYF641BFA25APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF641BFA25APLACE",
+    "base": "ArgoniaOwn.esp:0F287A",
+    "kind": "static",
+    "pos": [
+     -326.99,
+     -47.81,
+     0.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "too large for the people who live here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4081BE6584PLACE",
+    "base": "ArgoniaOwn.esp:0F27B6",
+    "kind": "static",
+    "pos": [
+     335.37,
+     -75.46,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord and tools; nothing here shows what the house is",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY27A80B1B46PLACE",
+    "base": "ArgoniaOwn.esp:0F27B3",
+    "kind": "furniture",
+    "pos": [
+     338.1,
+     -141.82,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the work is done sitting",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7C7950B5E9PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     327.67,
+     -45.36,
+     61.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47221
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY85C622A8ADPLACE",
+    "base": "ccBGSSSE037-Curios.esl:000827",
+    "kind": "clutter",
+    "pos": [
+     344.47,
+     -60.76,
+     59.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.29964
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDFA0545814PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     329.09,
+     -76.11,
+     61.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00563
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1ECB475183PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     340.27,
+     -92.26,
+     61.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.77766
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE46474C963PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     328.63,
+     -106.41,
+     59.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.26655
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3733E5470FPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     343.1,
+     -110.5,
+     61.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.10444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY741990775BPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     348.44,
+     -121.85,
+     59.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20367
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAB56C100E2PLACE",
+    "base": "Skyrim.esm:0800E4",
+    "kind": "clutter",
+    "pos": [
+     350.07,
+     -48.16,
+     61.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18801
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY42993E4BD4PLACE",
+    "base": "ccBGSSSE037-Curios.esl:000827",
+    "kind": "clutter",
+    "pos": [
+     315.77,
+     -51.66,
+     59.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.48353
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8F8F742169PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     310.17,
+     -75.46,
+     61.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47916
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "TwoLanterns",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFC53D29CB5PLACE",
+    "base": "Journey to Baan Malur.esp:07DC85",
+    "kind": "clutter",
+    "pos": [
+     318.51,
+     -114.94,
+     60.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55343
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "TwoLanterns",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord, wax and a fid. Here: a ledger of small loans, a poem to somebody not named, a letter never sent and pegs, freshly cut",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 4,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY131D7BAB17PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY131D7BAB17PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     177.49,
+     -6.65,
+     60.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.89159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY1E5D223FB0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1E5D223FB0PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     128.04,
+     10.18,
+     57.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY295AE20016PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY295AE20016PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     168.89,
+     -13.77,
+     58.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.25146
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY2B643D992EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2B643D992EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     153.93,
+     -7.94,
+     58.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12107
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY348B4625C5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY348B4625C5PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     125.02,
+     -9.45,
+     58.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.60554
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY37A527D10EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY37A527D10EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     167.69,
+     -2.44,
+     60.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13041
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY3C1EF9B84CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3C1EF9B84CPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     136.22,
+     -1.75,
+     57.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.94229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAY75EFCF03BCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY75EFCF03BCPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     93.52,
+     6.65,
+     57.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.17321
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAYB9F93EC56FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB9F93EC56FPLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     107.52,
+     13.65,
+     60.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAYDF6D949DEBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDF6D949DEBPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     147.42,
+     -22.75,
+     57.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.70777
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "OldKeepReturn1_1",
+   "id": "LAYF1A3B94372PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1A3B94372PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     117.32,
+     1.75,
+     58.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21983
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB3FEFBCFFPLACE",
+    "base": "ArgoniaOwn.esp:0F2803",
+    "kind": "furniture",
+    "pos": [
+     129.22,
+     -42.49,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB9F93EC56FPLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     135.52,
+     -17.85,
+     60.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY75EFCF03BCPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     150.22,
+     -10.85,
+     57.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.17321
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3C1EF9B84CPLACE",
+    "base": "Skyrim.esm:0F2012",
+    "kind": "clutter",
+    "pos": [
+     136.22,
+     -2.45,
+     57.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.94229
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B643D992EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     160.93,
+     -3.04,
+     58.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12107
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1E5D223FB0PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     128.04,
+     9.48,
+     57.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3771
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1A3B94372PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     117.32,
+     2.45,
+     58.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21983
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY348B4625C5PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     124.32,
+     -9.45,
+     58.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.60554
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY295AE20016PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     168.89,
+     -15.87,
+     58.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.25146
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY37A527D10EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     171.89,
+     -5.94,
+     60.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13041
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF6D949DEBPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     121.52,
+     -22.75,
+     57.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.70777
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "OldKeepReturn1_1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY131D7BAB17PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     155.09,
+     -20.65,
+     60.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.89159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "OldKeepReturn1_1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 5,
+   "at": "2026-12-25T19:25:52Z"
+  }
+ ]
+}
