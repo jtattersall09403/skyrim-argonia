@@ -82,7 +82,7 @@ def test_a_place_asks_no_calm_animal_and_no_hostile_near_its_arrival(tmp_path, m
     got = arrival(A.faults(_plugin(tmp_path, [far, foe]), places, v))
     assert len(got) == 1 and "a hostile 30 m from its arrival" in got[0]
     # the place check's small life runs in the stage's check: a walk with no life near it fails here too
-    assert any("points of its walks have no calm animal or day critter" in g for g in A.faults(_plugin(tmp_path, [far]), places, v))
+    assert any("points of its walks have no insects or birds by day" in g for g in A.faults(_plugin(tmp_path, [far]), places, v))
 
 
 def test_a_place_outside_the_build_is_not_judged(tmp_path, monkeypatch):
@@ -137,46 +137,26 @@ def test_villages_measures_beyond_the_edge():
     assert np.isclose(res["ratio_calm"]["100"]["median"], (1 / area) / res["country_per_km2"]["calm"], rtol=0.01)
 
 
-def test_way_faults_names_each_bare_way_in(tmp_path, monkeypatch):
-    places, shards = _place(tmp_path)
-    monkeypatch.setattr(P, "SHARDS", shards)
-    v = _villages(tmp_path)
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 + 20 * 70, "y": 1000, "hostile": False}])
-    assert A.way_faults("camp", places, pl, v) == []               # 20 m from the arrival, 13 m from the threshold
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 - 75 * 70, "y": 1000, "hostile": False}])
-    got = A.way_faults("camp", places, pl, v)
-    assert len(got) == 1 and "its way in at 1500,1000" in got[0]   # 75 m from the arrival, 82 m from the threshold
-
-
 def test_a_world_file_before_the_rule_is_not_judged(tmp_path, monkeypatch):
     """A place the approach rule has not laid yet (the stage not run since it landed) waits, never fails."""
     places, shards = _place(tmp_path)
     pl = _plugin(tmp_path, [])
     (pl / "ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "x": 9e6, "y": 0, "id": "0,0/x/0"}) + "\n")
     assert not A.laid("camp", pl / "ecology")
-    assert A.way_faults("camp", places, pl, _villages(tmp_path)) == []
-
-
-def test_a_calm_animal_just_past_the_distance_in_its_sample_counts(tmp_path, monkeypatch):
-    """The rule picks a 1.8 m sample within 78 m; the animal stands anywhere in it (Jal-Veesa's east way: 78.2 m)."""
-    places, shards = _place(tmp_path)
-    monkeypatch.setattr(P, "SHARDS", shards)
-    v = _villages(tmp_path)
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 - 78.2 * 70, "y": 1000, "hostile": False},
-                            {"actor": "calm", "x": 1500 + 78.2 * 70, "y": 1000, "hostile": False}])
-    assert A.way_faults("camp", places, pl, v) == []
 
 
 def test_every_walk_has_small_life_by_day_within_reach(tmp_path, monkeypatch):
     """A walled town's streets lie past the approach rule's reach: the check reads every walk, not only the ways in;
-    a night-only critter counts for nothing by day, a spawner the place set itself counts."""
+    a night-only critter and a calm animal (the countryside's, owner 2026-12-10) count for
+    nothing, a spawner the place set itself counts."""
     places, shards = _place(tmp_path)
     monkeypatch.setattr(P, "SHARDS", shards)
     v = _villages(tmp_path)
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 90000, "y": 0, "hostile": False}])
+    pl = _plugin(tmp_path, [{"actor": "calm", "x": 0, "y": 500, "hostile": False}])
     (pl / "ecology/critters").mkdir()
     (pl / "ecology/critters/cy+000.jsonl").write_text(json.dumps({"x": 0, "y": 500, "time": "night"}) + "\n")
-    assert "points of its walks have no calm animal" in A.walk_faults("camp", places, pl, v)[0]
+    got = A.walk_faults("camp", places, pl, v)[0]         # the calm animal beside it counts for nothing
+    assert "points of its walks have no insects or birds by day" in got and "idles camp --write" in got and "place-grounds" in got
     (pl / "ecology/critters/cy+000.jsonl").write_text(json.dumps({"x": 0, "y": 500, "time": "day"}) + "\n")
     assert A.walk_faults("camp", places, pl, v) == []
     (pl / "ecology/critters/cy+000.jsonl").write_text("")
@@ -197,7 +177,6 @@ def test_each_way_in_has_a_day_critter_within_skyrims_median(tmp_path, monkeypat
     (pl / "ecology/critters").mkdir()
     (pl / "ecology/critters/cy+000.jsonl").write_text(
         json.dumps({"x": 1000, "y": 1100, "time": "night", "base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"}) + "\n")
-    assert A.way_faults("camp", places, pl, v) == []
     assert len(A.critter_way_faults("camp", places, pl, v)) == 2          # the arrival and the threshold
     (pl / "ecology/critters/cy+000.jsonl").write_text(
         json.dumps({"x": -200, "y": 1000, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n")

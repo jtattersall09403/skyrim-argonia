@@ -1,4 +1,4 @@
-"""Calm life round each built place's ways in and along the roads that come to it, as Skyrim keeps it round its villages.
+"""Insects and birds round each built place's ways in and along the roads that come to it, as Skyrim keeps it round its villages.
 
 The ecology patch row {"op": "approach", "places": "built"} (tools/newworld/ecology/patch.py) lays it over the
 creatures' fixed base, for every built place (a folder of newworld/places with arrival.json and approaches.json and a
@@ -12,12 +12,12 @@ A place's ways in are its arrival and the threshold of each way of approaches.js
 those ways. For each built place:
 
 1. Every hostile creature or roaming person within Skyrim's median nearest hostile of a way in is taken out.
-2. Each way in, arrival first, with no calm animal within Skyrim's median nearest calm animal gets a group of the
-   region's calm kinds within that distance.
-3. Calm groups are added until each ring round the ways in (100 m, then 200 m) holds the surrounding country's own
-   density (calm animals and critter spawners per km2 of land within LOCAL_M, the places' own cells left out) on its
-   open land (dry, CLEAR_M from what the place built and from its walks), times how much Skyrim's villages thicken their
-   rings over Skyrim's country (`ratio_*`), and never fewer than Skyrim's median count round a village.
+2. Each way in, arrival first, gets a bird critter of its region.
+3. Critter spawners are added until each ring round the ways in (100 m, then 200 m) holds the surrounding country's own
+   density (critter spawners per km2 of land within LOCAL_M, the places' own cells left out) on its open land (dry,
+   CLEAR_M from what the place built and from its walks), times how much Skyrim's villages thicken their rings over
+   Skyrim's country (`ratio_*`), and never fewer than Skyrim's median count round a village. No calm animal is laid or
+   asked for: those are the countryside's between places (`thicken`; owner, 2026-12-10).
 4. The road cells a route crosses within Skyrim's village road reach (600 m) hold the surrounding country's density a
    cell times Skyrim's road-to-country ratio near its villages, never under Skyrim's own count a road cell, added
    beside the route where they fall short.
@@ -585,38 +585,8 @@ def laid(name: str, ecology: Path | None = None) -> bool:
     return any(tag in f.read_text() for f in [*sorted(d.glob("cy*.jsonl")), *sorted((d / "critters").glob("cy*.jsonl"))])
 
 
-def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
-    """One built place's ways in against the world's ecology as built (out/newworld/plugin/ecology): each way in has a
-    calm animal within Skyrim's median nearest calm animal round its villages. A place drafted or moved since the
-    `ecology-patch` stage last ran fails here until that stage runs."""
-    d = Path(plugin or P.PLUGIN) / "ecology"
-    if not (d / "actors.json").exists() or not (places / name / "arrival.json").exists() or not Path(villages or VILLAGES).exists():
-        return []
-    m = measures(villages)
-    acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
-    pts, _ = ways(name, places)
-    # a thing lies anywhere in the 1.8 m sample the rule chose, so the check allows the ecology check's slack
-    reach = (m["nearest_calm_m"] + P.CLEAR_SLACK_M) * U
-    if not laid(name, d):
-        return []
-    calm = []
-    for f in sorted(d.glob("cy*.jsonl")):
-        for ln in f.read_text().splitlines():
-            if ln and '"hostile": false' in ln:
-                o = json.loads(ln)
-                if not acts.get(o["actor"], {}).get("hostile", True) and near_ways(pts, o["x"], o["y"], m["nearest_calm_m"] + P.CLEAR_SLACK_M):
-                    calm.append((o["x"], o["y"]))
-    out = []
-    for i, (x, y) in enumerate(pts):
-        if not any(math.hypot(x - a, y - b) <= reach for a, b in calm):
-            what = "its arrival" if i == 0 else f"its way in at {x:.0f},{y:.0f}"
-            out.append(f"no calm animal within {m['nearest_calm_m']:g} m of {what} (Skyrim's median round its villages): "
-                       f"the ecology-patch stage has not laid this place's ways in (tools/newworld/rebuild.sh run --patch ecology-patch)")
-    return out
-
-
 def bare_walks(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list:
-    """(x, y) of each point of a built place's walks with no small life by day within its reach (`walk_faults`)."""
+    """(x, y) of each point of a built place's walks with no insects or birds by day within its reach (`walk_faults`)."""
     d = Path(plugin or P.PLUGIN) / "ecology"
     if not (d / "actors.json").exists() or not Path(villages or VILLAGES).exists():
         return []
@@ -628,14 +598,7 @@ def bare_walks(name: str, places: Path = PLACES, plugin: Path | None = None, vil
     box = (min(x for x, _ in walks) - reach, max(x for x, _ in walks) + reach,
            min(y for _, y in walks) - reach, max(y for _, y in walks) + reach)
     inside = lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]   # noqa: E731
-    acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
     life = []
-    for f in sorted(d.glob("cy*.jsonl")):
-        for ln in f.read_text().splitlines():
-            if ln:
-                o = json.loads(ln)
-                if inside(o["x"], o["y"]) and not acts.get(o["actor"], {}).get("hostile", True):
-                    life.append((o["x"], o["y"]))
     for f in sorted((d / "critters").glob("cy*.jsonl")):
         for ln in f.read_text().splitlines():
             if ln:
@@ -653,16 +616,18 @@ def bare_walks(name: str, places: Path = PLACES, plugin: Path | None = None, vil
 
 
 def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
-    """Small life by day along every walk of a built place, not only at its ways in: each point of its walks has a calm
-    animal or a day critter spawner (the world's ecology, or one the place set among its own things) within Skyrim's
-    median nearest calm animal round its villages. A walled town keeps the approach rule's life outside its walls (it
-    lays nothing within CLEAR_M of what the place built), so its streets have only what the place set itself."""
+    """Insects and birds by day along every walk of a built place, not only at its ways in: each point of its walks has
+    a day critter spawner (the world's ecology, or one the place set among its own things) within the small life's
+    reach, 78 m. A calm animal counts for nothing: those are the countryside's between places (owner, 2026-12-10: "I
+    never said I need to see them at each place! Insects and birds yes fine"). A walled town keeps the approach rule's
+    life outside its walls (it lays nothing within CLEAR_M of what the place built), so its streets have only what the
+    place set itself."""
     far = bare_walks(name, places, plugin, villages)
     if not far:
         return []
-    return [f"{len(far)} of {len(walk_points(name, places))} points of its walks have no calm animal or day critter within "
-            f"{measures(villages)['nearest_calm_m']:g} m (Skyrim's median round its villages), first at {far[0][0]:.0f},{far[0][1]:.0f}: "
-            f"set the region's calm kinds beside those walks (place-interiors)"]
+    return [f"{len(far)} of {len(walk_points(name, places))} points of its walks have no insects or birds by day within "
+            f"{measures(villages)['nearest_calm_m']:g} m, first at {far[0][0]:.0f},{far[0][1]:.0f}: "
+            f"python -m tools.places idles {name} --write sets the region's day kinds there (place-grounds)"]
 
 
 CRITTERS_OWED = "critters_owed.jsonl"
@@ -704,8 +669,8 @@ def bare_ways(name: str, places: Path = PLACES, plugin: Path | None = None, vill
 
 def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
     """Each way in of a built place (its arrival, then each threshold) has a day critter spawner of Skyrim's own within
-    Skyrim's median nearest critter spawner round its villages (20.5 m), the place's own rows counting. The calm-animal
-    rule alone passes a way in whose only life is a deer 70 m off, so a player arrives to no bees or birds."""
+    Skyrim's median nearest critter spawner round its villages (20.5 m), the place's own rows counting. A calm animal
+    counts for nothing."""
     d = Path(plugin or P.PLUGIN) / "ecology"
     if not (d / "actors.json").exists() or not (places / name / "arrival.json").exists() or not Path(villages or VILLAGES).exists():
         return []
@@ -727,6 +692,6 @@ def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = N
                 continue
             what = "its arrival" if i == 0 else f"its way in at {key}"
             out.append(f"no day critter spawner within {m['nearest_critter_m']:g} m of {what} (Skyrim's median round its "
-                       f"villages; night torchbugs do not count): set one of the region's day kinds there (place-interiors)")
+                       f"villages; night torchbugs do not count): python -m tools.places idles {name} --write sets one there (place-grounds)")
     from tools.places import owedlist
     return out + owedlist.stale(name, CRITTERS_OWED, sorted(owed - bare))

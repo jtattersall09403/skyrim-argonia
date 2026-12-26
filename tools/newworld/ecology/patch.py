@@ -29,7 +29,7 @@ everything after it reads. A row is one of:
   (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density). A region's shortfall runs on
   from cell to cell, so nothing added later is read by it: neither a remove row below it nor a place held since the
   creatures were laid (place.laid_places);
-- {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
+- {"op": "approach", "places": "built"}: insects and birds (critter spawners, no actor) round every built place's ways in and
   along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
   (tools/newworld/ecology/approach.py);
 - {"op": "relook"}: each placed hostile person drawn from a look that never attacks (winning record Unaggressive) or
