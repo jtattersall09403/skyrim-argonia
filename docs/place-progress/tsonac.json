@@ -1,7 +1,7 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T02:35:59Z",
- "by": "people-and-talk",
+ "at": "2026-12-26T02:47:36Z",
+ "by": "Tsonac and farm rooms",
  "items": {
   "outside": {
    "pct": 97,
@@ -52,8 +52,8 @@
   },
   "build": {
    "pct": 96,
-   "why": "built check 26 of 27 (25 December, 21:0x): walking mesh, streets, seats, doors and the rest pass; the one left is the hall's and tavern's own music, which waits on the world run",
-   "at": "2026-12-26T02:33:52Z"
+   "why": "26 of 27 built checks green on the landed files (26 December); the one left is the hall's and tavern's own music, which waits on the world run",
+   "at": "2026-12-26T02:47:36Z"
   },
   "furnishing": {
    "pct": 90,
