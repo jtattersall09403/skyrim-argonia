@@ -25,6 +25,9 @@ def test_write_key_follows_every_input(tmp_path, monkeypatch):
     assert build.write_key(esp, [str(a)], "w1") != k1                           # a shard went
     (esp.parent / "items.json").write_text("[1]")
     k2 = build.write_key(esp, [str(a), str(b)], "w1")
+    (esp.parent / "music.json").write_text("{}")
+    assert build.write_key(esp, [str(a), str(b)], "w1") != k2                   # the hall and tavern pieces
+    (esp.parent / "music.json").unlink()
     assert k2 != k1                                                              # the items changed
     tool.write_bytes(b"tool v2")
     assert build.write_key(esp, [str(a), str(b)], "w1") == k2                   # the tool's bytes alone: no key

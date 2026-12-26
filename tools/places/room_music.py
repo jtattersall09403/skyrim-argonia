@@ -6,7 +6,8 @@ keeps vanilla music out of the new world; the place build sets each room's type 
 A room whose space says `"music": "hall"` (a seat of rule) or `"tavern"` (an inn or lodge) plays its place's type of
 that kind, a type of the world file in the kind's range (NewWorldMusic.RoomMusic), once the place's pieces of the kind
 are made (newworld/sources/music/pieces.json, role `hall music` or `tavern music`); until then it plays the place's
-own (docs/design/music.md "Hall music", "Tavern music").
+own (docs/design/music.md "Hall music", "Tavern music"). A type the world file was written too early to hold is made in
+our plugin by the place build, under the same editor id (Write.OwnMusic, from `table` beside the plugin).
 
     python3 -m tools.places.room_music [ArgoniaNWPlaces.esp]    # one line per faulty room; exit 1 when any
 """
@@ -60,8 +61,39 @@ def rooms(data: bytes) -> tuple[list[str], list[tuple[str, int | None]]]:
     return masters, found
 
 
+def own_types(data: bytes) -> dict[int, str]:
+    """{form id without its plugin: editor id} of the hall and tavern types this plugin makes itself."""
+    out: dict[int, str] = {}
+    o = 24 + struct.unpack_from("<I", data, 4)[0]
+    while o < len(data):
+        sz = struct.unpack_from("<I", data, o + 4)[0]
+        if data[o + 8:o + 12] == b"MUSC":
+            i = o + 24
+            while i < o + sz:
+                n, fl, fid = struct.unpack_from("<III", data, i + 4)
+                body = data[i + 24:i + 24 + n]
+                edid = dict(_subs(zlib.decompress(body[4:]) if fl & 0x40000 else body)).get(b"EDID", b"?\0")[:-1].decode("cp1252")
+                if edid.startswith(tuple(PREFIX.values())):
+                    out[fid & 0xFFFFFF] = edid
+                i += 24 + n
+        o += sz
+    return out
+
+
+def table(pieces: Path = PIECES) -> dict[str, dict[str, list[str]]]:
+    """kind -> a place, as its type's editor id writes it -> its made pieces in order: what the place build's writer reads."""
+    import json
+    out: dict[str, dict[str, list[str]]] = {k: {} for k in KIND_IDS}
+    for p in json.loads(pieces.read_text())["pieces"]:
+        kind = str(p.get("role") or "").removesuffix(" music")
+        if kind in out and not p.get("pending"):
+            out[kind].setdefault(p["place"].replace("-", "_"), []).append(p["id"])
+    return out
+
+
 def faults(data: bytes) -> list[str]:
     masters, found = rooms(data)
+    own = own_types(data)
     bad = []
     for edid, fid in found:
         if edid.endswith("_MerchantChests"):
@@ -71,7 +103,7 @@ def faults(data: bytes) -> list[str]:
             continue
         idx = fid >> 24
         owner = masters[idx] if idx < len(masters) else "this plugin"
-        if owner != WORLD:
+        if owner != WORLD and not (idx == len(masters) and fid & 0xFFFFFF in own):
             bad.append(f"{edid}: music type {fid & 0xFFFFFF:06X} of {owner}, not one of {WORLD}'s")
     return bad
 
@@ -85,9 +117,10 @@ def made(kind: str, pieces: Path = PIECES) -> set[str]:
 
 def kind_faults(data: bytes, rooms_of: dict[str, tuple[str, str]], done: dict[str, set[str]] | None = None) -> list[str]:
     """rooms_of: a room's editor id -> (its kind, hall or tavern; its place). Each such room of a place whose pieces of
-    the kind are made must play a type of that kind of the world file."""
+    the kind are made must play a type of that kind of the world file, or its own type made in this plugin."""
     done = {k: made(k) for k in KIND_IDS} if done is None else done
     masters, found = rooms(data)
+    own = own_types(data)
     bad = []
     for edid, fid in found:
         if edid not in rooms_of:
@@ -98,6 +131,8 @@ def kind_faults(data: bytes, rooms_of: dict[str, tuple[str, str]], done: dict[st
         idx = None if fid is None else fid >> 24
         owner = masters[idx] if idx is not None and idx < len(masters) else None
         lo, hi = KIND_IDS[kind]
+        if idx == len(masters) and own.get(fid & 0xFFFFFF) == PREFIX[kind] + place.replace("-", "_"):
+            continue
         if owner != WORLD or not lo <= fid & 0xFFFFFF <= hi:
             got = "none" if fid is None else f"{fid & 0xFFFFFF:06X} of {owner or 'this plugin'}"
             bad.append(f"{edid}: a {kind} of {place} plays {got}, not its {kind} type ({PREFIX[kind]}{place.replace('-', '_')})")

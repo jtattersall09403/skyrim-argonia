@@ -71,10 +71,10 @@ place's `spaces/`.
    is cut before a new one is paid for: `fal_pending.py cut <piece> <take> <start s> <end s>` keeps the part between
    as the take `<take>c`, and `pick` weighs it with the rest. The `axes` and `production` in pieces.json are left as
    the brief the kept take was made from. Where no take passes every trait, say which traits fail and by how much.
-5. **Wire.** Set `"music": "hall"` or `"tavern"` and its `music_why` in each room's `space.json`. The world's music
-   stage then makes `ANW_MUSHall_<place>` or `ANW_MUSTavern_<place>` (copies of Skyrim's MUSCastle and MUSTavernB
-   holding the place's made pieces; it runs when pieces.json changes), the place build sets the type on those rooms
-   (`Write.RoomMusic`; a room's music type is only ever set through this stage, run in the same change), and `python3 tools/newworld/music/soundtrack.py build` puts the new slots into the pack (40
+5. **Wire.** Set `"music": "hall"` or `"tavern"` and its `music_why` in each room's `space.json`, then build the place: the
+   build sets the room's music type, and no world stage is run for it. The type is `ANW_MUSHall_<place>` or `ANW_MUSTavern_<place>`, a copy of Skyrim's
+   MUSCastle or MUSTavernB holding the place's made pieces. The build takes it from the world file where that has it, else makes it with its tracks in the
+   places' own plugin (`Write.OwnMusic`). `python3 tools/newworld/music/soundtrack.py build` puts the new slots into the pack (40
    slots took about fifteen minutes).
 6. **Check.** The place check's plugin row fails a hall or tavern room whose pieces are made but which does not play
    its type (`tools/places/room_music.py kind_faults`); `tools/tests/test_newworld_hall_music.py` holds the data.

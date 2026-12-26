@@ -225,7 +225,7 @@ COPY_IDS = "copyids.json"   # beside the places: the id for life of every record
 
 def write_key(esp: Path, shards: list[str], world_sha: str, copy_ids: Path | None = None) -> str:
     """The key of one `write`, by what the writer reads: every shard's plan by content but its `stats` (plan_content), the
-    items, the ids of the copied records, the world file, the writer's output version and the plugin's path (the shards
+    items, the hall and tavern pieces, the ids of the copied records, the world file, the writer's output version and the plugin's path (the shards
     are named by path, so a moved out dir writes again)."""
     from tools import output_versions
     h = hashlib.sha256(f"{esp}|{world_sha}|{output_versions.version('places-write')}".encode())
@@ -235,6 +235,8 @@ def write_key(esp: Path, shards: list[str], world_sha: str, copy_ids: Path | Non
     if os.environ.get("ARGONIA_PLACES_HELD_OFF_STANDS") == "1":
         items = json.dumps({k: v for k, v in json.loads(items).items() if k != "held_off"}, sort_keys=True).encode() + b"\0"
     h.update(items)
+    music = esp.parent / "music.json"
+    h.update(music.read_bytes() if music.exists() else b"")
     for s in shards:
         h.update(s.encode() + plan_content(Path(s)).encode())
     h.update(copy_ids.read_bytes() if copy_ids and copy_ids.exists() else b"")
@@ -4231,7 +4233,9 @@ def main(argv: list[str]) -> int:
     # the items ladder's records (docs/design/items.md): the writer links the world file's copies when it carries
     # them, else writes these into the places plugin itself
     from tools.newworld.world import smithing
+    from tools.places import room_music
     atomic_json(esp.parent / "items.json", smithing.records())
+    atomic_json(esp.parent / "music.json", room_music.table())   # the hall and tavern pieces of each place (Write.OwnMusic)
     # the writer is a pure function of its inputs: the shards' plans, the items, the world file and the tool itself;
     # when none changed since the plugin on disk was written (a draft check after a build), it stands
     # a copied record keeps its id for life (copyids.json, committed as each place's formids.json is): the scenes and the

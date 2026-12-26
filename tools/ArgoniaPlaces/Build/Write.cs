@@ -320,7 +320,7 @@ static class Write
             }
             RoomsAndPortals(ctx, plan, refByKey);
             RoomLocations(plan, interiors, worldCells);
-            RoomMusic(plan, interiors, worldCells, world, srcMusic);
+            RoomMusic(plan, interiors, worldCells, world, srcMusic, ctx, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(esp))!, "music.json"));
             // cleared world refs: the world's ref, Initially Disabled (each once, whatever the plans repeat)
             foreach (var r in plan.GetProperty("clear").EnumerateArray())
             {
@@ -507,7 +507,7 @@ static class Write
     /// MUSTavern while their city's houses play the town's type; while their pieces are still to be made they play the
     /// place's own. A place no music region covers leaves its rooms on the land's type.
     public static void RoomMusic(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells,
-        ISkyrimModGetter world, Dictionary<string, FormKey> srcMusic)
+        ISkyrimModGetter world, Dictionary<string, FormKey> srcMusic, Ctx? ctx = null, string? pieces = null)
     {
         var regions = world.Regions.ToDictionary(r => r.FormKey);
         var spaces = plan.GetProperty("interiors").EnumerateArray().Select(i => i.GetProperty("space").GetString()!).ToHashSet();
@@ -527,9 +527,10 @@ static class Write
         var place = found.MaxBy(f => f.pri).music;
         var land = world.MusicTypes.FirstOrDefault(m => m.EditorID == "ANW_MUSDungeon")?.FormKey ?? found.MinBy(f => f.pri).music;
         var pidU = plan.GetProperty("place_id").GetString()!.Replace("-", "_");
-        FormKey Own(string prefix) => world.MusicTypes.FirstOrDefault(m => m.EditorID == prefix + pidU)?.FormKey ?? place;
-        var hall = Own("ANW_MUSHall_");
-        var tavern = Own("ANW_MUSTavern_");
+        FormKey Own(string prefix, string kind) => world.MusicTypes.FirstOrDefault(m => m.EditorID == prefix + pidU)?.FormKey
+            ?? (use.ContainsValue(kind) && ctx != null && pieces != null ? OwnMusic(ctx, world, prefix, kind, pidU, pieces) : null) ?? place;
+        var hall = Own("ANW_MUSHall_", "hall");
+        var tavern = Own("ANW_MUSTavern_", "tavern");
         foreach (var space in spaces)
         {
             if (!interiors.TryGetValue(space, out var cell)) continue;
@@ -538,6 +539,39 @@ static class Write
             var kind = use.TryGetValue(space, out var hu) ? hu : null;
             cell.Music.SetTo(dungeon ? land : kind == "hall" ? hall : kind == "tavern" ? tavern : place);
         }
+    }
+
+    /// A place's hall or tavern type that the world file was written too early to hold, made in this plugin with its tracks:
+    /// a copy of the kind's type of another place of the world file (the priority, the flags and each track's conditions are
+    /// one for the kind: NewWorldMusic.RoomMusic), playing this place's made pieces (`pieces`: kind -> place -> slots). A
+    /// world file that holds the type is taken first, so nothing is made twice. Null: no pieces, or no type to copy.
+    static FormKey? OwnMusic(Ctx ctx, ISkyrimModGetter world, string prefix, string kind, string pidU, string pieces)
+    {
+        if (!File.Exists(pieces)) return null;
+        var slots = JsonDocument.Parse(File.ReadAllText(pieces)).RootElement.TryGetProperty(kind, out var k) && k.TryGetProperty(pidU, out var p)
+            ? p.EnumerateArray().Select(x => x.GetString()!).ToList() : [];
+        var like = world.MusicTypes.FirstOrDefault(m => m.EditorID?.StartsWith(prefix) == true);
+        var first = like?.Tracks?.FirstOrDefault()?.FormKey;
+        var track = first is { } f ? world.MusicTracks.FirstOrDefault(t => t.FormKey == f) : null;
+        if (slots.Count == 0 || like == null || track?.EditorID is not { } was || !was.StartsWith("ANW_MUS_")) return null;
+        var from = was["ANW_MUS_".Length..].Replace("_", "-");
+        FormKey Id(string edid) => new(ctx.Mod.ModKey, ctx.Fc.Take("made", $"made:{edid}"));
+        var mt = (MusicType)like.Duplicate(Id(prefix + pidU));
+        mt.EditorID = prefix + pidU;
+        mt.Tracks = new();
+        foreach (var slot in slots)
+        {
+            var edid = "ANW_MUS_" + slot.Replace("-", "_");
+            var t = (MusicTrack)track.Duplicate(Id(edid));
+            t.EditorID = edid;
+            var file = track.TrackFilename?.ToString() ?? "";
+            if (!file.Contains(from)) throw new InvalidDataException($"music: {was} plays {file}, not its own slot's file");
+            t.TrackFilename = file.Replace(from, slot);
+            ctx.Mod.MusicTracks.Add(t);
+            mt.Tracks.Add(t.FormKey);
+        }
+        ctx.Mod.MusicTypes.Add(mt);
+        return mt.FormKey;
     }
 
     public static List<string> RoomLocations(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells)
