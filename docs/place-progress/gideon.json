@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T05:57:26Z",
- "by": "the furnishing owner",
+ "at": "2026-12-26T06:01:31Z",
+ "by": "the outdoor dressing owner",
  "items": {
   "rooms": {
    "pct": 98,
@@ -103,7 +103,7 @@
   "dressing": {
    "pct": 97,
    "why": "99 of 102 streets and spaces",
-   "at": "2026-12-26T05:55:35Z",
+   "at": "2026-12-26T06:01:31Z",
    "since": "2026-12-26T05:49:40Z"
   }
  }

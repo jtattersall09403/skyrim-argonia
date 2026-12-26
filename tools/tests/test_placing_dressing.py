@@ -221,7 +221,21 @@ def test_what_falls_far_is_taken_up_and_a_promised_thing_never(monkeypatch, tmp_
     stock.write_text(json.dumps({"loose": [{"id": "LAY1", "why": loose.WHY + "goods"}, {"id": "LAY3", "why": "the key he dropped"}]}))
     said = borne.spoken_of(folder, stock)
     assert "LAY1" not in said and "LAY2" in said and "LAY3" in said
+    stock.write_text(json.dumps({"containers": [{"ref": "LAY4", "cites": ["fill:words"]}, {"ref": "LAY5", "cites": ["place_give:x/1"]}]}))
+    said = borne.spoken_of(folder, stock, by="fill:words")       # the smugglers' strongbox stays, a tool's own barrel does not (2026-12-26)
+    assert "LAY5" in said and "LAY4" not in said and "LAY4" in borne.spoken_of(folder, stock)
     refs = tmp_path / "refs.jsonl"
     refs.write_text('{"id": "a.LAY1"}\n{"id":"a.LAY2"}\n')
     borne.take_up(refs, {"a.LAY1"})
     assert refs.read_text() == '{"id":"a.LAY2"}\n'
+
+
+def test_a_jar_filled_by_hand_is_not_swapped_for_one_that_stays_shut():
+    """Gideon's scriptorium passage, 2026-12-26: a second run gave the list's own shut jar where the stock had written of the open one."""
+    from tools.places.placing import run
+    old = [{"id": "J", "base": "opens", "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": 1.0, "kind": "container"}]
+    new = {"jar": {"base": "shut", "pos": [0.0, 0.0, 0.0], "rot": [0.0, 0.0, 0.0], "scale": 1.0, "kind": "static"}}
+
+    def ops(lay):
+        return [o["op"] for o in run._ops("p", "exterior", "yard", {"jar": "J"}, new, {"jar": {"id": "jar"}}, old, set(), None, dict, lay)]
+    assert ops({"given": {"J"}}) == [] and ops({}) == ["ref.remove", "ref.add"]

@@ -50,6 +50,8 @@
    "marsh town"
   ],
   "roles": {
+   "flowers": "Skyrim.esm:045C28",
+   "gutting table": "ccBGSSSE001-Fish.esm:0008F5",
    "basket": "_ResourcePack.esl:000115",
    "bench": "King of the Murkmire.esp:08EAC9",
    "wall net": [

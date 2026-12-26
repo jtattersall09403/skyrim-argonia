@@ -257,6 +257,10 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     session = layout.session_ops(place)
     session = session + besides(beside, standing_ids(place, room, session) if beside else set())
     old = _old(place, room, session, set(rid.values()), owner, lay.get("replaces") or ())
+    if out_:        # a list written over somebody's own work leaves what the place's files speak of, and stands its things round it (the South Watch's strongbox, 2026-12-26)
+        theirs = borne.promised(place, [r for r in old if r["id"].split(".")[-1] not in set(rid.values())])
+        old = [r for r in old if r["id"] not in theirs]
+        lay = {**lay, "given": borne.promised(place, [r for r in old if r.get("kind") == "container"])}
     without = set(rid.values()) | {r["id"] for r in old}
     same = read is not None and not out_ and not any(str(q["id"]) in without or str(q["id"]).split(".")[-1] in without for q in read[0].scene.look) and set(read[1]) <= without
     sc = outdoors.gather(place, lay, session, without=without) if out_ else read[0].scene if same else \
@@ -406,6 +410,13 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         for r in rows:
             if r["id"] in fell:
                 r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", fell[r["id"]]).to_json()])
+    else:            # the city's rows about what hangs here: what it hangs from is one of them
+        up = {r["id"]: refs[r["id"]] for r in rows if r["result"] == PLACED and refs.get(r["id"], {}).get("base") in hung.hanging()}
+        others = [v for k, v in refs.items() if k not in up and k in {r["id"] for r in rows if r["result"] == PLACED}]
+        down = hung.let_down(up, [*out_.refs.values(), *others]) if up else {}
+        for r in rows:
+            if r["id"] in down:
+                r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", down[r["id"]]).to_json()])
     if out_:        # what grows here takes the walls and the walls' feet that the goods left free
         from . import growth, openable
         for p in growth.grow(sp, res["ctx"].placed, lay):
@@ -510,10 +521,10 @@ def _ops(place, room, owner, rid, refs, by_raw, old, same, layout, filed, lay) -
     import math
 
     from tools.places.light_pairs import light_row
-    was = {r["id"].split(".")[-1]: r for r in old}
+    was = {r["id"].split(".")[-1]: r for r in old}      # a jar somebody filled by hand (`given`) stays the jar that opens, where the list has one there too
     for tid, n in refs.items():
         w = was.get(rid[tid])
-        if w and w.get("base") == n["base"] and abs(float(w.get("scale") or 1) - n["scale"]) < 0.002 and max(abs(a - b) for a, b in zip(w["pos"], n["pos"])) <= 0.5 \
+        if w and (w.get("base") == n["base"] or w["id"] in lay.get("given", ())) and abs(float(w.get("scale") or 1) - n["scale"]) < 0.002 and max(abs(a - b) for a, b in zip(w["pos"], n["pos"])) <= 0.5 \
                 and all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) <= 0.002 for a, b in zip(w["rot"], n["rot"])):
             same.add(tid)
     kept = {rid[i] + e for i in same for e in ("", "L")}

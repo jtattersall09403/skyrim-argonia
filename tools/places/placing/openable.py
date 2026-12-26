@@ -6,6 +6,8 @@ only the record changes, so nothing is placed again. What lies in each is writte
 tools.places.stock.fill <place> --placed`)."""
 from __future__ import annotations
 
+import math
+
 RATE = {"street": 1.39, "space": 1.74}      # containers to 100 m2 of ground by doors, in the streets and the yards of Skyrim's five walled cities
 TWINS = {k: k + "Store" for k in ("OakBarrel", "TiedSack", "StoreJar", "StoreJarDark")}
 
@@ -19,7 +21,7 @@ def twins() -> dict:
 def choose(stood: list, doors: list, had: int, area: float, kind: str, twin: dict) -> tuple[list, int]:
     """(the ids given as containers, how many more the ground still wants). `stood`: (id, base, (x, y) in metres) of
     this run's things; `had`: the containers that stand on the ground already."""
-    want = max(0, round(RATE[kind] * area / 100) - had)
+    want = max(0, math.ceil(RATE[kind] * area / 100 - 0.1) - had)      # up, not to the nearest: a place of small yards came to two thirds of the rate
 
     def far(at):
         return min(((at[0] - d[0]) ** 2 + (at[1] - d[1]) ** 2 for d in doors), default=0.0)

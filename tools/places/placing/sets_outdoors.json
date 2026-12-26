@@ -4320,7 +4320,7 @@
   "parts": [
    {
     "part": "flowers",
-    "role": "herbs",
+    "role": "flowers",
     "put": {
      "on": "@",
      "where": [
@@ -4925,7 +4925,7 @@
    },
    {
     "part": "flowers",
-    "role": "herbs",
+    "role": "flowers",
     "at": {
      "of": "@",
      "side": "-y",

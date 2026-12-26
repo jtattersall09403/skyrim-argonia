@@ -400,7 +400,7 @@ def test_every_outdoor_palette_has_a_piece_for_every_role_of_every_outdoor_set()
     for pal in table:
         has = compose.palette(pal)
         lost = {(k, r) for k in json.loads((compose.HERE / "sets_outdoors.json").read_text()) for r in roles(sets[k])
-                if r and ":" not in str(r) and r not in has and not str(r).startswith("stock ") and r != "gutting table"}      # a stall's stock is its seller's
+                if r and ":" not in str(r) and r not in has and not str(r).startswith("stock ")}      # a stall's stock is its seller's
         assert not lost, f"{pal}: {sorted(lost)}"
 
 

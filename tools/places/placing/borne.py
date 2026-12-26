@@ -166,13 +166,24 @@ def _written(f: Path, rows: list, down: dict) -> None:
     f.write_text("\n".join(out) + "\n")
 
 
-def spoken_of(folder: Path, stock: Path) -> str:
-    """All that a place's own files say outside its rooms' rows and its saved edits: a thing whose id is in it is promised to somebody."""
+def spoken_of(folder: Path, stock: Path, by: str | None = None) -> str:
+    """All that a place's own files say outside its rooms' rows and its saved edits: a thing whose id is in it is promised to somebody.
+    `by`: the mark of the chests a tool filled, left out."""
     from .loose import WHY
     said = [f.read_text() for f in folder.glob("*.json*") if not f.name.startswith("formids")]      # every thing has a form id
     doc = json.loads(stock.read_text()) if stock.exists() else {}
     doc["loose"] = [q for q in doc.get("loose") or [] if not str(q.get("why")).startswith(WHY)]     # what `placing loose` writes of each thing laid
+    doc["containers"] = [c for c in doc.get("containers") or [] if by is None or by not in (c.get("cites") or [])]
     return "\n".join([*said, json.dumps(doc)])
+
+
+def promised(place: str, rows: list) -> set:
+    """Those of these rows the place's own files speak of, by hand: a chest somebody filled for a reason, a thing a person or a quest is given. What
+    `stock.fill` wrote of itself is no promise: it is written again for whatever stands there next."""
+    from tools.places.stock.fill import MARK
+    root = Path(__file__).resolve().parents[3] / "newworld"
+    said = spoken_of(root / "places" / place, root / "sources/stock/places" / f"{place}.json", by=MARK)
+    return {r["id"] for r in rows if r["id"].split(".")[-1] in said}
 
 
 def take_up(f: Path, gone: set) -> None:

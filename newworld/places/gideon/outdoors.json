@@ -107,7 +107,22 @@
     "Linen frontage"
    ],
    "why": "the lane where the weaver, the dyer and the herbalist live",
-   "space": "linen fronts"
+   "space": "linen fronts",
+   "sets": [
+    "washing place",
+    "dye tubs",
+    "rain cask",
+    "herb racks",
+    "cloth drying",
+    "planted pots",
+    "tub garden"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 3,
+    "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
   },
   {
    "zones": [
@@ -178,8 +193,15 @@
     "cargo",
     "casks",
     "cart stood by",
-    "barrow"
-   ]
+    "barrow",
+    "planted trough"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 3,
+    "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
   },
   {
    "zones": [
@@ -337,8 +359,14 @@
    "zones": [
     "Ruction ring"
    ],
-   "bare": true,
-   "why": "the fighting ground itself: raked sand and nothing to fall over"
+   "why": "the fighting ground: the middle is raked sand, and the fighters' gear, rakes and water stand round its edge",
+   "sets": [
+    "fighters' bench",
+    "practice post",
+    "practice post",
+    "sweeper's corner",
+    "fire buckets"
+   ]
   },
   {
    "zones": [
@@ -635,8 +663,20 @@
     },
     "archery butts",
     "watch's bench",
-    "watch's stores"
-   ]
+    "watch's stores",
+    "fighters' bench",
+    "fire buckets",
+    "grinding",
+    "feed",
+    "planted trough",
+    "planted trough"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 3,
+    "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
   },
   {
    "zones": [
@@ -731,8 +771,19 @@
    ],
    "why": "a narrow way between the copyist's and the potter's",
    "sets": [
-    "clay urns"
-   ]
+    "clay urns",
+    "clerks' bench",
+    "jars in the shade",
+    "planted pots",
+    "planted trough",
+    "tub garden"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 3,
+    "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
   },
   {
    "zones": [
@@ -850,8 +901,17 @@
    "zones": [
     "Arena back passage"
    ],
-   "bare": true,
-   "why": "a dim way one person wide"
+   "why": "a dim way one person wide: only a broom and the water stand in it, flat to the wall",
+   "sets": [
+    "sweeper's corner",
+    "fire buckets"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 3,
+    "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
   },
   {
    "zones": [
@@ -860,6 +920,30 @@
    "bare": true,
    "why": "Castle Giovesse's own ground: its place's list has it",
    "of": "giovesse"
+  },
+  {
+   "space": "blackwood way 1",
+   "street": "Blackwood Way",
+   "between": [
+    0,
+    32
+   ],
+   "why": "the way in from the south gate: carts wait their turn and the first goods are put down",
+   "sets": [
+    "cart stood by",
+    "carters' bench",
+    "cargo",
+    "feed",
+    "carter's things",
+    "grain sacks"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 4,
+    "why": "the land beside the road is the marsh's own, and the road gang cuts back only what leans over the ruts",
+    "bank": 5
+   }
   },
   {
    "space": "blackwood way 2",
@@ -893,6 +977,48 @@
    ]
   },
   {
+   "space": "castle road 4",
+   "street": "Castle Road",
+   "between": [
+    98,
+    131
+   ],
+   "why": "the road through the Castle Gate: the watch looks into carts here",
+   "sets": [
+    "watch's bench",
+    "cart stood by",
+    "cargo",
+    "feed"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 4,
+    "why": "the land beside the road is the marsh's own, and the road gang cuts back only what leans over the ruts",
+    "bank": 5
+   }
+  },
+  {
+   "space": "castle road 5",
+   "street": "Castle Road",
+   "between": [
+    150,
+    163
+   ],
+   "why": "the road's last few metres under the castle's own gate: a carter's beast is watered before the climb",
+   "sets": [
+    "carter's things",
+    "feed"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 4,
+    "why": "the land beside the road is the marsh's own, and the road gang cuts back only what leans over the ruts",
+    "bank": 5
+   }
+  },
+  {
    "space": "giovesse",
    "street": "Giovesse",
    "bare": true,
@@ -915,6 +1041,30 @@
     "foot": 1.0,
     "trees": 3,
     "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
+  },
+  {
+   "space": "north rise 2",
+   "street": "North Rise",
+   "between": [
+    29,
+    58
+   ],
+   "why": "the rise between the court and the barracks: clients and soldiers wait here, and the court's gardener has planted the kerb",
+   "sets": [
+    "planted trough",
+    "petitioners' bench",
+    "planted pots",
+    "planted trough",
+    "clay urns",
+    "pots by the door"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 4,
+    "why": "the land beside the road is the marsh's own, and the road gang cuts back only what leans over the ruts",
+    "bank": 5
    }
   },
   {
@@ -981,6 +1131,30 @@
     "foot": 1.0,
     "trees": 3,
     "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
+  },
+  {
+   "space": "north rise 8",
+   "street": "North Rise",
+   "between": [
+    206,
+    235
+   ],
+   "why": "the last bend above the spice passage: porters rest their loads by the court's back wall",
+   "sets": [
+    "cargo",
+    "carters' bench",
+    "planted trough",
+    "rain cask",
+    "planted pots",
+    "brine casks"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 4,
+    "why": "the land beside the road is the marsh's own, and the road gang cuts back only what leans over the ruts",
+    "bank": 5
    }
   },
   {
@@ -1059,6 +1233,27 @@
     "wood store",
     "cargo",
     "planted trough"
+   ],
+   "growth": {
+    "climb": 0.8,
+    "foot": 1.0,
+    "trees": 3,
+    "why": "these walls stand in shade most of the day and are cleaned only at the doors, so the damp has had them for years"
+   }
+  },
+  {
+   "space": "triumph 1",
+   "street": "Triumph",
+   "between": [
+    0,
+    29
+   ],
+   "why": "the first flight below the great stair, dressed for whoever comes in by it",
+   "sets": [
+    "clay urns",
+    "planted trough",
+    "clay urns",
+    "planted pots"
    ],
    "growth": {
     "climb": 0.8,
@@ -1231,6 +1426,42 @@
     266.8
    ],
    "why": "the east road between the marsh and the city, walked by travellers and carts and lived on by nobody",
+   "country": true,
+   "growth": {
+    "climb": 0.4,
+    "foot": 0.8,
+    "trees": 4,
+    "bank": 5,
+    "why": "the marsh comes up to the road's edge on both sides, and the road gang cuts back only what leans over the ruts"
+   },
+   "goods": {}
+  },
+  {
+   "space": "south 1",
+   "street": "south",
+   "between": [
+    0.0,
+    28.8
+   ],
+   "why": "the south road between the marsh and the city, walked by travellers and carts and lived on by nobody",
+   "country": true,
+   "growth": {
+    "climb": 0.4,
+    "foot": 0.8,
+    "trees": 4,
+    "bank": 5,
+    "why": "the marsh comes up to the road's edge on both sides, and the road gang cuts back only what leans over the ruts"
+   },
+   "goods": {}
+  },
+  {
+   "space": "south 2",
+   "street": "south",
+   "between": [
+    28.8,
+    57.7
+   ],
+   "why": "the south road between the marsh and the city, walked by travellers and carts and lived on by nobody",
    "country": true,
    "growth": {
     "climb": 0.4,
@@ -1439,6 +1670,24 @@
    "between": [
     55.9,
     83.8
+   ],
+   "why": "the track to the South Watch between the marsh and the city, walked by travellers and carts and lived on by nobody",
+   "country": true,
+   "growth": {
+    "climb": 0.4,
+    "foot": 0.8,
+    "trees": 4,
+    "bank": 5,
+    "why": "the marsh comes up to the road's edge on both sides, and the road gang cuts back only what leans over the ruts"
+   },
+   "goods": {}
+  },
+  {
+   "space": "watch track 5",
+   "street": "Watch track",
+   "between": [
+    111.8,
+    139.8
    ],
    "why": "the track to the South Watch between the marsh and the city, walked by travellers and carts and lived on by nobody",
    "country": true,
