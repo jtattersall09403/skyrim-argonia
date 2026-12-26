@@ -1182,9 +1182,13 @@ def _worn(C):
 
 @rule("stations", part="people")
 def _stations(C):
-    """10. Every promised crafting station placed and worked by someone."""
+    """10. Every promised crafting station placed and worked by someone: read from what stands, by the keyword the game
+    looks for, whoever placed it (a kit city's rooms and yards never pass through the `stations` stage)."""
+    from tools.places.draft import run
     st = C.place.get("stations") or {}
+    promised_ = {g["give_kind_id"] for g in run.place_record(C.place_id)[1]} if C.places == io.PLACES else set()
     return [f"promised station {s_} is missing" for s_ in st.get("missing") or []] \
+        + stations_owed(promised_, (r["base"] for rows in C.built.values() for r in rows if r.get("base")), C.all_bases) \
         + station_faults(st.get("added") or [], C.folk, {r["id"]: r for r in C.refs})
 
 
@@ -1290,6 +1294,13 @@ def stranger_faults(place_id: str, folk: list[dict]) -> list[str]:
     return [f"{who} works in {space}, a private room not on its lock list: a player sent to them there trespasses "
             f"(work them in a public room or their own, by the skill place-npcs)"
             for who, space in doors.strangers(folk, doors.kinds(folk, households, persons))]
+
+
+def stations_owed(promised_: set, standing, bases: dict) -> list[str]:
+    """Each promised kind of station (io.STATION_KEYWORD) that no base in `standing` works as."""
+    have = {k for b in set(standing) for k in (bases.get(b) or {}).get("keywords") or []}
+    return [f"promised station {k} stands nowhere: no thing in the place carries {io.STATION_KEYWORD[k]} (place-grounds, Stations)"
+            for k in sorted(promised_ & set(io.STATION_KEYWORD)) if io.STATION_KEYWORD[k] not in have]
 
 
 def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[str]:
@@ -1613,7 +1624,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "links", "stock", "land")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "links", "stock", "land", "stations")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1625,7 +1636,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     its seat rule gives), life (people at their work, shops open, R28 to R34), doors (every door of every space),
     glaze (the rooms' plain walls), serves (what each building gives the player), floating (nothing floating, buried or a stand-in), lights (each light with its
     fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
-    ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list),
+    ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list), stations (each promised crafting
+    station stands, by its keyword),
     stock (the owner's stock rules on the place's source rows, tools/places/stock/rules.py),
     blocks (a kit city's street blocks as its pieces stand and are modelled, tools/places/kit_blocks.py), kits (every
     kit it stands on has its row in the register, tools/newworld/place_designs.py). `spaces`:
@@ -1697,6 +1709,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         out += R.said("kits")
     if "promises" in names:
         out += R.said("promises")
+    if "stations" in names:
+        out += R.said("stations")
     if "rooms" in names:   # each thing we set in a room rests on a real surface and cuts into nothing (triangles)
         from tools.places import rooms_rest
         out += rooms_rest.place_faults(place_id, places, spaces)

@@ -845,7 +845,7 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
             continue
         if t.get("sig") in ("FURN", "CONT"):    # a new look of a usable thing: a copy of the held record, our model
             out.append({"kind": "furniture" if t["sig"] == "FURN" else "container", "fk": fk[k], "edid": f"{t['edid']}_{tag}",
-                        "copy": t["copy"], "model_file": t["model"]})
+                        "copy": t["copy"], "model_file": t["model"], "bounds": t["bounds"]})
             continue
         out.append({"kind": "modelstatic", "fk": fk[k], "edid": f"{t['edid']}_{tag}", "model": t["model"], "bounds": t["bounds"]})
     for k in [u for u in used if u in BANNERS or u in SIGNS]:

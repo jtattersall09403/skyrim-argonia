@@ -14,9 +14,11 @@ furnished with is `place-interiors`'; a room made from a modular kit of the game
 2. The fires, lights and plants come with the rooms; the checks of The room is whole are run.
 3. The rooms are furnished, the inn first: the plugin is refused while an inn has no bed to rent, which the innkeeper's service names as
    `room_bed` in `people.jsonl`. Until it stands, `build --keep-going` gives the walking mesh the people's spots need.
-4. As soon as a room is furnished, `python -m tools.places.kit walk <place> <room>` says which beds and seats the room's ways in do not reach. A
-   table, rack, shelf or basket at a doorway, or at the foot or head of a stair, shuts what lies past it: move it along its wall and
-   run it again until every bed and seat is reached.
+4. As soon as a room is furnished, `python -m tools.places.kit walk <place> <room>` says which beds and seats the room's ways in do not reach.
+   For one it finds, `--why` gives the fewest laid things that shut the way (a table, rack or basket at a doorway or at the
+   foot or head of a stair): move them along their wall or take them out, never a piece of the kit. `--join` writes the crossing
+   into the place's `walk.jsonl` where a body passes a gap the walking mesh leaves open. A bed that neither frees is laid
+   somewhere else in the room. Run it again until every bed and seat is reached.
 
 ## Take the rooms in
 
@@ -133,6 +135,9 @@ things of ours; they make nothing by themselves. `python -m tools.places.kit_int
 only: each role, where the thing's underside stands (the kit's reserve height is an underside, never an origin), its turn and its
 extent. Each is filled from what is authored for its room, placed by code: by `place-interiors` (beds, chests, seats), `place-stock` (what
 is in them), `place-light` and `place-story`.
+A spot of kind `thing` in the city's `spots.json` (a smith's workbench and smelter, a strongbox, an offering) is ground left free,
+outdoors or in, for one thing the kit did not model: each gets its row in the first draft, a station by `place-grounds`
+(Stations), any other by the skill that owns that kind of thing.
 
 **Doors.** The kit's leaves stand as it set them (`place-doors`, rule 3). A leaf whose slot says `.gate-` (a cell, a
 store's cage) is hung by `room` and `rooms`, shut under an Adept lock. Inside, a room wears the leaf its kit made for that side: a street

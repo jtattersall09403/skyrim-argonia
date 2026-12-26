@@ -33,3 +33,13 @@ def test_the_look_starts_again_when_our_own_rows_change(tmp_path):
 def test_a_scene_reads_our_own_bases_as_they_stand_now(monkeypatch):
     monkeypatch.setattr(draft_bundle, "catalogue", lambda: {KEY: {"key": KEY, "model": "new.nif"}})
     assert scene._own_now({KEY: {"model": "old.nif"}, "Skyrim.esm:000001": {"model": "a.nif"}}) == {KEY: {"key": KEY, "model": "new.nif"}}
+
+
+def test_a_kits_bed_and_chest_go_to_the_build_with_their_own_box():
+    """The record copied from (Skyrim's bed) has another box: checks that read the built record would judge that."""
+    from tools.places import own_bases
+    rows = {t["sig"]: k for k, t in own_bases.PACK_STATICS.items() if t.get("sig") in ("FURN", "CONT") and t.get("copy")}
+    ids = iter(range(1, 99))
+    plan = own_bases.plan_own([{"base": k} for k in rows.values()], lambda _k: next(ids), "town")
+    got = {r["kind"]: r.get("bounds") for r in plan if r["kind"] in ("furniture", "container")}
+    assert got == {{"FURN": "furniture", "CONT": "container"}[s]: own_bases.PACK_STATICS[k]["bounds"] for s, k in rows.items()}

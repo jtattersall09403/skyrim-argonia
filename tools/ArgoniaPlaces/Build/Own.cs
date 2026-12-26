@@ -149,6 +149,7 @@ static class Own
                 var f = MakeFurniture(Cache.TryResolve<IFurnitureGetter>(src, out var fwin) ? fwin : ctx.Fc.Plugin(src.ModKey.FileName).Furniture.First(x => x.FormKey == src), fk,
                     r.GetProperty("edid").GetString()!, r.TryGetProperty("swaps", out var sw) ? sw : null,
                     r.TryGetProperty("model_file", out var mf) ? mf.GetString() : null);
+                if (Box(r) is { } fbox) f.ObjectBounds = fbox;   // our model's own box, never the copied record's
                 ctx.Localize(f);
                 ctx.Mod.Furniture.Add(f);
                 continue;
@@ -159,6 +160,7 @@ static class Own
                 var c = (Container)(Cache.TryResolve<IContainerGetter>(src, out var cw) ? cw : ctx.Fc.Plugin(src.ModKey.FileName).Containers.First(x => x.FormKey == src)).Duplicate(fk);
                 c.EditorID = r.GetProperty("edid").GetString();
                 c.Model = new Model { File = MeshRel(r.GetProperty("model_file").GetString()!) };
+                if (Box(r) is { } cbox) c.ObjectBounds = cbox;
                 c.Items?.Clear();
                 ctx.Localize(c);
                 ctx.Mod.Containers.Add(c);
@@ -275,6 +277,14 @@ static class Own
     {
         var q = p.Replace('/', '\\');
         return q.StartsWith("meshes\\", StringComparison.OrdinalIgnoreCase) ? q["meshes\\".Length..] : q;
+    }
+
+    /// <summary>The row's `bounds` as a record's box; none when the row gives none.</summary>
+    static ObjectBounds? Box(System.Text.Json.JsonElement r)
+    {
+        if (!r.TryGetProperty("bounds", out var bs)) return null;
+        var b = bs.EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();
+        return new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) };
     }
 
     /// Our furniture: the source's record under our key and editor id, its model's alternate textures swapped, or its

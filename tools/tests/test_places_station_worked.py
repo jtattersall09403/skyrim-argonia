@@ -15,3 +15,13 @@ def test_a_yard_forge_is_worked_by_a_morning_at_it_and_unworked_without_one():
     assert check.station_faults(added, _smith(yard + inside), refs) == []
     assert check.station_faults(added, _smith(inside), refs) == ["station forge stands away from its worker's work stop"]
     assert check.station_faults(added, [], refs) == ["station forge has nobody to work it"]
+
+
+def test_a_promised_station_is_read_from_what_stands():
+    from tools.places.draft import io
+    from tools.places.draft.check import stations_owed
+    kinds = sorted(io.STATION_KEYWORD)[:2]
+    bases = {"a": {"keywords": [io.STATION_KEYWORD[kinds[0]]]}, "chair": {}}
+    assert stations_owed(set(kinds), ["a", "chair"], bases) == [f for f in stations_owed({kinds[1]}, [], bases)]
+    assert len(stations_owed(set(kinds), ["chair"], bases)) == 2
+    assert stations_owed({"no-station"}, [], bases) == []

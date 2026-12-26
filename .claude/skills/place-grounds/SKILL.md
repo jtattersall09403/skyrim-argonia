@@ -202,6 +202,9 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
   with the spell trader, the cooking pot at the inn), from bases carrying the station's keyword in the place's style
   (`draft.style_order` for a place of another people). The place's own outdoor station is worked before one added in
   a room. Look at each (`stations.added`); move one with `draft.add` and `draft.roles`.
+- In a kit-built place a station stands on the spot its kit left for it (`spots.json`, kind `thing`), as a furniture row
+  of the exterior or the room, turned so its worker's side (`use_space.markers` of the model) opens on free floor.
+  `draft check --only stations` reads what stands, whoever placed it, and fails each promised station no thing works as.
 - A promised shrine blessing is carried by one thing: the source's Hist or shrine, a Hist placed by hand, else a young
   Hist the tools add in the town's middle; never a gland, a root or a dead twin. Where the Hist has quest states (a
   sick and a healed tree are two refs), name the one ref standing in every living state, the tap where its minder

@@ -17,9 +17,12 @@ is cured (b8f0bc56), but its export is not made again: a new `kit_intake data` f
 tavern's seats, sixteen things on edge, three door arrivals, the palace's lights, the let room's bed). Four are left for the
 furnisher: Canal13_1, HideStore, SaintRoris and SaintRorisReturn1 show nothing of their owners.
 
-**Next.** One build (job thorn-b5, with the fort); then `idles thorn --write`, `check thorn`, the whole draft check at 0, one
-landing. The furnisher (a5d2c59012bd934c6) lands batch 8 (OldKeep, TwoLanterns, TwoLanternsReturn1, Ulvarys, OldKeepReturn1_1,
-ThornPalace) and the four rooms above after it.
+**Next.** Cure the built check of 23:01Z in parts (rooms' walks joined with `kit walk --join`, two islands of stilt houses, beds, feet of
+the paddies), then the streets.
+
+**Streets are dressed here, not by the kit's cloud session** (decided 25 Dec, 23:20Z): the 58 spaces' lists are written
+(`outdoors.json`, branch thorn-streets) and are being placed; the session's dressing would need its build, an export and an intake first, and two
+dressings would lie on each other. So a later kit export of the outside is taken without its street dressing.
 
 **Decisions.** `design.md`. The kit's 35 street lights are its own, so `kit_lights --outside --write` is not run here.
 Beds stand where the kit poses them, moved only to clear a wall, a stair or a walk. The room Hloris Dravel lets is the floor over her own (Canal11_1); the Gallery House is the

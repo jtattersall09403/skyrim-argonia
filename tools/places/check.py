@@ -3105,12 +3105,12 @@ NOTHING_OWED = {"foes": "a place's foes.jsonl rows are written against this chec
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")
-ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing", "doorfit", "scales")   # the checks a drafter may accept a finding of, after looking (doorfit: the draft check's door findings, 14d)
+ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing", "doorfit", "scales", "shore")   # the checks a drafter may accept a finding of, after looking (doorfit: the draft check's door findings, 14d)
 # of these checks, only the findings this matches: the approach rows (approach.py), and a building on the world road's
 # painted bed (townplan.py), accepted where the owner's city kit built it there and it is kept as built
 ACCEPT_ONLY = {"streets": re.compile(r"A\d |\S+ \([^)]*\) stands on the world road's painted bed")}
 WITH_STILL = ("footing", "doorfit", "scales")   # of these checks, an accepted row names the still it was judged from (`still`: a file)
-OWN_READER = ("spacing", "life", "doorfit", "scales")   # accepted rows another tool reads itself (spacing.py, life.py, draft/doors.py, draft/scales.py): not this check's
+OWN_READER = ("spacing", "life", "doorfit", "scales", "shore")   # accepted rows another tool reads itself (spacing.py, life.py, draft/doors.py, draft/scales.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
 

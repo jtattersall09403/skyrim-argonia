@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter
 from dataclasses import asdict, dataclass
@@ -285,7 +286,7 @@ def leaks(tris: np.ndarray, points: np.ndarray | None = None, n: int = LEAK_DIRS
     return out
 
 
-def room_tris(place_id: str, space: str) -> np.ndarray:
+def room_tris(place_id: str, space: str, kinds=("static", "building", "door")) -> np.ndarray:
     """Every structural piece of a room made new or grown (the place's room as its draft bundle composes it: the kept
     source refs and ours), in the room, from its rendered geometry."""
     from tools.places import draft_bundle
@@ -299,7 +300,7 @@ def room_tris(place_id: str, space: str) -> np.ndarray:
         place = json.loads((io.PLACES / place_id / "place.json").read_text())
         src = io.BUNDLES / f"src.{place['source_id']}"
         rows = draft_bundle.copy_space(info, rows, draft_bundle.copy_src(info, src))
-    rows = [r for r in rows if not r.get("removed") and r.get("pos") and r.get("kind") in ("static", "building", "door")]
+    rows = [r for r in rows if not r.get("removed") and r.get("pos") and r.get("kind") in kinds]
     bases = io.catalogue_bases({r["base"] for r in rows})
     res, got, cache = default(), [], {}
     for r in rows:
@@ -388,28 +389,172 @@ def room_walk(place_id: str, space: str, points: list) -> dict:
 REACH, STOREY = 96.0, 64.0   # a person gets into a bed or seat from this near it in plan, on its own floor (people_mesh)
 
 
-def off_the_mesh(verts: list, tris: list, arrivals: list, stands: list[tuple[str, list]]) -> list[str]:
+def _near(p, tris: np.ndarray) -> float:
+    """The least plan distance from p to the triangles on its own floor, over points spread on each."""
+    w = np.array([[i, j, 6 - i - j] for i in range(7) for j in range(7 - i)], float) / 6
+    Q = np.einsum("wk,tkc->twc", w, tris).reshape(-1, 3)
+    Q = Q[np.abs(Q[:, 2] - p[2]) <= STOREY]
+    return float(np.hypot(*(Q[:, :2] - np.asarray(p[:2], float)).T).min()) if len(Q) else np.inf
+
+
+def _one_walk(verts: list, tris: list, joins=()) -> np.ndarray:
+    """Which walk each triangle belongs to: its island, islands that a `join` row (a pair of points) bridges being one."""
+    comp, P = np.asarray(_components(tris)), np.asarray(verts, float)[np.asarray(tris, int)]
+    for a, b in joins:
+        i, j = (min(set(comp.tolist()), key=lambda c: _near(p, P[comp == c])) for p in (a, b))
+        comp = np.where(comp == j, i, comp)
+    return comp
+
+
+def off_the_mesh(verts: list, tris: list, arrivals: list, stands: list[tuple[str, list]], joins=()) -> list[str]:
     """The names in `stands` (name, point) with no triangle of the arrivals' own island within REACH in plan on their
     floor: what a room's furniture has shut off from its ways in."""
     V, T = np.asarray(verts, float), np.asarray(tris, int)
     if not len(T):
         return [n for n, _ in stands]
-    comp = np.asarray(_components(tris))
+    comp = _one_walk(verts, tris, joins)
     P = V[T]
     def near(p, k):
-        """The least plan distance from p to the triangles `k`, over points spread on each."""
-        w = np.array([[i, j, 6 - i - j] for i in range(7) for j in range(7 - i)], float) / 6
-        Q = np.einsum("wk,tkc->twc", w, P[k]).reshape(-1, 3)
-        Q = Q[np.abs(Q[:, 2] - p[2]) <= STOREY]
-        return float(np.hypot(*(Q[:, :2] - np.asarray(p[:2], float)).T).min()) if len(Q) else np.inf
+        return _near(p, P[k])
     ids = sorted(set(comp.tolist()))
     main = {min(ids, key=lambda c: near(p, comp == c)) for p in arrivals}
     on = np.isin(comp, list(main))
     return [n for n, p in stands if near(p, on) > REACH]
 
 
-def cut_off(place_id: str, space: str) -> list[str]:
-    """The beds and seats of a room that its ways in do not reach, before any build."""
+GAP, STEP_UP = 200.0, 48.0   # two islands of a room are one walk where a body passes between edges this near, in plan and in height
+BODY = [(h, o) for h in (24.0, 60.0, 100.0) for o in (-10.0, 0.0, 10.0)]   # what of a person must pass: heights over the floor, to each side
+
+
+def passes(a, b, tris: np.ndarray, step: float = 12.0) -> bool:
+    """Whether a person walks straight from a to b: floor under every step, no higher from one to the next than a stair's
+    tread, and nothing solid across the body."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    run = float(np.hypot(*(b - a)[:2]))
+    lo, hi = np.minimum(a, b) - 24.0, np.maximum(a, b) + 24.0
+    tris = tris[np.all(tris[:, :, :2].min(1) <= hi[:2], axis=1) & np.all(tris[:, :, :2].max(1) >= lo[:2], axis=1)]
+    if run < 1e-6:
+        return abs(b[2] - a[2]) <= 24.0
+    d = np.array([*(b - a)[:2] / run, 0.0])
+    side = np.array([-d[1], d[0], 0.0])
+    n = max(1, int(np.ceil(run / step)))
+    z, feet = a[2], []
+    for i in range(n + 1):
+        p = a + (b - a) * i / n
+        t = _dist(np.array([p[0], p[1], max(z, p[2]) + 40.0]), np.array([[0.0, 0.0, -1.0]]), tris, 100.0)[0]
+        if not np.isfinite(t) or abs(max(z, p[2]) + 40.0 - t - z) > 24.0 + (24.0 if i == 0 else 0.0):
+            return False
+        z = max(z, p[2]) + 40.0 - t
+        feet.append(np.array([p[0], p[1], z]))
+    for p, q in zip(feet, feet[1:]):
+        v = q - p
+        L = float(np.linalg.norm(v))
+        if any(_hits(p + np.array([0, 0, h]) + side * o, (v / L)[None], tris, L) for h, o in BODY):
+            return False
+    return True
+
+
+def links(verts: list, tris: list, solid: np.ndarray, want: set, home: set, comp=None) -> list[tuple[list, list]]:
+    """The fewest, shortest walks over the gaps between a mesh's islands that take a person from `home` to each island of
+    `want` (component numbers of `_components`): each (point on one island's open edge, point on the next one's)."""
+    import heapq
+    V, comp = np.asarray(verts, float), _components(tris) if comp is None else comp
+    seen: Counter = Counter(tuple(sorted(e)) for t in tris for e in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])))
+    edge: dict = {}
+    for t, k in zip(tris, comp):
+        for e in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            if seen[tuple(sorted(e))] == 1:
+                n = max(2, int(np.linalg.norm(V[e[1]] - V[e[0]]) // 12) + 1)
+                edge.setdefault(k, []).append(V[e[0]] + (V[e[1]] - V[e[0]]) * np.linspace(0, 1, n)[:, None])
+    edge = {k: np.concatenate(v) for k, v in edge.items()}
+    link: dict = {}
+
+    def between(i, j):
+        if (i, j) not in link:
+            D = edge[j][None] - edge[i][:, None]
+            far = np.hypot(D[..., 0], D[..., 1])
+            far[(far > GAP) | (np.abs(D[..., 2]) > STEP_UP)] = np.inf
+            got = None
+            for f in np.argsort(far, axis=None)[:1500]:
+                a, b = np.unravel_index(f, far.shape)
+                if not np.isfinite(far[a, b]):
+                    break
+                if passes(edge[i][a], edge[j][b], solid):
+                    got = (float(far[a, b]), edge[i][a].tolist(), edge[j][b].tolist())
+                    break
+            link[i, j] = got
+            link[j, i] = got and (got[0], got[2], got[1])
+        return link[i, j]
+    out, home = [], set(home)
+    for w in sorted(want - home):
+        heap, best = [(0.0, h, ()) for h in sorted(home)], set()
+        while heap:
+            c, k, path = heapq.heappop(heap)
+            if k in best:
+                continue
+            best.add(k)
+            if k == w:
+                out += [link[p] for p in path]
+                home |= {k for p in path for k in p}
+                break
+            for j in edge:
+                if j not in best and (g := between(k, j)):
+                    heapq.heappush(heap, (c + g[0], j, (*path, (k, j))))
+    return [(a, b) for _, a, b in out]
+
+
+def bridge(place_id: str, space: str, write: bool = False) -> list[str]:
+    """The walks a person makes in a room that its mesh leaves open (a narrow doorway, a stair's foot), found on the room's
+    own triangles and written as `join` rows of the place's walk.jsonl (walknav) with `write`."""
+    from tools.places.draft import io
+    V, T, arrivals, stands, _ = _meshed(place_id, space)
+    P, comp = np.asarray(V, float)[np.asarray(T, int)], _one_walk(V, T, _joins(place_id, space))
+    ids = sorted(set(comp.tolist()))
+    home = {min(ids, key=lambda c: _near(p, P[comp == c])) for p in arrivals}
+    want = {min(ids, key=lambda c: _near(p, P[comp == c])) for n, p in stands
+            if min((_near(p, P[comp == c]) for c in home), default=np.inf) > REACH}
+    solid = room_tris(place_id, space, ("static", "building", "furniture", "container"))
+    got = links(V, T, solid, want, home, comp.tolist())
+    f = io.PLACES / place_id / "walk.jsonl"
+    rows = io.read_jsonl(f) if f.is_file() else []
+    k = 1 + sum(str(r["id"]).startswith(f"{place_id}.{space}.walk.gap-") for r in rows)
+    new = [{"by": "agent", "id": f"{place_id}.{space}.walk.gap-{k + i}", "kind": "join",
+            "note": "a person walks through here, measured on the room's triangles; the mesher left it open",
+            "points": [[round(x) for x in a], [round(x) for x in b]], "gap": round(max(96.0, math.dist(a[:2], b[:2]) + 48)),
+            "space": space} for i, (a, b) in enumerate(got)]
+    if write and new:
+        io.write_jsonl(f, sorted(rows + new, key=lambda r: r["id"]))
+    return [f"{space}: {r['points'][0]} to {r['points'][1]}" for r in new]
+
+
+def in_the_way(things: list[str], open_without) -> list[str]:
+    """The fewest of `things` that, taken away together, open what is shut: `open_without(set of names)` says whether it
+    opens. Halves are put back while it stays open without the rest. Nothing where taking all away does not open it."""
+    if not things or not open_without(set(things)):
+        return []
+    gone, step = list(things), max(1, len(things) // 2)
+    while True:
+        k = 0
+        while k < len(gone):
+            rest = gone[:k] + gone[k + step:]
+            if open_without(set(rest)):
+                gone = rest
+            else:
+                k += step
+        if step == 1:
+            return gone
+        step = max(1, step // 2)
+
+
+def _joins(place_id: str, space: str) -> list[list]:
+    """The pairs of points a place's walk.jsonl joins in a room."""
+    from tools.places.draft import io
+    f = io.PLACES / place_id / "walk.jsonl"
+    return [r["points"] for r in (io.read_jsonl(f) if f.is_file() else []) if r["kind"] == "join" and r.get("space") == space]
+
+
+def _meshed(place_id: str, space: str, gone=frozenset()) -> tuple:
+    """A room meshed as the build meshes it, without the refs in `gone`: (corners, triangles, its arrivals, its beds and seats, its rows)."""
     import tempfile
     from pathlib import Path
     from tools.places import build
@@ -419,9 +564,30 @@ def cut_off(place_id: str, space: str) -> list[str]:
     arrivals = [d["door"]["to_pos"] for f in sorted((io.PLACES / place_id / "spaces").glob("*/refs.jsonl"))
                 for d in io.read_jsonl(f) if (d.get("door") or {}).get("to_space") == space and d["door"].get("to_pos")]
     with tempfile.TemporaryDirectory(dir=io.BUNDLES.parent / "tmp") as work:
-        V, T = build.recast_refs(rows, Path(work), space, ground=True, ramps=True)
-    return [f"{n} is cut off from the room's ways in: a thing by the stair, a doorway or its foot is in the way"
-            for n in off_the_mesh(V, T, arrivals, [(r["id"], r["pos"]) for r in rows if r.get("kind") == "furniture"])]
+        V, T = build.recast_refs([r for r in rows if r["id"] not in gone], Path(work), space, ground=True, ramps=True)
+    return V, T, arrivals, [(r["id"], r["pos"]) for r in rows if r.get("kind") == "furniture"], rows
+
+
+def cut_off(place_id: str, space: str, why: bool = False) -> list[str]:
+    """The beds and seats of a room that its ways in do not reach, before any build; `why`: and what stands in the way."""
+    V, T, arrivals, stands, rows = _meshed(place_id, space)
+
+    def off(gone=frozenset()) -> list[str]:
+        return off_the_mesh(*(_meshed(place_id, space, gone)[:2] if gone else (V, T)), arrivals, stands, _joins(place_id, space))
+    shut = off()
+    out = [f"{n} is cut off from the room's ways in: a thing by the stair, a doorway or its foot is in the way" for n in shut]
+    if why and shut:
+        ours = [r["id"] for r in rows if str(r["id"]).startswith("LAY")]           # what a placing run laid; the rest is the shell
+        best = len(off(frozenset(ours)))
+        if best == len(shut):
+            return [*out, "no thing laid in the room shuts it: the room itself does (its shell, its stair or its arrival)"]
+        by = {r["id"]: r for r in rows}
+        for n in in_the_way(ours, lambda gone: len(off(frozenset(gone))) <= best):
+            r = by[n]
+            out.append(f"in the way: {n} {r.get('base')} at {[round(v) for v in r['pos']]} ({r.get('why') or r.get('role') or ''})")
+        if best:
+            out.append(f"{best} stay cut off with every laid thing gone: the room itself shuts them")
+    return out
 
 
 def _components(T: list) -> list:
@@ -451,12 +617,18 @@ def main(argv: list[str] | None = None) -> int:
         ap.add_argument("_")
         ap.add_argument("place")
         ap.add_argument("room")
+        ap.add_argument("--join", action="store_true", help="join, in the place's walk.jsonl, what a person walks through and the mesher left open")
+        ap.add_argument("--why", action="store_true", help="and the fewest laid things that, moved, would open it")
         ap.add_argument("points", nargs="*", help="x,y,z: each arrival, and a point in each room of the plan; none given: "
                                                   "every bed and seat of the room is judged from its ways in")
         a = ap.parse_args(argv)
         if not a.points:
-            off = cut_off(a.place, a.room)
-            print("\n".join(off + [f"{a.room}: " + (f"{len(off)} beds or seats cut off" if off else "every bed and seat reached")]))
+            if a.join:
+                print("\n".join([*(got := bridge(a.place, a.room, write=True)), f"{a.room}: {len(got)} walks joined"]))
+                return 0
+            off = cut_off(a.place, a.room, a.why)
+            n = sum("is cut off" in x for x in off)
+            print("\n".join(off + [f"{a.room}: " + (f"{n} beds or seats cut off" if n else "every bed and seat reached")]))
             return int(bool(off))
         got = room_walk(a.place, a.room, [[float(v) for v in p.split(",")] for p in a.points])
         print(f"{a.room}: {got['triangles']} triangles, {len(got['islands'])} islands: "

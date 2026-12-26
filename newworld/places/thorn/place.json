@@ -1238,14 +1238,6 @@
    {
     "check": "overlap",
     "ids": [
-     "thorn.BASINRITUAL",
-     "thorn.WV2GR8HJ6WZQXBFKV2MESZDTMT"
-    ],
-    "why": "the ritual pool's water beside the kit's own dressing on its rim"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "thorn.BASINCISTERN",
      "thorn.TK10G1P36MQ7MZDXM3KDZ5GSEK"
     ],
@@ -1258,21 +1250,6 @@
      "thorn.VY9SVG3DG8ATF4TJTCHMSK3CZ9"
     ],
     "why": "the water sheet lies in the cistern the kit built"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "thorn.HNMR62AR23D9J8X3M87NDM6PVJ",
-     "thorn.4ATHB5R258D6C278Z9KTENZDE5"
-    ],
-    "why": "the Owing's mat on dry ground inside the outline of the paddy piece, whose nearest triangle is over 150 units away"
-   },
-   {
-    "check": "streets",
-    "ids": [
-     "thorn.CRA4CXBRH4361YA28Q34MX3G54"
-    ],
-    "why": "the kit's own corner tower, kept as built: seen from above, what is left of the world's road there is a faint grassy strip on the sand spit under the wall, and nobody walks into the city by it"
    },
    {
     "check": "shore",

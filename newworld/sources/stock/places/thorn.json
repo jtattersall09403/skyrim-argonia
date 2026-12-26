@@ -17054,10 +17054,10 @@
      "why": "pearl driller: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Skyrim.esm:0209A5",
+     "item": "Journey to Baan Malur.esp:3037B3",
      "count": 1,
      "worn": true,
-     "why": "pearl driller: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+     "why": "pearl driller: Dunmer Boots (fine-cloth; worn with plain dress) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:10CFF1",
@@ -20292,6 +20292,14 @@
    ]
   }
  ],
- "deliveries": [],
+ "deliveries": [
+  {
+   "give_seq": 20,
+   "by": "ref",
+   "ref": "thorn.SALTRICE11",
+   "status": "delivered",
+   "why": "28 saltrice plants in the paddies round the walls, picked as Skyrim's crops are and unowned"
+  }
+ ],
  "taken_out": []
 }
