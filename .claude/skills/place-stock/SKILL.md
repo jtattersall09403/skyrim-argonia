@@ -309,6 +309,8 @@ is done; `stock.rules` names the seller and the row that is not.
    seller's, an Imperial quartermaster's or a Dunmer trader's included. A list with eight pieces of gear or more in a place has some
    of the region's own makes among them. A people's own make (Kothringi, Naga) is on no list outside that people's places, but for
    the second-hand row above.
+   A thing of our own that a recipe needs (`newworld/sources/stock/recipe_rules.json` `new_items`: flint) is sold as any other, by its key
+   in `newworld/sources/world_formids.json`; after a row names a new item, `python3 -m tools.newworld.stockdb items` measures it.
 4. **No list twice.** Two sellers with the same trade sell different things of it: what each makes, buys or is known for.
 5. **Offered at all.** A seller offers only wares whose keywords stand on their trade's vendor list (`tools/places/people.py`,
    VENDOR_WORDS): an innkeeper's is food alone, a smith's never a potion. A seller who deals in more has the service field

@@ -451,3 +451,16 @@ def test_a_smith_of_flint_country_sells_our_flint_and_one_elsewhere_does_not(w):
 def test_our_cooking_rows_leave_out_the_eelfin_recipe():
     rows = json.loads((STOCK / "cooking.json").read_text())
     assert "CIPHTBMEelfinRecipe" not in {c["edid"] for c in rows["recipes"]} and "Eelfin" in rows["about"]
+
+
+def test_a_new_item_of_ours_is_an_item_a_stock_row_may_name():
+    """2026-12-26: no place sold flint, and a smith's row naming it was refused: items.json is read from the plugins and
+    our own new items are in the world file alone, which the stock never reads."""
+    from tools.newworld import stockdb
+    from tools.places.stock import split
+    key = next(k for k, n in stockdb.new_items().items() if n["edid"] == "ANW_Flint")
+    row = {i["id"]: i for i in json.loads((split.STOCK / "items.json").read_text())["items"]}[key]
+    assert (row["edid"], row["value"], row["item_kind_id"]) == ("ANW_Flint", 4, "ingot-or-ore")
+    sold = [p.stem for p in (split.STOCK / "places").glob("*.json")
+            if any(i["item"] == key for t in json.loads(p.read_text()).get("traders") or [] for i in t["items"])]
+    assert "gideon" in sold

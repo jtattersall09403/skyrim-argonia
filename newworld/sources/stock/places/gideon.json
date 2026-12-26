@@ -17583,6 +17583,11 @@
      "why": "corundum ingots, for steel work (give 3)"
     },
     {
+     "item": "ArgoniaNewWorld.esm:0214CC",
+     "count": 12,
+     "why": "flint nodules, traded in from the quarries of the interior: the townspeople's knives and axes are flint, and our flint recipes need it (give 3)"
+    },
+    {
      "item": "Skyrim.esm:01397F",
      "count": 30,
      "why": "steel arrows for the watch and the arena's hunters (made here)"

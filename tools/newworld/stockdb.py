@@ -348,6 +348,15 @@ def unmeasured(stock: Path = None) -> list[str]:
     return sorted(named(stock) - have)
 
 
+def new_items() -> dict[str, dict]:
+    """Our own items of recipe_rules.json (`new_items`: flint) by the key the world file gives each, so a stock row may
+    name one: the world file itself is never read for the stock (it is built after it)."""
+    from tools.places.stock.derive import our_item_key
+    got = {our_item_key(f"new:{n['edid']}"): n for n in _json(STOCK / "recipe_rules.json")["new_items"]}
+    got.pop(None, None)
+    return got
+
+
 def items() -> int:
     """items.json: every item the sources name (the scale's lists by editor id, the stock and ledger rows by key),
     read from the plugins with their kind, value, material, tier and the split's verdict."""
@@ -358,13 +367,16 @@ def items() -> int:
     order =["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm",
              "Black Marsh.esm", "Black Marsh North.esp"]
     # and every other plugin a source names an item of (a person built on King of the Murkmire's villagers carries its gear)
-    order += sorted({k.rsplit(":", 1)[0] for k in keys if ":" in k} - set(order))
+    order += sorted({k.rsplit(":", 1)[0] for k in [*keys, *(n["model_from"] for n in new_items().values())] if ":" in k}
+                    - set(order) - {"ArgoniaNewWorld.esm"})
     rec = Records.load(order)
     edids = {t["soul_gem"] for t in sc["tiers"]} | {n for t in sc["tiers"] for n in t["gem"] + t["jewellery"]}
     keys |= {k for k, r in rec.raw.items() if r.edid in edids and r.sig in ("MISC", "ARMO", "SLGM")}
-    out = []
+    out, ours = [], new_items()
     for k in sorted(keys):
-        it = rec.item(k)
+        it = rec.item(ours[k]["model_from"] if k in ours else k)
+        if it is not None and k in ours:      # a thing of ours in the world file: its model's record under our name, value and weight
+            it = {**it, **{f: ours[k][f] for f in ("edid", "value", "weight")}}
         if it is None:
             print(f"items: {k} is not an item record in the load order", file=sys.stderr)
             continue
