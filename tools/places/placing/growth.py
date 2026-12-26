@@ -8,6 +8,9 @@ stands before it, a climber's own leaves are laid over it as a mask, and it grow
 blank wall: never over a door, a window, a lamp or a post. A plant at a wall's foot takes ground a thing may stand on
 that nothing stands on, off every door's arrival and the cartway.
 
+The survey cuts one wall in faces of a metre or two, so a wall is read past both ends of its face, as far as the next wall
+that comes out of it: a climber asks the wall for its room, never the face.
+
 A space's row in outdoors.json (or its `defaults`) says how much, and why its joints are planted (kit_plants.py: a plant
 stands in paving only where the space's record says so):
 
@@ -30,7 +33,10 @@ from .geom import Rays, in_parts
 
 STEP = 0.15        # m between the rays that read a wall
 OUT = 1.0          # m: they start this far before it, so what stands against it is met first
-FLAT = 0.08        # m a wall may wander under a climber's leaves
+FLAT = 0.08        # m a wall may wander and still be one flat face, whose ledges are read
+LIE = 0.12         # m a wall may wander under a climber's leaves: they are deeper than a moulding or a course of brick
+BEVEL = 0.15       # of the wall under them that may be turned: the edges of those mouldings
+MORE = 1.8         # m past each end of a surveyed face that its wall is read: the survey cuts one wall in short faces
 PLINTH = (1.4, 0.4)        # m: a wall's plinth, up to so high and so far out; what grows behind it shows over its ledge
 BLANK = 0.96       # of a climber's mask that must lie on blank wall
 DOOR = 1.6         # m either side of a door's middle that stays bare, twice it before a tree: leaves hang wider than their foot, and who steps out sees the way on
@@ -73,10 +79,11 @@ class Wall:
         self.f, self.n, self.rays = face, np.array([*face.into[:2], 0.0]), rays
         self.t = np.array([*face.tan, 0.0])
         self.us = np.arange(STEP / 2, face.length, STEP)
-        self.zs = np.arange(STEP / 2, UP, STEP)
+        self.zs, self.more = np.arange(STEP / 2, UP, STEP), round(MORE / STEP)
         self.a = np.array([*face.a[:2], 0.0])
         self.foot = np.array([floor(self.a + self.t * u + self.n * 0.25, face.floor) for u in self.us])
-        U, Z = np.meshgrid(self.us, self.zs, indexing="ij")
+        past = STEP / 2 + STEP * np.arange(-self.more, len(self.us) + self.more)
+        U, Z = np.meshgrid(past, self.zs, indexing="ij")
         o = self.a + self.t * U[..., None] + self.n * OUT + np.array([0.0, 0.0, 1.0]) * (face.floor + Z)[..., None]
         t, _p, nn = rays.cast(o.reshape(-1, 3), -self.n, OUT + 0.6)
         self.d = (OUT - t).reshape(U.shape)          # how far the surface stands before the face's own line
@@ -85,6 +92,12 @@ class Wall:
         out = (self.d >= face + FLAT) & (self.d < face + PLINTH[1]) & (self.zs < PLINTH[0])
         self.ledge = np.logical_and.accumulate(out, axis=1)          # forward of the wall all the way from the ground
         self.square = (nn @ self.n).reshape(U.shape) > 0.9
+        for end, way in ((self.more, -1), (self.more + len(self.us) - 1, 1)):          # a wall that comes out of this one ends it
+            o = self.a + self.t * past[end] + self.n * 0.3 + np.array([0.0, 0.0, 1.0]) * (self.f.floor + self.zs)[:, None]
+            clear = rays.cast(o, self.t * way, MORE + STEP)[0]
+            self.d[((past - past[end]) * way)[:, None] > clear[None] - STEP] = -9.0
+        self.all = self.d, self.square, self.ledge          # with what lies past the face's ends
+        self.d, self.square, self.ledge = (v[self.more:self.more + len(self.us)] for v in self.all)
 
     def stands(self) -> bool:
         """Whether a wall rises here: what the survey reads at the foot may be its plinth, or only a kerb or a bench."""
@@ -108,20 +121,19 @@ class Wall:
 
     def room_for(self, mask: np.ndarray, u: float, z: float, scale: float):
         """How far out the wall lies under a climber set here, or None when any of it is not blank wall."""
-        i = np.floor((u + mask[:, 0] * STEP * scale) / STEP).astype(int)
+        D, S, L = self.all
+        i = np.floor((u + mask[:, 0] * STEP * scale) / STEP).astype(int) + self.more
         k = np.floor((z - self.f.floor + mask[:, 1] * STEP * scale) / STEP).astype(int)
         low = k < 0
         i, k = i[~low], k[~low]
-        if not len(i) or i.min() < 0 or i.max() >= len(self.us) or k.max() >= len(self.zs):
+        if not len(i) or i.min() < 0 or i.max() >= len(D) or k.max() >= len(self.zs):
             return None
-        d, sq = self.d[i, k], self.square[i, k]
-        ledge = self.ledge[i, k]
+        d, sq, ledge = D[i, k], S[i, k], L[i, k]
         if ledge.mean() > 0.5:
             return None
         d, sq = d[~ledge], sq[~ledge]
         mid = float(np.median(d))
-        ok = (np.abs(d - mid) < FLAT) & sq
-        if ok.mean() < BLANK or (d > mid + FLAT).mean() > 0.01:
+        if (np.abs(d - mid) < LIE).mean() < BLANK or (~sq).mean() > BEVEL or (d > mid + LIE).mean() > 0.01:
             return None
         return mid
 
@@ -180,7 +192,7 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
     kind[far[:, 0], far[:, 1]] = KEPT
     for f in sorted(sp.survey.faces, key=lambda q: q.id):
         mid = np.array(f.mid[:2]) + np.array(f.into[:2]) * 0.6
-        if f.length < 0.6 or f.height < 0.45 or not sh.contains_xy(area, *mid):
+        if f.length < 0.3 or f.height < 0.45 or not sh.contains_xy(area, *mid):
             continue
         w = Wall(f, rays, floor)
         near = np.full(len(w.us), np.inf)

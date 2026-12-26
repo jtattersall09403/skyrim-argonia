@@ -185,3 +185,20 @@ def test_the_land_beside_a_country_road_is_planted_and_its_water_and_walls_are_n
     at = np.array([p["at"] for p in got])
     assert {"tree", "foot plant"} == {p["role"] for p in got} and (np.abs(at[:, 0]) >= 3).all()
     assert (at[:, 0] <= 6).all() and not ((at[:, 0] > -9) & (at[:, 0] < -5)).any() and (at[:, 2] < -1.0).all()
+
+
+def faces(*more):
+    """The same ten metres of wall, surveyed in faces a metre long."""
+    tri = np.concatenate([box(0, 0, 0, 10, .5, 4), box(-1, -6, -.2, 11, 0, 0), *more])
+    return [growth.Wall(NS(id=f"w{k}", a=(float(k), 0.0), b=(k + 1.0, 0.0), into=(0.0, -1.0), tan=(1.0, 0.0), length=1.0, floor=0.0, height=4.0, tall=True,
+                           mid=(k + .5, 0.0, 0.0)), Rays(tri), lambda p, z: 0.0) for k in range(10)]
+
+
+def test_a_climber_wider_than_a_short_face_grows_where_the_wall_goes_on():
+    grown = [p for w in faces() for p in climb(w)]
+    assert grown and all(a > -.1 and b < 10.1 for a, b in spans(grown))          # and never past the wall's own end
+
+
+def test_a_climber_never_passes_through_a_wall_that_comes_out_of_its_own():
+    grown = [p for k, w in enumerate(faces(box(4.0, -3, 0, 5.0, 0, 4))) if k != 4 for p in climb(w)]          # the survey reads no face behind it
+    assert grown and all(b < 4.05 or a > 4.95 for a, b in spans(grown))
