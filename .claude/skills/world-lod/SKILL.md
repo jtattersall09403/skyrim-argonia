@@ -66,7 +66,7 @@ FasterNGIO makes the cache (`Data\Grass\*.cgid`) on the machine from the laid Da
 
 ### The world map
 
-The world map is drawn from this LOD alone, as Tamriel's is (Skyrim.esm and its LOD archives, read 2026-12-15): the
+The world map is drawn from this LOD alone, as Tamriel's is (Skyrim.esm and its LOD archives): the
 ground at LOD32, the objects at LOD16 (the game's `[MapMenu] uLockedObjectMapLOD`), roads as part of the ground's
 texture (Tamriel's road meshes carry no LOD; its roads are painted ground baked into the far ground's texture). So the
 build that gives the map its trees, buildings and roads must hold:

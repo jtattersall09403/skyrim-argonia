@@ -17,8 +17,10 @@ use puts them in the makers' rooms: bedding in a dry corner, a fire under a shaf
 guarded. A present band's own pieces are planned by [hostile-lairs](hostile-lairs.md); a present beast's by [natural-caverns](natural-caverns.md), Layers.
 
 **Measure from.** Census kinds `tomb or barrow` (8 rooms), `fort interior` (16), `mine` (5), `cave` (13); the
-makers' layer from our kits' own pieces (Xanmeer stone, Kothringi stone, Imperial workings: `place-kit-rooms`). A ruin under water
-is listed as kind `flooded ruin`; an Ayleid one is written with the `ayleid` words (altar, bench, jar, square table, rubble, banner).
+makers' layer from our kits' own pieces (Xanmeer stone, Kothringi stone, Imperial workings: `place-kit-rooms`).
+
+**In the list.** A ruin under water is listed as kind `flooded ruin`; an Ayleid one is written with the `ayleid` words
+(altar, bench, jar, square table, rubble, banner).
 
 **Views that judge it.** Each chamber from where the player enters it; the sanctum or chief room from its threshold;
 the present users' camp from the way they would be met.

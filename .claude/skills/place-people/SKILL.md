@@ -8,7 +8,7 @@ description: Give every person of one drafted place of the new world a light ide
 You decide who each placed person is. The drafter decided where they sleep, work and walk. That stays in the
 place files. Everything you write goes into the place's people source, `newworld/sources/people/<place_id>.json`,
 one row per person of `newworld/places/<place_id>/people.jsonl` under the same id. A light identity holds no
-dialogue and no fixed level, and a sheet of who they are to talk to (step 5b); the story casts
+dialogue and no fixed level. It has a sheet of who they are to talk to (step 5b). The story casts
 the rest later, and may recast anyone. People the records make always hostile (the place's `place_danger`
 disposition is `hostile`, and no faction turns them friendly) are never talked to, so they get no sheet for talk. The file's shape
 and tables are in `docs/design/place-studio.md` (Stock: the people source). Where this step sits in the work on a

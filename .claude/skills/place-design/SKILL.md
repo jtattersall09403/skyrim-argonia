@@ -131,8 +131,9 @@ or minor places. The finished design is read against it row by row before any ro
    added and for whom. The record's race shares are an approximate target: cast near them, never recast a person to
    hit one, and record why where the cast differs (`demographics.strays`). In a place smaller than a city, Skyrim's people for the
    kind (`python -m tools.places populations <place>`) is the most it holds. The cast is written as the people rows
-   (`place-people`); then `python -m tools.places demographics recount <place>` sets the record's count and race
-   split to it, and every sentence of the record, design and story lines that counts the people says the same
+   (`place-people`); then the record's count and race split are recounted from those rows (`place-people`, Cast the people
+   to the place's demographics, step 5), and every sentence of the record, design and story lines that counts the people
+   says the same
    ([consistency](../../../docs/design/consistency.md)).
 5. **A building for every trade.** Every trade of the place's people gets a building to work in, staffed by day by
    people of the cast (step 4) (`place-npcs`, Indoors by kind of place); nobody is renamed.
@@ -141,8 +142,7 @@ or minor places. The finished design is read against it row by row before any ro
    several sellers at its stalls, each stall dressed for what it sells; a hall, a smithy or an exchange holds the
    people and the goods its name says. Who sells, and what, is chosen by `place-stock`'s rule, among people the place
    already has, in the stalls and counters the building already shows. Every stall in the open is a row of the
-   design (its keeper, her hours, what is on it), as Skyrim's market stalls are each a trader's; a stall no one
-   keeps is not placed, never laid as a prop (`draft check`: `stalls.faults`).
+   design (its keeper, her hours, what is on it), and each has a keeper (`place-npcs`, A service-giver, step by step).
 6. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
    removed; or it becomes what honestly needs no room (an open shed, a lean-to with its work in view); or it becomes
    a store, a workshop or a guest house of a named household.
@@ -156,9 +156,8 @@ or minor places. The finished design is read against it row by row before any ro
 9. **Signs and locks.** Every shop and hall carries its sign and its trade's working thing at its door, whole and seated
    as the trade uses it (a log on its sawhorse, a drum before a singing house), in view from the street's approach
    (`place-signs`, Banners and signs, chooses the piece by looking at it whole), and a banner
-   only where the table and the place's influences make the building its faction's: the faction that runs the place
-   at its ways in, seat and civic buildings, another faction on its own hall (`place-signs`, Banners and signs,
-   whose check reads this design); every lock follows the household's wealth and the place's temper. The
+   only where `place-signs` (Banners and signs, whose check reads this design) hangs one; every lock follows the household's
+   wealth and the place's temper. The
    design says whether the place names its streets on posts, from what it should feel like (an ordered city may; an
    organic one does not), and checks that every door a player is sent to shows its name on the local map.
 10. **The table.** One row per room, the design's deliverable, is the programme's `rooms` (What each door gives);
@@ -267,8 +266,7 @@ branch a head and a member or two; a presence, one or two or an agent under cove
 
 **What the call can mean**, each delivered by the skill that owns it:
 
-1. **Banners**: the banner of the body that carries the place (`state`) and of each hall, where the banner rule
-   hangs them; no body's banner on what it does not run (`place-signs`, Banners and signs; the `owners` check).
+1. **Banners** (`place-signs`, Banners and signs; the `owners` check).
 2. **Its people**: the body's members and officers, in Black Marsh's own words for what they do (an elder of the
    council, an envoy to the tribes, a warden-captain), never an office of rolls and counts (`place-people`, Members
    of who runs it); where they work and sleep: the body's hall (`place-law`, Who runs it).

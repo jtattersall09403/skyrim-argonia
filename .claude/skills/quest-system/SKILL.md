@@ -130,8 +130,8 @@ every landing.
 - **Readers and players are fresh agents** who see only what their step allows (quest-review: the record and the
   world; paper players: the game; story readers: the story as a player meets it), without the author's reasoning.
 - **Lines are written once.** A person's lines, journal text and quest lines are written by one `dialogue-writer`
-  from the brief and checked by that writer and by code only; no reader reviews them and no rewriter rewrites them
-  (owner, chat, 2026-12-20), unless the owner asks for a review of named lines (text-review).
+  from the brief and checked by that writer and by code only; no reader reviews them and no rewriter rewrites them,
+  unless the owner asks for a review of named lines (text-review).
 - **The owner judges look and fun in game**; an agent's hand walk (quest-build section 7) checks that the built quest works.
 
 ## How rounds converge

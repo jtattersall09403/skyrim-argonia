@@ -25,7 +25,7 @@ start again at the first step the change touches and run the rest:
 | 5 | Every shore is a bank | `kit_banks --shore --write`, `kit_banks --write`, then its check | Banks |
 | 6 | The paint, bare under paving | `paint_rows`, `draft bare`, `ground-paint` | The paint |
 | 7 | The kit's road meets the world's | rows, `ends.jsonl` | The road to the world's |
-| 8 | Wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | `patch lane --removes`, `kit_plants --ground`, `openpad` | The wilds round it |
+| 8 | The ground held; wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | the `terrain_held.json` row, `patch lane --removes`, `kit_plants --ground`, `openpad` | The wilds round it |
 | 9 | The walking mesh, by the place's build | `place-check` | |
 
 Steps 1 to 5 come before the walking mesh. A change of the ground after step 8 takes step 8 again, for the plants that stood on it.

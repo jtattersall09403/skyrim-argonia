@@ -279,7 +279,7 @@ with builds and checks run beside his editing:
    session: `handover` fails while one stays open past its answer time. No step waits on his studio review, Save
    or finalise: the place goes on to its game files from the agents' committed draft. His studio is his to use when he
    wishes; Save and finalise are his alone, and an agent never finalises, above all over his studio edits.
-11. Every person of the place has general lines at hand-over (step 13a, `talk-write`); quest lines come when each
+11. Every person of the place has general lines at hand-over (step 7b, `talk-write`); quest lines come when each
    quest is built.
 12. The ledger of rulings checks ok (`rulings-ledger`, The ledger), and the hand-back names each structure added or
    swapped in the pass and, for each, the rulings rows it was held to (`rulings <place> <its words>`), with how it

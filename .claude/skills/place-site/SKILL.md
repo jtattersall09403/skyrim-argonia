@@ -11,7 +11,9 @@ After: the settlement's design (`place-design`), then the adaptation (`place-ada
 ## The first draft, in order
 
 1. `python3 -m tools.places draft <place_id>` once, on a place with no draft: the frame (people rows, quest spots,
-   `place.json` `fit`); its exterior pieces are replaced in step 3.
+   `place.json` `fit`); its exterior pieces are replaced in step 3. A new place also holds its ground, with its
+   row in `newworld/sources/terrain_held.json`, and clears the open country's creatures off it
+   ([place-kit-ground](../place-kit-ground/SKILL.md), The wilds round it, 0 and 1).
 2. The transform in `fit` (section 1) and the ground (section 2).
 3. `draft wholesale` (section 3): the pieces, then `--rooms`, then `--walks`. The plain run re-lays every exterior
    piece and clears paths, land rows and agent edits, so it is refused on a place holding hand edits (re-carry with
@@ -202,6 +204,26 @@ Enforced by the checks: every leg on the ground and every door clear of it (`foo
 same name), nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`, `overlap` and
 `land` checks, `seat <place_id>` reporting 0 refs moved.
 
+## 5. Clear the world's plants
+
+`python3 -m tools.places draft clearance <place_id>` clears a world plant rooted inside a placed thing, closer to a
+building or door than the source's own plants came, or lying across a walk (`clear.jsonl`; the build's `clear`
+check). A plant is also judged by its whole drawn mesh against each door: leaves, fronds or stems hanging in a door's
+way in (its width and a shoulder either side, from its plane to two metres out, from just above the sill to over its
+head) clear a world plant wherever it is rooted, and the draft check fails a place's own plant found so
+(`tools/places/draft/doorplants.py`; `python3 -m tools.places.draft.doorplants <place_id>` lists them): prune it or
+move it off by hand, then look at the door from where a player steps up to it. Run it again after buildings or doors
+move, then look. Grass is no plant to clear: it is cured by its paint
+([place-grounds](../place-grounds/SKILL.md), No grass through it). A plant rooted inside a porch is inside a placed
+thing and cleared with it.
+
+## 6. Pieces kept as they come
+
+The source's own pieces stay as they come, lit or unlit as the source has them, until the swap pass
+(`place-adapt`, First: the swap pass) judges the pieces of another culture; a Nordic verdict is given as
+[place-interiors](../place-interiors/SKILL.md) says under its Pieces heading. Nordic signs (a Doomstone, a word wall, a shrine of Talos) never stand (the build's `nordic` check).
+Nothing levelled is ever placed (decision 0035; the build's `levelled` check).
+
 ## A wreck
 
 A source ship is carried whole and laid over as one body, on the bed as it is.
@@ -227,32 +249,9 @@ people's outside stops, the fit, added buildings, the arrival point); the old si
 and the ground, sap and clearance stages lay them again, then every piece is reseated. It lists the land and clear
 rows made by hand at the old site: make again those still needed. Then `draft check --no-build` and a look.
 
-A new place also holds its ground, with its row in `newworld/sources/terrain_held.json`, and clears the open
-country's creatures off it ([place-kit-ground](../place-kit-ground/SKILL.md), The wilds round it, 0 and 1).
-
 ## Collision boxes and triggers
 
 The baseline carries the source's collision boxes; `draft primitives` keeps one that touches a kept piece (a
 balcony wall, a doorway plug) and drops one that met only the source's ground or a pruned piece (look with
 `--helpers`). A wall for a ledge people would fall from is added with its own reason. A trigger whose script reaches no kept piece is dropped; a trap's trigger
 stays with its trap. The build's `primitives` check enforces both.
-
-## 5. Clear the world's plants
-
-`python3 -m tools.places draft clearance <place_id>` clears a world plant rooted inside a placed thing, closer to a
-building or door than the source's own plants came, or lying across a walk (`clear.jsonl`; the build's `clear`
-check). A plant is also judged by its whole drawn mesh against each door: leaves, fronds or stems hanging in a door's
-way in (its width and a shoulder either side, from its plane to two metres out, from just above the sill to over its
-head) clear a world plant wherever it is rooted, and the draft check fails a place's own plant found so
-(`tools/places/draft/doorplants.py`; `python3 -m tools.places.draft.doorplants <place_id>` lists them): prune it or
-move it off by hand, then look at the door from where a player steps up to it. Run it again after buildings or doors
-move, then look. Grass is no plant to clear: it is cured by its paint
-([place-grounds](../place-grounds/SKILL.md), No grass through it). A plant rooted inside a porch is inside a placed
-thing and cleared with it.
-
-## 6. Pieces kept as they come
-
-The source's own pieces stay as they come, lit or unlit as the source has them, until the swap pass
-(`place-adapt`, First: the swap pass) judges the pieces of another culture; a Nordic verdict is given as
-[place-interiors](../place-interiors/SKILL.md) says under its Pieces heading. Nordic signs (a Doomstone, a word wall, a shrine of Talos) never stand (the build's `nordic` check).
-Nothing levelled is ever placed (decision 0035; the build's `levelled` check).

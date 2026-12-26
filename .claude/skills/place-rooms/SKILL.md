@@ -174,8 +174,8 @@ A room fits the building it is behind, judged early, once its shell is chosen an
   cracked mud, timber battens kept), swapped for its plank facings by `swap`; its posts, beams and vault stay timber,
   as the towers' trim rings are.
 - **Windows agree.** Outside and room agree wall by wall: a window seen outside is a window in the room's matching
-  wall, and a room's window is a lit pane in its wall, never the sky let in. A room with no window outside has none
-  inside and is lit by its fixtures.
+  wall, and a room with no window outside has none inside. How a window, and a room without one, is lit is
+  `place-light`'s (A room's light).
 - **The room's light** is chosen with its shell (`place-light`, A room's light).
 - **Shape and size.** The room is the size the outside promises; its footprint follows the building's (a small square house never opens on a star of halls).
   Skyrim's rooms run 0.9 to 1.6 times their building's width (a farmhouse or inn 0.89 to 1.42, a city house up to

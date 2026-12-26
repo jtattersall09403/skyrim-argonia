@@ -58,6 +58,9 @@ of the mod their base came from. Nobody is essential or protected: the build dro
 short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
 under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
 
+A guard's dress is its place's issue (`place-stock`, the scale's `guard_issue` row): every guard of a place wears and
+carries that place's kit, and the kit's pieces are those the worn-mesh audit passes.
+
 ### Spells people cast
 
 A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
@@ -143,19 +146,12 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      free bed as its lodger;
    - then the rest have a standing post and no bed, their day one 24-hour `work` or `patrol` row, as half of Skyrim's city guards have. No bed is
      added for them; the shortfall is told to the place's builder as a fact.
-   A guard's dress is its place's issue (`place-stock`, the scale's `guard_issue` row): every guard of a place wears and carries that
-   place's kit, and the kit's pieces are those the worn-mesh audit passes.
    The officers of a ruling body sleep in its hall's quarters where the hall has beds, else at home.
 5. A place with no watch sets `draft.guards` (0).
-6. Every person lives on one side of a gangway or boarding plank: a ship's people sleep, eat, work and wander
-   aboard (its hold and decks), land people ashore; no routine stop and no wander radius reaches across the plank
-   (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
-   that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
-   point against the ship's deck and hold: `look <place> at <person>` per stop.
-7. A house sleeps its people in beds, never bedrolls (town-life rule 29); bedrolls belong to tents, camps, barracks, ships, a
+6. A house sleeps its people in beds, never bedrolls (town-life rule 29); bedrolls belong to tents, camps, barracks, ships, a
    longhouse and a safe house. A bedroll outdoors lies in or against a tent, hut or lean-to, or near the camp's fire,
    never beside a Hist, shrine or altar (town-life rule 30).
-8. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
+7. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
    made only for sleeping; a camp's people eat at its fire.
 
 ## The day and the evening
@@ -202,6 +198,11 @@ day and the late evening go by the kind of place, and the `people` stage sets bo
   is kept over the stage, and a routine written straight into `people.jsonl` is marked `"routine_hand": true` on
   the person's row so the stage leaves it, all but its bedtime (below). Redo one place's days with
   `python -m tools.places draft people <place>`.
+- Every person lives on one side of a gangway or boarding plank: a ship's people sleep, eat, work and wander
+  aboard (its hold and decks), land people ashore; no routine stop and no wander radius reaches across the plank
+  (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
+  that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
+  point against the ship's deck and hold: `look <place> at <person>` per stop.
 
 The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
 `{<role>: {space, pos}}`.
@@ -329,7 +330,7 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      every seller in it (the Ragged Flagon, the Bee and Barb); each seller owns only their own stall's goods.
    - A stall in the open is a trader's, as each of Whiterun's and Riften's is: its goods on its shelves and counter
      (`place-stock`), its trade's mark by it (`place-signs`), its row in the design table. A stall no one keeps is not
-     placed.
+     placed, never laid as a prop (`draft check`: `stalls.faults`).
 6. **What they say.** Our sale and training lines are our own (`ServiceTalk.cs`, words in
    `tools/places/service_talk.json`), never Random: the sale line one line for our barter faction and
    GetOffersServicesNow (true only inside the vendor faction's hours and place), the training lines one per skill; a

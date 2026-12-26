@@ -110,6 +110,11 @@ road's nearest piece or kit spine) and an island (a chunk touching no other road
 output's: the roads and cells the stages after it must redo. A change to a rule or a table here runs this stage, then
 `navmesh` and the world file.
 
+After a change of the hills or of a road, run `roadkit check` and `roadpieces check` once `ground-patch`, `road-pieces`
+and `road-kit` are done and before `navmesh`: a buried stretch or a deck end standing over its bank shows there in a
+minute. `roadkit check` fails a stretch whose top stands over a step (32 units, the walking mesh's climb) above the
+higher land just past either edge, outside spans, water and a joining end, and any wall on dry land.
+
 **By eye.** Read long sections of each route (each crossing zoomed 25 m past its landings) before a route is called laid, then
 the pieces in place:
 
@@ -132,6 +137,9 @@ then the bed cut to them, then the pieces laid on the finished ground.
 2. **Levels, set once.** A route's first build writes `level.json`; `roadkit levels out/newworld/roadkit` commits it to
    `newworld/sources/roads/levels/<id>.json`, keyed by the route's spine. Every later build lays the route on that line, as the
    kit's surveyed stations with its declared spans. Saved stations stand at least 1.5 m apart (the kit's lane strips need area).
+   An end that joins another kit route part-way along it ends at that route's committed level (`joined_level`), so set the
+   through road's line first and the joining road's after it. `roadkit check` lists each route whose line is another spine's:
+   a place's new radius or an `ends.jsonl` row trims a spine, and that route is built and its line committed with the change.
 3. **Crossings.** The lane runs straight 15 m onto each bank, so its abutment and wings meet it in line. The deck stands at its
    banks' level, never lifted towards a far hill, and its span grows by whole bays until both landings stand on the bank, so no
    road is carried down a ravine wall on a made bank.
@@ -141,21 +149,14 @@ then the bed cut to them, then the pieces laid on the finished ground.
    does. Levels are set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` stage
    (`roadkit patches`) derives the heights over the hills first, then each route's bed from its committed line and those
    heights, into `out/newworld/roadkit/ground_patches.jsonl`, never committed. A route's rows go stale with its line and with the
-   ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`). After a change of the hills or of
-   a road, run `roadkit check` and `roadpieces check` once `ground-patch`, `road-pieces` and `road-kit` are done and before
-   `navmesh`: a buried stretch or a deck end standing over its bank shows there in a minute.
+   ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`).
 6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
-   An end that joins another kit route part-way along it ends at that route's committed level (`joined_level`), so set the
-   through road's line first and the joining road's after it. `roadkit check` lists each route whose line is another spine's:
-   a place's new radius or an `ends.jsonl` row trims a spine, and that route is built and its line committed with the change.
 7. **Its wear.** Mud on the road is the kit's `earth`, never its `silt`, which tiles at 600 m and draws one flat colour on a road.
 
 A new route or a moved spine: build, `levels`, commit the line, then the world run. A route's done files hold a key of the code its build
 runs (`tools/newworld/roadkit_kit.py`), so a change there rebuilds only the routes that run the changed code. To look at roads before the world run, point `NW_ROADS_LAID` at a copy
-of the layer the world file holds: `look --world` draws the difference. Run `roadkit check` before `navmesh`: it fails a stretch
-whose top stands over a step (32 units, the walking mesh's climb) above the higher land just past either edge, outside spans,
-water and a joining end, and any wall on dry land.
+of the layer the world file holds: `look --world` draws the difference.
 
 ## The verge
 

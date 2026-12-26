@@ -173,7 +173,9 @@ row's way out`.
 
 `draft check` (so `make land` and `tooling/check_my_place.sh`) runs `python3 -m tools.places.draft.doors <place>`;
 the built check reads the rest from the game files (`check <place> --only doors`). A change that moves or restores a
-door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands.
+door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands. A change to this check is run on every
+place before it lands (`python3 -m tools.places.draft.doors`, no place: all of them), each new finding cured in the same
+change.
 
 | Finding | What it is | Cure |
 |---|---|---|
@@ -203,18 +205,6 @@ Before the walk, a door finding is work where the door departs from its maker's 
 depth in the wall, its width, its proudness and its overlap are its maker's, and are faults only where ours differ).
 Headroom and a great building's larger doors (the Xanmeer's) are no work; whether a doorway is blocked is judged by the
 walk, and only a badly blocked one is cured.
-
-## The faults walks find, and what catches each first
-
-| Fault in the game | Recipe that prevents it | Caught by |
-|---|---|---|
-| a leaf wrong for its opening (crossing its arch, a gap round it, a round leaf in a square hole) | the building's own source door at its source seat (the rule); never a leaf chosen or fitted by us | `not as ... sets it`, `not its source door` |
-| a door or its arrival wrong (facing the door on landing, a wall at arm's length, wedged, standing in the arch, landing under the door's foot) | the arrival moves with its door; facing away; 32 to 160 from the room's door; 120 clear ahead | the arrivals findings; `python -m tools.places.draft.arrivals <place>` |
-| arriving to face the plank wall of the door's bay while the room opens to the side, or stepping out nose to a bank | the maker's turn checked like ours; ours faces the deepest line within 60 of the way in, the way on outdoors; a look from the arrival's eye (The arrival, steps 2 to 4) | `faces a wall N away while the room opens`, `faces the land rising over the eye` |
-| a door that gives no prompt | the door at its maker's seat; nothing between the arrival's eye and the leaf | `its leaf is hidden from its approach` |
-| a door set against the wrong building | its building found by shared origin, its opening's triangles, or the maker's whole arrangement round it; a door none of these settles is looked at by hand | `not as ... sets it`, `a door of ours in no building of its maker's` |
-| the shared test red on doors after a landing | a change to this check is run on every place before it lands, each new finding cured in the same change | `python3 -m tools.places.draft.doors` (no place: all of them) |
-| a prompt naming the wrong place | each door's name from the room it leads to (place-rooms, Room names) | the built `doors` check's names |
 
 ## Looked at
 

@@ -59,10 +59,6 @@ plan's reason is written in the plan, none unaccounted.
   the opening or the canopy, and its faded foot reaches the ground (`probe` gives the foot's height over the ground:
   raise the shaft until it is 0). One sunk with its origin near the ground puts its bright core at eye level, a white
   glare with no source. The studio does not draw it (`look undrawn`): place it by the probe and judge it in the game.
-- Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light, which
-  carries the `emittance` of Skyrim's sunlight (`Skyrim.esm:07548E`, or `075492` for a white one: full at noon, a dim
-  blue at night, as 130 of its 138 window lights do), or the room is brightest at its windows at midnight; a room
-  with no opening (a mud dome, a root cave) is lit by its fixtures alone.
 - The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
   use them small and sparingly, in a wall, never as a roof dome.
 
@@ -113,9 +109,12 @@ candle, chandelier or fire a player sees:
    - No sky: the build clears ShowSky, UseSkyLighting and the sky region of every room, since a carried hut's thatch and
      gaps let the sun and a sky hole in, unless its `space.json` says `"sky": true` (a roofless ruin, as the
      Labyrinthian maze).
-   - A room's daylight has a cause the player sees (a window, a door left open); a room with no window takes no sun
-     streak and no leaf shadow: its template's directional light casts no pattern. Every light has its fixture in view
-     (Lights).
+   - A room's daylight has a cause the player sees (a window, a door left open). A window is a lit pane in the wall,
+     never the sky let in, with its window light, which carries the `emittance` of Skyrim's sunlight
+     (`Skyrim.esm:07548E`, or `075492` for a white one: full at noon, a dim blue at night, as 130 of its 138 window
+     lights do), or the room is brightest at its windows at midnight. A room with no opening (a mud dome, a root cave)
+     is lit by its fixtures alone, and a room with no window takes no sun streak and no leaf shadow: its template's
+     directional light casts no pattern. Every light has its fixture in view (Lights).
    - Judge it in the studio's night view, and in the game on the walk (`place-walk`).
 2. **Each light's strength.** Read every light the room carries, the source's among them: its base's radius
    (`out/places/catalogue/lights.jsonl`) and fade (the base's record). Skyrim's lived-in caves (the Ratway, the
