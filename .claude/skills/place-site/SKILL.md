@@ -12,8 +12,8 @@ After: the settlement's design (`place-design`), then the adaptation (`place-ada
 
 1. `python3 -m tools.places draft <place_id>` once, on a place with no draft: the frame (people rows, quest spots,
    `place.json` `fit`); its exterior pieces are replaced in step 3. A new place also holds its ground, with its
-   row in `newworld/sources/terrain_held.json`, and clears the open country's creatures off it
-   ([place-kit-ground](../place-kit-ground/SKILL.md), The wilds round it, 0 and 1).
+   row in `newworld/sources/terrain_held.json` ([place-kit-ground](../place-kit-ground/SKILL.md), The wilds round it, 0), and takes the
+   open country's creatures off it ([world-creatures](../world-creatures/SKILL.md), The rows, A place newly held).
 2. The transform in `fit` (section 1) and the ground (section 2).
 3. `draft wholesale` (section 3): the pieces, then `--rooms`, then `--walks`. The plain run re-lays every exterior
    piece and clears paths, land rows and agent edits, so it is refused on a place holding hand edits (re-carry with

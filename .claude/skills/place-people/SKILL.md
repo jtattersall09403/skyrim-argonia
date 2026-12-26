@@ -69,6 +69,10 @@ kind's ceiling, at most four people per interior, and no more outdoors by day th
 small working place or a hostile camp, under half in a settlement). Most people are indoors: give the rest work and
 wander stops inside their own building.
 
+Skyrim's numbers by kind ([town-life rule 28](../../../docs/research/skyrim/town-life.md)): a camp or outpost 6 to 11, a farm or landing 1
+to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100. A story reason to exceed the kind's range goes in
+`draft.plan.people.why`.
+
 Who stays when a place smaller than a city has more drafted people than its kind allows: anyone a quest, a story line,
 another person's line or a place record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
 guard for the law); then one person per household. Who goes first: people of no household of their own, second

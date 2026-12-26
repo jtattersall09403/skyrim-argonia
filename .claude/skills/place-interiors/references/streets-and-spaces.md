@@ -73,14 +73,16 @@ row is owed.
 8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there with their way to it, and what the kit keeps clear; it uses a pavement only
    where the way past stays open, and every space's ways are walked after it is filled. What grows is read against the doors. Each seller is stood behind the stall as it was placed, facing whoever buys, in a ring of 48.
 9. **How things rest.** What leans (a shovel, a wheel off its cart) is tipped until its top meets the wall it leans on, and is taken up where there is none; it is always a
-   static, for a loose shovel slides as its cell loads and ends inside the sill it leant by. A plant's foot is in earth or a joint. Goods set down where the land grows grass or
-   reeds get a trodden patch under them, and the land under a kit's road or lane is bared of its grass (`draft bare <place> --only goods,paving`; a builder's own goods too, when the call is given alone).
-10. **What was left out** is in the space's `log.txt`, each with why. `python -m tools.places.placing streets <place> <space> --ground` draws what is underfoot, bright where a thing may stand. Cure by class: a set that fits
+   static, for a loose shovel slides as its cell loads and ends inside the sill it leant by. A plant's foot is in earth or a joint.
+10. **What lies under goods and roads.** Goods set down where the land grows grass or reeds get a trodden patch under them, and the land under a kit's road or lane is
+   bared of its grass: `draft bare <place> --only goods,paving` (a builder's own goods too, when the call is given alone). How the paint is laid is
+   [place-grounds](../../place-grounds/SKILL.md)' (Bare ground).
+11. **What was left out** is in the space's `log.txt`, each with why. `python -m tools.places.placing streets <place> <space> --ground` draws what is underfoot, bright where a thing may stand. Cure by class: a set that fits
    nowhere gets a smaller piece or another way to stand, a kind of ground read wrongly is the tool's, and only what is true of this one space is its row's.
-11. **The measure** (`view`, or `python -m tools.places.placing bare <place>` alone): a walker every few metres of every street and space, how much of what they see close by is dressing and
+12. **The measure** (`view`, or `python -m tools.places.placing bare <place>` alone): a walker every few metres of every street and space, how much of what they see close by is dressing and
    how many looks have none (the world's own plants round it, a kit's living hedge and a works' heaps and hoist are dressing too, as Skyrim's are), against the middle of Skyrim's own five cities, streets and yards apart (`newworld/sources/life/skyrim_streets.json`). A space
    under it gets more growth or another trade's set. A space at it is finished. The lane check holds a changed row to the same.
-12. **Its cost** is brought down by the run itself before it writes. A palette therefore takes broad plants of few triangles. What the run changes, what is joined, and the
+13. **Its cost** is brought down by the run itself before it writes. A palette therefore takes broad plants of few triangles. What the run changes, what is joined, and the
    count the heaviest view is held to are [place-kit-finish](../../place-kit-finish/SKILL.md)'s, section 4.
 
 After the place is built, `python -m tools.places people_mesh <place>` proves that each person still reaches their spots. The outdoors' own checks are the seams and

@@ -37,11 +37,19 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 1. An `approach` row stands before the `landing` row, so its insects get their landing markers.
 2. A new `remove` row stands after every row that shares animals out and just before the first `foes` row: earlier than a sharing row it moves
    the animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
-   A place newly held (`newworld/sources/terrain_held.json`) takes nothing out by itself: its `remove` rows name the hostiles and town
-   animals of every cell the place reshapes, not its held cells alone, as `python -m tools.newworld.ecology.place check` lists them
-   ("inside a place, on its carried ground"), and the plants the harvest check says it moved the ground under.
 3. A `foes` row stands last, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
    stage's prefix cache serves every row before it and a change of the foes reruns their rows alone.
+
+**A place newly held** (its row in `newworld/sources/terrain_held.json`) takes nothing out by itself. Its `remove` rows do, one a record, each
+with its `base` and exactly the cells it stands in:
+
+- the wild creatures and critter spawners in every cell the place's `land.jsonl` reshapes, and the hostiles in its held cells, as
+  `python -m tools.newworld.ecology.place check` lists them ("inside a place, on its carried ground"; "hostile in a held or landing cell"). A spawner's
+  landing markers go with it;
+- the wild harvest plants wherever the place moved the ground 15 units or more (`ecology.place.ground_moved`), its edge cells too:
+  `python -m tools.newworld.ecology.patch lane --removes` lists each one left with its base and cell.
+
+Never a `replace` row for this, which also lays the cells' harvest plants again.
 
 **Form ids.** Every thing keeps the form id the ledger (`out/newworld/ecology-fids.json`, by shard kind and id) gives it, so a form
 id in a save names the same thing from run to run, and a new thing never takes an id once given.

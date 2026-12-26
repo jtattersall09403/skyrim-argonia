@@ -181,10 +181,8 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   camp fire, or with no fire at all.
 - **Aboard a ship nothing burns, so nothing cooks.** No ship of Skyrim's cooks below deck (the Katariah, the Dainty
   Sload and the Red Wave have no pot; the Strident Squall's crew cook ashore at a camp fire). No flame, burner, camp
-  fire, pot or spit of ours is laid in a ship's or a barge's rooms. A ship's cook works as Skyrim's cooks work at a
-  kitchen table: she stands behind her table with its food, ladle and pot as dressing, at a `BrowseIdleMarker` facing
-  the table (its idles IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone
-  Keep and the Thalmor Embassy, where it stands among the food), her work stop on that marker. A brazier on an open
+  fire, pot or spit of ours is laid in a ship's or a barge's rooms. Where a ship's cook works is
+  `place-npcs`' (The day and the evening). A brazier on an open
   deck, for warmth, is a standing lamp and is allowed there.
 - **Under it.** Bare ground (`place-grounds`, Bare ground), never deck planks: a fire on a deck stands on a clay or stone
   hearth piece.
@@ -198,6 +196,4 @@ under it (its base more than 24 units over the ground or a deck), a camp fire's 
 beside it, and a standing lamp (a brazier) with a foot on nothing, by its real triangles. A lamp's own flame is
 tested by the lamp's feet, not as a fire. A kit's fire is tested by what lies under its bed, whatever model that is
 part of: the bed within 6 units of the surface, and its rim held all round or hidden by the wall or rim it meets,
-and nothing over it lower than its flame. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
-still owes to the Skyrim way: lay each again (`cook_fire` in
-`tools/places/draft/fires.py`) and strike its row; the check names a row whose pot is laid right.
+and nothing over it lower than its flame.

@@ -116,39 +116,43 @@ holds when a change of rooms, people, services or streets needs reading back.
 
 ## After a world rebuild or single-thing edits
 
-The province's ground is a fixed base that no world rebuild regenerates (skill `world-build`), so a rebuild leaves a
-place's ground as it stands; every change to a place's ground is the place's own patch (`land.jsonl`,
-`paint.jsonl`, its carried ground), made here and laid by its build. Bring a place level only when
-`python3 -m tools.places worldparts <place_id>` names world records that moved under it (a world patch in its
-cells, plants placed again, a navmesh rule), in the order of skill `world-build`. `python3 -m tools.places refresh
-<place_id> ...` (under the job guard) brings each named place level itself before it builds and checks; on a branch
-whose base is older than the world run that wrote the world file it refuses before any build and says "rebase on
-main": rebase, then refresh again. A place whose ground the world moved under has its ground bundle extracted again
-and its `clearance` stage run. The stage remakes its own rows; a hand clear row (an agent's; the owner's are kept as
-they are) whose plant the world no longer places within 64 units keeps what it was for: a sightline row's line is
-opened again (every world thing now standing in the lines of an approach landmark finding is cleared, with the same
-reason), and any other hand row's spot is cleared of what the world now places in it; each named. Then what stood on
-or hung from a world thing the world moved (a rope or lantern in a tree, a fern on a rock), each of the place's free
-rows, follows the thing where the world placed it again near by, is set down on the ground where it stood on its top,
-or is named OWED where it hung from something no longer there: give it something to hang from or take it out by hand.
-The place's own carried copy of a moved plant stays where the hand put it. Commit the rows it changed.
-Only the main tree and a lane level a place. The world run levels every place it moved, in the main tree, and commits the
-rows. The update's build reads main's own ground, never a copy, writes no place row, and stops with nothing built when a
-place is behind the world or a row is not as committed: level it in the main tree and commit, then start the update again.
-A lane whose copy of a place's ground is older than the world takes main's level copy (`refresh.take_main_ground`), so a row
-follows a moved thing once.
-A levelling that moves many of a place's rows is read before it is committed: compare the world's ground and
-things under them in the two world files, and where neither moved, the copy read as "before" was old and the rows stay.
-The stage's rows are the only draft clear rows a place commits: a change that drops many of them is committed all the same
-once `python -m tools.places draft clearance <place> --whole` on the lane's own files writes the same rows (a second
-run changes nothing); it is never set aside to keep the rows main holds, and a clear.jsonl left uncommitted by some
-other run or tree is never committed as the place's rows; it is remade by the stage. The draft check fails a row
-that says "inside a placed footprint" while its plant stands farther than any rule of the stage reaches from every
-placed thing and street. Then read the checks: a plant the world now puts in a building, a
-walk or a doorway that the stage does not catch shows in the `clear`, `streets`, `doors` or `navmesh` check, and gets
-its clear row by hand. A built plan of a place the world moved under that the refresh did not name is left out of
-the plugin's write and named, until that place is refreshed. After edits of single placed
-things, `tools/newworld/rebuild.sh plan` names each place they reach.
+The ground under a place is frozen: a world rebuild leaves it as it stands, and the place's own ground changes only by its own patch
+(`land.jsonl`, `paint.jsonl`, its carried ground), made here and laid by its build. A place is brought level only for what an ordered
+change of the world moved under it: plants placed again by a patch, a road's pieces, a navmesh rule, or ground moved on the owner's word.
+
+The world run levels every such place itself, in the main tree. By hand, only the main tree and a lane level a place, in this order:
+
+1. **See what moved.** `python3 -m tools.places worldparts <place_id>` prints the world records that moved under the place. Where it prints
+   none there is nothing to do.
+2. **Ask whether it was ordered.** Ground that moved with no order is put back at its source, and the place's things stay where they are
+   ([world-build](../world-build/SKILL.md), section 6, Ground moved under a place). Where the two world files show that neither the ground nor the
+   things under the place moved, the place's copy of the ground was old: its rows stay, and a lane takes main's
+   level copy (`refresh.take_main_ground`), so a row follows a moved thing once.
+3. **Take main first.** A branch older than the world run that wrote the world file is refused before any build with "rebase on main":
+   rebase, then go on.
+4. **Level it.** `python3 -m tools.places refresh <place_id> ...`, under the job guard, extracts the ground bundle again, runs the
+   `clearance` stage, then builds and checks. Of the rows it meets:
+   - the stage's own clear rows are made again;
+   - an agent's hand clear row whose plant the world no longer places within 64 units keeps what it was for: for a sightline,
+     every world thing now standing in the lines of an approach landmark finding is cleared with the same reason; for any other,
+     its spot is cleared of what the world now places in it. Each is printed. The owner's rows are kept as they are;
+   - each free row that stood on or hung from a world thing that moved (a rope or lantern in a tree, a fern on a rock) follows the thing
+     where it was placed again near by, or is set down on the ground where it stood on its top. One that hung from something no
+     longer there is printed as OWED: give it something to hang from, or take it out by hand;
+   - the place's own carried copy of a moved plant stays where the hand put it.
+5. **Read the rows before they are committed.** Many rows moved, where the two world files show little moved under them, means step 2 was
+   answered wrongly: put the rows back.
+6. **Commit the rows it changed.** The draft clear rows committed are the stage's own, as
+   `python -m tools.places draft clearance <place> --whole` writes them on this tree's files (a second run changes nothing), even where many
+   drop. A `clear.jsonl` that another run or tree left uncommitted is made again by the stage, never committed.
+7. **Read the checks.** A plant the world now puts in a building, a walk or a doorway that the stage does not catch shows in the `clear`,
+   `streets`, `doors` or `navmesh` check, and gets its clear row by hand. The draft check fails a row that says "inside a placed
+   footprint" while its plant stands farther than any rule of the stage reaches from every placed thing and street. A built plan
+   that the refresh did not take in is left out of the plugin's write and printed, until that place is refreshed.
+
+A place still behind stops the play machine's update (`world-build`, section 7, step 3).
+
+After edits of single placed things, `tools/newworld/rebuild.sh plan` prints each place they reach.
 
 What a change makes again is narrow by itself; never force more. The plan's costly steps (the collision, the
 outside walking mesh, a source's parsed bundle) are kept by what they were given and what they read, the code
@@ -211,6 +215,15 @@ In the studio the owner paints the ground with **Paint ground**: a texture from 
 the most used here first), a brush (soft round, hard round, scatter, eraser) with its size, softness and strength,
 pen pressure widening and strengthening the mark. Each stroke is a `paint.add` op, undone and saved like every edit;
 the land in the studio and in `look` captures shows it as the build will lay it.
+
+## How a fault of a place is cured
+
+1. **Find where a place of ours already has the thing right**, Helstrom first, then the others. Read its rows, its built records and the stage or
+   code that made them. Reading Helstrom changes nothing in it.
+2. **Do the same here**, by the same rows or the same stage. Where the same code served both, what it was given here and not there is the
+   cause.
+3. **Only where no place of ours has it working**, measure how Skyrim does it and do that
+   ([decision 0034](../../../docs/decisions/0034-ask-how-bethesda-did-it-and-do-the-same.md)). Ours is then the place the next one copies.
 
 ## Walk faults
 

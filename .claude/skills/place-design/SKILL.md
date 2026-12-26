@@ -129,8 +129,8 @@ or minor places. The finished design is read against it row by row before any ro
    Every person has a reason to be here, a home and a day's work or keep. Show the
    result as a table per quarter: rooms, built bed places, built work spots, people living and working there, beds
    added and for whom. The record's race shares are an approximate target: cast near them, never recast a person to
-   hit one, and record why where the cast differs (`demographics.strays`). In a place smaller than a city, Skyrim's people for the
-   kind (`python -m tools.places populations <place>`) is the most it holds. The cast is written as the people rows
+   hit one, and record why where the cast differs (`demographics.strays`). How many people the
+   place may hold is `place-people`'s (How many people the place holds). The cast is written as the people rows
    (`place-people`); then the record's count and race split are recounted from those rows (`place-people`, Cast the people
    to the place's demographics, step 5), and every sentence of the record, design and story lines that counts the people
    says the same

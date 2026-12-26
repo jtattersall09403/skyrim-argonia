@@ -72,8 +72,8 @@ the place until it ends.
    `python3 -m tools.places build <place_id> --plan` (lists every problem), then `finish` makes the game files: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by the deploy's game files check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked game files to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of
-   our own plugin means it was written by an older build: build again with this tree's tool. Then the faces
-   ([place-people](../place-people/SKILL.md), Face and body). 
+   our own plugin means it was written by an older build: build again with this tree's tool. Then make the people's faces
+   ([place-people](../place-people/SKILL.md), Face and body).
    While curing one class of fault by hand, check it alone: `python3 -m tools.places check <place_id> --only streets[,doors...]`
    (`--list` prints the names) runs just those checks on the place's current build and prints the rows a full check prints;
    it stamps nothing, so the full check below is still the one that counts. A stale build is said so and built for that
@@ -180,7 +180,8 @@ Whether a reach failure is real is judged as `place-walk`, "Reaching a thing", s
 
 Each failure's full list is in `out/places/shards/<place_id>/check_failures/<check>.txt`; `check <place_id> --reach
 [person]` says what is cut off from what. Its distances are game units, written down with their metres
-([place-system](../place-system/SKILL.md), The working method). Mend it at its cause, by the skill that owns it:
+([place-system](../place-system/SKILL.md), The working method). Mend it at its cause, as our other places
+already do the thing ([place-change](../place-change/SKILL.md), How a fault of a place is cured), by the skill that owns it:
 
 | Failure | Skill |
 |---|---|
@@ -209,4 +210,5 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `promises`, needs | `place-story`, or `place-stock` for a promise of what the place holds |
 | `stock`, `stock reach` | `place-stock` |
 
-A finding beyond the checks is weighed by what the player would notice.
+A finding beyond the checks is weighed by what the player would notice. One that nobody has looked into goes on the owner's walk
+list ([world-build](../world-build/SKILL.md), section 9).

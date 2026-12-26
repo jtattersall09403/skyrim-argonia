@@ -14,6 +14,9 @@
    `docs/research/`, so the next system asks the same question the same way.
 4. This applies to the world, combat, progression, quests, AI and sound alike. A brief names the vanilla
    measurement it stands on, or says that none exists yet and owes one.
+5. **A fault in one place is first cured as our other places do it** (owner, chat, 2026-12-26: "don't do this, find how we have
+   done it elsewhere, e.g Helstrom."). Where a place of ours, Helstrom first, already has the thing working, the cure copies it;
+   Skyrim is measured only where none has.
 
 Amended 2026-12-12 (owner, chat: "standing rule, never make a claim about Skyrim without measuring, always
 measure"; and "belief is not good enough. Measure."): no statement about what Skyrim, the engine, a mod or the play

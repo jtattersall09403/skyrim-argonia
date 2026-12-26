@@ -118,11 +118,7 @@ A place's people are as complete as King of the Murkmire's own places, by type o
   work spot;
 - ferrymen and hostiles need none of the three; a guard on a standing post has the post and no bed or sleep package (Beds decide
   the people, 4);
-- no crowds: the designed cast (`place-design`, The cast), and no more than Skyrim's places of the kind hold
-  ([town-life rule 28](../../../docs/research/skyrim/town-life.md): a camp or outpost 6 to 11, a farm or landing 1
-  to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100). A larger cast is cut to the kind's
-  range, keeping every person a quest or story row names; a story reason to exceed it goes in
-  `draft.plan.people.why`.
+- no crowds: the designed cast (`place-design`, The cast), within the number its kind holds (`place-people`, How many people the place holds).
 
 ## Beds decide the people
 
@@ -203,6 +199,10 @@ day and the late evening go by the kind of place, and the `people` stage sets bo
   (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
   that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
   point against the ship's deck and hold: `look <place> at <person>` per stop.
+- A ship's cook has no fire to work at (`place-light`: nothing burns aboard). She works as Skyrim's cooks work at a kitchen table: behind
+  her table with its food, ladle and pot as dressing, at a `BrowseIdleMarker` facing the table, her work stop on that marker (its idles
+  are IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone Keep and the Thalmor Embassy,
+  where it stands among the food).
 
 The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
 `{<role>: {space, pos}}`.

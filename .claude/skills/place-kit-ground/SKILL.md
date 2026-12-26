@@ -207,12 +207,8 @@ Where the kit's own road meets the world's, the gap between them inside the plac
 0. **Hold its ground.** Every built place has its row in `newworld/sources/terrain_held.json`: the terrain build it was
    seated on and the cells its land and its pieces stand on. A place with no row stops the terrain build, and the
    encounter rows read its streets as open country (`python3 -m pytest tools/tests/test_newworld_held_places.py`).
-1. **Off its cells.** The open country's calm animals and critter spawners that stand on the place's cells (its `land.jsonl`), and its
-   wild plants wherever the place moved the ground 15 units or more (`ecology.place.ground_moved`; the place's edge cells too), are
-   taken out by one `remove` row a record in `newworld/sources/ecology_patches.jsonl`, its `base` and exactly the cells it stands in
-   (`world-creatures`, The rows, which says where the row stands). `python -m tools.newworld.ecology.patch lane --removes` lists each plant
-   left with its base and cell. A spawner's landing markers go with it. Never a `replace` row for this, which also lays the cells'
-   harvest plants again. The world's trees, shrubs and rocks stay at the height they were laid at when a place lowers the land, so
+1. **Off its cells.** The open country's creatures, spawners and harvest plants are taken off the place's ground by `remove` rows
+   ([world-creatures](../world-creatures/SKILL.md), The rows, A place newly held). The world's trees, shrubs and rocks stay at the height they were laid at when a place lowers the land, so
    `python -m tools.places draft clearance <place> --whole` follows every change of `land.jsonl`: it clears each one left in the air
    (`clear.jsonl`), and the draft check's `clear` line counts any that hang.
 2. **The kit's own plants** are stood on our ground again (`place-kit-intake`, The kit's plants).

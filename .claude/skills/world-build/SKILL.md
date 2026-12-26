@@ -47,7 +47,7 @@ Anything else (weathers, music, the stack, a tool) is a row of [changes.md](chan
 | 8 | The owner's walk check | section 9 |
 
 The order of the stages is the command's, never yours: no stage is run by hand, and no check is saved for the end.
-Lanes working beside a build: section 8. Weighing a review's findings: section 6. Costs: section 10. A stage that reads or
+Lanes working beside a build: section 8. Ground moved under a place, and weighing a review's findings: section 6. Costs: section 10. A stage that reads or
 redoes too much: [keys.md](keys.md).
 
 ## 1. Measure first
@@ -77,6 +77,10 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   stage writes a patched row beside the base's (`out/newworld/plugin/patch/land/`), byte for byte the base's
   outside the patched cells, and its check proves it. The world file's writer reads a patched row in place of the
   base's, and the file's own check holds a patched cell to its patch and every other cell to the base.
+- **The ground under a place never moves.** A run leaves the ground of every built place, its own cells and the four round them,
+  as the world file before it had it. `python -m tools.newworld.world.place_ground compare` sets the two side by side, place by
+  place: in the `ground-patch` stage, before anything is seated, and as the run's last step. It stops the run at a place it prints
+  as `NOT ORDERED`, and that ground is put back (section 6, Ground moved under a place).
 - **The owner's water stands.** The waterline, the water kinds and the owner's water edits are the base's. A
   patch never moves the waterline; a change to the water itself is a new base (`world-base`).
 - **One frame.** Every raster and position is the picture's own pixels and world units, whatever the grid's
@@ -271,6 +275,22 @@ runs, red or not, so the lines name every failing row in one pass.
 3. Run the same command again. Only the mended stage and what follows it run; if the stage's commands stood and
    only a check's code or reading changed, that check alone runs, and in the read-back only the mended group.
 
+### Ground moved under a place
+
+1. Read the line `place_ground compare` prints for the place: how many heights moved, how far, and how many of them lie under its things.
+2. Put the ground back at the change that moved it. The place's things are never moved to follow it.
+   - A row of `ground_patches.jsonl`: cut it back to cells clear of the place, or take it out (`world-ground`, A row of ground).
+   - A road's bed: hold the place's ground against it (`world-roads`, The Imperial roads, step 5).
+   - The hills: put back the place's or road's row that shapes them, and the kept hills stand there again (`world-ground`, The relief layer).
+3. Run the same command again. The ground is back when the place has no line.
+4. Where putting it back proves impossible, write down what was tried and what stopped it, and give that to the lead for the owner.
+   Only on the owner's own word does the lead write the place's row in `newworld/sources/ground_ordered.jsonl`: `place`, `before` (the
+   digest `compare` prints), `vertices` and `up_to_m` (the most that may move, and how far), `under_things` where his order
+   covers the ground its things stand on, and his words in `why`. The agent whose run made the change never writes it. A row serves one run. After that run the
+   place's things are brought level and the place is left playable (`place-change`, After a world rebuild).
+
+### A review's findings
+
 A review of the world, its LOD or a place ranks each finding by what the player would notice in the game.
 
 - A fault that breaks the game or is plainly seen is mended, whatever it reruns.
@@ -289,7 +309,9 @@ what the run's summary lists as stale beyond this build. The order keeps every l
    committed the moment the run ends: a green run in the main tree commits them itself with `tooling/lane_commit.sh`
    and says so, and a run that ends before the world file (`--to`, a red stage) commits what its green stages wrote.
    After a red run that wrote the world file, or where it prints `NOT COMMITTED`, commit them by path at once, before
-   anything else: the next run waits until every file it reads is `origin/main`'s. That commit starts the shared test, so no pass judges main's old copies against the new world file.
+   anything else: the next run waits until every file it reads is `origin/main`'s. That commit starts the shared test,
+   so no pass judges main's old copies against the new world file. A run that stopped at ground marked `NOT ORDERED` is the exception:
+   its files wait until the ground is put back (section 6).
 2. Prove the world file settled: `tools/newworld/rebuild.sh settled` exits 0 when the main tree is level with
    `origin/main`, no stage is stale, no rebuild runs and no lane's worktree holds a change to a source of the
    world file (of a built place's files, a change to the fields the world reads: [changes.md](changes.md)).
@@ -299,17 +321,16 @@ what the run's summary lists as stale beyond this build. The order keeps every l
    play machine, and nothing else writes the world file but this skill's runs. A run that wrote it starts the shared
    test as it ends, which checks main against the new file (a ready mark is of the files its checks read); the update
    sends the world file exactly as those checks read it, under the world's lock, or sends nothing when it was
-   rewritten since. Never make the map or apply anything to the world file by hand or on the play machine's side
+   rewritten since. The update's build reads main's committed files and the world file's own output, and nothing else: it holds no
+   ground or rows of its own, writes no place row, and stops with nothing built at a place that is behind the world or a row that is not as committed,
+   which it prints. Cure that place in the main tree (step 4), commit it, and start the update again. Never make the map or apply anything to the world file by hand or on the play machine's side
    (`lod.sh map`): a world file changed outside a run is one no check has read, and the places' copy refuses it. The
    map markers it lacks travel in the marker plugin beside it (`world-markers`, How it reaches the play machine).
-4. **Each built place whose ground the run moved, brought level by the run**, before any LOD is built over it and
-   before any place lane meets it: whoever moves the world cures what it moves. A green run in the main tree does it
-   itself after step 1 (`rebuild.level_places`): each drafted place whose ground stamp moved (`python3 -m tools.places
-   worldparts <place_id>`: the world refs in its footprint, its cleared list, what is seated on a world thing) has its
-   ground bundle extracted again and its `clearance` stage run, and the place files that changed are committed with
-   the run (`world run: places brought level with it`). A place it names under `NOT ALL`, and every place after a run
-   outside the main tree, is brought level by the run's owner at once: `python3 -m tools.places refresh <place_id> ...`
-   under the job guard (the skill `place-change`, After a world rebuild), then commit the place files it changed.
+4. **Each built place with something under it that an ordered change moved, brought level by the run**, before any LOD is built over it
+   and before any place lane meets it: plants placed again by a patch, a road's pieces, or ground moved on the owner's word (section 6).
+   A green run in the main tree does it itself after step 1 (`rebuild.level_places`), and commits the place files that changed
+   (`world run: places brought level with it`). A place it prints under `NOT ALL`, and every such place after a run outside the main
+   tree, is brought level at once by the run's owner, by `place-change`, After a world rebuild.
    A place lane never inherits this work: its lane check prints anything left as main's, and the run's owner cures
    it. `python3 -m tools.places ground-check <place_id>` passes once step 3 has sent the world file.
    Then `python3 -m tools.places draft streets <place_id>` and the refresh again where pieces or doors moved or the `streets` check names a point off the
@@ -381,6 +402,9 @@ The Atlas shows the world and its places: a landing that changed what it shows r
   get there, what to look for, how to reply. Each check starts with a console teleport from
   `out/newworld/plugin/map/teleports.md` (`coc ANW<Place>` for every place, `coc ANWWalk<Water>` for each kind of
   water, `coc ArgoniaNWStart`); never a cell number.
+- A fault that a check suggests and nobody has looked into (trees that may hover, a rock that may show its hollow side) goes on the same
+  list: the thing, the check that suggests it, the teleport and where to stand, and what he would see if it is real. It is said as a
+  possible fault, never as a known one, and it leaves the list when someone has looked or it is mended.
 - The lead posts it on the owner's issue it belongs on (`tooling/owner_inbox.py --post check --on N`) only when the whole read-back has passed and the play machine
   holds this world file, its LOD, the place layer and the stack.
 

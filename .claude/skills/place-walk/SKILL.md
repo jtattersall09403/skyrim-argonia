@@ -6,7 +6,8 @@ description: The agent's walk of a drafted place in the game, walked in a walk s
 # The walk in the game
 
 Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: the place's checks green
-(`place-check`). After: the owner's check of what only a person can judge.
+(`place-check`). After: the owner's check of what only a person can judge, and of the possible
+faults nobody has looked into ([world-build](../world-build/SKILL.md), section 9).
 
 ## The loop
 

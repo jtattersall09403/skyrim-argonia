@@ -36,13 +36,11 @@ their heights' digest and what they were shaped round.
 - **Before a run**, `python -m tools.newworld.world.relief_layer build --out <a scratch folder with links to plugin/land and
   landcover>` says how many vertices move and round what; each is an ordered change or it is not made. Its `check` fails on a
   vertex outside the reach, one under a built place, or a step over the engine's.
-- **The ground under a built place is compared, not trusted.** `python -m tools.newworld.world.place_ground compare` sets every
-  place's own cells and the four round them against the world file before. It runs in the `ground-patch` stage, before
-  anything is seated, and as the run's last step, and stops the run at a place whose ground moved with no row for it in
-  `newworld/sources/ground_ordered.jsonl`. A row is written only from an order: his words or the lead's go in its `why`, the
-  heights moved and the most they may move beside them. Whoever makes the change never writes its own order: report the
-  printed lines and wait for the row.
-- **The regions' forms** (`landforms.json`, `forms.jsonl`, edited by hand) reach the whole province: a change of them is the
+- **The ground under a built place never moves.** The run compares every place's ground with the world file before and stops at one that
+  moved; the ground is then put back, as [world-build](../world-build/SKILL.md), section 6, Ground moved under a place, says. It holds for a
+  row of ground and a road's bed as for the hills.
+- **The layer's own forms** (`landforms.json` and `forms.jsonl` in `newworld/sources/relief/`, edited by hand; the base's landforms are
+  `world-base`'s) reach the whole province: a change of them is the
   owner's order alone (`build --again-because-the-owner-asked`, its `check`, then `keep`, which writes `kept.json` and stores
   the heights; every place on ground it moved is seated again).
 - **Its cover** comes by the base's own rules, each a local patch over the changed cells:
