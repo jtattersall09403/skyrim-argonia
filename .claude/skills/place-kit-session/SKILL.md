@@ -28,7 +28,7 @@ Before anything is designed:
      (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
      its own family.
    - **Made to its cost the first time.** The brief gives the kit's share of its heaviest view (`docs/cost.md` there: at most 529,000
-     triangles, 404,000 of them buildings, paving and rock and 125,000 wares and furniture) and orders it shared out over the buildings
+     triangles, 404,000 of them buildings, paving and rock and 125,000 wares and furniture; 750 draws; 90 sheets) and orders it shared out over the buildings
      of the massing plan, each one's figure in `order.json`, before the first model. The kit's model writer stops at a model over the
      limit of its kind, and its export and hand-over stop over the view. A kit found too heavy goes back to its makers; our cut
      (`place-kit-finish`) is for Gideon, Thorn and Tsonac, made before that limit.

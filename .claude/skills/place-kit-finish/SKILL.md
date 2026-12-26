@@ -104,8 +104,7 @@ sways because a builder or a hand planted it so, is drawn by itself, once for ea
 
 A place comes out at its cost the first time, because each part is made light where it is made:
 
-1. **The built part** (750 draws, 1.0 million triangles, 90 sheets) is its kit's session's: the figures go on its pull request with the model that costs most, and
-   `tools/handover.py check` there fails over it. Its things that open or are sat on are cut as they are taken in (`tools/kits/economy/alone.py`).
+1. **The built part** is its kit's session's, made inside the share of the view that `place-kit-session` gives it (Made to its cost the first time). Its things that open or are sat on are cut as they are taken in (`tools/kits/economy/alone.py`).
 2. **The dressing** is `place-interiors`', and its one command spends no more than the street needs, before it writes anything:
    - a dear held piece (over 700 triangles, or of several materials) gives way to the light one that looks right in its place, by `newworld/sources/life/light_kin.json`,
      one row for every place. What a trader of the place sells, and what stands for sale at a stall, stays as it is;
@@ -123,5 +122,5 @@ A place whose dressing stands already is brought to it by `python -m tools.place
 
 ## Tested on
 
-`python3 -m pytest tools/tests/test_kit_economy.py tools/tests/test_kit_lights.py tools/tests/test_places_joined.py`, then the
-place's build and `draft check` (`place-check`).
+`python3 -m pytest tools/tests/test_kit_economy.py tools/tests/test_kit_lights.py tools/tests/test_places_joined.py
+tools/tests/test_places_occluders.py tools/tests/test_placing_thrift.py`, then the place's build and `draft check` (`place-check`).
