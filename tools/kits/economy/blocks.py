@@ -55,7 +55,7 @@ CLOTH = {"brocade", "madder"}                            # hung cloth, two sides
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
 SEEN_FROM: dict = {}                             # the eyes a light kit's blocks were judged from: `leave` hands them to the hole check
-WHOLE = "*"                                      # after a material's name in leaks.json: that piece's is left whole
+TOUCH = "~"                                      # after a material's name in leaks.json: that piece keeps each face that touches a seen one
 SET = dict(px=.003, low=.012, high=.16, small=.1, drop=.012, least=.03, near=2.)
 
 
@@ -331,15 +331,18 @@ def look(work) -> None:
 
 # ---- 3. each copy to its own eye, a square joined ---------------------------------------------------------------------
 
-def cut(P, U, J, d, name: str, o: dict):
-    """One copy's shape of one material, in metres as placed: what nothing sees goes, each part is cut to the error its
-    nearest eye allows. A part keeps a face that touches a seen one, so no edge opens."""
-    w = np.zeros(len(P), bool)
-    w[J[np.isfinite(d)]] = True
+def beside(P, J, see) -> np.ndarray:
+    """The faces that touch one of `see`, and those."""
     g = M.welded(P, 3)
-    near = np.zeros(g.max() + 1, bool)
-    near[g[w]] = True
-    k = near[g[J]].any(1)
+    return np.isin(g, g[J[see]])[J].any(1)
+
+
+def cut(P, U, J, d, name: str, o: dict, touch: bool = False):
+    """One copy's shape of one material, in metres as placed: what nothing sees goes, each part is cut to the error its
+    nearest eye allows. `touch`: a part keeps a face that touches a seen one, where the hole check found an edge open."""
+    k = np.isfinite(d)
+    if touch:
+        k = beside(P, J, k)
     if name in CLOTH and len(J):                   # a cloth is whole or gone: a part of it is a tear
         part = M.parts(P, J)
         k = np.bincount(part, k)[part] > 0
@@ -435,7 +438,7 @@ def join(work) -> tuple[dict, Counter]:
             elif name_ in UNDER and z["flat"].any():       # single tiles only where a walker can tell; else the flat roof
                 see = np.where(see < 60, see, np.inf)
             # a folded sheet's two sides would cross if each were fitted alone; the flat roof is few triangles as it is
-            P, U, J = (z[f"P{i}"] * scale, z[f"U{i}"], J) if z["flat"][i] else cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, fit)
+            P, U, J = (z[f"P{i}"] * scale, z[f"U{i}"], J) if z["flat"][i] else cut(z[f"P{i}"] * scale, z[f"U{i}"], J, see, name_, fit, name_ + TOUCH in leaks)
             if len(J):
                 P, U, N, I = M.finish(P / scale, U, J)
                 out[t].append((str(z["donor"][i]), (P @ R.T + p - mid).astype("f4"), U,
@@ -485,16 +488,14 @@ def cards(f: Path) -> list[bool]:
 
 def lean(shape: tuple, d, leaks: tuple | list = ()) -> tuple:
     """One copy's shape of a light kit (as `as_made` gives it) without the faces nothing sees, `d` its faces' metres to an eye. Where the
-    hole check saw through it (`leaks`, the piece's materials), every face that touches a seen one stays too; seen through again, all of it."""
+    hole check saw through it (`leaks`, the piece's materials), every face that touches a seen one stays too (TOUCH); seen through again, all."""
     key, donor, P, U, N, I, C = shape
     name = Path(key[0]).stem
-    held = name in leaks
-    if name + WHOLE in leaks:
+    if name in leaks:
         return shape
     stay = np.isfinite(d)
-    if held:
-        g = M.welded(P, 3)
-        stay = np.isin(g, g[I[stay]])[I].any(1)
+    if name + TOUCH in leaks:
+        stay = beside(P, I, stay)
     use, J = np.unique(I[stay], return_inverse=True)
     return key, donor, P[use], U[use], N[use], J.reshape(-1, 3).astype("i4"), C[use]
 
@@ -708,7 +709,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
     a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's, else each place's small file in tools/cloud_data/walk)")
     a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
-    a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials are left whole and cut half as far "
+    a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials get back what touches a seen face, or all, cut half as far "
                                                  "(else those of the last cut that was written, LEAKS)")
     a.add_argument("--jobs", type=int, default=2, help="2 is 6 GB while the rays are cast")
     q = a.parse_args(argv)

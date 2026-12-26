@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T15:02:33Z",
+ "at": "2026-12-26T15:46:23Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -104,9 +104,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "Held branch at 15:02Z: 1,405,039 triangles, 2,047 draws, 363 textures in its heaviest view; its street blocks 589,554 to 513,788 without a hole; Skyrim's heaviest 920,295 / 2,890 / 364",
-   "at": "2026-12-26T15:02:33Z",
-   "since": "2026-12-26T15:02:33Z"
+   "why": "Held branch at 15:48Z: 1,204,440 triangles, 2,043 draws, 363 textures in its heaviest view, its houses' small chamfers left to the picture",
+   "at": "2026-12-26T15:46:23Z",
+   "since": "2026-12-26T15:46:23Z"
   }
  }
 }

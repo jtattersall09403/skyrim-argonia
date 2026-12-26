@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T15:02:33Z",
+ "at": "2026-12-26T15:46:23Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -102,9 +102,9 @@
   },
   "dressing": {
    "pct": 93,
-   "why": "Held branch at 15:02Z: 1,579,502 triangles, 2,318 draws, 317 textures in its heaviest view; its street blocks 807,975 to 743,133 without a hole; Skyrim's heaviest 920,295 / 2,890 / 364",
-   "at": "2026-12-26T15:02:33Z",
-   "since": "2026-12-26T15:02:33Z"
+   "why": "Held branch at 15:48Z: 1,389,193 triangles, 2,318 draws, 317 textures in its heaviest view",
+   "at": "2026-12-26T15:46:23Z",
+   "since": "2026-12-26T15:46:23Z"
   }
  }
 }

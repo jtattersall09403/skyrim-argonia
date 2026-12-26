@@ -240,7 +240,7 @@ def test_a_light_kits_unseen_faces_go_and_a_leaking_piece_gets_them_back():
     d[:2] = 3.                                                # one side of six is seen
     *_, P, _, _, I, c = B.lean(shape, d)
     assert len(I) == 2 and len(P) == 4 and np.allclose(P[I], CUBE[SIDES[:2]]) and np.allclose(c[I], C[SIDES[:2]])     # and wears its own shade
-    assert len(B.lean(shape, d, ["stone"])[5]) == 10 and len(B.lean(shape, d, ["stone", "stone*"])[5]) == 12 and len(B.lean(shape, d, ["wood"])[5]) == 2
+    assert len(B.lean(shape, d, ["stone~"])[5]) == 10 and len(B.lean(shape, d, ["stone~", "stone"])[5]) == 12 and len(B.lean(shape, d, ["wood"])[5]) == 2
 
 
 def test_eyes_stand_on_every_top_a_body_has_room_on():

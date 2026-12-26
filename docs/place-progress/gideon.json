@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-26T15:02:33Z",
+ "at": "2026-12-26T15:46:23Z",
  "by": "the outdoor cost agent",
  "items": {
   "rooms": {
@@ -103,9 +103,9 @@
   },
   "dressing": {
    "pct": 95,
-   "why": "Held branch at 15:02Z: 2,700,508 triangles, 2,780 draws, 323 textures in its heaviest view; Skyrim's heaviest 920,295 / 2,890 / 364",
-   "at": "2026-12-26T15:02:33Z",
-   "since": "2026-12-26T15:02:33Z"
+   "why": "Held branch at 15:48Z: 2,574,970 triangles, 2,780 draws, 323 textures in its heaviest view, the unseen fifth of its dressing no longer drawn",
+   "at": "2026-12-26T15:46:23Z",
+   "since": "2026-12-26T15:46:23Z"
   }
  }
 }

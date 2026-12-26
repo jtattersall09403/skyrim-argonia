@@ -6,7 +6,8 @@ Rays go from walkers' eyes all over the city into the pieces as they were made a
 flies on through the cut city, or strikes a face from behind, has found a hole. Each is charged to the piece it should
 have struck. A piece is listed, and fails the cut, where a hole wider than a degree of the eye is open in it (wide_open), or
 more than one in twenty of the glances it met went through. The list is left in the folder as leaks.json:
-`blocks ... --mend <folder>/leaks.json` makes the cut again with those pieces whole, in under three minutes."""
+`blocks ... --mend <folder>/leaks.json` gives those pieces back the faces that touch
+a seen one, and a piece that leaks once more all of its faces, in under three minutes."""
 from __future__ import annotations
 
 import argparse
@@ -165,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     leaks = defaultdict(set, {k: set(v) for k, v in (json.loads(f.read_text()) if f.exists() else {}).items()})
     for _, tex, i in bad:
         mine = leaks[rows[i]["id"]]
-        mine.add(tex + K.WHOLE if tex in mine else tex)          # a light kit's piece that leaks once more is left as it was made
+        mine.add(tex if tex + K.TOUCH in mine else tex + K.TOUCH)          # first the faces that touch a seen one; if it leaks once more, all
     f.write_text(json.dumps({k: sorted(v) for k, v in sorted(leaks.items())}, indent=0))
     kinds = defaultdict(lambda: [0, 0, 0])
     for k in bad:

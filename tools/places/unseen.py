@@ -111,14 +111,11 @@ class Town:
 
 def kept(shape: tuple, d: np.ndarray, level: int) -> np.ndarray:
     """Which faces of a shape stay: those an eye sees; `level` 1: each that touches one too; 2: all."""
-    from tools.kits.economy import mesh as M
+    from tools.kits.economy.blocks import beside
     see = np.isfinite(d)
     if level > 1:
         return np.ones(len(see), bool)
-    if level:
-        g = M.welded(shape[2], 3)
-        see = np.isin(g, g[shape[5][see]])[shape[5]].any(1)
-    return see
+    return beside(shape[2], shape[5], see) if level else see
 
 
 def holes(H, D, two, stay, B, leafy, G, E, own, rng) -> np.ndarray:
