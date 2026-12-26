@@ -4,89 +4,106 @@
   "people": {
    "pct": 100,
    "why": "29 spots of the four read on the mesh of today's build, 0 off it",
-   "at": "2026-12-25T16:25:34Z"
+   "at": "2026-12-25T16:25:34Z",
+   "since": "2026-12-25T16:25:34Z"
   },
   "talk": {
    "pct": 100,
    "why": "written once, checks at 0",
-   "at": "2026-12-25T12:44:40Z"
+   "at": "2026-12-25T12:44:40Z",
+   "since": "2026-12-25T12:44:40Z"
   },
   "law": {
    "pct": 100,
    "why": "foreign law, fines, no cell",
-   "at": "2026-12-25T12:44:40Z"
+   "at": "2026-12-25T12:44:40Z",
+   "since": "2026-12-25T12:44:40Z"
   },
   "outside": {
    "pct": 90,
-   "why": "kit outside whole, basket lit, its six of six at 90; left at 90 listed in the kit's work log",
-   "at": "2026-12-25T12:44:40Z"
+   "why": "the hedge, bridge and wardens' house stand whole; left at 90 in STATE.md",
+   "at": "2026-12-26T03:51:33Z",
+   "since": "2026-12-26T03:51:33Z"
   },
   "rooms": {
    "pct": 90,
    "why": "the one open room over the gap",
-   "at": "2026-12-25T12:44:40Z"
+   "at": "2026-12-25T12:44:40Z",
+   "since": "2026-12-25T12:44:40Z"
   },
   "furnishing": {
    "pct": 90,
-   "why": "one run, borne and hangs at 0, pot measured over its fire",
-   "at": "2026-12-25T12:44:40Z"
+   "why": "the one house in one run, borne and hangs at 0",
+   "at": "2026-12-26T03:51:34Z",
+   "since": "2026-12-26T03:51:34Z"
   },
   "stock": {
    "pct": 100,
    "why": "rules at 0, spears the wardens' own, pack at its fight's band",
-   "at": "2026-12-25T12:44:40Z"
+   "at": "2026-12-25T12:44:40Z",
+   "since": "2026-12-25T12:44:40Z"
   },
   "quests": {
    "pct": 100,
    "why": "every promise answered, needs tied to their lines",
-   "at": "2026-12-25T12:44:40Z"
+   "at": "2026-12-25T12:44:40Z",
+   "since": "2026-12-25T12:44:40Z"
   },
   "ground": {
-   "pct": 99,
-   "why": "6 ground points under Coldbrine's stair dug below the water line and 10 wild plants left hanging, found by its whole check 01:39Z; cured on the branch, to be checked and landed",
-   "at": "2026-12-26T01:40:34Z"
+   "pct": 100,
+   "why": "land patch cured and landed 037be310be; fast draft check PASS",
+   "at": "2026-12-26T02:59:00Z",
+   "since": "2026-12-26T02:59:00Z"
   },
   "records": {
    "pct": 100,
    "why": "tables made again, at 0",
-   "at": "2026-12-25T12:44:40Z"
+   "at": "2026-12-25T12:44:40Z",
+   "since": "2026-12-25T12:44:40Z"
   },
   "build": {
-   "pct": 96,
-   "why": "26 of 27 parts; its whole check is running on today's main",
-   "at": "2026-12-26T01:40:34Z"
+   "pct": 100,
+   "why": "built 03:53Z, walking mesh made, 29 of 29 spots on it; whole check follows",
+   "at": "2026-12-26T04:31:48Z",
+   "since": "2026-12-26T04:31:48Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-25T16:10:44Z"
+   "at": "2026-12-25T16:10:44Z",
+   "since": "2026-12-25T16:10:44Z"
   },
   "doors": {
    "none": true,
    "why": "an open house: no leaf, no load door in its rows",
-   "at": "2026-12-25T16:10:44Z"
+   "at": "2026-12-25T16:10:44Z",
+   "since": "2026-12-25T16:10:44Z"
   },
   "lights": {
    "pct": 100,
    "why": "the whole draft check passed at its landing, lights among it",
-   "at": "2026-12-25T16:10:44Z"
+   "at": "2026-12-25T16:10:44Z",
+   "since": "2026-12-25T16:10:44Z"
   },
   "routines": {
    "pct": 100,
-   "why": "29 of 29 spots on the walking mesh the arrival reaches (22:12Z)",
-   "at": "2026-12-25T22:14:39Z"
+   "why": "29 of 29 spots on the mesh (04:25Z)",
+   "at": "2026-12-26T04:31:48Z",
+   "since": "2026-12-26T04:31:48Z"
   },
   "life": {
    "pct": 100,
    "why": "0 faults of the life check on today's rows (21:58Z); idle markers in every space",
-   "at": "2026-12-25T21:52:48Z"
+   "at": "2026-12-25T21:52:48Z",
+   "since": "2026-12-25T21:52:48Z"
   },
   "dressing": {
    "pct": 100,
-   "why": "3 of 3 spaces at Skyrim's figure as they stand (placing bare, 02:15Z)",
-   "at": "2026-12-26T02:12:33Z"
+   "why": "3 of 3 spaces (02:15Z)",
+   "at": "2026-12-26T04:31:49Z",
+   "since": "2026-12-26T04:31:49Z"
   }
  },
- "at": "2026-12-26T02:12:33Z",
+ "at": "2026-12-26T04:31:49Z",
  "by": "coldbrine"
 }

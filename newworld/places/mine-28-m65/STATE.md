@@ -1,7 +1,7 @@
 # Coldbrine Mine: state
 
 - **What it is**: seven salt pans down a slope, a yard with a pan-house, a hut and a barred shed, and a rock-salt mine under
-  them. Built from the city kit (`cities/coldbrine`, taken at cd1a09fa) with Marshgate Watch on one ground.
+  them. Built from the city kit (`cities/coldbrine`, taken at 84009a6b) with Marshgate Watch on one ground.
 - **Rooms**: Overseer's Hut, Coldbrine Pan-House, Diggers' Shed, the mine (main shaft, older shaft, walled gallery, burrow).
 - **People**: nine. Nevos Ulvarys (overseer, House Ulvarys of Thorn), Geemal and Silum (hired), six diggers under Owings.
   Each has a bed, a day and a spot of their own at every hour. No trader and no service.
@@ -17,5 +17,9 @@
 - The overseer's sword is the short sword of Thorn's Dunmer: a chitin one is above his tier.
 - The cook's bowl is out: it floated once the outdoor space was squared.
 
-## Left at 90
-- The pan-house is being filled a little further (19 of Skyrim's 21 per cent of floor). The mine stands: 5 per cent of floor and 12 of walls, against 3 and 10 in Skyrim's 18 mines.
+- The shaft's door outside is set by hand (`door.by`), so a new kit never moves its arrival.
+- The mine's bench stands across the gallery's mouth: nothing of ours stands north of it, or Huzei's working face is shut off.
+- The shaft head's salt sacks and brine tubs stand on its open west side, where a walker saw bare ground.
+
+## Measured
+- Rooms: 4 of 4 at 90 per cent or over of the middle of their kind in Skyrim. Outdoor spaces: 9 of 9.

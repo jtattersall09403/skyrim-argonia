@@ -4,89 +4,106 @@
   "people": {
    "pct": 100,
    "why": "9 of 9 whole (base, body, clothes, bed, day, talk); nothing left",
-   "at": "2026-12-25T21:52:05Z"
+   "at": "2026-12-25T21:52:05Z",
+   "since": "2026-12-25T21:52:05Z"
   },
   "talk": {
    "pct": 100,
    "why": "all nine and the shared answers, checks at 0",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "law": {
    "none": true,
    "why": "nobody holds the peace here: no jail, a wrong is worked off in the pans",
-   "at": "2026-12-25T06:20:56Z"
+   "at": "2026-12-25T06:20:56Z",
+   "since": "2026-12-25T06:20:56Z"
   },
   "outside": {
    "pct": 90,
-   "why": "kit's own count, taken in",
-   "at": "2026-12-25T12:51:14Z"
+   "why": "stands whole at the kit's last models",
+   "at": "2026-12-26T04:31:47Z",
+   "since": "2026-12-26T04:31:47Z"
   },
   "rooms": {
    "pct": 90,
-   "why": "four rooms, doors paired",
-   "at": "2026-12-25T12:51:14Z"
+   "why": "4 of 4 rooms at the kit's last models",
+   "at": "2026-12-26T04:31:48Z",
+   "since": "2026-12-26T04:31:48Z"
   },
   "furnishing": {
    "pct": 95,
-   "why": "4 of 4 rooms at 90% of the middle of their kind or over (density, 02:14Z)",
-   "at": "2026-12-26T02:24:48Z"
+   "why": "4 of 4 rooms at 90% of the middle of their kind or over",
+   "at": "2026-12-26T04:31:47Z",
+   "since": "2026-12-26T04:31:47Z"
   },
   "stock": {
    "pct": 100,
    "why": "stock.rules 0 breaks after the last placing, every container and loose thing in its refs has its row",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "quests": {
    "pct": 100,
    "why": "promises --check passes, needs tied to their lines",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "ground": {
-   "pct": 99,
-   "why": "193 wild plants left hanging where the ground was lowered (the whole check's note); being cleared now",
-   "at": "2026-12-26T01:40:35Z"
+   "pct": 100,
+   "why": "14 land cells, 0 clashes (fast check 03:06Z)",
+   "at": "2026-12-26T04:31:48Z",
+   "since": "2026-12-26T04:31:48Z"
   },
   "records": {
    "pct": 100,
    "why": "promises --check passes, tables made again, room names given",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "build": {
-   "pct": 100,
-   "why": "27 of 27 built checks at none on the build landed, 01:21Z",
-   "at": "2026-12-26T01:24:25Z"
+   "pct": 97,
+   "why": "the mine's walking mesh is one island again; whole check running",
+   "at": "2026-12-26T04:54:47Z",
+   "since": "2026-12-26T04:54:47Z"
   },
   "services": {
    "none": true,
    "why": "nobody gives a service here",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "doors": {
    "pct": 100,
    "why": "12 load doors, every one leads to a door that leads back to it (counted on its rows); the thirteenth is a plain inner gate",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "lights": {
    "pct": 100,
    "why": "the draft check's fast part named no light on 25 December",
-   "at": "2026-12-25T16:10:56Z"
+   "at": "2026-12-25T16:10:56Z",
+   "since": "2026-12-25T16:10:56Z"
   },
   "routines": {
    "pct": 100,
-   "why": "74 of 74 spots on the walking mesh the arrival reaches (22:12Z)",
-   "at": "2026-12-25T22:14:37Z"
+   "why": "74 of 74 spots; the mine's face opened, proven on the room's own walking mesh",
+   "at": "2026-12-26T04:54:54Z",
+   "since": "2026-12-26T04:54:54Z"
   },
   "life": {
    "pct": 100,
    "why": "0 faults of the life check on today's rows (21:58Z); idle markers in every space",
-   "at": "2026-12-25T21:52:48Z"
+   "at": "2026-12-25T21:52:48Z",
+   "since": "2026-12-25T21:52:48Z"
   },
   "dressing": {
    "pct": 100,
-   "why": "9 of 9 spaces at Skyrim's figure as they stand (placing bare, 02:28Z)",
-   "at": "2026-12-26T02:24:48Z"
+   "why": "9 of 9 spaces at Skyrim's figure as they stand (02:58Z)",
+   "at": "2026-12-26T04:31:47Z",
+   "since": "2026-12-26T02:58:59Z"
   }
  },
- "at": "2026-12-26T02:24:48Z",
+ "at": "2026-12-26T04:54:54Z",
  "by": "coldbrine"
 }

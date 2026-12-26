@@ -71,7 +71,10 @@ not there fails the plan; a flooded room says its `water` in `space.json`):
 leaves and nothing of the old shell stays; its people lose their beds until the furnishing has laid the new ones.
 
 **A new hand-over of the rooms** is exported whole and taken by `rooms ... --draft`, then `clear-ways`: each shell, light and fire is
-taken again and the furnishing stays; whoever furnished is told the rooms where a piece of the kit is new or moved.
+taken again and the furnishing stays, and so do a door's lock, key and flags. A door whose way was set by hand carries `"by": "hand"` in
+its `door`: its arrival is then left as set. Whoever furnished is told the rooms where a piece of the kit is new or moved, takes out
+what of ours the new piece replaces, and sees that a body still walks round it to every working spot
+(`python -m tools.places kit room <place> <Room> --at x,y,z` with each spot, in seconds and before any build): a new bench in a gallery's mouth shuts the end behind it.
 
 ## Rooms before their reading
 
