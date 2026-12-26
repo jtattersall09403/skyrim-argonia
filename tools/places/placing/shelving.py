@@ -44,8 +44,6 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
     `ways`: the lines of the stairs, whose treads and strings are no shelves. `steps`: on a stall, whose wares stand on steps in
     the open and whose roof timbers are no shelves, how high the uppermost is at most. `solid`: the room's solid cast like
     `cast`; a shelf is only as deep as what is solid under its drawn top, or what lies on its edge falls in the game."""
-    from scipy import ndimage
-
     from . import fast
     from .geom import normals
     if not floors:
@@ -58,18 +56,14 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
         return []
     pts = fast.points(up, STEP / 2)
     lo = pts.min(0) - STEP
-    ij = np.floor((pts - lo) / STEP).astype(int)
-    grid = np.zeros(tuple(ij.max(0) + 2), bool)
-    grid[tuple(ij.T)] = True
-    lab, _k = ndimage.label(grid, structure=np.ones((3, 3, 3)))
-    own = lab[tuple(ij.T)]
+    own = _hang_together(pts, lo)
     order = np.argsort(own, kind="stable")
     out = []
     for q in np.split(order, np.flatnonzero(np.diff(own[order])) + 1):
-        p = pts[q]
-        z = float(np.median(p[:, 2]))
-        flat = np.abs(p[:, 2] - z) < 0.035          # a counter with a grille's foot on it is still one counter
-        cells = fast.cells(ij[q][flat][:, :2])
+        high = pts[q, 2]
+        z = float(np.median(high))
+        flat = np.abs(high - z) < 0.035          # a counter with a grille's foot on it is still one counter
+        cells = fast.cells(np.concatenate([fast.cells(np.floor((pts[q[c:c + PART][flat[c:c + PART]], :2] - lo[:2]) / STEP).astype(int)) for c in range(0, len(q), PART)]))
         if solid is not None and len(cells):
             at = np.column_stack((lo[:2] + (cells + 0.5) * STEP, np.full(len(cells), z + 0.1)))
             cells = cells[np.abs(solid(at, [0.0, 0.0, -1.0], 1.0) - 0.1) < BORNE]
@@ -111,6 +105,39 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
             continue
         out.append(dict(at=[*map(float, mid), z], t=[float(f[1]), float(-f[0])], f=[float(f[0]), float(f[1])], wide=wide, deep=deep, head=head, counter=False))
     return [q for q in out if not by_a_stair(q["at"], ways) and (not steps or any(q["at"][2] - fz < steps for fz, _p in floors))]
+
+
+PART = 1 << 20              # the points read at once: a palace's shell has forty million
+
+
+def _hang_together(pts: np.ndarray, lo) -> np.ndarray:
+    """Which patch each point is of, the patches numbered as ndimage.label numbers them in a grid of STEP cells joined at faces, edges
+    and corners. Of the cells that are taken alone: a palace's whole box is half a thousand million of them, two gigabytes to label."""
+    from scipy import sparse
+    from scipy.sparse.csgraph import connected_components
+    n = [int(np.floor((pts[:, k].max() - lo[k]) / STEP)) + 3 for k in range(3)]      # a cell over at each end: no neighbour's number wraps
+
+    def cell_of(p):
+        key = np.zeros(len(p), np.int64)
+        for k in range(3):
+            key = key * n[k] + np.floor((p[:, k] - lo[k]) / STEP).astype(np.int64) + 1
+        return key
+    taken = np.unique(np.concatenate([np.unique(cell_of(pts[c:c + PART])) for c in range(0, len(pts), PART)]))
+    a, b = [], []
+    for step in [x * n[1] * n[2] + y * n[2] + z for x in (0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) > (0, 0, 0)]:
+        at = np.searchsorted(taken, taken + step)
+        met = np.flatnonzero(taken[np.minimum(at, len(taken) - 1)] == taken + step)
+        a.append(met.astype(np.int32))
+        b.append(at[met].astype(np.int32))
+    a, b = np.concatenate(a), np.concatenate(b)
+    _k, part = connected_components(sparse.coo_matrix((np.ones(len(a), bool), (a, b)), shape=(len(taken),) * 2), directed=False)
+    _u, first, back = np.unique(part, return_index=True, return_inverse=True)
+    rank = np.empty(len(first), np.int32)
+    rank[np.argsort(first)] = np.arange(1, len(first) + 1)        # by the first of its cells, the grid read in its order
+    own, rank = np.empty(len(pts), np.int32), rank[back]
+    for c in range(0, len(pts), PART):
+        own[c:c + PART] = rank[np.searchsorted(taken, cell_of(pts[c:c + PART]))]
+    return own
 
 
 def _counter(xy: np.ndarray, z: float, cast, floors: list, n: int) -> dict | None:

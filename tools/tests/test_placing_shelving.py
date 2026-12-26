@@ -93,3 +93,19 @@ def test_a_ledge_under_a_lintel_is_no_shelf():
             got = rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)[0]
             return np.where(np.isfinite(got), got, most)
         assert sum(abs(b["at"][2] - 1.23) < 0.02 for b in boards(t, cast, [(0.0, stood)])) == n
+
+
+def test_the_patches_of_a_shells_level_faces_are_numbered_as_a_whole_grid_would_number_them(monkeypatch):
+    """A palace's box of 3 cm cells took over two gigabytes to label (Thorn's, 26 December 2026: a batch of 3.89 GB, 1.76 since)."""
+    from scipy import ndimage
+
+    from tools.places.placing import shelving as s
+    monkeypatch.setattr(s, "PART", 100)
+    r = np.random.default_rng(1)
+    for _ in range(60):
+        pts = (r.random((r.integers(1, 900), 3)) * r.uniform(0.05, 1.2, 3)).astype("f")
+        lo = pts.min(0) - s.STEP
+        ij = np.floor((pts - lo) / s.STEP).astype(int)
+        grid = np.zeros(tuple(ij.max(0) + 2), bool)
+        grid[tuple(ij.T)] = True
+        assert (ndimage.label(grid, structure=np.ones((3, 3, 3)))[0][tuple(ij.T)] == s._hang_together(pts, lo)).all()
