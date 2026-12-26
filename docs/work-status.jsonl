@@ -1471,3 +1471,4 @@
 {"item": "ask:i131-37", "state": "start", "by": "world-run agent ae6a972d6c7e7d0e2 (the one world run writes the road meshes into the world file)", "evidence": "world-run agent ae6a972d6c7e7d0e2 (the one world run writes the road meshes into the world file)", "at": "2026-12-26T10:16:46Z"}
 {"item": "ask:i131-44:landed", "state": "done", "evidence": "81a24f54f: Overlap check: a joined thing is known by the base its own row gives, so Calvian Waystation's cooking stone passes under", "at": "2026-12-26T10:21:59Z"}
 {"item": "ask:i131-65:landed", "state": "done", "evidence": "aed4d13d54", "at": "2026-12-26T10:26:52Z"}
+{"item": "ask:chat-1224-frame-rates", "state": "start", "by": "placing-tool a1c2a4f4bb531a4e0 (outdoor cost to Skyrim's: triangles, textures, planes, plants)", "evidence": "placing-tool a1c2a4f4bb531a4e0 (outdoor cost to Skyrim's: triangles, textures, planes, plants)", "at": "2026-12-26T10:28:09Z"}
