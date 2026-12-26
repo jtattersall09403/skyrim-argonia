@@ -1,0 +1,16 @@
+{
+ "save_id": "agent-20261226T022010",
+ "place_id": "thorn",
+ "name": "Five things stand clear of their neighbours",
+ "at": "2026-12-26T02:20:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"Canal26_1","id":"LAY7D00ADAC7APLACE","call":"fault","before":{"pos":[258.89,157.81,0.25],"rot":[0.0,0.0,3.22924],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[230.89,157.81,0.04],"rot":[0.0,0.0,3.22924],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-26T02:20:10Z"},
+  {"op":"ref.move","space":"NineReturn1_1","id":"LAY903EE15C9DPLACE","call":"fault","before":{"pos":[-336.02,26.3,0.28],"rot":[0.0,0.0,4.39469],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-339.14,41.99,0.0],"rot":[0.0,0.0,4.39469],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":2,"stroke":2,"at":"2026-12-26T02:20:10Z"},
+  {"op":"ref.move","space":"SaintRorisReturn1","id":"LAYF403E2CCBBPLACE","call":"fault","before":{"pos":[534.52,-435.22,0.21],"rot":[0.0,0.0,3.15549],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[538.22,-433.69,0.0],"rot":[0.0,0.0,3.15549],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":3,"stroke":3,"at":"2026-12-26T02:20:10Z"},
+  {"op":"ref.move","space":"SaintRorisReturn1","id":"LAYE7D914EBD2PLACE","call":"fault","before":{"pos":[-553.7,338.66,0.21],"rot":[0.0,0.0,6.20449],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-552.17,334.96,0.0],"rot":[0.0,0.0,6.20449],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":4,"stroke":3,"at":"2026-12-26T02:20:10Z"},
+  {"op":"ref.move","space":"ThornPalace","id":"LAY20572CFCC6PLACE","call":"fault","before":{"pos":[-950.24,-43.04,0.28],"rot":[0.0,0.0,5.92849],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-979.13,-86.28,0.0],"rot":[0.0,0.0,5.92849],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":5,"stroke":4,"at":"2026-12-26T02:20:10Z"},
+  {"op":"ref.move","space":"TwoLanterns","id":"LAYCEED24A4DEPLACE","call":"fault","before":{"pos":[347.37,-181.83,217.25],"rot":[0.0,0.0,3.08321],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[337.39,-175.16,217.04],"rot":[0.0,0.0,3.08321],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":6,"stroke":5,"at":"2026-12-26T02:20:10Z"}
+ ]
+}

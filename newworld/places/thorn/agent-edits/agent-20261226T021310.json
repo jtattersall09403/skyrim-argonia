@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261226T021310",
+ "place_id": "thorn",
+ "name": "The drying rack stands clear of the wardrobe",
+ "at": "2026-12-26T02:13:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"Canal11_1","id":"LAY4C66E8FCAEPLACE","call":"fault","before":{"pos":[-307.83,68.44,0.5],"rot":[0.0,0.0,5.96149],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-310.17,56.67,0.29],"rot":[0.0,0.0,5.96149],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-26T02:13:10Z"}
+ ]
+}
