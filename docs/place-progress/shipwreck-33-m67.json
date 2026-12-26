@@ -1,7 +1,7 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-26T04:36:08Z",
- "by": "the furnishing owner, from the outdoor lane",
+ "at": "2026-12-26T06:03:10Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 95,
@@ -19,9 +19,9 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "stands: main 5d277b2008 changed the shore alone, no room",
-   "at": "2026-12-26T04:36:08Z",
-   "since": "2026-12-26T04:36:08Z"
+   "why": "stands: two small things in the Katariah's hold moved 12 and 10 cm clear of its walls (furnish-recipe 54b79fbfb3), nothing added or taken",
+   "at": "2026-12-26T06:03:10Z",
+   "since": "2026-12-26T06:03:10Z"
   },
   "people": {
    "none": true,
