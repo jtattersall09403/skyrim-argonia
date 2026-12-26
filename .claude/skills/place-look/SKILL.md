@@ -120,7 +120,7 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 ## Placing a thing
 
-Rooms, streets and spaces are furnished and dressed whole, from their lists, by one command (`python -m tools.places furnish <place>`: `place-interiors`, `place-grounds`),
+Rooms, streets and spaces are furnished and dressed whole, from their lists, by one command (`python -m tools.places furnish <place>`: `place-interiors`),
 never thing by thing. The verbs below are the hand's way to
 mend or add a single thing outside a layout (a maker's piece in a carried room, a sign, a plant, a story thing, a
 thing outdoors): the hand says what and roughly where, and the verb finds the free pose from the real triangles of

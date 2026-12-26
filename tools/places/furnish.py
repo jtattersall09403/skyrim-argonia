@@ -495,7 +495,7 @@ def do_ground(a) -> int:
     f = ROOT / "newworld/places" / a.place / "outdoors.json"
     if not f.exists():
         tool("tools.places.placing", "stretches", a.place)
-        return said("ground", f"write {f}: a row for each street stretch told above and each of the kit's zones (skill place-grounds, Placing)")
+        return said("ground", f"write {f}: a row for each street stretch told above and each of the kit's zones (skill place-interiors, references/streets-and-spaces.md)")
     table = json.loads(f.read_text())
     bad = grounds_wrong(table)
     if not bad:
@@ -686,7 +686,7 @@ def reads(a, step: str) -> dict:
 def steps_of(a) -> list:
     part = {"rooms": ROOMS, "streets": STREETS}.get(a.part, STEPS)
     if not is_kit(a.place):
-        part = [s for s in part if s not in STREETS]        # its streets are its source's, dressed as place-grounds says
+        part = [s for s in part if s not in STREETS]        # its streets are its source's, dressed as references/streets-and-spaces.md says
     if a.dry:
         part = [s for s in part if s not in ("follow", "check", "sample", "read")]
     elif a.rooms:

@@ -1,83 +1,14 @@
 ---
 name: place-grounds
-description: A place's outdoors beyond its buildings - the one list its streets, squares, yards and stalls are dressed from (placed, stocked and measured by the command of place-interiors), bare ground at the feet of what stands on it, each living Hist's sap pool, the place's small life (insects and birds by day, torchbugs by night), the stations a trade works at and a promised shrine's Hist, and the things that stand outdoors. Use when an outdoor space is dressed, or a sap pool, small life, a station, a shrine, bare ground or an outdoor thing is placed, judged or missing.
+description: The ground a place stands on and what lives and works on it, beyond its buildings - bare ground and the seams at the feet of what stands on it, each living Hist's sap pool, the place's small life (insects and birds by day, torchbugs by night), the stations a trade works at and a promised shrine's Hist, and the rules for single things that stand outdoors. Use when a seam, grass through a floor, a sap pool, small life, a station, a shrine or an outdoor thing is placed, judged or missing; its streets and spaces are dressed by place-interiors.
 ---
 
-# The grounds: sap, small life, stations and things outdoors
+# The grounds: bare ground, sap, small life, stations and things outdoors
 
 Stages: `sap`, `stations`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands.
 
-Relies on `place-look` (Placing a thing) for whatever is put in by hand.
-
-## Dressing the outdoors
-
-The outdoor half of "furnish and dress <place>" ([place-interiors](../place-interiors/SKILL.md), Furnish a place, step 7): the same plan, the same command, the same
-sample at the end, the same rules for how a thing is set ([setting things](../place-interiors/references/setting-things.md)). One list holds every street and space of a place, and one
-run fills them. A space its builder handed over with its own `furnish.json` is placed from that
-([from its builder's furniture](../place-interiors/references/from-its-builders-furniture.md)); what stands in the city's own models is known to the run and never placed again.
-
-**Light first**: every outdoor fitting already there is lit (`place-light`, The fittings already there).
-
-**The spaces, planned.** The whole-place plan splits the outdoors into its streets and spaces (a square, a market, a court, a yard, a lane, a landing, a gate's mouth) and
-asks of each what it is for, who uses it and when, what stands there for that (stalls, benches, a well, crates of a trade, a cart, a boat), and what frames it
-(walls, trees, the seams of what is built). It gives a spot, left free, to each person and thing a quest stands there, to the law's labour with its bedroll and
-to where it lets a person go (`place-law`), to a meal at midday and seats in the evening, and to each ride that leaves from it. A kit-built place's spaces and
-their uses are the kit's (its zones, `spaces`, arrivals and reserves); its signs, doors and lights stay exactly as the kit built them. A place no kit built says its spaces in
-`newworld/places/<place>/yards.json`, in the form of [spaces for dressing](../../../docs/design/spaces-for-dressing.md), and is then dressed by the same list and run.
-
-**Covered and open-sided spaces** (an arcade, an open-sided hall or room, a porch, a market stall under its awning) are a kind of space of their own, each with its own
-row. Under the cover it is planned as a room: who uses it, its groups along the back wall and round the posts, its light, what hangs from the
-beams. At each open side it is a street: the way past and the way in stay clear. Goods that rain spoils (bread, cloth, paper, salt, spices) are laid only under a
-cover. A stall is one group with one holder: the counter on its pitch, that seller's own goods (`place-stock`, Goods on show), the seller's spot behind and the
-buyer's before it. A stall the city built whole, taken in as one piece, is stocked by `python -m tools.places.placing stall <place>
-<its ref> --person <seller> --at <where he stands, by the stall's axes> --write "<why>"`: its counter, steps and
-shelves are found on its triangles and filled from that list; what stood there before goes with `--clears`.
-
-### Placing
-
-The list is `newworld/places/<place>/outdoors.json`; Gideon's is the model. No row holds a position. The command writes, places, measures and stocks (`ground`, `streets`, `view`), and stops where a
-row is owed.
-
-1. **A row for all of the ground.** `python -m tools.places.placing stretches <place>` prints each length of street with its area, the zones it passes, the homes and
-   trades on it; the kit's zones, or the spaces of `yards.json`, are the rest. A space's row says its `zones`; a length of street its `street` and `between` (metres along it). The run says all ground no row holds.
-   No ground is bare by its use: a ring, a stair and a back passage are dressed too. `"bare": true` is only for ground another place's list holds, and `of` says which place.
-2. **`why`**, from [how Skyrim's streets are dressed](references/skyrims-streets.md) and its people: who uses it and what for, from the programme and the people. A stranger should be able to tell from the things alone which trade's street this is; two neighbouring rows that would read the same are written again.
-3. **`defaults`**: the `palette` (the city's own pieces by word, `tools/places/placing/palettes_outdoors.json`), `"fronts": true` and the `growth`.
-4. **`growth` fills the view.** Most of the dressing seen in a Skyrim street is plants: trees in courts and at a pavement's edge, creepers on blank walls and piers, ferns
-   at a wall's foot. It is said for the whole place and changed in a row where a space differs: `climb` (share of blank wall
-   grown over), `foot` (share of wall foot planted), `trees` (to each 100 m2 of open ground) and `why` (whose neglect or care it is; ground where nothing climbs or nothing
-   grows at a wall's foot says 0 and the reason). Its kinds are the
-   region's own in the palette, with sizes that suit a street. The run never grows one across a window, a lamp or a doorway, in a way or under a roof. A burial ground is planted at its
-   graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
-5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
-   a bench, the watch's fire buckets, a clerk's rolls beside his bread. Prefer what a trade leaves standing (a stall frame, a cart, goods stacked under an arcade)
-   to pots, which are too small to fill a street. Where a space's people have no set of their own, write one there: the thing they work at, then two or three small
-   things only they would have. A set in over a fifth of the spaces is told, and is replaced by particular ones. `"cargo@crate stack"` stands on the kit's
-   pitch of that role. A stall says its `holder`, and its goods are what the traders' list says that person sells. A counter the kit built itself is
-   said under `standing` (`{role: ref id}`), and goods are laid on it. In a small open court, goods go where people come in and work, not all into its one dark corner; a narrow pier
-   is dressed along one side. Where a space has little wall, what stands against walls goes to its edge by itself.
-6. **House fronts are not listed.** `fronts` finds each house whose door opens on the space and who lives there,
-   and `fronts.json` gives what a trade leaves at its door; about half of the other houses have one set and half
-   have none, as in Skyrim's own cities (`newworld/sources/life/skyrim_fronts.json`). A trade it does not know
-   gets a row there, once, for every place. A shop's or a hall's front has the largest true thing of its trade (a rack of smoked fish, nets on their frame, a hide on its frame, a pot
-   rack or kiln, a nest mound, a boat drawn up), since a pot, an egg basket or a jar does not say a trade from the street. A thing Skyrim builds of parts is laid whole (a log on its
-   sawhorse, a hide on its frame): a cut log alone is a plank on the ground. It stands in front of the porch, where a walker on the approach sees all of it.
-7. **Goods to Skyrim's number.** Where a row's sets and fronts leave a space short, the run draws from the place's common goods (`goods` in `defaults`: a set and its share, as `{"casks": 3, "wood store": 2}`; a row of another kind says its own) until as many things are set down to 100 m2 as in
-   Skyrim's streets and yards, and as many that open. Casks, sacks and crates nearest the doors open: each has its owner and its stock row, written after the run.
-8. **What the run keeps clear**: the cartway, stoops and stairs, a door's ground, the spot of anyone who works or stands there and what the kit keeps clear; it uses a pavement only
-   where the way past stays open, and every space's ways are walked after it is filled. Each seller is stood behind the stall as it was placed, facing whoever buys, in a ring of 48.
-9. **What was left out** is in the space's `log.txt`, each with why. `python -m tools.places.placing streets <place> <space> --ground` draws what is underfoot, bright where a thing may stand. Cure by class: a set that fits
-   nowhere gets a smaller piece or another way to stand, a kind of ground read wrongly is the tool's, and only what is true of this one space is its row's.
-10. **The measure** (`view`, or `python -m tools.places.placing bare <place>` alone): a walker every few metres of every street and space, how much of what they see close by is dressing and
-   how many looks have none (the world's own plants round it, a kit's living hedge and a works' heaps and hoist are dressing too, as Skyrim's are), against the middle of Skyrim's own five cities, streets and yards apart (`newworld/sources/life/skyrim_streets.json`). A space
-   under it gets more growth or another trade's set. A space at it is finished. The lane check holds a changed row to the same.
-11. **Its cost.** The build joins every plain static of a 20 m square into one model (`tools/places/joined.py`), so what is fixed costs nothing to add; each fire, fern, shrub, loose good and
-   thing that opens is a draw of its own. So casks and crates away from the doors stay statics, and so does always a tool that leans (a loose shovel slides as its cell loads and ends
-   inside the sill it leant by). `python -m tools.kits.view_cost <place>` counts it before hand-over ([its whole cost, counted](../place-kit-finish/SKILL.md)).
-
-After the place is built, `python -m tools.places people_mesh <place>` proves that each person still reaches their spots. The outdoors' own checks are the seams and
-the grass, below. What a place asks of its builder so that all this works is [spaces for dressing](../../../docs/design/spaces-for-dressing.md). One thing alone outdoors (a story thing, a
-sign, a plant at a seam) goes in by the hand's verbs (`place-look`, Placing a thing).
+Relies on `place-look` (Placing a thing) for whatever is put in by hand. A street, a square, a yard, a stall or an arcade is dressed by
+[place-interiors](../place-interiors/SKILL.md) ([streets and spaces](../place-interiors/references/streets-and-spaces.md)).
 
 ## Bare ground
 
@@ -199,8 +130,8 @@ them runs `owe` to drop the cured row. The places' writer rings each insect spaw
 landing markers (torchbugs fly only to a listed plant or a marker within 14 m, and Skyrim's list holds none of our
 plants), and builds every critter spawner as the world file's copy of it that spawns in rain too (Skyrim's own starts
 nothing in rain or snow, and Black Marsh rains a third of the time); the row names Skyrim's spawner, the writer does the
-rest, and the place's `wildlife` check fails a spawner left on Skyrim's. So a spawner row needs nothing more. Each Hist and pool given torchbugs goes on the place's `STATE.md`
-in-game list, seen at night as `place-walk` says for night critters.
+rest, and the place's `wildlife` check fails a spawner left on Skyrim's. So a spawner row needs nothing more. A torchbug spot is a
+shape already seen in the game: only one of a new shape gets a card (`place-walk`, The loop).
 
 ## Stations and a shrine
 

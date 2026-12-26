@@ -1,6 +1,6 @@
 ---
 name: place-interiors
-description: Furnish and dress a place, the whole recipe - its rooms, of every kind the game holds (a home, a shop, a court, a temple, a ship, a wreck, a ruin, a Xanmeer, a mine, a lair, a cavern nobody built), and with place-grounds its streets and spaces - the whole place planned first, every room's list written to Skyrim's amounts and kinds before the first is placed, all of them placed by one resumable command (tools.places furnish) that checks, counts and states the figure, and a random sample read cold at the end. Routes to one reference per family of kinds and per starting point. Use when any place, room or space is to be furnished, refurnished or dressed, a wall reads as one colour, a seat or idle spot is wanted, or an invisible wall is judged.
+description: Furnish and dress a place, the whole recipe - its rooms, of every kind the game holds (a home, a shop, a court, a temple, a ship, a wreck, a ruin, a Xanmeer, a mine, a lair, a cavern nobody built), and its streets, squares, yards, stalls and arcades - the whole place planned first, every room's list written to Skyrim's amounts and kinds before the first is placed, all of them placed by one resumable command (tools.places furnish) that checks, counts and states the figure, and a random sample read cold at the end. Routes to one reference per family of kinds and per starting point. Use when any place, room or space is to be furnished, refurnished or dressed, a wall reads as one colour, a seat or idle spot is wanted, or an invisible wall is judged.
 ---
 
 # Furnishing and dressing a place
@@ -13,13 +13,13 @@ of it by code, and a room is right at its first placing. Nothing is placed by ha
 The command goes through its steps in order and keeps each under what it read. Where a step wants something of its author it stops, and its last
 line, `NEXT:`, is the one thing to do; do it and give the same command again. (`python` in these skills is `~/.argonia/venv/bin/python`, in the kit's checkout too.) It ends at a place whose rooms and streets are at Skyrim's figure.
 
-Step 9b of the place path ([place-system](../place-system/SKILL.md)). This skill owns the rooms and the command; the streets and spaces it
-also fills are written as [place-grounds](../place-grounds/SKILL.md) says. It relies on, and never repeats:
+Step 9b of the place path ([place-system](../place-system/SKILL.md)). This skill owns the rooms, the
+[streets and spaces](references/streets-and-spaces.md) and the command. It relies on, and never repeats:
 
 - [what goes in a room](../../../docs/design/room-programme.md): the questions a whole place answers, whose culture a room is, the plan's form;
 - `place-design` for what each room is for and gives the player; `place-people` and `place-npcs` for who uses it;
 - `place-rooms`, `place-kit-rooms` and `place-kit-interiors`: the shells, their doors, and which cells make one place;
-- `place-light` for light and fire, `place-stock` for what containers and traders hold, `place-signs` for banners and signs,
+- `place-grounds` for bare ground and seams, sap, small life and stations; `place-light` for light and fire, `place-stock` for what containers and traders hold, `place-signs` for banners and signs,
   `place-story` for quest things.
 
 ## Furnish a place
@@ -77,7 +77,7 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
 6. **The count** (`count`) measures the rooms again and states the place's `furnishing`: the share of its rooms at nine tenths of Skyrim's middle. A room under
    it is told what to add. A room at it is finished and is left alone.
 7. **The streets and spaces** (`ground`, `streets`, `view`): one list for the whole place, one run, one measure
-   ([place-grounds](../place-grounds/SKILL.md), Placing); the place's `dressing` is stated. A place no kit built says its spaces first, in its `yards.json`.
+   ([streets and spaces](references/streets-and-spaces.md)); the place's `dressing` is stated. A place no kit built says its spaces first, in its `yards.json`.
 8. **Check and commit** (`check`): `check_my_place` on what changed, and each builder's list pushed, as it was placed, to its city's branch of the kit's
    repository, so that the next run starts from it. Commit by path the place's files, its stock, `newworld/sources/furnish/<place>` and its figures, together; land.
 9. **The sample, once, at the end** (`sample`, `read`): one room in eight and one street or space in eight, at least three of each, drawn by the place's name, a room
@@ -158,7 +158,8 @@ Each room is written from its own profile, never a neighbour's: its kind, whose 
 the kit's shape table (`kits/core/furnish/table.json`) and ours (`tools/places/placing/words.json`, `words_dressing.json`): each is a held or a made
 piece with its measured size, in the make of whose house it stands in. Held or made is settled piece by piece by
 [when a piece is worth making](../../../docs/design/skyrim-asset-methods.md): loose things are always held ones, the mods' Argonian pieces come first for
-Argonian people, and a held piece that looks right is used. For a thing with no word, read the catalogue
+Argonian people, and a held piece that looks right is used. Nothing a list gives, by word or by id, looks Nordic, whatever its name
+(four of the Saxhleel amulets are ancient Nord ones): the command refuses it. For a thing with no word, read the catalogue
 ([the plan](../../../docs/design/room-programme.md)) and add its word for every place at once; a thing nobody holds is a lack, written down, never stood in for.
 
 How a thing is held and lies, soft and hard, scale, ways, walls of one colour, where people spend the day, point sounds, collision boxes and light

@@ -99,7 +99,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, small life, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds, collision boxes | `place-interiors` (the recipe), `place-grounds` (the streets' list) |
+| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds, collision boxes | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
@@ -142,7 +142,7 @@ Which skill for a common job:
 | A person standing at nothing; no sound at a landing, a weir or an inn | `place-interiors`, setting-things (Where people spend the day; Point sounds) |
 | Several stills to take at once, or a before and an after | `place-look` (Many stills and one sheet) |
 | A form id clash, a rebase stopped on a ledger, a job that waits for the machine | `place-lane` |
-| An arcade, an open-sided hall, a porch, a market stall | `place-grounds` (Covered and open-sided spaces) |
+| An arcade, an open-sided hall, a porch, a market stall | `place-interiors` (streets and spaces, Covered and open-sided) |
 | "Furnish and dress <place>", any room or space of it, its tableware, soft goods, books and hangings | `place-interiors` (Furnish a place); what containers hold, `place-stock` |
 | A house the player can buy | `place-npcs` (A house for sale); its room, `place-rooms` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |

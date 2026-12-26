@@ -270,7 +270,7 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    - behind the counter, on the side its shape gives the seller (our market stall's open back), `facing` across it, so the
      counter is between them and whoever comes, and the ground before it is open for 2 m. Outdoors this is not worked out
      by hand: `python -m tools.places.placing streets <place> <space> --people` turns a stall whose front looks into a
-     wall and stands its holder behind it from the stall's real triangles (`place-grounds`, Placing), whatever pitch it
+     wall and stands its holder behind it from the stall's real triangles (`place-interiors`, streets and spaces), whatever pitch it
      has; run it again whenever a stall is laid, moved or changes hands. Only a stall the kit built with its back shut
      (no body can walk in) is sold from in front, at its end, the seller's back to it;
    - reached a body wide from the door's arrival: `python -m tools.places reach <place> --from <the arrival> --to

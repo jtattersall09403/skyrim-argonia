@@ -5,6 +5,10 @@ laid by has changed, and is otherwise passed over whatever the run was asked:
                                     rows of the pieces it asks for, the city's shares, and the code of ours that lays rooms
     laid(place, room)            -> the rows of ours that stand in it now, each by what it is and where
     stands(place, room, out)     -> whether what the last run left in `out` is still true of the place files
+
+A change to the placing code that lays every room as before is proved by one room's `ops.json` before and after and said by `placing same-rooms
+[<file> ...]` (again after a rebase, before landing), so that no city is placed again for it; the rooms a cure does reach are taken by name (`placing rooms
+<place> --rooms A,B --again`). The run's measure is processor seconds a room, in each room's `taken.json` (`parts`): one far over the others is asked why.
 """
 from __future__ import annotations
 

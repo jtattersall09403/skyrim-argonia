@@ -13,7 +13,7 @@ in first (`place-kit-interiors`).
 what a room is sent back for), `kits/core/furnish/table.json` (every held and made piece with its measured size,
 front, tops, seats and beds) and `kits/core/furnish/held.json` (every loose thing we can lay, by name, kind and size).
 The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
-there, and the run lays those first; `lists` refuses one that looks Nordic, whatever its name (four of the Saxhleel amulets are ancient Nord ones). A piece the table lacks is measured and added by us: its word in
+there, and the run lays those first. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
 A rug, a hanging, a banner or any other patterned piece is first seen flat on and large, each of its makes for itself, and its pattern read: one that shows a sign
 of our own world (a hooked cross, a flag, lettering) gets its row in `newworld/places/barred_pieces.jsonl` with the clean piece that stands in for it, and the draft check refuses it everywhere.
@@ -39,12 +39,8 @@ all of a draft's spaces: `placing rooms <place> --from <outdoors folder> --draft
 **A room is placed once for what it is laid by**: its builder's three files, what it gives, its shell, who lives there, the pieces it asks for, what else stands
 in it, and the placing code. Every other room is passed over in a tenth of a second and its last result said again, `--again` or not, so the same line is run each
 time over the whole city: a trial is the line without `--write`, the same line with `--write` puts what the trial placed into the place files and places nothing twice, and a run
-that was stopped is run again from its start. `--keep` passes over a change of the placing code alone.
-
-**When the code changes.** A change to the placing code that lays every room as before is proved by one room's `ops.json` before and after and said by
-`python -m tools.places.placing same-rooms [<file> ...]` (again after a rebase, before landing), so no city is placed again for it; the rooms a cure does
-reach are taken by name (`placing rooms <place> --from <folder> --rooms A,B --again --write "<why>"`). The run's measure is processor seconds a room, in each room's
-`taken.json` (`parts`): one far over the others is asked why before the next city.
+that was stopped is run again from its start. `--keep` passes over a change of the placing code alone, and rooms are taken again by name with
+`placing rooms <place> --from <folder> --rooms A,B --again --write "<why>"`.
 
 **Goods lie where the shelf is solid**, never where it is only drawn: the run asks this of every sill, board, tray and basket before
 it lays a thing, by the piece's own collision. A thing that still falls (`placing borne`) lies on one that is drawn and not solid. The goods stay; the piece is made solid

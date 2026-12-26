@@ -244,6 +244,6 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   in front of it and a lamp whose light falls on the face the walker sees, its lantern beside the board, never in
   front. The size: the held piece's own scale, measured against Skyrim's sign at the same distance. At 20 m a sign
   reads as a sign at a door; its picture reads as the walker comes closer.
-- The large thing of its trade that stands at a shop's or hall's door beside its sign is street dressing ([place-grounds](../place-grounds/SKILL.md), Placing, 6).
+- The large thing of its trade that stands at a shop's or hall's door beside its sign is street dressing ([streets and spaces](../place-interiors/references/streets-and-spaces.md), Placing, 6).
 - A hung sign's model is a fixed body: a model with loose physics is dropped by the game at cell load and lies on the
   ground. Choose a fixed piece, and see it hanging in the game on the walk (`place-walk`).
