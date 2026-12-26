@@ -3100,32 +3100,6 @@
    }
   },
   {
-   "ref": "LAY5A6670D8B9PLACE",
-   "space": "RuctionHall",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 3,
-     "why": "clean linen"
-    },
-    {
-     "item": "Skyrim.esm:03EADD",
-     "count": 1,
-     "why": "for whoever lost"
-    }
-   ],
-   "owner_household": "gideon.household.Home40",
-   "why": "for linen, soap, teeth in a saucer: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
-   ]
-  },
-  {
    "ref": "LAY9CFFF61AE6PLACE",
    "space": "RuctionHall",
    "kind": "barrel",
@@ -4258,7 +4232,7 @@
    ]
   },
   {
-   "ref": "LAYB1896A3DD7PLACE",
+   "ref": "LAY944A148D12PLACE",
    "space": "RuctionHall",
    "kind": "chest",
    "security": "S1",
@@ -4681,7 +4655,7 @@
    ]
   },
   {
-   "ref": "LAY50805AECAFPLACE",
+   "ref": "LAY405EEB4E47PLACE",
    "space": "CouncilSeat",
    "kind": "chest",
    "security": "S1",
@@ -5064,7 +5038,7 @@
    }
   },
   {
-   "ref": "LAY621F00D032PLACE",
+   "ref": "LAYEE7EF7E111PLACE",
    "space": "CouncilSeat",
    "kind": "urn",
    "security": "S1",
@@ -11978,21 +11952,6 @@
    ]
   },
   {
-   "ref": "LAY405EEB4E47PLACE",
-   "space": "CouncilSeat",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.Home36",
-   "why": "cups for a governor's visit: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
-   ]
-  },
-  {
    "ref": "LAY1947F8ACC0PLACE",
    "space": "CouncilSeat",
    "kind": "barrel",
@@ -12031,6 +11990,373 @@
    "cites": [
     "fill:words",
     "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY114D247200PLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "what such a household has more of: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY64B2C19A11PLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "what was given to her and is too good to leave out: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAYBBEC66BB3APLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "the better gifts, kept out of the damp: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAYCDCFEEF446PLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 1,
+     "why": "a recipe worth having"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Home19",
+   "why": "the feast candles, under lock: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY4DE0DE3492PLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY5942095B3DPLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY8EA41DC4E1PLACE",
+   "space": "Dibellaseum",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home19",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAY8FCAE58D2CPLACE",
+   "space": "RuctionHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 5,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "ale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYB6948980E5PLACE",
+   "space": "RuctionHall",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 5,
+     "why": "drawn off for the week"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "ale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY06843CE625PLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "cabbages and dried fish for the men who work the ring: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY3848626DA2PLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "cabbages and dried fish for the men who work the ring: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY5B9AD7DB9DPLACE",
+   "space": "RuctionHall",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "today's bread"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "bread for the crowd, a cloth over it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAY85A935328FPLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "cabbages and dried fish for the men who work the ring: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYA461283937PLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "vegetables and dried fish, bought off a boat: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYCC4691B1BAPLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "cabbages and dried fish for the men who work the ring: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYF18184D10CPLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "cabbages and dried fish for the men who work the ring: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
+   ]
+  },
+  {
+   "ref": "LAYF3D9E3488BPLACE",
+   "space": "RuctionHall",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home40",
+   "why": "cabbages and dried fish for the men who work the ring: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X5BPK79DAEMN4M2JMP2YVS58ZH"
    ]
   }
  ],
