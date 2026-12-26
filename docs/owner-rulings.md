@@ -2595,3 +2595,8 @@ The same day, widened beyond the world: "What I want is that stuff that's been b
 ## 2026-12-26: triangle cutting stops until his walk (chat)
 
 "Ok so stop trying to cut triangles for now though and let's see how it is in my walk." No more triangles are cut from Gideon, Thorn or Tsonac until he has read the frame rate on his walk; the cuts made and not landed stay on the branch `outdoor-cost-rows`, to be taken up or dropped by his readings. The budget at a kit's making stays.
+
+
+## 2026-12-26: no requirement of a daytime insect or bird near an arrival spot or a way in (chat)
+
+"8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. The check that fails a place or the world for an arrival spot, a way in or a point of a walk with no day insect or bird near is taken out, with the skill lines that ask for it. Insects and birds already placed stay as they are.
