@@ -85,23 +85,24 @@ def unborne(rows: list, only=None, by=None) -> list:
         if t is None:
             return None
         M = np.asarray(xform.matrix(rows[i]["pos"], rows[i].get("rot") or [0, 0, 0], rows[i].get("scale") or 1.0), float)
-        return ((t.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / 70).reshape(-1, 3, 3)
+        q = ((t.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / 70).reshape(-1, 3, 3)
+        a, b = q.min(1), q.max(1)
+        return q, a, b, a.min(0), b.max(0)
     at = np.array([r["pos"] for r in rows], float) / 70
     tree = cKDTree(at)
     big = [i for i, r in enumerate(rows) if _reach(r["base"]) / 70 > NEAR / 2]
     out = []
     for i in mine:
-        t = tris(i)
-        if t is None:
+        if tris(i) is None:
             continue
-        p = t.reshape(-1, 3)
-        lo, hi = p.min(0), p.max(0)
+        t, _a, _b, lo, hi = tris(i)
         near = []
         for k in {*tree.query_ball_point(at[i], NEAR), *big} - {i}:
-            q = tris(k)
-            if q is None:
+            if tris(k) is None:
                 continue
-            a, b = q.min(1), q.max(1)
+            q, a, b, low, high = tris(k)
+            if (low[:2] >= hi[:2]).any() or (high[:2] <= lo[:2]).any() or low[2] >= lo[2] + 0.1:
+                continue
             q = q[((a[:, :2] < hi[:2]) & (b[:, :2] > lo[:2])).all(1) & (a[:, 2] < lo[2] + 0.1)]
             if len(q):
                 near.append(q)

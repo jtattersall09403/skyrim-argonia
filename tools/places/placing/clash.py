@@ -185,9 +185,25 @@ def overhead(a, b, most: int = 120) -> float:
     return out
 
 
+MET: dict = {}        # two shapes as they stand to each other -> what `meets` said of them: a room is tried in rounds, most of it the same
+
+
 def meets(a, b, resting: bool = False, soft: bool = False):
     """What two posed things share, or None: (kind, how many). `resting`: one stands on the other, so the face
     between them is not counted. `soft`: one of them is a cloth or a heap, which a thing may rest in."""
+    alo, ahi = a.box()
+    blo, bhi = b.box()
+    if (alo > bhi + TOL).any() or (blo > ahi + TOL).any():
+        return None
+    got = MET.get(key := (a.key, b.key, resting, soft))
+    if got is None:
+        if len(MET) > 50_000:
+            MET.clear()
+        got = MET[key] = _meets(a, b, resting, soft), a.body.tris, b.body.tris       # the triangles, so that their ids stay theirs
+    return got[0]
+
+
+def _meets(a, b, resting: bool, soft: bool):
     alo, ahi = a.box()
     blo, bhi = b.box()
     if (alo > bhi + TOL).any() or (blo > ahi + TOL).any():

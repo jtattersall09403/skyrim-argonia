@@ -62,7 +62,7 @@ class Body:
     moving: bool = False                   # the game moves it (a body that falls): it must rest on something
     bears: object = field(default=None, repr=False)       # rays against what the game makes solid of it: what lies on it lies there
     _rays: object = field(default=None, repr=False)
-    _pts: object = field(default=None, repr=False)
+    _own: dict = field(default_factory=dict, repr=False)     # what is read of its triangles once, shared by its askers' copies
 
     @staticmethod
     def measure(name: str, tris, solid=None, front=None, back=None) -> "Body":
@@ -128,10 +128,10 @@ class Body:
         return self._rays
 
     def points(self) -> np.ndarray:
-        if self._pts is None:
+        if "points" not in self._own:
             p = fast.points(self.tris, 0.04)
-            self._pts = p if len(p) <= 4000 else p[np.linspace(0, len(p) - 1, 4000).astype(int)]
-        return self._pts
+            self._own["points"] = p if len(p) <= 4000 else p[np.linspace(0, len(p) - 1, 4000).astype(int)]
+        return self._own["points"]
 
     @property
     def size(self):
@@ -251,6 +251,12 @@ class Posed:
         self.turn = turn
         self.R = rot(turn)
         self._tris = self._rays = self._pts = self._box = None
+
+    @property
+    def key(self) -> tuple:
+        """What it is and how it stands, for an answer kept of it, beside its triangles, which are its shape's alone."""
+        b = self.body
+        return id(b.tris), b.flat, b.soft, self.at.tobytes(), repr(self.turn)
 
     @property
     def yaw(self) -> float:

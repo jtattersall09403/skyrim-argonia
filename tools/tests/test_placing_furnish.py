@@ -637,3 +637,21 @@ def test_a_front_room_never_shows_what_its_owner_hides(monkeypatch):
     room = N(record={}, things={}, parts={"desk-top": dict(size=[1.5, 0.7], extent=[1.5, 0.7, 0.8])})
     F.goods(dict(kind="home", hidden={roll}, things=[dict(id="p", role="goods", put={"on": "desk-top"}, goods="papers", amount="full", why="papers, a scroll and a roll of paper")]), room, {})
     assert asked["desk-top"] and roll not in [b for b, _ in asked["desk-top"]]
+
+
+def test_a_rooms_key_reads_what_lays_rooms_and_nothing_of_the_streets(monkeypatch, tmp_path):
+    from tools.places.placing import roomkey, rooms
+    got = roomkey.laid_by()
+    assert {"body.py", "run.py", "solver.py", "walls.py", "fast.py", "validate.py", "sets.json", *rooms.CODE} <= set(got)
+    assert not {"outdoors.py", "growth.py", "streets.py", "street_life.py", "draw.py", "picture.py", "sets_outdoors.json"} & set(got)
+    for n, said in (("furnish.py", "from . import a, b\nHERE / 'x.json'\n"), ("a.py", "    from .c import q\n"), ("b.py", ""), ("c.py", ""), ("x.json", ""), ("new.py", ""), ("growth.py", "")):
+        (tmp_path / n).write_text(said)
+    monkeypatch.setattr(roomkey, "HERE", tmp_path)
+    assert roomkey.laid_by() == ["a.py", "b.py", "c.py", "furnish.py", "x.json"]
+
+
+def test_a_file_that_answers_as_before_moves_no_rooms_key(monkeypatch):
+    from tools.places.placing import roomkey, rooms
+    was, said = roomkey._code.__wrapped__(), rooms._code
+    monkeypatch.setattr(rooms, "_code", lambda f: said(f) + (b"\nQ = 1\n" if f.name == "body.py" else b""))
+    assert roomkey._code.__wrapped__() != was

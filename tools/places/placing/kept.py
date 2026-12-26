@@ -78,6 +78,7 @@ def _write(f: Path, said: bytes) -> None:
     os.replace(tmp, f)
 
 
+_SWEPT: set = set()
 OLD = 14 * 86400        # s: what is read of a room's shell is let go this long after it was last asked for
 
 
@@ -101,8 +102,10 @@ def of_shell(kind: str, asked: tuple, code: tuple, make):
         pass
     got = make()
     _write(f, zlib.compress(pickle.dumps(got, protocol=5), 1))
-    for q in d.iterdir():
-        with contextlib.suppress(OSError):
-            if time.time() - q.stat().st_mtime > OLD:
-                q.unlink()
+    if d not in _SWEPT:         # once a process: the folder has thousands, and a new room writes some hundred
+        _SWEPT.add(d)
+        for q in d.iterdir():
+            with contextlib.suppress(OSError):
+                if time.time() - q.stat().st_mtime > OLD:
+                    q.unlink()
     return got

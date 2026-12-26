@@ -81,7 +81,10 @@ def city_chest(folder: Path, pieces: dict) -> str | None:
 def _shape(t):
     from shapely.geometry import MultiPoint
     from shapely.ops import unary_union
-    return unary_union([MultiPoint([tuple(map(float, t.world(p))) for p in o]).convex_hull for layer in t.piece["layers"] for o in layer["outlines"]])
+    got = t.__dict__.get("_plan")           # read once for as long as it stands so: every place tried on a wall asks it of all that stands
+    if got is None or got[0] != tuple(t.pose) or got[1] is not t.piece:
+        got = t._plan = (tuple(t.pose), t.piece, unary_union([MultiPoint([tuple(map(float, t.world(p))) for p in o]).convex_hull for layer in t.piece["layers"] for o in layer["outlines"]]))
+    return got[2]
 
 
 def _before(t):

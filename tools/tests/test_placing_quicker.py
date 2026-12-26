@@ -33,6 +33,10 @@ def test_the_kits_own_answers(tmp_path):
     p = np.random.default_rng(6).random((3000, 3)) * 6
     a, b = (m.Boxes([(x, 2 * y, z) for x, y, z in zip(c, h, R)]) for m in (was, now))
     assert a.inside(p, 0.02).any() and np.array_equal(a.inside(p, 0.02), b.inside(p, 0.02))
+    t = np.random.default_rng(7).random((400, 1, 3)) * 6 + np.random.default_rng(8).random((400, 3, 3))
+    a, b = (m.Drawn(t, [(x, 2 * y, z) for x, y, z in zip(c, h, R)]) for m in (was, now))
+    assert type(b).cast is not type(a).cast and (a.cast(p, [0.6, 0.8, 0.0], 2.0) < 2).any()
+    assert all(np.array_equal(a.cast(p, d, most), b.cast(p, d, most)) for d in ([0.6, 0.8, 0.0], [0.0, 0.0, -1.0]) for most in (0.7, 30.0)) and np.array_equal(a.inside(p), b.inside(p))
     piece = dict(middle=[0.1, 0.0], layers=[dict(z=[0, 0.4], outlines=[[[-0.5, -0.2], [0.5, -0.2], [0.5, 0.2]]]), dict(z=[0.4, 1], outlines=[[[-0.5, 0], [0.1, 0], [0, 0.2]]])])
     a, b = (m.Thing(dict(id="t"), piece, [1.0, 2.0, 0.5, 0.7]) for m in (was, now))
     for _ in range(2):

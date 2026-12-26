@@ -11,12 +11,14 @@ from __future__ import annotations
 import functools
 import hashlib
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-# run and drawn by, never laid by: a change of these places no room again
-ASIDE = ("__main__.py", "rooms.py", "roomkey.py", "picture.py", "draw.py", "kit_stills.py", "check_words.py", "fleet.py", "kept.py", "queries.py", "enough.py", "contents.py", "measure_room.py", "wallread.py",
-         "held.py", "loose.py", "lamps.py", "stall.py", "streets.py", "dressing.py", "as_before.json")
+# read on the way to a room and laying none of it: how it is run, drawn and kept, and what an outdoor space alone is laid by
+ASIDE = ("rooms.py", "roomkey.py", "picture.py", "kept.py", "lamps.py", "loose.py")
+OUTDOORS = ("outdoors.py", "growth.py", "street_life.py", "stretches.py", "goods.py", "openable.py", "fronts.py", "drafted.py",
+            "fronts.json", "palettes_outdoors.json", "sets_outdoors.json")
 BESIDE = ("interiors.py", "layout.py", "seat.py", "use_space.py", "shape.py", "serves.py", "whose.py", "programme.py")       # of tools/places
 
 
@@ -28,14 +30,32 @@ def _sha(*said) -> str:
     return h.hexdigest()
 
 
+def laid_by(first: str = "furnish.py") -> list:
+    """The files of this folder a room's placing reaches, by what each says it reads: a module made since for the streets, or for
+    a drawing, places no room again."""
+    here = {f.name for f in HERE.iterdir() if f.suffix in (".py", ".c", ".json")} - {*ASIDE, *OUTDOORS, "as_before.json"}
+    got, todo = set(), [first]
+    while todo:
+        n = todo.pop()
+        if n in got or n not in here:
+            continue
+        got.add(n)
+        if n.endswith(".py"):
+            said = (HERE / n).read_text()
+            words = {w for a, b in re.findall(r"^\s*from (?:\.|tools\.places\.placing)(\w*) import ([^\n]+)", said, re.M) for w in ([a] if a else re.findall(r"\w+", b))}
+            words |= set(re.findall(r"^\s*from tools\.places\.placing\.(\w+) import", said, re.M))
+            todo += [f"{w}.py" for w in words] + re.findall(r"[\"'](\w+\.(?:json|c))[\"']", said)
+    return sorted(got)
+
+
 @functools.lru_cache(maxsize=None)
 def _code() -> str:
     """The code and the lists that lay a room, those of `rooms.CODE` apart, which a stamp has already."""
     from tools.newworld.codekey import code_digest
 
-    from .rooms import CODE
-    files = [f for f in sorted(HERE.iterdir()) if f.suffix in (".py", ".c", ".json") and f.name not in (*ASIDE, *CODE)] + [HERE.parent / n for n in BESIDE]
-    return _sha(*(code_digest(f.read_bytes(), f.name) for f in files))
+    from . import rooms
+    files = [HERE / n for n in laid_by() if n not in rooms.CODE] + [HERE.parent / n for n in BESIDE]
+    return _sha(*(f"{f.name} {code_digest(rooms._code(f), f.name)}" for f in files))
 
 
 @functools.lru_cache(maxsize=None)

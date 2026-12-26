@@ -15,7 +15,8 @@ import numpy as np
 
 from . import fast
 
-FROM = {"Boxes.inside": "5f500f33", "Thing.world": "a119cf72", "Thing.layers": "498e9070", "Thing.half": "673489bf", "Thing.middle": "d51d3220"}      # sha1 of each as the kit has it
+FROM = {"Boxes.inside": "5f500f33", "Thing.world": "a119cf72", "Thing.layers": "498e9070", "Thing.half": "673489bf", "Thing.middle": "d51d3220",
+        "Drawn.__init__": "c50b8f28", "Drawn.cast": "a42f63df"}      # sha1 of each as the kit has it
 
 
 def same(cls, name: str) -> bool:
@@ -75,6 +76,15 @@ def quicken(m):
     for n in WALLS:
         if reads_the_shell_alone(m.Room, n):
             setattr(m.Room, n, _once(vars(m.Room)[n], n))
+    if hasattr(m, "Drawn") and all(same(m.Drawn, n) for n in ("__init__", "cast")):
+        def drawn(self, tris, rows):
+            from .geom import Rays
+            m.Boxes.__init__(self, rows)
+            self.drawn = Rays.of(tris)
+
+        def cast(self, o, d, most=30.):
+            return self.drawn.far(np.asarray(o, float), np.asarray(d, "f"), most).astype(float)
+        m.Drawn.__init__, m.Drawn.cast = drawn, cast
     T = m.Thing
     if all(same(T, n) for n in ("world", "layers", "half", "middle")):
         def stood(self):

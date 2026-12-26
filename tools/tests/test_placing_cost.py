@@ -290,3 +290,55 @@ def test_a_model_looked_up_is_written_once_beside_what_others_wrote(tmp_path, mo
     assert shape._index_key("c.nif") == "3"           # the same file, reached by another folder
     monkeypatch.setattr(shape, "_made_from", lambda m: [["loose", "/two/meshes/c.nif", 5, 7], 12])
     assert shape._index_key("c.nif") is None
+
+
+def test_what_was_said_of_a_pose_is_said_again_unasked_and_of_another_is_asked(monkeypatch):
+    from tools.places.placing import clash
+    from tools.places.placing.body import Body, Posed
+    monkeypatch.setattr(clash, "MET", {})
+    asked, was = [], clash._meets
+    monkeypatch.setattr(clash, "_meets", lambda *a: asked.append(1) or was(*a))
+    a, b = Body.box("a", 1.0, 1.0, 1.0), Body.box("b", 0.4, 0.4, 0.4)
+    first = clash.meets(Posed(a, (0, 0, 0)), Posed(b, (0.5, 0, 0.2)))
+    assert first and clash.meets(Posed(a, (0, 0, 0)), Posed(b, (0.5, 0, 0.2))) == first and len(asked) == 1
+    clash.meets(Posed(a, (0, 0, 0)), Posed(b, (0.5, 0, 0.2), 30.0)), clash.meets(Posed(a, (0, 0, 0)), Posed(b, (0.5, 0, 0.2)), resting=True)
+    assert len(asked) == 3
+    b.soft = True
+    clash.meets(Posed(a, (0, 0, 0)), Posed(b, (0.5, 0, 0.2)))
+    assert len(asked) == 4
+
+
+def test_a_turned_body_is_as_wide_by_its_outermost_points_as_by_all():
+    import math
+    from types import SimpleNamespace as N
+
+    from tools.places.placing import lay
+    r = np.random.default_rng(3)
+    t = r.normal(size=(3000, 3, 3)) * 0.2
+    flat = np.stack([np.linspace(0, 1, 60)] * 3, 1).reshape(-1, 3, 3)
+    for tris in (t, flat, t[:4]):
+        b = N(tris=tris, lo=tris.min((0, 1)), hi=tris.max((0, 1)), _own={})
+        P = tris.reshape(-1, 3)
+        for yaw in r.random(40) * 360:
+            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            q = np.column_stack((P[:, 0] * c - P[:, 1] * s, P[:, 0] * s + P[:, 1] * c))
+            f = lay.Form(b, yaw)
+            assert np.array_equal(f.lo, np.floor(q.min(0) / lay.CELL).astype(int)) and np.array_equal(f.lo + f.n, np.ceil(q.max(0) / lay.CELL).astype(int))
+        assert len(b._own["rim"]) <= len(P)
+    assert len(lay.rim(N(tris=t, _own={}))) < 200
+
+
+def test_a_thing_moved_is_drawn_where_it_stands_now():
+    from tools.places.placing import gives
+
+    class T:
+        piece = dict(layers=[dict(outlines=[[[0, 0], [1, 0], [1, 1], [0, 1]]])])
+        pose = [0.0, 0.0, 0.0, 0.0]
+
+        def world(self, p):
+            return np.asarray(p, float) + self.pose[:2]
+    t = T()
+    a = gives._shape(t)
+    assert gives._shape(t) is a
+    t.pose = [3.0, 0.0, 0.0, 0.0]
+    assert gives._shape(t).bounds == (3.0, 0.0, 4.0, 1.0)

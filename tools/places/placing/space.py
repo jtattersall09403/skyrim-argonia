@@ -90,6 +90,8 @@ class Space:
         self.standing = {p.id: Posed(Body.where_it_stands(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
         self._reached = self._ground = None
         self._panes = None
+        self._cut: dict = {}        # a shape as it stands -> what `cuts` said of it
+        self._full: dict = {}       # a box -> whether the room's own fabric reaches into it
         self.fall = 0.0         # how steep a fall a thing may stand on, sunk to its lowest foot: none in a room
         self.kept: list[Kept] = []
         self.reserves: list[dict] = []
@@ -305,11 +307,25 @@ class Space:
         return top - b.bed_z + 0.003, None, share
 
     # ---- clear of the room ----
+    def fills(self, centre, half) -> bool:
+        """Whether the room's own fabric reaches into a box."""
+        c, r = np.asarray(centre, float), np.asarray(half, float)
+        got = self._full.get(key := (c.tobytes(), r.tobytes()))
+        if got is None:
+            got = self._full[key] = bool(tris_in_box(self.near(c - r - 1e-6, c + r + 1e-6), c, r))
+        return got
+
     def cuts(self, p: Posed, floor: bool = True, against=(), niche: bool = False, drawn: bool = False) -> str | None:
         """What of the room's own fabric the thing shares space with, in words, or None. `floor`: it stands on
         what is under it, which is not counted. `against`: [(point, into)] wall planes it is set to, whose own
         surface is not counted. `drawn`: its place was worked out on the drawn triangles, which alone judge it: the
         survey's cells are too coarse for a flat thing on a wall that runs aslant to them."""
+        got = self._cut.get(key := (p.key, floor, tuple(np.asarray(v, float).tobytes() for q in against for v in q), niche, drawn, self.fall))
+        if got is None:
+            got = self._cut[key] = self._cuts(p, floor, against, niche, drawn), p.body.tris
+        return got[0]
+
+    def _cuts(self, p: Posed, floor: bool, against, niche: bool, drawn: bool) -> str | None:
         lo, hi = p.box()
         fl = lo[2] + (0.04 if drawn else 0.02) + self.sunk(p) if floor else None      # a lashing or a board's end under one foot is stood on
         if p.body.soft:
@@ -355,7 +371,7 @@ class Space:
         ln = np.linalg.norm(d, axis=1)
         if (ln < 0.03).any():
             return True
-        t = self.fab_rays.reach(np.tile(c, (len(to), 1)), d / ln[:, None], 1e9)
+        t = self.fab_rays.reach(np.tile(c, (len(to), 1)), d / ln[:, None], ln)
         return bool((t >= ln - 0.01).any())
 
     def low_over_way(self, p: Posed, placed: dict) -> str | None:

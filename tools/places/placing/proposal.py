@@ -17,7 +17,6 @@ from scipy.spatial import cKDTree
 
 from . import clash
 from .body import SIDES, Posed
-from .geom import tris_in_box
 from .relations import COMPASS, Thing
 from .result import Why, no, un
 from .space import RADIUS, UNDER, Kept, Space, person
@@ -292,7 +291,7 @@ class Placer:
         sp = self.space
         lo, hi = k.centre - k.half, k.centre + k.half
         up = np.array([0.0, 0.0, 0.03])
-        if tris_in_box(sp.near(lo, hi), k.centre + up, k.half - up - 1e-4):
+        if sp.fills(k.centre + up, k.half - up - 1e-4):
             return "the room itself"
         for sid, st in sp.standing.items():
             slo, shi = st.box()

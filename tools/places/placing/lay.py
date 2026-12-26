@@ -8,12 +8,14 @@ touches. The result is a pose in the supporter's frame, right wherever the suppo
 """
 from __future__ import annotations
 
+import contextlib
+import copy
 import hashlib
 import json
-import copy
 import math
 
 import numpy as np
+from scipy.spatial import ConvexHull, QhullError
 
 from .body import Body
 
@@ -31,13 +33,25 @@ def number(*parts) -> float:
     return (int.from_bytes(hashlib.blake2b(tag, digest_size=6).digest(), "big") + 0.5) / 2 ** 48
 
 
+def rim(body: Body) -> np.ndarray:
+    """The plan points of a body that can be the outermost any way it is turned: all but those a hair inside its outline."""
+    if "rim" not in body._own:
+        P = np.unique(body.tris.reshape(-1, 3)[:, :2], axis=0)
+        if len(P) > 40:
+            with contextlib.suppress(QhullError):       # all on one line: every point is asked
+                a = ConvexHull(P).equations
+                P = P[(P @ a[:, :2].T + a[:, 2]).max(1) > -1e-6]
+        body._own["rim"] = P
+    return body._own["rim"]
+
+
 class Form:
     """A body turned one way, as two height maps about its own origin: its underside and its top."""
 
     def __init__(self, body: Body, yaw: float):
         a = math.radians(yaw)
         c, s = math.cos(a), math.sin(a)
-        P = body.tris.reshape(-1, 3)
+        P = rim(body)
         q = np.column_stack((P[:, 0] * c - P[:, 1] * s, P[:, 0] * s + P[:, 1] * c))
         self.lo = np.floor(q.min(0) / CELL).astype(int)
         n = np.ceil(q.max(0) / CELL).astype(int) - self.lo

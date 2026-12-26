@@ -153,7 +153,7 @@ FULL = 1.2e6        # KB: what one process may hold of a city's models before th
 def forget() -> int:
     """What was read of the room just done is let go (the city's models stay); how much is still held, KB, swapped or not."""
     import gc
-    for name, of in (("tools.places.placing.scene", "_LOOK"), ("tools.places.use_space", "_FLOOR"), ("tools.places.shape", "_POSED"), ("tools.places.shape", "_SORTED")):
+    for name, of in (("tools.places.placing.scene", "_LOOK"), ("tools.places.use_space", "_FLOOR"), ("tools.places.shape", "_POSED"), ("tools.places.shape", "_SORTED"), ("tools.places.placing.clash", "MET")):
         if name in sys.modules:
             getattr(sys.modules[name], of).clear()
     gc.collect()

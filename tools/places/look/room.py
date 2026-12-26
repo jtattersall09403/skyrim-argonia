@@ -45,6 +45,7 @@ class Floor:
         a, b, c = (self.V[self.T[:, k]] for k in range(3)) if len(self.T) else (np.zeros((0, 3)),) * 3
         self.a, self.b, self.c = a, b, c
         self.near: dict = {}
+        self.under: dict = {}
         self.lo = np.minimum(np.minimum(a, b), c)
         self.hi = np.maximum(np.maximum(a, b), c)
         self.floor = float(np.median(self.V[self.T].reshape(-1, 3)[:, 2])) if len(self.T) else 0.0
@@ -86,6 +87,13 @@ class Floor:
         surface no more than `tol` over z; a thing under the room's lowest walked floor is measured against the lowest
         surface there; one where only a deck above it is walked (the walkable mesh cut round the cargo and clutter it
         stands among, on a lower deck) has no floor to judge by: None."""
+        if (x, y, z, tol) not in self.under:        # a room is judged some times over, what stands in it mostly as it stood
+            if len(self.under) > 200_000:
+                self.under.clear()
+            self.under[x, y, z, tol] = self._height_below(x, y, z, tol)
+        return self.under[x, y, z, tol]
+
+    def _height_below(self, x: float, y: float, z: float, tol: float):
         if not len(self.T):
             return None
         m = self.at(x, y)
