@@ -2579,3 +2579,8 @@ On a brief that had an agent measure how Skyrim's towns give street cells their 
 ## 2026-12-26: unattended means decide; the road cuts near places are approved by the lead for him (chat)
 
 On the call put to him (approve the ground cut under roads near 15 places, or put it back): "Argh stop putting questions to me, you are running unattended, decide for me. Whatever will result in least hassle/work to leave us in a state that all important checks pass and the game does what I want". Decided A: the road cuts stay (the roads lie on the ground; the other choice brings back 110 buried or hanging road stones and 261 badly seated); the few things left on moved ground beside a road are set back on it. The rows of `newworld/sources/ground_ordered.jsonl` were written by the lead on these words.
+
+
+## 2026-12-26: the world is built once and then edited, never remade (chat)
+
+"I mean, do we need any rerun or rebuild stages at all ever??? In my mind, we are just building a world and building places in it, and when we need to make edits to that world we make them? So surely we don't need any of this keying or remaking or anything anyway? I get it for some things like tests, checking that edits we make don't break anything, but we don't need to do rebuilding or remaking things surely?" The world as it stands (ground, hills, plants, creatures, paint, roads, walking mesh) is the world; a change is an edit to it with its consequences in the cells it touches; nothing is generated again from inputs. What remains after an edit: the game file written out, and the checks. The redesign of the world run to this is the next session's first work on the world; the run of 26 December finishes the present way under the ground comparison.
