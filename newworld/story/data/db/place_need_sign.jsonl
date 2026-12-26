@@ -24,6 +24,7 @@
 {"place_id":"helstrom","need_seq":12,"need_sign_id":"label","detail":"its hatch, in the floor at the back of the Market Cave behind the stalls, shows \"Ruusa-Wan's House\""}
 {"place_id":"helstrom","need_seq":12,"need_sign_id":"look","detail":"two lanterns set by the hatch in the cave floor"}
 {"place_id":"imperial-ruin-m25-m85","need_seq":0,"need_sign_id":"look","detail":"the only chest in the strongroom, on its plinth at the end of the cellar"}
+{"place_id":"imperial-ruin-m7-m61","need_seq":0,"need_sign_id":"look","detail":"a chest in the hollow of a plinth with a worn stone eagle on it, a few steps from a camp fire"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"label","detail":"its door shows Vosh-Leera's House"}
 {"place_id":"jal-veesa","need_seq":1,"need_sign_id":"person","detail":"Vosh-Leera heads its household and is home there; Weeltul sends the player back to her house","person_id":"jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33"}
 {"place_id":"mine-28-m65","need_seq":0,"need_sign_id":"look","detail":"a long reed shed with a bar and a lock on the outside of its door, and shackles hung on its post"}
@@ -46,6 +47,8 @@
 {"place_id":"outpost-m6-m66","need_seq":1,"need_sign_id":"person","detail":"Heem-Jasa sends the player along the line of figures to it"}
 {"place_id":"outpost-m6-m66","need_seq":2,"need_sign_id":"look","detail":"the same young Hist dead, grey and leafless, in the living tree's place"}
 {"place_id":"outpost-m6-m66","need_seq":3,"need_sign_id":"look","detail":"the young Hist green again with its sap pool amber, and by the pool the newest wooden figure, which now has Heem-Jasa's face"}
+{"place_id":"shipwreck-33-m67","need_seq":0,"need_sign_id":"look","detail":"three masts leaning out of the water, and a door in the bulkhead under the ship's stern deck"}
+{"place_id":"shipwreck-33-m67","need_seq":0,"need_sign_id":"person","detail":"Tsatva-Ru of Ysan tells the player of the door and of the feet she heard behind it"}
 {"place_id":"tribal-camp-m2-m68","need_seq":0,"need_sign_id":"look","detail":"Skyrim's long metal cage, with bars all round and a roof, at the camp's west edge on the creek side; it stands some 1,850 units from the fire by the longhouse"}
 {"place_id":"tribal-camp-m2-m68","need_seq":0,"need_sign_id":"person","detail":"Sesk inside it; Jeeta-Sakka, who carries its key, stands at the fire by the longhouse with the other guards"}
 {"place_id":"tribal-camp-m2-m68","need_seq":1,"need_sign_id":"look","detail":"glazed urns stacked against the longhouse wall beside its door"}
