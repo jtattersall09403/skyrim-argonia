@@ -388,6 +388,7 @@ def people_of(out: Path = OUT, only: list[str] | None = None, built: dict | None
 
 # ---- the made faces and their record ------------------------------------------------------------------------------
 
+FEW = 8                      # files fetched one by one at a restore; more are fetched together
 RECORD = "accepted.json"      # beside the files: {form key: what was made, from what, when, and the two files' digests}
 STORE = "s3://argonia-private-050977237313/nw/faces/kept"      # every made pair, each file under its digest
 PRUNE_MAX_SHARE = 25   # percent of the made faces one build may take out for people who are no longer there
@@ -657,23 +658,24 @@ def store(root: Path | None = None, aws=_aws) -> int:
 def restore(root: Path | None = None, aws=_aws) -> list[str]:
     """Every made face file that is lost or altered put back from the bucket, byte for byte; with no record here, the
     record first."""
+    import tempfile
     f = folder(root)
     f.mkdir(parents=True, exist_ok=True)
     if not (f / RECORD).exists():
         aws("cp", "--only-show-errors", STORE + "/" + RECORD, str(f / RECORD))
-    done = []
-    for r in accepted(f).values():
-        for p, h in r["files"].items():
-            if (f / p).exists() and _sha(f / p) == h:
-                continue
-            part = f / (p + ".part")
-            part.parent.mkdir(parents=True, exist_ok=True)
-            aws("cp", "--only-show-errors", f"{STORE}/{h}", str(part))
-            if _sha(part) != h:
+    lost = [(p, h) for r in accepted(f).values() for p, h in r["files"].items()
+            if not (f / p).exists() or _sha(f / p) != h]
+    with tempfile.TemporaryDirectory(dir=f.parent) as t:
+        if len(lost) > FEW:     # one listing of the whole store; a call for each file took over a second (2026-12-26)
+            aws("cp", "--only-show-errors", "--recursive", STORE + "/", t)
+        for p, h in lost:
+            got = Path(t) / h
+            if len(lost) <= FEW:
+                aws("cp", "--only-show-errors", f"{STORE}/{h}", str(got))
+            if not got.exists() or _sha(got) != h:
                 raise SystemExit(f"faces restore: the stored copy of {p} is not the file made")
-            part.replace(f / p)
-            done.append(p)
-    return done
+            _write(f / p, got.read_bytes())
+    return [p for p, _ in lost]
 
 
 def main(argv: list[str]) -> int:

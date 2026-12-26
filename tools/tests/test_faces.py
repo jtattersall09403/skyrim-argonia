@@ -231,7 +231,7 @@ def test_a_face_is_ordered_again_by_name_with_its_reason(tmp_path):
     assert again(root, people, tmp_path) == set(F.pair(OURS % 1)) and again(root, people, tmp_path) == set()
 
 
-def test_a_face_altered_without_an_edit_fails_by_name_and_is_put_back(tmp_path):
+def test_a_face_altered_without_an_edit_fails_by_name_and_is_put_back(tmp_path, monkeypatch):
     root, people = town(tmp_path)
     f, was, bucket = F.folder(root), held(root), {}
 
@@ -239,7 +239,9 @@ def test_a_face_altered_without_an_edit_fails_by_name_and_is_put_back(tmp_path):
         a = [x for x in a if x != "--only-show-errors"]
         if cmd == "ls":
             return "".join(f"2026-12-26 10:00:00 1 {k}\n" for k in bucket)
-        if a[0] == "--recursive":
+        if a[0] == "--recursive" and a[1].startswith("s3:"):
+            [(Path(a[2]) / k).write_bytes(b) for k, b in bucket.items()]
+        elif a[0] == "--recursive":
             bucket.update({p.name: p.read_bytes() for p in Path(a[1]).iterdir()})
         elif a[0].startswith("s3:"):
             Path(a[1]).write_bytes(bucket[a[0].rsplit("/", 1)[1]])
@@ -256,8 +258,11 @@ def test_a_face_altered_without_an_edit_fails_by_name_and_is_put_back(tmp_path):
     assert again(root, people, tmp_path) == set()                     # a fault is never cured by making the face again
     (f / "meshes/stray.nif").unlink()
     assert sorted(F.restore(root, aws)) == sorted([a, b]) and held(root) == was and F.findings_of(people, root) == []
-    (f / F.RECORD).unlink()
     import pytest
+    monkeypatch.setattr(F, "FEW", 0)                                  # many at once: fetched together, the same bytes
+    (f / a).unlink()
+    assert F.restore(root, aws) == [a] and held(root) == was
+    (f / F.RECORD).unlink()
     with pytest.raises(SystemExit, match="restore"):                  # a folder of faces with no record is never made again
         F.build(people, files(), root)
     assert F.restore(root, aws) == [] and F.findings_of(people, root) == [] and held(root) == was
