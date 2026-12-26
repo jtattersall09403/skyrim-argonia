@@ -303,6 +303,255 @@
    "cites": [
     "fill:words"
    ]
+  },
+  {
+   "ref": "LAY1A28F3B969PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods1: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY587E7029CBPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods2: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY7F785BD14FPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods1: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9D59C1FB8BPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods2: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA6632C9243PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods1: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAE92762787PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "casks stood by the wall (common goods of the place): best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYC5C1AB29B8PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "put by in a jar to keep it dry"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "lidded jars of a household's dry food, set where the wall is cool (common goods of the place): best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYD00B152243PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods1: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYD435BEF1CCPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "giovesse.town",
+   "why": "a cask that takes the roof's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDBA5056914PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with cartstoodby: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYF17846F2F9PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "with goods1: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [],

@@ -1,0 +1,44 @@
+{
+ "defaults": {
+  "palette": "fen hamlet",
+  "growth": {
+   "climb": 0,
+   "foot": 0.6,
+   "trees": 1.5,
+   "why": "the fen grows up to every post and nobody here cuts it back but where they walk"
+  },
+  "goods": {
+   "wood store": 2,
+   "kept jars": 2
+  }
+ },
+ "spaces": [
+  {
+   "space": "the wardens' house",
+   "zones": [
+    "WardensHouse"
+   ],
+   "why": "five wardens sleep, eat and mend their gear here over the road",
+   "sets": [
+    "jars by the wall",
+    "basket work"
+   ],
+   "growth": {
+    "climb": 0,
+    "foot": 0,
+    "trees": 0,
+    "why": "a swept floor in the branches"
+   }
+  },
+  {
+   "space": "by the bar",
+   "zones": [
+    "BarFoot"
+   ],
+   "why": "a warden sits by the open bar through the night with his fire",
+   "sets": [
+    "wood store"
+   ]
+  }
+ ]
+}

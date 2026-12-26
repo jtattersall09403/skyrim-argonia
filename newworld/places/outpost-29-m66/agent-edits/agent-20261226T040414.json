@@ -1,0 +1,17 @@
+{
+ "save_id": "agent-20261226T040414",
+ "place_id": "outpost-29-m66",
+ "name": "Its outdoor spaces dressed to Skyrim's figure",
+ "at": "2026-12-26T04:04:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYFB24AC9034PLACE","base":"ArgoniaOwn.esp:0F0009","kind":"static","pos":[204788.27,147883.49,560.24],"rot":[0.0,0.0,0.72492],"scale":1.0,"layer":"place","flags":[],"layout":"the wardens' house","seat":{"mode":"free","dz":0.0},"why":"store jars kept in the shade","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T04:04:14Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY2AD6900A0CPLACE","base":"_ResourcePack.esl:000119","kind":"clutter","pos":[204775.44,147856.28,560.49],"rot":[0.0,0.0,2.32654],"scale":1.0,"layer":"place","flags":[],"layout":"the wardens' house","seat":{"mode":"free","dz":0.0},"why":"with jarsbythewall","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T04:04:14Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYA293EAF5AFPLACE","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[204179.93,147624.88,578.93],"rot":[0.0,0.0,3.86767],"scale":1.0,"layer":"place","flags":[],"layout":"the wardens' house","seat":{"mode":"free","dz":0.0},"why":"baskets being woven, the finished ones by the wall","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T04:04:14Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY7EEE696E41PLACE","base":"King of the Murkmire.esp:08EADD","kind":"clutter","pos":[204207.66,147608.13,578.93],"rot":[0.0,0.0,3.86767],"scale":1.0,"layer":"place","flags":[],"layout":"the wardens' house","seat":{"mode":"free","dz":0.0},"why":"with basketwork","tier":"AGENT_INVENTED"},"n":4,"stroke":1,"at":"2026-12-26T04:04:14Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAY07B5105960PLACE","base":"ArgoniaOwn.esp:0F0020","kind":"static","pos":[204213.6,147663.08,560.31],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"the wardens' house","seat":{"mode":"free","dz":0.0},"why":"with basketwork","tier":"AGENT_INVENTED"},"n":5,"stroke":1,"at":"2026-12-26T04:04:14Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYE157F3D287PLACE","base":"ArgoniaOwn.esp:0F0030","kind":"static","pos":[204223.73,148415.08,101.87],"rot":[0.0,0.0,4.71239],"scale":1.0,"layer":"place","flags":[],"layout":"by the bar","seat":{"mode":"free","dz":0.0},"why":"wood stacked under the wall","tier":"AGENT_INVENTED"},"n":6,"stroke":1,"at":"2026-12-26T04:04:14Z"},
+  {"op":"ref.add","space":"exterior","call":"fault","ref":{"id":"LAYD3A0895491PLACE","base":"King of the Murkmire.esp:7FD0F4","kind":"tree","pos":[203887.7,148488.4,123.04],"rot":[0.0,0.0,6.26063],"scale":0.357,"kit":{"plant":"tree1","in":"joint","why":"the fen grows up to every post and nobody here cuts it back but where they walk"},"layer":"place","flags":[],"layout":"by the bar","seat":{"mode":"free","dz":0.0},"why":"a tree of the street","tier":"AGENT_INVENTED"},"n":7,"stroke":1,"at":"2026-12-26T04:04:14Z"}
+ ]
+}

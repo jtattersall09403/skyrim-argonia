@@ -1,0 +1,129 @@
+{
+ "defaults": {
+  "palette": "imperial street",
+  "fronts": true,
+  "growth": {
+   "climb": 0.5,
+   "foot": 0.9,
+   "trees": 1.0,
+   "why": "a marsh castle's damp seeds every joint, and nobody has weeded here for years"
+  },
+  "goods": {
+   "casks": 2,
+   "wood store": 2,
+   "kept jars": 2
+  }
+ },
+ "spaces": [
+  {
+   "space": "giovesse common",
+   "zones": [
+    "Giovesse common"
+   ],
+   "why": "three households wash yams, dry eels and sort stone from the castle here",
+   "sets": [
+    "washing place",
+    "wood store",
+    "wall bench",
+    "basket work"
+   ]
+  },
+  {
+   "space": "giovesse street",
+   "street": "Giovesse",
+   "why": "the way in from the castle road to the three doors",
+   "sets": [
+    "barrow",
+    "rain cask"
+   ]
+  },
+  {
+   "space": "yam beds",
+   "zones": [],
+   "why": "Meeka-Sul's yams, with her tools and sacks beside the bed",
+   "sets": [
+    "drain digger's things",
+    "barrow",
+    "jars in the shade"
+   ],
+   "outlines_kit": [
+    [
+     [
+      131.4,
+      60.6
+     ],
+     [
+      131.4,
+      64.4
+     ],
+     [
+      138.7,
+      67.4
+     ],
+     [
+      140.0,
+      67.4
+     ],
+     [
+      141.0,
+      64.4
+     ],
+     [
+      141.0,
+      60.6
+     ]
+    ]
+   ],
+   "level": 13.08
+  },
+  {
+   "space": "castle ward",
+   "zones": [],
+   "why": "dressed stone is dug out of the ruin here and barrowed down",
+   "sets": [
+    "barrow",
+    "drain digger's things",
+    "cart stood by",
+    "sawing"
+   ],
+   "goods": {
+    "wood store": 1,
+    "cargo": 1,
+    "empty crates": 1
+   },
+   "outlines_kit": [
+    [
+     [
+      129.0,
+      72.2
+     ],
+     [
+      108.2,
+      72.9
+     ],
+     [
+      107.4,
+      75.6
+     ],
+     [
+      107.4,
+      84.4
+     ],
+     [
+      118.0,
+      84.4
+     ],
+     [
+      141.0,
+      79.0
+     ],
+     [
+      141.0,
+      72.2
+     ]
+    ]
+   ],
+   "level": 17.86
+  }
+ ]
+}
