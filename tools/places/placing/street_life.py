@@ -517,12 +517,15 @@ def measured(place: str, ops=None, only=None) -> list:
     """Each street stretch and open space of a place judged as Skyrim's are, barest first. `only`: these grounds alone."""
     import shapely as sh
 
+    from tools.places.look import outline
+
     from .geom import Rays
     got = {k: v for k, v in grounds(place).items() if only is None or k in only}
     if not got:
         return []
     things, tri, mark, pieces = stood(place, sh.union_all([g for _k, g, _z in got.values()]), ops)
-    rays, all_, rows = Rays(tri[mark == 0]), Rays(tri), []
+    outline._TRIS.clear()       # what stands is in `tri` now: the models themselves are read no more
+    rays, first, rows = Rays(tri[mark == 0]), [], []
     for name, (kind, g, z) in got.items():
         x0, y0, x1, y1 = g.bounds
         x, y = (v.ravel() for v in np.meshgrid(np.arange(x0 + 0.5, x1, STEP), np.arange(y0 + 0.5, y1, STEP)))
@@ -530,7 +533,11 @@ def measured(place: str, ops=None, only=None) -> list:
         o = np.column_stack((x[m], y[m], np.full(int(m.sum()), z + 1.9)))
         d = rays.cast(o, (0.0, 0.0, -1.0), 7.0)[0]          # the ground there, by what is built on it; the land where nothing is
         at = np.column_stack((o[:, :2], np.where(np.isfinite(d), o[:, 2] - d, z)))
-        rows.append(dict(name=name, kind=kind, area=round(g.area), **judge(at, things, rays), **looks(at, all_, mark), a_hundred=by_class(at, pieces), **stock_of(g, things)))
+        first.append((name, kind, g, at, judge(at, things, rays)))
+    del rays                # one tree of the place at a time: the two together were half of a city's memory
+    all_ = Rays(tri)
+    for name, kind, g, at, said in first:
+        rows.append(dict(name=name, kind=kind, area=round(g.area), **said, **looks(at, all_, mark), a_hundred=by_class(at, pieces), **stock_of(g, things)))
     return sorted((r for r in rows if r["stands"]), key=lambda r: (-r["blank"], r["dressed"]))
 
 
