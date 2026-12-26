@@ -323,7 +323,13 @@ static class NewWorld
         var harvestByCell = Harvest(plugDir, fc, ids, mod);
         var dressingByCell = Dressing(plugDir, fc);
         Smithing(plugDir, fc, ids, mod);
-        uint refId = IdRefsCounted;
+        var own = StableIds.Load(Path.GetDirectoryName(Path.GetFullPath(outPath))!);     // the numbers of references that carry none
+        int counted = 0;
+        uint Own(FormKey bk, P3Float p, P3Float r, float s)
+        {
+            counted++;
+            return own.Take("counted", StableIds.Key(bk, p.X, p.Y, p.Z, r.X, r.Y, r.Z, s), IdRefsCounted, IdCaches - 1);
+        }
         var given = new HashSet<uint>();
         var mk = man.Marker;
         var mCell = (mk.GetProperty("cell")[0].GetInt32(), mk.GetProperty("cell")[1].GetInt32());
@@ -379,7 +385,7 @@ static class NewWorld
                     {
                         if (fid is { } id && (id < IdRefs || (id >= IdRefsCounted && id < IdCaches) || id > IdRefsEnd || (id >= IdNavmesh && id <= IdNavmeshEnd) || !given.Add(id)))
                             throw new InvalidDataException($"a placed reference's form id {id:X6} is given twice, lies outside {IdRefs:X6}..{IdRefsCounted - 1:X6} or is one of the navmesh's ({IdNavmesh:X6}..{IdNavmeshEnd:X6})");
-                        c.Temporary.Add(new PlacedObject(K(fid ?? refId++), Rel)
+                        c.Temporary.Add(new PlacedObject(K(fid ?? Own(bk, pos, rot, sc)), Rel)
                         {
                             Base = new FormLinkNullable<IPlaceableObjectGetter>(bk),
                             Placement = new Placement { Position = pos, Rotation = rot },
@@ -473,11 +479,12 @@ static class NewWorld
         NewWorldMusic.Attach(mod, ws, Path.GetDirectoryName(Path.GetFullPath(idsPath))!, fc);  // music records (newworld/sources/music/records.json)
         NewWorldAlarm.Attach(mod, ws, fc);  // the alarm calls (atmosphere.json "alarm"; docs/design/soundscape.md)
         NewWorldNavmesh.Attach(mod, ws, outPath, man.BuildId);  // nw-02 step 10: the navmesh, when built for this land
-        if (IdCells + 2 * k > IdRefs || refId > IdCaches || k > IdNavmeshEnd - IdNavmesh + 1) throw new InvalidDataException($"cells ran to {IdCells + 2 * k:X6} or counted references to {refId:X6}, out of their ranges");
+        if (IdCells + 2 * k > IdRefs || k > IdNavmeshEnd - IdNavmesh + 1) throw new InvalidDataException($"cells ran to {IdCells + 2 * k:X6}, out of their range");
         Console.WriteLine($"  region areas: {RegionAreas.Lay(mod)} row runs of cells (RegionAreas.cs)");
         InIdOrder(mod);
         ids.Save();
-        Console.WriteLine($"  form ids: {ids.Count} registered names, {ids.Added.Count} new; references: {given.Count} under their own ids, {refId - IdRefsCounted} counted from {IdRefsCounted:X6}");
+        own.Save();
+        Console.WriteLine($"  form ids: {ids.Count} registered names, {ids.Added.Count} new; references: {given.Count} under their own ids, {counted} by the number each was first given ({own.New} new, ref-ids.json)");
         var lo = bm.ModHeader.MasterReferences.Select(m => m.Master).Append(bm.ModKey).Append(modKey).ToList();
         var upd = ModKey.FromFileName("Update.esm");  // a master always (its WATR/WTHR records win), placed after Skyrim.esm
         if (!lo.Contains(upd)) lo.Insert(lo.IndexOf(ModKey.FromFileName("Skyrim.esm")) + 1, upd);

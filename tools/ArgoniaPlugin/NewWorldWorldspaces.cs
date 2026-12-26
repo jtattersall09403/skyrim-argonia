@@ -199,7 +199,7 @@ static class NewWorldWorldspaces
     }
 
     // a scenery copy of a cell into a worldspace, `dx, dy` cells away: LAND, water and its LOD-making references
-    static Cell Scenery(Cell c, int dx, int dy, Func<uint> nextCell, Func<uint> nextRef, HashSet<FormKey> lod, ModKey mk)
+    static Cell Scenery(Cell c, int dx, int dy, Func<uint> nextCell, Func<FormKey, uint> nextRef, HashSet<FormKey> lod, ModKey mk)
     {
         var g = c.Grid!.Point;
         var copy = new Cell(new FormKey(mk, nextCell()), Rel)
@@ -210,7 +210,7 @@ static class NewWorldWorldspaces
         if (c.Landscape is { } land) copy.Landscape = (Landscape)land.Duplicate(new FormKey(mk, nextCell()));
         foreach (var r in c.Temporary.OfType<PlacedObject>().Where(r => lod.Contains(r.Base.FormKey)).OrderBy(r => r.FormKey.ID))
         {
-            var o = (PlacedObject)r.Duplicate(new FormKey(mk, nextRef()));
+            var o = (PlacedObject)r.Duplicate(new FormKey(mk, nextRef(r.FormKey)));
             o.EditorID = null;
             MovePlaced(o, dx * CELL, dy * CELL);
             copy.Temporary.Add(o);
@@ -285,9 +285,9 @@ static class NewWorldWorldspaces
         main.SubCells.AddRange(subs); main.TopCell = top;
         var isleCells = plan.Isles.Select(_ => new List<Cell>()).ToList();
         var cellNext = plan.Isles.Select(s => IdIsleBlock + IsleBlock * (uint)s.Index).ToArray();
-        var refNext = plan.Isles.Select(s => IdIsleBlock + IsleBlock * (uint)s.Index + IsleRefs).ToArray();
+        var own = StableIds.Load(Path.GetDirectoryName(Path.GetFullPath(mapDir.TrimEnd('/')))!);     // each far copy has the number it was first given
         uint NextCell(int i) { var v = cellNext[i]++; if (v >= IdIsleBlock + IsleBlock * (uint)i + IsleRefs) throw new InvalidDataException($"isle {i}: cell copies overran"); return v; }
-        uint NextRef(int i) { var v = refNext[i]++; if (v >= IdIsleBlock + IsleBlock * (uint)(i + 1)) throw new InvalidDataException($"isle {i}: reference copies overran"); return v; }
+        uint NextRef(int i, FormKey of) => own.Take($"isle{i}", of.ID.ToString("X6"), IdIsleBlock + IsleBlock * (uint)i + IsleRefs, IdIsleBlock + IsleBlock * (uint)(i + 1) - 1);
         var regionCopy = new Dictionary<(int, FormKey), FormKey>();
         // a cell in an isle's worldspace lists the isle's copy of each region its mainland cell lists (its sound, music,
         // weather), whether the cell moved there or is a scenery copy of a mainland cell: a cell inside the isle's border
@@ -322,7 +322,7 @@ static class NewWorldWorldspaces
                 foreach (var s in plan.Isles)
                     if (cx >= s.Scenery[0] && cx <= s.Scenery[2] && cy >= s.Scenery[1] && cy <= s.Scenery[3])
                     {
-                        var sc = Scenery(c, s.Dx, s.Dy, () => NextCell(s.Index), () => NextRef(s.Index), lod, mk);
+                        var sc = Scenery(c, s.Dx, s.Dy, () => NextCell(s.Index), of => NextRef(s.Index, of), lod, mk);
                         if (c.Regions is { Count: > 0 } mr) sc.Regions = IsleRegions(s.Index, mr);
                         nIsleCopy++; nRefCopy += sc.Temporary.Count;
                         isleCells[s.Index].Add(sc);
@@ -330,7 +330,7 @@ static class NewWorldWorldspaces
             if (i < 0) { mainCells.Add(c); continue; }
             var isle = plan.Isles[i];
             // the mainland keeps the isle as scenery
-            var keep = Scenery(c, 0, 0, () => NextCell(i), () => NextRef(i), lod, mk);
+            var keep = Scenery(c, 0, 0, () => NextCell(i), of => NextRef(i, of), lod, mk);
             nMainCopy++; nRefCopy += keep.Temporary.Count;
             mainCells.Add(keep);
             // the cell itself moves, every id kept
@@ -342,6 +342,7 @@ static class NewWorldWorldspaces
             isleCells[i].Add(c);
             nMoved++;
         }
+        own.Save();
         // persistent references (map markers) by the cell their position lies in
         foreach (var r in main.TopCell!.Persistent.ToList())
         {

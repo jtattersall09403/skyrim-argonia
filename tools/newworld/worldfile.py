@@ -161,7 +161,7 @@ IDSPACE = "src:tools/newworld/idspace.py"                # every allocator's ran
 WRITER_CS = ("src:tools/ArgoniaPlugin/NewWorld.cs", "src:tools/ArgoniaPlugin/NewWorldAtmosphere.cs",
              "src:tools/ArgoniaPlugin/NewWorldMap.cs", "src:tools/ArgoniaPlugin/NewWorldNavmesh.cs",
              "src:tools/ArgoniaPlugin/WaterBlend.cs", "src:tools/ArgoniaPlugin/ForeignCopy.cs", "src:tools/ArgoniaPlugin/ItemLadder.cs",
-             "src:tools/ArgoniaPlugin/FormIds.cs", "src:tools/ArgoniaPlugin/NewWorldTravel.cs",
+             "src:tools/ArgoniaPlugin/FormIds.cs", "src:tools/ArgoniaPlugin/StableIds.cs", "src:tools/ArgoniaPlugin/NewWorldTravel.cs",
              "src:newworld/sources/travel/menu.json", "src:tools/ArgoniaPlugin/NewWorldMusic.cs", "src:tools/ArgoniaPlugin/RegionAreas.cs",
              "src:newworld/sources/music/records.json", "src:newworld/sources/music/pieces.json",
              "src:newworld/sources/music/place_cells.json",
@@ -727,7 +727,7 @@ STAGES: tuple[Stage, ...] = (
           adds=(FORMIDS,),
           writes=("out:newworld/plugin/ArgoniaNewWorld.esm", "out:newworld/plugin/ArgoniaNewWorld.json",
                   "out:newworld/plugin/check.txt", "out:newworld/plugin/smithing/copies.json",
-                  "out:newworld/plugin/worldspaces.json", "out:newworld/plugin/worldspaces-check.txt"),
+                  "out:newworld/plugin/worldspaces.json", "out:newworld/plugin/worldspaces-check.txt", "out:newworld/plugin/ref-ids.json"),
           agree=(("out:newworld/plugin/ArgoniaNewWorld.json#key", "out:newworld/plugin/land/manifest.json#key", "starts"),),
           after=("tools",), gb=6.0, minutes=3.0, lock="dotnet"),
     Stage("border", "two things: the border in the cells and the map's cloud model. Each worldspace's border region listed "

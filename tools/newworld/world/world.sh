@@ -7,6 +7,8 @@
 #                     (ArgoniaPlugin `newworld write`); skipped when the stamp ArgoniaNewWorld.json holds this key.
 #                     Every record's form id that is not placed by formula is its name's in the registry
 #                     newworld/sources/world_formids.json: a new name is added there, and the file is then committed
+#                     A reference no layer numbers (mist, road pieces, verges, waves, the isles' far copies) has the number it was
+#                     first given (ref-ids.json beside the file, StableIds.cs): one taken out or put in renumbers no other
 #                     The key ends with NW_STAGE_KEY when the writing sets it (the digest of everything its stage
 #                     reads): the file is then written anew unless it was written for that very key
 #   world.sh map      the map data of map/ applied when the ESM lacks it (`nwmap apply`), then read back -> map-check.txt
@@ -14,7 +16,7 @@
 #                     `newworld worldspaces apply` on the mapped file and its proof -> worldspaces-check.txt
 #   world.sh check    the file read back (`newworld check`: cells, height error, seams, overflow, water, the start
 #                     marker) -> check.txt (the same bytes for the same file: the time it took is left out)
-#   world.sh upload   the ESM, its stamp, check.txt and the land manifest -> s3://argonia-private-050977237313/nw/plugin/<build id>/
+#   world.sh upload   the ESM, its stamp, check.txt, the land manifest and the numbers its references were given (ref-ids.json) -> s3://argonia-private-050977237313/nw/plugin/<build id>/
 # Masters: Skyrim.esm, Update.esm, Black Marsh.esm; records of asset-only mods are copied as ours (ForeignCopy.cs).
 # Out: out/newworld/plugin/ (never git). Env: ARGONIA_GAME_ROOT (default ~/games/skyrimse) for Data;
 # NW_REF_PRODUCERS (default all) limits the refs written; NW_UPLOAD=0 skips the upload.
@@ -40,7 +42,7 @@ writer() {
 esm_key() {
   key=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["key"])' "$man")
   key="$key:${NW_REF_PRODUCERS:-all}:$(cat "$out/tex/manifest.json" "$out/cells.json" "$out/atmosphere.json" $(find "$out/refs" "$out/ecology" "$out/dressing" -name '*.jsonl' 2>/dev/null | sort) $(ls "$out"/ecology/actors.json "$out"/smithing/records.json "$out"/patch/land/* "$out"/patch/tex/* 2>/dev/null) | sha256sum | cut -c1-16)"
-  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/newworld/world/world.sh $(ls tools/ArgoniaPlugin/NewWorldMap.cs "$out"/map/*.json 2>/dev/null) tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
+  codekey=$(cat tools/ArgoniaPlugin/NewWorld.cs tools/ArgoniaPlugin/WaterBlend.cs tools/ArgoniaPlugin/ForeignCopy.cs tools/ArgoniaPlugin/ItemLadder.cs tools/ArgoniaPlugin/FormIds.cs tools/ArgoniaPlugin/StableIds.cs tools/ArgoniaPlugin/NewWorldNavmesh.cs tools/ArgoniaPlugin/NewWorldAtmosphere.cs tools/ArgoniaPlugin/NewWorldTravel.cs tools/ArgoniaPlugin/NewWorldMusic.cs tools/ArgoniaPlugin/NewWorldWorldspaces.cs tools/newworld/world/world.sh $(ls tools/ArgoniaPlugin/NewWorldMap.cs "$out"/map/*.json 2>/dev/null) tools/newworld/worldspaces.py newworld/sources/worldspaces.json newworld/sources/travel/menu.json newworld/sources/music/records.json newworld/sources/music/pieces.json newworld/sources/atmosphere/regions.json tools/newworld/idspace.py $(ls "$out"/navmesh/navi.json "$out"/navmesh/navm/cy*.jsonl.gz 2>/dev/null) | sha256sum | cut -c1-16)
   [ -z "${NW_STAGE_KEY:-}" ] || codekey="$codekey:$NW_STAGE_KEY"
 }
 esm_current() { [ -f "$esm" ] && [ -f "$stamp" ] && grep -q "\"key\": \"$key:$codekey\"" "$stamp"; }
@@ -117,7 +119,7 @@ case "$1" in
   upload)
     [ "${NW_UPLOAD:-1}" = 1 ] || { echo "upload skipped (NW_UPLOAD=0)"; exit 0; }
     id=$("$py" -c 'import json,sys; print(json.load(open(sys.argv[1]))["build_id"])' "$man")
-    for f in "$esm" "$stamp" "$out/check.txt" "$man"; do aws s3 cp --only-show-errors "$f" "s3://argonia-private-050977237313/nw/plugin/$id/"; done
+    for f in "$esm" "$stamp" "$out/check.txt" "$man" "$out/ref-ids.json"; do aws s3 cp --only-show-errors "$f" "s3://argonia-private-050977237313/nw/plugin/$id/"; done
     echo "uploaded to s3://argonia-private-050977237313/nw/plugin/$id/" ;;
   *) echo "usage: world.sh [write|map|isles|check|upload]" >&2; exit 2 ;;
 esac

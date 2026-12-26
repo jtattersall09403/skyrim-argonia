@@ -74,7 +74,8 @@ or report, is in game units with its metres beside it ([place-system](../place-s
   row and a test in the [frame audit](../../../docs/research/world/nw-02-walk5-water-frame.md).
 - **Ids stay.** Form ids are registered, never renumbered: `newworld/sources/world_formids.json` holds the id of every land
   texture, water type, blend, region and copied base by its name; a new one takes the next id of its kind's block and no entry is
-  edited or removed. A placed thing's id follows its lasting identity, so an edit beside it leaves it. The writing commits new ids
+  edited or removed. A placed thing's id follows its lasting identity, or is the one it was first given (`ref-ids.json`
+  beside the world file: mist, road pieces, verges, the isles' far copies), so an edit beside it leaves it. The writing commits new ids
   the moment they are given; where it prints `NOT COMMITTED`, run `tooling/lane_commit.sh -- newworld/sources/world_formids.json` at once.
 - **Every allocator keeps to its range.** `tools/newworld/idspace.py` is the one table of the world file's form ids. A new kind of
   record takes a new row there; a range is never moved. `python3 -m tools.newworld.idspace` prints it and judges what is built.
