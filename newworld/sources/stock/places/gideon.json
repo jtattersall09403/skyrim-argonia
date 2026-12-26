@@ -11976,6 +11976,62 @@
    "cites": [
     "fill:words"
    ]
+  },
+  {
+   "ref": "LAY405EEB4E47PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "cups for a governor's visit: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY1947F8ACC0PLACE",
+   "space": "CouncilSeat",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "water for the clerks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY0E7A42BF37PLACE",
+   "space": "CouncilSeat",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "torches dipped in it"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 1,
+     "why": "wax to go with it"
+    }
+   ],
+   "owner_household": "gideon.household.Home36",
+   "why": "lamp oil, drawn off a jug at a time: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
   }
  ],
  "loose": [
@@ -12004,15 +12060,7 @@
    "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
   },
   {
-   "id": "LAY1437AD919BPLACE",
-   "space": "CouncilSeat",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
-   "why": "laid out by the furnishing run: a silver dish, a flute, a shell"
-  },
-  {
-   "id": "LAY24B21A20CDPLACE",
+   "id": "LAY213C41DCA8PLACE",
    "space": "CouncilSeat",
    "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
    "count": 1,
@@ -12020,7 +12068,7 @@
    "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
   },
   {
-   "id": "LAY40CBA6CB1FPLACE",
+   "id": "LAY24B21A20CDPLACE",
    "space": "CouncilSeat",
    "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
    "count": 1,
@@ -12036,28 +12084,12 @@
    "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
   },
   {
-   "id": "LAY541E1736EBPLACE",
+   "id": "LAY52372FD600PLACE",
    "space": "CouncilSeat",
    "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
    "count": 1,
    "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
    "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
-  },
-  {
-   "id": "LAY599FEE64E3PLACE",
-   "space": "CouncilSeat",
-   "item": "Skyrim.esm:05ACE3",
-   "count": 1,
-   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
-   "why": "laid out by the furnishing run: a silver dish, a flute, a shell"
-  },
-  {
-   "id": "LAY5F3C1C1819PLACE",
-   "space": "CouncilSeat",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
-   "why": "laid out by the furnishing run: a silver dish, a flute, a shell"
   },
   {
    "id": "LAY622B715AF3PLACE",
@@ -12068,36 +12100,12 @@
    "why": "laid out by the furnishing run: wine, a jug, silver goblets and one cup that does not match"
   },
   {
-   "id": "LAY6F55620C3EPLACE",
-   "space": "CouncilSeat",
-   "item": "King of the Murkmire.esp:0B7A9B",
-   "count": 1,
-   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
-   "why": "laid out by the furnishing run: a silver dish, a flute, a shell"
-  },
-  {
-   "id": "LAY72637777F1PLACE",
-   "space": "CouncilSeat",
-   "item": "Skyrim.esm:05ACE3",
-   "count": 1,
-   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
-   "why": "laid out by the furnishing run: a silver dish, a flute, a shell"
-  },
-  {
-   "id": "LAY88160A6780PLACE",
+   "id": "LAY707FA52E09PLACE",
    "space": "CouncilSeat",
    "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
    "count": 1,
    "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
    "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
-  },
-  {
-   "id": "LAY8D95A0CAA5PLACE",
-   "space": "CouncilSeat",
-   "item": "Skyrim.esm:05ACE3",
-   "count": 1,
-   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
-   "why": "laid out by the furnishing run: a silver dish, a flute, a shell"
   },
   {
    "id": "LAYBC64FEED40PLACE",
@@ -12114,6 +12122,14 @@
    "count": 1,
    "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
    "why": "laid out by the furnishing run: wine, a jug, silver goblets and one cup that does not match"
+  },
+  {
+   "id": "LAYEB166FD0B5PLACE",
+   "space": "CouncilSeat",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "gideon.VCZM2NTTST2TNH3F2DQTTVKBM6",
+   "why": "laid out by the furnishing run: a gold paddle, a stone frog, a ship in amber"
   },
   {
    "id": "LAY18B164C22BPLACE",
