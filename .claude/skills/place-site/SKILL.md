@@ -19,7 +19,7 @@ After: the settlement's design (`place-design`), then the adaptation (`place-ada
 4. Commit, then hand work: fit to our ground (section 4), the adaptation (`place-adapt`), rooms (`place-rooms`),
    people on the furniture (`place-npcs`), quest spots (`place-story`).
 5. The rule stages on the place as it stands: `draft sap`, `draft stations`, `draft hang` where a Hist's trees lack
-   lanterns, `draft primitives`, `draft clearance`, `draft names`, `draft jail` (`place-interiors`, `place-law`),
+   lanterns, `draft primitives`, `draft clearance`, `draft names`, `draft jail` (`place-law`),
    each looked at.
 6. Verify once (`place-check`).
 
@@ -227,6 +227,9 @@ people's outside stops, the fit, added buildings, the arrival point); the old si
 and the ground, sap and clearance stages lay them again, then every piece is reseated. It lists the land and clear
 rows made by hand at the old site: make again those still needed. Then `draft check --no-build` and a look.
 
+A new place also holds its ground, with its row in `newworld/sources/terrain_held.json`, and clears the open
+country's creatures off it ([place-kit-ground](../place-kit-ground/SKILL.md), The wilds round it, 0 and 1).
+
 ## Collision boxes and triggers
 
 The baseline carries the source's collision boxes; `draft primitives` keeps one that touches a kept piece (a
@@ -243,17 +246,13 @@ way in (its width and a shoulder either side, from its plane to two metres out, 
 head) clear a world plant wherever it is rooted, and the draft check fails a place's own plant found so
 (`tools/places/draft/doorplants.py`; `python3 -m tools.places.draft.doorplants <place_id>` lists them): prune it or
 move it off by hand, then look at the door from where a player steps up to it. Run it again after buildings or doors
-move, then look. Grass is no plant to clear: it grows from the ground's
-texture at full density wherever a grass-bearing texture weighs anything above 0, so a walk's or a yard's grass is
-cured by its paint, every grass-bearing texture exactly 0 on the triangles it touches (`place-streets`, the zero
-set), and the build check names any walk or trodden area whose triangles still grow it. Every outside load door's
-doorstep, from the door to where one steps out of it, is such a walk by itself: the floor of a porch or vestibule
-whose door stands at its back is bare of grass once the door stands where its maker set it, with nothing painted by
-hand. A plant rooted inside a porch is inside a placed thing and cleared with it.
+move, then look. Grass is no plant to clear: it is cured by its paint
+([place-grounds](../place-grounds/SKILL.md), No grass through it). A plant rooted inside a porch is inside a placed
+thing and cleared with it.
 
 ## 6. Pieces kept as they come
 
-The source's own pieces stay as they come, lit or unlit as the source has them, until the swap pass that opens
-`place-adapt` judges each piece of another culture by eye and swaps what is plainly wrong; how a Nordic verdict is given and recorded is
-`place-adapt`, First: the swap pass (A Nordic verdict); Nordic signs (a Doomstone, a word wall, a shrine of Talos) never stand (the build's `nordic` check).
+The source's own pieces stay as they come, lit or unlit as the source has them, until the swap pass
+(`place-adapt`, First: the swap pass) judges the pieces of another culture; a Nordic verdict is given as
+[place-interiors](../place-interiors/SKILL.md) says under its Pieces heading. Nordic signs (a Doomstone, a word wall, a shrine of Talos) never stand (the build's `nordic` check).
 Nothing levelled is ever placed (decision 0035; the build's `levelled` check).

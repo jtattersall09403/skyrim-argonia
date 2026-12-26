@@ -204,6 +204,9 @@ Where the kit's own road meets the world's, the gap between them inside the plac
 
 ## The wilds round it
 
+0. **Hold its ground.** Every built place has its row in `newworld/sources/terrain_held.json`: the terrain build it was
+   seated on and the cells its land and its pieces stand on. A place with no row stops the terrain build, and the
+   encounter rows read its streets as open country (`python3 -m pytest tools/tests/test_newworld_held_places.py`).
 1. **Off its cells.** The open country's calm animals and critter spawners that stand on the place's cells (its `land.jsonl`), and its
    wild plants wherever the place moved the ground 15 units or more (`ecology.place.ground_moved`; the place's edge cells too), are
    taken out by one `remove` row a record in `newworld/sources/ecology_patches.jsonl`, its `base` and exactly the cells it stands in

@@ -13,7 +13,7 @@ other change is a patch over the base that stands ([world-build](../world-build/
 The base is made again only when the owner asks, in his own words, for the province's ground to be regenerated.
 No finding, check, review or agent's judgement is that word. Then, and only then:
 
-1. **Held ground.** Every folder under `newworld/places/` has a row in `newworld/sources/terrain_held.json`: the
+1. **Held ground.** Every folder under `newworld/places/` has a row in `newworld/sources/terrain_held.json` (`place-kit-ground`, The wilds round it): the
    terrain build it was seated on and its cells. A row added since the creatures were laid moves none of them: its place
    is not in that file's `country_laid`, which changes only when the owner has the creatures laid again; what stands on
    the place's ground goes by `remove` rows (`world-creatures`). Inside them the beds are that build's, sample for sample, and the

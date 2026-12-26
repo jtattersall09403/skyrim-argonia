@@ -27,11 +27,8 @@ all three are there:
 3. the cast as a list in the order of `place-design`, each with their class, the fact that needs them (a quest, a
    story line, a faction, a room's give, a post, a cited piece of culture) and the built bed and spot they take.
 
-The place is then filled, in that order: whoever a fact needs is designed first and given the built beds first, and
-plain householders are written last, into the built beds still free: all of them in a city, and in a smaller place up
-to Skyrim's count for its kind. Then count the guards again against everyone (`place-law`, How many guards). Never write
-the householders first and add the needed people after. The beds a room gives the player (a let room, a guest's mat)
-stay free. A brief that names a number, or gives no order, is answered with this section.
+The place is then filled in the order `place-design` gives (The cast). A brief that names a number, or gives no
+order, is answered with that section.
 
 ## Inputs
 
@@ -78,10 +75,8 @@ guard for the law); then one person per household. Who goes first: people of no 
 guards, a second person of the same trade, then household members with the fewest mentions. A person
 who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
 
-In a camp whose people attack on sight, build it as Skyrim builds a bandit camp: every member is Very Aggressive with
-Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range, the
-weaker ones (a tally-keeper, an old shrine-keeper) armed at the lowest tier with what the camp's stock gives them; only
-a caged prisoner, a quest person, is Unaggressive and Cowardly, helps nobody and reports no crime.
+A camp whose people attack on sight is built as `place-npcs` says (The base), each member armed with what the camp's
+stock gives them.
 
 ## The story's people come first
 

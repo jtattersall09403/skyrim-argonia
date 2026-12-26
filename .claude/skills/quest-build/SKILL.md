@@ -102,12 +102,12 @@ tables (`Survey.Placed`, `Navs`, `Records`) shared with the other checks, so a c
   one box (`QuestForm.Box`, reaching 600 each way and 450 up and down from its spot), which the read-back holds.
   A package that opens a talk (a force-greet) is current only while the player is within its reach, which the
   read-back holds for a held person: a force-greet left pending blocks every save and opens its talk from afar.
-  Two lanes can be given the same new id. After a rebase, a seed that stops on "form ids: X is held by both" is cured
-  by taking main's file as it stands (`git show origin/main:<file>`). The lane's new ids are given again past main's
-  by the next seed, which is then committed.
 - **The seed builds the whole tree**, so a lane seeds in its own worktree (main's quests and its own) and a lead
   seeds once more on the merged tree before deploy. Quests the lead has marked as being rewritten whole (`rewriting`
   in `plugin.sh`) are left out when refused; every other quest's refusal fails the seed.
+- **Two lanes can be given the same new id.** After a rebase, a seed that stops on "form ids: X is held by both" is
+  cured by taking main's file as it stands (`git show origin/main:<file>`). The lane's new ids are given again past
+  main's by the next seed, which is then committed.
 - **A refusal** is one line, `questform <quest>: <rule>: <what>`, and fails the seed (the
   [quest-form](../../../docs/design/quest-form.md) "The rules" says what each rule means). Fix it in the record:
   a spot with no navmesh within 300 units is moved to a measured one (`bash tools/ArgoniaPlugin/plugin.sh inspect
@@ -230,7 +230,7 @@ hold. The tests by kind of change are in [what your change is tested on](../../.
 6. **A change to a quest's text** (a journal, an objective, a topic, a cast line, a placement's words) is finished
    only when every place whose promise rows say that text still says it: `python -m tools.places promises
    --quest-text` names each row the change left behind, and you write each such row again in its place's
-   `promises.jsonl` in the same change (place-story, promises), whatever the lane check skips; the place's lane then
+   `promises.jsonl` in the same change (place-plan, Make the promise list), whatever the lane check skips; the place's lane then
    meets nothing of yours.
 7. **Commit.** The commit message names the cards the change fixes ([the gates](../../../docs/design/gate.md), What a commit names).
 

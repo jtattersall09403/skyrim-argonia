@@ -96,10 +96,27 @@ them the light, or the wall between them burns white.
 A room is lit as Skyrim lights a room of its kind, by its fixtures alone, each light carried by a lamp, torch,
 candle, chandelier or fire a player sees:
 
-1. **The template.** The room's ambient, directional light and fog come from a lighting template of its kind
-   (`place-rooms`, Cell settings): a lived-in cave takes the Ratway's (`Skyrim.esm:05C734`, ambient 34,31,19), dark
-   between its lights. The template alone never brightens a room; a room that reads bright and flat in the game
-   has too many or too strong lights, not a wrong template.
+1. **The template.** The room's ambient, directional light and fog come from a lighting template of its kind. A
+   carried room keeps its source cell's lighting, and a room added from another source keeps its own source's, unless
+   its `space.json` sets `"light"`: a lighting template's form key (the cell takes every field from it), or an object
+   with `"template"` and any of `"ambient"` and `"directional"` (`[r, g, b]`) and `"directional_fade"` (0 to 1) written
+   on the cell itself. A room grown new, and a carried room whose source names no template (its ambient then falls back
+   to the cell's own fields, often a placeholder white that reads in the game as a blown-out room), takes in `"light"`
+   the template of a room of the same kind and light from what we hold (a lit house, a dark cave, a lived-in cave where
+   people trade, a ruin), never none and never one colour for ambient and fog alike. Skyrim's own interiors use one
+   house template for most homes and a cave or a ruin template for dungeons; a lived-in cave takes the Ratway's and
+   Ragged Flagon's (`Skyrim.esm:05C734`, ambient 34,31,19), dark between its lights. The template alone never brightens
+   a room; a room that reads bright and flat in the game has too many or too strong lights, not a wrong template.
+   - Directional light is low (median 80 of 255 in the 63 vanilla interiors we hold), so the room's own lights do the
+     work. A room whose source throws a hard directional light and sharp shadows is softened with a dim directional
+     (about `[40, 36, 30]`) and a low `"directional_fade"` (about 0.2), its warmth left to its fixtures.
+   - No sky: the build clears ShowSky, UseSkyLighting and the sky region of every room, since a carried hut's thatch and
+     gaps let the sun and a sky hole in, unless its `space.json` says `"sky": true` (a roofless ruin, as the
+     Labyrinthian maze).
+   - A room's daylight has a cause the player sees (a window, a door left open); a room with no window takes no sun
+     streak and no leaf shadow: its template's directional light casts no pattern. Every light has its fixture in view
+     (Lights).
+   - Judge it in the studio's night view, and in the game on the walk (`place-walk`).
 2. **Each light's strength.** Read every light the room carries, the source's among them: its base's radius
    (`out/places/catalogue/lights.jsonl`) and fade (the base's record). Skyrim's lived-in caves (the Ratway, the
    Ragged Flagon, Embershard Mine) light by torches and candles of radius 256 and fade 1.0, a hearth of 512. A

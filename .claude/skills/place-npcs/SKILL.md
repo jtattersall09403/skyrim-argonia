@@ -39,12 +39,12 @@ beast, a levelled character or a template that is no fitting base.
 A place the record calls hostile (`place_danger` disposition `hostile`: a bandit camp, a raiders' or a cult's
 ground) attacks the player as Skyrim's bandit camps do: every one of its people (its guards, its raiders, and the
 camp's weaker members, each armed as who they are, the lowest tier) carries `"aggression": "aggressive"`, which the build writes as Skyrim's bandits are made
-(EncBandit00Template): VeryAggressive and Foolhardy, no crime faction, no guard's factions, and in the place's town
+(EncBandit00Template): VeryAggressive and Foolhardy, with Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range, no crime faction, no guard's factions, and in the place's town
 faction, made Ally to itself as BanditFaction is; every other person of the place and every quest person the quest
 form places there share it, so the band never turns on its own camp. Never a faction set against
 the player: Skyrim's BanditFaction has no relation to the player at all, and a VeryAggressive actor attacks the
 neutral; an Aggressive one attacks only enemies and leaves a stranger be, and a crime faction's member keeps the peace
-with a player who owes it nothing. Only a captive, a quest person, stays calm; nobody of a hostile place is spoken to,
+with a player who owes it nothing. Only a captive, a quest person, stays calm (Unaggressive and Cowardly, helps nobody, reports no crime); nobody of a hostile place is spoken to,
 traded with or walked up to, and no walk checks talk there. The test `test_hostile_places` fails a hostile place whose
 guards are not set, the `people` check fails a hostile person built otherwise, and `talk_check --place` fails a
 person of the place who serves, greets or does not fight, and any talk check recorded there.

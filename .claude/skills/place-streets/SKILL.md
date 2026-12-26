@@ -99,19 +99,7 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    path). Lanes are 192, painted as paths, each serving several houses; a door's or an outlier's own walk is 128,
    painted as a path. Every street, lane and walk on the ground, every door's step, every yard and all ground under a
    kit city's paving is grassless ground, made so by its paint ([place-grounds](../place-grounds/SKILL.md), No grass
-   through it):
-   - What must read 0: every grass-bearing texture, at every land vertex of every triangle touched by a walk's
-     corridor (its half width plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m), a trodden area (a yard
-     or a square painted a grassless texture at half or more) or a kit's street and yard tiles
-     (`walkclear.zero_vertices`). The build paints it so by itself, the weight going to the texture's grassless twin.
-   - One cell, one ground: the plugin holds one land record a cell. Places whose ground meets lay all their paths and
-     paint together and are planned together (`neighbour_land.ground_group`), so build a place by its own command and
-     its neighbours are planned with it; never write a plan of one of them made on the other's older rows (the build
-     refuses two plans that disagree on a cell).
-   - Proof, in this order: the draft check's build check reads the plan (`tools/places/draft/walkclear.py`) and says
-     the walk and the texture that grows on it; `python -m tools.places ground-paint <place>` reads the plugin itself
-     once it is written (ten seconds; the check `land` runs it); a look with grass drawn as the game draws it
-     (`strip`); the walk (`place-walk`).
+   through it).
    A road's way in (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a
    street, from its route through its threshold to the nearest street. A walk that runs out of texture slots
    beside a square takes the square's own texture (its `style` the land texture's key). Where two streets meet, make the
@@ -292,12 +280,9 @@ What a hand must keep true for it:
   to its arrival (a `paths.jsonl` row the drafter adds, its points on the walked surface). Where the source's own mesh
   is unlinked patches and gives no walk, route each door's walk over the place's BUILT mesh (after a build), from the
   door's landing along the mesh's own portals, and key the row's `from` as the check keys the door (its `src`, else
-  its id). A walk is painted onto the ground by its style. The build keeps grass off it by the world's own rule: a
-  quadrant holding a vertex of the zero set stands on a grassless base (the engine grows a base texture's grass over
-  its whole quadrant), every grass-bearing texture there is exactly 0, its weight on its grassless twin where the
-  quadrant keeps one, else on the grassless textures it keeps, so grass stands beyond the verge and none leans over
-  the walk (`tools/newworld/world/groundtex.py`, `build.plan_paths`; the studio previews the walk's paint,
-  `path_paint.js`). `trodden` paints nothing and is for a walk on a deck or a floor only.
+  its id). A walk is painted onto the ground by its style, and the build keeps grass off it
+  ([place-grounds](../place-grounds/SKILL.md), No grass through it). `trodden` paints nothing and is for a walk on a
+  deck or a floor only.
 - Patrols are the source's own marker chains, kept where they still run on our place; a chain across water or a
   pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points). A change of ground or
   of a building near a patrol (a cut, a mound, a raised house) can leave a point on a bank the mesh no longer covers:

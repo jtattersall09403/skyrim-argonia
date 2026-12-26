@@ -99,8 +99,8 @@ containers open and whose they are, and `place-stock` fills those; the rest are 
 ## Walls of one colour
 
 No wall, floor or ceiling a player sees is one plain colour, and one plain board laid over every wall is one plain
-colour too. The cheapest cure is the plan: before carrying, take the candidate plan with the least glaze and stone
-that suits the household (`place-rooms`, The plan); a room that needs no facing is an hour's work, a faced one
+colour too. The cheapest cure is the plan: chosen before carrying
+(`place-rooms`, Each household its own room); a room that needs no facing is an hour's work, a faced one
 two to three. A carried plan whose shell has glazed plaster (`interiors <place> surfaces --space <room> --planes`
 lists every glazed wall plane: which way it faces, where it stands, its extent and area) has each field faced so
 that no open glaze wider than a hand shows from anywhere a player stands, and faced as a builder frames a wall:

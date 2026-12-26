@@ -131,10 +131,9 @@ furniture on the same spots).
    the building outside, the reason written in the place's notes. Read every candidate's surfaces first: `python -m
    tools.places interiors <place> surfaces --plan <source_id>/<cell> ... [--planes]` gives each plan's share of stone
    and of plain glaze (the ceramic plaster, one flat colour) from its real triangles, and with `--planes` every glazed
-   wall plane. A stone shell is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze, and a
-   glazed plan once carried has every glazed field faced (`place-interiors`, [setting
-   things](../place-interiors/references/setting-things.md), Walls of one colour), its planes read from `surfaces
-   --space <room> --planes`.
+   wall plane. A stone shell is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze. A
+   glazed plan once carried is faced (`place-interiors`, [setting
+   things](../place-interiors/references/setting-things.md), Walls of one colour).
 
    **Rehousing.** `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the choice
    out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes an
@@ -177,11 +176,7 @@ A room fits the building it is behind, judged early, once its shell is chosen an
 - **Windows agree.** Outside and room agree wall by wall: a window seen outside is a window in the room's matching
   wall, and a room's window is a lit pane in its wall, never the sky let in. A room with no window outside has none
   inside and is lit by its fixtures.
-- **The room's light.** A room keeps its source cell's lighting unless its `space.json` sets `"light"`: a lighting
-  template's form key (the cell takes every field from it), or an object with `"template"` and any of `"ambient"` and
-  `"directional"` (`[r, g, b]`) and `"directional_fade"` (0 to 1) written on the cell itself. A room whose source
-  throws a hard directional light and sharp shadows is softened with a dim directional (about `[40, 36, 30]`) and a
-  low `"directional_fade"` (about 0.2), its warmth left to its fixtures.
+- **The room's light** is chosen with its shell (`place-light`, A room's light).
 - **Shape and size.** The room is the size the outside promises; its footprint follows the building's (a small square house never opens on a star of halls).
   Skyrim's rooms run 0.9 to 1.6 times their building's width (a farmhouse or inn 0.89 to 1.42, a city house up to
   2.26 in Riften; `docs/research/skyrim/interior-to-exterior-size.md`): a room more than 2.3 times its building's
@@ -207,18 +202,8 @@ A room that cannot be made to fit takes another carried room (Each household its
 
 A room is a cell, and its cell carries settings the player feels at once:
 
-- **Light.** The cell's lighting template and its own ambient, directional light and fog. A carried room keeps its
-  source's (the build copies the cell), but never the sky: the build clears ShowSky, UseSkyLighting and the sky
-  region of every room, since a carried hut's thatch and gaps let the sun and a sky hole in, unless its `space.json` says
-  `"sky": true` (a roofless ruin, as the Labyrinthian maze). A room added from another source keeps its own source's. A room grown new,
-  and a carried room whose source names no template (its ambient then falls back to the cell's own fields, often a
-  placeholder white that reads in the game as a blown-out room), takes the template of a room of the same kind and
-  light from what we hold (a lit house, a dark cave, a lived-in cave where people trade as the Ragged Flagon's
-  `Skyrim.esm:05C734`, a ruin) in its `space.json` `"light"`, never none and never one colour for ambient and fog alike: Skyrim's own interiors use one house template
-  for most homes and a cave or a ruin template for dungeons, with directional light low (median 80 of 255 in the
-  63 vanilla interiors we hold) so the room's own lights do the work. A room's daylight has a cause the player sees (a
-  window, a door left open); a room with no window takes no sun streak and no leaf shadow: its template's directional light is low and casts no pattern, and every light has its fixture in
-  view (`place-light`, Lights). Judged in the studio's night view, and in the game on the walk (`place-walk`).
+- **Light.** The cell's lighting template, ambient, directional light, fog and sky ([place-light](../place-light/SKILL.md),
+  A room's light).
 - **Private or public.** A home or a shop is private (sleeping in its beds or staying after hours is a crime); an
   inn, a guard room or a temple is public: set by the build from who lives there (Who owns and locks a room, above), a
   space's own `public` standing over it.

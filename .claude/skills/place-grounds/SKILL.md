@@ -17,28 +17,34 @@ walked or lit on, and no hard line where a built piece meets the land.
 
 **The seams.** Every seam where a built piece meets the ground (a building's foot, a wall's outer and inner foot,
 paving and road edges, stairs, piers, a bridge's landings) is dressed along its full length, so it never reads as a
-line drawn on the land: held plants, grasses, mud and dirt decals, stones or rubble chosen for the place's culture and
-ground, varied along the run (never one piece repeated at a fixed spacing), each seated by its triangles on the ground
-and the piece's foot (`place-look`). No piece stands within a walker's width of a walk's line, on a stair's treads or
-in its mouth at either end, or on a door's or gateway's ground: a seam beside a walk is dressed on its far side, a
-stair's along its side walls. The weeds of a kit place's seams carry `"still": true` on their rows: the build joins them by squares of ground with
-the other fixed dressing, so that a hundred of them cost a few draws (`tools/places/joined.py`); without it each plant
-that sways is a draw of its own, and a long wall's foot takes a tenth of what a view may cost. By water a seam is dressed at the waterline: reeds and cattails stand where the bed is no
-more than about 40 units under the surface, ferns, grass and shrubs only where the land stands above it, measured
-from the land and water heights at the spot (`seat.Ground`: `height` and `water`), never judged from a still; a seam
-that stands in deeper water (a pile, a pier's foot, a wreck) has no ground seam: it is left bare, and `seams` leaves
-it out. A kit's own strewn stone (its chips, spoil and litter) dresses the seams it lies along, and takes plants among it. This holds for
-kit-built and carried places alike: at a kit place, the outside of its curtain wall, every building's foot and every
-edge of its kit roads.
-Dress a seam stretch by stretch: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
-palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
-fern and stone elsewhere), its seed its own so that no two runs repeat; then the next stretch. What `seams` still finds bare is laid again with another palette or setting. `python -m tools.places seams <place> --all` walks
-each structure's seam where its mesh comes out of the land (a kit slab, stair or apron runs on under the ground past
-its plan outline; the seam is the line its triangles cross the land on), leaves out what is kept clear before doors
-and along walks and every stretch where another built piece stands over the land within a metre of it (a seat
-butting on a grade, an apron on its drum: no land there to dress), and lists each piece's seam, how much of it has nothing dressed within its reach, and the share; it fails a piece whose
-bare share is over its limit. The bar is a reach of 1 m: a seam passes when no more than a quarter of it has nothing
-dressed within a metre.
+line drawn on the land. This holds for kit-built and carried places alike: at a kit place, the outside of its curtain
+wall, every building's foot and every edge of its kit roads.
+
+1. **What dresses it**: held plants, grasses, mud and dirt decals, stones or rubble chosen for the place's culture and
+   ground, varied along the run (never one piece repeated at a fixed spacing), each seated by its triangles on the
+   ground and the piece's foot (`place-look`). A kit's own strewn stone (its chips, spoil and litter) dresses the seams
+   it lies along, and takes plants among it.
+2. **Keep clear**: no piece stands within a walker's width of a walk's line, on a stair's treads or in its mouth at
+   either end, or on a door's or gateway's ground. A seam beside a walk is dressed on its far side, a stair's along its
+   side walls.
+3. **Join the weeds**: a kit place's seam weeds carry `"still": true` on their rows, so the build joins them by squares
+   of ground with the other fixed dressing and a hundred of them cost a few draws (`tools/places/joined.py`); without it
+   each plant that sways is a draw of its own, and a long wall's foot takes a tenth of what a view may cost.
+4. **By water** a seam is dressed at the waterline: reeds and cattails stand where the bed is no more than about 40
+   units under the surface, ferns, grass and shrubs only where the land stands above it, measured from the land and water
+   heights at the spot (`seat.Ground`: `height` and `water`), never judged from a still. A seam in deeper water (a pile,
+   a pier's foot, a wreck) has no ground seam: it is left bare, and `seams` leaves it out.
+5. **Dress a stretch at a time**: one `edge` run on one side or stretch (`place-look`, "A run along a seam"), with a
+   palette mixed for that stretch (mostly rubble and stone at a ruin, scree or scarp; grass and fern at a hut; grass,
+   fern and stone elsewhere), its seed its own so that no two runs repeat; then the next stretch. What `seams` still
+   finds bare is laid again with another palette or setting.
+6. **Measure**: `python -m tools.places seams <place> --all` walks each structure's seam where its mesh comes out of the
+   land (a kit slab, stair or apron runs on under the ground past its plan outline; the seam is the line its triangles
+   cross the land on). It leaves out what is kept clear before doors and along walks and every stretch where another built
+   piece stands over the land within a metre of it (a seat butting on a grade, an apron on its drum: no land there to
+   dress), lists each piece's seam, how much of it has nothing dressed within its reach, and the share, and fails a piece
+   whose bare share is over its limit. The bar is a reach of 1 m: a seam passes when no more than a quarter of it has
+   nothing dressed within a metre.
 
 **A walked edge meets the land.** Dressing hides a seam's line, never a step: an edge a player walks onto (a paved
 court, a deck, an apron) meets the land at its own height. The same `seams` run measures how high each low walked
@@ -52,23 +58,45 @@ re-seat what stood on the land there, and measure again.
 **No grass through it.** The game grows grass and reeds from the ground's own texture, not from placed plants, at full
 density wherever a grass-bearing texture weighs anything above 0, up through whatever lies on it (a deck's planks, a
 stair's treads, paving, a fire, a crate), and a blade leans out from where it grows. So the cure is always the paint
-underneath, never a cleared plant: the grassless twin of the ground (the same look, no grass). `python3 -m tools.places draft bare <place>` paints
-the grassless twin of the ground the piece stands on (the same picture, no grass, as Skyrim clears its camps; the
-place's street texture only where the ground has no twin) (`paint.jsonl`, rows `stage: bare`, `under: <ref id>`; a
-kept row of the agent's takes the twin on the next run) under every deck,
-platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool, and every kit piece that one can walk
-inside (a hollow house, a cave's mouth: known by its triangles), from the piece's real triangles projected
-to the ground, 1 m beyond them, out to every land vertex that footprint reaches. A deck whose lowest floor stands
-higher than the tallest grass the place's land grows (measured from the grass models and their height range) shades
-nothing a player sees growing through it and gets none; nor does a piece under paint a hand laid there. A land
-quadrant carries six textures: the stage asks the place build's own land rule, with the ground of every place that meets
-this one laid in, and where a painted texture is pushed out of a quadrant (a corner a row leads at counts), the rows of one of
-the stage's own textures there take together a grassless texture the quadrant must carry anyway; where that frees nothing, the patches under
-goods there are let go. A standing row it would change is named at the end: run it again with `--only` and those ids. A
-line `bare: cell ... still cannot keep` naming a quadrant of this place's own paint is one to repaint by hand with fewer
-textures before anything is landed: the place does not build until it is. Run it after
-such a piece is added, moved or swapped; it adds a row for a new piece and keeps every row that stands. Judge it with
-grass drawn as the game draws it (the studio and `strip` grow no grass where grassless paint holds the ground).
+underneath, never a cleared plant: the grassless twin of the ground (the same look, no grass).
+
+1. **What must read 0**: every grass-bearing texture, at every land vertex of every triangle touched by a walk's
+   corridor (its half width plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m), a trodden area (a yard or a
+   square painted a grassless texture at half or more) or a kit's street and yard tiles (`walkclear.zero_vertices`).
+   Every outside load door's doorstep, from the door to where one steps out of it, is such a walk by itself: the floor
+   of a porch or vestibule whose door stands at its back is bare of grass once the door stands where its maker set it,
+   with nothing painted by hand.
+2. **Walks are painted by the build**, by the world's own rule: a quadrant holding a vertex of the zero set stands on a
+   grassless base (the engine grows a base texture's grass over its whole quadrant), every grass-bearing texture there
+   is exactly 0, its weight on its grassless twin where the quadrant keeps one, else on the grassless textures it keeps,
+   so grass stands beyond the verge and none leans over the walk (`tools/newworld/world/groundtex.py`,
+   `build.plan_paths`; the studio previews the walk's paint, `path_paint.js`).
+3. **Under pieces**: `python3 -m tools.places draft bare <place>` paints
+   the grassless twin of the ground the piece stands on (the same picture, no grass, as Skyrim clears its camps; the
+   place's street texture only where the ground has no twin) (`paint.jsonl`, rows `stage: bare`, `under: <ref id>`; a
+   kept row of the agent's takes the twin on the next run) under every deck,
+   platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool, and every kit piece that one can walk
+   inside (a hollow house, a cave's mouth: known by its triangles), from the piece's real triangles projected
+   to the ground, 1 m beyond them, out to every land vertex that footprint reaches. A deck whose lowest floor stands
+   higher than the tallest grass the place's land grows (measured from the grass models and their height range) shades
+   nothing a player sees growing through it and gets none; nor does a piece under paint a hand laid there.
+4. **Six textures a quadrant.** A land
+   quadrant carries six textures: the stage asks the place build's own land rule, with the ground of every place that meets
+   this one laid in, and where a painted texture is pushed out of a quadrant (a corner a row leads at counts), the rows of one of
+   the stage's own textures there take together a grassless texture the quadrant must carry anyway; where that frees nothing, the patches under
+   goods there are let go. A standing row it would change is named at the end: run it again with `--only` and those ids. A
+   line `bare: cell ... still cannot keep` naming a quadrant of this place's own paint is one to repaint by hand with fewer
+   textures before anything is landed: the place does not build until it is.
+   Run it after such a piece is added, moved or swapped; it adds a row for a new piece and keeps every row that stands. Judge it with
+   grass drawn as the game draws it (the studio and `strip` grow no grass where grassless paint holds the ground).
+5. **One cell, one ground**: the plugin holds one land record a cell. Places whose ground meets lay all their paths and
+   paint together and are planned together (`neighbour_land.ground_group`), so build a place by its own command and its
+   neighbours are planned with it; never write a plan of one of them made on the other's older rows (the build refuses
+   two plans that disagree on a cell).
+6. **Proof**, in this order: the draft check's build check reads the plan (`tools/places/draft/walkclear.py`) and says
+   the walk and the texture that grows on it; `python -m tools.places ground-paint <place>` reads the plugin itself once
+   it is written (ten seconds; the check `land` runs it); a look with grass drawn as the game draws it (`strip`); the
+   walk (`place-walk`).
 
 ## Hist sap
 
@@ -124,19 +152,23 @@ place's (`world-creatures`).
 
 **By night.** Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
 (Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three each), as a swarm: torchbugs come in large-ish
-groups, never a couple. A Hist or its sap pool has five spawners (fifteen insects, Skyrim's largest firefly gathering
-within 21 m), placed by hand as exterior rows 4 to 12 m from the trunk and spread round it a few metres apart, over the
-pool or at its rim, by a root or a tree, never on a street, a walk or a door's threshold; any other torchbug spot of a
-place has four spawners within 12 m (twelve insects, above Skyrim's top spots of about ten). The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
-its torchbugs are the place's own. `draft check` fails every Hist or pool with fewer than five within 12 m, and every torchbug spot with fewer than four
-(`python -m tools.places.draft.torchbugs list <place>` lists them) unless the place's `torchbugs_owed.json` lets it
-stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free spot); a place that adds
-them runs `owe` to drop the cured row. The places' writer rings each insect spawner with four of Skyrim's critter
-landing markers (torchbugs fly only to a listed plant or a marker within 14 m, and Skyrim's list holds none of our
-plants), and builds every critter spawner as the world file's copy of it that spawns in rain too (Skyrim's own starts
-nothing in rain or snow, and Black Marsh rains a third of the time); the row names Skyrim's spawner, the writer does the
-rest, and the place's `wildlife` check fails a spawner left on Skyrim's. So a spawner row needs nothing more. A torchbug spot is a
-shape already seen in the game: only one of a new shape gets a card (`place-walk`, The loop).
+groups, never a couple. The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
+its torchbugs are the place's own.
+
+1. **How many.** A Hist or its sap pool has five spawners (fifteen insects, Skyrim's largest firefly gathering within
+   21 m), 4 to 12 m from the trunk and spread round it a few metres apart, over the pool or at its rim. Any other
+   torchbug spot of a place has four spawners within 12 m (twelve insects, above Skyrim's top spots of about ten).
+2. **Place them** by hand as exterior rows, by a root or a tree, never on a street, a walk or a door's threshold. The row
+   names Skyrim's spawner and needs nothing more: the places' writer rings each insect spawner with four of Skyrim's
+   critter landing markers (torchbugs fly only to a listed plant or a marker within 14 m, and Skyrim's list holds none of
+   our plants) and builds every critter spawner as the world file's copy of it that spawns in rain too (Skyrim's own
+   starts nothing in rain or snow, and Black Marsh rains a third of the time). The place's `wildlife` check fails a
+   spawner left on Skyrim's.
+3. **Check.** `draft check` fails every Hist or pool with fewer than five within 12 m, and every torchbug spot with fewer
+   than four (`python -m tools.places.draft.torchbugs list <place>` lists them), unless the place's
+   `torchbugs_owed.json` lets it stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free
+   spot). A place that adds them runs `owe` to drop the cured row.
+4. A torchbug spot is a shape already seen in the game: only one of a new shape gets a card (`place-walk`, The loop).
 
 ## Stations and a shrine
 

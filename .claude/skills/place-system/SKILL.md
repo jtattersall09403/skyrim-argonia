@@ -96,30 +96,30 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
 | 6 | A town's ways in (its world map marker at the arrival: `world-markers`; each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | Every person of the place, any kind, made whole in order (who, base, face and body, voice and shared lines, clothes, what they carry, bed and day with the idle markers and point sounds they live among, service, talk, law, quest use): `place-npcs` is the person's map and owns the base, the day and the services; then the law and the watch | `place-npcs`; `place-law` |
+| 7a | Who each person is: race and sex cast near the place's demographics, the record's count and split then set to the cast, each built on a source actor of that race and sex, names, households; written before step 7 is closed | `place-people` |
+| 7b | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed, before hand-over | `talk-write` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, small life, stations and a promised shrine, things outdoors | `place-grounds` |
 | 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
+| 9d | What the place holds, every promise delivered | `place-stock` |
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
 | 11a | The walk in the game, only in a session the owner has asked for, after a full update, and only for the new-shape cards; hand-over does not wait on it | `place-walk` (The loop); its film, `walk-film` |
-| 12 | Who each person is: race and sex cast near the place's demographics, the record's count and split then set to the cast, each built on a source actor of that race and sex, names, households; after the people are placed at step 7 | `place-people` |
-| 13 | What the place holds, every promise delivered | `place-stock` |
-| 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed, before hand-over | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |
 | 15 | Only when the owner chooses to finalise a save of his own studio edits: record, build, one commit, the Atlas redrawn, lessons, talk for anyone still without lines, report. No step waits on it: the place's game files are made from the agents' committed draft | `place-lessons` (the finalise chain) |
 
-Steps 3 to 13 build against the promise list: each turns its rows `built` with their evidence, and `draft check`
+Steps 3 to 10 build against the promise list: each turns its rows `built` with their evidence, and `draft check`
 fails what is still unsaid or unbuilt, so nothing promised is first found missing at the end.
 
 Which skill for a common job:
 
 | Job | Open |
 |---|---|
-| A first draft of a kit-built place | `place-plan`, `place-source` (section 0, the choice), `place-kit-session` (the kit's row and brief), `place-kit-intake` (its table says where 3a comes in), then the table's steps from 5a to 13a, `place-people` before step 7 is closed |
-| A first draft of a carried place | `place-plan`, `place-source`, then the table's steps from 3 to 13a, `place-people` before step 7 is closed |
+| A first draft of a kit-built place | `place-plan`, `place-source` (section 0, the choice), `place-kit-session` (the kit's row and brief), `place-kit-intake` (its table says where 3a comes in), then the table's steps from 5a to 11 |
+| A first draft of a carried place | `place-plan`, `place-source`, then the table's steps from 3 to 11 |
 | A source questioned, or a place's source to choose | `place-source` |
 | What each building is for; a shut shell; a trade with no building | `place-design` |
 | A fault seen in the game: grass on a street, a fallen sign, a dark room, a door's text | `place-walk` (where it goes back) |

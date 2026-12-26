@@ -148,7 +148,7 @@ the place until it ends.
        `place-stock`, section 4); the time log's phase markers (`place-lane`, The time log); no blocker owed in a road
        or walk without its reason (`place-streets`); and no note the owner submitted still open past its answer time
        (`place-change`).
-    e. Land it (`place-lane`, Land it). The place then goes to `place-people`.
+    e. Land it (`place-lane`, Land it).
 14. The walk in the game is no step of this check and hand-over does not wait on it: when and what is walked is
     `place-walk`'s (The loop). A fault it sends back is mended by the table below.
 

@@ -45,7 +45,7 @@ building's seat on the ground leaves part of the door's foot underground, as its
 6. **A maker's auto-load door** (`autoloadmarker01.nif`, as Skyrim's 319 are) loads when a walker's feet enter its
    box, its bounds at its scale, with no prompt. Measure the box against every surface walked in our place, not only
    in the maker's cell: our dock, pier or ground round his building differs from his. A boat or ship is boarded by
-   activating its door on board, never by walking into a box (owner, #128, 2026-12-18): on a vessel, and wherever
+   activating its door on board, never by walking into a box: on a vessel, and wherever
    the box would load a walker unasked or no walker's feet reach it, the vessel's or building's own kit door stands
    at the opening (a ship's `ShipDoor01Load` on its deck, with its prompt), paired with the room both ways, its row
    naming the maker's door it stands in for (`serves`), and the auto-load door's row is marked `removed`, its `why`
