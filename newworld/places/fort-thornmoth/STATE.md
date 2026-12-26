@@ -1,11 +1,12 @@
 # Fort Thornmoth: state
 
 **What it is.** The Archwardens' toll fort on the road to Thorn, built by the city kit as a kit of its own and taken in from
-`build/fort-thornmoth` at 7a2c6ab3 (namespace `thornmoth`, keys 0F6000 on; staged by `kit_stage` from the kit's own draft).
+`build/fort-thornmoth` at 9e5e8b23 (namespace `thornmoth`, keys 0F6000 on; staged by `kit_stage` from the kit's own draft).
 
 **Done.** The outside (209 pieces, 548 plants on our ground, fires, night windows, 14 occlusion planes, street squares) and its ground;
-four rooms (barracks, bond house, arms store, captain's house with the room over the east gate), their nine doors paired, about 450
-things placed from the builder's lists with goods on solid shelves; five outdoor spaces (yard, toll, west gate, wall walk, jetty); beds
+four rooms (barracks, bond house, arms store, captain's house with the room over the east gate), each with its lit hearth, their nine
+doors paired, about 460 things placed from the builder's lists with goods on solid shelves; five outdoor spaces (yard, toll, west gate,
+wall walk, jetty) dressed from `outdoors.json` by one run of `furnish --part streets`, each at or over Skyrim's figure for its kind; beds
 for all ten people; the gaol (sentence in the dry cell, three gates hung shut under Adept locks); the lent bed; the locked store with
 the taken moon sugar; the workbench and the grindstone in the smith's shelter.
 
@@ -27,12 +28,13 @@ from seven until ten and waits by the palace door there, since a person's day ca
 - The held weapon rack (Valenwood) comes with a green glass axe on it, so it stands nowhere here.
 - Raw fish is laid at the jetty and in the stores, never on a table where people eat.
 
-**Left at 90.** Two small stools upstairs in the captain's house, four rush mats, the shield stand and the fish frame in the
-yard and the wall walk's stool and barrel found no free place. A pole-and-mat frame crosses the vault in the arms store (the kit's
-building). The ends of some rails meet the arch stones. From the one reader's sitting of 25 December: fine slits in the gatehouse
-masonry, flames drawn as hard teardrops, lashings standing off the beams, tulips along the toll road, bunting without hooks,
-kerb stones a little clear of a slope. Not faults once measured: the stolen goods chest stands beside the cell gate, not over it;
-the ruined wall stands beside the toll road.
+- The bond house's loft has the narrow hearth: the wide one shut the way round the stair head.
+- The captain's map case and scroll rack gave way to the shield stands the builder drew for his lessons.
+- The jail's two evidence chests stand in the guard's half on open floor, where their lids open.
 
-**Checks (25 December).** Whole built check PASS at 15:54Z; the lane check of every later change PASS. Owed lists all empty.
-Figures: built place 90; everything else 100 apart from the play machine's update, which is the lead's.
+**Left at 90.** The ends of some rails meet the arch stones; one rope lashing on a stair post reads flat; fine slits in the gatehouse
+masonry; flames drawn as hard teardrops. Settled by one seeded cold read of three rooms and three spaces, 26 December: its plain
+faults are out (plants at the jetty stair and under the quay, flowers through the carters' bench, papers on a rail).
+
+**Checks (26 December).** Whole draft check PASS at 03:57Z on the cured export with the outdoors dressed; the kit's own handover check
+0 faults over 8,713 walked points. Figures: outside, rooms, furnishing and dressing over 90; the rest 100 but the play machine, the lead's.

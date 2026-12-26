@@ -1,6 +1,6 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T03:24:22Z",
+ "at": "2026-12-26T04:00:01Z",
  "by": "fort drafter",
  "items": {
   "furnishing": {
@@ -48,9 +48,9 @@
   },
   "outside": {
    "pct": 100,
-   "why": "on the branch: 11 of the 14 faults of the taking-in cured, 3 left; then it goes to main",
-   "at": "2026-12-26T03:05:09Z",
-   "since": "2026-12-26T03:05:09Z"
+   "why": "the cured export is in and the whole place check passes; landing now",
+   "at": "2026-12-26T04:00:01Z",
+   "since": "2026-12-26T04:00:01Z"
   },
   "rooms": {
    "pct": 90,
@@ -102,9 +102,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "5 of 5 streets and spaces at Skyrim's figure for their kind",
-   "at": "2026-12-26T03:24:22Z",
-   "since": "2026-12-26T03:24:22Z"
+   "why": "5 of 5 streets and spaces at Skyrim's figure for their kind, measured again after the cold read's cures",
+   "at": "2026-12-26T04:00:01Z",
+   "since": "2026-12-26T04:00:01Z"
   }
  }
 }

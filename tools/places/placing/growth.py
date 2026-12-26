@@ -163,6 +163,7 @@ def grow(sp, placed: dict, lay: dict, shapes=None) -> list[dict]:
         taken |= np.linalg.norm(at - p[:2], axis=2) < SPOT
     doors = np.array([p[:2] for p in sp.scene.features.get("door", [])] + [p[:2] for _r, p in getattr(sp.scene, "homes", [])]
                      + [d["at"][:2] for d in getattr(sp.scene, "exits", None) or []], float).reshape(-1, 2)      # a builder's own space knows its doors by the placed leaves alone
+    taken |= g.z < getattr(sp.scene, "water_z", -math.inf) + 0.05        # a fern or a tree roots on the land, never on the bed under a quay
     taken |= _on_a_way(g, getattr(sp.scene, "approaches", ()))
 
     def floor(p, z):
