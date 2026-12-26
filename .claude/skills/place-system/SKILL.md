@@ -46,7 +46,7 @@ Doors, at every step: a building's door is part of the building and is never cha
   needs and the source lacks is added.
 - **Every builder works from the whole of what the world says of the place**: its story, quests, people by race,
   services, law and rulings. Those who model a kit's outside and its rooms are given it before they model anything
-  (`place-source`, section 0); whoever furnishes a room or dresses a space is given it for that room or space
+  (`place-kit-session`, The kit's row and its brief); whoever furnishes a room or dresses a space is given it for that room or space
   (`place-interiors`, Furnish a place). What the lore, a quest, a ruling or a named person's role fixes is met; the
   record's number of people, its radius and its unnamed households are estimates that the build settles.
 - **The place's character is the brief for every layer**: the record's `idea`, `conflict` and `arrival` notes,
@@ -82,7 +82,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
 | 2a | A kit-built place, in place of 2b, 3 and 4. The parts below run in the order `place-kit-intake` gives (The order) | `place-kit-intake` |
-| | Its kit's session: the brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
+| | Its kit's session: the register of kits, the programme and brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
 | | A small site composed from pieces the game has already | `place-kit-compose` |
 | | Its outside: models, bases, refs, plants, door ways; its records, services, signs and people matched to what is built | `place-kit-intake` |
 | | Its ground: heights, yards, road ends, banks, paint, the road to the world's, the wilds round it | `place-kit-ground` |
@@ -118,7 +118,7 @@ Which skill for a common job:
 
 | Job | Open |
 |---|---|
-| A first draft of a kit-built place | `place-plan`, `place-source` (section 0, the choice and the kit's brief), `place-kit-intake` (its table says where 3a comes in), then the table's steps from 5a to 13a, `place-people` before step 7 is closed |
+| A first draft of a kit-built place | `place-plan`, `place-source` (section 0, the choice), `place-kit-session` (the kit's row and brief), `place-kit-intake` (its table says where 3a comes in), then the table's steps from 5a to 13a, `place-people` before step 7 is closed |
 | A first draft of a carried place | `place-plan`, `place-source`, then the table's steps from 3 to 13a, `place-people` before step 7 is closed |
 | A source questioned, or a place's source to choose | `place-source` |
 | What each building is for; a shut shell; a trade with no building | `place-design` |
@@ -135,7 +135,7 @@ Which skill for a common job:
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
 | Whether a thing is a held piece or a made one | `docs/design/skyrim-asset-methods.md` (When a piece is worth making) |
-| A kit's outside or its rooms to be briefed; a kit's stone, timber or metal to be made | `place-source` (section 0) |
+| A kit's outside or its rooms to be briefed; a kit's stone, timber or metal to be made | `place-kit-session` (The kit's row and its brief) |
 | A kit-built room to furnish before its city's outside is taken in | `place-kit-interiors` |
 | A kit's piece that shows its back, is a hole, or reads plain or wrong | `place-kit-session` (A fault goes back to the kit) |
 | Land through paving, spikes before a wall, a cliff at a shore, grass in a kit's street | `place-kit-ground` |

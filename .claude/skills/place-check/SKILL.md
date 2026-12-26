@@ -59,7 +59,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    `place-plan` for the notes, `place-people` for news and ties). `python -m tools.places runner <place_id>`: ok (the
    design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-design` for
    the call, `place-research` for the influences, `place-people` for members, `talk-write` for lines), and the
-   banners by `python -m tools.places owners <place_id>` (`place-interiors`).
+   banners by `python -m tools.places owners <place_id>` (`place-signs`).
 3. Rewrite the record to what was built, its number of people first (`python -m tools.places demographics recount
    <place_id>`), then its radius: `place.json` `radius_m` into the research record's
    `footprint_radius_m`. `finish` then makes the tables, the story digest and the story explorer again from it, in order
@@ -235,7 +235,8 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | a front, a yard, grass on a street, a way in that reads shut | `place-streets` (Doors and fronts) |
 | a door's leaf, frame, fit, pair, arrival or the name it shows; the draft check's door findings (14d); the `doors` check | `place-doors` |
 | a room unlike its outside, an arrival facing a wall, outside showing through | `place-rooms` |
-| a sign fallen or a thing on its rim, in the air, in a row or a mirrored pair | `place-grounds` (Things outdoors) |
+| a sign or banner fallen or hung wrong | `place-signs` |
+| a thing on its rim, in the air, in a row or a mirrored pair | `place-grounds` (Things outdoors) |
 | `seat`, `footing`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
 | `overlap` with something added, moved or pruned | `place-adapt` |
 | `streets`, `navmesh`, a door's navmesh link, reach | `place-streets` |
@@ -243,7 +244,9 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `people`, `services`, `spacing` indoors | `place-npcs` |
 | `jail` | `place-law` |
 | `spacing` hostile, depth of a quest thing | `place-story` |
-| lights, lanterns, sap, stations, `primitives`; `interiors check` faults of furnishing | `place-interiors` |
+| lights, lanterns | `place-light` |
+| sap, stations | `place-grounds` |
+| `primitives`; `interiors check` faults of furnishing | `place-interiors` |
 | `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |
 | a room that does not fit its building, its cell's light, water or public flag | `place-rooms` |
 | `promises`, needs | `place-story`, or `place-stock` for a promise of what the place holds |

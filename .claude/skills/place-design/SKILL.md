@@ -108,7 +108,7 @@ or minor places. The finished design is read against it row by row before any ro
       of them), and the planned presence of every faction at the place (a company's headquarters, a guild's hall, a
       temple's priests), found by the thorough search (`tooling/plan_find.py` with the place's and the factions'
       names, the story database, the lore, the rulings), each in the building made for it. A kit-built place's list
-      starts from the people its kit was briefed with (`place-source`, section 0), each with the bed and spot built for
+      starts from the people its kit was briefed with (`place-kit-session`, The kit's row and its brief), each with the bed and spot built for
       them.
    3. **The services.** A kit-built place's services are what its kit built (`place-kit-intake`, What the kit built
       for its services): every service building, stall, pitch, moored boat and travel stop of that table is staffed.
@@ -334,5 +334,5 @@ with a person the people source does not give the trade and household it names.
 
 The table is the brief for every later step: `place-adapt` removes or changes the shells, `place-rooms` gives each
 building its room and name, `place-npcs` sets who works where and the hours, `place-stock` fills what rewards
-going in, `place-interiors` hangs the signs. Record the design in `draft.plan.indoors` (`place-plan`) and every
+going in, `place-signs` hangs the signs. Record the design in `draft.plan.indoors` (`place-plan`) and every
 place record, person row or quest line it changes, in the same pass.

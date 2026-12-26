@@ -37,9 +37,6 @@ trade.
   and healer by a way's street of a carried place has one (town-approaches.md; the approach check's A6).
 - **No town has a mark of its own**: no disc or banner is hung as "the town's" or "the place's". A state's banner is a
   faction's banner, and a tribe that runs a place flies its own weave as its banner (the Veesa-Teeleel's).
-- **A banner carried from a mod** stands for that mod's world, so in general it is replaced by our own version: the
-  same held model with our cloth carrying the mark of whoever it hangs for, made by `banner-make` (the Xanmeer banners
-  of a xanmeer the Xeech-Leel sit in carry the Xeech-Leel's mark).
 
 **A kit-built place's signs** are the owner's own work: every sign, guild board and set of door flags the kit hung
 is kept exactly as placed, none replaced, moved, re-textured or removed, and no sign of ours is added (their list is
@@ -150,8 +147,9 @@ sign. A board lettered in English, or naming one Skyrim inn, reads as Skyrim and
 **Two ways to use them.** A swap: a source's banner or sign that says the wrong thing for our place (another power's
 banner, a Nordic shop board) is swapped in place for one that says the right thing, keeping its spot
 (`look <place> swap <piece> <key>`, `place-adapt`), or deleted where the place needs nothing there. A banner carried
-from a mod is replaced like for like by our own version of it: the same held model with our cloth, exactly where the
-carried one hangs, at its position, turn and scale (`swap` keeps them), never moved or rehung; none is added where
+from a mod stands for that mod's world, so in general it is replaced like for like by our own version of it: the same
+held model with our cloth carrying the mark of whoever it hangs for, made by `banner-make` (the Xanmeer banners of a
+xanmeer the Xeech-Leel sit in carry the Xeech-Leel's mark), exactly where the carried one hangs, at its position, turn and scale (`swap` keeps them), never moved or rehung; none is added where
 the source had none unless the owners rule needs one. Every one of a held banner the palette replaces is swapped,
 in every room: the draft check names any left in a place that hangs its palette banner. Every banner a place hangs,
 outdoors and in every room, is a palette piece or a source's banner looked at and kept: one that says nothing of

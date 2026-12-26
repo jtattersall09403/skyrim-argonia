@@ -17,7 +17,9 @@ Every place is **built custom from kits** (`/home/ubuntu/codex-city-kit-builder`
 `place-kit-intake`. A **source place** carried whole and adapted (this skill, then `place-site` onward) is used only
 for a place the owner allows it for by name. For Nenria and Urvyn Farm he allows either: when the place is reached the
 lead decides, from what the kits have proven they build well by then and the best source candidate's grades (sections 1
-to 8 run far enough to grade one).
+to 8 run far enough to grade one). For the Pale Harvest wreck he allows the source
+shipwreck: "use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed
+land if needed to raise it up" (`place-site`, A wreck).
 
 1. Read whether he allows it: the place's `rulings.jsonl` (`python -m tools.places rulings <place>`), the phase file
    and `tooling/rulings_recall.py "<place> source place"`. Allowed: do sections 1 to 8, passing over any candidate
@@ -25,52 +27,9 @@ to 8 run far enough to grade one).
    table of `tools/places/sources_match.py`; taking buildings, rooms or pieces as donors is not use). Where none
    grades good on look, good or fair on site and about half kept, the place is custom from kits after all.
 2. Not allowed: the place is custom from kits. Write sections 1 and 2 (what the place is, the test list), which are
-   the kit build's brief; sections 3 to 8 are not run.
-3. Start its kit from the register of kits, which lists every kit and what each may take from the others
-   (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
-   `python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today). Code is reused,
-   never another place's look:
-   - **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
-     families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
-     family, branch, folders and places.
-   - **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
-     and parts, then all three levels raised together in rounds.
-   - **Take what is shared**: all the code of a light kit and its budgets (`docs/light-kit.md` there, "Starting a
-     kit"), costed as Skyrim's own by every one of its methods, never by triangles alone; the recipes for timber,
-     stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
-     (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
-     its own family.
-   - **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
-     uses it, and this one uses nobody else's.
-   - **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
-     gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
-     nothing Nordic in it.
-   - **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
-     country, its pieces and their ids, its cost and how to take it. Pick the row that says this country, look at its picture
-     beside the place's study, and place its pieces as they are, by hand like any other static: runs end to end where `ends`
-     says, turned up to 20 degrees at a joint; banks and boulders set into what stands beside them; an end or a corner
-     where a run stops; the ground brought up behind the top edge and down to the foot (`cities/rocks/use/<kit>.md` in the
-     kit repository, half a page with pictures). Where none fits, make one: sculpt it with
-     `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
-     and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
-     start of its models' names in `models`), so that the next place finds it.
-   - A row's `models` tells which game models are the kit's. After a row is added or changed on the kit repository's main,
-     `python3 -m tools.newworld.place_designs kits` brings our copy level; a place that stands on a model no row owns
-     fails its check.
-   - `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
-     place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
-4. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
-   stories, services and law need of each building, room and street, exported to the kit repository's main before
-   anything is designed. Then write the brief from the place's design (the `made` part of its record: its
-   **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
-   first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
-   (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
-   `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`. Its interiors are as
-   much its own as its outside: the design's `interiors` says about how many it has and of what kinds, and what sets
-   them apart, as a set, from other places'. They are laid out now, when the place is built. Then what the kit makes, and the needs of the
-   programme each part serves.
-   Everything promised is something the kit can build.
-5. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
+   the kit build's brief; sections 3 to 8 are not run. Its kit is
+   then started and briefed by [place-kit-session](../place-kit-session/SKILL.md) (The kit's row and its brief).
+3. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
    from which kits and what is made new for it, or the owner's words allowing a source, with the best candidate's
    grades.
 
@@ -152,7 +111,7 @@ Write down each search made, so a reader sees what was covered. In this order:
    dependency row is laid on the play machine.
 5. **Beyond mods**, only when no held or Nexus source gives the culture's look: asset packs whose licence lets them
    ship in a free mod, written as an option for the owner with its licence quoted and its cost (nothing is bought
-   without his approval), and pieces made by our kits (section 0, step 3), which need no approval.
+   without his approval), and pieces made by our kits (`place-kit-session`, The kit's row and its brief), which need no approval.
 6. **What is taken.** For each candidate, which places use it as their base (`place_source.jsonl`, the `JUDGED`
    table in `tools/places/sources_match.py`). Two major cities never share a base; any place may take buildings,
    quarters and kits of another's source as donors, mixed and matched.

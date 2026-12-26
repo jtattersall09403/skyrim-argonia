@@ -39,7 +39,7 @@ It gives the people with a role; the rest of the cast is ordered by `place-peopl
 
 ## Who writes it, and when
 
-1. The agent that writes a kit's brief writes the programme first (`place-source`, section 0, step 4), and exports it
+1. The agent that writes a kit's brief writes the programme first (`place-kit-session`, The kit's row and its brief), and exports it
    before the first building is designed.
 2. Whoever changes a quest, a give, a tie or the law of a place that has a programme changes the need in the same
    commit, and exports it when the kit is still being built. `programme check <place>` lists a give or a story row no

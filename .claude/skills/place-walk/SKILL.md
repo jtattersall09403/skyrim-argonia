@@ -305,7 +305,9 @@ way.
 ### Trials of a fault's cause
 
 Once a fault is sure, the walker asks which trials in the game would show its cause, and runs them while the game is
-up, so the owning agent's next cure is the right one rather than a round of fixes and walks. Each trial is written
+up, so the owning agent's next cure is the right one rather than a round of fixes and walks. A cause that resists is
+reasoned through live: every reading and act the walker can think of is tried in the game before the fault is handed
+back. Each trial is written
 before it is run, with what it predicts, and its result after:
 `python3 -m tools.ingame.faults trial <place> <id> --what "<the trial>" --on "<whom or what>" --toggles "<tgm, tdetect,
 tcl, sneaking: each on or off>" --predict "<expected>" --result "<what the game did>" --still N`. The rows go to the
@@ -452,8 +454,6 @@ the row records, and the next look at that row starts there.
    aggression and whether it flees, ignores or attacks, and fails when the benign animals read are under half of
    those placed or a benign animal attacks the player. A fleeing kind reads hostile and in combat while it runs; its
    growing distance, and the stills, show it running away.
-   A fault whose cause resists while the game is up is reasoned through live: the walker tries every reading and act
-   it can think of in the game before handing it back.
 
 **A thing is judged in 3D, from as many stands as its shape needs; the walker decides how many.** A flat sign or
 banner read face on needs one still. Anything with depth (a post meeting the ground, a piece through another, a fire

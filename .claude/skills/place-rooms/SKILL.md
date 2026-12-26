@@ -77,6 +77,9 @@ is still there with its door pair.
   way-in door and frame are taken out and the wall left whole). The studio may draw a trapdoor's mesh lying flat
   where the game stands it on edge: the door check reads each trapdoor we place by the game's own bounds, and fails
   one on edge or with its top under the floor at its spot.
+
+## Who owns and locks a room
+
 - Rooms are kept as Skyrim keeps its towns' (`docs/research/skyrim/routines-and-locks.md`), by the build from who
   lives and works in each: a home is owned by its household and private, its way-in door (the door out to the street, or
   for a room entered from inside another, as a home below a market's hatch, the door back to that room) locked on the inner side by
@@ -203,7 +206,7 @@ A room is a cell, and its cell carries settings the player feels at once:
   window, a door left open); a room with no window takes no sun streak and no leaf shadow: its template's directional light is low and casts no pattern, and every light has its fixture in
   view (`place-light`, Lights). Judged in the studio's night view, and in the game on the walk (`place-walk`).
 - **Private or public.** A home or a shop is private (sleeping in its beds or staying after hours is a crime); an
-  inn, a guard room or a temple is public: set by the build from who lives there (A room inside another, a back door, above), a
+  inn, a guard room or a temple is public: set by the build from who lives there (Who owns and locks a room, above), a
   space's own `public` standing over it.
 - **Music.** A room plays its place's own piece, and a room copied from a dungeon cell plays the world's dungeon
   type. A hall-class room (the seat where the place's rulers or elders sit, as Skyrim gives its jarls' halls their own

@@ -319,4 +319,4 @@ cast line, a placement's words) is finished only when every place whose promise 
 again in its place's `promises.jsonl` in the same change (place-story, promises), whatever the lane check skips;
 the place's lane then meets nothing of yours. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
 
-Every card your change fixes is named in its commit message, `Cures: <card>` (for example `Cures: fault:<place>:<fault id>, ask:<slug>`); the landing marks it fixed when it reaches main. A card you started that this change does not fix is named `Open: <card> - <why it stays open>`; A change that works on no card of the board says `Cards: none - <why>`. `make land` refuses a change that names nothing.
+The commit message names the cards the change fixes ([the gates](../../../docs/design/gate.md), What a commit names).

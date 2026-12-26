@@ -152,10 +152,9 @@ the bases (`TreeReachFern`, the farmhouse ivy, Windhelm's loose blocks).
 ## 6. Look, part by part
 
 Take a still after each course from one fixed three-quarter camera (`look <place> at <x,y,z> --stand <x,y,z> --plain
---clear`). Stills shown to people are lit `--clear` (a clear midday: blue sky, high sun), never stretched; it is the
-studio's presentation light, and the game's light is judged in the game. The studio draws no shadows (its lighting,
-"No shadows"), so a doorway recess shows as lit stone, not dark: say so beside the still, never darken it by hand.
-A still that goes to anyone is shot `--clean` (`place-look`, A still the owner may see).
+--clear`: a clear midday, blue sky and high sun). That is the studio's light; the game's is judged in the game. The
+studio draws no shadows (its lighting, "No shadows"), so a doorway recess shows as lit stone, not dark: never darken it
+by hand.
 
 The stills of one pass are taken in one call, on one sheet (`place-look`, Many stills and one sheet).
 
@@ -187,14 +186,11 @@ The stills of one pass are taken in one call, on one sheet (`place-look`, Many s
    changes the design, not its details. The structure is then frozen and its stills filed.
 7. A row the bar cures that names the maker's own mesh (a ruin wall's jutting quoins, its mirrored block pattern, a door panel's
    rock infill) is cured by choosing another owned piece; when none serves, it is a missing shape, and the
-   structure is not shown until the made kit holds it.
-
-The film of a build is its per-course stills in order, crossfaded, each with a short plain caption of what that
-course did, ending on the eye still.
+   structure is not frozen until the made kit holds it.
 
 ## Where to build: the scratch session
 
-A structure built to learn or to show is built in a scratch session of the proving ground (`look proving-ground
+A structure built to learn is built in a scratch session of the proving ground (`look proving-ground
 ...`) on its open ground, and never committed: `look proving-ground reset` discards it. A structure for a real place
 is built in that place's session and committed by `place-look`; it is an addition of the place's design
 (`place-design`, `place-adapt`), and a house among them gets its room by `place-kit-rooms` before it is handed over.

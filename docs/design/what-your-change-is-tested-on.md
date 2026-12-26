@@ -139,7 +139,7 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   or roof line of one, never by ornament ([province-silhouettes](province-silhouettes.md)).
 - Every kit a place stands on, a rock or cliff kit among them, has its row in the register of kits (**kits**): `python3 -m
   tools.newworld.place_designs register` prints them; the place's check fails on a piece whose model no row's `models`
-  covers. The cure is the kit's row (place-source, section 0, step 3), then `... place_designs kits`.
+  covers. The cure is the kit's row (place-kit-session, The kit's row and its brief), then `... place_designs kits`.
 - Every source a drafted place is made from, or copies a room of, has its row in `newworld/places/sources.jsonl` or
   `sources_mined.jsonl` (**sources in use**): `python3 -m tools.places.sources_in_use` (under a second), run by `make land`
   on any change under `newworld/places/`; without the row the place's plan fails and stops an update of the play machine.

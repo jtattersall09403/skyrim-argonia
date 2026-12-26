@@ -1,13 +1,62 @@
 ---
 name: place-kit-session
-description: Working with a city kit's own session (jtattersall09403/codex-city-kit-builder), from its brief to a hand-over we can take in - what the brief orders, how a session builds, checking what it builds against the place's programme, judging a hand-over by its pictures, drawing its rooms with the game's real pieces, and sending a fault back. Use when a kit is briefed or changed, when a hand-over arrives, and whenever a piece the kit made looks or behaves wrong in our world.
+description: Working with a city kit's own session (jtattersall09403/codex-city-kit-builder), from its row in the register of kits to a hand-over we can take in - the register and the rock and cliff kits, the programme and brief, what the brief orders, how a session builds, checking what it builds against the place's programme, judging a hand-over by its pictures, drawing its rooms with the game's real pieces, and sending a fault back. Use when a kit is started, briefed or changed, when a hand-over arrives, and whenever a piece the kit made looks or behaves wrong in our world.
 ---
 
 # Working with a kit's session
 
 Part of step 2a of the place path ([place-system](../place-system/SKILL.md)): the Opus 5.6 kit agents build a place whole in the
-kit's repository, and every fault of a kit's piece is cured there, never patched on our copy. What a place's kit is asked for is
-`place-source`, section 0; taking the hand-over in is `place-kit-intake`.
+kit's repository, and every fault of a kit's piece is cured there, never patched on our copy. Whether a place is built from kits
+is `place-source`, section 0; taking the hand-over in is `place-kit-intake`.
+
+## The kit's row and its brief
+
+Before anything is designed:
+
+1. Start its kit from the register of kits, which lists every kit and what each may take from the others
+   (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
+   `python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today). Code is reused,
+   never another place's look:
+   - **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
+     families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
+     family, branch, folders and places.
+   - **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
+     and parts, then all three levels raised together in rounds.
+   - **Take what is shared**: all the code of a light kit and its budgets (`docs/light-kit.md` there, "Starting a
+     kit"), costed as Skyrim's own by every one of its methods, never by triangles alone; the recipes for timber,
+     stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
+     (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
+     its own family.
+   - **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
+     uses it, and this one uses nobody else's.
+   - **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
+     gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
+     nothing Nordic in it.
+   - **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
+     country, its pieces and their ids, its cost and how to take it. Pick the row that says this country, look at its picture
+     beside the place's study, and place its pieces as they are, by hand like any other static: runs end to end where `ends`
+     says, turned up to 20 degrees at a joint; banks and boulders set into what stands beside them; an end or a corner
+     where a run stops; the ground brought up behind the top edge and down to the foot (`cities/rocks/use/<kit>.md` in the
+     kit repository, half a page with pictures). Where none fits, make one: sculpt it with
+     `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
+     and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
+     start of its models' names in `models`), so that the next place finds it.
+   - A row's `models` tells which game models are the kit's. After a row is added or changed on the kit repository's main,
+     `python3 -m tools.newworld.place_designs kits` brings our copy level; a place that stands on a model no row owns
+     fails its check.
+   - `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
+     place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
+2. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
+   stories, services and law need of each building, room and street, exported to the kit repository's main before
+   anything is designed. Then write the brief from the place's design (the `made` part of its record: its
+   **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
+   first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
+   (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
+   `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`. Its interiors are as
+   much its own as its outside: the design's `interiors` says about how many it has and of what kinds, and what sets
+   them apart, as a set, from other places'. They are laid out now, when the place is built. Then what the kit makes, and the needs of the
+   programme each part serves.
+   Everything promised is something the kit can build.
 
 ## What the brief orders
 
@@ -61,14 +110,13 @@ basic and goes on to its next item. It waits for no verdict of ours, and we ask 
 
 ## Its rooms drawn with the real pieces
 
-A kit session has none of the game's pieces, so its own pictures are for itself and its reader; the gallery refuses them. Pictures for
-people are drawn here, as soon as it has pushed a furnished space and its export:
+A kit session has none of the game's pieces, so where a room's real pieces must be judged it is drawn here, from the space
+and export the session has pushed:
 
     python -m tools.places.placing stills <city> <place> --kit <checkout with the export> --rooms A,B
-    python -m tools.places.placing stills <city> <place> --hang A,B
 
-The first places and draws the rooms with their real pieces and changes no place; open each still. The second puts those that are
-right into the city's lane of the gallery.
+It places and draws the rooms with their real pieces and changes no place; open each still, and send what is wrong back (A fault goes
+back to the kit). No picture of a game's piece goes into the kit repository.
 
 ## A fault goes back to the kit
 
@@ -84,6 +132,9 @@ right into the city's lane of the gallery.
     that ends in points;
   - a hole, looked for above all behind a cut-out sheet (fallen plaster, lattice, leaves), which hides nothing of the wall it lies on;
   - a door's leaf with its own house's wall in front of it, looked for from the step before each door.
+- **Past its own kit, the same day.** The fault is looked for and cured wherever else it can occur: the other kits of the register and
+  the shared code (`kits/core` in the kit repository, our intake and street cut). Its principle is written into the skill that owns the
+  step that made it.
 - **The cure comes back** as a change of the city's own code, exported alone (`tools/changed.py` in the kit repository) and taken in by
   `place-kit-intake`, After the kit changes. A finding on a room's models holds nothing else up: the rooms' records, doors and homes stay, the
   outdoors goes on, and only the models whose names changed are taken again.

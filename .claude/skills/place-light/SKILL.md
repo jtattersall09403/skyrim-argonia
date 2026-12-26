@@ -127,19 +127,14 @@ carries none, since no one is left to hang them in the ending that shows it. Run
 air means its tree moved: `look probe` it, then `draft hang`. `draft check` fails a lantern not on a limb of its
 tree. A source's own hanging lanterns come with the baseline.
 
-A promised station, stall, pool or shrine is a promise-list row; it turns `built` with the refs placed here. A camp's
-fire, its spit and pot, its seats and the stall beside it, and every stack, crate and rack of clutter, stand off the
-world's road and the walks (`place-streets`, Walks first): beside the way, near enough that the cook works at her
-fire and its light falls on the tents, never in it; moved, they move together with their lights. A
-Hist's sap pool, its clutch and its lanterns go on the living tree's enable parent where the place has quest states,
-so a dead ending takes them with the tree (`place-story`, Quest states). A sick Hist's pool is fouled: our
-`ArgoniaHistSapPoolFoul` (black sap scummed yellow-green) at the amber pool's spot and scale, on the sick state's
-parent, the amber pool on the healthy tree's.
+A Hist's lanterns, sap pool and clutch in each quest state are [place-story](../place-story/SKILL.md)'s (Quest states).
 
 ## A camp fire
 
 A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 
+- **Off the ways.** The fire with its spit, pot, seats and stall stands beside the way, near enough that its light falls on
+  the tents, never in it ([place-streets](../place-streets/SKILL.md), Walks first).
 - **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, the oven
   `ALPAFurnWoodBurner02`, or Bethesda's `Campfire01LandBurning` or `Campfire01Burning`, which carry their own rocks,
   logs and flame.
@@ -176,7 +171,7 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   the table (its idles IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone
   Keep and the Thalmor Embassy, where it stands among the food), her work stop on that marker. A brazier on an open
   deck, for warmth, is a standing lamp and is allowed there.
-- **Under it.** Bare ground (Bare ground, below), never deck planks: a fire on a deck stands on a clay or stone
+- **Under it.** Bare ground (`place-grounds`, Bare ground), never deck planks: a fire on a deck stands on a clay or stone
   hearth piece.
 
 `draft check` fails, in the grounds and in every room, a flame with no hearth base within 64 units, a flame on

@@ -54,7 +54,7 @@ sections, per part of the place:
 
 Our water line never moves and the source's water is never brought (its bed may come as mud with `--keep-wet`);
 nothing outside the footprint changes. A steep bank inside the place is allowed where it is dressed with rock and
-cliff pieces (Tropical Skyrim's, or a rock kit of ours: place-source, section 0, step 3); bare stretched ground is a fault.
+cliff pieces (Tropical Skyrim's, or a rock kit of ours: `place-kit-session`, The kit's row and its brief); bare stretched ground is a fault.
 
 ## 3. Lay the baseline
 

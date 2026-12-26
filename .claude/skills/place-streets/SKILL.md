@@ -136,18 +136,10 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    ground (`look <place> land <x,y> <r> --level <z>` only where it is not), surfaced in the road's own material with
    a sharp edge (`look <place> paint "mud track" --polygon ... --softness 0.15`), cleared, and dressed at its edge
    facing in (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth.
-10. **Life on the way in is the world's.** The calm animals and critters a traveller meets round the arrival, at
-   each threshold and along the roads near the place are laid by the world's ecology patch (`approach` row of
-   `newworld/sources/ecology_patches.jsonl`, the skill `world-creatures`), at the surrounding country's own density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), from
-   the place's arrival, its `approaches.json` ways and their routes, its walks and what it built; it keeps them off
-   every walk, road and built thing and keeps hostiles away from the ways in. The place gives it true ways and an
-   arrival and places no wildlife of its own there. A place's own critters are its dressing: a Hist's torchbugs, a
-   sap pool's, insects over a garden or a pond inside it (`place-interiors`); the patch counts every critter the place
-   set among its outdoor things and adds only what they leave short. The stage reads the place's arrival, ways,
-   walks, ground and built things, so a place drafted, moved or given a new way in makes it stale when it lands, and
-   the place's `wildlife` check fails every way in with no calm animal within Skyrim's 78 m until the lead runs
-   `tools/newworld/rebuild.sh run --patch ecology-patch` in the main tree. A walk fault of no life at the arrival goes
-   to that stage, never to a hand-placed spawner.
+10. **Life on the way in is not laid here.** The land round the arrival and the ways in gets its insects and birds from
+   the world's `approach` row (`world-creatures`), which reads the place's arrival, ways, walks, ground and built
+   things; the place's own small life is [place-grounds](../place-grounds/SKILL.md) (Hist sap, its small life by day).
+   This step's part is to give both true ways and an arrival.
 
 Enforced by the streets check: `tools/places/townplan.py` (no building on the world road's bed, and in a city no
 rock; every road's way in met by a street; every porch within 300 units of a walk) and `tools/places/approach.py`

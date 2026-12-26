@@ -235,12 +235,13 @@ The order of a change's checks:
    is not yours and never blocks; it is carded to the change that made it. Run it whether or not the blackout trial is
    on: it is your look at your own work, not a gate. `--only <rules>` runs rules over the
    whole place when you want a wider look.
-3. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh
+3. After an edit of code that makes a place's outside walking mesh, say `meshcode bump` or `same`
+   ([what a stage reads](../world-build/keys.md), The keys of tools, checks and binaries).
+4. `make land GATE_BASE=origin/main` (it runs step 2 again, with the other quick steps) and `tooling/land.sh
    <worktree>`. Nothing is built before landing: the place's game files and every built check run after it, and a red
    there comes back to you as a card. `tooling/check_my_place.sh <place> --whole` (under job_guard) builds and checks
    the place in your worktree when you want the built checks first; it is never a step of landing. The tests are
    listed by kind of change in docs/design/what-your-change-is-tested-on.md.
 
-The commit-msg hook (every worktree; `bash tooling/guards/install_hooks.sh` installs it) refuses a message with a cure line missing, and prints the line to paste, including the verbatim `Caused-by:` quote; a place check on tooling behind main's is refused with `git rebase origin/main` before it queues.
-
-Every card your change fixes is named in its commit message, `Cures: <card>` (for example `Cures: fault:<place>:<fault id>, ask:<slug>`); the landing marks it fixed when it reaches main. A card you started that this change does not fix is named `Open: <card> - <why it stays open>`: the board reads it fixed, unproven, waiting for the walk, from that landing on, so where more work of yours follows, mark it taken again (`python3 tooling/work_status.py start <card> --by "..."`) and it reads being fixed; where no change can come before the walk judges it, say so with `python3 tooling/work_status.py judge <card> --why "<what only the walk shows>"`; a change that works on no card of the board says `Cards: none - <why>`. `make land` refuses a change that names nothing. A walk row you add for what this change itself made (`faults add --unseen --origin new-scope --earlier <the card this change works on>`: a hatch, a door, a room for the walk to judge) is a check of that card, never a card of its own, and is fixed by the change that adds it: the landing marks it waiting for its walk, and nothing more is run for it. Name it `Open:` only when part of what it checks is still to be made.
+A place check on tooling behind main's is refused with `git rebase origin/main` before it queues. The commit message
+names the cards the change fixes and, for a cure, its lines ([the gates](../../../docs/design/gate.md), What a commit names).

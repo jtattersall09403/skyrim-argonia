@@ -34,7 +34,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-research`: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database, each with who li.
 - `place-plan`: Start a place draft of the new world.
 - `place-kit-intake`: Take a place built custom from the city kits into our world: the order of its parts, and its outside.
-- `place-kit-session`: Work with a kit's own session: its brief, its hand-over judged by its pictures, a fault sent back.
+- `place-kit-session`: Work with a kit's own session: the kit register and rock kits, its brief, its hand-over judged by its pictures, a fault sent back.
 - `place-kit-compose`: Compose a small site from kit pieces the game already has.
 - `place-kit-ground`: Our ground under and round a kit-built place, with its paint, its road and the wilds round it.
 - `place-kit-interiors`: Take a kit's rooms in, with their fires, lamps, built beds and reserved spots.

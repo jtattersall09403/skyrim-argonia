@@ -95,6 +95,13 @@ accepts the change that stops that cause (`tooling/lane_reds.py`).
 A test file the shared test recorded red on main (`state/tests-judged.json`) is not run by a lane that did not change
 it: the lane check says so and goes on; main's red is the shared test's to report and its cure a lane of its own.
 
+## What a commit names
+
+The commit-msg hook (every worktree; `bash tooling/guards/install_hooks.sh` installs it) refuses a message with a cure
+line missing, and prints the line to paste, including the verbatim `Caused-by:` quote.
+
+Every card your change fixes is named in its commit message, `Cures: <card>` (for example `Cures: fault:<place>:<fault id>, ask:<slug>`); the landing marks it fixed when it reaches main. A card you started that this change does not fix is named `Open: <card> - <why it stays open>`: the board reads it fixed, unproven, waiting for the walk, from that landing on, so where more work of yours follows, mark it taken again (`python3 tooling/work_status.py start <card> --by "..."`) and it reads being fixed; where no change can come before the walk judges it, say so with `python3 tooling/work_status.py judge <card> --why "<what only the walk shows>"`; a change that works on no card of the board says `Cards: none - <why>`. `make land` refuses a change that names nothing. A walk row you add for what this change itself made (`faults add --unseen --origin new-scope --earlier <the card this change works on>`: a hatch, a door, a room for the walk to judge) is a check of that card, never a card of its own, and is fixed by the change that adds it: the landing marks it waiting for its walk, and nothing more is run for it. Name it `Open:` only when part of what it checks is still to be made.
+
 ## Landing: `tooling/land.sh <worktree>`
 
 The lane's own agent lands it, in seconds. There is no queue and no runner.
