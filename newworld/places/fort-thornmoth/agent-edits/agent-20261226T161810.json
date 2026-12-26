@@ -1,0 +1,20 @@
+{
+ "save_id": "agent-20261226T161810",
+ "place_id": "fort-thornmoth",
+ "name": "Eight plants and stones by the road set back on the ground the road's bed left",
+ "at": "2026-12-26T16:18:10Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.K5Z7CAWZ67Z4C3Z04ZQJCT1P35","call":"fault","before":{"pos":[194405.8,167279.0,288.4],"rot":[0,0,0.0],"scale":1.0,"seat":{"mode":"free"}},"after":{"pos":[194405.8,167279.0,352.3],"rot":[0,0,0.0],"scale":1.0,"seat":{"mode":"free"}},"n":1,"stroke":1,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"LAY0545CEFF8APLACE","call":"fault","before":{"pos":[194653.01,167676.59,887.69],"rot":[0.0,0.0,4.71296],"scale":0.838,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194653.01,167676.59,951.59],"rot":[0.0,0.0,4.71296],"scale":0.838,"seat":{"mode":"free","dz":0.0}},"n":2,"stroke":1,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"LAY8BDED7A53FPLACE","call":"fault","before":{"pos":[194650.41,167760.59,929.33],"rot":[0.0,0.0,4.71296],"scale":0.941,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194650.41,167760.59,993.23],"rot":[0.0,0.0,4.71296],"scale":0.941,"seat":{"mode":"free","dz":0.0}},"n":3,"stroke":1,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"LAYA352FAA39FPLACE","call":"fault","before":{"pos":[194651.97,167424.59,952.84],"rot":[0.0,0.0,4.71296],"scale":1.025,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194651.97,167424.59,1016.74],"rot":[0.0,0.0,4.71296],"scale":1.025,"seat":{"mode":"free","dz":0.0}},"n":4,"stroke":1,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.9S8BZPCEM81PFMPXYNST8Z69X0","call":"fault","before":{"pos":[194402.3,167976.2,713.73],"rot":[0,0,6.08319],"scale":1.0,"seat":{"mode":"free"}},"after":{"pos":[194402.3,167976.2,777.63],"rot":[0,0,6.08319],"scale":1.0,"seat":{"mode":"free"}},"n":5,"stroke":1,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.8BH6XTS53M9KVH336Q45W0JM6G","call":"fault","before":{"pos":[194122.57,167164.94,323.34],"rot":[0,0,-3.91],"scale":0.628,"seat":{"mode":"free"}},"after":{"pos":[194122.57,167164.94,355.94],"rot":[0,0,-3.91],"scale":0.628,"seat":{"mode":"free"}},"n":6,"stroke":2,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.P2KFNZ8BQFJ64HA62DPYFQZ5TR","call":"fault","before":{"pos":[194147.77,167246.68,341.06],"rot":[0,0,-0.24],"scale":0.537,"seat":{"mode":"free"}},"after":{"pos":[194147.77,167246.68,373.66],"rot":[0,0,-0.24],"scale":0.537,"seat":{"mode":"free"}},"n":7,"stroke":3,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.VQZQPP5GACDGZHH1FAEFC6M71H","call":"fault","before":{"pos":[194161.08,167104.19,320.93],"rot":[0,0,-4.17],"scale":0.636,"seat":{"mode":"free"}},"after":{"pos":[194161.08,167104.19,343.53],"rot":[0,0,-4.17],"scale":0.636,"seat":{"mode":"free"}},"n":8,"stroke":4,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.1A6EC7DCX9NRA97BCWJSA606Z4","call":"fault","before":{"pos":[194115.13,167447.72,446.22],"rot":[0,0,-3.49],"scale":0.537,"seat":{"mode":"free"}},"after":{"pos":[194115.13,167447.72,463.42],"rot":[0,0,-3.49],"scale":0.537,"seat":{"mode":"free"}},"n":9,"stroke":5,"at":"2026-12-26T16:18:10Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.RACDAHEXCQXGZVJENWABGHY2HY","call":"fault","before":{"pos":[194044.77,167134.32,330.62],"rot":[0,0,-4.38],"scale":0.88,"seat":{"mode":"free"}},"after":{"pos":[194044.77,167134.32,348.02],"rot":[0,0,-4.38],"scale":0.88,"seat":{"mode":"free"}},"n":10,"stroke":6,"at":"2026-12-26T16:18:10Z"}
+ ]
+}

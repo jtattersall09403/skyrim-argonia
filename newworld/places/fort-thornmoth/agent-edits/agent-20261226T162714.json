@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261226T162714",
+ "place_id": "fort-thornmoth",
+ "name": "The climbing plant on the fort's wall left where it grew",
+ "at": "2026-12-26T16:27:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"exterior","id":"LAY912C5788A2PLACE","call":"fault","before":{"pos":[194651.77,167834.1,890.89],"rot":[0.0,0.0,4.71239],"scale":0.929,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194651.77,167834.1,954.79],"rot":[0.0,0.0,4.71239],"scale":0.929,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-26T16:27:14Z"}
+ ]
+}

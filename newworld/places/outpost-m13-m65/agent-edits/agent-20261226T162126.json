@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261226T162126",
+ "place_id": "outpost-m13-m65",
+ "name": "Two rocks at the dock's foot set back on the ground the road's bed left",
+ "at": "2026-12-26T16:21:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"exterior","id":"outpost-m13-m65.ZAJHHQZJJ9N3JSZ55BAZK4ECBS","call":"fault","before":{"pos":[-133327.35,151007.74,239.64],"rot":[0.24975,0.72994,0.43527],"scale":1,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-133327.35,151007.74,108.24],"rot":[0.24975,0.72994,0.43527],"scale":1,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-26T16:21:26Z"},
+  {"op":"ref.move","space":"exterior","id":"outpost-m13-m65.LOOK045PLACE","call":"fault","before":{"pos":[-133998.0,150846.0,-50.0],"rot":[0.0,0.0,0.69813],"scale":1,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-133998.0,150846.0,-57.6],"rot":[0.0,0.0,0.69813],"scale":1,"seat":{"mode":"free","dz":0.0}},"n":2,"stroke":2,"at":"2026-12-26T16:21:26Z"}
+ ]
+}

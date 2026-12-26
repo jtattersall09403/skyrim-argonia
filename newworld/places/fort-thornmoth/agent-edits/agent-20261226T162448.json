@@ -1,0 +1,19 @@
+{
+ "save_id": "agent-20261226T162448",
+ "place_id": "fort-thornmoth",
+ "name": "The fern by the road set on its ground; the fort and its bluff left where they were built",
+ "at": "2026-12-26T16:24:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.611EQQQ99WA3NKEJYNVRVAZ0XV","call":"fault","before":{"pos":[194063.83,167461.53,445.99],"rot":[0,0,1.6625],"scale":0.773,"seat":{"mode":"free"}},"after":{"pos":[194063.83,167461.53,458.29],"rot":[0,0,1.6625],"scale":0.773,"seat":{"mode":"free"}},"n":1,"stroke":1,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.C45WCE03QQKYM9QP5WD1NJAXQ9","call":"fault","before":{"pos":[193996.08,167362.61,401.23],"rot":[0,0,-2.94],"scale":0.63,"seat":{"mode":"free"}},"after":{"pos":[193996.08,167362.61,413.03],"rot":[0,0,-2.94],"scale":0.63,"seat":{"mode":"free"}},"n":2,"stroke":2,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.611EQQQ99WA3NKEJYNVRVAZ0XV","call":"fault","before":{"pos":[194063.83,167461.53,458.29],"rot":[0,0,1.6625],"scale":0.773,"seat":{"mode":"free"}},"after":{"pos":[194063.83,167461.53,445.99],"rot":[0,0,1.6625],"scale":0.773,"seat":{"mode":"free"}},"n":3,"stroke":3,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.K5Z7CAWZ67Z4C3Z04ZQJCT1P35","call":"fault","before":{"pos":[194405.8,167279.0,352.3],"rot":[0,0,0.0],"scale":1.0,"seat":{"mode":"free"}},"after":{"pos":[194405.8,167279.0,288.4],"rot":[0,0,0.0],"scale":1.0,"seat":{"mode":"free"}},"n":4,"stroke":4,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"LAY0545CEFF8APLACE","call":"fault","before":{"pos":[194653.01,167676.59,951.59],"rot":[0.0,0.0,4.71296],"scale":0.838,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194653.01,167676.59,887.69],"rot":[0.0,0.0,4.71296],"scale":0.838,"seat":{"mode":"free","dz":0.0}},"n":5,"stroke":4,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"LAY8BDED7A53FPLACE","call":"fault","before":{"pos":[194650.41,167760.59,993.23],"rot":[0.0,0.0,4.71296],"scale":0.941,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194650.41,167760.59,929.33],"rot":[0.0,0.0,4.71296],"scale":0.941,"seat":{"mode":"free","dz":0.0}},"n":6,"stroke":4,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"LAY912C5788A2PLACE","call":"fault","before":{"pos":[194651.77,167834.1,954.79],"rot":[0.0,0.0,4.71239],"scale":0.929,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194651.77,167834.1,890.89],"rot":[0.0,0.0,4.71239],"scale":0.929,"seat":{"mode":"free","dz":0.0}},"n":7,"stroke":4,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"LAYA352FAA39FPLACE","call":"fault","before":{"pos":[194651.97,167424.59,1016.74],"rot":[0.0,0.0,4.71296],"scale":1.025,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[194651.97,167424.59,952.84],"rot":[0.0,0.0,4.71296],"scale":1.025,"seat":{"mode":"free","dz":0.0}},"n":8,"stroke":4,"at":"2026-12-26T16:24:48Z"},
+  {"op":"ref.move","space":"exterior","id":"fort-thornmoth.9S8BZPCEM81PFMPXYNST8Z69X0","call":"fault","before":{"pos":[194402.3,167976.2,777.63],"rot":[0,0,6.08319],"scale":1.0,"seat":{"mode":"free"}},"after":{"pos":[194402.3,167976.2,713.73],"rot":[0,0,6.08319],"scale":1.0,"seat":{"mode":"free"}},"n":9,"stroke":4,"at":"2026-12-26T16:24:48Z"}
+ ]
+}
