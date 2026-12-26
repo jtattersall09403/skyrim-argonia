@@ -16,7 +16,7 @@ static class NewWorldVerify
 {
     const SkyrimRelease Rel = SkyrimRelease.SkyrimSE;
     const int V = 33, CELL = 4096;
-    static readonly string[] Masters = { "Skyrim.esm", "Update.esm", "Black Marsh.esm" };
+    static readonly string[] Masters = { "Skyrim.esm", "Update.esm", "HearthFires.esm", "Black Marsh.esm" };
 
     public static int Run(string[] a) => a[0] switch
     {
@@ -53,7 +53,7 @@ static class NewWorldVerify
                 try { recs[r.FormKey] = new Base(Sig(r), r.EditorID ?? "", (r as IModeledGetter)?.Model?.File.ToString() ?? "", m.ModKey.FileName); }
                 catch (Exception e) { Err($"{m.ModKey}: {e.GetType().Name} {e.Message}"); }
             }
-        var allowed = Masters.Append("HearthFires.esm").Select(m => ModKey.FromFileName(m)).Append(mod.ModKey).ToHashSet();
+        var allowed = Masters.Select(m => ModKey.FromFileName(m)).Append(mod.ModKey).ToHashSet();
         var masterList = mod.ModHeader.MasterReferences.Select(m => m.Master.FileName.String).ToList();
         long links = 0, foreignLinks = 0, unresolved = 0, records = 0;
         var foreignEx = new List<string>(); var unresEx = new List<string>();
