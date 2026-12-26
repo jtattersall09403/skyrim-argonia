@@ -1,5 +1,6 @@
 """The owner's page of the paper playtest runs (tools/playtest/page.py): each quest's milestones with each run's
 answers beside the plan, self-contained, from the kept runs and from an empty folder."""
+import subprocess
 import json
 import re
 
@@ -36,3 +37,11 @@ def test_a_run_shows_plan_beside_answers(tmp_path):
     text = P.write(tmp_path / "i.html", tmp_path / "runs")[0].read_text(encoding="utf-8")
     assert "<td>Teeka lost her satchel</td><td>Teeka lost it</td>" in text and "<li>pick</li>" in text
     assert "J &lt;b&gt;" in text and "I have ten gold." in text
+
+
+def test_what_only_a_run_being_played_reads_is_never_committed():
+    """146 MB of it stood in every worktree (26 December 2026); the run's record stays."""
+    run = "story/playtests/quest.x/20261226T000000Z-designed"
+    ask = [f"{run}/{n}" for n in ("session.json", "stream.jsonl", "transcript.jsonl", "milestones.json", "notes.md", "grade.md", "run.json", "brief.md")]
+    r = subprocess.run(["git", "check-ignore", *ask], cwd=S.REPO, capture_output=True, text=True)
+    assert r.stdout.split() == ask[:2]

@@ -218,7 +218,8 @@ kept as `answers.md`.
 
 ## The run folder
 
-`story/playtests/<quest id>/<utc>-<designed|written|built>/`, committed, never deleted:
+`story/playtests/<quest id>/<utc>-<designed|written|built>/`. A run's record is committed and stays; `session.json` and
+`stream.jsonl` serve only the run while it is played, stay on the machine that plays it and are never committed (`.gitignore`):
 
 | File | Holds |
 |---|---|
@@ -226,8 +227,9 @@ kept as `answers.md`.
 | `notes.md` | the player's notes at the end: what they knew and had |
 | `transcript.jsonl` | one line per command: time, the player's think, the command, exactly what they saw, a state summary |
 | `run.json` | quest, moment, model, effort, cost, minutes, way, choose, know file, the commands used, the stages played, how it ended, why the player stopped (`stopped`, `subtype`, `player_error`) |
-| `stream.jsonl`, `brief.md` | the model's whole stream; the system prompt and first message the player got |
-| `session.json` | the record or forms played, the world snapshot, the final state |
+| `brief.md` | the system prompt and first message the player got |
+| `session.json` (not committed) | the record or forms played, the world snapshot, the state so far: what `do` and `end` read |
+| `stream.jsonl` (not committed) | the model's whole stream |
 
 `python3 -m tools.playtest page` writes the owner's page (`out/playtest/index.html`, one self-contained file,
 published as a private artifact): each quest, each run's milestones with the plan beside the answers, and its notes.

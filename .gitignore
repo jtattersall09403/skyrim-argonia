@@ -38,4 +38,7 @@ tmp/
 !plugin/**/*.esm/
 !plugin/**/*.esp/
 story/playtests/index.json
+# what only a run still being played reads; the run's record beside them is committed (docs/design/paper-playtest.md)
+story/playtests/*/*/session.json
+story/playtests/*/*/stream.jsonl
 .playwright-mcp/
