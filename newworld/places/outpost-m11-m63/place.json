@@ -5,7 +5,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/highwater",
-  "commit": "e4df730bfa551aa6caeae8b67927c8048894499d",
+  "commit": "196cbeb1ddb3d1d7ff2f7211c1171fee324f42c7",
   "namespace": "highwater",
   "sections": [
    "Highwater"
