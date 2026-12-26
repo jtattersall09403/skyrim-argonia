@@ -273,18 +273,16 @@ def test_a_running_agent_silent_for_thirty_minutes_is_said_and_its_place_marked(
     items = {k: {"pct": P.BAR[k]} for k in P.GROUP} | {"talk": {"pct": 40}}
     r = {"id": "a", "name": "A", "items": items, "stated_at": P.iso(now - 2400), **P.figures(P.plain(items))}
     monkeypatch.setattr(P, "TRANSCRIPTS", tmp_path)
-    monkeypatch.setattr(P, "moved_since", lambda *a: pytest.fail("only the way given is asked"))
-    yes = lambda place, at: True      # noqa: E731
-    line, = P.silent([r], known, now, yes)
-    assert P.silent([r], known, now, lambda place, at: False) == []            # nothing moved since: its figures stand, nobody is woken
+    line, = P.silent([r], known, now)
+    assert P.silent([{**r, "stated_at": None}], known, now)                    # it is asked whether or not anything moved: only the hour counts
     monkeypatch.setattr(P, "roles", lambda: {"thorn": f"returned 26 Dec (was place-drafter {aid})"})
-    assert P.silent([r], known, now, yes) == [] and "the lead's" in P.owner_words(["thorn"])
+    assert P.silent([r], known, now) == [] and "the lead's" in P.owner_words(["thorn"])
     monkeypatch.setattr(P, "roles", lambda: {"thorn": f"place-drafter {aid}"})
     assert line.startswith(f"unstated: place-drafter {aid} is at work and stated no figure of A in 30 minutes")
-    assert P.silent([{**r, "stated_at": P.iso(now - 600)}], known, now, yes) == []
-    assert P.silent([{**r, "items": items | {"talk": {"pct": 100}, "machine": {"pct": 0}}}], known, now, yes) == []   # at its bars: nothing to state
+    assert P.silent([{**r, "stated_at": P.iso(now - 600)}], known, now) == []
+    assert P.silent([{**r, "items": items | {"talk": {"pct": 100}, "machine": {"pct": 0}}}], known, now) == []   # at its bars: nothing to state
     monkeypatch.setattr(P, "last_wrote", lambda a: now - 4000)
-    assert P.silent([r], known, now, yes) == []                                                                  # not at work
+    assert P.silent([r], known, now) == []                                                                  # not at work
     rows = [P.row_of({**r, "stated_at": P.iso(now - t)}, P.iso(now - t + 60)) for t in (6000, 4200, 2400)]
     got = P.board([r], rows, now)["places"][0]
     assert got["quiet"] and got["said"] == r["stated_at"] and [q.get("s") for q in got["points"]] == [None, 1, 1, None]
@@ -361,19 +359,3 @@ def test_a_reading_of_the_rooms_older_than_the_figure_holds_nothing_down_and_a_n
     got = P.last_count(own, "p", tmp_path)["items"]["furnishing"]
     assert (got["pct"], got["why"], got["at"]) == (100, "4 of 4 rooms at Skyrim's figure for their kind", P.iso(NOW))
     assert P.last_count({"items": {"furnishing": {**own["items"]["furnishing"], "at": P.iso(NOW + 60)}}}, "p", tmp_path)["items"]["furnishing"]["pct"] == 50
-
-
-def test_a_place_moved_when_a_commit_or_a_loose_file_is_newer_than_its_statement(tmp_path):
-    def git(*a, **env):
-        import os
-        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, env={**os.environ, **env})
-    f = tmp_path / "newworld/places/a/spaces/x/refs.jsonl"
-    f.parent.mkdir(parents=True)
-    f.write_text("{}")
-    git("init", "-q", "-b", "main")
-    git("add", "-A")
-    git("commit", "-qm", "s", GIT_COMMITTER_DATE=f"{int(NOW)} +0000")
-    ask = lambda t, p="a": P.moved_since(p, P.iso(NOW + t), [tmp_path], tmp_path)      # noqa: E731
-    assert ask(-60) and not ask(60) and not ask(-60, "b")
-    f.write_text("{} ")                                                        # placed now, not committed: it moved
-    assert ask(60) and not P.moved_since("a", P.iso(time.time() + 60), [tmp_path], tmp_path)

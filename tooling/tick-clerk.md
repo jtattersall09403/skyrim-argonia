@@ -49,7 +49,7 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
   with all of its lines in it, a few words each, and with it: "Do not reply to this message: answer with the tool. Close each
   with what you measured: python3 tooling/tick_readings.py done <id> --evidence \"<file or log, figure>\"" (a reply would start
   you again after your run and send your report to that agent and not to the lead). `unstated: <agent or branch>` is such a message,
-  sent in this run: the agent measures each item of its places and states it. A place where nothing moved since its last statement is not in the reading and is not asked. It asks for figures, nothing else: the lane's bar
+  sent in this run: the agent measures each item of its places and states it. An agent at work states them every 30 minutes, moved or not. It asks for figures, nothing else: the lane's bar
   and its order of work stay as they are. An agent told of the same line within the hour is not told again.
 - `assign <id>... --held "<the measured dependency>"`: the thing it waits for, read in a file or log.
 - `hand <id>... --why "<the judgement it needs, one sentence>"`: everything else. A lane's approach or quality; a choice

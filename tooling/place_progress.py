@@ -328,27 +328,14 @@ def quiet(r: dict, now: float) -> bool:
     return short and not (r.get("stated_at") and ts(r["stated_at"]) >= now - STATE_S)
 
 
-def moved_since(place: str, at: str | None, roots: list[Path] | None = None, repo: Path = ROOT) -> bool:
-    """Whether a file of the place changed since `at`: in a commit on any branch, or in a worktree and not committed yet."""
-    folder, t = f"newworld/places/{place}", ts(at) if at else 0.0
-    if (git(repo, "log", "-1", f"--since={int(t) + 1}", "--format=%h", "--branches", "--remotes=origin", "--", folder, timeout=120) or "").strip():
-        return True
-    for r in roots if roots is not None else trees():
-        for ln in (git(r, "status", "--porcelain", "-uall", "--", folder) or "").splitlines():
-            f = r / ln[3:].split(" -> ")[-1].strip('"')
-            if f.exists() and f.stat().st_mtime > t:
-                return True
-    return False
-
-
-def silent(got: list[dict], known: list[dict], now: float, moved=moved_since) -> list[str]:
+def silent(got: list[dict], known: list[dict], now: float) -> list[str]:
     """A line for each running agent that owns places (the first of a place's roles) and stated nothing of them in STATE_S,
-    though the place's files moved since: where nothing moved its figures stand, and asking would only wake it to say so."""
+    whether they moved or not: a still figure and a silent agent look the same on the owner's chart. One that has returned is not asked."""
     by, held, late = {r["id"]: r for r in got}, roles(), {}
     for p in worked(known):
         who = held.get(p["owner"][0], "")
         a = running(who)
-        if a and p["id"] in by and quiet(by[p["id"]], now) and now - (last_wrote(a) or 0.0) < STATE_S and moved(p["id"], by[p["id"]].get("stated_at")):
+        if a and p["id"] in by and quiet(by[p["id"]], now) and now - (last_wrote(a) or 0.0) < STATE_S:
             late.setdefault(who, []).append(by[p["id"]]["name"])
     return [f"unstated: {who} is at work and stated no figure of {', '.join(names)} in {STATE_S // 60} minutes: tell it to measure each item now, "
             "as the share done of its own count, and state it: python3 tooling/place_progress.py set (the same figure where it stands)"
