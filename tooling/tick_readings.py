@@ -274,11 +274,18 @@ def duty_lane_reds() -> tuple[list[str], list[str], list[str]]:
 
 
 def duty_mains_findings() -> tuple[list[str], list[str], list[str]]:
-    """Findings a lane check attributed to main (tools/places/lanecheck.py), owed by the owner of that change."""
+    """Findings a lane check attributed to main (tools/places/lanecheck.py), owed by the owner of that change.
+    First each is judged on main as it stands by its one rule over its one row, and cleared here when it is gone."""
+    try:
+        rc, out = run([PY, "-m", "tools.places.lanecheck", "--mains"], timeout=240)
+        judged = [ln for ln in out.splitlines() if ln.strip() and not ln.startswith("heavy: ")]
+        judged = judged if not rc else [f"main's findings were not judged again: {judged[-1][:200] if judged else rc}"]
+    except RuntimeError as e:      # cut off in the queue: what it judged stands, the rest at the next tick
+        judged = [f"main's findings were not all judged again: {e}"]
     sys.path.insert(0, str(REPO))
     from tools.places import lanecheck
     owed = by_place(lanecheck.mains_owed())
-    return owed or ["no finding of main's owed"], owed, []
+    return [*judged, *(owed or ["no finding of main's owed"])], owed, []
 
 
 def by_place(rows: list[str]) -> list[str]:

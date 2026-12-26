@@ -222,3 +222,79 @@ def test_a_room_not_changed_since_is_not_judged_again_and_each_is_judged_alone(t
     assert LC.alone("p", {"rooms"}, spaces={"A", "B"}) == ["A one", "B three"] and said.read_text() == "ABB"
     LC.alone("p", {"rooms"}, spaces={"A"}, places=tmp_path)
     assert said.read_text() == "ABBA"                                        # another tree's is never kept
+
+
+R33 = "R33 marker {} (BrowseIdleMarker) at [-246732, -3456] has nothing it plays at within 2.9 m: a person there acts at nothing"
+
+
+def _commit(r: Path, msg: str) -> str:
+    for a in (("add", "-A"), ("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", msg)):
+        subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True)
+    return L.git("rev-parse", "--short=10", "HEAD", repo=r).strip()
+
+
+def test_a_finding_whose_row_is_gone_from_main_clears_with_no_rule_run(tmp_path):
+    """Gideon's R33 marker, deleted on main and left only in the form ids, was owed until a check of the whole place."""
+    r, st = _repo(tmp_path), tmp_path / "s"
+    refs = r / "newworld/places/p/spaces/exterior/refs.jsonl"
+    refs.write_text('{"id": "p.IDLEEE34B7D671"}\n{"id": "p.IDLEB"}\n')
+    was = _commit(r, "two markers")
+    L.record_mains("p", [R33.format("p.IDLEEE34B7D671"), R33.format("p.IDLEB")], f"{was} a: b", st, rule="life")
+    refs.write_text('{"id": "p.IDLEB"}\n')
+    (r / "newworld/places/p/formids.1.json").write_text('{"ref:p.IDLEEE34B7D671": 1}')
+    (r / "newworld/places/p/edits").mkdir()
+    (r / "newworld/places/p/edits/e.jsonl").write_text('{"id": "p.IDLEEE34B7D671"}\n')
+    _commit(r, "one deleted")
+    asked = []
+
+    def scoped(pid, rules, places=None, **words):
+        asked.append((sorted(rules), words))
+        return [R33.format("p.IDLEB")]
+    said = L.judge_mains(st, r, "main", scoped)
+    assert "cleared, its row p.IDLEEE34B7D671 is gone" in said[0] and "stands" in said[1]
+    assert asked == [(["life"], {})]                         # the one rule, and only for the row that is still there
+    assert [x["finding"] for x in L.open_mains(st)["p"]] == [R33.format("p.IDLEB")]
+    assert L.judge_mains(st, r, "main", scoped) == [] and len(asked) == 1      # nothing moved: not judged again
+    refs.write_text('{"id": "p.IDLEB", "z": 5}\n')
+    _commit(r, "moved")
+    assert "the life rule" in L.judge_mains(st, r, "main", lambda *a, **k: [])[0] and L.open_mains(st) == {}
+
+
+def test_a_finding_in_a_room_is_judged_in_that_room_and_a_rule_that_fails_clears_nothing(tmp_path):
+    r, st = _repo(tmp_path), tmp_path / "s"
+    for room in ("A", "B"):
+        d = r / "newworld/places/p/spaces" / room
+        d.mkdir()
+        (d / "refs.jsonl").write_text(f'{{"id": "p.{room}"}}\n')
+    was = _commit(r, "rooms")
+    L.record_mains("p", ["p.A (Bed) cuts 17 units into p.X in room A: settle it"], f"{was} a: b", st, rule="rooms")
+    asked = []
+
+    def broken(pid, rules, places=None, **words):
+        asked.append(words)
+        raise ValueError("no mesh")
+    assert "did not run" in L.judge_mains(st, r, "main", broken)[0] and L.open_mains(st)
+    found = lambda *a, **k: asked.append(k.get("spaces")) or ["p.A (Bed) cuts 19 units into p.X in room A: settle it"]  # noqa: E731
+    assert "stands" in L.judge_mains(st, r, "main", found)[0] and asked == [{"spaces": {"A"}}, {"A"}]
+    (r / "newworld/places/p/spaces/B/refs.jsonl").write_text("")
+    _commit(r, "another room")
+    assert L.judge_mains(st, r, "main", found) == []         # another room moved: this one is not judged again
+
+
+def test_each_vertex_of_a_land_patch_is_a_finding_of_its_own():
+    a, b = (f"land patch at cell [49, 36] ({v}) moves the ground across the waterline, from 88 to -24" for v in ("7,10", "8,12"))
+    assert L.norm(a) != L.norm(b) and L.norm(a) == L.norm(a.replace("88", "90"))
+    assert L.one_rule({"rule": "whole", "finding": a}) == "land" and L.one_rule({"rule": "people", "finding": "x"}) == ""
+
+
+def test_the_land_rule_is_given_every_places_land_and_the_others_only_the_place(tmp_path):
+    r = _repo(tmp_path)
+    for q in ("p", "q"):
+        (r / "newworld/places" / q).mkdir(exist_ok=True)
+        (r / "newworld/places" / q / "land.jsonl").write_text("{}\n")
+    (r / "newworld/places/q/place.json").write_text("{}")
+    _commit(r, "land")
+    got = {k: sorted(str(f.relative_to(d)) for d in [L.export_base("p", "main", tmp_path / f"o{k}", r, k)] for f in d.rglob("*") if f.is_file())
+           for k in ("land", "life")}
+    assert "q/land.jsonl" in got["land"] and "q/place.json" not in got["land"] and not any(f.startswith("q/") for f in got["life"])
+    assert L.inputs_of("p", "land", "", "main", r) != L.inputs_of("p", "life", "", "main", r)

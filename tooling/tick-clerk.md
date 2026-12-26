@@ -41,7 +41,8 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
 - `done <id>... --evidence "<the file or log, and what it shows>"`: `jobs-` (the job ended, or its log moves and one unit of
   it is measured there), `memory-` (one run alone, or a cure on main since; a growth answered with a
   measurement stays closed until it reads a tenth higher), `cloud-` (its branch or pull request moved, or
-  its session's last words say nothing is owed), `gallery-` and `pages-` (sent), `mains_findings-` (cured on main),
+  its session's last words say nothing is owed), `gallery-` and `pages-` (sent), `mains_findings-` (the
+  reading clears each finding itself, by its one rule over its one row on main: never ask for a check of the place),
   `rulings-` (the ledger's rows are settled), `inbox-` (a reply already split into items and acknowledged).
 - `assign <id>... --to <agent id|cloud:<session>> --how "<what is sent>"`: the agent that holds that work now, by
   `~/.argonia/state/roles.json` and nothing else. Record it first, then send: the command refuses an agent that no role

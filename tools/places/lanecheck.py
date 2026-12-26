@@ -14,9 +14,13 @@ place agent runs after each hand change. It judges only what this branch changed
 The whole build and every built check of the place run after landing, in the shared test (tooling/ready_build.sh);
 `tooling/check_my_place.sh <place> --whole` runs them in a worktree when a lane wants them first.
 Exit 0 when the lane's own findings are none.
+
+`--mains`: the ledger's open findings of main's, each judged on main as it stands by the one rule it came from over the one
+row it cites, and cleared with the evidence when it is gone (`judge_mains`, run by every tick).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -220,10 +224,14 @@ def door_spaces(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[s
     return got
 
 
-def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT) -> Path:
-    """The place's files at the merge base, from git (the place folder and the shared rulings), under dest."""
+LANDS = ":(glob)newworld/places/*/land.jsonl"    # the ground at a place is every place's changes there summed
+
+
+def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT, rule: str = "") -> Path:
+    """The place's files at the merge base, from git (the place folder and the shared rulings), under dest; for the land
+    rule with every place's land rows, which it sums."""
     for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl", PROGRAMMES, "newworld/sources/cast_owed.json",
-                 *stock_files(pid)):
+                 *stock_files(pid), *([LANDS] if rule == "land" else [])):
         blob = subprocess.run(["git", "-C", str(repo), "archive", mb, "--", path], capture_output=True).stdout
         if blob:
             with tarfile.open(fileobj=BytesIO(blob)) as t:
@@ -233,7 +241,9 @@ def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT) -> Path:
 
 def norm(f: str) -> str:
     """A finding compared by its words: its figures (heights, distances, coordinates) moved by a few units between two
-    runs are the same finding."""
+    runs are the same finding. A land patch's figures are the vertex it is about: each vertex is a finding of its own."""
+    if f.startswith("land patch at"):
+        return f.partition(", from")[0]
     return re.sub(r"(?<![\w.])-?\d+(\.\d+)?(?![\w.])", "#", f)
 
 
@@ -267,27 +277,33 @@ def owner_of(rule: str, pid: str, mb: str, repo: Path = ROOT) -> tuple[str, str]
     return (place.split(" ", 1)[1] if place else ""), "place"
 
 
+def open_mains(state: Path | None = None) -> dict[str, list[dict]]:
+    """{place: the rows of the main's-findings ledger still open}: written, and neither cured nor closed since."""
+    led = (state or STATE) / MAINS
+    by: dict[str, list[dict]] = {}
+    for ln in led.read_text().splitlines() if led.exists() else []:
+        try:
+            r = json.loads(ln)
+            pid, kind = r["place"], r.get("kind")
+            if kind == "close":
+                by.pop(pid, None)
+            elif kind == "cured":
+                by[pid] = [x for x in by.get(pid, []) if norm(x["finding"]) != norm(r["finding"])]
+            else:
+                by.setdefault(pid, []).append({**r, "finding": r.get("finding", ""), "commit": r.get("commit", "")})
+        except (ValueError, KeyError, TypeError):
+            continue
+    return {p: rs for p, rs in by.items() if rs}
+
+
 def record_mains(pid: str, found: list[str], commit: str, state: Path | None = None, kind: str = "place",
                  rule: str = "") -> int:
     """main's findings into the ledger, one row a place and finding (a finding already there is not written again);
     the tick readings show them as owed by the owner of that change. Returns how many were new."""
     state = state or STATE
     led = state / MAINS
-    seen = set()
-    if led.exists():
-        for ln in led.read_text().splitlines():
-            try:
-                r = json.loads(ln)
-                key = (r["place"], norm(r.get("finding", "")))
-                if r.get("kind") == "close":
-                    seen = {k for k in seen if k[0] != r["place"]}
-                elif r.get("kind") == "cured":
-                    seen.discard(key)
-                else:
-                    seen.add(key)
-            except (ValueError, KeyError):
-                continue
-    new = [f for f in found if (pid, norm(f)) not in seen]
+    seen = {norm(r["finding"]) for r in open_mains(state).get(pid, [])}
+    new = [f for f in found if norm(f) not in seen]
     if new:
         state.mkdir(parents=True, exist_ok=True)
         with led.open("a") as fh:
@@ -299,23 +315,9 @@ def record_mains(pid: str, found: list[str], commit: str, state: Path | None = N
 
 def mains_owed(state: Path | None = None) -> list[str]:
     """The main's-findings ledger by place: one line a place with its count and the commit that last touched it, owed
-    by the owner of that change until a lane check of the place with every rule no longer finds them."""
-    state = state or STATE
-    led = state / MAINS
-    by: dict[str, list[dict]] = {}
-    for ln in led.read_text().splitlines() if led.exists() else []:
-        try:
-            r = json.loads(ln)
-        except ValueError:
-            continue
-        if r.get("kind") == "close":
-            by.pop(r["place"], None)
-        elif r.get("kind") == "cured":
-            by[r["place"]] = [x for x in by.get(r["place"], []) if norm(x["finding"]) != norm(r["finding"])]
-            if not by[r["place"]]:
-                by.pop(r["place"])
-        else:
-            by.setdefault(r["place"], []).append(r)
+    by the owner of that change until its one rule, run over the row it cites on main, no longer finds it (`judge_mains`,
+    each tick) or a lane check does not."""
+    by = open_mains(state)
     out = []
     for pid, rs in sorted(by.items()):
         groups: dict[tuple, list[dict]] = {}
@@ -340,32 +342,122 @@ def cure_mains(pid: str, judged: set[str], ids: set[str], found: list[str], stat
     that ran, absent from what it found now, and, for a rule run over the changed rows alone (NARROWED), naming one of
     them. Returns how many."""
     state = state or STATE
-    led = state / MAINS
-    if not led.exists():
-        return 0
     now = {norm(f) for f in found}
     named = re.compile(r"[\w.]+")
-    open_ = {}
-    for ln in led.read_text().splitlines():
-        try:
-            r = json.loads(ln)
-        except ValueError:
-            continue
-        if r.get("place") != pid:
-            continue
-        if r.get("kind") == "close":
-            open_ = {}
-        elif r.get("kind") == "cured":
-            open_.pop(norm(r["finding"]), None)
-        else:
-            open_[norm(r["finding"])] = r
-    gone = [r for k, r in open_.items() if k not in now and (rule := r.get("rule", rule_of(r["finding"]))) in judged
+    gone = [r for r in open_mains(state).get(pid, []) if norm(r["finding"]) not in now
+            and (rule := r.get("rule", rule_of(r["finding"]))) in judged
             and (rule not in NARROWED or ids & set(named.findall(r["finding"])))]
-    with led.open("a") as fh:
-        for r in gone:
-            fh.write(json.dumps({"place": pid, "kind": "cured", "finding": r["finding"],
-                                 "at": time.strftime("%Y-%m-%d %H:%M")}) + "\n")
+    write_cured(pid, gone, "a lane check of the place ran its rule and no longer finds it", state)
     return len(gone)
+
+
+def write_cured(pid: str, rows: list[dict], evidence: str, state: Path) -> None:
+    if rows:
+        with (state / MAINS).open("a") as fh:
+            for r in rows:
+                fh.write(json.dumps({"place": pid, "kind": "cured", "finding": r["finding"],
+                                     "at": time.strftime("%Y-%m-%d %H:%M"), "evidence": evidence}) + "\n")
+
+
+JUDGED = "mains-judged.json"    # {place: {finding: the inputs its rule last found it on}}: judged again only when one moved
+IN_ROOM = re.compile(r"\bin room ([^\s:,]+)")
+
+
+def one_rule(r: dict) -> str:
+    """The one rule a finding of main's came from, "" where no rule alone gives it. The whole check and the build write
+    their own name on a row; what they say of the land is the land rule's."""
+    rule, f = r.get("rule") or rule_of(r["finding"]), r["finding"]
+    if rule == "whole":
+        return "land" if f.startswith("land patch at") else rule_of(f)
+    if rule == "build":
+        return "land" if "VHGT delta" in f else ""
+    return rule if rule in ALL or rule == "floating" else ""
+
+
+def row_ids(pdir: Path) -> set[str]:
+    """The id of every row in the place's files that a rule reads. The form ids, the logs and the saved edits still speak
+    of a deleted row: a mention there is no row."""
+    return {i for f in pdir.rglob("*.jsonl") if not QUIET.search(str(f.relative_to(pdir))) for i in _ids(f.read_text())}
+
+
+def cited(finding: str, ids: set[str]) -> list[str]:
+    return [w for x in re.findall(r"[\w.-]+", finding) if (w := x.strip(".-")) in ids]
+
+
+def inputs_of(pid: str, rule: str, room: str, ref: str, repo: Path = ROOT) -> str:
+    """The content, on `ref`, of what a rule reads for this place: its files, logs and form ids
+    apart (for the rooms rule no other room's), the shared sources that reach it, and its code."""
+    pre = f"newworld/places/{pid}/"
+    also = ["newworld/places/rulings.jsonl", "tools/places/draft/check.py", *RULE_SRC.get(rule, [])]
+    lands = [x for x in git("ls-tree", "-r", ref, "--", "newworld/places", repo=repo).splitlines() if x.endswith("/land.jsonl")] if rule == "land" else []
+    also += [PROGRAMMES] if rule in ("serves", "cast") else [*stock_files(pid)] if rule == "stock" else []
+    got = []
+    for ln in git("ls-tree", "-r", ref, "--", pre, *also, repo=repo).splitlines():
+        blob, _, f = ln.partition("\t")
+        rel = f[len(pre):] if f.startswith(pre) else None
+        if rel is None or not QUIET.search(rel) and not (room and rel.startswith("spaces/") and rel.split("/")[1] != room):
+            got.append(f"{blob.split()[2]} {f}")
+    return hashlib.sha1("\n".join(got + lands).encode()).hexdigest()
+
+
+def judge_mains(state: Path | None = None, repo: Path = ROOT, ref: str = "origin/main", scoped=None) -> list[str]:
+    """Each open finding of main's judged on main as it stands, by the one rule it came from over the one row it cites,
+    never by a check of the place: the row is gone from the place files, or the rule no longer says it: cured, with that
+    as its evidence. Judged again only when something the rule reads has moved. Returns what it did, a line a finding."""
+    state, scoped = state or STATE, scoped or alone
+    f = state / JUDGED
+    try:
+        had = json.loads(f.read_text())
+    except (OSError, ValueError):
+        had = {}
+    out: list[str] = []
+    at = git("rev-parse", "--short=10", ref, repo=repo).strip()
+    owed = open_mains(state)
+    had = {p: {k: v for k, v in rs.items() if k in {norm(r["finding"]) for r in owed.get(p, [])}} for p, rs in had.items() if p in owed}
+    for pid, rows in sorted(owed.items()):
+        todo = []
+        for r in rows:
+            m, rule = IN_ROOM.search(r["finding"]), one_rule(r)
+            room = m[1] if m and rule == "rooms" else ""
+            key = inputs_of(pid, rule, room, ref, repo)
+            if had.get(pid, {}).get(norm(r["finding"])) != key:
+                todo.append((r, rule, room, key))
+        if not todo:
+            continue
+        with tempfile.TemporaryDirectory(prefix="mains-") as tmp:
+            places = export_base(pid, at, Path(tmp) / "now", repo)
+            here = row_ids(places / pid)
+            then: dict[str, set[str]] = {}
+            asked: dict[tuple, list[str]] = {}
+            for r, rule, room, key in todo:
+                sha = (r["commit"].split() or [""])[0]
+                if sha not in then:
+                    then[sha] = row_ids(export_base(pid, sha, Path(tmp) / f"then-{len(then)}", repo) / pid) if sha else set()
+                ids = cited(r["finding"], here | then[sha])
+                why = ""
+                if ids and ids[0] not in here:
+                    why = f"its row {ids[0]} is gone from {pid}'s files on main at {at}"
+                elif rule:
+                    words = kw(rule, None, {*ids} or None, {room} if room else None)
+                    ask = (rule, json.dumps(words, default=sorted))
+                    try:
+                        if ask not in asked:
+                            asked[ask] = scoped(pid, {rule}, places=places if rule != "land" else
+                                                export_base(pid, at, Path(tmp) / "land", repo, rule), **words)
+                    except Exception as e:  # noqa: BLE001 - a rule that cannot run clears nothing
+                        out.append(f"{pid}: {rule} did not run ({type(e).__name__}: {str(e)[:120]}): {r['finding'][:90]}")
+                        continue
+                    still = any(x.startswith("land step") for x in asked[ask]) if r.get("rule") == "build" \
+                        else norm(r["finding"]) in {norm(x) for x in asked[ask]}
+                    why = "" if still else f"the {rule} rule{' over ' + (room or ', '.join(ids)) if words and (room or ids) else ''} no longer finds it on main at {at}"
+                if why:
+                    write_cured(pid, [r], why, state)
+                    out.append(f"{pid}: cleared, {why}: {r['finding'][:90]}")
+                else:
+                    had.setdefault(pid, {})[norm(r["finding"])] = key
+                    out.append(f"{pid}: stands on main at {at} ({rule or 'no one rule gives it: its build clears it'}): {r['finding'][:90]}")
+                f.write_text(json.dumps(had))     # as it goes: a tick cut off keeps what it judged
+    return out
 
 
 def rule_of(finding: str) -> str:
@@ -478,7 +570,8 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
             bplaces = export_base(pid, mb, Path(tmp), repo)
             if red == {"stock"} or (bplaces / pid / "place.json").exists():
                 t = time.time()
-                base_found = [f for rule in sorted(red) for f in scoped(pid, {rule}, places=bplaces, **kw(rule, spaces, own, room_spaces(files)))]
+                base_found = [f for rule in sorted(red) for f in scoped(pid, {rule}, places=bplaces if rule != "land" else
+                              export_base(pid, mb, Path(tmp) / "land", repo, rule), **kw(rule, spaces, own, room_spaces(files)))]
                 took.append(f"merge base ({','.join(sorted(red))}) {time.time() - t:.0f}s")
     mine, mains = attribute(rest, base_found)
     mine = ours + mine
@@ -519,6 +612,11 @@ def main(argv=None) -> int:
         print(__doc__)
         return 2
     from tools.places.heavy_lock import heavy_lock
+    if argv == ["--mains"]:     # main's findings, each by its one rule over its one row (the tick)
+        if open_mains():
+            with heavy_lock("places lanecheck mains findings", world="none"):
+                print("\n".join(judge_mains()))
+        return 0
     rc = 0
     for pid in argv:   # each place inside the machine's admission: its own measured peak, else charged by place size
         with heavy_lock(f"places lanecheck {pid}", world="none"):   # judges place files, never the world
