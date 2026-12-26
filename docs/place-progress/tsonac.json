@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-26T12:55:14Z",
+ "at": "2026-12-26T13:38:50Z",
  "by": "the outdoor cost agent",
  "items": {
   "outside": {
@@ -103,9 +103,9 @@
   },
   "dressing": {
    "pct": 100,
-   "why": "21 of 21 at Skyrim's dressed share; heaviest view 1,452,627 triangles, 2,124 draws, 407 textures (Skyrim's heaviest 920,295 / 2,890 / 364), textures up from 401; rows not yet on main",
-   "at": "2026-12-26T12:55:14Z",
-   "since": "2026-12-26T12:55:14Z"
+   "why": "21 of 21 at Skyrim's dressed share; heaviest view 1,406,927 triangles, 2,054 draws, 371 textures (Skyrim's heaviest 920,295 / 2,890 / 364), triangles and textures over; on main at 6e6076e75f",
+   "at": "2026-12-26T13:38:50Z",
+   "since": "2026-12-26T13:38:50Z"
   }
  }
 }
