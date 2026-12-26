@@ -135,8 +135,11 @@ then the bed cut to them, then the pieces laid on the finished ground.
    elsewhere), its ends freed after four tries; the try that built is kept.
 5. **The bed.** The stages' ground (`place.World`: the base and the relief) never holds the roads' bed; only the world file
    does. Levels are set on that ground, and pieces seat on it plus the layer (`roadpieces.finished`). The `road-levels` stage
-   (`roadkit patches`) derives each route's bed from its committed line into `out/newworld/roadkit/ground_patches.jsonl`, never
-   committed; a route's rows go stale only with its line, and `ground-patch` lays the layer beside the hand rows (`world-ground`).
+   (`roadkit patches`) derives the heights over the hills first, then each route's bed from its committed line and those
+   heights, into `out/newworld/roadkit/ground_patches.jsonl`, never committed. A route's rows go stale with its line and with the
+   ground under it, and `ground-patch` lays the layer beside the hand rows (`world-ground`). After a change of the hills or of
+   a road, run `roadkit check` and `roadpieces check` once `ground-patch`, `road-pieces` and `road-kit` are done and before
+   `navmesh`: a buried stretch or a deck end standing over its bank shows there in a minute.
 6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
 7. **Its wear.** Mud on the road is the kit's `earth`, never its `silt`, which tiles at 600 m and draws one flat colour on a road.

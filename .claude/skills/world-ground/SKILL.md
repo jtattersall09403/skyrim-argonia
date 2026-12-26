@@ -32,8 +32,9 @@ its rows, only in the cells it lifts.
 - **Its forms** are rows of `forms.jsonl`, edited by hand, never rewritten by a build. Its proofs are
   `python -m tools.newworld.world.relief_layer check`.
 - **Its cover** comes by the base's own rules, each a local patch over the changed cells:
-  1. `ground-patch` derives `relief/read/` (heights, slope, micro relief, habitat with `cliff_face` where the slope calls
-     for it), which every height reader opens through `relief_read.path`, `lc` or `heightmap_of`.
+  1. `road-levels` derives `relief/read/` (heights, slope, micro relief, habitat with `cliff_face` where the slope calls
+     for it), which every height reader opens through `relief_read.path`, `lc` or `heightmap_of`. They refuse while the hills
+     are newer than it, so a new stage that reads heights declares `RELIEF_CONTENT` and runs after it.
   2. `flora-patch` places the cells again from the relief row of `flora_patches.jsonl`, whose `steep_cover_deg` offers a
      cliff piece on every sample over that slope and a boulder on every third (on every sample of a face of
      `SMALL_FACE` samples or fewer).

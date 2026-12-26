@@ -13,7 +13,7 @@ own formulas, and every reader asks `path(...)` for its array instead of opening
 
 Off (no manifest, or enabled false), `path` gives the base's file and nothing changes to the byte.
 
-    python3 -m tools.newworld.world.relief_derive [--out out/newworld]   # run by ground-patch
+    python3 -m tools.newworld.world.relief_derive [--out out/newworld]   # run by road-levels and ground-patch
 """
 from __future__ import annotations
 
@@ -42,14 +42,24 @@ def on(out: Path) -> bool:
     return manifest(out) is not None and d.exists() and json.loads(d.read_text()).get("key") is not None
 
 
+class StaleGround(RuntimeError):
+    """The hills are on and the heights over them are not derived yet: no reader may take the base's in their place."""
+
+
 def path(out: Path, name: str) -> Path:
-    """The file a reader opens for `name` (one of NAMES): the relief's when it is on and derived, else the base's."""
+    """The file a reader opens for `name` (one of NAMES): the relief's while it is on, the base's while it is off. While
+    the hills on disk are newer than the heights derived over them it refuses, never giving the ground without them: a
+    bed cut on that ground lies metres off the land the game draws."""
     out = Path(out)
-    if on(out):
-        d = json.loads((out / "relief/read/done.json").read_text())
-        if d.get("key") == manifest(out)["key"]:
-            return out / "relief/read" / f"{name}.npy"
-    return out / NAMES[name]
+    m = manifest(out)
+    if m is None:
+        return out / NAMES[name]
+    done = out / "relief/read/done.json"
+    d = json.loads(done.read_text()) if done.exists() else {}
+    if d.get("key") == m["key"] or m.get("content") and d.get("content") == m["content"]:
+        return out / "relief/read" / f"{name}.npy"
+    raise StaleGround(f"{out}: the hills changed since the ground every reader takes was derived over them: run the "
+                      "road-levels or ground-patch stage first (relief_derive.derive), never read the base in its place")
 
 
 def heightmap_of(man: dict) -> Path:
@@ -57,7 +67,7 @@ def heightmap_of(man: dict) -> Path:
     world's out folder is the nearest folder above it that holds the landcover)."""
     hm = Path(man["heightmap"])
     out = next((p for p in hm.parents if (p / "landcover").is_dir()), None)
-    if out is not None and on(out):
+    if out is not None and manifest(out) is not None:
         return path(out, "heightmap")
     return hm
 

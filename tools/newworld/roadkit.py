@@ -753,13 +753,20 @@ def _layer_rule() -> str:
                            codekey.defs_code("tools.newworld.roadkit", ("route_asks", "level_spine"))).encode()).hexdigest()[:12]
 
 
+def ground_id() -> str:
+    """The ground a route's asks are worked on: the base's key and the hills' own digest."""
+    from tools.newworld.world import relief_read as RR
+    m = RR.manifest(rp.NW)
+    return json.loads((rp.NW / "plugin/land/manifest.json").read_text())["key"] + ":" + str((m.get("content") or m["key"]) if m else "off")
+
+
 LAYER_KEY = LAYER.with_suffix(".key.json")            # the layer's proof: what it was made from, and its bytes
 
 
 def layer_key() -> str:
     """What the layer is made from by the tool's own account: the rule, and each route's committed level line by
-    content (the land a route's asks were worked on is never re-read for a line that stands: ground_patches)."""
-    h = hashlib.sha256(_layer_rule().encode())
+    content, and the ground they are worked on (ground_id)."""
+    h = hashlib.sha256((_layer_rule() + ground_id()).encode())
     for f in sorted(LEVELS.glob("*.json")):
         h.update(f.stem.encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
     return h.hexdigest()[:20]
@@ -780,13 +787,16 @@ def ground_patches(redo=()) -> dict:
     """The roads' ground cut, generated from the committed level lines into LAYER (out/, never committed), which the
     ground-patch stage lays beside the hand patches: under each carriageway the land is brought to its level less
     SEAT where it stands over it (a cutting) or well under it off a span (a bank), eased into the land beside over
-    FEATHER vertices; one row a cell, `roadkit.<cell>`. A route's asks are kept by the key of its level line and
-    the rule, so only a route whose line moved is worked out again."""
+    FEATHER vertices; one row a cell, `roadkit.<cell>`. A route's asks are kept by the key of its level line,
+    the rule and the ground, so a route is worked out again when its line or the land under it moved. The heights over
+    the hills are derived first: this stage is the first to read them."""
+    from tools.newworld.world import relief_derive
+    relief_derive.derive(rp.NW)
     G = rp.Ground()
     tgt: dict = {}                                   # (vx, vy) global vertex -> (dz, route)
     caps: dict = {}                                  # a vertex a road covers: the most it may rise
     worked: list = []
-    rule = _layer_rule()
+    rule = _layer_rule() + hashlib.sha256(ground_id().encode()).hexdigest()[:12]
     cache_dir = OUTDIR / "asks"
     cache_dir.mkdir(parents=True, exist_ok=True)
     for f in sorted(LEVELS.glob("*.json")):

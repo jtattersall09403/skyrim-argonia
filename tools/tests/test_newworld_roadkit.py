@@ -70,6 +70,7 @@ def test_the_cut_layer_carries_a_proof_of_its_level_lines(tmp_path, monkeypatch)
     monkeypatch.setattr(K, "LEVELS", lv)
     monkeypatch.setattr(K, "LAYER", layer)
     monkeypatch.setattr(K, "LAYER_KEY", tmp_path / "ground_patches.key.json")
+    monkeypatch.setattr(K, "ground_id", lambda: "hills 1")
     assert K.layer_current()                                   # no layer, no key
     layer.write_text('{"id":"roadkit.1.2"}\n')
     K.LAYER_KEY.write_text(json.dumps({"key": K.layer_key(), "body": hashlib.sha256(layer.read_bytes()).hexdigest()}))
@@ -77,5 +78,9 @@ def test_the_cut_layer_carries_a_proof_of_its_level_lines(tmp_path, monkeypatch)
     (lv / "38.json").write_text('{"z": [1, 3]}')
     assert "level line" in K.layer_current()
     (lv / "38.json").write_text('{"z": [1, 2]}')
+    monkeypatch.setattr(K, "ground_id", lambda: "hills 2")
+    assert K.layer_current()                                   # the land under the roads moved
+    monkeypatch.setattr(K, "ground_id", lambda: "hills 1")
+    assert K.layer_current() is None
     layer.write_text("")
     assert "changed" in K.layer_current()

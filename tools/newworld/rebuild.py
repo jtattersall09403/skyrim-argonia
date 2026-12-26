@@ -398,7 +398,7 @@ STAGES: tuple[Stage, ...] = (
           # footprint); measured 2026-12-20: of the rows that moved since its last run, 223 of Giovesse's, 143 of the
           # ruin's and 69 added at Gideon move those fields, so the stage is truly stale
           reads=(*ORIGIN, LAND, CELLS, PLACE_MAP, BUILT_PLACES[0], PLACE_KEEPOUT, *BUILT_PLACES[2:], "src:tools/newworld/teleports.py",
-                 "src:newworld/sources/precision/creature_spots.json", "src:tools/newworld/world/units.py"),
+                 "src:newworld/sources/precision/creature_spots.json", "src:tools/newworld/world/units.py", RELIEF_CONTENT),
           gb=1.0, minutes=0.3),
     Stage("relief-layer", "the relief layer: new hills over the fixed ground, one added layer of height shaped round "
                           "every place and road where they stand, switched by newworld/sources/relief/layers.json "
@@ -424,10 +424,11 @@ STAGES: tuple[Stage, ...] = (
           reads=(LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
                  "src:newworld/sources/roads/levels/*.json", "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:tools/newworld/world/relief_derive.py", "src:tools/newworld/landcover.py", LANDCOVER,
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
-          writes=(f"out:{ROAD_PATCHES[4:]}",),
+          writes=(f"out:{ROAD_PATCHES[4:]}", RELIEF_READ),     # it derives the heights over the hills, the first to read them
           gb=0.8, minutes=0.5),
     Stage("ground-patch", "the local patches of ground laid over the fixed base: only the cells a patch reaches, rewritten "
                           "in rows of their own beside the base's (tools/newworld/world/patches.py)",
@@ -438,7 +439,7 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/world/quantize.py", "src:tools/newworld/world/units.py",
                  "src:tools/newworld/world/relief_read.py", "src:tools/newworld/world/relief_derive.py",
                  "src:tools/newworld/landcover.py", LANDCOVER),
-          writes=(PATCH_LAND, RELIEF_READ),
+          writes=(PATCH_LAND,),
           agree=((PATCH_LAND + "#base_key", "out:newworld/plugin/land/manifest.json#key", "eq"),),
           gb=0.5, minutes=0.1),
     Stage("place", "trees, plants, rocks, cliffs and road dressing placed and seated, and the placement check: the world's plants' fixed base",
@@ -866,7 +867,8 @@ STAGES = tuple(__import__("dataclasses").replace(s, reads=(*s.reads, RELIEF_CONT
 # and the code that chooses the file they open
 STAGES = tuple(__import__("dataclasses").replace(s, reads=(*s.reads, "src:tools/newworld/world/relief_read.py"))
                if s.name in ("place", "paint", "road-paint", "mist", "height-fog", "map", "ecology", "dressing",
-                             "flora-patch", "edits", "signposts", "navmesh", "ecology-patch", "atmosphere")
+                             "flora-patch", "edits", "signposts", "navmesh", "ecology-patch", "atmosphere",
+                             "road-levels", "road-pieces", "road-kit", "road-verge")
                and "src:tools/newworld/world/relief_read.py" not in s.reads else s for s in STAGES)
 
 # What a world rebuild leaves stale beyond this machine's out/newworld: (what, the stages that feed it, where its recipe is)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 
 import numpy as np
+import pytest
 
 from tools.newworld.world import patches as P
 from tools.newworld.world import relief_layer as RL
@@ -87,6 +88,11 @@ def test_every_reader_reads_the_new_heights_while_on_and_the_base_while_off(tmp_
     assert slope[44:48, 70:86].min() > 45 and slope[:10, :10].max() == 0
     assert (hab[44:48, 70:86] == 2).all() and (hab[:10, :10] == 1).all()
     assert abs(RR.Lift(out)(76 * 128.0, -45 * 128.0) - 10 * 60 * 8) < 1e-6
+    m = out / "relief/manifest.json"            # the hills made again: no reader is given ground that owes them
+    m.write_text(json.dumps(dict(json.loads(m.read_text()), key="moved", content="moved")))
+    for read in (lambda: RR.path(out, "heightmap"), lambda: RR.lc(out / "landcover", "slope")):
+        with pytest.raises(RR.StaleGround):
+            read()
     _relief(plugin, delta, enabled=False)
     P.apply(plugin, patches)
     assert RR.path(out, "heightmap") == out / "terrain/heightmap.npy" and RR.Lift(out)(76 * 128.0, -45 * 128.0) == 0
