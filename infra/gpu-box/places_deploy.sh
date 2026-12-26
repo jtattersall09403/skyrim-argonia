@@ -514,8 +514,10 @@ made_key() { local name=$1 dir=$2 a files=() dirs=() seen=0; shift 2; tree_manif
   input_key "@$name" "$KEY_DIR/$name.manifest" "${files[@]}" ${dirs[@]:+--} "${dirs[@]}"; }
 # the faces: build makes the new and edited people's (a copy here, the rest onto the bake list, baked after the update)
 # and writes the set's test, every person of every place with a face or on that list (2026-12-06: a checked game files
-# of 0 faces for 132 people); check fails on a made face altered without an edit. About a second each, every pass
-"$hs_py" -m tools.places.faces build --whole "$stg/faces.json" || red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"
+# of 0 faces for 132 people); check fails on a made face altered without an edit. About a second each, every pass.
+# A person never given a face is on the bake list however many there are: an update carries whole new places (2026-12-26:
+# 341 of 467), and the update bakes them once the plugins are on the machine. A made face that is lost is `missing`, and red
+FACES_FAST=1 "$hs_py" -m tools.places.faces build --whole "$stg/faces.json" || red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"
 if [ -n "$bonly" ]; then skip "faces check and the bake's dry check" "python -m tools.places.faces check --before-bake"; else
   "$hs_py" -m tools.places.faces check --before-bake > "$stg/faces-check.txt" || red "faces: the findings below"
   tail -40 "$stg/faces-check.txt"
