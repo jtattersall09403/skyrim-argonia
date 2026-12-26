@@ -1,0 +1,13 @@
+{
+ "save_id": "agent-20261226T100950",
+ "place_id": "thorn",
+ "name": "stood on the bench taken up as nobody could reach it",
+ "at": "2026-12-26T10:09:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"exterior","id":"LAY4CA37E938CPLACE","before":{"id":"LAY4CA37E938CPLACE","base":"_ResourcePack.esl:000118","kind":"clutter","pos":[211631.26,163081.16,175.85],"rot":[0.0,0.0,4.60905],"scale":1.0,"layer":"place","flags":[],"layout":"docklane","seat":{"mode":"free","dz":0.0},"why":"with drinkersbench","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-26T10:09:50Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAY6B127C3313PLACE","before":{"id":"LAY6B127C3313PLACE","base":"Skyrim.esm:0319E3","kind":"clutter","pos":[211632.16,163056.68,175.0],"rot":[0.0,0.0,4.73272],"scale":1.0,"layer":"place","flags":[],"layout":"docklane","seat":{"mode":"free","dz":0.0},"why":"with drinkersbench","tier":"AGENT_INVENTED"},"n":2,"stroke":1,"at":"2026-12-26T10:09:50Z"},
+  {"op":"ref.remove","space":"exterior","id":"LAYA3DBEB9FEFPLACE","before":{"id":"LAYA3DBEB9FEFPLACE","base":"Skyrim.esm:0319E3","kind":"clutter","pos":[211628.96,163103.17,175.0],"rot":[0.0,0.0,4.78882],"scale":1.0,"layer":"place","flags":[],"layout":"docklane","seat":{"mode":"free","dz":0.0},"why":"with drinkersbench","tier":"AGENT_INVENTED"},"n":3,"stroke":1,"at":"2026-12-26T10:09:50Z"}
+ ]
+}
