@@ -71,6 +71,9 @@ STACK = Path(os.environ.get("ARGONIA_STACK") or Path.home() / ".argonia/stack")
 DATA = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse")) / "Data"
 BIN = REPO / "out/tools/ArgoniaPlugin-verify"
 MASTERS = ["Skyrim.esm", "Update.esm", "Black Marsh.esm"]
+# a master the file may have: smithing.py holds off two of its cooking recipes (003543, 003544) by overriding them, and the
+# game's own files load before every mod (the machine's load order as read, play-machine-deps.json, lists it fourth)
+MASTERS_ALSO = ["HearthFires.esm"]
 ESM = "ArgoniaNewWorld.esm"
 FLOWER_GRASS_DENSITY = 40   # Flower Fields copies thinned to King of the Murkmire's flower grasses (docs/design/dressing.md); NewWorld.cs FlowerGrassDensity
 GRASS_SHARE_MIN = 0.80   # land quadrants (mean height above water) with a grass-bearing texture layer
@@ -417,8 +420,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         rep.row("plugin", "ESM loads in Mutagen with 0 errors", len(H["errors"]), not H["errors"], "; ".join(H["errors"][:3]))
         rep.row("plugin", "ESM flag set", H["esm_flag"], H["esm_flag"])
         m = H["masters"]
-        extra, miss = [x for x in m if x not in MASTERS], [x for x in MASTERS if x not in m]
-        rep.row("plugin", "masters are Skyrim.esm, Update.esm, Black Marsh.esm only", m, not extra and not miss,
+        extra, miss = [x for x in m if x not in (*MASTERS, *MASTERS_ALSO)], [x for x in MASTERS if x not in m]
+        rep.row("plugin", "masters are Skyrim.esm, Update.esm, Black Marsh.esm, and HearthFires.esm for the recipes held off, only", m, not extra and not miss,
                 (f"extra {extra} " if extra else "") + (f"missing {miss}" if miss else ""))
         rep.row("plugin", "no link into KotM/TS/Depths or any non-master", H["foreign_links"], H["foreign_links"] == 0,
                 "; ".join(H["foreign_examples"][:3]))

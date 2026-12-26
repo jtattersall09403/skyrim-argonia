@@ -319,6 +319,23 @@ def test_a_seat_row_lowers_every_thing_of_its_base_and_nothing_else(world, monke
     assert E.load(world["edits"]) == [] and E.seat_rows(world["edits"]) == {"Trees.esp:TreeOak": 0.1}
 
 
+def test_the_check_counts_the_plants_the_road_pieces_clear(world):
+    """2026-12-26: apply counted refs/roads/clear.json's rows in the record's digest and the check did not, so the check
+    called every placement with a cleared plant another placement."""
+    world["edits"].write_text("")
+    cf = world["refs"].parent / "roads/clear.json"
+    cf.parent.mkdir(parents=True, exist_ok=True)
+    one = next(iter(world["by"].values()))["id"]
+    cf.write_text(json.dumps({"roads": {}, "rows": {one: "road:Trees.esp:TreeOak"}}))
+    apply(world)
+    said: list = []
+    E.check(world["edits"], world["placed"], world["refs"], log=said.append)
+    assert not [s for s in said if "is not this placement" in s]
+    cf.write_text(json.dumps({"roads": {}, "rows": {}}))
+    E.check(world["edits"], world["placed"], world["refs"], log=said.append)
+    assert [s for s in said if "is not this placement" in s]
+
+
 def test_a_drop_row_takes_away_every_thing_of_its_base_and_nothing_else(world):
     world["edits"].write_text(json.dumps({"n": 1, "op": "drop", "base": "Trees.esp:TreePalm", "by": "agent",
                                           "at": "2026-11-12T00:00:00Z", "tier": "AGENT_INVENTED"}) + "\n")

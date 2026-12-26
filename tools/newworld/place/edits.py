@@ -433,6 +433,12 @@ def full_digest(res: dict, edits: Path | None) -> str:
     return d
 
 
+def cleared_digest(d: str, clear) -> str:
+    """The edits' digest with the plants the road pieces clear (refs/roads/clear.json's rows) counted in: `apply` drops
+    them as it writes, so its record and `check` both take the digest from here."""
+    return hashlib.sha256((d + json.dumps(sorted(clear))).encode()).hexdigest()[:12] if clear else d
+
+
 def touched(res: dict) -> tuple[dict, dict]:
     """The shard rows the edits touch: where each changed thing stood and where it stands. (row -> identity -> its
     state there, None when no longer in this row; row -> identities arriving there.)"""
@@ -485,9 +491,7 @@ def apply(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: P
     res = resolve(rows, placed, extra)
     bases = {**placed.bases, **extra}
     here, arrive = touched(res)
-    d = full_digest(res, edits)
-    if clear:
-        d = hashlib.sha256((d + json.dumps(sorted(clear))).encode()).hexdigest()[:12]
+    d = cleared_digest(full_digest(res, edits), clear)
     key = placed.manifest["key"] + (f"+{d}" if d else "")
     man_path = out / "manifest.json"
     try:
@@ -671,7 +675,9 @@ def check(edits: Path | None = None, placed_dir: Path | None = None, refs_dir: P
         rec = json.loads((out / "edits.json").read_text())
     except (OSError, ValueError):
         rec = {}
-    if rec.get("digest") != full_digest(res, edits) or rec.get("placed_key") != placed.manifest["key"]:
+    cf = out.parent / "roads/clear.json"
+    clear = json.loads(cf.read_text())["rows"] if cf.exists() else {}
+    if rec.get("digest") != cleared_digest(full_digest(res, edits), clear) or rec.get("placed_key") != placed.manifest["key"]:
         log("FAIL the placed-refs hook is not this placement with these edits applied: run the edits stage")
         return 1
     judged, red = [], 0

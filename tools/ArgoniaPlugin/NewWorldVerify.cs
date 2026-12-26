@@ -53,7 +53,7 @@ static class NewWorldVerify
                 try { recs[r.FormKey] = new Base(Sig(r), r.EditorID ?? "", (r as IModeledGetter)?.Model?.File.ToString() ?? "", m.ModKey.FileName); }
                 catch (Exception e) { Err($"{m.ModKey}: {e.GetType().Name} {e.Message}"); }
             }
-        var allowed = Masters.Select(m => ModKey.FromFileName(m)).Append(mod.ModKey).ToHashSet();
+        var allowed = Masters.Append("HearthFires.esm").Select(m => ModKey.FromFileName(m)).Append(mod.ModKey).ToHashSet();
         var masterList = mod.ModHeader.MasterReferences.Select(m => m.Master.FileName.String).ToList();
         long links = 0, foreignLinks = 0, unresolved = 0, records = 0;
         var foreignEx = new List<string>(); var unresEx = new List<string>();

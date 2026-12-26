@@ -37,6 +37,9 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 1. An `approach` row stands before the `landing` row, so its insects get their landing markers.
 2. A new `remove` row stands after every row that shares animals out and just before the first `foes` row: earlier than a sharing row it moves
    the animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
+   A place newly held (`newworld/sources/terrain_held.json`) takes nothing out by itself: its `remove` rows name the hostiles and town
+   animals of every cell the place reshapes, not its held cells alone, as `python -m tools.newworld.ecology.place check` lists them
+   ("inside a place, on its carried ground"), and the plants the harvest check says it moved the ground under.
 3. A `foes` row stands last, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
    stage's prefix cache serves every row before it and a change of the foes reruns their rows alone.
 

@@ -1297,7 +1297,8 @@ static class NewWorld
         }
         // asset-only plugins: never a master, never a link target (owner ruling 2026-11-08)
         using var bmc = SkyrimMod.CreateFromBinaryOverlay(Path.Combine(data, "Black Marsh.esm"), Rel, Survey.NoStrings);
-        var allowed = Allowed.Select(f => ModKey.FromFileName(f)).Append(mod.ModKey).ToHashSet();
+        // HearthFires.esm too: two of its cooking recipes are held off by an override (verify.py MASTERS_ALSO)
+        var allowed = Allowed.Append("HearthFires.esm").Select(f => ModKey.FromFileName(f)).Append(mod.ModKey).ToHashSet();
         foreach (var m in masters) if (!allowed.Contains(ModKey.FromFileName(m))) Fail($"master {m} is not allowed");
         long links = 0, badLinks = 0;
         foreach (var r in mod.EnumerateMajorRecords())
