@@ -24,7 +24,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from tools.argonia_world import db, esm
+from tools.argonia_world import db, esm, owing
 
 GET_IS_REFERENCE = 136
 GET_STAGE = 58
@@ -355,6 +355,7 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
             said = " ".join(x[1] for x in lines if len(x) > 1)
             if any(n.get("aspect") == "news" for n in p.get("notes", [])) and not any(x[0] == "talk.news" for x in lines):
                 why.append("holds news but tells none (talk.news)")
+            why += owing.talk_faults(p, {x[0] for x in lines}, said) + (owing.row_faults(p) if p.get("owing") else [])
             for r in p.get("relations", []):
                 other = people.get(r["to"], {}).get("name")
                 if r["kind"] not in KIN_TIES and other and other not in said and not p.get("cast"):

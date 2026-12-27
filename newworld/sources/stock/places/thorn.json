@@ -22857,12 +22857,12 @@
     },
     {
      "item": "Skyrim.esm:00000F",
-     "count": 5,
+     "count": 1,
      "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
+     "why": "carried gold, 0-3 for W1 Destitute"
     }
    ],
-   "why": "Gulsa-Ma: resident, granary hand, W2; best tier T1"
+   "why": "Gulsa-Ma: resident, granary hand, W1; best tier T1"
   },
   {
    "person": "thorn.4RDRMEYBZGS41A4YDRA8HTPVD8",
@@ -23247,12 +23247,12 @@
     },
     {
      "item": "Skyrim.esm:00000F",
-     "count": 8,
+     "count": 3,
      "worn": false,
-     "why": "carried gold, 2-10 for W2 Poor"
+     "why": "carried gold, 0-3 for W1 Destitute"
     }
    ],
-   "why": "Tsleemu: resident, dock porter, W2; best tier T1"
+   "why": "Tsleemu: resident, dock porter, W1; best tier T1"
   },
   {
    "person": "thorn.0YC9ZXRFM1F7BJ29DHC9DHWTH0",
@@ -23607,6 +23607,36 @@
     }
    ],
    "why": "Ushmeek: resident, cook of Thorn Palace, W2; best tier T1"
+  },
+  {
+   "person": "thorn.P78J9V5TY855FS23TQ5401SHQY",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "carter clearing the fort road: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "carter clearing the fort road: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "carter clearing the fort road: Rough Fiber Boots, for a man who stands in the mud all day"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 0-3 for W1 Destitute"
+    }
+   ],
+   "why": "Nevyn Dralor: resident, carter clearing the fort road to work off an Owing, W1; best tier T1"
   }
  ],
  "traders": [

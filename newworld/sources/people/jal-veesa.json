@@ -621,15 +621,21 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He cuts sedge in the beds beyond the mud banks for the town's mats and boats. He poles out before dawn with his father's cutting knife.",
+     "text": "He cuts sedge in the beds beyond the mud banks for the town's mats and boats, with his father's knife. Each morning he mends Pezuul-Ja's weir, which he drove his boat through in the dark, and he has nine of twenty-five days left.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/economy",
-      "place_note:jal-veesa/look"
+      "place_note:jal-veesa/look",
+      "story/lore/topics/labour-and-bondage.md"
      ]
     }
    ],
-   "relations": [],
+   "relations": [
+    {
+     "to": "jal-veesa.PT329S5J02ND56EMP6XQYX391H",
+     "kind": "owes"
+    }
+   ],
    "age_band_why": "the household's head",
    "age_band": "grown",
    "personality": {
@@ -640,6 +646,24 @@
     "ties": [],
     "why": "a sedge cutter who keeps early hours and few words",
     "runner": "indifferent: the elders govern and the Wardens are far off, and he poles out before dawn and sees neither"
+   },
+   "owing": {
+    "side": "works",
+    "state": "fair",
+    "harm": "he poled out before dawn with no lamp and drove his boat through Pezuul-Ja's weir",
+    "set": 25,
+    "now": 9,
+    "judged": "the elders of Jal-Veesa, with Vosh-Leera speaking for them",
+    "owed_first": "Pezuul-Ja",
+    "owed_to": "Pezuul-Ja",
+    "added": "nothing",
+    "work": "cutting stakes and mending the weir, on the jetty, each morning until noon",
+    "tells": [
+     "He tells it in few words and is a little ashamed. He knew the weir was there. He has poled past it all his life.",
+     "He has worked sixteen of the days and has nine left. He works for Pezuul-Ja in the morning and cuts his own sedge after noon. A morning is counted as a whole day, because Pezuul-Ja said it should be.",
+     "He thinks that it is right. Pezuul-Ja's household had no eels for a week and somebody had to put that right. When it is done they will drink together and it won't be mentioned again.",
+     "He has heard that in Thorn people sell these debts. He doesn't understand how you could sell it. The harm was to Pezuul-Ja."
+    ]
    }
   },
   {
@@ -766,6 +790,16 @@
     "plan": "complains that the trap fee is too high",
     "why": "a fisher who says what he thinks of the fee to anyone",
     "runner": "scornful: he pays Jeshun-Tal's trap fee grumbling, and says any ruler is only another fee"
+   },
+   "owing": {
+    "side": "owed",
+    "state": "fair",
+    "tells": [
+     "Kuxan-Deel drove a boat through his weir one morning in the dark. The elders asked what he had lost. He said a weir and a week of eels.",
+     "He could choose the work, so he chose the weir. Who else should mend it?",
+     "He grumbles about most things and he has no complaint of this. The new stakes are straighter than his own were. He won't tell Kuxan-Deel that until the days are done.",
+     "A trader from Thorn once offered him silver for the debt. He told the trader to get off the jetty."
+    ]
    }
   }
  ]

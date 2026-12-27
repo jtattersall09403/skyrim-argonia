@@ -229,11 +229,12 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He has worked more months than any other cutter at Ashgate, and newcomers ask him which bank to cut. He has been at Ashgate through two barges' coming and going.",
+     "text": "He has been at Ashgate through two barges' coming and going, and newcomers ask him which bank to cut. The elders set him a hundred and fifty days for a footbridge that his loose raft carried off, and he owes three hundred and ten now.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m13-m65/present",
-      "place_note:outpost-m13-m65/people"
+      "place_note:outpost-m13-m65/people",
+      "story/lore/topics/labour-and-bondage.md"
      ]
     },
     {
@@ -269,6 +270,29 @@
       "how": "the gang-master who found two cutters' bundles short; he says nothing to his face"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "he tied his raft badly in a storm, and it broke loose and carried off the footbridge of a village below Stormhold",
+    "set": 150,
+    "now": 310,
+    "judged": "the elders of the village",
+    "owed_first": "the village",
+    "owed_to": "Dralin Uveran",
+    "added": "his food, his mat, and days for bundles that were short",
+    "work": "cutting and tying reed",
+    "tells": [
+     "The village needed coin for a new bridge more than it needed his hands, so it sold his debt to a trader and the trader sold it to the gang-master.",
+     "He had worked more than half of it when the gang-master began adding. He has seen two barges of people come and most of them go again, and he is still here.",
+     "He was bright green when he came. An Argonian who stays too long away from the Hist of his birth loses his colour and gets it back when he goes home. He does not look at himself in the river any more.",
+     "He will not say a word against the gang-master aloud, so he only tells what happened and lets the player judge."
+    ],
+    "rumour": "A woman on the last barge said it at night in the hold, very low."
+   },
+   "look": {
+    "palette": "washed",
+    "markings": "none"
    }
   }
  ]

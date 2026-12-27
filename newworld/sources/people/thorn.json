@@ -1165,6 +1165,16 @@
     "register": "arch",
     "why": "he has had to defend his trade before and is practised at it",
     "runner": "he pays his taxes early and the guards look the other way"
+   },
+   "owing": {
+    "side": "owns",
+    "state": "abused",
+    "tells": [
+     "The words are his own defence of it, given once in full: a debt that nobody may sell is a debt that a poor man cannot collect. The owner of a burned barge store cannot eat a debtor's days. He can eat silver.",
+     "Without the Owing the marsh has no law at all: no courts to speak of, no cells and no fine that anybody could pay. He asks what the visitor would put in its place, and waits.",
+     "The numbers go up because rice costs money. He didn't set the price of rice. (He did, in part. He does not say so.)",
+     "He hears that there are people who burn work rolls. He calls them thieves, politely, and says that what they steal belongs to somebody who was harmed."
+    ]
    }
   },
   {
@@ -2119,6 +2129,15 @@
     "cares": "hides; the short salt; a good bet",
     "register": "brisk",
     "why": "she is loud, quick and good at business"
+   },
+   "owing": {
+    "side": "owns",
+    "state": "bent",
+    "tells": [
+     "She bought Tsleemu's debt from a man at Archon for less than the price of a good guar. She says so loudly and would say it in front of him.",
+     "She thinks she is good to him: he eats what she eats, and she put him in a real house.",
+     "If he asked her to stop adding for his bed she might. He has never asked. She thinks he can't do sums, and she has not told him that he ought to learn."
+    ]
    }
   },
   {
@@ -2218,6 +2237,15 @@
     "cares": "dry grain; rats; the late barges",
     "register": "salesman",
     "why": "he wants to sound calmer than he is"
+   },
+   "owing": {
+    "side": "owns",
+    "state": "abused",
+    "tells": [
+     "Gulsa-Ma's debt came to him with the building, along with the painted zodiac and the rats. He did not buy it. He says that twice.",
+     "The city owns the granary and he only runs it for the city, so it isn't for him to let anybody off. He has thought about asking. He hasn't asked.",
+     "The boy, as he calls him, though he is a grown man, gets his meals and a dry place to sleep. Then he hears how that sounds and starts talking about the price of rice."
+    ]
    }
   },
   {
@@ -2637,6 +2665,15 @@
     "register": "official",
     "why": "she is exact and does not like being hurried",
     "runner": "she respects the office of Vicecanon and has opinions about who has sat in it"
+   },
+   "owing": {
+    "side": "judges",
+    "state": "abused",
+    "tells": [
+     "Anybody under an Owing may bring her the paper, and she will read it to them for nothing. Hoxhi is the first in two years. The others have been told that it costs money. It does not. She would like to know who told them.",
+     "What the law says: an elder or an office sets the days. Nothing in it says that a debt can be sold, and nothing says that it can't, because the people who made the custom never thought of it.",
+     "If the sum is wrong she can take it to the two Vicecanons. If the sum is right and only cruel, she can do nothing, and that is the greater part of them."
+    ]
    }
   },
   {
@@ -3906,6 +3943,25 @@
     "cares": "how many days are left; the clerk; going home to Seafalls",
     "register": "careful",
     "why": "he has been cheated by people who spoke kindly to him"
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "he let a brazier burn a barge store down at Seafalls",
+    "set": 120,
+    "now": 400,
+    "judged": "the elders of Seafalls",
+    "owed_first": "the store's owner",
+    "owed_to": "House Ulvarys",
+    "added": "his food and his bunk",
+    "work": "cutting saltrice",
+    "tells": [
+     "He has told how it began (his lines under Yourself and Your work stand). Here he tells what it is like now: he works from five in the morning until seven in the evening and eats at the edge of the field.",
+     "He is not angry with the owner of the store. He would have worked those days for him gladly and he had nearly finished packing when the factor came with the money.",
+     "He did not understand that a debt could be sold until it had been.",
+     "Weeds-By-Hand told him about a man from Tsonac who died on this field with days still owing. He thinks about that one at night."
+    ],
+    "rumour": "Another cutter whispered it to him between the rows and has not spoken of it since."
    }
   },
   {
@@ -6046,22 +6102,28 @@
    },
    "role": "resident",
    "trade": "granary hand",
-   "wealth": "W2",
+   "wealth": "W1",
    "level": null,
    "status": "alive",
    "tier": "AGENT_INVENTED",
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He carries sacks up the granary ladder and sleeps on them at noon.",
+     "text": "He carries sacks up the granary ladder and sleeps on them at noon. His mother died with ninety days of her Owing to the granary unworked, and it has held him to them since he was seven.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
-      "place_note:thorn/economy"
+      "place_note:thorn/economy",
+      "story/lore/topics/labour-and-bondage.md"
      ]
     }
    ],
-   "relations": [],
+   "relations": [
+    {
+     "to": "thorn.WVJMFDC7CTJ89XF710628KAN2E",
+     "kind": "owes"
+    }
+   ],
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
@@ -6070,6 +6132,25 @@
     "cares": "the work of a granary hand, and the street it is done in",
     "register": "plain",
     "why": "follows from the trade and the story"
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "none of his own: his mother left the roof hatch of the granary open in the rains and a loft of saltrice sprouted",
+    "set": 140,
+    "now": 230,
+    "judged": "the granary, which was the one harmed",
+    "owed_first": "the granary",
+    "owed_to": "the granary, which means Ruxeel Peeza",
+    "added": "the rice that he ate as a child, and one winter of fever",
+    "work": "carrying sacks up to the loft",
+    "tells": [
+     "His mother died with ninety of her hundred and forty days still to work. He was seven. The granary fed him afterwards and wrote down what he ate.",
+     "He has never owed anything for a thing that he did. He says so plainly, as somebody else might tell you how tall he is.",
+     "He was born in Thorn and has not been farther than the quay. If the days ended he does not know what people do in the morning.",
+     "He climbs up at every shower to look at the hatch. He has never left it open once."
+    ],
+    "rumour": "He heard it from a boatman and asked the boatman what they do with the people afterwards. The boatman did not know. That is the part he wants to know."
    }
   },
   {
@@ -6540,22 +6621,28 @@
    },
    "role": "resident",
    "trade": "dock porter",
-   "wealth": "W2",
+   "wealth": "W1",
    "level": null,
    "status": "alive",
    "tier": "AGENT_INVENTED",
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He carries cargo off the ships and lifts anyone who asks him to.",
+     "text": "He carries cargo off the ships and lifts anyone who asks him to. At Archon he dropped an anchor through the bottom of a cargo boat for a bet, and he owes a hundred and sixty days of labour to Skuleez, who bought the debt.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
-      "place_note:thorn/economy"
+      "place_note:thorn/economy",
+      "story/lore/topics/labour-and-bondage.md"
      ]
     }
    ],
-   "relations": [],
+   "relations": [
+    {
+     "to": "thorn.VYZPYP57KBJDQN6G6DTKR18X47",
+     "kind": "owes"
+    }
+   ],
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
@@ -6564,6 +6651,24 @@
     "cares": "the work of a dock porter, and the street it is done in",
     "register": "plain",
     "why": "follows from the trade and the story"
+   },
+   "owing": {
+    "side": "works",
+    "state": "bent",
+    "harm": "at Archon he lifted a ship's anchor for a bet and dropped it through the bottom of a lighter, which is a flat boat for cargo",
+    "set": 90,
+    "now": 160,
+    "judged": "the harbour office at Archon",
+    "owed_first": "the owner of the lighter",
+    "owed_to": "Skuleez",
+    "added": "his passage from Archon and the bed he sleeps in",
+    "work": "carrying cargo off the ships",
+    "tells": [
+     "He tells it cheerfully. He won the bet.",
+     "At Archon the harbour office does not call it an Owing. It calls it hiring, and it gave him a paper that said he was hired. He asked what the wage was and they laughed, so he laughed too.",
+     "Skuleez needed somebody to carry hides and she paid the owner for the debt. He was put on a ship to Thorn. The fare was added to what he owes.",
+     "He has begun to notice that he carries more than anybody on the quay and that the number has not gone down. He says it as a puzzle, and it is the one time that he is not joking."
+    ]
    }
   },
   {
@@ -7006,6 +7111,63 @@
     "cares": "a straight course; good chalk; nobody asking about the chips",
     "register": "plain",
     "why": "he is an open man with one secret, and it shows"
+   }
+  },
+  {
+   "id": "thorn.P78J9V5TY855FS23TQ5401SHQY",
+   "name": "Nevyn Dralor",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "thorn.household.OldKeepReturn1",
+    "role": "lodger"
+   },
+   "role": "resident",
+   "trade": "carter, clearing the fort road to work off an Owing",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His ox slipped in the rain and his cart broke a piece out of the gate wall at Fort Thornmoth, so the captain set him twenty-five days of clearing the fort's road. The toll that he could not pay and the keep of his cart have made it seventy.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/lore/topics/labour-and-bondage.md",
+      "place_note:fort-thornmoth/history"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he cannot earn the toll without his cart, and the fort charges him for keeping it",
+    "attitude": "civil",
+    "cares": "his ox; the cart; what the Argonians on the same roll think of him",
+    "register": "careful",
+    "why": "he was sure that this could only happen to other people",
+    "runner": "he used to think that the wardens' tolls were a fair price for a good road"
+   },
+   "owing": {
+    "side": "works",
+    "state": "bent",
+    "harm": "his ox slipped in the rain and his cart broke a piece out of the gate wall at Fort Thornmoth",
+    "set": 25,
+    "now": 70,
+    "judged": "the captain of Fort Thornmoth, who holds the crossing",
+    "owed_first": "the fort",
+    "owed_to": "the fort, for the upkeep of its road",
+    "added": "the toll he could not pay, and the room that his cart takes up in the fort's yard each day",
+    "work": "clearing mud and fallen stone off the fort road",
+    "tells": [
+     "He is a Dunmer. His great-grandfather kept slaves near here, and he used to say that all that was over and nothing to do with him.",
+     "The fort calls the breaking of its wall 'damage to the way'. It took his cart and his ox until he has worked it off. It charges him for keeping them. He cannot earn the toll without the cart.",
+     "He works beside Argonians now, and their names are on the same roll as his. One of them shared a flatcake with him on the first day. He does not know what to do with that and he tells it badly.",
+     "He will not call it slavery in front of them. They have told him that he does not get to use that word."
+    ]
    }
   }
  ]

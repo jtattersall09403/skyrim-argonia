@@ -332,6 +332,16 @@
     "cares": "dinner; salt; clearing his name",
     "register": "plain",
     "why": "he is good-natured and has been wrongly accused"
+   },
+   "owing": {
+    "side": "judges",
+    "state": "bent",
+    "tells": [
+     "The fort holds the road, so the fort says what it costs to break it. A carter who can't pay the toll, or who knocks down a wall, works it off for the wardens. That's an Owing the same as any other, he supposes.",
+     "He stood by when Nevyn Dralor's cart took a piece out of the gate wall. It was raining and the ox slipped. He'd have let him off. He isn't the captain.",
+     "He doesn't like the part about the cart. The fort charges Nevyn for the room that it takes up in the yard, and it is only in the yard because the fort took it.",
+     "Sometimes a man comes from a trading house in Thorn and pays the fort for a carter's debt. The carter goes down the hill with him. Ozrik-Jei has not asked where."
+    ]
    }
   },
   {

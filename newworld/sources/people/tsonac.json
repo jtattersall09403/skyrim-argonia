@@ -1816,6 +1816,17 @@
     "register": "plain",
     "why": "he has done his days and wants that respected",
     "runner": "grateful: the elders gave him thirty days when the mason asked for ninety"
+   },
+   "owing": {
+    "side": "finished",
+    "state": "fair",
+    "harm": "broke a mason's arm in a fight",
+    "set": 30,
+    "now": 0,
+    "judged": "the elders",
+    "owed_first": "the mason",
+    "owed_to": "the mason",
+    "work": "carrying stone"
    }
   },
   {

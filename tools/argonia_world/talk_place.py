@@ -45,7 +45,7 @@ from pathlib import Path
 
 import yaml
 
-from tools.argonia_world import db, personality, talk_knows
+from tools.argonia_world import db, owing, personality, talk_knows
 from tools.argonia_world import talk_route as tr
 
 NW = db.REPO / "newworld"
@@ -745,6 +745,8 @@ def brief(pl: Place, person: dict) -> str:
         L += ["## News you tell (talk.news; yours alone in this place, told from where you stand, one item a line)"]
         L += [f"- {n}" for n in news]
         L.append("")
+    owe = owing.brief(person)
+    L += owe
     L += ["## Topics you answer (both greetings and talk.self always; talk.place, talk.work and talk.directions only "
           "where you have something of your own to say: the place's shared answer, _place.tsv, speaks for everyone "
           "else). Each answer, all its rows in order, answers the prompt the player picked on screen, given after it"]
@@ -752,6 +754,7 @@ def brief(pl: Place, person: dict) -> str:
     L += [f"- {t}: {prompts.get(t, '(no prompt in topics.json)')}" for t in TOPICS]
     if news:
         L.append(f"- talk.news: {prompts.get('talk.news', 'Local news')} (the news above)")
+    L += [f"- {t}: {prompts.get(t)}" for t in (owing.TOPIC, owing.RUMOUR) if any(t in s for s in owe if s.startswith("## "))]
     if any(person["id"] in v for v in rum.values()):
         L.append("- talk.rumours (the quest's rumour topic: these lines go to the quest record, not the talk store)")
     L.append("")

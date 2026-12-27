@@ -54,6 +54,11 @@ OPEN = {"sweep": "Skyrim.esm:064106", "arms": "Skyrim.esm:101995", "look": "Skyr
 SAYS = {"warm": "warms their hands at the {}", "pray": "prays before the {}", "browse": "looks over the {}",
         "farm": "works the {}", "sweep": "sweeps the open floor", "arms": "stands with folded arms and watches the {}",
         "look": "looks out over the open edge", "drink": "drinks standing among the guests", "read": "reads from a book in hand"}
+# what a body does at a job, for a stop whose trade the THINGS above do not play: stood one by one with --labour
+LABOUR = {"kneel": ("Skyrim.esm:10CD33", "kneels and works at the {} with both hands"),          # Riften's fishery hands
+          "gather": ("Skyrim.esm:08B82C", "bends to the {} and lifts from it"),
+          "farm": ("Skyrim.esm:08F17B", "hoes and bends to the {}"), "sweep": ("Skyrim.esm:064106", "sweeps the {}"),
+          "chop": ("Skyrim.esm:08B832", "cuts at the {} with an axe"), "mine": ("Skyrim.esm:0613A6", "breaks the {} with a pickaxe")}
 SOUNDS = {"embers": "Skyrim.esm:0355A4", "lap": None, "tavern in": None, "tavern out": None}
 PER_KIND = 8          # a city of Skyrim holds 13 to 72 point sounds of all kinds (setting-things.md)
 SOUND_EDID = {"lap": "AMBWaterBoatLapExteriorSmallLP", "tavern in": "AMBTavernInteriorA2DLP", "tavern out": "AMBTavernExteriorLP",
@@ -510,6 +515,72 @@ def make(pid: str, ctx) -> tuple[list[dict], list[str]]:
     return rows_of(pid, made, "IDLE") + rows_of(pid, sounds(P, ctx), "SOUND"), said
 
 
+def labour(pid: str, ctx, asks: list[str]) -> tuple[list[dict], list[str]]:
+    """One labour marker inside the ring of one stop each: an ask is `<person>@<start>=<kind>:<thing>`, the thing an id of
+    the stop's space he faces, or plain words for what lies about him. The floor is found as every marker's is: free,
+    clear of the mesh's end, nearest the thing; what plays idleness in the same ring is told, for the ring to leave out."""
+    from tools.places import check as C, life, people_mesh
+    P = life.load(pid)
+    comp = C.components(ctx["navs"], C.door_pairs(ctx))
+    home = people_mesh.arrival_island(ctx, comp)
+    refs = {r["id"]: r for r in P["refs"]}
+    ground = C.built_ground(ctx)
+    made, said = [], []
+    for ask in asks:
+        who, _, what = ask.partition("=")
+        name, _, start = who.partition("@")
+        kind, _, thing = what.partition(":")
+        p = next(x for x in P["folk"] if name in (x["id"], x.get("name")))
+        s = next(x for x in p["routine"] if x["start"] == int(start))
+        at = s["at"]
+        space, ring = at["space"], float(at["radius"])
+        pos = list(at.get("pos") or refs[at["ref"]]["pos"])
+        if len(pos) == 2:
+            pos.append(ground.height(*pos) or 0.0)
+        mine = [t for t in taken_spots(P, [x for x in P["folk"] if x is not p], refs).get(space, [])]
+        mine += [(r["pos"], APART) for r in _live(P) if r["space"] == space and r.get("kind") == "marker" and r.get("pos")]
+        mine += [(m["pos"], APART) for m in made if m["space"] == space]
+        floor = Floor(ctx, comp, home, space)
+        r = refs.get(thing)
+        if space == "exterior":
+            floor.water = lambda x, y: ground.water(x, y) if ground.wet(x, y, 0.0) else None
+        rows = [x for x in _live(P) if x["space"] == space and x.get("pos") and math.dist(x["pos"][:2], pos[:2]) < ring + 1200]
+        spot = None
+        if r is not None:
+            spot = at_thing(P, floor.near(pos, ring + 200), Shapes(P, rows), r, (14.0, 90.0), mine, {"pos": pos, "ring": ring - 4})
+        if spot is None:
+            pts = floor.near(pos, ring + 200).points(np.asarray(pos[:2]) - ring, np.asarray(pos[:2]) + ring, pos[2], 120.0)
+            pts = [q for q in pts if math.dist(q[:2], pos[:2]) <= ring - 4 and _free(q, mine) and floor.clear(q) >= CLEAR]
+            to = r["pos"] if r is not None else pos
+            pts.sort(key=lambda q: (round(math.dist(q[:2], to[:2]) / 12), tuple(q)))
+            if pts:
+                spot = {"pos": tuple(pts[0]), "face": _facing(pts[0], to) if math.dist(pts[0][:2], to[:2]) > 8 else 0.0}
+        if spot is None:
+            said.append(f"  {p['name']} {start}: no free floor in the ring of {ring:.0f}")
+            continue
+        base, says = LABOUR[kind]
+        told = _plain(P, r) if r is not None else thing.replace("_", " ")
+        made.append({"kind": kind, "base": base, "space": space, **spot, "thing": told, "why": f"{p['name']} {says.format(told)}",
+                     "id": f"{pid}.LABOUR{hashlib.md5(f'{p["id"]}{start}{kind}{len(made)}'.encode()).hexdigest()[:8].upper()}"})
+        idle = [x["id"].split(".")[-1] for x in rows if x.get("base") == OPEN["arms"] and math.dist(x["pos"][:2], pos[:2]) <= ring]
+        said.append(f"  {p['name']} {start}: {kind} at {[round(float(v)) for v in spot['pos']]}, {math.dist(spot['pos'][:2], pos[:2]):.0f} from the stop"
+                    + (f"; folded arms in the same ring: {', '.join(idle)}" if idle else ""))
+    out = rows_of(pid, made, "LABOUR")
+    for r, m in zip(out, made):
+        r["row"]["kind"] = "furniture" if m["kind"] == "mine" else "marker"
+    return out, said
+
+
+def write_labour(pdir: Path, rows: list[dict]) -> None:
+    """The labour markers added to their spaces' rows: nothing else of them changes."""
+    from tools.places import hands
+    for space in {r["space"] for r in rows}:
+        f = pdir / "spaces" / space / "refs.jsonl"
+        new = [r["row"] for r in rows if r["space"] == space]
+        old = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+        hands.write_rows(f, [r for r in old if r["id"] not in {n["id"] for n in new}] + new)
+
+
 def write(pdir: Path, rows: list[dict], again: set[str] = frozenset()) -> None:
     """The rows put into the spaces that have none of this tool's yet, and into those asked for (`again`)."""
     from tools.places import hands
@@ -532,6 +603,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--rooms", default="", help="the spaces whose markers and sounds are stood anew (exterior for the streets)")
+    ap.add_argument("--labour", action="append", default=[], metavar="WHO@START=KIND:THING",
+                    help=f"a marker of work ({', '.join(LABOUR)}) in the ring of one person's stop, facing a thing of its space")
     o = ap.parse_args(argv)
     from tools.places import check as C, life, reach as R
     shared: dict = {}
@@ -540,6 +613,12 @@ def main(argv: list[str]) -> int:
         if out is None:
             print(f"idles: {said}")
             return 2
+        if o.labour:
+            rows, lines = labour(pid, C.load(pid, out, shared), o.labour)
+            print("\n".join(lines))
+            if o.write:
+                write_labour(life.PLACES / pid, rows)
+            continue
         rows, lines = make(pid, C.load(pid, out, shared))
         n = [sum(r["row"]["kind"] == k for r in rows) for k in ("marker", "sound")]
         folk = sum(1 for x in (life.PLACES / pid / "people.jsonl").read_text().splitlines() if x.strip() and '"role":"guard"' not in x)

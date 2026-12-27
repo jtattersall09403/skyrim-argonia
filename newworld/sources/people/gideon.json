@@ -346,6 +346,16 @@
     "cares": "the judge of the civic court, the household's living and the city's quarrel over the Hist cutting",
     "register": "official",
     "why": "follows from the trade (judge of the civic court), their standing in the city and their own lot"
+   },
+   "owing": {
+    "side": "judges",
+    "state": "bent",
+    "tells": [
+     "This is the one court in Black Marsh where an Owing can be argued before a judge. She is proud of that and says it stiffly.",
+     "She strikes out any line that lets a debt be sold or lets it grow past what was lost. She has done it nine times. Each time somebody had to come and ask her.",
+     "They do not come. A person who owes days has none to spend in her court. She has asked the council to let her sit in the evening. The council is considering it.",
+     "She cannot open a case that nobody brings."
+    ]
    }
   },
   {
@@ -533,11 +543,12 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A quick Lukiul hand who copies the bank's folios; the name was meant as a joke and she kept it.",
+     "text": "A quick Lukiul hand who copies the bank's folios; the name was meant as a joke and she kept it. She left a line out of the bank's accounts, and has eighteen left of the sixty days that Judge Hortensia Vel set her to copy for the bank.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
-      "place_note:gideon/economy"
+      "place_note:gideon/economy",
+      "story/lore/topics/labour-and-bondage.md"
      ]
     }
    ],
@@ -553,6 +564,24 @@
     "cares": "the tally clerk of the Castle Bank, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (tally clerk of the Castle Bank), their standing in the city and their own lot"
+   },
+   "owing": {
+    "side": "works",
+    "state": "fair",
+    "harm": "she copied a page of the bank's accounts too fast and left out a line, and a borrower was let off a debt that the bank could not then collect",
+    "set": 60,
+    "now": 18,
+    "judged": "Judge Hortensia Vel, in the civic court",
+    "owed_first": "the Castle Bank",
+    "owed_to": "the Castle Bank",
+    "added": "nothing: her food and her bed are the pay that she speaks of",
+    "work": "copying the bank's folios, which was her work before",
+    "tells": [
+     "The bank could choose the work, so it chose the work that she did already. She does it more slowly now.",
+     "The judge read the paper aloud and struck out two lines before she would sign it. One would have let the bank add to the days and the other would have let the bank sell them.",
+     "She has eighteen days left. She knows because it is written down, and that has always been enough for her.",
+     "She has seen the paper of a man who hauls on the quay. His had the same two lines in it and nobody had struck them out. He had not asked for a hearing."
+    ]
    }
   },
   {
@@ -1066,6 +1095,15 @@
     "cares": "the factor of the Topal Bay Company, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (factor of the Topal Bay Company), their standing in the city and their own lot"
+   },
+   "owing": {
+    "side": "owns",
+    "state": "bent",
+    "tells": [
+     "An Owing in Gideon is a paper with a number on it, filed at the courthouse. It says what was lost, how many days are owed and what is charged for. Nobody can say that he was not told.",
+     "The silk was worth more than Tsux-Nei will earn in ten years. The Company could have asked for all of it. It asked for a hundred and ten days, and she thinks that was generous.",
+     "The charge for days missed is in the paper. She drew it up herself. When she is asked whether he can ever finish at half a day, she says that he is free to go before the judge, and then she looks at her ledger."
+    ]
    }
   },
   {
@@ -2330,11 +2368,12 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He scrapes reed fibre for the roper's cord.",
+     "text": "He scrapes reed fibre for the roper's cord. He owes the Topal Bay Company a hundred and ten days of hauling for a damp bale that rotted in its hold and ruined the silk under it.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
-      "place_note:gideon/economy"
+      "place_note:gideon/economy",
+      "story/lore/topics/labour-and-bondage.md"
      ]
     }
    ],
@@ -2345,6 +2384,25 @@
     "cares": "the fibre dresser, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (fibre dresser), their standing in the city and their own lot"
+   },
+   "owing": {
+    "side": "works",
+    "state": "bent",
+    "harm": "he sold the Topal Bay Company a bale of fibre that was still damp, and it rotted in the hold and ruined the silk that was packed under it",
+    "set": 110,
+    "now": 96,
+    "judged": "the civic court, on a paper that the Company drew up",
+    "owed_first": "the Topal Bay Company",
+    "owed_to": "the Topal Bay Company",
+    "added": "a charge for each day that he does not come, and he can only come for half of each",
+    "work": "hauling sacks and crates along the quay from noon until evening",
+    "tells": [
+     "Every line of it is correct. The clerk reads it to him and he follows with his finger, and it is always correct.",
+     "He dresses fibre in the morning because his household has to eat. So he hauls for half a day, and it is entered as half a day. A charge is made for the other half. He has worked all season and brought a hundred and ten down to ninety-six.",
+     "He could take it to the judge. The court sits in the daytime. He would lose the day, and the Company would charge him for it.",
+     "His back was good when he started. He tells that as a plain fact."
+    ],
+    "rumour": "A boatman from Archon told him on the quay. He thought it was foolish, in a city with a court. He thinks about it more than he did."
    }
   },
   {

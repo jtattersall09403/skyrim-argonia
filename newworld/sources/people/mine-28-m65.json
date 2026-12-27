@@ -71,6 +71,10 @@
       "how": "the hired hand who guards the shed for him, and whose name he has to be reminded of"
      }
     ]
+   },
+   "owing": {
+    "side": "owns",
+    "state": "abused"
    }
   },
   {
@@ -136,6 +140,13 @@
       "how": "pays him, and has never asked what he thinks"
      }
     ]
+   },
+   "owing": {
+    "side": "finished",
+    "state": "bent",
+    "harm": "not told",
+    "owed_to": "House Ulvarys",
+    "work": "the pans"
    }
   },
   {
@@ -251,6 +262,20 @@
       "how": "the old man who knew his father"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "none of his own: his father's days",
+    "now": null,
+    "judged": "nobody judged him",
+    "owed_first": "House Ulvarys",
+    "owed_to": "House Ulvarys",
+    "work": "digging salt"
+   },
+   "look": {
+    "palette": "washed",
+    "markings": "none"
    }
   },
   {
@@ -308,6 +333,19 @@
       "how": "the thief, whom she feeds first"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "her ferry sank a rice barge in a storm",
+    "set": 200,
+    "now": 112,
+    "judged": "the elders",
+    "owed_first": "the barge's owner",
+    "owed_to": "House Ulvarys",
+    "added": "nothing on paper; the overseer reckons fewer of her days than she has worked",
+    "work": "cooking for the diggers and hauling brine",
+    "rumour": "A soldier from Fort Thornmoth told it over her stew as a joke. She did not laugh, and he stopped talking."
    }
   },
   {
@@ -357,6 +395,14 @@
       "how": "the cook, who listens about the guar"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "fair",
+    "harm": "stole a trader's guar",
+    "now": null,
+    "owed_to": "House Ulvarys",
+    "work": "boiling the pans"
    }
   },
   {
@@ -407,6 +453,18 @@
       "how": "the son of one of the nine"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "he does not say; it was before the older shaft fell",
+    "now": null,
+    "owed_to": "House Ulvarys",
+    "work": "digging at the face"
+   },
+   "look": {
+    "palette": "washed",
+    "markings": "none"
    }
   },
   {
@@ -456,6 +514,14 @@
       "how": "she walks the walls while Peemat rakes, and they talk across the pan"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "none of her own: she stands in her sister's place",
+    "now": null,
+    "owed_to": "House Ulvarys",
+    "work": "raking the white pan"
    }
   },
   {
@@ -513,6 +579,15 @@
       "how": "the girl on the white pan, whose real name she knows"
      }
     ]
+   },
+   "owing": {
+    "side": "works",
+    "state": "abused",
+    "harm": "her hut burned at the edge of a field and took a strip of saltrice with it",
+    "now": null,
+    "owed_to": "House Ulvarys",
+    "added": "her food, her mat and her rake",
+    "work": "stopping leaks with clay"
    }
   }
  ]
