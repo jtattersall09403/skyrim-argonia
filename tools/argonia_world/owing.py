@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -73,6 +74,42 @@ def talk_faults(p: dict, topics: set[str], said: str) -> list[str]:
     return why
 
 
+# what plays labour to the eye: the idle markers `tools.places idles --labour` stands, the sweeping one, and any seat or bench worked at
+AT_WORK = {"Skyrim.esm:10CD33", "Skyrim.esm:08B82C", "Skyrim.esm:08F17B", "Skyrim.esm:064106", "Skyrim.esm:08B832"}
+LONG = 3      # hours: a stop of work this long is one a player passes
+
+
+def seen_faults(place: str, rows: list[dict], root: Path = ROOT) -> list[str]:
+    """Those of a drafted place who work an Owing off with nothing to work at: a stop of work of three hours or more with no labour in its ring.
+    Such a person walks about or stands with folded arms at "cutting reed", and a player goes by without seeing that anybody labours."""
+    base = root / "newworld/places" / place
+    if not (base / "people.jsonl").exists():
+        return []
+    folk = {r["id"]: r for r in map(json.loads, filter(str.strip, (base / "people.jsonl").read_text().splitlines()))}
+    refs: dict[str, list[dict]] = {}
+
+    def of(space: str) -> list[dict]:
+        if space not in refs:
+            f = base / "spaces" / space / "refs.jsonl"
+            refs[space] = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+        return refs[space]
+    out = []
+    for p in rows:
+        r = folk.get(p["id"])
+        if p["owing"].get("side") != "works" or not r:
+            continue
+        for s in r.get("routine") or []:
+            if s["kind"] != "work" or s["hours"] < LONG:
+                continue
+            at = s["at"]
+            pos = at.get("pos") or next((x["pos"] for x in of(at["space"]) if x["id"] == at.get("ref")), None)
+            near = [x for x in of(at["space"]) if x.get("pos") and (x["base"] in AT_WORK or x["kind"] == "furniture")
+                    and (pos is None or math.dist(x["pos"][:2], pos[:2]) <= at["radius"])]
+            if not near:
+                out.append(f"{p['name']} works from {s['start']} with nothing to work at: python -m tools.places idles {place} --labour {p['id']} {s['start']} <kind> <thing> --write")
+    return out
+
+
 def twice(rows: dict[str, list[dict]]) -> list[str]:
     """Two people with the same misdeed: each is one person's alone in the whole world (owner, 11 December 2026)."""
     seen: dict[str, str] = {}
@@ -89,16 +126,19 @@ def twice(rows: dict[str, list[dict]]) -> list[str]:
 
 
 def brief(p: dict) -> list[str]:
-    """The person's part of the talk brief; [] with no `owing.tells`."""
+    """The person's part of the talk brief; [] with neither `owing.tells` nor `owing.rumour`."""
     o = p.get("owing") or {}
-    if not o.get("tells"):
+    if not (o.get("tells") or o.get("rumour")):
         return []
     L = [f"## The Owing you tell of ({TOPIC}; written by dialogue-write, \"A line about an Owing\")",
          f"- your side of it: {o['side']}; it is {o['state']} here (docs/design/the-owing.md)"]
     names = {"harm": "what was done", "set": "days first set", "now": "days owed today", "judged": "judged by",
              "owed_first": "first owed to", "owed_to": "owed now to", "added": "added since", "work": "the work"}
     L += [f"- {t}: {o[k]}" for k, t in names.items() if o.get(k) is not None]
-    L += [f"- {t}" for t in o["tells"]]
+    if o.get("tells"):
+        L += [f"- {t}" for t in o["tells"]]
+    else:
+        L[0] = "## The Owing you are under: your lines under Yourself and Your work tell it already"
     if o.get("rumour"):
         L += [f"## The rumour you tell ({RUMOUR}, two or three rows)",
               "- there are people who take work rolls and burn them, so that nobody can say who owes what. They are called the "
@@ -126,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         if a[1:] and place not in a[1:]:
             continue
         bad += [f"{place} {p['name']}: {w}" for p in ps for w in row_faults(p)]
+        bad += [f"{place} {w}" for w in seen_faults(place, ps)]
     print("\n".join(bad + [f"owing: {sum(map(len, rows.values()))} people in {len(rows)} places, {len(bad)} faults"]))
     return bool(bad)
 

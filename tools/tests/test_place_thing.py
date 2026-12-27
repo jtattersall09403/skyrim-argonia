@@ -303,6 +303,11 @@ def test_any_command_over_a_built_place_writes_only_what_its_call_says(tmp_path,
         tool()
     assert [r["pos"] for r in map(json.loads, (base / "spaces/exterior/refs.jsonl").read_text().splitlines())] == [[2], [1]]
     assert json.loads((base / "spaces/A/refs.jsonl").read_text())["pos"] == [2]
+    (base / "spaces/exterior/refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (a, b)))
+    with asked.guarded(["idles", "town", "--labour", "town.a", "7", "farm", "reed"], tmp_path):      # one new thing of a person it says, wherever the file's order puts it
+        town(tmp_path, exterior=[{"id": "town.LABOUR1", "pos": [3], "for": "town.a"}, a, b])
+    assert len((base / "spaces/exterior/refs.jsonl").read_text().splitlines()) == 3
+    town(tmp_path, exterior=[a, b])
     with asked.guarded(["rest", "town", "--set", "--asked", 'he said "seat the whole town again"'], tmp_path):
         tool()
     assert [r["pos"] for r in map(json.loads, (base / "spaces/exterior/refs.jsonl").read_text().splitlines())] == [[2], [2]]
@@ -369,6 +374,15 @@ def test_a_chair_in_a_room_with_a_storey_over_it_stays_on_its_own_floor(judged, 
     w = T.Whole(sc, ["LAYK"])
     assert T.height(w, T.Turned([150, 0], [0, 40], 0), None) == 0.0
     assert w.floor(150, 0, 12, but=w.ids) == 0.0 and w.floor(150, 0, 240, but=w.ids) == 230.0
+
+
+def test_what_is_laid_on_a_barrel_leaves_the_barrel_under_it():
+    for z, gone in ((60.5, []), (30.0, ["LAYK"])):
+        files = room()
+        files["spaces"]["Inn"]["refs"].append(ref("new", "jug", 150, 0, z))
+        sc = Fake(files, "Inn")
+        w = T.Whole(sc, ["new"])
+        assert T.in_the_way(sc, w, {"new": {}}, w.print)["loose"] == gone
 
 
 def test_a_thing_nobody_knows_is_said_and_nothing_breaks(monkeypatch, capsys):

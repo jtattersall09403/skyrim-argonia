@@ -656,7 +656,7 @@ def in_the_way(sc, w: Whole, moved: dict[str, dict], at: Print) -> dict:
         if (s.hi[:2] < at.box[0] - 16).any() or (s.lo[:2] > at.box[1] + 16).any() or s.lo[2] > at.hi or s.hi[2] < at.lo:
             continue
         mid = (s.lo + s.hi) / 2
-        over = at.covers(float(mid[0]), float(mid[1])) and s.lo[2] < at.hi - 20
+        over = at.covers(float(mid[0]), float(mid[1])) and s.lo[2] < at.hi - 20 and at.lo < s.hi[2] - 4      # what it is laid on top of stays under it
         deep = max((bite(a, s) for a in new.values()), default=0.0)
         if deep <= 0 and not (over and (p.get("kind") in GROWS or w.loose(i) and w.stands(i))):       # what hangs or lies on another thing goes where that goes
             continue

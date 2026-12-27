@@ -546,11 +546,13 @@ def labour(pid: str, ctx, asks: list[list[str]]) -> tuple[list[dict], list[str]]
         s = next(x for x in p["routine"] if x["start"] == int(start))
         at = s["at"]
         space, ring = at["space"], float(at["radius"])
-        pos = list(at.get("pos") or refs[at["ref"]]["pos"])
+        # a stop that has the whole room for its ring is taken round the thing the person works at
+        pos = list(at.get("pos") or refs[at.get("ref") or thing]["pos"])
         if len(pos) == 2:
             pos.append(ground.height(*pos) or 0.0)
         mine = [t for t in taken_spots(P, [x for x in P["folk"] if x is not p], refs).get(space, [])]
-        mine += [(r["pos"], APART) for r in _live(P) if r["space"] == space and r.get("kind") == "marker" and r.get("pos")]
+        mine += [(r["pos"], APART) for r in life._live(P["refs"]) if r["space"] == space and life.btype(P, r) in ("IdleMarker", "IDLM")
+                 and r.get("pos") and ".LABOUR" not in r["id"]]
         mine += [(m["pos"], APART) for m in made if m["space"] == space]
         floor = Floor(ctx, comp, island_at(ctx, comp, space, pos, home), space)
         r = refs.get(thing)
@@ -558,7 +560,7 @@ def labour(pid: str, ctx, asks: list[list[str]]) -> tuple[list[dict], list[str]]
             floor.water = lambda x, y: ground.water(x, y) if ground.wet(x, y, 0.0) else None
         rows = [x for x in _live(P) if x["space"] == space and x.get("pos") and math.dist(x["pos"][:2], pos[:2]) < ring + 1200]
         spot = None
-        if r is not None:
+        if r is not None and (P["bases"].get(r["base"]) or {}).get("model"):
             spot = at_thing(P, floor.near(pos, ring + 200), Shapes(P, rows), r, (14.0, 90.0), mine, {"pos": pos, "ring": ring - 4})
         if spot is None:
             pts = floor.near(pos, ring + 200).points(np.asarray(pos[:2]) - ring, np.asarray(pos[:2]) + ring, pos[2], 120.0)
@@ -574,7 +576,8 @@ def labour(pid: str, ctx, asks: list[list[str]]) -> tuple[list[dict], list[str]]
         told = called or (_plain(P, r) if r is not None else thing)
         made.append({"kind": kind, "base": base, "space": space, **spot, "thing": told, "why": f"{p['name']} {says.format(told)}", "for": p["id"],
                      "id": f"{pid}.LABOUR{hashlib.md5(f'{p["id"]}{start}{kind}{len(made)}'.encode()).hexdigest()[:8].upper()}"})
-        idle = [x["id"].split(".")[-1] for x in rows if x.get("base") == OPEN["arms"] and math.dist(x["pos"][:2], pos[:2]) <= ring]
+        idle = [x["id"].split(".")[-1] for x in life._live(P["refs"]) if x["space"] == space and x.get("base") == OPEN["arms"] and x.get("pos")
+                and math.dist(x["pos"][:2], pos[:2]) <= ring]
         said.append(f"  {p['name']} {start}: {kind} at {[round(float(v)) for v in spot['pos']]}, {math.dist(spot['pos'][:2], pos[:2]):.0f} from the stop"
                     + (f"; folded arms in the same ring: {', '.join(idle)}" if idle else ""))
     out = rows_of(pid, made, "LABOUR")

@@ -120,3 +120,24 @@ def test_two_floors_of_one_spot_get_two_ids_and_a_shared_id_is_a_fault(tmp_path)
     assert check.same_ids("p", tmp_path) == []
     (d / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [rows[0], rows[0]]))
     assert len(check.same_ids("p", tmp_path)) == 1
+
+
+def test_labour_stands_within_the_ring_of_the_stop_and_says_whom_it_is_for(monkeypatch):
+    """Ashgate: the reed-cutters' stops held nothing to work at, so they walked about at "cutting reed"."""
+    from tools.places import check, life, people_mesh
+    p = {"id": "t.a", "name": "Ada", "routine": [{"start": 7, "hours": 5, "kind": "work", "at": {"space": "House", "pos": [0.0, 0.0, 0.0], "radius": 100}}]}
+    arms = {"id": "t.IDLE1", "space": "House", "base": idles.OPEN["arms"], "kind": "marker", "pos": [40.0, 0.0, 0.0]}
+    monkeypatch.setattr(life, "load", lambda pid: {"folk": [p], "refs": [arms], "bases": {}})
+    monkeypatch.setattr(life, "_live", lambda rows: rows)
+    monkeypatch.setattr(life, "btype", lambda P, r: "IDLM")
+    monkeypatch.setattr(check, "components", lambda *a: {})
+    monkeypatch.setattr(check, "door_pairs", lambda ctx: {})
+    monkeypatch.setattr(check, "built_ground", lambda ctx: None)
+    monkeypatch.setattr(people_mesh, "arrival_island", lambda *a: 0)
+    monkeypatch.setattr(idles, "taken_spots", lambda *a: {})
+    monkeypatch.setattr(idles, "Floor", lambda *a: _Floor())
+    rows, said = idles.labour("t", {"navs": {}}, [["t.a", "7", "kneel", "cut reed"]])
+    r = rows[0]["row"]
+    assert len(rows) == 1 and r["for"] == "t.a" and r["base"] == idles.LABOUR["kneel"][0] and "cut reed" in r["why"]
+    assert math.dist(r["pos"][:2], (0, 0)) <= 96 and math.dist(r["pos"][:2], (40, 0)) >= idles.APART
+    assert "folded arms in the same ring: IDLE1" in said[0]

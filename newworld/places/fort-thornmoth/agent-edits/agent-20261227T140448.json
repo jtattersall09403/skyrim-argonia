@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261227T140448",
+ "place_id": "fort-thornmoth",
+ "name": "issue 131 item 80: the Owing seen here",
+ "at": "2026-12-27T14:04:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"space":"exterior","call":"fault","op":"ref.add","ref":{"id":"fort-thornmoth.LOOK001FYPLACE","base":"Skyrim.esm:10F786","pos":[195345.6,167419.9,768.8],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"issue 131 item 80: the Owing seen here","tier":"AGENT_INVENTED","kind":"clutter"},"n":1,"stroke":1,"at":"2026-12-27T14:04:48Z"}
+ ]
+}

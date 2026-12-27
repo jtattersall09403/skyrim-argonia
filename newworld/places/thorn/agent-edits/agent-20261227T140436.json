@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261227T140436",
+ "place_id": "thorn",
+ "name": "issue 131 item 80: the Owing seen here",
+ "at": "2026-12-27T14:04:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.add","space":"GuildGranary","call":"fault","ref":{"id":"thorn.LOOK001FYPLACE","base":"Skyrim.esm:10F786","pos":[-82.0,-600.0,69.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"issue 131 item 80: the Owing seen here","tier":"AGENT_INVENTED","kind":"clutter"},"n":1,"stroke":1,"at":"2026-12-27T14:04:36Z"}
+ ]
+}

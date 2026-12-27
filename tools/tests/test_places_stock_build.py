@@ -16,7 +16,8 @@ from tools.places.stock import verify  # noqa: E402
 LIST, CHEST, BASE_NPC, OUTFIT, FURS, TUNIC, BOOTS, FURS2 = ("Skyrim.esm:0A0001", "Skyrim.esm:0A0002", "Skyrim.esm:0A0003",
                                                            "Skyrim.esm:0A0004", "Skyrim.esm:0A0005", "Skyrim.esm:0A0006",
                                                            "Skyrim.esm:0A0007", "Skyrim.esm:0A0008")
-ITEMS = {SF.GOLD: ("MISC", 1, (), 0), SF.DAGGER: ("WEAP", 10, ("WeapMaterialIron",), 0), SF.APPLE: ("ALCH", 3, (), 0),
+SHEET = "Skyrim.esm:10F786"
+ITEMS = {SHEET: ("BOOK", 0, (), 0), SF.GOLD: ("MISC", 1, (), 0), SF.DAGGER: ("WEAP", 10, ("WeapMaterialIron",), 0), SF.APPLE: ("ALCH", 3, (), 0),
          SF.RING: ("ARMO", 30, ("ArmorJewelry",), 0x40), SF.SCROLL: ("SCRL", 25, (), 0),
          FURS: ("ARMO", 50, ("ArmorLight",), 0x4), TUNIC: ("ARMO", 2, ("ArmorClothing",), 0x4),
          BOOTS: ("ARMO", 2, ("ArmorClothing",), 0x80), SF.SWORD: ("WEAP", 45, ("WeapMaterialSteel",), 0),
@@ -259,6 +260,18 @@ def test_a_note_on_a_container_ref_is_a_paper_of_ours_in_it():
     n = out["notes"][0]
     assert not problems and n["name"] == "To Whoever Digs Here Next" and n["from"] == stockplan.NOTE_TEMPLATE
     assert {"item": n["fk"], "count": 1} in out["containers"][0]["items"]
+
+
+def test_a_note_on_a_loose_sheet_is_read_where_it_lies():
+    P, S, people, st = place()
+    r = {"id": "t.LOOK1", "src": "t.LOOK1", "fk": "P:9", "space": "house", "base": SHEET, "kind": "clutter", "pos": [0, 0, 0],
+         "note": {"name": "The Gang's Work Roll", "text": "Owes: 310"}}
+    S["refs"].append(r)
+    S["by_id"][r["id"]] = r
+    problems = []
+    out = stockplan.plan(P, S, people, Ids(), problems.append, [], st=st, rec=Rec())
+    n = next(n for n in out["notes"] if n["name"] == "The Gang's Work Roll")
+    assert not problems and r["base"] == n["fk"] and n["from"] == stockplan.NOTE_TEMPLATE and n["text"] == "Owes: 310"
 
 
 def test_a_key_lies_at_its_spot_or_in_a_container():
