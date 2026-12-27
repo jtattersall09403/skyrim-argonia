@@ -30,6 +30,7 @@ outside the game has run. After it: the walk, where the owner has asked for one 
 7. **The stream's display** is the update's last step (`vdd-install.ps1`: the virtual display with a size near every screen he plays on). Read its
    line in the log: `display: OK` with the size the unfolded phone gets, `display: SKIPPED` (nothing was installed, the next update tries), or
    `display: OFF` with the reason (the driver and its publisher's trust are off again, the stream is on the card's own output). An `OFF` is cured
-   in the script, then `C:\argonia\state\vdd-failed` is deleted on the machine for the next update to try. `NOT ALL TAKEN OFF` names what to remove
+   in the script from the `display said:` and `driver said:` lines above it, its `$Try` raised so that it is tried again, and run by itself in
+   about a minute: `infra/gpu-box/stream_display.sh`, the machine up and nobody on the stream. `NOT ALL TAKEN OFF` names what to remove
    by hand. It never stops an update.
 8. **The machine is off** before and after; nothing starts it for part of a batch.

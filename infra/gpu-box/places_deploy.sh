@@ -773,12 +773,7 @@ mark "start proof"
 lay_step record "$lay_key" "$hs_py" -m tools.ingame.faults deployed --out "$stg" ${seal_commit:+--commit "$seal_commit"}
 # the stream's display (vdd-install.ps1): last, when all else is done, because it may never stop an update. Its own line in
 # the log says what became of it: "display: OK", "display: SKIPPED" or "display: OFF" with the reason
-lay_display() {
-  "$run" put "$here"/{vdd-install,vdd-boot,display}.ps1 C:/argonia/infra/ &&
-  timeout 900 "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\vdd-install.ps1' ||
-  echo "display: OFF or unknown, the step did not finish (rc=$?); the update stands" >&2
-  return 0
-}
+lay_display() { "$here/stream_display.sh" || true; }
 lay_step display "$lay_key" lay_display
 [ -z "${DEPLOY_QUESTS:-}" ] || python3 tooling/work_status.py quests deployed $DEPLOY_QUESTS \
   --evidence "places_deploy.sh: PLACES DEPLOY OK" || true

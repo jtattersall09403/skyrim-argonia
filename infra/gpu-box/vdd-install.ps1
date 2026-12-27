@@ -2,7 +2,7 @@
 # size near a phone's unfolded screen (for 2340x2160 the nearest is 1280x1024), so without it every stream has black bars
 # there. The owner allowed exactly this driver, its publisher's trust, and its removal if it fails (#131,
 # issuecomment-8123829049: "Yes to the driver"): Virtual Display Driver 25.7.23, MIT, signed by SignPath Foundation.
-# Run as the last step of every update (places_deploy.sh, step display) and by setup.ps1. It always exits 0 and ends with
+# Run by stream_display.sh, by itself or as the last step of every update (places_deploy.sh), and by setup.ps1. It always exits 0 and ends with
 # one line, "display: OK ...", "display: SKIPPED ..." or "display: OFF ...": a failure never stops an update, and leaves
 # the stream on the T4's own output as it was.
 $Root = 'C:\argonia'; $Dl = "$Root\downloads"; $State = "$Root\state"
@@ -13,6 +13,8 @@ $Sha = 'e24210692b442b39af763536330ce78b423f19342b7a7792c26de3944e418b3a'   # th
 $Signer = '3CF8CF26D8BA266C3A483AB7D26D4A818E317D76'                         # SignPath Foundation, on its catalogue
 $NefUrl = 'https://github.com/nefarius/nefcon/releases/download/v1.21.0/nefcon_v1.21.0.zip'   # as setup.ps1 has it
 $NefSha = '4c8e68f6b663598d77b7c3f76459b16fad00994e53ea8af0bd106a805dd5c18b'
+$Try = 'try 2'   # raised with each correction of these scripts: a failure of an earlier one is no reason not to try again
+$BootLog = "$Root\logs\vdd-boot.log"
 $HwId = 'Root\MttVDD'; $Class = '4D36E968-E325-11CE-BFC1-08002BE10318'
 
 function Get-Vdd { @(Get-PnpDevice -Class Display -EA SilentlyContinue | ? { $_.FriendlyName -eq 'Virtual Display Driver' }) }
@@ -45,12 +47,20 @@ function Remove-Vdd {
   $left
 }
 
+# What the machine and the driver themselves said of this run, for the log of whoever ran it: read before all is taken off.
+function Show-Said([int]$From) {
+  @(Get-Content $BootLog -EA SilentlyContinue) | Select -Skip $From | % { "display said: $_" }
+  $own = @(Get-ChildItem C:\VirtualDisplayDriver\Logs -Filter *.txt -EA SilentlyContinue | Get-Content)
+  if ($own) { $own | Set-Content "$Root\logs\vdd-driver.log"; $own | Select -Last 40 | % { "driver said: $_" } } else { 'driver said: nothing (it wrote no log)' }
+}
+
 $ErrorActionPreference = 'Stop'
-$began = $false
+$began = $false; $from = 0
 try {
   New-Item -ItemType Directory -Force $Dl, $State | Out-Null
   if ((Test-Path $Proven) -and (Get-Vdd)) { "display: OK, in place since $(Get-Content $Proven -TotalCount 1)"; exit 0 }
-  if (Test-Path $Failed) { "display: OFF, not tried again: $(Get-Content $Failed -TotalCount 1) (delete $Failed to try again)"; exit 0 }
+  $before = if (Test-Path $Failed) { "$(Get-Content $Failed -TotalCount 1)" }
+  if ($before -like "$Try *") { "display: OFF, not tried again: $before (delete $Failed to try again)"; exit 0 }
   if (Get-Process SkyrimSE -EA SilentlyContinue) { 'display: SKIPPED, a game is running; the next update tries'; exit 0 }
   if (-not (Get-Process explorer -EA SilentlyContinue)) { 'display: SKIPPED, nobody is logged on at the desktop; the next update tries'; exit 0 }
   if (-not (Get-ScheduledTask -TaskName argonia-display -EA SilentlyContinue)) { 'display: SKIPPED, the T4 output has no logon task to go back to (setup.ps1)'; exit 0 }
@@ -83,19 +93,23 @@ try {
   }
   # loaded and proven in the desktop's own session, where alone a display can be set: vdd-boot.ps1 writes what it read back
   Remove-Item $Result -EA SilentlyContinue
+  $from = @(Get-Content $BootLog -EA SilentlyContinue).Count
   Start-ScheduledTask -TaskName argonia-vdd
   for ($i = 0; $i -lt 360 -and -not (Test-Path $Result); $i++) { Start-Sleep -Milliseconds 500 }
   $said = if (Test-Path $Result) { "$(Get-Content $Result -TotalCount 1)" } else { 'no answer from the desktop in three minutes' }
   if ($said -notlike 'proven:*') { throw $said }
   Disable-ScheduledTask -TaskName argonia-display | Out-Null   # at logon the virtual display takes its place
   Set-Content $Proven "$(Get-Date -Format o) $said"
+  Remove-Item $Failed -EA SilentlyContinue
+  Show-Said $from
   "display: OK, $said"
 } catch {
   $why = "$_"
   if (-not $began) { "display: SKIPPED, nothing was installed: $why"; exit 0 }
+  try { Show-Said $from } catch { "display said: could not be read ($_)" }
   $left = @(Remove-Vdd)
   $end = if ($left) { "NOT ALL TAKEN OFF, still there: $($left -join '; ')" } else { "taken off again with its publisher's trust" }
-  Set-Content $Failed "$(Get-Date -Format o) $why; $end"
+  Set-Content $Failed "$Try $(Get-Date -Format o) $why; $end"
   "display: OFF, the stream is on the T4's own output: $why; $end"
 }
 exit 0

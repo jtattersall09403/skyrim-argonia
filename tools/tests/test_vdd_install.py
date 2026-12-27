@@ -28,9 +28,26 @@ def test_a_fault_takes_off_all_that_was_put_on():
 def test_it_never_stops_an_update_and_runs_last():
     assert INSTALL.rstrip().endswith("exit 0") and not re.search(r"exit [1-9]", INSTALL)
     fn = DEPLOY[DEPLOY.index("lay_display() {"):DEPLOY.index('lay_step display "$lay_key"')]
-    assert "timeout " in fn and "return 0" in fn
+    alone = (G / "stream_display.sh").read_text()
+    assert "stream_display.sh" in fn and "|| true" in fn
+    assert "timeout 900" in alone and alone.index('streaming') < alone.index('"$run" put')
     assert DEPLOY.index('lay_step record "$lay_key"') < DEPLOY.index('lay_step display "$lay_key"') < DEPLOY.index('echo "PLACES DEPLOY OK"')
     assert "vdd-install.ps1" in SETUP
+
+
+def test_the_driver_is_given_no_more_modes_than_windows_takes():
+    """259 modes (37 sizes at 60 and at six rates for all) left the display with no monitor in the update of 2026-12-27."""
+    asp = [float(x) for x in re.search(r"\$aspects = ([\d., ]+?)\s+#", BOOT).group(1).split(",")]
+    wide = [int(x) for x in re.search(r"\$widths = ([\d, ]+)", BOOT).group(1).split(",")]
+    sizes = {(w, round(w / a / 2) * 2) for a in asp for w in wide}
+    sizes = {(w, h) for w, h in sizes if h >= 720 and w * h <= 2560 * 1600 * 1.4} | {(1920, 1080)}
+    assert "SelectSingleNode('global')" in BOOT and "RemoveChild($g)" in BOOT   # so one mode a size
+    assert len(sizes) <= 60   # about 90 is the most that has been seen to work (the driver's issues 254 and 355)
+
+
+def test_a_failure_is_explained_before_it_is_taken_off():
+    end = INSTALL[INSTALL.rindex("} catch {\n  $why"):]
+    assert end.index("Show-Said") < end.index("Remove-Vdd")
 
 
 def test_the_proof_reads_back_the_unfolded_size_and_the_machines_own_output():

@@ -15,7 +15,9 @@ function Set-Shape([string]$Device, [int]$Wide, [int]$High) {   # the desktop on
 }
 try {
   # Shapes (width / height): square, the Magic V5 unfolded (~1.08), 5:4, 4:3, 3:2, 16:10, 16:9, 2:1 and the V5
-  # folded (~2.24), each at four widths. The driver takes only a few dozen sizes (81 failed, 24 loaded), so ~37.
+  # folded (~2.24), each at four widths: 37 sizes. The driver makes one mode of each size for its own rate and one more for
+  # each rate under <global>, and above about 90 modes Windows refuses the monitor: the card is listed, with no size at all
+  # (its issues 254 and 355; the maker's cure of 2026-12-03, 100 modes at most, is after 25.7.23). So <global> is taken out.
   $aspects = 1.0, 1.083, 1.25, 1.333, 1.5, 1.538, 1.6, 1.778, 2.0, 2.24   # 1.538: MacBook Air
   $widths = 1600, 1920, 2240, 2560
   $sizes = New-Object System.Collections.Generic.List[object]
@@ -39,7 +41,10 @@ try {
     }
     [void]$res.AppendChild($e)
   }
+  $g = $x.vdd_settings.SelectSingleNode('global'); if ($g) { [void]$x.vdd_settings.RemoveChild($g) }
+  $x.vdd_settings.SelectSingleNode('options/logging').InnerText = if (Test-Path 'C:\argonia\state\vdd-proven') { 'false' } else { 'true' }
   $x.Save($xmlPath)
+  Add-Content $log "$(Get-Date -Format o) $($seen.Count) sizes at 60 written, $($x.SelectNodes('//g_refresh_rate').Count) rates for all"
   # The driver reads its settings only when it starts.
   $pnp = Get-PnpDevice -Class Display | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Select -First 1
   if (-not $pnp) { Add-Content $log "$(Get-Date -Format o) no Virtual Display Driver"; throw 'no Virtual Display Driver' }
@@ -50,6 +55,13 @@ try {
   Start-Sleep 1
   $vdd = Get-VddDevice
   if (-not $vdd) { throw 'the virtual display did not come up' }
+  # the card is listed before its monitor is, and only a monitor has sizes
+  $mon = New-Object Disp+DISPLAY_DEVICE; $mon.cb = [Runtime.InteropServices.Marshal]::SizeOf($mon)
+  for ($i = 0; $i -lt 40 -and -not ($has = [Disp]::EnumDisplayDevices($vdd, 0, [ref]$mon, 0)); $i++) { Start-Sleep -Milliseconds 300 }
+  Add-Content $log "$(Get-Date -Format o) $vdd monitor: $(if ($has) { $mon.DeviceString } else { 'none' }); sizes before it is the desktop: $(@(Get-Modes $vdd).Count)"
+  if (-not $has) { throw 'Windows lists the virtual display with no monitor on it' }
+  Set-Shape $vdd 1920 1080   # its sizes are read once it is the desktop, as sunshine-prep.ps1 reads them
+  Add-Content $log "$(Get-Date -Format o) sizes as the desktop: $(@(Get-Modes $vdd).Count)"
   # the size the unfolded phone is given (2340x2160), chosen as sunshine-prep.ps1 chooses it
   $want = 2340 / 2160
   $best = @(Get-Modes $vdd | ? { $_.Hz -ge 59 -and $_.W * $_.H -le 2560 * 1600 * 1.4 }) |
@@ -81,6 +93,7 @@ try {
   $said = "proven: 2340x2160 gets $($best.W)x$($best.H); $($seen.Count) sizes loaded; own output: $own; $vdd primary at 1920x1080"
 } catch {
   $said = "error: $_"
+  try { Add-Content $log "$(Get-Date -Format o) displays: $([Disp]::ListDevices() -replace "`r?`n", '; ')" } catch { }
   try {
     Get-PnpDevice -Class Display -EA SilentlyContinue | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Disable-PnpDevice -Confirm:$false
     if (Test-Path $conf) { $lines = @(Get-Content $conf | ? { $_ -notmatch '^output_name\s*=' }); $lines | Set-Content $conf -Encoding ASCII }
