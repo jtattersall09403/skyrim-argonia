@@ -27,4 +27,9 @@ outside the game has run. After it: the walk, where the owner has asked for one 
 6. **What the update copied** is read from its log before it is called done: a `step <folder>` line for each folder of game files the batch
    changed, and no `NOT IN THIS SET OF GAME FILES` line. A tool that makes a new folder of game files adds it in `places_deploy.sh` both to the
    list the set is made from (`ds`) and as a `lay_step`; `pytest tools/tests/test_places_deploy_every_step.py` reads one against the other.
-7. **The machine is off** before and after; nothing starts it for part of a batch.
+7. **The stream's display** is the update's last step (`vdd-install.ps1`: the virtual display with a size near every screen he plays on). Read its
+   line in the log: `display: OK` with the size the unfolded phone gets, `display: SKIPPED` (nothing was installed, the next update tries), or
+   `display: OFF` with the reason (the driver and its publisher's trust are off again, the stream is on the card's own output). An `OFF` is cured
+   in the script, then `C:\argonia\state\vdd-failed` is deleted on the machine for the next update to try. `NOT ALL TAKEN OFF` names what to remove
+   by hand. It never stops an update.
+8. **The machine is off** before and after; nothing starts it for part of a batch.

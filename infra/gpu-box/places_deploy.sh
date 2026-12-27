@@ -647,7 +647,7 @@ mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" 
 # share a real update refuses
 lay_plan() {
   local n plan nold ndel
-  for n in plugins hist-states banners menus mapmarkers signs still eye kits sway roads mcm faces stack bake start-proof record; do
+  for n in plugins hist-states banners menus mapmarkers signs still eye kits sway roads mcm faces stack bake start-proof record display; do
     key_fresh "lay-$n" "$lay_key" 2>/dev/null && echo "  step $n: done for this build, skipped" || echo "  step $n: runs"
   done
   for n in "argonia-hist-states=$hs_dir" "argonia-banners=$bn_dir" "argonia-menus=$mn_dir" "argonia-mapmarkers=$mk_dir" "argonia-signs=$sg_dir" "argonia-still=$st_dir" \
@@ -771,6 +771,15 @@ lay_step start-proof "$lay_key" python3 "$here/stack.py" menu --world NewWorld -
 # the deploy's record (tools/ingame/faults.py DEPLOYS): the walks' stills of this game prove its build from any worktree
 mark "start proof"
 lay_step record "$lay_key" "$hs_py" -m tools.ingame.faults deployed --out "$stg" ${seal_commit:+--commit "$seal_commit"}
+# the stream's display (vdd-install.ps1): last, when all else is done, because it may never stop an update. Its own line in
+# the log says what became of it: "display: OK", "display: SKIPPED" or "display: OFF" with the reason
+lay_display() {
+  "$run" put "$here"/{vdd-install,vdd-boot,display}.ps1 C:/argonia/infra/ &&
+  timeout 900 "$run" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\vdd-install.ps1' ||
+  echo "display: OFF or unknown, the step did not finish (rc=$?); the update stands" >&2
+  return 0
+}
+lay_step display "$lay_key" lay_display
 [ -z "${DEPLOY_QUESTS:-}" ] || python3 tooling/work_status.py quests deployed $DEPLOY_QUESTS \
   --evidence "places_deploy.sh: PLACES DEPLOY OK" || true
 echo "PLACES DEPLOY OK"

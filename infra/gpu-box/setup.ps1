@@ -110,13 +110,8 @@ function Install-Stream {
     Register-ScheduledTask -TaskName argonia-display -Action $a -Trigger (New-ScheduledTaskTrigger -AtLogOn -User Administrator) -User Administrator -RunLevel Highest | Out-Null
   }
   Write-Host 'display: pinned at logon'
-  # With the Virtual Display Driver installed, it is loaded with every screen shape at logon (vdd-boot.ps1).
-  if ((Get-PnpDevice -Class Display -EA SilentlyContinue | ? { $_.FriendlyName -eq 'Virtual Display Driver' }) -and
-      -not (Get-ScheduledTask -TaskName argonia-vdd -ErrorAction SilentlyContinue)) {
-    $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-ExecutionPolicy Bypass -WindowStyle Hidden -File $Root\infra\vdd-boot.ps1"
-    Register-ScheduledTask -TaskName argonia-vdd -Action $a -Trigger (New-ScheduledTaskTrigger -AtLogOn -User Administrator) -User Administrator -RunLevel Highest | Out-Null
-    Disable-ScheduledTask -TaskName argonia-display | Out-Null   # the virtual display replaces the T4 head pin
-  }
+  # The virtual display with a size of every shape a screen can have: installed once, proven, or taken off again.
+  & "$Root\infra\vdd-install.ps1"
   # The NVIDIA "Control Panel is not found" pop-up is cleared after every logon (nv-popup.ps1).
   if (-not (Get-ScheduledTask -TaskName argonia-nvpopup -ErrorAction SilentlyContinue)) {
     $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-ExecutionPolicy Bypass -WindowStyle Hidden -File $Root\infra\nv-popup.ps1"

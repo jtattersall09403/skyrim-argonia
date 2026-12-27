@@ -1,8 +1,18 @@
 # Once per boot, at logon (chunk 0.0 §c): load the Virtual Display Driver with a fine grid of sizes in every shape a
 # player's screen can have, make it the primary display, and point Sunshine at it. Each stream then only picks the
 # closest size (sunshine-prep.ps1), with no driver reload: a reload renumbers \\.\DISPLAYn, and Sunshine reads its
-# output_name only when it starts. Run by the scheduled task "argonia-vdd" (setup.ps1); log in logs\vdd-boot.log.
+# output_name only when it starts. Run by the scheduled task "argonia-vdd" (vdd-install.ps1); log in logs\vdd-boot.log.
+# Each run reads back what it set. Until the display is proven (state\vdd-proven) it also shows that the machine's own
+# output still takes a picture. On any fault the virtual display is switched off, Sunshine captures the machine's own
+# output again, and the next logon tries once more; vdd-install.ps1 reads the answer in state\vdd-result.txt.
 $log = 'C:\argonia\logs\vdd-boot.log'
+$conf = 'C:\Program Files\Sunshine\config\sunshine.conf'
+$result = 'C:\argonia\state\vdd-result.txt'
+function Set-Shape([string]$Device, [int]$Wide, [int]$High) {   # the desktop on this display alone, read back
+  $r = [Disp]::SoleDisplay($Device, $Wide, $High, 60)
+  $is = Get-CurrentMode $Device
+  if ($r -ne 0 -or $is.W -ne $Wide -or $is.H -ne $High) { throw "$Device did not take ${Wide}x$High (answer $r, it is at $($is.W)x$($is.H))" }
+}
 try {
   # Shapes (width / height): square, the Magic V5 unfolded (~1.08), 5:4, 4:3, 3:2, 16:10, 16:9, 2:1 and the V5
   # folded (~2.24), each at four widths. The driver takes only a few dozen sizes (81 failed, 24 loaded), so ~37.
@@ -32,23 +42,52 @@ try {
   $x.Save($xmlPath)
   # The driver reads its settings only when it starts.
   $pnp = Get-PnpDevice -Class Display | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Select -First 1
-  if (-not $pnp) { Add-Content $log "$(Get-Date -Format o) no Virtual Display Driver"; exit 0 }
+  if (-not $pnp) { Add-Content $log "$(Get-Date -Format o) no Virtual Display Driver"; throw 'no Virtual Display Driver' }
   Disable-PnpDevice -InstanceId $pnp.InstanceId -Confirm:$false
   Enable-PnpDevice -InstanceId $pnp.InstanceId -Confirm:$false
   . C:\argonia\infra\display.ps1 -Cmd modes
   for ($i = 0; $i -lt 40 -and -not (Get-VddDevice); $i++) { Start-Sleep -Milliseconds 300 }
   Start-Sleep 1
   $vdd = Get-VddDevice
-  $r = [Disp]::SoleDisplay($vdd, 1920, 1080, 60)
+  if (-not $vdd) { throw 'the virtual display did not come up' }
+  # the size the unfolded phone is given (2340x2160), chosen as sunshine-prep.ps1 chooses it
+  $want = 2340 / 2160
+  $best = @(Get-Modes $vdd | ? { $_.Hz -ge 59 -and $_.W * $_.H -le 2560 * 1600 * 1.4 }) |
+    Sort-Object { [math]::Round([math]::Abs([math]::Log(($_.W / $_.H) / $want)), 3) }, { [math]::Abs($_.W * $_.H - 2340 * 2160) } |
+    Select -First 1
+  if (-not $best) { throw 'the virtual display offers no size' }
+  if ([math]::Abs([math]::Log(($best.W / $best.H) / $want)) -gt 0.01) { throw "no size of the unfolded screen's shape: the nearest is $($best.W)x$($best.H)" }
+  $own = 'proven before'
+  if (-not (Test-Path 'C:\argonia\state\vdd-proven')) {
+    Set-Shape $vdd $best.W $best.H
+    $own = $null
+    foreach ($line in ([Disp]::ListDevices() -split "`r?`n")) {
+      if ($line -notmatch '^(\S+) \[(.*)\]' -or $Matches[1] -eq $vdd) { continue }
+      $dev = $Matches[1]; $card = $Matches[2]
+      if (-not (Get-Modes $dev | ? { $_.W -eq 1920 -and $_.H -eq 1080 })) { continue }
+      try { Set-Shape $dev 1920 1080; $own = "$dev [$card]"; break } catch { Add-Content $log "$(Get-Date -Format o) $_" }
+    }
+    if (-not $own) { throw "the machine's own output takes no picture beside it" }
+  }
+  Set-Shape $vdd 1920 1080
   # Sunshine captures this display from now on.
-  $conf = 'C:\Program Files\Sunshine\config\sunshine.conf'
   $lines = @(Get-Content $conf -EA SilentlyContinue | ? { $_ -notmatch '^(output_name|address_family|keep_sink_default)\s*=' })
   # keep_sink_default: the virtual audio device stays the default between streams, so a game left running keeps
   # its sound when a new session resumes it (each stream otherwise re-creates the device and the game goes quiet).
   ($lines + "output_name = $vdd" + 'keep_sink_default = enabled') | Set-Content $conf -Encoding ASCII
   Restart-Service SunshineService
-  Add-Content $log "$(Get-Date -Format o) $($seen.Count) sizes loaded; $vdd primary at 1920x1080 ($r); Sunshine output_name = $vdd"
+  Start-Sleep 5
+  if ((Get-Service SunshineService).Status -ne 'Running') { throw 'Sunshine did not start again' }
+  $said = "proven: 2340x2160 gets $($best.W)x$($best.H); $($seen.Count) sizes loaded; own output: $own; $vdd primary at 1920x1080"
 } catch {
-  Add-Content $log "$(Get-Date -Format o) error: $_"
+  $said = "error: $_"
+  try {
+    Get-PnpDevice -Class Display -EA SilentlyContinue | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Disable-PnpDevice -Confirm:$false
+    if (Test-Path $conf) { $lines = @(Get-Content $conf | ? { $_ -notmatch '^output_name\s*=' }); $lines | Set-Content $conf -Encoding ASCII }
+    Start-Sleep 2; & C:\argonia\infra\display.ps1 pin | Out-Null
+    Restart-Service SunshineService
+  } catch { $said += "; going back to the machine's own output: $_" }
 }
+Add-Content $log "$(Get-Date -Format o) $said"
+Set-Content $result $said
 # The NVIDIA pop-up is handled by nv-popup.ps1 (its own logon task).
