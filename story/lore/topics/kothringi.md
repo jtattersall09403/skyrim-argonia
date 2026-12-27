@@ -117,7 +117,13 @@ the rest. Everything in this section is **OURS**, and each line says what it res
 - **Horn-gates**: the gate of a town has a leviathan horn on a stand, dyed silver-blue, blown to welcome guests (rests
   on the Kothringi leviathan horn).
 
-**A people of water.** Shallow boats with paddle and sail, fit for swamp and coast (canon). So:
+**A people of many countries.** Most of them lived inland: round Gideon, in Shadowfen, and at the capitals in the deep
+interior (canon). So the ground decides the building, and only the coast and the big rivers borrow from ships. The forms
+of the hills, the ridge, the clay, the deep swamp and the coast are in the table of how each people builds
+(`newworld/sources/styles/identities.json`, `kothringi`). A place's reasons are drawn from its own trade: carving, mining,
+pottery, hunting, healing, music or arms; sailing only where boats are (owner, #166, 2026-12-27).
+
+**On the coast and the big rivers.** Shallow boats with paddle and sail, fit for swamp and coast (canon). So:
 - **Round quays** of fieldstone stepping down into the water, with boat-houses on posts beside them (the Chime-Keepers'
   towns already have round quays in their style row).
 - **Rope-ways**: bridges of metal-strand rope across rivers and chasms, which do not rot in the marsh as plain rope
@@ -164,8 +170,8 @@ capitals"):
 
 - **The Horn Gate and the causeway**: a broken stone causeway through drowned trees to a gate of carved stone, cut all
   over with the triskelion, with a great silver-blue horn on its stand (the record's approach).
-- **The lower town**: round stone houses with fallen domed roofs along streets that climb; bead-houses and a moonstone
-  yard; boats rotting on a round quay.
+- **The lower town**: round stone houses with fallen domed roofs along streets that climb; bead-houses, a moonstone
+  yard and the chime-makers' casting pits.
 - **The chime-tower forest**: thirty towers on the climb to the square, most fallen, a few still hung with chimes.
 - **The knights' square**: the barracks long hall (the record's) and the drum-hall, its great drum split.
 - **The great ring**: a ring of standing stones the height of a house on the terrace below the royal hall, the

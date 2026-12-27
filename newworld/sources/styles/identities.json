@@ -824,28 +824,30 @@
    "group": "gone",
    "name": "Kothringi",
    "where": "The whole interior, until the Flu of 2E 560",
-   "idea": "They made bells and metal rope, and they built with them: stone drums on the ground, tall pillars, and metal rope from pillar to pillar to carry the roofs and the streets. Those near the coast and the rivers were sailors too.",
-   "built_of": "Grey-white fieldstone, thatch, tin and copper, metal rope, coloured glass bead, moonstone, dyed cloth and matting.",
-   "shape": "Three things together: the round drum, the pillar and the wire. In a ruin the thatch and cloth have gone, and a ring of leaning stone pillars is left with its wires still up.",
+   "idea": "They built to be heard. The lore puts music at the centre of their lives, so a building of theirs is also an instrument: a drum, a chime or a harp. The rest comes from the ground it stands on. They were hill carvers, miners, potters, hunters, healers and knights as well as sailors.",
+   "built_of": "Grey-white fieldstone and thatch everywhere, with what the ground gives: moonstone in the hills, tin and copper by the mines, glazed pot and glass bead on the clay. Metal rope where there is something to hang.",
+   "shape": "Round and gathered close: drums, domes and rings, low to the ground, with thin chime-towers standing up between them. In a ruin the thatch has gone, and rings of stone and bare towers are left.",
    "types": {
-    "House": "a round stone hut with a chimney through a domed thatch. Larger houses are several drums grown together. Glass beads set in the wall let in spots of coloured light",
+    "House": "a round stone hut with a chimney through a domed thatch. Larger houses are several grown together. Glass beads set in the wall let in spots of coloured light",
     "Village": "huts along three curved lanes that meet at a hearth, the shape of the triskelion they cut on the rocks round it",
-    "Town": "the ground decides which of the three leads. Korydon had too little ground, so it hangs from its pillars. Toklea has three channels, so its lanes are water",
-    "Capital": "Orestheia: a hill of drums and domes, with a forest of chime pillars and rope bridges from terrace to terrace. Ayleid halls lie below",
-    "Greathouse or hall": "one great roof with no post under it, hung on wire from a ring of pillars outside. The floor is hollowed logs over a pit, so the whole hall is a drum",
+    "In the hills": "rings of round houses going up to a crown of standing stones, over the quarry that the town lived by. They carved the rock where it stood: half-made statues at Moonstone Hill, a town's dead at the Quarry of Faces",
+    "On the ridge": "houses walled into the gap that a mined seam left, as at Nacydes, or on a ledge with their backs to the cliff, as at Tydeos. Huts dug into a hilltop at Four Smokes. Forges, props and hoists stand in the open",
+    "On the clay and the river plain": "kilns, bead ovens and casting pits set in rings, with a hill of spoilt work beside them, as at Shard Hills. Where a river floods, the whole town is inside the hill, as at the Knocking Gate",
+    "In the deep swamp": "the building hangs or stands clear of the water: Korydon on metal rope between leaning pillars, Toklea in rings that step down into its basin",
+    "On the coast and the big rivers": "round stone quays that go down into the water in steps, boat-houses and long rope-walks. This is the only country where their buildings borrow from ships",
+    "Capital": "Orestheia, deep inland: a hill of domes, each house a step above the last, with chime-towers up three curling streets and the kings' great dome at the top. Older Ayleid halls lie below",
+    "Great hall": "one wide round roof over a floor laid on a hollow, so that the whole hall is a drum",
     "Knights' work": "Eurydike: two ranks of stone blades that lean together, as knights raise their swords over a comrade. A plainer one is a long stone hall with a row of columns",
-    "Port": "round stone quays that go down into the water in steps, and boat-houses on posts",
-    "Watch or bridge": "two drum towers with a wire bridge between them, and a leviathan horn to blow",
-    "Shrine": "a ring open to the sky round a flat stone, hung with chimes for Z'en, Dibella, Mara and Kynareth",
+    "Shrine": "a ring open to the sky round a flat stone, hung with chimes or beads for Z'en, Dibella, Mara and Kynareth",
     "Music hall": "Kyrenos: a harp as large as a street, its strings of metal rope",
-    "Tomb": "a cairn outside, and inside it a beehive chamber whose walls glitter with beads",
-    "Work place": "pits in the ground for casting bells, rings of bead kilns, long rope-walks",
-    "Below ground": "bell-shaped rooms, narrow at the top and wide at the floor, strung along galleries that go round the older Ayleid halls"
+    "Tomb": "a cairn, or cairns in a cavern, set with glass beads. One town may add a ring to the same cairn for a thousand years",
+    "Below ground": "round galleries cut about a shaft and hung with chimes, and galleries that go round older Ayleid halls without breaking them"
    },
-   "colour_and_light": "Pale stone, green copper, coloured points of light. Wire that hums in the wind.",
+   "colour_and_light": "Pale stone, green copper, coloured points of light. The sound of chimes in the wind.",
    "forms": [
     "half-in-water",
     "delve",
+    "cliff",
     "ships"
    ],
    "never": "A square room in a town. A stepped pyramid. Ayleid arches above the ground. Writing on a wall: they left music and the triskelion.",
@@ -856,7 +858,7 @@
     ],
     [
      "story/lore/topics/lost-peoples.md",
-     "they wove metal strands into stronger rope for ships, and built shallow-draft boats with sails that could sail both swamp and sea"
+     "they were peerless crafters: metal strands woven into rope, shallow boats for swamp and coast, glass beads worn as instruments, moonstone statues"
     ],
     [
      "story/lore/topics/lost-peoples.md",
@@ -864,13 +866,16 @@
     ],
     [
      "story/lore/topics/lost-peoples.md",
-     "glass beads, moonstone statues, cairns, and the vast complicated ruins of the capitals"
+     "cairns set with glass beads, knights in Gideon's garrison, and the vast complicated ruins of their capitals in the deep interior"
     ]
    ],
-   "ours": "One step: the metal rope that the lore gives their ships also carried their roofs and streets. The bead windows, the bell-shaped rooms and the three-lane plan are ours, each made from a thing the lore says they made.",
+   "ours": "The lore gives the round thatched houses, the triskelion, the music, the metal rope, the beads, the statues, the cairns and the ruined capitals. Ours is how each kind of country changes the building, that the buildings are instruments, and that metal rope carries a town where there is no ground.",
    "comment": "New. The comment only had the Chime-Keepers living in the ruins.",
    "places": [
     "orestheia",
+    "kothringi-ruin-m14-m71",
+    "kothringi-ruin-m21-m84",
+    "kothringi-ruin-m23-m76",
     "kothringi-ruin-m12-m93",
     "kothringi-ruin-m25-m80",
     "kothringi-ruin-m17-m86"

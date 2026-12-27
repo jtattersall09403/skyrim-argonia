@@ -1162,27 +1162,27 @@
   {
    "id": "orestheia",
    "who": "kothringi",
-   "degree": "new form",
-   "what": "Kothringi capital of tall pillars and domes",
-   "lore": "The lore speaks of the vast, complicated ruins of the Kothringi capitals, and of their metal rope.",
-   "here": "Orestheia is the one that was never robbed, so its pillars are still up and its wires still run from roof to roof.",
+   "degree": "reworked",
+   "what": "hill city built as one great instrument",
+   "lore": "Music was the centre of Kothringi life, and the lore speaks of the vast, complicated ruins of their capitals, deep inland.",
+   "here": "At Orestheia they made a whole city to be played, with chime-towers up its three streets and a royal hall that sounds like a drum.",
    "cite": "story/lore/topics/lost-peoples.md",
-   "do": "Climb a dead city by its curling streets, or cross it above the roofs on a bridge of wire.",
-   "summary": "Orestheia was the seat of the Kothringi kings and of the knights who served them. It is a hill of round stone houses with a forest of tall stone pillars standing up through it. Metal rope runs from pillar to pillar, and streets once hung there. The knights died of the Flu and still walk below.",
-   "look": "From a distance the pillars stand over the drowned trees like a second forest with no leaves. Closer, it is a hill. A broken causeway leads to a gate cut with the three-legged triskelion. Behind it three streets curl up the hill, one for each leg, between drum houses with fallen domes. Coloured glass is set in the walls. Overhead are the wires, the chimes and the last hung bridges. At the top a ring of twelve pillars holds up the rim of a great broken roof.",
+   "do": "Climb a dead city street by street while its towers ring in the wind, up to the broken dome at the top.",
+   "summary": "Orestheia was the seat of the Kothringi kings and of the knights who served them. It is a round hill of domed stone houses, each a step above the last, with one enormous broken dome at the top. Chime-towers line the three streets that climb it. The wind still plays them, and the dead knights walk to the sound.",
+   "look": "From a distance it is a hill of domes rising to one vast broken dome. Bare stone towers stand up between the roofs with iron arms held out, and hundreds of green chimes hang from them. A broken causeway leads to a gate cut all over with the triskelion, the Kothringi sign with three curved legs. A silver-blue horn as long as a man lies beside it on a stone stand. Behind the gate three streets curl up the hill, one for each leg, past round houses with fallen roofs, bead-makers' kilns and a yard of pale statues. Coloured glass is set in the walls. The towers by the gate have the deepest voices and those above have higher ones, so the tune climbs with the walker. The streets meet at the knights' square and their long barracks. Above it a ring of standing stones goes round the royal hall. The floor inside is laid over a hollow, and a footstep on it sounds like a drum.",
    "under": "Below the royal hall the stone turns white, and the rooms turn square and arched. The Kothringi built their galleries round these Ayleid halls and strung them with chimes. Lower still an undercroft is half full of water. The kings' vault is at the bottom. From it a door opens, one way, to the lower town.",
    "people": "None living but five of the Unbound, camped before the great door. The dead are many. The city prayed to Z'en, Dibella, Mara and Kynareth. Each god has a chime at that door.",
    "economy": "Nothing comes out. The Root-Folk do not go in.",
-   "present": "The great door has no lock. It opens to four chimes struck in the order of a hymn, and the Unbound do not know the hymn. One wrong try has cost them two people. One of the hung bridges has begun to sway on still days. A knight's journal lies in one of the round houses.",
-   "history": "The Kothringi raised it on an Ayleid town. Each new knight put up a pillar with a chime on it. When the Flu came, the knights shut a seal-stone of the last Argonian king behind the door of chimes and died in the streets.",
+   "present": "The great door has no lock. It opens to four chimes struck in the order of a hymn, and the Unbound do not know the hymn. One wrong try has cost them two people. One of the towers has begun to ring on still days. A knight's journal lies in one of the round houses.",
+   "history": "The Kothringi raised it on an Ayleid town. They set each house a step above the last, so that every roof was in the king's sight. Each new knight hung a chime on the towers. When the Flu came, the knights shut a seal-stone of the last Argonian king behind the door of chimes and died in the streets.",
    "dangers": "Dead knights in every street. A wrong chime wakes more. Slaughterfish in the undercroft and a wraith in the vault.",
    "made": {
     "family": "Kothringi ruin",
-    "shape": "mast-group",
-    "crown": "a forest of tall stone pillars with wire between, over a broken dome",
-    "outline": "M0,150,13;d-60,9,6,1;d-47,10,7,4;d-33,11,7,8;d33,11,7,8;d47,10,7,4;d60,9,6,1;b0,40,7,11;d0,28,12,17;-c5,8,8,22;q-54,1.6,23,2;q-44,1.6,27,4;q-36,1.6,20,7;q-26,1.6,32,9;q-17,1.8,34,11;q17,1.8,34,11;q26,1.6,29,9;q36,1.6,31,7;q45,1.6,21,4;q55,1.6,25,2;b-21,10,.8,37;b21,10,.8,34;b-49,11,.8,22;b41,10,.8,24",
-    "materials": "Grey-white fieldstone, metal rope, green copper, coloured bead. White Ayleid stone below.",
-    "interiors": "Seven: three or four drum houses, the barracks, the royal hall and the halls and vault below it.",
+    "shape": "dome-group",
+    "crown": "one vast broken dome over streets of smaller ones, with chime-towers between",
+    "outline": "M0,150,13;d-62,12,8,1;d-50,13,8,3;d-38,13,8,6;d-26,13,8,9;d26,13,8,9;d38,13,8,6;d50,13,8,3;d62,12,8,1;b0,46,6,12;d0,38,21,18;-c9,12,16,28;q-56,2.6,17,2;b-56,7,.9,18;b-58.8,1.3,3.2,14.8;b-57.2,1.3,2,16;b-54.8,1.3,2.6,15.4;b-53.2,1.3,3.8,14.2;q-44,2.6,20,5;b-44,7,.9,24;b-46.8,1.3,3.2,20.8;b-45.2,1.3,2,22;b-42.8,1.3,2.6,21.4;b-41.2,1.3,3.8,20.2;q-31,2.6,20,8;b-31,7,.9,27;b-33.8,1.3,3.2,23.8;b-32.2,1.3,2,25;b-29.8,1.3,2.6,24.4;b-28.2,1.3,3.8,23.2;q33,2.6,16,8;b33,7,.9,23;b30.2,1.3,3.2,19.8;b31.8,1.3,2,21;b34.2,1.3,2.6,20.4;b35.8,1.3,3.8,19.2;q45,2.6,19,5;b45,7,.9,23;b42.2,1.3,3.2,19.8;b43.8,1.3,2,21;b46.2,1.3,2.6,20.4;b47.8,1.3,3.8,19.2;q57,2.6,15,2;b57,7,.9,16;b54.2,1.3,3.2,12.8;b55.8,1.3,2,14;b58.2,1.3,2.6,13.4;b59.8,1.3,3.8,12.2",
+    "materials": "Grey-white fieldstone, iron, tin and copper, moonstone, coloured bead. White Ayleid stone below.",
+    "interiors": "Seven: three or four round houses, the barracks, the royal hall and the halls and vault below it.",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -1195,10 +1195,11 @@
      }
     ],
     "pieces": [
-     "stone pillar, whole, broken and fallen",
-     "wire bridge, sound and hanging",
-     "drum house with bead windows",
-     "royal roof on a ring of twelve pillars",
+     "chime-tower with iron arms, whole, broken and fallen",
+     "round house with bead windows, domed and fallen in",
+     "the royal hall's great broken dome",
+     "knights' long barracks",
+     "ring of standing stones",
      "curling street with a triskelion at its head",
      "chime gallery round an Ayleid hall"
     ]
@@ -1224,7 +1225,7 @@
    ],
    "ground": "The rise is shaped into a round hill 13 metres high. The causeway stays.",
    "downstream": [
-    "mn15's place descriptions can use the pillars. No stage changes"
+    "mn15's place descriptions can use the chime-towers. No stage changes"
    ],
    "group": "quest"
   },
