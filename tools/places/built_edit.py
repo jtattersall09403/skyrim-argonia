@@ -36,6 +36,22 @@ def _link_but(src: Path, dst: Path, own: set[str]) -> None:
             (dst / e.name).symlink_to(e)
 
 
+def without_the_new(db: Path, lines: dict[str, str], pid: str) -> dict[str, list[str]]:
+    """{table: its rows} of each table that tells of somebody the place did not have yet (a note, a tie, a sheet), without those rows: `lines` are the
+    place's rows of the tables as they were, and a row about a person who is in no table is a broken database."""
+    if "person.jsonl" not in lines:
+        return {}
+    word = re.compile(rf'"{re.escape(pid)}[".]')
+    then, now_ = ({json.loads(ln)["id"] for ln in text.splitlines() if word.search(ln)} for text in (lines["person.jsonl"], (db / "person.jsonl").read_text(encoding="utf-8")))
+    out = {}
+    for f in db.glob("*.jsonl") if now_ - then else ():
+        rows = f.read_text(encoding="utf-8").splitlines() if f.name not in lines else []
+        rest = [ln for ln in rows if not any(f'"{i}"' in ln for i in now_ - then)]
+        if len(rest) < len(rows):
+            out[f.name] = rest
+    return out
+
+
 def tree_as_it_was(pid: str, rec: dict, places: Path, at: Path) -> Path:
     """A copy of this tree at `at` that holds the place's files as they were when they were built, everything else as it is:
     its tools are this tree's own files (hard links), the rest is linked."""
@@ -80,7 +96,10 @@ def tree_as_it_was(pid: str, rec: dict, places: Path, at: Path) -> Path:
         if (story / "data/db").is_dir():
             if not same:
                 lines = {k.removeprefix("db/"): T.get(d).decode() for k, d in rec["beside"].items() if k.startswith("db/")}
-            _link_but(story / "data/db", at / "newworld/story/data/db", set(lines))
+            fewer = without_the_new(story / "data/db", lines, pid)
+            _link_but(story / "data/db", at / "newworld/story/data/db", {*lines, *fewer})
+            for name, rest in fewer.items():
+                (at / "newworld/story/data/db" / name).write_text("\n".join(rest) + "\n", encoding="utf-8")
         word = re.compile(rf'"{re.escape(pid)}[".]')
         for name, mine in lines.items():
             others = [ln for ln in (story / "data/db" / name).read_text(encoding="utf-8").splitlines() if not word.search(ln)]

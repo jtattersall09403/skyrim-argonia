@@ -78,7 +78,7 @@ def test_lock_doors_owns_locks_and_keys_and_keeps_a_hands_lock(monkeypatch):
     assert inn["owner"] == "Hand.esp:000001" and inn["public"] is True and "lock" not in refs[2]
     # the Lock List: the household's actor bases on the home, its way-in door owned by the household (Skyrim.esm's
     # RiverwoodAlvorsHouseLockList); a public room has none, nor a room with no owner
-    assert house["lock_list"] == {"fk": _ids("flst:lock:HouseA"), "edid": "ANP_p_LockList001",
+    assert house["lock_list"] == {"fk": _ids("flst:lock:HouseA"), "edid": "ANP_p_LockList_HouseA",
                                   "members": [_ids("p.a"), _ids("p.b")]}
     assert refs[0]["owner"] == house["owner"] and refs[0]["persistent"] is True
     assert "lock_list" not in inn and "owner" not in refs[2]

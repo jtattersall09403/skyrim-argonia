@@ -263,7 +263,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                 r["owner"] = owner(row.owner_person_id, row.owner_household_id, row.owner_faction, where)
             if isinstance(r.get("note"), dict):   # a paper of ours in it, its words on the place's row: {name, text}
                 nfk = ids(f"book:note:{r['space']}:{sref}")
-                out.setdefault("notes", []).append({"fk": nfk, "edid": f"ANP_{pid}_Note{len(out.get('notes', [])) + 1:03d}",
+                out.setdefault("notes", []).append({"fk": nfk, "edid": f"ANP_{pid}_Note_{nfk[-6:]}",
                                                     "from": NOTE_TEMPLATE, "name": r["note"]["name"], "text": r["note"]["text"]})
                 items.append({"item": nfk, "count": 1})
             fk = ids(f"cont:stock:{r['space']}:{sref}")
@@ -294,7 +294,7 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
         elif isinstance(r.get("note"), dict) and sig == "BOOK":
             # a sheet of ours lying in sight: the ref stands on the plain sheet and is given a copy with our words
             nfk = ids(f"book:note:{r['space']}:{sref}")
-            out.setdefault("notes", []).append({"fk": nfk, "edid": f"ANP_{pid}_Note{len(out.get('notes', [])) + 1:03d}",
+            out.setdefault("notes", []).append({"fk": nfk, "edid": f"ANP_{pid}_Note_{nfk[-6:]}",
                                                 "from": NOTE_TEMPLATE, "name": r["note"]["name"], "text": r["note"]["text"]})
             r["base"], r["stock_base_from"] = nfk, base
             out["kept_loose"].append(sref)
@@ -545,8 +545,7 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
         # unlocks the owned doors, and they relock when the last one on the list leaves or sleeps. A public room has none.
         I.pop("lock_list", None)
         if room["kind"] != "public" and holders and I.get("owner"):
-            n = sum(1 for J in S.get("interiors") or [] if J.get("lock_list")) + 1
-            I["lock_list"] = {"fk": ids(f"flst:lock:{I['space']}"), "edid": f"ANP_{pid}_LockList{n:03d}",
+            I["lock_list"] = {"fk": ids(f"flst:lock:{I['space']}"), "edid": f"ANP_{pid}_LockList_{I['space']}",
                               "members": [npc_of[h]["fk"] for h in holders]}
             for d in doors.way_in(S["refs"], I["space"], I.get("parent") or "exterior"):
                 if not d.get("owner"):

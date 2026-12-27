@@ -285,3 +285,13 @@ def test_the_first_mesh_of_a_place_counts_only_the_plants_a_neighbour_cleared_ne
     monkeypatch.setattr(B, "exterior_navmesh", made)
     B.outdoor_navmesh("town", tmp_path / "town", {"walk": [], "people": []}, {"refs": []}, [{"pos": [1, 1, 1], "cell": [0, 0]}], {}, {(0, 0)}, tmp_path, [], {})
     assert seen["cleared"] == [[1, 1, 1], [5000, 0, 0]]
+
+
+def test_somebody_added_since_is_in_no_table_of_the_place_as_it_was(tmp_path):
+    """Thorn: a new carter's backstory and tie stood in the tables with no row of his own, and his edit could not be made."""
+    old, new = '{"id": "town.a", "place_id": "town"}', '{"id": "town.b", "place_id": "town"}'
+    (tmp_path / "person.jsonl").write_text(f"{old}\n{new}\n")
+    (tmp_path / "person_note.jsonl").write_text('{"person_id": "town.a"}\n{"person_id": "town.b"}\n')
+    (tmp_path / "place.jsonl").write_text('{"id": "town"}\n')
+    assert E.without_the_new(tmp_path, {"person.jsonl": old}, "town") == {"person_note.jsonl": ['{"person_id": "town.a"}']}
+    assert E.without_the_new(tmp_path, {"person.jsonl": f"{old}\n{new}"}, "town") == {} == E.without_the_new(tmp_path, {}, "town")
