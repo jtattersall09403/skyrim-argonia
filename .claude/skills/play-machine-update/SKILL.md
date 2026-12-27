@@ -20,4 +20,8 @@ outside the game has run. After it: the walk, where the owner has asked for one 
    with `--dry-run`. Each line "before anything is built" (the plans, the form ids, the mods against the free disk, the machine) must say
    `ok`, and what a line reports is put right before the update starts. The people it prints as unbaked have no face of their own until the
    faces are baked after the walk, so their faces are no fault of the walk.
-5. **The machine is off** before and after; nothing starts it for part of a batch.
+5. **The owner's running save goes on**, with no new game. The update sends the script values of the very plugins it sends, and after each load
+   `skse/ArgoniaCatchUp` gives them to his save (`docs/design/save-carry.md`). Read the update's lines "His playthrough": how many old values
+   the load sets, and any record his save holds that is made no more. A person of ours a fault left in the wrong place gets a row in
+   `newworld/sources/save_moves.json` with the fix, before the update.
+6. **The machine is off** before and after; nothing starts it for part of a batch.

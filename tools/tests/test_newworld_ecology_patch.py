@@ -297,6 +297,12 @@ def test_an_edit_of_single_things_lays_no_cell_again(tmp_path, monkeypatch):
     monkeypatch.setattr(edited, "cells", lambda ring=0: frozenset({(0, 0)}))
     assert EP.over_standing([old, new]) == [new]
     assert EP.over_standing([old, new, dict(old, mode="spacing")]) is None
+    # a row the world holds is known again when the patch has filled its cells in
+    from tools.newworld.world import relief_read
+    monkeypatch.setattr(relief_read, "cells", lambda _p: [(3, 4)])
+    relief = {"op": "replace", "cells": "relief", "why": "w", "by": "b"}
+    (tmp_path / edited.LAID_CREATURES).write_text("".join(json.dumps(r) + "\n" for r in (old, relief)))
+    assert EP.over_standing([old, EP.filled(relief), new]) == [new]
 
 
 def test_a_remove_row_takes_a_critter_spawner_with_its_landing_markers_and_an_idle_row_is_named(tmp_path, monkeypatch):

@@ -14,7 +14,7 @@ def ws(s: str) -> bytes:
 
 def make_save(path, plugins, fids, refs):
     """A save as the reader measures them: header, a 1x1 screenshot, an uncompressed body with the plugins, the
-    location table, the form id array and change forms of `refs` (RefIDs, type 0 = an index into `fids`)."""
+    location table, the form id array and change forms of `refs` (RefIDs, type 0 = a place in `fids`, the first 1)."""
     head = struct.pack("<II", 12, 7) + ws("Seeks-Far") + struct.pack("<I", 5) + ws("Argonia") + ws("002.37.27") \
         + ws("ArgonianRace") + struct.pack("<Hff", 0, 1.0, 2.0) + b"\0" * 8 + struct.pack("<II", 1, 1) \
         + struct.pack("<H", 0)
@@ -37,7 +37,7 @@ def make_save(path, plugins, fids, refs):
 
 def test_save_header_and_changed_forms(tmp_path):
     f = tmp_path / "Save1_x_20261213164328_5_1.ess"
-    make_save(f, ["Skyrim.esm", "ArgoniaQuests.esp"], [0x018001A1, 0x00012EB7], [0, 1, 0x400005])
+    make_save(f, ["Skyrim.esm", "ArgoniaQuests.esp"], [0x018001A1, 0x00012EB7], [1, 2, 0x400005])
     h = ess.read(f)
     assert (h["name"], h["level"], h["race"], h["plugins"]) == ("Seeks-Far", 5, "ArgonianRace", ["Skyrim.esm", "ArgoniaQuests.esp"])
     held = ess.changed_forms(f)
@@ -85,7 +85,7 @@ def test_update_check_copies_never_writes_and_lists_gone(tmp_path):
     saves.mkdir()
     seal.mkdir()
     name = "Autosave1_00_20261213164328_5_1"
-    make_save(saves / f"{name}.ess", ["Skyrim.esm", "ArgoniaQuests.esp"], [0x018001A1, 0x01000800], [0, 1])
+    make_save(saves / f"{name}.ess", ["Skyrim.esm", "ArgoniaQuests.esp"], [0x018001A1, 0x01000800], [1, 2])
     (saves / f"{name}.skse").write_bytes(b"co")
     before = {p.name: p.read_bytes() for p in saves.iterdir()}
     make_esp(seal / "ArgoniaQuests.esp", [rec(b"QUST", 0x01000800, "Q1")])

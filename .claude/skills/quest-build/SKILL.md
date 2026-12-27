@@ -165,8 +165,10 @@ presses Done by its key and reads the plugin's log (the box closed, the menu hid
 open, the hour moving). Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
-non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save runs its old
-code and property values. A changed script drops out of the proven set the shapes of every station whose built records
+non-empty `.pex`. A running save holds every variable and property of a script it has met, a quest not yet started
+among them, so a property says only what the plugin says: what a script changes in play is a variable, a global or a
+stage, never a property of its own, and `skse/ArgoniaCatchUp` sets the properties to the plugin's after each load
+(`docs/design/save-carry.md`; `tools/tests/test_savecarry_catchup.py`). A changed script drops out of the proven set the shapes of every station whose built records
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
 new game files, and the stations it lists are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and the quest that uses it is walked in the game.

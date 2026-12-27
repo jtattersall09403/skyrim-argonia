@@ -23,6 +23,7 @@
 #   C:\argonia\ours\newworld\ArgoniaNWPlaces.esp   stack.ps1's NewWorld ours plugins (after ArgoniaNewWorld.esm)
 #   C:\argonia\ours\newworld\ArgoniaScenes.esp     after the places plugin: their town and arrival scenes (plugin.sh scenes)
 #   C:\argonia\ours\newworld\SEQ\ArgoniaNWPlaces.seq  copied into Data\SEQ in the NewWorld profile only
+#   C:\argonia\ours\newworld\ArgoniaCatchUp.txt  the plugins' script values, copied into Data\SKSE\Plugins (skse/ArgoniaCatchUp)
 #   C:\argonia\ours\scripts\TIF_ARG_*.pex  copied into Data\Scripts (deploy.sh sends all of out/gpu/papyrus too)
 set -euo pipefail
 # the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py); the shared test while cards
@@ -685,7 +686,16 @@ put_plugins() {
   { [ ! -f "$quests" ] || "$run" put "$quests" C:/argonia/ours/newworld/ArgoniaQuests.esp; } &&
   "$run" put "$scenes_seq" C:/argonia/ours/newworld/SEQ/ &&
   { [ ! -f "$quests_seq" ] || "$run" put "$quests_seq" C:/argonia/ours/newworld/SEQ/; } &&
-  "$run" put "${pex[@]}" C:/argonia/ours/scripts/
+  "$run" put "${pex[@]}" C:/argonia/ours/scripts/ &&
+  put_catchup
+}
+# what a load of a running save is brought up to: every script value of the very plugins sent (skse/ArgoniaCatchUp)
+put_catchup() {
+  local f; f=$(mktemp -d)/ArgoniaCatchUp.txt
+  if python3 -m tools.savecarry.catchup --files "$seal" "$esm" --out "$f"; then "$run" put "$f" C:/argonia/ours/newworld/ArgoniaCatchUp.txt
+  else echo "LOUD: the plugins' script values could not be written: a running save keeps the old ones" >&2
+    "$run" ps 'Remove-Item C:\argonia\ours\newworld\ArgoniaCatchUp.txt -Force -EA SilentlyContinue'; fi
+  local rc=$?; rm -rf "$(dirname "$f")"; return $rc
 }
 lay_step plugins "$lay_key" put_plugins
 # each made folder is sent by what changed since its last send (deploy_keys.sh sync_dir): an unchanged file keeps its

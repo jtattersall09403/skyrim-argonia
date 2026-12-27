@@ -9,7 +9,8 @@ about to go onto the play machine do to it.
    ArgoniaWalk) are never his. The pool and his folder are only read.
 2. Check: every record of ours the save has changed (tools/savecarry/ess.py changed_forms) against the plugins of
    the game files in DIR (tools/savecarry/espids.py): each one his save holds that the new files no longer make is
-   listed, plugin and id. Exit 0 whatever it finds: no tool refuses an update; the update says it loudly.
+   listed, plugin and id; and each script value of ours it holds that the new files changed is counted: a load brings
+   those up to date (skse/ArgoniaCatchUp). Exit 0 whatever it finds: no tool refuses an update; the update says it loudly.
 Writes ~/.argonia/carry/latest.json (the save, its header, the plugins checked and what is gone) for the walk.
 """
 from __future__ import annotations
@@ -18,11 +19,12 @@ import argparse
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
 
-from tools.savecarry import ess, espids
+from tools.savecarry import catchup, ess, espids, papyrus
 
 POOL = "s3://argonia-saves-050977237313/pool/"
 REGION = "eu-west-2"
@@ -59,6 +61,15 @@ def copy(src: str | None, to: Path) -> Path | None:
     return to / name
 
 
+def world(seal: Path) -> list[Path]:
+    """The world file of these game files, which goes to the machine by itself: the manifest says where it stands."""
+    try:
+        f = Path(json.loads((seal / "manifest.json").read_text())["outside"]["world"]["path"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return [f] if f.is_file() else []
+
+
 def check(save: Path, seal: Path) -> dict:
     held = ess.changed_forms(save)
     out = {"save": save.name, "header": {k: v for k, v in ess.read(save, plugins=False).items()}, "plugins": {}}
@@ -70,6 +81,11 @@ def check(save: Path, seal: Path) -> dict:
             continue
         gone = espids.held_gone(h, espids.records(f))
         out["plugins"][pl] = {"held": len(h), "checked": True, "gone": [f"{i:06X}" for i in gone]}
+    try:
+        out["old_values"] = [f"{f[0]}|{f[1]:06X}|{al} {s} {p}"
+                             for f, al, s, p, _h, _n in catchup.stale(papyrus.Save(save), catchup.plugins([seal, *world(seal)]))]
+    except (ValueError, KeyError, IndexError, struct.error) as e:
+        out["old_values_unread"] = f"{type(e).__name__}: {e}"
     return out
 
 
@@ -96,10 +112,15 @@ def main(argv: list[str] | None = None) -> int:
     held = sum(r["held"] for r in rep["plugins"].values())
     if gone:
         print(f"His playthrough: LOUD: of the {held} records of ours his save has changed, these are no longer made: "
-              + "; ".join(f"{p} {', '.join(ids)}" for p, ids in gone.items())
-              + " (docs/design/save-carry.md, trial 2 measures what a load does with them).")
+              + "; ".join(f"{p} {len(ids)} ({', '.join(ids[:6])}{' ...' if len(ids) > 6 else ''})" for p, ids in gone.items())
+              + " (all in latest.json; docs/design/save-carry.md, trial 2 measures what a load does with them).")
     else:
         print(f"His playthrough: every one of the {held} records of ours his save has changed is still made.")
+    if "old_values_unread" in rep:
+        print(f"His playthrough: LOUD: the script values his save holds could not be read ({rep['old_values_unread']}).")
+    else:
+        print(f"His playthrough: {len(rep['old_values'])} script values of ours in his save are older than the game files; "
+              "ArgoniaCatchUp sets them after the load.")
     return 0
 
 

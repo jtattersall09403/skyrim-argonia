@@ -76,6 +76,16 @@ BODY = 100.0      # a creature this far under the ground at its x, y is inside i
 OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken", "foes", "relook")
 
 
+def filled(r: dict) -> dict | None:
+    """A row as the patch reads it: "relief" for its cells is the relief layer's changed cells while it is on
+    (relief_read.cells); None when it has none."""
+    if r.get("cells") == "relief":
+        from tools.newworld.world import relief_read
+        r = {**r, "cells": [list(c) for c in relief_read.cells(PLUGIN.parent)]}
+        return r if r["cells"] else None
+    return r
+
+
 def rows(path: Path | None = None) -> list[dict]:
     p = Path(path or PATCHES)
     if not p.exists():
@@ -84,12 +94,8 @@ def rows(path: Path | None = None) -> list[dict]:
     for n, ln in enumerate(p.read_text().splitlines(), 1):
         if not ln.strip():
             continue
-        r = json.loads(ln)
-        if r.get("cells") == "relief":     # the relief layer's changed cells while it is on (relief_read.cells)
-            from tools.newworld.world import relief_read
-            r["cells"] = [list(c) for c in relief_read.cells(PLUGIN.parent)]
-            if not r["cells"]:
-                continue
+        if not (r := filled(json.loads(ln))):
+            continue
         if r.get("op") not in OPS or not r.get("why") or not r.get("by"):
             raise SystemExit(f"{p.name} row {n}: a patch names its op ({', '.join(OPS)}), why and by whom")
         if r["op"] == "swap" and not (r.get("from") and r.get("to")):
@@ -882,7 +888,7 @@ def over_standing(pats: list[dict]) -> list[dict] | None:
     if edited.cells() is None:
         return None
     f = PLUGIN.parent / edited.LAID_CREATURES
-    laid = {json.dumps(json.loads(x), sort_keys=True) for x in f.read_text().splitlines() if x.strip()} if f.exists() else set()
+    laid = {json.dumps(filled(json.loads(x)), sort_keys=True) for x in f.read_text().splitlines() if x.strip()} if f.exists() else set()
     new = [r for r in pats if json.dumps(r, sort_keys=True) not in laid]
     return new if new and all(r["op"] in ("swap", "remove") for r in new) else None
 

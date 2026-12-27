@@ -85,7 +85,7 @@ function Set-Progress($Phase, $Done, $Total, [switch]$Force) {
 function Get-LayKey {
   $p = [Collections.Generic.List[string]]::new()
   $p.Add("$World|hand=$([bool]$Hand)|proof=$([bool]$Proof)")
-  $files = @("$Profile\modlist.txt", "$Profile\plugins.txt", $Installed, "$Root\infra\vanilla-data-files.txt", "$Root\ours\Argonia.ini", "$Root\controls\controlmap.txt") +
+  $files = @("$Profile\modlist.txt", "$Profile\plugins.txt", $Installed, "$Root\infra\vanilla-data-files.txt", "$Root\ours\Argonia.ini", "$Root\ours\newworld\ArgoniaCatchUp.txt", "$Root\controls\controlmap.txt") +
     @($OursPlugins | % { $_.src }) + @(Get-ChildItem "$Root\ours\SEQ\*.seq", "$Root\ours\newworld\SEQ\*.seq", "$Root\ours\scripts\*.pex" -EA SilentlyContinue | % FullName)
   foreach ($d in @($Derived | % { Get-ChildItem $_ -Directory -EA SilentlyContinue })) { $files += @(Get-ChildItem $d.FullName -Force -File -EA SilentlyContinue | ? { $_.Name -in '.sent', '.stamp' } | % FullName) }
   foreach ($f in $files) { $i = Get-Item -LiteralPath $f -EA SilentlyContinue; $p.Add($(if ($i) { "$f|$($i.Length)|$($i.LastWriteTimeUtc.Ticks)" } else { "$f|none" })) }
@@ -316,6 +316,10 @@ switch ($Cmd) {
     $seq = @(Get-ChildItem "$Root\ours\SEQ\*.seq" -EA SilentlyContinue)   # its SEQ (Seq.cs): start-game quests a new game starts first
     if ($World -eq 'NewWorld') { $seq += @(Get-ChildItem "$Root\ours\newworld\SEQ\*.seq" -EA SilentlyContinue) }  # the place layer's
     if ($seq) { New-Item -ItemType Directory -Force "$Data\SEQ" | Out-Null; $seq | Copy-Item -Destination "$Data\SEQ" -Force }
+    # every script value of our plugins, which ArgoniaCatchUp gives a running save after its load (skse/ArgoniaCatchUp)
+    if ($World -eq 'NewWorld' -and (Test-Path "$Root\ours\newworld\ArgoniaCatchUp.txt")) {
+      New-Item -ItemType Directory -Force "$Data\SKSE\Plugins" | Out-Null
+      Copy-Item "$Root\ours\newworld\ArgoniaCatchUp.txt" "$Data\SKSE\Plugins\ArgoniaCatchUp.txt" -Force }
     $pex = @(Get-ChildItem "$Root\ours\scripts\*.pex" -EA SilentlyContinue)
     # the block proof walks the generic scripts of the tree it was built from (proof_plugin.sh), laid with the derived
     # folders above (hard links): the deployed copies of those are left out, a copy over a link writes into its source

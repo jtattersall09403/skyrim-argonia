@@ -135,7 +135,7 @@ def changed_forms(path: Path) -> dict[str, set[int]]:
         o += 2 * struct.calcsize(sz) + l1
         v = ref[0] << 16 | ref[1] << 8 | ref[2]
         kind, idx = v >> 22, v & 0x3FFFFF
-        fid = fa[idx] if kind == 0 else idx if kind == 1 else 0xFF000000 | idx
+        fid = (fa[idx - 1] if idx else 0) if kind == 0 else idx if kind == 1 else 0xFF000000 | idx
         top = fid >> 24
         if top < len(names):
             out.setdefault(names[top], set()).add(fid & 0xFFFFFF)
