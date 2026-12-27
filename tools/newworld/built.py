@@ -27,12 +27,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from tools.newworld.edited import LAID_CREATURES
+
 REPO = Path(__file__).resolve().parents[2]
 PIN = "newworld/sources/built_world.json"
 RECORDS = "built"                           # under out/newworld/
 BUCKET = "s3://argonia-private-050977237313/nw/built"
 LAID_EDITS = "built/edit_rows.jsonl"         # the rows of placed_edits.jsonl the world holds
-LAID_CREATURES = "built/ecology_rows.jsonl"  # the rows of ecology_patches.jsonl the world holds
 UNITS = 4096.0
 LAND_CELL, TEX_CELL = 4360, 4 * 1452        # bytes of a cell in a row of the ground, of the paint
 # reports a check writes, and records of what a tool read: no part of what is built

@@ -419,7 +419,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   tools.newworld.ecology.patch lane` prints all PASS: the ecology-patch stage and every check it runs (the patch,
   the placer's, the harvest's, the roster's) over the lane's rows into a scratch plugin folder. A trial that counts
   what was laid is no proof: the 2026-12-10 thickening went red in the stage on bands, caps and the roster after
-  its counts were right.
+  its counts were right. New `swap` and `remove` rows of single things are proved over what stands by `patch lane --over`.
+- A foe is no longer than its danger band holds (5.0 m in D1, 8.3 m in D2, by its own mesh). A record bound to a kind is measured first:
+  `~/.argonia/venv/bin/python -m tools.newworld.ecology.bodies --write`, then `pytest tools/tests/test_newworld_ecology_bodies.py`.
 
 - A creature kind's shown name (`shown_name` in `bindings.json`) reaches the game as overrides in the places plugin.
   The face bake's copy of that plugin keeps only people (race with the FaceGen Head flag); while anyone is still to be

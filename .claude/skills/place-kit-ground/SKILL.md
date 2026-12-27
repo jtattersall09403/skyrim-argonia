@@ -25,7 +25,7 @@ run a step only where its check, without `--write`, finds something at that piec
 | 5 | Every shore is a bank | `kit_banks --shore --write`, `kit_banks --write`, then its check | Banks |
 | 6 | The paint, bare under paving | `paint_rows`, `draft bare`, `ground-paint` | The paint |
 | 7 | The kit's road meets the world's | rows, `ends.jsonl` | The road to the world's |
-| 8 | The ground held; wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | the `terrain_held.json` row, `patch lane --removes`, `kit_plants --ground`, `openpad` | The wilds round it |
+| 8 | The ground held; wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | the `terrain_held.json` row, `patch lane --over`, `kit_plants --ground`, `openpad` | The wilds round it |
 | 9 | The place's edit, which makes the ground and the walking mesh of the cells that changed | `place-change`, Making the change into what is built | |
 
 Steps 1 to 5 come before the walking mesh. After a change of the ground later than step 8, the plants that stood on that ground are looked at (step 8).

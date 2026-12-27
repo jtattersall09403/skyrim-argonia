@@ -479,6 +479,9 @@ its town-to-town lines a median 140 m between encounters, the longest 515 m. Bre
 enemies a km2 (some 4,850 enemies over 62 to 84 km2; derived from players' counts, no designer figure published); its
 designers' "smallest triangles serve the tempo" (CEDEC 2017) gives no distance.
 
+A foe's body is held to its band as well as its level: none is longer than 5.0 m in D1 or 8.3 m in D2, the lengths of Skyrim's
+first giant spider and of its mammoth (`tools/newworld/ecology/bodies.py`; the skill world-creatures, "How big a foe may be").
+
 The targets, by band (D0 is inside a town and stays empty; D1 is the safest open band, with half D3's groups):
 
 | band | road and path: median, longest | open land: groups a km2 |

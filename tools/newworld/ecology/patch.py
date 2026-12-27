@@ -878,10 +878,10 @@ def adopt(log=print) -> None:
 def over_standing(pats: list[dict]) -> list[dict] | None:
     """In an edit: the rows no edit has laid yet, when each is a swap or a remove. Such a row names its own things, so it
     is laid over what stands and nothing is shared out again. None outside an edit, or where a new row is of another op."""
-    from tools.newworld import built, edited
+    from tools.newworld import edited
     if edited.cells() is None:
         return None
-    f = PLUGIN.parent / built.LAID_CREATURES
+    f = PLUGIN.parent / edited.LAID_CREATURES
     laid = {json.dumps(json.loads(x), sort_keys=True) for x in f.read_text().splitlines() if x.strip()} if f.exists() else set()
     new = [r for r in pats if json.dumps(r, sort_keys=True) not in laid]
     return new if new and all(r["op"] in ("swap", "remove") for r in new) else None

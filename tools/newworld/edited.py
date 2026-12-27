@@ -6,6 +6,8 @@ import functools
 import json
 import os
 
+LAID_CREATURES = "built/ecology_rows.jsonl"  # the rows of ecology_patches.jsonl the world holds
+
 
 @functools.lru_cache(maxsize=4)
 def _read(path: str) -> dict:

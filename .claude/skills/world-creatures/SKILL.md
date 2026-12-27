@@ -13,8 +13,10 @@ The creatures change by a row of `newworld/sources/ecology_patches.jsonl` and an
 
     tools/newworld/edit.sh creatures --why "..." --cells <cells> | --place <id>
 
-The tool (`tools/newworld/ecology/patch.py`) lays those cells' creatures from the base and the rows, into `out/newworld/plugin/ecology`. Every other
-cell's creatures stay as they are, whatever a rule, a roster or a row would now make of them.
+The tool is `tools/newworld/ecology/patch.py`; what stands is `out/newworld/plugin/ecology`. New `swap` and `remove` rows speak of single
+things: they are laid over what stands, and every other creature of the same cells stays to the byte. New rows of any other kind lay the
+named cells' creatures from the base and all the rows. Every other cell's creatures stay as they are, whatever a rule, a roster or a row
+would now make of them.
 
 ## The rows
 
@@ -22,7 +24,7 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 
 | `op` | Fields | What it does | Code, in `tools/newworld/ecology/` |
 |---|---|---|---|
-| `swap` | `from`, `to` | every creature of one record made another in place: position, rotation, identity and form id kept, the band actor copied with the new record's own toughness | `patch.py` |
+| `swap` | `from`, `to`, optional `kind` | every creature of one record made another in place: position, rotation, identity and form id kept, the band actor copied with the new record's own toughness. `kind` where the new record is another kind of animal, which then counts as that kind at its size | `patch.py` |
 | `remove` | `base` | every creature of one record, or every critter spawner of one base with its landing markers, taken out with nothing in its place | `patch.py` |
 | `replace` | `cells` | those cells laid by the placer's rules of today (the cells a change of a place touched); every earlier row is then applied again inside them, and outside them may only add what was not there | `patch.py` |
 | `relabel` | `kind`, `hostile`, optional `base` | every creature of that kind (of that one record only, with `base`) counted hostile or calm (How a creature behaves, below) | `patch.py` |
@@ -40,7 +42,8 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 1. An `approach` row stands before the `landing` row, so its insects get their landing markers.
 2. A new `remove` row stands after every row that shares animals out and just before the first `foes` row: earlier than a sharing row it moves
    the animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
-3. A `foes` row stands last, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
+3. A new `swap` row stands at the very end, after the `foes` rows, so it takes what they laid too.
+4. A `foes` row stands after every other row but those swaps, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
    rows before it are worked out once and served from their cache.
 
 **The cells to name.** A `swap`, `remove` or `replace` row: the cells it names, or every cell that holds the record where it names none. A place's change
@@ -55,7 +58,7 @@ with its `base` and exactly the cells it stands in:
   `python -m tools.newworld.ecology.place check` lists them ("inside a place, on its carried ground"; "hostile in a held or landing cell"). A spawner's
   landing markers go with it;
 - the wild harvest plants wherever the place moved the ground 15 units or more (`ecology.place.ground_moved`), its edge cells too:
-  `python -m tools.newworld.ecology.patch lane --removes` lists each one left with its base and cell.
+  `python -m tools.newworld.ecology.patch lane --over` lists each one left with its base and cell.
 
 Never a `replace` row for this, which also lays the cells' harvest plants again.
 
@@ -64,6 +67,26 @@ id in a save names the same thing from run to run, and a new thing never takes a
 
 **A new op** that lays or moves a creature tries each spot by the placer's own test (`place.RowJudge`, the check's `row_faults`),
 gives it the band actor of the cell it lands in, and counts every actor of that cell against the band's cap.
+
+## How big a foe may be
+
+A region's roster gives a kind one size class, and the kind's records may differ in length ten times over. So a foe's band goes by
+its own record's body, measured from its mesh in its race and at its height (`tools/newworld/ecology/bodies.py`, held in
+`newworld/sources/ecology/bodies.json`):
+
+| Band | The longest foe it holds | Skyrim's measure |
+|---|---|---|
+| D1 | 5.0 m | the giant frostbite spider of Bleak Falls Barrow, its first dungeon: 4.6 m |
+| D2 | 8.3 m | its mammoth, the longest thing that walks its open ground |
+| D3 to D5 | any | |
+
+1. Bind a kind to its records, then run `~/.argonia/venv/bin/python -m tools.newworld.ecology.bodies --write` and read each new record's
+   length beside Skyrim's animals, before a roster names the kind. A record with no measured body fails its test.
+2. Give a kind that lives in D1 or D2 at least one record short enough for them. The placer and the encounters of the ways draw only the
+   records that fit the cell's band, and a kind with none that fits is not met there.
+3. A foe that stands in a band too gentle for it is swapped in its own spot for one of its region's foes that fits. Where it stands beside a
+   way, the new one's reach (`foes.reach_m`) covers the way as the old one's did, or the way loses an encounter.
+4. The placer's check fails a longer foe in D1 or D2, with its length. A beast that never attacks may be any length anywhere.
 
 ## How a creature behaves
 
@@ -97,15 +120,15 @@ A count of what was laid proves nothing the checks hold (bands, caps, the prey g
 2. A lane that changes a row, an op, a kind's name or a rule the ecology reads (a region's roster in
    `newworld/sources/ecology/regions/` among them) runs `python -m tools.newworld.ecology.patch lane` under
    `tooling/job_guard.sh`: the tool and every check over its rows, into a scratch plugin folder beside main's, main's
-   game files untouched. It lands only on all PASS. New `remove` rows alone are proved with no lay by `lane --removes`: every check on main's standing output less those creatures,
-   failing on any fault main's output has not already (about three minutes).
+   game files untouched. It lands only on all PASS. New `swap` and `remove` rows are proved with no lay by `lane --over`: they are laid over main's
+   standing output, as the edit lays them, and every check fails only on a fault main's output has not already (about three minutes).
 3. A region's roster also names the soundscape's insects and birds, so the same lane runs
    `python -m tools.newworld.soundscape design` and commits `newworld/sources/soundscape/regions.json` with the roster.
 4. A change to how dense the world's hostiles are is judged by `python -m tools.newworld.ecology.spacing measure --eco <the lane's
    ecology>` against the design's targets (ecology.md, Encounter spacing), before and after.
 
 What the checks fail: a row no patch touches that differs from the base's by a byte, or a form id given twice; a placement,
-harvest or roster fault; a mod's creature on a vanilla race whose gait and voice are jarring for the animal, unless reviewed onto the animation audit's allow
+harvest or roster fault; a foe longer than its band holds; a mod's creature on a vanilla race whose gait and voice are jarring for the animal, unless reviewed onto the animation audit's allow
 list; a loot name unlike the bindings row's; a region or habitat under nine tenths of its density target; a region's kind, or a
 built place's country's, more than half hidden; a way short of its encounters; a look that is Unaggressive or a test actor; a built
 place with a hostile nearer its arrival than Skyrim's median, any approach actor, or any other wild creature on its carried

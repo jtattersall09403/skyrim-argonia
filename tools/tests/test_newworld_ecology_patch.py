@@ -285,13 +285,13 @@ def test_new_rows_of_single_things_are_laid_over_what_stands(tmp_path, monkeypat
 
 
 def test_an_edit_of_single_things_lays_no_cell_again(tmp_path, monkeypatch):
-    from tools.newworld import built, edited
+    from tools.newworld import edited
     from tools.newworld.ecology import patch as EP
     monkeypatch.setattr(EP, "PLUGIN", tmp_path / "plugin")
-    (tmp_path / built.LAID_CREATURES).parent.mkdir(parents=True)
+    (tmp_path / edited.LAID_CREATURES).parent.mkdir(parents=True)
     old = {"op": "foes", "why": "w", "by": "b"}
     new = {"op": "swap", "from": "A:x", "to": "A:y", "why": "w", "by": "b"}
-    (tmp_path / built.LAID_CREATURES).write_text(json.dumps(old) + "\n")
+    (tmp_path / edited.LAID_CREATURES).write_text(json.dumps(old) + "\n")
     monkeypatch.setattr(edited, "cells", lambda ring=0: None)
     assert EP.over_standing([old, new]) is None
     monkeypatch.setattr(edited, "cells", lambda ring=0: frozenset({(0, 0)}))
