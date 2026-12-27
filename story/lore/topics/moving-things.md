@@ -5,17 +5,20 @@ writes or builds a place. Read with [places of wonder](../../../docs/design/plac
 movement), and [moving things](../../../docs/research/skyrim/moving-things.md) (what the game can do). Pages are UESP's; books are
 the in-game texts. Most of the evidence is from 2E 582, long before 4E 201, so a custom is carried forward by us unless a line says 4E.
 
-## The rule that the lore gives
+## What the lore says of building
 
-- Living Argonians build in wood, reed, root and rope, to be replaced: raising stone is foolish (`CANON_EXPLICIT`, Lore:Argonian).
+The first two rules are for Argonians. Every other people here builds as its own people do elsewhere, in timber, iron and stone.
+
+- **Argonians:** living Argonians build in wood, reed, root and rope, to be replaced: raising stone is foolish (`CANON_EXPLICIT`, Lore:Argonian).
   Metal is old, foreign or salvaged. New things that move are light, or alive.
-- The old stone works cannot be built again: the skill was lost at the Duskfall (`CANON_EXPLICIT`, Lore:Xanmeer). They are watched over and
+- **Argonians:** the old stone works cannot be built again: the skill was lost at the Duskfall (`CANON_EXPLICIT`, Lore:Xanmeer). They are watched over and
   maintained all the same, and some tribes live in them, so a keeper may work an old one (same page). At Glenbridge, mending the
   broken shrine of Sithis would be sacrilege (Online:Glenbridge's Argonian Shrine to Sithis).
-- No text found gives Black Marsh a water wheel, mill, crane, canal lock or sluice. One small Argonian water wheel is known, a minnow trap
+- No text found shows a water wheel, mill, crane, canal lock or sluice in Black Marsh, by any people. That is silence and bars nothing: the peoples
+  below have them elsewhere, so one here is our extrapolation and its record says so. Our own cranes, hoists, wheels and stone places stay (owner, 2026-12-27). One small Argonian water wheel is known, a minnow trap
   of the Tide-Born of Solstice (Online:Treasures/Devices).
-- Imperial works fail: roads sink, footings drown (The Argonian Account; Online:Arx Corinium). A working one is the exception and needs
-  its reason.
+- Imperial roads, bridges and drains sink (The Argonian Account), and one fort's footings drowned (Online:Arx Corinium). A fort or mine that
+  is looked after can work.
 - Argonians cannot drown (`CANON_DERIVED`), so air, pumps and dry rooms serve outsiders, stores and books.
 
 ## The Argonians before the Duskfall
@@ -63,8 +66,19 @@ the in-game texts. Most of the evidence is from 2E 582, long before 4E 201, so a
   Laments; Magic from the Sky).
 - **Lilmothiit**: orange paper kites with a fox's tail (Lore:Lilmothiit). Nomads; no machines.
 - **Orma, Yespest, Horwalli, Cantemiric Velothi**: nothing that moves. The Orma were born without eyes, so touch and sound suit them (ours).
-- **The Empire**: drains and a half-built road (The Blackwater War), mine gear burned in 3E 427 ([Soulrest](../soulrest.md)).
-  **Dunmer**: guar wagons (The Black Fin Goes to War).
+- **Imperials**: a fort in Shadowfen pictured with a lowered drawbridge (Online:Arx Corinium); catapults, rams and ballistae (Lore:Imperial
+  Legion); big river rafts, and drafts in Blackwood's small waterways (Lore:Sea Transportation); drains and a half-built road (The Blackwater
+  War); mines destroyed in 3E 427 ([Soulrest](../soulrest.md)). Their forts across the border in Cyrodiil have drawbridges and portcullises
+  worked by levers (Oblivion:Fort Bulwark, Oblivion:Fort Redwater).
+- **Dunmer**: guar wagons (The Black Fin Goes to War); rafts with bug-like hoods (Lore:Sea Transportation); mine ventures in the marsh that
+  their former slaves took over (Online:Onkobra Kwama Mine); windmills in Morrowind (Online:Windmill). House Telvanni's slavers put out
+  lighthouse beacons to wreck ships (Lore:House Telvanni).
+- **Bretons**: two sluice gates and a winch that flush a cistern (Online:Notes on Shornhelm's Cisterns, High Rock). Hereguard's rice fields are theirs.
+- **Orcs**: a water wheel in old Orsinium (Lore:Orc). **Bosmer**: platforms slung on vines that carry goods and people (Lore:Bosmer).
+  **Khajiit**: aqueducts and irrigation (Lore:Elsweyr). **Redguards**: locks made of turning stone pillars (Online:Yokudan Puzzle Column).
+- **Pirates and sailors**: ship's tackle, capstans, a knot that works as a pulley (Lore:Essential Knots for Sailing); a crane lift in a smugglers'
+  cove in Valenwood (Online:Export Business). Harbour winches, one with a treadwheel, are known objects (Online furnishings: Harbor Winch, Dock Winch).
+- **Dwemer**: none in Black Marsh. **Altmer, Nords**: nothing of theirs that moves here.
 - **The land**: peat fires and bursting gas from the Great Burn (The Blackwater War, Volume 6); steam vents under Rockgrove's temple
   (Lore:Rockgrove); a cave swallowed by the tide (Tidewater Cave's loading screen).
 

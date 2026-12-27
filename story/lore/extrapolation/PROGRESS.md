@@ -17,7 +17,7 @@ Never blur tiers. Never upgrade a tier without new citation.
 
 ## Method note — how to fetch UESP
 
-Plain page fetches get 403. Use the MediaWiki API with a project user-agent:
+Plain page fetches get 403. Use the MediaWiki API with a generic User-Agent, never the project's name:
 
 ```
 https://en.uesp.net/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&titles=Lore:Helstrom

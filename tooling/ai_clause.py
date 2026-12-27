@@ -129,7 +129,7 @@ def _key() -> str:
 
 
 def _get(url: str, body: dict | None = None):
-    h = {"apikey": _key(), "User-Agent": "argonia-stack/0.2", "Content-Type": "application/json"}
+    h = {"apikey": _key(), "User-Agent": "mod-list-reader/1.0", "Content-Type": "application/json"}
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=h)
     return json.load(urllib.request.urlopen(req, timeout=60))
 

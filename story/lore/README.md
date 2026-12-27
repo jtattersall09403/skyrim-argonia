@@ -7,7 +7,7 @@ task touches.**
 ## Sourcing rules
 
 - Primary source: **UESP**. Prefer the live MediaWiki API (plain page fetches get
-  403) with the User-Agent `ElderSoulsArgonia-research/1.0`, never a personal
+  403) with the User-Agent `lore-reader/1.0`, never the project's name, a personal
   name or email; the vault snapshot
   (`elder-scrolls-asset-pipeline/skyrim-source/mod-sources/lore/uesp_morrowind_blackmarsh_extract.jsonl.xz`,
   6,299 pages of raw wikitext) is the offline fallback. Working API recipes are

@@ -10,7 +10,7 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
   `story/lore/black-marsh-province.md`, `story/lore/extrapolation/argonia-4e201-state.md` (what the province is like in
   4E 201), `story/lore/tribes.md`, `story/lore/topics/lost-peoples.md`, the city dossiers (`story/lore/<city>.md`), the
   region dossiers (`story/lore/regions/`), and `story/lore/extrapolation/settlement-register.md`.
-- UESP: the MediaWiki API with the User-Agent `ElderSoulsArgonia-research/1.0` (plain page fetches are refused):
+- UESP: the MediaWiki API with the User-Agent `lore-reader/1.0` (plain page fetches are refused):
   `https://en.uesp.net/w/api.php?action=query&prop=extracts&explaintext=1&redirects=1&format=json&titles=Lore:<Name>`;
   to find a page, `action=query&list=search&srsearch=<name>&srnamespace=130&format=json`. Look up every place and
   region name; most Project Tamriel names have no page, and saying so is a finding.
