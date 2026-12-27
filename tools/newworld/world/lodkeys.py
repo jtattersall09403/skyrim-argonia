@@ -56,7 +56,7 @@ DRIVERS = ("infra/gpu-box/lod.sh", "infra/gpu-box/lod.ps1", "infra/gpu-box/psche
 PLAN = ("tools/newworld/world/lodplan.py", "tools/newworld/world/lod_models.json", "tools/ArgoniaPlugin/NewWorldMap.cs")
 PROOF = {"terrain": (*DRIVERS, "tools/newworld/world/mapdata.py"),
          "texgen": (*DRIVERS, *PLAN),
-         "dyndolod": (*DRIVERS, *PLAN, "tools/newworld/world/lodmodels.py", "tools/newworld/niflod/niflod.cpp"),
+         "dyndolod": (*DRIVERS, *PLAN, "tools/newworld/world/lodmodels.py", "tools/newworld/world/squares.py", "tools/newworld/niflod/niflod.cpp"),
          "edit": (*DRIVERS, "tools/newworld/world/farland.py")}
 
 

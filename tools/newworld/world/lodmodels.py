@@ -25,6 +25,8 @@ How a model is made:
   - every vertex of the result is one of the full model's own: its position is the source vertex nearest the
     collapsed point, its UV, normal and colour those of a source vertex of the same UV island. So the bounds cannot
     grow and no UV leaves the source's range (DynDOLOD then treats the textures exactly as the full model's);
+  - what a place builds (its houses, ships, a kit's merged squares: the plan's "lod_faces") is drawn by its flat faces
+    instead (squares.py);
   - niflod writes the nif as Skyrim's own LOD models are (measured on 28 of Skyrim - Meshes' *_lod_*.nif: BSFadeNode
     root, BSTriShape children each with a BSLightingShaderProperty of type 0 and a BSShaderTextureSet of diffuse and
     normal map, flags 0x80400300 / 0x8001, no collision, no extra data).
@@ -39,6 +41,7 @@ with the LOD.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import struct
@@ -49,11 +52,16 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld.world import squares
+
 REPO = Path(__file__).resolve().parents[3]
 NIFLOD = Path.home() / ".argonia" / "bin" / "niflod"
 STORE = "s3://argonia-private-050977237313/nw/lodmodels/kept"  # every made model's file, by digest
 SHRINK = 0.10  # a side of the bounds may fall short of the source's by this share of the axis's extent ...
 SHRINK_UNITS = 8.0  # ... or by this many units, whichever is more
+SQUARE_SHRINK, SQUARE_GROW = 0.5, 40.0  # a merged square's (squares.py): the same two
+WORKERS = 3        # merged squares made at once
+SQUARE_SEEN = 0.45  # the least share of what is seen of a merged square that its far faces stand for
 BLOCKS = {"BSFadeNode", "BSTriShape", "BSLightingShaderProperty", "BSShaderTextureSet", "NiAlphaProperty"}
 
 
@@ -205,8 +213,10 @@ def _uv_range(ps: list[dict]) -> dict[str, list[float]]:
     return r
 
 
-def verify(raw: bytes, src: list[dict], target: int, read_tex) -> tuple[dict, list[str]]:
-    """The written LOD model read back, against the full model's parts: (numbers, faults)."""
+def verify(raw: bytes, src: list[dict], target: int, read_tex, square: bool = False) -> tuple[dict, list[str]]:
+    """The written LOD model read back, against the full model's parts: (numbers, faults). A merged square's flat faces
+    (squares.py) may run a course past the source's bounds and carry a tiled texture past its range, and leave out a
+    mast or a post that stands clear of the rest."""
     from tools.places.assets import nifglb
     faults: list[str] = []
     with tempfile.TemporaryDirectory() as d:
@@ -230,8 +240,8 @@ def verify(raw: bytes, src: list[dict], target: int, read_tex) -> tuple[dict, li
     ext = sb[1] - sb[0]
     grow = max(float((sb[0] - gb[0]).max()), float((gb[1] - sb[1]).max()))
     short = np.maximum(gb[0] - sb[0], sb[1] - gb[1])
-    allow = np.maximum(ext * SHRINK, SHRINK_UNITS)
-    if grow > 0.01:
+    allow = np.maximum(ext * (SQUARE_SHRINK if square else SHRINK), SHRINK_UNITS)
+    if grow > (SQUARE_GROW if square else 0.01):
         faults.append(f"bounds {grow:.2f} units outside the source's")
     if (short > allow).any():
         faults.append(f"bounds fall short of the source's by {short.round(1).tolist()} units (extent {ext.round(1).tolist()})")
@@ -240,7 +250,7 @@ def verify(raw: bytes, src: list[dict], target: int, read_tex) -> tuple[dict, li
         s = su.get(k)
         if s is None:
             faults.append(f"a texture the source does not use: {k}")
-        elif g[0] < s[0] - 1e-4 or g[1] < s[1] - 1e-4 or g[2] > s[2] + 1e-4 or g[3] > s[3] + 1e-4:
+        elif not square and (g[0] < s[0] - 1e-4 or g[1] < s[1] - 1e-4 or g[2] > s[2] + 1e-4 or g[3] > s[3] + 1e-4):
             faults.append(f"UVs of {k} leave the source's range")
     for p in got:
         for t in p["tex"][:2]:
@@ -252,8 +262,8 @@ def verify(raw: bytes, src: list[dict], target: int, read_tex) -> tuple[dict, li
             "textures": sorted({p["tex"][0].lower() for p in got})}, faults
 
 
-def make(raw: bytes, target: int, read_tex) -> tuple[bytes | None, dict, list[str]]:
-    """(the LOD nif, its numbers, faults) of one full model."""
+def make(raw: bytes, target: int, read_tex, square: bool = False) -> tuple[bytes | None, dict, list[str]]:
+    """(the LOD nif, its numbers, faults) of one full model; what a place builds by its flat faces (squares.py)."""
     from tools.places.assets import nifglb
     try:
         src = parts(nifglb.dump(raw))
@@ -263,8 +273,10 @@ def make(raw: bytes, target: int, read_tex) -> tuple[bytes | None, dict, list[st
         return None, {}, ["the full model has no drawn, textured shape"]
     total = sum(p["area"] for p in src) or 1.0
     full = sum(len(p["I"]) for p in src)
-    done = []
-    for scale in (1.0, 0.85, 0.7):  # a collapse can stop a little above its target: ask for less, never accept more
+    done, share = [], None
+    if square:
+        done, share = squares.far(src, target)
+    for scale in () if square else (1.0, 0.85, 0.7):  # a collapse can stop a little above its target: ask for less, never accept more
         done = [simplify(p, max(4, int(target * scale * p["area"] / total))) for p in src]
         if sum(len(p["I"]) for p in done) <= target:
             break
@@ -276,8 +288,12 @@ def make(raw: bytes, target: int, read_tex) -> tuple[bytes | None, dict, list[st
         if r.returncode != 0:
             return None, {}, [f"niflod: {(r.stderr or r.stdout).strip()[:200]}"]
         out = o.read_bytes()
-    nums, faults = verify(out, src, target, read_tex)
+    nums, faults = verify(out, src, target, read_tex, square)
     nums["source_triangles"] = full
+    if share is not None:
+        nums["seen_kept"] = round(share, 2)
+        if share < SQUARE_SEEN:
+            faults.append(f"its faces stand for {share:.0%} of what is seen of the square (at least {SQUARE_SEEN:.0%})")
     return out, nums, faults
 
 
@@ -295,13 +311,23 @@ def _digest(f: Path) -> str:
     return hashlib.sha256(f.read_bytes()).hexdigest()
 
 
+def _make_square(model: str, target: int) -> tuple[bytes | None, dict, list[str]]:
+    from tools.places.assets import resolve
+    r = resolve.default()
+    raw = r.read(resolve.norm(model, "meshes"))
+    return (None, {}, ["the full model is not in the profile"]) if raw is None else \
+        make(raw, target, lambda p: r.read(resolve.norm(p, "textures")), True)
+
+
 def build(plugin: Path, out: Path, read=None, read_tex=None, again: tuple[str, ...] = (), why: str = "", store=_store) -> dict:
     from tools.places.assets import resolve
+    own_reader = read is None
     if read is None:
         r = resolve.default()
         read = lambda p: r.read(resolve.norm(p, "meshes"))  # noqa: E731
         read_tex = lambda p: r.read(resolve.norm(p, "textures"))  # noqa: E731
-    targets = json.loads((plugin / "map" / "lodplan.json").read_text()).get("lod_targets", {})
+    plan = json.loads((plugin / "map" / "lodplan.json").read_text())
+    targets, by_faces = plan.get("lod_targets", {}), set(plan.get("lod_faces", ()))
     mf = out / "manifest.json"
     models = json.loads(mf.read_text())["models"] if mf.exists() else {}
     again = {m.replace("/", "\\").lower() for m in again}
@@ -326,6 +352,10 @@ def build(plugin: Path, out: Path, read=None, read_tex=None, again: tuple[str, .
     if todo and not NIFLOD.exists():
         raise SystemExit(f"niflod not built: run tools/newworld/niflod/build.sh ({NIFLOD})")
     failed, moved = {}, []
+    pool, waiting = None, {}
+    if own_reader and len(big := [m for m in todo if m in by_faces]) > 1:  # half a minute each: several at once
+        pool = concurrent.futures.ProcessPoolExecutor(WORKERS)
+        waiting = {m: pool.submit(_make_square, m, targets[m]) for m in big}
     for model, target in sorted(targets.items()):
         raw = read(model)
         if model not in todo:
@@ -340,7 +370,7 @@ def build(plugin: Path, out: Path, read=None, read_tex=None, again: tuple[str, .
         if raw is None:
             failed[model] = ["the full model is not in the profile"]
             continue
-        nif, nums, faults = make(raw, target, read_tex)
+        nif, nums, faults = waiting[model].result() if model in waiting else make(raw, target, read_tex, model in by_faces)
         if faults or nif is None:
             failed[model] = faults
             continue
@@ -353,6 +383,8 @@ def build(plugin: Path, out: Path, read=None, read_tex=None, again: tuple[str, .
                          "stored": store(dst, digest), **({"why": why} if model in again else {}), **nums}
         mf.parent.mkdir(parents=True, exist_ok=True)  # the manifest after every model: a stopped run resumes
         mf.write_text(json.dumps({"key": "", "models": models, "failed": failed}, indent=1))
+    if pool:
+        pool.shutdown()
     doc = {"key": hashlib.sha256(json.dumps(sorted((m, v["sha256"]) for m, v in models.items())).encode()).hexdigest()[:16],
            "models": models, "failed": failed}
     out.mkdir(parents=True, exist_ok=True)

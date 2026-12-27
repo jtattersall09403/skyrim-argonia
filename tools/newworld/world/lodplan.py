@@ -59,6 +59,8 @@ import struct
 import sys
 from pathlib import Path
 
+from tools.newworld.world import squares
+
 REPO = Path(__file__).resolve().parents[3]
 OWN_LOD = Path(__file__).with_name("lod_models.json")  # models DynDOLOD found LOD models for (measured; coverage names any it lacks)
 # A derived LOD model's triangles: the share of the full model's that Skyrim's own level-0 LOD models keep (median
@@ -85,6 +87,16 @@ SKYRIM_NONE = ("\\rockl", "\\rockm", "\\rocks0", "\\rockpile", "\\icepile", "\\s
 # Skyrim - Meshes0/1.bsa, triangles of every shape, 2026-12-19; the same code reads LOD4/LOD8 back to the numbers above):
 # p50 4,301, p90 14,748, max 24,508. The map draws objects at LOD16 only ([MapMenu] uLockedObjectMapLOD).
 BUDGET = {4: 9327, 8: 14263, 16: 14748}
+# A block with a kit-built place in it, or TOWN of a place's large buildings, carries as much as the fullest block of each level of Tamriel's (the maxima of the
+# same files): a city, as Skyrim's cities are. Its merged squares (squares.py: every building and street of 2,800 units
+# in one model) take CITY_SHARE of that between them, at most SQUARE_MAX triangles a square and never under SQUARE_MIN.
+CITY = {4: 18141, 8: 25970, 16: 24508}
+TOWN = 5
+CITY_SHARE, SQUARE_MAX, SQUARE_MIN = 0.8, 600, 60
+# A tree whose far model has lost its leaves: at least LEAVES of the full model's surface is cut-out (leaves, needles,
+# moss), under LEAVES_FAR of the far model's. Every tree's own far model is measured by it (2026-12-27: the five
+# landscape\trees\cypress*_lod.nif are bark alone, 1.0 against 0.0; the cypress knees' moss is 0.16 to 0.34 and stands).
+LEAVES, LEAVES_FAR = 0.5, 0.05
 # A tree whose model or editor id says it has no leaves draws no billboard on the map (LOD16 None): a leafless billboard
 # is a dead grey card, the "mostly bare / dead" trees of owner #131 item 31. The mangrove bases (01MANGROVE*) are the
 # world lane's (item 25): never marked bare here.
@@ -147,6 +159,42 @@ def lod_model(model: str, read) -> str | None:
         if read(c) is not None:
             return c
     return None
+
+
+def cut_out(model: str, read) -> float | None:
+    """The share of a model's drawn surface that is alpha-cut or blended (leaves, needles, moss); None when unreadable."""
+    import numpy as np
+    from tools.places.assets import nifglb
+    raw = read(model)
+    if raw is None:
+        return None
+    try:
+        whole = cut = 0.0
+        for s in nifglb.dump(raw)["shapes"]:
+            if s.get("hidden") or not s["tris"]:
+                continue
+            P, tri = np.asarray(s["P"], float), np.asarray(s["I"]).reshape(-1, 3)
+            a = float(np.linalg.norm(np.cross(P[tri[:, 1]] - P[tri[:, 0]], P[tri[:, 2]] - P[tri[:, 0]]), axis=1).sum())
+            whole += a
+            cut += a if (s.get("alpha") or {}).get("flags", 0) & 0x201 else 0.0
+    except Exception:  # noqa: BLE001 - a mesh nifdump cannot read is another check's finding
+        return None
+    return cut / whole if whole else None
+
+
+_lost: dict[str, bool] = {}
+
+
+def lost_leaves(model: str, read) -> bool:
+    """Whether a tree's own far model is its trunk alone: the tree is then drawn by its billboard, never by that model."""
+    m = model.replace("/", "\\").lower()
+    if "\\trees\\" not in "\\" + m:
+        return False
+    if m not in _lost:
+        lm = lod_model(m, read)
+        full, far = (cut_out(m, read), cut_out(lm, read)) if lm else (None, None)
+        _lost[m] = full is not None and far is not None and full >= LEAVES and far < LEAVES_FAR
+    return _lost[m]
 
 
 def triangles(model: str, read) -> int | None:
@@ -249,7 +297,7 @@ def classify(b: dict, refs: int, cls: str | None, own: set[str]) -> tuple[str, s
     return "none", f"small ({cls}, bounds {mag:.0f} units): no LOD in Skyrim, drawn in the loaded cells"
 
 
-def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
+def budget(rows: list[dict], blocks: dict, tris: dict, load: dict | None = None, city: dict | None = None) -> dict:
     """Full-model rules within the per-block budget: models taken largest first; a model whose triangles times its
     refs would carry any LOD4 block (or, for an LOD8 rule, any LOD8 block) past BUDGET is heavy and gets no rule.
     A rule is per model (a mesh mask), so a model's bases are taken or refused together. Returns the triangles the
@@ -258,7 +306,7 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
     for r in rows:
         if r["mech"] == "object" and r.get("lod4", True):
             by_model.setdefault(r.get("mask") or r["model"].lower(), []).append(r)  # a landmark: its own rule
-    load = {4: collections.Counter(), 8: collections.Counter()}
+    load = load if load is not None else {4: collections.Counter(), 8: collections.Counter()}   # what the squares took
     for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
         t = tris.get(rs[0]["model"].lower())
         add = {lvl: collections.Counter() for lvl in (4, 8)}
@@ -266,11 +314,11 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
             for lvl in (4, 8) if r["lod8"] else (4,):
                 for k, v in blocks[r["source"]][lvl].items():
                     add[lvl][k] += v * (t or 0)
-        over = [(lvl, k, load[lvl][k] + v) for lvl in add for k, v in add[lvl].items() if load[lvl][k] + v > BUDGET[lvl]]
+        over = [(lvl, k, load[lvl][k] + v) for lvl in add for k, v in add[lvl].items() if load[lvl][k] + v > most(lvl, k, city)]
         if t is None or over:
             why = ("its full model cannot be read" if t is None else
                    f"its full model ({t} triangles) would carry LOD{over[0][0]} block {over[0][1]} to {over[0][2]} triangles, "
-                   f"past Tamriel's {BUDGET[over[0][0]]}: no LOD without a LOD model of the shape")
+                   f"past Tamriel's {most(over[0][0], over[0][1], city)}: no LOD without a LOD model of the shape")
             for r in rs:
                 r["mech"], r["why"], r["lod8"], r["heavy"] = "none", why, False, t is not None
             continue
@@ -282,7 +330,57 @@ def budget(rows: list[dict], blocks: dict, tris: dict) -> dict:
     return load
 
 
-def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: dict) -> None:
+def by_faces(r: dict) -> bool:
+    """A far model made of flat faces (squares.py) and not by collapsing edges: what a place builds, never its trees or rocks."""
+    return r.get("cls") == "place" and not r.get("tree_shared") and (bool(r.get("square")) or not FAR_SKIP.search(_model(r)))
+
+
+def city_blocks(rows: list[dict], blocks: dict) -> dict[int, set]:
+    """The blocks of each level that hold a town: a merged square of a kit-built place, or TOWN of a place's large buildings."""
+    out = {}
+    for lvl in CITY:
+        n = collections.Counter()
+        for r in rows:
+            if r.get("square") or (by_faces(r) and r["mech"] == "object" and r["magnitude"] >= PLACE_MAGNITUDE):
+                for k, v in blocks[r["source"]].get(lvl, {}).items():
+                    n[k] += TOWN if r.get("square") else v
+        out[lvl] = {k for k, v in n.items() if v >= TOWN}
+    return out
+
+
+def most(lvl: int, k: tuple, city: dict[int, set] | None) -> int:
+    """The triangles block `k` of a level may carry: Tamriel's fullest where a city stands, else its 90th percentile."""
+    return CITY[lvl] if city and k in city[lvl] else BUDGET[lvl]
+
+
+def squares_first(rows: list[dict], blocks: dict, made: dict) -> tuple[dict, dict[str, int]]:
+    """Every merged square's far model at LOD4, LOD8 and LOD16 (its place's skyline and its look on the world map), before
+    anything else is planned into its blocks: (the triangles they put in each block, their targets). The squares of a block
+    share CITY_SHARE of it evenly; a square is one model in one place, so its target is the least of its three blocks'."""
+    load = {lvl: collections.Counter() for lvl in CITY}
+    n = {lvl: collections.Counter() for lvl in CITY}
+    sq = [r for r in rows if r.get("square")]
+    for r in sq:
+        for lvl in CITY:
+            n[lvl].update(blocks[r["source"]][lvl])
+    targets = {}
+    for r in sq:
+        m = _model(r)
+        t = min([SQUARE_MAX, *(int(CITY_SHARE * CITY[lvl] / n[lvl][k]) for lvl in CITY for k in blocks[r["source"]][lvl])])
+        t = targets[m] = max(SQUARE_MIN, min(t, r["triangles"] or t))
+        if m in made:  # used as it was made, whatever today's target
+            t = made[m]["triangles"]
+            r.update(mech="lodmodel", lod_model=made[m]["lod"], lod_triangles=t, lod8=True, lod16=True,
+                     why=f"a kit place's merged square: its far faces {made[m]['lod']} ({t} triangles) at LOD4, LOD8 and LOD16")
+        else:
+            r.update(lod16=True, why=f"a kit place's merged square: far faces of {t} triangles are owed (lodmodels.py build)")
+        for lvl in CITY:
+            for k, v in blocks[r["source"]][lvl].items():
+                load[lvl][k] += v * t
+    return load, targets
+
+
+def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: dict, city: dict | None = None) -> None:
     """The world map's level for a place's buildings: LOD16, inside each block's BUDGET[16] beside what is already in it
     (a landmark's own three levels first). Largest first, a model's bases together (a rule is per model):
       - a large static drawn at LOD4 (the PLACE_MAGNITUDE rule) also at LOD8 and LOD16 by the same model, when no LOD8
@@ -300,7 +398,7 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
                 load[16][k] += v * t
     by_model: dict[str, list[dict]] = {}
     for r in rows:
-        if r.get("cls") != "place" or r.get("landmark") or not r.get("triangles"):
+        if r.get("cls") != "place" or r.get("landmark") or r.get("square") or not r.get("triangles"):
             continue
         if FAR_SKIP.search(_model(r)):
             continue
@@ -316,7 +414,7 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
             full = targets[model]
 
         def room(t: int, lvls: tuple) -> bool:
-            return all(load[lvl][k] + v * t <= BUDGET[lvl] for lvl in lvls for r in rs for k, v in blocks[r["source"]].get(lvl, {}).items())
+            return all(load[lvl][k] + v * t <= most(lvl, k, city) for lvl in lvls for r in rs for k, v in blocks[r["source"]].get(lvl, {}).items())
 
         def take(t: int, lvls: tuple) -> None:
             for lvl in lvls:
@@ -339,7 +437,7 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
         t = t0
         for r in rs:
             for k, v in blocks[r["source"]].get(16, {}).items():
-                t = min(t, (BUDGET[16] - load[16][k]) // max(v, 1))
+                t = min(t, (most(16, k, city) - load[16][k]) // max(v, 1))
         if t < LOD_MIN:
             for r in rs:
                 r.update(mech="none", lod4=False, lod8=False, lod16=False, heavy=True,
@@ -361,7 +459,7 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
                                if lvl in blocks[r["source"]]}
 
 
-def lod_targets(rows: list[dict], blocks: dict, load: dict) -> dict[str, int]:
+def lod_targets(rows: list[dict], blocks: dict, load: dict, city: dict | None = None) -> dict[str, int]:
     """The triangle target of each heavy model's LOD model: Skyrim's own share of the full model (LOD_RATIO, at most
     LOD_MAX), lowered where the model's refs are dense so that every LOD4 block stays within BUDGET beside the
     full-model rules; a model that would need fewer than LOD_MIN triangles gets no target (and so no LOD)."""
@@ -378,7 +476,7 @@ def lod_targets(rows: list[dict], blocks: dict, load: dict) -> dict[str, int]:
             want[k] += v * t0[m]
     factor = {m: 1.0 for m in refs}
     for k, v in want.items():
-        room = BUDGET[4] - load[4][k]
+        room = most(4, k, city) - load[4][k]
         if v > room:
             for m, c in refs.items():
                 if k in c:
@@ -450,7 +548,16 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
         lm = None
         far_only = False
         mark = bool(r.get("landmark"))
-        if mark and model not in own and not (lm := lod_model(model, read)):
+        square = False
+        if squares.is_carrier(model):
+            mech, why = "none", "a piece's collision, never seen: its place is drawn by its merged squares"
+        elif squares.is_joined(model):
+            mech, why = "none", "a street's small fixed things in one model: drawn in the loaded cells only"
+        elif squares.is_square(model):
+            mech, why, square = "none", "a kit place's merged square", True
+        elif lost_leaves(model, read):
+            mech, why = "none", "a place's tree whose own far model is bare bark: the world's rule for its model draws its billboard"
+        elif mark and model not in own and not (lm := lod_model(model, read)):
             mech, why = "object", "a landmark: its full model at LOD4, LOD8 and LOD16 by a rule naming the reference"
         elif model in own:
             mech, why = "own", "its own LOD models (DynDOLOD's catch-all rule)"
@@ -475,6 +582,8 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
                "lod_model": lm, "lod8": mark and mech == "object"}
         if far_only:
             row["lod4"] = False
+        if square:
+            row.update(square=True, triangles=triangles(model, read))
         if mark:  # a base with LOD models of its own is drawn by DynDOLOD's catch-all rule; one without needs a model rule
             row.update(landmark=True, mask=r["mask"], lod16=mech == "object", distant_lod=bool(r.get("distant_lod")))
         rows.append(row)
@@ -493,6 +602,7 @@ def build(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
         tally[r["mech"]][1] += r["refs"]
     doc = {"build_id": bases["build_id"], "bases_key": bases["key"],
            "counts": {k: {"bases": v[0], "refs": v[1]} for k, v in sorted(tally.items())}, "lod_targets": targets,
+           "lod_faces": sorted({_model(r) for r in rows if by_faces(r)} & targets.keys()),
            "bases": rows}
     d = plugin / "map"
     d.mkdir(parents=True, exist_ok=True)
@@ -512,7 +622,8 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
         # a base with a texture repair is placed as our copy of it (NewWorld.cs forces the copy to carry the repair),
         # so the flag and the billboard belong to that copy, never to the master's record
         b = {**b, "copied": b["copied"] or bool(b.get("alt_textures"))}
-        mech, why = classify(b, n[b["ref"]], cls.get(b["ref"]), own)
+        # a tree whose own far model is bare bark is a billboard tree like any other
+        mech, why = classify(b, n[b["ref"]], cls.get(b["ref"]), own - {_model(b)} if n[b["ref"]] and lost_leaves(b["model"], read) else own)
         o = b["obnd"]
         model = b["model"].replace("/", "\\").lower()
         lm = None
@@ -541,9 +652,11 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
         probe_row(plugin, rows, blocks, tris, read)
     tree_lod16(rows)
     shared_tree_models(rows)
-    load = budget(rows, blocks, tris)
-    targets = lod_targets(rows, blocks, load)
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
+    city = city_blocks(rows, blocks)
+    load, square_targets = squares_first(rows, blocks, made)
+    load = budget(rows, blocks, tris, load, city)
+    targets = {**lod_targets(rows, blocks, load, city), **square_targets}
     for r in rows:
         m = r["model"].replace("/", "\\").lower()
         if not r.get("heavy"):
@@ -565,9 +678,10 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
     for r in rows:
         if r["mech"] == "lodmodel":
             r["block_peak"] = {4: max((load[4][k] for k in blocks[r["source"]][4]), default=0)}
-            if r["block_peak"][4] > BUDGET[4]:
-                raise ValueError(f"{r['edid']}: LOD4 block at {r['block_peak'][4]} triangles with its LOD model, past {BUDGET[4]}")
-    far_levels(rows, blocks, load, targets, made)
+            over = [k for k in blocks[r["source"]][4] if load[4][k] > most(4, k, city)]
+            if over:
+                raise ValueError(f"{r['edid']}: LOD4 block at {load[4][over[0]]} triangles with its LOD model, past {most(4, over[0], city)}")
+    far_levels(rows, blocks, load, targets, made, city)
     trees = [r for r in rows if r["mech"] == "tree"]
     if len(trees) > BILLBOARD_CAP:  # the atlas holds 256: the most-placed keep theirs
         trees.sort(key=lambda r: -r["refs"])
@@ -797,12 +911,86 @@ def probe_row(plugin: Path, rows: list[dict], blocks: dict, tris: dict, read) ->
     blocks["probe:landmark"] = {lvl: collections.Counter({(cx // lvl, cy // lvl): 1}) for lvl in (4, 8, 16)}
     obnd = next(list(b["obnd"]) for b in json.loads((plugin / "refs" / "flora" / "bases.json").read_text())["bases"]
                 if b["ref"] == tree["source"])
+    more_probes(plugin, rows, blocks, read, (x, y))
     rows.append({"edid": PROBE_EDID, "plugin": "ArgoniaNewWorld.esm", "key": None, "source": "probe:landmark",
                  "sig": "STAT", "cls": "place", "refs": 1, "magnitude": round(math.dist(obnd[:3], obnd[3:])),
                  "model": tree["model"], "mech": "object", "triangles": t, "lod_model": None, "lod8": True,
                  "why": "the small world's LOD probe: a landmark sharing a billboarded tree's model",
                  "landmark": True, "mask": f"ArgoniaNewWorld.esm;{PROBE_REF:08X}", "lod16": True,
-                 "probe": {"pos": [x, y, at["z"]], "obnd": obnd, "tree": tree["edid"]}})
+                 "probe": {"base": PROBE_REF - 1, "flags": VISIBLE_WHEN_DISTANT, "obnd": obnd, "tree": tree["edid"],
+                           "refs": [{"fid": PROBE_REF, "pos": [x, y, at["z"]], "scale": 1.0}]}})
+
+
+# What the block does not hold and the far landscape is judged by: the mangroves, each at the scale the province places
+# it at (medians of its flora refs, 2026-12-27), and a merged square of a kit-built city.
+MANGROVES = {"01MANGROVE": ("11FE76", 3.0), "01MANGROVE2": ("11FE77", 8.0), "01MANGROVE3": ("11FE78", 3.0), "01MANGROVE4": ("11FE79", 10.0)}
+MANGROVE_MODEL = {"01MANGROVE": 2, "01MANGROVE2": 3, "01MANGROVE3": 8, "01MANGROVE4": 9}
+EACH = 4                       # refs of each mangrove
+SQUARE_EDID, SQUARE_MODEL, SQUARE_IDS = "ANW_LodProbeSquare", "Argonia\\Gideon\\blocks\\gideon_m2_m1.nif", (0x000805, 0x000806)
+MANGROVE_REF = 0x000810        # the first mangrove's form id, one after another
+
+
+def more_probes(plugin: Path, rows: list[dict], blocks: dict, read, by: tuple[float, float]) -> None:
+    """The small world's mangroves and city square: the mangroves on the spots of its own trees nearest the landmark (each a
+    spread from the last), the square on the pad of its place. Without the models nothing is added and it is said."""
+    def put(src: str, at: list) -> None:
+        b = blocks[src] = {lvl: collections.Counter() for lvl in (4, 8, 16)}
+        for x, y, *_ in at:
+            for lvl in b:
+                b[lvl][(int(x // 4096) // lvl, int(y // 4096) // lvl)] += 1
+    stand = {r["source"] for r in rows if r["mech"] == "tree"}
+    spots = []
+    for f in sorted(glob.glob(str(plugin / "refs" / "flora" / "cy*.jsonl"))):
+        with open(f) as fh:
+            spots += [(t["x"], t["y"], t["z"]) for t in map(json.loads, fh) if t["base"] in stand]
+    spots.sort(key=lambda t: math.dist(t[:2], by))
+    taken: list[tuple] = []
+    for t in spots:
+        if len(taken) < EACH * len(MANGROVES) and all(math.dist(t[:2], u[:2]) > 1500 for u in taken):
+            taken.append(t)
+    for i, (edid, (key, scale)) in enumerate(MANGROVES.items()):
+        model = f"landscape\\trees\\mangrovereachtree0gkb{MANGROVE_MODEL[edid]}.nif"
+        ext = raw_bounds(model, read)
+        at = taken[i::len(MANGROVES)][:EACH]
+        if ext is None or not at:
+            print(f"lodplan: no probe of {edid}: {'its model is not in the profile' if ext is None else 'no tree to stand beside'}")
+            continue
+        src = f"probe:{edid}"
+        put(src, at)
+        rows.append({"edid": edid, "plugin": "Black Marsh.esm", "key": f"{key}:Black Marsh.esm", "source": src, "sig": "STAT",
+                     "cls": "canopy_tree", "refs": len(at), "magnitude": round(math.dist(ext[:3], ext[3:])), "model": model,
+                     "mech": "tree", "triangles": None, "lod_model": None, "lod8": False,
+                     "why": "the small world's LOD probe: a mangrove, billboard forced",
+                     "probe": {"base": None, "flags": 0, "refs": [{"fid": MANGROVE_REF + i * EACH + j, "pos": [x, y, z], "scale": scale}
+                                                                 for j, (x, y, z) in enumerate(at)]}})
+    pads = plugin / "map" / "teleports.json"
+    ext = raw_bounds(SQUARE_MODEL, read)
+    pad = next((t for t in json.loads(pads.read_text())["teleports"] if t["kind"] == "place"), None) if pads.exists() else None
+    if ext is None or pad is None:
+        print("lodplan: no probe of a city square: " + ("its model is not in the profile" if ext is None else "the block has no place's pad"))
+        return
+    at = [pad["x"] + 3000.0, pad["y"], pad["ground"] + 40.0]
+    put("probe:square", [at])
+    rows.append({"edid": SQUARE_EDID, "plugin": "ArgoniaNewWorld.esm", "key": None, "source": "probe:square", "sig": "STAT",
+                 "cls": "place", "refs": 1, "magnitude": round(math.dist(ext[:3], ext[3:])), "model": SQUARE_MODEL, "mech": "none",
+                 "square": True, "triangles": triangles(SQUARE_MODEL, read), "lod_model": None, "lod8": False,
+                 "why": "the small world's LOD probe: a kit place's merged square",
+                 "probe": {"base": SQUARE_IDS[0], "flags": 0, "obnd": ext, "refs": [{"fid": SQUARE_IDS[1], "pos": at, "scale": 1.0}]}})
+
+
+def raw_bounds(model: str, read) -> list[int] | None:
+    """The bounds of a model's drawn shapes as an OBND holds them, None when it cannot be read."""
+    import numpy as np
+    from tools.places.assets import nifglb
+    raw = read(model) if read else None
+    if raw is None:
+        return None
+    P = [np.asarray(s["P"], float) @ (m := np.asarray(s["m"], float).reshape(3, 4))[:, :3].T + m[:, 3]
+         for s in nifglb.dump(raw)["shapes"] if not s.get("hidden") and s["verts"]]
+    if not P:
+        return None
+    P = np.concatenate(P)
+    return [int(v) for v in (*np.floor(P.min(0)), *np.ceil(P.max(0)))]
 
 
 def is_bare(r: dict) -> bool:

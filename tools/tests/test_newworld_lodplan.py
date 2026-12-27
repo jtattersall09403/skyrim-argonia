@@ -255,7 +255,7 @@ def test_the_small_worlds_probe_is_a_landmark_beside_the_most_placed_billboarded
     lodplan.probe_row(plugin, rows, blocks, {}, read=None)
     lodplan.shared_tree_models(rows)
     p = rows[-1]
-    assert p["edid"] == lodplan.PROBE_EDID and p["model"] == "t\\Shrub.nif" and p["probe"]["pos"] == [356.0, 200.0, 30.0]
+    assert p["edid"] == lodplan.PROBE_EDID and p["model"] == "t\\Shrub.nif" and p["probe"]["refs"] == [{"fid": lodplan.PROBE_REF, "pos": [356.0, 200.0, 30.0], "scale": 1.0}]
     assert p["mask"] == "ArgoniaNewWorld.esm;00000804" and p["tree_shared"] and p["heavy"]
     assert lodplan.rule_masks(rows) == {}            # no model rule for a tree's model, and no reference rule until made
     assert blocks["probe:landmark"][4] == {(0, 0): 1}
@@ -344,3 +344,36 @@ def test_a_block_with_no_room_drops_the_building():
     load = _far([late, full], blocks)
     assert full["lod16"] and late["mech"] == "none" and not late["lod16"] and "no room" in late["why"]
     assert load[16][(0, 0)] <= lodplan.BUDGET[16]
+
+
+def test_a_kit_citys_merged_squares_share_its_blocks_and_its_unseen_carriers_take_nothing():
+    def ref(model, obnd, x):
+        return {"base": f"{abs(hash(model)) & 0xFFFFFF:06X}:P.esp", "edid": model.rsplit("\\", 1)[-1], "model": model, "obnd": obnd, "pos": [x, 100.0, 0.0]}
+    big = [-1500, -1500, 0, 1500, 1500, 900]
+    refs = [ref(f"Argonia\\Gideon\\blocks\\gideon_{i}_0.nif", big, 2800.0 * i) for i in range(20)]
+    refs += [ref("Argonia\\Gideon\\solids\\ARGWall.nif", big, 10.0)] * 50 + [ref("Argonia\\Joined\\ab12.nif", big, 10.0)]
+    rows, blocks = lodplan.place_rows(refs, lambda m: None, set())
+    for r in rows:
+        if r.get("square"):
+            r["triangles"] = 90000
+    sq = [r for r in rows if r.get("square")]
+    assert len(sq) == 20 and all(r["mech"] == "none" for r in rows)         # nothing of the carriers or the joined things
+    load, targets = lodplan.squares_first(rows, blocks, {})
+    assert set(targets.values()) == {lodplan.SQUARE_MAX}                    # six of them in the fullest LOD4 block
+    assert all(load[lvl][k] <= lodplan.CITY[lvl] for lvl in load for k in load[lvl])
+    m = "argonia\\gideon\\blocks\\gideon_0_0.nif"
+    lodplan.squares_first(rows, blocks, {m: {"lod": "lod\\x_lod_0.nif", "triangles": 580}})
+    made = next(r for r in rows if lodplan._model(r) == m)
+    assert made["mech"] == "lodmodel" and made["lod8"] and made["lod16"]    # its skyline and its look on the map
+    city = lodplan.city_blocks(rows, blocks)
+    assert lodplan.most(16, (0, 0), city) == lodplan.CITY[16] and lodplan.most(16, (9, 9), city) == lodplan.BUDGET[16]
+
+
+def test_a_tree_whose_own_far_model_is_bark_alone_is_a_billboard_tree(monkeypatch):
+    cut = {"t\\trees\\cyp.nif": 1.0, "t\\trees\\cyp_lod.nif": 0.0, "t\\trees\\knee.nif": 0.34, "t\\trees\\knee_lod.nif": 0.0,
+           "t\\trees\\fir.nif": 0.9, "t\\trees\\fir_lod.nif": 0.8, "t\\rocks\\cliff.nif": 0.6, "t\\rocks\\cliff_lod.nif": 0.0}
+    monkeypatch.setattr(lodplan, "cut_out", lambda m, read: cut.get(m))
+    lodplan._lost.clear()
+    read = lambda m: b"x" if m in cut else None  # noqa: E731
+    assert [m for m in cut if "_lod" not in m and lodplan.lost_leaves(m, read)] == ["t\\trees\\cyp.nif"]
+    lodplan._lost.clear()

@@ -130,6 +130,8 @@ Get-Content $o -EA SilentlyContinue' ;;
   # put and get refresh the busy flag too: a push of 1 GB parts by scp alone ran 15 min without a ps, and
   # idle-stop.ps1 shut the machine down mid-push (2026-11-05 20:20).
   get) ps 'New-Item -ItemType File -Force C:\argonia\state\busy | Out-Null' >/dev/null || true; scp "${SSH_OPTS[@]}" -r "Administrator@$(ip):$2" "$3" ;;
+  stream)   # a file of the machine to stdout, never written on this disk (scp's own older protocol writes in order, as a pipe needs)
+    ps 'New-Item -ItemType File -Force C:\argonia\state\busy | Out-Null' >/dev/null || true; scp -O -q "${SSH_OPTS[@]}" "Administrator@$(ip):$2" /dev/stdout ;;
   put) shift; dst=${!#}; ps 'New-Item -ItemType File -Force C:\argonia\state\busy | Out-Null' >/dev/null || true; scp "${SSH_OPTS[@]}" -r "${@:1:$#-1}" "Administrator@$(ip):$dst" ;;
   setup)
     stage="${2:-all}"

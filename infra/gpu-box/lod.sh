@@ -44,6 +44,8 @@
 #   lod.sh restore             each file that is not, put back from the store, and check-made again
 #   lod.sh check               the derived folder listed on the machine, then every expected terrain LOD file per level
 #                              checked (mapdata.py check): out/newworld/lod/check.txt
+#   lod.sh mapcheck            the files the world map draws, read back: its trees, buildings and roads (mapcheck.py; part of
+#                              check)
 #   THE SMALL WORLD
 #   lod.sh selftest [step ...] the whole make on the small test world (tools/newworld/edit.sh small: one block of
 #                              the real build as ArgoniaSmallWorld.esm) in minutes: preflight, run, check, coverage,
@@ -406,6 +408,16 @@ do_check() {
   local fh="$out/farheight" x; rm -rf "$fh"; mkdir -p "$fh"
   while IFS= read -r x; do "$run" get "${MOD//\\//}/$x" "$fh/" >/dev/null </dev/null; done < <("$PY" -m tools.newworld.world.farheight blocks "$out/files.txt" --plugin "$src" --world "$WORLD")
   "$PY" -m tools.newworld.world.farheight check "$fh" --plugin "$src" --logs "$logs" | tee -a "$out/check.txt"
+  do_mapcheck "$logs"
+}
+do_mapcheck() {  # what the world map draws (objects at LOD16, ground at LOD32), read back: its trees, buildings and roads
+  local mf="$out/map-files" t=$MWORK\\map-files logs=${1:-$out/logs} roads=
+  [ -n "$SMALL" ] || ! roads_on || roads=--roads
+  rm -rf "$mf"; mkdir -p "$mf"
+  "$run" ps "Set-Location '$MOD'; \$l=@(Get-ChildItem 'meshes\\terrain\\$WORLD\\objects' -File -Filter '*.16.*.bto' -EA SilentlyContinue; Get-ChildItem 'textures\\terrain\\$WORLD' -File -EA SilentlyContinue | ? { \$_.Name -match '\\.32\\.-?\\d+\\.-?\\d+\\.dds\$' }) | % { \$_.FullName.Substring('$MOD'.Length + 1).Replace('\\','/') }; if (-not \$l) { throw 'the laid far folder holds no LOD16 objects and no LOD32 ground' }; [IO.File]::WriteAllText('$t.txt', (\$l -join \"\`n\") + \"\`n\"); tar -cf '$t.tar' -T '$t.txt'; if (\$LASTEXITCODE) { throw 'tar failed' }" >/dev/null
+  "$run" get "$MW/map-files.tar" "$mf/" >/dev/null; tar -xf "$mf/map-files.tar" -C "$mf"; rm "$mf/map-files.tar"
+  "$run" ps "Remove-Item '$t.tar', '$t.txt'" >/dev/null
+  "$PY" -m tools.newworld.world.mapcheck "$mf" --logs "$logs" --plugin "$src" --places "$PLACES" --world "$WORLD" $roads | tee -a "$out/check.txt"
 }
 
 made_hashes() {  # the laid far folder on the machine, every file's digest: $out/made-hashes.txt
@@ -415,11 +427,16 @@ store_tar() {  # $1 the id: the laid far folder, or with $2 (a list on the machi
   [ -z "$SMALL" ] || return 0
   local obj="s3://${ARGONIA_PRIVATE_BUCKET:-argonia-private-050977237313}/nw/farland/files/$1.tar"
   if aws s3 ls "$obj" >/dev/null 2>&1; then echo "store: $1 is there"; return; fi
-  "$run" ps "Set-Location '$MOD'; tar -cf $MWORK\\far.tar $([ -n "${2:-}" ] && echo "-T $2" || echo '*'); if (\$LASTEXITCODE) { throw 'store: tar failed' }" >/dev/null
-  rm -f "$out/far.tar"; "$run" get "$MW/far.tar" "$out/far.tar" >/dev/null
-  aws s3 cp --only-show-errors "$out/far.tar" "$obj"
-  "$run" ps "Remove-Item $MWORK\\far.tar" >/dev/null
-  echo "store: $(du -m "$out/far.tar" | cut -f1) MB of $1"; rm -f "$out/far.tar"
+  # the archive is as large as the far folder (14 GB and more): it is written on the machine's own spare disk where it has
+  # one, and streamed from there into the store, so that neither machine's working disk ever holds it
+  local tar n got
+  tar=$("$run" ps "\$d=if ([IO.Directory]::Exists('G:\\')) { 'G:\\argonia-lod' } else { '$MWORK' }; New-Item -ItemType Directory -Force \$d | Out-Null; \"\$d\\far.tar\"" | tr -d '\r' | tail -1)
+  n=$("$run" ps "Set-Location '$MOD'; tar -cf $tar $([ -n "${2:-}" ] && echo "-T $2" || echo '*'); if (\$LASTEXITCODE) { throw 'store: tar failed' }; (Get-Item '$tar').Length" | tr -d '\r' | tail -1)
+  "$run" stream "${tar//\\//}" | aws s3 cp --only-show-errors --expected-size "$n" - "$obj"
+  got=$(aws s3api head-object --bucket "${ARGONIA_PRIVATE_BUCKET:-argonia-private-050977237313}" --key "nw/farland/files/$1.tar" --query ContentLength --output text)
+  "$run" ps "Remove-Item '$tar'" >/dev/null
+  [ "$got" = "$n" ] || { echo "lod.sh: the store holds $got bytes of $1, the machine wrote $n: not recorded" >&2; exit 1; }
+  echo "store: $((n / 1048576)) MB of $1"
 }
 do_made() {  # the far landscape recorded as made: its files' digests, what it was made over, the tools' own exports
   [ ! -f "$FAR/made.json" ] || { finish_made; echo "made: recorded"; return; }
@@ -602,6 +619,7 @@ case "$cmd" in
           echo "DEPLOY OK: $ESM in the game's Data folder is the build's" ;;
   run) refuse_made; put_ps1; do_run "$@" ;;
   check) put_ps1; do_check ;;
+  mapcheck) do_mapcheck ;;
   survey) [ -n "${1:-}" ] || { sed -n '2,73p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
   stage)
     # the map, the LOD plan and their apply into the world file are the rebuild's map and esm stages' outputs: the LOD

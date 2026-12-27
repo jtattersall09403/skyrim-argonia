@@ -22,7 +22,7 @@ static class NewWorldMap
     const string World = "ArgoniaBlackMarsh";
     const uint IdMarkers = 0xFF0000;  // marker k: IdMarkers + k (NewWorld.cs: cells 0x100000.., refs 0x200000..)
     const uint IdCoc = 0xFE0000;  // teleport marker k: IdCoc + k
-    const uint IdProbeBase = 0x000803, IdProbeRef = 0x000804;  // the small world's LOD probe (idspace.py `lod-probe`)
+    const uint IdProbeFirst = 0x000803, IdProbeLast = 0x00082F;  // the small world's LOD probes (idspace.py `lod-probe`)
     static readonly FormKey MapMarkerBase = FormKey.Factory("000010:Skyrim.esm");
     static readonly FormKey CocMarkerBase = FormKey.Factory("000032:Skyrim.esm");  // COCMarkerHeading
 
@@ -64,8 +64,8 @@ static class NewWorldMap
         ours.BeginWrite.ToPath(esm).WithLoadOrder([mk, ours.ModKey]).WithDataFolder(data).Write();
         File.WriteAllText(Path.Combine(map, "map.json"), """{"usable": [0, 0], "nw": [-1, 1], "se": [1, -1], "bounds": [-1, -1, 1, 1]}""");
         File.WriteAllText(Path.Combine(map, "markers.json"), """{"markers": [{"place": "a-place", "discovered": true, "x": 1, "y": 2, "z": 3, "name": "A Place", "type": "City"}]}""");
-        var bases = ids.Select(id => $$"""{"mech": "tree", "sig": "STAT", "edid": "MasterTree{{id:X}}", "key": "{{id:X6}}:{{mk.FileName}}"}""")
-            .Append("""{"mech": "tree", "sig": "STAT", "edid": "OurTree", "key": null}""");
+        var bases = ids.Select(id => $$"""{"mech": "tree", "sig": "STAT", "edid": "MasterTree{{id:X}}", "key": "{{id:X6}}:{{mk.FileName}}", "model": "t\\m{{id:X}}.nif"}""")
+            .Append("""{"mech": "tree", "sig": "STAT", "edid": "OurTree", "key": null, "model": "t\\ours.nif"}""");
         File.WriteAllText(Path.Combine(map, "lodplan.json"), $$"""{"bases": [{{string.Join(", ", bases)}}]}""");
         var fails = new List<string>();
         var runs = new List<byte[]>();
@@ -357,38 +357,51 @@ static class NewWorldMap
     static string CarrierLevels(JsonElement b) => $"{(b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full")},None,None";
     static string Squash(string file) => new string(file.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
 
-    // The small world's LOD probe (lodplan.py probe_row): a landmark of the kind a place makes, a static whose model is
-    // a billboarded tree's, with one reference flagged Visible When Distant beside the trees, so the self-test proves
-    // the landmark gets its far model and the trees keep their billboards. Made again on every apply at fixed ids.
+    // The small world's LOD probes (lodplan.py probe_row, more_probes): each a base of its own (a static, by the plan's form
+    // id) or a master's, with references at the plan's form ids, flagged as the plan says (a landmark: Visible When
+    // Distant), ahead of their cell's other references and behind the file's other statics, so an apply writes the same
+    // bytes whatever the last one left. Made again on every apply; a province's plan holds none, and then nothing of its file is touched.
+    static bool IsProbe(SkyrimMod mod, FormKey k) => k.ModKey == mod.ModKey && k.ID is >= IdProbeFirst and <= IdProbeLast;
     static void Probe(SkyrimMod mod, JsonElement d)
     {
-        mod.Statics.Remove(new FormKey(mod.ModKey, IdProbeBase));
+        bool Ours(FormKey k) => IsProbe(mod, k);
+        foreach (var k in mod.Statics.Where(s => Ours(s.FormKey)).Select(s => s.FormKey).ToList()) mod.Statics.Remove(k);
         foreach (var w in mod.Worldspaces)
             foreach (var c in Cells(w).Append(w.TopCell).OfType<Cell>())
-                c.Temporary.RemoveAll(r => r.FormKey == new FormKey(mod.ModKey, IdProbeRef));
-        var b = d.GetProperty("bases").EnumerateArray().FirstOrDefault(x => x.TryGetProperty("probe", out _));
-        if (b.ValueKind != JsonValueKind.Object) return;
-        var p = b.GetProperty("probe");
-        var st = new Static(new FormKey(mod.ModKey, IdProbeBase), Rel)
+                c.Temporary.RemoveAll(r => Ours(r.FormKey));
+        foreach (var b in d.GetProperty("bases").EnumerateArray().Where(x => x.TryGetProperty("probe", out _)))
         {
-            EditorID = b.GetProperty("edid").GetString(),
-            Model = new Model { File = b.GetProperty("model").GetString()! },
-        };
-        var o = p.GetProperty("obnd");
-        st.ObjectBounds = new ObjectBounds { First = new P3Int16(o[0].GetInt16(), o[1].GetInt16(), o[2].GetInt16()),
-                                             Second = new P3Int16(o[3].GetInt16(), o[4].GetInt16(), o[5].GetInt16()) };
-        mod.Statics.Set(st);
-        var pos = p.GetProperty("pos");
-        var (x, y) = ((float)pos[0].GetDouble(), (float)pos[1].GetDouble());
-        var g = ((int)Math.Floor(x / 4096), (int)Math.Floor(y / 4096));
-        var cell = mod.Worldspaces.SelectMany(Cells).FirstOrDefault(c => c.Grid != null && (c.Grid.Point.X, c.Grid.Point.Y) == g)
-                   ?? throw new InvalidDataException($"lodplan: the probe's cell {g} is in no worldspace");
-        cell.Temporary.Add(new PlacedObject(new FormKey(mod.ModKey, IdProbeRef), Rel)
-        {
-            MajorRecordFlagsRaw = 0x8000,  // Visible When Distant: a landmark, as a place agent flags one
-            Base = new FormLinkNullable<IPlaceableObjectGetter>(st.FormKey),
-            Placement = new Placement { Position = new P3Float(x, y, (float)pos[2].GetDouble()), Rotation = new P3Float(0, 0, 0) },
-        });
+            var p = b.GetProperty("probe");
+            FormKey bk;
+            if (p.GetProperty("base").ValueKind == JsonValueKind.Number)
+            {
+                var st = new Static(bk = new FormKey(mod.ModKey, p.GetProperty("base").GetUInt32()), Rel)
+                {
+                    EditorID = b.GetProperty("edid").GetString(),
+                    Model = new Model { File = b.GetProperty("model").GetString()! },
+                };
+                var o = p.GetProperty("obnd");
+                st.ObjectBounds = new ObjectBounds { First = new P3Int16(o[0].GetInt16(), o[1].GetInt16(), o[2].GetInt16()),
+                                                     Second = new P3Int16(o[3].GetInt16(), o[4].GetInt16(), o[5].GetInt16()) };
+                mod.Statics.Set(st);
+            }
+            else bk = FormKey.Factory(b.GetProperty("key").GetString()!);
+            foreach (var r in p.GetProperty("refs").EnumerateArray())
+            {
+                var pos = r.GetProperty("pos");
+                var (x, y) = ((float)pos[0].GetDouble(), (float)pos[1].GetDouble());
+                var g = ((int)Math.Floor(x / 4096), (int)Math.Floor(y / 4096));
+                var cell = mod.Worldspaces.SelectMany(Cells).FirstOrDefault(c => c.Grid != null && (c.Grid.Point.X, c.Grid.Point.Y) == g)
+                           ?? throw new InvalidDataException($"lodplan: the probe's cell {g} is in no worldspace");
+                cell.Temporary.Insert(0, new PlacedObject(new FormKey(mod.ModKey, r.GetProperty("fid").GetUInt32()), Rel)
+                {
+                    MajorRecordFlagsRaw = p.GetProperty("flags").GetInt32(),
+                    Base = new FormLinkNullable<IPlaceableObjectGetter>(bk),
+                    Scale = r.GetProperty("scale").GetSingle(),
+                    Placement = new Placement { Position = new P3Float(x, y, (float)pos[2].GetDouble()), Rotation = new P3Float(0, 0, 0) },
+                });
+            }
+        }
     }
 
     static (int, int, int) LodPlan(SkyrimMod mod, string mapDir, string data)
@@ -471,7 +484,7 @@ static class NewWorldMap
         var lo = mod.ModHeader.MasterReferences.Select(m => m.Master).ToList();
         var all = mod.Statics.ToList();
         mod.Statics.Clear();
-        foreach (var s in all.Where(s => s.FormKey.ModKey == mod.ModKey)) mod.Statics.Set(s);
+        foreach (var s in all.Where(s => s.FormKey.ModKey == mod.ModKey).OrderBy(s => IsProbe(mod, s.FormKey) ? s.FormKey.ID : 0)) mod.Statics.Set(s);
         foreach (var s in all.Where(s => s.FormKey.ModKey != mod.ModKey)
                      .OrderByDescending(s => lo.IndexOf(s.FormKey.ModKey)).ThenByDescending(s => s.FormKey.ID)) mod.Statics.Set(s);
         foreach (var f in Directory.GetFiles(mapDir, "DynDOLOD_SSE_*")) File.Delete(f);

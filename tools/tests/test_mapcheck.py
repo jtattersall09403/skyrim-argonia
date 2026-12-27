@@ -1,0 +1,43 @@
+"""The world map's own files are read for its trees, buildings and roads (tools/newworld/world/mapcheck.py)."""
+import numpy as np
+
+from tools.newworld.world import farheight, mapcheck
+
+
+def quad(x, y, w, z=0.0, h=900.0):
+    return [(x - w / 2, y, z), (x + w / 2, y, z), (x - w / 2, y, z + h), (x + w / 2, y, z + h)]
+
+
+def tiles(monkeypatch, tmp_path, verts):
+    """One LOD16 block file of those vertices (none: no file)."""
+    f = tmp_path / "W.16.0.0.bto"
+    f.write_bytes(b"x")
+    monkeypatch.setattr(farheight, "bto", lambda raw: np.array(verts, float))
+    return {(0, 0): f} if verts else {}
+
+
+def test_a_map_without_its_leafy_trees_fails(monkeypatch, tmp_path):
+    trees = {(0, 0): [{"edid": "Oak", "x": 1000.0 * i, "y": 500.0, "scale": 1.0} for i in range(1, 11)]}
+    full = [v for t in trees[0, 0] for v in quad(t["x"], t["y"], 400.0)]
+    assert not mapcheck.trees_fault(trees, tiles(monkeypatch, tmp_path, full), {"oak": 400.0})
+    # the trees at LOD4 alone, as the map had them: no file, or a file of cliffs
+    assert mapcheck.trees_fault(trees, {}, {"oak": 400.0})
+    assert mapcheck.trees_fault(trees, tiles(monkeypatch, tmp_path, [(3000.0, 9000.0, 0.0)] * 50), {"oak": 400.0})
+    assert mapcheck.trees_fault({}, {}, {})                          # nothing looked for is no pass
+
+
+def test_a_map_without_a_places_buildings_fails_naming_them(monkeypatch, tmp_path):
+    hall = {"edid": "Hall", "model": "hall.nif", "tris": 100, "at": (5000.0, 5000.0), "z": 0.0, "off": 0.0, "reach": 800.0, "low": 0, "high": 700}
+    verts = [(4500.0 + 10 * i, 5000.0, 7.0 * i) for i in range(100)]
+    assert not mapcheck.buildings_fault([hall], tiles(monkeypatch, tmp_path, verts))
+    got = mapcheck.buildings_fault([hall], tiles(monkeypatch, tmp_path, [(60000.0, 100.0, 0.0)] * 100))
+    assert len(got) == 1 and "Hall" in got[0]
+
+
+def test_a_road_as_pale_as_its_ground_is_not_on_the_map():
+    from tools.newworld import maproads
+    cover = np.zeros((64, 64))
+    cover[30, :] = 0.9
+    ground = np.full((64, 64, 3), 0.4)
+    assert mapcheck.road_tone(ground, cover)[1] > mapcheck.DARK
+    assert mapcheck.road_tone(maproads.emphasise(ground, cover), cover)[1] <= mapcheck.DARK

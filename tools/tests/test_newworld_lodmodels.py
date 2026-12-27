@@ -111,7 +111,7 @@ class Plan:
         (tmp / "plugin/map").mkdir(parents=True)
         monkeypatch.setattr(lodmodels, "NIFLOD", tmp)
 
-        def make(raw, target, read_tex):
+        def make(raw, target, read_tex, square=False):
             self.made.append(raw)
             return raw + b" far", {"triangles": 50}, []
         monkeypatch.setattr(lodmodels, "make", make)
@@ -161,3 +161,48 @@ def test_an_altered_far_model_stops_the_run_and_a_lost_one_comes_back(tmp_path, 
     f.write_bytes(b"other")
     with pytest.raises(SystemExit, match="altered with no edit"):
         p.build({"a.nif": 60})
+
+
+def house(at=(0.0, 0.0), seed=0):
+    """A house in one soup: four walls and a pitched roof cut into many small squares, a jug inside that nobody sees."""
+    quads = []
+    x0, y0 = at
+    for a, b in (((0, 0), (600, 0)), ((600, 0), (600, 400)), ((600, 400), (0, 400)), ((0, 400), (0, 0))):
+        quads.append(((*a, 0), (b[0] - a[0], b[1] - a[1], 0), (0, 0, 300)))
+    quads += [((0, 0, 300), (600, 0, 0), (0, 200, 150)), ((600, 400, 300), (-600, 0, 0), (0, -200, 150)), ((250, 180, 20), (30, 0, 0), (0, 0, 30))]
+    P, I, UV = [], [], []
+    for o, u, v in quads:
+        n = 12
+        for i in range(n):
+            for j in range(n):
+                k = len(P)
+                for s, t in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
+                    q = np.array(o, float) + np.array(u) * s / n + np.array(v) * t / n
+                    P.append(q + (x0, y0, 0))
+                    UV.append((np.linalg.norm(np.array(u)) * s / n / 100, np.linalg.norm(np.array(v)) * t / n / 100))
+                I += [(k, k + 1, k + 2), (k, k + 2, k + 3)]
+    return {"P": np.array(P), "UV": np.array(UV), "I": np.array(I), "N": None, "C": None, "tex": ["a.dds", "a_n.dds"],
+            "two_sided": False, "alpha_test": False, "area": 1.0}
+
+
+def test_a_city_square_is_drawn_by_its_flat_faces_and_what_is_never_seen_is_left_out():
+    from tools.newworld.world import squares
+    src = house()
+    done, share = squares.far([src], 40, rays=200)
+    P, n = done[0]["P"], sum(len(p["I"]) for p in done)
+    assert n <= 14 and share > 0.95                                 # six faces, not 2,016 triangles
+    assert np.abs(P.min(0) - src["P"].min(0)).max() < 20 and np.abs(P.max(0) - src["P"].max(0)).max() < 20
+    # the texture keeps its size on the faces: 100 units a repeat
+    for p in done:
+        for t in p["I"]:
+            e = np.linalg.norm(p["P"][t[1]] - p["P"][t[0]])
+            assert abs(np.linalg.norm(p["UV"][t[1]] - p["UV"][t[0]]) * 100 - e) < 0.05 * e
+    few, less = squares.far([src], 4, rays=200)
+    assert sum(len(p["I"]) for p in few) <= 4 and less < share      # the faces seen most first
+
+
+def test_the_kits_models_are_told_apart_by_what_they_draw():
+    from tools.newworld.world import squares
+    assert squares.is_square("Argonia/Gideon/blocks/gideon_m2_m1.nif") and not squares.is_square("Argonia\\Gideon\\ARGGidHouse.nif")
+    assert squares.is_carrier("Argonia\\Joined\\solids\\57aa.nif") and not squares.is_joined("Argonia\\Joined\\solids\\57aa.nif")
+    assert squares.is_joined("Argonia\\Joined\\57aa.nif")

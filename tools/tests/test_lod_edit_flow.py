@@ -60,10 +60,14 @@ if cmd in ("ps", "desktop"):
     elif m := re.search(r"Set-Content (\S+made\.txt) '([^']*)'", c): at(m[1]).write_text(m[2])
     elif m := re.search(r"tar -cf (\S+) \*;", c):
         with tarfile.open(at(m[1]), "w") as t: t.add(mod, ".")
+        print(at(m[1]).stat().st_size)
     elif m := re.search(r"tar -cf (\S+) -T (\S+);", c):
         with tarfile.open(at(m[1]), "w") as t:
             for f in at(m[2]).read_text().split("\n"):
                 if f: t.add(mod / f, f)
+        print(at(m[1]).stat().st_size)
+    elif "far.tar" in c and "Exists('G:" in c: print("C:\\argonia\\lod\\far.tar")
+elif cmd == "stream": sys.stdout.buffer.write(at(a[0]).read_bytes())
 elif cmd == "put":
     d = at(a[-1]); d.mkdir(parents=True, exist_ok=True) if a[-1].endswith("/") else d.parent.mkdir(parents=True, exist_ok=True)
     for s in a[:-1]:
@@ -77,7 +81,10 @@ elif cmd == "get":
 '''
 AWS = r'''#!/usr/bin/env bash
 echo "$*" >> "$M/aws"
-case "$1 $2" in "s3 ls") exit 1 ;; "s3 cp") cp "${@: -2:1}" "$M/stored-$(basename "${@: -1}")" ;; esac
+case "$1 $2" in "s3 ls") exit 1 ;;
+  "s3 cp") if [ "${@: -2:1}" = - ]; then cat > "$M/stored-$(basename "${@: -1}")"; [ -z "${CUT:-}" ] || truncate -s 100 "$M/stored-$(basename "${@: -1}")"
+           else cp "${@: -2:1}" "$M/stored-$(basename "${@: -1}")"; fi ;;
+  "s3api head-object") while [ "$1" != --key ]; do shift; done; stat -c %s "$M/stored-$(basename "$2")" ;; esac
 '''
 
 
@@ -227,3 +234,11 @@ def test_the_trial_edits_the_small_world_twice_and_holds_it_against_the_whole_ma
                              "preflight", "prepare -Edit", "texgen -Edit", "dyndolod -Edit", "objects -Edit", "lay -Edit", "made",
                              "run", "objects -Edit", "compare edited whole", "unlay"]
     assert machine.stored == [f"stored-{machine.first}.tar"]           # nothing of the small world is stored
+
+
+def test_a_far_folder_stored_short_is_not_recorded(machine):
+    import re
+    machine.home.made.unlink()
+    F.begin(machine.home, [machine.esm])
+    rc, out = machine.sh("made", CUT="1")
+    assert rc != 0 and re.search(r"the store holds 100 bytes", out) and not machine.home.made.exists()

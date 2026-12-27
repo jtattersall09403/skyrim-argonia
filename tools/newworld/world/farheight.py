@@ -53,8 +53,13 @@ def deep_trees(plugin: Path, depth_of=depth) -> list[dict]:
             r = json.loads(ln)
             if r["base"] in rows:
                 by[r["base"]].append(r)
+    for b, row in rows.items():   # the small world's mangroves (lodplan.py more_probes)
+        by[b] += [{"base": b, "fid": f"{p['fid']:06X}", "x": p["pos"][0], "y": p["pos"][1], "z": p["pos"][2], "scale": p["scale"]}
+                  for p in (row.get("probe") or {}).get("refs", ())]
     out = []
     for b, refs in by.items():
+        if not refs:
+            continue
         s = float(np.median([r["scale"] for r in refs]))
         if s <= 1.0:
             continue
