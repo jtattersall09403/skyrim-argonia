@@ -291,6 +291,13 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
             r["owner"] = owner(row.owner_person_id, None, row.owner_faction, f"loose {sref}")
             r["base"], r["stock_base_from"] = fk, base
             out["kept_loose"].append(sref)
+        elif isinstance(r.get("note"), dict) and sig == "BOOK":
+            # a sheet of ours lying in sight: the ref stands on the plain sheet and is given a copy with our words
+            nfk = ids(f"book:note:{r['space']}:{sref}")
+            out.setdefault("notes", []).append({"fk": nfk, "edid": f"ANP_{pid}_Note{len(out.get('notes', [])) + 1:03d}",
+                                                "from": NOTE_TEMPLATE, "name": r["note"]["name"], "text": r["note"]["text"]})
+            r["base"], r["stock_base_from"] = nfk, base
+            out["kept_loose"].append(sref)
         elif r.get("name"):
             problem(f"stock: {sref} in {r['space']}: named {r['name']!r}, but only a container, a room's inner door or a loose row's jewel "
                     f"carries a name of ours (its base {base} is a {sig})")

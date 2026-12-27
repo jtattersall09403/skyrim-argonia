@@ -207,7 +207,7 @@ def guarded(argv: list, root: Path = ROOT):
             key = (lambda r: (r["base"], *r["pos"])) if f.name == "clear.jsonl" else (lambda r: tuple(r["cell"])) if f.name == "land.jsonl" else lambda r: r["id"]
             a, b = _read(said), _rows(f)
             want = only(a, b, ours, key)
-            if want == b:
+            if {key(r): r for r in want} == {key(r): r for r in b}:      # a new row stands where the file's order puts it, not last
                 continue
             old, new = {key(r): r for r in a}, {key(r): r for r in b}
             off.setdefault(place, []).extend(f"{f.parent.name + '/' if f.name == 'refs.jsonl' else ''}{f.stem}: {k}" for k in old.keys() | new.keys() if old.get(k) != new.get(k) and not ours(old.get(k) or new[k]))

@@ -366,7 +366,7 @@
  },
  "ground": {
   "bundle": "ground.outpost-m13-m65",
-  "sha": "03a93c3aa2168d6fbf507917cd1c6c33b39e8aa9ba4659d42f6abe76b63b728c",
+  "sha": "44350860c53039fbfcc3829e2a1a5bf78c3d0a1907cc8b130742640659e5a0de",
   "stamp": "e07cb46620466a1e"
  },
  "source": {
@@ -518,7 +518,10 @@
   "agent-20261209T234327",
   "agent-20261214T212953",
   "agent-20261215T120910",
-  "agent-20261226T162126"
+  "agent-20261226T162126",
+  "agent-20261227T134947",
+  "agent-20261227T134951",
+  "agent-20261227T135020"
  ],
  "draft": {
   "add": [

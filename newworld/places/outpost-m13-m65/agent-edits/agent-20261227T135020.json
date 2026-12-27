@@ -1,0 +1,12 @@
+{
+ "save_id": "agent-20261227T135020",
+ "place_id": "outpost-m13-m65",
+ "name": "issue 131 item 80: the Owing seen at Ashgate: the work roll lies on the crate",
+ "at": "2026-12-27T13:50:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"space":"exterior","call":"fault","op":"unit.move","unit":"outpost-m13-m65.LOOK002FYPLACE","turn":0.0,"refs":[{"id":"outpost-m13-m65.LOOK002FYPLACE","before":{"pos":[-134090.0,152270.0,142.75],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-134087.0,152265.0,192.0],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}}}],"n":1,"stroke":1,"at":"2026-12-27T13:50:20Z"},
+  {"space":"exterior","call":"fault","op":"ref.move","id":"outpost-m13-m65.LOOK001FYPLACE","before":{"pos":[-134090.0,152270.0,167.48],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[-133930.0,152350.0,159.85],"rot":[0.0,0.0,1.5708],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":2,"stroke":1,"at":"2026-12-27T13:50:20Z"}
+ ]
+}

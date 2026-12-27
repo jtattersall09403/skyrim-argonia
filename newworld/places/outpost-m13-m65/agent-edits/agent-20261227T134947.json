@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261227T134947",
+ "place_id": "outpost-m13-m65",
+ "name": "issue 131 item 80: the Owing seen at Ashgate",
+ "at": "2026-12-27T13:49:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"space":"exterior","call":"fault","op":"ref.add","ref":{"id":"outpost-m13-m65.LOOK001FYPLACE","base":"Skyrim.esm:0C2C1B","pos":[-134090.0,152270.0,167.48],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"issue 131 item 80: the Owing seen at Ashgate","tier":"AGENT_INVENTED","kind":"clutter"},"n":1,"stroke":1,"at":"2026-12-27T13:49:47Z"}
+ ]
+}
