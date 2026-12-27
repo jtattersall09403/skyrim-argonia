@@ -506,9 +506,35 @@ def watch(every=120, again=1200):
         time.sleep(every)
 
 
+def deployed_items():
+    """(issue, item) of every ask the work pile says is on the play machine (its latest `deployed` row is done)."""
+    p = pathlib.Path(os.environ.get("WORK_STATUS") or ROOT / "docs" / "work-status.jsonl")
+    last = {}
+    for line in p.read_text().splitlines() if p.exists() else []:
+        r = json.loads(line) if line.strip() else {}
+        m = re.fullmatch(r"ask:i(\d+)-(\d+):deployed", r.get("item", ""))
+        if m:
+            last[int(m[1]), int(m[2])] = r["state"]
+    return {k for k, state in last.items() if state == "done"}
+
+
+def confirm_owed(rows):
+    """Issues whose every unsettled item is on the play machine: only the closing comment is left, and he has not been
+    told (#132 waited eight days so, one line among the many still in work)."""
+    left, up = {}, deployed_items()
+    for r in items_of(rows):
+        if r["state"] not in SETTLED:
+            left.setdefault(r["issue"], []).append(r["k"])
+    return {i: ks for i, ks in left.items() if all((i, k) in up for k in ks)}
+
+
 def stop_check():
-    """The items not yet settled, for the closing message; never refuses: confirmation comes at the close."""
+    """The items not yet settled, for the closing message, the issues that wait only for their closing comment first;
+    never refuses: confirmation comes at the close."""
     rows = load()
+    for issue, ks in confirm_owed(rows).items():
+        print(f"CONFIRM NOW: #{issue} is all on the play machine and he has not been told: "
+              f"--confirm {issue} --item {','.join(map(str, ks))}")
     for r in items_of(rows):
         if r["state"] not in SETTLED:
             print(f"still {r['state']}: #{r['issue']} item {r['k']}: {r['item']}")

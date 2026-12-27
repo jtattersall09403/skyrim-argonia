@@ -189,6 +189,27 @@ def test_stop_check_lists_and_never_refuses(hub, monkeypatch, capsys):
     assert oi.stop_check() == 0
 
 
+def test_stop_check_puts_an_issue_waiting_only_for_its_closing_comment_first(hub, monkeypatch, capsys, tmp_path):
+    """#132: on the play machine for a day, finished for eight, and he was never told."""
+    status = tmp_path / "status.jsonl"
+    monkeypatch.setenv("WORK_STATUS", str(status))
+    add(monkeypatch, text="the hide", state="doing")
+    up = {"item": "ask:i108-1:deployed", "state": "done"}
+    status.write_text(json.dumps({"item": "ask:i108-1:landed", "state": "done"}) + "\n")
+    oi.stop_check()
+    assert "CONFIRM NOW" not in capsys.readouterr().out          # landed, not on the machine yet
+    status.write_text(json.dumps(up) + "\n")
+    oi.stop_check()
+    assert capsys.readouterr().out.startswith("CONFIRM NOW: #108")
+    status.write_text(json.dumps(up) + "\n" + json.dumps({**up, "state": "open"}) + "\n")
+    oi.stop_check()
+    assert "CONFIRM NOW" not in capsys.readouterr().out          # reopened since
+    status.write_text(json.dumps(up) + "\n")
+    add(monkeypatch, text="the chest", state="open")
+    oi.stop_check()
+    assert "CONFIRM NOW" not in capsys.readouterr().out          # another item of the issue is still in work
+
+
 def test_seeded_ledger_is_well_formed():
     rows = [json.loads(line) for line in (oi.ROOT / "docs" / "owner-items.jsonl").read_text().splitlines() if line]
     seen = set()
