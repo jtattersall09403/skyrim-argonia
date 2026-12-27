@@ -372,3 +372,12 @@ def test_no_key_decides_that_a_face_is_made_again():
     assert "faces_in" not in sh and "key_fresh faces" not in sh and "stamps.json" not in sh and not hasattr(F, "VERSION")
     bake = sh[sh.index("\nbake() {"):]
     assert bake.index("keep_faces &&") < bake.index("send_faces &&")        # a stopped bake's faces are kept first
+
+
+def test_a_finished_bake_leaves_data_before_any_later_step_and_converts_in_batches():
+    """A bake lost its 488 faces on 2026-12-27: one texconv call was too long for Windows, and the game's next start laid
+    Data afresh over what the kit had written there."""
+    s = (Path(__file__).resolve().parents[2] / "infra/gpu-box/records_jobs.ps1").read_text()
+    kept, stamp, conv = s.index('Move-Item $geom "$kept'), s.index("| Set-Content $baked"), s.index("& $tc -nologo")
+    assert kept < stamp < conv
+    assert "$i += 50" in s[:conv]

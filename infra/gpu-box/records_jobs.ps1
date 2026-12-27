@@ -56,7 +56,16 @@ switch ($Stage) {
     $tint = "$Data\textures\actors\character\facegendata\facetint\$plugin"
     $dst = "$Out\facegen"; Remove-Item $dst -Recurse -Force -EA SilentlyContinue
     New-Item -ItemType Directory -Force "$dst\meshes\actors\character\facegendata\facegeom\$plugin", "$dst\textures\actors\character\facegendata\facetint\$plugin" | Out-Null
-    Remove-Item $geom, $tint -Recurse -Force -EA SilentlyContinue   # only this run's bake is read back
+    # The kit takes most of an hour. A bake whose later step failed is read again, never baked again: once the kit is
+    # done its files are moved out of Data to $kept (the game's next start lays Data afresh and would take them), then
+    # its plugin's hash and start are written to $baked; a run on the same faces-only plugin starts from there.
+    $baked = "$Root\facegen-baked.txt"; $kept = "$Root\facegen-kept"
+    Need "$In\facegen\$plugin" "the faces-only $plugin (records_jobs.sh facegen makes it)"
+    $inHash = (Get-FileHash "$In\facegen\$plugin").Hash
+    $was = @(Get-Content $baked -EA SilentlyContinue)
+    $again = $was.Count -eq 2 -and $was[0] -eq $inHash -and (Test-Path "$kept\geom") -and (Test-Path "$kept\tint")
+    if ($again) { 'facegen: this plugin is baked already; its files are read again' }
+    else { Remove-Item $baked, $kept, $geom, $tint -Recurse -Force -EA SilentlyContinue }   # only this plugin's bake is read back
     # Run in the desktop session (records_jobs.sh starts it there). Started by CreateProcess with the exact command
     # line: Start-Process left a trailing space on the argument, and the kit looked for "ArgoniaNWPlaces.esp " and
     # aborted ("MASTERFILE: Could not get file pointer"). The kit exports every person of the plugin, then stays
@@ -89,11 +98,11 @@ public static class FgW {
     # The kit bakes from the faces-only copy of the plugin (in\facegen\, ArgoniaPlacesBuild faces): the laid plugin
     # needs ArgoniaNewWorld.esm, whose references overflow the kit's handle table and stall it at loading. The laid
     # plugin is held aside meanwhile and put back after, also by the next run if this one was cut off.
-    Need "$In\facegen\$plugin" "the faces-only $plugin (records_jobs.sh facegen makes it)"
+    $t0 = Get-Date; $why = ''; $p = $null
+    if ($again) { $t0 = [datetime]::Parse($was[1], $null, 'RoundtripKind') } else {
     Move-Item -Force "$Data\$plugin" $held
     Copy-Item "$In\facegen\$plugin" "$Data\$plugin"
     Remove-Item "$Game\EditorWarnings.txt" -EA SilentlyContinue
-    $t0 = Get-Date
     try {
     $si = New-Object Diagnostics.ProcessStartInfo($ck, "-ExportFaceGenData:$plugin")
     $si.WorkingDirectory = $Game; $si.UseShellExecute = $false
@@ -126,17 +135,25 @@ public static class FgW {
       Start-Sleep 2; Move-Item -Force $held "$Data\$plugin"
     }
     if ($why) { (@("facegen: the Creation Kit stopped: $why; its windows:") + $wins) | Tee-Object "$Out\facegen.log"; exit 1 }
+    New-Item -ItemType Directory -Force $kept | Out-Null
+    Move-Item $geom "$kept\geom"; Move-Item $tint "$kept\tint"
+    $inHash, $t0.ToString('o') | Set-Content $baked
+    }
+    $geom = "$kept\geom"; $tint = "$kept\tint"
     # The kit writes each skin tint as a .tga; the game reads a .dds: made with DirectX's texconv (DynDOLOD's copy),
     # 512 x 512 uncompressed 32-bit with no mipmaps, as the Creation Kit writes Skyrim's own (1 048 704 bytes).
     $tc = 'C:\argonia\tools\dyndolod\DynDOLOD\Edit Scripts\Texconvx64.exe'; Need $tc 'texconv (DynDOLOD, setup.ps1 installs it)'
     $tgas = @(Get-ChildItem "$tint\*.tga" -EA SilentlyContinue)
     if ($tgas.Count) {
-      & $tc -nologo -y -f R8G8B8A8_UNORM -m 1 -ft dds -o $tint @($tgas | ForEach-Object FullName) | Out-Null
+      # 50 a call: Windows refuses a command line over 32 767 characters, which about 200 of these paths reach
+      for ($i = 0; $i -lt $tgas.Count; $i += 50) {
+        & $tc -nologo -y -f R8G8B8A8_UNORM -m 1 -ft dds -o $tint @($tgas[$i..([Math]::Min($i + 49, $tgas.Count - 1))] | ForEach-Object FullName) | Out-Null
+      }
       foreach ($f in $tgas) { if (Test-Path ($f.FullName -replace '\.tga$', '.dds')) { Remove-Item $f.FullName } }
     }
     $secs = [int]((Get-Date) - $t0).TotalSeconds
     $nifs = @(Get-ChildItem "$geom\*.nif" -EA SilentlyContinue); $made = $nifs.Count
-    $log = @("facegen: CreationKit.exe -ExportFaceGenData:$plugin in $secs s; $made head meshes under $geom ($(($nifs | Select-Object -First 4 | ForEach-Object Name) -join ', ')); the kit $(if ($p.HasExited) { "exited rc=$($p.ExitCode)" } else { 'was closed' })")
+    $log = @("facegen: CreationKit.exe -ExportFaceGenData:$plugin in $secs s; $made head meshes under $geom ($(($nifs | Select-Object -First 4 | ForEach-Object Name) -join ', ')); the kit $(if (-not $p) { 'had run before' } elseif ($p.HasExited) { "exited rc=$($p.ExitCode)" } else { 'was closed' })")
     $missing = @()
     foreach ($fk in $list) {
       $name = Named $fk
@@ -153,7 +170,7 @@ public static class FgW {
     $raw = "$Out\facegen-raw"; Remove-Item $raw -Recurse -Force -EA SilentlyContinue   # what the kit wrote, as it wrote it
     New-Item -ItemType Directory -Force $raw | Out-Null
     Copy-Item $geom, $tint "$raw\" -Recurse -EA SilentlyContinue
-    Remove-Item $geom, $tint -Recurse -Force -EA SilentlyContinue   # the made files live in ours\derived-NewWorld\argonia-faces, laid by stack.ps1
+    if ($missing.Count -eq 0) { Remove-Item $baked, $kept -Recurse -Force -EA SilentlyContinue }   # the made files live in ours\derived-NewWorld\argonia-faces, laid by stack.ps1
     # The kit also writes faces of other plugins' people the plugin touches; nothing it wrote is left in Data.
     $stray = @(Get-ChildItem "$Data\meshes\actors\character\facegendata\facegeom", "$Data\textures\actors\character\facegendata\facetint" -Recurse -File -EA SilentlyContinue | Where-Object { $_.LastWriteTime -ge $t0 })
     $stray | Remove-Item -Force
