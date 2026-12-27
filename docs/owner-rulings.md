@@ -2597,3 +2597,7 @@ Of the checks (2026-12-19): "automated builds, tests and checks and CI/CD must a
 ## 2026-12-26: insects and birds are a design choice of each place, made while it is built (chat)
 
 "Fort Thornmoth, Nenria, the wreck and Ysan have not been given insects at the eight spots" we shouldn't have insects literally everywhere. It should be a design choice made during the build. Obviously an underwater shipwreck shouldn't have bees for example. Small life is laid where the place's builder chooses it for that place, never everywhere by rule and never to fill a spot a check once listed. The eight spots at Fort Thornmoth, Nenria, Ysan and the wreck of the Pale Harvest are given none on that account; each place's builder decides, the wreck under water getting no bees.
+
+## 2026-12-27: a page is updated only when what he sees on it has changed (chat)
+
+"If it didn't need to be updated then it shouldn't have been, and our process shouldn't make us update pages unless they actually need updating". The Atlas and the story explorer are republished when something he would read or see on them has changed, and only then. A change to a note of ours that names a script counts for nothing, and a build equal to the published page is not sent.

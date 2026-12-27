@@ -34,6 +34,9 @@ levelled main tree; the lead does it where the clerk hands the line over. `make 
 
 `python3 tooling/pages.py status` says what is owed.
 
+A page is owed only for something the owner would read or see on it. A sentence of a story file that names a script or a command of ours
+counts for nothing (`told` in `story_explorer.py`), and a build equal to the published page is marked with nothing to publish.
+
 ## Change the Atlas
 
 The Atlas is a page and its files (index.html, js/, css/, places/, stills/, tiles/, the water files). A change to its code or to

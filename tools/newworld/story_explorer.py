@@ -89,12 +89,29 @@ def record_files(root: Path = ROOT) -> list[Path]:
 STAMP = re.compile(rb"^Made \d{4}-\d{2}-\d{2} from database revision .*\n", re.M)
 
 
+# A note to ourselves in a story file: a sentence that names a script or a command of ours in code marks. It tells the owner
+# nothing of the story, so a change to it alone never makes the page behind; it goes out with the next change that does.
+OURS = re.compile(r"`[^`]*(?:\btools/|\btooling/|\.py\b|\.sh\b|\bpython3? -m)[^`]*`")
+SENTENCE = re.compile(r"(?:(?<=[.;:!?])|(?<=[.;:!?][*_)\"])|(?<=[.;:!?]\*\*))\s+|\n\s*\n|\n(?=[-|#*])")
+
+
+def told(rel: Path, raw: bytes) -> bytes:
+    """What of a source file counts as a change of the page."""
+    raw = STAMP.sub(b"", raw)
+    if rel.suffix != ".md":
+        return raw
+    text = raw.decode("utf-8", "surrogateescape")
+    if not OURS.search(text):
+        return raw
+    return "\n".join(s for s in SENTENCE.split(text) if not OURS.search(s)).encode("utf-8", "surrogateescape")
+
+
 def sources_hash(root: Path = ROOT) -> str:
-    """The hash of what the explorer shows. The digest's stamp line (the day and the revision of the whole database)
+    """The hash of what the explorer tells the owner (`told`). The digest's stamp line (the day and the revision of the whole database)
     is left out: it moves with any table row, a place's stock among them, while the story the page shows has not."""
     h = hashlib.sha256()
     for rel in sources(root):
-        h.update(str(rel).encode() + b"\0" + STAMP.sub(b"", (root / rel).read_bytes()) + b"\0")
+        h.update(str(rel).encode() + b"\0" + told(rel, (root / rel).read_bytes()) + b"\0")
     from tools.newworld.dialogue_explorer import TRIAL
     if root == ROOT and TRIAL.exists():   # the rewrite trial's manifest, kept off main: its rows are shown on the page
         h.update(b"trial\0" + TRIAL.read_bytes())

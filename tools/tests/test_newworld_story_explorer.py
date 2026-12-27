@@ -280,6 +280,16 @@ def test_a_record_change_changes_the_hash(tmp_path):
     assert se.sources_hash(root) != before
 
 
+def test_a_note_naming_our_own_script_never_makes_the_page_behind_and_the_story_round_it_does():
+    """Owner, 2026-12-27: "our process shouldn't make us update pages unless they actually need updating"."""
+    note = ("- *Marque Landing keeps its name.* It is read by the map's stages (`tools/newworld/%s.py`,\n  `PLACE_MAP`), so a new "
+            "name would %s; the name speaks of the %s.\n")
+    told = lambda *a: se.told(Path("pirates.md"), (note % a).encode())   # noqa: E731
+    assert told("rebuild", "rebuild them", "letters") == told("worldfile", "be written out again", "letters")
+    assert told("rebuild", "rebuild them", "letters") != told("rebuild", "rebuild them", "prizes")
+    assert b"keeps its name" in told("rebuild", "rebuild them", "letters")
+
+
 def test_the_digests_database_stamp_does_not_change_the_hash_but_its_text_does(tmp_path):
     root = record_tree(tmp_path / "r")
     idx = root / se.WORLD / "index.md"
