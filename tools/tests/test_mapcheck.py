@@ -17,7 +17,7 @@ def tiles(monkeypatch, tmp_path, verts):
 
 
 def test_a_map_without_its_leafy_trees_fails(monkeypatch, tmp_path):
-    trees = {(0, 0): [{"edid": "Oak", "x": 1000.0 * i, "y": 500.0, "scale": 1.0} for i in range(1, 11)]}
+    trees = {(0, 0): [{"edid": "Oak", "x": 1000.0 * i, "y": 500.0, "z": 0.0, "scale": 1.0} for i in range(1, 11)]}
     full = [v for t in trees[0, 0] for v in quad(t["x"], t["y"], 400.0)]
     assert not mapcheck.trees_fault(trees, tiles(monkeypatch, tmp_path, full), {"oak": 400.0})
     # the trees at LOD4 alone, as the map had them: no file, or a file of cliffs
@@ -41,3 +41,20 @@ def test_a_road_as_pale_as_its_ground_is_not_on_the_map():
     ground = np.full((64, 64, 3), 0.4)
     assert mapcheck.road_tone(ground, cover)[1] > mapcheck.DARK
     assert mapcheck.road_tone(maproads.emphasise(ground, cover), cover)[1] <= mapcheck.DARK
+
+
+def test_a_leafy_kind_absent_from_the_map_or_in_anothers_leaves_fails_by_name(monkeypatch, tmp_path):
+    trees = {(0, 0): [{"edid": e, "x": 1000.0 * i, "y": y, "z": 0.0, "scale": 2.0} for e, y in (("Oak", 500.0), ("Ash", 9000.0)) for i in range(1, 6)]}
+    wide, tex = {"oak": 400.0, "ash": 400.0}, {"oak": "textures\\oak.dds", "ash": "textures\\ash.dds"}
+    at = {"textures\\oak.dds": ("textures\\atlas.dds", 0.0, 0.0, 0.5, 0.5), "textures\\ash.dds": ("textures\\atlas.dds", 0.5, 0.0, 1.0, 0.5)}
+
+    def run(shapes):
+        monkeypatch.setattr(mapcheck, "shapes", lambda raw: [(np.array([v for t in trees[0, 0] if t["edid"] in ks for v in quad(t["x"], t["y"], 800.0)], float),
+                                                              np.array([uv] * 4 * 5 * len(ks), float), "textures\\atlas.dds") for ks, uv in shapes])
+        return mapcheck.kinds_fault(trees, tiles(monkeypatch, tmp_path, [(0.0, 0.0, 0.0)]), wide, tex, at, tmp_path / "kinds.txt")
+    assert not run([(("Oak",), (0.2, 0.2)), (("Ash",), (0.7, 0.2))])
+    assert (tmp_path / "kinds.txt").read_text().splitlines()[1] == "Oak\t5\t5\t5\t5"
+    got = run([(("Oak",), (0.2, 0.2))])
+    assert len(got) == 1 and "Ash" in got[0]
+    assert "wear" in run([(("Oak", "Ash"), (0.2, 0.2))])[0]         # the ash drawn with the oak's leaves
+    assert len(mapcheck.kinds_fault(trees, {}, wide, tex, at, None)) == 2

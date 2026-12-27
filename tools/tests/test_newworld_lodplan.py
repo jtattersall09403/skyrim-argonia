@@ -200,7 +200,7 @@ def test_far_form_expects_a_places_own_tree_billboards_and_lod_models(tmp_path):
         {"edid": "Gland", "mech": "none", "refs": 3, "model": "t\\gland.nif", "cls": "place"},
         {"edid": "Cypress", "mech": "own", "refs": 2, "model": "t\\cypress.nif", "cls": "place"}]}
     (tmp_path / "DynDOLOD_SSE_BillboardsUsed_W.txt").write_text(
-        "Gland [STAT:0A00250E] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\gland_0000250e.dds X 100x200 1\n"
+        "Gland [STAT:0A00250E] Billboard found textures\\terrain\\lodgen\\black marsh.esm\\gland_0000250e.dds X 100x200 1\n"
         "Jungle [TREE:1B001074] Billboard found textures\\terrain\\lodgen\\argonianwplaces.esp\\jungle_00001074.dds X 100x200 1\n"
         "Gone [TREE:0A001111] Billboard found textures\\terrain\\lodgen\\argonianewworld.esm\\gone_00001111.dds X 100x200 1\n")
     stale, far = L.far_form(plan, tmp_path, read=lambda m: b"", extent=lambda m, r: (100.0, 200.0), names=["W"])
@@ -393,7 +393,7 @@ def test_preflight_takes_a_plan_as_written_and_reads_each_trees_billboard_rule(t
     monkeypatch.setattr(lodplan, "build_rows", lambda *a, **k: rows)
     monkeypatch.setattr(lodplan, "leaf_kept", lambda *a: None)
     def run():
-        return lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: None if "_lod" in m else b"x", tex=lambda t: None)
+        return lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: b"x", names=[], tex=lambda t: None)
     ini.write_text(rule.format("Billboard1"))
     assert run() == 0, capsys.readouterr().out
     ini.write_text(rule.format("None"))                 # a leafy tree the map would not show
@@ -423,8 +423,15 @@ def test_the_billboards_are_read_from_this_runs_object_lists_and_never_a_list_le
 
 
 def test_a_tree_with_an_lod_model_dyndolod_would_find_is_a_fault():
-    held = {"landscape\\trees\\cypress1_lod.nif", "lod\\t\\oak_lod.nif"}
-    trees = [{"model": "landscape\\trees\\cypress1.nif"}, {"model": "t\\oak.nif"}, {"model": "t\\ash.nif"}]
-    f = lodplan.tree_lod_faults(trees, lambda m: b"" if m in held else None, "\\landscape\\trees\\cypress1_lod,.mohidden")
+    held = ["meshes\\landscape\\trees\\cypress1_lod.nif", "meshes\\lod\\t\\oak_0a1b2c3dpassthru_lod.nif", "meshes\\x\\ash2_lod_0.nif"]
+    trees = [{"model": "argonia\\trees\\cypress1.nif"}, {"model": "t\\Oak.nif"}, {"model": "t\\ash.nif"}]
+    f = lodplan.tree_lod_faults(trees, held, "\\landscape\\trees\\cypress1_lod,.mohidden")
     assert len(f) == 1 and "oak" in f[0]
-    assert lodplan.tree_lod_faults(trees[:1], lambda m: b"" if m in held else None) == []      # the settings as they stand
+    assert lodplan.tree_lod_faults(trees[:1], held) == []      # the settings as they stand
+
+
+def test_a_tree_with_golden_leaves_is_not_bare_for_its_textures_name():
+    def bare(m):
+        return lodplan.is_bare({"edid": "ANW_X", "model": m})
+    assert not bare("landscape\\trees\\gkbjungletreenew2v2browntwigs.nif") and not bare("landscape\\trees\\gkbjungletreenew11browntwigs.nif")
+    assert bare("landscape\\trees\\gkbjungletreenew9v2twigs.nif") and bare("landscape\\trees\\leafless04.nif")

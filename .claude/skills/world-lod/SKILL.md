@@ -73,7 +73,7 @@ altered stops the run; a lost one comes back from the private bucket.
 
 **The levels.** As Skyrim's landmarks (High Hrothgar's tower, the Blue Palace, Windhelm's bridge: LOD models at LOD4, LOD8 and LOD16, none at LOD32; Skyrim's Is Full LOD flag is for clouds, dragon perches and lights, never a landmark): its full model at LOD4, LOD8 and LOD16 within the LOD4 and LOD8 budgets; past them (a Hist of 38,018 triangles) its derived LOD model at the same three levels; a static tree as well, since it has no billboard.
 
-**The rules.** One rule per reference (`ArgoniaNWPlaces.esp;<form id>`: the plugin that adds the reference, its form id with the load-order byte as 00), listed ahead of the model rules. A reference rule only overrides the rule that drew its base: DynDOLOD passes over a base that no model rule draws (no LOD models of its own and no rule naming its model), reference rules and all, and a model rule with every level None draws nothing. So a landmark whose base has no LOD models of its own also gets a model rule for its model at LOD4 (every other reference of that model is drawn at LOD4 too); the preflight refuses a reference rule without one. A model rule draws every base of that model, TREE bases too, and takes their billboards away. So where a landmark's model is also a billboarded tree's (a Hist, a Hist shrine), the trees of that model get no rule of their own: they are drawn by the one rule for every tree (the mask `tree`), written above the landmark's model rule, which then draws the statics alone by the full model. It is never given a derived LOD model, which DynDOLOD would find for the trees too and leave them with nothing; one whose full model is over `lodplan.LANDMARK_FULL` triangles has no far form. An activator (a Hist that is a shrine) only as a landmark.
+**The rules.** One rule per reference (`ArgoniaNWPlaces.esp;<form id>`: the plugin that adds the reference, its form id with the load-order byte as 00), listed ahead of the model rules, and a rule for its model at the same levels. The model's rule is the one that decides: a reference is drawn at the levels of the rule that names its model, whatever its own rule adds, so a landmark whose model's rule stops at LOD4 is not on the map. Every other static of that model is then drawn at those levels too. The preflight refuses a reference rule whose model has none. A model rule draws every base of that model, TREE bases too, and takes their billboards away. So where a landmark's model is also a billboarded tree's (a Hist, a Hist shrine), the trees of that model get no rule of their own: they are drawn by the one rule for every tree (the mask `tree`), written above the landmark's model rule, which then draws the statics alone by the full model. It is never given a derived LOD model, which DynDOLOD would find for the trees too and leave them with nothing; one whose full model is over `lodplan.LANDMARK_FULL` triangles has no far form. An activator (a Hist that is a shrine) only as a landmark.
 
 ### Grass
 
@@ -131,8 +131,8 @@ A far tree looks like its full model when three things hold. Each is made by a s
   full model draws the same texels as before. `stack.py stage` lays the file. The preflight measures every planned tree
   (`lodplan.leaf_kept`) and refuses one whose billboard keeps under half its leaves, naming the texture; it also refuses
   a machine whose laid leaf textures are not these.
-- **No LOD model in its way.** With Ultra on, DynDOLOD exports nothing for a tree whose model has an LOD model it finds by
-  name, whatever the rule: no billboard, no model, at any level. Those LOD models are bark without leaves (cypresses) or
+- **No LOD model in its way.** With Ultra on, DynDOLOD exports nothing for a tree whose model has an LOD model it finds, by
+  file name alone in whatever folder, whatever the rule: no billboard, no model, at any level. Those LOD models are bark without leaves (cypresses) or
   another mod's. Each is listed in `lod-settings.json` `dyndolod.ini.IgnoreLODMesh`; the preflight refuses a planned tree
   whose model still has one, and `lodmodels.py` never keeps a derived one for a tree's model.
 - **Height.** The billboard hangs from the model's lowest point, so a tree with deep roots placed at three to ten times its
@@ -144,6 +144,14 @@ A far tree looks like its full model when three things hold. Each is made by a s
 
 A far tree that looks wrong is first compared with the same tree close to. Where the close tree is right, the fault is
 here; the plants are not touched.
+
+**Every kind is counted.** `mapcheck.py` looks for up to 40 trees of every leafy kind the plan places, in the level-16 tiles
+where they stand, each wearing its own billboard from the atlas; a kind under half found fails by name, and the count of
+each is in `logs/map-kinds.txt`. Run it on the small world and again on the province. The kinds the small world lacks are
+proven by the preflight before the make: rule, billboard list, model, leaves, no LOD model in the way.
+
+**Bare or leafy** is read from the model's path and editor id (`lodplan.BARE_TREE`). A new tree caught by it, or one that
+is bare and is not, is drawn and looked at once: "browntwigs" is a leaf texture's name, and its trees have golden leaves.
 
 ## 2. The worldspace rule
 

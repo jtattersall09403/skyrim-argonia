@@ -358,8 +358,6 @@ static class NewWorldMap
     const string AllTrees = "tree";
     static HashSet<string> Shared(IEnumerable<JsonElement> bases) => bases.Where(b => b.GetProperty("mech").GetString() == "object"
         && b.TryGetProperty("tree_shared", out var ts) && ts.ValueKind == JsonValueKind.True).Select(ModelMask).ToHashSet();
-    // The model rule a landmark's model gets: its full model, or its derived LOD model, at LOD4 alone
-    static string CarrierLevels(JsonElement b) => $"{(b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full")},None,None";
     static string Squash(string file) => new string(file.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
 
     // The small world's LOD probes (lodplan.py probe_row, more_probes): each a base of its own (a static, by the plan's form
@@ -472,13 +470,14 @@ static class NewWorldMap
                 if (!rules.Any(r => r.StartsWith(mask + ","))) { if (mask.Contains(';')) rules.Insert(rules.Count(r => r.Split(',')[0].Contains(';')), rule); else rules.Add(rule); }
             }
         }
-        // a reference rule only overrides the rule DynDOLOD gave the reference's base: a base no model rule draws (no LOD
-        // models of its own, no rule naming its model) is passed over whole, reference rules and all. Each landmark's
-        // model gets its model rule (LOD4 alone), unless a rule names that model already
+        // DynDOLOD draws a reference at the levels of the rule that names its model, whatever a reference rule adds (small
+        // world, 2026-12-27: a landmark with Full at all three levels by its reference and at LOD4 alone by its model was
+        // at LOD4 alone, and not on the map). So each landmark's model gets its model rule at the landmark's own levels,
+        // unless a rule names that model already
         foreach (var b in d.GetProperty("bases").EnumerateArray().Where(Carried))
         {
             var model = ModelMask(b);
-            if (!rules.Any(r => r.StartsWith(model + ","))) rules.Add($"{model},{CarrierLevels(b)},None,FarLOD,Unchanged,0");
+            if (!rules.Any(r => r.StartsWith(model + ","))) rules.Add($"{model},{RuleLevels(b)},None,FarLOD,Unchanged,0");
         }
         // reference rules first, then the trees' (bare ahead of leafy), then the object rules
         var nref = rules.Count(r => r.Split(',')[0].Contains(';'));
@@ -619,7 +618,7 @@ static class NewWorldMap
             var rf = Path.Combine(mapDir, $"DynDOLOD_SSE_{Squash(mod.ModKey.FileName)}.ini");
             var objs = plan.Where(b => Mech(b) == "object" || Mech(b) == "lodmodel").GroupBy(RuleMask)
                 .ToDictionary(g => g.Key, g => RuleLevels(g.First()));
-            foreach (var b in plan.Where(Carried)) objs.TryAdd(ModelMask(b), CarrierLevels(b));
+            foreach (var b in plan.Where(Carried)) objs.TryAdd(ModelMask(b), RuleLevels(b));
             var bareMasks = new HashSet<string>();
             var shared = Shared(plan);
             if (shared.Count > 0) objs[AllTrees] = "Billboard1,Billboard1,Billboard1";

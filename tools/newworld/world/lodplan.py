@@ -101,7 +101,8 @@ LEAVES, LEAVES_FAR = 0.5, 0.05
 # A tree whose model or editor id says it has no leaves draws no billboard on the map (LOD16 None): a leafless billboard
 # is a dead grey card, the "mostly bare / dead" trees of owner #131 item 31. The mangrove bases (01MANGROVE*) are the
 # world lane's (item 25): never marked bare here.
-BARE_TREE = re.compile(r"leafless|leefless|dead|dry|twig|trunk|stump|snag")
+# "browntwigs" is a texture's name on trees with golden leaves (gkbjungletreenew2v2, 6v2, 11), never a bare tree.
+BARE_TREE = re.compile(r"leafless|leefless|dead|dry|(?<!brown)twig|trunk|stump|snag")
 # A place's static gets a full-model rule from this bounds diagonal (a house, a tower, a temple, a hull; a tent, a boat,
 # a post is drawn in the loaded cells only, as Skyrim's own clutter-sized architecture), and never a flora model:
 PLACE_MAGNITUDE = 1024.0
@@ -809,7 +810,7 @@ def far_form(plan: dict, logs: Path, read=None, extent=model_extent, names: list
         if ln in seen:  # a tree on the mainland and an isle is listed by each world's run
             continue
         seen.add(ln)
-        m = re.match(r"(\S+) \[(\w+):(\w+)\] Billboard found (\S+?\.dds) \w+ ([\d.]+)x([\d.]+)", ln)
+        m = re.match(r"(\S+) \[(\w+):(\w+)\] Billboard found (.+?\.dds) \w+ ([\d.]+)x([\d.]+)", ln)
         if not m:
             continue
         r = rows.get(m[1].lower())
@@ -864,7 +865,7 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
     bb, obj, own = read_back(logs, names)
     counted = collections.Counter()  # refs drawn a base, all worlds together (drawn, above)
     for f in _logfiles(logs, "DynDOLOD_SSE_BillboardsUsed", names):
-        for m in re.finditer(r"^(\S+) \[\S+ Billboard found \S+ X \S+ (\d+)$", f.read_text(errors="replace"), re.M):
+        for m in re.finditer(r"^(\S+) \[\S+ Billboard found .+? X \S+ (\d+)$", f.read_text(errors="replace"), re.M):
             counted[m[1].lower()] += int(m[2])
     got = collections.Counter()
     miss = []
@@ -1123,21 +1124,32 @@ def bare_billboards(trees: list[dict], read, tex) -> list[str]:
     return out
 
 
-def tree_lod_faults(trees: list[dict], read, ignore: str | None = None) -> list[str]:
+def lod_names() -> list[str]:
+    """Every LOD model of the profile, loose or in an archive, by its path under Data."""
+    from tools.places.assets import resolve
+    r = resolve.default()
+    names = set(r.loose)
+    for _, a in r.archives():
+        names |= {k.replace("/", "\\").lower() for k in a.files}
+    return sorted(n for n in names if re.search(r"_lod(_\d)?\.nif$", n))
+
+
+def tree_lod_faults(trees: list[dict], names: list[str], ignore: str | None = None) -> list[str]:
     """The planned trees whose model has an LOD model DynDOLOD would find: with Ultra on it then exports nothing for them, at
-    any level, whatever their rule (small world, 2026-12-27). `ignore` is its IgnoreLODMesh, parts of a path."""
+    any level, whatever their rule (small world, 2026-12-27). It pairs the two by file name alone, whatever the folder.
+    `ignore` is its IgnoreLODMesh, parts of a path."""
     if ignore is None:
         ignore = json.loads((REPO / "infra/gpu-box/lod-settings.json").read_text())["dyndolod"]["ini"]["IgnoreLODMesh"]
     parts = [x.strip().lower() for x in ignore.split(",") if x.strip()]
-    out = []
-    for m in sorted({_model(r) for r in trees}):
-        c = lod_model(m, read)
-        if c and not any(x in "\\meshes\\" + c.lower() for x in parts):
-            out.append(f"the tree {m} has an LOD model ({c}): it would have no far form (lod-settings.json, dyndolod.ini.IgnoreLODMesh)")
-    return out
+    by = {}
+    for n in names:
+        if not any(x in "\\" + n for x in parts):
+            by[re.sub(r"(_[0-9a-f]{8})?(passthru)?_lod(_\d)?\.nif$", "", n.rsplit("\\", 1)[-1])] = n
+    return [f"the tree {m} has an LOD model ({by[k]}): it would have no far form (lod-settings.json, dyndolod.ini.IgnoreLODMesh)"
+            for m in sorted({_model(r) for r in trees}) if (k := m.rsplit("\\", 1)[-1].removesuffix(".nif")) in by]
 
 
-def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None, tex=None) -> int:
+def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None, tex=None, names: list[str] | None = None) -> int:
     """Before a LOD run: the plan is this world build's, the plan files hold what it plans, every planned model (and
     LOD model) is there to be read. One FAULT line per fault; exit 1 on any."""
     faults = []
@@ -1174,8 +1186,10 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
             faults.append(f"the rule of {x.split(',')[0]} does not draw what the plan says ({r['mech']})")
     faults += reference_rule_faults(rows, [x.split(",")[0] for x in rules], places)
     read = read or resolver()
+    # the kinds of tree the small world lacks are proven here: each has its rule and its billboard's place in the list
+    # (above), its model, its leaves, and no LOD model in the billboard's way
     faults += bare_billboards(trees, read, tex or tex_resolver())
-    faults += tree_lod_faults(trees, read)
+    faults += tree_lod_faults(trees, lod_names() if names is None else names)
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
     names = collections.defaultdict(set)
     for r in rows:

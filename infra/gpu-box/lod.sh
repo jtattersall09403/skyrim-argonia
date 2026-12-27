@@ -145,8 +145,9 @@ fetch_back() {
   # what this run gave the object tiles (lodplan.py coverage): its own copy, never the tool's shared folder, where a list
   # of an earlier run can lie. The billboards are read out of it (lodplan.py drawn): with Ultra on the tool lists none
   local w; for w in ${WORLDS//,/ }; do
-    rm -f "$out/logs/DynDOLOD_SSE_BillboardsUsed_$w.txt" "$out/logs/LODGen_SSE_Export_$w.txt"
+    rm -f "$out/logs/DynDOLOD_SSE_BillboardsUsed_$w.txt" "$out/logs/LODGen_SSE_Export_$w.txt" "$out/logs/LODGen_SSE_ObjectAtlasMap_$w.txt"
     "$run" get "$MW/out/export/LODGen_SSE_Export_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
+    "$run" get "$MW/out/export/LODGen_SSE_ObjectAtlasMap_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
   done
 }
 put_ps1() {
@@ -410,7 +411,7 @@ do_check() {
   local fh="$out/farheight" x; rm -rf "$fh"; mkdir -p "$fh"
   while IFS= read -r x; do "$run" get "${MOD//\\//}/$x" "$fh/" >/dev/null </dev/null; done < <("$PY" -m tools.newworld.world.farheight blocks "$out/files.txt" --plugin "$src" --world "$WORLD")
   "$PY" -m tools.newworld.world.farheight check "$fh" --plugin "$src" --logs "$logs" | tee -a "$out/check.txt"
-  do_mapcheck "$logs"
+  do_mapcheck
 }
 do_mapcheck() {  # what the world map draws (objects at LOD16, ground at LOD32), read back: its trees, buildings and roads
   local mf="$out/map-files" t=$MWORK\\map-files logs=${1:-$out/logs} roads=

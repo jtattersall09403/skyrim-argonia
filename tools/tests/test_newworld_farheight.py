@@ -59,8 +59,13 @@ def test_a_billboard_in_object_lod_is_found_among_other_vertices():
     c, n = np.cos(0.7) * h, np.sin(0.7) * h
     quad = [(5000 + a * c, -3000 + a * n, z) for a in (1, -1) for z in (lo, hi)] + [(5000 - a * n, -3000 + a * c, z) for a in (1, -1) for z in (lo + 80, hi)]
     other = [(5000 + h, -3000.0, -4000.0), (0.0, 0.0, -9000.0)]   # a lone vertex at the same distance has no opposite
-    assert abs(farheight.quad_bottom(np.array(quad + other), REF, w) - lo) < 1e-6
+    assert abs(farheight.quad_bottom(np.array(quad + other), REF, w) - (lo - 100.0) / s) < 1e-6    # in the ref's own frame
     assert farheight.quad_bottom(np.array(other), REF, w) is None
+    # a tree that leans: its billboard leans with it and is found all the same
+    from tools.navmesh import pose
+    lean = {**REF, "rot": [0.12, -0.08, 2.0]}
+    o = np.array([5000.0, -3000.0, 100.0])
+    assert abs(farheight.quad_bottom((np.array(quad) - o) @ pose.rotation(*lean["rot"]).T + o, lean, w) - (lo - 100.0) / s) < 1e-3
 
 
 def test_no_far_tree_found_is_a_failure(tmp_path):

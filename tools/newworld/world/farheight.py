@@ -29,6 +29,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[3]
 HOVER = 140.0  # units (2 m): a base whose unscaled shift would hang its median tree at least this far over the ground
 TOL = 70.0     # units (1 m): a far bottom further than this from the full model's is out of place
+CROP = 0.03    # of the billboard's height: TexGen trims the thinnest root tips (01MANGROVE4 2 %, buried 7 m deep where placed)
 SHARE = 0.1    # of the trees measured
 BLOCKS = 6
 CELL = 4096.0
@@ -54,7 +55,7 @@ def deep_trees(plugin: Path, depth_of=depth) -> list[dict]:
             if r["base"] in rows:
                 by[r["base"]].append(r)
     for b, row in rows.items():   # the small world's mangroves (lodplan.py more_probes)
-        by[b] += [{"base": b, "fid": f"{p['fid']:06X}", "x": p["pos"][0], "y": p["pos"][1], "z": p["pos"][2], "scale": p["scale"]}
+        by[b] += [{"base": b, "fid": f"{p['fid']:06X}", "x": p["pos"][0], "y": p["pos"][1], "z": p["pos"][2], "rot": [0, 0, 0], "scale": p["scale"]}
                   for p in (row.get("probe") or {}).get("refs", ())]
     out = []
     for b, refs in by.items():
@@ -109,26 +110,36 @@ def bto(raw: bytes) -> np.ndarray:
     return np.concatenate(out)
 
 
+def corners(V: np.ndarray, r: dict, width: float) -> tuple[np.ndarray, np.ndarray]:
+    """(which vertices are corners of the ref's billboard, every vertex in the ref's own frame): the billboard is a model
+    that turns, leans, scales and moves with its ref, so in the ref's frame its corners lie half its width from the middle,
+    in opposite pairs at one height."""
+    from tools.navmesh import pose
+    Q = (V - (r["x"], r["y"], r["z"])) @ pose.rotation(*(r.get("rot") or (0.0, 0.0, 0.0))) / r["scale"]
+    half, tol = width / 2, max(4.0 / r["scale"], 0.006 * width)
+    near = np.flatnonzero(np.abs(np.hypot(Q[:, 0], Q[:, 1]) - half) <= tol)
+    hit = [i for i in near if (np.abs(Q[near] - (-Q[i, 0], -Q[i, 1], Q[i, 2])).max(1) <= 2 * tol).any()]
+    return np.array(hit, int), Q
+
+
 def quad_bottom(V: np.ndarray, r: dict, width: float) -> float | None:
-    """The lowest corner of a ref's billboard among a block's vertices: corners lie half its scaled width from the ref,
-    in opposite pairs at one height; None when no such pair is there."""
-    half, tol = width * r["scale"] / 2, max(4.0, 0.004 * width * r["scale"])
-    d = V[:, :2] - (r["x"], r["y"])
-    P = V[np.abs(np.hypot(d[:, 0], d[:, 1]) - half) <= tol]
-    lows = [p[2] for p in P if (np.abs(P - (2 * r["x"] - p[0], 2 * r["y"] - p[1], p[2])).max(1) <= 2 * tol).any()]
-    return min(lows) if lows else None
+    """The height of the billboard's lowest corner in the ref's own frame, None when it is not among the vertices."""
+    hit, Q = corners(V, r, width)
+    return float(Q[hit, 2].min()) if len(hit) else None
 
 
-def widths(logs: Path) -> dict[str, float]:
+def widths(logs: Path, side: int = 2) -> dict[str, float]:
+    """base -> its billboard's width, or its height (side 3), from the run's list (lodplan.py drawn)."""
     out = {}
     for f in sorted(logs.glob("DynDOLOD_SSE_BillboardsUsed_*.txt")):
-        for m in re.finditer(r"^(\S+) \[\w+:\w+\] Billboard found \S+ \w+ ([\d.]+)x", f.read_text(errors="replace"), re.M):
-            out[m[1].lower()] = float(m[2])
+        for m in re.finditer(r"^(\S+) \[\w+:\w+\] Billboard found .+?\.dds \w+ ([\d.]+)x([\d.]+)", f.read_text(errors="replace"), re.M):
+            out[m[1].lower()] = float(m[side])
     return out
 
 
-def measure(folder: Path, trees: list[dict], width: dict[str, float]) -> list[tuple[str, float]]:
-    """(edid, far bottom minus full model's bottom) for each deep tree found in the folder's blocks."""
+def measure(folder: Path, trees: list[dict], width: dict[str, float], tall: dict[str, float] | None = None) -> list[tuple[str, float]]:
+    """(edid, far bottom minus full model's bottom) for each deep tree found in the folder's blocks; 0 within CROP of
+    the billboard's height (`tall`)."""
     by = collections.defaultdict(list)
     for r in trees:
         by[block(r)].append(r)
@@ -140,16 +151,17 @@ def measure(folder: Path, trees: list[dict], width: dict[str, float]) -> list[tu
             continue
         if f.suffix.lower() == ".btt":
             z = btt(f.read_bytes())
-            got = [(r, z.get(int(r["fid"], 16))) for r in refs]
+            got = [(r, None if (h := z.get(int(r["fid"], 16))) is None else (h - r["z"]) / r["scale"]) for r in refs]
         else:
             V = bto(f.read_bytes())
             got = [(r, quad_bottom(V, r, width[r["edid"].lower()])) for r in refs if r["edid"].lower() in width]
-        out += [(r["edid"], z - (r["z"] + r["low"] * r["scale"])) for r, z in got if z is not None]
+        out += [(r["edid"], 0.0 if abs(z - r["low"]) <= CROP * (tall or {}).get(r["edid"].lower(), 0.0) else (z - r["low"]) * r["scale"])
+                for r, z in got if z is not None]
     return out
 
 
-def check(folder: Path, trees: list[dict], width: dict[str, float]) -> int:
-    got = measure(folder, trees, width)
+def check(folder: Path, trees: list[dict], width: dict[str, float], tall: dict[str, float] | None = None) -> int:
+    got = measure(folder, trees, width, tall)
     if not trees:
         print("far trees: none is deep-rooted and placed large; nothing to measure")
         return 0
@@ -180,7 +192,7 @@ def main(argv: list[str]) -> int:
     if a.cmd == "blocks":
         print("\n".join(pick(a.path.read_text().splitlines(), trees, a.world)))
         return 0
-    return check(a.path, trees, widths(a.logs))
+    return check(a.path, trees, widths(a.logs), widths(a.logs, 3))
 
 
 if __name__ == "__main__":
