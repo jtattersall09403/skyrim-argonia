@@ -155,15 +155,16 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 A place's small life is insects and birds, by day and by night, all of it critter spawners set as exterior rows. Calm animals are the countryside's between places, never a
 place's (`world-creatures`).
 
-**By day.** Counted without the night's spawners, each way in (its arrival and each road's threshold) has a day spawner within 20.5 m, Skyrim's median round its villages
-(`newworld/sources/ecology/skyrim_villages.json`), and each point of the place's walks has day life within 78 m, the place's own rows or the world's.
+**By day** it is a design choice, made by the place's builder while building it. A place may have a great deal, a little or none,
+and none is a whole answer: no rule, count or check asks for any.
 
-1. The ones a way in or a walk lacks (dragonflies by water, bees elsewhere) are laid by the `idles` run, after the furnishing
-   and the build ([setting things](../place-interiors/references/setting-things.md), Where people spend the day).
-2. What belongs to one spot goes in by hand (`look <place> place <base> x,y --above 60`, a bird `--above 900`): flies by fish and meat, frogs and mudskippers at water, a pond's
-   fish, Skyrim's circling bird. The kinds are the region's own (`bindings.json`, `critter_kinds`). Each stands on open ground or over water, in a walker's view, never in a doorway
-   or on the way.
-3. No check fails a place for a way in or a walk with none: where `idles` finds no free spot, it stands without.
+1. Decide from what the place is: what grows, rots, blooms or stands in water there, and what the player should feel on
+   arriving. A flowering yard has bees, a still pond dragonflies, a fish rack flies; a wreck under water, a sealed hall or a dead
+   place has none of them. Write the choice and its reason in the place's design, in one line, none included.
+2. Set each chosen one by hand at the thing that draws it (`look <place> place <base> x,y --above 60`, a bird `--above 900`): dragonflies over
+   water, bees at flowers, flies by fish and meat, frogs and mudskippers at water, a pond's fish, Skyrim's circling bird. The
+   kinds are the region's own (`bindings.json`, `critter_kinds`). Each stands on open ground or over water, in a walker's view,
+   never in a doorway or on the way.
 
 **By night.** Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
 (Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three each), as a swarm: torchbugs come in large-ish

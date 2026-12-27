@@ -88,10 +88,16 @@ def test_a_room_with_its_markers_stays_and_one_asked_for_is_stood_anew_beside_th
     assert [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()] == ids
 
 
-def test_a_swarm_never_hangs_inside_a_solid():
-    wall = {"id": "p.W", "kind": "static", "base": "X.esp:000001", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
-    clear = idles.clear_of([wall], {"X.esp:000001": {"kind": "static", "bounds": [[-500, -500, 0], [500, 500, 400]]}})
-    assert not clear(100.0, 100.0, 60.0) and clear(900.0, 100.0, 60.0)
+def test_small_life_is_the_builders_choice_never_laid_or_taken_by_the_run(tmp_path):
+    """Owner, 2026-12-26: "we shouldn't have insects literally everywhere. It should be a design choice made during the build"."""
+    import json
+    assert not hasattr(idles, "swarms")
+    d = tmp_path / "spaces" / "exterior"
+    d.mkdir(parents=True)
+    chosen = {"id": "p.SWARM01", "base": "Skyrim.esm:0DBB2B", "kind": "activator", "pos": [0, 0, 0]}
+    (d / "refs.jsonl").write_text(json.dumps(chosen) + "\n" + json.dumps({"id": "p.IDLE01", "base": "x", "pos": [0, 0, 0]}) + "\n")
+    idles.write(tmp_path, [], {"exterior"})
+    assert [json.loads(x) for x in (d / "refs.jsonl").read_text().splitlines()] == [chosen]
 
 
 def test_nobody_stands_in_a_cell_the_place_does_not_carry():
