@@ -27,6 +27,7 @@ TABLES = (
 )
 TEMPLATE = Path("tools/newworld/map_page.html")
 KITS = Path("newworld/places/kits.jsonl")     # each kit's name, on a place's page
+PEOPLES = Path("newworld/sources/styles/identities.json")   # how each people builds, a page of its own
 NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer's source (tools/newworld/travel.py)
 RECORD = Path(__file__).with_name("atlas.json")
 BUILD = Path("out/newworld/map")   # the built page and its files, as tools/newworld/map_page.py writes them
@@ -44,7 +45,7 @@ BUILT = Path("out/newworld/map.build.json")   # the sources' hash the page in ou
 
 def sources_hash(root: Path = ROOT, skip=()) -> str:
     h = hashlib.sha256()
-    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, KITS, *(Path(x) for x in WORLD_INPUTS)]:
+    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, KITS, PEOPLES, *(Path(x) for x in WORLD_INPUTS)]:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
     h.update(committed_maps(root, skip).encode())

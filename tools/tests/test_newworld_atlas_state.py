@@ -136,3 +136,12 @@ def test_mark_refuses_a_build_older_than_its_sources(tmp_path: Path, monkeypatch
     assert "build it again" in (a.build_stale(tmp_path) or "")
     monkeypatch.setattr(a, "build_stale", lambda root=a.ROOT: "the page in out/newworld/map was built from sources at x")
     assert a.main(["mark-published", "--served", str(tmp_path / "none.json")]) == 1
+
+
+def test_how_each_people_builds_makes_the_atlas_behind(tmp_path: Path):
+    """2026-12-27: the page of how each people builds is drawn from identities.json, which was outside the hash."""
+    before = a.sources_hash(tmp_path)
+    p = tmp_path / a.PEOPLES
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("{}")
+    assert a.sources_hash(tmp_path) != before
