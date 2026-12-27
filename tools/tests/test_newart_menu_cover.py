@@ -62,7 +62,20 @@ def test_the_picture_is_carried_as_the_game_is_seen_to_draw_it():
 
 def test_the_menu_is_fitted_to_the_whole_screen_and_raised_whole():
     code = mc.fit_function((1600, 900), (0.35, 0.5), {"scale": 0.8, "right": 112, "top": 120, "list_up": 0.229, "width": 700}).bytes()
-    assert b"skse" not in code and b"MainListHolder" not in code and b"MenuHolder" in code
+    assert b"skse" not in code and b"MenuHolder" in code
+
+
+def test_the_title_and_the_list_give_way_to_every_panel_and_come_back():
+    """Load's panel lay across the title, half dimmed, and Continue showed through its edge (#131, 2026-12-27)."""
+    code = mc.fit_function((1600, 900), (0.35, 0.5), {"scale": 0.8, "right": 112, "top": 120, "list_up": 0.229, "width": 700}).bytes()
+    assert ("," + ",".join(mc.PANEL_STATES) + ",").encode() in code and b"MainListHolder" in code
+    shut = set(mc.PANEL_STATES)
+    # StartMenu's states and the EndAnims of its timeline (startmenu.swf, sprite 371), by where each leads
+    for s in ("MainConfirm", "CharacterLoad", "CharacterSelection", "SaveLoad", "SaveLoadConfirm", "DeleteSaveConfirm", "DLC",
+              "MarketplaceConfirm", "Login"):
+        assert {s, s + "StartAnim"} <= shut
+    assert not shut & {"Main", "MainStartAnim", "PressStart", "MainConfirmEndAnim", "CharacterSelectionEndAnim", "DLCEndAnim"}
+    assert {"SaveLoadEndAnim", "SaveLoadConfirmEndAnim", "DeleteSaveConfirmEndAnim", "MarketplaceConfirmEndAnim"} <= shut
 
 
 def test_visible_rect_is_what_show_all_shows():

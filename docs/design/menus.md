@@ -49,7 +49,8 @@ interface plan; nothing else from it is in the game.
 | The Hist plate: the approved loading mock-up with its fact text and level bar lifted off | `tools/newart/menus.py` | `textures/argonia/menus/loadplate.dds` |
 | The menu plate: the approved menu mock-up with the list, version and old name lifted off, the R's gap filled, THE ELDER SCROLLS set over ARGONIA in Alegreya | `tools/newart/menus.py` | `textures/argonia/menus/menuplate.dds` |
 | The picture drawn by each menu movie itself, under everything else in the movie: a clip on the root that is scaled evenly every frame until it covers `Stage.visibleRect` both ways, cropped, never stretched and never letterboxed, its focus point (`menus.json` `cover`, on the tree's side) in view. It is carried as lossless tiles no larger than the title's bitmap, each 2 px under its neighbours so no seam shows. The main menu's lettering is its own layer (the menu plate split into a bare scene and the title by `menu_split`), pinned to the screen's right at the mock-up's size, its top at 120 of 720 of the screen's height. The menu (`MenuHolder`) stands in the bottom right corner as `Lock("BR")` places it at 16:9 and is raised whole on a taller screen (`list_up`), so the list stands at the mock-up's share of the height. Bytecode and tags we write into the player's movies (`menu_cover.add_cover`); nothing is compiled. | `tools/newart/menu_cover.py` | `interface/startmenu.swf`, `interface/loadingmenu.swf` |
-| The dark panels behind the saves and the add-ons (shapes 292 and 350, cut for a 16:9 screen) drawn five times as tall, so neither end shows on a taller screen. | `menus.py` (`PANELS`) | `interface/startmenu.swf` |
+| The title and the list give way while a panel is open over them (the characters, the saves, the add-ons, their confirm texts, the quit and new-game question, the login: `PANEL_STATES`) and come back on Back; the title fades out and in with the menu. | `menu_cover.py` (`fit_function`) | `interface/startmenu.swf` |
+| The dark panels behind the saves, the add-ons and the quit question (shapes 292, 350 and 361, cut for a 16:9 screen) drawn five times as tall, so neither end shows on a taller screen. | `menus.py` (`PANELS`) | `interface/startmenu.swf` |
 | One flat plane per screen, laid out as Skyrim's logo is, u from -X to +X: both views show +X at screen right (measured on walk 128 by fitting the mock-ups to the stills; u from +X showed both plates mirrored). Size and centre in `menus.json` `planes`, measured from those stills to fill the screen with 3% over. | `menus.py` through `niflod` | `meshes/argonia/menus/loadplate.nif`; the three logo paths |
 | The font library: IM Fell Double Pica (the menu list) and Alegreya Italic (the facts) | `menus.py` through `tools/ui_theme/fontlib.py` | `interface/fonts_argonia.swf` |
 | Every menu of the home screen and behind it, and the in-game system menu, in the menu face (owner, #131, 2026-12-27: "Wrong old Skyrim font on menus on home screen - only correct for very first screen"): each import of the names above becomes one import of `$StartMenuFont`, and each field asks for it (`menus.json` `menu_face`). IM Fell is 1.4 times as wide as Futura, so each one-line field that was tight has the longest text the game puts in it in `menu_face.longest`, and its letters are set at the size that text fits at. | `menus.py` (`set_face`, `fit_sizes`) | the nine files above |
@@ -83,7 +84,7 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
   (a field in Skyrim's face shows in Skyrim's face), and each `$KEY` text shows through the load order's
   `interface/translate_english.txt` (with SkyUI's).
 - `python -m tools.newart.menus screens [--out D]`: the screens behind the first, opened as the game opens them (the
-  character list, the saves, a message box, the system menu, its settings and its saves, the credits, the login), at
+  character list, the saves, every state of the start menu with a panel and the start menu again after Back, a message box, the system menu, its settings and its saves, the credits, the login), at
   the same shapes.
 - `menus check` fails while the fader is still pinned, a movie lacks the picture, a movie holds a JPEG tag or a tile
   over the title's size, any field of the nine files asks for a face other than the menu's, a `longest` text does not
@@ -102,7 +103,8 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
    THE ELDER SCROLLS sits over ARGONIA at the upper right, and the R's leg joins its bowl. The list is set in
    IM Fell Double Pica in Proper case (Continue, New, Load), not Futura, at the right, with the talon pointing at the chosen entry. No Skyrim dragon, no Bethesda logo behind the plate. Take one still. Fill and
    placement are the movie's own (`menus.json` `cover`). A black band or grey smoke at any edge means the movie's
-   picture is not drawn and the plane behind it shows. Open Load, then a save's confirm box, then the system menu in
+   picture is not drawn and the plane behind it shows. Open Load: the title and the list
+   go while its panel is open and come back on Back. Open a save's confirm box, then the system menu in
    play: every word is in IM Fell.
 2. **Loading screen**: start a new game from the menu (the first load), then go through any door in the new world. The Hist plate fills the screen. One fact shows,
    centred under the tree in cream italic Alegreya, and the level bar is the game's own. No Skyrim loading model, no

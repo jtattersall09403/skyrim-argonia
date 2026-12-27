@@ -134,8 +134,8 @@
   ]
  },
  "menus": {
-  "version": 2,
-  "why": "the menus' picture in lossless tiles and every menu in the menu face, from 2026-12-27",
+  "version": 3,
+  "why": "the title and the list give way to an open panel; the picture in lossless tiles and every menu in the menu face, from 2026-12-27",
   "code": [
    "tools/newart/menus.py",
    "tools/newart/menu_cover.py"

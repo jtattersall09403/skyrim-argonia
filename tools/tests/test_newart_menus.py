@@ -66,7 +66,7 @@ def test_start_recipe_takes_bethesda_things_off_the_stage():
     panels = "".join(_place(f"p{c}").replace('characterId="336"', f'characterId="{c}"') for c in menus.PANELS)
     xml, missing = menus.start_recipe("".join(_place(n) for n in menus.START_HIDE) + _place("MainListHolder") + panels)
     assert not missing
-    assert xml.count(f'scaleY="{menus.PANEL_TIMES}.0"') == 2   # the saves' panels have no end on a tall screen
+    assert xml.count(f'scaleY="{menus.PANEL_TIMES}.0"') == len(menus.PANELS) == 3   # the saves' panels have no end on a tall screen
     for n in menus.START_HIDE:
         assert f'name="{n}"' not in xml and f'name="ArgHidden_{n}"' in xml
     assert xml.count(f'translateX="{menus.OFF_STAGE}"') == len(menus.START_HIDE)

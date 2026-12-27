@@ -41,6 +41,14 @@ DO_ACTION, SHOW_FRAME, END = 12, 1, 0
 DEFINE_TAGS = {2, 6, 10, 11, 13, 14, 20, 21, 22, 32, 33, 34, 35, 36, 37, 39, 46, 48, 60, 75, 83, 84, 87, 90, 91}
 SUB, MUL, DIV, DEFINE_LOCAL, EQUALS2, CALL_METHOD, POP = 0x0B, 0x0C, 0x0D, 0x3C, 0x49, 0x52, 0x17
 BACK = "ArgoniaBack"          # the root clip that holds the picture and the title, under everything of the menu
+START = "_root.MenuHolder.Menu_mc"   # the start menu's own object
+# the start menu's states with a panel over the title and the list (StartMenu.as, its timeline's labels): the characters,
+# the saves, the add-ons, their confirm texts, the quit and new-game question and the login. Each ends in "Main" by an EndAnim, in which the title and the
+# list come back; the EndAnims here go back to a panel.
+PANEL_STATES = (*(s + a for s in ("MainConfirm", "CharacterLoad", "CharacterSelection", "SaveLoad", "SaveLoadConfirm",
+                                  "DeleteSaveConfirm", "DLC", "MarketplaceConfirm", "Login") for a in ("", "StartAnim")),
+                "CharacterLoadEndAnim", "SaveLoadEndAnim", "SaveLoadConfirmEndAnim", "DeleteSaveConfirmEndAnim",
+                "MarketplaceConfirmEndAnim")
 BACK_DEPTH = -16384           # the lowest depth a script may use; the movie's own placements start at -16383
 
 # the shapes the off-game proof draws: name, width, height. inner-screen: what the Honor Magic V5 asks the stream for,
@@ -183,6 +191,14 @@ def fit_function(pic: tuple[int, int], focus: tuple[float, float], title: dict |
         # that the list's middle stands at the same fraction of the height as at 16:9 (his #131 note: "oddly far
         # down"). The whole holder and never the list alone: the list's own timeline scrolls it and fades it
         _member(b, "_root.MenuHolder", "_y", "@ry", "@rh", "+", "@Stage.safeRect.y", "-", 720, "@rh", "-", title["list_up"], "*", "+")
+        # the title fades with the menu, and gives way with the list while a panel is open over them
+        _local(b, "m", "@" + START)
+        _member(b, "t", "_alpha", "@m._alpha")
+        _local(b, "open", "," + ",".join(PANEL_STATES) + ",")
+        _local(b, "state", ",", "@m.strCurrentState", "+", ",", "+")
+        b.push("clear").call("open", "indexOf", Ref("state"), keep=True).push(-1).op(EQUALS2).op(DEFINE_LOCAL)
+        _member(b, "t", "_visible", "@clear")
+        _member(b, "m.MainListHolder", "_visible", "@clear")
     b.label("done")
     return Asm().function("__argoniaFit", [], b)
 
@@ -475,12 +491,12 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]
 
 # --- the screens behind the first, off the game --------------------------------------------------------------------
 
-START = "_root.MenuHolder.Menu_mc"
 
 
 def _start_open(a: Asm) -> None:
     a.call("_root", "InitExtensions")
     a.call(START, "SetPlatform", 0, False)
+    a.set(START + ".SaveLoadListHolder", "platform", 0)
     a.call(START, "StartState", "Main")
     a.call(START, "setupMainMenu", *[i not in STAND_IN_OFF for i in range(14)])
 
@@ -512,6 +528,22 @@ def _saves(a: Asm) -> None:
         a.set(f"{p}.PlayerInfoText.{k}", "text", v)
 
 
+def _late(*calls):
+    """The start menu opened, then each (frame, method, arguments) of it called on that frame, as a player's presses come:
+    one after the other's timeline has settled."""
+    def script(a: Asm) -> None:
+        _start_open(a)
+        a.call("_root", "createEmptyMovieClip", "__late", 1046000)
+        a.set("_root.__late", "n", 0)
+        b = Asm(); _member(b, "this", "n", "@this.n", 1, "+")
+        for i, (frame, method, *args) in enumerate(calls):
+            b.path("this.n").push(frame).op(EQUALS2).op(0x12).jump(f"no{i}", cond=True)
+            b.call(START, method, *args).label(f"no{i}")
+        a.function("__lateTick", [], b)
+        a.set("_root.__late", "onEnterFrame", Ref("__lateTick"))
+    return script
+
+
 def _message(a: Asm) -> None:
     # the focus is the game's controllers', which Ruffle has none of: its handler then searches without end (18 GB)
     a.set("_root.MessageMenu", "setFocusToButton", None)
@@ -525,7 +557,17 @@ def _message(a: Asm) -> None:
 
 
 SCREENS = (("start", "startmenu.swf", _start_open), ("load-characters", "startmenu.swf", _characters),
-           ("load-saves", "startmenu.swf", _saves), ("message-box", "messagebox.swf", _message), ("system", "quest_journal.swf", "system-main"),
+           ("load-saves", "startmenu.swf", _saves),
+           *((f"state-{st}", "startmenu.swf", _late((8, "StartState", st)))
+             for st in ("CharacterSelection", "DLC", "MarketplaceConfirm")),
+           *((f"state-{st}", "startmenu.swf", _late((8, "StartState", "SaveLoad"), (25, "StartState", st)))
+             for st in ("SaveLoadConfirm", "DeleteSaveConfirm")),
+           ("quit", "startmenu.swf", _late((8, "ShowConfirmScreen", "Quit to desktop?  Any unsaved progress will be lost."))),
+           ("back-quit", "startmenu.swf", _late((8, "ShowConfirmScreen", "Quit?"), (30, "EndState"))),
+           ("back-characters", "startmenu.swf", _late((8, "StartState", "CharacterSelection"), (30, "EndState"))),
+           ("back-add-ons", "startmenu.swf", _late((8, "StartState", "DLC"), (30, "EndState"))),
+           ("faded", "startmenu.swf", _late((8, "FadeOutAndCall"))),
+           ("message-box", "messagebox.swf", _message), ("system", "quest_journal.swf", "system-main"),
            ("system-settings", "quest_journal.swf", "system-settings"),
            ("system-load", "quest_journal.swf", "system-load"),
            ("credits", "creditsmenu.swf", lambda a: None), ("login", "bethesdanetlogin.swf", lambda a: None))

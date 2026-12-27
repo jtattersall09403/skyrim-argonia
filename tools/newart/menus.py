@@ -335,7 +335,7 @@ OFF_STAGE = -400000   # twips: 20,000 px left of the stage
 # The dark panels behind the saves and the add-ons (DefineShape3 292 and 350: a plain fill and an upright line at each
 # side, 834.65 stage px tall, measured) are cut for a 16:9 screen, so on a taller one their ends showed. Each is drawn
 # PANEL_TIMES as tall, PANEL_UP heights of it above where it stood and one below: past both ends of any screen to 9:16.
-PANELS, PANEL_TALL, PANEL_TIMES, PANEL_UP = ("292", "350"), 16693, 5, 3
+PANELS, PANEL_TALL, PANEL_TIMES, PANEL_UP = ("292", "350", "361"), 16693, 5, 3
 
 
 def start_recipe(xml: str) -> tuple[str, list[str]]:
