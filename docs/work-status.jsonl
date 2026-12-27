@@ -1592,3 +1592,16 @@
 {"item": "ask:i131-76", "state": "judge", "evidence": "new shape: Sinks-Slowly fights only a player she sees pick the moss (IfSeenBy); the walk picks it seen and unseen", "at": "2026-12-27T15:13:17Z"}
 {"item": "ask:i131-79:landed", "state": "done", "evidence": "world edit 20261227T151824Z-signpost, 70211f9740; map, signs and travel cell read ANWRisenLotus / Risen Lotus", "at": "2026-12-27T15:27:35Z"}
 {"item": "ask:i131-68:landed", "state": "done", "evidence": "d887af586: Issue 131: the update puts the stream's virtual display on the play machine, proves it, or takes it off again", "at": "2026-12-27T15:38:50Z"}
+{"item": "ask:i131-67:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-68:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-69:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-70:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-71:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-72:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-73:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-74:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-75:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-76:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-77:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-78:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
+{"item": "ask:i131-79:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
