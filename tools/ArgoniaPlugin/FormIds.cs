@@ -149,11 +149,12 @@ sealed class FormIds
     public string Text()
     {
         static string Q(string s) => "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
-        var sb = new StringBuilder("{\n \"blocks\": {\n");
+        var sb = new StringBuilder("{\n");        // its keys in order, as the committed file's one form has them
+        if (aliases.Count > 0) sb.Append(" \"aliases\": {\n").Append(string.Join(",\n", aliases.Select(q => $"  {Q(q.Key)}: {{\n" + string.Join(",\n", q.Value.Select(e => $"   {Q(e.Key)}: {e.Value}")) + "\n  }"))).Append("\n },\n");
+        sb.Append(" \"blocks\": {\n");
         sb.Append(string.Join(",\n", blocks.Select(b => $"  {Q(b.Key)}: \"0x{b.Value.First:X6}-0x{b.Value.Last:X6}\""))).Append("\n },\n \"ids\": {\n");
         sb.Append(string.Join(",\n", ids.Select(k => $"  {Q(k.Key)}: {{\n" + string.Join(",\n", k.Value.Select(e => $"   {Q(e.Key)}: \"0x{e.Value:X6}\"")) + "\n  }")));
         sb.Append("\n }");
-        if (aliases.Count > 0) sb.Append(",\n \"aliases\": {\n").Append(string.Join(",\n", aliases.Select(q => $"  {Q(q.Key)}: {{\n" + string.Join(",\n", q.Value.Select(e => $"   {Q(e.Key)}: {e.Value}")) + "\n  }"))).Append("\n }");
         if (seeded is { } s) sb.Append($",\n \"seeded\": \"0x{s.First:X6}-0x{s.Last:X6}\"");
         return sb.Append("\n}\n").ToString();
     }
