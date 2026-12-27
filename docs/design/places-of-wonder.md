@@ -188,9 +188,12 @@ The design is ambitious in form and promises only what the game can do:
 - A kit builds it, or it is a held thing. Shells, skeletons, statues, hulls and grown wood at any size the lore records are good work
   for a kit. A creature that acts is one of [those we hold](../research/skyrim/minor-place-promises.md), at its own size.
 - No person or creature is resized, and no person is larger than the races are. A behemoth or a miregaunt stands only where one is held.
-- A moving part is written sparingly, where it makes a place or its puzzle better, above all in a delve (owner, #131, 2026-12-27). It is
-  one of the parts of [moving things](../research/skyrim/moving-things.md): a gate, a wheel, a turning piece, the water of one closed room,
-  a collapse, a moored boat that bobs, or a floor, lift, raft or boat that carries the player, which needs our own plugin first. Nobody walks
+- A moving part is planned, never added because it sounds good (owner, #131 and chat, 2026-12-27). Ask what it is for. Where it is **part of
+  what the place is**, so that the place would be less itself without it, the record says so in one sentence. Where it is **machinery for
+  traps and puzzles**, such as the old Argonians' water works, the record says that the place has it and nothing more. Where it belongs to
+  **the layout**, the record says nothing. How any of them works is designed when the place is built, with the rest of its level. The lore it rests
+  on is cited, and it is something that the people of that place would make, use or live with. Each is one of
+  the parts of [moving things](../research/skyrim/moving-things.md); one that carries the player needs our own plugin first. Nobody walks
   about at home on a thing that moves, nobody steers a boat, no sea, lake or river changes its height, and no way out and no main quest depends on one.
 - Water does what "Living with the water" below says that it can. A dive that everybody has to make is at most ten metres from air to
   air. Nobody crawls: a way through is at least 1.8 metres high.

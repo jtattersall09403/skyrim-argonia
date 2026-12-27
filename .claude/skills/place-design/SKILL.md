@@ -62,7 +62,11 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    are designed first; every room, custom and hook follows from them, and nothing in the design contradicts that page's hard facts
    or needs a second marvel. Where the design finds a better idea, the record is changed first ([place-research](../place-research/SKILL.md),
    "A minor place is a discovery") and `python3 -m tools.newworld.discovery check` run on it.
-5. **Hooks only** for its minor local quests, until the owner asks for them to be written.
+5. **What moves is designed here**, with the layout, whatever the kind of place. The record says at most that movement is part of what the place is, or that it
+   has machinery for traps and puzzles; this design settles what it does, how the player learns it safely before it matters, what it opens and
+   how it is put back. A layout that wants a moving part may have one the record does not speak of. The parts and their limits are in
+   [moving things](../../../docs/research/skyrim/moving-things.md), and most places have none.
+6. **Hooks only** for its minor local quests, until the owner asks for them to be written.
 
 ## The yardsticks
 
