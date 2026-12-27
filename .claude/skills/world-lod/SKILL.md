@@ -1,6 +1,6 @@
 ---
 name: world-lod
-description: Make the new world's far landscape (distant land, far trees and buildings, far grass, the world map) once, on the play machine, and from then on edit it - an edit makes again only the files over its own cells, everything else is used as made, and a check fails on any other file that changed. Holds what gets a far form by which mechanism, the rule that it is made for our worldspaces alone, the smallest thing each kind of file is made again by, the small world's proof and the edit's trial that come first, the checks and the machine's care. Use for the one make at the very end, for every change to the world or a place once it is made, and for any change to the LOD plan, scripts, settings or tools.
+description: Make the new world's far landscape (distant land, far trees and buildings, far grass, the world map) once, on the play machine, and from then on edit it - an edit makes again only the files over its own cells, everything else is used as made, and a check fails on any other file that changed. Holds what gets a far form by which mechanism, the rule that it is made for our worldspaces alone, the smallest thing each kind of file is made again by, the small world's proof and the edit's trial that come first, the checks and the machine's care. Use for the one make, for every change to the world or a place once it is made, and for any change to the LOD plan, scripts, settings or tools.
 ---
 
 # The new world's far landscape: made once, then edited
@@ -17,8 +17,9 @@ file. An edit does, and only the files over its own cells.
 
 ## When
 
-- **The one make**: at the very end, when the walks of the places are done and place changes have stopped. Until then
-  nothing far is made on the whole world, and a deploy or a walk goes ahead with none.
+- **The one make**: once, before the owner's walk, over the game files the play machine holds (section 5, pinned). It is
+  started only when the small world's map, opened in the game, shows leafy trees, a city's buildings and dark roads
+  (section 4).
 - **An edit**: whenever ground, paint, a road or a thing with a far form has changed since. Gather a session's changes into
   one edit.
 - **The small world**: for all work on the LOD plan, scripts, settings and tools (section 4).
@@ -30,11 +31,11 @@ The first make:
 | Step | What | Where |
 |---|---|---|
 | 1 | **The trial of the edit on the small world**, with the small world's own make: nothing is made of the real landscape before an edit of it is known to work | section 4 |
-| 2 | The walks are done and place changes have stopped; the world file is green, settled and on the play machine, and every built place is checked on it | the skill `world-build`, section 5 |
+| 2 | The small world's map looked at in the game | section 4, "The map of the small world" |
 | 3 | Preflight, and mend every fault it gives | section 5 |
 | 4 | The one make, under the job guard: made, checked, recorded, stored | section 6 |
 | 5 | Read the checks | section 7 |
-| 6 | The whole read-back, then the owner's walk | section 8 |
+| 6 | The whole read-back in the game, the map first, then the owner's walk | section 8 |
 
 A change afterwards: section 10 alone. What gets a far form: section 1. The worldspace rule: section 2. What an edit makes
 again of each kind of file: section 3. Costs and the machine: section 9.
@@ -48,11 +49,12 @@ files the tools read. Change the plan there, never in a tool's window.
 | What | Mechanism | How it is made |
 |---|---|---|
 | Land and water | Terrain LOD: meshes and textures at levels 4, 8, 16 and 32 | xLODGen; then LODGen again on xLODGen's own input with our mesh settings (`lod-settings.json`, `terrain.post`) |
-| Trees: TREE bases and static trees, at TexGen's size | One billboard a base, drawn from the full model in the object LOD (Ultra tree LOD) | The billboard must keep the tree's leaves and stand at the full model's height ("Far trees", below). The base is listed in our billboard file; a static tree carries "Has Tree LOD". A master's tree with a texture repair is placed as our copy, and the flag and billboard go to the copy. At most 256 billboards a world |
-| Statics with LOD models of their own (cliffs, mountain trims, cairns, cypresses: `lod_models.json`) | Object LOD from those models | Nothing: DynDOLOD finds `<model>_lod_N.nif` by name |
+| Trees: TREE bases and static trees, at TexGen's size | One billboard a base, drawn from the full model in the object LOD (Ultra tree LOD) | The billboard must keep the tree's leaves and stand at the full model's height ("Far trees", below). The base is listed in our billboard file; a static tree carries "Has Tree LOD". A master's tree with a texture repair is placed as our copy, and the flag and billboard go to the copy. At most 256 billboards a world. A tree whose model has an LOD model DynDOLOD can find gets **no far form at all**, whatever its rule says: the LOD model is hidden by `IgnoreLODMesh` ("Far trees", below) |
+| Statics with LOD models of their own (cliffs, mountain trims, cairns, cypress knees: `lod_models.json`) | Object LOD from those models | Nothing: DynDOLOD finds `<model>_lod_N.nif` by name |
 | Large statics without LOD models, where the block budget allows | Object LOD from the full model at LOD4 (cliffs also LOD8) | A mesh rule in our rule file |
-| Heavy statics: the full model is past the block budget | Object LOD from a derived LOD model at LOD4 | `lodmodels.py` derives `meshes\lod\<model>_lod_0.nif`; a mesh rule names it. A model that fails its checks is not made, and its bases get none |
+| Heavy statics: the full model is past the block budget | Object LOD from a derived LOD model | `lodmodels.py` derives `meshes\lod\<model>_lod.nif`; a mesh rule draws it with `Level0` at LOD4, `Level1` at LOD8, `Level2` at LOD16. Both halves matter: a file named `_lod_0` is drawn at LOD4 alone, so it never reaches the map. A model that fails its checks is not made, and its bases get none |
 | A place's pieces (`ArgoniaNWPlaces.esp`, loaded after the world file in the real run) | The same mechanisms: LOD models of their own found by name; a large static without (a house, a tower, a temple, a hull: bounds diagonal 1,024 units and 256 high) the full model at LOD4 within the same block budget, a heavy one a derived LOD model; static trees and plants, small pieces and small rocks none; a place's TREE gets tree LOD only where the world already billboards its base | `lodplan.py --places` reads the built plugin's enabled exterior statics; `lod.sh` passes it in the real run, never in the small world (whose file stands in for the places plugin's master) |
+| A kit-built city: what is seen is one merged model a square of cells (`<kit>\blocks\*.nif`, `joined\*.nif`); the pieces themselves are placed as unseen carriers of their collision (`solids\*.nif`) | The squares: a derived LOD model at LOD4, LOD8 and LOD16, planned before everything else in the block, to the most triangles any block of Tamriel's carries. The carriers: none | `squares.py` makes the far model from the square's large flat faces, never by collapsing edges, and a share of what is seen of the full model must stay (`SQUARE_SEEN`) |
 | A place's landmark: a reference flagged Visible When Distant (a Hist, a Xanmeer, a ship at a landing: the skill `place-design`) | Its full model, or its derived LOD model, at LOD4, LOD8 and LOD16 (Landmarks, below) | A rule per reference (Landmarks, below) |
 | Grass, beyond the loaded cells | Grass LOD at LOD4: billboards of the grass models, drawn where the grass cache says grass grows | The grass cache and Grass LOD in the `dyndolod` step (Grass, below) |
 | Skyrim's own no-LOD families (small rocks, rock piles), harvestable flora, things under 512 units, ground cover under 256 units high | None | Drawn in the loaded cells only, as in Skyrim |
@@ -71,7 +73,7 @@ altered stops the run; a lost one comes back from the private bucket.
 
 **The levels.** As Skyrim's landmarks (High Hrothgar's tower, the Blue Palace, Windhelm's bridge: LOD models at LOD4, LOD8 and LOD16, none at LOD32; Skyrim's Is Full LOD flag is for clouds, dragon perches and lights, never a landmark): its full model at LOD4, LOD8 and LOD16 within the LOD4 and LOD8 budgets; past them (a Hist of 38,018 triangles) its derived LOD model at the same three levels; a static tree as well, since it has no billboard.
 
-**The rules.** One rule per reference (`ArgoniaNWPlaces.esp;<form id>`: the plugin that adds the reference, its form id with the load-order byte as 00), listed ahead of the model rules. A reference rule only overrides the rule that drew its base: DynDOLOD passes over a base that no model rule draws (no LOD models of its own and no rule naming its model), reference rules and all, and a model rule with every level None draws nothing. So a landmark whose base has no LOD models of its own also gets a model rule for its model at LOD4 (every other reference of that model is drawn at LOD4 too); the preflight refuses a reference rule without one. A model rule draws every base of that model, TREE bases too, and takes their billboards away, so a landmark whose model is also a billboarded tree's (a Hist, a Hist shrine) gets no model rule: it is planned heavy, `lodmodels.py` derives `meshes\lod\<model>_lod_0.nif`, DynDOLOD finds that by its file name for a static or an activator alike, and the reference rule draws it at Level0 at LOD4, LOD8 and LOD16; the preflight refuses a model rule on such a model, and such a landmark whose LOD model is not made. An activator (a Hist that is a shrine) only as a landmark.
+**The rules.** One rule per reference (`ArgoniaNWPlaces.esp;<form id>`: the plugin that adds the reference, its form id with the load-order byte as 00), listed ahead of the model rules. A reference rule only overrides the rule that drew its base: DynDOLOD passes over a base that no model rule draws (no LOD models of its own and no rule naming its model), reference rules and all, and a model rule with every level None draws nothing. So a landmark whose base has no LOD models of its own also gets a model rule for its model at LOD4 (every other reference of that model is drawn at LOD4 too); the preflight refuses a reference rule without one. A model rule draws every base of that model, TREE bases too, and takes their billboards away. So where a landmark's model is also a billboarded tree's (a Hist, a Hist shrine), the trees of that model get no rule of their own: they are drawn by the one rule for every tree (the mask `tree`), written above the landmark's model rule, which then draws the statics alone by the full model. It is never given a derived LOD model, which DynDOLOD would find for the trees too and leave them with nothing; one whose full model is over `lodplan.LANDMARK_FULL` triangles has no far form. An activator (a Hist that is a shrine) only as a landmark.
 
 ### Grass
 
@@ -102,7 +104,7 @@ build that gives the map its trees, buildings and roads must hold:
   model: `Billboard1` at LOD4, LOD8 and LOD16 when it is leafy, `None` at LOD16 when it is bare (a model path or editor
   id with leafless, leefless, dead, dry, twig, trunk, stump or snag: `lodplan.BARE_TREE`), the bare rules written above
   the leafy ones and both above the object rules. The mangroves are leafy trees;
-- buildings: a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
+- buildings: a kit city's merged squares first (section 1), at all three levels; then a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
   LOD8 and LOD16 by their full-model rule; a place's building under that floor (a hut, a small house, a wall run, a
   gate, a watchtower: a building word in its model path, from 450 units across and 100 high; never a boat, dock,
   tent, post, rock or plant: `lodplan.is_building`) and a large one the LOD4 budget refused are drawn at LOD16 alone,
@@ -111,12 +113,16 @@ build that gives the map its trees, buildings and roads must hold:
   p90 14,748, max 24,508 triangles; Whiterun's block carries 20,323, Riften's 10,827 to 15,818: `lodplan.BUDGET[16]`).
   Largest first, so a block past the budget drops its smallest buildings first. A place's landmarks keep their own
   LOD16 rule. A place with nothing at LOD16 is bare on the map;
-- a map session in the read-back (section 8): a still of the map over the province (buildings and green trees over Helstrom and Gideon at the highest and lowest zoom), the south coast at the camera's
-  lowest pan, and a road between two places, judged against a still of Skyrim's map.
+- the check: `mapcheck.py`, part of `lod.sh check` (alone: `lod.sh mapcheck`), reads the laid LOD16 object tiles and LOD32
+  textures and fails when a block's leafy trees, a place's planned buildings or a road's dark line are not in them where
+  they stand in the world. The coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
+  on, DynDOLOD writes no `BillboardsUsed` list, so one found on the machine is an older run's and proves nothing;
+- the look: a still of the map in the game over a city, a wood and a road, closest and widest zoom, beside a still of
+  Skyrim's own map (section 8).
 
 ### Far trees: their leaves and their height
 
-A far tree looks like its full model when two things hold. Each is made by a setting or a table, and proved by a check.
+A far tree looks like its full model when three things hold. Each is made by a setting or a table, and proved by a check.
 
 - **Leaves.** TexGen makes a billboard's alpha fully clear or fully solid at 128, whatever threshold the model draws its
   leaves at. A leaf texture whose alpha lies under 128 is drawn whole close to and is gone from the billboard. Such a
@@ -125,6 +131,10 @@ A far tree looks like its full model when two things hold. Each is made by a set
   full model draws the same texels as before. `stack.py stage` lays the file. The preflight measures every planned tree
   (`lodplan.leaf_kept`) and refuses one whose billboard keeps under half its leaves, naming the texture; it also refuses
   a machine whose laid leaf textures are not these.
+- **No LOD model in its way.** With Ultra on, DynDOLOD exports nothing for a tree whose model has an LOD model it finds by
+  name, whatever the rule: no billboard, no model, at any level. Those LOD models are bark without leaves (cypresses) or
+  another mod's. Each is listed in `lod-settings.json` `dyndolod.ini.IgnoreLODMesh`; the preflight refuses a planned tree
+  whose model still has one, and `lodmodels.py` never keeps a derived one for a tree's model.
 - **Height.** The billboard hangs from the model's lowest point, so a tree with deep roots placed at three to ten times its
   size needs that depth scaled with it. Standard tree LOD (`.btt`) does not scale it and the tree hangs in the air by
   its depth times its scale less one; Ultra tree LOD (`.bto`) carries the billboard as a model that scales whole. So
@@ -210,11 +220,22 @@ never writes the profile, the game's Data or the real far landscape. It is throw
 - After changing `lod.ps1`, read it with the script checker first (`pscheck.ps1 -Files <path>`; PowerShell 7's
   Linux archive, unpacked in your scratch folder, runs it here).
 
-The small world holds no place, so its plan carries one LOD probe of its own: `ANW_LodProbeLandmark`, a static whose model is
-the block's most-placed billboarded TREE's, its one reference flagged Visible When Distant beside those trees
-(`lodplan.py probe_row`, made at fixed ids by `NewWorldMap.cs Probe`, never in the province's file). The coverage reads both
-sides of a landmark that shares a tree's model: the probe drawn from its derived LOD model, and the trees still
-billboarded.
+The small world holds no place, so its plan carries probes (`lodplan.py probe_row`, made at fixed ids by `NewWorldMap.cs
+Probe`, never in the province's file): `ANW_LodProbeLandmark`, a landmark whose model is the block's most-placed
+billboarded tree's; `ANW_LodProbeSquare`, one merged square of a city; and the four mangroves at the scales the province
+places them. The coverage reads each at every level it is planned for.
+
+### The map of the small world
+
+The checks read files; the map is what the player sees. Before the one make, the small world is opened in the game:
+
+1. Run the selftest with `SELFTEST_KEEP=1`, so its laid folder stays.
+2. `lod.ps1`'s laid folder and `ArgoniaSmallWorld.esm` are laid beside the real profile with the agents' hand plugin, a new
+   start by the console (`coc <a small world cell>`), never one of the owner's saves.
+3. The map at its closest and widest over the city square, a wood and the mangroves; then the mangroves and cypresses close
+   to and from two or three kilometres: leaves, height, footing.
+4. The small world has no road field: roads are looked at with a made LOD32 texture that carries them.
+5. All of it is taken out again, and the profile is set up as it was.
 
 What the small world cannot prove, so what the one make still risks: memory and time at the province's reference
 counts (DynDOLOD's own pass above all); the limits a whole world reaches and a block does not (256 billboards, the

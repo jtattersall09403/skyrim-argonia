@@ -420,3 +420,11 @@ def test_the_billboards_are_read_from_this_runs_object_lists_and_never_a_list_le
     assert lodplan.coverage(plugin, logs, read=lambda m: None) == 1
     miss = json.loads((logs / "coverage.json").read_text())["missing"]
     assert len(miss) == 2 and "Cypress" in miss[0] and "got none" in miss[0] and "drawn for 3" in miss[1]
+
+
+def test_a_tree_with_an_lod_model_dyndolod_would_find_is_a_fault():
+    held = {"landscape\\trees\\cypress1_lod.nif", "lod\\t\\oak_lod.nif"}
+    trees = [{"model": "landscape\\trees\\cypress1.nif"}, {"model": "t\\oak.nif"}, {"model": "t\\ash.nif"}]
+    f = lodplan.tree_lod_faults(trees, lambda m: b"" if m in held else None, "\\landscape\\trees\\cypress1_lod,.mohidden")
+    assert len(f) == 1 and "oak" in f[0]
+    assert lodplan.tree_lod_faults(trees[:1], lambda m: b"" if m in held else None) == []      # the settings as they stand

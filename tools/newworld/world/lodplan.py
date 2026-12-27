@@ -1123,6 +1123,20 @@ def bare_billboards(trees: list[dict], read, tex) -> list[str]:
     return out
 
 
+def tree_lod_faults(trees: list[dict], read, ignore: str | None = None) -> list[str]:
+    """The planned trees whose model has an LOD model DynDOLOD would find: with Ultra on it then exports nothing for them, at
+    any level, whatever their rule (small world, 2026-12-27). `ignore` is its IgnoreLODMesh, parts of a path."""
+    if ignore is None:
+        ignore = json.loads((REPO / "infra/gpu-box/lod-settings.json").read_text())["dyndolod"]["ini"]["IgnoreLODMesh"]
+    parts = [x.strip().lower() for x in ignore.split(",") if x.strip()]
+    out = []
+    for m in sorted({_model(r) for r in trees}):
+        c = lod_model(m, read)
+        if c and not any(x in "\\meshes\\" + c.lower() for x in parts):
+            out.append(f"the tree {m} has an LOD model ({c}): it would have no far form (lod-settings.json, dyndolod.ini.IgnoreLODMesh)")
+    return out
+
+
 def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = None, tex=None) -> int:
     """Before a LOD run: the plan is this world build's, the plan files hold what it plans, every planned model (and
     LOD model) is there to be read. One FAULT line per fault; exit 1 on any."""
@@ -1161,6 +1175,7 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
     faults += reference_rule_faults(rows, [x.split(",")[0] for x in rules], places)
     read = read or resolver()
     faults += bare_billboards(trees, read, tex or tex_resolver())
+    faults += tree_lod_faults(trees, read)
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
     names = collections.defaultdict(set)
     for r in rows:

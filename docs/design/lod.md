@@ -29,7 +29,8 @@ The LOD is built for our worldspaces only (the mainland and the two isles), neve
 | trees: TREE bases, and STAT trees, at TexGen's size (bounds diagonal 512, height 256) | one billboard a base, drawn in the object tiles (Ultra tree LOD) | the base is listed in `DynDOLOD_SSE_TexGen_Billboards_<plugin>.txt` (TexGen's own filter wants "tree" in the model path and would drop most of ours); a STAT carries "Has Tree LOD" (a master's static tree on an override of ours; a master's base with a texture repair is placed as our copy of it, so the flag and the billboard go to the copy). At most 256 billboards a world. |
 | statics with LOD models of their own (cliffs, mountains, cairns, cypress knees: `lod_models.json`) | object LOD from those models | nothing: DynDOLOD's preset finds `<model>_lod_N.nif` by name |
 | large statics without LOD models (over 512 units; rocks over 1,500), where the block budget allows | object LOD from the full model at LOD4 (cliffs also LOD8) | a mesh rule in `DynDOLOD_SSE_argonianewworldesm.ini`: `<model>,Full,Full or None,None,None,FarLOD,Unchanged,0` |
-| heavy statics: the full model is past the block budget | object LOD from a derived LOD model at LOD4 | `lodmodels.py` makes `meshes\lod\<model path>_lod_0.nif`; a mesh rule names it: `<model>,Level0,None,None,None,FarLOD,Unchanged,0` |
+| heavy statics: the full model is past the block budget | object LOD from a derived LOD model | `lodmodels.py` makes `meshes\lod\<model path>_lod.nif`; a mesh rule names it: `<model>,Level0,Level1 or None,Level2 or None,None,FarLOD,Unchanged,0` |
+| a kit city's merged squares | object LOD from a far model of their large flat faces (`squares.py`), at LOD4, LOD8 and LOD16 | the same file name and rule; planned first in their blocks |
 | Skyrim's own no-LOD families (RockL/M/S, rock piles), rocks under 1,500 units, harvestable flora, small things (under 512 units), low ground cover (under 256 units high) | none: drawn in the loaded cells only, as in Skyrim | |
 
 The block budget: DynDOLOD does not decimate, so what a rule adds to one LOD block is capped at what Tamriel's own
@@ -64,10 +65,30 @@ LOD, the staged meshes and textures, and stills of the same trees close to and f
   ref as any model is (LODGen's published source of 2016, `LODApp.cs`; the build in use is Alpha-217, whose Ultra run
   `farheight.py` measures).
 
+## What the world map needs
+
+Measured 2026-12-27 on the far landscape made on 2026-12-19 and on six runs of the small world. The map draws the object
+tiles of level 16 and the ground textures of level 32, nothing else.
+
+| On the map | What stood in the files | Why |
+|---|---|---|
+| No leafy tree | Every billboard was in the tree tiles (`.btt`) of level 4 | Ultra tree LOD was not on in that make |
+| Bare trees | Three landscape cypresses, drawn from their own LOD models | Those models are bark with no leaf |
+| No building | The level-16 tiles held none; a kit city's seen model is a merged square, and it had 70 to 94 triangles | The plan spent each block's budget on the unseen carriers of the pieces' collision |
+| No road | The level-32 textures had the road averaged into the ground | The pass that darkens roads was not in that make |
+
+Two rules of DynDOLOD (3 alpha 217) that the small world's exports show and its help pages do not say:
+
+- With Ultra on, a tree whose model has an LOD model gets no row in the export at any level. Eleven of the block's leafy
+  bases had none, under the rules `Billboard1`, `Billboard4` and `Level0` alike; with those LOD models in `IgnoreLODMesh`,
+  every one had a row for each of its references at LOD4, LOD8 and LOD16.
+- A model named `<model>_lod_0.nif` is drawn at LOD4 only, whatever the rule asks at LOD8 and LOD16. Named `<model>_lod.nif`
+  and ruled `Level0,Level1,Level2`, the same file is drawn at all three.
+
 ## Derived LOD models
 
 Skyrim's native far-off shape of a static is a LOD model: a low-triangle copy of the shape with the same textures,
-named `<model>_lod_0.nif` (and `_lod_1`, `_lod_2` for the farther levels), anywhere under `meshes\`; DynDOLOD scans
+named `<model>_lod_0.nif` (and `_lod_1`, `_lod_2` for the farther levels) or `<model>_lod.nif` for all of them, anywhere under `meshes\`; DynDOLOD scans
 for the name, merges the model into each block's `.bto` and its textures into the atlas, and never decimates
 (dyndolod.info, Mod-Authors and Help/Object-LOD). The game reads only the `.bto`, so the LOD models are needed while
 DynDOLOD runs and at no other time.
