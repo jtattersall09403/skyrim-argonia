@@ -91,7 +91,6 @@
    "used_by": [
     "MN01",
     "MN02",
-    "MN04",
     "MN07",
     "MN10",
     "MN11",
@@ -149,8 +148,6 @@
   "line.results": {
    "used_by": [
     "MN01",
-    "MN02",
-    "MN04",
     "MN07",
     "MN08",
     "MN10",
@@ -286,7 +283,6 @@
   },
   "ref.created:container": {
    "used_by": [
-    "MN02",
     "MN05",
     "MN06",
     "MN07",
@@ -329,6 +325,7 @@
   },
   "result.change_regard:person@outside": {
    "used_by": [
+    "MN02",
     "MN03"
    ],
    "planned_by": [
@@ -372,6 +369,11 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "result.fight_to_yield:person@inside": {
+   "used_by": [
+    "MN02"
+   ]
+  },
   "result.fight_to_yield:person@outside": {
    "used_by": [
     "MN14"
@@ -412,8 +414,8 @@
   "result.give_item": {
    "used_by": [
     "MN01",
+    "MN02",
     "MN03",
-    "MN04",
     "MN10",
     "MN12",
     "MN13",
@@ -436,7 +438,6 @@
   },
   "result.give_ownership:thing@inside": {
    "used_by": [
-    "MN02",
     "MN05"
    ]
   },
@@ -550,7 +551,6 @@
    "used_by": [
     "MN01",
     "MN02",
-    "MN04",
     "MN07",
     "MN09",
     "MN10",
@@ -618,7 +618,6 @@
   },
   "result.switch_off:person@inside": {
    "used_by": [
-    "MN02",
     "MN14",
     "MN17",
     "MN19"
@@ -930,7 +929,6 @@
   },
   "trigger.take:container@outside": {
    "used_by": [
-    "MN02",
     "MN05",
     "MN06",
     "MN07",
@@ -944,6 +942,7 @@
   },
   "trigger.take:thing@inside": {
    "used_by": [
+    "MN02",
     "MN15"
    ],
    "planned_by": [
@@ -1259,7 +1258,6 @@
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "used_by": [
-    "MN02",
     "MN05",
     "MN07",
     "MN08",
@@ -1267,6 +1265,11 @@
     "MN10",
     "MN11",
     "MN14"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.take:thing@inside": {
+   "used_by": [
+    "MN02"
    ]
   },
   "trigger.line:topic:person@inside > trigger.take:thing@outside": {
@@ -1336,11 +1339,15 @@
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "used_by": [
-    "MN02",
     "MN06",
     "MN07",
     "MN10",
     "MN14"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.take:thing@inside": {
+   "used_by": [
+    "MN02"
    ]
   },
   "trigger.line:topic:person@outside > trigger.take:thing@outside": {
@@ -1388,7 +1395,6 @@
   },
   "trigger.take:container@outside > trigger.line:topic:person@inside": {
    "used_by": [
-    "MN02",
     "MN05",
     "MN06",
     "MN07",
@@ -1411,6 +1417,11 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.take:thing@inside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN02"
    ]
   },
   "trigger.take:thing@inside > trigger.use:container@inside": {
