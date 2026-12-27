@@ -24,4 +24,7 @@ outside the game has run. After it: the walk, where the owner has asked for one 
    `skse/ArgoniaCatchUp` gives them to his save (`docs/design/save-carry.md`). Read the update's lines "His playthrough": how many old values
    the load sets, and any record his save holds that is made no more. A person of ours a fault left in the wrong place gets a row in
    `newworld/sources/save_moves.json` with the fix, before the update.
-6. **The machine is off** before and after; nothing starts it for part of a batch.
+6. **What the update copied** is read from its log before it is called done: a `step <folder>` line for each folder of game files the batch
+   changed, and no `NOT IN THIS SET OF GAME FILES` line. A tool that makes a new folder of game files adds it in `places_deploy.sh` both to the
+   list the set is made from (`ds`) and as a `lay_step`; `pytest tools/tests/test_places_deploy_every_step.py` reads one against the other.
+7. **The machine is off** before and after; nothing starts it for part of a batch.

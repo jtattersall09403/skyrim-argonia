@@ -11,29 +11,42 @@ screen (his phone's near-square screen showed the old menu above and below ours)
 So the picture is drawn by the movie itself: a clip at the bottom of the root, scaled evenly each frame until it
 fills `Stage.visibleRect` both ways (cover: cropped, never stretched, never letterboxed), its focus point kept in
 view; the menu's title is its own clip pinned to the visible top right as Bethesda pins the list to the bottom right.
+In the game `Stage.visibleRect` is the whole screen, whatever its shape: in his still of a 1280 x 1024 frame (#131,
+2026-12-19) the title's capitals stand 131 stage px below the frame's top edge, as they do at 16:9.
+
+A picture is carried as DefineBitsLossless2 tiles no larger than the title's bitmap, never as a JPEG tag. The game drew
+nothing for one 1600 x 900 DefineBitsJPEG2 while the title beside it, a 700 x 160 lossless bitmap in the same holder,
+stood in its place (his still of 2026-12-27, 1280 x 1024 frame): what showed was the scene's own plane (logo.nif, one
+16:9 shape: spec `planes.menu`) with the scene's smoke over it, black above it and smoke below. The exe says "libjpeg
+not included", "Jpeg System is not installed - can't load jpeg image data"; no movie in the load order holds a JPEG tag,
+and their largest bitmap is 645 x 334. `undrawn` is the check on both.
 Everything here is bytecode and tags we write into the player's movie (0014); nothing is compiled by Flash.
 
     python -m tools.newart.menu_cover render --out out/menus/shapes   # both menus at every shape, off the game
 """
 from __future__ import annotations
 
-import io
 from pathlib import Path
 import struct
+
+import numpy as np
 
 from tools.ui_theme import swf
 from tools.ui_theme.avm1 import GET_VARIABLE, SET_MEMBER, Asm, Ref
 
-DEFINE_SHAPE, DEFINE_BITS_JPEG2, DEFINE_SPRITE, PLACE_OBJECT2, EXPORT_ASSETS = 2, 21, 39, 26, 56
+DEFINE_SHAPE, DEFINE_SPRITE, PLACE_OBJECT2, EXPORT_ASSETS = 2, 39, 26, 56
+JPEG_TAGS = {6, 21, 35, 90}   # DefineBits, DefineBitsJPEG2, 3 and 4
+TILE = (700, 160)             # the largest bitmap of ours seen drawn in the game (the title, px): no tile is larger
 DO_ACTION, SHOW_FRAME, END = 12, 1, 0
 DEFINE_TAGS = {2, 6, 10, 11, 13, 14, 20, 21, 22, 32, 33, 34, 35, 36, 37, 39, 46, 48, 60, 75, 83, 84, 87, 90, 91}
 SUB, MUL, DIV, DEFINE_LOCAL, EQUALS2, CALL_METHOD, POP = 0x0B, 0x0C, 0x0D, 0x3C, 0x49, 0x52, 0x17
-LESS2, NOT, RETURN = 0x48, 0x12, 0x3E
 BACK = "ArgoniaBack"          # the root clip that holds the picture and the title, under everything of the menu
 BACK_DEPTH = -16384           # the lowest depth a script may use; the movie's own placements start at -16383
 
-# the shapes the off-game proof draws: name, width, height
-SHAPES = (("4x3", 1600, 1200), ("near-square", 1400, 1300), ("phone", 2352, 2172), ("16x9", 1920, 1080), ("21x9", 2520, 1080),
+# the shapes the off-game proof draws: name, width, height. inner-screen: what the Honor Magic V5 asks the stream for,
+# unfolded (sunshine-prep.log); inner-on-5x4: the desktop its first streams were given; cover-screen: the phone folded
+SHAPES = (("4x3", 1600, 1200), ("near-square", 1400, 1300), ("inner-screen", 2340, 2160), ("inner-on-5x4", 1280, 1024),
+          ("cover-screen", 2376, 1060), ("16x9", 1920, 1080), ("21x9", 2520, 1080),
           ("tall-9x16", 1080, 1920))
 
 
@@ -50,9 +63,18 @@ def free_ids(movie: swf.Movie, n: int) -> list[int]:
     return out
 
 
-def jpeg_tag(char_id: int, im, quality: int = 90) -> swf.Tag:
-    b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=quality, optimize=True)
-    return swf.Tag(DEFINE_BITS_JPEG2, struct.pack("<H", char_id) + b.getvalue(), True)
+def undrawn(blob: bytes) -> list[int]:
+    """The ids of the movie's bitmaps not known to draw in the game: every JPEG tag, and in a clip of ours (an id from
+    65000) every bitmap over TILE."""
+    out = []
+    for t in swf.read(blob).tags:
+        if t.code in JPEG_TAGS:
+            out.append(struct.unpack_from("<H", t.data)[0])
+        elif t.code in (20, 36):
+            i, _, w, h = struct.unpack_from("<HBHH", t.data)
+            if i >= 65000 and (w > TILE[0] or h > TILE[1]):
+                out.append(i)
+    return out
 
 
 def lossless_tag(char_id: int, rgba) -> swf.Tag:
@@ -82,10 +104,22 @@ def bitmap_shape(char_id: int, bitmap_id: int, w: int, h: int, twips: tuple[int,
     return swf.Tag(DEFINE_SHAPE, out + r.flush(), True)
 
 
-def sprite(char_id: int, shape_id: int) -> swf.Tag:
-    """DefineSprite holding the shape at (0,0): PlaceObject2 (character, depth 1), ShowFrame, End."""
-    po = swf.Tag(PLACE_OBJECT2, bytes([0x02]) + struct.pack("<HH", 1, shape_id))
-    body = struct.pack("<HH", char_id, 1) + po.encode() + swf.Tag(SHOW_FRAME, b"").encode() + swf.Tag(END, b"").encode()
+def tiles(w: int, h: int) -> list[tuple[int, int, int, int]]:
+    """The picture cut into boxes (x0, y0, x1, y1) no larger than TILE, each running 2 px under its right and lower
+    neighbours, so no seam shows where smoothed edges meet."""
+    nx, ny = -(-w // (TILE[0] - 2)), -(-h // (TILE[1] - 2))
+    xs, ys = [w * i // nx for i in range(nx + 1)], [h * i // ny for i in range(ny + 1)]
+    return [(xs[i], ys[k], min(xs[i + 1] + 2, w), min(ys[k + 1] + 2, h)) for k in range(ny) for i in range(nx)]
+
+
+def sprite(char_id: int, shapes: list[tuple[int, int, int]]) -> swf.Tag:
+    """DefineSprite holding each shape (id, x, y in px): PlaceObject2 (character, matrix) a depth each, ShowFrame, End."""
+    places = b""
+    for depth, (shape, x, y) in enumerate(shapes, 1):
+        m = swf.BitWriter(); nb = swf.sbits(x * 20, y * 20)
+        m.u(0, 1); m.u(0, 1); m.u(nb, 5); m.s(x * 20, nb); m.s(y * 20, nb)      # no scale, no rotation; translation
+        places += swf.Tag(PLACE_OBJECT2, bytes([0x06]) + struct.pack("<HH", depth, shape) + m.flush()).encode()
+    body = struct.pack("<HH", char_id, 1) + places + swf.Tag(SHOW_FRAME, b"").encode() + swf.Tag(END, b"").encode()
     return swf.Tag(DEFINE_SPRITE, body, True)
 
 
@@ -119,28 +153,15 @@ def _member(a: Asm, obj: str, member: str, *tokens) -> None:
 
 def fit_function(pic: tuple[int, int], focus: tuple[float, float], title: dict | None) -> Asm:
     """__argoniaFit(): the picture (pic px) scaled evenly to cover Stage.visibleRect with its focus point (fractions
-    of the picture) held at the same fraction of the screen; the title pinned to the visible top right, `right` and
-    `top` stage px in from that corner, at `scale`, shrunk only where the screen is narrower than it."""
+    of the picture) held at the same fraction of the screen; the title pinned to the visible right, `right` stage px in,
+    at `top` of 720 of the screen's height and `scale`, shrunk only where the screen is narrower than it; the menu
+    raised by `list_up` of the height a screen has over 720."""
     W, H = pic; fx, fy = focus
     b = Asm()
     b.push("r").path("Stage.visibleRect").op(DEFINE_LOCAL)
     b.path("r").push(None).op(EQUALS2).jump("done", cond=True)              # not drawn yet
-    # The screen's own shape, a = iSize W / iSize H, read through SKSE's skse.GetINISetting: in the game the
-    # menu's Stage.visibleRect is the centred 16:9 part of a taller screen (his 2352 x 2172 still, #131), while the
-    # movie draws past it. Without SKSE or the setting, a is visibleRect's own shape and nothing changes.
-    _local(b, "a", "@r.width", "@r.height", "/")
-    b.path("_global.skse").push(None).op(EQUALS2).jump("shaped", cond=True)
-    b.push("sw").push("iSize W:Display", 1).path("_global.skse").push("GetINISetting")
-    b.op(CALL_METHOD).op(DEFINE_LOCAL)
-    b.push("sh").push("iSize H:Display", 1).path("_global.skse").push("GetINISetting").op(CALL_METHOD).op(DEFINE_LOCAL)
-    _local(b, "q", "@sw", "@sh", "/")
-    b.push(0).path("q").op(LESS2).op(NOT).jump("shaped", cond=True)        # not a number above 0
-    _local(b, "a", "@q")
-    b.label("shaped")
-    _local(b, "rw", "@r.width", "@r.height", "@a", "*", "max")
-    _local(b, "rh", "@r.height", "@r.width", "@a", "/", "max")
-    _local(b, "rx", "@r.x", "@r.width", "@rw", "-", 2, "/", "+")
-    _local(b, "ry", "@r.y", "@r.height", "@rh", "-", 2, "/", "+")
+    for k in ("x", "y", "width", "height"):
+        _local(b, {"x": "rx", "y": "ry", "width": "rw", "height": "rh"}[k], "@r." + k)
     _local(b, "s", "@rw", W, "/", "@rh", H, "/", "max")
     _local(b, "p", "@" + BACK + ".P")
     b.push("p").op(GET_VARIABLE).push("_xscale"); _ex(b, "@s", 100, "*"); b.op(SET_MEMBER)
@@ -157,10 +178,11 @@ def fit_function(pic: tuple[int, int], focus: tuple[float, float], title: dict |
         b.push("t").op(GET_VARIABLE).push("_xscale"); _ex(b, "@k", 100, "*"); b.op(SET_MEMBER)
         b.push("t").op(GET_VARIABLE).push("_yscale"); _ex(b, "@k", 100, "*"); b.op(SET_MEMBER)
         _member(b, "t", "_x", "@rx", "@rw", "+", title["right"], "-", title["width"], "@k", "*", "-")
-        _member(b, "t", "_y", "@ry", title["top"], "+")
-        # the list, as StartMenu.InitExtensions' Lock("BR") pins it, on the screen's corner instead of visibleRect's
-        _member(b, "_root.MenuHolder", "_x", "@rx", "@rw", "+", "@Stage.safeRect.x", "-")
-        _member(b, "_root.MenuHolder", "_y", "@ry", "@rh", "+", "@Stage.safeRect.y", "-")
+        _member(b, "t", "_y", "@ry", "@rh", 720, "/", title["top"], "*", "+")
+        # the menu hangs from the bottom right corner as Lock("BR") pins it; on a taller screen it is raised whole, so
+        # that the list's middle stands at the same fraction of the height as at 16:9 (his #131 note: "oddly far
+        # down"). The whole holder and never the list alone: the list's own timeline scrolls it and fades it
+        _member(b, "_root.MenuHolder", "_y", "@ry", "@rh", "+", "@Stage.safeRect.y", "-", 720, "@rh", "-", title["list_up"], "*", "+")
     b.label("done")
     return Asm().function("__argoniaFit", [], b)
 
@@ -185,13 +207,17 @@ def add_cover(blob: bytes, picture, focus=(0.5, 0.5), title_rgba=None, title: di
     movie = swf.read(blob)
     if movie.version < 6:
         raise SystemExit("menu_cover: the movie is older than SWF 6")
-    ids = free_ids(movie, 6)
     w, h = picture.size
-    tags = [jpeg_tag(ids[0], picture), bitmap_shape(ids[1], ids[0], w, h), sprite(ids[2], ids[1])]
+    cut = tiles(w, h); ids = free_ids(movie, 6 + 2 * len(cut)); more = ids[6:]
+    rgba = np.dstack([np.asarray(picture.convert("RGB")), np.full((h, w), 255, "u1")]); tags = []
+    for k, (x0, y0, x1, y1) in enumerate(cut):
+        tags += [lossless_tag(more[2 * k], rgba[y0:y1, x0:x1].copy()), bitmap_shape(more[2 * k + 1], more[2 * k], x1 - x0, y1 - y0)]
+    # drawn last to first, so each tile's own edge lies over its neighbours' 2 px
+    tags.append(sprite(ids[2], [(more[2 * k + 1], cut[k][0], cut[k][1]) for k in reversed(range(len(cut)))]))
     pairs = [(ids[2], "ArgoniaPicture")]
     if title_rgba is not None:
         th, tw = title_rgba.shape[:2]
-        tags += [lossless_tag(ids[3], title_rgba), bitmap_shape(ids[4], ids[3], tw, th), sprite(ids[5], ids[4])]
+        tags += [lossless_tag(ids[3], title_rgba), bitmap_shape(ids[4], ids[3], tw, th), sprite(ids[5], [(ids[4], 0, 0)])]
         pairs.append((ids[5], "ArgoniaTitle"))
         title = {**title, "width": tw}
     tags += [export(pairs), swf.Tag(DO_ACTION, install_script((w, h), focus, title if title_rgba is not None else None),
@@ -234,41 +260,41 @@ def visible_rect(width: int, height: int, stage=(1280, 720)) -> dict:
     return {"x": (sw - vw) / 2, "y": (sh - vh) / 2, "width": vw, "height": vh}
 
 
-def polyfill(width: int, height: int, skse: bool = True) -> Asm:
-    """Ruffle has no Stage.visibleRect, Stage.safeRect or SKSE: the render sets them as the game gives them. In the
-    game the menu's visibleRect is the 1280 x 720 stage itself, the screen's centred 16:9 part, whatever the screen's
-    shape (his 2352 x 2172 still, #131: the title pinned to visibleRect's top and the list to its bottom sit at that
-    band's edges, the list drawn past it), with a safe margin of 0; SKSE's skse.GetINISetting gives the screen's
-    iSize W and iSize H. skse=False draws the movie as a game without SKSE would, his still's fault."""
+def polyfill(width: int, height: int) -> Asm:
+    """Ruffle has no Stage.visibleRect or Stage.safeRect: the render sets them as the game gives them (the part of the
+    stage the whole screen shows; no safe margin)."""
     a = Asm()
     a.set("Stage", "scaleMode", "showAll")
-    a.set("Stage", "visibleRect", {"x": 0, "y": 0, "width": 1280, "height": 720})
+    a.set("Stage", "visibleRect", visible_rect(width, height))
     a.set("Stage", "safeRect", {"x": 0, "y": 0, "width": 1280, "height": 720})
-    if skse:
-        body = Asm().path("n").push("iSize W:Display").op(EQUALS2).jump("w", cond=True)
-        body.push(height).op(RETURN).label("w").push(width).op(RETURN)
-        a.out += Asm().function("__argoniaIni", ["n"], body).out
-        a.set("_global", "skse", {"GetINISetting": Ref("__argoniaIni")})
     return a
 
 
+def vanilla_fonts() -> bytes:
+    """The game's own interface/fonts_en.swf, the library its fontconfig names."""
+    from tools.places.assets.resolve import default
+    return default().read("interface/fonts_en.swf")
+
+
+def _face(t: swf.Tag) -> str:
+    return t.data[5:5 + t.data[4]].rstrip(b"\0").decode("latin-1")
+
+
 def render_fonts(menus_dir, into) -> Path:
-    """gfxfontlib for Ruffle: our library with Alegreya Italic exported as $ArgoniaLoadingFont (what our fontconfig
-    maps it to), and under the menus' other $-names (flash_still exports the first font so), so only a field that asks
-    for $StartMenuFont, which as_fontconfig maps to its face, shows the menu face, as in the game."""
-    from pathlib import Path
-    m = swf.read((Path(menus_dir) / "interface" / "fonts_argonia.swf").read_bytes())
-    fonts = [t for t in m.tags if t.code == 75]
-    ids = [struct.unpack_from("<H", t.data)[0] for t in fonts]
-    names = [t.data[5:5 + t.data[4]].rstrip(b"\0").decode("latin-1") for t in fonts]
-    maps = fontconfig_maps(Path(menus_dir) / "interface" / "fontconfig.txt", Path(menus_dir) / "interface" / "fonts_argonia.swf")
-    italic = ids[names.index(maps["$ArgoniaLoadingFont"])]
-    # a field asking for any other $-name gets the italic, never the menu face: a list in the wrong face shows so
-    order = [t for t in m.tags if t.code == 75 and struct.unpack_from("<H", t.data)[0] == italic]
-    rest = [t for t in m.tags if t not in order]
-    m.tags = [t for t in rest if t.code == 9] + order + [t for t in rest if t.code != 9]
-    endi = next(i for i, t in enumerate(m.tags) if t.code == END)
-    m.tags.insert(endi - 1, export([(italic, "$ArgoniaLoadingFont")]))
+    """gfxfontlib for Ruffle, which reads no fontconfig: the faces of our library and of the game's own, each exported
+    under every $-name the built fontconfig maps to it, so a field shows the face the game would give it (Futura for a
+    name nobody mapped to ours)."""
+    d = Path(menus_dir) / "interface"
+    m = swf.read((d / "fonts_argonia.swf").read_bytes())
+    fonts = {_face(t): t for t in m.tags if t.code == 75}
+    nid = max(struct.unpack_from("<H", t.data)[0] for t in fonts.values()) + 1
+    for t in swf.read(vanilla_fonts()).tags:
+        if t.code == 75 and _face(t) not in fonts:
+            fonts[_face(t)] = swf.Tag(75, struct.pack("<H", nid) + t.data[2:], True); nid += 1
+    maps = fontconfig_maps(d / "fontconfig.txt", *library_faces(d / "fonts_argonia.swf"))
+    pairs = [(struct.unpack_from("<H", fonts[v].data)[0], n) for k, v in maps.items() for n in {k, v}]
+    head = [t for t in m.tags if t.code in (69, 9)]
+    m.tags = head + list(fonts.values()) + [export(pairs), swf.Tag(SHOW_FRAME, b""), swf.Tag(END, b"")]
     out = Path(into) / "fonts_render.swf"; out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(m.to_bytes())
     return out
@@ -277,11 +303,16 @@ def render_fonts(menus_dir, into) -> Path:
 MAGENTA = (255, 0, 255)
 
 
-def fontconfig_maps(fontconfig: Path, lib: Path) -> dict[str, str]:
-    """The built fontconfig's maps whose face our library holds ({"$ArgoniaLoadingFont": "Alegreya Italic", ...})."""
+def library_faces(lib: Path) -> tuple[set, set]:
+    """The faces the two libraries of the built fontconfig hold: ours and the game's."""
+    return ({_face(t) for t in swf.read(lib.read_bytes()).tags if t.code == 75},
+            {_face(t) for t in swf.read(vanilla_fonts()).tags if t.code == 75})
+
+
+def fontconfig_maps(fontconfig: Path, *held: set) -> dict[str, str]:
+    """The built fontconfig's maps whose face a library holds ({"$ArgoniaLoadingFont": "Alegreya Italic", ...})."""
     import re
-    held = {t.data[5:5 + t.data[4]].rstrip(b"\0").decode("latin-1")
-            for t in swf.read(lib.read_bytes()).tags if t.code == 75}
+    held = set().union(*held)
     out = {}
     for ln in fontconfig.read_text(encoding="utf-8").splitlines():
         m = re.match(r'map "([^"]+)" = "([^"]+)"', ln)
@@ -347,11 +378,12 @@ FACT = ("The Hist are one mind with many trees; a hatchling who licks the sap at
         "of it for a breath and spends a life remembering.")
 
 
-def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, table: dict | None = None) -> None:
+def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, table: dict | None = None,
+         frame: int = 60) -> None:
     """One still by Ruffle's exporter. The menus' root timelines play their own fades and stop (the loading menu's
     root is its fade), so flash_still's appended capture frames are never reached: the driving script runs in frame
     1 instead, and the text is hidden (bare) by a clip's onEnterFrame, every frame, so it holds whatever the movie
-    does after. The still is the 60th frame."""
+    does after. The still is the 60th frame, or the one asked for."""
     import shutil
     import subprocess
     import tempfile
@@ -379,9 +411,11 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, ta
     with tempfile.TemporaryDirectory(dir=fs.STAGE_DIR) as tmp:
         t = Path(tmp) / "interface"; t.mkdir()
         (t / Path(src).name.lower()).write_bytes(m.to_bytes())
-        (t / "gfxfontlib.swf").write_bytes(fs.font_library(Path(fontlib)))
+        for part in Path(src).parent.glob("skyui/*.swf"):   # what a menu loads beside itself (the journal's config page)
+            (t / "skyui").mkdir(exist_ok=True); shutil.copyfile(part, t / "skyui" / part.name)
+        (t / "gfxfontlib.swf").write_bytes(Path(fontlib).read_bytes())
         r = subprocess.run([str(fs.EXPORTER), str(t / Path(src).name.lower()), str(Path(tmp) / "shot.png"), "--silent",
-                            "--frames", "1", "--skipframes", "60", "--width", str(width), "--height", str(height)],
+                            "--frames", "1", "--skipframes", str(frame), "--width", str(width), "--height", str(height)],
                            capture_output=True, text=True, timeout=300, cwd=t)
         if "argonia: driven" not in r.stderr or not (Path(tmp) / "shot.png").is_file():
             raise RuntimeError(f"menu_cover: the still was not drawn: {r.stderr[-600:]}")
@@ -393,21 +427,22 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, ta
 STAND_IN_OFF = (5, 6, 7)
 
 
-def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT, skse: bool = True) -> list[dict]:
+def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT) -> list[dict]:
     """Both menus as built (menus_dir/interface) drawn by Ruffle at each screen shape, Stage.visibleRect set as
     showAll gives it: the start menu on its main list, the loading menu with a fact. Returns, per still, how much
     of the screen the picture leaves uncovered and how many light text pixels the fact puts on the screen."""
-    import numpy as np
     from pathlib import Path
     from PIL import Image
     menus_dir, out = Path(menus_dir), Path(out); out.mkdir(parents=True, exist_ok=True)
     lib = render_fonts(menus_dir, out / "_fonts")
     movies = out / "_movies" / "interface"; movies.mkdir(parents=True, exist_ok=True)
-    maps = fontconfig_maps(menus_dir / "interface" / "fontconfig.txt", menus_dir / "interface" / "fonts_argonia.swf")
+    maps = fontconfig_maps(menus_dir / "interface" / "fontconfig.txt",
+                           *library_faces(menus_dir / "interface" / "fonts_argonia.swf"))
     table = translation_table()
     for menu in ("startmenu", "loadingmenu"):   # the screen behind the movie painted magenta: a pixel left so is bare
         m = swf.read((menus_dir / "interface" / f"{menu}.swf").read_bytes())
-        m.tags = [t for t in m.tags if t.code != 9]
+        # a bitmap the game's player cannot read is not drawn here either (Ruffle reads JPEG tags, the game does not)
+        m.tags = [t for t in m.tags if t.code != 9 and t.code not in JPEG_TAGS]
         m.tags.insert(1 if m.tags[0].code == 69 else 0, swf.Tag(9, bytes(MAGENTA)))   # after FileAttributes
         as_fontconfig(m, maps)
         (movies / f"{menu}.swf").write_bytes(m.to_bytes())
@@ -415,7 +450,7 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT, skse: bool = 
     for name, w, h in shapes:
         for menu in ("startmenu", "loadingmenu"):
             for bare in (False, True):
-                a = polyfill(w, h, skse)
+                a = polyfill(w, h)
                 if menu == "startmenu":
                     a.call("_root", "InitExtensions")
                     a.call("_root.MenuHolder.Menu_mc", "StartState", "Main")
@@ -436,3 +471,98 @@ def render_shapes(menus_dir, out, shapes=SHAPES, fact: str = FACT, skse: bool = 
             rows.append({"menu": menu, "shape": name, "w": w, "h": h, "uncovered_px": bare_px, "text_px": text,
                          "still": str(out / f"{menu}-{name}.png")})
     return rows
+
+
+# --- the screens behind the first, off the game --------------------------------------------------------------------
+
+START = "_root.MenuHolder.Menu_mc"
+
+
+def _start_open(a: Asm) -> None:
+    a.call("_root", "InitExtensions")
+    a.call(START, "SetPlatform", 0, False)
+    a.call(START, "StartState", "Main")
+    a.call(START, "setupMainMenu", *[i not in STAND_IN_OFF for i in range(14)])
+
+
+def _start_list(a: Asm, state: str, entries: list) -> None:
+    _start_open(a)
+    p = START + ".SaveLoadListHolder"
+    a.set(p, "isSaving", False)
+    a.set(p + ".List_mc", "entryList", entries)
+    a.call(p + ".List_mc", "InvalidateData")
+    a.call(START, "StartState", state)
+
+
+def _characters(a: Asm) -> None:
+    # the saves' own panel with its character flag set: the game opens it by way of its save files, which Ruffle has not
+    _start_list(a, "SaveLoad", [{"text": n, "id": i, "flags": 0} for i, n in
+                                enumerate(("Tsleeixth of Ash...", "Swims-In-Still-W...", "Prisoner"))])
+    a.set(START + ".SaveLoadListHolder", "isShowingCharacterList", True)
+
+
+def _saves(a: Asm) -> None:
+    _start_list(a, "SaveLoad", [{"text": n, "fileNum": 900 + i, "name": "Tsleeixth", "raceName": "Argonian", "level": 24,
+                                 "playTime": "103 h 41 m", "dateString": "27/12/2026 12:24"} for i, n in
+                                enumerate(("Ashgate Landing", "Helstrom", "Gideon South Wat...", "Argonia", "Lilmoth",
+                                           "Wild Kothringi C..."))])
+    p = START + ".SaveLoadListHolder"
+    a.set(p + ".List_mc", "selectedIndex", 0)
+    for k, v in (("textField", "Tsleeixth, Argonian, Level 24"), ("PlayTimeText", "103 h 41 m"), ("DateText", "27/12/2026 12:24")):
+        a.set(f"{p}.PlayerInfoText.{k}", "text", v)
+
+
+def _message(a: Asm) -> None:
+    # the focus is the game's controllers', which Ruffle has none of: its handler then searches without end (18 GB)
+    a.set("_root.MessageMenu", "setFocusToButton", None)
+    # Scaleform's numLines and getLineMetrics, by which the box takes its width from its text; Ruffle has neither
+    a.function("__lineMetrics", [], Asm().value({"width": Ref("this.textWidth")}).op(0x3E))
+    a.set("_root.MessageMenu.Message", "numLines", 1)
+    a.set("_root.MessageMenu.Message", "getLineMetrics", Ref("__lineMetrics"))
+    a.call("_root.MessageMenu", "InitExtensions")
+    a.call("_root.MessageMenu", "SetMessage", "Are you sure you want to load this game? All unsaved progress will be lost.", False)
+    a.call("_root.MessageMenu", "setupButtons", True, "Yes", "No")
+
+
+SCREENS = (("start", "startmenu.swf", _start_open), ("load-characters", "startmenu.swf", _characters),
+           ("load-saves", "startmenu.swf", _saves), ("message-box", "messagebox.swf", _message), ("system", "quest_journal.swf", "system-main"),
+           ("system-settings", "quest_journal.swf", "system-settings"),
+           ("system-load", "quest_journal.swf", "system-load"),
+           ("credits", "creditsmenu.swf", lambda a: None), ("login", "bethesdanetlogin.swf", lambda a: None))
+
+
+def render_screens(menus_dir, out, shapes=SHAPES, only=()) -> list[str]:
+    """Every menu in the menu face as built, opened as the game opens it, drawn at each screen shape."""
+    from tools.places.assets.resolve import default
+    menus_dir, out = Path(menus_dir), Path(out)
+    d = menus_dir / "interface"; lib = render_fonts(menus_dir, out / "_fonts")
+    maps = fontconfig_maps(d / "fontconfig.txt", *library_faces(d / "fonts_argonia.swf"))
+    movies = out / "_movies" / "interface"; movies.mkdir(parents=True, exist_ok=True)
+    table, made = translation_table(), []
+    (movies / "skyui").mkdir(exist_ok=True)
+    (movies / "translate_english.txt").write_text("".join(f"{k}\t{v}\n" for k, v in table.items()), encoding="utf-16")
+    for part in ("configpanel.swf", "buttonart.swf"):
+        f = d / "skyui" / part
+        m = swf.read(f.read_bytes() if f.exists() else default().read("interface/skyui/" + part))
+        as_fontconfig(m, maps); merge_imports(m); (movies / "skyui" / part).write_bytes(m.to_bytes())
+    for key, name, script in SCREENS:
+        if only and key not in only:
+            continue
+        f = d / name
+        m = swf.read(f.read_bytes() if f.exists() else default().read("interface/" + name))
+        # the journal puts the mod configuration page and itself at one depth; Ruffle then draws only the first
+        m.tags = [t for t in m.tags if t.code not in JPEG_TAGS and not (t.code == 26 and b"ConfigPanelFader" in t.data)]
+        as_fontconfig(m, maps); merge_imports(m)
+        (movies / name).parent.mkdir(parents=True, exist_ok=True); (movies / name).write_bytes(m.to_bytes())
+        blob = m.body()
+        for shape, w, h in shapes:
+            png = out / f"{key}-{shape}.png"
+            if isinstance(script, str):   # the journal plays on past its first frame, as flash_still drives it
+                from tools.ui_theme import flash_still
+                flash_still.render(movies / name, png, state=script, width=w, height=h, roots=[movies], gfxfontlib=lib)
+                made.append(str(png))
+                continue
+            a = polyfill(w, h); script(a)
+            draw(movies / name, png, a, w, h, False, lib, {k: v for k, v in table.items() if k.encode() in blob})
+            made.append(str(png))
+    return made

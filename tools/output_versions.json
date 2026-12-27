@@ -134,15 +134,16 @@
   ]
  },
  "menus": {
-  "version": 1,
-  "why": "the menus' build keyed by what it reads from 2026-12-15",
+  "version": 2,
+  "why": "the menus' picture in lossless tiles and every menu in the menu face, from 2026-12-27",
   "code": [
-   "tools/newart/menus.py"
+   "tools/newart/menus.py",
+   "tools/newart/menu_cover.py"
   ]
  },
  "mapmarkers": {
-  "version": 1,
-  "why": "the map markers' swf patched from SkyUI's own file, keyed by the glyphs it reads, from 2026-12-19",
+  "version": 2,
+  "why": "the map markers written as three plain shapes each into SkyUI's own file, from 2026-12-27",
   "code": [
    "tools/newart/mapmarkers.py"
   ]

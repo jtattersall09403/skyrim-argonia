@@ -21,16 +21,22 @@ interface plan; nothing else from it is in the game.
   menu sets `Stage.scaleMode = "showAll"`, pins the level meter top right and pins the fact's fader bottom right
   (`LoadingMenu.InitExtensions`). A model drawn by the 3D scene behind a movie is one fixed shape: on the owner's
   near-square phone screen (#128, 2026-12-18), our menu plane left Skyrim's own menu showing above and below.
-- **What the game gives a menu on a screen that is not 16:9** (his 2352 x 2172 still, #131, 2026-12-19): the movie's
-  `Stage.visibleRect` is the 1280 x 720 stage, the screen's centred 16:9 band, not the whole screen: the title
-  pinned to its top and the list pinned by `Lock("BR")` sat at the band's edges, and the list's last entry was drawn
-  below the band, so the movie is not clipped to it. The 3D plane spans the screen's width only. SKSE gives every
-  movie `_global.skse.GetINISetting` (skse64 `Hooks_Scaleform.cpp`, `SKSEScaleform_GetINISetting`; it searches
-  Skyrim.ini's settings, then SkyrimPrefs.ini's), through which a movie reads the screen's `iSize W:Display` and
-  `iSize H:Display`.
-- **The list's face**: SkyUI's start menu imports only `$EverywhereFont` and `$EverywhereMediumFont` from
-  gfxfontlib; its list entries (DefineEditText 316 and 318) ask for `$EverywhereFont`. No field asks for
-  `$StartMenuFont`, so mapping it alone changes nothing.
+- **What the game gives a menu on a screen that is not 16:9.** `Stage.visibleRect` is the whole screen. In the owner's
+  stills of a 1280 x 1024 frame (#131, 2026-12-19 and 2026-12-27) the title's capitals stand 131 stage px below the
+  frame's top, as they do at 16:9. The 3D scene's plane spans the screen's width and keeps its one shape: registered on
+  the still of 2026-12-27 it lies at rows 138 to 878 of 1024, where its measured size puts it (139 to 886), with the
+  scene's smoke over it.
+- **What the game draws of a movie's bitmaps.** A lossless bitmap (`DefineBitsLossless2`) is drawn: the title, 700 x
+  160, and the talon. One 1600 x 900 JPEG tag (`DefineBitsJPEG2`) in the same clip as the title was not, so the still
+  showed the plane behind it with black above and smoke below. SkyrimSE.exe holds "libjpeg not included" and "Jpeg
+  System is not installed - can't load jpeg image data", and no movie of the load order holds a JPEG tag; their
+  largest bitmap is 645 x 334.
+- **The faces.** Every text field of the start menu, of the screens behind it and of the in-game system menu asks for
+  `$EverywhereFont`, `$EverywhereMediumFont`, `$EverywhereBoldFont` or `$CClub_Font`, which the fontconfig maps to
+  Futura and Eurostile. None asks for `$StartMenuFont`, so mapping that name alone changes nothing. The files:
+  `startmenu.swf` (the list, New, Load with its character list, the confirm screen), `messagebox.swf`,
+  `quest_journal.swf` with `skyui/configpanel.swf` (Save, Load, Settings, Controls, Help, mod configuration),
+  `creationclubmenu.swf`, `modmanager.swf`, `creditsmenu.swf`, `bethesdanetlogin.swf`, `logindialog.swf`.
 - **In our load order** SkyUI's copies of `startmenu.swf` and `loadingmenu.swf` win. No other mod ships either file,
   or a `fontconfig.txt`. Measured over the staged mods.
 - **Loading screens in the load order:** Skyrim.esm 298, USSEP 114, Dragonborn 30, Dawnguard 19, King of the Murkmire 18,
@@ -42,10 +48,11 @@ interface plan; nothing else from it is in the game.
 |---|---|---|
 | The Hist plate: the approved loading mock-up with its fact text and level bar lifted off | `tools/newart/menus.py` | `textures/argonia/menus/loadplate.dds` |
 | The menu plate: the approved menu mock-up with the list, version and old name lifted off, the R's gap filled, THE ELDER SCROLLS set over ARGONIA in Alegreya | `tools/newart/menus.py` | `textures/argonia/menus/menuplate.dds` |
-| The picture drawn by each menu movie itself, under everything else in the movie: a clip on the root that is scaled evenly every frame until it covers the screen both ways: `Stage.visibleRect` grown to the screen's shape read through `skse.GetINISetting` (unchanged without SKSE). It is cropped, never stretched and never letterboxed, and its focus point (`menus.json` `cover`, on the tree's side) stays in view. The main menu's lettering is its own layer (the menu plate split into a bare scene and the title by `menu_split`), pinned to the screen's top right at the mock-up's 16:9 size, and the list (`MenuHolder`) to its bottom right as `Lock("BR")` places it at 16:9. This is bytecode and tags we write into the player's movies (`menu_cover.add_cover`); nothing is compiled. | `tools/newart/menu_cover.py` | `interface/startmenu.swf`, `interface/loadingmenu.swf` |
+| The picture drawn by each menu movie itself, under everything else in the movie: a clip on the root that is scaled evenly every frame until it covers `Stage.visibleRect` both ways, cropped, never stretched and never letterboxed, its focus point (`menus.json` `cover`, on the tree's side) in view. It is carried as lossless tiles no larger than the title's bitmap, each 2 px under its neighbours so no seam shows. The main menu's lettering is its own layer (the menu plate split into a bare scene and the title by `menu_split`), pinned to the screen's right at the mock-up's size, its top at 120 of 720 of the screen's height. The menu (`MenuHolder`) stands in the bottom right corner as `Lock("BR")` places it at 16:9 and is raised whole on a taller screen (`list_up`), so the list stands at the mock-up's share of the height. Bytecode and tags we write into the player's movies (`menu_cover.add_cover`); nothing is compiled. | `tools/newart/menu_cover.py` | `interface/startmenu.swf`, `interface/loadingmenu.swf` |
+| The dark panels behind the saves and the add-ons (shapes 292 and 350, cut for a 16:9 screen) drawn five times as tall, so neither end shows on a taller screen. | `menus.py` (`PANELS`) | `interface/startmenu.swf` |
 | One flat plane per screen, laid out as Skyrim's logo is, u from -X to +X: both views show +X at screen right (measured on walk 128 by fitting the mock-ups to the stills; u from +X showed both plates mirrored). Size and centre in `menus.json` `planes`, measured from those stills to fill the screen with 3% over. | `menus.py` through `niflod` | `meshes/argonia/menus/loadplate.nif`; the three logo paths |
 | The font library: IM Fell Double Pica (the menu list) and Alegreya Italic (the facts) | `menus.py` through `tools/ui_theme/fontlib.py` | `interface/fonts_argonia.swf` |
-| The list's entries given their own import of `$StartMenuFont` from gfxfontlib (fields 316 and 318 repointed), so the fontconfig's map reaches them | `menus.py` (`list_face`) | `interface/startmenu.swf` |
+| Every menu of the home screen and behind it, and the in-game system menu, in the menu face (owner, #131, 2026-12-27: "Wrong old Skyrim font on menus on home screen - only correct for very first screen"): each import of the names above becomes one import of `$StartMenuFont`, and each field asks for it (`menus.json` `menu_face`). IM Fell is 1.4 times as wide as Futura, so each one-line field that was tight has the longest text the game puts in it in `menu_face.longest`, and its letters are set at the size that text fits at. | `menus.py` (`set_face`, `fit_sizes`) | the nine files above |
 | The player's fontconfig with our library added, `$StartMenuFont` set to IM Fell Double Pica (owner, chat, 2026-12-18: "Font use IM Fell Double Pica") and `$ArgoniaLoadingFont` added for Alegreya Italic. Every other map is kept. | `menus.py` | `interface/fontconfig.txt` |
 | The list's entries in Proper case (owner, chat, 2026-12-18: "use Proper case for the menu items"; `menus.json` `list.names`): the capitals are the game's English text of each `$KEY`, so each `$KEY` in StartMenu's constant pool (read only as list entries) is replaced by its own text, every entry `setupMainMenu` can push covered (Continue, New, Load, Transfer Data, Add-Ons, Creations twice, Credits, Quit, Help). | `menus.py` (`rename_entries`) | `interface/startmenu.swf` |
 | Each face's OFL text, sent with the font as the licence asks (`menus.json` `fonts.licences`). | `menus.py` | `interface/licences/` |
@@ -67,18 +74,23 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
   list or the version stood. The marks before and after are counted against the mock-ups.
 - `python -m tools.newart.menus render`: stills of both screens made outside the game, the list and a fact set in
   their faces where the menus put them.
-- `python -m tools.newart.menus shapes`: both menus drawn by Ruffle at 4:3, near-square, his phone's 2352 x 2172,
-  16:9, 21:9 and 9:16 with `Stage.visibleRect` the 1280 x 720 stage and `skse.GetINISetting` giving the shape, as
-  the game gives them (Ruffle has neither). Drawn without the SKSE stand-in (`render_shapes(skse=False)`) it shows his
-  still's fault, 1,994,496 bare pixels at 2352 x 2172. The render's library gives the menu face only to a field that
-  asks for `$StartMenuFont`; a field asking for another name shows Alegreya Italic, so a list in the wrong face shows. The screen behind the movie is painted magenta, and any magenta pixel left fails.
-  A loading screen whose fact puts fewer than 500 text pixels on the screen also fails. Ruffle reads neither a
-  fontconfig nor the game's translation file, so the render does what they do: each field's `$Face` is mapped by the
-  built fontconfig to our library's font, and each `$KEY` text shows through the load order's
-  `interface/translate_english.txt` (with SkyUI's). The stills read as the game does: Alegreya Italic facts and
-  CONTINUE, not $CONTINUE. `menus check` fails while
-  the fader is still pinned, a movie lacks the picture, the selector is not what `selector.mark` asks for, the lists' text is not `selector.colour`, an entry is not shown as `list.names` gives it, the menu's face lacks a glyph for a character the start menu shows, a face's licence text is not sent with it, or the fact's field does not reach Alegreya Italic through the
-  built fontconfig and library.
+- `python -m tools.newart.menus shapes`: both menus drawn by Ruffle at 4:3, near-square, the Honor Magic V5's inner
+  screen (2340 x 2160, what it asks the stream for) and the 1280 x 1024 frame it is given, its cover screen (2376 x
+  1060), 16:9, 21:9 and 9:16. A bitmap not known to draw in the game is left out of the drawing. The screen behind
+  the movie is painted magenta, and any magenta pixel left fails. A loading screen whose fact puts fewer than 500
+  text pixels on the screen also fails. Ruffle reads neither a fontconfig nor the game's translation file, so the
+  render does what they do: each `$Face` is mapped by the built fontconfig to our library's font or the game's own
+  (a field in Skyrim's face shows in Skyrim's face), and each `$KEY` text shows through the load order's
+  `interface/translate_english.txt` (with SkyUI's).
+- `python -m tools.newart.menus screens [--out D]`: the screens behind the first, opened as the game opens them (the
+  character list, the saves, a message box, the system menu, its settings and its saves, the credits, the login), at
+  the same shapes.
+- `menus check` fails while the fader is still pinned, a movie lacks the picture, a movie holds a JPEG tag or a tile
+  over the title's size, any field of the nine files asks for a face other than the menu's, a `longest` text does not
+  fit its field, the selector is not what `selector.mark` asks for, the lists' text is not `selector.colour`, an entry
+  is not shown as `list.names` gives it, the menu's face lacks a glyph for a character the menus show, a face's
+  licence text is not sent with it, or the fact's field does not reach Alegreya Italic through the built fontconfig
+  and library.
 - `tools/tests/test_newart_menu_cover.py`: the unlock, the tags of the cover, showAll's visible part.
 - `tools/tests/test_newart_menus.py`: the fontconfig merge, the loading menu recipe on the measured layout, the R fill.
 - The Argonia.esp seed fails on a fact that is not plain ASCII, or that names a region with no `ANW_Region_` record.
@@ -89,8 +101,9 @@ table is made on the build VM into `~/.argonia/derived/argonia-menus`. `places_d
    no strip of Skyrim's own menu at any edge.
    THE ELDER SCROLLS sits over ARGONIA at the upper right, and the R's leg joins its bowl. The list is set in
    IM Fell Double Pica in Proper case (Continue, New, Load), not Futura, at the right, with the talon pointing at the chosen entry. No Skyrim dragon, no Bethesda logo behind the plate. Take one still. Fill and
-   placement are set in `newworld/sources/art/menus.json` `planes.menu` (width, height, centre). A plate shown too
-   small or off-centre is fixed there and checked on the next update.
+   placement are the movie's own (`menus.json` `cover`). A black band or grey smoke at any edge means the movie's
+   picture is not drawn and the plane behind it shows. Open Load, then a save's confirm box, then the system menu in
+   play: every word is in IM Fell.
 2. **Loading screen**: start a new game from the menu (the first load), then go through any door in the new world. The Hist plate fills the screen. One fact shows,
    centred under the tree in cream italic Alegreya, and the level bar is the game's own. No Skyrim loading model, no
    Skyrim tip. Take a still of three loads in two regions, for example in Helstrom (Murkwood) and at Ashgate Landing.

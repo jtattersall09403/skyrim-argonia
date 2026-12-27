@@ -43,11 +43,21 @@
   "load": {"width": 187, "height": 105.2, "centre": [-3.0, 0, 4.9]},
   "menu": {"width": 192, "height": 108, "centre": [50.0, 15, -2.2]}
  },
+ "menu_face": {
+  "_about": "Every menu of the home screen and what opens from it (Load, New, Settings, Creations, Credits, the message boxes) and the in-game system menu, set in $StartMenuFont's face (owner, #131, 2026-12-27: 'Wrong old Skyrim font on menus on home screen - only correct for very first screen but then wrong if e.g. you click through Load'). names: the font names those movies import that become $StartMenuFont. movies: each interface file. IM Fell runs 1.4 times as wide as the Futura it replaces (measured on the interface's own strings), so longest gives, for each one-line field that was tight, the longest text the game puts in it: the field's letters are set at the size that text fits its box at, and the check fails a field it does not.",
+  "names": ["$EverywhereFont", "$EverywhereMediumFont", "$EverywhereBoldFont", "$CClub_Font", "$CClub_Font_Bold"],
+  "movies": ["startmenu.swf", "messagebox.swf", "quest_journal.swf", "skyui/configpanel.swf", "creationclubmenu.swf", "creditsmenu.swf", "modmanager.swf", "bethesdanetlogin.swf", "logindialog.swf"],
+  "longest": {
+   "startmenu.swf": {"293": "Swims-In-Still-Water, Argonian, Level 24"},
+   "quest_journal.swf": {"600": "GENERAL STATS", "601": "GENERAL STATS", "604": "GENERAL STATS", "619": "LEVEL", "572": "1.6.1170.0.8 (SKSE64 2.2.6 rel 0)", "478": "OBJECTIVES", "573": "Load this game?  All unsaved progress will be lost.", "568": "Mod configuration", "445": "The Pale Harvest", "554": "Save on Character Menu"},
+   "skyui/configpanel.swf": {"73": "STEALTH FIELD DURATION", "95": "STEALTH FIELD DURATION"},
+   "creationclubmenu.swf": {"39": "FEATURED", "42": "FEATURED"}}
+ },
  "cover": {
-  "_about": "The picture drawn by the menu movies themselves, scaled evenly to cover the screen's visible part at any shape, cropped, never stretched (owner, #128, 2026-12-18: 'Do want our main menu screen to always cover full screen whatever the viewport shape'; tools/newart/menu_cover.py). Focus: the point of the picture (fractions across and down) kept at the same place on the screen, on the Hist tree's side. Title: the lettering's own layer pinned to the visible top right at the 16:9 mock-up's size (0.8 stage px per picture px) and inset (right, top, in stage px of 1280 x 720), shrunk only where the screen is narrower.",
+  "_about": "The picture drawn by the menu movies themselves, scaled evenly to cover the screen's visible part at any shape, cropped, never stretched (owner, #128, 2026-12-18: 'Do want our main menu screen to always cover full screen whatever the viewport shape'; tools/newart/menu_cover.py). Focus: the point of the picture (fractions across and down) kept at the same place on the screen, on the Hist tree's side. Title: the lettering's own layer pinned to the visible right at the 16:9 mock-up's size (0.8 stage px per picture px), inset right in stage px and top in 720ths of the screen's height, shrunk only where the screen is narrower; list_up raises the list by that share of the height a screen has over 16:9, so title and list stand at the mock-up's heights at any shape.",
   "menu_focus": [0.35, 0.5],
   "load_focus": [0.35, 0.5],
-  "title": {"scale": 0.8, "right": 112, "top": 120}
+  "title": {"scale": 0.8, "right": 112, "top": 120, "list_up": 0.229}
  },
  "selector": {
   "_about": "The main menu list's selector and lettering (owner, chat, 2026-12-18: 'On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading)'). mark: the talon, a light-on-dark PNG in `sources`, drawn in `colour` on alpha in place of SkyUI's DefineShape 358 (29 x 30.75 stage px) by tools/newart/menus.py. colour: the heading's cream, measured from the title layer (median of its opaque pixels), set on the talon and on the list entries' text (DefineEditText 316 and 318, white as built); SkyUI's own dimming of the unchosen entries stands on top of it.",

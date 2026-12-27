@@ -567,9 +567,10 @@ else red "signs: python -m tools.newart.signs check"; fi
 # the main menu and the loading screens (tools/newart/menus.py): the plates, the planes, the fonts and the loading menu
 keyed menus-build --version menus --tree newworld/sources/art --dir "$mn_dir" --reads -- "$hs_py" -m tools.newart.menus build \
   || red "menus: python -m tools.newart.menus build failed (above)"
-# the map markers (tools/newart/mapmarkers.py): SkyUI's own mapmarkerart.swf patched with our glyphs by FFDec on this
-# machine, laid as a derived folder like the menus (never committed)
+# the map markers (tools/newart/mapmarkers.py): SkyUI's own mapmarkerart.swf with our markers, written on this
+# machine and laid as a derived folder like the menus (never committed); `built` reads the file back as the map reads it
 keyed mapmarkers-build --version mapmarkers --tree newworld/art/map-markers --dir "$mk_dir" --reads -- "$hs_py" -m tools.newart.mapmarkers build \
+  && { [ -n "$bonly" ] || "$hs_py" -m tools.newart.mapmarkers built; } \
   || red "map markers: python -m tools.newart.mapmarkers build failed (above)"
 mn_key=$(made_key menus "$mn_dir" newworld/sources/art/menus.json)
 if [ -n "$bonly" ]; then skip "menus check" "python -m tools.newart.menus check"
@@ -592,8 +593,10 @@ reds_out || exit 1
 lay_key=$(input_key "$esm" "$esp" "$argonia" "$markers" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/accepted.json" \
   -- infra/gpu-box tools/places/hist_states.py tools/newart mcm)
 if [ $preflight = 1 ]; then
+  # every folder a lay_step below copies is in this list (tools/tests/test_places_deploy_every_step.py): one left out
+  # is made, never put in the set and never copied (the map markers, 19 to 27 December 2026)
   # the checked game files: only a green game files check writes one, of exactly the files it built and checked
-  ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$mn_dir" "$sg_dir" "$st_dir" "$sw_dir" "$ey_dir" "$rd_dir"; do ds+=("derived/$(basename "$d")=$d"); done
+  ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$mn_dir" "$mk_dir" "$sg_dir" "$st_dir" "$sw_dir" "$ey_dir" "$rd_dir"; do ds+=("derived/$(basename "$d")=$d"); done
   ds+=("derived/argonia-mcm=$mc_dir")
   # the kits' models the plugins draw, whatever folder a place's kit is in
   mkdir -p "$stg/set/derived"; for d in "${ds[@]}"; do mkdir -p "$stg/set/${d%%=*}"; done
@@ -697,19 +700,21 @@ put_catchup() {
     "$run" ps 'Remove-Item C:\argonia\ours\newworld\ArgoniaCatchUp.txt -Force -EA SilentlyContinue'; fi
   local rc=$?; rm -rf "$(dirname "$f")"; return $rc
 }
+# a folder the set does not hold is said loudly, never passed over in silence: the machine keeps the copy it had
+in_set() { [ -d "$1" ] || { echo "NOT IN THIS SET OF GAME FILES, not copied: $(basename "$1")" >&2; return 1; }; }
 lay_step plugins "$lay_key" put_plugins
 # each made folder is sent by what changed since its last send (deploy_keys.sh sync_dir): an unchanged file keeps its
 # time on the machine, so stack.ps1 copies only the files that changed
 lay_step hist-states "$lay_key" sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures
 lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures
 lay_step menus "$lay_key" sync_dir "$mn_dir" C:/argonia/ours/derived-NewWorld/argonia-menus argonia-menus textures meshes interface
-[ ! -d "$mk_dir" ] || lay_step mapmarkers "$lay_key" sync_dir "$mk_dir" C:/argonia/ours/derived-NewWorld/argonia-mapmarkers argonia-mapmarkers interface
+! in_set "$mk_dir" || lay_step mapmarkers "$lay_key" sync_dir "$mk_dir" C:/argonia/ours/derived-NewWorld/argonia-mapmarkers argonia-mapmarkers interface
 lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
 lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes
-[ ! -d "$ey_dir" ] || lay_step eye "$lay_key" sync_dir "$ey_dir" C:/argonia/ours/derived-NewWorld/argonia-eye argonia-eye meshes textures
+! in_set "$ey_dir" || lay_step eye "$lay_key" sync_dir "$ey_dir" C:/argonia/ours/derived-NewWorld/argonia-eye argonia-eye meshes textures
 lay_step kits "$lay_key" send_kits "$seal/kits.list" "$live_derived"
 lay_step sway "$lay_key" sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/argonia-sway argonia-sway meshes
-[ ! -d "$rd_dir" ] || lay_step roads "$lay_key" sync_dir "$rd_dir" C:/argonia/ours/derived-NewWorld/argonia-roads argonia-roads meshes
+! in_set "$rd_dir" || lay_step roads "$lay_key" sync_dir "$rd_dir" C:/argonia/ours/derived-NewWorld/argonia-roads argonia-roads meshes
 lay_step mcm "$lay_key" sync_dir "$mc_dir" C:/argonia/ours/derived-NewWorld/argonia-mcm argonia-mcm MCM
 send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
 lay_step faces "$lay_key" send_faces

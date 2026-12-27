@@ -59,4 +59,39 @@ def test_the_update_builds_and_lays_the_patched_swf_from_a_derived_folder():
     sh = (Path(mm.__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
     assert "tools.newart.mapmarkers build" in sh
     assert "lay_step mapmarkers" in sh and "argonia-mapmarkers" in sh
+    assert "tools.newart.mapmarkers built" in sh
     assert "mapmarkers" in json.loads((Path(mm.__file__).resolve().parents[2] / "tools/output_versions.json").read_text())
+
+
+def _skyrims():
+    """A stand-in for SkyUI's file: MapMarkerArt with a sprite of one shape on every frame a type or its undiscovered state uses."""
+    import struct
+    from tools.ui_theme import swf
+    from shapely.geometry import box
+    tags, places, k = [], b"", 1
+    n = max(mm.NUMBER.values()) + mm.UNDISCOVERED_OFFSET + 1
+    for f in range(n):
+        tags += [mm.shape_tag(k, box(-280, -400, 268, 413), (1, 2, 3)), swf.Tag(39, mm._sprite(k + 1, [k]), True)]
+        places += swf.Tag(26, bytes([6 if f == 0 else 7]) + struct.pack("<HH", 1, k + 1) + b"\0").encode() + swf.Tag(1, b"").encode()
+        k += 2
+    tags.append(swf.Tag(39, struct.pack("<HH", k, n) + places + swf.Tag(0, b"").encode(), True))
+    tags.append(swf.Tag(56, struct.pack("<HH", 1, k) + b"MapMarkerArt\0"))
+    return swf.Movie(b"FWS", 10, swf.rect(0, 100, 0, 100) + b"\0\x1e\x01\0", [*tags, swf.Tag(1, b""), swf.Tag(0, b"")]).to_bytes()
+
+
+def test_the_built_file_shows_our_marker_for_every_type_and_state_a_place_can_have(tmp_path, monkeypatch):
+    src = tmp_path / "src.swf"; src.write_bytes(_skyrims()); monkeypatch.setenv("MAPMARKERS_SWF", str(src))
+    assert len(mm.built_faults(src)) == 42 and "Skyrim's own marker" in mm.built_faults(src)[0]
+    f = mm.build(tmp_path / "out")
+    assert mm.built_faults(f) == []
+    f.write_bytes(f.read_bytes().replace(bytes(mm.FINISHES["bone"][0]), b"\xff\xff\xff", 1))
+    assert len(mm.built_faults(f)) == 1
+    assert mm.built_faults(tmp_path / "none.swf")
+
+
+def test_the_rim_is_the_chosen_edge_round_the_glyph():
+    glow, rim, glyph = mm.layers(mm.parse(mm.ART / "City.svg"), (-280, 268, -400, 413))
+    size = max(glyph.bounds[2] - glyph.bounds[0], glyph.bounds[3] - glyph.bounds[1])
+    assert abs((glyph.bounds[0] - rim.bounds[0]) / size - mm.EDGE) < 0.003
+    assert abs((rim.bounds[0] - glow.bounds[0]) / size - mm.GLOW) < 0.003
+    assert rim.buffer(1).contains(glyph) and max(rim.bounds[3] - rim.bounds[1], rim.bounds[2] - rim.bounds[0]) - 813 < 3

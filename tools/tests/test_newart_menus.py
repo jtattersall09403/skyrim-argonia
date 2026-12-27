@@ -63,8 +63,10 @@ def _place(name):
 
 
 def test_start_recipe_takes_bethesda_things_off_the_stage():
-    xml, missing = menus.start_recipe("".join(_place(n) for n in menus.START_HIDE) + _place("MainListHolder"))
+    panels = "".join(_place(f"p{c}").replace('characterId="336"', f'characterId="{c}"') for c in menus.PANELS)
+    xml, missing = menus.start_recipe("".join(_place(n) for n in menus.START_HIDE) + _place("MainListHolder") + panels)
     assert not missing
+    assert xml.count(f'scaleY="{menus.PANEL_TIMES}.0"') == 2   # the saves' panels have no end on a tall screen
     for n in menus.START_HIDE:
         assert f'name="{n}"' not in xml and f'name="ArgHidden_{n}"' in xml
     assert xml.count(f'translateX="{menus.OFF_STAGE}"') == len(menus.START_HIDE)
@@ -140,20 +142,46 @@ def test_rename_entries_rewrites_the_pool_only():
     assert menus.entry_names(out) == {"New", "x", "Quit"}
 
 
-# the measured import and entry field of SkyUI's startmenu.swf as JPEXS writes it (#131), cut to what list_face reads
-_IMPORT = ('<item type="ImportAssets2Tag" downloadNow="1" forceWriteAsLong="true" hasDigest="0" url="gfxfontlib.swf">\n'
-           '      <tags>\n        <item>281</item>\n      </tags>\n      <names>\n        <item>$EverywhereFont</item>\n'
-           '      </names>\n    </item>')
+def _face_movie(names, height=480, box=2000):
+    """A movie importing each name from gfxfontlib.swf, a one-line field in each."""
+    import struct
+    from tools.ui_theme import swf
+    tags = []
+    for k, n in enumerate(names):
+        tags.append(swf.Tag(71, b"gfxfontlib.swf\0\x01\0" + struct.pack("<HH", 1, 10 + k) + n.encode() + b"\0"))
+        html = f'<p align="left"><font face="{n}" size="{height // 20}" color="#ffffff" letterSpacing="0.0">X</font></p>'
+        tags.append(swf.Tag(37, struct.pack("<H", 50 + k) + swf.rect(0, box, 0, 600) + b"\x81\x12"
+                            + struct.pack("<HH", 10 + k, height) + b"\0" + html.encode() + b"\0"))
+    return swf.Movie(b"FWS", 10, swf.rect(0, 25600, 0, 14400) + struct.pack("<HH", 30 << 8, 1), [*tags, swf.Tag(1, b""), swf.Tag(0, b"")]).to_bytes()
 
 
-def _field(cid):
-    return (f'<item type="DefineEditTextTag" characterID="{cid}" fontHeight="400" fontId="281" '
-            'initialText="&lt;font face=&quot;$EverywhereFont&quot; size=&quot;20&quot;&gt;OPTION&lt;/font&gt;">')
+def test_set_face_gives_every_field_the_menu_face_by_one_import():
+    names = ["$EverywhereFont", "$EverywhereMediumFont"]
+    blob = _face_movie([*names, "$ConsoleFont"])
+    assert len(menus.other_faces(blob, names)) >= 2
+    out = menus.set_face(blob, names, {51: 0.5})
+    assert menus.other_faces(out, names) == []
+    from tools.ui_theme import swf
+    m = swf.read(out)
+    assert [n for t in m.tags if t.code == 71 for _, n in menus._imports(t)[1]] == [menus.MENU_FACE, "$ConsoleFont"]
+    fields = [t.data for t in m.tags if t.code == 37]
+    assert [menus._field(d)["height"] for d in fields] == [480, 240, 480]
+    assert b'size="12"' in fields[1] and b'face="$ConsoleFont"' in fields[2]
 
 
-def test_list_face_gives_the_entries_the_start_menu_font():
-    xml, missing = menus.list_face(_IMPORT + _field("282") + "".join(_field(c) for c in menus.LIST_FIELDS), [])
-    assert not missing
-    assert "<item>$StartMenuFont</item>" in xml and f"<item>{menus.LIST_FONT}</item>" in xml
-    assert xml.count(f'fontId="{menus.LIST_FONT}"') == len(menus.LIST_FIELDS)
-    assert xml.count("$EverywhereFont&quot;") == 1   # field 282, not an entry, keeps its face
+def test_a_field_whose_longest_text_does_not_fit_is_set_smaller():
+    from tools.ui_theme.swf import Font, Glyph
+    font = Font(1, "wide", {ord("W"): Glyph(ord("W"), b"", 20480, (0, 0, 0, 0))}, 0, 0, 0)
+    blob = _face_movie(["$EverywhereFont"])            # a 96 px line in letters 24 px high
+    assert menus.fit_sizes(blob, {"50": "WWWW"}, font) == {50: 0.98}
+    k = menus.fit_sizes(blob, {"50": "W" * 8}, font)[50]
+    assert 0.48 < k < 0.5
+    small = menus.set_face(blob, ["$EverywhereFont"], {50: k})
+    assert menus.fit_sizes(small, {"50": "W" * 8}, font)[50] >= 0.98
+
+
+def test_every_menu_behind_the_first_is_in_the_menu_face():
+    mf = menus.spec()["menu_face"]
+    assert {"startmenu.swf", "messagebox.swf", "quest_journal.swf", "creationclubmenu.swf", "creditsmenu.swf",
+            "modmanager.swf", "bethesdanetlogin.swf", "logindialog.swf", "skyui/configpanel.swf"} <= set(mf["movies"])
+    assert set(mf["longest"]) <= set(mf["movies"])

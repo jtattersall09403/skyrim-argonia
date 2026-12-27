@@ -1,6 +1,6 @@
 ---
 name: world-markers
-description: The world map's markers - which places have one, of what type, name and spot, laid by the marker plugin over the world file, and the lists in Argonia.esp that name them. Use when a place's map marker is added, moved, retyped, renamed, hidden or reported missing, or when a new place needs its marker.
+description: The world map's markers - which places have one, of what type, name, spot and drawing, laid by the marker plugin over the world file, and the lists in Argonia.esp that name them. Use when a place's map marker is added, moved, retyped, renamed, redrawn, hidden or reported missing or in Skyrim's own drawing, or when a new place needs its marker.
 ---
 
 # The world map's markers
@@ -31,6 +31,22 @@ In the lane, after the change (`ARGONIA_NW_ROOT=<main tree>` in a worktree):
 
 `tools/newworld/edit.sh write` ends by writing the plugin over the world file it wrote; where that file holds every marker, the plugin holds no
 record.
+
+## How a marker is drawn
+
+- The map draws SkyUI's `interface/map.swf`, which takes its markers from `interface/skyui/mapmarkerart.swf`: a marker of type
+  number n shows frame n + 1, and 80 frames on while undiscovered. Ours is that file with our drawing on every type a place of ours
+  can have, both states: one glyph a type in `newworld/art/map-markers/<Type>.svg`, bone fill, dark rim at the 'between' edge and a
+  narrow glow (owner, #131: "Go with the 'between' edge thickness, but reduce the width of the glow/shadow").
+- To change one, or to give a type its first: the glyph's SVG, its number in `NUMBER` (`tools/newart/mapmarkers.py`), then
+
+      python -m tools.newart.mapmarkers check             # it reads as a fill at map size
+      python -m tools.newart.mapmarkers build && python -m tools.newart.mapmarkers built
+      python -m tools.newart.mapmarkers drawn <folder>    # the built file's markers in one picture: look at it
+
+  `built` reads the file as the map does and fails on any type of `MARKER_TYPES` that would show Skyrim's drawing.
+- The update makes the file, puts its folder in the set of game files and copies it. A change is on the play machine only when the
+  update's log says `step mapmarkers`; a folder that is made and not in the set is printed `NOT IN THIS SET OF GAME FILES`.
 
 ## Records of ours that name a marker
 

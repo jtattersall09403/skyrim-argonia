@@ -23,13 +23,19 @@ SkyUI's mapmarkerart.swf.
   python -m tools.newart.mapmarkers sheets [OUTDIR]  # PNG sheets at 24, 32 and 100 px (+ beside Skyrim's)
   python -m tools.newart.mapmarkers redraw SRCDIR    # redraw the glyphs over their limit into newworld/art/map-markers
   python -m tools.newart.mapmarkers thicken          # redraw glyphs whose solid core is under CORE_FLOOR
-  python -m tools.newart.mapmarkers swfsvg OUTDIR    # the per-type SVGs the swf is patched from
-  python -m tools.newart.mapmarkers build            # SkyUI's own mapmarkerart.swf patched with our glyphs, into
+  python -m tools.newart.mapmarkers build            # SkyUI's own mapmarkerart.swf with our markers, into
                                                      # $ARGONIA_DERIVED/argonia-mapmarkers/interface/skyui/ (never committed)
+  python -m tools.newart.mapmarkers built [SWF]      # the built file read back as the map reads it: every type, both
+                                                     # states, ours; exit 1 on any that is not
+  python -m tools.newart.mapmarkers drawn OUTDIR     # the built file's markers drawn as the map shows them
 
-The swf is patched on the build VM by FFDec (java -jar), from SkyUI's own file (MAPMARKERS_SWF, default
-~/argonia-private/ui-extract/skyui/interface/skyui/mapmarkerart.swf), and laid like every derived folder by the update
-(places_deploy.sh lays argonia-mapmarkers, stack.ps1 copies it over the mods). The play machine runs no FFDec.
+Which file the map draws: SkyUI's interface/map.swf wins in our load order and imports MapMarkerArt from
+interface/skyui/mapmarkerart.swf. Its MapMarker.as goes to frame markerType + 1, and 80 frames on while the place is
+undiscovered; each frame places one sprite. The build gives that sprite three shapes, one over the other: the glow, the
+rim (the glyph's outline grown by EDGE, no holes), the glyph; each a plain shape of one fill, as the file's own are,
+fitted to the box of the marker it takes the place of. It is written here in Python (tools/ui_theme/swf.py) from
+SkyUI's own file (MAPMARKERS_SWF, default ~/argonia-private/ui-extract/skyui/interface/skyui/mapmarkerart.swf). The
+update puts it in the set of game files and lays it (places_deploy.sh, stack.ps1 copies it over the mods).
 """
 from __future__ import annotations
 
@@ -238,35 +244,6 @@ def sheets(outdir: Path = DEFAULT_OUT, van: Path | None = None) -> list[Path]:
     return made
 
 
-def swfsvg(outdir: Path) -> None:
-    """Per type and state, an SVG of three paths (glow, edge, fill) in the marker's own pixel size (glyph 40 high)."""
-    outdir.mkdir(parents=True, exist_ok=True)
-    H = 40.0
-    for t in limits():
-        rings = parse(ART / f"{t}.svg")
-        pts = np.array([p for r in rings for p in r])
-        x0, y0 = pts.min(0)
-        x1, y1 = pts.max(0)
-        s = H / max(y1 - y0, x1 - x0)
-        w = (x1 - x0) * s
-        hh = (y1 - y0) * s
-        pad = (EDGE + GLOW) * H
-        fin_pale, fin_dark = FINISHES["bone"]
-        for disc in (True, False):
-            fill, rim = (fin_pale, fin_dark) if disc else (fin_dark, fin_pale)
-            fillhex, rimhex = ("#%02x%02x%02x" % c for c in (fill, rim))
-
-            def path(rs, grow=0.0):
-                return " ".join("M" + " L".join(f"{(x - x0) * s + pad:.2f} {(y - y0) * s + pad:.2f}" for x, y in r) + " Z" for r in rs)
-
-            outer = max(rings, key=lambda r: abs(sum(x0_ * y1_ - x1_ * y0_ for (x0_, y0_), (x1_, y1_) in zip(r, r[1:] + r[:1]))))
-            body = path(rings)
-            svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w + 2 * pad:.2f}" height="{hh + 2 * pad:.2f}">'
-                   f'<path fill="{rimhex}" stroke="{rimhex}" stroke-linejoin="round" stroke-width="{2 * EDGE * H:.2f}" d="{path([outer])}"/>'
-                   f'<path fill="{fillhex}" fill-rule="evenodd" d="{body}"/></svg>')
-            (outdir / f"{t}{'' if disc else 'Undiscovered'}.svg").write_text(svg)
-
-
 # ---- redraw ---------------------------------------------------------------------------------------------------
 
 def trace(mask: np.ndarray, size: int = 1024) -> str:
@@ -378,63 +355,231 @@ def thicken(art: Path = ART) -> None:
             print(f"{t:20} NOT MET")
 
 
-# Skyrim sprite name of each of our types (the sprite's two states are "<name>" and "<name> Undiscovered").
-SPRITE = {"City": "City00", "ImperialTower": "Imperial Tower", "NordicDwelling": "Nordic Dwelling",
-          "NordicRuin": "Nordic Ruin", "NordicTower": "Nordic Tower", "Shack": "Shack_House", "WoodMill": "Wood Mill"}
-ALIAS = {"Docks Undiscovered": "Docs Undiscovered"}  # the swf spells Docks' undiscovered sprite "Docs"
+# ---- the game file -------------------------------------------------------------------------------------------------
+
+# The number each of our types' markers carries (a map marker's TNAM; MapMarker.as ICON_MAP is indexed by it)
+NUMBER = {"City": 1, "Town": 2, "Settlement": 3, "Cave": 4, "Camp": 5, "Fort": 6, "NordicRuin": 7, "Dwemer": 8,
+          "Shipwreck": 9, "Landmark": 11, "Farm": 13, "WoodMill": 14, "Mine": 15, "ImperialTower": 22, "Clearing": 23,
+          "Lighthouse": 27, "Shack": 30, "NordicTower": 31, "NordicDwelling": 32, "Docks": 33, "DLC02TelvanniTower": 56}
+# mapdata.py's type names (Mutagen's) where the glyph file is called otherwise
+GLYPH = {"NordicRuins": "NordicRuin", "DwemerRuin": "Dwemer", "TelMithryn": "DLC02TelvanniTower"}
+UNDISCOVERED_OFFSET = 80
+FINISH = "bone"
+GLOW_ALPHA = 0.45
+
+
+def source_swf() -> Path:
+    import os
+    return Path(os.environ.get("MAPMARKERS_SWF", Path.home() / "argonia-private/ui-extract/skyui/interface/skyui/mapmarkerart.swf"))
+
+
+def built_swf(root: Path | None = None) -> Path:
+    import os
+    root = root or Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia/derived")) / "argonia-mapmarkers"
+    return root / "interface" / "skyui" / "mapmarkerart.swf"
+
+
+def _sub(data: bytes):
+    """A DefineSprite's own tags: (code, body)."""
+    import struct
+    p = 4
+    while p < len(data):
+        h = struct.unpack_from("<H", data, p)[0]; p += 2
+        n = h & 63
+        if n == 63:
+            n = struct.unpack_from("<I", data, p)[0]; p += 4
+        yield h >> 6, data[p:p + n]
+        p += n
+
+
+def _placed(data: bytes) -> list[int]:
+    import struct
+    return [struct.unpack_from("<H", d, 3)[0] for c, d in _sub(data) if c == 26 and d[0] & 2]
+
+
+def frames(movie) -> dict[int, int]:
+    """MapMarkerArt's frame (from 0) -> the sprite it places."""
+    import struct
+    art = None
+    for t in movie.tags:
+        if t.code == 56 and b"\0MapMarkerArt\0" in b"\0" + t.data[4:]:
+            art = struct.unpack_from("<H", t.data, 2)[0]
+    out, f = {}, 0
+    for t in movie.tags:
+        if t.code == 39 and struct.unpack_from("<H", t.data)[0] == art:
+            for c, d in _sub(t.data):
+                if c == 1:
+                    f += 1
+                elif c == 26 and d[0] & 2:
+                    out[f] = struct.unpack_from("<H", d, 3)[0]
+    return out
+
+
+def shape_tag(char_id: int, geom, colour, alpha: float | None = None):
+    """DefineShape (DefineShape3 with an alpha) of a shapely geometry in twips, one solid fill, straight edges. Outer
+    rings run clockwise on the screen and holes the other way, so the fill is always the edge's right side."""
+    import struct
+    from shapely.geometry import MultiPolygon
+    from shapely.geometry.polygon import orient
+    from tools.ui_theme import swf
+    polys = list(geom.geoms) if isinstance(geom, MultiPolygon) else [geom]
+    rings = []
+    for p in polys:
+        p = orient(p, 1.0)
+        for ring in (p.exterior, *p.interiors):
+            pts = [(round(x), round(y)) for x, y in ring.coords]
+            pts = [q for k, q in enumerate(pts) if k == 0 or q != pts[k - 1]]
+            if len(pts) >= 4:
+                rings.append(pts)
+    xs, ys = [x for q in rings for x, _ in q], [y for q in rings for _, y in q]
+    out = struct.pack("<H", char_id) + swf.rect(min(xs), max(xs), min(ys), max(ys)) + b"\x01\x00" + bytes(colour)
+    out += (bytes([round(alpha * 255)]) if alpha is not None else b"") + b"\x00"          # one fill, no lines
+    w = swf.BitWriter(); w.u(1, 4); w.u(0, 4)
+    for k, q in enumerate(rings):
+        (x, y), first = q[0], k == 0
+        w.u(0, 1); w.u(0, 2); w.u(1 if first else 0, 1); w.u(0, 1); w.u(1, 1)               # FillStyle1 once, MoveTo
+        nb = swf.sbits(x, y); w.u(nb, 5); w.s(x, nb); w.s(y, nb)
+        if first:
+            w.u(1, 1)
+        for (x0, y0), (x1, y1) in zip(q, q[1:]):
+            dx, dy = x1 - x0, y1 - y0
+            nb = max(2, swf.sbits(dx, dy)); w.u(3, 2); w.u(nb - 2, 4)
+            if dx and dy:
+                w.u(1, 1); w.s(dx, nb); w.s(dy, nb)
+            else:
+                w.u(0, 1); w.u(1 if dx == 0 else 0, 1); w.s(dy if dx == 0 else dx, nb)
+    w.u(0, 6)
+    return swf.Tag(2 if alpha is None else 32, out + w.flush(), True)
+
+
+def layers(rings, box):
+    """(glow, rim, glyph) as geometries in twips, the rim's outline fitted by its larger side to `box` and centred."""
+    from shapely import affinity
+    from shapely.geometry import MultiPolygon, Polygon
+    from shapely.ops import unary_union
+    g = Polygon()
+    for r in rings:
+        g = g.symmetric_difference(Polygon(r).buffer(0))          # evenodd, as the SVG fills
+    parts = [p for p in (g.geoms if isinstance(g, MultiPolygon) else [g]) if p.area > 60]
+    g = unary_union(parts)
+    x0, y0, x1, y1 = g.bounds
+    size = max(x1 - x0, y1 - y0)
+    outline = unary_union([Polygon(p.exterior) for p in parts])
+    rim, glow = outline.buffer(EDGE * size), outline.buffer((EDGE + GLOW) * size)
+    x0, y0, x1, y1 = rim.bounds
+    bx0, bx1, by0, by1 = box
+    k = max(bx1 - bx0, by1 - by0) / max(x1 - x0, y1 - y0)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+
+    def fit(a):
+        a = affinity.scale(affinity.translate(a, -cx, -cy), k, k, origin=(0, 0))
+        return affinity.translate(a, (bx0 + bx1) / 2, (by0 + by1) / 2).simplify(0.6)
+    return fit(glow), fit(rim), fit(g)
+
+
+def shapes_for(glyph: str, discovered: bool, box, ids) -> list:
+    pale, dark = FINISHES[FINISH]
+    fill, rim = (pale, dark) if discovered else (dark, pale)
+    g, r_, f = layers(parse(ART / f"{glyph}.svg"), box)
+    return [shape_tag(ids[0], g, (0, 0, 0), GLOW_ALPHA), shape_tag(ids[1], r_, rim), shape_tag(ids[2], f, fill)]
+
+
+def _sprite(char_id: int, shapes) -> bytes:
+    """A one-frame DefineSprite body: each shape at the origin, a depth each, as the file's own sprites are."""
+    import struct
+    from tools.ui_theme import swf
+    body = struct.pack("<HH", char_id, 1)
+    for depth, i in enumerate(shapes, 1):
+        body += swf.Tag(26, b"\x06" + struct.pack("<HH", depth, i) + b"\x00").encode()
+    return body + swf.Tag(1, b"").encode() + swf.Tag(0, b"").encode()
+
+
+def patched(blob: bytes) -> bytes:
+    """SkyUI's mapmarkerart.swf with every type of NUMBER, discovered and undiscovered, drawn by our glyph."""
+    import struct
+    from tools.ui_theme import swf
+    m = swf.read(blob); fr = frames(m)
+    boxes = {struct.unpack_from("<H", t.data)[0]: swf.read_rect(swf.BitReader(t.data, 2)) for t in m.tags if t.code in (2, 22, 32)}
+    at = {struct.unpack_from("<H", t.data)[0]: t for t in m.tags if t.code == 39}
+    k = 60000
+    for glyph, n in NUMBER.items():
+        for disc in (True, False):
+            sid = fr.get(n + (0 if disc else UNDISCOVERED_OFFSET))
+            if sid is None or sid not in at:
+                raise SystemExit(f"mapmarkers: {glyph}: no sprite on frame {n} of MapMarkerArt")
+            box = boxes[_placed(at[sid].data)[0]]
+            ids = (k, k + 1, k + 2); k += 3
+            here = next(i for i, t in enumerate(m.tags) if t is at[sid])
+            m.tags[here:here] = shapes_for(glyph, disc, box, ids)
+            at[sid].data = _sprite(sid, ids); at[sid].long = True
+    return m.to_bytes()
+
+
+def built_faults(f: Path) -> list[str]:
+    """Reads the built file as the map does: for every type a place of ours can have, both states, the frame it goes to
+    places a sprite of our three shapes, each byte for byte what the glyph in the repository gives."""
+    import struct
+    from tools.newworld.world.mapdata import MARKER_TYPES
+    from tools.ui_theme import swf
+    if not f.exists():
+        return [f"{f}: not built"]
+    m = swf.read(f.read_bytes()); fr = frames(m)
+    by = {struct.unpack_from("<H", t.data)[0]: t for t in m.tags if t.code in (2, 22, 32, 39)}
+    first = swf.read(source_swf().read_bytes())
+    src = {struct.unpack_from("<H", t.data)[0]: t for t in first.tags if t.code in (2, 22, 32, 39)}
+    out = []
+    for t in sorted(MARKER_TYPES):
+        glyph = GLYPH.get(t, t)
+        if glyph not in NUMBER:
+            out.append(f"{t}: a place of ours has this type and no glyph draws it"); continue
+        for disc in (True, False):
+            who = f"{t} ({'discovered' if disc else 'undiscovered'})"
+            sid = fr.get(NUMBER[glyph] + (0 if disc else UNDISCOVERED_OFFSET))
+            ids = _placed(by[sid].data) if sid in by else []
+            if len(ids) != 3 or not all(i in by for i in ids):
+                out.append(f"{who}: the map would draw Skyrim's own marker"); continue
+            box = swf.read_rect(swf.BitReader(src[_placed(src[sid].data)[0]].data, 2))
+            want = shapes_for(glyph, disc, box, ids)
+            if any(by[i].data != w.data or by[i].code != w.code for i, w in zip(ids, want)):
+                out.append(f"{who}: not the glyph newworld/art/map-markers/{glyph}.svg gives")
+    return out
 
 
 def build(out: Path | None = None) -> Path:
-    """Patch each marker sprite's shape in SkyUI's mapmarkerart.swf with our glyph (FFDec -replace, SVG)."""
-    import os
-    import shutil
+    dest = built_swf(out)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(patched(source_swf().read_bytes()))
+    if bad := built_faults(dest):
+        dest.unlink()
+        raise SystemExit("mapmarkers: " + "; ".join(bad))
+    print(f"mapmarkers: {2 * len(NUMBER)} markers ours -> {dest}")
+    return dest
+
+
+def drawn(outdir: Path, f: Path | None = None, px: int = 96) -> Path:
+    """One picture of the built file: each type's discovered and undiscovered frame of MapMarkerArt, by Ruffle."""
+    import struct
     import subprocess
-    import tempfile
-    from urllib.parse import unquote
-    swf = Path(os.environ.get("MAPMARKERS_SWF", Path.home() / "argonia-private/ui-extract/skyui/interface/skyui/mapmarkerart.swf"))
-    jar = Path(os.environ.get("FFDEC_JAR", Path.home() / "argonia-private/ffdec/ffdec-cli.jar"))
-    if not jar.exists():
-        jar = jar.with_name("ffdec.jar")
-    out = out or Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia/derived")) / "argonia-mapmarkers"
-    work = Path(tempfile.mkdtemp(prefix="argonia-mapmarkers-"))
-    try:
-        svgs = work / "svg"
-        swfsvg(svgs)
-        ff = ["java", "-Djava.awt.headless=true", "-jar", str(jar)]
-        subprocess.run([*ff, "-format", "sprite:svg", "-export", "sprite", str(work / "sprites"), str(swf)],
-                       check=True, capture_output=True)
-        shape: dict[str, str] = {}
-        for d in sorted((work / "sprites").iterdir()):
-            m = re.match(r"DefineSprite_\d+_(.+)$", d.name)
-            f = d / "1.svg"
-            if m and f.exists():
-                name = re.sub(r"\s+", " ", unquote(m.group(1)).strip().replace("Marker", ""))
-                cid = re.search(r'characterId="(\d+)"', f.read_text())
-                if cid:
-                    shape.setdefault(name, cid.group(1))
-        cur = work / "cur.swf"
-        shutil.copy(swf, cur)
-        n = 0
-        for t in limits():
-            for state in ("", " Undiscovered"):
-                key = (SPRITE.get(t, t) + state).strip()
-                key = ALIAS.get(key, key)
-                if key not in shape:
-                    raise SystemExit(f"mapmarkers: no sprite '{key}' in {swf}")
-                nxt = work / "next.swf"
-                subprocess.run([*ff, "-replace", str(cur), str(nxt), shape[key], str(svgs / f"{t}{state.strip()}.svg")],
-                               check=True, capture_output=True)
-                if not nxt.exists():
-                    raise SystemExit(f"mapmarkers: FFDec wrote nothing for {key}")
-                nxt.replace(cur)
-                n += 1
-        dest = out / "interface" / "skyui"
-        dest.mkdir(parents=True, exist_ok=True)
-        shutil.copy(cur, dest / "mapmarkerart.swf")
-        print(f"mapmarkers: {n} shapes replaced -> {dest / 'mapmarkerart.swf'}")
-        return dest / "mapmarkerart.swf"
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+    from tools.ui_theme import swf
+    from tools.ui_theme.flash_still import EXPORTER
+    m = swf.read((f or built_swf()).read_bytes()); fr = frames(m)
+    cell, cols = 1100, 14
+    want = [(n + o) for n in NUMBER.values() for o in (0, UNDISCOVERED_OFFSET)]
+    rows = -(-len(want) // cols)
+    m.frame = swf.rect(0, cols * cell, 0, rows * cell) + m.frame[-4:]
+    places = []
+    for i, n in enumerate(want):
+        x, y = (i % cols) * cell + cell // 2, (i // cols) * cell + cell // 2
+        w = swf.BitWriter(); nb = swf.sbits(x, y); w.u(0, 2); w.u(nb, 5); w.s(x, nb); w.s(y, nb)
+        places.append(swf.Tag(26, b"\x06" + struct.pack("<HH", i + 1, fr[n]) + w.flush()))
+    m.tags = [t for t in m.tags if t.code not in (0, 1, 9, 56)] + places + [swf.Tag(1, b""), swf.Tag(0, b"")]
+    m.tags.insert(1 if m.tags[0].code == 69 else 0, swf.Tag(9, bytes((122, 108, 78))))
+    outdir.mkdir(parents=True, exist_ok=True)
+    s, png_ = outdir / "markers.swf", outdir / "markers-drawn.png"
+    s.write_bytes(m.to_bytes())
+    subprocess.run([str(EXPORTER), str(s), str(png_), "--silent", "--frames", "1", "--width", str(cols * px),
+                    "--height", str(rows * px)], check=True, capture_output=True)
+    return png_
 
 
 def main(argv: list[str]) -> int:
@@ -454,8 +599,12 @@ def main(argv: list[str]) -> int:
     if cmd == "thicken":
         thicken()
         return 0
-    if cmd == "swfsvg":
-        swfsvg(Path(argv[2]))
+    if cmd == "built":
+        bad = built_faults(Path(argv[2]) if len(argv) > 2 else built_swf())
+        print("\n".join(f"FAIL: {b}" for b in bad) or f"mapmarkers built: all {2 * len(NUMBER)} markers ours")
+        return 1 if bad else 0
+    if cmd == "drawn":
+        print(drawn(Path(argv[2])))
         return 0
     print(__doc__)
     return 2

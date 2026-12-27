@@ -87,3 +87,12 @@ def test_the_made_files_checks_run_again_only_when_what_they_read_moved():
     for name in ("banners", "signs"):
         assert f"key_fresh {name} " in SRC
     assert 'faces build --whole "$stg/faces.json"' in SRC   # the faces count goes into the game files
+
+
+def test_every_folder_the_lay_copies_is_in_the_set_and_a_missing_one_is_said():
+    """The map markers were made for eight days, never put in the set and passed over in silence (#131, 2026-12-27)."""
+    held = set(re.findall(r'"\$(\w+_dir)"', next(ln for ln in SRC.splitlines() if ln.lstrip().startswith("ds=(); for d in"))))
+    held |= set(re.findall(r'ds\+=\("derived/[\w-]+=\$(\w+_dir)"\)', SRC))
+    copied = set(re.findall(r'^(?:!? ?in_set "\$\w+" \|\| )?lay_step .* sync_dir "\$(\w+_dir)"', SRC, re.M))
+    assert "mk_dir" in copied and copied <= held
+    assert not re.search(r'^\[ ! -d "\$\w+_dir" \] \|\| lay_step', SRC, re.M)

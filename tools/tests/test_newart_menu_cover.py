@@ -32,14 +32,37 @@ def test_unlock_text_refuses_a_changed_class():
 def test_add_cover_puts_the_picture_and_title_under_the_menu():
     pic = Image.new("RGB", (64, 36), (10, 20, 30))
     title = np.zeros((8, 16, 4), "u1")
-    m = swf.read(mc.add_cover(_movie(POOL), pic, (0.35, 0.5), title, {"scale": 0.8, "right": 112, "top": 120}))
+    m = swf.read(mc.add_cover(_movie(POOL), pic, (0.35, 0.5), title, {"scale": 0.8, "right": 112, "top": 120, "list_up": 0.229}))
     codes = [t.code for t in m.tags]
-    assert codes.index(56) < codes.index(1) and codes.count(39) == 2 and 21 in codes and 36 in codes
+    assert codes.index(56) < codes.index(1) and codes.count(39) == 2 and codes.count(36) == 2
     exp = next(t for t in m.tags if t.code == 56).data
     assert b"ArgoniaPicture\0" in exp and b"ArgoniaTitle\0" in exp
     shape = next(t for t in m.tags if t.code == 2).data
     assert swf.read_rect(swf.BitReader(shape, 2)) == (0, 64 * 20, 0, 36 * 20)
     assert b"__argoniaFit" in m.tags[codes.index(1) - 1].data and b"visibleRect" in m.tags[codes.index(1) - 1].data
+
+
+def test_the_picture_is_carried_as_the_game_is_seen_to_draw_it():
+    """One 1600 x 900 JPEG tag was never drawn in the game while the lossless title beside it was (#131, 2026-12-27)."""
+    pic = Image.fromarray(np.random.default_rng(1).integers(0, 255, (900, 1600, 3), "u1"))
+    blob = mc.add_cover(_movie(POOL), pic)
+    assert mc.undrawn(blob) == []
+    m = swf.read(blob)
+    seen = np.zeros((900, 1600), bool)
+    maps = {b.char_id: b.rgba for _, b in swf.bitmaps(m)}
+    cut = mc.tiles(1600, 900)
+    assert len(maps) == len(cut)
+    for (x0, y0, x1, y1), rgba in zip(cut, maps.values()):
+        assert np.array_equal(rgba[..., :3], np.asarray(pic)[y0:y1, x0:x1]); seen[y0:y1, x0:x1] = True
+    assert seen.all()
+    m.tags.insert(1, swf.Tag(21, struct.pack("<H", 9) + b"\xff\xd8"))
+    m.tags.insert(1, mc.lossless_tag(65500, np.zeros((900, 1600, 4), "u1")))
+    assert sorted(mc.undrawn(m.to_bytes())) == [9, 65500]
+
+
+def test_the_menu_is_fitted_to_the_whole_screen_and_raised_whole():
+    code = mc.fit_function((1600, 900), (0.35, 0.5), {"scale": 0.8, "right": 112, "top": 120, "list_up": 0.229, "width": 700}).bytes()
+    assert b"skse" not in code and b"MainListHolder" not in code and b"MenuHolder" in code
 
 
 def test_visible_rect_is_what_show_all_shows():

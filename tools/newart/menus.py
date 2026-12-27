@@ -21,6 +21,8 @@ every mod:
 
   python -m tools.newart.menus build [--force]   make what is missing or stale (a stamp keys sources, spec and code)
   python -m tools.newart.menus check             every file there and as built; the plates' measures
+  python -m tools.newart.menus shapes [--out D]  both menus drawn at each screen shape; a pixel the picture leaves bare fails
+  python -m tools.newart.menus screens [--out D] the screens behind the first (Load, message box, system menu) drawn so
   python -m tools.newart.menus render [--out D]  stills of both screens as the player will see them, made outside the
                                                  game (the plate, the lettering, the list and the fact in their faces)
 """
@@ -330,6 +332,10 @@ def loading_recipe(xml: str, lm: dict) -> tuple[str, list[str]]:
 # and it never shows or moves it, and set far off the stage.
 START_HIDE = ("Logo_mc", "MessageOfTheDay_mc", "bg_Sky10", "Sky10Text", "Sky10SelectionHint_mc")
 OFF_STAGE = -400000   # twips: 20,000 px left of the stage
+# The dark panels behind the saves and the add-ons (DefineShape3 292 and 350: a plain fill and an upright line at each
+# side, 834.65 stage px tall, measured) are cut for a 16:9 screen, so on a taller one their ends showed. Each is drawn
+# PANEL_TIMES as tall, PANEL_UP heights of it above where it stood and one below: past both ends of any screen to 9:16.
+PANELS, PANEL_TALL, PANEL_TIMES, PANEL_UP = ("292", "350"), 16693, 5, 3
 
 
 def start_recipe(xml: str) -> tuple[str, list[str]]:
@@ -344,46 +350,138 @@ def start_recipe(xml: str) -> tuple[str, list[str]]:
             continue
         xml = (xml[:m.start()] + m.group(1) + "ArgHidden_" + name + m.group(2) + 'nTranslateBits="21"' + m.group(3)
                + f'translateX="{OFF_STAGE}"' + xml[m.end():])
-    return xml, missing
-
-
-# SkyUI's list entries (DefineEditText 316 and 318, the text fields of the entry sprites 317 and 319) ask for
-# $EverywhereFont (font 281, imported from gfxfontlib.swf by that name); no field of the movie asks for
-# $StartMenuFont (measured, #131), so the fontconfig's map of it reached nothing. The two fields get an import of
-# their own, $StartMenuFont, which the fontconfig maps to the menu face.
-LIST_FIELDS, LIST_FONT = ("316", "318"), 990
-
-
-def list_face(xml: str, missing: list) -> tuple[str, list]:
-    imp = re.search(r'<item type="ImportAssets2Tag"[^>]*url="gfxfontlib.swf">\s*<tags>\s*<item>281</item>.*?</item>\s*'
-                    r'</names>\s*</item>', xml, re.S)
-    if not imp or f'characterID="{LIST_FONT}"' in xml or f"<item>{LIST_FONT}</item>" in xml:
-        return xml, missing + ["the $EverywhereFont import"]
-    own = imp.group(0).replace("<item>281</item>", f"<item>{LIST_FONT}</item>").replace(
-        "<item>$EverywhereFont</item>", "<item>$StartMenuFont</item>")
-    xml = xml[:imp.end()] + "\n" + own + xml[imp.end():]
-    for cid in LIST_FIELDS:
-        m = re.search(r'<item type="DefineEditTextTag"[^>]*characterID="' + cid + r'"[^>]*>', xml)
-        if not m or 'fontId="281"' not in m.group(0):
-            missing.append(f"list field {cid}")
+    for cid in PANELS:
+        m = re.search(r'(<item type="PlaceObject2Tag" characterId="' + cid + r'"[^>]*>\s*)<matrix [^>]*?translateX="(-?\d+)" '
+                      r'translateY="(-?\d+)"\s*/>', xml)
+        if not m:
+            missing.append(f"the panel {cid}")
             continue
-        tag = m.group(0).replace('fontId="281"', f'fontId="{LIST_FONT}"').replace(
-            "face=&quot;$EverywhereFont&quot;", "face=&quot;$StartMenuFont&quot;")
-        xml = xml[:m.start()] + tag + xml[m.end():]
+        y = int(m.group(3)) - PANEL_UP * PANEL_TALL
+        xml = (xml[:m.start()] + m.group(1).replace('placeFlagHasMatrix="false"', 'placeFlagHasMatrix="true"')
+               + '<matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="20" nTranslateBits="18" '
+               f'rotateSkew0="0.0" rotateSkew1="0.0" scaleX="1.0" scaleY="{PANEL_TIMES}.0" translateX="{m.group(2)}" '
+               f'translateY="{y}"/>' + xml[m.end():])
     return xml, missing
 
 
-def list_face_ok(blob: bytes) -> bool:
-    """The check's half: the built start menu imports $StartMenuFont, and no entry field asks for $EverywhereFont."""
-    body = swf_body_bytes(blob)
-    return b"$StartMenuFont\0" in body and body.count(b'face="$StartMenuFont"') >= len(LIST_FIELDS)
+# Every menu of the home screen and what opens from it, set in the menu face (owner, #131, 2026-12-27: "Wrong old
+# Skyrim font on menus on home screen - only correct for very first screen but then wrong if e.g. you click through
+# Load"). A movie's text fields take their face from the names it imports from gfxfontlib.swf, which the fontconfig maps
+# to faces; each name of menus.json `menu_face.names` becomes $StartMenuFont, in the import and in the fields' own HTML,
+# in every movie of `menu_face.movies`. The fontconfig's maps of those names stand, for the menus of play (the
+# inventory, the map, talk), which are not in the list.
+MENU_FACE = "$StartMenuFont"
+IMPORTS, EDIT_TEXT = (57, 71), 37
+
+
+def _imports(t) -> tuple[bytes, list[tuple[int, str]]]:
+    """An ImportAssets tag as its head (the library's path and the version bytes) and its (id, name) pairs."""
+    import struct
+    at = t.data.index(b"\0") + (3 if t.code == 71 else 1)
+    n, o, out = struct.unpack_from("<H", t.data, at)[0], at + 2, []
+    for _ in range(n):
+        e = t.data.index(b"\0", o + 2)
+        out.append((struct.unpack_from("<H", t.data, o)[0], t.data[o + 2:e].decode("latin-1"))); o = e + 1
+    return t.data[:at], out
+
+
+def _field(d: bytes) -> dict:
+    """A DefineEditText's id, box width and letters: height in twips, letter spacing in px."""
+    import struct
+    from tools.ui_theme import swf
+    rd = swf.BitReader(d, 2); x0, x1, _, _ = swf.read_rect(rd); o = rd.align()
+    ls = re.search(rb'letterSpacing="([^"]*)"', d)
+    return {"id": struct.unpack_from("<H", d)[0], "box": (x1 - x0) / 20 - 4,      # Flash's 2 px gutter each side
+            "height": struct.unpack_from("<H", d, o + 4)[0] if d[o] & 1 else 0, "spacing": float(ls.group(1)) if ls else 0.0}
+
+
+def text_width(font, text: str, height: float, spacing: float) -> float:
+    """Stage px a line takes in a DefineFont3 (advances in 1/20480 em) at `height` twips."""
+    return sum(font.glyphs[ord(c)].advance for c in text if ord(c) in font.glyphs) / 20480 * height / 20 + spacing * len(text)
+
+
+def menu_font(lib: bytes, name: str):
+    from tools.ui_theme import swf
+    return next(f for f in (swf.parse_define_font3(t.data) for t in swf.read(lib).tags if t.code == 75) if f.name == name)
+
+
+def fit_sizes(blob: bytes, longest: dict, font) -> dict[int, float]:
+    """Each field of `longest` -> the factor its letters take so that text fits its box, never above 1."""
+    from tools.ui_theme import swf
+    out = {}
+    for t in swf.read(blob).tags:
+        if t.code == EDIT_TEXT and str((f := _field(t.data))["id"]) in longest:
+            text = longest[str(f["id"])]; sp = f["spacing"] * len(text)
+            out[f["id"]] = min(1.0, 0.98 * (f["box"] - sp) / (text_width(font, text, f["height"], 0) or 1))
+    return out
+
+
+def set_face(blob: bytes, names, sizes: dict | None = None) -> bytes:
+    """The movie with every text field that asks for one of `names` asking for the menu face, its height times
+    its factor in `sizes`. The face is imported once: a movie that asked for several of `names` keeps the first import's id for it,
+    and every field that used another's points to that one."""
+    import struct
+    from tools.ui_theme import swf
+    m = swf.read(blob); ours = []
+    for t in m.tags:
+        if t.code in IMPORTS and b"gfxfontlib.swf\0" in t.data:
+            head, pairs = _imports(t)
+            kept = []
+            for i, n in pairs:
+                if n in names:
+                    ours.append(i)
+                    if len(ours) == 1:
+                        kept.append((i, MENU_FACE))
+                else:
+                    kept.append((i, n))
+            pairs = kept
+            t.data = head + struct.pack("<H", len(pairs)) + b"".join(struct.pack("<H", i) + n.encode() + b"\0" for i, n in pairs)
+    m.tags = [t for t in m.tags if not (t.code in IMPORTS and b"gfxfontlib.swf\0" in t.data and not _imports(t)[1])]
+    for t in m.tags:
+        if t.code == EDIT_TEXT:
+            t.data = _field_face(t.data, ours, names, (sizes or {}).get(struct.unpack_from("<H", t.data)[0], 1.0)); t.long = True
+    return m.to_bytes()
+
+
+def _field_face(d: bytes, ids: list, names, size: float) -> bytes:
+    import struct
+    o = 2 + (5 + 4 * (d[2] >> 3) + 7) // 8        # past the id and the bounds, to the two flag bytes
+    if d[o] & 1 and struct.unpack_from("<H", d, o + 2)[0] in ids:      # HasFont: its id, then its height
+        d = d[:o + 2] + struct.pack("<HH", ids[0], int(struct.unpack_from("<H", d, o + 4)[0] * size)) + d[o + 6:]
+    def tag(mt):
+        f = mt.group(0)
+        if not any(f'face="{n}"'.encode() in f for n in names):
+            return f
+        for n in names:
+            f = f.replace(f'face="{n}"'.encode(), f'face="{MENU_FACE}"'.encode())
+        return re.sub(rb'size="(\d+)"', lambda x: b'size="%d"' % int(int(x.group(1)) * size), f)
+    return re.sub(rb"<font [^>]*>", tag, d)
+
+
+def other_faces(blob: bytes, names) -> list[str]:
+    """What still shows in another face: each of `names` the movie imports or a field's HTML asks for, and each text
+    field drawn with a face embedded in the movie."""
+    import struct
+    from tools.ui_theme import swf
+    m = swf.read(blob); out = []
+    for t in m.tags:
+        if t.code in IMPORTS:
+            out += [f"imports {n}" for _, n in _imports(t)[1] if n in names]
+    held = {struct.unpack_from("<H", t.data)[0] for t in m.tags if t.code in (10, 48, 75)}
+    for t in m.tags:
+        if t.code == EDIT_TEXT:
+            cid = struct.unpack_from("<H", t.data)[0]; o = 2 + (5 + 4 * (t.data[2] >> 3) + 7) // 8
+            out += [f"field {cid} asks for {n}" for n in names if f'face="{n}"'.encode() in t.data]
+            if t.data[o] & 1 and struct.unpack_from("<H", t.data, o + 2)[0] in held:
+                out.append(f"field {cid} is drawn with a face of the movie's own")
+    return out
 
 
 def start_menu(scene=None, title=None) -> bytes:
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); (d / "in.swf").write_bytes(skyui_interface("startmenu.swf"))
         jpexs("-swf2xml", str(d / "in.swf"), str(d / "in.xml"))
-        xml, missing = list_face(*start_recipe((d / "in.xml").read_text(encoding="utf-8")))
+        xml, missing = start_recipe((d / "in.xml").read_text(encoding="utf-8"))
         if missing:
             raise SystemExit("menus: the start menu is not the file measured: no " + ", ".join(missing))
         (d / "out.xml").write_text(xml, encoding="utf-8")
@@ -589,6 +687,12 @@ def build(root: Path | None = None, force: bool = False) -> str:
         _write(tmpd / LICENCES / lic, source("fonts/" + lic).read_bytes())
     _write(tmpd / "interface" / "loadingmenu.swf", loading_menu(s["loading_menu"], lp))
     _write(tmpd / "interface" / "startmenu.swf", start_menu(scene, title))
+    mf = s["menu_face"]
+    font = menu_font(lib, s["fonts"]["maps"][MENU_FACE])
+    for name in mf["movies"]:
+        f = tmpd / "interface" / name
+        blob = f.read_bytes() if f.exists() else skyui_interface(name)      # the start menu is built above
+        _write(f, set_face(blob, mf["names"], fit_sizes(blob, mf["longest"].get(name, {}), font)))
     meas = {"stamp": st, "glyphs": counts, "r_gaps": r_gaps(mp, s["lettering"]["r_gap"])}
     _write(tmpd / ".stamp", json.dumps(meas, indent=1).encode())
     shutil.rmtree(base, ignore_errors=True); tmpd.rename(base)
@@ -634,16 +738,37 @@ def fact_face_faults(base: Path, s: dict) -> list[str]:
         return [f"menus.json: the fact's face {lm['face']} maps to {want}, not Alegreya Italic"]
     if f'face="{lm["face"]}"'.encode() not in swf_body(base / "interface" / "loadingmenu.swf"):
         faults.append(f"loadingmenu.swf: the fact field does not ask for {lm['face']}")
-    maps = menu_cover.fontconfig_maps(base / "interface" / "fontconfig.txt", base / "interface" / s["fonts"]["library"])
+    maps = menu_cover.fontconfig_maps(base / "interface" / "fontconfig.txt",
+                                      *menu_cover.library_faces(base / "interface" / s["fonts"]["library"]))
     if maps.get(lm["face"]) != want:
         faults.append(f"fontconfig/library: {lm['face']} does not reach {want} ({maps.get(lm['face'])})")
     return faults
 
 
+def face_faults(base: Path, s: dict) -> list[str]:
+    """Every menu of `menu_face.movies` as built shows in the menu face alone, and the fontconfig maps that face to
+    the one he chose, which our library holds."""
+    mf, out = s["menu_face"], []
+    for name in mf["movies"]:
+        f = base / "interface" / name
+        if not f.exists():
+            out.append(f"missing interface/{name}")
+            continue
+        blob = f.read_bytes(); font = menu_font((base / "interface" / s["fonts"]["library"]).read_bytes(), s["fonts"]["maps"][MENU_FACE])
+        out += [f"{name}: field {i}: {mf['longest'][name][str(i)]!r} does not fit its box" for i, k in
+                fit_sizes(blob, mf["longest"].get(name, {}), font).items() if k < 0.98]
+        out += [f"{name}: {w}, not {MENU_FACE}: it shows in Skyrim's own face" for w in other_faces(blob, mf["names"])]
+    maps = menu_cover.fontconfig_maps(base / "interface" / "fontconfig.txt",
+                                      menu_cover.library_faces(base / "interface" / s["fonts"]["library"])[0])
+    if maps.get(MENU_FACE) != s["fonts"]["maps"][MENU_FACE]:
+        out.append(f"fontconfig: {MENU_FACE} reaches {maps.get(MENU_FACE)}, not {s['fonts']['maps'][MENU_FACE]}")
+    return out
+
+
 def menu_strings() -> str:
-    """Every character the start menu shows: the game's English text of each $KEY in the start menu's movie."""
+    """Every character the menus in the menu face show: the game's English text of each $KEY in their movies."""
     from tools.newart import menu_cover
-    blob = swf_body_bytes(skyui_interface("startmenu.swf"))
+    blob = b"".join(swf_body_bytes(skyui_interface(n)) for n in spec()["menu_face"]["movies"])
     return "".join(v for k, v in menu_cover.translation_table().items() if k.encode() + b"\0" in blob)
 
 
@@ -717,12 +842,13 @@ def check(root: Path | None = None) -> list[str]:
     if names:
         held = entry_names((base / "interface" / "startmenu.swf").read_bytes())
         faults += [f"the list entry {k} is not shown as {v!r}" for k, v in names.items() if k in held or v not in held]
-    if not list_face_ok((base / "interface" / "startmenu.swf").read_bytes()):
-        faults.append("startmenu.swf: the list's entries do not ask for $StartMenuFont: they show in Futura")
+    faults += face_faults(base, s)
     want = bool(s.get("selector", {}).get("mark"))
     if selector_swapped((base / "interface/startmenu.swf").read_bytes()) != want:
         faults.append("startmenu.swf: the selector is " + ("SkyUI's, not our mark" if want else "swapped, but menus.json names no mark"))
     for f in ("loadingmenu.swf", "startmenu.swf"):
+        if bad := menu_cover.undrawn((base / "interface" / f).read_bytes()):
+            faults.append(f"{f}: bitmap {bad} is a JPEG tag or over {menu_cover.TILE} px: not known to draw in the game")
         if b"ArgoniaPicture\0" not in swf_body(base / "interface" / f):
             faults.append(f"{f}: the picture that covers the screen is not in the movie")
     for k in (TEX_LOAD.replace("/", "\\"),):
@@ -775,12 +901,14 @@ def render(out: Path) -> dict:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("build", "check", "render", "shapes"))
+    ap.add_argument("cmd", choices=("build", "check", "render", "shapes", "screens"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", type=Path, default=ROOT / "out" / "menus")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         print(f"menus: {build(force=a.force)} ({folder()})"); return 0
+    if a.cmd == "screens":
+        print("\n".join(menu_cover.render_screens(folder(), a.out / "screens"))); return 0
     if a.cmd in ("check", "shapes"):
         faults = check() if a.cmd == "check" else shapes(a.out / "shapes")
         for f in faults:

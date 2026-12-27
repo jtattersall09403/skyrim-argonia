@@ -48,6 +48,7 @@ SAVES = [(272, "ArgoniaWalk"), (271, "argoniabase"), (250, "Argonia Claywater"),
 
 def _journal_open(a: Asm) -> None:
     """What the engine does when the Journal opens on its System tab (Quest_Journal.as, SkyUI source)."""
+    a.call("_root.QuestJournalFader", "gotoAndPlay", "fadeIn")
     a.call(JOURNAL, "InitExtensions")
     a.call(JOURNAL, "SetPlatform", 0, False)
     a.call(JOURNAL, "RestoreSavedSettings", 2, False)
@@ -197,8 +198,9 @@ def font_library(src: Path | None) -> bytes | None:
 
 def render(src: Path, out: Path, *, state: str | None = None, frame: int | None = None, label: str | None = None,
            width: int = 1920, height: int = 1080, hide_text: bool = False, fontlib: Path | None = None,
-           roots: list[Path] | None = None, script: Asm | None = None) -> str:
-    """Draw the movie to `out`; returns the exporter's log (AVM traces and warnings, the files it fetched)."""
+           roots: list[Path] | None = None, script: Asm | None = None, gfxfontlib: Path | None = None) -> str:
+    """Draw the movie to `out`; returns the exporter's log (AVM traces and warnings, the files it fetched).
+    `gfxfontlib`: a font library served as it is, in place of the one made from `fontlib`."""
     movie = swf.read(src.read_bytes())
     roots = default_roots(src) if roots is None else roots
     table = _translations(roots)
@@ -223,7 +225,7 @@ def render(src: Path, out: Path, *, state: str | None = None, frame: int | None 
         if (t / name).is_symlink():
             (t / name).unlink()
         (t / name).write_bytes(movie.to_bytes())
-        if (lib := font_library(fontlib)) is not None:
+        if (lib := gfxfontlib.read_bytes() if gfxfontlib else font_library(fontlib)) is not None:
             (t / "gfxfontlib.swf").write_bytes(lib)
         cmd = [str(EXPORTER), str(t / name), str(Path(tmp) / "shot.png"), "--silent", "--frames", "1",
                "--skipframes", str(capture + 8), "--width", str(width), "--height", str(height)]
