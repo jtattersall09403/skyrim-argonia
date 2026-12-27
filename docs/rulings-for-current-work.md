@@ -2,7 +2,7 @@
 
 Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
 
-## 1. Every agent (89)
+## 1. Every agent (87)
 
 - **P-speed-up-patterns-not-stuck-jobs** "Why do you keep thinking you need to judge stuck jobs?? Where does that come from? I REPEATEDLY tell agents it's not just about stuck jobs, it's about proactively speeding up patterns, optimising tools etc that are causing work to go *slower than it could be*"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
@@ -2056,7 +2056,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; docs/owner-items.jsonl:106
   - holds the agent to: no sound stands louder against the music than Skyrim's own does.
 
-## 10. World rebuild, play machine, walks, LOD, closing (89)
+## 10. World rebuild, play machine, walks, LOD, closing (86)
 
 - **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
   - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
