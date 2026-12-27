@@ -96,8 +96,9 @@ Measured 2026-12-27 in the game at two open stands, eye height, noon, fair weath
 | Between them | a bare ring | grass |
 | Graphics card, capped frame rate, one pose | 58 to 59 % | 64 to 65 % |
 
-The far band was 16 to 28 % paler than the near grass beside it; DynDOLOD's grass brightness is taken to 0.85 of its default
-for it. No Grass In Objects was not needed.
+The far band was 16 to 28 % paler than the near grass beside it. DynDOLOD's grass brightness at 0.85 of its default is in the
+made tiles (the billboards' vertex tint) and darkens the band on the screen by 2 levels of 136: the rest of the difference is
+the weather's haze at that distance, so a lower brightness gains little. No Grass In Objects was not needed.
 
 ## Derived LOD models
 
