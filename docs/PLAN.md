@@ -104,8 +104,8 @@ cast to them, each built on a source actor of the race and sex cast
 ([92-demographics](../story/design/world/92-demographics.md)). The province's mix is the sum of the places', a count
 for reporting.
 
-The world's LOD (far terrain, trees, objects and the map) is not part of any phase's close. It is built once, at
-the very end, when the walks are done and place changes have stopped, by the skill `world-lod`.
+The world's LOD (far terrain, trees, objects and the map) is not part of any phase's close. It is made
+once, before the owner's walk, and edited from then on, by the skill `world-lod`.
 
 New art and new kits are made as places and quests need them. The programme of #94
 ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)) is delivered by [nw-art](phases/nw-art.md); the kits by
@@ -117,8 +117,8 @@ the main quest's among them, by [dungeon-design](design/dungeon-design.md).
 
 - **Scale.** 258 places, each drafted by one agent and reviewed by the owner; the slice phases exist to make the
   recipe right before it is run widely.
-- **The far landscape's cost.** It is a long job on a small budget, rehearsed on the small test world first. It is built once, at the very end, when the walks are done and
-  place changes have stopped; after that an edit makes the distant models of its own area alone; it never holds an update or a walk (owner, 2026-12-05).
+- **The far landscape's cost.** It is a long job on a small budget, rehearsed on the small test world first. It is made once, before the owner's walk;
+  after that an edit makes the distant models of its own area alone; it never holds an update or a walk (owner, 2026-12-05).
 - **New faces** need FaceGen from the Creation Kit; templates avoid it where a unique face is not worth it.
 - **The stack on the pinned runtime**: a mod with no 1.7.104 build is swapped for an equivalent or dropped,
   recorded in `mods/README.md`.

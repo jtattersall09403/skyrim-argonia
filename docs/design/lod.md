@@ -75,7 +75,7 @@ tiles of level 16 and the ground textures of level 32, nothing else.
 | No leafy tree | Every billboard was in the tree tiles (`.btt`) of level 4 | Ultra tree LOD was not on in that make |
 | Bare trees | Three landscape cypresses, drawn from their own LOD models | Those models are bark with no leaf |
 | No building | The level-16 tiles held none; a kit city's seen model is a merged square, and it had 70 to 94 triangles | The plan spent each block's budget on the unseen carriers of the pieces' collision |
-| No road | The level-32 textures had the road averaged into the ground | The pass that darkens roads was not in that make |
+| No road | The level-32 textures had the road averaged into the ground | No pass over the roads was in that make. A road darkened to 0.6 of its ground could not be seen on the game's map either (ground luminance about 0.2); pale earth at 2.2 times it is plain at both zooms |
 
 Two rules of DynDOLOD (3 alpha 217) that the small world's exports show and its help pages do not say:
 
@@ -84,6 +84,20 @@ Two rules of DynDOLOD (3 alpha 217) that the small world's exports show and its 
   every one had a row for each of its references at LOD4, LOD8 and LOD16.
 - A model named `<model>_lod_0.nif` is drawn at LOD4 only, whatever the rule asks at LOD8 and LOD16. Named `<model>_lod.nif`
   and ruled `Level0,Level1,Level2`, the same file is drawn at all three.
+
+## Far grass from the ground
+
+Measured 2026-12-27 in the game at two open stands, eye height, noon, fair weather, on the far landscape of 2026-12-19.
+
+| | Ultra's 7,000, fade 1,000 | 13,000, fade 2,000 |
+|---|---|---|
+| Near grass ends | 8,000 units | past the loaded cells |
+| Far grass begins | past the loaded cells (8,192 to 12,288) | the same |
+| Between them | a bare ring | grass |
+| Graphics card, capped frame rate, one pose | 58 to 59 % | 64 to 65 % |
+
+The far band was 16 to 28 % paler than the near grass beside it; DynDOLOD's grass brightness is taken to 0.85 of its default
+for it. No Grass In Objects was not needed.
 
 ## Derived LOD models
 

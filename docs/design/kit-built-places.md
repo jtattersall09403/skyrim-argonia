@@ -16,7 +16,7 @@ This note is the plan; the kit-built skills are written from it step by step as 
 | `reservations.json` | Reserved spots in the place files (no object made); Part C's agents fill them. |
 | `LAND.npz` + `tools/terrain_delta.py` on our real ground | `land.jsonl` rows (`dz` per vertex, `by: "kit"`) of each place: the place layer's own ground patch, never the province's base. |
 | `ground-intent.json` via `src/paint_ground.py` against our LTEX catalogue | `paint.jsonl` rows. |
-| `LOD/` + `lod.json` | `tools/newworld/world/lod_models.json` own-LOD rows; the LOD meshes in the derived folder; built at the very end by `world-lod`. |
+| `LOD/` + `lod.json` | `tools/newworld/world/lod_models.json` own-LOD rows; the LOD meshes in the derived folder; made and edited by `world-lod`. |
 | `Review/lamps.json` | Light refs on the lamps (radius, shadow), by place-light. |
 | `survey/interiors.json`, `atlas/rooms` (the kit's matched interiors) | Interior cells of the place: each room's shell and pieces as the cell's refs, its arrival marker and its pair with the exterior door, by place-rooms' cell rows; proven on South Watch's one interior first. |
 | Collision | Measured before bulk ingest: each kit NIF's bhkCollisionObject read by our NIF reader; our navmesh builder and `reach` read that collision. |

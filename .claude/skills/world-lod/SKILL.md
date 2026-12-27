@@ -18,7 +18,8 @@ file. An edit does, and only the files over its own cells.
 ## When
 
 - **The one make**: once, before the owner's walk, over the game files the play machine holds (section 5, pinned). It is
-  started only when the small world's map, opened in the game, shows leafy trees, a city's buildings and dark roads
+  started only when the small world's map, opened in the game, shows leafy trees, a city's buildings and plain roads, and
+  the far grass is seen from a player's eye height
   (section 4).
 - **An edit**: whenever ground, paint, a road or a thing with a far form has changed since. Gather a session's changes into
   one edit.
@@ -77,7 +78,11 @@ altered stops the run; a lost one comes back from the private bucket.
 
 ### Grass
 
-FasterNGIO makes the cache (`Data\Grass\*.cgid`) on the machine from the laid Data, headless and for our worlds alone, inside the `dyndolod` step; TexGen ticks Grass LOD billboards, DynDOLOD ticks Grass LOD, in grass mode 1 (no NGIO in the game). The cache and DynDOLOD's output go on the machine's NVMe instance disk G: (empty after every stop: a `dyndolod` step whose output is gone runs again); only the collected mod is on C:. Data\Grass reaches the cache by a junction that only the grass step makes, over a cache that stands; the junction is removed when DynDOLOD ends or fails, and at the start of every `lod.ps1` call, so a stop never leaves it dangling. A stop costs the cache's remake: 447 s for the province's 19.1 GB. The cache is never kept on C: Its size is set by `grass.density`, in a straight line, about 1.1 GB a percent for the province. The density is chosen by look, on a window of the province: add `--radius <x> <y> <r>` and `--world {index:ArgoniaNewWorld.esm}000800` to `grass.args` (lod.ps1 works the world's index out of the load order at each run; never write a number there), run one density at a time, keep each run's LOD4 blocks, and compare them by the trial recipe of section 8. C: is then grown by the shortfall above its 30 GB floor plus a fifth. `grass.on: false` makes the far landscape without grass. An edit grows the grass of its own level-4 tiles alone, in one square of cells a world.
+FasterNGIO makes the cache (`Data\Grass\*.cgid`) on the machine from the laid Data, headless and for our worlds alone, inside the `dyndolod` step; TexGen ticks Grass LOD billboards, DynDOLOD ticks Grass LOD, in grass mode 1 (no NGIO in the game). The cache and DynDOLOD's output go on the machine's NVMe instance disk G: (empty after every stop: a `dyndolod` step whose output is gone runs again); only the collected mod is on C:. Data\Grass reaches the cache by a junction that only the grass step makes, over a cache that stands; the junction is removed when DynDOLOD ends or fails, and at the start of every `lod.ps1` call, so a stop never leaves it dangling. A stop costs the cache's remake: 447 s for the province's 19.1 GB. The cache is never kept on C: Its size is set by `grass.density`, in a straight line, about 1.1 GB a percent for the province. The density is chosen by look, on a window of the province: add `--radius <x> <y> <r>` and `--world {index:ArgoniaNewWorld.esm}000800` to `grass.args` (lod.ps1 works the world's index out of the load order at each run; never write a number there), run one density at a time, keep each run's LOD4 blocks, and compare them by the trial recipe of section 8. C: is then grown by the shortfall above its 30 GB floor plus a fifth. `grass.on: false` makes the far landscape without grass.
+
+What a player at eye height sees is one carpet from the feet to the horizon, so three things must meet at the edge of the loaded cells (8,192 to 12,288 units off): the near grass reaches it (`stack.ps1`: `fGrassStartFadeDistance` and `fGrassMaxStartFadeDistance` 13,000, `fGrassFadeRange` 2,000; at the game's Ultra 7,000 the near grass ends at 8,000 and a bare ring of ground lies before the far grass); the far grass begins there; and it is no paler than the near (`dyndolod.ini`'s grass brightness). The proof is taken from there: third person, on open ground that falls or rises away from the player, noon, a fair weather forced, time stopped; the far landscape on and off (`tll`) at one pose; the same pose in a mist weather, and before and after any change of these numbers. A still from the air, or a pose behind a hedge, proves nothing about it. The grass distances are read at the game's start: a change by `setini` in a running game shows nothing.
+
+An edit grows the grass of its own level-4 tiles alone, in one square of cells a world.
 
 ### The world map
 
@@ -86,18 +91,16 @@ ground at LOD32, the objects at LOD16 (the game's `[MapMenu] uLockedObjectMapLOD
 texture (Tamriel's road meshes carry no LOD; its roads are painted ground baked into the far ground's texture). So the
 build that gives the map its trees, buildings and roads must hold:
 
-- the roads: the map draws the LOD32 ground textures, which are 256 px for 32 cells a side (512 units a texel) in
-  Tamriel's, uncompressed with eight mips. Tamriel's roads show in them as dark lines one to three texels wide, about
-  a quarter darker than the ground beside (0.75 of its luminance, measured from its textures). Our roads are ground
-  paint 4 to 7 m wide (280 to 480 units, under one texel), which xLODGen's bake averages into the ground around them
-  (road texels 1.24 times the luminance of the ground beside, under the ground's own noise), so they do not read.
-  The `roads` step (section 6) puts our own pass over the LOD32 textures after `terrain`: for each texel the share a
-  road covers, from `landcover/road.npy`, is taken to 0.6 of the ground beside it (`lod-settings.json` `roads`;
-  Skyrim's 0.75 is barely a line once the map's haze flattens it in the preview, 0.55 reads plainly) and drawn one to
-  three texels wide, and the texture is written uncompressed with its eight mips; the step's own check refuses a
-  texture that is not square with its full mips. Judge a change of its numbers off-game: `python -m
-  tools.newworld.mappreview --tex 256 --roads --height 50000` and `160000` against the same without `--roads`, over a
-  city and a road between two places;
+- the roads: the map draws the LOD32 ground textures, 256 px for 32 cells a side (512 units a texel). Our roads are
+  ground paint 4 to 7 m wide (280 to 480 units, under one texel), which xLODGen's bake averages into the ground around
+  them. The `roads` step (section 6) puts our own pass over those textures after `terrain`: the share of each texel a road
+  covers, from `landcover/road.npy`, is drawn one to three texels wide so that it stands out from the ground beside it:
+  over dark ground in the colour of dry trodden earth at `pale` times that ground's luminance, over light ground at
+  `ratio` of it (`lod-settings.json` `roads`). Skyrim's roads are dark lines on pale tundra; Black Marsh's map ground is
+  itself nearly as dark as such a line, and a dark road there cannot be seen. The texture is written uncompressed with its
+  eight mips; the step's own check refuses one that is not square with its full mips. A change of its numbers is judged on
+  the game's own map: put the made textures in the game's Data and start the game anew (it reads a map texture once a
+  session), then look at both zooms, at noon and in the morning;
 - trees: standard tree LOD is hidden on the map (dyndolod.info Help/Ultra-Tree-LOD: "By default the map shows object LOD
   from LOD level 16, so billboard trees at that level can appear"). So the `dyndolod` settings tick Ultra
   (`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
@@ -114,7 +117,7 @@ build that gives the map its trees, buildings and roads must hold:
   Largest first, so a block past the budget drops its smallest buildings first. A place's landmarks keep their own
   LOD16 rule. A place with nothing at LOD16 is bare on the map;
 - the check: `mapcheck.py`, part of `lod.sh check` (alone: `lod.sh mapcheck`), reads the laid LOD16 object tiles and LOD32
-  textures and fails when a block's leafy trees, a place's planned buildings or a road's dark line are not in them where
+  textures and fails when a block's leafy trees, a place's planned buildings or a road that stands out from its ground are not in them where
   they stand in the world. The coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
   on, DynDOLOD writes no `BillboardsUsed` list, so one found on the machine is an older run's and proves nothing;
 - the look: a still of the map in the game over a city, a wood and a road, closest and widest zoom, beside a still of
@@ -240,10 +243,15 @@ The checks read files; the map is what the player sees. Before the one make, the
 1. Run the selftest with `SELFTEST_KEEP=1`, so its laid folder stays.
 2. `lod.ps1`'s laid folder and `ArgoniaSmallWorld.esm` are laid beside the real profile with the agents' hand plugin, a new
    start by the console (`coc <a small world cell>`), never one of the owner's saves.
-3. The map at its closest and widest over the city square, a wood and the mangroves; then the mangroves and cypresses close
-   to and from two or three kilometres: leaves, height, footing.
-4. The small world has no road field: roads are looked at with a made LOD32 texture that carries them.
-5. All of it is taken out again, and the profile is set up as it was.
+3. The map at its closest and widest over the city square, a wood and the mangroves; then a mangrove and a cypress close
+   to, and from beyond the loaded cells (over 12,000 units, with a clear line to the crown worked out from the height map
+   first), the far landscape on and off: leaves, height, footing.
+4. The far grass from eye height (section 1, Grass) at an open stand.
+5. The small world has no road field: the province's own LOD32 textures, put through the roads pass, are laid for the
+   real world beside it and looked at on its map.
+6. The console's `cow ArgoniaSmallWorld <x> <y>` reaches a cell outside the world's border only with
+   `bBorderRegionsEnabled:General` at 0 (`setini` from a `bat` file: the hand tool cannot type the colon).
+7. All of it is taken out again, and the profile is set up as it was.
 
 What the small world cannot prove, so what the one make still risks: memory and time at the province's reference
 counts (DynDOLOD's own pass above all); the limits a whole world reaches and a block does not (256 billboards, the
@@ -385,7 +393,7 @@ long step starts on a red preflight.
   (`infra/gpu-box/run.sh up`), run every machine step as a job under `tooling/job_guard.sh run --gpu`, and stop it
   when the stage and the deploy are done (`infra/gpu-box/run.sh stop`). Never leave it waiting on a build that has
   not finished on the build VM.
-- The one make is about an hour of machine time, the selftest ten minutes, and the trial two selftests and two edits.
+- The one make is about 1 h 40 min of machine time, the selftest 13 minutes, and the trial two selftests and two edits.
 - The three tools have no unattended mode: each is driven by window messages in the desktop session. An unknown
   pop-up stops the step and is named in its log; add it to the known list in `lod.ps1` with its answer only when the
   tool's documentation gives the answer.
