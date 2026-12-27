@@ -31,12 +31,13 @@ The first make:
 
 | Step | What | Where |
 |---|---|---|
-| 1 | **The trial of the edit on the small world**, with the small world's own make: nothing is made of the real landscape before an edit of it is known to work | section 4 |
+| 1 | **The small world made** (`lod.sh selftest`): the make refuses code not proven there | section 4 |
 | 2 | The small world's map looked at in the game | section 4, "The map of the small world" |
 | 3 | Preflight, and mend every fault it gives | section 5 |
 | 4 | The one make, under the job guard: made, checked, recorded, stored | section 6 |
 | 5 | Read the checks | section 7 |
-| 6 | The whole read-back in the game, the map first, then the owner's walk | section 8 |
+| 6 | The whole read-back in the game, the map first | section 8 |
+| 7 | **The trial of the edit on the small world** (`lod.sh trial`), before the first edit: an edit refuses code not proven there | section 4 |
 
 A change afterwards: section 10 alone. What gets a far form: section 1. The worldspace rule: section 2. What an edit makes
 again of each kind of file: section 3. Costs and the machine: section 9.
@@ -195,8 +196,9 @@ A thing with no far form (a plant drawn in the loaded cells only, clutter, a per
 ## 4. The small world first
 
     tools/newworld/edit.sh small
-    tooling/job_guard.sh run --gpu nw-lod-trial -- infra/gpu-box/lod.sh trial
-    tooling/job_guard.sh wait nw-lod-trial
+    tooling/job_guard.sh run --gpu nw-lod-small -- infra/gpu-box/lod.sh selftest     # before the make
+    tooling/job_guard.sh run --gpu nw-lod-trial -- infra/gpu-box/lod.sh trial        # before an edit
+    tooling/job_guard.sh wait <the job>
 
 The small world is one 16 by 16 cell block of the real one with one of everything the plan has a rule for,
 written by the real writer (the skill `world-build`, section 6), with a test isle `ArgoniaTestIsle`, so an isle's distant land
@@ -207,13 +209,14 @@ never writes the profile, the game's Data or the real far landscape. It is throw
 - **`lod.sh selftest`** makes it whole (preflight, prepare, terrain with the mesh pass, TexGen, DynDOLOD with the rules and
   LOD models, collect, check, coverage). Each step that ends green is recorded on the machine with its code. A step
   proven for today's code and standing is skipped.
-- **`lod.sh trial`**, the first step of the first far-landscape build, runs the selftest and then proves the edit with the
-  edit's own code:
+- **`lod.sh trial`**, asked before an edit, runs the selftest and then proves the edit with the edit's own code:
   1. the small world's landscape is recorded as made;
   2. edit 1: one far thing moved, on ground raised in its cell;
   3. edit 2: one base drawn by its billboard, made anew by the tools' own run, as a thing new to the far landscape is;
   4. the edited world made whole, and every land mesh and texture compared byte for byte, and every object tile of the
-     two edits triangle for triangle. An edit that changed another file stops at 2 or 3.
+     two edits thing by thing: LODGen does not give one tile twice alike (grass kept by chance, a few buried triangles
+     more or fewer), so a tile is right when every corner of one stands in the other and the grass is as many
+     (`farland.alike`). An edit that changed another file stops at 2 or 3.
 
   Only this run can settle five things, each measured or documented off the machine so far (the LOD design, "What each tool
   makes alone"): xLODGen making an area's missing textures alone; LODGen's tile limits on DynDOLOD's own export under
@@ -222,8 +225,7 @@ never writes the profile, the game's Data or the real far landscape. It is throw
   run it again.
 - Run the selftest and the trial whenever `lod.sh`, `lod.ps1`, `pscheck.ps1`, `lodkeys.py`, `farland.py`, the plan's code
   (`mapdata.py`, `lodplan.py`, `lodmodels.py`, `niflod.cpp`, `lod_models.json`, `NewWorldMap.cs`), `lod-settings.json` or a
-  tool changed and a make or an edit is wanted: the make refuses code not proven here, and an edit asks for the trial's
-  proof alone. `lod.sh keys` prints the code as it is beside what is proven. This proves code; it never makes a file of the
+  tool changed: the selftest before a make, the trial before an edit; each refuses code it has no proof of. `lod.sh keys` prints the code as it is beside what is proven. This proves code; it never makes a file of the
   real landscape again.
 - `lod.sh selftest pass` runs our mesh pass alone over the standing terrain output;
   `LOD_FORCE=terrain SELFTEST_STOP=<seconds> lod.sh selftest prepare terrain` stops the terrain tool part-way, and
