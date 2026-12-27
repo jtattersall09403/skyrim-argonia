@@ -1578,3 +1578,5 @@
 {"item": "ask:i131-64:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
 {"item": "ask:i131-65:deployed", "state": "done", "evidence": "the play machine updated with main at 749dc6e4c", "at": "2026-12-26T18:30:47Z"}
 {"item": "ask:i131-73:landed", "state": "done", "evidence": "ad261c57c: A quest's alias ids are for life: the lane check fails one moved, gone or given twice, and quest-build says how a cast c", "at": "2026-12-27T13:50:43Z"}
+{"item": "ask:i131-70:landed", "state": "done", "evidence": "6864de945: A foe's body is held to its danger band: 544 foes too long for D1 and D2, the forty-metre serpents among them, become fo", "at": "2026-12-27T14:10:01Z"}
+{"item": "ask:i131-73:landed", "state": "done", "evidence": "68b3818bd: A quest's alias ids are for life: the lane check fails one moved, gone or given twice, and quest-build says how a cast c", "at": "2026-12-27T14:10:01Z"}
