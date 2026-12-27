@@ -113,9 +113,9 @@
   {
    "id": "peak-m4-m90",
    "kind": "identity",
-   "does": "The mast at the summit lowered the dead into the cavern, and its basket still goes down.",
+   "does": "The hoist at the summit lowered the dead into the cavern, and its basket still goes down.",
    "lore": "The Kothringi buried their dead in cairns with glass beads, and they wove metal strands into rope.",
-   "people": "The cavern was a special burial place for the people of the ridge. That, and lowering the dead from the mast, are our own ideas. Whether you can ride in the basket is settled when the place is built.",
+   "people": "The people of the ridge were miners and hunters. The cavern was their special burial place, and the hoist over it is the kind that miners set over a shaft. The burial place and the hoist are our own ideas. Whether you can ride in the basket is settled when the place is built.",
    "carries": true,
    "cite": [
     "Lore:Kothringi",

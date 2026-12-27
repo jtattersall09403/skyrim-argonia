@@ -321,10 +321,10 @@
    "lives": "chime-keepers",
    "verdict": "small fix",
    "why": "Kothringi fieldstone fronts in a mine slot patched with wood and thatch, with the old casting work still going for small tin and copper chimes, is the Chime-Keepers mine hamlet.",
-   "fix": "In the look note, the 'huddle of crooked masts hung with new chimes' becomes a huddle of crooked poles: this is an inland mine, 145 m from boat water.",
+   "fix": "look, last sentence but one onwards: \"On the turf at the foot stands a huddle of crooked pit props from the old mine, hung with new chimes that knock together in the wind.\"",
    "name": "Nacydes",
    "group": "one",
-   "plain": "The chimes at the foot of the cliff hang from crooked masts, though this is a mine well away from the water. The masts become plain poles."
+   "plain": "The chimes at the foot of the cliff hang from crooked masts, though this is a mine well away from the water. They hang from old pit props instead."
   },
   {
    "id": "peak-m11-m84",
@@ -341,19 +341,21 @@
    "lives": null,
    "verdict": "small fix",
    "why": "A mast with metal stays, bead-set cairns and a cavern of the dead is the Kothringi tomb.",
-   "fix": "The cavern is simply the ridge's special burial place (owner, #166, 2026-12-27): the history note and the lore row lose the bare summit's lack of loose stone as the reason.",
+   "fix": "Rewrite, by note. summary: \"A tall hoist leans over a crack in the highest rock of Aunike Ridge. Glass beads are strung on the wires that hold it up. The Kothringi lowered their dead from it into the dark. One of the wires has been cut this week, and the hoist has dropped a yard.\" crown: the head of the hoist. look: \"The summit is bald and dry. The hoist has an iron hook at its head. The lip of the crack is grooved where ropes ran over it. Straight wires of twisted metal go down from the hoist to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side of the crack.\" history: \"The ridge's Kothringi brought their dead here until 2E 560. The cavern was their special burial place. The miners among them built the hoist, as they would over a shaft.\" present: 'cut a stay' becomes 'cut a wire'; the last line becomes \"If more wires go, the hoist will come down and close the crack.\" lore row 2: the cairns stand in a cavern that was the ridge's special burial place. (owner, #166, 2026-12-27)",
    "name": "Aunike Crown",
    "group": "one",
-   "plain": "The cavern becomes the ridge's special burial place. The line that says the summit had no loose stone for cairns goes."
+   "plain": "The ship's mast over the crack becomes a miners' hoist, because the ridge's people were miners and hunters. The cavern is simply their special burial place, and the line about having no loose stone goes."
   },
   {
    "id": "tydeos",
    "builder": "kothringi",
    "lives": "chime-keepers",
-   "verdict": "fits",
+   "verdict": "small fix",
    "why": "Round fieldstone houses on a ledge reached by a harpoon stair and wire rail are Kothringi work lived in.",
-   "fix": null,
-   "name": "Tydeos"
+   "fix": "history: \"Kothringi hunters built here to sleep out of reach of the giant snakes that they hunted. They used harpoons, because a barb and a line hold a snake that would shake off an arrow. Timber pegs slid out of the cracks, but barbed iron stayed. The Flu killed the Kothringi in 2E 560.\"",
+   "name": "Tydeos",
+   "group": "one",
+   "plain": "It never says what hunters so far inland used harpoons for. They hunted the ridge's giant snakes with them."
   },
   {
    "id": "abandoned-village-m10-m100",
@@ -693,10 +695,12 @@
    "id": "kothringi-ruin-m14-m71",
    "builder": "kothringi",
    "lives": null,
-   "verdict": "fits",
+   "verdict": "small fix",
    "why": "Rings of round fieldstone houses, standing stones and moonstone statues are the Kothringi hill town.",
-   "fix": null,
-   "name": "Moonstone Hill"
+   "fix": "summary, first sentence: \"Women, masons and drummers of pale stone lean out of the rock under Moonstone Hill, free only from the waist up.\"",
+   "name": "Moonstone Hill",
+   "group": "one",
+   "plain": "The half-carved statues are of women, boatmen and drummers. In a hill town of carvers, the boatmen become masons."
   },
   {
    "id": "kothringi-ruin-m23-m76",
@@ -1390,10 +1394,12 @@
    "id": "kothringi-ruin-m19-m79",
    "builder": "kothringi",
    "lives": null,
-   "verdict": "fits",
+   "verdict": "small fix",
    "why": "Concentric fieldstone cairns to Z'en are Kothringi tombs taken further.",
-   "fix": null,
-   "name": "Ring Cairn"
+   "fix": "look, last sentence: \"A carved lintel lies on the grass below, with a triskelion and an open hand on it.\"",
+   "name": "Ring Cairn",
+   "group": "one",
+   "plain": "The fallen lintel has a wave on it for no reason. It becomes the three-legged triskelion, the sign that the Kothringi cut on their rocks."
   },
   {
    "id": "kothringi-ruin-m21-m84",
@@ -1661,10 +1667,12 @@
    "id": "tribal-camp-19-m79",
    "builder": "naga",
    "lives": "naga",
-   "verdict": "fits",
+   "verdict": "small fix",
    "why": "Hide tents under a huge bird nest with boat ribs is a Naga camp under something huge.",
-   "fix": null,
-   "name": "Hackwing Nest"
+   "fix": "history: the sentence 'The oldest boat timber in the nest is Kothringi.' goes.",
+   "name": "Hackwing Nest",
+   "group": "one",
+   "plain": "It says that the oldest boat timber in the nest is Kothringi, but wood would not last nine hundred years in the open. That line goes."
   },
   {
    "id": "velothi-ruin-24-m84",
@@ -1866,9 +1874,10 @@
    "lives": null,
    "verdict": "small fix",
    "why": "Kothringi ships, wire and fieldstone quay fit, but its culture is the Chime-Keepers' oxblood and only dead and Blackguards are here.",
-   "fix": "Clear the culture.",
+   "fix": "Clear the culture. summary: 'with no water near them' becomes 'cut off from the water'.",
    "name": "Khariton",
-   "group": "label"
+   "group": "one",
+   "plain": "Its record says that living Argonians own it, but only the dead and some guards are there. It also says that there is no water near the ships, and there is some a few steps away, so they are only cut off from it."
   },
   {
    "id": "lilmothiit-ruin-1-m107",
