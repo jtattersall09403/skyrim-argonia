@@ -1590,3 +1590,4 @@
 {"item": "ask:i131-77:landed", "state": "done", "evidence": "c6f9a145ed", "at": "2026-12-27T15:13:17Z"}
 {"item": "ask:i131-78:landed", "state": "done", "evidence": "c6f9a145ed", "at": "2026-12-27T15:13:17Z"}
 {"item": "ask:i131-76", "state": "judge", "evidence": "new shape: Sinks-Slowly fights only a player she sees pick the moss (IfSeenBy); the walk picks it seen and unseen", "at": "2026-12-27T15:13:17Z"}
+{"item": "ask:i131-79:landed", "state": "done", "evidence": "world edit 20261227T151824Z-signpost, 70211f9740; map, signs and travel cell read ANWRisenLotus / Risen Lotus", "at": "2026-12-27T15:27:35Z"}
