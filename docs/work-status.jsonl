@@ -1607,3 +1607,5 @@
 {"item": "ask:i131-79:deployed", "state": "done", "evidence": "the play machine updated with main at 58715353d", "at": "2026-12-27T16:09:52Z"}
 {"item": "ask:i131-68:landed", "state": "done", "evidence": "777131fd4: Issue 131: the stream's display is given 37 modes, not 259, and the step runs by itself", "at": "2026-12-27T16:13:32Z"}
 {"item": "ask:i131-73:landed", "state": "done", "evidence": "3cfccde24: A load of his save puts Keel-Raa in the Boatmen's Lodge, and brings lines he has already heard up to date", "at": "2026-12-27T17:22:59Z"}
+{"item": "ask:i131-68:deployed", "state": "done", "evidence": "the play machine updated with main at 1eed7576b", "at": "2026-12-27T17:55:30Z"}
+{"item": "ask:i131-73:deployed", "state": "done", "evidence": "the play machine updated with main at 1eed7576b", "at": "2026-12-27T17:55:30Z"}
