@@ -1,0 +1,236 @@
+{
+ "about": "Issue 131, his words of 27 December on things that move: parts proposed for places, shown on the review page of issue 166 and taken or left one by one. A proposal: no record is changed until he has taken one. group is whether the place is one of the 31. sure is 'sure' where Skyrim's own content does it, 'try' where a trial in the game comes before it is built. The evidence is docs/research/skyrim/moving-things.md.",
+ "kit": [
+  [
+   "Gate",
+   "A gate, portcullis or stone door that a lever, chain, bar or floor plate opens and shuts. Skyrim has hundreds.",
+   "sure"
+  ],
+  [
+   "Water level",
+   "The water in one closed room rises or falls to a set height. Skyrim's Dragonborn ruins do this. Rivers, lakes and the sea stay as they are.",
+   "sure"
+  ],
+  [
+   "Turning wheel or gear",
+   "A water wheel, sail or gear that turns all the time or starts when something is opened.",
+   "sure"
+  ],
+  [
+   "Turning piece",
+   "A wall, stair, pillar or bridge that turns to a new position and stops. Dragonborn turns whole bridges and towers this way.",
+   "sure"
+  ],
+  [
+   "Bobbing piece",
+   "A boat or raft that rises and falls where it is moored.",
+   "sure"
+  ],
+  [
+   "Lift",
+   "A cage, basket or bell that works like a door. The screen goes dark and the player arrives. This is how Skyrim's Dwemer lifts work.",
+   "sure"
+  ],
+  [
+   "Collapse",
+   "A bridge, wall or floor that breaks once and stays broken.",
+   "sure"
+  ],
+  [
+   "Sliding piece",
+   "A sledge, cart, block or ship that moves from one place to another with things on it.",
+   "try"
+  ]
+ ],
+ "no": [
+  "Standing on a platform or a deck while it carries you. Players of other mods report sliding off. I'd try it in the game before promising it anywhere.",
+  "A houseboat that drifts along with people living on it, because people can't find their way about on a floor that moves. One that rises and falls at its mooring is fine, and so is a boat ride where you sit down.",
+  "Currents that push you along, and puzzles that depend on where a loose object rolls or floats to."
+ ],
+ "rules": [
+  "No main quest, and no way out of a place, ever depends on a moving part.",
+  "Each one can be put back, or leaves the player free to walk out.",
+  "Most places have none. No place has more than one idea of this kind."
+ ],
+ "places": [
+  {
+   "id": "kharaxos",
+   "title": "The pump under the wheels",
+   "does": "The great wheels above stay still, because the people here want them so. Down in the old mine a small Kothringi wheel still sits in its channel. Lift the gate, and water turns it. The flooded gallery drains in two steps, with the bronze pin on its floor.",
+   "gain": "The pin that would save the cracked wheel can be walked to, along with a side room that no diver could open against the water.",
+   "without": "A good swimmer can still dive for the pin with the wheel stopped.",
+   "parts": [
+    "water level",
+    "turning wheel or gear",
+    "gate"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "stormhold",
+   "title": "Who has the river",
+   "does": "In the drowned Ayleid well-room a stone gate stands half open, and the city's missing water pours through it. Shut it, and the room drains. A second fall starts down the inside of the white tower beside the first.",
+   "gain": "It settles the quarrel between the mud quarter and the Dunmer, since neither side was to blame. Everybody sees the answer on the main street.",
+   "without": "The outlaws' ledge can be reached by swimming. The fall in the tower only comes back if the gate is shut.",
+   "parts": [
+    "water level",
+    "gate"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "jarecai",
+   "title": "The shaft cage",
+   "does": "An iron cage hangs in the shaft from the old headframe. Pull the chain, and it goes down past three storeys of galleries and the crown of the Hist to the lowest one. The screen goes dark for the ride.",
+   "gain": "A quick way between the top street and the trial ground, and a use for the mine's headframe.",
+   "without": "Stairs go all the way down.",
+   "parts": [
+    "lift"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "mir-xal",
+   "title": "One more haul",
+   "does": "A sledge sank at the foot of the lake slip with its load tied on. Turn the great wheel at the crest, and the cable drags it up out of the water to the top of the ridge, a little at each turn.",
+   "gain": "The player does the work that the town was built for, and gets what is on the sledge. The ship herself does not move.",
+   "without": "The chest on the sledge can be reached by diving, but its lid only opens once the sledge is out of the water.",
+   "parts": [
+    "sliding piece",
+    "turning wheel or gear"
+   ],
+   "sure": "try",
+   "trial": "a loaded sledge moved up a slope in steps"
+  },
+  {
+   "id": "bell-station",
+   "title": "The small bell",
+   "does": "A second bell, the size of a cart, hangs from a crane at the edge of the rock. Stand in it and pull the cord. The screen goes dark, and it comes to rest beside the drowned towers with air still in it. The player swims out from under its rim.",
+   "gain": "A player who cannot breathe water gets a place to breathe at the bottom. It is also what the bells were made for.",
+   "without": "The rope down through the floor of the great bell stays as it is.",
+   "parts": [
+    "lift"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "blackrose-prison",
+   "title": "The warders' levers",
+   "does": "Each bastion has one lever for all its cell doors. Pulling it opens the shut cells and shuts the open ones. In the drowned cells that lets the dead out or locks them in. In the upper ring it can shut outlaws in their own sleeping cells.",
+   "gain": "It gives a quiet player a way to clear a path without a fight, and a careless one a bad surprise.",
+   "without": "The way behind the giants needs no lever.",
+   "parts": [
+    "gate"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "uluo",
+   "title": "The edge that moves",
+   "does": "Rafts, moored boats and hung fish cages round the edge of the town rise and fall on the water. The reed floor that people walk on lies still.",
+   "gain": "It looks afloat from the first sight of it. Luntoc and Basket Willow would have the same.",
+   "without": "Nothing depends on it.",
+   "parts": [
+    "bobbing piece"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "ayiin",
+   "title": "Nine bars, nine gates",
+   "does": "Each stone bar in the nine chambers turns a bronze gate, and the river inside moves over by one channel. The settling halls fill or empty as it does. Outside, a fall stops on one face of the pyramid and starts on another.",
+   "gain": "The bars already have an order to find. Now each pull shows what it did. The right order leaves the crocodiles on a dry floor and opens the hall of the gates.",
+   "without": "A wrong order floods a hall, and never shuts the player in.",
+   "parts": [
+    "water level",
+    "gate",
+    "turning piece"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "ayleid-ruin-m8-m65",
+   "title": "Emptying the baths",
+   "does": "In the last hall a bronze wheel opens the sluice that silt has blocked. Each turn lets out one hall. The robing hall, the warm hall and the cold hall go down one after another, and their painted floors come into the light.",
+   "gain": "A dive in becomes a walk out, past things that could not be seen under the water.",
+   "without": "Everything there now can still be reached by short dives.",
+   "parts": [
+    "water level",
+    "gate"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "velothi-ruin-28-m82",
+   "title": "What hums behind the door",
+   "does": "The river still turns a wheel in the wall of the vault, and the wheel holds the bolt. That is the hum. Stop it with the bar in the river tower, and the bolt drops. The chain across the river goes slack at the same moment.",
+   "gain": "The mystery of the humming door gets an answer that the player works out, in place of a second key.",
+   "without": "The far side can still be reached by the river tower's stair.",
+   "parts": [
+    "turning wheel or gear",
+    "gate"
+   ],
+   "sure": "sure",
+   "trial": ""
+  },
+  {
+   "id": "bucalos",
+   "title": "Walls that turn",
+   "does": "Levers in the bright half turn whole walls and stairs in that half, in plain sight of the road. The same lever turns the same wall in the dark half below, but the other way.",
+   "gain": "The player can stand outside, watch the maze change and learn it, and then has to do it backwards in the dark. It also explains what went wrong for the robbers on the third route.",
+   "without": "No wall can shut the player in, and every lever can be pulled back.",
+   "parts": [
+    "turning piece",
+    "gate"
+   ],
+   "sure": "try",
+   "trial": "a wall with its stair turning while the player stands on firm floor beside it"
+  },
+  {
+   "id": "kothringi-ruin-m17-m86",
+   "title": "The ship rises",
+   "does": "The dock under the hill has a water gate that the Kothringi never got to use. Shut it, and the spring fills the dock. The red ship rises with the water until her deck is level with a ledge in the rock that nobody could climb to.",
+   "gain": "They were stopped because the river was too low to lift her. She floats at last, and the only way to the upper ledge, with something left on it, is across her deck. She still cannot leave.",
+   "without": "The deck and the sea-chest can be reached by the gangplank before the water rises.",
+   "parts": [
+    "water level",
+    "sliding piece"
+   ],
+   "sure": "try",
+   "trial": "a ship and what is on her rising together with the water, while the player waits on the dockside"
+  },
+  {
+   "id": "mine-m12-m107",
+   "title": "The last ore cart",
+   "does": "A loaded cart stands at the top of a sloping gallery, with a wedge under its wheel. Knock the wedge out, and it runs down the rails and bursts through the boards at the bottom.",
+   "gain": "This mine's design is still the plainest of them all. The cart opens the gallery where the payroll is buried, with one loud moment that brings the outlaws running.",
+   "without": "The payroll gallery has a second way in, through the flooded level.",
+   "parts": [
+    "sliding piece",
+    "collapse"
+   ],
+   "sure": "try",
+   "trial": "a cart run along rails into a wall that breaks"
+  },
+  {
+   "id": "peak-m4-m90",
+   "title": "The way the dead went down",
+   "does": "The Kothringi lowered their dead from the head of the mast. The hook, the basket and the turning post are still there. Stand in the basket and let it run. The screen goes dark until it touches the floor among the cairns.",
+   "gain": "It takes the player down by the road that the dead took, straight past the snakes to the far side of the cavern.",
+   "without": "The mourners' steps go down as they do now.",
+   "parts": [
+    "lift"
+   ],
+   "sure": "sure",
+   "trial": ""
+  }
+ ]
+}

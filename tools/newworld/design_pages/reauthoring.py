@@ -3,9 +3,10 @@ quests need of it and what an approval would change, and the owner's choice, not
 
     ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
 
-It reads newworld/proposals/issue-166/{proposals,place-check}.json, the identity table (newworld/sources/styles/identities.json) and
+It reads newworld/proposals/issue-166/{proposals,place-check,moving}.json, the identity table (newworld/sources/styles/identities.json) and
 the place records as they stand. The owner's answers are in the page's own database, collection `choices`, one document a place:
-{choice: new|old|mix, note, edits: {field: text}}, with `general` (note) and `fixes` (no: {place id: true}, note)."""
+{choice: new|old|mix, note, edits: {field: text}}, with `general` (note), `fixes` (no: {place id: true}, note) and `moving` (pick: {place id: yes|no}) for the moving parts of moving.json,
+which stand apart from the choice of the place itself."""
 import json
 import sys
 from pathlib import Path
@@ -44,7 +45,10 @@ def data():
              for c in json.loads((PROP / "place-check.json").read_text())["places"] if c["verdict"] != "fits"]
     koth = next(p for p in table["peoples"] if p["id"] == "kothringi")
     checked = len(json.loads((PROP / "place-check.json").read_text())["places"])
-    return {"places": out, "fixes": fixes, "koth": koth, "checked": checked}
+    moving = json.loads((PROP / "moving.json").read_text())
+    for m in moving["places"]:
+        m["name"], m["what"] = where[m["id"]]["name"], recs[m["id"]].get("what", "")
+    return {"places": out, "fixes": fixes, "koth": koth, "checked": checked, "moving": moving}
 
 
 def main(argv):

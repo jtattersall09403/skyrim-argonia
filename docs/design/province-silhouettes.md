@@ -106,7 +106,8 @@ Measured from the records of the base game and the mods we have, 2026-12-23 (for
 5. There is always a dry way for a player who cannot breathe water to whatever a main quest needs, or the quest gives a potion.
 6. Fish, crocodiles, leeches and dreugh are the danger in the water. A fight there is never the only way on, and there is a dry
    ledge or a way past. A dive that everyone has to make is at most 10 metres from air to air.
-7. The sea is at one height always, no water rises or drains, and no raft, bell, winch or bridge moves.
+7. The sea, the lakes and the rivers are at one height always. The water of one closed room may rise and drain, and a gate, bridge, wheel
+   or moored boat may move, by the parts and limits of [moving things](../research/skyrim/moving-things.md).
 
 What may be promised of levers, sounds, lights, climbs, gaps, worn things and people behind doors is measured in
 [minor-place-promises](../research/skyrim/minor-place-promises.md), with the words to use.

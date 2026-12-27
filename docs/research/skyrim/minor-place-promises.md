@@ -47,7 +47,7 @@ Also: Sink Or Swim slows you by depth and a full set of heavy armour sinks you t
 |---|---|---|---|
 | Activator that plays a sound | ONLY SO | A held activator with its own activation sound (ACTI VNAM; 49 in Skyrim.esm have a sound, e.g. dunValthumeOrganJar 08EC29) placed by record. Quest row op 58 PlaySound plays once, at the player, not from the thing: not in the proven set | "the thing sounds when touched" only for a thing that has a held sound; a chosen note or tune per thing = new block owed (vanilla: DLC01dunDBChime 008483:Dawnguard) |
 | Things pressed in a set order open a door | ONLY SO | `sequence` block + unlock_door (blocks.md:28, 298-308). Built, UNPROVEN (MN15 is its proof; no shape in proven.json; unlock_door is pg06). Needs a quest record. Strikes make no note of their own | "strike/pull them in the order X told you; a wrong one resets and wakes something out of sight". Levers/bars held: NorPullBar01 098668, GenPullChain01 026858 (Nordic models: swap) |
-| Sluices that raise or drain water | NO (new block owed) | Vanilla: DLC2dunNchardakWaterPlane.psc. Section 4: no water moves | Do not promise water that moves |
+| Sluices that raise or drain water | ONLY SO | Vanilla: DLC2dunNchardakWaterPlane.psc, in one closed room. New block owed, walked once ([moving things](moving-things.md), section 5) | "the hall drains by a man's height when the gate is lifted", inside only; never a lake, river or sea |
 | Drum beaten, the seated dead stand | NO as written (new block owed) | No linked-ref/activate-parent/actor script is written by our place layer; the quest form refuses switching anything on in the same cell as the thing used (tools/questform/rules.py:1108-1117, `away`). Vanilla: masterAmbushScript.psc on an actor in furniture, woken by a linked trigger (ACTI XAPR: 2,792 activator refs carry activate parents) | "something stirs in the far hall" (switch_on out of sight, proven switch_on pg08/pg09), or dead that are already up and waiting; "walk in and they rise around you" uses the arrive trigger (switch_on on arrival is allowed; arrive marker pg20) and they appear, not stand up |
 | Egg's light goes out and a creature appears | ONLY SO | Not on the take itself (same `away` rule). On walking into a zone: arrive (pg20) + switch_on creature (pg08) proven; switching a light off is engine-normal (370 LIGH refs in Skyrim.esm carry an enable parent) but not a proven shape | "as you come near, the glow is gone and something is there". Not "as you lift the egg" |
 | Lights on/off when the player enters | ONLY SO | arrive + switch_on/off of a light; proven switch shapes are activator (off), person and creature (on) only | May write it; it is a new shape to walk once |
@@ -88,9 +88,9 @@ Also: Sink Or Swim slows you by depth and a full set of heavy armour sinks you t
 | Cloth banners and pennants | MSTT 10E15C ArkayBanner01; 0DEE46 CityBannerWhiterun01Inside; 01ECE8 WHoldflag05red (heraldry is Nordic: our texture swap needed) |
 | Circling birds | MSTT 0EF93F FXTG09NocturnalBirds (made for one quest's look; place as tried once) |
 | Hanging sign on a hinge | MSTT 096270 SignWRBanneredMare01 (physics hinge; whether wind alone moves it UNMEASURED) |
-| Moored rowboat bobbing | MSTT 089D2B ShipRowBoatAnim010000 (our section 4 rule: no raft moves) |
+| Moored rowboat bobbing | MSTT 089D2B ShipRowBoatAnim010000 |
 
-**NO**: no swaying-lantern movable static was found in Skyrim.esm; bridges, winches, bells, lifts, gates, rising water and any new animated piece of ours are not held looping pieces (new block or kit animation owed).
+**NO**: no swaying-lantern movable static was found in Skyrim.esm; bridges, winches, bells, lifts, gates, rising water and any new animated piece of ours are not held looping pieces: what each can do and what is owed is in [moving things](moving-things.md).
 - So write: water falls, smoke, fire, a turning wheel or sail, cloth that stirs, glowing things that stand still. Lanterns "hang and glow", not "swing".
 
 ## 7. People

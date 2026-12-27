@@ -37,6 +37,7 @@ svg polygon{fill:var(--ink)}svg .c{fill:var(--cut,var(--soft))}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;border-top:1px solid var(--line);padding:10px 0}
 ul{margin:0;padding-left:20px}li{margin-bottom:4px}
 .fix{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:4px 24px;border-top:1px solid var(--line);padding:12px 0;align-items:start}
+.mv{border-top:1px solid var(--line);padding:16px 0}.mv p{margin:0 0 8px}.mv .hd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px}.mv .hd b{font-size:20px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pl{background:var(--soft);padding:16px 20px;margin-bottom:24px}.pl.mv{border:0}
 .foot{display:none;flex-wrap:wrap;gap:8px;padding-top:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 40px}
 dl{margin:0}dt{font:700 15px var(--sans);margin-top:12px}dd{margin:0}
@@ -45,11 +46,14 @@ dl{margin:0}dt{font:700 15px var(--sans);margin-top:12px}dd{margin:0}
 <div id="home">
 <div class="band" id="top"><div class="in"><h1>31 places, as they are and as they could be</h1>
 <p>Nothing here is in the game or in the quests yet. Open a place to see it now and proposed, side by side. Take the new one, keep the old one, or mix them. You can edit any proposed paragraph where it stands, and leave a note. Everything saves as you go.</p>
+<p>New: <a href="#movh" id="tomv" style="color:var(--hot)">moving parts for 14 places</a>, seven of them among these 31. You take or leave each one separately from the place.</p>
 <p>When you have finished, reply "done" on issue 166. You don't have to do them all at once.</p>
 <p class="s" id="tally"></p></div></div>
 <div class="band"><div class="in"><div id="lists"></div>
 <h2 class="group" id="koth">The Kothringi</h2><p class="idea" id="kidea"></p><p id="kshape"></p><div class="two" id="ktypes"></div>
 <p class="s dim" style="margin-top:16px" id="kours"></p>
+<h2 class="group" id="movh">Things that move</h2><p class="idea" id="mvidea"></p><div id="mvs"></div>
+<div class="two" style="margin-top:22px"><div><h3>The parts they are made from</h3><dl id="mvkit"></dl></div><div><h3>What I would not promise</h3><ul id="mvno"></ul><h3 style="margin-top:18px">Rules for all of them</h3><ul id="mvrules"></ul></div></div>
 <h2 class="group" id="fixh">Small fixes to other places</h2><p id="fixp"></p><div id="fixes"></div>
 <h2 class="group">Anything else</h2><p>On the Kothringi, the table of peoples in the Atlas, the fixes, or the whole thing.</p><textarea id="general" rows="5" aria-label="Notes on anything else"></textarea>
 </div></div></div>
@@ -72,26 +76,34 @@ function tally(){const n=k=>D.places.filter(p=>st[p.id]?.choice===k).length,d=n(
 function home(){$("lists").innerHTML=G.map(([g,h,t])=>`<h2 class="group">${h}</h2>${t?`<p>${t}</p>`:""}<div class="grid">${D.places.filter(p=>p.group===g).map(p=>`<button class="tile" id="t-${p.id}" data-go="${p.id}">${svg(p.shape[1],70,24)}<span><b>${esc(p.name)}</b>${esc(p.what[1])}<br><i id="c-${p.id}"></i></span></button>`).join("")}</div>`).join("");
  const k=D.koth;$("kidea").textContent=k.idea;$("kshape").textContent=k.shape+" "+k.colour_and_light;
  $("ktypes").innerHTML=Object.entries(k.types).map(([a,b])=>`<div><h3>${esc(a)}</h3><p>${esc(b[0].toUpperCase()+b.slice(1))}.</p></div>`).join("");$("kours").textContent="What the lore gives: "+k.lore.map(l=>l[1]).join("; ")+". What is ours: "+k.ours;
+ const M=D.moving,here=M.places.filter(m=>by[m.id]),oth=M.places.filter(m=>!by[m.id]);
+ $("mvidea").textContent="We can make most things move, as long as you are not standing on them while they do.";
+ $("mvs").innerHTML=`<p>Skyrim itself has gates, turning bridges, lifts, water that rises in a room and floors that collapse, so the parts below are ones the game can already do. We have not built any of them yet, so each kind would be proved in the game once before it goes into a place.</p><h3 style="margin-top:20px">In the 31 places</h3>${here.map(m=>mv(m,1)).join("")}<h3 style="margin-top:26px">In other places, which otherwise stay as they are</h3>${oth.map(m=>mv(m,1)).join("")}`;
+ $("mvkit").innerHTML=M.kit.map(k=>`<dt>${esc(k[0])}${k[2]==="try"?" (needs a trial first)":""}</dt><dd>${esc(k[1])}</dd>`).join("");
+ $("mvno").innerHTML=M.no.map(x=>`<li>${esc(x)}</li>`).join("");$("mvrules").innerHTML=M.rules.map(x=>`<li>${esc(x)}</li>`).join("");
  const nm=g=>D.fixes.filter(f=>f.group===g),row=(id,h,t)=>`<div class="fix"><b>${esc(h)}</b><p style="margin:0">${esc(t)}</p><button data-no="${id}" aria-pressed="false">Leave as it is</button></div>`,list=a=>a.map(f=>f.name).join(", ");
  $("fixp").textContent=`I read the other ${D.checked} places against the table of who builds how. None is the wrong kind of building altogether. ${D.fixes.length} need one small change. I'll make them all unless you say no to one.`;
  $("fixes").innerHTML=row("clay",nm("clay").length+" places",`They use red clay, but red clay belongs to the mound country in the east. It becomes the brown mud of their own ground. ${list(nm("clay"))}.`)+row("label",nm("label").length+" places",`Our record puts them down to a people who neither built them nor live there. Only the record changes, and nothing that you would see. ${list(nm("label"))}.`)+nm("one").map(f=>row(f.id,f.name,f.plain)).join("");fresh()}
-function fresh(){tally();const no=st.fixes?.no||{};document.querySelectorAll("[data-no]").forEach(b=>b.setAttribute("aria-pressed",!!no[b.dataset.no]));if(document.activeElement!==$("general"))$("general").value=st.general?.note||""}
+function mv(m,list){return `<div class="mv${list?"":" pl"}"><div class="hd"><b>${esc(m.title)}</b>${list?(by[m.id]?`<button class="ed" style="margin:0" data-go="${m.id}">Open ${esc(m.name)}</button>`:`<span class="dim">${esc(m.name)}${m.what?", "+esc(m.what):""}</span>`):`<span class="dim">A moving part you could add</span>`}</div><p>${esc(m.does)}</p><p>${esc(m.gain)}</p><p class="dim">${esc(m.without)}${m.sure==="try"?` This one needs a trial in the game first: ${esc(m.trial)}.`:""}</p><div class="acts"><button data-mv="${m.id}" data-v="yes" aria-pressed="false">Add it</button><button data-mv="${m.id}" data-v="no" aria-pressed="false">Leave it out</button></div></div>`}
+function picks(){const k=st.moving?.pick||{};document.querySelectorAll("[data-mv]").forEach(b=>b.setAttribute("aria-pressed",k[b.dataset.mv]===b.dataset.v))}
+function fresh(){tally();picks();const no=st.fixes?.no||{};document.querySelectorAll("[data-no]").forEach(b=>b.setAttribute("aria-pressed",!!no[b.dataset.no]));if(document.activeElement!==$("general"))$("general").value=st.general?.note||""}
 function show(id){cur=id;const p=by[id],i=D.places.indexOf(p),n=D.places[(i+1)%D.places.length],b=D.places[(i+D.places.length-1)%D.places.length],W=Math.max(p.shape[0].w,p.shape[1].w),Hh=Math.max(p.shape[0].h,p.shape[1].h),s=st[id]||{};
  $("place").innerHTML=`<div class="bar"><div class="in"><button id="all">All places</button>${Object.entries({new:"Take new",old:"Keep old",mix:"Mix them"}).map(([k,t])=>`<button data-ch="${k}" aria-pressed="${s.choice===k}">${t}</button>`).join("")}<span class="s dim" id="say" role="status"></span><span class="sp"></span><button data-go="${b.id}" aria-label="Previous place, ${esc(b.name)}">Previous</button><button data-go="${n.id}">Next: ${esc(n.name)}</button></div></div>
  <div class="band hero"><div class="in"><h2>${esc(p.name)}</h2><p class="s">${esc(p.region)}. ${esc(p.who)}.</p><p class="idea">${esc(p.idea[0])} ${esc(p.idea[1])}</p><p>${esc(p.do)}</p>
  <div class="pair"><div>${svg(p.shape[0],W,Hh)}<div class="lab">Now${p.what[0]?": "+esc(p.what[0]):""}</div></div><div>${svg(p.shape[1],W,Hh)}<div class="lab">Proposed: ${esc(p.what[1])}</div></div></div></div></div>
- <div class="band"><div class="in"><h3>Your note</h3><textarea id="note" rows="3" placeholder="What to change, what to keep from the old one">${esc(s.note)}</textarea><div style="height:22px"></div>
+ <div class="band"><div class="in">${D.moving.places.filter(m=>m.id===id).map(m=>mv(m,0)).join("")}<h3>Your note</h3><textarea id="note" rows="3" placeholder="What to change, what to keep from the old one">${esc(s.note)}</textarea><div style="height:22px"></div>
  ${Object.keys(H).map(f=>`<div class="row"><h3>${H[f]}</h3><div class="pair"><div class="old"><span class="t">Now</span><p>${esc(p.old[f]||"Nothing written.")}</p></div><div id="n-${f}"></div></div></div>`).join("")}
  ${p.gives.length?`<div class="row"><h3>What you find there</h3>${p.gives.map(g=>`<div class="pair" style="margin-bottom:10px"><div class="old"><span class="t">Now</span><p>${esc(g[0])}</p></div><div><span class="t">Proposed</span><p>${esc(g[1])}</p></div></div>`).join("")}<p class="s dim">The other ${p.stay} things stay as they are.</p></div>`:`<div class="row"><h3>What you find there</h3><p>All ${p.stay} traders, services, fights and finds stay as they are.</p></div>`}
  ${p.needs.length?`<div class="row"><h3>What the quests need, and where it is now</h3>${p.needs.map(q=>`<div class="need"><div class="old">${esc(q[0])}</div><div>${esc(q[1])}</div></div>`).join("")}</div>`:""}
  <div class="row two"><div><h3>The ground</h3><p>${esc(p.ground)}</p></div><div><h3>Rooms</h3><p>${esc(p.rooms)}</p></div><div><h3>Pieces to make</h3><ul>${p.pieces.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>What else would change if you take it</h3><ul>${p.down.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
  <p class="s dim">Lore: ${esc(p.idea[2])}</p><div class="foot"><button data-go="${b.id}">Previous</button><button data-go="${n.id}">Next: ${esc(n.name)}</button></div></div></div>`;
- for(const f in H)para(p,f);document.body.className="one";scrollTo(0,0)}
+ for(const f in H)para(p,f);picks();document.body.className="one";scrollTo(0,0)}
 function para(p,f){const e=$("n-"+f),t=st[p.id]?.edits?.[f];e.innerHTML=`<span class="t">Proposed</span><p>${esc(t??p.new[f])}</p><button class="ed" data-ed="${f}">Edit</button>${t!=null?` <button class="ed" data-un="${f}">Undo my edit</button>`:""}`}
 function route(){const id=location.hash.slice(1);if(by[id])show(id);else{const was=cur;cur=null;document.body.className="";$("place").innerHTML="";fresh();if(was)$("t-"+was)?.scrollIntoView({block:"center"})}}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+document.addEventListener("click",e=>{if(e.target.id==="tomv"){e.preventDefault();$("movh").scrollIntoView();return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.go)location.hash=d.go;else if(b.id==="all")location.hash="places";
  else if(d.ch){const v=st[cur]?.choice===d.ch?null:d.ch;put(cur,{choice:v});document.querySelectorAll("[data-ch]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ch===v))}
+ else if(d.mv){const k={...(st.moving?.pick||{})};k[d.mv]===d.v?delete k[d.mv]:k[d.mv]=d.v;put("moving",{pick:k});picks()}
  else if(d.no){const no={...(st.fixes?.no||{})};no[d.no]?delete no[d.no]:no[d.no]=true;put("fixes",{no});fresh()}
  else if(d.ed){const h=$("n-"+d.ed),t=st[cur]?.edits?.[d.ed]??by[cur].new[d.ed];h.innerHTML=`<span class="t">Proposed</span><textarea id="e-${d.ed}" rows="${Math.max(5,Math.ceil(t.length/48))}" data-f="${d.ed}" aria-label="Edit: ${H[d.ed]}"></textarea><button class="ed" data-ok="${d.ed}">Done</button>`;const x=$("e-"+d.ed);x.value=t;x.focus()}
  else if(d.ok)para(by[cur],d.ok);else if(d.un){const ed={...st[cur].edits};delete ed[d.un];put(cur,{edits:ed});para(by[cur],d.un)}});

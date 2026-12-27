@@ -117,7 +117,7 @@
     "afloat",
     "woven-reed"
    ],
-   "never": "Anything that drifts or swings while the player is there: it is moored and lies still. Stone.",
+   "never": "A floor that moves under people, or a home that drifts. Stone.",
    "lore": [
     [
      "story/lore/topics/material-culture.md",
@@ -129,7 +129,7 @@
     ]
    ],
    "ours": "Ground made of cut reed. The model is the reed islands of Lake Titicaca.",
-   "comment": "Taken, but nothing drifts or is rearranged in play: the game has nothing that floats about with people on it.",
+   "comment": "Taken, but no home drifts or is rearranged in play, because people cannot walk about on a floor that moves. The boats and rafts at the edge may bob.",
    "places": [
     "uluo",
     "xi-inou",

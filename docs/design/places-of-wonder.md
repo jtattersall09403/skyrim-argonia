@@ -183,13 +183,15 @@ see. One trouble is enough. What the main quest needs of the place is part of it
 
 ### 10. Everything promised can be built
 
-The design is ambitious in form and promises only what stands still and what the game has already:
+The design is ambitious in form and promises only what the game can do:
 
 - A kit builds it, or it is a held thing. Shells, skeletons, statues, hulls and grown wood at any size the lore records are good work
   for a kit. A creature that acts is one of [those we hold](../research/skyrim/minor-place-promises.md), at its own size.
 - No person or creature is resized, and no person is larger than the races are. A behemoth or a miregaunt stands only where one is held.
-- Nothing of a place moves: no raft drifts, no water rises or drains, no bell swings and no bridge turns. A waterfall, fire, smoke,
-  cloth and a waterwheel move, because the game has them.
+- A moving part is written sparingly, where it makes a place or its puzzle better, above all in a delve (owner, #131, 2026-12-27). It is
+  one of the parts of [moving things](../research/skyrim/moving-things.md): a gate, a wheel, a turning piece, the water of one closed room,
+  a lift that works as a door, a collapse, a moored boat that bobs. Nobody stands on a thing while it carries them, no home drifts,
+  no sea, lake or river changes its height, and no way out and no main quest depends on one.
 - Water does what "Living with the water" below says that it can. A dive that everybody has to make is at most ten metres from air to
   air. Nobody crawls: a way through is at least 1.8 metres high.
 - What a quest or a spell does is one of the [blocks](blocks.md). There are no companions.
@@ -212,7 +214,7 @@ inside the place.
 | **In the canopy** | 6 | Houses hung from or built on living trees, on more than one level, joined by bridges, with nothing on the ground but the way up. Murkmire's platforms "sometimes extend high into the air" and climb from the ground (`topics/material-culture.md`); mangroves stand like spiders on their legs (`topics/fauna-hazards.md`) | trunks and crowns, decks, hung round rooms, rope bridges that stand still, a walked stair or ramp up | open water or swamp below; a clear way in |
 | **Living root** | 7 | Rooms between and under great roots, walls trained and pared. Bright-Throat growers pare roots into shapes (`topics/material-culture.md`) | root arches, woven walls, root tunnels | swamp or a bank |
 | **Half in the water** | 6 | See "Living with the water": each of the six is a different kind | see there | the water's edge, or the sea or lake floor |
-| **Afloat** | 4 | Rafts, boats and beds of reed moored together. Hixinoag drifts on the caravan route (`regions/secondary-settlements.md`). Real one: the reed islands of Lake Titicaca | rafts, reed ground, moored boats, all lying still | still water |
+| **Afloat** | 4 | Rafts, boats and beds of reed moored together. Hixinoag drifts on the caravan route (`regions/secondary-settlements.md`). Real one: the reed islands of Lake Titicaca | rafts, reed ground, moored boats that may bob, a floor that lies still | still water |
 | **Shaped earth** | 10 | Connected clay: domes, stairs, walls, kilns, tunnels. Shadowfen's mud huts (`topics/material-culture.md`) | clay masses with rooms in them | a bank or a mound |
 | **Woven reed** | 9 | One very large light thing of reed over bent poles. Murkmire weaves its houses (`topics/material-culture.md`) | hoops, thatch, screens | any low ground |
 | **On, in or under a xanmeer** | 6 | A pyramid lived in, buried, cut open, stormed, flooded or upside down (`topics/material-culture.md`) | stepped stone, halls, reed houses upon it | a mound, or ground to bury it in |
