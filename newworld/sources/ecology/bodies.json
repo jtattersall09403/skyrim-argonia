@@ -1,0 +1,352 @@
+{
+ "skyrim": {
+  "EncWolf": 2.7,
+  "EncMudcrabMedium": 1.2,
+  "EncMudcrabLarge": 1.9,
+  "EncSkeever": 2.1,
+  "EncBear": 2.8,
+  "EncSabreCat": 3.1,
+  "EncFrostbiteSpider": 1.8,
+  "EncFrostbiteSpiderGiant": 4.6,
+  "EncTroll": 3.6,
+  "EncGiant01": 3.8,
+  "EncMammothWild": 8.3,
+  "EncHorker": 4.5,
+  "EncChaurus": 2.2,
+  "EncSlaughterfish": 1.2,
+  "EncDragon01Fire": 23.9
+ },
+ "kinds": {
+  "alit": {
+   "King of the Murkmire.esp:ALPAAlit01": 2.1
+  },
+  "ancient-lamia-queen": {
+   "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_005": 2.3
+  },
+  "anglerfish": {
+   "FA06Anglerfish.esp:FA06AnglerfishBase": 3.3
+  },
+  "bog-blight": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlight": 2.1,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBogBlightF": 2.9
+  },
+  "bog-dog": {
+   "mihailnixcreatures.esp:mihailnixhound_NPC": 1.5
+  },
+  "burglar-crab": {
+   "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot": 1.9
+  },
+  "crocodile": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCrocodile": 4.7,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCrocodileSalt": 7.0,
+   "King of the Murkmire.esp:EncCrocodileBlackMarsh01": 4.7,
+   "King of the Murkmire.esp:EncCrocodileBlackMarsh02": 7.8
+  },
+  "death-hopper": {
+   "King of the Murkmire.esp:FrogBrown01": 0.5
+  },
+  "dragon-frog": {
+   "King of the Murkmire.esp:FrogBlue01": 0.5,
+   "King of the Murkmire.esp:FrogRed01": 0.5
+  },
+  "dreugh": {
+   "mihaildreughbundle.esp:mihaillanddreugh_NPC_orange": 3.0,
+   "mihaildreughbundle.esp:mihaillanddreugh_NPC_red": 2.8,
+   "mihaildreughbundle.esp:mihaillanddreugh_NPC_green": 3.5
+  },
+  "elder-haj-mota": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale": 8.3
+  },
+  "fellrunner": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMGallimimus": 2.6
+  },
+  "giant-centipede": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMCentipede": 0.3,
+   "King of the Murkmire.esp:GiantCentipede01": 11.9,
+   "King of the Murkmire.esp:GiantCentipede02": 10.1,
+   "King of the Murkmire.esp:GiantCentipede03": 14.9
+  },
+  "giant-leech": {
+   "BirbWalker21_Leeches.esp:BW21_EncLeechMedium0": 2.7,
+   "BirbWalker21_Leeches.esp:BW21_EncLeechLarge0": 3.6,
+   "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0": 4.8
+  },
+  "giant-mosquito": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMosquito": 3.8
+  },
+  "giant-snail": {
+   "King of the Murkmire.esp:ArgoniaEncSnailBase": 2.8,
+   "King of the Murkmire.esp:ArgoniaEncLargeSnailBase": 4.5,
+   "King of the Murkmire.esp:ArgoniaEncGiantSnailBase": 6.9
+  },
+  "giant-snake": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent": 39.8
+  },
+  "giant-spider": {
+   "Black Marsh.esm:0Forestspidergiant": 10.5,
+   "Black Marsh.esm:0Forestspider": 5.4
+  },
+  "giant-spider-crab": {
+   "Spider Crabs.esp:EncSpiderCrab": 8.7,
+   "Spider Crabs.esp:EncKingSpiderCrab": 13.9
+  },
+  "giant-squid": {
+   "Here There Be Monsters.esp:HTBMKraken2": 23.3,
+   "Here There Be Monsters.esp:HTBMKraken2NOEYE": 23.3
+  },
+  "goliath-grouper": {
+   "GoliathGrouper.esp:EncGoliathGrouper": 3.2,
+   "GoliathGrouper.esp:EncGoliathGrouperBlue": 3.2,
+   "GoliathGrouper.esp:EncGoliathGrouperGreen": 3.2,
+   "GoliathGrouper.esp:EncGoliathGrouperRed": 3.2,
+   "GoliathGrouper.esp:EncGoliathGrouperYellow": 3.2
+  },
+  "great-sea-turtle": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale": 8.3
+  },
+  "great-whale": {
+   "Blue Whales.esp:EncBlueWhale": 12.4
+  },
+  "guar": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBantamGuar": 0.8,
+   "King of the Murkmire.esp:ALPAGwarWild01": 2.5
+  },
+  "hackwing": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing": 4.7,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHackwing2": 9.5
+  },
+  "haj-mota": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale": 8.3,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale": 5.9
+  },
+  "hist-frog": {
+   "King of the Murkmire.esp:FrogBrown01": 0.5,
+   "King of the Murkmire.esp:FrogGreen01": 0.5
+  },
+  "hummingbird": {
+   "mihailhummingbird.esp:mihailhummingbird": 2.3
+  },
+  "kagouti": {
+   "mihailkagouti.esp:mihailkagouti": 2.1,
+   "mihailkagouti.esp:mihailkagoutiBIG": 2.2
+  },
+  "kaj-thux": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSerpent": 39.8
+  },
+  "king-crab": {
+   "Skyrim.esm:EncMudcrabGiant": 2.5,
+   "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabGiantAggressive": 2.7,
+   "Here There Be Monsters.esp:HTBMKARKINOSSPAWN": 3.7
+  },
+  "kotu-gava": {
+   "King of the Murkmire.esp:KotuGava01": 1.4,
+   "King of the Murkmire.esp:KotuGava02": 1.4,
+   "King of the Murkmire.esp:KotuGava01Large": 4.0,
+   "King of the Murkmire.esp:KotuGava02Large": 4.0
+  },
+  "lamia": {
+   "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template": 1.9,
+   "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template02": 1.9,
+   "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template03": 1.9,
+   "LamiaEnemies.esp:zzzM150LE_Lamia_Actor_Template04": 1.9
+  },
+  "lizard-steed-wild": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbillBaby": 2.5,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbill": 6.6
+  },
+  "lurker-shark": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudShark": 1.5,
+   "Here There Be Monsters.esp:HTBMSharkCarcharodon2": 18.0
+  },
+  "marsh-bird": {
+   "Tropical Skyrim -- Birds.esp:01BOSActorKingfisher": 0.2,
+   "Tropical Skyrim -- Birds.esp:01BOSActorMagpie": 0.5,
+   "Tropical Skyrim -- Birds.esp:01BOSActorPigeonWood": 0.5,
+   "Tropical Skyrim -- Birds.esp:01BOSActorStarling": 0.4,
+   "Tropical Skyrim -- Birds.esp:01BOSActorStarlingSpotted": 0.4,
+   "Tropical Skyrim -- Birds.esp:01BOSActorWillowTit": 0.2
+  },
+  "marsh-deer": {
+   "Skyrim.esm:EncDeer": 2.4
+  },
+  "marsh-giant": {
+   "Dawnguard.esm:DLC1EncSprigganEarthMother": 2.9
+  },
+  "marsh-rat": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat": 1.1
+  },
+  "marsh-turtle": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale": 8.3,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung": 2.4,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale": 5.9
+  },
+  "medusa": {
+   "Medusas ENG.esp:EncGorgon": 2.7,
+   "Medusas ENG.esp:EncMedusa": 3.2
+  },
+  "megalania": {
+   "BirbWalker21_Megalania.esp:BW21_EncMegalania": 8.2
+  },
+  "megalodon": {
+   "Megalodon.esp:EncMegalodonbase": 7.4
+  },
+  "meganeura": {
+   "King of the Murkmire.esp:BW21_EncMeganeuraRavenous": 1.4
+  },
+  "miregaunt": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMireGaunt": 2.3,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMHistGaunt": 4.6
+  },
+  "moon-adder": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1": 1.6,
+   "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER": 2.4
+  },
+  "mountain-goat": {
+   "Skyrim.esm:EncGoatWild": 1.5
+  },
+  "mudcrab": {
+   "Skyrim.esm:EncMudcrabMedium": 1.2,
+   "Skyrim.esm:EncMudcrabLarge": 1.9
+  },
+  "mudrunner": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner": 1.9
+  },
+  "netch": {
+   "Dragonborn.esm:DLC2EncNetchCalf": 2.0,
+   "Dragonborn.esm:DLC2EncNetchBull": 5.1,
+   "Dragonborn.esm:DLC2EncNetchBetty": 5.7
+  },
+  "reef-slaughterfish": {
+   "Skyrim.esm:EncSlaughterfish": 1.2
+  },
+  "restless-dead": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonNaga1": 2.0,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonNaga3": 2.0,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan1": 2.0,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSkeletonXan3": 2.0,
+   "King of the Murkmire.esp:EncArgonianSkeletonMelee1H": 2.0,
+   "King of the Murkmire.esp:EncArgonianSkeletonMelee2H": 2.0
+  },
+  "ripper-eel": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMRipperEel": 1.8
+  },
+  "river-naga-beast": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBehemothNaga": 2.5
+  },
+  "river-otter": {
+   "Otters.esp:EncOtter": 1.4,
+   "Otters.esp:EncOtter2": 1.4,
+   "Otters.esp:EncOtter3": 1.4,
+   "Otters.esp:EncOtter4": 1.4
+  },
+  "rootworm": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMRootworm2": 8.9
+  },
+  "sabretooth-salmon": {
+   "Sabertooth Salmon.esp:EncSabertoothSalmonBase": 3.6,
+   "Sabertooth Salmon.esp:EncSabertoothSalmonBase2": 3.6,
+   "Sabertooth Salmon.esp:EncSabertoothSalmonBase3": 3.6
+  },
+  "sea-drake": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSeaDrake": 5.6
+  },
+  "sea-otter": {
+   "Otters.esp:EncOtter": 1.4,
+   "Otters.esp:EncOtter2": 1.4,
+   "Otters.esp:EncOtter3": 1.4,
+   "Otters.esp:EncOtter4": 1.4
+  },
+  "sea-turtle": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleFemale": 5.9,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale": 8.3
+  },
+  "shark": {
+   "Here There Be Monsters.esp:HTBMSharkEnc": 5.1,
+   "Here There Be Monsters.esp:HTBMSharkEncPhorcys": 5.1,
+   "Here There Be Monsters.esp:HTBMSharkLargeEnc": 7.7,
+   "Here There Be Monsters.esp:HTBMSharkLargeEncPhorcys": 7.7,
+   "Here There Be Monsters.esp:HTBMSharkCarcharodon1": 18.0
+  },
+  "shroom-beetle": {
+   "Shroom Beetles.esp:EncShroomBeetleRed": 0.9,
+   "Shroom Beetles.esp:EncShroomBeetleYellow": 0.9,
+   "Shroom Beetles.esp:EncShroomBeetleBlue": 0.9
+  },
+  "slaughterfish": {
+   "Skyrim.esm:EncSlaughterfish": 1.2
+  },
+  "spike-ox": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrikeBaby": 3.3,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrike": 7.3
+  },
+  "spiny-behemoth": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBehemoth": 2.5,
+   "King of the Murkmire.esp:ArgonianBehemoth01": 6.2
+  },
+  "spitting-lizard": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMLizard": 1.5,
+   "Black Marsh.esm:bluelizard": 2.5,
+   "Black Marsh.esm:HornedLizard": 1.7
+  },
+  "stalker-cat": {
+   "Black Marsh.esm:Leopard": 2.4,
+   "Black Marsh.esm:Panther": 2.5,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguar": 2.7,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMJaguarBlack": 2.5
+  },
+  "stinging-jelly": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf": 0.8
+  },
+  "storm-wamasu": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMWamasuAlpha": 7.0
+  },
+  "swamp-jelly": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyCalf": 0.8,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyBull": 2.8,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampJellyBetty": 2.3
+  },
+  "swamp-leech": {
+   "BirbWalker21_Leeches.esp:BW21_EncLeechSmall0": 1.8,
+   "BirbWalker21_Leeches.esp:BW21_EncLeechSmall1": 1.8,
+   "BirbWalker21_Leeches.esp:BW21_EncLeechSmall2": 1.8,
+   "BirbWalker21_Leeches.esp:BW21_EncLeechSmall3": 1.8
+  },
+  "swamp-leviathan": {
+   "Here There Be Monsters.esp:HTBMLEVIATHANSPAWN": 1.2,
+   "King of the Murkmire.esp:SwampLeviathan": 20.1
+  },
+  "treant-grove-guardian": {
+   "Skyrim.esm:EncSprigganMatron": 2.9
+  },
+  "tree-viper": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake1": 1.6,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake2": 1.8,
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSnake3": 2.4,
+   "Here There Be Monsters - Curse of Cipactli.esp:mihailsnakeVIPER": 2.4
+  },
+  "tuna": {
+   "Tuna.esp:BW21EncBluefinTunaBasee": 2.8,
+   "Tuna.esp:BW21EncPacificBluefinTunaBase": 2.8,
+   "Tuna.esp:BW21EncYellowfinTunaBase": 2.2
+  },
+  "voriplasm": {
+   "King of the Murkmire.esp:Voriplasm04": 0.9,
+   "Here There Be Monsters - Curse of Cipactli.esp:mihailvoriplasmNPC": 1.4,
+   "King of the Murkmire.esp:Voriplasm03": 1.1,
+   "King of the Murkmire.esp:Voriplasm02": 1.2,
+   "King of the Murkmire.esp:Voriplasm01": 1.4
+  },
+  "wamasu": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMWamasu": 6.1,
+   "King of the Murkmire.esp:Wamasu01": 10.5
+  },
+  "wild-boar": {
+   "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBrushBoar": 1.5,
+   "Dragonborn.esm:DLC2EncBoar01": 2.9,
+   "Dragonborn.esm:DLC2EncBoarWild": 2.9
+  },
+  "wisp": {
+   "Skyrim.esm:EncWisp": 0.1
+  }
+ }
+}

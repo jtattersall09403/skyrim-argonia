@@ -251,25 +251,52 @@ def test_the_window_merge_keeps_every_line_outside_and_the_bases_order():
     assert m == [ln("out1", [50, 0]), ln("in1", [0, 0], "new"), ln("out2", [60, 0])]
 
 
-def test_new_remove_rows_are_checked_over_the_standing_output(tmp_path, monkeypatch):
-    """`lane --removes` lays nothing: only new remove rows just before the foes rows, and only their creatures go."""
+def test_new_rows_of_single_things_are_laid_over_what_stands(tmp_path, monkeypatch):
+    """`lane --over`, and an edit, share nothing out: new remove rows just before the foes rows and new swap rows after the
+    last, and only the creatures they speak of change; a row that takes nothing stops it."""
     from tools.newworld.ecology import patch as EP
+    monkeypatch.setattr(EP, "_bonus", lambda src, a: 0)
     swap = {"op": "swap", "from": "A.esm:x", "to": "A.esm:y", "why": "w", "by": "b"}
     foes = {"op": "foes", "why": "w", "by": "b"}
     gone = {"op": "remove", "base": "A.esm:Frog", "cells": [[1, 2]], "why": "w", "by": "b"}
+    dog = {"op": "swap", "from": "A.esm:Serpent", "to": "A.esm:Dog", "kind": "dog", "cells": [[1, 2]], "why": "w", "by": "b"}
     was = [swap, foes]
-    monkeypatch.setattr(EP, "rows", lambda path=None: [swap, gone, foes])
-    new = EP.removes_over(was)
-    assert new == [gone]
-    lines = [json.dumps({"id": i, "actor": a, "cell": c}) for i, a, c in
-             (("1", "A.esm:Frog@D0", [1, 2]), ("2", "A.esm:Frog@D0", [1, 3]), ("3", "A.esm:Deer@D0", [1, 2]))]
+    monkeypatch.setattr(EP, "rows", lambda path=None: [swap, gone, foes, dog])
+    new = EP.rows_over(was)
+    assert new == [gone, dog]
+    actor = lambda n, k, lv, size: {"name": n, "src": n.split("@")[0], "kind": k, "band": n.split("@")[1], "level": lv, "size": size,
+                                    "hostile": k != "frog", "edid_suffix": "s", "damage_bonus": 0, "stood": 1}
+    (tmp_path / "actors.json").write_text(json.dumps({"actors": [
+        actor("A.esm:Frog@D1", "frog", 1, "small"), actor("A.esm:Serpent@D1", "snake", 9, "giant"), actor("A.esm:Dog@D1", "dog", 1, "small")]}))
+    lines = [json.dumps({"id": i, "actor": a, "cell": c, "fid": i, "kind": k, "size": z}, sort_keys=True) for i, a, c, k, z in
+             (("1", "A.esm:Frog@D1", [1, 2], "frog", "small"), ("2", "A.esm:Frog@D1", [1, 3], "frog", "small"),
+              ("3", "A.esm:Serpent@D1", [1, 2], "snake", "giant"), ("4", "A.esm:Serpent@D1", [1, 3], "snake", "giant"))]
     (tmp_path / "cy+002.jsonl").write_text("\n".join(lines) + "\n")
-    assert EP.lay_removes(tmp_path, new, lambda *a: None) == 1
-    assert (tmp_path / "cy+002.jsonl").read_text().splitlines() == lines[1:]
-    for bad in ([gone, swap, foes], [swap, foes, gone], [swap, dict(gone, op="replace"), foes], [swap, foes]):
+    assert EP.lay_over(tmp_path, new, lambda *a: None) == {"rows": 2, "swapped": 1, "removed": 1}
+    got = (tmp_path / "cy+002.jsonl").read_text().splitlines()
+    assert [got[0], got[2]] == [lines[1], lines[3]]
+    assert json.loads(got[1]) == dict(json.loads(lines[2]), actor="A.esm:Dog@D1", kind="dog", size="small")
+    with pytest.raises(SystemExit, match="takes nothing"):
+        EP.lay_over(tmp_path, new, lambda *a: None)
+    for bad in ([gone, swap, foes], [swap, foes, gone], [swap, dog, foes], [swap, dict(gone, op="replace"), foes], [swap, foes]):
         monkeypatch.setattr(EP, "rows", lambda path=None, bad=bad: bad)
         with pytest.raises(SystemExit):
-            EP.removes_over(was)
+            EP.rows_over(was)
+
+
+def test_an_edit_of_single_things_lays_no_cell_again(tmp_path, monkeypatch):
+    from tools.newworld import built, edited
+    from tools.newworld.ecology import patch as EP
+    monkeypatch.setattr(EP, "PLUGIN", tmp_path / "plugin")
+    (tmp_path / built.LAID_CREATURES).parent.mkdir(parents=True)
+    old = {"op": "foes", "why": "w", "by": "b"}
+    new = {"op": "swap", "from": "A:x", "to": "A:y", "why": "w", "by": "b"}
+    (tmp_path / built.LAID_CREATURES).write_text(json.dumps(old) + "\n")
+    monkeypatch.setattr(edited, "cells", lambda ring=0: None)
+    assert EP.over_standing([old, new]) is None
+    monkeypatch.setattr(edited, "cells", lambda ring=0: frozenset({(0, 0)}))
+    assert EP.over_standing([old, new]) == [new]
+    assert EP.over_standing([old, new, dict(old, mode="spacing")]) is None
 
 
 def test_a_remove_row_takes_a_critter_spawner_with_its_landing_markers_and_an_idle_row_is_named(tmp_path, monkeypatch):

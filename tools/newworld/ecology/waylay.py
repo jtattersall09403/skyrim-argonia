@@ -136,7 +136,10 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, mode: str 
             kind = "npc:" + re.sub(r"[^a-z]+", "-", g.get("race", "people").lower()).strip("-")
             size = "npc"
         else:
-            rec = P.pick_record([x for x in bind["kinds"][r["kind"]]["records"] if reach_m(x)], band, rng)
+            recs = P.fitting([x for x in bind["kinds"][r["kind"]]["records"] if reach_m(x)], band)
+            if not recs:
+                return 0
+            rec = P.pick_record(recs, band, rng)
             reach = reach_m(rec) or 0
             lo, hi = r["group"]
             n = int(lo + round((hi - lo) * rng.beta(2, 2)))

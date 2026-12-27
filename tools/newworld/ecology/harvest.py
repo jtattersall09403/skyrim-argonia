@@ -396,11 +396,11 @@ def check(out: Path) -> int:
                 faults.append(f"kind {kname}: {r} is not in harvest_bases.json")
             if r.startswith("new:") and r[4:] not in {x["edid"] for x in data["new_records"]}:
                 faults.append(f"kind {kname}: {r} has no new record")
-    doc = {"build_id": res["build_id"], "refs": n, "faults": faults[:500], "fault_count": len(faults), "regions": per}
+    doc = {"build_id": res["build_id"], "refs": n, "faults": faults[:3000], "fault_count": len(faults), "regions": per}
     (d / "check.json").write_text(json.dumps(doc, indent=1, sort_keys=True))
     print(f"harvest check: {n} references, {len(faults)} faults")
-    for x in faults[:20]:
-        print("  " + x)
+    for x in faults[:300]:      # each on a line of its own, so an edit is told the faults that stood before it (edit.py, stood)
+        print("  FAIL " + x)
     return 1 if faults else 0
 
 

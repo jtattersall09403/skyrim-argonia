@@ -207,10 +207,11 @@ class Edit:
         return lambda o: self.area.holds("{},{}".format(*o["cell"])) and (hit(o) or o["id"].split("/landing/")[0] in spawners)
 
     def stood(self, argv: tuple, tail: list[str]) -> str | None:
-        """Where every fault a red check names stood before this edit, a line saying so: an edit answers for its own."""
+        """Where every fault a red check names stood before this edit, a line saying so: an edit answers for its own. A check that
+        names just as many as it ever prints may have more: there its totals have to be the same."""
         known = json.loads((self.dir / "faults.json").read_text()) if (self.dir / "faults.json").exists() else {}
         held, now = known.get(json.dumps(list(argv))) or {"faults": [], "totals": []}, built.fault_lines(tail)
-        same = set(now) <= set(held["faults"]) and (len(now) < 20 or built.totals(tail) == held["totals"])
+        same = set(now) <= set(held["faults"]) and (len(now) not in (20, 300) or built.totals(tail) == held["totals"])
         return f"{len(now)} faults named, all of them there before this edit" if now and same else None
 
     def undo(self) -> None:

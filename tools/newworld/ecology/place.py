@@ -54,7 +54,7 @@ import numpy as np
 
 from tools.newworld import frame as _frame
 
-from tools.newworld.ecology import toughness
+from tools.newworld.ecology import bodies, toughness
 from tools.newworld.world import relief_read as RR
 
 REPO = Path(__file__).resolve().parents[3]
@@ -477,6 +477,11 @@ def pick_record(recs: list, band: str, rng) -> str:
     return recs[i]
 
 
+def fitting(recs: list, band: str) -> list:
+    """The records whose body the band may meet as a foe (bodies.py): Skyrim's own foes of such ground are the measure."""
+    return [r for r in recs if bodies.fits(r, band)]
+
+
 def fid_of(identity: str, given: set) -> int:
     span = ECO_LAST - ECO_FIRST + 1
     i = int.from_bytes(hashlib.sha256(identity.encode()).digest()[:8], "big") % span
@@ -710,6 +715,8 @@ def build(out: Path) -> dict:
                         if (r["hostility"] == "hostile") != hostile:
                             continue
                         w = SIZE_WEIGHT[band][r["size_class"]] * (2 if r.get("signature") else 1)
+                        if hostile and not fitting(bind["kinds"].get(r["kind"], {}).get("records", []), band):
+                            continue
                         if w > 0 and cv.mask(r).any():
                             cand.append(r)
                             wts.append(w)
@@ -718,8 +725,9 @@ def build(out: Path) -> dict:
                     r = cand[int(rng.choice(len(cand), p=np.array(wts) / sum(wts)))]
                     lo, hi = r["group"]
                     n = min(int(lo + round((hi - lo) * rng.beta(1 + BANDS.index(band) / 2, 2))), target - drawn)
+                    recs = bind["kinds"][r["kind"]]["records"]
                     got = spot(cv, r, n, band, hostile, rng, cx, cy, kind=r["kind"], size=r["size_class"],
-                               rec=pick_record(bind["kinds"][r["kind"]]["records"], band, rng))
+                               rec=pick_record(fitting(recs, band) if hostile else recs, band, rng))
                     placed += got
                     drawn += max(1, len(got))
                 if home:
@@ -897,11 +905,13 @@ def promise_kind(kind: str, sx: float, sy: float, reach: float, g: dict, cells: 
         if not row or per_cell[(cx, cy)] >= CAP[band] or not SIZE_WEIGHT[band][row["size_class"]]:
             continue   # a promise never puts a size class where its band holds none (no giant below D3)
         hostile = row["hostility"] == "hostile"
-        if hostile and band == "D0":
+        recs = bind["kinds"][kind]["records"]
+        recs = fitting(recs, band) if hostile else recs
+        if hostile and band == "D0" or not recs:
             continue
         n = row["group"][0]
         got = spot(cv, row, n, band, hostile, rng, cx, cy, kind=kind, size=row["size_class"], allow=near,
-                   rec=pick_record(bind["kinds"][kind]["records"], band, rng))
+                   rec=pick_record(recs, band, rng))
         res += [(dict(p, cell=[cx, cy], cls=cl), None, False) for p in got[:CAP[band] - per_cell[(cx, cy)]]]
     return res
 
@@ -983,6 +993,8 @@ def row_faults(o: dict, cells: dict, acts: dict, foe: dict, g: dict, arr: dict, 
         out.append(f"{o['id']}: band {o['band']} is not its cell's {c.get('danger_band_id')}")
     if o["hostile"] and o["band"] == "D0":
         out.append(f"{o['id']}: hostile in D0")
+    if o["hostile"] and not o.get("people") and not bodies.fits(o["actor"], o["band"]):
+        out.append(f"{o['id']}: a foe {bodies.metres(o['actor']):g} m long in {o['band']}, where none is over {bodies.LONGEST[o['band']]:g} m")
     a = acts.get(o["actor"])
     if not a or a["level"] != band_level(o["band"], o["size"], foe):
         out.append(f"{o['id']}: its actor's level is not its band's")
@@ -1125,13 +1137,13 @@ def check(out: Path) -> int:
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         found += [(o["kind"], o["x"], o["y"]) for o in map(json.loads, filter(None, f.read_text().splitlines()))]
     walk = check_promises(out, cells, found, faults)
-    out_doc = {"build_id": res["build_id"], "refs": n, "critters": cres, "faults": faults[:500], "fault_count": len(faults),
+    out_doc = {"build_id": res["build_id"], "refs": n, "critters": cres, "faults": faults[:3000], "fault_count": len(faults),
                "max_region_overlap": worst, "density": density, "people_variety": variety, "gear_value_by_band": worn_mean, "toughness": tough_doc, "by_band": res["by_band"], "walk_spots": walk, "wildlife": wildlife}
     (d / "check.json").write_text(json.dumps(out_doc, indent=1, sort_keys=True))
     print(f"ecology check: {n} actors, {len(faults)} faults; worst region overlap {worst}; density {density}")
     print(f"  critters: {cres['refs']} spawners; by region {cres['by_region']}; by class {cres['by_class']} against {cres['expected_by_class']}")
-    for x in faults[:20]:
-        print("  " + x)
+    for x in faults[:300]:      # each on a line of its own, so an edit is told the faults that stood before it (edit.py, stood)
+        print("  FAIL " + x)
     return 1 if faults else 0
 
 
