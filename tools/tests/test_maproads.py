@@ -31,7 +31,7 @@ def test_cover_outside_the_land_is_zero():
     assert not cov.any()
 
 
-def test_emphasis_darkens_roads_to_the_ratio_and_never_lightens():
+def test_a_road_is_a_darker_line_on_light_ground():
     rgb = np.full((12, 12, 3), 0.5, np.float32)
     cov = np.zeros((12, 12))
     cov[4, 4], cov[9, 9] = 1.0, 0.1
@@ -41,6 +41,16 @@ def test_emphasis_darkens_roads_to_the_ratio_and_never_lightens():
     assert 0.5 * 0.75 < out[4, 5, 0] < 0.5                # its neighbour is drawn into the line
     assert 0.5 * 0.75 < out[9, 9, 0] < 0.5
     assert (out <= rgb + 1e-9).all()
+
+
+def test_a_road_is_pale_earth_on_dark_ground():
+    rgb = np.full((12, 12, 3), 0.18, np.float32)
+    cov = np.zeros((12, 12))
+    cov[4, :] = 1.0
+    out = mr.emphasise(rgb, cov, pale=2.2)
+    lum = out @ np.array([0.299, 0.587, 0.114])
+    assert np.allclose(lum[4], max(0.18 * 2.2, mr.PALE_LEAST), atol=1e-3) and out[4, 4, 0] > out[4, 4, 1] > out[4, 4, 2]
+    assert np.allclose(out[0], 0.18)
 
 
 def test_dds_is_uncompressed_with_the_full_mip_chain(tmp_path):

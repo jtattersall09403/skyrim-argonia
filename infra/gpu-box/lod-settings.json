@@ -20,10 +20,11 @@
   }
  },
  "roads": {
-  "about": "Our road emphasis over xLODGen's LOD32 ground textures (tools/newworld/maproads.py), after terrain and before collect: each road texel is taken to ratio of the ground beside it, drawn 1 to 3 texels wide, and the texture written uncompressed with eight mips (what Tamriel's are). Skyrim's own road is 0.75 of its ground (measured, 2026-12-19); 0.6 is taken because the map's haze flattens 0.75 to barely a line in the off-game preview. on=false leaves xLODGen's textures as they are.",
-  "rev": 1,
+  "about": "Our road emphasis over xLODGen's LOD32 ground textures (tools/newworld/maproads.py), after terrain and before collect: each road is drawn 1 to 3 texels wide, over dark ground in the colour of dry trodden earth at `pale` times the luminance of the ground beside it, over light ground at `ratio` of it, and the texture written uncompressed with eight mips (what Tamriel's are). Skyrim's own road is 0.75 of its pale tundra (measured, 2026-12-19); on Black Marsh's dark ground a road darkened to 0.6 could not be seen on the game's own map and one at 2.2 is plain near and wide (2026-12-27). on=false leaves xLODGen's textures as they are.",
+  "rev": 2,
   "on": true,
   "ratio": 0.6,
+  "pale": 2.2,
   "gain": 1.0
  },
  "texgen": {
@@ -54,6 +55,18 @@
   "ini": {
    "ComplexGrassBillboard": "1",
    "GrassBillboard": "1",
+   "ComplexGrassBrightnessBottomB": "0.638",
+   "ComplexGrassBrightnessBottomG": "0.638",
+   "ComplexGrassBrightnessBottomR": "0.595",
+   "ComplexGrassBrightnessTopB": "0.638",
+   "ComplexGrassBrightnessTopG": "0.638",
+   "ComplexGrassBrightnessTopR": "0.595",
+   "GrassBrightnessBottomB": "0.191",
+   "GrassBrightnessBottomG": "0.190",
+   "GrassBrightnessBottomR": "0.170",
+   "GrassBrightnessTopB": "0.383",
+   "GrassBrightnessTopG": "0.378",
+   "GrassBrightnessTopR": "0.340",
    "IgnoreLODMesh": ".mohidden,\\aom\\,\\enderal\\,\\smskyrim\\,\\anthelius\\,\\nsurlod\\,\\rigmorcyrodiil\\trees\\,\\lod\\midwoodisle\\,\\lod\\revenant,\\landscape\\trees\\cypress1_lod,\\landscape\\trees\\cypress2_lod,\\landscape\\trees\\cypress3_lod,\\landscape\\trees\\cypress4_lod,\\landscape\\trees\\cypress5_lod,\\_resourcepack\\landscape\\trees\\,\\dyndolod\\lod\\trees\\"
   }
  },

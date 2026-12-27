@@ -38,9 +38,11 @@ def test_a_road_as_pale_as_its_ground_is_not_on_the_map():
     from tools.newworld import maproads
     cover = np.zeros((64, 64))
     cover[30, :] = 0.9
-    ground = np.full((64, 64, 3), 0.4)
-    assert mapcheck.road_tone(ground, cover)[1] > mapcheck.DARK
-    assert mapcheck.road_tone(maproads.emphasise(ground, cover), cover)[1] <= mapcheck.DARK
+    for shade in (0.4, 0.15):
+        ground = np.full((64, 64, 3), shade)
+        assert not mapcheck.road_reads(*mapcheck.road_tone(ground, cover)[1:])
+        assert mapcheck.road_reads(*mapcheck.road_tone(maproads.emphasise(ground, cover), cover)[1:])
+    assert not mapcheck.road_reads(0.6, 0.15)                        # a dark line on dark ground is not seen in the game
 
 
 def test_a_leafy_kind_absent_from_the_map_or_in_anothers_leaves_fails_by_name(monkeypatch, tmp_path):

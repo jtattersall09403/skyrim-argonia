@@ -8,8 +8,8 @@ a side (512 units a texel), uncompressed with eight mips, and its roads show in 
 about a quarter darker than the ground beside (measured 2026-12-19 from textures/terrain/tamriel/tamriel.32.0.-32.dds
 of Skyrim - Textures7.bsa). Our roads are ground paint and xLODGen's bake at that size averages a road 4 to 7 m wide
 (280 to 480 units, under one texel) into the ground around it, so little is left. This pass reads each LOD32 texture,
-works out from landcover/road.npy how much of every texel a road covers, and darkens that share to a ratio of the ground beside it
-(Skyrim's measured one, tightened where the map's haze needs it), then writes the texture back uncompressed with its mips (what Tamriel's are). It changes colours of a derived
+works out from landcover/road.npy how much of every texel a road covers, and draws that share as a road that stands out from the
+ground beside it (pale earth on dark ground, a darker line on light ground), then writes the texture back uncompressed with its mips (what Tamriel's are). It changes colours of a derived
 file only; nothing it writes is committed.
 """
 from __future__ import annotations
@@ -29,9 +29,12 @@ VERTEX = 128.0                    # units between ground vertices (road.npy's sa
 CELLS = 32                        # cells a LOD32 texture covers a side
 # Skyrim's road against the ground beside it in the LOD32 texture, luminance ratio (measured, see the docstring).
 SKYRIM_RATIO = 0.75
-# The ratio our pass takes a road to. Skyrim's own (0.75) reads in the preview as barely a line once the map's haze and
-# image space flatten it; 0.55 reads plainly; 0.6 is taken, between Skyrim's and that, to be judged by one map session.
+# Over light ground our pass darkens a road to this ratio of the ground beside it.
 ROAD_RATIO = 0.6
+ROAD_PALE = 2.2                   # and over dark ground, how much lighter than the ground beside it a road is drawn
+PALE_LEAST = 0.36                 # the least luminance of such a road
+DARK_GROUND = 0.36                # ground darker than this takes the pale road
+EARTH = (0.80, 0.61, 0.45)        # the colour of dry trodden earth
 GAIN = 1.0                        # share of the way to the ratio our roads are taken
 
 
@@ -81,18 +84,23 @@ def box(a: np.ndarray, r: int) -> np.ndarray:
 
 
 def emphasise(rgb: np.ndarray, cover: np.ndarray, ratio: float = ROAD_RATIO, gain: float = GAIN,
-              radius: int = 3) -> np.ndarray:
-    """rgb [h, w, 3] float 0..1 -> each road texel taken toward `ratio` of the ground beside it (the mean of the
-    texels within `radius` that no road covers), by its road share. Skyrim's roads are dark lines in its LOD32 ground
-    whatever the ground; ours are baked paler or darker than their ground by what the paint is, so the line is made
-    from the ground, not from the bake. A texel is never lightened."""
+              radius: int = 3, pale: float = ROAD_PALE) -> np.ndarray:
+    """rgb [h, w, 3] float 0..1 -> each road texel taken toward a road's tone by its road share: over dark ground the
+    colour of dry trodden earth (EARTH) at `pale` times the luminance of the ground beside it, over light ground (DARK_GROUND and
+    up) that ground at `ratio`, as Skyrim's is over its tundra. The ground beside is the mean of the texels within `radius`
+    that no road covers. A road reads by standing out from its ground: Black Marsh's map ground is nearly as dark as a
+    dark line, so the line there is pale."""
+    lum = np.array([0.299, 0.587, 0.114])
     ground = (cover < 0.05).astype(np.float64)
     num, den = box(rgb * ground[..., None], radius), box(ground, radius)[..., None]
     ref = np.where(den > 1e-6, num / np.maximum(den, 1e-6), rgb)
+    tone = ref @ lum
+    earth = np.array(EARTH) / (np.array(EARTH) @ lum) * np.maximum(tone * pale, PALE_LEAST)[..., None]
+    goal = np.where((tone < DARK_GROUND)[..., None], np.clip(earth, 0, 1), ref * ratio)
     # a road across half a texel already reads as a line, and it is drawn as wide as Skyrim's (one to three texels):
     # the texels beside it take what a 3 x 3 mean of the share gives them
     w = (np.maximum(np.clip(cover * 2.0, 0, 1), np.clip(box(cover, 1) * 3.0, 0, 1)) * gain)[..., None]
-    return np.minimum(rgb, rgb * (1 - w) + ref * ratio * w)
+    return rgb * (1 - w) + goal * w
 
 
 def read_dds(path: Path) -> np.ndarray:
@@ -145,7 +153,8 @@ def textures(folder: Path, world: str) -> list[tuple[Path, int, int]]:
     return out
 
 
-def apply(folder: Path, world: str = "argoniablackmarsh", ratio: float = ROAD_RATIO, gain: float = GAIN) -> dict:
+def apply(folder: Path, world: str = "argoniablackmarsh", ratio: float = ROAD_RATIO, gain: float = GAIN,
+          pale: float = ROAD_PALE) -> dict:
     import json
     grid = json.loads((NW / "plugin/land/manifest.json").read_text())["grid"]
     road = np.load(NW / "landcover/road.npy", mmap_mode="r")
@@ -154,7 +163,7 @@ def apply(folder: Path, world: str = "argoniablackmarsh", ratio: float = ROAD_RA
     for p, tx, ty in textures(folder, world):
         rgb = read_dds(p)
         cov = cover_for(road, cls, grid, tx, ty, rgb.shape[0])
-        p.write_bytes(dds_bytes(emphasise(rgb, cov, ratio, gain)))
+        p.write_bytes(dds_bytes(emphasise(rgb, cov, ratio, gain, pale=pale)))
         done += 1
         changed += int(cov.any())
     return {"textures": done, "with_roads": changed}
@@ -177,7 +186,7 @@ def check(folder: Path, world: str = "argoniablackmarsh") -> list[str]:
 def settings_of(path: str | Path) -> dict:
     import json
     r = json.loads(Path(path).read_text())["roads"]
-    return {"ratio": r["ratio"], "gain": r["gain"]}
+    return {"ratio": r["ratio"], "gain": r["gain"], "pale": r["pale"]}
 
 
 def main(argv=None) -> int:

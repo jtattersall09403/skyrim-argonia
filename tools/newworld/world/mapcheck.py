@@ -13,7 +13,7 @@ not in these files is not on the map, whatever stands at LOD4. Each is looked fo
              written to <logs>/map-kinds.txt
   buildings  every reference of a place the plan draws at LOD16: vertices of the block inside its model's bounds, more than
              the trees over it could leave
-  roads      every LOD32 texture a road crosses: the texels a road covers darker than the ground beside them
+  roads      every LOD32 texture a road crosses: the texels a road covers standing out from the ground beside them
 Exit 1 when a block of trees, a leafy kind, a place's building or a crossed texture has nothing to show.
 """
 from __future__ import annotations
@@ -34,7 +34,9 @@ SAMPLE = 40
 TREES = 0.8         # the least share of a block's sampled trees that stand in it
 KIND = 0.5          # the least share of a kind's sampled trees that stand with their billboard: under it the kind is missing
 FEW = 3             # a block of fewer leafy trees than this is only counted
-DARK = 0.85         # a road's texels against the ground beside them, luminance: Skyrim's own is 0.75, ours is made at 0.6
+DARK, PALE = 0.85, 1.5   # a road reads when its texels are this dark or this pale against the ground beside them (Skyrim's own is
+                         # 0.75 of pale tundra; on our dark ground 0.6 could not be seen in the game and 2.2 is plain)
+DARK_GROUND = 60 / 255   # ground darker than this shows no dark line
 
 
 def block(x: float, y: float) -> tuple[int, int]:
@@ -203,8 +205,8 @@ def buildings_fault(rows: list[dict], tile: dict) -> list[str]:
     return faults
 
 
-def road_tone(rgb: np.ndarray, cover: np.ndarray) -> tuple[int, float] | None:
-    """(texels, luminance against the ground beside them) of a texture's road texels, None when it has too few to judge."""
+def road_tone(rgb: np.ndarray, cover: np.ndarray) -> tuple[int, float, float] | None:
+    """(texels, luminance against the ground beside them, that ground's luminance) of a texture's road texels, None when it has too few to judge."""
     from tools.newworld import maproads
     lum = rgb @ np.array([0.299, 0.587, 0.114])
     road, ground = cover > 0.5, (maproads.box(cover, 1) < 0.02).astype(float)
@@ -213,7 +215,11 @@ def road_tone(rgb: np.ndarray, cover: np.ndarray) -> tuple[int, float] | None:
     if ok.sum() < 20:
         return None
     beside = (maproads.box(lum * ground, 3) / np.maximum(den, 1e-6))[ok]
-    return int(ok.sum()), float(np.median(lum[ok] / np.maximum(beside, 1e-3)))
+    return int(ok.sum()), float(np.median(lum[ok] / np.maximum(beside, 1e-3))), float(np.median(beside))
+
+
+def road_reads(tone: float, beside: float) -> bool:
+    return tone >= PALE or (tone <= DARK and beside >= DARK_GROUND)
 
 
 def roads_fault(folder: Path, world: str) -> list[str]:
@@ -227,12 +233,12 @@ def roads_fault(folder: Path, world: str) -> list[str]:
         if t is None:
             continue
         tones.append(t[1])
-        if t[1] > DARK:
-            faults.append(f"{p.name}: its roads are {t[1]:.2f} of the ground beside them ({t[0]} texels): they cannot be seen on the map (at most {DARK})")
+        if not road_reads(*t[1:]):
+            faults.append(f"{p.name}: its roads are {t[1]:.2f} of the ground beside them ({t[0]} texels, ground {t[2]:.2f}): they cannot be seen on the map (at least {PALE}, or at most {DARK} on light ground)")
     if not tones:
         faults.append("no LOD32 texture with a road in it was found")
     else:
-        print(f"map roads: {len(tones)} textures with roads, their tone {np.median(tones):.2f} of the ground beside (the palest {max(tones):.2f})")
+        print(f"map roads: {len(tones)} textures with roads, their tone {np.median(tones):.2f} of the ground beside ({min(tones):.2f} to {max(tones):.2f})")
     return faults
 
 
