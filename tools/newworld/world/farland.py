@@ -799,7 +799,7 @@ def whole(home: Home, export: Path, out: Path, machine: str) -> list[str]:
         shutil.copyfile(f, out / "in" / f.name)
     for w in home.record()["corners"]:
         head, rows = read_export(export_file(export, w))
-        grass = next((h.split("=", 1)[1] for h in head if h.startswith("PathGrass=")), "")
+        grass = f"{machine}\\out\\grass\\Grass\\"      # the cache itself: Data's way to it is taken away when DynDOLOD ends
         for lv in OBJECTS:
             top = settings(head, lv, [], f"{machine}\\edit\\in\\", f"{machine}\\edit\\objects\\", grass)
             names.append(f"objects_{w}_{lv}.txt")
@@ -807,15 +807,40 @@ def whole(home: Home, export: Path, out: Path, machine: str) -> list[str]:
     return names
 
 
-def _content(p: Path):
+# LODGen does not give the same tile twice from the same input: with a grass density under 100 % it draws the billboards kept by
+# chance (their number stands to 3 in 140,000), and it cuts a few buried triangles more or fewer (up to 33 of 22,800, all their
+# corners standing in the other file too; both measured 2026-12-27 on the small world's 48 tiles, made twice). So two tiles
+# are alike when every corner of one stands in the other, and the level-4 billboards are as many.
+NEAR, FAR, STRAY, COUNT = 64.0, 200.0, 0.001, 0.005
+
+
+def _content(p: Path) -> dict[str, np.ndarray]:
+    """{"billboards", "rest"} -> their triangles' corners [n, 3, 3] in the world's space, of one object tile."""
     from tools.places.assets import nifglb
-    tris = []
+    got = {"billboards": [np.zeros((0, 3, 3))], "rest": [np.zeros((0, 3, 3))]}
     for s in nifglb.dump(p.read_bytes())["shapes"]:
         if s["verts"]:
             m = np.asarray(s["m"], float).reshape(3, 4)
-            at = np.round(np.asarray(s["P"], float).reshape(-1, 3) @ m[:, :3].T + m[:, 3]).astype(int)
-            tris += [tuple(sorted(map(tuple, t))) for t in at[np.asarray(s["I"]).reshape(-1, 3)]]
-    return sorted(tris)
+            at = np.asarray(s["P"], float).reshape(-1, 3) @ m[:, :3].T + m[:, 3]
+            alpha = (s.get("tex") or [""])[0].lower().endswith("_alpha.dds")
+            got["billboards" if alpha else "rest"].append(at[np.asarray(s["I"]).reshape(-1, 3)])
+    return {k: np.concatenate(v) for k, v in got.items()}
+
+
+def alike(a: dict[str, np.ndarray], b: dict[str, np.ndarray], grass: bool) -> bool:
+    """Do two object tiles draw the same things? `grass`: the tile's billboards hold far grass, judged by their number."""
+    from scipy.spatial import cKDTree
+    for k in ("billboards", "rest"):
+        if k == "billboards" and grass:
+            if abs(len(a[k]) - len(b[k])) > max(COUNT * max(len(a[k]), len(b[k])), 4):
+                return False
+            continue
+        for x, y in ((a[k], b[k]), (b[k], a[k])):
+            if len(x):
+                off = cKDTree(y.reshape(-1, 3)).query(x.reshape(-1, 3))[0].reshape(-1, 3).max(1) if len(y) else np.full(len(x), np.inf)
+                if (off > FAR).any() or (off > NEAR).mean() > STRAY:
+                    return False
+    return True
 
 
 def compare(a: Path, b: Path, only: set[str] | None = None) -> list[tuple[str, str]]:
@@ -828,8 +853,8 @@ def compare(a: Path, b: Path, only: set[str] | None = None) -> list[tuple[str, s
         if f not in fa or f not in fb:
             out.append((f"only in {(a if f in fa else b).name}", f))
         elif f.endswith(".bto"):
-            if _content(fa[f]) != _content(fb[f]):
-                out.append(("triangles differ", f))
+            if not alike(_content(fa[f]), _content(fb[f]), f.rsplit("\\", 1)[-1].split(".")[1] == "4"):
+                out.append(("what it draws differs", f))
         elif fa[f].read_bytes() != fb[f].read_bytes():
             out.append(("bytes differ", f))
     return out
@@ -990,7 +1015,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--kind", choices=KINDS, action="append", default=[])
     ap.add_argument("--machine", default="C:\\argonia\\lod")
     ap.add_argument("--no-grass", action="store_true")
-    a = ap.parse_args(argv)
+    a = ap.parse_intermixed_args(argv)
     home, plugins = Home(Path(a.home)), [Path(p) for p in (a.esm, a.places) if p]
     plan = Path(a.plan) if a.plan else None
     if a.cmd == "begin":

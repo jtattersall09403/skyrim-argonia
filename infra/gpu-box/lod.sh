@@ -172,7 +172,7 @@ do_map() {
 }
 
 do_map_only() {  # the world map alone (map data, applied and checked), no far-off models and no LOD plan: the far
-  # landscape is made once at the very end, and the play machine's update must never remake its inputs
+  # landscape is made once and then edited, and the play machine's update must never remake its inputs
   mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
   "$PY" -m tools.newworld.world.mapdata build --plugin "$plug"
   dotnet "$bin/ArgoniaPlugin.dll" nwmap apply "$esm" "$plug/map" "$data"
@@ -539,7 +539,9 @@ do_trial() {  # the edit's own code on the small world, against the edited world
   do_edit --moved --why "trial: a far thing moved on raised ground"
   do_edit --redo "$redo" --why "trial: a base's lines and billboard made anew by the tools"
   laid_copy "$t/edited"
-  # the edited world made whole, in the small world's own throw-away outputs
+  # the edited world made whole, in the small world's own throw-away outputs: from here they are not the selftest's, so
+  # its data= line goes first, and a trial that fails below is run again from the small world itself
+  proved > "$out/proved.txt"; "$run" put "$out/proved.txt" "$MW/proved.txt" >/dev/null
   "$run" ps "Remove-Item $MWORK\\made.txt -Force -EA SilentlyContinue" >/dev/null
   do_run; laid_copy "$t/whole"
   # its object tiles once more, a level a run as an edit's are: every level in one run cuts buried triangles unevenly
@@ -550,7 +552,7 @@ do_trial() {  # the edit's own code on the small world, against the edited world
   for e in "$t"/objects/*.bto; do w=$(basename "$e"); w=${w%%.*}; mkdir -p "$t/whole/meshes/terrain/$w/objects"; mv "$e" "$t/whole/meshes/terrain/$w/objects/"; done
   farland compare "$t/edited" "$t/whole" | tee "$out/trial.txt" || { echo "lod.sh trial: an edit does not give what the whole make gives (above; $t)" >&2; exit 1; }
   ps1 unlay
-  { proved | grep -v '^edit=' || true; echo "edit=$(proof edit)"; } > "$out/proved.txt"      # no data= line: the outputs are the edited world's
+  { proved | grep -v '^edit=' || true; echo "edit=$(proof edit)"; } > "$out/proved.txt"
   "$run" put "$out/proved.txt" "$MW/proved.txt" >/dev/null
   rm -rf "$t"
   echo "trial OK: the edit gives what the whole make gives; proven: edit=$(proof edit)"

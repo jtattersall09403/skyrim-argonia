@@ -4,6 +4,7 @@ import json
 import struct
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from tools.newworld.world import farland as F
@@ -276,3 +277,30 @@ def test_a_record_reads_back_as_it_was_written(made):
     a.save(made.tmp / "l.gz")
     b = F.Look.load(made.tmp / "l.gz")
     assert not F.moved(b, a, set(a.bases)) and json.loads(made.home.made.read_text())["corners"] == {W: [-64, -64]}
+
+
+def test_two_runs_of_one_tile_are_alike_and_a_missing_thing_is_not():
+    """LODGen keeps grass by chance and cuts a few buried triangles more or fewer; a thing gone or moved is a difference."""
+    rng = np.random.default_rng(3)
+    square = [(0, 0), (90, 0), (90, 90), (0, 90)]
+    thing = lambda x, y: np.array([[(x + a, y + b, 0) for k, (a, b) in enumerate(square) if k != gone] for gone in range(4)], float)
+    rest = np.concatenate([thing(1000 * i, 700 * j) for i in range(16) for j in range(20)])
+    grass = lambda n: rng.random((n, 1, 3)) * (16384, 16384, 0) + rng.random((n, 3, 3)) * 60
+    a, b = {"billboards": grass(9000), "rest": rest}, {"billboards": grass(9003), "rest": np.delete(rest, 7, 0)}
+    assert F.alike(a, b, True)
+    assert not F.alike(a, b, False)                                             # at levels with no grass a billboard is a tree
+    assert not F.alike(a, {**b, "rest": rest[4:]}, True)                        # one thing gone
+    assert not F.alike(a, {**b, "billboards": grass(100)}, True)                # the tile lost its grass
+
+
+def test_compare_is_read_from_the_command_line(tmp_path, capsys):
+    for d in ("edited", "whole"):
+        (tmp_path / d).mkdir()
+    (tmp_path / "made").mkdir()
+    F.Home(tmp_path / "made")
+    try:
+        F.main(["compare", "--home", str(tmp_path / "made"), str(tmp_path / "edited"), str(tmp_path / "whole")])
+    except SystemExit as e:                                                           # argparse refuses with 2; a missing record is another matter
+        assert e.code != 2
+    except (OSError, KeyError):
+        pass
