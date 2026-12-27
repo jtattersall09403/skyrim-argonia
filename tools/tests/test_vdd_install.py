@@ -52,11 +52,22 @@ def test_a_failure_is_explained_before_it_is_taken_off():
 
 def test_the_proof_reads_back_the_unfolded_size_and_the_machines_own_output():
     assert "2340 / 2160" in BOOT and "Get-CurrentMode" in BOOT and "own output takes no picture" in BOOT
-    fall = BOOT[BOOT.index("} catch {\n  $said"):]
-    assert "Disable-PnpDevice" in fall and "display.ps1 pin" in fall
     # the size is chosen as the stream's own step chooses it
     budget = "$_.Hz -ge 59 -and $_.W * $_.H -le 2560 * 1600 * 1.4"
     assert budget in BOOT and budget in (G / "sunshine-prep.ps1").read_text()
     # the loaded grid holds a size of that shape within the stream's budget
     sizes = [(w, round(w / 1.083 / 2) * 2) for w in (1600, 1920, 2240, 2560)]
     assert any(w * h <= 2560 * 1600 * 1.4 and abs(w / h / (2340 / 2160) - 1) < 0.01 for w, h in sizes) and "1.083" in BOOT
+
+
+def test_the_proof_goes_back_to_the_machines_own_output_the_way_a_fault_does():
+    """The second run (2026-12-27) had the virtual display at 2240x2068 and was taken off, because the machine's own output
+    was tried with the virtual display still on: no fault goes back that way."""
+    back = BOOT[BOOT.index("function Set-OwnOutput"):BOOT.index("function Start-Vdd")]
+    assert back.index("Disable-PnpDevice") < back.index("display.ps1 pin") < back.index("ListDevices()") < back.index("throw")
+    fall = BOOT[BOOT.index("} catch {\n  $said"):]
+    assert "Set-OwnOutput" in fall and "finally { Restart-Service SunshineService }" in fall
+    proof = BOOT[BOOT.index("$own = 'proven before'"):BOOT.index("# Sunshine captures this display")]
+    order = [proof.index(k) for k in ("Set-Shape $vdd $best.W $best.H", "$own = Set-OwnOutput", "$vdd = Start-Vdd",
+                                      "Set-Shape $vdd 1920 1080")]
+    assert order == sorted(order) and proof.count("Set-Shape") == 2   # the virtual display is the only one it ever sizes

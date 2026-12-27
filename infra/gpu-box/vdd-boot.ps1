@@ -2,8 +2,8 @@
 # player's screen can have, make it the primary display, and point Sunshine at it. Each stream then only picks the
 # closest size (sunshine-prep.ps1), with no driver reload: a reload renumbers \\.\DISPLAYn, and Sunshine reads its
 # output_name only when it starts. Run by the scheduled task "argonia-vdd" (vdd-install.ps1); log in logs\vdd-boot.log.
-# Each run reads back what it set. Until the display is proven (state\vdd-proven) it also shows that the machine's own
-# output still takes a picture. On any fault the virtual display is switched off, Sunshine captures the machine's own
+# Each run reads back what it set. Until the display is proven (state\vdd-proven) it also goes back to the machine's own
+# output once, the very way a fault does (the virtual display switched off), and reads the picture there. On any fault the virtual display is switched off, Sunshine captures the machine's own
 # output again, and the next logon tries once more; vdd-install.ps1 reads the answer in state\vdd-result.txt.
 $log = 'C:\argonia\logs\vdd-boot.log'
 $conf = 'C:\Program Files\Sunshine\config\sunshine.conf'
@@ -13,7 +13,42 @@ function Set-Shape([string]$Device, [int]$Wide, [int]$High) {   # the desktop on
   $is = Get-CurrentMode $Device
   if ($r -ne 0 -or $is.W -ne $Wide -or $is.H -ne $High) { throw "$Device did not take ${Wide}x$High (answer $r, it is at $($is.W)x$($is.H))" }
 }
+function Get-VddPnp { Get-PnpDevice -Class Display -EA SilentlyContinue | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Select -First 1 }
+# The way back: the virtual display off, the machine's own output at 1920x1080. The pin runs in a process of its own, as at
+# logon: Windows Forms remembers the primary display it first saw. Returns what is then the desktop, or throws (Windows' own
+# Basic Display output is no answer: it is never the stream's).
+function Set-OwnOutput {
+  Get-VddPnp | Disable-PnpDevice -Confirm:$false
+  Start-Sleep 2
+  $pin = powershell.exe -ExecutionPolicy Bypass -File C:\argonia\infra\display.ps1 pin
+  Start-Sleep 1
+  $now = "$([Disp]::ListDevices())"
+  Add-Content $log "$(Get-Date -Format o) own output: $pin; $($now -replace "`r?`n", '; ')"
+  foreach ($line in ($now -split "`r?`n")) {   # flags: 1 = part of the desktop, 4 = primary
+    if ($line -notmatch '^(\S+) \[(.*)\] flags=(\d+)' -or ([int]$Matches[3] -band 5) -ne 5 -or $Matches[2] -match 'Virtual Display|Basic Display') { continue }
+    $dev = $Matches[1]; $card = $Matches[2]; $is = Get-CurrentMode $dev
+    if ($is.W -and $is.H) { return "$dev [$card] at $($is.W)x$($is.H)" }
+  }
+  throw "the machine's own output takes no picture with the virtual display off"
+}
+# The virtual display on, its monitor there: its \\.\DISPLAYn, which is another number each time.
+function Start-Vdd {
+  $pnp = Get-VddPnp
+  if (-not $pnp) { throw 'no Virtual Display Driver' }
+  Enable-PnpDevice -InstanceId $pnp.InstanceId -Confirm:$false
+  for ($i = 0; $i -lt 40 -and -not (Get-VddDevice); $i++) { Start-Sleep -Milliseconds 300 }
+  Start-Sleep 1
+  $vdd = Get-VddDevice
+  if (-not $vdd) { throw 'the virtual display did not come up' }
+  # the card is listed before its monitor is, and only a monitor has sizes
+  $mon = New-Object Disp+DISPLAY_DEVICE; $mon.cb = [Runtime.InteropServices.Marshal]::SizeOf($mon)
+  for ($i = 0; $i -lt 40 -and -not ($has = [Disp]::EnumDisplayDevices($vdd, 0, [ref]$mon, 0)); $i++) { Start-Sleep -Milliseconds 300 }
+  Add-Content $log "$(Get-Date -Format o) $vdd monitor: $(if ($has) { $mon.DeviceString } else { 'none' }); sizes before it is the desktop: $(@(Get-Modes $vdd).Count)"
+  if (-not $has) { throw 'Windows lists the virtual display with no monitor on it' }
+  $vdd
+}
 try {
+  . C:\argonia\infra\display.ps1 -Cmd modes
   # Shapes (width / height): square, the Magic V5 unfolded (~1.08), 5:4, 4:3, 3:2, 16:10, 16:9, 2:1 and the V5
   # folded (~2.24), each at four widths: 37 sizes. The driver makes one mode of each size for its own rate and one more for
   # each rate under <global>, and above about 90 modes Windows refuses the monitor: the card is listed, with no size at all
@@ -46,20 +81,10 @@ try {
   $x.Save($xmlPath)
   Add-Content $log "$(Get-Date -Format o) $($seen.Count) sizes at 60 written, $($x.SelectNodes('//g_refresh_rate').Count) rates for all"
   # The driver reads its settings only when it starts.
-  $pnp = Get-PnpDevice -Class Display | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Select -First 1
-  if (-not $pnp) { Add-Content $log "$(Get-Date -Format o) no Virtual Display Driver"; throw 'no Virtual Display Driver' }
+  $pnp = Get-VddPnp
+  if (-not $pnp) { throw 'no Virtual Display Driver' }
   Disable-PnpDevice -InstanceId $pnp.InstanceId -Confirm:$false
-  Enable-PnpDevice -InstanceId $pnp.InstanceId -Confirm:$false
-  . C:\argonia\infra\display.ps1 -Cmd modes
-  for ($i = 0; $i -lt 40 -and -not (Get-VddDevice); $i++) { Start-Sleep -Milliseconds 300 }
-  Start-Sleep 1
-  $vdd = Get-VddDevice
-  if (-not $vdd) { throw 'the virtual display did not come up' }
-  # the card is listed before its monitor is, and only a monitor has sizes
-  $mon = New-Object Disp+DISPLAY_DEVICE; $mon.cb = [Runtime.InteropServices.Marshal]::SizeOf($mon)
-  for ($i = 0; $i -lt 40 -and -not ($has = [Disp]::EnumDisplayDevices($vdd, 0, [ref]$mon, 0)); $i++) { Start-Sleep -Milliseconds 300 }
-  Add-Content $log "$(Get-Date -Format o) $vdd monitor: $(if ($has) { $mon.DeviceString } else { 'none' }); sizes before it is the desktop: $(@(Get-Modes $vdd).Count)"
-  if (-not $has) { throw 'Windows lists the virtual display with no monitor on it' }
+  $vdd = Start-Vdd
   Set-Shape $vdd 1920 1080   # its sizes are read once it is the desktop, as sunshine-prep.ps1 reads them
   Add-Content $log "$(Get-Date -Format o) sizes as the desktop: $(@(Get-Modes $vdd).Count)"
   # the size the unfolded phone is given (2340x2160), chosen as sunshine-prep.ps1 chooses it
@@ -72,14 +97,8 @@ try {
   $own = 'proven before'
   if (-not (Test-Path 'C:\argonia\state\vdd-proven')) {
     Set-Shape $vdd $best.W $best.H
-    $own = $null
-    foreach ($line in ([Disp]::ListDevices() -split "`r?`n")) {
-      if ($line -notmatch '^(\S+) \[(.*)\]' -or $Matches[1] -eq $vdd) { continue }
-      $dev = $Matches[1]; $card = $Matches[2]
-      if (-not (Get-Modes $dev | ? { $_.W -eq 1920 -and $_.H -eq 1080 })) { continue }
-      try { Set-Shape $dev 1920 1080; $own = "$dev [$card]"; break } catch { Add-Content $log "$(Get-Date -Format o) $_" }
-    }
-    if (-not $own) { throw "the machine's own output takes no picture beside it" }
+    $own = Set-OwnOutput
+    $vdd = Start-Vdd
   }
   Set-Shape $vdd 1920 1080
   # Sunshine captures this display from now on.
@@ -95,10 +114,8 @@ try {
   $said = "error: $_"
   try { Add-Content $log "$(Get-Date -Format o) displays: $([Disp]::ListDevices() -replace "`r?`n", '; ')" } catch { }
   try {
-    Get-PnpDevice -Class Display -EA SilentlyContinue | ? { $_.FriendlyName -eq 'Virtual Display Driver' } | Disable-PnpDevice -Confirm:$false
     if (Test-Path $conf) { $lines = @(Get-Content $conf | ? { $_ -notmatch '^output_name\s*=' }); $lines | Set-Content $conf -Encoding ASCII }
-    Start-Sleep 2; & C:\argonia\infra\display.ps1 pin | Out-Null
-    Restart-Service SunshineService
+    try { [void](Set-OwnOutput) } finally { Restart-Service SunshineService }
   } catch { $said += "; going back to the machine's own output: $_" }
 }
 Add-Content $log "$(Get-Date -Format o) $said"

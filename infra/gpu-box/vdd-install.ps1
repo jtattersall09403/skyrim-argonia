@@ -13,7 +13,7 @@ $Sha = 'e24210692b442b39af763536330ce78b423f19342b7a7792c26de3944e418b3a'   # th
 $Signer = '3CF8CF26D8BA266C3A483AB7D26D4A818E317D76'                         # SignPath Foundation, on its catalogue
 $NefUrl = 'https://github.com/nefarius/nefcon/releases/download/v1.21.0/nefcon_v1.21.0.zip'   # as setup.ps1 has it
 $NefSha = '4c8e68f6b663598d77b7c3f76459b16fad00994e53ea8af0bd106a805dd5c18b'
-$Try = 'try 2'   # raised with each correction of these scripts: a failure of an earlier one is no reason not to try again
+$Try = 'try 3'   # raised with each correction of these scripts: a failure of an earlier one is no reason not to try again
 $BootLog = "$Root\logs\vdd-boot.log"
 $HwId = 'Root\MttVDD'; $Class = '4D36E968-E325-11CE-BFC1-08002BE10318'
 
