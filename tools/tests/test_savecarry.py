@@ -56,6 +56,12 @@ def test_every_quest_ledger_holds_its_aliases():
             assert doc["aliases"] and all(doc["aliases"].values())
 
 
+def test_a_ledger_with_a_section_twice_is_refused(tmp_path):
+    (tmp_path / "f.json").write_text('{"aliases": {}, "ids": {}, "aliases": {}}')
+    with pytest.raises(SystemExit, match="aliases twice"):
+        compat.read_tree("f.json", tmp_path)
+
+
 def test_gone_rows_ids_parse():
     for r in compat.gone_rows():
         assert r["plugin"] in compat.LEDGERS and r["why"] and int(r["id"], 16) >= 0

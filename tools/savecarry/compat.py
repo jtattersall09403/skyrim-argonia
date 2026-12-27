@@ -67,8 +67,17 @@ def _git(*a: str) -> str:
     return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True, check=True).stdout
 
 
+def once(pairs: list) -> dict:
+    """A JSON object with each key once: a merge can leave a ledger's section in it twice, and a reader takes the last."""
+    doc = dict(pairs)
+    if len(doc) != len(pairs):
+        twice = sorted({k for k, _ in pairs if [x for x, _ in pairs].count(k) > 1})
+        raise SystemExit(f"a form-id ledger holds {', '.join(twice[:3])} twice: take main's file and give this change's ids again")
+    return doc
+
+
 def read_tree(pattern: str, root: Path = REPO) -> dict[str, dict]:
-    return {str(p.relative_to(root)): json.loads(p.read_text(encoding="utf-8")) for p in sorted(root.glob(pattern))}
+    return {str(p.relative_to(root)): json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=once) for p in sorted(root.glob(pattern))}
 
 
 def read_base(pattern: str, base: str) -> dict[str, dict]:

@@ -17,7 +17,7 @@ FILE = REPO / "newworld/sources/world_formids.json"
 DOTNET = Path.home() / ".dotnet"
 # ids placed by formula (tools/newworld/idspace.py: every allocator's range): no block may reach into them
 FORMULA = {k: v for k, v in idspace.SPAN.items() if k not in idspace.REGISTRY and k != "seeded"}
-NAME = re.compile(r"(copy:[0-9A-F]{6}:.+\.es[pml]|alttex:[0-9A-F]{6}:.+\.es[pml]:\d+|ltex:\S+|watr:\S+|blend#[0-9a-f]{12}|region:[\w-]+(@[\w-]+)?|location:[\w-]+|eco:.+@D\d.*|eco-damage:-?\d+|eco-outfit:.+@D\d.*|harvest(-ingr)?:\w+|cache:\w+|static:[\w-]+|unique:.+|glob:\w+|travel:[\w:-]+|smithing:.+|smithing-new:\w+|critter-list:\w+|critter-spawner:\w+|critter-rain:.+\.es[pml]:\w+|named:\S+|named-tex:.+)")
+NAME = re.compile(r"(copy:[0-9A-F]{6}:.+\.es[pml]|alttex:[0-9A-F]{6}:.+\.es[pml]:\d+|ltex:\S+|watr:\S+|blend#[0-9a-f]{12}|region:[\w-]+(@[\w-]+)?|location:[\w-]+|eco:.+@D\d.*|eco-damage:-?\d+|eco-outfit:.+@D\d.*|harvest(-ingr)?:\w+|cache:\w+|static:[\w-]+|unique:.+|glob:\w+|travel:[\w:-]+(@[0-9a-f]{8})?|smithing:.+|smithing-new:\w+|critter-list:\w+|critter-spawner:\w+|critter-rain:.+\.es[pml]:\w+|named:\S+|named-tex:.+)")
 
 
 def span(s: str) -> tuple[int, int]:
@@ -77,3 +77,24 @@ def test_selftest_a_re_place_or_a_new_record_moves_no_id_and_a_full_block_stops(
     assert r.returncode == 0 and "PASS" in r.stdout, r.stdout + r.stderr
     made = (tmp_path / "one.json").read_text()          # the writer's own bytes are the committed file's form
     assert made == json.dumps(json.loads(made), indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def test_a_travel_menu_whose_buttons_move_is_new_pages_and_a_new_label_is_not(tool, tmp_path):
+    """#131 item 72: a save gives a page's cells back to the page's form id, so a page kept its old cells under new labels."""
+    ids = tmp_path / "ids.json"
+    ids.write_text(json.dumps({"blocks": {"base": "0x020000-0x07FFFF"}, "ids": {"base": {}}, "seeded": "0x000800-0x000810"}, indent=1) + "\n")
+
+    def pages(*cells, label="Gideon"):
+        menu = tmp_path / "menu.json"
+        menu.write_text(json.dumps({"root": "root", "pages": {"root": {"title": "t", "buttons": [
+            {"label": label if i == 0 else c, "cell": c} for i, c in enumerate(cells)]}}}))
+        r = subprocess.run(["dotnet", str(tool), "newworld", "travel", str(menu), str(tmp_path / "ArgoniaNewWorld.esm"), str(ids)],
+                           cwd=REPO, env=_env(), capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        from tools.savecarry import vmad
+        return {k: v["scripts"][-1]["ANW_TravelPage"]["Cells"] for k, v in vmad.plugin(tmp_path / "ArgoniaNewWorld.esm", {"QUST"}).items()
+                if v["edid"].startswith("ANW_TravelPage_")}
+    first = pages("ANWGideon", "ANWCalyphe")
+    assert pages("ANWGideon", "ANWCalyphe", label="Gideon town") == first
+    moved = pages("ANWCalyphe", "ANWGideon")
+    assert not set(moved) & set(first) and list(moved.values()) == [["ANWCalyphe", "ANWGideon"]]

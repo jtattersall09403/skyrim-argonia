@@ -11,7 +11,10 @@ using Noggog;
 // root page; each page is a message box (<= 10 buttons) held by a quest holding ANW_TravelPage, whose buttons open
 // another page or move the player to a named cell as `coc` does (Debug.CenterOnCell). The pages are
 // newworld/sources/travel/menu.json (tools/newworld/travel_menu.py): a new spot is a data row. Every record's id is its
-// name's in the registry (kind "base"). Scripts: papyrus/ANW_Travel*.psc. The same quest gives the test power
+// name's in the registry (kind "base"). A save holds each page's Cells and Pages as they were when it first met that page,
+// and gives them back to the same form id, while the buttons' labels are the plugin's: so a page's name carries the digest
+// of every button of the menu (Buttons), and a menu whose buttons move is a set of new pages, which a running save reads
+// from the plugin (#131 item 72: "Gideon" went to Fort Silvermoth). Scripts: papyrus/ANW_Travel*.psc. The same quest gives the test power
 // "Argonia Unlock" (papyrus/ANW_UnlockEffect.psc): it unlocks the door or container under the crosshair, so the
 // owner gets through every locked door while testing; the game's locks are unchanged for a player.
 static class NewWorldTravel
@@ -30,6 +33,7 @@ static class NewWorldTravel
             var n = p.Value.GetProperty("buttons").GetArrayLength();
             if (n is < 1 or > MaxButtons) throw new InvalidDataException($"travel menu page {p.Name}: {n} buttons (1 to {MaxButtons})");
         }
+        var set = Buttons(root, pages);
         // pages first: a quest and a message each
         var quest = new Dictionary<string, Quest>();
         var msg = new Dictionary<string, Message>();
@@ -46,7 +50,7 @@ static class NewWorldTravel
                 m.MenuButtons.Add(new MessageButton { Text = new TranslatedString(Language.English, b.GetProperty("label").GetString()!) });
             mod.Messages.Add(m);
             msg[p.Name] = m;
-            quest[p.Name] = new Quest(K("page:" + p.Name), SkyrimRelease.SkyrimSE) { EditorID = "ANW_TravelPage_" + Edid(p.Name), Priority = 0 };
+            quest[p.Name] = new Quest(K($"page:{p.Name}@{set}"), SkyrimRelease.SkyrimSE) { EditorID = "ANW_TravelPage_" + Edid(p.Name), Priority = 0 };
         }
         foreach (var p in pages)
         {
@@ -110,13 +114,23 @@ static class NewWorldTravel
         Console.WriteLine($"  travel menu: {pages.Count} pages, the power {spel.EditorID}, root {root}");
     }
 
+    // what every button of the menu does, as one digest: its labels left out, which a save never holds
+    static string Buttons(string root, List<JsonProperty> pages)
+    {
+        static string Goes(JsonElement b) => (b.TryGetProperty("cell", out var c) ? "c:" + c.GetString() : "") + (b.TryGetProperty("page", out var p) ? "p:" + p.GetString() : "");
+        var text = root + "\n" + string.Join("\n", pages.Select(p => p.Name + "|" + string.Join("|", p.Value.GetProperty("buttons").EnumerateArray().Select(Goes))));
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text)))[..8].ToLowerInvariant();
+    }
+
     // `newworld travel <menu.json> <scratch.esm>`: the records written to a scratch file and read back (the menu's own proof).
     public static int Try(string menuPath, string outPath, string? idsPath = null)
     {
         var key = ModKey.FromFileName("ArgoniaNewWorld.esm");
         var mod = new SkyrimMod(key, SkyrimRelease.SkyrimSE);
         mod.ModHeader.Flags |= SkyrimModHeader.HeaderFlag.Master;
-        Attach(mod, FormIds.Load(idsPath), menuPath);
+        var ids = FormIds.Load(idsPath);
+        Attach(mod, ids, menuPath);
+        ids.Save();
         mod.BeginWrite.ToPath(outPath).WithLoadOrder(new[] { ModKey.FromFileName("Skyrim.esm"), key }).WithNoDataFolder().Write();
         using var back = SkyrimMod.CreateFromBinaryOverlay(outPath, SkyrimRelease.SkyrimSE);
         var pages = back.Quests.Count(q => q.EditorID!.StartsWith("ANW_TravelPage_"));
