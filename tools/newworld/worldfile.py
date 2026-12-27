@@ -2258,6 +2258,8 @@ def world_moved(tree: Tree, doc: dict) -> int:
     return 0
 
 
+# what an edit itself writes here before the game's files are written, committed with them at the end (world_moved)
+EDIT_WRITES = ("newworld/sources/built_world.json", "newworld/sources/world_edits.jsonl")
 TURN_POLL_S = 10.0
 TURN_TRIES = 500          # turns a run takes before it gives up: each ended by a job that began in the gap
 TURN_ROWS = ("every file the run reads is origin/main's", "no other writing, place build, studio finalise or stage tool is running")
@@ -2266,14 +2268,15 @@ TURN_ROWS = ("every file the run reads is origin/main's", "no other writing, pla
 def differ(tree: Tree, todo: list | None = None) -> list[str]:
     """The files the run's stale stages read (their `src:` reads, code among them) that are not origin/main's in the
     main tree: committed there and not pulled, or changed and not committed. The run builds what origin/main holds;
-    the rest of the tree (a ledger line, another lane's work) is no concern of it."""
+    the rest of the tree (a ledger line, another lane's work) is no concern of it, nor are the records an edit has just
+    written (EDIT_WRITES), which join main with the files written from it."""
     names = todo if todo is not None else [s.name for s in tree.stages]
     globs = sorted({r[4:].partition("#")[0] for n in names if n in tree.by_name
                     for r in (*tree.by_name[n].reads, *tree.by_name[n].check_reads) if r.startswith("src:")})
     if not globs:
         return []
     got = _git(tree.repo, "diff", "--name-only", "origin/main", "--", *[f":(glob){g}" for g in globs])
-    return [ln for ln in got.stdout.splitlines() if ln.strip()]
+    return [ln for ln in got.stdout.splitlines() if ln.strip() and ln.strip() not in EDIT_WRITES]
 
 
 def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | None = None) -> None:

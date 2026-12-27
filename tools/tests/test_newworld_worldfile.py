@@ -1360,6 +1360,9 @@ def test_only_the_files_the_run_reads_must_be_origins(monkeypatch):
     tree = type("T", (), {"repo": None, "by_name": {"esm": st}, "stages": [type("N", (), {"name": "esm"})()]})()
     assert R.differ(tree, ["esm"]) == ["tools/x.py"]
     assert calls[0][:3] == ("diff", "--name-only", "origin/main") and ":(glob)tools/x.py" in calls[0]
+    # an edit's own records, just written, are not waited for: they join main with the files written from them
+    monkeypatch.setattr(R, "_git", lambda repo, *a: type("G", (), {"returncode": 0, "stdout": "\n".join(R.EDIT_WRITES) + "\n"})())
+    assert R.differ(tree, ["esm"]) == [] and set(R.EDIT_WRITES) <= set(R.tracked_writes())
 
 
 def test_a_place_job_is_not_waited_for_while_the_run_holds_the_world(monkeypatch):
