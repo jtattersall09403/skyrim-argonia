@@ -1,6 +1,6 @@
 ---
 name: place-law
-description: A place's law and its watch - the sentence the place's law sets (a jail of a foreign law, the native Owing), the jail stage, the stolen goods chest, the guards' talk and voices, who the guards answer to and where the ruling body's officers work, and the members' doors of a hall. Use when a place's law, jail, Owing, guards' talk or a ruling body's hall is made, judged or changed; a guard's bed and day are place-npcs'.
+description: A place's law and its watch - the sentence the place's law sets (a jail of a foreign law, the native Owing), whether and how a place shows people working an Owing off, the jail stage, the stolen goods chest, the guards' talk and voices, who the guards answer to and where the ruling body's officers work, and the members' doors of a hall. Use when a place's law, jail, Owing, people under an Owing, guards' talk or a ruling body's hall is made, judged or changed; a guard's bed and day are place-npcs'.
 ---
 
 # The law and the watch
@@ -76,4 +76,28 @@ A place taken in from the city kit goes through the same stage; it differs only 
   `python -m tools.places.placing fit <place> <room> Skyrim.esm:0267E7` says it stands. The stage
   lays it there, locked and owned by the crime faction, and refuses without the spot.
 
-Enforced by the build's `jail` check and `draft check`.
+## The Owing at work
+
+People work off an Owing in the province's sight, and how badly it is abused follows the region and the people who judge it. The design
+note [the-owing](../../../docs/design/the-owing.md) has the table (fair, bent or abused, by region and by who holds the crossing), what each kind
+looks like and who is on it in every place; the lore is `story/lore/topics/labour-and-bondage.md`. When a place is
+designed:
+
+1. **Whether.** Find the place's row of the note's table. It shows the Owing only where its own record, its ruler or its
+   trade gives a reason (an estate, a mine, a toll, a dock, a village with somebody harmed), never in every place. The call goes into the
+   record's `present` note in a sentence, or it is left out.
+2. **Who, on both sides.** One to three who work it off, at a job that the place really has, and somebody on the other side: the
+   person harmed where it is fair, the one who bought the debt or adds to it where it is not. A mine or an estate may have a gang.
+   They are cast in the class that fits them (`place-design`, The cast), on beds that are built.
+3. **What is seen before anybody speaks.** Where it is fair, the person harmed works beside the one who owes. Where it is bent or
+   abused, one thing the eye reads: the gang-master stands over the work, the bunks are barred at night, or one paper lies by the work with
+   the days that were added (`place-stock`, Papers). One paper a place at the most: the marsh is no place of rolls and lists. No
+   chain, collar, brand or sign, since its holders say that it is not slavery.
+4. **On the way in.** At least one of them works where a player walks past by day, and has the work to do there: labour stood at
+   each stop of work (`place-interiors`, setting things: Where people spend the day).
+5. **On the row.** Each has the `owing` field in the people source (`place-people`, Complete each row), and their talk follows from it (`talk-write`, rule 3). The first of them on the player's way explains the Owing
+   whole under Yourself, so no choice of topic misses it.
+6. **The note and the check.** Add the place to the note's tables in the same commit. `python3 -m tools.argonia_world.owing check
+   <place>` reads 0 faults: the field whole, no misdeed told twice in the world, a fair Owing that never grows, and nobody at work with nothing to work at.
+
+Enforced by the build's `jail` check, `draft check`, `owing check` and `talk_check`.

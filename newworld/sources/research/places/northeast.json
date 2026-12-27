@@ -501,7 +501,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The quartermaster sells leftover Legion steel to travellers. Soldiers take bribes to pass smugglers' carts.",
+     "text": "The quartermaster sells leftover Legion steel to travellers. Soldiers take bribes to pass smugglers' carts. Poor carters work an Owing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -932,7 +932,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The fort's garrison sends flour. Soup, bets and cast snakeskins bring in the rest.",
+     "text": "The fort's garrison sends flour. Soup, bets and snakeskins bring in the rest. Losing carters work an Owing.",
      "tier": "EXTRAPOLATED"
     },
     {

@@ -52,7 +52,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    glossary `story/data/db/glossary_term.jsonl`). The writer glosses such a term in the line that first says it, in
    the speaker's voice, or leaves it out (bans.yaml B04). A term the person uses that has no gloss gets its row in
    knows.yaml, with its lore source, before the brief is rebuilt.
-3. **Facts are the place's.** A person under an Owing, or who set or bought one, gets their own sentence from the table by dialogue-write ("A line about an Owing"), and the number and misdeed are added to their row in the place's people source so every line agrees. A line states only what the brief contains: the place record and notes, the person's
+3. **Facts are the place's.** A person under an Owing, or who is owed, bought or judged one, has it on their row in the people source (`owing`, place-people), and the brief gives it: they
+   answer `talk.owing` ("The Owing") from its `tells`, their number and misdeed as the row has them, by dialogue-write ("A concept with an approved explanation"). One with a `rumour` also answers `talk.chainbreakers` in two or three rows. The first such person on a new player's way explains the Owing whole under `talk.self` too. A line states only what the brief contains: the place record and notes, the person's
    own notes and ties, the named things near their spot, the gives, the quests. The writer adds no fact (dialogue-write, section 1); a line that needs one goes back to the record (place-people, the place record or the quest record), and the brief is rebuilt.
 4. **Names** (`story/design/quests/35-cast.md` §54, `86-never-reuse-names.md`) are place-people's; talk_check enforces them: at most a third of a place Verb-the-Noun, an image (water, reed, root, stone...) once a place, no
    canon or never-reuse name for a nobody, nothing Nordic.

@@ -51,6 +51,26 @@ its defenders are never all villains: somebody it served well is met before or b
 | Gideon | Tsux-Nei, hauling on the quay for the Topal Bay Company every afternoon, and Wets-the-Ink, copying for the bank. Nuxal-Tei for the Company, and Judge Hortensia Vel | bent and correct on paper; fair on paper; the court that could mend it |
 | Helstrom | Kassa-Weel, the porter | fair and rare |
 
+### What is seen there before anybody speaks
+
+| Place | What a player sees | Where, and when |
+|---|---|---|
+| Ashgate Landing (abused) | Naa-wulm, pale and washed out, bends to the reed and ties it. Dralin Uveran stands over the stack with folded arms. A crate beside him has the gang's work roll on it, to read: 150 days grown to 310, line by line. Hara-Jeel kneels at the cut reed on the barge's bow | on the way up from the landing, 7:00 to 17:00; Dralin and Hara-Jeel from 9:00 |
+| Coldbrine Mine (abused) | Two diggers break salt at the face, two kneel at the pans and the leaking wall, one rakes, one cooks and lifts from the brine. Nevos Ulvarys walks his terrace above them. At night the shed is locked on all six | the yard, the pan-house and the mine, from 6:00 |
+| Thorn (abused) | A row of people hoe in the saltrice and Hoxhi is the first in and the last out. Tsleemu lifts cargo at two quays, Gulsa-Ma lifts sacks in the granary, and Nevyn Dralor, a Dunmer, sweeps the fort road. On the granary's table is the sheet of what Gulsa-Ma owes for his mother | the fields and the road from 5:00, the quay and the granary from 7:00 |
+| Fort Thornmoth (bent) | A cart with no ox in the yard and the fort's paper on the box beside it: what the room that it takes up has been charged at | at any hour |
+| Gideon (bent, correct on paper) | Tsux-Nei lifts cargo on the quay while Nuxal-Tei of the Company stands over him. Wets-the-Ink copies at a desk among spoiled sheets | the quay 13:00 to 19:00, Nuxal-Tei from 14:00 to 16:00 |
+| Jal-Veesa (fair) | Kuxan-Deel kneels at the stakes of the weir with Pezuul-Ja, whose weir it is, at work beside him | the jetty, 8:00 to 12:00 |
+| Helstrom (fair) | One porter lifts goods off the boats, with no overseer | the landing, 9:00 to 18:00 |
+
+There are three papers in the province (Ashgate, Thorn, Fort Thornmoth) and there should be few more: the marsh is no place of
+rolls and lists. A place built from a city kit has no added sign.
+
+**Why it was not seen before.** The people were there and the work was not. Naa-wulm's work stop was the cook's fire, with no labour in
+its ring, so he walked about; the diggers, Hoxhi and the porter had stops with nothing to play at, or a marker of folded
+arms. Somebody does only what their stop has for them to do. Each stop now has its labour
+(`tools.places idles --labour`), and `python3 -m tools.argonia_world.owing check` fails a worker who has none.
+
 A player walking the main quest meets it at Ashgate in the first hour, then in its fair form at Jal-Veesa, at its worst round
 Thorn, and in its paper form in Gideon. No other built place shows it: none has a reason to.
 
@@ -67,7 +87,8 @@ Thorn, and in its paper form in Gideon. No other built place shows it: none has 
 
 ## What each can be asked
 
-The people at Ashgate, Jal-Veesa, Thorn, Gideon and Fort Thornmoth above have the topic **The Owing** (`talk.owing`); Hara-Jeel, Tsonac, Helstrom and Coldbrine tell theirs under Yourself and Your work. A worker says who judged them, what they did, how many days, who was
+The people at Ashgate, Jal-Veesa, Thorn, Gideon and Fort Thornmoth above have the topic **The Owing** (`talk.owing`); Hara-Jeel, Tsonac, Helstrom and Coldbrine tell theirs under Yourself and Your work. At Ashgate the first worker met,
+Naa-wulm, explains the Owing whole under Yourself, so a new player learns it whichever topic is picked. A worker says who judged them, what they did, how many days, who was
 owed, who owns the debt now and what has been added; then what they think of it. An owner, a clerk or a judge answers from their side. The first
 time, the whole of the institution is explained (lore, section 7). What each did is theirs alone: no two people in the
 world have the same misdeed.
@@ -80,7 +101,9 @@ first quest, Who Breaks Chains, is built, these answers start it.
 
 | Now | How |
 |---|---|
+| Learn what it is from the first worker met | Naa-wulm at Ashgate, under Yourself as well as The Owing |
 | Hear both sides and make up their own mind | the two topics |
+| Read what was added, and set it against what each side says | the three papers |
 | Owe days themselves | arrest in a native place: the Owing instead of a cell ([law](law.md)) |
 | Find the house with two lanterns in Thorn from the rumour alone | Llaros Seloth's house stands and its lanterns are lit |
 

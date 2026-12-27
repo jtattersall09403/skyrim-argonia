@@ -157,11 +157,14 @@ history most proudly is the one who tells their enemy where its houses stand.
 **The rumours.** Across the province people work in the fields, at the salt pans, in the mines and on the landings
 for an Owing. The owner asked for many of them, each with a story of their own. When a player asks a worker about
 the work, the worker tells that story. Some are working off a fair debt: a thief at Tenmal who stole a boat and has
-sixty days left, a Jal-Veesa net-mender who broke a weir. Many are not: a Surkina woman whose ninety days became
+sixty days left, a Jal-Veesa sedge cutter who drove his boat through a weir. Many are not: a Surkina woman whose ninety days became
 two hundred and seventy when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's days, a
 Stormhold delver sold twice in one season. Each of the second kind ends with a rumour. "There are people who take
 rolls and burn them. They call themselves Chainbreakers. They hang two lamps where they live. A herder at the farm
 at Smoking Byre says they freed his cousin."
+
+The people who tell it now, and the first half of that rumour, are in [the Owing, seen in the world](../../../../docs/design/the-owing.md): five workers,
+each under the topic Chainbreakers. They say nothing of Smoking Byre until the farm and this quest are built.
 
 The first such rumour starts a small quest, **Who Breaks Chains**. Its journal names the rumour and marks the farm
 at Smoking Byre, a Spray-Folk grazing and rice farm west of Seafalls in the east (189 m on foot from the boat stop at Seafalls,

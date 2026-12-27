@@ -300,7 +300,12 @@ each person's row is
 `{id, name, sex, race, culture_id, household: {id, role}, role, trade, wealth, level: null, status: "alive",
 tier: "AGENT_INVENTED", notes: [...], relations: [...], factions: [...], personality: {...}}` (`factions` only on
 a member of a body with a hand in the place), and `cast` on the row of a person a quest record places
-here. On `people.jsonl` the same person's `cast` is their class (`place-design`, The cast), judged person by person
+here. Somebody who works off an Owing, has served one, is owed one, owns another's debt or judges them has `owing`
+(`tools/argonia_world/owing.py`: the side, fair or bent or abused, the misdeed that is theirs alone in the world, the days set and owed today, who judged, who
+is owed, what was added, the work, and `tells`, the facts of their answer). They have wealth W1 where the debt was bought,
+the longest working day of the place, and a bunk by the work or a lodger's bed; an Argonian held for years far from their
+Hist has the look `{"palette": "washed", "markings": "none"}`, and nobody else has it.
+On `people.jsonl` the same person's `cast` is their class (`place-design`, The cast), judged person by person
 and never filled in by a rule: who gives a service is `service` or earlier, who a quest casts is `quest`, and
 `householder` is said plainly of a plain householder. `sex` and `race` are the cast's (above), and the built-on actor follows them. `culture_id` is
 the place's culture unless the backstory makes the person an outsider. `level` stays null.

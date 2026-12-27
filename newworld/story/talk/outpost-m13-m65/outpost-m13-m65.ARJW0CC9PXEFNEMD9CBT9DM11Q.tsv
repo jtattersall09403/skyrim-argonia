@@ -4,6 +4,10 @@ talk.greet-stranger	You are not one of our gang. Say what you need.
 talk.greet-friend	You have come back to us. That is good to see.
 talk.self	I am Naa-wulm. I cut reed here. Every one of us in this gang cuts for the gang-master until our sentences are served. I have not yet served mine.
 talk.self	No other cutter at this camp has served as long as I have. I have watched two barges come in and go away again.
+talk.self	My sentence is called an Owing. The villages of our people have no prisons.
+talk.self	When one of us steals or does harm, his village elders judge him and decide how serious the harm was.
+talk.self	They sentence him to so many days of labour for whoever he harmed. That person chooses the work.
+talk.self	When he has worked all of those days, his debt is paid. What he did is then forgotten.
 talk.work	Most days I am out on the reed beds along the river, cutting reed and tying it into bundles for the barge.
 talk.work	Hara-Jeel came with the new gang. I am showing him the banks so that he learns where the cutting is good.
 talk.work	Nobody here says a word against the gang-master to his face. I have learned to stay silent like the rest of them. I go on cutting reed instead.
@@ -15,3 +19,14 @@ talk.name:outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18	Hara-Jeel is my friend. I a
 talk.name:outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18	At night he is in the Barge Hold with the rest of the newcomers.
 talk.name:outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q	You have the oldest cutter here in front of you. From before first light until late evening I am out by the river, cutting.
 talk.name:outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q	At night I lie down under the open sky in the camp.
+talk.owing	I tied my raft badly in a storm. It broke loose and carried off the footbridge of a village below Stormhold.
+talk.owing	The elders there sentenced me to work for the village for a hundred and fifty days.
+talk.owing	The villagers needed coin for a new bridge more than they needed my hands, so they sold my debt to a trader.
+talk.owing	He sold it to Dralin Uveran. I owe my days to him now and cut his reed.
+talk.owing	I had worked more than half of them when he began to add to my debt. He added days for my food and my mat.
+talk.owing	He added more when my bundles were short. Today I owe him three hundred and ten.
+talk.owing	I was bright green when I came. We lose our colour when we live too long away from the Hist, the tree of our birthplace.
+talk.owing	It comes back when we go home. I don't look at myself in the river any more.
+talk.chainbreakers	I'll say this quietly. I heard about them at night in the hold, from a woman who came on the last barge.
+talk.chainbreakers	A work roll is the paper where it is written who owes days of labour, and to whom. She said that the Chainbreakers take those rolls and burn them. After that, a master cannot prove what he is owed.
+talk.chainbreakers	She told me that they hang two lamps where they live. I have not met any of them. I don't know where you would look, or if it is true.

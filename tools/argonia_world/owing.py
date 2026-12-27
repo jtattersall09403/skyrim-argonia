@@ -130,7 +130,7 @@ def brief(p: dict) -> list[str]:
     o = p.get("owing") or {}
     if not (o.get("tells") or o.get("rumour")):
         return []
-    L = [f"## The Owing you tell of ({TOPIC}; written by dialogue-write, \"A line about an Owing\")",
+    L = [f"## The Owing you tell of ({TOPIC}; written by dialogue-write, \"A concept with an approved explanation\")",
          f"- your side of it: {o['side']}; it is {o['state']} here (docs/design/the-owing.md)"]
     names = {"harm": "what was done", "set": "days first set", "now": "days owed today", "judged": "judged by",
              "owed_first": "first owed to", "owed_to": "owed now to", "added": "added since", "work": "the work"}

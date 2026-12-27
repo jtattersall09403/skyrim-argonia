@@ -124,7 +124,8 @@ or minor places. The finished design is read against it row by row before any ro
       number is Skyrim's measured one for a city of that size, counted again when the people below are written
       (`place-law`, How many guards).
    5. **Local and cultural colour**: people who give the place its own identity (a tribe's elder, a pilgrim, a
-      street singer), each from the lore and culture of 4E 201, cited (`story/lore/`, the record's `people` note).
+      street singer), each from the lore and culture of 4E 201, cited (`story/lore/`, the record's `people` note). Those who
+      work off an Owing here, and who they owe, are settled by `place-law` (The Owing at work).
    6. **Plain householders** last: a city is filled, so they take the built beds nobody above needed, the beds a room gives the
       player (a let room, a guest's mat) apart. Never write the householders first and add the needed people after. Minor quests make them less plain later.
    Each person carries their class as `cast` on their people row (`quest`, `faction`, `service`, `guard`,

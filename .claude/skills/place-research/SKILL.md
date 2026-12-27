@@ -56,7 +56,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    ruling party at its seat, the Archwardens at a fort they garrison); `guards` where the watch is someone else's
    people; a faction's seat, branch or hall is a `hall` row naming its spaces once the place is drafted; a body
    present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
-   alone. What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
+   alone. Where people there work off an Owing, `present` says so and how fair it is, by the region (place-law, The Owing at work).
+   What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
    place is drafted (place-rule, The state here).
 5. Write the record as a sheet, one JSON file of the place's changed fields: `python3 -m tools.newworld.place_sheets check <file>`
    says what is wrong with it, `page` draws it as the Atlas shows it, and `apply` puts it into the records. It is right when:
