@@ -1584,3 +1584,9 @@
 {"item": "ask:i131-67:landed", "state": "done", "evidence": "efad93240: A running save is brought up to the plugins at each load: ArgoniaCatchUp gives every script of ours the plugins' own val", "at": "2026-12-27T14:34:09Z"}
 {"item": "ask:i131-69:landed", "state": "done", "evidence": "360b08c49: Issue 131: the menu picture fills any screen, every menu in IM Fell, our map markers reach the game", "at": "2026-12-27T14:36:29Z"}
 {"item": "ask:i131-71:landed", "state": "done", "evidence": "360b08c49: Issue 131: the menu picture fills any screen, every menu in IM Fell, our map markers reach the game", "at": "2026-12-27T14:36:29Z"}
+{"item": "ask:i131-74:landed", "state": "done", "evidence": "dc231c72d6", "at": "2026-12-27T15:13:16Z"}
+{"item": "ask:i131-75:landed", "state": "done", "evidence": "c6f9a145ed", "at": "2026-12-27T15:13:17Z"}
+{"item": "ask:i131-76:landed", "state": "done", "evidence": "c6f9a145ed", "at": "2026-12-27T15:13:17Z"}
+{"item": "ask:i131-77:landed", "state": "done", "evidence": "c6f9a145ed", "at": "2026-12-27T15:13:17Z"}
+{"item": "ask:i131-78:landed", "state": "done", "evidence": "c6f9a145ed", "at": "2026-12-27T15:13:17Z"}
+{"item": "ask:i131-76", "state": "judge", "evidence": "new shape: Sinks-Slowly fights only a player she sees pick the moss (IfSeenBy); the walk picks it seen and unseen", "at": "2026-12-27T15:13:17Z"}
