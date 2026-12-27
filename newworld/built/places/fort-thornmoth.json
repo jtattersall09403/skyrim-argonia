@@ -90,7 +90,7 @@
   "mesh:MothBarracks": "f04dadc028bba7311a4bf647432a81dd75638447410adc5f37d836661c86cf91",
   "mesh:MothBond": "2427be5419f61df316974effae41e769c5e5b5b01b14585b6eb2283b81aa8a54",
   "mesh:MothCaptain": "3aafb02bec3eddac64c83986db08fdda5e8b8ee2d31770893dc7f3861f42139f",
-  "outside:47,40": "05d77fe020d0a09975bfb3a4f115298af9779f616e90774a35e1422bc66f7290",
+  "outside:47,40": "0deabcd1fa8a95932bca943f89737d62b43cb7a4f865463024a60821c72fdb46",
   "outside:47,41": "8e58a1bafeb32347f561a6c969d9e638504b43734ff461ded99657f7da1ed7c1",
   "outside:47,42": "ad0b73e069377d4f16ffc73cda671e9faf3e7db0083e7bcd987199f12a2af2e9",
   "outside:48,40": "7af462f5d1b940254a7c7c69891a4c0584a07190adeb5dcb278dc7cad3b293b3",
@@ -115,7 +115,7 @@
   "room:MothBarracks": "2506936f50defb5f7e663cbae0e40dac9da0826455ff93356635c74b8d3b0570",
   "room:MothBond": "069eb9d49e03ea8e9288f7f42dc81b88accb4bb06e6e7acf90c9fd5da1f43ef1",
   "room:MothCaptain": "84866b81387bb7487e5e8a1dedbe7555165ab1e228e214c36807c06bbc6a879d",
-  "stock": "3f5368c5f57ae26dfaf1eb3c91000ac7b0de59750bc79c704124067d83261b6d",
+  "stock": "9c5fcfe7dec7e498ec2a5646d624ba11f228c317babd8e83163b05e3d5a2d97b",
   "street:FortJetty": "4452f69f534556d8e33757ac5378e0b25a985334e50adb4a924ee0c0c1ea0193",
   "street:FortToll": "130874b1d856d77fcaaf63bebe43f78984e6bb46a2b25f60877fae9368a55e1e",
   "street:FortWest": "5980badaf141824d9deb844c7b8f3d995137e814da1792c84f03ec900872b4a4",
@@ -125,7 +125,7 @@
   "street:the toll": "c01ff645b4c9ff4dacf539a45f41792949e9210a683aca6ab3d3ec677ac2e47f",
   "street:the wall walk": "5743e40b0e7e06091f9aab4cfd882e221f6528503f6794610509a59c3d264b84",
   "street:the west gate": "cdfa5dfdcbf2f11cae21587c29f497ecbe67beba4841b2b3ea2fdf0fd9a8378d",
-  "street:the yard": "ee720ec89962eadfadab57908d0a56e0e10c8bb39a7e5e5022b423f342ddcc37"
+  "street:the yard": "cc6a289e7059754a12867ff07cfb47079b399cfab3fd6ea0c186c3d226711775"
  },
  "files": {
   "@people": "3b9ee21fabade749f4c63404c695d643cb17de13943d24359188c1ef23d25f90",
@@ -141,7 +141,7 @@
   "paint.jsonl": "5f7d3f1df53132c89b3a0e04670113e07452d4a8e2c68d423c50a005032a9fe0",
   "paths.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "people.jsonl": "252f3778ad678fcc55dda54903b1ca6b699f5c02d15ba5474a3b394bce1c7acf",
-  "place.json": "656a268ae127c839ab57a413876fcd467c9874d49e6aacff967d6fdf97e77923",
+  "place.json": "77f070831d6cb7b982865cbdd7f548ba3979ccc844e6704a2cc4d042a90e8d29",
   "spaces/MothArms/refs.jsonl": "e851b44742f88035b7da0e8237ccbf803f1471913224becc4275e4f6506e2391",
   "spaces/MothArms/space.json": "87a3d52080106d25f9d735325494b9322a0220a6371b87511236779e63850dc8",
   "spaces/MothBarracks/refs.jsonl": "56bb523ff65bec9196d2e3ebb4aae3232cc3a219b947534ab5ce4f0f30dca40e",
@@ -150,7 +150,7 @@
   "spaces/MothBond/space.json": "a58b9265486a9ac0678aa7a0b216347c9ced00368d5d0634b70fef3dc69c6627",
   "spaces/MothCaptain/refs.jsonl": "dbb5abba82f42a6ecb9604e2616c5689977c4cd9e30cdc994bb31862ae7e42da",
   "spaces/MothCaptain/space.json": "7789c8321668d20f34ba5228ca4f96a08e10466872e1ca6a8bc7b743652a00eb",
-  "spaces/exterior/refs.jsonl": "c22dc8336e675bcf13d3df588bfadade5074b4a4180b6e444a983e5183d7bcb9"
+  "spaces/exterior/refs.jsonl": "fa0dcc8d280be52da3612ccfe23faed18d6412c8a040595a85ea2281aabce244"
  },
  "beside": {
   "db/household.jsonl": "694e359c3ddcfa098ce2296424ffbbda69eed8d3c72ac43452dc83658bdcd631",

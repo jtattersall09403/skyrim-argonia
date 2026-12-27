@@ -167,7 +167,8 @@ of a village's or camp's outdoors.
    `python -m tools.places idles <place> --labour <person id> <the hour the stop starts> <kneel|gather|farm|sweep|chop|mine|watch> "<thing id>|<what it is>" --write`
    stands it on free floor inside that stop's ring, facing the thing, once for each stop of work. Everybody whose trade is
    labour has one at every long stop, or they walk about and nobody sees them work; make the ring small enough to leave out a marker of folded arms
-   or a look-out, since a person plays any marker in it. `watch` is the overseer's, standing over the work.
+   or a look-out, since a person plays any marker in it. `watch` is the overseer's, standing over the work. Where two people
+   work at one thing at the same hour, each one's stop has their own marker's id as its `ref`, never the thing's, so they never stand on one spot.
 3. An idle marker plays at a thing: warm-hands at a lit fire, spit or brazier within 3.7 m; browse at a stall,
    counter or table; chopping at a block; a lean at a wall. A marker carried without its thing drawn (its fire's
    enable parent left disabled, or the fire pruned) is a person acting at nothing: give it its thing or take it out.

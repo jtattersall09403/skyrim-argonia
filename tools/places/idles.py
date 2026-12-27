@@ -94,6 +94,13 @@ class Floor:
         self.tri = np.concatenate(self.tri) if self.tri else np.zeros((0, 3, 3))
         self.seg = np.concatenate(self.seg) if self.seg else np.zeros((0, 6))
 
+    def edge(self, p) -> np.ndarray:
+        """The nearest point where the floor ends: the foot of the wall."""
+        a, b, q = self.seg[:, :2], self.seg[:, 3:5], np.asarray(p[:2], float)
+        k = np.clip(((q - a) * (b - a)).sum(1) / np.maximum(((b - a) ** 2).sum(1), 1e-6), 0, 1)
+        at = a + (b - a) * k[:, None]
+        return at[np.argmin(np.hypot(*(at - q).T))]
+
     def near(self, c, r: float) -> "Floor":
         """The part of this floor within r of a point (in plan): a city's whole floor is not read for each stop."""
         import copy
@@ -231,8 +238,8 @@ def _free(p, taken) -> bool:
     return all(math.dist(p[:2], t[:2]) >= a or abs(p[2] - t[2]) > 100 for t, a in taken)
 
 
-def at_thing(P, floor: Floor, shapes: Shapes, r, reach, taken, near=None) -> dict | None:
-    """The best free floor before a thing: {pos, face, gap}."""
+def at_thing(P, floor: Floor, shapes: Shapes, r, reach, taken, near=None, fits=lambda s: True) -> dict | None:
+    """The best free floor before a thing: {pos, face, gap}. `fits`: what else the spot has to pass."""
     from scipy.spatial import cKDTree
     c = shapes.cloud(r)
     if not len(c):
@@ -252,8 +259,8 @@ def at_thing(P, floor: Floor, shapes: Shapes, r, reach, taken, near=None) -> dic
             got.append((abs(d[k] - (reach[0] + reach[1]) / 2.5), tuple(at[k]), tuple(h[i[k]])))
     got.sort(key=lambda g: (round(g[0]), g[1]))
     for _, p, q in got[:400]:
-        if _free(p, taken) and floor.clear(p) >= CLEAR and not shapes.between(p, q, r["id"]):
-            return {"pos": p, "face": _facing(p, q)}
+        if _free(p, taken) and floor.clear(p) >= CLEAR and not shapes.between(p, q, r["id"]) and fits(s := {"pos": p, "face": _facing(p, q)}):
+            return s
     return None
 
 
@@ -529,6 +536,17 @@ def island_at(ctx, comp, space: str, pos, home):
     return best[1]
 
 
+def usable(pid: str, space: str, base: str):
+    """Whether a piece of furniture can be used at a spot by the room's own judge (use_space.faults: a way in to it, floor under its feet)."""
+    from tools.places import use_space, xform
+    from tools.places.draft.io import catalogue_bases
+    from tools.places.look.scene import Scene
+    b = catalogue_bases({base})[base]
+    there = [q for q in Scene(pid, None, space=space).pieces if q.get("base") != base]
+    return lambda s: not use_space.faults({"id": "labour", "kind": "furniture", "edid": b.get("edid"), "model": b["model"], "base": base,
+                                           "m": xform.matrix(list(s["pos"]), [0.0, 0.0, s["face"]], 1.0)}, there)
+
+
 def labour(pid: str, ctx, asks: list[list[str]]) -> tuple[list[dict], list[str]]:
     """One labour marker inside the ring of one stop each: an ask is the person's id, the hour the stop starts, the kind, and the
     thing: an id of the stop's space to face (`<id>|<what it is called>`), or plain words for what lies about them. The row says whom it is `for`. The floor is found as every marker's is: free,
@@ -559,15 +577,18 @@ def labour(pid: str, ctx, asks: list[list[str]]) -> tuple[list[dict], list[str]]
         if space == "exterior":
             floor.water = lambda x, y: ground.water(x, y) if ground.wet(x, y, 0.0) else None
         rows = [x for x in _live(P) if x["space"] == space and x.get("pos") and math.dist(x["pos"][:2], pos[:2]) < ring + 1200]
-        spot = None
+        spot, fits = None, usable(pid, space, LABOUR[kind][0]) if kind == "mine" else lambda s: True      # a pickaxe's marker is furniture
         if r is not None and (P["bases"].get(r["base"]) or {}).get("model"):
-            spot = at_thing(P, floor.near(pos, ring + 200), Shapes(P, rows), r, (14.0, 90.0), mine, {"pos": pos, "ring": ring - 4})
+            spot = at_thing(P, floor.near(pos, ring + 200), Shapes(P, rows), r, (14.0, 90.0), mine, {"pos": pos, "ring": ring - 4}, fits)
         if spot is None:
             pts = floor.near(pos, ring + 200).points(np.asarray(pos[:2]) - ring, np.asarray(pos[:2]) + ring, pos[2], 120.0)
             pts = [q for q in pts if math.dist(q[:2], pos[:2]) <= ring - 4 and _free(q, mine) and floor.clear(q) >= CLEAR]
             to = r["pos"] if r is not None else pos
             pts.sort(key=lambda q: (round(math.dist(q[:2], to[:2]) / 12), tuple(q)))
-            if pts:
+            if kind == "mine":     # the rock is the wall: he looks at it, the floor he came over behind him
+                turns = [k * math.pi / 8 for k in (0, 1, -1, 2, -2)]
+                spot = next((s for q in pts for t in turns if fits(s := {"pos": tuple(q), "face": (_facing(q, floor.edge(q)) + t) % math.tau})), None)
+            elif pts:
                 spot = {"pos": tuple(pts[0]), "face": _facing(pts[0], to) if math.dist(pts[0][:2], to[:2]) > 8 else 0.0}
         if spot is None:
             said.append(f"  {p['name']} {start}: no free floor in the ring of {ring:.0f}")

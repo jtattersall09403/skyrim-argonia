@@ -141,3 +141,25 @@ def test_labour_stands_within_the_ring_of_the_stop_and_says_whom_it_is_for(monke
     assert len(rows) == 1 and r["for"] == "t.a" and r["base"] == idles.LABOUR["kneel"][0] and "cut reed" in r["why"]
     assert math.dist(r["pos"][:2], (0, 0)) <= 96 and math.dist(r["pos"][:2], (40, 0)) >= idles.APART
     assert "folded arms in the same ring: IDLE1" in said[0]
+
+
+def test_a_pickaxe_stands_only_where_the_room_lets_a_person_use_it_and_looks_at_the_wall(monkeypatch):
+    """Coldbrine: a miner's pickaxe stood with its back to the rock, and nobody could step up to it."""
+    from tools.places import check, life, people_mesh
+    p = {"id": "t.a", "name": "Ada", "routine": [{"start": 7, "hours": 5, "kind": "work", "at": {"space": "Mine", "pos": [0.0, 0.0, 0.0], "radius": 100}}]}
+    monkeypatch.setattr(life, "load", lambda pid: {"folk": [p], "refs": [], "bases": {}})
+    monkeypatch.setattr(life, "_live", lambda rows: rows)
+    monkeypatch.setattr(check, "components", lambda *a: {})
+    monkeypatch.setattr(check, "door_pairs", lambda ctx: {})
+    monkeypatch.setattr(check, "built_ground", lambda ctx: None)
+    monkeypatch.setattr(people_mesh, "arrival_island", lambda *a: 0)
+    monkeypatch.setattr(idles, "taken_spots", lambda *a: {})
+    f = _Floor()
+    f.edge = lambda q: np.array([q[0], 500.0])           # the rock is north of everything
+    monkeypatch.setattr(idles, "Floor", lambda *a: f)
+    monkeypatch.setattr(idles, "usable", lambda *a: lambda s: s["pos"][0] >= 48)
+    rows, _ = idles.labour("t", {"navs": {}}, [["t.a", "7", "mine", "salt in the rock"]])
+    r = rows[0]["row"]
+    assert r["kind"] == "furniture" and r["pos"][0] >= 48 and r["rot"][2] == 0.0
+    monkeypatch.setattr(idles, "usable", lambda *a: lambda s: False)
+    assert idles.labour("t", {"navs": {}}, [["t.a", "7", "mine", "salt in the rock"]])[0] == []

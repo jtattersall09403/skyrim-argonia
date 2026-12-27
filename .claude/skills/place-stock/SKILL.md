@@ -204,7 +204,9 @@ a trader sells first what the place itself makes, and each household keeps the t
 - **Papers.** A written paper that lies in a container (a looter's note, a list) is the container ref's `note` {name, text} on its
   row in the place's `refs.jsonl`, added with the ref; the build makes the paper and puts it in. One that lies in sight is a
   plain sheet (`python -m tools.places thing <place> add --base Skyrim.esm:10F786 --to x,y,<the top it lies on>`) with the
-  same `note` on its own row; the build gives it our words. Any sum on it adds up, and it agrees with what its people say.
+  same `note` on its own row; the build gives it our words. In a kit-built place
+  whose heaviest view is already over Skyrim's (`python -m tools.kits.view_cost <place>`), it lies in a container that stands there, which has a `name` telling whose it is.
+  Any sum on it adds up, and it agrees with what its people say.
 - The owner is a person, a household or a faction, so that taking it is stealing. Only bodies, the wild and the
   ruined are nobody's.
 - On wild ground the tier follows the place's reward band: the way in is stocked one tier below it, and the
