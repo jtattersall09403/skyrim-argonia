@@ -920,7 +920,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Toh-Reel-Ka do not know the Shadowscales survive and offered them no charter; no tree-minder knows of the dreamers.
   Applied to the ten plot pages, the lore and owner-bar.
 - 2026-11-17 (#76): "It sounds like you've put Alten Corimont in which is good but I can't see it in the Atlas
-  artifact. Same for Bramman's watch and other stuff." The Atlas is republished whenever the place records change:
+  artifact. Same for Bramman's watch and other stuff." The Atlas is republished when the place records it shows change (2026-12-27, the last entry of its subject):
   only the lead publishes it, and the deploy check fails while a republish is owed.
 - 2026-11-17 (in session, the main quest's records): "Write the detailed quest records for the main quest only." The
   paper player loop changes: "get rid of the different personas, and all the judgment about how good it is and any
