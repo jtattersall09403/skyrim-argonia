@@ -1162,27 +1162,27 @@
   {
    "id": "orestheia",
    "who": "kothringi",
-   "degree": "reworked",
-   "what": "hill city built as one great instrument",
-   "lore": "Music was the centre of Kothringi life, and the lore speaks of the vast, complicated ruins of their capitals, deep inland.",
-   "here": "At Orestheia they made a whole city to be played, with chime-towers up its three streets and a royal hall that sounds like a drum.",
+   "degree": "new form",
+   "what": "Kothringi capital built down into enormous caverns",
+   "lore": "The lore speaks of the vast, complicated ruins of the Kothringi capitals, deep inland. It says that they were once slaves of the Ayleids, that they built on Ayleid ruins, and that music was the centre of their lives.",
+   "here": "At Orestheia they took the caverns under their old masters' halls and built a city there, because stone carries sound.",
    "cite": "story/lore/topics/lost-peoples.md",
-   "do": "Climb a dead city street by street while its towers ring in the wind, up to the broken dome at the top.",
-   "summary": "Orestheia was the seat of the Kothringi kings and of the knights who served them. It is a round hill of domed stone houses, each a step above the last, with one enormous broken dome at the top. Chime-towers line the three streets that climb it. The wind still plays them, and the dead knights walk to the sound.",
-   "look": "From a distance it is a hill of domes rising to one vast broken dome. Bare stone towers stand up between the roofs with iron arms held out, and hundreds of green chimes hang from them. A broken causeway leads to a gate cut all over with the triskelion, the Kothringi sign with three curved legs. A silver-blue horn as long as a man lies beside it on a stone stand. Behind the gate three streets curl up the hill, one for each leg, past round houses with fallen roofs, bead-makers' kilns and a yard of pale statues. Coloured glass is set in the walls. The towers by the gate have the deepest voices and those above have higher ones, so the tune climbs with the walker. The streets meet at the knights' square and their long barracks. Above it a ring of standing stones goes round the royal hall. The floor inside is laid over a hollow, and a footstep on it sounds like a drum.",
-   "under": "Below the royal hall the stone turns white, and the rooms turn square and arched. The Kothringi built their galleries round these Ayleid halls and strung them with chimes. Lower still an undercroft is half full of water. The kings' vault is at the bottom. From it a door opens, one way, to the lower town.",
-   "people": "None living but five of the Unbound, camped before the great door. The dead are many. The city prayed to Z'en, Dibella, Mara and Kynareth. Each god has a chime at that door.",
+   "do": "Climb a dead hill town to the royal hall, open its door of chimes, and find that the city is underneath.",
+   "summary": "On the hill at Orestheia there are three streets of fallen round houses, a line of chime-towers and one enormous broken dome. That is only the top. The seat of the Kothringi kings is under the hill, in three great caverns one below another, behind a door that opens only to music. The knights died of the Flu and still walk in it.",
+   "look": "From a distance it is a small hill of domes rising to one vast broken dome. Bare stone towers stand up between the roofs with iron arms held out, and hundreds of green chimes hang from them. A broken causeway leads to a gate cut all over with the triskelion, the Kothringi sign with three curved legs. A silver-blue horn as long as a man lies beside it on a stone stand. Behind the gate three short streets curl up the hill, one for each leg, past round houses with their roofs fallen in. Coloured glass is set in the walls. The towers by the gate have the deepest voices and those above have higher ones, so the tune climbs with the walker. At the top a ring of standing stones goes round the royal hall. The floor inside is laid over a hollow, and a footstep on it sounds like a drum.",
+   "under": "The doors of the royal hall are the way in. At its far end is the door of chimes, and behind that is the city. A gallery hung with chimes winds down round an open shaft, and its windows look out into the dark over three enormous caverns. In the first, round houses cover the floor and climb the walls, street above street, some whole and most of them broken open. Roots of the great Hist forest hang through the roof, and the sap in them gives an amber light. The second holds the knights' square, their long barracks, a yard of pale statues and a foundry where a bell as large as a house still hangs over its pit. The third is a black lake, with an island of cairns that glitter with beads. The streets on its shore are half under water. Beyond them the stone turns white, and the rooms turn square and arched: Ayleid halls, older than the city. The last is the kings' vault. A door opens out of it, one way, to a long stair up to the streets on the hill.",
+   "people": "None living but five of the Unbound, camped in the royal hall before the great door. The dead are many: knights on the hill and in the gallery, and the city's own people below. The city prayed to Z'en, Dibella, Mara and Kynareth. Each god has a chime at that door.",
    "economy": "Nothing comes out. The Root-Folk do not go in.",
-   "present": "The great door has no lock. It opens to four chimes struck in the order of a hymn, and the Unbound do not know the hymn. One wrong try has cost them two people. One of the towers has begun to ring on still days. A knight's journal lies in one of the round houses.",
-   "history": "The Kothringi raised it on an Ayleid town. They set each house a step above the last, so that every roof was in the king's sight. Each new knight hung a chime on the towers. When the Flu came, the knights shut a seal-stone of the last Argonian king behind the door of chimes and died in the streets.",
-   "dangers": "Dead knights in every street. A wrong chime wakes more. Slaughterfish in the undercroft and a wraith in the vault.",
+   "present": "The great door has no lock. It opens to four chimes struck in the order of a hymn, and the Unbound do not know the hymn. One wrong try has cost them two people. When the wind drops they can hear other chimes answering from behind the door, a long way down. They believe there is one vault behind it. A knight's journal lies in one of the round houses on the hill.",
+   "history": "The Ayleids cut the first halls here, and Kothringi slaves did the cutting. When the slaves were free they took the caverns for themselves. A people of music could hear one chime from the top of the city to the bottom, so they built downward for three thousand years and put only a gate, three streets and the royal hall in the open. Each new knight hung a chime in the gallery. When the Flu came, the knights shut a seal-stone of the last Argonian king behind the door of chimes and died on the hill. The people died in their houses below.",
+   "dangers": "Dead knights in every street on the hill. A wrong chime wakes more. Below, the dead walk the gallery and the city in twos and threes, and there are long drops beside the paths. Slaughterfish live in the drowned streets, and a wraith stands in the vault.",
    "made": {
     "family": "Kothringi ruin",
     "shape": "dome-group",
-    "crown": "one vast broken dome over streets of smaller ones, with chime-towers between",
+    "crown": "one vast broken dome over short streets of smaller ones, with chime-towers between",
     "outline": "M0,150,13;d-62,12,8,1;d-50,13,8,3;d-38,13,8,6;d-26,13,8,9;d26,13,8,9;d38,13,8,6;d50,13,8,3;d62,12,8,1;b0,46,6,12;d0,38,21,18;-c9,12,16,28;q-56,2.6,17,2;b-56,7,.9,18;b-58.8,1.3,3.2,14.8;b-57.2,1.3,2,16;b-54.8,1.3,2.6,15.4;b-53.2,1.3,3.8,14.2;q-44,2.6,20,5;b-44,7,.9,24;b-46.8,1.3,3.2,20.8;b-45.2,1.3,2,22;b-42.8,1.3,2.6,21.4;b-41.2,1.3,3.8,20.2;q-31,2.6,20,8;b-31,7,.9,27;b-33.8,1.3,3.2,23.8;b-32.2,1.3,2,25;b-29.8,1.3,2.6,24.4;b-28.2,1.3,3.8,23.2;q33,2.6,16,8;b33,7,.9,23;b30.2,1.3,3.2,19.8;b31.8,1.3,2,21;b34.2,1.3,2.6,20.4;b35.8,1.3,3.8,19.2;q45,2.6,19,5;b45,7,.9,23;b42.2,1.3,3.2,19.8;b43.8,1.3,2,21;b46.2,1.3,2.6,20.4;b47.8,1.3,3.8,19.2;q57,2.6,15,2;b57,7,.9,16;b54.2,1.3,3.2,12.8;b55.8,1.3,2,14;b58.2,1.3,2.6,13.4;b59.8,1.3,3.8,12.2",
-    "materials": "Grey-white fieldstone, iron, tin and copper, moonstone, coloured bead. White Ayleid stone below.",
-    "interiors": "Seven: three or four round houses, the barracks, the royal hall and the halls and vault below it.",
+    "materials": "Grey-white fieldstone, iron, tin and copper, moonstone, coloured bead. Below, cavern rock, Hist root and white Ayleid stone.",
+    "interiors": "A sprawling delve. On the hill are the royal hall and three or four round houses. Below are the chime gallery round its shaft, the three caverns, about ten houses to go into, the barracks, the foundry, the drowned streets, the Ayleid halls and the kings' vault.",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -1192,40 +1192,66 @@
      },
      {
       "kit": "ayleid-white"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the cavern rock and the lake"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the roots in the roof"
      }
     ],
     "pieces": [
      "chime-tower with iron arms, whole, broken and fallen",
      "round house with bead windows, domed and fallen in",
      "the royal hall's great broken dome",
-     "knights' long barracks",
      "ring of standing stones",
-     "curling street with a triskelion at its head",
-     "chime gallery round an Ayleid hall"
+     "chime gallery with windows, round a shaft",
+     "cavern wall built over with houses and streets",
+     "knights' long barracks",
+     "foundry with a hanging bell as large as a house",
+     "island of bead cairns",
+     "joint where fieldstone meets an Ayleid wall"
     ]
    },
-   "gives": [],
+   "gives": [
+    [
+     "the knights' dead in the barracks",
+     "the knights' dead in the barracks, in the second cavern"
+    ],
+    [
+     "the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs",
+     "small caches in the houses on the hill and in the city below, the barracks' racks of Kothringi arms and the Unbound's packs"
+    ],
+    [
+     "slaughterfish in the undercroft's deep water",
+     "slaughterfish in the drowned streets by the lake"
+    ]
+   ],
    "needs": [
     [
      "mn15: the carved gate at the end of a broken causeway; knights' dead in the streets and barracks",
-     "Unchanged. The barracks stand on the square where the three streets meet."
+     "The gate and the dead in the streets are unchanged, on the hill. The barracks are now in the second cavern. No step of the quest happens in them."
     ],
     [
      "mn15: five Unbound in the royal hall before a great door with no lock, and four named chimes hung out of the hymn's order",
-     "Unchanged."
+     "Unchanged. The royal hall is on the hill, and its doors are the way underground."
     ],
     [
      "mn15: deep halls, the richest hoard, the second seal-stone, the kings' tablet and its copy, the captain's wraith",
-     "Unchanged, in the Ayleid halls."
+     "Unchanged. The deep halls are the Ayleid ones below the lake, and the vault is the last of them."
     ],
     [
      "mn15: the side vault with its chest, the half-flooded undercroft, and a one-way door from the vault to the lower town",
-     "Unchanged."
+     "The drowned streets by the lake are the flooded undercroft, with a dry walk round them. The side vault is off the gallery. The one-way door leads to a stair up to the streets on the hill."
     ]
    ],
-   "ground": "The rise is shaped into a round hill 13 metres high. The causeway stays.",
+   "ground": "The rise is shaped into a round hill 13 metres high. The causeway stays. The caverns are reached through the royal hall's doors, so nothing is dug in the marsh.",
    "downstream": [
-    "mn15's place descriptions can use the chime-towers. No stage changes"
+    "mn15: the way down now goes through the city. The journal line \"Go down through the galleries and the flooded undercroft to the Kings' Vault\" gains the city, and so does the talk that sends you there. The steps of the quest stay the same",
+    "The Orestheia Deep in the plan of what lies underground, and the Kothringi lore page's plan of the city",
+    "The Kothringi Deep kit gains the caverns, the foundry and the island of cairns"
    ],
    "group": "quest"
   },

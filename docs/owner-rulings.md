@@ -2629,3 +2629,7 @@ Asked whether the next update may install the free Virtual Display Driver 25.7.2
 ## 2026-12-27: the far landscape is made before his walk (chat)
 
 "It's not this - the map has never shown the trees and buildings it should - and we've made LOD loads of times. And while we're on it, please make the LOD in this session too so I have the correct version in when I do my walk. This should include the fix for the distant mangrove having no leaves" And before it: "If trees, buildings or roads are missing, after diagnosing why, fix it." The rule: The far landscape is made now, in this session, before his walk, with the world map's trees, buildings and roads and the leafy distant mangroves right in it, each proven on the small world first. It is then used as made, and later changes to the world or a place are edits of it.
+
+## 2026-12-27: the Kothringi capital is a delve (chat)
+
+"But the capital I wanted as a late game dungeon delve type place, with some overworld and with a load door into the underground, with the bulk of the city being built into enormous underground caverns." The rule: Orestheia, the Kothringi capital, is a late-game delve: a small part of it stands in the open, a load door leads underground, and most of the city is built in enormous caverns. The Kothringi as a people are not told as sailors: the table of how each people builds covers their inland styles, by the ground they stand on.
