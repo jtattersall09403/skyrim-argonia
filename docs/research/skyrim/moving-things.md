@@ -6,16 +6,16 @@ Research only, 2026-12-27. Nothing was tried in the game; every "trial" below is
 |---|---|---|---|---|
 | 1 | Turning, bobbing for show (wheels, sails, cloth) | **Proven in the game's content** | looping held models | Write it. Place the held record. A new turning piece of ours is a kit job not yet done once. |
 | 2 | Lever, plate or wheel moves a gate, bridge, block | **Proven in the game's content**; not yet built by us | hundreds of placed gates and bridges with vanilla scripts | Write it as one puzzle block, to be built and walked once. Use held gates, bridges, levers. |
-| 3 | Platforms and lifts carrying the player | Lift as a load door: **proven in content**. Rising floor under the player: **documented only**. Platform that travels with the player: **not known to work** | Dwemer lift doors; trap platform; community reports | A lift is a door with a fade. Do not promise a ride until trial T3 passes. |
-| 4 | Boats and houseboats | Bobbing in place: **proven in content**. Seated ride along a route: **proven by a mod we hold** (records only; never run by us). Standing on a drifting deck: **not known to work** | MSTT boat models with attached cargo; SSKMovingBoats | Houseboats may bob (T4 first). A journey is seated, or a fade. |
+| 3 | Platforms and lifts carrying the player | Rising floor and unfolding stairs: **in the game's content**, ride not yet run by us. Platform that travels with the player: **done by mods with their own SKSE plugin**; for us it needs our plugin | TrapNorPlatform01; RowRim source | Write rising floors (trial T3a first). Write travelling platforms only with "needs our plugin" beside them. |
+| 4 | Boats, rafts, houseboats | Bobbing: **in the game's content**. Seated route: **mod we hold**. Walking a moving deck: **done by SKSE boat mods**; for us it needs our plugin. People walking about a moving deck: **not found anywhere** | RowRim source; Seafarer and Nightrunner pages | A route boat the player walks is possible once our plugin is built. No boat the player sails (ruling no-sailed-boats). Residents do not walk a moving deck. |
 | 5 | Water rising and falling in a room; flow | Rise and drain: **proven in content**. A current that carries the player: **not known to work** | Nchardak, Hrothmund's Barrow, Irkngthand | Write rooms with 2 to 4 water levels, set by levers. One new block; walk once. No currents. |
 | 6 | Hydraulic machines | Valves, pistons, gears, water stages: **proven in content**. Floats, counterweights as one machine: **documented only** (composed) | same scripts; TranslateTo | The machine is cause and show: lever, sound, water or gate moves. No physical balance or weight puzzle. |
 | 7 | Hung on chains; floating loose | Hung and swinging: **proven in content** (ours built, never seen recorded). Loose floating: **not known** | hinge and chain-constraint models; tools/newart/still.py | Hang signs, chimes, lamps as show. No puzzle depends on where a physics piece comes to rest. |
 | 8 | One-time events | Collapse of a built thing: **proven in content**. A falling tree: **documented only** | collapsing bridge, hall, wall models | Write a held collapse. A tree fall is our own animated model (T8). |
-| 9 | Rotating rooms or bridges | Turning pillars, doors, bridge-and-tower pieces: **proven in content**. Turning a room with the player inside: **not known to work** | puzzle pillars, rotating door, Fahlbtharz | The player stands still on firm floor while the thing turns. |
+| 9 | Rotating rooms or bridges | Turning pieces: **in the game's content**. Standing on one while it turns: needs our plugin | Fahlbtharz; RowRim moves and turns the floor under you | Turn things while the player is on firm floor, unless the plugin is built. |
 
-Verdict on "can we make things that move": yes for 1, 2, the water in 5, collapses in 8 and turning pieces in 9. Riding
-on a moving thing (3, 4) is the weak part, and no design should rest on it before its trial.
+Verdict: yes. 1, 2, the water in 5, collapses in 8 and turning pieces in 9 are in the game. A floor that carries the player (3, 4, 9) is done
+by the sailing mods with a plugin of their own, and needs ours. A record that writes one says so.
 
 ## The standing rule against moving things
 
@@ -79,41 +79,83 @@ Three mechanisms:
   things (minor-place-promises:71).
 
 ### 3. Platforms and lifts
-- Dwemer lifts are **load doors**: DOOR `0CD6BF` [10], `0D3972` [2], DLC2 `020753/020754` (sequences Open/Close).
-- TrapNorPlatform01 `07325C` [10 + 1 Dragonborn]: behaviour-animated keyframed floor, events `128Up` to `768Up`
-  (`TrapNorPlatform.psc`), layer 1/2/14, with a spike bed `073265` [21]. It is built to raise whoever stands on it; how
-  cleanly the player rides it is trial T3a.
-- DLC2 translating platform `028DDB` / `03D1CC` (TransPlatform01.nif: no geometry, 4 sequences): other refs are fixed to it
-  with the REFR `XATR` subrecord (18 attachments to the 2-state one, 1 bridge to the Fahlbtharz one). Carries things;
-  whether it carries a person: trial T3b.
-- Community reports (web search, not measured by us): a keyframed elevator's collision did not take the player with it,
-  riders slid or skipped; `SetVehicle` with a seated actor was the suggested way
-  ([Nexus forum](https://forums.nexusmods.com/topic/2444184-animated-elevator/),
-  [gamesas](http://www.gamesas.com/elevator-slide-possible-t292265.html),
-  [gamesas, collision](http://www.gamesas.com/translateto-collision-issues-with-moving-statics-t292127.html)). The CK wiki
-  pages answered 403; a search summary of [TranslateTo](https://ck.uesp.net/wiki/TranslateTo_-_ObjectReference) and its
-  talk page says static collision can be left behind unless the body is layer ANIMSTATIC/keyframed.
-- Our SKSE: eight plugins of ours build (skse/); none touches the character controller. Carrying the player by plugin is
-  an untried route.
-- Followers: places promise none (places-of-wonder.md:189); summons and fighting people would still be on a static
-  walking mesh. NPCs are never required to ride.
+
+**The base game and DLCs** (NIFs read from the two mesh BSAs; layer / motion / quality are the values in the file):
+
+| Thing | How it moves | Collision in the NIF |
+|---|---|---|
+| TrapNorPlatform01 (Ansilvund01/02, Angarvunde01, ForsakenCave02, Folgunthur01, Forelhost02, ShriekwindBastion01, two WarehouseTraps refs, DLC2RRBulwarkCave) | Havok behaviour graph; events 128Up..768Up, StartingHeight (TrapNorPlatform.psc) | floor ANIMSTATIC, box-inertia, quality fixed; skirt STATIC; spikes TRAP |
+| TrapNorPlatformStairs (Angarvunde, Ruunvald, Kolbjorn, TempleofMiraak) | graph | ANIMSTATIC |
+| DweRetractableStairs01 (Bthalft, Fahlbtharz04, Nchardak02) | graph | 8 steps, each ANIMSTATIC |
+| ApoBendingBridge01, ApoBendingHallway01, ApoExtendingHallway01, ApoPlatBStairAnim01 (Apocrypha) | graph; bent and extended by trigger scripts (DLC2dunBook3HallMove*.psc, DLC2ApoExtendingHallScript.psc) | jointed ANIMSTATIC helpers |
+| WRDrawBridge01 | NIF sequences Forward/Backward | bridge ANIMSTATIC |
+| TransPlatform01 / DLC2TranslatingPlatform01 | sequences; other refs hung on it by XATR (Apocrypha DLC2Book02, one bridge in Fahlbtharz) | the helper has no floor of its own |
+| Fahlbtharz rotate helpers | graph; 54 pieces hung by XATR | the pieces' own |
+| ShipRowBoatAnim01 | sequence SpecialIdle, cargo hung by XATR | ANIMSTATIC |
+| Dwemer "lifts", Blackreach lifts | load doors (blackreachExitElevatorScript.psc activates a door) | no ride |
+| Tel Mithryn lift | furniture markers (DLC2TelvanniTowerFloatUp/Down) | no floor |
+
+Bethesda also moves the player himself by script: DA09Script.psc:124-127 (`PlayerRef.TranslateToRef`), and seats him
+on a moving cart with `SetVehicle` (CarriageSystemScript.psc:301). UESP names a "ceiling spike trap" in Ansilvund, where a
+TrapNorPlatform01 stands. I found no moving floor under the Soul Cairn, Forgotten Vale or Kagrumez names (name-filtered
+NIF scan). Our own trial T3a is what shows how cleanly the player rides the rising floor.
+
+**Mods.** "Held" means read on this machine; the rest is the mod's page or search summaries of it (Nexus answers 403).
+
+| Mod | How it does it | Carries a walking player? |
+|---|---|---|
+| Oars and Sails / RowRim (Miguel32, GPL-3.0, github.com/miguelspence97-gif/OarsAndSails, v1.8.90; code read) | SKSE: hidden collision-only hull switched to keyframed, given a velocity every frame | yes, by its code and author's log (section 3a) |
+| Seafarer - Sea Warfare (Nexus 204186) | SKSE, built on the code above | page: walk the deck under way; followers placed on deck |
+| The Nightrunner (Nexus 204206) | SKSE moves the ship | page: walk the deck while she coasts; followers stand on deck while you steer |
+| Boats and Floes (github.com/evodube/Boatsandfloes, GPL-3.0; code read) | SKSE moves existing boat and floe collision with `SetPositionAndRotation` under the player (dip and tilt, no travel) | stands on it; actors too |
+| Sailable Ship (held: esm only, no scripts) | placed ship moved by script | page: deck walking under way unstable, can fly off |
+| Sailboats / Scriptfree sailing (held: records) | the boat is a mounted creature (boat races with movement types) | player is mounted; its page warns of sliding off the deck |
+| SSKMovingBoats (held: records) | ACTI carrier, scripts sskBoatMovingScript*, sskBoatSeat | seated only |
+| Project AHO (held: scripts) | flying sphere: disable, MoveTo, camera shake (dimonoid25dwasp01ext.pex); lifts are load doors (DwaSpChFacadeLiftLeverLoad*); dimonoidertransporter TranslateToRefs itself, and no activator or placed ref carrying it was found | no |
+| King of the Murkmire (held) | sail system is fade and MoveTo (kotmsailsystemscript.pex) | no |
+| Wyrmstooth (held) | cart with SetVehicle/TetherToHorse; rising water by TranslateToRef | seated |
+| Sirenroot (held) | stone blocks, cubes and water moved by TranslateToRef | moves stones; no ride found |
+| Moonpath (held) | no script of it calls a translate or vehicle function | no |
+| The Wheels of Lull (author's source repo, themayor897/wheels-of-lull) | minecart and tram TranslateToRef themselves; boarding the tram is `PlayerRef.MoveTo` onto a platform or into a cart | not settled by the scripts |
+
+Vigilant, Glenmoril, Clockwork, Beyond Skyrim: Bruma and The Forgotten City are not on this machine, and the searches
+returned nothing about riding a moving platform in them.
+
+#### 3a. The engine
+
+- The player's controller (bhkCharacterController) holds `supportBody` (CommonLibSSE-NG
+  include/RE/B/bhkCharacterController.h:181) and `surfaceInfo` (:146), whose `surfaceVelocity` is the speed of the
+  ground underfoot (include/RE/H/hkpCharacterControl.h:20). The player's kind is bhkCharProxyController.
+- So the floor has to have a velocity. RowRim switches the body to keyframed
+  (`SetMotionType(kKeyframed)`, Plugin.cpp:5701) and each frame sets the linear and angular velocity that carries it to
+  its target; its header contrasts this with teleporting the body with no velocity (Plugin.cpp:22-24). Layer stays STATIC
+  unless changed. It gives the target's own speed plus a gentle correction (12 per second), because closing the whole gap
+  in one frame overshot Havok's fixed step and buzzed.
+- What the engine then does, by the author's own log (not run by us): "Walking and running are the engine's alone"
+  (Plugin.cpp:7048), and "the engine does not carry a player standing still on the keyframed hull reliably"
+  (Plugin.cpp:7162). Standing still, the plugin sets the controller's velocity to the deck's plus a pull back to the
+  spot. In the air it adds the deck's velocity.
+- The engine can put a moved body back to another motion type after a reload; the plugin checks and re-keys it
+  (Plugin.cpp:5315-5321).
+- Sliding: the reports (Nexus and gamesas forums, user reports alone) are of models moved by TranslateTo or an animation
+  with the rider left behind. The reading that a script-teleported body hands the controller no velocity rests on the
+  structures above and RowRim's two modes, not on a test of ours. Which layer or motion type rides without any plugin is
+  settled by trials T3a and T3c; no source settles it.
 
 ### 4. Boats, rafts, houseboats
-- Bobbing: ShipRowBoatAnim01 `089D2B`, ShipLongBoatAnim01 `089D29`, ShipLarge01Anim01 `089D2A` (MSTT, own sequence
-  `SpecialIdle`, collision layer 2). Skyrim.esm places none; Dawnguard 5, Dragonborn 2 outdoors, with cargo **attached by
-  XATR** (sacks, chests, lanterns, a strongbox), so what is on the deck rides the bob. Trial T4: stand on it, sleep on it,
-  save and load on it.
-- Drifting, seated: `SSKMovingBoats.esp` (held in the game's Data; not in our load order): ACTI boat carriers
-  (`clutter\vicn\BoatCar\*.nif`), scripts `sskBoatMovingScript*` with properties `sskBoatSeat`, `sskBoat_Follower`,
-  `IdleCartPrisoner*Sway`, `fBaseSpeed`: the rider sits and is moved. Its compiled scripts were not found on this machine;
-  we have not run it. Vanilla's seated moving ride is the opening cart (`SetVehicle`, CartRiderScript family).
-- Player-steered: Sailable Ship moves a placed ship, "no vehicle physics" (`docs/research/skyrim/native-map.md:243`,
-  `skyrim-combat-traversal.md:70`: deck walking at speed unstable). The owner dropped sailed boats.
-- Ships and boats of Tamriel (in our profile) is asset-only.
-- Houseboat: hull and decks bob; its inside is a load-door cell that stands still. The door on the hull is a separate ref;
-  the door ruling keeps a door in its sitting on its building, so a bobbing house needs its door attached by XATR or
-  modelled into the moving piece: trial T4b.
-- Walking mesh: a deck that moves gets none that moves; residents live on the fixed landing.
+
+- Bobbing: as before (ShipRowBoatAnim01, ShipLongBoatAnim01, ShipLarge01Anim01; cargo hung by XATR). Trial T4.
+- Seated route: SSKMovingBoats (held); the vanilla cart (SetVehicle). Parts proven.
+- Walking a moving deck: done by the mods in section 3. RowRim's recipe: a collision-only model (floor slabs, walls,
+  mast as convex shapes, cut from the boat's mesh: scripts/sailboat/hull_collision.py), a separately drawn visual,
+  keyframed velocity drive, standing-still hold, jump momentum, "aboard" read from `supportBody`, foot IK off aboard,
+  re-home when the hull's cell detaches (exterior only in its code).
+- People: RowRim does not let followers walk the deck. They are seated, collision off, `SetDontMove`, and put back
+  every frame (Crew.inl:3-15). No mod or game case of people walking about a moving floor was found. The walking mesh is
+  a static record of the cell.
+- Houseboat: the hull may bob (vanilla). A drifting one with the player on board needs our plugin; its people are posed
+  and carried, not walking. Its inside stays a load-door cell that stands still. The door rides the hull (T4b).
+- The owner's ruling stands: no boat the player sails. A boat that runs a route on its own is not one.
 
 ### 5. Water
 - Nchardak: ACTI water `019A1A` (dragonborn, 3 refs, `Water1024.nif`) with `DLC2dunNchardakWaterPlane.psc`: stages in
@@ -159,11 +201,13 @@ Three mechanisms:
   closes or opens a way needs the collision box of kind 2.
 
 ### 9. Rotating
-- Puzzle pillars `01717B`, `0AA8CE`, `06D38A`, KotM XanmeerPuzzlePillar01 `056D5D` [20]; NorRotatingDoor `023912`
-  [20 + 8] (Nordic).
-- Fahlbtharz: rotate helpers `01DD18`, `03CF84`, `03CF85` with **54+ pieces of architecture attached by XATR** (facade
-  bridges, walls, halls, towers): a whole bridge or tower turns as one. This is the strongest tool for flexible kits: any
-  static pieces, hung on a turning or sliding helper. Trial T9: its collision where it stops, and standing on it in motion.
+
+- As before: puzzle pillars, rotating doors, Fahlbtharz helpers with 54+ pieces attached; the Apocrypha bending halls
+  and bridges add jointed, behaviour-driven walkable architecture.
+- Standing on a turning floor: RowRim moves and turns the floor under a walking player (yaw, pitch and roll on the
+  body; the standing-still hold follows the turn). It does not turn a walking player's facing; a turntable that should
+  carry the facing adds the floor's yaw step to the player's angle. Verdict: needs our plugin. Trial T9.
+
 
 ## A kit of parts that combine (proposal)
 
@@ -187,6 +231,55 @@ each kind of change once").
 | T8 | generic-behaviour piece | one falling piece of ours on IdleTransIdleBack; collision before and after |
 | T9 | rotating bridge | rotate helper with an attached bridge piece; walk it after each turn; stand on it while it turns |
 
+## What our own plugin would have to do
+
+| Part | How | Source | Do we have it |
+|---|---|---|---|
+| Per-frame hook | wrap `PlayerCharacter::Update` (vtable 0xAD) | RowRim Plugin.cpp:9716-9750 | No. Our plugins use SKSE main-thread tasks, a few vfunc wraps and one call hook (ArgoniaDodgeBuffer) |
+| Floor | find the placed mover's `bhkRigidBody`, set keyframed, set linear and angular velocity toward the next pose | RowRim drive mode | No |
+| Path | platform: two or more markers, speed, wait; boat: a list of points | ours, data | marker reading only |
+| Standing still | velocity = floor's velocity at the spot + pull to the spot; keep z from the engine | RowRim TendCarry | No plugin of ours touches the controller |
+| Jump on and off | add floor velocity while airborne, remove on landing; drop the hold when `supportBody` changes | RowRim TendCarry | No |
+| Turning | angular velocity on the body; velocity at the spot covers the circle; add yaw step to facing | RowRim (first two) | No |
+| Rising | engine lifts by collision; snap if left behind | vanilla trap platform; RowRim leaves z to the engine | trial |
+| People and followers | posed ones: `SetDontMove`, collision off, placed every frame. Walking or fighting on the deck: no method found | Crew.inl | No |
+| Save and load | store mover pose and state; re-set the body after every 3D reload; release held actors after load | RowRim co-save, Plugin.cpp:5315 | No plugin of ours uses SKSE serialization |
+| Third person camera | RowRim's camera work is for its seated states; walking aboard is checked by trial | Plugin.cpp hooks 9477-9575 | No |
+| Combat on board | no source found; trial | | |
+| Framerate | feed-forward speed plus soft correction, dt capped; trial at 30 and 60 | RowRim drive comments | |
+
+How sure: the floor drive and walking on it are seen working in another author's plugin (his code and log; we have run
+none of it). Player only, outdoors, flat or gently rocking deck is the proven ground. An interior pit platform is
+simpler (one cell, no re-homing) and has not been built by anyone I found. GPL-3.0: the method is free to use; copied
+code would make our plugin GPL.
+
+## What an author gets
+
+| Case | Verdict | How to build | Limits | Trial that settles it |
+|---|---|---|---|---|
+| Slow horizontal platform over a pit | **needs our plugin** | one keyframed floor, two markers, lever | player only; no walking enemies aboard; a plain TranslateTo version is what the forums report failing | T10: interior platform driven by the plugin; stand, walk, jump, save mid-way |
+| Rising and falling platform | **parts proven, one trial of ours** | place TrapNorPlatform01 without its spikes; lever; TrapNorPlatform.psc events | 128-unit steps to 768; Nordic in look (decision 0006: our own model, same graph, or a delve where it is allowed) | T3a: ride 256 up and down, standing and walking, save mid-rise |
+| Turning platform or bridge | **needs our plugin** (turn-while-you-wait is in the game) | keyframed floor with angular velocity, facing step | as above | T9 |
+| Raft across an underground lake | **needs our plugin** (deck walking seen in mods) | T10's plugin plus a path and a held water-level | player walks; companions posed | T11: raft across a test room, board and leave at each end |
+| Boat sailing a route, player walking the deck | **seen working in mods** (RowRim by code and log; Seafarer, Nightrunner by page); for us **needs our plugin** | RowRim's recipe on a fixed route | outdoors adds cell crossing and re-homing; no boat the player steers | T12: one route across several cells, walk the deck all the way, save and load under way |
+| Houseboat drifting with people on board | **needs our plugin** for the player and posed people; **no** for people walking about on it | the boat recipe, slow loop; people seated or standing fixed | no walking residents; door rides the hull | T12 with two posed people; T4b for the door |
+
+No-plugin fall-back for a ride (parts proven, one trial): take the controls away, `TranslateTo` the player and the floor
+together at one speed, as DA09 moves the player, or seat him with SetVehicle. The player stands or sits still.
+
+## Trials to add
+
+T3c: a platform of ours whose NIF animates its own ANIMSTATIC floor sideways (no plugin): does walking and standing
+ride it. A pass would turn the horizontal platform into a kit job. T10 to T12 as in the table.
+
+## Recommendations
+
+- Run T3a and T3c before building any plugin: both are placed records or one model, and either could narrow the plugin
+  to the cases they fail (vanilla floors: section 3 table).
+- Build the plugin as ArgoniaMover with the pit platform first (one cell), then the raft, then a route boat
+  (evidence: RowRim's cell code is the large part and exterior only).
+- Check the three boat mods' permissions before any dependency; a dependency on Seafarer would bring its sea combat too.
+
 ## Where the repo already covers this
 
 Live: minor-place-promises.md (section 4 blocks, section 6 what moves), places-of-wonder.md rule 10, province-silhouettes.md
@@ -200,7 +293,7 @@ movers, generic behaviour graphs, the water scripts, the obstacle flag.
 - Then water levels (kind 5): vanilla script to copy, strong for drowned delves.
 - Then attached-piece movers (kind 9/2), which make one helper serve any kit (evidence: Fahlbtharz attachments).
 - Keep every moving thing inside delve interiors at first: one cell, no far-model copy, no outdoor water.
-- No design should need riding (3, 4) until T3 and T4 pass.
+- A design may have a ride; no main quest and no way out rests on one.
 
 Covered: Skyrim.esm, Update, Dawnguard, Dragonborn, HearthFires, KotM, BM, Ferries, SSKMovingBoats, Sailable Ship,
 Scriptfree sailing, Sailboats, Ayleid CC, Depths, Cipactli, EVGAT records (name/model search of ACTI, MSTT, DOOR, FURN);

@@ -117,7 +117,7 @@
     "afloat",
     "woven-reed"
    ],
-   "never": "A floor that moves under people, or a home that drifts. Stone.",
+   "never": "People walking about at home on a floor that is moving. Stone.",
    "lore": [
     [
      "story/lore/topics/material-culture.md",
@@ -129,7 +129,7 @@
     ]
    ],
    "ours": "Ground made of cut reed. The model is the reed islands of Lake Titicaca.",
-   "comment": "Taken, but no home drifts or is rearranged in play, because people cannot walk about on a floor that moves. The boats and rafts at the edge may bob.",
+   "comment": "Taken, but the town itself lies still, because its people cannot walk about on a floor that moves. The boats and rafts at its edge may bob, and a raft may carry the player.",
    "places": [
     "uluo",
     "xi-inou",

@@ -1,5 +1,5 @@
 {
- "about": "Issue 131, his words of 27 December on things that move: parts proposed for places, shown on the review page of issue 166 and taken or left one by one. A proposal: no record is changed until he has taken one. group is whether the place is one of the 31. sure is 'sure' where Skyrim's own content does it, 'try' where a trial in the game comes before it is built. The evidence is docs/research/skyrim/moving-things.md.",
+ "about": "Issue 131, his words of 27 December on things that move, and in chat the same day that moving floors must be possible: parts proposed for places, shown on the review page of issue 166 and taken or left one by one. A proposal: no record is changed until he has taken one. group is whether the place is one of the 31. sure is 'sure' where Skyrim's own content does it, 'try' where a trial in the game comes before it is built, 'plugin' where a floor carries the player, which needs a small plugin of ours by the method of the sailing mods. The evidence is docs/research/skyrim/moving-things.md.",
  "kit": [
   [
    "Gate",
@@ -28,8 +28,18 @@
   ],
   [
    "Lift",
-   "A cage, basket or bell that works like a door. The screen goes dark and the player arrives. This is how Skyrim's Dwemer lifts work.",
-   "sure"
+   "A cage, basket or bell that carries you up or down. If the ride does not work well, the screen goes dark and you arrive, as in Skyrim's Dwemer lifts.",
+   "plugin"
+  ],
+  [
+   "Moving floor",
+   "A platform, sled or deck that goes to and fro, up and down or round with you standing on it.",
+   "plugin"
+  ],
+  [
+   "Ride along a route",
+   "A raft or boat that sails a set way while you walk about on it.",
+   "plugin"
   ],
   [
    "Collapse",
@@ -43,8 +53,8 @@
   ]
  ],
  "no": [
-  "Standing on a platform or a deck while it carries you. Players of other mods report sliding off. I'd try it in the game before promising it anywhere.",
-  "A houseboat that drifts along with people living on it, because people can't find their way about on a floor that moves. One that rises and falls at its mooring is fine, and so is a boat ride where you sit down.",
+  "People who live on a houseboat walking about on it while it drifts. I found no mod or game that does that. They can sit, stand or work in one spot on it, and you could still walk its deck.",
+  "A boat that you steer. You ruled that out earlier, and this doesn't change it.",
   "Currents that push you along, and puzzles that depend on where a loose object rolls or floats to."
  ],
  "rules": [
@@ -83,13 +93,13 @@
   {
    "id": "jarecai",
    "title": "The shaft cage",
-   "does": "An iron cage hangs in the shaft from the old headframe. Pull the chain, and it goes down past three storeys of galleries and the crown of the Hist to the lowest one. The screen goes dark for the ride.",
-   "gain": "A quick way between the top street and the trial ground, and a use for the mine's headframe.",
+   "does": "An iron cage hangs in the shaft from the old headframe. Step in and pull the chain, and it carries you down past three storeys of lit galleries and the crown of the Hist to the lowest one.",
+   "gain": "The best view of the town, from the middle of it, and a quick way to the trial ground.",
    "without": "Stairs go all the way down.",
    "parts": [
     "lift"
    ],
-   "sure": "sure",
+   "sure": "plugin",
    "trial": ""
   },
   {
@@ -108,13 +118,13 @@
   {
    "id": "bell-station",
    "title": "The small bell",
-   "does": "A second bell, the size of a cart, hangs from a crane at the edge of the rock. Stand in it and pull the cord. The screen goes dark, and it comes to rest beside the drowned towers with air still in it. The player swims out from under its rim.",
+   "does": "A second bell, the size of a cart, hangs from a crane at the edge of the rock. Stand in it and pull the cord, and it goes down through the green water with air still in it, until it rests beside the drowned towers. The player swims out from under its rim.",
    "gain": "A player who cannot breathe water gets a place to breathe at the bottom. It is also what the bells were made for.",
    "without": "The rope down through the floor of the great bell stays as it is.",
    "parts": [
     "lift"
    ],
-   "sure": "sure",
+   "sure": "plugin",
    "trial": ""
   },
   {
@@ -197,15 +207,15 @@
   {
    "id": "kothringi-ruin-m17-m86",
    "title": "The ship rises",
-   "does": "The dock under the hill has a water gate that the Kothringi never got to use. Shut it, and the spring fills the dock. The red ship rises with the water until her deck is level with a ledge in the rock that nobody could climb to.",
+   "does": "The dock under the hill has a water gate that the Kothringi never got to use. Shut it, and the spring fills the dock. Stand on her deck, and the red ship lifts you with the water until it is level with a ledge in the rock that nobody could climb to.",
    "gain": "They were stopped because the river was too low to lift her. She floats at last, and the only way to the upper ledge, with something left on it, is across her deck. She still cannot leave.",
    "without": "The deck and the sea-chest can be reached by the gangplank before the water rises.",
    "parts": [
     "water level",
-    "sliding piece"
+    "moving floor"
    ],
-   "sure": "try",
-   "trial": "a ship and what is on her rising together with the water, while the player waits on the dockside"
+   "sure": "plugin",
+   "trial": ""
   },
   {
    "id": "mine-m12-m107",
@@ -221,15 +231,51 @@
    "trial": "a cart run along rails into a wall that breaks"
   },
   {
+   "id": "gandranen",
+   "title": "The block that never stops",
+   "does": "The Fenlord's dead slaves are still cutting halls. A stone sled on chains carries their blocks across the deep cutting and goes back empty, over and over. Jump on, ride it over the drop, and jump off on the far side before it turns back.",
+   "gain": "A crossing that has to be timed, with the slaves at work on both sides. It shows that they have never been told to stop.",
+   "without": "A fall lands in water, with steps back up. A bar at either end stops the sled.",
+   "parts": [
+    "moving floor"
+   ],
+   "sure": "plugin",
+   "trial": ""
+  },
+  {
+   "id": "sunken-ruin-24-m109",
+   "title": "The last floor",
+   "does": "The priests built floors that drop when a lever is pulled, and all but one have fallen. The lever by the shut door works the last of them. It rises out of the flooded hall with you on it, up through the rooms where the others used to be.",
+   "gain": "The divers touch no lever, because every one so far has dropped a floor. This one goes up. It is also a quick way out with the find.",
+   "without": "The priests' stair goes up beside the shaft.",
+   "parts": [
+    "moving floor"
+   ],
+   "sure": "plugin",
+   "trial": ""
+  },
+  {
+   "id": "lujei-ferry",
+   "title": "The ferry you ride",
+   "does": "The ferryman poles his raft along the row of oars with you standing on it. In fog you see one lamp at a time. At the rock, where the lamp is gone, he slows and feels for the way round. When the broken oar is back in its place, he goes round without a pause.",
+   "gain": "The crossing becomes something to do and to look at, and mending the oar changes it.",
+   "without": "You can still pay to be across at once.",
+   "parts": [
+    "ride along a route"
+   ],
+   "sure": "plugin",
+   "trial": ""
+  },
+  {
    "id": "peak-m4-m90",
    "title": "The way the dead went down",
-   "does": "The Kothringi lowered their dead from the head of the mast. The hook, the basket and the turning post are still there. Stand in the basket and let it run. The screen goes dark until it touches the floor among the cairns.",
+   "does": "The Kothringi lowered their dead from the head of the mast. The hook, the basket and the turning post are still there. Stand in the basket and let it run, and it sinks through the crack into the dark, turning a little, until it touches the floor among the cairns.",
    "gain": "It takes the player down by the road that the dead took, straight past the snakes to the far side of the cavern.",
    "without": "The mourners' steps go down as they do now.",
    "parts": [
     "lift"
    ],
-   "sure": "sure",
+   "sure": "plugin",
    "trial": ""
   }
  ]

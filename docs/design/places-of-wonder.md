@@ -190,8 +190,8 @@ The design is ambitious in form and promises only what the game can do:
 - No person or creature is resized, and no person is larger than the races are. A behemoth or a miregaunt stands only where one is held.
 - A moving part is written sparingly, where it makes a place or its puzzle better, above all in a delve (owner, #131, 2026-12-27). It is
   one of the parts of [moving things](../research/skyrim/moving-things.md): a gate, a wheel, a turning piece, the water of one closed room,
-  a lift that works as a door, a collapse, a moored boat that bobs. Nobody stands on a thing while it carries them, no home drifts,
-  no sea, lake or river changes its height, and no way out and no main quest depends on one.
+  a collapse, a moored boat that bobs, or a floor, lift, raft or boat that carries the player, which needs our own plugin first. Nobody walks
+  about at home on a thing that moves, nobody steers a boat, no sea, lake or river changes its height, and no way out and no main quest depends on one.
 - Water does what "Living with the water" below says that it can. A dive that everybody has to make is at most ten metres from air to
   air. Nobody crawls: a way through is at least 1.8 metres high.
 - What a quest or a spell does is one of the [blocks](blocks.md). There are no companions.
