@@ -211,6 +211,9 @@ static class QuestForm
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Triggers(c, b); }
         Survey.Lap("build: triggers");
         Watch(c);
+        // as Skyrim's quests hold it (0x1703c: aliases 17, 16, 18, 19, next 20)
+        foreach (var q in c.Quests.Values.Select(b => b.Q).Concat(c.Mod.Quests.Where(q => q.EditorID == WatchId)))
+            if (q.Aliases.Count > 0) q.NextAliasID = q.Aliases.Max(a => a.ID) + 1;
         Survey.Lap("build: quests, lines, triggers, watch");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Places(c, b); }
         Survey.Lap("build: places");
@@ -923,11 +926,10 @@ static class QuestForm
     }
     static void Refs(Ctx c, Built b)
     {
-        uint n = 0;
         var refs = HoldersFirst(A(b.F, "refs").ToList());
         foreach (var j in refs)
         {
-            var r = new Ref { Id = S(j, "id"), Kind = S(j, "kind"), Json = j, Alias = n++, Enabled = B(j, "enabled"), Hostile = B(j, "hostile") };
+            var r = new Ref { Id = S(j, "id"), Kind = S(j, "kind"), Json = j, Alias = c.Ids.Alias(b.Qid, S(j, "id")), Enabled = B(j, "enabled"), Hostile = B(j, "hostile") };
             if (b.Refs.ContainsKey(r.Id)) throw c.No("unique-ids", $"two refs {r.Id}");
             b.Refs[r.Id] = r;
         }
@@ -2345,10 +2347,9 @@ static class QuestForm
         if (sp.Count != 2 || sp.Any(r => !r.Npc) || sp[0].Id == sp[1].Id) throw c.No("actor-dialogue", "two speakers, each a person");
         if (spot.Kind != "marker") throw c.No("actor-dialogue", $"spot {spot.Id} is not a marker");
         var reach = I(start, "reach");
-        var next = b.Q.Aliases.Select(a => a.ID).DefaultIfEmpty(0u).Max() + 1;
-        foreach (var (k, data) in new[] { (0u, "R1"), (1u, "R2") })
+        foreach (var data in new[] { "R1", "R2" })
         {
-            var a = new QuestAlias { ID = next + k, Type = QuestAlias.TypeEnum.Reference, Name = $"actor dialogue {data}", Flags = QuestAlias.Flag.AllowReserved,
+            var a = new QuestAlias { ID = c.Ids.Alias(b.Qid, $"actor dialogue {data}"), Type = QuestAlias.TypeEnum.Reference, Name = $"actor dialogue {data}", Flags = QuestAlias.Flag.AllowReserved,
                 FindMatchingRefFromEvent = new FindMatchingRefFromEvent { FromEvent = ActorDialogue, EventData = (GetEventDataConditionData.EventMember)BitConverter.ToUInt16(System.Text.Encoding.ASCII.GetBytes(data)) } };
             var is0 = new GetIsReferenceConditionData(); is0.Target.Link.SetTo(sp[0].Placed);
             var is1 = new GetIsReferenceConditionData(); is1.Target.Link.SetTo(sp[1].Placed);
@@ -2648,7 +2649,7 @@ static class QuestForm
                 // the player's sleep, first theft or a timer of game hours: ARG_AliasEffects on an alias of the player of its
                 // own (as the Dark Brotherhood's visit waits on the sleep; OnItemAdded with Items Stolen risen, as TGRNTPlayer; a game-time update),
                 // its rows the stage set from its prerequisite; a timer's clock is started by its prerequisite stage
-                var pa = new QuestAlias { ID = (uint)b.Q.Aliases.Count, Type = QuestAlias.TypeEnum.Reference, Name = $"player:{id}" };
+                var pa = new QuestAlias { ID = c.Ids.Alias(b.Qid, $"player:{id}"), Type = QuestAlias.TypeEnum.Reference, Name = $"player:{id}" };
                 pa.ForcedReference.SetTo(Player);
                 b.Q.Aliases.Add(pa);
                 var pe = new ScriptEntry { Name = AliasScript };
@@ -2873,11 +2874,11 @@ static class QuestForm
         };
         c.Mod.Quests.Add(w);
         var vm = new QuestAdapter();
-        uint id = 0;
         foreach (var (b, m) in rows)
         {
             c.Q = b.Qid; c.Cur = b;
             var r = b.Refs[S(m, "ref")];
+            var id = c.Ids.Alias("watch", $"{b.Qid}|{r.Id}");
             var msg = c.Key("watchmsg:" + b.Kind);
             if (!c.Mod.Messages.Any(x => x.FormKey == msg))
                 c.Mod.Messages.Add(new Message(msg, SkyrimRelease.SkyrimSE)
@@ -2895,7 +2896,6 @@ static class QuestForm
             var f = new QuestFragmentAlias { Property = new ScriptObjectProperty { Name = "", Object = new FormLink<ISkyrimMajorRecordGetter>(w.FormKey), Alias = (short)id } };
             f.Scripts.Add(s);
             vm.Aliases.Add(f);
-            id++;
         }
         w.VirtualMachineAdapter = vm;
     }

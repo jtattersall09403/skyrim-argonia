@@ -5,6 +5,9 @@ the working tree, in every form-id ledger of every plugin in the play load order
 
   gone     a key the base held is missing          (the save's record would vanish or be another)
   moved    a key the base held has another id       (the save's state would land on the wrong record)
+  The aliases of each quest are ledger keys too (alias/<quest>/<name>): a save fills a running quest's aliases by alias
+  id, so an alias that moves puts one person in another's place (Keel-Raa took Nesh-Deeka's, #131 item 73). An alias's
+  ids are its own quest's, so reuse is judged inside the quest; one taken out keeps its entry, so nothing goes.
   reused   a new key takes an id the base gave to another key that still stands (two records, one id)
 
 A key gone whose id a new key takes is a rename of the one record (a reworded line's key), which a save survives as
@@ -40,6 +43,23 @@ def flatten(doc: dict, prefix: str = "") -> dict[str, int]:
         return {f"{prefix}{b}/{k}": int(v, 16) if isinstance(v, str) else int(v)
                 for b, m in doc["ids"].items() for k, v in m.items()}
     return {f"{prefix}{k}": int(v, 16) if isinstance(v, str) else int(v) for k, v in doc.items()}
+
+
+def alias_faults(old: dict[str, dict], new: dict[str, dict]) -> list[str]:
+    """What moved or went among the aliases of each quest, between two ledgers' "aliases" ({file: ledger})."""
+    was, now = ({q: m for d in files.values() for q, m in d.get("aliases", {}).items()} for files in (old, new))
+    out = []
+    for q, m in was.items():
+        for name, i in m.items():
+            j = now.get(q, {}).get(name)
+            if j != i:
+                out.append(f"{'gone  ' if j is None else 'moved '} alias {name} of {q} (was {i}" + (")" if j is None else f", now {j})"))
+    for q, m in now.items():
+        by: dict[int, str] = {}
+        for name, i in m.items():
+            if by.setdefault(i, name) != name:
+                out.append(f"reused alias id {i} of {q}: {by[i]} and {name}")
+    return out
 
 
 def _git(*a: str) -> str:
@@ -103,8 +123,10 @@ def check(base: str) -> list[str]:
     for plugin, pats in LEDGERS.items():
         old, new = {}, {}
         for pat in pats:
-            old.update(plugin_map(read_base(pat, base)))
-            new.update(plugin_map(read_tree(pat)))
+            was, now = read_base(pat, base), read_tree(pat)
+            old.update(plugin_map(was))
+            new.update(plugin_map(now))
+            out += [f"{plugin}: {f}" for f in alias_faults(was, now)]
         out += [f"{plugin}: {f}" for f in faults(old, new, accepted(plugin))]
         dead = {int(r["id"], 16): r["key"] for r in gone_rows() if r["plugin"] == plugin}
         out += [f"{plugin}: reused {k} takes {v:#08x}, which {dead[v]} held (gone.jsonl)"

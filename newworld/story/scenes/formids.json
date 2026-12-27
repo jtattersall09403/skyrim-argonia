@@ -7110,5 +7110,537 @@
    "talk:topic:talk.work": "0x80067E",
    "talk:topic:talk.workshops": "0x801A29"
   }
+ },
+ "aliases": {
+  "quest.scene.helstrom.arrival-landing": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK": 1,
+   "person.scene.helstrom.PADKRG87WPNXXSJ0N7W8TWYS51": 0,
+   "spot.scene.helstrom.arrival-landing": 2
+  },
+  "quest.scene.helstrom.arrival-south-gate": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.JTM30R0H4G18Z3F47P0AS01C6B": 1,
+   "person.scene.helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN": 0,
+   "spot.scene.helstrom.arrival-south-gate": 2
+  },
+  "quest.scene.helstrom.court": {
+   "player:timer.court.hearing-balm": 9,
+   "player:timer.court.hearing-bones": 12,
+   "player:timer.court.hearing-feather-load": 7,
+   "player:timer.court.hearing-offerings": 10,
+   "player:timer.court.hearing-racks": 8,
+   "player:timer.court.hearing-river-bend": 11,
+   "zone.court.helstrom.hearing-balm": 2,
+   "zone.court.helstrom.hearing-bones": 5,
+   "zone.court.helstrom.hearing-favour": 6,
+   "zone.court.helstrom.hearing-feather-load": 0,
+   "zone.court.helstrom.hearing-offerings": 3,
+   "zone.court.helstrom.hearing-racks": 1,
+   "zone.court.helstrom.hearing-river-bend": 4
+  },
+  "quest.scene.helstrom.hearing-balm": {
+   "person.scene.helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK": 2,
+   "person.scene.helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY": 0,
+   "person.scene.helstrom.P47W625FPEBNNT468NCZNW8Q41": 1,
+   "seat.scene.helstrom.hearing-balm.9NSKR4AZPYF3XXEDHPN0TX6WQK": 4,
+   "spot.scene.helstrom.hearing-balm": 3
+  },
+  "quest.scene.helstrom.hearing-bones": {
+   "box.scene.helstrom.01argonianhouseinside-3-king-of-the-murkmire-esp-1cc12a": 5,
+   "person.scene.helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT": 1,
+   "person.scene.helstrom.74BRDR7G71970VP71SNFA60T7F": 2,
+   "person.scene.helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04": 0,
+   "seat.scene.helstrom.hearing-bones.74BRDR7G71970VP71SNFA60T7F": 4,
+   "spot.scene.helstrom.hearing-bones": 3
+  },
+  "quest.scene.helstrom.hearing-favour": {
+   "box.scene.helstrom.01argonianhouseinside-2-king-of-the-murkmire-esp-0f26df": 5,
+   "person.scene.helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK": 1,
+   "person.scene.helstrom.FSF6529VRX65YHFS9SDR8JD794": 0,
+   "person.scene.helstrom.PADKRG87WPNXXSJ0N7W8TWYS51": 2,
+   "seat.scene.helstrom.hearing-favour.PADKRG87WPNXXSJ0N7W8TWYS51": 4,
+   "spot.scene.helstrom.hearing-favour": 3
+  },
+  "quest.scene.helstrom.hearing-feather-load": {
+   "box.scene.helstrom.01argonianhouseinside-7-king-of-the-murkmire-esp-874479": 5,
+   "person.scene.helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA": 1,
+   "person.scene.helstrom.AZBB3MKKD7RXK477V5P4Q20373": 0,
+   "person.scene.helstrom.PADKRG87WPNXXSJ0N7W8TWYS51": 2,
+   "seat.scene.helstrom.hearing-feather-load.PADKRG87WPNXXSJ0N7W8TWYS51": 4,
+   "spot.scene.helstrom.hearing-feather-load": 3
+  },
+  "quest.scene.helstrom.hearing-offerings": {
+   "person.scene.helstrom.JTM30R0H4G18Z3F47P0AS01C6B": 0,
+   "person.scene.helstrom.PADKRG87WPNXXSJ0N7W8TWYS51": 2,
+   "person.scene.helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN": 1,
+   "seat.scene.helstrom.hearing-offerings.PADKRG87WPNXXSJ0N7W8TWYS51": 4,
+   "spot.scene.helstrom.hearing-offerings": 3
+  },
+  "quest.scene.helstrom.hearing-racks": {
+   "person.scene.helstrom.2XGAS6151RPSP9V039WAPCAVWE": 1,
+   "person.scene.helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK": 2,
+   "person.scene.helstrom.D7F5JD4W07GZEZDYM8XD4CW34H": 0,
+   "seat.scene.helstrom.hearing-racks.9NSKR4AZPYF3XXEDHPN0TX6WQK": 4,
+   "spot.scene.helstrom.hearing-racks": 3
+  },
+  "quest.scene.helstrom.hearing-river-bend": {
+   "box.scene.helstrom.01argonianhouseinside-king-of-the-murkmire-esp-1c1c95": 5,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 0,
+   "person.scene.helstrom.NJMSPRDE0S07463DPEQBAYTKY4": 1,
+   "person.scene.helstrom.PADKRG87WPNXXSJ0N7W8TWYS51": 2,
+   "seat.scene.helstrom.hearing-river-bend.PADKRG87WPNXXSJ0N7W8TWYS51": 4,
+   "spot.scene.helstrom.hearing-river-bend": 3
+  },
+  "quest.scene.helstrom.town-01": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 0,
+   "person.scene.helstrom.NJMSPRDE0S07463DPEQBAYTKY4": 1,
+   "spot.scene.helstrom.town-01": 2
+  },
+  "quest.scene.helstrom.town-02": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT": 0,
+   "person.scene.helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04": 1,
+   "spot.scene.helstrom.town-02": 2
+  },
+  "quest.scene.helstrom.town-03": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY": 0,
+   "person.scene.helstrom.P47W625FPEBNNT468NCZNW8Q41": 1,
+   "spot.scene.helstrom.town-03": 2
+  },
+  "quest.scene.helstrom.town-04": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.BW3NCY7HAY3B814SESJG6NG0ZW": 0,
+   "person.scene.helstrom.E4G7P7W1SB055JJNA9BMYTA5FC": 1,
+   "spot.scene.helstrom.town-04": 2
+  },
+  "quest.scene.helstrom.town-05": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8": 1,
+   "person.scene.helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A": 0,
+   "spot.scene.helstrom.town-05": 2
+  },
+  "quest.scene.helstrom.town-06": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 0,
+   "person.scene.helstrom.VT71KAR18C85YJV38BTMS9WE2X": 1,
+   "spot.scene.helstrom.town-06": 2
+  },
+  "quest.scene.helstrom.town-07": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC": 1,
+   "person.scene.helstrom.8MD2K0ANCPP0G310Z34MEHHEBM": 0,
+   "spot.scene.helstrom.town-07": 2
+  },
+  "quest.scene.helstrom.town-08": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1": 0,
+   "person.scene.helstrom.NJMSPRDE0S07463DPEQBAYTKY4": 1,
+   "spot.scene.helstrom.town-08": 2
+  },
+  "quest.scene.helstrom.town-09": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY": 1,
+   "person.scene.helstrom.S0DK76G100XS52WQZDVVYBTVE2": 0,
+   "spot.scene.helstrom.town-09": 2
+  },
+  "quest.scene.helstrom.town-10": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ": 0,
+   "person.scene.helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097": 1,
+   "spot.scene.helstrom.town-10": 2
+  },
+  "quest.scene.helstrom.town-11": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.C96468PJHSE2DMV1HV8BR6P8D1": 0,
+   "person.scene.helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D": 1,
+   "spot.scene.helstrom.town-11": 2
+  },
+  "quest.scene.helstrom.town-12": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD": 1,
+   "person.scene.helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD": 0,
+   "spot.scene.helstrom.town-12": 2
+  },
+  "quest.scene.helstrom.town-13": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.HD30TDCTDY5CBQWW164SXD9DA4": 0,
+   "person.scene.helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN": 1,
+   "spot.scene.helstrom.town-13": 2
+  },
+  "quest.scene.helstrom.town-14": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.27HEYZ8JQ16G29JJ49V6PW551Z": 1,
+   "person.scene.helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT": 0,
+   "spot.scene.helstrom.town-14": 2
+  },
+  "quest.scene.helstrom.town-15": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.2XGAS6151RPSP9V039WAPCAVWE": 1,
+   "person.scene.helstrom.D7F5JD4W07GZEZDYM8XD4CW34H": 0,
+   "spot.scene.helstrom.town-15": 2
+  },
+  "quest.scene.helstrom.town-16": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT": 0,
+   "person.scene.helstrom.D7F5JD4W07GZEZDYM8XD4CW34H": 1,
+   "spot.scene.helstrom.town-16": 2
+  },
+  "quest.scene.helstrom.town-17": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K": 1,
+   "person.scene.helstrom.YZJDRDTCVBY1H416H6H5M1WW9T": 0,
+   "spot.scene.helstrom.town-17": 2
+  },
+  "quest.scene.helstrom.town-18": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.2XGAS6151RPSP9V039WAPCAVWE": 0,
+   "person.scene.helstrom.E4G7P7W1SB055JJNA9BMYTA5FC": 1,
+   "spot.scene.helstrom.town-18": 2
+  },
+  "quest.scene.helstrom.town-19": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ": 1,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 0,
+   "spot.scene.helstrom.town-19": 2
+  },
+  "quest.scene.helstrom.town-20": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT": 0,
+   "person.scene.helstrom.C96468PJHSE2DMV1HV8BR6P8D1": 1,
+   "spot.scene.helstrom.town-20": 2
+  },
+  "quest.scene.helstrom.town-21": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC": 1,
+   "person.scene.helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY": 0,
+   "spot.scene.helstrom.town-21": 2
+  },
+  "quest.scene.helstrom.town-22": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.E4G7P7W1SB055JJNA9BMYTA5FC": 0,
+   "person.scene.helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q": 1,
+   "spot.scene.helstrom.town-22": 2
+  },
+  "quest.scene.helstrom.town-23": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ": 1,
+   "person.scene.helstrom.TQRTJ0F942RQNR31D17MBB4J60": 0,
+   "spot.scene.helstrom.town-23": 2
+  },
+  "quest.scene.helstrom.town-24": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K": 1,
+   "person.scene.helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN": 0,
+   "spot.scene.helstrom.town-24": 2
+  },
+  "quest.scene.helstrom.town-25": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 1,
+   "person.scene.helstrom.8MD2K0ANCPP0G310Z34MEHHEBM": 0,
+   "spot.scene.helstrom.town-25": 2
+  },
+  "quest.scene.helstrom.town-26": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 1,
+   "person.scene.helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1": 0,
+   "spot.scene.helstrom.town-26": 2
+  },
+  "quest.scene.helstrom.town-27": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC": 1,
+   "person.scene.helstrom.S0DK76G100XS52WQZDVVYBTVE2": 0,
+   "spot.scene.helstrom.town-27": 2
+  },
+  "quest.scene.helstrom.town-28": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.C96468PJHSE2DMV1HV8BR6P8D1": 0,
+   "person.scene.helstrom.VT71KAR18C85YJV38BTMS9WE2X": 1,
+   "spot.scene.helstrom.town-28": 2
+  },
+  "quest.scene.helstrom.town-29": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.70XB8VD8S4A3J2CHESHXF26B2C": 1,
+   "person.scene.helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8": 0,
+   "spot.scene.helstrom.town-29": 2
+  },
+  "quest.scene.helstrom.town-30": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.70XB8VD8S4A3J2CHESHXF26B2C": 1,
+   "person.scene.helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD": 0,
+   "spot.scene.helstrom.town-30": 2
+  },
+  "quest.scene.helstrom.town-31": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.2XGAS6151RPSP9V039WAPCAVWE": 1,
+   "person.scene.helstrom.D7F5JD4W07GZEZDYM8XD4CW34H": 0,
+   "spot.scene.helstrom.town-31": 2
+  },
+  "quest.scene.helstrom.town-32": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04": 0,
+   "person.scene.helstrom.BHNM413RZTQSZ9GQEBBHED0W6G": 1,
+   "spot.scene.helstrom.town-32": 2
+  },
+  "quest.scene.helstrom.town-33": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF": 1,
+   "person.scene.helstrom.YZJDRDTCVBY1H416H6H5M1WW9T": 0,
+   "spot.scene.helstrom.town-33": 2
+  },
+  "quest.scene.helstrom.town-34": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.1X5VCA76VVSKZ77C7XSYFY05YG": 0,
+   "person.scene.helstrom.27HEYZ8JQ16G29JJ49V6PW551Z": 1,
+   "spot.scene.helstrom.town-34": 2
+  },
+  "quest.scene.helstrom.town-35": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.70XB8VD8S4A3J2CHESHXF26B2C": 0,
+   "person.scene.helstrom.P47W625FPEBNNT468NCZNW8Q41": 1,
+   "spot.scene.helstrom.town-35": 2
+  },
+  "quest.scene.helstrom.town-36": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04": 0,
+   "person.scene.helstrom.GB97J7STHRZRTTP72ZHG4RN4BE": 1,
+   "spot.scene.helstrom.town-36": 2
+  },
+  "quest.scene.helstrom.town-37": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.8MD2K0ANCPP0G310Z34MEHHEBM": 0,
+   "person.scene.helstrom.BW3NCY7HAY3B814SESJG6NG0ZW": 1,
+   "spot.scene.helstrom.town-37": 2
+  },
+  "quest.scene.helstrom.town-38": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF": 0,
+   "person.scene.helstrom.D7F5JD4W07GZEZDYM8XD4CW34H": 1,
+   "spot.scene.helstrom.town-38": 2
+  },
+  "quest.scene.helstrom.town-39": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF": 0,
+   "person.scene.helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW": 1,
+   "spot.scene.helstrom.town-39": 2
+  },
+  "quest.scene.helstrom.town-40": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B": 1,
+   "person.scene.helstrom.BW3NCY7HAY3B814SESJG6NG0ZW": 0,
+   "spot.scene.helstrom.town-40": 2
+  },
+  "quest.scene.helstrom.town-41": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.D7F5JD4W07GZEZDYM8XD4CW34H": 0,
+   "person.scene.helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW": 1,
+   "spot.scene.helstrom.town-41": 2
+  },
+  "quest.scene.helstrom.town-42": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K": 0,
+   "person.scene.helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097": 1,
+   "spot.scene.helstrom.town-42": 2
+  },
+  "quest.scene.helstrom.town-43": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097": 0,
+   "person.scene.helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN": 1,
+   "spot.scene.helstrom.town-43": 2
+  },
+  "quest.scene.helstrom.town-44": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.HD30TDCTDY5CBQWW164SXD9DA4": 0,
+   "person.scene.helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1": 1,
+   "spot.scene.helstrom.town-44": 2
+  },
+  "quest.scene.helstrom.town-45": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.HD30TDCTDY5CBQWW164SXD9DA4": 0,
+   "person.scene.helstrom.NJMSPRDE0S07463DPEQBAYTKY4": 1,
+   "spot.scene.helstrom.town-45": 2
+  },
+  "quest.scene.helstrom.town-46": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D": 0,
+   "person.scene.helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD": 1,
+   "spot.scene.helstrom.town-46": 2
+  },
+  "quest.scene.helstrom.town-47": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.helstrom.BHNM413RZTQSZ9GQEBBHED0W6G": 0,
+   "person.scene.helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6": 1,
+   "spot.scene.helstrom.town-47": 2
+  },
+  "quest.scene.jal-veesa.arrival": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV": 1,
+   "person.scene.jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF": 0,
+   "spot.scene.jal-veesa.arrival": 2
+  },
+  "quest.scene.jal-veesa.town-02": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC": 1,
+   "person.scene.jal-veesa.PT329S5J02ND56EMP6XQYX391H": 0,
+   "spot.scene.jal-veesa.town-02": 2
+  },
+  "quest.scene.jal-veesa.town-03": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.2W0S9FR08886SKP3HS2VPP27C9": 0,
+   "person.scene.jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK": 1,
+   "spot.scene.jal-veesa.town-03": 2
+  },
+  "quest.scene.jal-veesa.town-04": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.66SDMA56E38FGAF0NT42B0GGE7": 0,
+   "person.scene.jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV": 1,
+   "spot.scene.jal-veesa.town-04": 2
+  },
+  "quest.scene.jal-veesa.town-05": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.66SDMA56E38FGAF0NT42B0GGE7": 1,
+   "person.scene.jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV": 0,
+   "spot.scene.jal-veesa.town-05": 2
+  },
+  "quest.scene.jal-veesa.town-06": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.2W0S9FR08886SKP3HS2VPP27C9": 1,
+   "person.scene.jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q": 0,
+   "spot.scene.jal-veesa.town-06": 2
+  },
+  "quest.scene.jal-veesa.town-07": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.2W0S9FR08886SKP3HS2VPP27C9": 1,
+   "person.scene.jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF": 0,
+   "spot.scene.jal-veesa.town-07": 2
+  },
+  "quest.scene.jal-veesa.town-08": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV": 1,
+   "person.scene.jal-veesa.PT329S5J02ND56EMP6XQYX391H": 0,
+   "spot.scene.jal-veesa.town-08": 2
+  },
+  "quest.scene.jal-veesa.town-09": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33": 1,
+   "person.scene.jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK": 0,
+   "spot.scene.jal-veesa.town-09": 2
+  },
+  "quest.scene.jal-veesa.town-10": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6": 0,
+   "person.scene.jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF": 1,
+   "spot.scene.jal-veesa.town-10": 2
+  },
+  "quest.scene.jal-veesa.town-11": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E": 0,
+   "person.scene.jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33": 1,
+   "spot.scene.jal-veesa.town-11": 2
+  },
+  "quest.scene.jal-veesa.town-12": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC": 0,
+   "person.scene.jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK": 1,
+   "spot.scene.jal-veesa.town-12": 2
+  },
+  "quest.scene.jal-veesa.town-13": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q": 0,
+   "person.scene.jal-veesa.7W40EGBARBV6S6HWTT0D8284JX": 1,
+   "spot.scene.jal-veesa.town-13": 2
+  },
+  "quest.scene.jal-veesa.town-14": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E": 1,
+   "person.scene.jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6": 0,
+   "spot.scene.jal-veesa.town-14": 2
+  },
+  "quest.scene.outpost-m11-m63.arrival": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T": 1,
+   "person.scene.outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD": 0,
+   "spot.scene.outpost-m11-m63.arrival": 2
+  },
+  "quest.scene.outpost-m13-m65.arrival-road": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q": 1,
+   "person.scene.outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA": 0,
+   "spot.scene.outpost-m13-m65.arrival-road": 2
+  },
+  "quest.scene.outpost-m6-m66.arrival": {
+   "actor dialogue R1": 3,
+   "actor dialogue R2": 4,
+   "person.scene.outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82": 0,
+   "person.scene.outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V": 1,
+   "spot.scene.outpost-m6-m66.arrival": 2
+  }
  }
 }

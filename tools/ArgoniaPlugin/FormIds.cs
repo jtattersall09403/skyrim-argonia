@@ -1,6 +1,8 @@
 // FormIds: the registry of a written plugin's form ids, so that a record keeps its id for life whatever else the
 // build writes and in whatever order. The world's is newworld/sources/world_formids.json (committed):
 //   {"blocks": {kind: "0xFIRST-0xLAST"}, "ids": {kind: {name: "0xID"}}, "seeded": "0xFIRST-0xLAST"}
+// and, of a quest plugin, "aliases": {quest: {alias name: alias id}}: a running save fills a quest's aliases by alias id,
+// so an alias keeps its id for life as a record keeps its form id (Alias).
 // A name is the record's own identity, never a count:
 //   copy:<source form key>           a record copied from another plugin (ForeignCopy)
 //   alttex:<source form key>:<n>     the texture set of a copy's texture repair, 3D index n
@@ -46,6 +48,19 @@ sealed class FormIds
     readonly Dictionary<string, uint> next = new();
     (uint First, uint Last)? seeded;
     public readonly List<string> Added = new();
+    readonly SortedDictionary<string, SortedDictionary<string, uint>> aliases = new(StringComparer.Ordinal);
+
+    /// The alias id of one alias of a quest: the one it was first given, else the next the quest has never given. A name
+    /// no longer asked for keeps its entry, so its id fills no other alias in a save made while it stood.
+    public uint Alias(string quest, string name)
+    {
+        if (!aliases.TryGetValue(quest, out var m)) aliases[quest] = m = new(StringComparer.Ordinal);
+        if (m.TryGetValue(name, out var id)) return id;
+        id = m.Count == 0 ? 0 : m.Values.Max() + 1;
+        m[name] = id;
+        Added.Add($"alias:{quest}:{name}");
+        return id;
+    }
 
     FormIds(string? path) { this.path = path; }
 
@@ -75,6 +90,14 @@ sealed class FormIds
             foreach (var k in root.GetProperty("ids").EnumerateObject())
                 foreach (var e in k.Value.EnumerateObject())
                     r.Put(k.Name, Key(e.Name), Hex(e.Value.GetString()!));
+            if (root.TryGetProperty("aliases", out var al))
+                foreach (var q in al.EnumerateObject())
+                {
+                    var m = r.aliases[q.Name] = new(StringComparer.Ordinal);
+                    foreach (var e in q.Value.EnumerateObject())
+                        if (m.ContainsValue(e.Value.GetUInt32())) throw new InvalidDataException($"form ids: {q.Name} has two aliases on id {e.Value.GetUInt32()} ({path})");
+                        else m[e.Name] = e.Value.GetUInt32();
+                }
         }
         var all = r.blocks.OrderBy(b => b.Value.First).ToList();
         for (var i = 1; i < all.Count; i++)
@@ -130,6 +153,7 @@ sealed class FormIds
         sb.Append(string.Join(",\n", blocks.Select(b => $"  {Q(b.Key)}: \"0x{b.Value.First:X6}-0x{b.Value.Last:X6}\""))).Append("\n },\n \"ids\": {\n");
         sb.Append(string.Join(",\n", ids.Select(k => $"  {Q(k.Key)}: {{\n" + string.Join(",\n", k.Value.Select(e => $"   {Q(e.Key)}: \"0x{e.Value:X6}\"")) + "\n  }")));
         sb.Append("\n }");
+        if (aliases.Count > 0) sb.Append(",\n \"aliases\": {\n").Append(string.Join(",\n", aliases.Select(q => $"  {Q(q.Key)}: {{\n" + string.Join(",\n", q.Value.Select(e => $"   {Q(e.Key)}: {e.Value}")) + "\n  }"))).Append("\n }");
         if (seeded is { } s) sb.Append($",\n \"seeded\": \"0x{s.First:X6}-0x{s.Last:X6}\"");
         return sb.Append("\n}\n").ToString();
     }
@@ -210,6 +234,11 @@ sealed class FormIds
         var back = Load(p1);
         Ok(ground.Concat(basesA).All(n => back.Take("base", n) == f1.Take("base", n)) && back.Save() == 0 && File.GetLastWriteTimeUtc(p1) == stamp, "a run that added nothing rewrote the file");
         Ok(back.Take("base", "copy:000009:Trees.esp") == 0x020003 && back.Save() == 1 && Load(p1).Count == 8, "an added name was not saved");
+        // a quest's aliases: one taken out leaves its id dead, one added anywhere in the list moves none; saved and read back
+        foreach (var n in new[] { "a", "c", "d" }) back.Alias("quest.x", n);
+        back.Save();
+        var al2 = Load(p1);
+        Ok(al2.Alias("quest.x", "b") == 3 && al2.Alias("quest.x", "d") == 2 && al2.Alias("quest.x", "a") == 0 && al2.Alias("quest.y", "d") == 0, "an alias's id moved");
         File.WriteAllText(p2, File.ReadAllText(p1).Replace("\"0x020001\"", "\"0x020000\""));
         Ok(Throws(() => Load(p2)), "two names on one id were read");
         File.WriteAllText(p2, File.ReadAllText(p1).Replace("\"0x020001\"", "\"0x090000\""));
