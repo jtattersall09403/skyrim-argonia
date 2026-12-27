@@ -23,7 +23,10 @@ outside the game has run. After it: the walk, where the owner has asked for one 
 5. **The owner's running save goes on**, with no new game. The update sends the script values of the very plugins it sends, and after each load
    `skse/ArgoniaCatchUp` gives them to his save (`docs/design/save-carry.md`). Read the update's lines "His playthrough": how many old values
    the load sets, and any record his save holds that is made no more. A person of ours a fault left in the wrong place gets a row in
-   `newworld/sources/save_moves.json` with the fix, before the update.
+   `newworld/sources/save_moves.json` with the fix, before the update: its ids are in hexadecimal (a place's ledger holds a room's id in
+   decimal, so it is converted), and `pytest tools/tests/test_savecarry_catchup.py` fails a cell that is no room. A change to the plugin or a
+   first row of a new kind is read back on a copy of his save under the machine's own saves: after the load `ArgoniaCatchUp.log` ends with
+   as many values set as the update said and 0 failed, each `moved` line gives the room he was put in, and a second load sets 0.
 6. **What the update copied** is read from its log before it is called done: a `step <folder>` line for each folder of game files the batch
    changed, and no `NOT IN THIS SET OF GAME FILES` line. A tool that makes a new folder of game files adds it in `places_deploy.sh` both to the
    list the set is made from (`ds`) and as a `lay_step`; `pytest tools/tests/test_places_deploy_every_step.py` reads one against the other.

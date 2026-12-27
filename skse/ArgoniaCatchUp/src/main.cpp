@@ -27,11 +27,19 @@ RE::TESForm* Form(const FormKey& k) {
   return RE::TESDataHandler::GetSingleton()->LookupForm(k.id, k.plugin);
 }
 
-// the script engine's handle of a form, or of a quest's alias; the type id is the thing's own
+// the script engine's handle of a form, or of a quest's alias; the type id is the thing's own. A line of talk is not
+// in memory until its topic is opened, though the save's script on it is: its handle is then made from its id alone,
+// with no thing
 struct Bound { const void* thing = nullptr; RE::VMTypeID type = 0; RE::VMHandle handle = 0; };
 std::optional<Bound> Bind(RE::BSScript::IVirtualMachine* vm, const FormKey& k) {
   auto* form = Form(k);
-  if (!form) return std::nullopt;
+  if (!form) {
+    const auto id = RE::TESDataHandler::GetSingleton()->LookupFormID(k.id, k.plugin);
+    if (!id || k.alias >= 0) return std::nullopt;
+    const auto* any = RE::PlayerCharacter::GetSingleton();   // a form's handle is its id under one mark that all forms share
+    const auto h = vm->GetObjectHandlePolicy()->GetHandleForObject(static_cast<RE::VMTypeID>(any->GetFormType()), any);
+    return Bound{nullptr, 0, form_handle(h, id)};
+  }
   Bound b{form, static_cast<RE::VMTypeID>(form->GetFormType())};
   if (k.alias >= 0) {
     auto* quest = form->As<RE::TESQuest>();
@@ -86,7 +94,7 @@ std::optional<Wanted> Want(RE::BSScript::IVirtualMachine* vm, char t, const std:
   const auto k = form_key(s);
   if (!k) return Wanted{};
   auto b = Bind(vm, *k);
-  if (!b) return std::nullopt;
+  if (!b || !b->thing) return std::nullopt;
   return Wanted{Handle{b->handle}, b};
 }
 
@@ -160,6 +168,24 @@ Result Catch(RE::BSScript::IVirtualMachine* vm, const Row& r) {
   return Result::set;
 }
 
+// puts a reference where its plugin places it: the room, or the world and its point there. CommonLib's own
+// MoveToEditorLocation is not used: it takes the place's point into the world its map marker stands in, so a person of a
+// room is dropped into the open world (measured: Keel-Raa, #131). Returns the room or world, null when it has none.
+const RE::TESForm* SendHome(RE::TESObjectREFR* ref) {
+  RE::NiPoint3 pos, rot;
+  RE::TESForm* where = nullptr;
+  if (!ref->GetEditorLocation2(pos, rot, where, nullptr) || !where) return nullptr;
+  auto* room = where->As<RE::TESObjectCELL>();
+  auto* world = where->As<RE::TESWorldSpace>();
+  if (!room && !world) return nullptr;
+  // the engine's own move of a reference (TESObjectREFR::MoveTo_Impl, private in CommonLib)
+  using Move = void(RE::TESObjectREFR*, const RE::ObjectRefHandle&, RE::TESObjectCELL*, RE::TESWorldSpace*,
+                    const RE::NiPoint3&, const RE::NiPoint3&);
+  static REL::Relocation<Move> move{RELOCATION_ID(56227, 56626)};
+  move(ref, RE::ObjectRefHandle(), room, world, pos, rot);
+  return where;
+}
+
 void CatchUp() {
   auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
   if (!vm) return;
@@ -177,11 +203,18 @@ void CatchUp() {
     auto* q = Form(m.quest);
     auto* quest = q ? q->As<RE::TESQuest>() : nullptr;
     auto* cell = Form(m.cell);
-    if (!ref || !quest || !cell) { SKSE::log::info("FAILED move {}|{:06X}: a form is missing", m.ref.plugin, m.ref.id); continue; }
+    if (!ref || !quest || !cell) {
+      SKSE::log::info("FAILED move {}|{:06X}: no {}", m.ref.plugin, m.ref.id,
+                      !ref ? "such person" : !quest ? "such quest" : "such cell");
+      continue;
+    }
     auto* in = ref->GetParentCell();
     if (!in) in = ref->GetSaveParentCell();
-    if (goes_home(m, in == cell, quest->GetCurrentStageID()))
-      SKSE::log::info("{} {}|{:06X} to its own place", ref->MoveToEditorLocation() ? "moved " : "FAILED", m.ref.plugin, m.ref.id);
+    if (goes_home(m, in == cell, quest->GetCurrentStageID())) {
+      const auto* to = SendHome(ref);
+      SKSE::log::info("{} {}|{:06X} to its own place, {:08X}", to ? "moved " : "FAILED", m.ref.plugin, m.ref.id,
+                      to ? to->GetFormID() : 0);
+    }
   }
   SKSE::log::info("after the load: {} values as the plugins have them, {} set, {} on scripts not running, {} failed",
                   n[0], n[1], n[2], n[3]);

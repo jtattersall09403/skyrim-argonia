@@ -18,7 +18,7 @@ import struct
 import sys
 from pathlib import Path
 
-from tools.savecarry import papyrus, vmad
+from tools.savecarry import espids, papyrus, vmad
 
 REPO = Path(__file__).resolve().parents[2]
 MOVES = REPO / "newworld/sources/save_moves.json"
@@ -82,6 +82,19 @@ def moves(doc: list[dict]) -> list[str]:
     return ["\t".join(["m", form(m["ref"]), form(m["from_cell"]), form(m["quest"]), str(m["before_stage"])]) for m in doc]
 
 
+def unmade(mv: list[dict], files: list[Path]) -> list[str]:
+    """The moves whose person, cell or quest is no such record of the plugins: such a move does nothing in the game."""
+    have = {f.name.lower(): espids.records(f) for f in files}
+    out = []
+    for m in mv:
+        for k, typ in (("ref", "ACHR"), ("from_cell", "CELL"), ("quest", "QUST")):
+            pl, i = m[k].rsplit("|", 1)
+            got = have.get(pl.lower(), {}).get(int(i, 16))
+            if not got or got[0] != typ:
+                out.append(f"{k} {m[k]} is {'a ' + got[0] if got else 'no record'} of the plugins, not a {typ}")
+    return out
+
+
 def text(files: list[Path], mv: list[dict]) -> str:
     out = ["# ArgoniaCatchUp 1: written by tools/savecarry/catchup.py"]
     out += [ln for r in rows(files) if (ln := line(*r))]
@@ -128,6 +141,10 @@ def main(argv: list[str] | None = None) -> int:
     if len(fs) < len(OURS):
         print(f"catchup: not found: {', '.join(p for p in OURS if p not in {f.name for f in fs})}", file=sys.stderr)
         return 1
+    for m in list(mv):   # the values go all the same: a bad move is left out, and said
+        if bad := unmade([m], fs):
+            print("catchup: LOUD: a move of save_moves.json is left out: " + "; ".join(bad), file=sys.stderr)
+            mv.remove(m)
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         t = text(fs, mv)

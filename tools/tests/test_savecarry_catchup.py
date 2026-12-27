@@ -51,12 +51,28 @@ def test_the_moves_name_records_that_stand():
     doc = json.loads(catchup.MOVES.read_text(encoding="utf-8"))["moves"]
     quests = json.loads((REPO / "newworld/story/quests/formids.json").read_text())["ids"]
     ids = {int(v, 16) for kind in quests.values() for v in kind.values()}
+    cells = {v for f in REPO.glob("newworld/places/*/formids*.json") for k, v in json.loads(f.read_text()).items()
+             if k.startswith("space:")}
     for m in doc:
         assert all(m[k] for k in ("ref", "from_cell", "quest", "before_stage", "why")), m
         for k in ("ref", "quest"):
             pl, i = m[k].split("|")
             assert pl != "ArgoniaQuests.esp" or int(i, 16) in ids, m[k]
+        # a place's ledger holds its ids in decimal; a move is written in hexadecimal, and its cell is a cell of a place
+        pl, i = m["from_cell"].split("|")
+        assert pl != "ArgoniaNWPlaces.esp" or int(i, 16) in cells, m["from_cell"]
     assert all(ln.count("\t") == 4 for ln in catchup.moves(doc))
+
+
+def test_a_move_whose_cell_is_no_cell_of_the_plugins_is_refused(monkeypatch):
+    """The cell is written in hexadecimal, as the plugin's records are; a decimal id is another record or none."""
+    made = {"P.esp": {0x13470: ("CELL", "ANP_Room"), 0x1A4: ("ACHR", "Who")}, "Q.esp": {0x1A0: ("QUST", "ARG_Q")}}
+    monkeypatch.setattr(catchup.espids, "records", lambda f: made[f.name])
+    files = [Path("P.esp"), Path("Q.esp")]
+    move = {"ref": "P.esp|1A4", "from_cell": "P.esp|013470", "quest": "Q.esp|1A0"}
+    assert catchup.unmade([move], files) == []
+    assert catchup.unmade([{**move, "from_cell": "P.esp|078960"}], files) == ["from_cell P.esp|078960 is no record of the plugins, not a CELL"]
+    assert len(catchup.unmade([{**move, "from_cell": "P.esp|1A4", "quest": "R.esp|1"}], files)) == 2
 
 
 def test_the_update_sends_the_values_and_the_game_reads_them_where_they_are_laid():
@@ -65,3 +81,11 @@ def test_the_update_sends_the_values_and_the_game_reads_them_where_they_are_laid
     assert 'tools.savecarry.catchup --files "$seal" "$esm"' in sh and "C:/argonia/ours/newworld/ArgoniaCatchUp.txt" in sh
     assert ps.count(r"$Root\ours\newworld\ArgoniaCatchUp.txt") == 3 and r"$Data\SKSE\Plugins\ArgoniaCatchUp.txt" in ps
     assert '"Data/SKSE/Plugins/ArgoniaCatchUp.txt"' in cpp
+
+
+def test_a_person_is_sent_home_by_the_engine_and_not_by_commonlibs_shortcut():
+    """CommonLib's MoveToEditorLocation puts a person of a room into the world its place's map marker stands in, at the
+    room's own point (Keel-Raa, #131): no plugin of ours calls it."""
+    code = {p: re.sub(r"//[^\n]*", "", p.read_text(encoding="utf-8")) for p in REPO.glob("skse/*/src/*.cpp")}
+    assert len(code) > 5
+    assert not [p.name for p, t in code.items() if "MoveToEditorLocation(" in t]

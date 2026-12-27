@@ -128,6 +128,9 @@ inline bool same(const std::vector<One>& a, const std::vector<One>& b) {
   return true;
 }
 
+// the script engine's handle of the form `id`, from the handle of any other form: the id is the lower half
+inline std::uint64_t form_handle(std::uint64_t any, std::uint32_t id) { return (any & 0xFFFFFFFF00000000ull) | id; }
+
 inline bool goes_home(const Move& m, bool in_cell, int stage) { return in_cell && stage < m.before; }
 
 }  // namespace argonia::catchup

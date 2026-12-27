@@ -34,6 +34,7 @@ int main() {
   CHECK(!same(std::vector<One>{One{std::int32_t{1}}}, std::vector<One>{}));
   CHECK(!same(One{Handle{1}}, One{Handle{2}}) && !same(One{Handle{1}}, One{}));
 
+  CHECK(form_handle(0x0000FFFF00000014ull, 0x1F800143) == 0x0000FFFF1F800143ull);
   CHECK(goes_home(d.moves[0], true, 30) && !goes_home(d.moves[0], true, 90) && !goes_home(d.moves[0], false, 30));
   if (fails) return 1;
   std::puts("catchup: ok");
