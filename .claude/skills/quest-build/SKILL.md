@@ -219,8 +219,14 @@ hold. The tests by kind of change are in [what your change is tested on](../../.
    `tooling/check_my_quests.sh --owed` says which quests' own inputs moved, and `tooling/check_my_quests.sh <quest id>
    ...` reads back those alone, over their own places. The places file and the scenes file stand between two runs in
    one worktree while nothing they are made of moved, so make a second run in the worktree of the first.
-4. **Keep the new form ids.** The run writes them (`newworld/story/quests/formids.json`,
-   `newworld/story/scenes/formids.json`, a place's `formids*.json`): leave them in the worktree as the run wrote them,
+4. **Keep every id for life.** A player's save finds a record by its form id, and fills a running quest's people, doors
+   and things by the id of each one's alias in that quest. The ledger holds both: form ids under `ids`, and under
+   `aliases` each quest's `{alias name: id}`. A person, door or thing added to a quest takes the next id; one taken out
+   leaves its entry in the ledger with no alias behind it; one that stays is never given another id, whatever its place
+   in the record's list. So a recast adds the new person as a ref of their own name and takes the old one's ref out,
+   never puts a new person under the old name: a save made before would still hold the old one there. The lane
+   check (`python3 -m tools.savecarry.compat`) fails an id moved, gone or given twice. The run writes the new ids
+   (`newworld/story/quests/formids.json`, `newworld/story/scenes/formids.json`, a place's `formids*.json`): leave them in the worktree as the run wrote them,
    never discarded, and run `make land`, which commits them by path when they are the only changes left (`land.sh`
    does the same), so the ids a change made land with it. The run reads Argonia.esp made from your tree's `plugin/`
    (it makes it when your tree has none or an older one): an Argonia.esp from before a change to `plugin/` would show

@@ -5,10 +5,11 @@ the working tree, in every form-id ledger of every plugin in the play load order
 
   gone     a key the base held is missing          (the save's record would vanish or be another)
   moved    a key the base held has another id       (the save's state would land on the wrong record)
-  The aliases of each quest are ledger keys too (alias/<quest>/<name>): a save fills a running quest's aliases by alias
-  id, so an alias that moves puts one person in another's place (Keel-Raa took Nesh-Deeka's, #131 item 73). An alias's
-  ids are its own quest's, so reuse is judged inside the quest; one taken out keeps its entry, so nothing goes.
   reused   a new key takes an id the base gave to another key that still stands (two records, one id)
+
+A quest ledger's "aliases" ({quest: {name: alias id}}) are held the same way, quest by quest: a save fills a running
+quest's aliases by alias id, so an alias that moves puts one person in another's place (Keel-Raa took Nesh-Deeka's,
+#131 item 73). An alias taken out of a quest keeps its entry, so none is ever gone.
 
 A key gone whose id a new key takes is a rename of the one record (a reworded line's key), which a save survives as
 the same form id: allowed. A key taken out on purpose is accepted by a row in tools/savecarry/gone.jsonl

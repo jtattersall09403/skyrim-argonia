@@ -39,6 +39,23 @@ def test_place_keys_carry_their_place():
     assert m == {"x:k": 1, "y:k": 2}
 
 
+def test_an_alias_keeps_its_id_for_life():
+    """#131 item 73: a door taken out of MN05 moved every later alias down one, so his save put Keel-Raa in Nesh-Deeka's place."""
+    def ledger(**m):
+        return {"f.json": {"aliases": {"mn05": m}}}
+    old = ledger(door=1, keel=5, nesh=6)
+    assert compat.alias_faults(old, ledger(door=1, keel=5, nesh=6, new=7)) == []
+    assert compat.alias_faults(old, ledger(door=1, keel=4, nesh=6)) == ["moved  alias keel of mn05 (was 5, now 4)"]
+    assert compat.alias_faults(old, ledger(keel=5, nesh=6)) == ["gone   alias door of mn05 (was 1)"]
+    assert compat.alias_faults(old, ledger(door=1, keel=5, nesh=6, new=5)) == ["reused alias id 5 of mn05: keel and new"]
+
+
+def test_every_quest_ledger_holds_its_aliases():
+    for p in ("ArgoniaQuests.esp", "ArgoniaScenes.esp"):
+        for doc in compat.read_tree(compat.LEDGERS[p][0]).values():
+            assert doc["aliases"] and all(doc["aliases"].values())
+
+
 def test_gone_rows_ids_parse():
     for r in compat.gone_rows():
         assert r["plugin"] in compat.LEDGERS and r["why"] and int(r["id"], 16) >= 0
