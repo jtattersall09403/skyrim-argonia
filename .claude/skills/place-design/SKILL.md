@@ -64,7 +64,8 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    "A minor place is a discovery") and `python3 -m tools.newworld.discovery check` run on it.
 5. **What moves is designed here**, with the layout, whatever the kind of place. The record says at most that movement is part of what the place is, or that it
    has machinery for traps and puzzles; this design settles what it does, how the player learns it safely before it matters, what it opens and
-   how it is put back. A layout that wants a moving part may have one the record does not speak of. The parts and their limits are in
+   how it is put back. A layout that wants a moving part may have one the record does not speak of. It is something that the lore and the local people would have
+   ([things that move, by people](../../../story/lore/topics/moving-things.md)). The parts and their limits are in
    [moving things](../../../docs/research/skyrim/moving-things.md), and most places have none.
 6. **Hooks only** for its minor local quests, until the owner asks for them to be written.
 

@@ -1,5 +1,5 @@
 {
- "about": "Issue 131, his words of 27 December on things that move, sorted by his three groups of the same day: 'identity' (the movement is part of what the place is, written now at a high level), 'works' (the place has machinery for its traps and puzzles, said in one general sentence, the details designed when it is built) and the parts of a place's level design, which are not written at all until it is built (`later`). A proposal: no record is changed until he has taken one. The evidence for what can move is docs/research/skyrim/moving-things.md.",
+ "about": "Issue 131, his words of 27 December on things that move, sorted by his three groups of the same day: 'identity' (the movement is part of what the place is, written now at a high level), 'works' (the place has machinery for its traps and puzzles, said in one general sentence, the details designed when it is built) and the parts of a place's level design, which are not written at all until it is built (`later`). A proposal: no record is changed until he has taken one. Each rests on cited lore and on what its people would do (`lore`, `people`, `cite`; all of the lore is in story/lore/topics/moving-things.md). The evidence for what can move is docs/research/skyrim/moving-things.md.",
  "kit": [
   [
    "Gate",
@@ -63,114 +63,186 @@
  ],
  "places": [
   {
-   "id": "peak-m4-m90",
+   "id": "oeneas",
    "kind": "identity",
-   "does": "The dead were lowered from the mast at the summit, and the basket still goes down.",
-   "gain": "The whole hill is a burial place with a mast for lowering the dead. The basket is how it worked.",
-   "carries": true
+   "does": "The whole willow sounds when the wind moves its chimes, and the tuners climb through it to play it.",
+   "lore": "The Kothringi hung tin and copper chimes in a great cypress and played it by leaping from root to branch (the book Chimes of Silver).",
+   "people": "The Chime-Keepers live in the houses that the Kothringi left here. They tune what the Kothringi hung.",
+   "carries": false,
+   "cite": [
+    "Lore:Chimes of Silver",
+    "story/lore/topics/kothringi.md"
+   ]
   },
   {
-   "id": "bell-station",
+   "id": "lilmothiit-ruin-1-m107",
    "kind": "identity",
-   "does": "A small diving bell still goes down from the rock to the drowned towers, with air in it.",
-   "gain": "The place is a diving bell that people live in. This shows what the bells were for.",
-   "carries": true
+   "does": "The wind on the hill moves the kites in the hall below.",
+   "lore": "The fox-folk flew orange paper kites with a real fox's tail (a toy found in Blackwood).",
+   "people": "They hid their children down here for months at a time. Lines already run from poles on the hill down into the hall, and this says what they are for.",
+   "carries": false,
+   "cite": [
+    "Lore:Lilmothiit",
+    "Online:Treasures/Blackwood"
+   ]
+  },
+  {
+   "id": "farm-14-m112",
+   "kind": "identity",
+   "does": "The family plays the great pipe by opening and shutting the lids of its frog chambers.",
+   "lore": "Argonians play an instrument of live frogs in chambers with valves, and some are as big as a pipe organ (the book On Playing the Frogs).",
+   "people": "It was built for Lilmoth's festivals. Playing it is what the family does.",
+   "carries": false,
+   "cite": [
+    "Lore:On Playing the Frogs",
+    "story/lore/topics/material-culture.md"
+   ]
   },
   {
    "id": "jarecai",
    "kind": "identity",
-   "does": "The mine's cage still runs, down the open shaft past the galleries to the Hist.",
-   "gain": "The town is a mine turned inside out, and a mine has a cage. It also passes everything that makes the town unlike any other.",
-   "carries": true
+   "does": "The old mine hoist now lowers eggs down the shaft to the Hist, on a rope of living vine.",
+   "lore": "The tribes round Soulrest burned the Empire's mines in 3E 427. Flint vine is strong enough to haul heavy loads.",
+   "people": "Soulrest's families bring their eggs to this Hist. The people took a machine that had been used against them and gave it the most Argonian work there is. The hoist itself is our idea.",
+   "carries": false,
+   "cite": [
+    "story/lore/soulrest.md",
+    "Lore:Xanmeer (flint vine)"
+   ]
+  },
+  {
+   "id": "peak-m4-m90",
+   "kind": "identity",
+   "does": "The dead were lowered from the mast at the summit, and the basket still goes down.",
+   "lore": "The Kothringi were sailors who wove metal into ship's rope, and they buried their dead in cairns with glass beads.",
+   "people": "They lowered their dead the way a crew lowers a boat. The lowering is our idea. The rope, the cairns and the beads are from the lore.",
+   "carries": true,
+   "cite": [
+    "Lore:Kothringi",
+    "story/lore/topics/lost-peoples.md"
+   ]
   },
   {
    "id": "lujei-ferry",
    "kind": "identity",
    "does": "The ferryman takes you across on his raft, along the row of oars.",
-   "gain": "The crossing is the place. At present the player would pay and arrive, and would miss the oars.",
-   "carries": true
-  },
-  {
-   "id": "mir-xal",
-   "kind": "identity",
-   "does": "The great wheels still turn, and the cable still runs up to the crest.",
-   "gain": "Hauling is what the town was built for. In the proposal the wheels stand idle and small boats are dragged over by hand.",
-   "carries": false
-  },
-  {
-   "id": "truowa",
-   "kind": "identity",
-   "does": "Hoists carry goods all day between the dark harbour and the street above it.",
-   "gain": "The town is one floor above another, and the hoists join the two. They are in the description already, and this only says that they are working. I found this one when I looked through the places again.",
-   "carries": false
+   "lore": "Rafts are how people travel in Black Marsh (The Argonian Account), and the Riverbacks run ferry boats.",
+   "people": "Every ferryman of the family lies under his own oar, and the crossing goes past all of them.",
+   "carries": true,
+   "cite": [
+    "Lore:The Argonian Account, Book 4",
+    "Lore:Tribes of Blackwood: Riverbacks"
+   ]
   },
   {
    "id": "uluo",
    "kind": "identity",
    "does": "The rafts and moored boats round the town's edge rise and fall with the water.",
-   "gain": "The town lies on floating reed, and nothing about it moves at present. The streets stay still.",
-   "carries": false
+   "lore": "Black Marsh has floating villages, and its rivers rise by several feet each season.",
+   "people": "The Three Waters people cut the ground they live on from reed and moor it. The streets stay still.",
+   "carries": false,
+   "cite": [
+    "story/lore/regions/middle-argonia.md",
+    "story/lore/topics/loading-facts.md (fact.seasonal-floods)"
+   ]
+  },
+  {
+   "id": "hixinoag",
+   "kind": "identity",
+   "does": "The pieces at the raft's open edge rise and fall with the water.",
+   "lore": "A smuggler in The Argonian Account says that Hixinoag may well drift down to the gates of Gideon.",
+   "people": "Its people came here on rafts made from their own houses, and they can still cut a piece loose.",
+   "carries": false,
+   "cite": [
+    "Lore:The Argonian Account, Book 3"
+   ]
   },
   {
    "id": "ayiin",
    "kind": "works",
-   "does": "The old Argonians' water works still run inside it.",
-   "gain": "Its nine chambers already have stone bars that must be pulled in the right order.",
-   "carries": false
-  },
-  {
-   "id": "bucalos",
-   "kind": "works",
-   "does": "Parts of its maze can still be turned.",
-   "gain": "The place is already one maze in the light and the same maze again in the dark.",
-   "carries": false
+   "does": "The old Argonians' water gates still work.",
+   "lore": "Argonians of the island of Solstice send water through carved tunnels with water gates. No text says so of Black Marsh, so that part is carried across.",
+   "people": "The Stone-Sleepers live here and look after it. They can mend its stone, but nobody can cast a new gate, because that skill was lost at the Duskfall.",
+   "carries": false,
+   "cite": [
+    "Lore:Stone-Nest",
+    "Lore:Death/Argonian",
+    "Lore:Xanmeer"
+   ]
   },
   {
    "id": "sunken-ruin-24-m109",
    "kind": "works",
-   "does": "The priests' machinery still works in one part of it.",
-   "gain": "Its record already has levers, and floors that dropped when somebody pulled them.",
-   "carries": false
+   "does": "One of the priests' levers still works.",
+   "lore": "At the temple of Ixtaxh, pushing a lever opens the door and pulling it drops the floor.",
+   "people": "The priests built their floors to drop under thieves. The divers who work here will not touch a lever.",
+   "carries": false,
+   "cite": [
+    "Lore:Ixtaxh Xanmeer",
+    "Lore:Xanmeer"
+   ]
   },
   {
-   "id": "ayleid-ruin-m8-m65",
+   "id": "bucalos",
    "kind": "works",
-   "does": "The sluices of the baths can still be worked.",
-   "gain": "It is a drowned bath-house, and it already has a sluice chamber.",
-   "carries": false
-  },
-  {
-   "id": "velothi-ruin-28-m82",
-   "kind": "works",
-   "does": "The river still drives something behind its sealed door.",
-   "gain": "Its record already has a door that hums, and never says why.",
-   "carries": false
-  },
-  {
-   "id": "stormhold",
-   "kind": "works",
-   "does": "The Ayleid water works under the city still decide where its water goes.",
-   "gain": "The city's present trouble is already about water that has gone missing.",
-   "carries": false
-  },
-  {
-   "id": "kharaxos",
-   "kind": "works",
-   "does": "Under the town, part of the old Kothringi water works can still be started.",
-   "gain": "The town lives in the great wheels of those works. The wheels themselves stay still.",
-   "carries": false
+   "does": "Some of its doors still move by weights and pulleys.",
+   "lore": "Old Argonian temples are mazes, and one has a bridge worked by counterweights on pulleys, called tutan-wei.",
+   "people": "It was built for Sithis as two mazes, one the reverse of the other, so that a thief would be lost.",
+   "carries": false,
+   "cite": [
+    "Lore:Xanmeer"
+   ]
   },
   {
    "id": "kothringi-ruin-m17-m86",
    "kind": "works",
-   "does": "The dock's water gate can still be worked.",
-   "gain": "It is a hidden dock with a ship that was never launched.",
-   "carries": false
+   "does": "The ship still hangs on her ropes, and they can still be worked.",
+   "lore": "The Kothringi were keen sailors who wove metal strands into ship's rope.",
+   "people": "This is where they built their boats. The river was too low to launch the last one, so she was never let go.",
+   "carries": false,
+   "cite": [
+    "Lore:Kothringi"
+   ]
+  },
+  {
+   "id": "loriasel",
+   "kind": "works",
+   "does": "The stones in its hall of keystones still power what guards it.",
+   "lore": "The Barsaebic Ayleids put the magic of their captives into keystones. A book about them, Keystones of Loriasel, is about this very place.",
+   "people": "Argonians of Jal-Veesa keep looters away and lay flowers for the captives.",
+   "carries": false,
+   "cite": [
+    "Lore:Keystones of Loriasel",
+    "story/lore/regions/secondary-settlements.md"
+   ]
   }
  ],
  "later": [
   "Blackrose Prison: the levers for the cell doors",
   "Old Goldseam: the runaway ore cart",
   "Gandranen: the stone sled to ride across the cutting"
- ]
+ ],
+ "dropped": [
+  [
+   "Bell Station's diving bell",
+   "Its people breathe water, and the bell is a good home because they never needed it to work."
+  ],
+  [
+   "Truowa's hoists",
+   "They stay in the description as they are. Nothing in the lore makes them more than that."
+  ],
+  [
+   "Mir-Xal's hauling wheels",
+   "No text has Argonians hauling ships with wheels and cables. They stay where they are, idle."
+  ],
+  [
+   "The drowned baths, the humming door and Stormhold's water works",
+   "No text gives these peoples works of that kind in Black Marsh. The places stay as they are."
+  ],
+  [
+   "Kharaxos",
+   "I had called the wheels Kothringi. They are the Empire's mine pumps, and the people here want them still."
+  ]
+ ],
+ "already": "Nacydes, Kyrenos, Orestheia, Korydon and Toklea already have chimes that hang in the wind, so they need nothing added."
 }
