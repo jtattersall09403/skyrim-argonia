@@ -87,14 +87,14 @@ def test_a_marker_stands_over_the_ground_in_game_units():
 
 def test_an_isle_without_its_distant_land_fails_the_check():
     d = "argoniatestisle"
-    full = {f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\objects\\{d}.4.0.0.bto", f"meshes\\terrain\\{d}\\trees\\{d}.4.0.0.btt"}
+    full = {f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\objects\\{d}.4.0.0.bto"}
     for lvl in mapdata.LEVELS:
         stem = f"{d}.{lvl}.0.0"
         full |= {f"meshes\\terrain\\{d}\\{stem}.btr", f"textures\\terrain\\{d}\\{stem}.dds", f"textures\\terrain\\{d}\\{stem}_n.dds"}
     assert mapdata.check_world("ArgoniaTestIsle", full, terrain=True) == 0
-    for gone in (f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\trees\\{d}.4.0.0.btt", f"textures\\terrain\\{d}\\{d}.8.0.0_n.dds"):
+    for gone in (f"lodsettings\\{d}.lod", f"meshes\\terrain\\{d}\\objects\\{d}.4.0.0.bto", f"textures\\terrain\\{d}\\{d}.8.0.0_n.dds"):
         assert mapdata.check_world("ArgoniaTestIsle", full - {gone}, terrain=True) == 1
-    assert mapdata.check_world("ArgoniaTestIsle", set(), terrain=True) == 1 + len(mapdata.LEVELS) + 2
+    assert mapdata.check_world("ArgoniaTestIsle", set(), terrain=True) == 1 + len(mapdata.LEVELS) + 1
 
 
 def test_a_marker_stands_at_the_places_designed_arrival(tmp_path):

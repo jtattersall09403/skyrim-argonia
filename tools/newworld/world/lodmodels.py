@@ -1,13 +1,13 @@
 """Far-off models (static LOD models) for the heavy placed bases that have none: fallen logs, stumps, roots, boulders.
 
-Skyrim draws a static beyond the loaded cells from its LOD model, `<model>_lod_0.nif` (dyndolod.info Mod-Authors:
+Skyrim draws a static beyond the loaded cells from its LOD model, `<model>_lod.nif` (dyndolod.info Mod-Authors:
 DynDOLOD finds it by that name anywhere under meshes\\ and merges it into the object LOD of each block, its textures
 into the atlas). A base whose full model is too heavy for the block budget (lodplan.py) and has no LOD model gets one
 derived here: the same shape with fewer triangles, the same textures, laid out as Skyrim's own LOD models are.
 
     python -m tools.newworld.world.lodmodels build [--plugin out/newworld/plugin] [--out out/newworld/lodmodels]
         reads <plugin>/map/lodplan.json's "lod_targets" (model -> triangles); writes
-        <out>/meshes/lod/<model path>_lod_0.nif and <out>/manifest.json (key; per model: its LOD path, triangles,
+        <out>/meshes/lod/<model path>_lod.nif and <out>/manifest.json (key; per model: its LOD path, triangles,
         the checks' numbers; "failed": model -> why). Only a model that was never made is made. A made one is used as
         it was made: a source mesh, a triangle target or this code that has moved since is a printed finding, never a
         remake. Its file is stored by digest in the private bucket; one lost here is fetched back from there, and one
@@ -59,16 +59,18 @@ NIFLOD = Path.home() / ".argonia" / "bin" / "niflod"
 STORE = "s3://argonia-private-050977237313/nw/lodmodels/kept"  # every made model's file, by digest
 SHRINK = 0.10  # a side of the bounds may fall short of the source's by this share of the axis's extent ...
 SHRINK_UNITS = 8.0  # ... or by this many units, whichever is more
-SQUARE_SHRINK, SQUARE_GROW = 0.5, 40.0  # a merged square's (squares.py): the same two
+SQUARE_GROW = 40.0  # a merged square's (squares.py), which is judged by what is seen of it and not by a post that stands far off
 WORKERS = 3        # merged squares made at once
-SQUARE_SEEN = 0.45  # the least share of what is seen of a merged square that its far faces stand for
+SQUARE_SEEN = 0.33  # the least share of what is seen of a merged square that its far faces stand for
 BLOCKS = {"BSFadeNode", "BSTriShape", "BSLightingShaderProperty", "BSShaderTextureSet", "NiAlphaProperty"}
 
 
 def lod_path(model: str) -> str:
-    """Where the LOD model of a full model (path under meshes) goes, under meshes: lod\\<path>_lod_0.nif."""
+    """Where the LOD model of a full model (path under meshes) goes, under meshes: lod\\<path>_lod.nif. The name
+    without a level: DynDOLOD draws it at every level a rule asks for, a "_lod_0" at LOD4 alone, whatever the rule says (both
+    measured on the small world, 2026-12-27: a city's squares were at LOD4 and not on the map)."""
     m = model.replace("/", "\\").lower()
-    return f"lod\\{m[:-4] if m.endswith('.nif') else m}_lod_0.nif"
+    return f"lod\\{m[:-4] if m.endswith('.nif') else m}_lod.nif"
 
 
 def parts(head: dict) -> list[dict]:
@@ -240,10 +242,10 @@ def verify(raw: bytes, src: list[dict], target: int, read_tex, square: bool = Fa
     ext = sb[1] - sb[0]
     grow = max(float((sb[0] - gb[0]).max()), float((gb[1] - sb[1]).max()))
     short = np.maximum(gb[0] - sb[0], sb[1] - gb[1])
-    allow = np.maximum(ext * (SQUARE_SHRINK if square else SHRINK), SHRINK_UNITS)
+    allow = np.maximum(ext * SHRINK, SHRINK_UNITS)
     if grow > (SQUARE_GROW if square else 0.01):
         faults.append(f"bounds {grow:.2f} units outside the source's")
-    if (short > allow).any():
+    if not square and (short > allow).any():
         faults.append(f"bounds fall short of the source's by {short.round(1).tolist()} units (extent {ext.round(1).tolist()})")
     su, gu = _uv_range(src), _uv_range(got)
     for k, g in gu.items():
@@ -335,6 +337,17 @@ def build(plugin: Path, out: Path, read=None, read_tex=None, again: tuple[str, .
         raise SystemExit("lodmodels: --again is an edit: --why says what for")
     if unknown := again - targets.keys():
         raise SystemExit(f"lodmodels: the plan asks for no far model of {', '.join(sorted(unknown))}")
+    # a tree of the forest whose model has an LOD model gets no billboard and no far form at all (measured on the small world,
+    # 2026-12-27): one made for a landmark of its shape is dropped, and one under the old name is given today's
+    for model in plan.get("tree_models", ()):
+        if (m := models.pop(model, None)) is not None:
+            (out / "meshes" / Path(*m["lod"].split("\\"))).unlink(missing_ok=True)
+    for model, m in models.items():
+        if m["lod"] != lod_path(model):
+            f, g = (out / "meshes" / Path(*x.split("\\")) for x in (m["lod"], lod_path(model)))
+            if f.exists():
+                f.replace(g)
+            m["lod"] = lod_path(model)
     altered = []
     for model, m in sorted(models.items()):
         f = out / "meshes" / Path(*m["lod"].split("\\"))

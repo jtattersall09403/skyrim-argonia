@@ -382,7 +382,7 @@ def check(plugin: Path, listing: Path) -> int:
 
 def check_world(w: str, have: set[str], terrain: bool) -> int:
     """One worldspace's distant land in the derived listing: its .lod, (for an isle, whose cells the mainland's grid
-    does not give) terrain at every level with each mesh's two textures, and its object and tree LOD."""
+    does not give) terrain at every level with each mesh's two textures, and its object LOD, which holds the trees."""
     bad = 0
     lod = f"lodsettings\\{w}.lod".lower()
     print(f"LODSettings\\{w}.lod: {'found' if lod in have else 'MISSING'}")
@@ -395,10 +395,11 @@ def check_world(w: str, have: set[str], terrain: bool) -> int:
             print(f"{w} level {lvl:2}: {len(btr)} terrain meshes"
                   + (f", {len(unpaired)} without their textures e.g. {unpaired[:2]}" if unpaired else ""))
             bad += (not btr) + len(unpaired)
-    for kind, ext in (("objects", ".bto"), ("trees", ".btt")):
-        n = sum(1 for f in have if f.startswith(f"meshes\\terrain\\{d}\\{kind}\\") and f.endswith(ext))
-        print(f"{w} {kind} LOD: {n} {ext}" + ("" if n else "  FAIL none"))
-        bad += not n
+    # the far trees are drawn in the object files (DynDOLOD's Ultra): no tree file (.btt) is owed, and mapcheck.py and
+    # farheight.py read the trees themselves out of the object files
+    n = sum(1 for f in have if f.startswith(f"meshes\\terrain\\{d}\\objects\\") and f.endswith(".bto"))
+    print(f"{w} objects LOD: {n} .bto" + ("" if n else "  FAIL none"))
+    bad += not n
     return bad
 
 

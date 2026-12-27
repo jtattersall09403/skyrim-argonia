@@ -15,7 +15,7 @@ of 2026-11-09 (DynDOLOD_SSE_BillboardsUsed_ArgoniaBlackMarsh.txt, LODGen_SSE_Exp
     found where DynDOLOD looks); a large log, cliff or rock (over 1,500 units) without one may be drawn by a rule naming
     its full model ("Full", no decimation) at LOD4, and LOD8 for cliffs alone, only while every LOD block stays within
     BUDGET, the triangles Tamriel's own object LOD carries per block; past it the model is heavy: it gets a derived
-    LOD model (lodmodels.py: <model>_lod_0.nif, drawn at LOD4 by a rule naming it) with a triangle target that
+    LOD model (lodmodels.py: <model>_lod.nif, drawn at LOD4 by a rule naming it) with a triangle target that
     keeps every block within BUDGET, and none when no such model could be made. Skyrim's own None families
     (RockL/M/S, rock piles) and rocks under 1,500 units get none.
   - a place's pieces (the places plugin, ArgoniaNWPlaces.esp, loaded after the world file in the real LOD run) take
@@ -93,6 +93,7 @@ BUDGET = {4: 9327, 8: 14263, 16: 14748}
 CITY = {4: 18141, 8: 25970, 16: 24508}
 TOWN = 5
 CITY_SHARE, SQUARE_MAX, SQUARE_MIN = 0.8, 600, 60
+LANDMARK_FULL = 8000           # the most triangles of a landmark tree drawn by its full model (a Hist: 2,730 and 6,942; one of 38,018 is not)
 # A tree whose far model has lost its leaves: at least LEAVES of the full model's surface is cut-out (leaves, needles,
 # moss), under LEAVES_FAR of the far model's. Every tree's own far model is measured by it (2026-12-27: the five
 # landscape\trees\cypress*_lod.nif are bark alone, 1.0 against 0.0; the cypress knees' moss is 0.16 to 0.34 and stands).
@@ -155,7 +156,7 @@ def lod_model(model: str, read) -> str | None:
     m = model.replace("/", "\\").lower()
     stem = m[:-4] if m.endswith(".nif") else m
     rest = stem.split("\\", 1)[1] if "\\" in stem else stem
-    for c in (f"{stem}_lod.nif", f"{stem}_lod_0.nif", f"lod\\{rest}_lod_0.nif", f"lod\\{rest}_lod.nif", f"lod\\{stem}_lod_0.nif"):
+    for c in (f"{stem}_lod.nif", f"{stem}_lod_0.nif", f"lod\\{rest}_lod_0.nif", f"lod\\{rest}_lod.nif", f"lod\\{stem}_lod.nif", f"lod\\{stem}_lod_0.nif"):
         if read(c) is not None:
             return c
     return None
@@ -304,7 +305,7 @@ def budget(rows: list[dict], blocks: dict, tris: dict, load: dict | None = None,
     accepted rules put in each block, {level: Counter}."""
     by_model: dict[str, list[dict]] = {}
     for r in rows:
-        if r["mech"] == "object" and r.get("lod4", True):
+        if r["mech"] == "object" and r.get("lod4", True) and not r.get("tree_shared"):  # those: squares_first
             by_model.setdefault(r.get("mask") or r["model"].lower(), []).append(r)  # a landmark: its own rule
     load = load if load is not None else {4: collections.Counter(), 8: collections.Counter()}   # what the squares took
     for model, rs in sorted(by_model.items(), key=lambda kv: -max(r["magnitude"] for r in kv[1])):
@@ -332,7 +333,7 @@ def budget(rows: list[dict], blocks: dict, tris: dict, load: dict | None = None,
 
 def by_faces(r: dict) -> bool:
     """A far model made of flat faces (squares.py) and not by collapsing edges: what a place builds, never its trees or rocks."""
-    return r.get("cls") == "place" and not r.get("tree_shared") and (bool(r.get("square")) or not FAR_SKIP.search(_model(r)))
+    return r.get("cls") == "place" and (bool(r.get("square")) or not FAR_SKIP.search(_model(r)))
 
 
 def city_blocks(rows: list[dict], blocks: dict) -> dict[int, set]:
@@ -377,6 +378,10 @@ def squares_first(rows: list[dict], blocks: dict, made: dict) -> tuple[dict, dic
         for lvl in CITY:
             for k, v in blocks[r["source"]][lvl].items():
                 load[lvl][k] += v * t
+    for r in (r for r in rows if r.get("tree_shared") and r["mech"] == "object"):  # a place's Hist, drawn whole: with the squares
+        for lvl in CITY if r["lod16"] else (4,):
+            for k, v in blocks[r["source"]][lvl].items():
+                load[lvl][k] += v * r["triangles"]
     return load, targets
 
 
@@ -386,13 +391,13 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
       - a large static drawn at LOD4 (the PLACE_MAGNITUDE rule) also at LOD8 and LOD16 by the same model, when no LOD8
         or LOD16 block would pass its BUDGET; else it keeps LOD4 alone;
       - a building under that floor, or a large one the LOD4 budget refused: at LOD16 alone, by its full model when it
-        fits, else by a derived LOD model (lodmodels.py: <model>_lod_0.nif, LOD_RATIO of the triangles, at most LOD_MAX)
+        fits, else by a derived LOD model (lodmodels.py: <model>_lod.nif, LOD_RATIO of the triangles, at most LOD_MAX)
         shrunk to what the crowded block has room for (its target joins lod_targets); drawn once made, owed till then;
         a block with no room for LOD_MIN triangles a building drops that building: the smallest go first.
     Fills load[8] and load[16]; load[16] holds what is taken."""
     load.setdefault(16, collections.Counter())
     for r in rows:  # a landmark's LOD16 is its own rule, counted first
-        if r.get("landmark") and r.get("lod16") and r["mech"] in ("object", "lodmodel"):
+        if r.get("landmark") and r.get("lod16") and r["mech"] in ("object", "lodmodel") and not r.get("tree_shared"):
             t = r.get("lod_triangles") or r.get("triangles") or 0
             for k, v in blocks[r["source"]].get(16, {}).items():
                 load[16][k] += v * t
@@ -602,6 +607,7 @@ def build(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
         tally[r["mech"]][1] += r["refs"]
     doc = {"build_id": bases["build_id"], "bases_key": bases["key"],
            "counts": {k: {"bases": v[0], "refs": v[1]} for k, v in sorted(tally.items())}, "lod_targets": targets,
+           "tree_models": sorted({_model(r) for r in rows if r["mech"] == "tree"}),
            "lod_faces": sorted({_model(r) for r in rows if by_faces(r)} & targets.keys()),
            "bases": rows}
     d = plugin / "map"
@@ -668,9 +674,7 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             if r.get("landmark"):  # a landmark keeps its far levels, drawn from the LOD model
                 r["lod8"] = r["lod16"] = True
             r["why"] = (f"heavy full model ({r['triangles']} triangles): its derived LOD model {made[m]['lod']} "
-                        f"({made[m]['triangles']} triangles) at LOD4, by a rule naming it") if not r.get("tree_shared") else (
-                        f"a landmark sharing a tree's model: its derived LOD model {made[m]['lod']} ({made[m]['triangles']} "
-                        "triangles), found by name, at LOD4, LOD8 and LOD16 by its reference rule; no model rule")
+                        f"({made[m]['triangles']} triangles) at LOD4, by a rule naming it")
             for k, v in blocks[r["source"]][4].items():
                 load[4][k] += v * made[m]["triangles"]
         else:
@@ -716,11 +720,39 @@ def read_back(logs: Path, names: list[str] | None = None) -> tuple[dict, dict, s
     for f in _logfiles(logs, "LODGen_SSE_Export", names):
         for ln in f.read_text(errors="replace").splitlines():
             p = ln.split("\t")
-            if len(p) == 17:
+            if len(p) == 17 and "\\lodgen\\" not in p[13].lower():
                 obj.setdefault(p[9].lower(), re.sub(r"^meshes\\", "", p[13].lower()))
                 if any("_lod" in x.lower() for x in p[13:16]):
                     own.add(re.sub(r"^meshes\\", "", p[12].lower()))
     return bb, obj, own
+
+
+def drawn(logs: Path) -> int:
+    """The billboards the object tiles are drawn with, written as DynDOLOD's own list of billboards used
+    (DynDOLOD_SSE_BillboardsUsed_<world>.txt), one a base: with Ultra on, the tool writes none, and one left by an earlier
+    run would pass for this one's. From each world's LODGen export (a tree's rows name its billboard) and the sizes TexGen
+    gave the billboards (billboards.tsv, lod.ps1 list)."""
+    size = {}
+    f = logs / "billboards.tsv"
+    for ln in f.read_text(errors="replace").splitlines() if f.exists() else ():
+        p = ln.lower().split("\t")
+        if len(p) == 3 and p[1] and p[2]:
+            size[p[0]] = f"{float(p[1]):.1f}x{float(p[2]):.1f}"
+    n = 0
+    for e in sorted(logs.glob("LODGen_SSE_Export_*.txt")):
+        refs, tex = collections.Counter(), {}
+        for ln in e.read_text(errors="replace").splitlines():
+            p = ln.split("\t")
+            t = next((x.lower() for x in p[13:16] if "\\lodgen\\" in x.lower() and x.lower().endswith(".dds")), None) if len(p) == 17 else None
+            if t:
+                refs[p[9]] += 1
+                tex[p[9]] = t
+        out = [f"{b} [{'TREE' if 'argonianwplaces.esp' in tex[b] else 'STAT'}:{tex[b][-12:-4].upper()}] Billboard found {tex[b]} "
+               f"X {size.get(tex[b], '0.0x0.0')} {v}" for b, v in sorted(refs.items())]
+        (logs / e.name.replace("LODGen_SSE_Export", "DynDOLOD_SSE_BillboardsUsed")).write_text("".join(x + "\n" for x in out))
+        n += len(out)
+    print(f"billboards drawn in the object tiles: {n} bases, {len(size)} billboards made")
+    return 0 if n else 1
 
 
 def _logfiles(logs: Path, stem: str, names: list[str] | None = None) -> list[Path]:
@@ -830,6 +862,10 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
     for x in far[:40]:
         print("  FAIL far form:", x)
     bb, obj, own = read_back(logs, names)
+    counted = collections.Counter()  # refs drawn a base, all worlds together (drawn, above)
+    for f in _logfiles(logs, "DynDOLOD_SSE_BillboardsUsed", names):
+        for m in re.finditer(r"^(\S+) \[\S+ Billboard found \S+ X \S+ (\d+)$", f.read_text(errors="replace"), re.M):
+            counted[m[1].lower()] += int(m[2])
     got = collections.Counter()
     miss = []
     for r in plan["bases"]:
@@ -842,6 +878,8 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
             miss.append(f"{r['edid']} ({r['refs']} refs) planned {r['mech']}, got none")
         elif r["mech"] == "tree" and have != "tree":
             miss.append(f"{r['edid']} ({r['refs']} refs) planned a tree billboard, got {have}")
+        elif r["mech"] == "tree" and counted and counted[e] < 0.9 * r["refs"]:
+            miss.append(f"{r['edid']} ({r['refs']} refs) planned a tree billboard, drawn for {counted[e]}")
         elif r["mech"] == "lodmodel" and obj.get(e) != r["lod_model"].lower():
             miss.append(f"{r['edid']} ({r['refs']} refs) planned its LOD model {r['lod_model']}, drawn from {obj.get(e)}")
     # every rule of ours matched references: each model a rule names is the LOD4 model of some base
@@ -876,8 +914,7 @@ def _model(r: dict) -> str:
 
 def carried(r: dict) -> bool:
     """A landmark drawn by its reference rule whose base has no LOD models of its own: its model needs a model rule."""
-    return (bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
-            and not r.get("tree_shared"))
+    return bool(r.get("mask")) and r["mech"] in ("object", "lodmodel") and not r.get("distant_lod")
 
 
 SMALL_ROOT = "newworld-small"   # the small world's build folder (tools/newworld/small ROOT)
@@ -1012,18 +1049,35 @@ def tree_lod16(rows: list[dict]) -> None:
 
 
 def shared_tree_models(rows: list[dict]) -> None:
-    """A landmark that needs a model rule (carried) but whose model is also a billboarded tree's gets none: a model
-    rule draws every base of its model, TREE bases too, and takes their billboards away (the small world: a TREE under
-    a LOD4 Full model rule got no far form at all). Such a landmark is drawn from a derived LOD model instead, which
-    DynDOLOD finds by its file name (<model>_lod_0.nif) for a static or an activator alike (dyndolod.info Mod-Authors:
-    the file-name match gives object LOD to base records of other types than STAT), with its reference rule over it at
-    Level0 and no model rule: it is planned heavy, so lodmodels.py derives the model and the plan takes it up."""
+    """A landmark whose model is also a tree's of the forest (a place's Hist). A rule naming the model draws every base of it,
+    the trees too; and an LOD model of it, which DynDOLOD finds by name for both, leaves the trees with no far form at all.
+    So the trees of such a model have no rule of their own: they take DynDOLOD's one rule for every tree (the mask "tree"),
+    written above the model's rule, which then draws the statics alone, by the full model (NewWorldMap.cs; proven on the small
+    world, 2026-12-27: 84 trees with their billboards and the landmark whole). A model over LANDMARK_FULL is left without."""
     trees = {_model(r) for r in rows if r["mech"] == "tree"}
+    shared = {_model(r) for r in rows if carried(r) and _model(r) in trees}
     for r in rows:
-        if carried(r) and _model(r) in trees:
-            r.update(mech="none", lod8=False, lod16=False, heavy=True, tree_shared=True,
-                     why="a landmark whose model is also a billboarded tree's: no model rule (it would take the trees' "
-                     "billboards); drawn from its derived LOD model, found by name")
+        if _model(r) not in shared or r["mech"] == "tree" or r.get("cls") != "place":
+            continue
+        if not r.get("triangles") or r["triangles"] > LANDMARK_FULL:
+            r.update(mech="none", lod8=False, lod16=False, heavy=False, tree_shared=True,
+                     why=f"a place's tree whose model is also a billboarded tree's: its full model ({r.get('triangles')} triangles) is "
+                     f"over {LANDMARK_FULL}, and an LOD model would leave the trees without a far form")
+        else:
+            far = bool(r.get("landmark"))
+            r.update(mech="object", lod8=far, lod16=far, heavy=False, tree_shared=True,
+                     why="a place's tree whose model is also a billboarded tree's: its full model, by a rule under the one for all trees")
+
+
+TREE_RULE = "tree"  # the mask of every tree no rule above it names (dyndolod.info Help/Mesh-Mask-Reference-Rules)
+
+
+def ruled_trees(rows: list[dict]) -> dict[str, str]:
+    """The masks of the trees' rules, each with its map level: a model's own, or the one for all trees where a place's static
+    shares the model."""
+    shared = {_model(r) for r in rows if r.get("tree_shared") and r["mech"] == "object"}
+    out = {_model(r): r["lod16"] for r in rows if r["mech"] == "tree" and _model(r) not in shared}
+    return {**out, TREE_RULE: "billboard"} if shared else out
 
 
 def rule_masks(rows: list[dict]) -> dict[str, dict]:
@@ -1050,10 +1104,6 @@ def reference_rule_faults(rows: list[dict], masks: list[str], places: Path | Non
         r = marks.get(m.lower())
         if r is None:
             faults.append(f"the reference rule {m} names no planned landmark (lod.sh map)")
-        elif r.get("tree_shared") and _model(r) in models:
-            faults.append(f"the model {_model(r)} of landmark {r['edid']} has a model rule: it would take the trees' billboards")
-        elif r.get("tree_shared") and r["mech"] != "lodmodel":
-            faults.append(f"the landmark {r['edid']} shares a tree's model and its derived LOD model is not made (lod.sh models)")
         elif carried(r) and _model(r) not in models:
             faults.append(f"the reference rule {m} ({r['edid']}) has no model rule for {_model(r)}: DynDOLOD passes its base over")
     return faults
@@ -1083,7 +1133,7 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
         bid = json.loads(f.read_text())["build_id"]
         if bid != plan["build_id"]:
             faults.append(f"lodplan.json is of build {plan['build_id']}, the {name} of {bid} (lod.sh map)")
-    if json.dumps(build_rows(plugin, read, lodmodels, places), sort_keys=True) != json.dumps(plan["bases"], sort_keys=True):
+    if json.loads(json.dumps(build_rows(plugin, read, lodmodels, places))) != plan["bases"]:
         faults.append("lodplan.json is not what the plan builds to now (refs, bases or LOD models changed: lod.sh map)")
     rows = plan["bases"]
     trees = [r for r in rows if r["mech"] == "tree"]
@@ -1094,13 +1144,19 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
         faults.append(f"{len(trees)} billboards planned, over the atlas's {BILLBOARD_CAP}")
     ini = m / "DynDOLOD_SSE_argonianewworldesm.ini"
     rules = [ln.split("=", 1)[1] for ln in ini.read_text().splitlines() if ln.startswith("LODGen")] if ini.exists() else []
-    # each rule names a model, or a landmark's own reference (its mask)
+    # each rule names a model, or a landmark's own reference (its mask); a tree's model has the rule of its billboard
     want = rule_masks(rows)
-    if {x.split(",")[0].lower() for x in rules} != set(want):
-        faults.append(f"the rule file names {len(rules)} models, the plan {len(want)} (lod.sh map)")
+    leaf = ruled_trees(rows)
+    if {x.split(",")[0].lower() for x in rules} != set(want) | set(leaf):
+        faults.append(f"the rule file names {len(rules)} models, the plan {len(set(want) | set(leaf))} (lod.sh map)")
+    for x in rules:
+        m16 = leaf.get(x.split(",")[0].lower())
+        if m16 and x.split(",")[1:4] != ["Billboard1", "Billboard1", "Billboard1" if m16 == "billboard" else "None"]:
+            faults.append(f"the rule of the tree {x.split(',')[0]} is {','.join(x.split(',')[1:4])}: the plan draws {m16} on the map (lod.sh map)")
+    rules = [x for x in rules if x.split(",")[0].lower() not in leaf]
     for x in rules:
         r = want.get(x.split(",")[0].lower())
-        if r and (x.split(",")[1] == "Level0") != (r["mech"] == "lodmodel"):
+        if r and any(v.startswith("Level") for v in x.split(",")[1:4]) != (r["mech"] == "lodmodel"):
             faults.append(f"the rule of {x.split(',')[0]} does not draw what the plan says ({r['mech']})")
     faults += reference_rule_faults(rows, [x.split(",")[0] for x in rules], places)
     read = read or resolver()
@@ -1129,7 +1185,7 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("build", "coverage", "preflight"))
+    ap.add_argument("cmd", choices=("build", "coverage", "drawn", "preflight"))
     ap.add_argument("logs", nargs="?")
     ap.add_argument("--plugin", default=str(REPO / "out/newworld/plugin"))
     ap.add_argument("--lodmodels", default=None, help="the derived LOD models' manifest (default: beside the plugin folder)")
@@ -1140,6 +1196,8 @@ def main(argv: list[str]) -> int:
         doc = build(Path(a.plugin), lodmodels=lm, places=Path(a.places) if a.places else None)
         print(json.dumps(doc["counts"]))
         return 0
+    if a.cmd == "drawn":
+        return drawn(Path(a.logs))
     if a.cmd == "preflight":
         return preflight(Path(a.plugin), lm, places=Path(a.places) if a.places else None)
     return coverage(Path(a.plugin), Path(a.logs))

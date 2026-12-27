@@ -65,9 +65,9 @@ def test_the_shapes_file_is_what_niflod_reads():
 
 
 def test_the_lod_model_goes_where_dyndolod_and_the_plan_look():
-    assert lodmodels.lod_path("Argonia\\Trees\\LogLarge01.nif") == "lod\\argonia\\trees\\loglarge01_lod_0.nif"
-    have = {"lod\\argonia\\trees\\loglarge01_lod_0.nif"}
-    assert lodplan.lod_model("argonia\\trees\\loglarge01.nif", lambda p: b"x" if p in have else None) == "lod\\argonia\\trees\\loglarge01_lod_0.nif"
+    assert lodmodels.lod_path("Argonia\\Trees\\LogLarge01.nif") == "lod\\argonia\\trees\\loglarge01_lod.nif"
+    have = {"lod\\argonia\\trees\\loglarge01_lod.nif"}
+    assert lodplan.lod_model("argonia\\trees\\loglarge01.nif", lambda p: b"x" if p in have else None) == "lod\\argonia\\trees\\loglarge01_lod.nif"
 
 
 @pytest.mark.skipif(not lodmodels.NIFLOD.exists(), reason="niflod not built (tools/newworld/niflod/build.sh)")
@@ -206,3 +206,20 @@ def test_the_kits_models_are_told_apart_by_what_they_draw():
     assert squares.is_square("Argonia/Gideon/blocks/gideon_m2_m1.nif") and not squares.is_square("Argonia\\Gideon\\ARGGidHouse.nif")
     assert squares.is_carrier("Argonia\\Joined\\solids\\57aa.nif") and not squares.is_joined("Argonia\\Joined\\solids\\57aa.nif")
     assert squares.is_joined("Argonia\\Joined\\57aa.nif")
+
+
+def test_no_far_model_stands_for_a_tree_of_the_forest_and_an_old_name_is_given_todays(tmp_path, monkeypatch):
+    import json
+    p = Plan(tmp_path, monkeypatch)
+    p.build({"rock.nif": 60, "hist.nif": 60})
+    mf = tmp_path / "out/manifest.json"
+    d = json.loads(mf.read_text())
+    old = tmp_path / "out/meshes/lod/rock_lod_0.nif"
+    (tmp_path / "out/meshes/lod/rock_lod.nif").rename(old)
+    d["models"]["rock.nif"]["lod"] = "lod\\rock_lod_0.nif"
+    mf.write_text(json.dumps(d))
+    (tmp_path / "plugin/map/lodplan.json").write_text(json.dumps({"lod_targets": {"rock.nif": 60}, "tree_models": ["hist.nif"]}))
+    p.made.clear()
+    b = lodmodels.build(tmp_path / "plugin", tmp_path / "out", lambda m: m.encode(), lambda t: b"", store=p.store)
+    assert not p.made and list(b["models"]) == ["rock.nif"] and b["models"]["rock.nif"]["lod"] == "lod\\rock_lod.nif"
+    assert not old.exists() and [f.name for f in (tmp_path / "out/meshes/lod").iterdir()] == ["rock_lod.nif"]

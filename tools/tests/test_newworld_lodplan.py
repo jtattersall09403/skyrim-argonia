@@ -221,22 +221,20 @@ def test_a_landmarks_model_gets_a_model_rule_so_dyndolod_draws_its_base():
     assert any("not the places plugin" in x for x in f) and any("no planned landmark" in x for x in f)
 
 
-def test_a_landmark_sharing_a_trees_model_is_drawn_from_its_derived_lod_model_without_a_model_rule():
-    rows = [{"edid": "Hist", "mech": "object", "model": "h\\hist.nif", "refs": 1, "mask": "ArgoniaNWPlaces.esp;00012345",
-             "triangles": 7000},
-            {"edid": "HistTree", "mech": "tree", "sig": "TREE", "model": "H\\Hist.nif", "refs": 250},
-            {"edid": "Temple", "mech": "object", "model": "t\\temple.nif", "refs": 1, "mask": "ArgoniaNWPlaces.esp;00012346"}]
+def test_a_landmark_sharing_a_trees_model_is_drawn_whole_under_the_one_rule_for_all_trees():
+    def mark(edid, model, n, t, **kw):
+        return {"edid": edid, "mech": "object", "model": model, "refs": 1, "cls": "place", "landmark": True, "lod16": True, "lod8": True,
+                "mask": f"ArgoniaNWPlaces.esp;0001234{n}", "triangles": t, **kw}
+    rows = [mark("Hist", "h\\hist.nif", 5, 7000), mark("Temple", "t\\temple.nif", 6, 9000), mark("Great", "h\\great.nif", 7, 38018),
+            {"edid": "HistTree", "mech": "tree", "sig": "TREE", "model": "H\\Hist.nif", "refs": 250, "lod16": "billboard"},
+            {"edid": "GreatTree", "mech": "tree", "sig": "TREE", "model": "h\\great.nif", "refs": 9, "lod16": "billboard"},
+            {"edid": "Oak", "mech": "tree", "sig": "TREE", "model": "t\\oak.nif", "refs": 9, "lod16": "billboard"}]
     lodplan.shared_tree_models(rows)
-    assert rows[0]["heavy"] and rows[0]["tree_shared"] and rows[2]["mech"] == "object"
-    assert set(lodplan.rule_masks(rows)) == {"argonianwplaces.esp;00012346", "t\\temple.nif"}
-    places = Path("ArgoniaNWPlaces.esp")
-    f = lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345"], places)
-    assert len(f) == 1 and "not made" in f[0]                       # until lodmodels.py derives its LOD model
-    rows[0]["mech"] = "lodmodel"
-    assert lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345"], places) == []
-    assert set(lodplan.rule_masks(rows)) == {"argonianwplaces.esp;00012345", "argonianwplaces.esp;00012346", "t\\temple.nif"}
-    f = lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345", "h\\hist.nif"], places)
-    assert any("take the trees' billboards" in x for x in f)
+    assert [r["mech"] for r in rows[:3]] == ["object", "object", "none"] and rows[0]["tree_shared"] and rows[0]["lod16"]
+    # the Hist's reference rule and its model's; its trees under the rule for all trees, which never names a model
+    assert set(lodplan.rule_masks(rows)) == {"argonianwplaces.esp;00012345", "h\\hist.nif", "argonianwplaces.esp;00012346", "t\\temple.nif"}
+    assert lodplan.ruled_trees(rows) == {"h\\great.nif": "billboard", "t\\oak.nif": "billboard", "tree": "billboard"}
+    assert lodplan.reference_rule_faults(rows, ["ArgoniaNWPlaces.esp;00012345", "h\\hist.nif"], Path("ArgoniaNWPlaces.esp")) == []
 
 
 def test_the_small_worlds_probe_is_a_landmark_beside_the_most_placed_billboarded_tree(tmp_path, monkeypatch):
@@ -256,8 +254,8 @@ def test_the_small_worlds_probe_is_a_landmark_beside_the_most_placed_billboarded
     lodplan.shared_tree_models(rows)
     p = rows[-1]
     assert p["edid"] == lodplan.PROBE_EDID and p["model"] == "t\\Shrub.nif" and p["probe"]["refs"] == [{"fid": lodplan.PROBE_REF, "pos": [356.0, 200.0, 30.0], "scale": 1.0}]
-    assert p["mask"] == "ArgoniaNewWorld.esm;00000804" and p["tree_shared"] and p["heavy"]
-    assert lodplan.rule_masks(rows) == {}            # no model rule for a tree's model, and no reference rule until made
+    assert p["mask"] == "ArgoniaNewWorld.esm;00000804" and p["tree_shared"] and p["mech"] == "object"
+    assert set(lodplan.rule_masks(rows)) == {"argonianewworld.esm;00000804", "t\\shrub.nif"}
     assert blocks["probe:landmark"][4] == {(0, 0): 1}
 
 
@@ -377,3 +375,48 @@ def test_a_tree_whose_own_far_model_is_bark_alone_is_a_billboard_tree(monkeypatc
     read = lambda m: b"x" if m in cut else None  # noqa: E731
     assert [m for m in cut if "_lod" not in m and lodplan.lost_leaves(m, read)] == ["t\\trees\\cyp.nif"]
     lodplan._lost.clear()
+
+
+def test_preflight_takes_a_plan_as_written_and_reads_each_trees_billboard_rule(tmp_path, monkeypatch, capsys):
+    import json
+    plugin = tmp_path / "plugin"
+    for d in ("map", "land", "refs/flora"):
+        (plugin / d).mkdir(parents=True)
+    (plugin / "land" / "manifest.json").write_text(json.dumps({"build_id": "b"}))
+    (plugin / "refs" / "flora" / "bases.json").write_text(json.dumps({"build_id": "b"}))
+    rows = [{"edid": "Oak", "mech": "tree", "model": "t\\oak.nif", "refs": 9, "lod16": "billboard"},
+            {"edid": "Hut", "mech": "object", "model": "h\\hut.nif", "refs": 3, "block_peak": {4: 10, 8: 0, 16: 10}}]   # numbers as the plan builds them
+    (plugin / "map" / "lodplan.json").write_text(json.dumps({"build_id": "b", "bases": rows}))
+    (plugin / "map" / "DynDOLOD_SSE_TexGen_Billboards_x.txt").write_text("x.esm;00000801;Oak,True\n")
+    ini = plugin / "map" / "DynDOLOD_SSE_argonianewworldesm.ini"
+    rule = "[Skyrim LODGen]\nLODGen1=t\\oak.nif,Billboard1,Billboard1,{},None\nLODGen2=h\\hut.nif,Full,None,Full,None\n"
+    monkeypatch.setattr(lodplan, "build_rows", lambda *a, **k: rows)
+    monkeypatch.setattr(lodplan, "leaf_kept", lambda *a: None)
+    def run():
+        return lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: b"x", tex=lambda t: None)
+    ini.write_text(rule.format("Billboard1"))
+    assert run() == 0, capsys.readouterr().out
+    ini.write_text(rule.format("None"))                 # a leafy tree the map would not show
+    assert run() == 1 and "the plan draws billboard on the map" in capsys.readouterr().out
+    ini.write_text("[Skyrim LODGen]\nLODGen1=h\\hut.nif,Full,None,Full,None\n")
+    assert run() == 1
+
+
+def test_the_billboards_are_read_from_this_runs_object_lists_and_never_a_list_left_behind(tmp_path):
+    import json
+    plugin, logs = tmp_path / "plugin", tmp_path / "logs"
+    (plugin / "map").mkdir(parents=True)
+    logs.mkdir()
+    (plugin / "map" / "lodplan.json").write_text(json.dumps({"bases": [
+        {"edid": e, "mech": "tree", "refs": 10, "model": f"t\\{e.lower()}.nif", "cls": "canopy_tree"} for e in ("Oak", "Cypress", "Few")]}))
+    (logs / "DynDOLOD_SSE_BillboardsUsed_ArgoniaBlackMarsh.txt").write_text(        # an earlier run's, every tree in it
+        "".join(f"{e} [TREE:0A000001] Billboard found x\n" for e in ("Oak", "Cypress", "Few")))
+    def row(e):
+        t = f"textures\\terrain\\lodgen\\argonianewworld.esm\\{e.lower()}_00000001.dds"
+        return "\t".join(["x"] * 9 + [e, "40", "", f"Meshes\\t\\{e.lower()}.nif", t, t, t, ""]) + "\n"
+    (logs / "LODGen_SSE_Export_ArgoniaBlackMarsh.txt").write_text(row("Oak") * 10 + row("Few") * 3)
+    (logs / "billboards.tsv").write_text("".join(f"textures\\terrain\\lodgen\\argonianewworld.esm\\{e}_00000001.dds\t100.5\t200\n" for e in ("oak", "few")))
+    assert lodplan.main(["drawn", str(logs)]) == 0
+    assert lodplan.coverage(plugin, logs, read=lambda m: None) == 1
+    miss = json.loads((logs / "coverage.json").read_text())["missing"]
+    assert len(miss) == 2 and "Cypress" in miss[0] and "got none" in miss[0] and "drawn for 3" in miss[1]

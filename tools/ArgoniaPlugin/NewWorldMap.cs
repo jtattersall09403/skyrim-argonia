@@ -331,14 +331,15 @@ static class NewWorldMap
     // A row's rule mask: a landmark's own reference ("<plugin>;<form id>", the plan's "mask"), else its model.
     static string RuleMask(JsonElement b) => b.TryGetProperty("mask", out var m) && m.ValueKind == JsonValueKind.String
         ? m.GetString()! : b.GetProperty("model").GetString()!.Replace('/', '\\').ToLowerInvariant();
-    // Its LOD4, LOD8 and LOD16 models: the full model ("Full") or its derived LOD model ("Level0") at LOD4, and at LOD8
-    // and LOD16 as the plan's lod8 and lod16 say (a landmark: all three, as Skyrim's own landmarks' LOD models are).
+    // Its LOD4, LOD8 and LOD16 models: the full model ("Full") or its derived LOD model ("Level0" at LOD4, "Level1" at LOD8,
+    // "Level2" at LOD16: "Level0" at LOD8 or LOD16 draws nothing), at LOD4, and at LOD8 and LOD16 as the plan's lod8 and lod16 say (a landmark: all three, as Skyrim's own landmarks' LOD models are).
     static string RuleLevels(JsonElement b)
     {
-        var m = b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full";
+        bool made = b.GetProperty("mech").GetString() == "lodmodel";
+        string M(int level) => made ? $"Level{level}" : "Full";
         bool On(string k) => b.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
         bool lod4 = !(b.TryGetProperty("lod4", out var l4) && l4.ValueKind == JsonValueKind.False);  // a place's building under the large-static floor: LOD16 alone
-        return $"{(lod4 ? m : "None")},{(On("lod8") ? m : "None")},{(On("lod16") ? m : "None")}";
+        return $"{(lod4 ? M(0) : "None")},{(On("lod8") ? M(1) : "None")},{(On("lod16") ? M(2) : "None")}";
     }
     // A planned tree's rule (DynDOLOD's own tree rules are Billboard at LOD4, LOD8 and LOD16: dyndolod.info
     // Ultra-Tree-LOD): its model's billboard at all three levels when leafy, none at LOD16 (the level the world map
@@ -351,8 +352,12 @@ static class NewWorldMap
     // (DynDOLOD's catch-all draws one that has): its model needs a model rule too
     static bool Carried(JsonElement b) => b.TryGetProperty("mask", out var m) && m.ValueKind == JsonValueKind.String
         && b.GetProperty("mech").GetString() is "object" or "lodmodel"
-        && !(b.TryGetProperty("distant_lod", out var dl) && dl.ValueKind == JsonValueKind.True)
-        && !(b.TryGetProperty("tree_shared", out var ts) && ts.ValueKind == JsonValueKind.True);  // a tree's model: found by name
+        && !(b.TryGetProperty("distant_lod", out var dl) && dl.ValueKind == JsonValueKind.True);
+    // A model that is a tree's of the forest and a place's static's too (lodplan.py shared_tree_models): its trees take the
+    // one rule for every tree, written above the model's rule, which then draws the statics alone
+    const string AllTrees = "tree";
+    static HashSet<string> Shared(IEnumerable<JsonElement> bases) => bases.Where(b => b.GetProperty("mech").GetString() == "object"
+        && b.TryGetProperty("tree_shared", out var ts) && ts.ValueKind == JsonValueKind.True).Select(ModelMask).ToHashSet();
     // The model rule a landmark's model gets: its full model, or its derived LOD model, at LOD4 alone
     static string CarrierLevels(JsonElement b) => $"{(b.GetProperty("mech").GetString() == "lodmodel" ? "Level0" : "Full")},None,None";
     static string Squash(string file) => new string(file.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
@@ -419,6 +424,7 @@ static class NewWorldMap
         var rules = new List<string>();
         var bare = new List<string>();
         var leafy = new List<string>();
+        var shared = Shared(d.GetProperty("bases").EnumerateArray());
         int flags = 0;
         foreach (var b in d.GetProperty("bases").EnumerateArray())
         {
@@ -456,7 +462,7 @@ static class NewWorldMap
                 var tm = ModelMask(b);
                 var trule = $"{tm},{TreeLevels(b)},None,FarLOD,Unchanged,0";
                 var into = BareTree(b) ? bare : leafy;
-                if (!into.Any(r => r.StartsWith(tm + ","))) into.Add(trule);
+                if (!shared.Contains(tm) && !into.Any(r => r.StartsWith(tm + ","))) into.Add(trule);
             }
             else
             {
@@ -476,6 +482,7 @@ static class NewWorldMap
         }
         // reference rules first, then the trees' (bare ahead of leafy), then the object rules
         var nref = rules.Count(r => r.Split(',')[0].Contains(';'));
+        if (shared.Count > 0) leafy.Add($"{AllTrees},Billboard1,Billboard1,Billboard1,None,FarLOD,Unchanged,0");
         rules.InsertRange(nref, bare.Concat(leafy.Where(t => !bare.Any(x => x.Split(',')[0] == t.Split(',')[0]))));
         // One order of the STAT group, whatever the file held before: our statics as written, then our overrides of
         // masters' statics by load order and form id, highest first. The group is emptied and filled again, because a
@@ -614,9 +621,12 @@ static class NewWorldMap
                 .ToDictionary(g => g.Key, g => RuleLevels(g.First()));
             foreach (var b in plan.Where(Carried)) objs.TryAdd(ModelMask(b), CarrierLevels(b));
             var bareMasks = new HashSet<string>();
+            var shared = Shared(plan);
+            if (shared.Count > 0) objs[AllTrees] = "Billboard1,Billboard1,Billboard1";
             foreach (var b in plan.Where(b => Mech(b) == "tree"))
             {
                 var tm = ModelMask(b);
+                if (shared.Contains(tm)) continue;
                 if (BareTree(b)) { bareMasks.Add(tm); objs[tm] = TreeLevels(b); }
                 else objs.TryAdd(tm, TreeLevels(b));
             }

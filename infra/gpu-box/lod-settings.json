@@ -38,7 +38,7 @@
   }
  },
  "dyndolod": {
-  "about": "Ultra (advanced mode's checkbox) moves tree LOD into object LOD so the world map shows trees: dyndolod.info Help/Ultra-Tree-LOD, 'The standard tree LOD is hidden on the map. By default the map shows object LOD from LOD level 16, so billboard trees at that level can appear.' The plan's tree rules then set each tree model's LOD16 (Billboard1 leafy, None bare: Help/Mesh-Mask-Reference-Rules).",
+  "about": "Ultra (advanced mode's checkbox) moves tree LOD into object LOD so the world map shows trees: dyndolod.info Help/Ultra-Tree-LOD, 'The standard tree LOD is hidden on the map. By default the map shows object LOD from LOD level 16, so billboard trees at that level can appear.' The plan's tree rules then set each tree model's LOD16 (Billboard1 leafy, None bare: Help/Mesh-Mask-Reference-Rules). ini.IgnoreLODMesh: DynDOLOD's own list and, added to it, the LOD models of our billboard trees: a tree whose model has an LOD model it finds gets no row in the object tiles whatever its rule says, so no far form (small world, 2026-12-27: 11 of 91 leafy trees, the cypresses among them; with them ignored, every one has its billboard at LOD4, LOD8 and LOD16).",
   "rev": 2,
   "tick": [
    "Ultra"
@@ -53,7 +53,8 @@
   ],
   "ini": {
    "ComplexGrassBillboard": "1",
-   "GrassBillboard": "1"
+   "GrassBillboard": "1",
+   "IgnoreLODMesh": ".mohidden,\\aom\\,\\enderal\\,\\smskyrim\\,\\anthelius\\,\\nsurlod\\,\\rigmorcyrodiil\\trees\\,\\lod\\midwoodisle\\,\\lod\\revenant,\\landscape\\trees\\cypress1_lod,\\landscape\\trees\\cypress2_lod,\\landscape\\trees\\cypress3_lod,\\landscape\\trees\\cypress4_lod,\\landscape\\trees\\cypress5_lod,\\_resourcepack\\landscape\\trees\\,\\dyndolod\\lod\\trees\\"
   }
  },
  "grass": {

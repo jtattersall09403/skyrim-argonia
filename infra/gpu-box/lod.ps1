@@ -717,6 +717,13 @@ switch ($Step) {
   'list' {
     $l = Get-ChildItem $Mod -Recurse -File -EA SilentlyContinue | % { $_.FullName.Substring($Mod.Length + 1) }
     $l | Set-Content "$Work\logs\files.txt" -Encoding ascii; Say "list: $(@($l).Count) files"
+    # the size of every billboard TexGen made (path, width, height), for lodplan.py drawn: the object lists give the path alone
+    $tg = "$Work\out\texgen"
+    if ([IO.Directory]::Exists("$tg\textures\terrain\lodgen")) {
+      $b = foreach ($f in [IO.Directory]::EnumerateFiles("$tg\textures\terrain\lodgen", '*.txt', 'AllDirectories')) {
+        $t = [IO.File]::ReadAllText($f); $w = if ($t -match '(?m)^Width=([\d.]+)') { $Matches[1] }; $h = if ($t -match '(?m)^Height=([\d.]+)') { $Matches[1] }
+        "$($f.Substring($tg.Length + 1) -replace '\.txt$', '.dds')`t$w`t$h" }
+      $b | Set-Content "$Work\logs\billboards.tsv" -Encoding ascii; Say "list: $(@($b).Count) billboards" }
   }
   'resources' {  # re-link after a restart or a fresh profile lay, without a prepare (prepare wipes the outputs)
     Link-Resources

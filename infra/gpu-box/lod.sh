@@ -71,7 +71,7 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 run="$here/run.sh"
 PY=$(ls "$HOME/.argonia/venv/bin/python" 2>/dev/null || command -v python3)
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
-SMALL=; case "${1:-}" in selftest|trial) SMALL=1 ;; esac
+SMALL=${LOD_SMALL:-}; case "${1:-}" in selftest|trial) SMALL=1 ;; esac  # LOD_SMALL=1 with check or mapcheck: of the small world
 if [ -n "$SMALL" ]; then
   # the small world: built here under the stage tools' own names (src), sent under the play machine's (plug)
   root=out/newworld-small; src=$root/plugin; plug=$root/play/plugin; WORLD=ArgoniaSmallWorld; ESM=$WORLD.esm
@@ -142,10 +142,11 @@ ps1() {  # one lod.ps1 step; the GUI steps in the desktop session, the rest over
 fetch_back() {
   "$run" get "$MW/logs" "$out/" >/dev/null 2>&1 || true
   "$run" get "$MW/metrics" "$out/" >/dev/null 2>&1 || true
-  # DynDOLOD's own read-back of what got LOD (lodplan.py coverage): billboards used, the object LOD rows
+  # what this run gave the object tiles (lodplan.py coverage): its own copy, never the tool's shared folder, where a list
+  # of an earlier run can lie. The billboards are read out of it (lodplan.py drawn): with Ultra on the tool lists none
   local w; for w in ${WORLDS//,/ }; do
-    "$run" get "C:/argonia/tools/dyndolod/DynDOLOD/Logs/DynDOLOD_SSE_BillboardsUsed_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
-    "$run" get "C:/argonia/tools/dyndolod/DynDOLOD/Edit Scripts/Export/LODGen_SSE_Export_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
+    rm -f "$out/logs/DynDOLOD_SSE_BillboardsUsed_$w.txt" "$out/logs/LODGen_SSE_Export_$w.txt"
+    "$run" get "$MW/out/export/LODGen_SSE_Export_$w.txt" "$out/logs/" >/dev/null 2>&1 || true
   done
 }
 put_ps1() {
@@ -396,6 +397,7 @@ do_run() {
 do_check() {
   ps1 list >/dev/null
   "$run" get "$MW/logs/files.txt" "$out/files.txt" >/dev/null
+  fetch_back; "$PY" -m tools.newworld.world.lodplan drawn "$out/logs" --plugin "$src"
   local logs="$out/logs" files="$out/files.txt"
   if [ -n "$SMALL" ]; then  # the machine's listing and logs under the names the stage tools read them by
     cp "$out/files.txt" "$out/logs/files.txt"; rm -rf "$out/real"
