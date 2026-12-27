@@ -729,12 +729,12 @@
      "cell": "ANWGemin"
     },
     {
-     "label": "Highwater",
-     "cell": "ANWHighwater"
-    },
-    {
      "label": "Hist-Deek Fen",
      "cell": "ANWHistDeekFen"
+    },
+    {
+     "label": "Loriasel",
+     "cell": "ANWLoriasel"
     },
     {
      "label": "More...",
@@ -750,8 +750,8 @@
    "title": "Barsaebica (3 of 3)",
    "buttons": [
     {
-     "label": "Loriasel",
-     "cell": "ANWLoriasel"
+     "label": "Risen Lotus",
+     "cell": "ANWRisenLotus"
     },
     {
      "label": "Slough Point",

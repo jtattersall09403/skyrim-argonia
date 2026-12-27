@@ -39,7 +39,7 @@
   "navmesh": {
    "digest": "962d9122413d2705",
    "units": 12375,
-   "edit": "first"
+   "edit": "20261227T151824Z-signpost"
   },
   "relief-layer": {
    "digest": "9a16cc6e6f0078f5",
@@ -82,9 +82,9 @@
    "edit": "first"
   },
   "signposts": {
-   "digest": "8e0a885ba0350651",
+   "digest": "1a94ebed0776ca75",
    "units": 90,
-   "edit": "first"
+   "edit": "20261227T151824Z-signpost"
   }
  }
 }
