@@ -21,7 +21,7 @@ def is_verb(m) -> bool:
 # measured 2026-12-20, outside the admission), so it runs inside it whole; check and verify take it for their heavy steps
 # A verb that opens a place's scene (`Scene(`) or runs our dotnet tools takes the admission: its module calls heavy_lock or
 # its name is here, as test_every_heavy_entry_point_takes_the_lock asks.
-HEAVY_VERBS = ("draft", "rest", "layout", "build", "thing")
+HEAVY_VERBS = ("draft", "rest", "layout", "build", "thing", "idles")
 EDIT = ["built", "edit"]         # reads its whole place twice
 QUERY = ["search", "query"]      # reads the whole piece index (0.8 GB), whatever it is asked: one kind
 
