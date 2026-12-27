@@ -1,4 +1,4 @@
-# Journal brief: MN09 The Knights' Tomb
+# Journal brief: MN09 Eurydike's Restless Knights
 
 Write each entry in the style guide's journal register (story/design/text/style-guide.md § journal):
 first person; past tense for what just happened; one "I'm to" for the one step now owed, never a later

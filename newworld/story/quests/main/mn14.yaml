@@ -1,7 +1,7 @@
-# MN14 The Thief's Stone: the quest record's YAML view (new world; its places are not in the story database yet).
+# MN14 Breaking Into Blackrose: the quest record's YAML view (new world; its places are not in the story database yet).
 id: quest.main.mn14
 code: MN14
-title: The Thief's Stone
+title: Breaking Into Blackrose
 line: quest.line.main
 group: main
 tier: 0

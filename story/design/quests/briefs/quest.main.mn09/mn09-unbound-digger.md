@@ -1,4 +1,4 @@
-# Dialogue brief: Unbound Digger (MN09 The Knights' Tomb)
+# Dialogue brief: Unbound Digger (MN09 Eurydike's Restless Knights)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

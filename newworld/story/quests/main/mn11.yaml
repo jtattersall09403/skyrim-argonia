@@ -1,8 +1,8 @@
-# MN11 The Grey Tooth: the quest record's YAML view (a new-world record kept as YAML until its places are in the
+# MN11 A Map to the Grey Tooth: the quest record's YAML view (a new-world record kept as YAML until its places are in the
 # story database; quest-record.md, "A record whose places are not in the story database yet").
 id: quest.main.mn11
 code: MN11
-title: The Grey Tooth
+title: A Map to the Grey Tooth
 line: quest.line.main
 group: main
 tier: 0

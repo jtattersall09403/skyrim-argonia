@@ -1,7 +1,7 @@
-# MN02 The Dry Tree: the quest record's YAML view (a record whose places are not in the story database yet).
+# MN02 Sithis' Beard: the quest record's YAML view (a record whose places are not in the story database yet).
 id: quest.main.mn02
 code: MN02
-title: The Dry Tree
+title: Sithis' Beard
 line: quest.line.main
 group: main
 tier: 0

@@ -1,7 +1,7 @@
-# MN08 The Drowned Street: the quest record's YAML view (new world; places not yet in the story database).
+# MN08 Bringing Home a Grave-Stake: the quest record's YAML view (new world; places not yet in the story database).
 id: quest.main.mn08
 code: MN08
-title: The Drowned Street
+title: Bringing Home a Grave-Stake
 line: quest.line.main
 group: main
 tier: 0

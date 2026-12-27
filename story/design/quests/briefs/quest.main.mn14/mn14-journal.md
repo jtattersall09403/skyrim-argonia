@@ -1,4 +1,4 @@
-# Journal brief: MN14 The Thief's Stone
+# Journal brief: MN14 Breaking Into Blackrose
 
 Write each entry in the style guide's journal register (story/design/text/style-guide.md § journal):
 first person; past tense for what just happened; one "I'm to" for the one step now owed, never a later

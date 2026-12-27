@@ -95,8 +95,7 @@ A player who takes the writ to Golven Rethan to warn him, or to the Lampbearers,
 and the order never sends another writ.
 
 **What shuts the door.** The Shadowscales' door shuts when the player takes the rank of Flame at the end of the
-Lampbearers' 4, The Walled Cellar, or is given the key to the Eelskins' hall at the end of the Eelskins' 4, The
-Lampbearer's Man. *The
+Lampbearers' 4, What the Family Walled Up, or is given the key to the Eelskins' hall at the end of the Eelskins' 4, Matius's Sketch. *The
 Shadowscales* then fails, and the satchel under the landing is gone. In this line, the Lampbearers' and the
 Eelskins' doors shut at the end of quest 4, when the player takes the brass. Hulee-Tah warns them first. A player who
 is a Lampbearer or an Eelskin of the lowest rank is put out of it, and neither will take them again.
@@ -146,7 +145,7 @@ quest 1, rising to 1,000 in quest 8. The bonus doubles it.
 
 ### Act I: the brass
 
-**1. The Drowned Man's Writ** (Xi-Inou, a stilt hamlet with a lantern raft on Archon's estuary). The player takes
+**1. A Drowned Man's Writ** (Xi-Inou, a stilt hamlet with a lantern raft on Archon's estuary). The player takes
 the satchel from under the landing and reads the writ. Golven Rethan drinks at the quay by night with two of his
 crew (the design has the plank landing and the quay, where the smugglers stand by night). The journal says that the
 player may fight or go quietly, and that the order
@@ -156,7 +155,7 @@ boat (Sneak and One-Handed) or fight all three. His crew are few and stand at th
 reach him. A new character can do it. *Leads on:* the writ says to carry the brass to the old one by the closed
 school in Archon. The journal marks Beem-Xal's house, a short walk up the estuary.
 
-**2. The Old One by the School** (Archon, the eastern harbour city). Beem-Xal takes the brass and says nothing for a
+**2. Brass from the Customs House** (Archon, the eastern harbour city). Beem-Xal takes the brass and says nothing for a
 long moment. Then he lets the player into his back room, where Hulee-Tah waits, alive. The drowned man was his test.
 He tells the player that the order lives and what it does. He sets a first trial. A brass token lies in the
 strongbox of the Archwardens' customs officer on the quay (the design has the sealed school behind the one
@@ -167,20 +166,19 @@ strongbox (a Novice lock), or lifts its key from his belt (Pickpocket). Seen, th
 the trial and must pay the officer's fine before trying again. *Leads on:* Hulee-Tah pays 100 gold, makes the player
 a Hatchling and gives the first true contract: a toll sergeant who eats each night at Horned Barn.
 
-**3. The Supper at Horned Barn** (Horned Barn, a rice farm on the island road near Fort Reedmoth). The contract is
+**3. A Supper at Horned Barn** (Horned Barn, a rice farm on the island road near Fort Reedmoth). The contract is
 the toll sergeant of Fort Reedmoth. He drowned a Shadow-born child of a village family who buy the farm's bowls rather than let the order
 have her, and he eats each night at the farm (the record says the family sells rice and eggs to the fort's cook-house and a sergeant of the fort eats there every evening without paying) (the design has a barn carved by acid slugs from one fallen tree, with two of its roots left standing as horns, with a farmhouse and a yard; the
 paddy and the marsh edge are added). Hulee-Tah teaches the player a poison. He shows them the recipe, and the player
 learns the effects of deathbell and nightshade. The player gathers the deathbell at the marsh edge past the snakes
 and buys nightshade at Black-Tongue Brews in Lilmoth. They make the poison at the alchemy table in Beem-Xal's house.
 Then they enter the farmhouse while the family works outside and poison the sergeant's own bowl on the table. The
-farm's dog is the only watcher at the door; a player who freed Ulasi in the Chainbreakers' 13, The Vicecanon's
-Price, has a sleeping draught from her for it. The sergeant comes in from the road to eat, away from where the
+farm's dog is the only watcher at the door; a player who freed Ulasi in the Chainbreakers' 13, A Cargo of Shackles, has a sleeping draught from her for it. The sergeant comes in from the road to eat, away from where the
 player stands, and dies at his meal. A player who would rather can kill him on the road to the fort (One-Handed,
 Archery), without the bonus. *Leads on:* Hulee-Tah sends the player after a man who sells hatchlings. He is at
 Coiled Mound.
 
-**4. The Hatchling Seller** (Coiled Mound, a Lilmothiit ruin near Fort Reedmoth, where smugglers hide). The
+**4. Under a Cracked Roof** (Coiled Mound, a Lilmothiit ruin near Fort Reedmoth, where smugglers hide). The
 smugglers' headman buys Shadow-born hatchlings from desperate families and sells them on. Two hatchlings sit caged
 in the lower hall (the design has the smugglers' hall in the outer turn of the spiral, with a straight gallery behind
 a worn post). The smugglers stand at the hall's mouth and on its stair. The journal says: "Kill the
@@ -193,7 +191,7 @@ the rank of Brass. Taking it shuts the other doors (section 4).
 
 ### Act II: the order's enemies
 
-**5. The Spell-Fire** (Maren Tomb, a ruined Velothi holding on the headland south of Khiar). The smugglers' boss of
+**5. Fire on the Headland** (Maren Tomb, a ruined Velothi holding on the headland south of Khiar). The smugglers' boss of
 Maren Tomb ships moon sugar past Archon, and his crew shot two children of Khiar who swam into the sea-cave and saw the bales. The
 crew burn oil in the old fire-bowl on the headland to bring their boats in, and Khiar calls the light spell-fire. Their
 cache is in the sea-cave, which a swimmer reaches from the water. Ancestor ghosts walk the halls (the tomb is cut into
@@ -204,7 +202,7 @@ boss dies. With Muffle the player passes the ghosts in the halls unheard. They c
 boss from the halls below the tier. *Leads on:* Hulee-Tah pays 400 gold. The next contract is a bandit leader at
 Fort Blackdoor.
 
-**6. The Burnt Fort** (Fort Blackdoor, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
+**6. Oil and Lamplight** (Fort Blackdoor, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
 of Fort Blackdoor robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
 nothing. The Reedmoth garrison has a price on his head and will not go into the ruin (the record's hooks). He watches
 the road from the burnt shell, where his bandits hang a lamp over oil burned for light (Skyrim's hanging oil
@@ -213,7 +211,7 @@ the bandit leader in the burnt shell of Fort Blackdoor." The player gets close e
 fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has one tall scorched strongroom among the stumps of the burnt fort, its iron door barred from the inside, and a lookout post of black timber at the road end). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
 pays 500 gold and sends the player into the washes, to Khariton.
 
-**7. The Watch Captain** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of
+**7. Silencing the Horn** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of
 tents at Khariton (old cypresses rise out of the holds of a dozen hulls sunk in turf, and the tents stand on the two decks that are whole),
 and their watch captain killed a ku-vastei of Lilmoth last winter.
 Hulee-Tah teaches Night-Eye, since the wood is dark under its cypresses. The journal says: "Kill the
@@ -222,7 +220,7 @@ that no one can raise the watch, and then kill the captain. Blackguards walk the
 player can use. The player can also fight them, or shoot the captain from between the ribs of the next hull. *Leads on:* Hulee-Tah pays
 700 gold. The next contract is on the Gideon road.
 
-**8. The Signal Tower** (Canebrake Waystation, a ruined Imperial tower in a stand of bamboo on the road north of Gideon). The bandit
+**8. Before Dark at the Canebrake Tower** (Canebrake Waystation, a ruined Imperial tower in a stand of bamboo on the road north of Gideon). The bandit
 leader of Canebrake takes Argonian carters off the road and holds them in the tower until their kin pay. Those whose
 kin cannot pay, he sells as Owings to the first buyer. Archers watch the road from the tower top, and his men camp on
 the granary (the design has a broken square tower that has sunk by a storey, so that its upper door stands at the level of
@@ -237,7 +235,7 @@ who buys the hatchlings.
 
 ### Act III: the Brotherhood's agent and the Lampbearers
 
-**9. The Caged Hatchlings** (Broken Shell, a drowned village inside a wall of turtle shells east of Lujei; Lilmoth). Ukka-Teel tells
+**9. Free the Hatchlings** (Broken Shell, a drowned village inside a wall of turtle shells east of Lujei; Lilmoth). Ukka-Teel tells
 the player that the "rice buyer of Lilmoth" is Lucan Vetrix, who buys for the Brotherhood. He keeps hatchlings at
 Broken Shell before they are shipped. The journal says: "Free the hatchlings at Broken Shell." The marker leads to the drowned
 village; the boat of Lujei Ferry crosses from the Blackrose side, and Broken Shell is a short walk east of Lujei. Four of Vetrix's hired men guard the
@@ -250,7 +248,7 @@ order trains, and a note from Marcella Dovi, saying the Lampbearers have caught 
 his freedom if he tells her where the order trains its novices. *Leads on:* the Eldest says Vetrix's name goes into a
 contract, and that it must be done before he speaks.
 
-**10. The Rice Buyer** (Lilmoth, the rebuilt stilt city). Vetrix has left the tavern for a room at the harbour's
+**10. No Ship Out of Lilmoth** (Lilmoth, the rebuilt stilt city). Vetrix has left the tavern for a room at the harbour's
 lodging house (the lodging house is added), with two hired men, to wait for
 a ship out. The journal says: "Kill Lucan Vetrix at the lodging house on Lilmoth's harbour." The bonus way is that
 nobody dies but him. The player can slip past the hired men (Sneak) and knife him, shoot him from the walkway outside
@@ -299,7 +297,7 @@ choice, written as the player meets it.
 
 *Leads on:* the Eldest calls the player to the trial at Ra'tal Den.
 
-**13. The Trial at Ra'tal Den** (Ra'tal Den, a Lilmothiit ruin of the Banujha Basin). The order's last trial for the
+**13. Unseen at Ra'tal Den** (Ra'tal Den, a Lilmothiit ruin of the Banujha Basin). The order's last trial for the
 player. The journal says: "Reach the Eldest in the hearth chamber of Ra'tal Den." The marker leads to the den, a walk
 west from Blackrose's landing (the design has one turf dome over the hearth chamber, with the warren behind it).
 Three novices wait in the dark passages, set against the player for the trial alone. The player
@@ -358,21 +356,21 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
 
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
-| Xi-Inou | bones and a satchel under the plank landing, Golven Rethan and two crewmen on the quay by night, and a roped stack of logs above the landing | joining; 1. The Drowned Man's Writ | The player finds the test and does the work. | the third rumour; markers |
+| Xi-Inou | bones and a satchel under the plank landing, Golven Rethan and two crewmen on the quay by night, and a roped stack of logs above the landing | joining; 1. A Drowned Man's Writ | The player finds the test and does the work. | the third rumour; markers |
 | Archon | Beem-Xal's house beside the sealed school, with a back room, an alchemy table, beds and Hulee-Tah (Ukka-Teel too in Act III); the customs post on the quay with its officer and strongbox (a Novice lock) | 2 to 12 | The order's door to the world, and the first trial. | the door shows "Beem-Xal's House"; Archon's people call the school the closed school (the place's record); a marker |
 | Lilmoth | Black-Tongue Brews, whose keeper sells nightshade, poisons and eel-slime to the order | 3, 4, 11 | The order's branch. | its door shows its name; Hulee-Tah tells them |
-| Horned Barn | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. The Supper at Horned Barn | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
-| Coiled Mound | the headman's table in the lower hall under a placed rockfall trap with its chain, a cage with two hatchlings (an Apprentice lock), smugglers at the hall's mouth and stair | 4. The Hatchling Seller | The contract and the freeing. | a marker on the lower hall |
-| Maren Tomb | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the ghosts in the halls, the smugglers' sea-cave (in the place's record) | 5. The Spell-Fire | The contract. | a marker on the upper tier |
-| Fort Blackdoor | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. The Burnt Fort | The contract. | a marker on the shell |
-| Khariton | the Blackguards' watch post of tents with its captain and a horn on a peg (the post is in the record) | 7. The Watch Captain | The contract. | a marker on the post |
-| Canebrake Waystation | the bandit leader at the tower door at dusk, a placed portcullis above it with its lever on the stair, archers on the tower top, carters in shackles in the tower (an Expert lock) | 8. The Signal Tower | The contract and the freeing. | a marker on the tower |
-| Broken Shell | the shut hut on the minder's platform where the hatchlings are (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the platform, its hut and the crocodiles are in the record) | 9. The Caged Hatchlings | The player frees the hatchlings. | a marker on the village |
-| Lilmoth | Lucan Vetrix's room at the stilt-hall tavern (an Expert lock), with the Listener's letter and Marcella's note | 9. The Caged Hatchlings | The player learns of the Lampbearers' bargain. | a marker on the tavern |
-| Lilmoth | the lodging house on the harbour with Vetrix and two hired men | 10. The Rice Buyer | The contract. | a marker on the lodging house |
+| Horned Barn | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. A Supper at Horned Barn | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
+| Coiled Mound | the headman's table in the lower hall under a placed rockfall trap with its chain, a cage with two hatchlings (an Apprentice lock), smugglers at the hall's mouth and stair | 4. Under a Cracked Roof | The contract and the freeing. | a marker on the lower hall |
+| Maren Tomb | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the ghosts in the halls, the smugglers' sea-cave (in the place's record) | 5. Fire on the Headland | The contract. | a marker on the upper tier |
+| Fort Blackdoor | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. Oil and Lamplight | The contract. | a marker on the shell |
+| Khariton | the Blackguards' watch post of tents with its captain and a horn on a peg (the post is in the record) | 7. Silencing the Horn | The contract. | a marker on the post |
+| Canebrake Waystation | the bandit leader at the tower door at dusk, a placed portcullis above it with its lever on the stair, archers on the tower top, carters in shackles in the tower (an Expert lock) | 8. Before Dark at the Canebrake Tower | The contract and the freeing. | a marker on the tower |
+| Broken Shell | the shut hut on the minder's platform where the hatchlings are (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the platform, its hut and the crocodiles are in the record) | 9. Free the Hatchlings | The player frees the hatchlings. | a marker on the village |
+| Lilmoth | Lucan Vetrix's room at the stilt-hall tavern (an Expert lock), with the Listener's letter and Marcella's note | 9. Free the Hatchlings | The player learns of the Lampbearers' bargain. | a marker on the tavern |
+| Lilmoth | the lodging house on the harbour with Vetrix and two hired men | 10. No Ship Out of Lilmoth | The contract. | a marker on the lodging house |
 | Lilmoth | the hatch on Pusbottom's walkways, the cistern with ripper eels, the Eelskins' hall with Swims-Without-Ripples and her strongbox (a Master lock) | 11. Whose Offer; 12, with the Lampbearers | An offer; the contract. | a marker on the hatch |
 | Soulrest | the Lamp-Hall with Marcella Dovi; its hearing room with a hanging lamp and lamp-oil under her chair, a gallery above, two guards at the front door and a back door (an Expert lock) | 11. Whose Offer; 12, with the Eelskins | An offer; the contract. | a marker on the Lamp-Hall |
-| Ra'tal Den | dark passages with three novices, the hearth chamber with the giant mudcrab and Ukka-Teel (the record holds the chamber and the mudcrabs) | 13. The Trial at Ra'tal Den | The last trial. | a marker; he speaks first |
+| Ra'tal Den | dark passages with three novices, the hearth chamber with the giant mudcrab and Ukka-Teel (the record holds the chamber and the mudcrabs) | 13. Unseen at Ra'tal Den | The last trial. | a marker; he speaks first |
 
 ### What it asks of the ceiling
 

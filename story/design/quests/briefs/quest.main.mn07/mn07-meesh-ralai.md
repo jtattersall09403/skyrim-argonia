@@ -1,4 +1,4 @@
-# Dialogue brief: Meesh-Ralai (MN07 The Pale Harvest)
+# Dialogue brief: Meesh-Ralai (MN07 Last Voyage of the Pale Harvest)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

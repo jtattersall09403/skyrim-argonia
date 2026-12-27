@@ -1,7 +1,7 @@
-# MN07 The Pale Harvest: the quest record's YAML view (new world; places not yet in the story database).
+# MN07 Last Voyage of the Pale Harvest: the quest record's YAML view (new world; places not yet in the story database).
 id: quest.main.mn07
 code: MN07
-title: The Pale Harvest
+title: Last Voyage of the Pale Harvest
 line: quest.line.main
 group: main
 tier: 0

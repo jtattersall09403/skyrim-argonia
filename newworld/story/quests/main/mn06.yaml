@@ -1,7 +1,7 @@
-# MN06 The Glass Eye: the quest record's YAML view (new world; places not yet in the story database).
+# MN06 Glass and Silver: the quest record's YAML view (new world; places not yet in the story database).
 id: quest.main.mn06
 code: MN06
-title: The Glass Eye
+title: Glass and Silver
 line: quest.line.main
 group: main
 tier: 0

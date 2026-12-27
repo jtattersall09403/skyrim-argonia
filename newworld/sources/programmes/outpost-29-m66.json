@@ -76,7 +76,7 @@
    "state": "built",
    "todo": "",
    "by": "both",
-   "source": "story/design/quests/lines/house-cardruhn.md, 2. The Blind Gate",
+   "source": "story/design/quests/lines/house-cardruhn.md, 2. A Sergeant Too Honest",
    "gives": []
   },
   {
@@ -95,7 +95,7 @@
    "state": "built",
    "todo": "",
    "by": "both",
-   "source": "story/design/quests/lines/pirates.md, 8. The Hollow Tide Run",
+   "source": "story/design/quests/lines/pirates.md, 8. Moon Sugar to Ysan",
    "gives": [
     "outpost-29-m66/0"
    ]

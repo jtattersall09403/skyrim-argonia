@@ -130,10 +130,10 @@
    ],
    "labels": {
     "MN01": "MN01, No Name on the Work Roll",
-    "MN02": "MN02, The Dry Tree",
-    "MN03": "MN03, The First Dream",
-    "MN04": "MN04, The Sap Camp",
-    "MN05": "MN05, The Handler"
+    "MN02": "MN02, Sithis' Beard",
+    "MN03": "MN03, A Cup of Sap",
+    "MN04": "MN04, Where the Jars Go",
+    "MN05": "MN05, Among Secret Warriors"
    },
    "card": "{label}: the quest made and walked in the game",
    "where": "the main quest"

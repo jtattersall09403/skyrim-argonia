@@ -101,8 +101,7 @@ in Soulrest, and takes them on because they belong to no side. The small quest c
 at once. There is no test beyond the first case, which a new character with a lockpick can solve.
 
 **What shuts the door.** The Lampbearers' door shuts when the player is given the key to the Eelskins' hall at the
-end of the Eelskins' 4, The Lampbearer's Man, or takes the brass at the end of the Shadowscales' 4, The Hatchling
-Seller. *The
+end of the Eelskins' 4, Matius's Sketch, or takes the brass at the end of the Shadowscales' 4, Under a Cracked Roof. *The
 Lampbearers of Soulrest* then fails. In this line, the Eelskins' and the Shadowscales' doors shut at the end of
 quest 4, when the player takes the rank of Flame. Before they take it, Marcella tells them what it costs. Every
 thief and every assassin in the south will know them, and a player who is already an Eelskin or a Shadowscale of the
@@ -173,7 +172,7 @@ quest 1 to 600 in quest 12, so the boats are paid for from the first case.
 
 ### Act I: small crimes
 
-**1. The Mate's Pay** (Soulrest, the old capital on the Topal Bay coast). Marcella signs the player on and gives them
+**1. Robbed at the Harbour Inn** (Soulrest, the old capital on the Topal Bay coast). Marcella signs the player on and gives them
 a first case. A Khajiit ship's mate's pay chest was opened in his room at the harbour inn and emptied (the design
 has timber and stilt wharves going down to the harbour). The suspects
 are the innkeeper's son, who owes money, the mate's shipmate, who quarrelled with him over a share, and the inn's
@@ -195,7 +194,7 @@ A new character with a lockpick can do all of it. *Leads on:* after the hearing,
 player a Wick and sends them to J'zahri at Truowa. The journal marks the Lampbearers' house on the quay, and
 Soulrest's harbour boatman sails to Truowa.
 
-**2. The Cloth on the Quay** (Truowa, the lake harbour on Lake Ulaish). Bolts of Lilmoth cloth have gone from a
+**2. Lilmoth Cloth** (Truowa, the lake harbour on Lake Ulaish). Bolts of Lilmoth cloth have gone from a
 warehouse on the quay. The council merchant who owned them blames Fort Gysilla's garrison, which has begun stopping
 Truowa boats over the toll (the place's record). The suspects are the merchant, a garrison sergeant drinking in the
 quay tavern and the quay's smuggler (the design has the quay tavern among the warehouses, the merchants' houses on
@@ -211,12 +210,12 @@ and the house.
 - *The merchant's house* holds the receipt in his own hand for the cloth sold to the smuggler, in a desk the player
   reaches at night unseen (Sneak). The journal: "The merchant sold his own cloth to the smuggler and blamed the fort."
 
-A player who freed Weeta-Lan in the Chainbreakers' 10, The Lantern on the Lake, has learnt from Weeta-Lan that the quay
+A player who freed Weeta-Lan in the Chainbreakers' 10, Five in the Hold, has learnt from Weeta-Lan that the quay
 smuggler keeps his goods in his shed at the quay's end. *Leads on:* J'zahri pays 100 gold and sends the player back
 to Marcella, who has a case from the farms west of
 Lilmoth. The journal marks Guar Ring, a walk west from Lilmoth's harbour.
 
-**3. The Missing Guar** (Guar Ring, a guar farm west of Lilmoth; Lilmoth, the rebuilt stilt city). A guar has gone
+**3. One Guar Short** (Guar Ring, a guar farm west of Lilmoth; Lilmoth, the rebuilt stilt city). A guar has gone
 from the farm's stockade, the second this season (the design has a stake ring round a clear pond, a clay house standing in the middle of the water, a plank bridge and a barn outside). Marcella teaches the player Calm before they
 go. A stranger who rents the barn keeps a guard dog, and a Lampbearer calms a dog in place of killing it. The
 suspects are the stranger in the barn, the farm's neighbour from Singing Farm, who quarrels over the boundary, and
@@ -234,7 +233,7 @@ market who has sold guar." Markers lead to the farm and to Lilmoth's market walk
 
 *Leads on:* Marcella pays 100 gold and sends the player to a rice estate north-west of Lilmoth, where a man has died.
 
-**4. The Walled Cellar** (Daubed Hall, a rice estate north-west of Lilmoth). The family walled up the old
+**4. What the Family Walled Up** (Daubed Hall, a rice estate north-west of Lilmoth). The family walled up the old
 cellar years ago, with the planters' strongbox and the unrested Breton dead inside it (the design has the planter's mansion, half of it clad in red clay and half a bare timber frame; its brick cellar is walled up with placed boards and
 stone). Three nights ago someone pried the boards loose and took the strongbox, and the family's old watchman was
 found dead at the cellar door with his head broken. It is the player's first death. The suspects are a son of the
@@ -260,7 +259,7 @@ boatman sails there.
 
 From here the cases are killings. In quest 9 the structure begins to break.
 
-**5. The Pilot's Bar** (Archon, the eastern harbour city; Wreck of the Tidewarden, a cog aground north of Archon). An
+**5. A Drowned Pilot** (Archon, the eastern harbour city; Wreck of the Tidewarden, a cog aground north of Archon). An
 Archon pilot has been found drowned in the harbour. Marcella teaches the player Throw Noise before they go. The
 suspects are the daughter of the Khajiit captain whose cog the pilot ran onto the bar years ago, a rival pilot, and
 a fence on the lower wharves (the design has a brick arcade of warehouses on the quay with stilt houses above it).
@@ -278,7 +277,7 @@ wharves. The Tidewarden lies on the beach north of the city." Markers lead to th
 
 *Leads on:* Marcella pays 250 gold and sends the player to Chasepoint, on the coast road east of Soulrest.
 
-**6. The Lost Cart** (Chasepoint, a salvage and carting village east of Soulrest; Giant's Timber, a timber camp in the
+**6. Dice and Wreck Brass** (Chasepoint, a salvage and carting village east of Soulrest; Giant's Timber, a timber camp in the
 Percar hills). A carter was found dead at the roadside and his cart is gone (the design has one galleon sawn into seven slices at Chasepoint, the inn in the stern and the smithy in the bow, and at Giant's Timber a house in the foot of a great heap of fallen trunks, with a log yard beside it). The suspects are a logger at Giant's Timber
 who lost money to him at dice, the carter's partner, who wanted the cart, and a salvager of Chasepoint, who wanted
 its load of wreck brass. The journal says: "Ask in Chasepoint. Search the woods round Giant's Timber." Markers lead to
@@ -294,7 +293,7 @@ the village and to the camp's edge.
 *Leads on:* Marcella pays 300 gold and sends the player to Lujei, where a ferryman has gone missing; the boatman of
 Mir-Xal sails nearest, and the journal marks the walk from there.
 
-**7. The Ferryman** (Lujei, the village of eel houses in the lake west of Blackrose; Lujei Ferry, the boat landing with its row of oars).
+**7. Missing from the Ferry** (Lujei, the village of eel houses in the lake west of Blackrose; Lujei Ferry, the boat landing with its row of oars).
 The ferryman did not come home. The suspects are the island core's toll-taker, the ferryman's wife's kinsman and a
 Blackrose boardwalk outlaw (five tall houses of eel skin stand in the lake, and a row of the dead ferrymen's oars marks the crossing; the kinsman's house is one of the eel-skin houses). The journal says: "Search the reeds
 round the ferry landing. Ask in Lujei." Markers lead
@@ -310,9 +309,9 @@ to the landing and the village.
 
 *Leads on:* Marcella pays 350 gold and has a case in the burnt mines of the cape.
 
-**8. The Burnt Cut** (Naxan, a logging village on the Soulrest coast; Ashfall Cut, a burnt open mine near it). A
+**8. Down the Vent Shaft** (Naxan, a logging village on the Soulrest coast; Ashfall Cut, a burnt open mine near it). A
 log-hauler of Naxan was found at the foot of the old vent shaft in Ashfall Cut (the design has one long roof over the whole village on stilts, and a round pit of seven burning benches with a burnt ramp down to the vent shaft; the grave goods at the shaft are added). He
-went there for the grave goods that lie at the shaft. (Bramman's Brethren's 3, The Naxan Landing, robs the pay chest on the
+went there for the grave goods that lie at the shaft. (Bramman's Brethren's 3, Payday at Naxan, robs the pay chest on the
 same village's log landing.) The suspects are two men who went with him and a third who was not meant to be there.
 The journal says: "Ask in Naxan who went to the cut. Search the cut and the vent shaft." Markers lead to the village
 and the cut.
@@ -326,7 +325,7 @@ and the cut.
 *Leads on:* Marcella pays 400 gold, makes the player a Lantern and gives them the Truowa house. Her next case comes
 from Mir-Xal.
 
-**9. The Road Watcher** (Mir-Xal, the market town on the Soulrest-Blackrose road; Mudmoth, a fort that fell into a cavern under the washes). Travellers on the Soulrest road have been robbed and one killed, and Mir-Xal's toll-man swears it is
+**9. Blood on a Toll Token** (Mir-Xal, the market town on the Soulrest-Blackrose road; Mudmoth, a fort that fell into a cavern under the washes). Travellers on the Soulrest road have been robbed and one killed, and Mir-Xal's toll-man swears it is
 outlaws from Mudmoth (the design has a toll tower, a granary with an arch cut through it, astride the ridge road
 with timber and reed houses on both sides). The journal says: "Ask in Mir-Xal. Search the road ditches south of the
 town." Markers lead to the town and the road. A witness at the stage inn describes the robbers. A bloody toll token
@@ -348,7 +347,7 @@ look the same.
 
 ### Act III: the Eldest
 
-**11. The Clean Kills** (Tarak Shan, a stormed Argonian stronghold east of the washes; Soulrest). Three men of the
+**11. With One Cut** (Tarak Shan, a stormed Argonian stronghold east of the washes; Soulrest). Three men of the
 washes died this year, each with one cut to the throat and nothing taken. One died under a fallen roof at Tailfall
 Mound and one in his boat; the last died at Tarak Shan, where the dead men met. The journal says: "Search the halls
 of Tarak Shan." The marker leads to the ruin. A feather-serpent dens in the great hall (a stepped pyramid with the Third Legion's ramp of wagons piled against it, and a xanmeer on the west side). The
@@ -362,7 +361,7 @@ hatchlings from the Dark Brotherhood. She will not hear any case against them. *
 Lilmoth brings word that Orrel-Sakka is dead. Marcella takes the case herself, pays 500 gold and sends the player to
 Silt-Orrel, a walk north of Lilmoth's harbour.
 
-**12. The Night at Silt-Orrel** (Silt-Orrel Estate, a rice estate north of Lilmoth; Lilmoth). The grand case. Two
+**12. A Murder at Silt-Orrel** (Silt-Orrel Estate, a rice estate north of Lilmoth; Lilmoth). The grand case. Two
 Lampbearers and the family's guards watch the estate. Orrel-Sakka was found at dawn on his own boat landing, by the
 woven reed post, and the family carried him into the planter's house (the design has a planter's hall on a brick
 undercroft of five arches; the landing and its reed post are added). There are four suspects. Orrel-Sakka's cousin
@@ -389,7 +388,7 @@ Beacon and pays 600 gold. *Leads on:* the stolen salvage silver turned up with t
 The journal says: "Ask the fence at Blackrose who sold him the silver." The fence names an Eelskin who went to
 ground at Xul-Uxith, for 200 gold or an Expert Speech check. The journal marks the dead village.
 
-**13. The Witness in the Dead Village** (Xul-Uxith, an abandoned village of the Banujha Basin). Khajiit
+**13. Finding Drips-From-Eaves** (Xul-Uxith, an abandoned village of the Banujha Basin). Khajiit
 moon-sugar smugglers store their goods in the dry halls, and the unstaked dead climb out on to
 the walkways after dark (both in the place's record). Drips-From-Eaves hides in the headman's hall with the smugglers' captain
 (the design has eight timber halls that lean in to the trunk of one enormous grey dying tree). The journal says the player may fight
@@ -518,26 +517,26 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
 | Soulrest | the Lamp-Hall: a stone house in the government quarter, with Marcella's room, a bed for the player and a hearing room where Teesh-Vaal sits | every quest | The player signs on, reports and stands at hearings. | the door shows "The Lamp-Hall"; a marker |
-| Soulrest | a room at the harbour inn with the mate's emptied pay chest and a lockpick snapped in its lock; the crew's bunk room with the shipmate's sea-chest (a Novice lock); the smelter's keeper with a shift tally by his door | 1. The Mate's Pay | The player finds the means, the culprit and an alibi. | the journal names the room and the harbour; markers on the areas |
+| Soulrest | a room at the harbour inn with the mate's emptied pay chest and a lockpick snapped in its lock; the crew's bunk room with the shipmate's sea-chest (a Novice lock); the smelter's keeper with a shift tally by his door | 1. Robbed at the Harbour Inn | The player finds the means, the culprit and an alibi. | the journal names the room and the harbour; markers on the areas |
 | Truowa | the Lampbearers' house on the quay, J'zahri's post | 2, and the Lantern reward | J'zahri gives the case; later it is the player's home. | its door shows "The Lampbearers' House"; a marker |
-| Truowa | a quay warehouse with a Novice lock, the smuggler's shed with the cloth, the merchant's house with his receipt in a desk | 2. The Cloth on the Quay | The player finds where the cloth went. | the journal names the areas; markers |
-| Guar Ring | the barn with the stranger, his dog and his sick kinswoman; the hired hand's bedroll with a guar halter | 3. The Missing Guar | The player calms the dog and finds the halter. | the journal names the farm; a marker on it |
-| Lilmoth | a guar butcher in the market | 3. The Missing Guar | The butcher names the seller. | a marker on the market |
-| Daubed Hall | the walled cellar's door with its boards pried loose, two of the record's unrested dead inside, the steward's chest in the great house (an Apprentice lock) with the planters' strongbox and an axe | 4. The Walled Cellar | The player proves the steward robbed the cellar and killed the watchman. | the journal names the cellar and the house; markers |
-| Archon | the fence's store on the lower wharves with a watchman before it and the pilot's bloody knife inside | 5. The Pilot's Bar | The player draws off the watchman and finds the knife. | a marker on the store |
-| Wreck of the Tidewarden | the captain's strongbox on the broken lower deck (an Apprentice lock) with the logbook (in the place's record) | 5. The Pilot's Bar | The player takes the logbook past the mudcrabs. | a marker on the wreck |
-| Giant's Timber | the stolen cart at the camp's edge with two of the salvager's cousins, and the foreman | 6. The Lost Cart | The player finds the cart and the foreman's word. | markers on the camp's edge and the camp |
-| Lujei Ferry | the ferryman's body in the reeds by the landing, and the outlaw's boat hidden further in | 7. The Ferryman | The player follows Clairvoyance to the boat. | a marker on the landing; the spell shows the way |
-| Lujei | the kinsman's house with the boat-hook (an Adept lock), and the full toll-box | 7. The Ferryman | The player finds the weapon. | a marker on the village |
-| Ashfall Cut | the vent shaft with the risen overseer, a lamp at its top and a knife in the cut (the shaft is in the place's record) | 8. The Burnt Cut | The player finds who was at the shaft. | a marker on the cut |
-| Mudmoth | the outlaws in the upper floors of the broken tower; the toll-man and his men switched on there when the player takes the toll token | 9. The Road Watcher | The culprit attacks the player. | a marker on the ruin |
-| Mir-Xal | the toll-man's house (an Adept lock) with the travellers' things | 9. The Road Watcher | The player recovers what was stolen. | his key; a marker |
+| Truowa | a quay warehouse with a Novice lock, the smuggler's shed with the cloth, the merchant's house with his receipt in a desk | 2. Lilmoth Cloth | The player finds where the cloth went. | the journal names the areas; markers |
+| Guar Ring | the barn with the stranger, his dog and his sick kinswoman; the hired hand's bedroll with a guar halter | 3. One Guar Short | The player calms the dog and finds the halter. | the journal names the farm; a marker on it |
+| Lilmoth | a guar butcher in the market | 3. One Guar Short | The butcher names the seller. | a marker on the market |
+| Daubed Hall | the walled cellar's door with its boards pried loose, two of the record's unrested dead inside, the steward's chest in the great house (an Apprentice lock) with the planters' strongbox and an axe | 4. What the Family Walled Up | The player proves the steward robbed the cellar and killed the watchman. | the journal names the cellar and the house; markers |
+| Archon | the fence's store on the lower wharves with a watchman before it and the pilot's bloody knife inside | 5. A Drowned Pilot | The player draws off the watchman and finds the knife. | a marker on the store |
+| Wreck of the Tidewarden | the captain's strongbox on the broken lower deck (an Apprentice lock) with the logbook (in the place's record) | 5. A Drowned Pilot | The player takes the logbook past the mudcrabs. | a marker on the wreck |
+| Giant's Timber | the stolen cart at the camp's edge with two of the salvager's cousins, and the foreman | 6. Dice and Wreck Brass | The player finds the cart and the foreman's word. | markers on the camp's edge and the camp |
+| Lujei Ferry | the ferryman's body in the reeds by the landing, and the outlaw's boat hidden further in | 7. Missing from the Ferry | The player follows Clairvoyance to the boat. | a marker on the landing; the spell shows the way |
+| Lujei | the kinsman's house with the boat-hook (an Adept lock), and the full toll-box | 7. Missing from the Ferry | The player finds the weapon. | a marker on the village |
+| Ashfall Cut | the vent shaft with the risen overseer, a lamp at its top and a knife in the cut (the shaft is in the place's record) | 8. Down the Vent Shaft | The player finds who was at the shaft. | a marker on the cut |
+| Mudmoth | the outlaws in the upper floors of the broken tower; the toll-man and his men switched on there when the player takes the toll token | 9. Blood on a Toll Token | The culprit attacks the player. | a marker on the ruin |
+| Mir-Xal | the toll-man's house (an Adept lock) with the travellers' things | 9. Blood on a Toll Token | The player recovers what was stolen. | his key; a marker |
 | Fort Halfwall | the boat-builder in the armoury of the upper hall, the lookout on the north wall and smugglers in the yard (in the place's record) | 10. Come Quietly | The player brings him in or kills him. | he speaks first; a marker on the upper hall |
-| Tarak Shan | the west xanmeer past the serpent's den, with a hatchling's practice blade, a brass chain link and the sale-notes | 11. The Clean Kills | The player finds the Shadowscales' sign. | a marker on the ruin; named things |
-| Silt-Orrel Estate | the body in the planter's house with the torn chain, blood by the landing's reed post, the storehouse's picked lock and empty salvage chest, the guard at the guardhouse, two Lampbearers on watch | 12. The Night at Silt-Orrel | The player reads the scene. | the journal names the house, landing and storehouse; markers on each |
-| Lilmoth | Lucan Vetrix's room at the stilt-hall tavern (an Expert lock) with the Listener's letter; a boatman at the harbour | 12. The Night at Silt-Orrel | The player learns what Orrel-Sakka took a share of. | a marker on the tavern and the harbour |
-| Blackrose | the boardwalk fence | 12. The Night at Silt-Orrel | The fence names Xul-Uxith. | a marker on the boardwalks |
-| Xul-Uxith | Drips-From-Eaves in the headman's hall with the smugglers' captain, and three Shadowscales on the walkways, switched on when he has spoken | 13. The Witness in the Dead Village | The witness speaks; the Shadowscales attack. | a marker on the hall; Drips-From-Eaves speaks first |
+| Tarak Shan | the west xanmeer past the serpent's den, with a hatchling's practice blade, a brass chain link and the sale-notes | 11. With One Cut | The player finds the Shadowscales' sign. | a marker on the ruin; named things |
+| Silt-Orrel Estate | the body in the planter's house with the torn chain, blood by the landing's reed post, the storehouse's picked lock and empty salvage chest, the guard at the guardhouse, two Lampbearers on watch | 12. A Murder at Silt-Orrel | The player reads the scene. | the journal names the house, landing and storehouse; markers on each |
+| Lilmoth | Lucan Vetrix's room at the stilt-hall tavern (an Expert lock) with the Listener's letter; a boatman at the harbour | 12. A Murder at Silt-Orrel | The player learns what Orrel-Sakka took a share of. | a marker on the tavern and the harbour |
+| Blackrose | the boardwalk fence | 12. A Murder at Silt-Orrel | The fence names Xul-Uxith. | a marker on the boardwalks |
+| Xul-Uxith | Drips-From-Eaves in the headman's hall with the smugglers' captain, and three Shadowscales on the walkways, switched on when he has spoken | 13. Finding Drips-From-Eaves | The witness speaks; the Shadowscales attack. | a marker on the hall; Drips-From-Eaves speaks first |
 | Lilmoth | the hatch on Pusbottom's walkways, the Eelskins in the cisterns, Swims-Without-Ripples in the hall and her strongbox (a Master lock) holding the brass | 14. The Eldest | The player makes the deal or steals the brass. | a marker on the hatch |
 | Ra'tal Den | the hearth chamber with Ukka-Teel and three novices; the den's mudcrabs; two Lampbearers at the mouth in the deal ending (the place's record holds the chamber and the mudcrabs) | 14. The Eldest | The confession, the bargain and the last fight. | he speaks first; markers |
 

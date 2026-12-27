@@ -1,4 +1,4 @@
-# Dialogue brief: Tsleel-Vaku (MN12 The Cellar Door)
+# Dialogue brief: Tsleel-Vaku (MN12 Something in the Cellar)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

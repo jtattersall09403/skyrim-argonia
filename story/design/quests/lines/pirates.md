@@ -184,7 +184,7 @@ failed the test, and Ma'jirra says she has no use for a killer in a tavern.
 *Leads on:* Ma'jirra makes the player a Deckhand. She tells them the Brethren's seat is Bramman's Watch on Aphon
 Isle, and that nobody goes to the Watch unproved. She has a first job here and now (quest 2).
 
-**2. The Grey Heron** (The Grey Heron, a wreck on the floor of Topal Bay; Olvani, a fishing village on the
+**2. First to the Grey Heron** (The Grey Heron, a wreck on the floor of Topal Bay; Olvani, a fishing village on the
 estuary west of Gideon). The *Grey Heron* was a Leyawiin merchantman that struck the bar off Gideon's estuary. Her
 hold still has iron ingots in it and her stern cabin the captain's chest. The Company has bought the salvage from
 Gideon's harbour officer and has sent two divers. Still in the ale-house, Ma'jirra gives the player three scrolls of
@@ -199,9 +199,8 @@ takes the boat to Soulrest from Gideon's quay. At the landing Ma'jirra keeps the
 silver, 120 gold. She has a second job. The Company pays its loggers at Naxan from a chest on the log landing. The
 journal marks Naxan, a short walk up the coast from Soulrest.
 
-**3. The Naxan Landing** (Naxan, a fishing and timber village on the cape's north coast). The Company pays its
-loggers at Naxan from a strongbox on the log landing (the design has one long thatched roof over the whole village on stilts; the log landing has the strongbox, one placed container). The Lampbearers' 8, The
-Burnt Cut, starts from the same village's log-haulers. Three Company sellswords guard the strongbox by night. Ma'jirra
+**3. Payday at Naxan** (Naxan, a fishing and timber village on the cape's north coast). The Company pays its
+loggers at Naxan from a strongbox on the log landing (the design has one long thatched roof over the whole village on stilts; the log landing has the strongbox, one placed container). The Lampbearers' 8, Down the Vent Shaft, starts from the same village's log-haulers. Three Company sellswords guard the strongbox by night. Ma'jirra
 gives the player two scrolls of Frenzy and shows them how a crew turned on itself is half beaten. The journal says
 that the player may fight the guards or set them on each other, and that one of them carries the key; its marker
 leads to the log landing. The player reads a scroll among the guards and finishes the last one standing, or fights
@@ -212,7 +211,7 @@ gives the player 100 gold of the pay, reads the order and says she wants that sh
 Kesh-Ulee is locked in the stockade of Fort Silvermoth, and Gideon has asked for him. The journal marks the fort. It
 stands on the coast road a short walk east of Gideon (the boat from Soulrest to Gideon, then the road).
 
-**4. The Stockade** (Fort Silvermoth, an Archwarden toll fort on the coast road). Captain Hareel Tullan has
+**4. Kesh-Ulee Behind Bars** (Fort Silvermoth, an Archwarden toll fort on the coast road). Captain Hareel Tullan has
 Kesh-Ulee in the stockade (the design has five tall reed towers on the brick stumps of a Legion fort, a yard with a
 stockade door, and a toll chain across the road). Gideon has asked for him, and Hareel has not yet
 decided who pays better. This is the line's first choice, and the player meets it so:
@@ -270,7 +269,7 @@ of the province. Its master, Hasha-Jeen, has a job that his crews have failed at
 One-Eye gives the player six bottles of the *Pride*'s brandy (Skyrim's Cyrodilic brandy) to sell on the way. The
 journal marks Alten Corimont and Marque Landing.
 
-**7. The Widow's Strongbox** (Alten Corimont, the free port on the great lake; Marque Landing, the Brethren's camp
+**7. A Letter Under the Cairn** (Alten Corimont, the free port on the great lake; Marque Landing, the Brethren's camp
 on five chained hulks at Skeith Isle; Wreck of the Stormwidow, a privateer galleon on the island's south-west beach;
 The Grey Tooth, the island's one crag). The way east is the Brethren's own. It runs up Bramman's river by boat from
 Soulrest to Blackrose, on to Truowa and across the great lake to Alten Corimont (three boat stops of the network).
@@ -307,7 +306,7 @@ Gaius bought the Brethren's letters, used them and then told the Archwardens whe
 says he will send the letter to One-Eye, and that the war on Gideon starts with Hollow Tide's crews on the Brethren's
 side. He sends the player to Rajeel-Kosh. The journal marks Hollow Tide Camp, a short walk south along the shore.
 
-**8. The Hollow Tide Run** (Hollow Tide Camp, the smugglers' beach camp on Skeith Isle; Marshgate Watch, an
+**8. Moon Sugar to Ysan** (Hollow Tide Camp, the smugglers' beach camp on Skeith Isle; Marshgate Watch, an
 Archwarden road post south of Thorn; Ysan, a stone landing on Hatandros Bight). Rajeel-Kosh will join the war for a
 price. He wants a cargo of moon sugar (Skyrim's) carried to his buyer at Ysan, on the far side of Marshgate Watch.
 His lookouts are wary (the design has boats slung upside down between boulders with canvas walls), and the journal
@@ -319,8 +318,8 @@ chooses as they come:
 
 - *By the road, paying.* The warden at the gate stops the player and speaks first (the road goes through a gap in a
   great hedge of mangroves, past a bar that stands open, and the wardens live in the branches above it). A
-  bribe of 250 gold buys him blind. He is the warden whom his sergeant suspects in House Cardruhn's 2, The Blind Gate, and he is at the gate
-  in either outcome of that quest for his sergeant. A player who freed Romi-Tei's son in the Chainbreakers' 6, The Toll Chain,
+  bribe of 250 gold buys him blind. He is the warden whom his sergeant suspects in House Cardruhn's 2, A Sergeant Too Honest, and he is at the gate
+  in either outcome of that quest for his sergeant. A player who freed Romi-Tei's son in the Chainbreakers' 6, Betting Against the Jaguar,
   has heard from him the hour the watch changes, and can slip past the warden at that hour unseen (Sneak).
 - *By the road, fighting.* The player kills the watch of four. The Archwardens set a bounty on the player, which
   only Marshgate Watch and Fort Thornmoth enforce.
@@ -331,7 +330,7 @@ perfectly straight). *Leads on:* Rajeel-Kosh's crew will
 fight for One-Eye when the war begins. Hasha-Jeen tells the player the Archon coast has one more score to
 settle for the Brethren: the *Black Kestrel*. The journal marks Marque Landing (the boat from Arorha to the isle).
 
-**9. The Black Kestrel** (Marque Landing, the Brethren's camp on five chained hulks at Skeith Isle; the *Black
+**9. Revenge on the Black Kestrel** (Marque Landing, the Brethren's camp on five chained hulks at Skeith Isle; the *Black
 Kestrel* at anchor off the island's north shore). This is the line's second boarding at sea, and a harder one. The
 *Black Kestrel* is the chartered privateer of Captain Dravos Indrelo, who ran the *Stormwidow* onto the beach. The
 Archwardens pay him to lie off Skeith Isle and take any Brethren hull that leaves the landing. In his cabin is the
@@ -354,7 +353,7 @@ divers need a fighter for the *Resolute Crest*. The journal marks Rainbreaker Ke
 
 ### Act III: the war on Gideon
 
-**10. The Akaviri Chest** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; Wreck of the Resolute Crest, a
+**10. Where Two Divers Died** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; Wreck of the Resolute Crest, a
 Septim man-of-war sunk in deep water off the isle). Two of the island's divers have died trying to reach the
 *Resolute Crest*'s Akaviri tribute chest. One-Eye wants it for the war. In the keep's hall Ixil-Ma, a Seafalls
 diver, says he knows a way into the hull by the stern ports, away from the marines on the main deck, and will sell
@@ -370,7 +369,7 @@ the blade. He says Rajeel-Kosh and he cannot agree about the *Brindle Gull*, and
 before the war. The journal marks the wreck of the *Brindle Gull* on the Kornakim shoals, off the mainland north of Arorha:
 the boat from the isle to Arorha, then a walk up the coast and a short swim out.
 
-**11. The Brindle Gull** (Wreck of the Brindle Gull, a smuggler's sloop sunk on the Kornakim shoals). Rajeel-Kosh says
+**11. Whose Prize Is the Brindle Gull?** (Wreck of the Brindle Gull, a smuggler's sloop sunk on the Kornakim shoals). Rajeel-Kosh says
 the *Brindle Gull* was his, and her strongbox of Skeith coin is owed to him. Hasha-Jeen says his privateers sank
 her and the strongbox is a prize. The water is shallow, but weed crowds the hull. The deckhouse hatch is barred with
 a timber from outside (the design has a small clinker sloop broken over a rock, with the deckhouse slid onto the
@@ -401,7 +400,7 @@ Ma'jirra's crew move into the fort. The player gets a bed in the gatehouse and t
 gold comes from Old Goldseam, which the Company has opened again. The journal marks the mine, a walk east across the
 cape.
 
-**13. The Company's Gold** (Old Goldseam, a gold mine of the old Imperial concession on Cape Percar). The tribes
+**13. Stealing from Old Goldseam** (Old Goldseam, a gold mine of the old Imperial concession on Cape Percar). The tribes
 burned the Imperial mines in 3E 427 (`soulrest.md:41-48`). The Company has opened Old Goldseam again with its own
 miners and five sellswords. The overseer keeps the gold in his hut at the shaft head (the design has the winch house
 at the hill end over the mine mouth, with a broken ore trestle). The journal says the player may fight in by the
@@ -483,27 +482,27 @@ stay as they were. Every Company player and trader in the province is gone, so t
 |---|---|---|---|---|
 | Olvani | an ale-house with Ma'jirra at a table, Gallus Ostorius at the next and a second Company sailor at the bar | 1. A Drink and a Brawl; 2 | Ma'jirra buys the drink, sets the brawl and gives the dive. | Ma'jirra speaks first; the marker on the ale-house |
 | Soulrest | Ma'jirra's crew and her boatman at the mangrove landing, with her fence (the design has timber and stilt wharves going down to the harbour) | 2 to 5 | The player takes jobs from Ma'jirra, sells what they take and is rowed out to the *Pride*. | its name on the map; the marker on the landing |
-| The Grey Heron | a hull with air inside, the captain's locked chest in the stern cabin, two Company divers in the hold | 2. The Grey Heron | The player fights the divers and opens the chest with their key. | the game names the wreck and the chest; the marker on the wreck |
-| Olvani | the jetty where the player wades out (a named addition) | 2. The Grey Heron | The player starts the dive. | its look; the marker on the wreck |
-| Naxan | a Company strongbox on the log landing, three Company sellswords, one carrying the key (the log landing a named addition) | 3. The Naxan Landing | The player takes the pay and Gallus's sailing order. | the game names the strongbox; the marker on the landing |
-| Fort Silvermoth | a stockade in the yard with Kesh-Ulee in it, its key on the sergeant, and Captain Hareel at the toll chain (the toll chain a named addition; the stockade a locked door in the yard) | 4. The Stockade | The player pays for Kesh-Ulee or breaks him out. | Hareel speaks first; the marker on the toll chain |
+| The Grey Heron | a hull with air inside, the captain's locked chest in the stern cabin, two Company divers in the hold | 2. First to the Grey Heron | The player fights the divers and opens the chest with their key. | the game names the wreck and the chest; the marker on the wreck |
+| Olvani | the jetty where the player wades out (a named addition) | 2. First to the Grey Heron | The player starts the dive. | its look; the marker on the wreck |
+| Naxan | a Company strongbox on the log landing, three Company sellswords, one carrying the key (the log landing a named addition) | 3. Payday at Naxan | The player takes the pay and Gallus's sailing order. | the game names the strongbox; the marker on the landing |
+| Fort Silvermoth | a stockade in the yard with Kesh-Ulee in it, its key on the sergeant, and Captain Hareel at the toll chain (the toll chain a named addition; the stockade a locked door in the yard) | 4. Kesh-Ulee Behind Bars | The player pays for Kesh-Ulee or breaks him out. | Hareel speaks first; the marker on the toll chain |
 | Fort Shellmoth | the *Leyawiin Pride* at anchor off the sea wall, with a small boat at her side, two sailors on watch, the crew in the hold and Gallus in the master's cabin with the strongbox (Skyrim's Red Wave) | 5. Boarding the Leyawiin Pride | The player boards her and takes the strongbox. | the ship's name on her deck door; the marker on the ship |
 | Olvani | the Brethren's boatman at the jetty (the ferry to Aphon Isle) | 6. Bramman's Watch | The player crosses to the Watch. | he speaks of the isle; the marker on the jetty |
 | Bramman's Watch | Bar-Neeus on the landing, One-Eye in the view-house, Selvo's counter | 6. Bramman's Watch | The player fights the bosun and takes One-Eye's job. | Bar-Neeus speaks first; the marker on the view-house |
-| Alten Corimont | the Khajiit fence in the beached ship's hold | 7. The Widow's Strongbox | The player sells the brandy. | the marker on the beached ship |
+| Alten Corimont | the Khajiit fence in the beached ship's hold | 7. A Letter Under the Cairn | The player sells the brandy. | the marker on the beached ship |
 | Arorha | the quay the player takes the boat from | 7 | The player crosses to Skeith Isle. | the journal; the marker on Marque Landing |
 | Marque Landing | Hasha-Jeen on the jetty, his boatman (the jetty is a named addition) | 7; 8; 9; 11 | The player takes Hasha-Jeen's jobs and is rowed out to the *Kestrel*. | Hasha-Jeen speaks first; the marker on the jetty |
-| Wreck of the Stormwidow | the strongbox in the stern cabin under mudcrabs, with the brass key in it, and four scavengers on the deck (the stern cabin by its own door; never the hold) | 7. The Widow's Strongbox | The player kills the scavengers on the deck and takes the key. | the marker on the stern deck; the key is a named thing |
-| The Grey Tooth | the goat-path and a cairn on the summit with a small iron box under it, holding the letter of marque (named additions; never the north-face cave) | 7. The Widow's Strongbox | The player opens the box with the brass key. | the marker on the summit; the letter is a named thing |
-| Hollow Tide Camp | Rajeel-Kosh by the cook fire, his lookouts | 8. The Hollow Tide Run; 11 | The player is let in and given the cargo. | the marker on the camp; the lookouts call out |
-| Marshgate Watch | a warden at the post's gate who speaks first, the sergeant and two more wardens (the post) | 8. The Hollow Tide Run | The player pays, fights or goes round by the sea. | the warden speaks first |
-| Ysan | the buyer on the jetty | 8. The Hollow Tide Run | The player hands over the cargo. | the marker on the jetty |
-| Marque Landing | the *Black Kestrel* at anchor off the north shore, with a small boat at her stern, eight privateers and Dravos in his cabin with the chest (Murkwood's ship interior, Black Marsh & Valenwood) | 9. The Black Kestrel | The player boards her and takes the purse. | the ship's name on her door; the marker on the cabin door |
-| Rainbreaker Keep | Ixil-Ma in the hall | 10. The Akaviri Chest | The player buys the way or goes without it. | Hasha-Jeen tells them; the marker on the hall |
-| Wreck of the Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. The Akaviri Chest | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
-| Wreck of the Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. The Brindle Gull | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
+| Wreck of the Stormwidow | the strongbox in the stern cabin under mudcrabs, with the brass key in it, and four scavengers on the deck (the stern cabin by its own door; never the hold) | 7. A Letter Under the Cairn | The player kills the scavengers on the deck and takes the key. | the marker on the stern deck; the key is a named thing |
+| The Grey Tooth | the goat-path and a cairn on the summit with a small iron box under it, holding the letter of marque (named additions; never the north-face cave) | 7. A Letter Under the Cairn | The player opens the box with the brass key. | the marker on the summit; the letter is a named thing |
+| Hollow Tide Camp | Rajeel-Kosh by the cook fire, his lookouts | 8. Moon Sugar to Ysan; 11 | The player is let in and given the cargo. | the marker on the camp; the lookouts call out |
+| Marshgate Watch | a warden at the post's gate who speaks first, the sergeant and two more wardens (the post) | 8. Moon Sugar to Ysan | The player pays, fights or goes round by the sea. | the warden speaks first |
+| Ysan | the buyer on the jetty | 8. Moon Sugar to Ysan | The player hands over the cargo. | the marker on the jetty |
+| Marque Landing | the *Black Kestrel* at anchor off the north shore, with a small boat at her stern, eight privateers and Dravos in his cabin with the chest (Murkwood's ship interior, Black Marsh & Valenwood) | 9. Revenge on the Black Kestrel | The player boards her and takes the purse. | the ship's name on her door; the marker on the cabin door |
+| Rainbreaker Keep | Ixil-Ma in the hall | 10. Where Two Divers Died | The player buys the way or goes without it. | Hasha-Jeen tells them; the marker on the hall |
+| Wreck of the Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. Where Two Divers Died | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
+| Wreck of the Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. Whose Prize Is the Brindle Gull? | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
 | Wrackmoth | the outlaws in the yard, the captain in the gatehouse, the flooded gate and the Legion forge (the forge a named addition) | 12. Wrackmoth | The player takes the fort for the bay crew. | the marker on the fort; the forge is in sight |
-| Old Goldseam | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. The Company's Gold | The player takes the Company's gold. | the marker on the mine |
+| Old Goldseam | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. Stealing from Old Goldseam | The player takes the Company's gold. | the marker on the mine |
 | Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with a strong room (one of the source city's larger halls, a door named for the Company) | 14. The Taking of Gideon | The player kills Opilia at her strong room. | its door shows the name; the marker on the house |
 | Gideon | the guard-captain at the gate, Gideon's guards and the Company's sellswords on Blackwood Way, One-Eye's crews at the quay | 14. The Taking of Gideon | The assault on the city. | the marker on the gate, then on the house |
 | Gideon | Brethren crews in the guards' places, Selvo's stall on the quay | the ending | The city is the Brethren's. | its look; the crews speak to the player as Captain |

@@ -28,8 +28,8 @@ The one doc to edit: `docs/research/magic/PROPOSAL.md` (rewrite whole); the lore
 |---|---|---|---|---|---|
 | main-plot.md:172-175 | MQ1 No Name on the Work Roll | tome of Sparks (a choice among 4 loot picks) | Dralin | Skyrim novice tome | the opening's only spell |
 | main-plot.md:180-182 | side: What the Herald Sent | scrolls of firebolt, fast healing; Ring of Minor Health | Vosh-Leera's parcel | Skyrim scrolls/ring | first heal and bolt |
-| main-plot.md:198-199 | MQ2 The Dry Tree | the tree's blessing: breathe under water (Argonian: resist poison) | Weeltul, tree-minder of Jal-Veesa | Hist blessing record (db/place_give.jsonl:467) | the next dive; poison |
-| main-plot.md:211-213 | MQ3 The First Dream | cup of sap; drinking it = black screen, vision as words | Vosh-Leera | Skyrim potion bottle, our name | shows Teel-Fen Weir |
+| main-plot.md:198-199 | MQ2 Sithis' Beard | the tree's blessing: breathe under water (Argonian: resist poison) | Weeltul, tree-minder of Jal-Veesa | Hist blessing record (db/place_give.jsonl:467) | the next dive; poison |
+| main-plot.md:211-213 | MQ3 A Cup of Sap | cup of sap; drinking it = black screen, vision as words | Vosh-Leera | Skyrim potion bottle, our name | shows Teel-Fen Weir |
 | main-plot.md:227-231 | MQ3 | 3 potions Cure Poison (comfort branch) or Adept Alchemy training + sold fungus (truth branch) | Heem-Jasa | Skyrim potions | the choice is "real in play" |
 | main-plot.md:338-339 | MQ9 | bottles of paralysis poison (grey paste) | Unbound's packs | Skyrim poison, our name | clue |
 | main-plot.md:426-427 | MQ13 | Waterbreathing by blessing, spell, potion (steward sells) or enchantment | Meer-Tasi, Bell Station | Skyrim | the dive to Teku-Sul |

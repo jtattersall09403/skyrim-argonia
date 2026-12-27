@@ -54,7 +54,7 @@ one view of each room.
 
 ## MN02's walk (added by the MN02 lane)
 
-The agent's walk of MN02 "The Dry Tree" (quest-build section 7; [agent-walks](../design/agent-walks.md), "A quest's
+The agent's walk of MN02 "Sithis' Beard" (quest-build section 7; [agent-walks](../design/agent-walks.md), "A quest's
 walk"). Built in `ArgoniaQuests.esp` (`plugin.sh quests`); the quest is `ARG_MN02`, started when MN01 reaches stage 90,
 so it follows MN01's walk on the same save. Before it, the proving-ground stations pg01, pg03, pg05, pg11 and pg13 are
 green (`python3 -m tools.questform proven`). Highwater is `outpost-m11-m63`; Jal-Veesa is `jal-veesa`.

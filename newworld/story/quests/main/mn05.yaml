@@ -1,7 +1,7 @@
-# MN05 The Handler: the quest record's YAML view (a record whose places are not in the story database yet).
+# MN05 Among Secret Warriors: the quest record's YAML view (a record whose places are not in the story database yet).
 id: quest.main.mn05
 code: MN05
-title: The Handler
+title: Among Secret Warriors
 line: quest.line.main
 group: main
 tier: 0

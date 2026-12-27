@@ -1491,7 +1491,7 @@
     {
      "asked_by": [
       "Shadowscales, the joining",
-      "Shadowscales 1, The Drowned Man's Writ"
+      "Shadowscales 1, A Drowned Man's Writ"
      ],
      "needs": "A dead man's bones and a satchel under the plank landing. Golven Rethan and two crewmen at the end of the quay by night, with his boat beside it and a bank to shoot from. A stack of logs roped above the landing. The raft-master's family who will not touch the bones. Slaughterfish in the channel."
     }
@@ -1987,13 +1987,13 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Topal Bay Company 11, The Scroll Store"
+      "Topal Bay Company 11, Scrolls Behind a Locked Door"
      ],
      "needs": "Smugglers who work for the Brethren in the lower hall, and their captain with the strongroom's key. The strongroom is a locked side room of the lower hall, large enough for the store of scrolls. The drain does not lead into it."
     },
     {
      "asked_by": [
-      "Eelskins 7, The Locked Strongroom"
+      "Eelskins 7, Robbing the Brethren"
      ],
      "needs": "The same strongroom with an Expert lock, for the Brethren's coin and goods. A watch of four and the captain. Aroxhu families on the upper floor, who are left alone. Mud-crocodiles in the ditch."
     }
@@ -2804,7 +2804,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Shadowscales 6, The Burnt Fort"
+      "The Shadowscales 6, Oil and Lamplight"
      ],
      "needs": "families whose young men were taken by the bandit leader of Fort Blackdoor"
     }
@@ -3371,7 +3371,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Lampbearers 4, The Walled Cellar"
+      "The Lampbearers 4, What the Family Walled Up"
      ],
      "needs": "the brick cellar with its boards prised loose and the old watchman dead at its door; two risen Breton dead inside and the dust ring of the strongbox on the floor; the great house with the steward's chest (an Apprentice lock), which has the strongbox and an axe in it; the family, a tenant and the steward to question; a marker on each"
     }
@@ -3876,7 +3876,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Lampbearers 3, The Missing Guar"
+      "The Lampbearers 3, One Guar Short"
      ],
      "needs": "a neighbour who quarrels with Guar Ring over the boundary and lost a guar of his own the same night; the player meets him at Guar Ring's gate"
     }
@@ -4066,7 +4066,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Lampbearers 3, The Missing Guar"
+      "The Lampbearers 3, One Guar Short"
      ],
      "needs": "the locked stockade and its gate, whose key the hired hand carries; the barn with the stranger, his guard dog and his sick kinswoman behind it; the hired hand's bedroll in the farmhouse with a guar halter in it; the farmer to question; the neighbour from Singing Farm at the gate; a marker on the farm"
     }
@@ -4953,7 +4953,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Shadowscales 6, The Burnt Fort"
+      "The Shadowscales 6, Oil and Lamplight"
      ],
      "needs": "the bandit leader in the burnt shell under a hanging lamp, with spilt oil at his feet, before the strongroom's iron door; a lookout post at the road end; ground for a shot from cover; his chest with the list of the men he sold; a marker on the shell"
     }
@@ -5777,13 +5777,13 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Shadowscales 4, The Hatchling Seller"
+      "The Shadowscales 4, Under a Cracked Roof"
      ],
      "needs": "the lower hall in the outer turn, with the headman's table under a cracked roof, a rockfall trap above it and its pull-chain on the wall; a cage with two hatchlings (an Apprentice lock); smugglers at the hall's mouth and on its stair; the headman's sale-notes; a marker on the lower hall"
     },
     {
      "asked_by": [
-      "The Lampbearers 11, The Clean Kills"
+      "The Lampbearers 11, With One Cut"
      ],
      "needs": "a fallen stretch of roof in the outer hall, where one of the three dead men was found"
     }

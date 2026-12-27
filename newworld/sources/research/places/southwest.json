@@ -1150,7 +1150,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Lampbearers 7, The Ferryman"
+      "Lampbearers 7, Missing from the Ferry"
      ],
      "needs": "One of the five houses as the kinsman's, with an Adept lock on its porch door and his boat-hook inside. Crocodiles lie in the channel in front of it. The ferry families' full money-box is in the cook-house."
     }
@@ -1315,7 +1315,7 @@
     },
     {
      "asked_by": [
-      "Lampbearers 7, The Ferryman"
+      "Lampbearers 7, Missing from the Ferry"
      ],
      "needs": "Reeds beside the landing, deep enough for a body and a purse, and a space further in for a hidden boat. The dead man of the quest is another ferryman of the family, who has not come home."
     }
@@ -1645,7 +1645,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Thieves 4, The Lampbearer's Man"
+      "Thieves 4, Matius's Sketch"
      ],
      "needs": "A lodger's bed in the longhouse, beside it a strongbox with an Apprentice lock. The bandits' boats are moored under the houses, on the player's way from the landing."
     }
@@ -2121,7 +2121,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Thieves 6, The Marked Sack"
+      "Thieves 6, Pearls in the Rice"
      ],
      "needs": "A raft moored at the plank landing with a marked rice sack and a pearl box on its load. There is standing room for two guards between the shore and the raft, one of them with the raft's key. Reeds on the far bank have a clear sight of it."
     }
@@ -2295,7 +2295,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Thieves 2, The Rice Shed"
+      "Thieves 2, Somebody Always Awake"
      ],
      "needs": "The shed inside the closed fist, and in it a strongbox with a Novice lock. Its key is on the eldest son, who sleeps in the farmhouse. One of the family is on watch on the channel bank at night and walks to the landing and back."
     }
@@ -2605,7 +2605,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Shadowscales 7, The Watch Captain"
+      "Shadowscales 7, Silencing the Horn"
      ],
      "needs": "Two whole decks with tents, the captain in the larger one, and a horn on a peg between him and his men, which a player can take. There are gaps between the pairs who walk the decks. The ribs of the next hull are cover for a shot."
     }
@@ -2930,7 +2930,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Lampbearers 11, The Clean Kills"
+      "Lampbearers 11, With One Cut"
      ],
      "needs": "The small west xanmeer has its way in through the great hall, past the serpents. It has a man's body in it and room beside him for a hatchling's practice blade, a brass chain link and a bundle of notes."
     }
@@ -3115,7 +3115,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Shadowscales 9, The Caged Hatchlings"
+      "Shadowscales 9, Free the Hatchlings"
      ],
      "needs": "A hut on the tree-minder's platform whose door has an Expert lock, and standing room outside it for four hired men. The key is on their leader. Crocodiles lie in the yard below. The hatchlings are behind the door and are never seen."
     },
@@ -3620,7 +3620,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Lampbearers 9, The Road Watcher"
+      "Lampbearers 9, Blood on a Toll Token"
      ],
      "needs": "Dry upper floors in the tower with room for the outlaws, the toll-man and his paid men, and the splinter of wall above them, from which a player can shoot down."
     }
@@ -4439,7 +4439,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Lampbearers 6, The Lost Cart"
+      "The Lampbearers 6, Dice and Wreck Brass"
      ],
      "needs": "The dead carter's partner. The smith who vouches for him. The salvager who wanted the brass. An inn and a carters' yard to ask in"
     }
@@ -4789,13 +4789,13 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Bramman's Brethren 3, The Naxan Landing"
+      "Bramman's Brethren 3, Payday at Naxan"
      ],
      "needs": "A log landing outside with timber stacks to shoot from. The Company's strongbox on it. Room for three sellswords by night, one with the key"
     },
     {
      "asked_by": [
-      "The Lampbearers 8, The Burnt Cut"
+      "The Lampbearers 8, Down the Vent Shaft"
      ],
      "needs": "The dead man's kin. The first man's house with his scorched boots in it. The third man"
     },
@@ -5334,7 +5334,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Topal Bay Company 6, Iron of the Ninth Shaft"
+      "Topal Bay Company 6, Smugglers in Ninth Shaft"
      ],
      "needs": "Smugglers and their quartermaster in the upper levels, who can be fought or bought and left in peace. Iron veins there. Their store in the flooded side gallery"
     }
@@ -5520,7 +5520,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Lampbearers 8, The Burnt Cut"
+      "The Lampbearers 8, Down the Vent Shaft"
      ],
      "needs": "A ramp down to the vent shaft. The risen overseer beside it. A body at the shaft's foot. A lamp at its top. A dropped knife on the ramp. Grave goods at the shaft. Heat that would scorch a boot"
     }
@@ -6040,7 +6040,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "The Lampbearers 6, The Lost Cart"
+      "The Lampbearers 6, Dice and Wreck Brass"
      ],
      "needs": "The foreman, who can be talked round. A logger who dices. A haul track. A place among the red gums at the camp's edge for the stolen cart and the salvager's two cousins"
     },

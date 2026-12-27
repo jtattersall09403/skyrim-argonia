@@ -65,11 +65,11 @@ Shadowscales' branch), Archon (the Shadowscales) and Blackrose (the Eelskins' ou
 
 | Line | Joining | Its door shuts when |
 |---|---|---|
-| The Lampbearers | Marcella signs the player on in the Lamp-Hall | the player takes the Eelskins' hall key (the Eelskins' 4, The Lampbearer's Man) or the brass (the Shadowscales' 4, The Hatchling Seller) |
-| The Eelskins | a visitor after the first theft | the player takes the rank of Flame (the Lampbearers' 4, The Walled Cellar) or the brass |
+| The Lampbearers | Marcella signs the player on in the Lamp-Hall | the player takes the Eelskins' hall key (the Eelskins' 4, Matius's Sketch) or the brass (the Shadowscales' 4, Under a Cracked Roof) |
+| The Eelskins | a visitor after the first theft | the player takes the rank of Flame (the Lampbearers' 4, What the Family Walled Up) or the brass |
 | The Shadowscales | the satchel and writ at Xi-Inou | the player takes the rank of Flame or the Eelskins' hall key |
-| The Sisei-Xul | a healing potion for Arorha's tree-minder | the player finishes House Cardruhn's 4, The Pulled Stakes |
-| House Cardruhn | any conjuration cast before Ervyn in Thorn | the player finishes the Sisei-Xul's 3, The Walled Gallery |
+| The Sisei-Xul | a healing potion for Arorha's tree-minder | the player finishes House Cardruhn's 4, Pulling Up the Dead |
+| House Cardruhn | any conjuration cast before Ervyn in Thorn | the player finishes the Sisei-Xul's 3, Bringing Out the Dead |
 | Bramman's Brethren | the brawl at Olvani | the player joins the Topal Bay Company |
 | The Topal Bay Company | Nuxal-Tei signs the player on in Gideon | the player joins Bramman's Brethren |
 | The Chainbreakers | Jeen-Wei's roll at Smoking Byre | the player sells that roll to House Ulvarys' factor |

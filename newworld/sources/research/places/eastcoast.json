@@ -3647,7 +3647,7 @@
     },
     {
      "asked_by": [
-      "House Cardruhn 4, The Pulled Stakes",
+      "House Cardruhn 4, Pulling Up the Dead",
       "Sisei-Xul 5, Drag-Marks to Joxhi"
      ],
      "needs": "The round hall inside the door as a store for grave-stakes, with a stair to watch and room for three men. Diggers who tell of strangers with bundles."
@@ -4166,7 +4166,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Shadowscales 5, The Spell-Fire"
+      "Shadowscales 5, Fire on the Headland"
      ],
      "needs": "The household of the captive fisherman and the family of the two children who were shot. People who speak of the light on the headland."
     }
@@ -4738,13 +4738,13 @@
     },
     {
      "asked_by": [
-      "Merchants 10, The Septim Warship"
+      "Merchants 10, Down to the Resolute Crest"
      ],
      "needs": "The pilot-elder in a house of her own, who knows where the Resolute Crest lies and sells potions of Waterbreathing."
     },
     {
      "asked_by": [
-      "Pirates 10, The Akaviri Chest"
+      "Pirates 10, Where Two Divers Died"
      ],
      "needs": "The home of the diver Ixil-Ma."
     }
@@ -5958,7 +5958,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Sisei-Xul 9, The Humming Door"
+      "Sisei-Xul 9, Ald Sethan by Night"
      ],
      "needs": "The eldest on the rafts, who pays 300 gold to have the door under Ald Sethan opened quietly."
     }
@@ -6419,7 +6419,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "House Cardruhn 4, The Pulled Stakes"
+      "House Cardruhn 4, Pulling Up the Dead"
      ],
      "needs": "Three staked graves of the station's own dead on the trap-line path, which runs north from the lodges through reeds. Two hunters near it. Bog blights that rise from the graves."
     },
@@ -6970,7 +6970,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Sisei-Xul 9, The Humming Door"
+      "Sisei-Xul 9, Ald Sethan by Night"
      ],
      "needs": "An outer door on the landward side. Ghosts in the halls of the bank tower. The sealed door, which hums at night. Behind it the bound ghost, the stakes and the store's hireling, whose key has a spider on its bow. A landing with crocodiles."
     }
@@ -7154,7 +7154,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Shadowscales 5, The Spell-Fire"
+      "Shadowscales 5, Fire on the Headland"
      ],
      "needs": "The smugglers' boss on the top row. The Khiar fisherman in a cell there with an Adept lock. The dead in the halls between. The smugglers' cache in the sea cave, reached by swimming. A stair shaft with a clear shot up to the top row."
     }

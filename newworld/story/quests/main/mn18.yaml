@@ -1,7 +1,7 @@
-# MN18 The Guardian: the quest record's YAML view (new world; its places are not in the story database yet).
+# MN18 Heads in the Black Water: the quest record's YAML view (new world; its places are not in the story database yet).
 id: quest.main.mn18
 code: MN18
-title: The Guardian
+title: Heads in the Black Water
 line: quest.line.main
 group: main
 tier: 0

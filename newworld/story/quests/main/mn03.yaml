@@ -1,7 +1,7 @@
-# MN03 The First Dream: the quest record's YAML view (a record whose places are not in the story database yet).
+# MN03 A Cup of Sap: the quest record's YAML view (a record whose places are not in the story database yet).
 id: quest.main.mn03
 code: MN03
-title: The First Dream
+title: A Cup of Sap
 line: quest.line.main
 group: main
 tier: 0

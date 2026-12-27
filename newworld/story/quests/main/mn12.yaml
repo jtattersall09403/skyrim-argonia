@@ -1,8 +1,8 @@
-# MN12 The Cellar Door: the quest record's YAML view (a new-world record kept as YAML until its places are in the
+# MN12 Something in the Cellar: the quest record's YAML view (a new-world record kept as YAML until its places are in the
 # story database; quest-record.md, "A record whose places are not in the story database yet").
 id: quest.main.mn12
 code: MN12
-title: The Cellar Door
+title: Something in the Cellar
 line: quest.line.main
 group: main
 tier: 0

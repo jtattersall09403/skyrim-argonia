@@ -86,7 +86,7 @@ key fits the deck hatch." The journal marks the hulk, and quest 1 begins. Blackr
 Lilmoth and Truowa reach it.
 
 **What shuts the door.** The Eelskins' door shuts when the player takes the rank of Flame at the end of the
-Lampbearers' 4, The Walled Cellar, or takes the brass at the end of the Shadowscales' 4, The Hatchling Seller. *The Eelskins* then fails,
+Lampbearers' 4, What the Family Walled Up, or takes the brass at the end of the Shadowscales' 4, Under a Cracked Roof. *The Eelskins* then fails,
 and the first theft no longer brings a visitor. In this line, the Lampbearers' and the Shadowscales' doors shut at
 the end of quest 4, when the player is given the key to the hall. Corso warns them first. A player who is a
 Lampbearer or a Shadowscale of the lowest rank is put out of it, and neither will take them again.
@@ -118,7 +118,7 @@ share. Each job pays less for every person killed, and the journal says so.
 
 ### Act I: the outpost
 
-**1. The Hulk at the Boardwalk** (Blackrose, the lake-island city where three rivers meet). The key opens the deck
+**1. A Key to the Hulk** (Blackrose, the lake-island city where three rivers meet). The key opens the deck
 hatch of the hulk moored at the boardwalks (the design has boardwalk districts ending in landings; the hulk with the
 outpost below its hatch is added, and Skyrim's enchanting table is set in the outpost). Below,
 Corso Delling runs the outpost: a fence, a bed and an Eelskin or two. He sets the first test. The canoe-men's
@@ -128,7 +128,7 @@ toll-taker's purse at the landing of the island core." The marker leads to the l
 new character with a lockpick can do it. *Leads on:* Corso pays 75 gold, makes the player a Slick and sends them to
 The Open Hands, which the journal marks, a short walk east along the channel.
 
-**2. The Rice Shed** (the Open Hands, a rice farm on the channel east of Blackrose). The family keeps the season's
+**2. Somebody Always Awake** (the Open Hands, a rice farm on the channel east of Blackrose). The family keeps the season's
 rice money in a strongbox in the rice shed (the family grows rice in the bowls of forty giant stone hands, and the shed is inside the one hand that is closed). Marsh beasts come up the channel bank at night, so one of
 the family is always awake on watch (the record's dangers). The journal says the player may sneak in or take the
 key, and the marker leads to the shed. The player waits for the watcher to walk to the landing and slips into the
@@ -145,7 +145,7 @@ instead pick his sea-chest in the longhouse at night (an Apprentice lock), or di
 past the sea-drake that hunts off the shore (the record's sea-drakes). *Leads on:* Corso has heard a Lampbearer
 asking about the hulk. The journal marks Ka-Asei.
 
-**4. The Lampbearer's Man** (Blackrose; Ka-Asei, a village of boats raised into drowned trees a day from Blackrose). A man called Bolus Matius
+**4. Matius's Sketch** (Blackrose; Ka-Asei, a village of boats raised into drowned trees a day from Blackrose). A man called Bolus Matius
 lodges in Ka-Asei's longhouse and has been asking canoe-men about the hulk. Corso wants the sketch of it from his
 strongbox (an Apprentice lock). Bandits moor their boats under the houses at night (the design has the longhouse
 platform at half the height of the houses, with the boats moored below), so
@@ -173,7 +173,7 @@ behind it are added). Without the slime the eels attack. At the far end is the h
 stranger, let a member pass. Its watchers take the player to Swims-Without-Ripples. *Leads on:* she sets the player
 to work. Her first job is at the delta ferry.
 
-**6. The Marked Sack** (Delta Ferry, the crossing east of Blackrose). A Lilmoth council merchant ships pearls across
+**6. Pearls in the Rice** (Delta Ferry, the crossing east of Blackrose). A Lilmoth council merchant ships pearls across
 the delta, hidden in a marked rice sack (a tall stilt house stands on each bank round a clay stair-shaft, with a plank landing below the south one; the lamp post and the rice sacks are added). The sack lies overnight on the raft moored at the
 landing, with the pearl box tied on top of the load, and the merchant's two guards stand on the plank landing between
 the shore and the raft. The journal says: "Take the pearl box from the merchant's raft." The marker leads to the
@@ -182,11 +182,10 @@ raft across the water. Crocodilians lie in the channel (the record's dangers), s
 player can also lift the raft's key from a guard (Pickpocket, an Adept pocket), or walk in and fight. *Leads on:*
 Swims has a bigger cellar for them.
 
-**7. The Locked Strongroom** (Fort Swiftmoth, an old Legion keep inland from Archon). Smugglers of Bramman's Brethren,
+**7. Robbing the Brethren** (Fort Swiftmoth, an old Legion keep inland from Archon). Smugglers of Bramman's Brethren,
 the pirates, cache their goods in the keep's locked strongroom off the lower hall, with a watch of four and their
 captain (the design has a keep whose open top is roofed with sails, where travellers sleep, with the
-smugglers' stores in the lower hall; the strongroom behind a locked door is added). The Topal Bay Company's 11, The
-Scroll Store, raids the same strongroom for the scrolls in it. Each of the two quests switches on its own watch and
+smugglers' stores in the lower hall; the strongroom behind a locked door is added). The Topal Bay Company's 11, Scrolls Behind a Locked Door, raids the same strongroom for the scrolls in it. Each of the two quests switches on its own watch and
 its own store when it starts, so they can be played in either order. Aroxhu
 families rest in the dry upper floor and are to be left alone. The journal says: "Empty the strongroom off the lower
 hall." The captain carries the strongroom key, and the player can lift it (Pickpocket, an Expert pocket), pick the
@@ -194,7 +193,7 @@ strongroom (an Expert lock), or fight the watch to reach it. Mud-crocodiles lie 
 on:* Swims says the player is ready for a heist of their own. Truowa's council wants the Archwardens' toll taken
 from Fort Gysilla.
 
-**8. The Toll Chest** (Fort Gysilla, an Archwarden toll fort on a lake island; Truowa, the lake harbour). The first
+**8. Tolls of Fort Gysilla** (Fort Gysilla, an Archwarden toll fort on a lake island; Truowa, the lake harbour). The first
 heist. A Truowa council merchant, who will not pay Gysilla's toll, pays the Eelskins to take it (the record's quarrel
 between the council and the fort). The tolls lie in an iron chest in the garrison's barracks (the design has a round
 curtain wall on an islet round a keep). The player chooses the way in. They can
@@ -202,15 +201,15 @@ swim to the islet by night and climb the curtain wall (FreeClimb, or a scroll). 
 garrison's supply boat, which takes a bribe of 200 gold to its boatman at Truowa's quay or an Expert Speech check
 (75). The screen fades, and the player stands on the fort's landing. Or they can force the gate, and the journal
 warns that a fight sets a bounty with Fort Gysilla's garrison. The same garrison buys and sells Owings at its crossing, and some of
-those it holds go on to House Ulvarys (the Chainbreakers' 9, The Island Keep). The chest's key is on the toll-master,
+those it holds go on to House Ulvarys (the Chainbreakers' 9, Archein Coin). The chest's key is on the toll-master,
 and the lock is Expert. Two guards stand in the barracks and the rest are at the landing and the toll chain, so a
-quiet player can reach it. A player who freed Naxi-Ru in the Chainbreakers' 9, The Island Keep, has learnt from Naxi-Ru the
+quiet player can reach it. A player who freed Naxi-Ru in the Chainbreakers' 9, Archein Coin, has learnt from Naxi-Ru the
 hour the guards on the curtain wall change. *Leads on:* the merchant pays 800 gold at Truowa. Swims makes the player a Ripper and calls
 them to the hall. She is ready to speak of the great heist.
 
 ### Act III: the great heist
 
-**9. The Council's Strongroom** (Lilmoth; Helstrom, the interior capital). Swims tells the player what the great
+**9. Looking Over the Council House** (Lilmoth; Helstrom, the interior capital). Swims tells the player what the great
 heist is and why the gold is owed (section 2). She sends them to look the council house over. The Xeech-Leel govern
 in the open, so the council house's hall stands open to anyone by day (`argonia-4e201-state.md` §1). The journal
 says: "Go to Helstrom and look over the council house" (checked: Helstrom's own source, Black Marsh & Valenwood's Helstrom, has only a one-room Argonian house and a ship among its interiors, so the council house is a building to be added to Helstrom from Dragonthorn Manor of King of the Murkmire's Lilmoth, whose hall with silver plate and writing desks, stair to an upper room and partition doors serve as the hall, the treasurer's room and the doors, with Dragonthorn Manor Barracks as the wardens' quarters and the strongroom added as one locked iron door and a room of Imperial pieces). The marker leads to the house; Lilmoth's lighter-men sail to
@@ -341,17 +340,17 @@ enchantment made for this line (no Chameleon spell exists).
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
 | Blackrose | a hulk moored at the boardwalks with a locked deck hatch, and in it Corso, a fence, a bed and an arcane enchanter | joining; 1 to 4 | The player joins and proves themselves. | Sees-Nothing names it in his talk; a marker; the hatch is named |
-| Blackrose | the canoe-men's toll-taker with a purse at the landing of the island core; his toll-box in a shelter (a Novice lock) | 1. The Hulk at the Boardwalk | The first theft for the guild. | Corso tells them; a marker on the landing |
-| the Open Hands | a strongbox with a Novice lock in the rice shed, its key on the eldest son in the farmhouse, and one watcher on the channel bank | 2. The Rice Shed | The player takes the rice money. | Corso tells them; a marker on the shed |
+| Blackrose | the canoe-men's toll-taker with a purse at the landing of the island core; his toll-box in a shelter (a Novice lock) | 1. A Key to the Hulk | The first theft for the guild. | Corso tells them; a marker on the landing |
+| the Open Hands | a strongbox with a Novice lock in the rice shed, its key on the eldest son in the farmhouse, and one watcher on the channel bank | 2. Somebody Always Awake | The player takes the rice money. | Corso tells them; a marker on the shed |
 | Natai | the salvager with a gold pearl in his pocket, his sea-chest in the longhouse (an Apprentice lock) | 3. Light Fingers | The player lifts the pearl. | a marker on the longhouse; the pearl is a named thing |
-| Ka-Asei | Bolus Matius's lodging in the longhouse with his strongbox (an Apprentice lock), and bandits' boats under the houses | 4. The Lampbearer's Man | The player takes the sketch and is tested. | Corso tells them; Matius speaks first; a marker on the longhouse |
+| Ka-Asei | Bolus Matius's lodging in the longhouse with his strongbox (an Apprentice lock), and bandits' boats under the houses | 4. Matius's Sketch | The player takes the sketch and is tested. | Corso tells them; Matius speaks first; a marker on the longhouse |
 | Toppled Tower | the sea-cave's deep pool under the shed's hatch, with ripper eels, the smugglers and their cache-master | 5. Eel-Slime | The player gets the slime. | a marker on the shed; the slime is a named thing |
 | Lilmoth | the hatch on Pusbottom's walkways, the cistern behind it with ripper eels, and the Eelskins' hall in the sewer hideout with Swims-Without-Ripples, a fence, a bed, an enchanter and trainers (the place's record holds the cellars and the hatch; their smugglers become the Eelskins, hostile to strangers and not to members) | 5 to 12 | The guild's hall. | the hatch is named; Swims speaks first on arrival |
-| Delta Ferry | the raft at the landing with a marked rice sack and its pearl box, two guards on the plank landing, reeds on the far bank | 6. The Marked Sack | The player lifts the box. | Swims tells them; a marker on the landing |
-| Fort Swiftmoth | the locked strongroom off the lower hall, with the smugglers' cache, its key on their captain, and Aroxhu families in the upper floor (in the place's record) | 7. The Locked Strongroom | The player empties the cache. | a marker on the keep |
-| Fort Gysilla | the iron toll chest in the barracks (an Expert lock), its key on the toll-master, the curtain wall, the landing, two guards in the barracks | 8. The Toll Chest | The first heist. | the merchant tells them; a marker on the fort |
-| Truowa | the council merchant who hires the Eelskins; the supply boat's boatman at the quay | 8. The Toll Chest | The job is given and paid. | a marker |
-| Helstrom | the Xeech-Leel's council house (a building Helstrom does not have): a hall open by day, the treasurer's room upstairs, a front door, a back door to the river landing (an Expert lock), a gallery door reached up the stilts, a strongroom behind an iron door (a Master lock) with the gold, the seal ring and the silver, six wardens at night, and the cook (to be added to Helstrom: its source has only a one-room house and a ship, so the building is made from Dragonthorn Manor of King of the Murkmire's Lilmoth with its barracks for the wardens, and the strongroom is added as one locked iron door and a room of Imperial pieces) | 9. The Council's Strongroom; 10. Two of Four; 12. The Great Heist | The player looks it over and robs the strongroom. | its door shows "The Council House of the Xeech-Leel"; a marker; the journal records each way in |
+| Delta Ferry | the raft at the landing with a marked rice sack and its pearl box, two guards on the plank landing, reeds on the far bank | 6. Pearls in the Rice | The player lifts the box. | Swims tells them; a marker on the landing |
+| Fort Swiftmoth | the locked strongroom off the lower hall, with the smugglers' cache, its key on their captain, and Aroxhu families in the upper floor (in the place's record) | 7. Robbing the Brethren | The player empties the cache. | a marker on the keep |
+| Fort Gysilla | the iron toll chest in the barracks (an Expert lock), its key on the toll-master, the curtain wall, the landing, two guards in the barracks | 8. Tolls of Fort Gysilla | The first heist. | the merchant tells them; a marker on the fort |
+| Truowa | the council merchant who hires the Eelskins; the supply boat's boatman at the quay | 8. Tolls of Fort Gysilla | The job is given and paid. | a marker |
+| Helstrom | the Xeech-Leel's council house (a building Helstrom does not have): a hall open by day, the treasurer's room upstairs, a front door, a back door to the river landing (an Expert lock), a gallery door reached up the stilts, a strongroom behind an iron door (a Master lock) with the gold, the seal ring and the silver, six wardens at night, and the cook (to be added to Helstrom: its source has only a one-room house and a ship, so the building is made from Dragonthorn Manor of King of the Murkmire's Lilmoth with its barracks for the wardens, and the strongroom is added as one locked iron door and a room of Imperial pieces) | 9. Looking Over the Council House; 10. Two of Four; 12. The Great Heist | The player looks it over and robs the strongroom. | its door shows "The Council House of the Xeech-Leel"; a marker; the journal records each way in |
 | Helstrom | the treasurer in the market by day; a raft-master at the city landing (the market square and the root landing are additions that the place's record lists) | 10. Two of Four | The player lifts the key and hires the raft. | a marker on the market and the landing |
 | Lilmoth | the moneylender's manor with his strongbox (an Expert lock) and the cook's note of debt; the moneylender at the stilt-hall tavern | 10. Two of Four | The player clears the cook's debt. | a marker on the manor |
 | Rormasu-Tzel | the bull crocodile with the golden ring, in its nest chamber (in the place's record) | 10. Two of Four | The player takes the ring. | a marker; the ring is a named thing |

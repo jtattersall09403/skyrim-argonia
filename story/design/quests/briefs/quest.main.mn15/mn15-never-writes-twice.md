@@ -1,4 +1,4 @@
-# Dialogue brief: Never-Writes-Twice (MN15 The Singing Door)
+# Dialogue brief: Never-Writes-Twice (MN15 Hymn for Dead Knights)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

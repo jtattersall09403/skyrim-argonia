@@ -1,7 +1,7 @@
-# MN09 The Knights' Tomb: the quest record's YAML view (new world; places not yet in the story database).
+# MN09 Eurydike's Restless Knights: the quest record's YAML view (new world; places not yet in the story database).
 id: quest.main.mn09
 code: MN09
-title: The Knights' Tomb
+title: Eurydike's Restless Knights
 line: quest.line.main
 group: main
 tier: 0

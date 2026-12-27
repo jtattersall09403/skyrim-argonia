@@ -1,4 +1,4 @@
-# Dialogue brief: Sul-Xeeth (MN18 The Guardian)
+# Dialogue brief: Sul-Xeeth (MN18 Heads in the Black Water)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

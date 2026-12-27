@@ -1,4 +1,4 @@
-# Dialogue brief: Reeh-Tus (MN08 The Drowned Street)
+# Dialogue brief: Reeh-Tus (MN08 Bringing Home a Grave-Stake)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

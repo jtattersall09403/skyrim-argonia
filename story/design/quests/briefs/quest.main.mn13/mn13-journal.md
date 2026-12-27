@@ -1,4 +1,4 @@
-# Journal brief: MN13 The Kings' Gate
+# Journal brief: MN13 Three Empty Sockets
 
 Write each entry in the style guide's journal register (story/design/text/style-guide.md § journal):
 first person; past tense for what just happened; one "I'm to" for the one step now owed, never a later

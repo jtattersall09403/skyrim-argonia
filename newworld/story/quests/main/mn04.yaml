@@ -1,7 +1,7 @@
-# MN04 The Sap Camp: the quest record's YAML view (a record whose places are not in the story database yet).
+# MN04 Where the Jars Go: the quest record's YAML view (a record whose places are not in the story database yet).
 id: quest.main.mn04
 code: MN04
-title: The Sap Camp
+title: Where the Jars Go
 line: quest.line.main
 group: main
 tier: 0

@@ -970,7 +970,7 @@
     {
      "asked_by": [
       "Pirates 1, A Drink and a Brawl",
-      "Pirates 2, The Grey Heron"
+      "Pirates 2, First to the Grey Heron"
      ],
      "needs": "The ale-house as an interior with Ma'jirra at a table, Gallus Ostorius at the next and a second Company sailor at the bar; the jetty, from which the player wades out to the Grey Heron."
     },
@@ -1167,13 +1167,13 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Merchants 3, The Captain's Chain"
+      "Merchants 3, Buying Back the Road"
      ],
      "needs": "Captain Hareel Tullan at the chain across the road, with room for wagons to stop on both sides of it. He can be persuaded, paid or fought in a bout."
     },
     {
      "asked_by": [
-      "Pirates 4, The Stockade"
+      "Pirates 4, Kesh-Ulee Behind Bars"
      ],
      "needs": "A stockade in the yard with a locked door and Kesh-Ulee behind bars, where he can be spoken to; the key on the sergeant; Captain Hareel Tullan at the chain; a gate that can be closed to the player."
     },
@@ -2631,7 +2631,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Shadowscales 8, The Signal Tower"
+      "Shadowscales 8, Before Dark at the Canebrake Tower"
      ],
      "needs": "A square Imperial tower on the road north of Gideon. Its leader at the door at dusk. A portcullis over that door with a lever on the stair. Archers on the top. The granary roof as the bandits' yard, in shot from the cane. Carters in shackles behind an Expert lock or the leader's key."
     }
@@ -4276,7 +4276,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Merchants 1, The Ruction Ring"
+      "Merchants 1, One Bout in the Ruction Ring"
      ],
      "needs": "A clump of mangrove roots within sight of the house with a cache in it, a crate of the Company's wine and standing room for two Brethren sailors, reached on foot or by wading."
     }
@@ -6468,7 +6468,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Lampbearers 13, The Witness in the Dead Village"
+      "Lampbearers 13, Finding Drips-From-Eaves"
      ],
      "needs": "The headman's hall, with the smugglers' captain and room for Drips-From-Eaves in it, reached by the slanting walkways; room on the walkways outside for three Shadowscales; water under them deep enough to swim away. The player can pay the captain, fight the smugglers or sneak past them."
     }

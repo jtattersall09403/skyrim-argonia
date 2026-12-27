@@ -1,4 +1,4 @@
-# Dialogue brief: Never-Writes-Twice (MN11 The Grey Tooth)
+# Dialogue brief: Never-Writes-Twice (MN11 A Map to the Grey Tooth)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

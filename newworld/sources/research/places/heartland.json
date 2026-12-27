@@ -1042,7 +1042,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Chainbreakers 10, The Lantern on the Lake"
+      "Chainbreakers 10, Five in the Hold"
      ],
      "needs": "House Ulvarys' barge moored below the kiln, with five held workers in a hold behind an Expert lock; its master on the landing, who speaks first by day; the ferryman, who tells of it"
     },
@@ -1684,13 +1684,13 @@
    "quest_needs": [
     {
      "asked_by": [
-      "Chainbreakers 9, The Island Keep"
+      "Chainbreakers 9, Archein Coin"
      ],
      "needs": "the captain, who speaks first at the gate; the vault with its barred lock-room, an Adept lock and three runaways; a stretch of the curtain wall that is not walked; the guard book on the barracks table; a landing"
     },
     {
      "asked_by": [
-      "Eelskins 8, The Toll Chest"
+      "Eelskins 8, Tolls of Fort Gysilla"
      ],
      "needs": "the iron toll chest in the barracks with an Expert lock, its key on the toll-master and two guards by it; the landing with the chain across it; the supply boat"
     },
@@ -4613,7 +4613,7 @@
    "quest_needs": [
     {
      "asked_by": [
-      "House Cardruhn 9, The Urn",
+      "House Cardruhn 9, Theft from the Tree-Minders",
       "Sisei-Xul 8, The Empty Niche"
      ],
      "needs": "the seer's den under her platform, with a chest that has an Expert lock and can hold the urn, and its key on the seer. A landing at the foot of the arch with the house's boat and its boatman. A spot at the landing for Neeja, apart from the band. Hired Naga who attack strangers and let a member of the house pass."
@@ -4811,8 +4811,8 @@
    "quest_needs": [
     {
      "asked_by": [
-      "House Cardruhn 11, The Night at Ixu-Maan",
-      "Sisei-Xul 11, The Egg Pools"
+      "House Cardruhn 11, Raid on Ixu-Maan",
+      "Sisei-Xul 11, Blood in the Nest-Pit"
      ],
      "needs": "the camp that the hired Naga raiders and their scout-leader come from. The one-eyed leader stays at the mound."
     }

@@ -265,6 +265,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `pytest tools/tests/test_quest_places.py tooling/tests/test_quest_check.py`.
 - After main has moved, `tooling/check_my_quests.sh --owed` says which quests must be read back again (their own compiled
   form moved), and `tooling/check_my_quests.sh <quest id> ...` reads back those alone.
+- A quest's title is in its record and in its line's page alike, and a line's titles are not all built one way:
+  `python3 -m tools.questform.titles` (the lane check runs it when either changes).
 - Every price a quest asks (a line that needs the player to hold some gold) is within the gold the quests before it
   and its own earlier stages give, which is also what its walk's start state hands the player (**start states**):
   `python3 -m tools.questform.startstate --check`.

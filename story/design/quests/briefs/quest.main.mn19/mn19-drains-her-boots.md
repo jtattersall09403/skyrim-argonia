@@ -1,4 +1,4 @@
-# Dialogue brief: Drains-Her-Boots (MN19 The Eye)
+# Dialogue brief: Drains-Her-Boots (MN19 The Eye of Argonia)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

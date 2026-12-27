@@ -1,4 +1,4 @@
-# Dialogue brief: Sul-Xeeth (MN17 At the Kings' Gate)
+# Dialogue brief: Sul-Xeeth (MN17 Cuts-the-Old-Knot)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

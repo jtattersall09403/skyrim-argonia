@@ -126,7 +126,7 @@ The Company's ranks come with the line, each with a fixed reward:
 
 ### Act I: the bay trade
 
-**1. The Ruction Ring** (Gideon, the Company's seat; Ropewalk, a Naka-Desh rope-makers' house on the water road
+**1. One Bout in the Ruction Ring** (Gideon, the Company's seat; Ropewalk, a Naka-Desh rope-makers' house on the water road
 west of Gideon). Company cargo has gone missing off Gideon's quay and turned up for sale under the city. Nuxal-Tei
 sends the player into the Ruction Ring, the fighting pit that Gideon's lowlifes dug under the city
 (`gideon.md:45`), to find out who brings the stolen cargo there to sell (checked: Gideon's main source, Riften from
@@ -156,7 +156,7 @@ smith. *Leads on:* the smith pays 100 gold for the iron, and the player keeps th
 Silvermoth's toll chain stops the Company's carts to Soulrest. The journal marks the fort, a short walk east on the
 coast road.
 
-**3. The Captain's Chain** (Fort Silvermoth, an Archwarden toll fort on the coast road). Captain Hareel Tullan has
+**3. Buying Back the Road** (Fort Silvermoth, an Archwarden toll fort on the coast road). Captain Hareel Tullan has
 closed the road to Company carts (the design has five tall reed towers on the brick stumps of a Legion fort, a yard with a
 stockade door, and a toll chain across the road). The Brethren have paid him, and one of their
 bosuns, Kesh-Ulee, sits in his stockade with the purse in his belt. The player meets the choice so:
@@ -169,7 +169,7 @@ bosuns, Kesh-Ulee, sits in his stockade with the purse in his belt. The player m
    - *Outbid the pirates*: 300 gold of the player's own. Hareel takes it and lifts the chain.
    - *Fight him for it*: "I challenge you, by the fort's custom." The fort's custom lets a refused traveller
      challenge the captain. Hareel trains Block and fights with a shield. He yields when beaten and lifts the chain.
-     A player who freed Saveri Vandrel in the Chainbreakers' 4, The Dunmer's Field, has heard from him that Hareel
+     A player who freed Saveri Vandrel in the Chainbreakers' 4, Bound by the Same Roll, has heard from him that Hareel
      lowers his shield after each blow.
 3. A failed persuasion leaves the other two lines open; a player without the gold may come back with it.
 
@@ -205,7 +205,7 @@ marks it, a walk east from Soulrest.
 
 ### Act II: iron and smugglers
 
-**6. Iron of the Ninth Shaft** (Ninth Shaft, a numbered Imperial mine on Cape Percar; Soulrest, the old capital and
+**6. Smugglers in Ninth Shaft** (Ninth Shaft, a numbered Imperial mine on Cape Percar; Soulrest, the old capital and
 port). The Company's smith teaches the player the recipe for the Company's boarding sword: two iron ingots and a
 strip of leather. Smugglers store their goods in the lower galleries of Ninth Shaft and watch from the upper levels
 under their quartermaster (the design has a three-legged headframe over a shaft with a stair down round the inside of it, and a side gallery set
@@ -224,8 +224,8 @@ Hollow Tide Camp on Skeith Isle carry the Brethren's goods, and the Company has 
 player there. Arorha's boatmen make the crossing for anyone's fare; the Company has paid this one to land the player quietly. The journal marks Arorha's
 quay (the boats from Soulrest to Lilmoth, Archon and Arorha) and the camp.
 
-**7. The Hollow Tide** (Hollow Tide Camp, the smugglers' beach camp on Skeith Isle). The Company's boatman at Arorha
-(the village of the Sisei-Xul's 1, The Burnt Kilns) lands the player on the island's south-west beach. Eight
+**7. Terms at Hollow Tide** (Hollow Tide Camp, the smugglers' beach camp on Skeith Isle). The Company's boatman at Arorha
+(the village of the Sisei-Xul's 1, Three Burnt Potters) lands the player on the island's south-west beach. Eight
 lookouts and boat crew live in the camp, and snares string the coves (the design has boats slung upside down between
 boulders with canvas walls; the snares and the bluff cave with the cache, a small interior of Skyrim's
 cave pieces, are added). The player fights through the lean-tos, or stands on the
@@ -263,7 +263,7 @@ upper gallery, smelts it at Soulrest's harbour smelter, and makes four signets a
 player. The Septim warship off Skeith Isle carries an Akaviri chest that the Company claims. The journal marks the
 wreck and Seafalls (the boats to Archon, then to Seafalls; the wreck by the boat from Arorha to Skeith Isle).
 
-**10. The Septim Warship** (Seafalls, a pilots' village on the coast north of Archon; Wreck of the Resolute Crest, a
+**10. Down to the Resolute Crest** (Seafalls, a pilots' village on the coast north of Archon; Wreck of the Resolute Crest, a
 Septim man-of-war sunk in deep water off Skeith Isle). Seafalls' pilot-elder knows where the *Resolute Crest* lies
 and sells potions of Waterbreathing (her house is a ship's stern in one of the two stacks beside the fall).
 Two of Skeith's divers have died in her. She tells the player the wreck lies off Skeith Isle's east shore. The
@@ -277,10 +277,10 @@ gold and lets the player keep the blade. She tells the player the Brethren store
 the lower hall of Fort Swiftmoth, and she will not send her people against crews who carry them. The journal marks
 the fort, inland from Archon.
 
-**11. The Scroll Store** (Fort Swiftmoth, an old Imperial keep inland from Archon, roofed with travellers' sails). Smugglers who work for the
+**11. Scrolls Behind a Locked Door** (Fort Swiftmoth, an old Imperial keep inland from Archon, roofed with travellers' sails). Smugglers who work for the
 Brethren camp in the lower hall with a captain who carries the strongroom's key (the design has a keep
 whose open top is roofed with sails, where travellers sleep, with the smugglers' stores in the lower hall; a
-side room of the lower hall is the strongroom, given a locked door). The Eelskins' 7, The Locked Strongroom, robs
+side room of the lower hall is the strongroom, given a locked door). The Eelskins' 7, Robbing the Brethren, robs
 the same strongroom of the Brethren's coin and goods. Each of the two quests switches on its own watch and its own
 store when it starts, so they can be played in either order. Mud-crocodiles, a Black Marsh & Valenwood creature, lie
 in the ditch round the rise, which is a named addition. Aroxhu families shelter in the dry upper floor, which is the
@@ -316,7 +316,7 @@ tells him his captain is lost, and he yields. He lives, and works the post after
 One-Eye fights to the death. *Leads on:* her sea chest has the key to the Brethren's store in Kelp-Mouth Cave, and
 the store's crew are still there under Selvo. The journal marks the cave. It lies on the far shore of the isle.
 
-**14. The Store at Kelp-Mouth** (Kelp-Mouth Cave, the Brethren's store on Aphon Isle). Selvo Arenim and four of the
+**14. Clearing Kelp-Mouth** (Kelp-Mouth Cave, the Brethren's store on Aphon Isle). Selvo Arenim and four of the
 store's crew camp in the dry outer chamber (the design has a dry rock chamber behind the kelp curtain with an inner
 pool beyond it, the water deep enough to swim). The player fights them in the outer chamber, or fights them one at a
 time in the narrow cave mouth with a shield. Selvo carries a second key to the store chest. The store chest stands
@@ -329,12 +329,12 @@ learns what Gaius Cassena did. The player chooses what to do with the letter (se
 The shared events are fixed in the pirates' page, section 6. This line's side of them:
 
 - Quest 2, *Iron from the Heron*, is the Brethren's quest 2 seen from the Company's side.
-- Quest 3, *The Captain's Chain*, meets Captain Hareel and Kesh-Ulee as the Brethren's quest 4 does.
+- Quest 3, *Buying Back the Road*, meets Captain Hareel and Kesh-Ulee as the Brethren's quest 4 does.
 - Quest 5, *Guarding the Leyawiin Pride*, is the night of the Brethren's quest 5, on the same ship at anchor.
-- Quest 7, *The Hollow Tide*, kills the crew of the camp that the Brethren's quest 8 wins as an ally.
+- Quest 7, *Terms at Hollow Tide*, kills the crew of the camp that the Brethren's quest 8 wins as an ally.
 - Quest 8, *A Post at Wrackmoth*, takes the fort that the Brethren's quest 12 takes for the bay crew.
 - Quest 9, *Gold of Old Goldseam*, opens the mine that the Brethren's quest 13 raids.
-- Quest 10, *The Septim Warship*, takes the chest that the Brethren's quest 10 takes.
+- Quest 10, *Down to the Resolute Crest*, takes the chest that the Brethren's quest 10 takes.
 - Quest 14 finds One-Eye's copy of the letter whose original the Brethren's quest 7 finds under the Grey Tooth.
 - Quests 13 and 14 are the end of the Brethren. The Brethren's quest 14 is the end of the Company.
 
@@ -398,27 +398,27 @@ player. Hollow Tide Camp is hostile unless Rajeel-Kosh was turned. The Brethren'
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
 | Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with Nuxal-Tei, Opilia and a strong room (one of the source city's larger halls, a door named for the Company) | joining; 1; reports through the line | The player signs on and takes jobs. | its door shows the name; the marker on the house |
-| Gideon | the Ruction Ring, a pit under the city with Drusus Faleria and a novice pit fighter (a named addition, a pit set in one of the Ratway's halls, with the fixer placed in it) | 1. The Ruction Ring | The player wins a bout or buys Drusus's word. | Drusus speaks; the marker on the Ring |
+| Gideon | the Ruction Ring, a pit under the city with Drusus Faleria and a novice pit fighter (a named addition, a pit set in one of the Ratway's halls, with the fixer placed in it) | 1. One Bout in the Ruction Ring | The player wins a bout or buys Drusus's word. | Drusus speaks; the marker on the Ring |
 | Gideon | the town smith by the arena, who teaches the recipes | 2; 6; 9; 12 | The player learns each recipe. | the marker on the smithy |
-| Ropewalk | two Brethren hands at a cache in the mangrove roots, with a crate of Company wine (a placed crate in the mangrove roots) | 1. The Ruction Ring | The player fights them and takes the crate. | the marker on the roots; the crate is a named thing |
+| Ropewalk | two Brethren hands at a cache in the mangrove roots, with a crate of Company wine (a placed crate in the mangrove roots) | 1. One Bout in the Ruction Ring | The player fights them and takes the crate. | the marker on the roots; the crate is a named thing |
 | The Grey Heron | a hull with air inside, iron ingots in the hold and two Brethren salvors | 2. Iron from the Heron | The player fights the salvors and raises the iron. | the game names the wreck; the marker on the wreck |
-| Fort Silvermoth | Captain Hareel at the toll chain, the stockade with Kesh-Ulee (the toll chain a named addition; the stockade a locked door in the yard) | 3. The Captain's Chain | The player gets the chain lifted. | Hareel speaks first; the marker on the chain |
+| Fort Silvermoth | Captain Hareel at the toll chain, the stockade with Kesh-Ulee (the toll chain a named addition; the stockade a locked door in the yard) | 3. Buying Back the Road | The player gets the chain lifted. | Hareel speaks first; the marker on the chain |
 | Acra-Tiin | a wreckers' lamp on the dunes and the wreckers' cache (the cache a placed container; the lamp a placed lantern) | 4. Wreckers' Lights | The player kills the wreckers and takes the cache. | the marker on the dunes |
 | Fort Shellmoth | the Company's boatman on the quay, the *Leyawiin Pride* at anchor off the sea wall with a small boat at her side, boarders on the deck and in the hold, and Gallus in his cabin (Skyrim's Red Wave) | 5. Guarding the Leyawiin Pride | The player kills the boarders. | the ship's name on her deck door; the marker on the ship |
-| Ninth Shaft | smugglers and their quartermaster in the upper levels, iron veins, the store in the lower galleries | 6. Iron of the Ninth Shaft | The player fights or buys off the smugglers and mines iron. | the marker on the mine |
+| Ninth Shaft | smugglers and their quartermaster in the upper levels, iron veins, the store in the lower galleries | 6. Smugglers in Ninth Shaft | The player fights or buys off the smugglers and mines iron. | the marker on the mine |
 | Soulrest | the harbour smelter and the Imperial-quarter forge | 6; 9; 12 | The player smelts and forges. | their look; the marker on each |
-| Arorha | the Company's boatman at the quay | 7. The Hollow Tide | He lands the player on Skeith Isle. | he speaks of the isle; the marker on the quay |
-| Hollow Tide Camp | the lookouts, the snares, Rajeel-Kosh at the bluff cave and his cache | 7. The Hollow Tide | The player fights the smugglers and kills or turns Rajeel-Kosh. | the marker on the bluff cave |
+| Arorha | the Company's boatman at the quay | 7. Terms at Hollow Tide | He lands the player on Skeith Isle. | he speaks of the isle; the marker on the quay |
+| Hollow Tide Camp | the lookouts, the snares, Rajeel-Kosh at the bluff cave and his cache | 7. Terms at Hollow Tide | The player fights the smugglers and kills or turns Rajeel-Kosh. | the marker on the bluff cave |
 | Wrackmoth | outlaws in the yard, the captain in the gatehouse, the Legion forge (the toll chain a named addition; the stockade a locked door in the yard), and a Company trader once taken | 8. A Post at Wrackmoth; 9; 12 | The player takes the fort and uses its forge. | the marker on the fort; the forge is in sight |
 | Old Goldseam | outlaws at the mouth, the chief in the hut at the shaft head, the flooded lower shafts, the gold veins | 9. Gold of Old Goldseam | The player fights the outlaws and mines gold. | the marker on the mine |
-| Seafalls | the pilot-elder, who sells potions of Waterbreathing (the pilot-elder placed in the village) | 10. The Septim Warship | The player learns where the wreck lies. | she speaks of the wreck; the marker on her house |
-| Wreck of the Resolute Crest | a hull with air inside, the drowned marines and captain, the Akaviri chest (the added interior) | 10. The Septim Warship | The player takes the chest. | the game names the wreck and the chest; the marker on the wreck |
-| Fort Swiftmoth | smugglers in the lower hall, their captain with the strongroom key, the strongroom with the scrolls (a side room of the lowest hall, given a locked door) | 11. The Scroll Store | The player takes the scrolls. | the marker on the lower hall |
+| Seafalls | the pilot-elder, who sells potions of Waterbreathing (the pilot-elder placed in the village) | 10. Down to the Resolute Crest | The player learns where the wreck lies. | she speaks of the wreck; the marker on her house |
+| Wreck of the Resolute Crest | a hull with air inside, the drowned marines and captain, the Akaviri chest (the added interior) | 10. Down to the Resolute Crest | The player takes the chest. | the game names the wreck and the chest; the marker on the wreck |
+| Fort Swiftmoth | smugglers in the lower hall, their captain with the strongroom key, the strongroom with the scrolls (a side room of the lowest hall, given a locked door) | 11. Scrolls Behind a Locked Door | The player takes the scrolls. | the marker on the lower hall |
 | Blackdrift | scavengers at the portal, the iron vein near it, the sealed gallery with the overseers' gold | 12. Armour for the Landing | The player mines iron and may take the gold. | the marker on the mine |
 | Olvani | the Company's boatman at the jetty | 13. The Landing | He carries the player to Aphon Isle. | the marker on the jetty |
 | Aphon Signal Tower | four Brethren lookouts in the base and on the top | 13. The Landing | The player kills the lookouts. | the marker on the tower |
 | Bramman's Watch | the Brethren's crews on the landing and the stair, One-Eye in the view-house with her sea chest, Bar-Neeus at the tower on the water, the Company's sellswords and Gallus's crew on the landing | 13. The Landing | The player takes the Watch. | the marker on the landing, then on the view-house |
-| Kelp-Mouth Cave | Selvo and the store crew in the dry chamber, the store chest in the flooded chamber with the letter's copy | 14. The Store at Kelp-Mouth | The player takes the store and finds the letter. | the marker on the cave; the letter is a named thing |
+| Kelp-Mouth Cave | Selvo and the store crew in the dry chamber, the store chest in the flooded chamber with the letter's copy | 14. Clearing Kelp-Mouth | The player takes the store and finds the letter. | the marker on the cave; the letter is a named thing |
 | Bramman's Watch | the view-house's bed, the Nine shrine, the captain's sea chest | the ending | The Watch becomes the player's stronghold. | the journal; the view-house door bears the player's name |
 | Bramman's Watch | the post's three stages of buildings and people at the landing | after the ending | The post grows as the player brings timber, iron and signets. | their look; the post's people speak of the Company |
 

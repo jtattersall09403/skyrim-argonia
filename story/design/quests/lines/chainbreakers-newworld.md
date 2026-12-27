@@ -267,7 +267,7 @@ faction's first ranks. The last is one of two, and the player is told before the
 
 ### Act I: the first breaks
 
-**1. The Salt Shed** (Thorn, the grassland border city; Coldbrine Mine, a salt working of Thorn's field-owners). In
+**1. Locked In at Coldbrine** (Thorn, the grassland border city; Coldbrine Mine, a salt working of Thorn's field-owners). In
 Thorn, Llaros Seloth tells the player what House Ulvarys is and why he left them, in his version. His first job is
 close by, 377 m by road from Thorn's quay. At Coldbrine Mine six diggers work under Owings House Ulvarys bought. The
 overseer locks them in the bunk shed each night and carries the key (the headframe, a long pan-house and the bunk shed,
@@ -283,7 +283,7 @@ intimidate. *Reward:* 100 gold, five lockpicks and the crab's boss chest. *Leads
 earned a meeting with the band's leader. He gives them the Well-Room's key, marks it under Stormhold, and gives the
 way: the border road west, or the boats round by Archon and Helstrom.
 
-**2. The Catchers Below** (Stormhold, the northern gate city). Mere-Halu meets the player in the Well-Room and tells
+**2. Hunted Among the Crystals** (Stormhold, the northern gate city). Mere-Halu meets the player in the Well-Room and tells
 them what the band is (the design has the white arches of Silyanorn behind the fall, with tunnels going down from
 its upper compound to the Well-Room). Two lamps hang over her table, and she will tell the player
 whose they were. Her first job is in the tunnels. A runaway, Mim-Teeus, hides in the crystal galleries, and two of
@@ -310,7 +310,7 @@ any combat skill, Block, Sneak, Lockpicking, Speech to intimidate. *Reward:* 150
 at Crooked Causeway, who has a Dunmer family of the valley under an Owing. Mere-Halu reads it and marks the farm, 273 m
 from Stormhold's quay.
 
-**4. The Dunmer's Field** (Crooked Causeway, a netch farm south-west of Fort Willowmoth). The Vandrels, Dunmer and Argonian by marriage, are tenants of the city's farm-holders, and House Ulvarys bought their Owing as well. In the saltrice country
+**4. Bound by the Same Roll** (Crooked Causeway, a netch farm south-west of Fort Willowmoth). The Vandrels, Dunmer and Argonian by marriage, are tenants of the city's farm-holders, and House Ulvarys bought their Owing as well. In the saltrice country
 Dunmer and Argonian labourers are bound under the same roll (`topics/labour-and-bondage.md:132`). House Ulvarys'
 overseer, Fenas Ulvarys, the matriarch's nephew, lodges at the farm with two catchers. He works the family's son,
 Saveri, in the fields by day and locks him in the barn by night (the record's stone barn; its door is set to an Apprentice lock). Fenas speaks first and is amused. He says a Dunmer house will not be told
@@ -322,7 +322,7 @@ gold. *Leads on:* Saveri's mother says House Ulvarys pays a ferry-woman on the r
 band needs a chain of houses before they do. Her first link is that ferry. She marks Ranor Landing, 854 m on foot
 from Stormhold's quay.
 
-**5. The Ferryman's Price** (Ranor Landing, a ferry stage on the road toward Helstrom). The ferry-woman, Gulu-Tasa, is to be the next link. Runaways who reach her have been vanishing. Two catchers lodge in her roadhouse and wait for
+**5. A Crossing Paid in Runaways** (Ranor Landing, a ferry stage on the road toward Helstrom). The ferry-woman, Gulu-Tasa, is to be the next link. Runaways who reach her have been vanishing. Two catchers lodge in her roadhouse and wait for
 the next (the roadhouse is the inn in the shell of a dead silt strider; the chest in the back room is added from Skyrim). Gulu-Tasa speaks first. A Speech check of 35 frightens her into the truth. House Ulvarys bought her own family's Owing, and she pays it in runaways. If it fails, she says nothing and the catchers come out to see who is asking, and
 fight. A quiet player searches the roadhouse room while the catchers sleep (the journal says "search the roadhouse")
 and finds, in the chest there (Apprentice lock), the roll that binds the ferry family and the catchers' orders. Either
@@ -341,7 +341,7 @@ east, then 511 m by road from the boat stop at Tsonac.
 
 ### Act II: the chain of houses
 
-**6. The Toll Chain** (Thornway Watch, an iron cage over a beast pit on the Tsonac track). The four wardens of the post
+**6. Betting Against the Jaguar** (Thornway Watch, an iron cage over a beast pit on the Tsonac track). The four wardens of the post
 and their sergeant take bets on the fights in the pit. When a carter loses and cannot pay they set an Owing on him. They sell those
 Owings to House Ulvarys for silver (`topics/labour-and-bondage.md:134`). The carter Romi-Tei blocks the chain with his
 cart, because the wardens have his son in a barred pen on the scaffold above the cage and mean to put him in the pit
@@ -390,8 +390,8 @@ told them. Llaros says it must have been the ferry. Mere-Halu has a second word.
 Gysilla catches runaways on the lake for House Ulvarys. The journal marks the fort, 358 m over the water from the
 boat stop at Truowa.
 
-**9. The Island Keep** (Fort Gysilla, an Archwarden toll fort on an island of Lake Ulaish). The garrison, of old
-Archein families, takes the toll on the lake (the Eelskins' 8, The Toll Chest, robs its store) and takes the
+**9. Archein Coin** (Fort Gysilla, an Archwarden toll fort on an island of Lake Ulaish). The garrison, of old
+Archein families, takes the toll on the lake (the Eelskins' 8, Tolls of Fort Gysilla, robs its store) and takes the
 Ulvarys' coin to lock up runaways caught on the lake until House Ulvarys' barge collects them. Three are in a lock-room
 of the fort's vault cellar now (the design has a round curtain wall round a keep; the lock-room is a barred chamber
 of the vault, its door set to an Adept lock). The way in is across the water. The Archein captain speaks first at
@@ -404,7 +404,7 @@ intimidate. *Reward:* the rank of Breaker, and 300 gold. *Leads on:* the captain
 table, says that the barge moors off Marzai each night on its way to Julo. Mere-Halu marks Marzai, by the boat from
 Truowa to Alten Corimont, then 555 m over the water.
 
-**10. The Lantern on the Lake** (Marzai, a clay-mound village on the lake's north-east shore). The ferryman at Marzai
+**10. Five in the Hold** (Marzai, a clay-mound village on the lake's north-east shore). The ferryman at Marzai
 has seen a lantern on the lake at night where no boat should be (the record's hook). It is House Ulvarys' barge, moored
 off the shore below the kilns, with five held workers in its hold (the design has no barge, so one is added, moored
 and still, with its hold furnished). The barge carries a crew of four and a Dunmer master. The master stands on the
@@ -420,7 +420,7 @@ The journal marks it.
 
 ### Act III: the great roll
 
-**11. The Counting-House** (Thorn). House Ulvarys has its counting-house in a saltrice store by the quay (Thorn's own source,
+**11. At the Counting-House by Night** (Thorn). House Ulvarys has its counting-house in a saltrice store by the quay (Thorn's own source,
 Thorn of Black Marsh North, has only a ship interior, so the store is a raised timber hall of saltrice baskets,
 dressers and partition rooms, and one of its rooms is the
 factor's). A night break-in is the only way:
@@ -436,7 +436,7 @@ again. He says he was never House Ulvarys' assessor, only a clerk. Mere-Halu kee
 house in Thorn. She sends the player to break the catch-captain, by the boats round to Helstrom, then the rootworm to
 Jal-Veesa, 270 m south of the waystation.
 
-**12. The Catch-Captain** (Calvian Waystation, a ruined Imperial road station north of Jal-Veesa). Ah-Kesh has made
+**12. Cornering Ah-Kesh** (Calvian Waystation, a ruined Imperial road station north of Jal-Veesa). Ah-Kesh has made
 camp in the roofless ruin with hired scavengers (built from the Gideon city kits' Imperial ruin pieces: a low broken wall, a gate arch, a roofless stub tower and the plinth, with the scavengers' sleeping corners and the chest in the plinth's hollow; no roof or interior). He carries the key to the
 cellar at Julo. He and his men start calm, and he speaks first, by his fire. A hard Speech check (70) makes him give up
 the key and leave the province. If it fails, he and the scavengers fight, and he takes the key to his grave, where the
@@ -447,7 +447,7 @@ intimidate. *Reward:* the rank of Keyholder, and the scavengers' chest. *Leads o
 great roll would free the names in it tonight. She means to do more. She sends the player to Speaks-at-the-Falls in
 Stormhold, and the journal marks her hall.
 
-**13. The Vicecanon's Price** (Stormhold; Fort Willowmoth, an Archwarden fort east of the city). Speaks-at-the-Falls
+**13. A Cargo of Shackles** (Stormhold; Fort Willowmoth, an Archwarden fort east of the city). Speaks-at-the-Falls
 hears the player in her hall (the design has the Dunmer stone halls on the upper shelves of the ravine). She
 will not take a band of roll-thieves at their word. For a week she has had a Dunmer trader's flat barge held at Fort
 Willowmoth's jetty, on a cargo of slaves' shackles that its crew will not explain (the record's hook). She thinks the
@@ -464,7 +464,7 @@ Speaks-at-the-Falls has seen the irons. She gives her word: bring her the great 
 Thorn's Vicecanon beside her, since House Ulvarys is a Thorn family. The journal marks Julo, a boat from Stormhold to
 Helstrom and on to Julo.
 
-**14. The Great Roll** (Julo, House Ulvarys' saltrice estate at the river mouth into Lake Ulaish). The estate is the
+**14. Every Name on the Roll** (Julo, House Ulvarys' saltrice estate at the river mouth into Lake Ulaish). The estate is the
 hardest place of the line. A Naga band hunts the delta shallows (Curse of Cipactli's Naga), and crocodiles lie in the
 braid (Black Marsh & Valenwood's crocodile). House Ulvarys' fighters are posted at the farmhouses and the ferry. Aldyne
 Ulvarys is there, and so is Ah-Kesh if he lived through quest 12. The great roll is in the cellar under the
@@ -515,18 +515,18 @@ same appearance.
 
 | Who | Freed in | Where they then stand | What they give the player | In another line |
 |---|---|---|---|---|
-| Huzei | 1. The Salt Shed | the smith's yard by Thorn's west gate | iron and steel arms bought and sold at fair prices | in the Sisei-Xul's 6, Grave-Iron, a sack of Coldbrine salt for the spikes (Gam-Meesh also sells it) |
-| Mim-Teeus | 2. The Catchers Below | Stormhold's west quarter mounds | Sneak training to Expert at half price | in the main quest's 12, The Cellar Door, she has hidden in Fort Chalkmoth's yard as a runaway and tells the player that the trapdoor there comes up into the guardroom (the main quest's sneak way; nothing of the cellar) |
+| Huzei | 1. Locked In at Coldbrine | the smith's yard by Thorn's west gate | iron and steel arms bought and sold at fair prices | in the Sisei-Xul's 6, Grave-Iron, a sack of Coldbrine salt for the spikes (Gam-Meesh also sells it) |
+| Mim-Teeus | 2. Hunted Among the Crystals | Stormhold's west quarter mounds | Sneak training to Expert at half price | in the main quest's 12, Something in the Cellar, she has hidden in Fort Chalkmoth's yard as a runaway and tells the player that the trapdoor there comes up into the guardroom (the main quest's sneak way; nothing of the cellar) |
 | Beeko-Raj | 3. Behind the Old Wall | Tenmal's wayhouse | cut Stormhold Crystal at fair prices, and Block training to Adept at half price | in the main quest's 10, Down into Vicrium, that the crocodiles in the old lower adit's water feed at dusk and lie still by day |
-| Saveri Vandrel | 4. The Dunmer's Field | Crooked Causeway | Archery training to Expert at half price | in the Topal Bay Company's 3, The Captain's Chain, the word that Hareel lowers his shield after each blow |
-| Gulu-Tasa's family | 5. The Ferryman's Price, if the roll is burned | Ranor Landing | the ferry and the roadhouse at no charge | in the main quest's 5, The Handler, the word that the go-between's two hired men drink apart from him at night |
-| Romi-Tei's son | 6. The Toll Chain | Tsonac's quay, at his father's cart | stone, rope and travel goods at fair prices | in Bramman's Brethren's 8, The Hollow Tide Run, the hour the wardens of Marshgate Watch change |
-| Tsleeksa | 7. Out by Sea | Guxal, the hamlet in the drop of gum | Light Armor training to Expert at half price | in the Sisei-Xul's 2, The Painless Cup, three imp stools from Guxal's banks |
-| Tumma-Ra | 8. Hold the Watch | Inoja's market ground | general goods at fair prices, and Two-Handed training to Adept at half price | in the main quest's 13, The Kings' Gate, three potions of waterbreathing |
-| Naxi-Ru | 9. The Island Keep | Truowa's lake shore | One-Handed training to Expert at half price | in the Eelskins' 8, The Toll Chest, the hour the guards on Fort Gysilla's curtain wall change |
-| Weeta-Lan | 10. The Lantern on the Lake | Marzai's landing | Heavy Armor training to Expert at half price | in the Lampbearers' 2, The Cloth on the Quay, that the quay smuggler keeps his goods in his shed at the quay's end |
-| Ulasi | 13. The Vicecanon's Price | Stormhold, in a room above the bridge tavern | Lockpicking training to Master at half price, and potions at fair prices | in the Shadowscales' 3, The Supper at Horned Barn, a sleeping draught for the farm's dog |
-| Julo's held workers | 14. The Great Roll | Julo's paddies, farming for themselves | a free bed and food | none |
+| Saveri Vandrel | 4. Bound by the Same Roll | Crooked Causeway | Archery training to Expert at half price | in the Topal Bay Company's 3, Buying Back the Road, the word that Hareel lowers his shield after each blow |
+| Gulu-Tasa's family | 5. A Crossing Paid in Runaways, if the roll is burned | Ranor Landing | the ferry and the roadhouse at no charge | in the main quest's 5, Among Secret Warriors, the word that the go-between's two hired men drink apart from him at night |
+| Romi-Tei's son | 6. Betting Against the Jaguar | Tsonac's quay, at his father's cart | stone, rope and travel goods at fair prices | in Bramman's Brethren's 8, Moon Sugar to Ysan, the hour the wardens of Marshgate Watch change |
+| Tsleeksa | 7. Out by Sea | Guxal, the hamlet in the drop of gum | Light Armor training to Expert at half price | in the Sisei-Xul's 2, A Painless Cup, three imp stools from Guxal's banks |
+| Tumma-Ra | 8. Hold the Watch | Inoja's market ground | general goods at fair prices, and Two-Handed training to Adept at half price | in the main quest's 13, Three Empty Sockets, three potions of waterbreathing |
+| Naxi-Ru | 9. Archein Coin | Truowa's lake shore | One-Handed training to Expert at half price | in the Eelskins' 8, Tolls of Fort Gysilla, the hour the guards on Fort Gysilla's curtain wall change |
+| Weeta-Lan | 10. Five in the Hold | Marzai's landing | Heavy Armor training to Expert at half price | in the Lampbearers' 2, Lilmoth Cloth, that the quay smuggler keeps his goods in his shed at the quay's end |
+| Ulasi | 13. A Cargo of Shackles | Stormhold, in a room above the bridge tavern | Lockpicking training to Master at half price, and potions at fair prices | in the Shadowscales' 3, A Supper at Horned Barn, a sleeping draught for the farm's dog |
+| Julo's held workers | 14. Every Name on the Roll | Julo's paddies, farming for themselves | a free bed and food | none |
 
 ## 10. The endings
 
@@ -583,25 +583,25 @@ player chooses, the journal says what each gives and costs.
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
 | Smoking Byre | Jeen-Wei herding guar; the farmhouse with a Novice lock and an added chest by the householder's bed holding his roll | Who Breaks Chains | The player takes the roll and gives it to him. | Jeen-Wei speaks first; a marker on the farmhouse |
-| Stormhold | the Well-Room, an Ayleid chamber in the Silyanorn tunnels (the record's addition), with a Master-locked door, a bed, a chest, two lamps and a brazier | 2. The Catchers Below; 15. The Hearing | The band's seat, where Mere-Halu gives the jobs. | its door shows its name; a marker |
-| Stormhold | the crystal galleries of the tunnels (Nchuand-Zel's interiors), with a side gallery round the main one | 2. The Catchers Below | The player turns the catchers away and Mim-Teeus slips out. | a marker on the galleries |
+| Stormhold | the Well-Room, an Ayleid chamber in the Silyanorn tunnels (the record's addition), with a Master-locked door, a bed, a chest, two lamps and a brazier | 2. Hunted Among the Crystals; 15. The Hearing | The band's seat, where Mere-Halu gives the jobs. | its door shows its name; a marker |
+| Stormhold | the crystal galleries of the tunnels (Nchuand-Zel's interiors), with a side gallery round the main one | 2. Hunted Among the Crystals | The player turns the catchers away and Mim-Teeus slips out. | a marker on the galleries |
 | Stormhold | House Ulvarys' factor at a stall in the Ayleid compound | Who Breaks Chains | He offers to buy a roll. | he speaks of rolls |
-| Stormhold | Speaks-at-the-Falls's hall | 13. The Vicecanon's Price; 15. The Hearing | She sets her price, and holds the hearing. | its door shows her office; a marker |
-| Thorn | Llaros Seloth's house by the market, with a bed, a chest and two lanterns | Who Breaks Chains; 1. The Salt Shed; 11. The Counting-House | The player's first safe house. | its door shows his name; a marker |
-| Thorn | a saltrice store by the quay as House Ulvarys' counting-house, its door with an Expert lock, two watchmen, a letter chest in the factor's room | 11. The Counting-House | The player breaks in by night and takes the letters. | the door shows the family's name; a marker on the room |
-| Coldbrine Mine | a bunk shed with a Novice lock (added hut), the overseer's hut and key, the old giant mudcrab's burrow by the walled gallery in the older shaft, with Huzei's father's bones and the boss chest | 1. The Salt Shed | The player frees the diggers and brings out the bones. | the overseer speaks first; markers on the shed and the shaft |
+| Stormhold | Speaks-at-the-Falls's hall | 13. A Cargo of Shackles; 15. The Hearing | She sets her price, and holds the hearing. | its door shows her office; a marker |
+| Thorn | Llaros Seloth's house by the market, with a bed, a chest and two lanterns | Who Breaks Chains; 1. Locked In at Coldbrine; 11. At the Counting-House by Night | The player's first safe house. | its door shows his name; a marker |
+| Thorn | a saltrice store by the quay as House Ulvarys' counting-house, its door with an Expert lock, two watchmen, a letter chest in the factor's room | 11. At the Counting-House by Night | The player breaks in by night and takes the letters. | the door shows the family's name; a marker on the room |
+| Coldbrine Mine | a bunk shed with a Novice lock (added hut), the overseer's hut and key, the old giant mudcrab's burrow by the walled gallery in the older shaft, with Huzei's father's bones and the boss chest | 1. Locked In at Coldbrine | The player frees the diggers and brings out the bones. | the overseer speaks first; markers on the shed and the shaft |
 | Tenmal Pits | a locked timber door in the old wall (added to the record's wall piece), its key in the pit-boss's hut chest (Apprentice lock), three delvers beyond it among the spiders | 3. Behind the Old Wall | The player opens the wall and brings the delvers out. | the pit-boss speaks first; markers on the hut and the galleries |
-| Crooked Causeway | Fenas Ulvarys and two catchers lodging at the farm, Saveri in the stone barn by night (Apprentice lock) | 4. The Dunmer's Field | The player drives Fenas off and frees Saveri. | Fenas speaks first; markers |
-| Ranor Landing | two catchers in the roadhouse, and a chest in its room (Apprentice lock) with the ferry family's roll | 5. The Ferryman's Price | The player learns who sells the runaways and decides what to do. | Gulu-Tasa speaks first; a marker on the roadhouse |
-| Thornway Watch | a cage of iron bars with an Adept lock on the post's scaffold platform (added), the carter's son inside, Romi-Tei's cart at the chain | 6. The Toll Chain | The player frees the son. | Romi-Tei tells them; markers |
+| Crooked Causeway | Fenas Ulvarys and two catchers lodging at the farm, Saveri in the stone barn by night (Apprentice lock) | 4. Bound by the Same Roll | The player drives Fenas off and frees Saveri. | Fenas speaks first; markers |
+| Ranor Landing | two catchers in the roadhouse, and a chest in its room (Apprentice lock) with the ferry family's roll | 5. A Crossing Paid in Runaways | The player learns who sells the runaways and decides what to do. | Gulu-Tasa speaks first; a marker on the roadhouse |
+| Thornway Watch | a cage of iron bars with an Adept lock on the post's scaffold platform (added), the carter's son inside, Romi-Tei's cart at the chain | 6. Betting Against the Jaguar | The player frees the son. | Romi-Tei tells them; markers |
 | Ysan | a mat and a chest under a loading shed's roof, two lanterns, the keeper | 7. Out by Sea | The keeper gives the signal. | a marker; the keeper tells them |
 | Bala Karag | catchers at the causeway's fire, four runaways in the upper halls, the signal brazier at the causeway's island end (added) | 7. Out by Sea | The player clears a way and lights the signal. | markers on the upper halls and the brazier |
 | Redclay Watch | Tumma-Ra by the scale-hide tent, the mound top above the road and the bar | 8. Hold the Watch | The player prepares and defends the watch for an hour. | the watch-leader tells them; markers |
-| Fort Gysilla | three runaways in a barred lock-room of the vault interior (Adept lock), a stretch of curtain wall nobody walks | 9. The Island Keep | The player frees them by talk, fight or night. | the captain speaks first; markers |
-| Marzai | House Ulvarys' barge (the opening's barge block) moored below the kilns, its hold with an Expert lock and five held workers, the master on the landing | 10. The Lantern on the Lake | The player frees the hold. | the ferryman tells them; markers |
-| Calvian Waystation | Ah-Kesh by a fire with hired scavengers, his strongbox in the plinth's hollow (Expert lock) with the cellar key | 12. The Catch-Captain | The player takes the key. | Ah-Kesh speaks first; a marker on the ruin |
-| Fort Willowmoth | the Dunmer trader's flat barge at the jetty (added), a cage on its deck (added, Master lock), Dres shackles and three held workers | 13. The Vicecanon's Price | The player opens the cage. | the barge master speaks first; markers |
-| Julo | House Ulvarys' hall with Aldyne, the cellar under it behind a Master-locked door holding the great roll, twelve held workers in the paddies | 14. The Great Roll | The player takes the great roll. | Aldyne speaks first; markers on the hall and the paddies |
+| Fort Gysilla | three runaways in a barred lock-room of the vault interior (Adept lock), a stretch of curtain wall nobody walks | 9. Archein Coin | The player frees them by talk, fight or night. | the captain speaks first; markers |
+| Marzai | House Ulvarys' barge (the opening's barge block) moored below the kilns, its hold with an Expert lock and five held workers, the master on the landing | 10. Five in the Hold | The player frees the hold. | the ferryman tells them; markers |
+| Calvian Waystation | Ah-Kesh by a fire with hired scavengers, his strongbox in the plinth's hollow (Expert lock) with the cellar key | 12. Cornering Ah-Kesh | The player takes the key. | Ah-Kesh speaks first; a marker on the ruin |
+| Fort Willowmoth | the Dunmer trader's flat barge at the jetty (added), a cage on its deck (added, Master lock), Dres shackles and three held workers | 13. A Cargo of Shackles | The player opens the cage. | the barge master speaks first; markers |
+| Julo | House Ulvarys' hall with Aldyne, the cellar under it behind a Master-locked door holding the great roll, twelve held workers in the paddies | 14. Every Name on the Roll | The player takes the great roll. | Aldyne speaks first; markers on the hall and the paddies |
 | Helstrom | the band's safe house, a room dug under the Market Cave's floor, reached by a hatch behind the market's stalls and a ladder down: one of the Argonian house interiors of Black Marsh & Valenwood's Helstrom (the drafted place already holds nine of that interior), with a bed, a chest, a keeper and two lanterns, all added | The safe-house chain (section 7): the player may sleep there from the rank of Breaker, quest 9 | The player rests and stores things there, and the keeper gives the band's word. | two lanterns by the hatch; the keeper answers the password |
 
 ### What it asks of the ceiling

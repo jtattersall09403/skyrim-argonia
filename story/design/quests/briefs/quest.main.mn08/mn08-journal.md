@@ -1,4 +1,4 @@
-# Journal brief: MN08 The Drowned Street
+# Journal brief: MN08 Bringing Home a Grave-Stake
 
 Write each entry in the style guide's journal register (story/design/text/style-guide.md § journal):
 first person; past tense for what just happened; one "I'm to" for the one step now owed, never a later

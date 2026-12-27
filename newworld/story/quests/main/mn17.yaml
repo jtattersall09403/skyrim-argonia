@@ -1,7 +1,7 @@
-# MN17 At the Kings' Gate: the quest record's YAML view (new world; its places are not in the story database yet).
+# MN17 Cuts-the-Old-Knot: the quest record's YAML view (new world; its places are not in the story database yet).
 id: quest.main.mn17
 code: MN17
-title: At the Kings' Gate
+title: Cuts-the-Old-Knot
 line: quest.line.main
 group: main
 tier: 0

@@ -103,17 +103,17 @@ living and want nothing of the dead.
 | Place | What the family has there | Chainbreakers' quest |
 |---|---|---|
 | Smoking Byre | a guar herder's Owing, sold on to the farm | Who Breaks Chains |
-| Coldbrine Mine | six diggers locked in the bunk shed, and an overseer | 1. The Salt Shed |
-| Stormhold | catchers hunting a runaway in the Silyanorn tunnels, and the family's factor | 2. The Catchers Below |
+| Coldbrine Mine | six diggers locked in the bunk shed, and an overseer | 1. Locked In at Coldbrine |
+| Stormhold | catchers hunting a runaway in the Silyanorn tunnels, and the family's factor | 2. Hunted Among the Crystals |
 | Tenmal Pits | three delvers behind the old wall, bought by the pit-boss | 3. Behind the Old Wall |
-| Crooked Causeway | Fenas Ulvarys, two catchers and the Vandrel family's Owing | 4. The Dunmer's Field |
-| Ranor Landing | the ferry family's Owing and two catchers | 5. The Ferryman's Price |
-| Thornway Watch | wardens who set Owings on carters and sell them to the family | 6. The Toll Chain |
+| Crooked Causeway | Fenas Ulvarys, two catchers and the Vandrel family's Owing | 4. Bound by the Same Roll |
+| Ranor Landing | the ferry family's Owing and two catchers | 5. A Crossing Paid in Runaways |
+| Thornway Watch | wardens who set Owings on carters and sell them to the family | 6. Betting Against the Jaguar |
 | Bala Karag | catchers waiting for runaways at the causeway | 7. Out by Sea |
 | Redclay Watch | the family's fighters, sent against a runaway | 8. Hold the Watch |
-| Fort Gysilla | a garrison paid to lock up runaways in the fort's vault cellar | 9. The Island Keep |
-| Marzai | the family's barge, with five held workers in its hold | 10. The Lantern on the Lake |
-| Thorn | the counting-house and the factor's letters | 11. The Counting-House |
-| Calvian Waystation | Ah-Kesh's camp | 12. The Catch-Captain |
-| Fort Willowmoth | a flat barge held at the jetty with Dres shackles and three held carters whose Owings the family's factor bought at the fort's crossing | 13. The Vicecanon's Price |
-| Julo | the estate, Aldyne and the great roll | 14. The Great Roll |
+| Fort Gysilla | a garrison paid to lock up runaways in the fort's vault cellar | 9. Archein Coin |
+| Marzai | the family's barge, with five held workers in its hold | 10. Five in the Hold |
+| Thorn | the counting-house and the factor's letters | 11. At the Counting-House by Night |
+| Calvian Waystation | Ah-Kesh's camp | 12. Cornering Ah-Kesh |
+| Fort Willowmoth | a flat barge held at the jetty with Dres shackles and three held carters whose Owings the family's factor bought at the fort's crossing | 13. A Cargo of Shackles |
+| Julo | the estate, Aldyne and the great roll | 14. Every Name on the Roll |

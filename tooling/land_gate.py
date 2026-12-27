@@ -1355,6 +1355,10 @@ def _main(argv=None) -> int:
     if ok and any(p.startswith("newworld/story/quests/") or p == "tools/places/stock/rules.py" for p in paths):
         ok = step("quest rewards are ordinary items", [_py(), "-m", "tools.places.stock.rules", "--quests"],
                   "python -m tools.places.stock.rules --quests names each reward (quest-write)")
+    if ok and any(p.startswith(("story/design/quests/lines/", "newworld/story/quests/main/")) or p == "tools/questform/titles.py"
+                  for p in paths):
+        ok = step("quest titles are not all built alike", [_py(), "-m", "tools.questform.titles"],
+                  "python -m tools.questform.titles names the line and its habit: retitle the quests (story-line, A title)")
     if ok and stands_changed(paths):   # every drafted place, about 7 s
         ok = step("goods on show at every trader's stand", [_py(), "-m", "tools.places.displays"],
                   "python -m tools.places.displays names each piece: take out what the trader does not sell, or lay "

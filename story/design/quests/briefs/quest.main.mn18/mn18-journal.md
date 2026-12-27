@@ -1,4 +1,4 @@
-# Journal brief: MN18 The Guardian
+# Journal brief: MN18 Heads in the Black Water
 
 Write each entry in the style guide's journal register (story/design/text/style-guide.md § journal):
 first person; past tense for what just happened; one "I'm to" for the one step now owed, never a later

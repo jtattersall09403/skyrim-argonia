@@ -1,4 +1,4 @@
-# Dialogue brief: Sees-Below (MN13 The Kings' Gate)
+# Dialogue brief: Sees-Below (MN13 Three Empty Sockets)
 
 Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
 

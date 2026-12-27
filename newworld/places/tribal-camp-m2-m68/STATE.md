@@ -4,7 +4,7 @@
 Its people get no talk and no talk check (always hostile).
 
 **What it is.** A camp of tribeless Naga in the Valley of Storms, held for the Unbound, who pay the Naga to guard the
-sap their crews draw. Its record's disposition is **hostile** ("a camp whose own people attack"). MN04 (The Sap Camp)
+sap their crews draw. Its record's disposition is **hostile** ("a camp whose own people attack"). MN04 (Where the Jars Go)
 is set here: Sesk is caged at the west edge, and the key is on Jeeta-Sakka at the longhouse fire. Its source is
 Ree-An-Wo (King of the Murkmire), carried whole; the longhouse and its cellar come from Dushnikh Yal. It has no
 native law.

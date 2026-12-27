@@ -1,8 +1,8 @@
-# MN13 The Kings' Gate: the quest record's YAML view (a new-world record kept as YAML until its places are in the
+# MN13 Three Empty Sockets: the quest record's YAML view (a new-world record kept as YAML until its places are in the
 # story database; quest-record.md, "A record whose places are not in the story database yet").
 id: quest.main.mn13
 code: MN13
-title: The Kings' Gate
+title: Three Empty Sockets
 line: quest.line.main
 group: main
 tier: 0

@@ -46,7 +46,7 @@ the three furnished corners `yard.py` beside it.
 Measured 2026-12-20 from the records: danger band D4; strength D4 (its boss), reach D3 (from the rootworm stop at
 Jal-Veesa), reward D4; hostile. Its middle is 270 m north of Jal-Veesa's (moved there 2026-12-20, below), 270 m
 across the marsh on foot from the rootworm stop. No main quest sends the player there; quest 12 of the Chainbreakers'
-line, The Catch-Captain, does.
+line, Cornering Ah-Kesh, does.
 
 Role: **early warning**. It stands just over the rise north of the first village in a deadly band: found in the first
 hours by a player who wanders north, fought later. Its five foes are fixed at the band and so is its reward; nothing is
@@ -85,7 +85,7 @@ Nobody lives here. Five scavengers are camped in it, all hostile, so nobody talk
 
 ## Ties
 
-- The Chainbreakers' line, quest 12, The Catch-Captain (`story/design/quests/lines/chainbreakers-newworld.md`):
+- The Chainbreakers' line, quest 12, Cornering Ah-Kesh (`story/design/quests/lines/chainbreakers-newworld.md`):
   Ah-Kesh camps here with hired scavengers, his strongbox (Expert lock) in the plinth's hollow, holding the key to the
   cellar at Julo. The boss and the chest of the record are his when the quest runs; the build gives the spots.
 - The landmark find `cache.fit.imperial-ruin-m7-m61` (`newworld/sources/caches.jsonl`): a Legion courier who fled the

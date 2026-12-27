@@ -105,7 +105,14 @@ the document's own extrapolation, derived from cited lore and never from nothing
   fixed gold early, enough for the fares.
 - *Each quest is a different kind of job* (a locked box under a household's eyes, an errand into a swamp of
   beasts, a planned break-in, a ruin of the restless dead), with a turn at half to two-thirds and a finale that is
-  a hard choice or a hard place. A title is true of its quest.
+  a hard choice or a hard place.
+- *A title is true of its quest, and no two beside each other are built alike.* A line's titles are written together,
+  in one list, as Skyrim's are: a thing (Blood on the Ice), an act (Hitting the Books), a place reached or left (Under
+  Saarthal), a person's (Ill Met By Moonlight; Arniel's Endeavor), a single word (Alduin's Wall; Unbound), and only now
+  and then "The" and a noun, which is one main quest in four of Skyrim's. For each quest, write down what the player will
+  retell of it, take the title from that, then read the list aloud and rework any run of the same build. A title gives
+  away no secret the quest has yet to tell and is no other quest's or place's name.
+  `python3 -m tools.questform.titles` sorts every line's titles by build and fails a line where one build is a habit.
 - *A faction's line* has about as many quests as a guild of Skyrim's or Morrowind's. Its early quests teach a
   pattern (a spell or recipe taught, then used as one step among several in the job it was taught for; a case
   solved by evidence the player must have found) and its late quests break that pattern. It has a rival, the point at which the rival's door shuts, and a late choice the player's skills can sometimes avoid. Its joining

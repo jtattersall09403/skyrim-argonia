@@ -75,7 +75,7 @@
    "state": "built",
    "todo": "",
    "by": "both",
-   "source": "story/design/quests/lines/chainbreakers-newworld.md, 1. The Salt Shed",
+   "source": "story/design/quests/lines/chainbreakers-newworld.md, 1. Locked In at Coldbrine",
    "gives": [
     "mine-28-m65/0",
     "mine-28-m65/1"
@@ -99,7 +99,7 @@
    "state": "built",
    "todo": "",
    "by": "both",
-   "source": "story/design/quests/lines/sisei-xul.md, 3. The Walled Gallery; house-cardruhn.md, 1. The Demonstration",
+   "source": "story/design/quests/lines/sisei-xul.md, 3. Bringing Out the Dead; house-cardruhn.md, 1. Salt-Kept Dead",
    "gives": []
   },
   {

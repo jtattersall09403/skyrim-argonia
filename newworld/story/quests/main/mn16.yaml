@@ -1,7 +1,7 @@
-# MN16 The Deepest Hall: the quest record's YAML view (new world; its places are not in the story database yet).
+# MN16 At the Dead Lord's Feet: the quest record's YAML view (new world; its places are not in the story database yet).
 id: quest.main.mn16
 code: MN16
-title: The Deepest Hall
+title: At the Dead Lord's Feet
 line: quest.line.main
 group: main
 tier: 0

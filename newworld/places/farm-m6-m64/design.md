@@ -52,7 +52,7 @@ married an Argonian woman of the kin of Hist-Deek Fen's wardens. They cart saltr
 
 Measured 2026-12-20 from the records' positions: danger band D3, strength D3, reach D2 (from a minor road), reward
 D3; 244 m from Hist-Deek Fen, 294 m from Jal-Veesa, 621 m from Highwater, 633 m from Karsh-Naal Camp, 1.2 km from
-Helstrom. Road 342, from Jal-Veesa to Hist-Deek Fen, runs 31 m from the farm. Main quest 3, The First Dream, sends the
+Helstrom. Road 342, from Jal-Veesa to Hist-Deek Fen, runs 31 m from the farm. Main quest 3, A Cup of Sap, sends the
 player down that road; quest 4 passes it again, and quest 15 near the end.
 
 Role: **early help** ([early-game-places](../../../docs/research/early-game-places.md), section 4). Its own ground is D2

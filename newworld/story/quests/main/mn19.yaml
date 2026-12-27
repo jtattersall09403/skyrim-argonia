@@ -1,7 +1,7 @@
-# MN19 The Eye: the quest record's YAML view (new world; its places are not in the story database yet).
+# MN19 The Eye of Argonia: the quest record's YAML view (new world; its places are not in the story database yet).
 id: quest.main.mn19
 code: MN19
-title: The Eye
+title: The Eye of Argonia
 line: quest.line.main
 group: main
 tier: 0
