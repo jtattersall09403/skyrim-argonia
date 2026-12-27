@@ -368,15 +368,26 @@ def face_look(look: dict) -> dict:
     return {k: v for k, v in look.items() if k not in ("height", "choices")}
 
 
+def _plan(out: Path, pid: str, sent: bool) -> dict:
+    """The plan a place's people are read from. Of a plugin being sent (FACES_ESP) it is what is built of the place, which
+    that plugin was written from; this tree's own last plan may be days older, with looks since changed."""
+    if sent:
+        from tools.places import built as T
+        if rec := T.record(pid, T.PLACES):
+            return T.whole(T.rows_of(rec))
+    return json.loads((out / "shards" / pid / "plan.json").read_text())
+
+
 def people_of(out: Path = OUT, only: list[str] | None = None, built: dict | None = None) -> list[dict]:
     """Everyone of the plugin's places with a face of their own files to lay: {place, id, name, fk, from, look, shape
     (what the face is made from: the look, or the source person), row (ROW_SHAPES of their people row), rec, traits}."""
-    b = json.loads((out / "plugin" / "build.json").read_text())
+    sent = Path(os.environ["FACES_ESP"]).parent / "build.json" if os.environ.get("FACES_ESP") and out == OUT else None
+    b = json.loads((sent if sent and sent.exists() else out / "plugin" / "build.json").read_text())
     built = built_people(plugin_of(out)) if built is None else built
     res = []
     for pid in sorted(p for p in PP.all_places(b) if not only or p in only):
         rows = _rows(pid)
-        for n in with_faces(json.loads((out / "shards" / pid / "plan.json").read_text())):
+        for n in with_faces(_plan(out, pid, bool(sent))):
             got = built.get(n["fk"])
             row = rows.get(n["id"])
             res.append({"place": pid, "id": n["id"], "name": n.get("name"), "fk": n["fk"], "from": n.get("from"), "look": n.get("look"),
@@ -517,6 +528,8 @@ def take_baked(src: Path, people: list[dict], root: Path | None = None) -> dict:
         got = [files.get(p) for p in pair(e["fk"])]
         if e["fk"] not in todo or not all(got):
             continue
+        if e["fk"] in acc and [_sha(g) for g in got] == [acc[e["fk"]]["files"].get(p) for p in pair(e["fk"])]:
+            continue        # an edited person's old face, lying where the kit writes: they are still to be made
         for p, g in zip(pair(e["fk"]), got):
             _write(f / p, g.read_bytes())
         _accept(acc, f, e, "bake", "edited" if e["fk"] in acc else "new")

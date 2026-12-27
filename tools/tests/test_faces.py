@@ -381,3 +381,30 @@ def test_a_finished_bake_leaves_data_before_any_later_step_and_converts_in_batch
     kept, stamp, conv = s.index('Move-Item $geom "$kept'), s.index("| Set-Content $baked"), s.index("& $tc -nologo")
     assert kept < stamp < conv
     assert "$i += 50" in s[:conv]
+
+
+def test_an_edited_persons_old_face_lying_where_the_kit_writes_is_not_taken_as_made(tmp_path):
+    """27 December 2026: a failed bake read back the laid faces, and an edited person's old one was recorded as new."""
+    root, people = town(tmp_path)
+    f = F.folder(root)
+    old = {p: (f / p).read_bytes() for p in F.pair(people[0]["fk"])}
+    F.order([people[0]["id"]], "edited", root)
+    F.build(people, files(), root)
+    src = tmp_path / "laid"
+    for p, b in old.items():
+        (src / p).parent.mkdir(parents=True, exist_ok=True)
+        (src / p).write_bytes(b)
+    assert F.take_baked(src, people, root) == {"taken": 0, "still_missing": [people[0]["fk"]]}
+    assert F.accepted(f)[people[0]["fk"]].get("edit")
+
+
+def test_people_of_a_plugin_being_sent_have_the_looks_that_are_built(tmp_path, monkeypatch):
+    """The looks come from what is built of the place, never from this tree's own older plan."""
+    from tools.places import built as T
+    monkeypatch.setattr(T, "record", lambda pid, places: {"parts": {}})
+    monkeypatch.setattr(T, "rows_of", lambda rec: {})
+    monkeypatch.setattr(T, "whole", lambda rows: {"people": {"npcs": ["built"]}})
+    (tmp_path / "shards/a").mkdir(parents=True)
+    (tmp_path / "shards/a/plan.json").write_text('{"people": {"npcs": ["old"]}}')
+    assert F._plan(tmp_path, "a", True)["people"]["npcs"] == ["built"]
+    assert F._plan(tmp_path, "a", False)["people"]["npcs"] == ["old"]
