@@ -737,7 +737,8 @@ def _exits(form, n) -> set[int]:
     """The stages the quest moves to from stage n, as `objective-left` reads them."""
     stages = {s["number"]: s for s in form["stages"]}
     out = {r["stage"] for r in stages[n]["results"] if r["do"] == "set_stage"}
-    out |= {t["sets"] for t in form["triggers"] if t["prerequisite"] == n}
+    out |= {m for t in form["triggers"] if t["prerequisite"] == n
+            for m in [t["sets"]] + ([t["seen"]["sets"]] if "seen" in t else [])}
     out |= {r["stage"] for ln in form["lines"] if ln["first_stage"] <= n <= ln["last_stage"]
             for r in ln["results"] if r["do"] == "set_stage"}
     return out

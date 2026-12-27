@@ -256,6 +256,14 @@ def test_the_walker_takes_a_readable_thing():
     assert not [b for b in walk.unreached(rows)]
 
 
+def test_reach_asks_no_ending_of_a_quest_that_has_none():
+    f = form()
+    for s in f["stages"]:
+        s["ending"] = "none"
+    rows = walk.reach([f], world={"names": NAMES["names"], "places": NAMES["places"], "talkers": [], "doors": {}})
+    assert not any("completed ending" in b for b in walk.unreached(rows))
+
+
 def test_reach_names_a_stage_no_path_reaches():
     f = form()
     f["stages"].insert(3, {"number": 35, "shown": False, "journal": None, "ending": "none", "results": []})

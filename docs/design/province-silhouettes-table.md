@@ -173,7 +173,7 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Kharaxos | palisade | tower-group | four black timber towers with no two the same height | shore channel | The Loose Stair, 0.42 |
 | Tei-Kur | paper | frame | the folded crane's head on the common house | in one zigzag up a dry clay bank | Marzai, 0.76 |
 | Mud-Croak Mere | red clay | face | two round eyes on a mud dome as wide as a square | the shore of a black mere | Thorn, 0.62 |
-| Highwater | root and sap | crown-deck | a paper flower lit pink from inside | on the bed of a lake that has gone | Gul-Tej, 0.19 |
+| Risen Lotus | root and sap | crown-deck | a paper flower lit pink from inside | over a pool, out of the cave beneath it | Gul-Tej, 0.19 |
 | Hist-Deek Fen | root and sap | colonnade | the young Hist's round head | at the head of a creek, with its crowd going away westward over open mud | Ashfall Cut, 0.39 |
 | Teth-Kasa | rope | nest | three tall poles lashed at the top, with a rope going down between them | on the water at a turn of the Kotherra channel | The Kite Hollow, 0.67 |
 | Coldbrine Mine | salt | frame | a headframe hung with salt like icicles | a white yard in green grassland | Tei-Kur, 0.53 |

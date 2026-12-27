@@ -1,0 +1,62 @@
+{
+ "quest": "quest.main.mn02",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn02.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "steal",
+ "choose": "e-minder-dead",
+ "know": "/home/ubuntu/.argonia/scratch/quests/know-minder.md",
+ "created": "20261227T145327Z",
+ "stages": [
+  10,
+  15,
+  20,
+  25,
+  96
+ ],
+ "ended": "failed",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 5,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Jack, a Scout, freed from a work sentence when Dralin Uveran struck me off his roll on the order of Vosh-Leera, root-herald of Jal-Veesa. She has work for me if I bring her Sithis beard, a warm moss, because the town Hist is sick and the egg pool is going cold. I do not know why she wants me in particular or what my sentence was for. 2. Find living Sithis beard here at Risen Lotus (the last leaf moss looked dead from the road), ask the people who live here, starting with Zee-nassa who has the marker. Then back to the road, to Jal-Veesa and Vosh-Leera. 3. Talk to Zee-nassa and others, look at the leaves, maybe get moss by asking, trading or stealing (I lean to stealing). Loose end: the bundle in Dralin strongbox, which I could pick. I do not yet know what choices there are beyond that. 4. Sithis (a god or power of this land, I think, but the game has not explained it), Hist (the town tree, not fully explained), root-herald (some office in Jal-Veesa), Risen Lotus people. I can ask people here.",
+  "look",
+  "talk Zee-nassa",
+  "say 1",
+  "answer 1. I work towards getting Sithis beard for Vosh-Leera, root-herald of Jal-Veesa, to warm the cooling egg pool. Zee-nassa, leader of the Risen Lotus wardens, says the last leaf moss died when its stalk broke; live moss grows only in the cave below, tended by her mother Sinks-Slowly for the sick. 2. Go down the second leaf to the grass, east along the north bank to the hole under the leaf touching it, down to the stone beach, cross floating leaves to the house, find the moss on the big stalk behind it. 3. Ask Sinks-Slowly first, as Zee-nassa advises, or simply take or steal the moss. I do not see other options yet. 4. Wardens (guardians of Risen Lotus, I assume) and Sithis are not fully explained; Zee-nassa line ended with odd text (Does: sets stage 15. Checks: Sinks-Slowly is alive) that looks like a developer note, not speech. I can ask Sinks-Slowly.",
+  "go Sinks-Slowly",
+  "talk Sinks-Slowly",
+  "say 1",
+  "say 3",
+  "take Warm Sithis Beard",
+  "take Warm Sithis' Beard",
+  "take Warm Sithis' Beard unseen",
+  "answer 1. I have stolen a piece of warm Sithis beard from Sinks-Slowly cave. It is for Vosh-Leera, root-herald of Jal-Veesa, because the pool with the town eggs is going cold. The Hist there is sick. 2. Go back up to the road, on to the Jal-Veesa signpost, and give the moss to Vosh-Leera in her house (marker: Vosh-Leera). 3. Walk there and hand it over. Later I expect to meet the tree-minder; I mean to kill that person and give them nothing. The bundle in Dralin strongbox is still a side loose end. 4. Tree-minder, Hist and root-herald are only partly explained; Vosh-Leera or townsfolk can tell me.",
+  "go Vosh-Leera",
+  "talk Vosh-Leera",
+  "say 1",
+  "answer 1. Vosh-Leera, root-herald of Jal-Veesa (she speaks for the town elders and tree to outsiders), had me struck from the roll. The town Hist is sick, and Weeltul, its tree-minder, needs the moss to warm the egg pool. 2. Take the moss to Weeltul at the Hist, the tall grey tree on the mound in the middle of town, then return to Vosh-Leera to learn why I was freed. 3. The stated way is to give Weeltul the moss and let her show me the tree. I will not do that: I mean to kill her as soon as I stand before her and give her nothing. 4. Hist is still only partly explained (the town sacred tree, I gather), and I do not know what I was freed for. Vosh-Leera says she will tell me later.",
+  "go Weeltul",
+  "fight Weeltul win",
+  "answer 1. I killed Weeltul, the tree-minder of Jal-Veesa, as soon as I stood before her. The quest Sithis beard is now failed: nobody is left to tend the sick Hist. 2. The journal gives no further objective for this quest. I do not know where, if anywhere, I am expected to go now. 3. I kept the moss unless the game took it (I have not checked). I could go back to Vosh-Leera, though I do not know how she will react, or go after the Dralin bundle. 4. I still do not know what ails the Hist, why Vosh-Leera wanted me freed, or what my sentence was for. Vosh-Leera might have told me, but may not now.",
+  "answer Notes for Jack (Scout: Archery, Sneak, Light Armor, Alchemy, One-Handed). Dralin Uveran struck me from his roll on the order of Vosh-Leera, root-herald of Jal-Veesa, who speaks for the town elders and tree to outsiders. Sithis beard grows in the cave under Risen Lotus: Zee-nassa (leads the wardens) told me the way, and her mother Sinks-Slowly tends it for the sick. I took a piece unseen, without asking. Vosh-Leera said it was for Weeltul, the tree-minder, to warm the egg pool of the sick Hist. I killed Weeltul at the Hist on arrival and gave her nothing, so Sithis Beard is FAILED: nobody is left to tend the tree. I should still have the moss (I did not check the inventory), lockpick, Bamboo Bow, Naga Yaomitl arrows and Naga Tecpatl knife. Unknown: what ails the Hist, why I was freed, what my sentence was for, and how Jal-Veesa or Vosh-Leera will react. Loose end: the bundle for me in Dralin strongbox. Hara-Jeel still has 300 days owing. Oddity: several dialogue lines (Zee-nassa, Sinks-Slowly, Vosh-Leera) showed as narration and developer notes such as Checks, Does, sets stage and topic ids, not as spoken lines."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.11094920000000001,
+ "minutes": 0.8,
+ "turns": 22,
+ "tokens": {
+  "input_tokens": 36,
+  "output_tokens": 4900,
+  "cache_read_input_tokens": 150332,
+  "cache_creation_input_tokens": 11711
+ }
+}

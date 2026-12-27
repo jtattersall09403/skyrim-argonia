@@ -1,0 +1,46 @@
+{
+ "quest": "quest.local.ms01",
+ "moment": "designed",
+ "record": "newworld/story/quests/side/ms01.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "belt",
+ "choose": null,
+ "know": "story/playtests/quest.main.mn01/20261227T143720Z-designed//notes.md",
+ "created": "20261227T144904Z",
+ "stages": [
+  0,
+  10,
+  20
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 2,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Jack, a Scout, freed from a work gang at Ashgate Landing by order of Vosh-Leera, root-herald of Jal-Veesa. She will have work for me if I bring her Sithis' beard, because her town's Hist is sick and the egg pool is cooling. She also left me a bundle, which Dralin Uveran has locked in his strongbox, claiming with a laugh that he lost the key. I do not know why she wants me or what my sentence was for. 2. Get what Vosh-Leera sent out of the strongbox in Dralin's hut here at Ashgate Landing. 3. I carry a lockpick, so I could pick the lock. I could talk to Dralin about the key, maybe with a persuasion or similar check, or try to pickpocket him in case he still has it. Fighting him might be possible but I see no reason to. I have not yet seen which of these the game really allows. 4. I do not fully know what the Hist is beyond it being something the town depends on, or what a root-herald does. I also do not know what is in the bundle. I could find out by asking people such as Dralin or Vosh-Leera, or by opening the box.",
+  "talk Dralin Uveran",
+  "say 1",
+  "pickpocket Dralin Uveran win",
+  "use Dralin's Strongbox",
+  "answer 1. I am Jack, a Scout, released from the work gang on the order of Vosh-Leera, root-herald of Jal-Veesa. I lifted the key from Dralin's belt and opened his strongbox, and what she sent me is now mine: a hundred gold, an iron dagger, a Ring of Minor Health, and scrolls of firebolt and fast healing. She will have work for me if I bring her Sithis' beard, because her town's Hist is sick and the egg pool is cooling. I still do not know why she chose me. 2. From my notes: take the road north-east, past the first signpost, to the pink flower over the trees and the row of giant leaves, and ask the people who live in the flower about the warm grey moss. Then go back to the road, to the Jal-Veesa signpost and Vosh-Leera's house. 3. I can travel straight there, or talk to people on the landing first. The last leaf's moss looked dead, so asking the flower dwellers is the way I know of. I know of no other choice yet. 4. I do not fully understand the Hist, what a root-herald is, or who lives in the flower. I can find out by asking the flower people and Vosh-Leera.",
+  "answer You are Jack, a Scout (Archery, Sneak, Light Armor, Alchemy, One-Handed). You are free of the Ashgate Landing work gang: Vosh-Leera, root-herald of Jal-Veesa, ordered Dralin Uveran to strike you from his roll. The quest What the Herald Sent is done. Dralin covered the key ring at his belt and claimed the key was not on it; I picked his pocket, took the strongbox key and opened the box. You now have her bundle: 100 gold, an iron dagger, a Ring of Minor Health, a firebolt scroll and a fast healing scroll, plus your lockpick, Bamboo Bow, Naga Yaomitl arrows (pick them up after shooting) and Naga Tecpatl flint knife. Next: bring Vosh-Leera Sithis' beard, a warm grey moss, because her town's Hist is sick and the egg pool is cooling. Take the road north-east past the first signpost to the pink flower over the trees and the giant leaves on stalks, and ask the people who live in the flower, since the moss on the last leaf looked dead. Then take the road to the Jal-Veesa signpost and Vosh-Leera's house. Still unknown: what your sentence was for and why she wants you."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.05185719999999999,
+ "minutes": 0.5,
+ "turns": 8,
+ "tokens": {
+  "input_tokens": 16,
+  "output_tokens": 2418,
+  "cache_read_input_tokens": 42092,
+  "cache_creation_input_tokens": 5859
+ }
+}

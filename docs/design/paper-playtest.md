@@ -61,6 +61,7 @@ What it reads, by field:
 | stage `information` | the plan printed beside the player's answers in `milestones.md` |
 | `topics[]` `id`, `label`, `person`, `kind`, `stages`, `when`, `intent`, `fallback` | a topic is open while the current stage is in its `stages` (all stages when it has none) and its `when` holds, a skill or gold check counting as passable; `say` shows its `intent` as what the person says; a `greeting` is said on `talk`; a `speaks-first` is said when the player arrives where the person stands |
 | `placements[]` `ref`, `kind`, `name`, `anchor.place`, `anchor.room`, `container`, `carriedBy`, `count`, `lock`, `enabled`, `text`, `placeName`, `base` | who and what stands where: a ref stands at its anchor's place (a new-world place id; one with no place is wherever the player is), in its container, or on its carrier; an `anchor.room` (the room's name as its door shows it) makes the ref stand in that room, a place of its own inside the place, named by the `room` and reached by the doors whose `placeName` is that room; `enabled: false` hides it until `enableRef`; a stock item's `base.id` (`item.lockpick`) is what is held |
+| `placeHas[]` | what the built place already gives, in the fields of a placement: the `lock` on a box of the place's own, the key on its bearer (`carriedBy`), and `carriedBy: player` for what an earlier quest put in the pack; only the paper game reads it, nothing is placed from it |
 | `things[]` `name`, `text`; `cast[]` `name` | the names the game shows when a placement has none; a thing's words for `read` |
 | `hooks[]` `thing`, `hook` (`activate` or `read`), `setsFlag` | `use` or `read` of the thing sets the flag, for a successor whose `when` is that `flag` |
 | `terms[]` (`meets` beginning with the stage id) | listed under that stage's plan in `milestones.md` |
@@ -106,6 +107,7 @@ on that word shows the topic's `fallback` and the topic is not heard.
 | `setPlayerName: true` | "What is your name?"; every command but `answer` is refused until `name <name>`, which `look` uses after |
 | `killNpc: <npc>` | "<name> is dead." |
 | `fightToYield: <npc>` | "<name> draws and comes at you."; `fight <name> win` then makes them yield, which `yielded` [npc] waits for |
+| a take that a next stage's `takenInSight: [thing, person]` waits on, that person alive and near | the game asks whether anyone sees it: `take <thing> seen` moves to that stage, `take <thing> unseen` to the plain take's |
 | `raiseSkill: [skill, n]` | "<Skill> increased by n." |
 | `grantMapMarker: <ref or place>` | "Map marker added: <name>" |
 | `setFactionRank: [faction, rank]` | "You are now <rank> of <faction>" |

@@ -6,7 +6,7 @@
    "from": [
     "114dd1ace8"
    ],
-   "thing": "Sithis' beard, warm to the hand, in the satchel of the moss-cutter Wades-in-Late, on a floating leaf behind the old woman's house in the cave",
+   "thing": "Sithis' beard, warm to the hand, growing on the stalk of a floating leaf behind the old woman's house in the cave",
    "line": "main",
    "rests": {
     "space": "Cavern",
@@ -15,15 +15,15 @@
    "signs": [
     {
      "sign": "look",
-     "detail": "moss growing on the stalk over the leaf where the moss-cutter camps, soft and grey and cut short all round, and a dry brown curtain of the same moss on the ninth leaf outside"
+     "detail": "moss growing on the stalk over that leaf, soft and grey, with Sinks-Slowly sitting by it, and a dry brown curtain of the same moss on the ninth leaf outside"
     },
     {
      "sign": "label",
-     "detail": "looking at the satchel, the game shows whose it is, and the moss is inside"
+     "detail": "looking at the moss, the game shows its name and that it can be picked"
     }
    ],
    "met": false,
-   "why": "The cave, the leaf behind the house and the curtain stand. The man and his satchel are the quest's.",
+   "why": "The cave, the leaf behind the house and the curtain stand. The hank of moss that is picked is the quest's.",
    "fit": "The floating leaf against the stalk behind the floating house, walked to from the beach by the porch.",
    "tier": "AGENT_INVENTED"
   }

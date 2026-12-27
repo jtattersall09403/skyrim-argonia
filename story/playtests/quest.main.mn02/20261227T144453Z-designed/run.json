@@ -1,0 +1,71 @@
+{
+ "quest": "quest.main.mn02",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn02.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "talk",
+ "choose": null,
+ "know": "story/playtests/quest.main.mn01/20261227T143720Z-designed//notes.md",
+ "created": "20261227T144453Z",
+ "stages": [
+  10,
+  15,
+  16,
+  20,
+  25,
+  30,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn01.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 7,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am Jack, a freed labourer (Dralin Uveran struck me off the work roll on the order of Vosh-Leera, root-herald of Jal-Veesa). She has work for me if I bring her Sithis' beard, a warm grey moss. Her town's Hist is sick and the pool holding the eggs is going cold; the moss gives off heat. I do not know what my sentence was for or why she wants me. I am now at Risen Lotus, where the moss grows. 2. Find living Sithis' beard here at Risen Lotus (the moss on the last giant leaf looked dead from the road). The marker is on Zee-nassa, so talk to them. Afterwards go back to the road, to the Jal-Veesa signpost, and to Vosh-Leera's house. 3. The clearest way is to talk to Zee-nassa and ask about the moss. I could also look around and talk to the others, or check the leaves myself. As a Scout I have bow, knife, sneak, lockpick and alchemy, but I prefer talking. No forced choice yet. 4. Zee-nassa I have not met. I do not know what a root-herald does, or what the Hist is in detail beyond the town's sick tree-thing, or Sithis (the moss is named for it). I can ask the people here.",
+  "look",
+  "talk Zee-nassa",
+  "say 1",
+  "answer 1. I work towards Vosh-Leera, root-herald of Jal-Veesa, who wants living Sithis' beard because her town's egg pool is going cold. Zee-nassa, leader of the wardens here, says the moss on the last leaf died when its stalk broke, and dead moss gives no heat. 2. Get down to the cave under Risen Lotus: from the second leaf go down to the grass, follow the foot of the north bank east to the hole under the leaf touching it, wind down to a stone beach, cross floating leaves to the house on the water. Speak to Sinks-Slowly, Zee-nassa's mother, then get the moss from the big stalk behind her house. 3. I can ask Sinks-Slowly before touching the moss, as advised, or take it without asking (possible but it is tended for the sick). I mean to ask. I could also question others up here first. 4. Wardens: I take them to be guards of this place, but it was not explained. Also, what Zee-nassa said looked like a writer's notes and not speech: it was in the third person, began with \\\"Tells:\\\" and ended \\\"Does: sets stage 15. Checks: Sinks-Slowly is alive.\\\" I do not understand that part and it seems to be a fault in the game.",
+  "go Sinks-Slowly",
+  "talk Sinks-Slowly",
+  "say 1",
+  "say 2",
+  "say 2 pass",
+  "answer 1. I am fetching moss for Vosh-Leera so the cold egg pool at Jal-Veesa can be warmed. Sinks-Slowly tends the moss for the sick; it grows very slowly and a trader once killed a stalk by cutting it bare. She was hatched in that pool, and so was her daughter, so she allows me one hank, and gave me Restore Health potions for the road. 2. Cut one hank from the big stalk on the leaf behind her house, above the stump, leaving a finger width, then take it to Vosh-Leera in Jal-Veesa (back to the road, to the Jal-Veesa signpost, to her house). 3. Pick it carefully as she asked. Taking more or cutting it bare would betray her trust and kill the stalk, and I will not. 4. Nisswo (a priest of Sithis, she says) and Sithis as change, I now roughly understand. I still do not know who the \\\"tree-minder\\\" in my own persuade line is; I assume Vosh-Leera but the game has not said so. Her dialogue again reads as design notes (\\\"Tells\\\", \\\"Does\\\", \\\"Checks\\\", \\\"Fallback when the check fails\\\", topic IDs like topic.mn02-sinks-persuade), which looks like a fault.",
+  "take Warm Sithis' Beard",
+  "answer 1. I now carry the warm moss that Vosh-Leera wanted, cut with Sinks-Slowly's leave. It is needed to warm the cooling egg pool at Jal-Veesa, where the Hist is sick. I still do not know why she had me released or what work she has. 2. Go back up to the road, on to the Jal-Veesa signpost and into the town, and give the moss to Vosh-Leera in her house. 3. Travel straight to her and hand it over. I could talk to others on the way, but I see no other choice about the moss. 4. The Hist: I only know it is the town's tree, visible above the walkways, and it is sick; I can ask Vosh-Leera what it is and what root-herald means. The key to the strongbox bundle with Dralin Uveran is still an open loose end.",
+  "go Vosh-Leera",
+  "talk Vosh-Leera",
+  "say 1",
+  "answer 1. Vosh-Leera is root-herald of Jal-Veesa: she speaks for the elders and the tree to outsiders, and it was her order that freed me. The Hist is sick this season. The moss is for Weeltul, the tree-minder, to warm the tree's egg pool. Vosh-Leera only gives work to someone who first helps the tree-minder. 2. Take the moss to Weeltul at the Hist, the tall grey tree on the mound in the middle of town, see the tree, then return to Vosh-Leera to hear what I was freed for. 3. Just go to Weeltul and hand it over; no other choice is offered. I could ask Weeltul about the Hist. 4. What the Hist really is beyond a sacred town tree with an egg pool, and why it is sick: I can ask Weeltul. The dialogue is still shown as design notes (\\\"Does: sets stage 25\\\", \\\"Checks: hasItem [thing.mn02.sithis-beard, 1]\\\"), which I take to be a fault.",
+  "go Weeltul",
+  "talk Weeltul",
+  "say 1",
+  "say 2",
+  "answer 1. Jal-Veesa's Hist is sick: bark dry and dark, its sap scar closed, its egg pool cooling. No one, including other tree-minders on the river, knows why. If it dies no eggs there will hatch and in a generation the town is empty. I gave Weeltul the moss, which only warms the pool for a few days, and received the tree's blessing (a brief Cleanse). 2. Go back to Vosh-Leera in her house on the bank to hear why I was freed and what she wants. 3. Return to her; no other way offered. 4. Still unknown: the cause of the sickness, what my sentence was for, and why me. I can ask Vosh-Leera. The blessing text (communion of Cleanse) I understand as a temporary boon.",
+  "go Vosh-Leera",
+  "talk Vosh-Leera",
+  "say 1",
+  "say 2",
+  "answer 1. Sithis' Beard is complete. I now know why I was freed: Vosh-Leera serves the Toh-Reel-Ka, the Secret Warriors of the Xeech-Leel (People of the New Beginning), who rule the province. Hists are falling sick one by one along the river and they want the cause. The order was made after the An-Xileel called the flying city Umbriel down on Lilmoth, so no tree could be turned like that again. They free strangers without kin because such spies come cheap. I agreed to work for them and was paid 50 gold. 2. Ask Vosh-Leera, here in her house, for the second task. 3. Ask her for it now or later; I have already joined. 4. I only partly understand Umbriel and Lilmoth's mad tree, and what the Xeech-Leel or An-Xileel are beyond new and former rulers. I could ask Vosh-Leera or others. What my original sentence was for remains unknown, as does the key to the strongbox bundle Dralin holds.",
+  "answer Notes for picking up the save. You are Jack, a Scout, freed from Dralin Uveran's work gang on Vosh-Leera's order. Sithis' Beard is complete. You got living moss from Sinks-Slowly in the cave under Risen Lotus (Speech check passed, one hank cut) and gave it to Weeltul at Jal-Veesa's Hist. The Hist is sick (dry dark bark, sap scar closed, egg pool cooling), nobody knows why, and the moss only helps for a few days. Vosh-Leera, root-herald of Jal-Veesa, serves the secret order Toh-Reel-Ka, which wants to find why trees along the river are sickening. Do not name the order aloud in company. You AGREED to work for them. You were paid 50 gold. Next: ask Vosh-Leera for the second task, in her house. You have: 50 gold, the Restore Health potions from Sinks-Slowly, and your starting gear (lockpick, Bamboo Bow, Naga Yaomitl arrows, flint knife; pick arrows up). Loose ends: Dralin holds a bundle for you in his strongbox and says he lost the key; what your sentence was for is unknown; Hara-Jeel still owes 300 days in the gang. Game fault to note: several NPC replies (Zee-nassa, Sinks-Slowly, Vosh-Leera, Weeltul) appeared as design notes (\\\"Tells\\\", \\\"Does: sets stage\\\", \\\"Checks\\\", topic IDs) instead of spoken lines."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.15671480000000002,
+ "minutes": 1.2,
+ "turns": 29,
+ "tokens": {
+  "input_tokens": 52,
+  "output_tokens": 6731,
+  "cache_read_input_tokens": 270528,
+  "cache_creation_input_tokens": 15562
+ }
+}

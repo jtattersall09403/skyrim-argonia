@@ -32,7 +32,7 @@ It is a closed list, with the added blocks named below it, and the form has no f
 
 In a quest's record a line moves a stage, and its `grants` and the stage it moves to do everything else
 ([buildable.md](../story-line/buildable.md) §2). Beyond this table and the added blocks, nothing else exists: no stage is moved by the
-clock, by waiting, by being seen, or by walking into any area but an arrival zone; no scene; nobody who
+clock, by waiting, by being seen (but for a thing taken in its guardian's sight, `takenInSight`), or by walking into any area but an arrival zone; no scene; nobody who
 walks, follows, leads or works to a timetable for a quest; nothing appearing, vanishing or moving where the player can
 see it; no music or weather; nothing built or moved in the world; no script of a quest's own. A step that seems to
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives

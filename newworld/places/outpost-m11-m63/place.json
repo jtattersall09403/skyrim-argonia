@@ -24,10 +24,10 @@
   {
    "id": "outpost-m11-m63.crime",
    "kind": "crime",
-   "name": "Highwater",
+   "name": "Risen Lotus",
    "jail": null,
    "law": "native",
-   "law_why": "Argonian law, no cell: The Veesa-Teeleel elders: Jal-Veesa's elders send wardens out to work the flood hollow for the town, and buy their eels and moss",
+   "law_why": "Argonian law, no cell: The Veesa-Teeleel elders: Jal-Veesa's elders send wardens out to fish the pool for the town, and buy their eels and moss",
    "owing": {
     "work": "outpost-m11-m63.X814J4J3ABFVNB7519XA537RE6",
     "return": "outpost-m11-m63.AW2NMB2EAE0FK55MB7PXGARXQZ",
@@ -52,7 +52,7 @@
    "kingofthemurkmire.marker.ree-an-wo"
   ],
   "plan": {
-   "source": "Built custom for this place in the owner's city kit (branch build/highwater, cities/highwater): nine giant lotus leaves on their stalks, a dried flower with a room in it, the snail-wound throat and the cavern that the floods drain into, with its floating house. The boat, beds, chests, pots, lines and bones are held pieces. It replaces a camp of hide tents beside a woven fish weir, of which nothing is kept but the three wardens and quest 2's row names.",
+   "source": "Built custom for this place in the owner's city kit (branch build/highwater, cities/highwater): nine giant lotus leaves on their stalks, a dried flower with a room in it, the snail-wound throat and the cavern where the lotus is rooted, with its floating house. The boat, beds, chests, pots, lines and bones are held pieces. It replaces a camp of hide tents beside a woven fish weir, of which nothing is kept but the three wardens and quest 2's row names.",
    "look": [
     {
      "line": "A dead flat line drawn across the sky on thin bent legs",
@@ -170,8 +170,8 @@
   },
   "room_names": {
    "Cavern": {
-    "name": "Under Highwater",
-    "why": "the whole cavern under the hollow, the lake and the way down; the old woman's house is one raft in it"
+    "name": "Under Risen Lotus",
+    "why": "the whole cavern under the pool, the lake and the way down; the old woman's house is one raft in it"
    }
   },
   "accepted_faults": [

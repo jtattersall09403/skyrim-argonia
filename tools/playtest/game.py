@@ -1124,6 +1124,9 @@ class Game:
             holder, item = self.ents[key]["container"] or self.ents[key]["carried_by"], self.ents[key]["item"]
             name = self.name(key)
         out = []
+        watch = self._watched(item if "|" in key else key)
+        if watch and choice is None:
+            return self._ask("take", text, f"{self.name(watch)} is there while you take {name}.")
         pocket = holder if holder and self.ents[holder]["kind"] == "person" and self._alive(holder) else None
         # as Skyrim: a thing is stolen when it, or the container it is taken from, is owned by another; a key that
         # opened the container does not change whose it is
@@ -1148,7 +1151,16 @@ class Game:
         else:
             self.s["items"][item] = self.s["items"].get(item, 0) + n
             out.append(f"Added: {name}" + (f" x{n}" if n > 1 else ""))
-        return "\n".join(out + self._fire("take", item if "|" in key else key))
+        return "\n".join(out + self._fire("take", item if "|" in key else key, seen=choice == "seen"))
+
+    def _watched(self, ref) -> str | None:
+        """Who would see a thing taken, where the quest turns on it: the person of an open take's `seen`, alive and near."""
+        for q, f in self.forms.items():
+            for t in f["triggers"]:
+                if "seen" in t and self.item_of(t["ref"]) == self.item_of(ref) and self._trig_open(q, t) \
+                        and (self.stage(q) or 0) < t["seen"]["until"] and self._alive(t["seen"]["by"]) and self._near(t["seen"]["by"]):
+                    return t["seen"]["by"]
+        return None
 
     def _open(self, e) -> list[str]:
         if e not in self.s["opened"]:
@@ -1202,7 +1214,7 @@ class Game:
             out += self._speaks_first()
         return "\n".join(out)
 
-    def _fire(self, kind, ref) -> list[str]:
+    def _fire(self, kind, ref, seen=False) -> list[str]:
         """A take matches by the item taken (the form's item id), so a thing taken from a container or a pocket moves
         the trigger on its ref."""
         out = []
@@ -1211,7 +1223,8 @@ class Game:
         fired = [(q, t) for q, f in self.forms.items() for t in f["triggers"]
                  if t["kind"] == kind and t.get("ref") is not None and same(t["ref"]) and self._trig_open(q, t)]
         for q, t in fired:
-            out += self._set_stage(q, t["sets"], None)
+            caught = seen and "seen" in t and self._watched(ref) == t["seen"]["by"]
+            out += self._set_stage(q, t["seen"]["sets"] if caught else t["sets"], None)
         return out
 
     def cast(self, arg) -> str:

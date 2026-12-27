@@ -164,6 +164,8 @@ def _at(g, e, fightable, used, picks) -> list[tuple]:
         out.append(("use", e, "unseen"))
     if x["kind"] == "thing" and e not in g.holders:
         out.append(("take", e, "unseen"))
+        if any(t.get("seen") and t["ref"] == e for f in g.forms.values() for t in f["triggers"]):
+            out.append(("take", e, "seen"))     # a taking in someone's sight, where the quest turns on it
     if picks and g._locked(e) and (x["lock"] or {}).get("level") != "key":
         out.append(("pick", e, "win unseen"))
     return out
@@ -957,7 +959,9 @@ def reach(forms: list[dict], world: dict | None = None, sheets: dict | None = No
                                 s["by"][name] = paths.get(s["stage"])
                                 if s["by"][name] is None:
                                     s["why"][name] = why
-                        row["completes"][name] = "completed" in paths
+                        # a quest with no completed ending (a person's standing thanks, met outside any story) has none to reach
+                        if any(s["ending"] == "completed" for s in row["stages"]):
+                            row["completes"][name] = "completed" in paths
     return out
 
 
@@ -1000,7 +1004,7 @@ def unreached(rows: list[dict]) -> list[str]:
     bad = []
     for r in rows:
         head = f"{r['quest']}{_after(r)}"
-        if r["blocked"] and not r["completes"]:
+        if r["blocked"] and not r["walked"]:
             bad += [f"{head}: blocked for the {n} character: {w}" for n, w in r["blocked"].items()]
         for s in r["stages"]:
             if s["by"] and all(p is None for p in s["by"].values()):

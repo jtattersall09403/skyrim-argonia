@@ -280,6 +280,8 @@ def form_shapes(form: dict) -> set[str]:
             pl = (R.by.get(t["ref"]) or {}).get("placement") or {}
             what = "container" if pl.get("container") and R.kind(t["ref"]) != "container" and not pl.get("carried_by") else "thing"
             out.add(f"trigger.take:{what}@{R.where(t['ref'])}")
+            if "seen" in t:
+                out.add("trigger.take.seen")
         elif t["kind"] == "use":
             k = R.kind(t["ref"])
             out.add(f"trigger.use:{k}@{R.where(t['ref'])}")

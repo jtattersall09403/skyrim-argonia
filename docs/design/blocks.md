@@ -202,6 +202,12 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   never from inside a conversation. `Debug.MessageBox` is not a choice: it does not wait and returns nothing.
   Measured: MQ101 holds its two-button choice (`MQ101TempChooseSidesMessage`) as a property of the quest's own
   fragment script; ours is the Message in the generic stage script's `What` row, the same arrangement.
+- **A thing taken in someone's sight** (`seen` on a take trigger). One event, two outcomes: as the player takes the thing,
+  the rows ask whether the person detects the player (IfSeenBy, op 75: `player.IsDetectedBy(person)`, false for a dead
+  person), and set the stage of the taking in sight, or else the plain take's stage. The thing is unowned, so no crime is
+  charged beside it. Bethesda: `dunRiftenJailSetStageOnOpen` sets its stage as the player opens the door and a guard
+  detects him, and TG04's Gulum-Ei script reads `IsDetectedBy` the same way. Nothing polls: detection is read once, at
+  the take.
 - **A fight that ends in a yield** (`fight_to_yield` on a stage, `yield` trigger; station 24). A quest of its own for the
   fight (priority 90, as Skyrim.esm's `DGIntimidateQuest`), its one alias the person, Essential only while that quest
   runs: a beaten person drops to bleedout instead of dying, from the player's blows and from anyone else's. The

@@ -167,40 +167,43 @@ gold in its place.
 gives Okeeh their name and trade in the hold. As they finish, the bar is lifted from the door outside, and Okeeh
 tells them they can go out onto the landing, where the gang-master waits. Dralin speaks first on the landing and frees
 them. He tells them that Vosh-Leera of Jal-Veesa will have work for them if they bring her some Sithis' beard, a warm
-grey moss that grows at Highwater, on the road to the town. He says in a few words what it is for. The town stands
+grey moss that grows at Risen Lotus, on the road to the town. He says in a few words what it is for. The town stands
 round a Hist, one of the great trees that the Argonians worship; the tree is sick, and the pool at its foot, where the
 eggs lie, is losing its heat, so the tree-minder warms the water with the moss. The moss on the last leaf looked dead to
-him, so they should ask Highwater's wardens. Then he says the player will
+him, so they should ask the wardens there. Then he says the player will
 need to look after themselves on the road. He has not got much to spare, but he can offer one of the things dead
 cutters left behind, their pick of a Naga warhammer, a Naga sword, a bamboo bow with twenty flint arrows and a flint
 knife, or a spell tome of Sparks. The player takes one, which he hands over at once and puts the rest away, or goes
 without; the journal records the pick (Black Marsh flint, wood and bamboo of Here There Be Monsters: Curse of
 Cipactli at Skyrim's iron tier, and Skyrim's novice tome). The player's pack holds two lockpicks (Skyrim's). *Leads
-on:* Dralin's directions and a marker on Zee-nassa, who leads the wardens at Highwater. The barge is Black Marsh & Valenwood's own Imperial
+on:* Dralin's directions and a marker on Risen Lotus. The barge is Black Marsh & Valenwood's own Imperial
 ship. Its plugin has the hull as a building and a furnished hold as an interior cell, with chests, loose things and
 furniture in it (section 9 gives the measures).
 
 **A side quest here: What the Herald Sent.** Vosh-Leera sent things for the player with her order: a purse of 100
 gold, a knife (Skyrim's iron dagger), an ordinary enchanted ring that keeps its wearer hale (Skyrim's Ring of Minor
 Health) and two scrolls, one of firebolt and one of fast healing
-(Skyrim's). Dralin does not see why he should hand them over, and he has "mislaid" the key to
-his strongbox. Okeeh tells the player so. The player lifts the key from his belt (Pickpocket), picks the box
+(Skyrim's). Dralin does not see why he should hand them over. As he finishes with the player at the end of quest 1 he tells
+them himself that there was more for them, but that he seems to have "lost" the key to his strongbox, and he sniggers. That
+starts the side quest, and nobody has to be gone back to. The player lifts the key from his belt (Pickpocket), picks the box
 (Lockpicking) or talks him round (Speech). The lock is the easiest kind, Dralin's pocket is easy to pick and his
 Speech check is 20, so a new character who chose any of the three skills, as a profession's skill or one of their
 own five, passes. The main quest does not wait for it.
 
-**2. Sithis' Beard** (Highwater, where three wardens live up on the leaves of a great lotus, clear of the floods; Jal-Veesa, a town of the Sedge-Wardens). The journal
-sends the player to the moss first (Here There Be Monsters' hanging moss, as an ingredient under our name). The curtain
-of it on the ninth leaf is dead, because the stalk under that leaf broke. Zee-nassa, who leads the wardens, tells the
-player that Sithis' beard lives only on the stalks in the cave below, where the mud is warm. They go down the hole in the
-north bank, along a winding passage to a stone beach, and over floating leaves to the house of Sinks-Slowly, Zee-nassa's
-mother. She tells them that a moss-cutter, Wades-in-Late, came three days ago and cut all of it that was long enough to
-use. A merchant in Stormhold has paid him half the price; he wants it sewn into his wife's bedding. The cutter sits on the
-leaf behind the house with his back to the stalk, and his satchel stands behind it. The player talks him round for the
-sake of the eggs (Speech), takes the moss from the satchel while he watches the water (Sneak), or fights him for it. He is
-outside the wardens' law, so neither the theft nor the fight is a crime with them, and nothing later needs him alive. The
-player may also find the cave, or him, with nobody's help. No marker leads to the moss: the markers lead to Zee-nassa, to
-Sinks-Slowly and, once she has told of him, to the cutter. His satchel is marked only once he has given it to them. He carries a garnet, the half of his price that he has been paid. The two young crocodiles in the pool under the ninth leaf are
+**2. Sithis' Beard** (Risen Lotus, where three wardens live up on the leaves of a great lotus that burst up out of a cave
+through the pool above it; Jal-Veesa, a town of the Sedge-Wardens). The journal
+sends the player to the place to find the moss (Here There Be Monsters' hanging moss, as an ingredient under our name), and the
+people there can tell them more. The curtain of it on the ninth leaf is dead, because the stalk under that leaf broke. The living
+moss grows only on the stalks in the cave below, where the mud is warm: down the hole in the north bank, along a winding passage
+to a stone beach, and over floating leaves to a broad leaf behind a floating house. Any of the wardens can say so. In that house
+lives Sinks-Slowly, the mother of Zee-nassa who leads the wardens. She is a hermit who tends the moss and lays it warm over the
+sick who come down to her. It grows a finger's length in a year. A trader once cut a stalk bare in a night, and nothing has grown on it since, so she
+will not let anyone just take it. The player picks it from the stalk where it grows: with her leave, if they talk her round for the
+sake of the eggs (Speech); behind her back as she sits facing the water (Sneak); or in front of her, and then she attacks them, and
+yields when she is badly hurt. With her leave she adds two healing potions and stays a friend; without it she and her daughter
+know what was done, and she will not help the player again. If the player kills her, the moss is still theirs, and Zee-nassa
+mourns her. The player may also find the cave and the moss with nobody's help. The marker leads to the place and not to the moss.
+The two young crocodiles in the pool under the ninth leaf are
 the place's own beasts and no part of the quest. The journal then sends the player on to
 Vosh-Leera's house in Jal-Veesa. She greets them. She is the root-herald, who speaks for the town's elders and its
 tree to outsiders, and it was her order that struck their name. After a little talk she sends them to the tree-minder,
@@ -658,7 +661,7 @@ places, which a later piece of work names and marks (section 9).
 
 - **Danger bands**, so that a new character can play Act I. Each is an owner's overrule in
   `newworld/sources/danger/owner.json`: Ashgate Landing to strength D1 with its way in at D1 (mudcrabs and one young
-  crocodile), Highwater to D1, Hist-Deek Fen to strength D2 (three Unbound in the hollow crocodile) and
+  crocodile), Risen Lotus to D1, Hist-Deek Fen to strength D2 (three Unbound in the hollow crocodile) and
   Karsh-Naal Camp to strength D3 (its Naga are the Unbound's hired guards, with no chief). Tall Sedge's overrule
   is gone with its part in the plot.
 - **The barge** (checked and measured on 2026-11-17, not yet built). The ship is Black Marsh & Valenwood's Imperial
@@ -714,7 +717,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | Quest | How the player gets there |
 |---|---|
 | 1 | starts at Ashgate Landing |
-| 2 | on foot up the road: about 380 m to Highwater, then about 520 m on to Jal-Veesa |
+| 2 | on foot up the road: about 380 m to Risen Lotus, then about 520 m on to Jal-Veesa |
 | 3 | on foot about 610 m south by road from Jal-Veesa to Hist-Deek Fen |
 | 4 | on foot about 520 m east from Hist-Deek Fen to Karsh-Naal Camp, then about 920 m back to Jal-Veesa by another way |
 | 5 | the rootworm from Jal-Veesa's Hist pool to Helstrom (25 gold) |
@@ -746,7 +749,7 @@ place its rows, and the place is built to them.
 |---|---|---|---|---|
 | Ashgate Landing | a barge moored in the river pool by the camp, with a furnished hold a person can stand in and a door that locks (Black Marsh & Valenwood's Imperial ship and its hold cell `01dock3to4`) | 1. No Name on the Work Roll | The player starts in the hold, gives their name and trade, and comes out to be freed. | Okeeh speaks in the hold; Dralin speaks first at the door |
 | Ashgate Landing | a strongbox with the easiest lock in the hut, its key on the gang-master's belt, holding 100 gold, an iron dagger, a Ring of Minor Health and a scroll each of firebolt and fast healing | What the Herald Sent | The player gets what Vosh-Leera sent them. | the game names it as Dralin's strongbox; Okeeh tells them of it |
-| Highwater | living Sithis' beard on the lotus stalks in the cave, cut short where the cutter has been; on the floating leaf behind the floating house, reached on foot by the leaves from the beach, his mat and seat facing the water, and behind the stalk his satchel with the cut moss in it; on the ninth leaf a dead, brown curtain of the same moss | 2. Sithis' Beard | The player hears from Zee-nassa and Sinks-Slowly where the moss lives and who has cut it, then talks Wades-in-Late round, takes it from his satchel unseen or fights him for it. | Dralin says what it is for and whom to ask; the wardens tell the way; the game names the satchel; markers on Zee-nassa, Sinks-Slowly and the cutter, none on the moss |
+| Risen Lotus | living Sithis' beard on the lotus stalks in the cave, one hank of it low enough to pick on the stalk of the floating leaf behind the floating house, reached on foot by the leaves from the beach; on the same leaf Sinks-Slowly's seat facing the water, and the mat where the sick lie; on the ninth leaf a dead, brown curtain of the same moss | 2. Sithis' Beard | The player finds where the moss lives, alone or from anyone there, then asks Sinks-Slowly for it, picks it unseen or picks it in front of her and fights her until she yields. | Dralin says what it is for and where the place is; the wardens tell the way down; a marker on the place, none on the moss |
 | Jal-Veesa | the town's Hist dry and dark, with dead roots round it and its pool cooling, which is also the rootworm's stop (the town's record has the tree, its pool and the rootworm stop) | 2. Sithis' Beard; 4. Where the Jars Go | The player sees a sick tree, hears what the town loses if it dies, and later rides the rootworm from its pool. | its look; Vosh-Leera sends them; Weeltul, the tree-minder and root-tender, tells them; a marker on Weeltul |
 | Jal-Veesa | a house for the root-herald (one of the source town's houses) | 2. Sithis' Beard; 3. A Cup of Sap; 4. Where the Jars Go; Vosh-Leera's side quest | Vosh-Leera gives the player work, the cup of sap and the way to Helstrom. | its door shows her name; a marker |
 | Hist-Deek Fen | the young Hist among its wooden figures, with a grey paste in its closed scar | 3. A Cup of Sap | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |

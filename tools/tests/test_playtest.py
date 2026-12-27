@@ -252,6 +252,25 @@ def test_take_and_death_triggers_move_the_quest():
     assert "Quest completed" in g.do("fight bandit win")
 
 
+def test_a_thing_taken_in_its_guardians_sight_moves_the_quest_elsewhere():
+    names = {"thing.ring": "Silver Ring", "npc.bandit": "Bandit", "item.ring": "Silver Ring"}
+    f = fetch_form()
+    f["triggers"] = [{"id": "take.ring", "kind": "take", "ref": "thing.ring", "prerequisite": 20, "sets": 40, "until": 30,
+                      "seen": {"by": "npc.bandit", "sets": 30, "until": 30}}]
+    g = game(f, extra_names=names)
+    assert "Say whether anyone sees you" in g.do("take silver ring") and "item.ring" not in g.s["items"]
+    g.do("take silver ring seen")
+    assert g.s["items"] == {"item.ring": 1} and 30 in g.s["quests"][f["quest"]["id"]]["done"]
+    g = game(f, extra_names=names)
+    g.do("take silver ring unseen")
+    done = g.s["quests"][f["quest"]["id"]]["done"]
+    assert 40 in done and 30 not in done
+    g = game(f, extra_names=names)
+    g.s["dead"].append("npc.bandit")
+    g.do("take silver ring")
+    assert 40 in g.s["quests"][f["quest"]["id"]]["done"]
+
+
 def test_locks_and_doors():
     g = game()
     g.s["locked"][DOOR] = True

@@ -1,0 +1,179 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "Vosh-Leera, the root-herald of Jal-Veesa, will have work for me when I bring her Sithis' beard. The pool where the town's eggs lie is going cold, and the moss gives off heat. It grows at Risen Lotus, on the road to the town. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant leaves standing in the air on their stalks. Dralin Uveran says that the moss on the last leaf looked dead from the road. I need to find some that is alive.",
+  "objectives": [
+   "Go to Risen Lotus and find living Sithis' beard. (marker: Zee-nassa)"
+  ],
+  "plan": {
+   "going": "I am free; Vosh-Leera of Jal-Veesa had me freed, and she will have work for me if I bring her Sithis' beard, which the town's tree-minder needs for the eggs.",
+   "next": "Go to Risen Lotus and find living Sithis' beard.",
+   "ways": "Look for the moss myself, or ask the people who live there: what hangs on the last leaf is dead, and there is a hole in the north bank."
+  },
+  "answers": [
+   "I am Jack, freed from a work gang on the order of Vosh-Leera, root-herald of Jal-Veesa. I do not know why she wanted me. She will have work for me if I bring her Sithis beard, a warm moss, because the pool with the town eggs is going cold (her town Hist is sick). I have not agreed to work for her yet and I am wary.",
+   "Find living Sithis beard here at Risen Lotus; my marker is on Zee-nassa. The moss on the last leaf looked dead, so I should ask the people who live here. Later go back to the road, to Jal-Veesa and Vosh-Leera.",
+   "Talk to Zee-nassa or others, or look around the leaves myself. I do not yet see other ways. Later I can refuse or accept Vosh-Leera.",
+   "I do not understand what Risen Lotus people are like, who Zee-nassa is, or fully what a Hist or root-herald is, or what Sithis is. I can ask the people here."
+  ],
+  "raw": "1. I am Jack, freed from a work gang on the order of Vosh-Leera, root-herald of Jal-Veesa. I do not know why she wanted me. She will have work for me if I bring her Sithis beard, a warm moss, because the pool with the town eggs is going cold (her town Hist is sick). I have not agreed to work for her yet and I am wary. 2. Find living Sithis beard here at Risen Lotus; my marker is on Zee-nassa. The moss on the last leaf looked dead, so I should ask the people who live here. Later go back to the road, to Jal-Veesa and Vosh-Leera. 3. Talk to Zee-nassa or others, or look around the leaves myself. I do not yet see other ways. Later I can refuse or accept Vosh-Leera. 4. I do not understand what Risen Lotus people are like, who Zee-nassa is, or fully what a Hist or root-herald is, or what Sithis is. I can ask the people here."
+ },
+ {
+  "stage": 15,
+  "kind": "stage",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "Zee-nassa, who leads the wardens of Risen Lotus, says that the moss on the last leaf died when its stalk broke. Sithis' beard lives only on the stalks in the cave under the leaves, where the mud is warm. To get there I go down the second leaf, which leans to the grass, and follow the foot of the north bank east. The hole is under the leaf that touches the bank. The way down winds round and comes out on a stone beach beside a lake, and floating leaves lead from there to a house on the water. The best of the moss is on the big stalk behind that house. Her mother, Sinks-Slowly, lives there and tends it for the sick.",
+  "objectives": [
+   "Find living Sithis' beard in the cave under Risen Lotus. (marker: Sinks-Slowly, Warm Sithis' Beard)"
+  ],
+  "plan": {
+   "going": "Living Sithis' beard grows only in the cave under Risen Lotus.",
+   "next": "Go down the hole in the north bank and find the moss, on the big stalk behind the house on the water.",
+   "ways": "Ask Sinks-Slowly for it, or take it."
+  },
+  "answers": [
+   "I am Jack, freed on Vosh-Leera order. She will have work if I bring Sithis beard, because the Jal-Veesa egg pool is cooling. The moss on the last leaf is dead since its stalk broke. Zee-nassa leads the wardens of Risen Lotus and told me the warm moss is in the cave below.",
+   "Go down the second leaf to the grass, east along the north bank to the hole under the leaf touching it, down to a stone beach, cross floating leaves to the house on the water, ask Sinks-Slowly (her mother), and get moss from the big stalk behind the house.",
+   "Ask Sinks-Slowly first, as advised, or take the moss without asking (probably a bad idea). Later I decide whether to join Vosh-Leera.",
+   "Wardens are not explained. Also, Zee-nassa line ended with odd text, Does: sets stage 15. Checks: Sinks-Slowly is alive. That reads like a game note leaking into her speech, not something she would say, and I do not know what it means."
+  ],
+  "raw": "1. I am Jack, freed on Vosh-Leera order. She will have work if I bring Sithis beard, because the Jal-Veesa egg pool is cooling. The moss on the last leaf is dead since its stalk broke. Zee-nassa leads the wardens of Risen Lotus and told me the warm moss is in the cave below. 2. Go down the second leaf to the grass, east along the north bank to the hole under the leaf touching it, down to a stone beach, cross floating leaves to the house on the water, ask Sinks-Slowly (her mother), and get moss from the big stalk behind the house. 3. Ask Sinks-Slowly first, as advised, or take the moss without asking (probably a bad idea). Later I decide whether to join Vosh-Leera. 4. Wardens are not explained. Also, Zee-nassa line ended with odd text, Does: sets stage 15. Checks: Sinks-Slowly is alive. That reads like a game note leaking into her speech, not something she would say, and I do not know what it means."
+ },
+ {
+  "stage": 16,
+  "kind": "stage",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "Sinks-Slowly lays the warm moss over the sick who come down to her. It grows only a finger's length in a year. I told her about the eggs at Jal-Veesa, and she says that I can have one hank for them. I should cut it from the big stalk on the leaf behind her house, above the stump, so that it grows again. Then I should bring it to Vosh-Leera in Jal-Veesa.",
+  "objectives": [
+   "Pick the Sithis' beard on the big stalk behind Sinks-Slowly's house. (marker: Warm Sithis' Beard)"
+  ],
+  "plan": {
+   "going": "Sinks-Slowly will let me have a hank of the moss for Jal-Veesa's eggs.",
+   "next": "Pick it from the big stalk behind her house, then bring it to Vosh-Leera.",
+   "ways": "One way."
+  },
+  "answers": [
+   "Sinks-Slowly lays the warm moss on the sick down here. It grows very slowly, and a trader once stripped a stalk, so she guards it. I told her about the Jal-Veesa eggs and she lets me have one hank; she was hatched in that pool. She gave me Restore Health potions.",
+   "Cut one hank from the big stalk on the leaf behind her house, above the stump with a finger width left, then take it to Vosh-Leera in Jal-Veesa.",
+   "Cut carefully as she asked (which I will do), or take more and break her trust, which I will not. Later I choose whether to work for Vosh-Leera.",
+   "Nisswo she explained as a priest of Sithis; I still do not fully know what Sithis is beyond change. Tree-minder I take to mean Vosh-Leera, but that was in my own persuasion line. Her speech again included game-note text (Does, Checks, a list of answer codes), which I could not make sense of as dialogue."
+  ],
+  "raw": "1. Sinks-Slowly lays the warm moss on the sick down here. It grows very slowly, and a trader once stripped a stalk, so she guards it. I told her about the Jal-Veesa eggs and she lets me have one hank; she was hatched in that pool. She gave me Restore Health potions. 2. Cut one hank from the big stalk on the leaf behind her house, above the stump with a finger width left, then take it to Vosh-Leera in Jal-Veesa. 3. Cut carefully as she asked (which I will do), or take more and break her trust, which I will not. Later I choose whether to work for Vosh-Leera. 4. Nisswo she explained as a priest of Sithis; I still do not fully know what Sithis is beyond change. Tree-minder I take to mean Vosh-Leera, but that was in my own persuasion line. Her speech again included game-note text (Does, Checks, a list of answer codes), which I could not make sense of as dialogue."
+ },
+ {
+  "stage": 20,
+  "kind": "stage",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "I have the Sithis' beard from the cave under Risen Lotus. It is warm in my hand. I should bring it to Vosh-Leera at her house in Jal-Veesa. I go back up to the road and on to the signpost for Jal-Veesa. The town is a short way past it. I will see the town's Hist above the walks before any house.",
+  "objectives": [
+   "Bring Sithis' beard to Vosh-Leera in her house in Jal-Veesa. (marker: Vosh-Leera)"
+  ],
+  "plan": {
+   "going": "I have the moss Vosh-Leera asked for; she will have work for me when I bring it.",
+   "next": "Bring the moss to Vosh-Leera's House in Jal-Veesa.",
+   "ways": "One way, handing it to her."
+  },
+  "answers": [
+   "I have the warm moss that Vosh-Leera asked for, to warm the cooling egg pool at Jal-Veesa where the Hist is sick. She is root-herald there and had me freed; I still do not know why.",
+   "Go back up to the road, to the Jal-Veesa signpost, past it to the town, and give the moss to Vosh-Leera in her house.",
+   "Hand it over. When she asks me to work for her I mean to refuse at first, hear her out, then decide.",
+   "I do not really know what the Hist is, or what a root-herald does, or why she wants me in particular. I can ask Vosh-Leera."
+  ],
+  "raw": "1. I have the warm moss that Vosh-Leera asked for, to warm the cooling egg pool at Jal-Veesa where the Hist is sick. She is root-herald there and had me freed; I still do not know why. 2. Go back up to the road, to the Jal-Veesa signpost, past it to the town, and give the moss to Vosh-Leera in her house. 3. Hand it over. When she asks me to work for her I mean to refuse at first, hear her out, then decide. 4. I do not really know what the Hist is, or what a root-herald does, or why she wants me in particular. I can ask Vosh-Leera."
+ },
+ {
+  "stage": 25,
+  "kind": "stage",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "Vosh-Leera greeted me in her house. As the root-herald of Jal-Veesa, she talks to outsiders for the town's elders and its tree. It was she who had my name struck from the roll. The moss is not for her. Weeltul, the town's tree-minder, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul, who tends the Hist. That is the tall grey tree that stands on a mound in the middle of the town. After that I should come back to her.",
+  "objectives": [
+   "Bring Sithis' beard to Weeltul at Jal-Veesa's Hist. (marker: Weeltul)"
+  ],
+  "plan": {
+   "going": "Vosh-Leera, root-herald of Jal-Veesa, freed me. She gives work only to one who helps the tree-minder first; the moss is for the town's sick Hist. A Hist is a great thinking tree; Jal-Veesa's stands on its mound in the middle of the town. Its pool is at its foot.",
+   "next": "Bring the moss to Weeltul, the tree-minder, at the Hist, then go back to Vosh-Leera.",
+   "ways": "One way, handing it to her."
+  },
+  "answers": [
+   "Vosh-Leera is root-herald of Jal-Veesa: she speaks to outsiders for the town elders and its tree, which is why her word struck me from Dralin roll. The town Hist is sick this season, and the moss is for Weeltul, the tree-minder, to warm the egg pool.",
+   "Take the moss to Weeltul at the Hist, the tall grey tree on a mound in the middle of town, let her show me the tree, then come back to Vosh-Leera to hear why I was freed.",
+   "Give the moss to Weeltul, then return. I have not been asked to commit yet; when she offers work I mean to refuse at first and hear her out.",
+   "I do not know much about the Hist itself beyond a sick tree the town cares for, or why it is sick. I can ask Weeltul."
+  ],
+  "raw": "1. Vosh-Leera is root-herald of Jal-Veesa: she speaks to outsiders for the town elders and its tree, which is why her word struck me from Dralin roll. The town Hist is sick this season, and the moss is for Weeltul, the tree-minder, to warm the egg pool. 2. Take the moss to Weeltul at the Hist, the tall grey tree on a mound in the middle of town, let her show me the tree, then come back to Vosh-Leera to hear why I was freed. 3. Give the moss to Weeltul, then return. I have not been asked to commit yet; when she offers work I mean to refuse at first and hear her out. 4. I do not know much about the Hist itself beyond a sick tree the town cares for, or why it is sick. I can ask Weeltul."
+ },
+ {
+  "stage": 30,
+  "kind": "stage",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "I gave the moss to Weeltul, the tree-minder of Jal-Veesa. The town's Hist is sick. Its bark is dry and dark, its scar has closed and its egg-pool is cooling. Nobody knows why. If it dies, no egg here will hatch again. The moss only warms the pool. She let me lay a hand on the bark for its blessing. Then she told me Vosh-Leera is waiting for me in her house. I should go back to her.",
+  "objectives": [
+   "Speak to Vosh-Leera in her house in Jal-Veesa. (marker: Vosh-Leera)"
+  ],
+  "plan": {
+   "going": "Jal-Veesa's tree is sick (dry dark bark, a closed scar, a cooling egg-pool) for no known reason; if it dies the town's eggs never hatch. I have its blessing for a time.",
+   "next": "Go to Vosh-Leera's House and speak to her.",
+   "ways": "One way."
+  },
+  "answers": [
+   "Jal-Veesa Hist is sick: bark dry and dark, its sap scar closed, egg pool cooling. Nobody knows why, not even Weeltul. If it dies no egg here hatches again and the town empties in a generation. My moss only warms the water for a few days. I had the tree blessing (Cleanse). Vosh-Leera is root-herald and had me freed.",
+   "Go back to Vosh-Leera in her house on the bank, where she will tell me what I was freed for.",
+   "Hear her; refuse at first as I mean to, then decide later whether to join.",
+   "I still do not know what the Hist is beyond a tree the town depends on, or why sap matters, or what she thinks I can do that the minders cannot. I can ask Vosh-Leera."
+  ],
+  "raw": "1. Jal-Veesa Hist is sick: bark dry and dark, its sap scar closed, egg pool cooling. Nobody knows why, not even Weeltul. If it dies no egg here hatches again and the town empties in a generation. My moss only warms the water for a few days. I had the tree blessing (Cleanse). Vosh-Leera is root-herald and had me freed. 2. Go back to Vosh-Leera in her house on the bank, where she will tell me what I was freed for. 3. Hear her; refuse at first as I mean to, then decide later whether to join. 4. I still do not know what the Hist is beyond a tree the town depends on, or why sap matters, or what she thinks I can do that the minders cannot. I can ask Vosh-Leera."
+ },
+ {
+  "stage": 40,
+  "kind": "stage",
+  "ending": null,
+  "title": "Sithis' Beard",
+  "journal": "Vosh-Leera told me whom she answers to. It is the Toh-Reel-Ka, the 'Secret Warriors'. They serve the Xeech-Leel, the party that governs Black Marsh. They were made after Umbriel, when the An-Xileel used Lilmoth's mad tree to call a flying city down on the marsh. The order was made so that no tree and nobody allied with a tree could do it again. She asked me to work for them. I said no. She told me the offer stands. If I change my mind, I can go back to her house and say so.",
+  "objectives": [
+   "Tell Vosh-Leera in her house in Jal-Veesa if I will work for the order after all. (marker: Vosh-Leera)"
+  ],
+  "plan": {
+   "going": "Vosh-Leera answers to the Toh-Reel-Ka, the secret order of the Xeech-Leel who rule the province, made to stop another Umbriel. She offered me work with them and I refused; the offer stays open.",
+   "next": "Go back to Vosh-Leera's House and accept, when I choose to.",
+   "ways": "Accept later, or leave the main quest where it stands.",
+   "terms": [
+    "the mad tree of Lilmoth: topic.mn02-vosh-umbriel: \"they sang to the Hist of Lilmoth until it went mad\"; topic.mn-umbriel: \"after that tree had gone mad\""
+   ]
+  },
+  "answers": [
+   "Trees are falling sick one by one along the river and nobody knows why. Vosh-Leera answers to the Toh-Reel-Ka, Secret Warriors of the Xeech-Leel (People of the New Beginning), who rule Black Marsh. The order exists so no tree can be used again as the An-Xileel used Lilmoth mad tree to call the flying city Umbriel onto the marsh. She freed me as a cheap spy with no kin. I refused; my freedom stands either way.",
+   "Optionally go back to her house and tell her if I will work for them.",
+   "Stay refused and walk away, or ask more and then join for pay.",
+   "I do not fully understand Umbriel, what the An-Xileel were, or what the work actually involves. I can ask Vosh-Leera."
+  ],
+  "raw": "1. Trees are falling sick one by one along the river and nobody knows why. Vosh-Leera answers to the Toh-Reel-Ka, Secret Warriors of the Xeech-Leel (People of the New Beginning), who rule Black Marsh. The order exists so no tree can be used again as the An-Xileel used Lilmoth mad tree to call the flying city Umbriel onto the marsh. She freed me as a cheap spy with no kin. I refused; my freedom stands either way. 2. Optionally go back to her house and tell her if I will work for them. 3. Stay refused and walk away, or ask more and then join for pay. 4. I do not fully understand Umbriel, what the An-Xileel were, or what the work actually involves. I can ask Vosh-Leera."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "Sithis' Beard",
+  "journal": "Vosh-Leera serves the Toh-Reel-Ka, the 'Secret Warriors' of the Xeech-Leel. The order began after Umbriel, the flying city that the An-Xileel called down on the marsh through Lilmoth's mad tree. It was made so that no tree and nobody allied with a tree could do that again. She says they free strangers like me because we come cheap and have no kin. I agreed to work for them. She paid me fifty gold. She has a second task for me now, so I should ask her for it.",
+  "objectives": [],
+  "plan": {
+   "going": "I work for the Toh-Reel-Ka, the secret order of the Xeech-Leel who rule the province, made to stop another Umbriel. I was freed because a stranger with no kin is a cheap spy. The trees are sick.",
+   "next": "Ask Vosh-Leera for her second task, now, here in her house (MN03 stage 10).",
+   "ways": "One way."
+  },
+  "answers": [
+   "I now work for the Toh-Reel-Ka, the spies and guards of the Xeech-Leel who rule Black Marsh, through Vosh-Leera. Trees are sickening along the river, cause unknown, and the order fears a tree being turned as at Umbriel. The Sithis beard quest is done and I got 50 gold.",
+   "Ask Vosh-Leera, in her house in Jal-Veesa, for the second task.",
+   "Ask for it now or later; I do not know what it involves.",
+   "I do not know what the second task is, what the Void Nights were beyond the moons vanishing, or what the order does with what people like her pass on. I can ask her, though she says she has never asked about that last one."
+  ],
+  "raw": "1. I now work for the Toh-Reel-Ka, the spies and guards of the Xeech-Leel who rule Black Marsh, through Vosh-Leera. Trees are sickening along the river, cause unknown, and the order fears a tree being turned as at Umbriel. The Sithis beard quest is done and I got 50 gold. 2. Ask Vosh-Leera, in her house in Jal-Veesa, for the second task. 3. Ask for it now or later; I do not know what it involves. 4. I do not know what the second task is, what the Void Nights were beyond the moons vanishing, or what the order does with what people like her pass on. I can ask her, though she says she has never asked about that last one."
+ }
+]

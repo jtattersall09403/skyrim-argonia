@@ -437,7 +437,7 @@
     "lines": [
      "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens, who guard the old ruins in the marsh. Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
      "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish.",
-     "Walk north-east from the camp until you see a pink flower over the trees, as big as a house. That is Highwater, not the town. The river floods the hollow there every season. The leaves of a great lotus stand up out of it, higher than a house.",
+     "Walk north-east from the camp until you see a pink flower over the trees, as big as a house. That is Risen Lotus, not the town. One night about twelve years ago, a great lotus came up out of the pool there. You'll see its leaves standing in the air, higher than a house. People live on them.",
      "Go on past it. A little further along the road there is a signpost. Take its arm for Jal-Veesa."
     ],
     "facts": []
@@ -499,7 +499,7 @@
     "variant": "main",
     "prompt": "What is Jal-Veesa?",
     "lines": [
-     "Jal-Veesa lies north-east of this landing, on the same road as Highwater and a little beyond it. Its signpost is the next one after the great leaves.",
+     "Jal-Veesa lies north-east of this landing, on the same road as Risen Lotus and a little beyond it. Its signpost is the next one after the great leaves.",
      "Its houses are up on stilts, with their Hist at the heart of them.",
      "The elders there answer to nobody in Stormhold. When outsiders come, Vosh-Leera does the talking for them. Her house is in the town.",
      "Anyone there will point you to it."
@@ -518,8 +518,8 @@
     "prompt": null,
     "lines": [
      "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck you from my roll, because Vosh-Leera of Jal-Veesa ordered it. She is the town's root-herald, the one who speaks to outsiders for its elders.",
-     "She will have work for you if you bring her Sithis' beard, a warm grey moss that grows at Highwater. Her town stands round a Hist, one of the great trees that the Argonians worship. It is as tall as a tower. They say that it thinks. Their eggs lie in a pool at its foot. The tree is sick this season, so the pool is losing its heat. The tree-minder warms the water with the moss.",
-     "Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. Look for a pink flower over the trees, and then a row of leaves standing in the air, each as wide as a barn. The moss on the last leaf looked dead when I went by. Ask the wardens, who live in the flower, for some that is alive. After that, carry on along the road to the next signpost. Take its arm marked Jal-Veesa. You will see the Hist over the walkways before you see a single house. Vosh-Leera lives there.",
+     "She will have work for you if you bring her Sithis' beard, a warm grey moss that grows at Risen Lotus. Her town stands round a Hist, one of the great trees that the Argonians worship. It is as tall as a tower. They say that it thinks. Their eggs lie in a pool at its foot. The tree is sick this season, so the pool is losing its heat. The tree-minder warms the water with the moss.",
+     "Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. Look for a pink flower over the trees, and then a row of leaves standing in the air, each as wide as a barn. The moss on the last leaf looked dead when I went by. Ask the people who live in the flower. They can tell you where there's some alive. After that, carry on along the road to the next signpost. Take its arm marked Jal-Veesa. You will see the Hist over the walkways before you see a single house. Vosh-Leera lives there.",
      "Cutters of mine who died left their weapons with me. I have a flint warhammer that takes both hands, a flint sword for one hand, and a bow that comes with a knife. The last thing is a spell tome that teaches Sparks, which throws lightning. Take one of them, or none."
     ],
     "facts": [
@@ -549,7 +549,8 @@
     "lines": [
      "The warhammer. It is Naga work, from the deep-swamp tribes who set flint in wood.",
      "The cutter who carried it called it a cuauololli. It is heavy, but with a strong arm behind it the flint will crack a skull.",
-     "It is yours to carry now. I will stow the other three."
+     "It is yours to carry now. I will stow the other three.",
+     "There was more for you, as it happens. Vosh-Leera left a bundle with her order. I locked it in the strongbox in my hut, but I seem to have 'lost' the key. Heh heh heh."
     ],
     "facts": []
    }
@@ -564,7 +565,8 @@
     "lines": [
      "The sword. It is a wooden blade edged with flint, made by the Naga, the tribes that live deepest in the swamp.",
      "Its owner called it a macana. Never strike stone with the edge, because it chips.",
-     "Carry it well. I will put the rest back where they were."
+     "Carry it well. I will put the rest back where they were.",
+     "That isn't all you had coming. Vosh-Leera brought a bundle for you along with her order. You'd find it in my hut, in a locked strongbox. What a pity that I seem to have 'lost' its key. Heheheh."
     ],
     "facts": []
    }
@@ -579,7 +581,8 @@
     "lines": [
      "The bow and the knife, then. The tribes far out in the swamp, the Naga, chipped that knife from flint.",
      "The cutter who carried them called the arrows yaomitl and the knife a tecpatl. The arrows will not last, so pick them up after you shoot.",
-     "The bow, the arrows and the knife are all yours now. I will see to the others."
+     "The bow, the arrows and the knife are all yours now. I will see to the others.",
+     "Oh, there was something more for you. Vosh-Leera gave me a bundle when she gave me the order. I locked it in my strongbox, over in the hut. Since then the key seems to be 'lost'. Careless of me, heh."
     ],
     "facts": []
    }
@@ -594,7 +597,8 @@
     "lines": [
      "The tome. It teaches Sparks, a spell that throws lightning from your hand.",
      "I never read it. I would rather you had it than the damp.",
-     "Read it somewhere dry. I have a place for the rest."
+     "Read it somewhere dry. I have a place for the rest.",
+     "I should give you the bundle as well. Vosh-Leera left it for you when she brought her order. The trouble is that it's locked in the strongbox in my hut. It seems I've 'lost' the key. Hah hah."
     ],
     "facts": []
    }
@@ -608,7 +612,8 @@
     "prompt": "I will manage without.",
     "lines": [
      "Suit yourself. It all goes back, then.",
-     "Walk the road north-east out of the landing until you see the flower over the trees. I have yet to meet anyone who walked past Highwater by mistake."
+     "Walk the road north-east out of the landing until you see the flower over the trees. I have yet to meet anyone who walked past Risen Lotus by mistake.",
+     "There was more for you than old weapons, though. Vosh-Leera left you a bundle with her order. You'd have it now if I hadn't locked it in my hut, in the strongbox. I seem to have 'lost' that key. Heheh."
     ],
     "facts": []
    }
@@ -653,7 +658,7 @@
     "lines": [
      "It is a long grey moss that stays warm after it is cut. Damp hay does the same.",
      "Vosh-Leera told me what it is for. The tree-minder lays it in the pool where the town's eggs are, because the tree is too sick to warm the water. If the tree dies, no egg there will hatch again. The people of Jal-Veesa are frightened. I could see it in her.",
-     "There used to be plenty of it on the last leaf at Highwater. It was brown when I passed. Two crocodiles live in the pool below, so stay out of the water at that end."
+     "There used to be plenty of it on the last leaf at Risen Lotus. It was brown when I passed. Two crocodiles live in the pool below, so stay out of the water at that end."
     ],
     "facts": [
      "fact.mn01.moss",

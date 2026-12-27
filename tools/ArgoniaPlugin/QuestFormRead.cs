@@ -724,13 +724,31 @@ static class QuestFormRead
                             continue;
                         }
                         var uk = on switch { 0 => "death", QuestForm.AliasOnTake => "take", QuestForm.AliasOnActivate when picked.Contains(an) => "take", QuestForm.AliasOnActivate or QuestForm.AliasOnRead => "use", _ => throw No($"{QuestForm.AliasScript} on {an}: On {on}") };
-                        var dr = Death(Arrays(s.Properties, e), q.FormKey) ?? throw No($"{QuestForm.AliasScript} on {an} is no who-must-live death nor a trigger's rows");
+                        var arows = Arrays(s.Properties, e);
+                        // a taking in someone's sight: its four rows before the plain take's (QuestForm.Triggers)
+                        List<Rw>? sight = null;
+                        if (arows.Any(x => x.Op == QuestForm.Op.IfSeenBy))
+                        {
+                            sight = arows.Take(4).ToList(); arows = arows.Skip(4).ToList();
+                            if (uk != "take" || arows.Count != 3 || sight[0].Op != QuestForm.Op.IfStageDone || sight[1].Op != QuestForm.Op.IfStageAtMost || sight[2].Op != QuestForm.Op.IfSeenBy
+                                || sight[3].Op != QuestForm.Op.SetStageIfRunning || sight[0].What != q.FormKey || sight[1].What != q.FormKey || sight[3].What != q.FormKey || sight[0].Num != arows[0].Num)
+                                throw No($"{an}: a taking in sight whose rows are not its prerequisite, its until, who sees it and its stage");
+                        }
+                        var dr = Death(arows, q.FormKey) ?? throw No($"{QuestForm.AliasScript} on {an} is no who-must-live death nor a trigger's rows");
                         // a trigger with an `until` (QuestForm.Triggers): its label names it
                         if (dr.from is { } uf && dr.to is { } ut2 && trigLabels.FirstOrDefault(p => p[1] == uk && p[2] == an && p.Length > 6 && p[3] == $"until={ut2 + 1}"
                                 && p[^3] == uf.ToString() && p[^2] == dr.fail.ToString()) is { } ul)
                         {
                             var tu = new JsonObject { ["id"] = ul[0], ["kind"] = uk, ["ref"] = an, ["prerequisite"] = uf, ["sets"] = dr.fail, ["until"] = ut2 + 1 };
                             if (ul[^1] == "choice") tu["choice"] = true;
+                            var sl2 = ul.FirstOrDefault(x => x.StartsWith("seen="))?[5..].Split('~');
+                            if ((sl2 == null) != (sight == null)) throw No($"{an}: its taking in sight and its label disagree");
+                            if (sl2 != null)
+                            {
+                                if (RefName(sight![2].What, an) != sl2[0] || (int)sight[3].Num != int.Parse(sl2[1]) || (int)sight[1].Num != int.Parse(sl2[2]) - 1)
+                                    throw No($"{an}: its taking in sight is not the one its label tells");
+                                tu["seen"] = new JsonObject { ["by"] = sl2[0], ["sets"] = (int)sight[3].Num, ["until"] = (int)sight[1].Num + 1 };
+                            }
                             triggers.Add(tu);
                         }
                         else if (on == 0) minorDeaths[an] = dr;

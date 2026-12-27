@@ -1,0 +1,32 @@
+{
+ "topic.ms02-sesk-landing": {
+  "speaker": "npc.mn04.sesk-landing",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "You got out of the camp, then.",
+    "lines": [
+     "I walked south through the marsh by night. I came here for the rafts.",
+     "I am waiting for one that goes down the river, as far from the Unbound as the water runs.",
+     "I owe you for the cage. A Naga pays what she owes.",
+     "Take this cuirass. It is Naga leathers, light hide armour of the kind my people wear in the deep swamp. Of everything that I carried out of that camp, it is the best."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.ms02-sesk-landing-paid": {
+  "speaker": "npc.mn04.sesk-landing",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "You got out of the camp, then.",
+    "lines": [
+     "I am still waiting for a raft that goes down the river.",
+     "The cage is paid for now. I hope the leathers turn a few blades for you."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

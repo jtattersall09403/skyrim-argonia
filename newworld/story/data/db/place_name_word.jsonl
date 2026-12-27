@@ -140,8 +140,8 @@
 {"place_id":"outpost-m1-m61","seq":1,"word":"Gate","means":"a way in between two posts","source":"plain English for what stands there"}
 {"place_id":"outpost-m11-m102","seq":0,"word":"black","means":"the colour of the smoked clay","source":"plain English"}
 {"place_id":"outpost-m11-m102","seq":1,"word":"mouths","means":"the two openings of a mine","source":"plain English"}
-{"place_id":"outpost-m11-m63","seq":0,"word":"High","means":"standing above the rest","source":"plain English"}
-{"place_id":"outpost-m11-m63","seq":1,"word":"water","means":"the seasonal flood of the hollow","source":"story/lore/topics/loading-facts.md, fact.seasonal-floods"}
+{"place_id":"outpost-m11-m63","seq":0,"word":"Risen","means":"come up, and standing above where it was","source":"plain English"}
+{"place_id":"outpost-m11-m63","seq":1,"word":"Lotus","means":"the sacred lotus, which grows here","source":"Lore:Blackwood (https://en.uesp.net/wiki/Lore:Blackwood)"}
 {"place_id":"outpost-m13-m79","seq":0,"word":"black","means":"the colour of the posts","source":"plain English"}
 {"place_id":"outpost-m13-m79","seq":1,"word":"bone","means":"what they are made of","source":"plain English"}
 {"place_id":"outpost-m13-m79","seq":2,"word":"ferry","means":"what is done there","source":"plain English"}

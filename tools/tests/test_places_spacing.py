@@ -100,3 +100,30 @@ def test_a_plan_whose_buildings_are_prose_states_no_room():
     files = {"spaces": {"exterior": {}, "Home": {}}, "people": [],
              "place": {"draft": {"plan": {"indoors": {"buildings": "every room holds its household by day"}}}}}
     assert S.indoor_findings(files, "town")[0]["rooms_empty_by_day"] == ["Home"]
+
+
+def test_a_cave_open_over_the_eye_hides_nothing_its_triangles_do_not_cross():
+    """The eye under the hole in a cave's roof looks at a thing under the roof: the cave's column stands there, floor
+    to roof, but no triangle of it is crossed; a wall of the cave between them still is."""
+    import numpy as np
+
+    def quad(a, b, c, d):
+        return [[a, b, c], [a, c, d]]
+    floor = quad([-500, -500, 0], [500, -500, 0], [500, 500, 0], [-500, 500, 0])
+    roof = quad([50, -500, 400], [500, -500, 400], [500, 500, 400], [50, 500, 400])
+    wall = quad([100, -500, 0], [100, 500, 0], [100, 500, 400], [100, -500, 400])
+
+    class Posed:
+        def at(self, x, y, side):
+            return 0.0 if side == "under" or x < 50 else 400.0
+    from tools.places.look import rays
+    for tris, want in ((floor + roof, None), (floor + roof + wall, "cave")):
+        s = S.Sight(Flat(), [])
+        p = {"id": "cave"}
+        s.pieces, s._box = [p], {"cave": (np.array([-500., -500., 0.]), np.array([500., 500., 400.]))}
+        s._posed = {"cave": Posed()}
+        old, rays.world_tris = rays.world_tris, lambda _p, t=tris: np.array(t, float)
+        try:
+            assert s.blocker([0.0, 0.0, 120.0], [200.0, 0.0, 100.0]) == want
+        finally:
+            rays.world_tris = old

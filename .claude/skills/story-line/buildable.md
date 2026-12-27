@@ -560,8 +560,9 @@ must-live giver fails 96
 - "When the player enters the barn / reaches the ruin / finds the camp": a thing used there or a person spoken to
   there moves it.
 - "Counting three deaths", "once all the guards are dead": one stage per named death, or a line gated on each dead.
-- "Seen or unseen", "if the theft is noticed": nothing; Skyrim's crime system answers it. The quest knows the thing
-  is held.
+- "Seen or unseen", "if the theft is noticed": nothing, for an owned thing: Skyrim's crime system answers it, and the
+  quest knows the thing is held. A thing that nobody owns, taken while its guardian sees it: `takenInSight`, which
+  moves to its own stage.
 - "Once the stone has left its stand", "the door was forced": the stone held, the door used.
 - "If the player has met Teemal": a stage done at which Teemal spoke.
 - "A journal note when the player takes the jar" that is not a stage: every journal entry is a stage; if the note

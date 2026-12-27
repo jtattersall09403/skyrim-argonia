@@ -37,14 +37,15 @@ else is rewritten, never scripted [MW §6.10; OB shape].
   Nothing is built or moved for a quest [MW §6.8; OB shape].
 - **One person per quest may speak first**, standing a few steps from where the player arrives [MW §6.6].
 
-Cut, everywhere: walking into an area, the clock and waiting, being seen or unseen as a quest's own check, scenes,
+Cut, everywhere: walking into an area, the clock and waiting, being seen or unseen as a quest's own check (one case
+stands: a thing nobody owns, taken in its guardian's sight), scenes,
 people who walk, follow, lead or keep a timetable for a quest, anything appearing, vanishing or moving where the
 player can see it, music and weather [MW §3; MW §4.4; MW §4.5]. Each dramatic job those did is done like this:
 
 | The job | How it is done |
 |---|---|
 | a deadline, pressure, "before it is too late" | a state the player finds already true (the boat half sunk, the eggs already dead), said by the people who live with it; and a choice whose cost is named before it is made [ES P13; TJ P6] |
-| suspense in a theft or a break-in | an owned, locked thing whose key a person carries: Skyrim's own crime system supplies being seen, the bounty and the guard, and the quest never checks it [CD P11; MW §6.3] |
+| suspense in a theft or a break-in | an owned, locked thing whose key a person carries: Skyrim's own crime system supplies being seen, the bounty and the guard, and the quest never checks it [CD P11; MW §6.3]; a thing that nobody owns has no crime to see, so its guardian answers a taking in sight (`takenInSight`), as a rule with a fight to a yield |
 | a chase, a fight that "breaks out" | a hostile person or creature standing where the player must go, whose death moves the quest; or a line whose result makes its speaker attack [MW §4.6; MW §6.7] |
 | an escort, someone who must come along | the person says they will go ahead and is found there; they are switched off where they stood and on at the destination, each away from the player (another interior, or 18,000 units outdoors); the road's danger is a fight on the way [MW §4.5] |
 | "find the place" | a named thing at the place that the player uses, reads or takes (a body, a marker stone, a note) [MW §4.4] |

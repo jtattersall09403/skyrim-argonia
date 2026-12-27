@@ -61,4 +61,4 @@ Owner: "I do like shipwrecks so I don't want to get rid of them totally". Each s
 - shipwreck-m30-m91 The Grey Heron
 
 ## Written by the lane of the minor places itself
-- Coldbrine Mine, Marshgate Watch, Highwater, Teel-Fen, and the three below that other builders have: Ysan, Nenria, Urvyn Farm, Calvian
+- Coldbrine Mine, Marshgate Watch, Risen Lotus, Teel-Fen, and the three below that other builders have: Ysan, Nenria, Urvyn Farm, Calvian

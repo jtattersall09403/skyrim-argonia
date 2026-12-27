@@ -9,7 +9,8 @@ What it reads of the record: `id`, `title`, `start`; `stages[]` (`id`, `place`, 
 `ending`, `endingId`, `information`); `endings[]` (`id`, `world`, `rewards`); `topics[]` (`id`, `label`, `person`,
 `kind`, `stages`, `when`, `intent`, `fallback`); `things[]` (`id`, `kind`, `name`, `text`); `cast[]` (`id`, `name`);
 `placements[]` (`ref`, `kind`, `name`, `base`, `anchor.place`, `container`, `carriedBy`, `count`, `lock`, `enabled`,
-`text`, `placeName`); `hooks[]` (`thing`, `hook` activate or read, `setsFlag`); `terms[]`; `messages[]` (`id`, `text`).
+`text`, `placeName`); `placeHas[]` (what the built place already gives a ref, in the same fields: a lock, a key's
+bearer, or `carriedBy: player` for what an earlier quest put in the pack; the paper game alone reads it, nothing is placed from it); `hooks[]` (`thing`, `hook` activate or read, `setsFlag`); `terms[]`; `messages[]` (`id`, `text`).
 """
 from __future__ import annotations
 
@@ -25,10 +26,10 @@ from tools.playtest.game import HarnessError
 
 LOCKPICK = "item.lockpick"
 STATE_TERMS = {"all", "any", "not", "questStage", "stageEverReached", "hasItem", "flag", "counterAtLeast", "npcAlive",
-               "yielded"}
+               "yielded", "takenInSight"}
 COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "skillAtLeast", "npcAlive",
               "questStage", "stageEverReached", "flag", "objectiveComplete", "counterAtLeast", "spellCastNear",
-              "placeEntered", "sequenceStruck", "sequenceWrong", "yielded"}
+              "placeEntered", "sequenceStruck", "sequenceWrong", "yielded", "takenInSight"}
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace", "joinFaction", "expel",
@@ -126,6 +127,11 @@ class Record:
         self.things = {t["id"]: t for t in q.get("things") or [] if isinstance(t, dict) and "id" in t}
         self.cast = {c["id"]: c for c in q.get("cast") or [] if isinstance(c, dict) and "id" in c}
         self.rows = {p["ref"]: p for p in q.get("placements") or [] if isinstance(p, dict) and "ref" in p}
+        for p in q.get("placeHas") or []:       # what the built place itself gives a ref: its lock, its key's bearer
+            if isinstance(p, dict) and "ref" in p:
+                if p.get("carriedBy") == "player":
+                    continue
+                self.rows[p["ref"]] = {"kind": "thing", **self.rows.get(p["ref"], {}), **p}
         self.endings = {e["id"]: e for e in q.get("endings") or [] if isinstance(e, dict) and "id" in e}
         self.hooks = [h for h in q.get("hooks") or [] if isinstance(h, dict)]
         self.terms = [t for t in q.get("terms") or [] if isinstance(t, dict)]
@@ -173,7 +179,7 @@ class Record:
         iid = self.item_id(ref)
         if str(iid).startswith("item.") and iid != ref or str(ref).startswith("item."):
             return humanize(iid)
-        return None
+        return _stock_name(ref) if _stock_key(ref) else None
 
     def must_name(self, ref) -> str:
         n = self.name(ref)
@@ -342,6 +348,8 @@ def _cond_faults(R, c, where) -> list[str]:
             elif len(args) > 1 and R.topic[args[0]].get("person") != args[1]:
                 bad.append(f"{where}: topicHeardFrom {args[0]} from {args[1]}, but the topic is "
                            f"{R.topic[args[0]].get('person')}'s")
+        if k == "takenInSight" and not (len(args) == 2 and all(R.known(x) for x in args)):
+            bad.append(f"{where}: takenInSight {args} is not [a thing, a person] of the record")
         if k in ("hasItem", "npcAlive", "yielded") and args and not R.known(args[0]):
             bad.append(f"{where}: {k} {args[0]} is not a placement, thing or cast row")
     return bad
@@ -351,6 +359,26 @@ def _stock_key(v) -> bool:
     """A stock item given by its form key (`0210C8:ArgoniaNewWorld.esm`) or a place's door key
     (`helstrom:keym:door:...`), as the quest form's rewards name them: the game knows them, the record need not."""
     return isinstance(v, str) and (re.fullmatch(r"[0-9A-Fa-f]{6}:[^:]+\.es[mpl]", v) is not None or ":keym:" in v)
+
+
+def _stock_name(key: str, root: Path = Path(__file__).resolve().parents[2]) -> str | None:
+    """A stock item's name by its form key: the item list's own words for it (a world-file copy is the item it was
+    copied from), else its editor id in plain words."""
+    rows = lambda n: (json.loads(x) for x in (root / "newworld/story/data/db" / n).read_text().splitlines() if x.strip())
+    if key.endswith(":ArgoniaNewWorld.esm"):
+        ids = root / "newworld/sources/world_formids.json"
+        want = int(key[:6], 16)
+        m = next((m for m in re.finditer(r'"copy:([0-9A-Fa-f]{6}):([^"]+)": "0x([0-9A-Fa-f]+)"', ids.read_text())
+                  if int(m[3], 16) == want), None)
+        key = f"{m[1]}:{m[2]}" if m else key
+    it = next((r for r in rows("item.jsonl") if r["form_key"].lower() == key.lower()), None)
+    if it is None:
+        return None
+    why = next((r["why"] for r in rows("item_material.jsonl") if r["item_id"] == it["id"] and ":" in (r.get("why") or "")), None)
+    if why:
+        return why.split(":")[0]
+    word = re.sub(r"^[A-Z]{3,}(?=[A-Z][a-z])|\d+$", "", it["edid"] or "")
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", word).strip() or None
 
 
 def _act_faults(R, v, where) -> list[str]:
@@ -548,6 +576,8 @@ class Game:
             return self._alive(args[0])
         if k == "yielded":
             return args[0] in s.get("yielded", [])
+        if k == "takenInSight":
+            return list(args) in s.get("in_sight", [])
         if k == "placeEntered":
             return self.s["at"] == args[0]
         if k in ("sequenceStruck", "sequenceWrong"):
@@ -1039,6 +1069,7 @@ class Game:
         return "\n".join(x for x in out if x)
 
     def c_take(self, arg) -> str:
+        arg, how = self._outcome(arg, ("unseen", "seen"))
         r = self._find(arg, self.loose())
         if r is None:
             inside = self._find(arg, [x for x, row in self.R.rows.items() if row.get("container")
@@ -1049,11 +1080,25 @@ class Game:
             if self._find(arg, [x for x in self.visible() if self.R.kind(x) in ("person", "door", "container")]):
                 return "You cannot carry that."
             return f"There is no '{arg}' here you can take."
+        by = self._watcher(r)
+        if by and how is None:
+            return f"{self.R.must_name(by)} is there while you take {self.R.must_name(r)}. Say whether anyone sees you: " \
+                   f"take {arg} unseen, or take {arg} seen."
+        if by and how == "seen":
+            self.s.setdefault("in_sight", []).append([r, by])
         self.s["taken"].append(r)
         iid = self.R.item_id(r)
         n = (self.R.rows.get(r) or {}).get("count") or 1
         self.s["items"][iid] = self.s["items"].get(iid, 0) + n
         return f"Added: {self.R.must_name(r)}" + (f" x{n}" if n > 1 else "")
+
+    def _watcher(self, r) -> str | None:
+        """Who would see it taken, where the stage turns on it (`takenInSight` on one of its successors)."""
+        for x in (self.stage().get("successors") or []) if self.s.get("stage") is not None else []:
+            for k, a in _terms(x["when"]):
+                if k == "takenInSight" and a[0] == r and self._here(a[1]) and self._alive(a[1]):
+                    return a[1]
+        return None
 
     def _hook(self, r, how) -> list[str]:
         if how == "activate":
@@ -1306,6 +1351,9 @@ def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effor
             if str(t.get("where") or "").startswith("carried by the player"):
                 g.s["items"][g.R.item_id(t["id"])] = 1
         g.s["gold"] = gold
+    for r in q.get("placeHas") or []:           # what the pack holds from an earlier quest, where the state lacks it
+        if r.get("carriedBy") == "player":
+            g.s["items"].setdefault(g.R.item_id(r["ref"]), r.get("count") or 1)
     screen = g.begin()
     folder = Path(root) / q["id"] / f"{S.utc_stamp()}-designed"
     n = 1

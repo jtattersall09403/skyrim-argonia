@@ -80,6 +80,8 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 74 IfNumberNot               What: a number's global; Num: a value; guards the next row: it runs only if the number is not it
 ;                               (a sequence: each of its pieces, struck, counts on in order or resets the count, as the
 ;                               Arkngthamz resonators of Dawnguard's DLC01dunDBChimeMasterSCRIPT are struck in an order)
+; 75 IfSeenBy                   What: a person; guards the next row: it runs only if that person is alive and has detected the player
+;                               (Actor.IsDetectedBy, as Riften's jail reads its guards in dunRiftenJailSetStageOnOpen)
 ; 69 PutItem                    What: the item; Num: how many; put into the container the row before named
 ; 70 TakeFromIt                 What: the item; Num: how many; taken from the container the row before named
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
@@ -151,7 +153,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			x = w as Quest
 			If (o == 10 && !x.GetStageDone(n)) || (o == 11 && (x.IsCompleted() || (x.IsStopped() && x.GetStage() > 0))) || (o == 13 && x.GetStage() > n) || (o == 14 && player.GetItemCount(w) < n)
 				i += 1
-				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71 || op[i] == 73 || op[i] == 74)
+				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71 || op[i] == 73 || op[i] == 74 || op[i] == 75)
 					i += 1
 				EndWhile
 			EndIf
@@ -305,7 +307,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			Int h = ((t - Math.Floor(t)) * 24.0) as Int
 			If Math.LogicalAnd(n, Math.LeftShift(1, h)) == 0
 				i += 1
-				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71 || op[i] == 73 || op[i] == 74)
+				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71 || op[i] == 73 || op[i] == 74 || op[i] == 75)
 					i += 1
 				EndWhile
 			EndIf
@@ -318,6 +320,11 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			EndIf
 		ElseIf o == 73 || o == 74
 			If ((w as GlobalVariable).GetValue() == num[i]) != (o == 73)
+				i += 1
+			EndIf
+		ElseIf o == 75
+			a = w as Actor
+			If !a || a.IsDead() || !player.IsDetectedBy(a)
 				i += 1
 			EndIf
 		ElseIf o == 34

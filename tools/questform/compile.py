@@ -27,7 +27,7 @@ PLACES_ESP = (Path(os.environ["ARGONIA_PLACES_DIR"]) if os.environ.get("ARGONIA_
 
 HINT_PLACE = "a stage moves when the player talks, takes, uses or kills; where the player stands moves nothing"
 HINT_CLOCK = "the clock moves and gates nothing: drop the wait, or let a line or a happening move the stage"
-HINT_SEEN = "being seen or unseen gates nothing: let the deed itself (a take, a use, a line) move the stage"
+HINT_SEEN = "being seen gates nothing by itself: a taking in someone's sight is `takenInSight: [thing, person]`"
 HINT_SCENE = "scenes are cut: tell it in a line, or let it have happened already where the player finds it"
 CUT = {
     "inZone": HINT_PLACE, "inSettlement": HINT_PLACE, "inCell": HINT_PLACE, "inRegion": HINT_PLACE,
@@ -205,6 +205,7 @@ class Compiler:
         self.kill_choice: set[str] = set()
         self.casts: dict[str, dict] = {}      # a cast trigger that sets a number a line is gated on, by number
         self.sequences: dict[tuple, dict] = {}   # things struck in an order: prerequisite, sets and wrong stages
+        self.in_sight: dict[str, list[dict]] = {}    # a thing taken in a person's sight (takenInSight)
         self.zones: dict[str, str] = {}       # an arrival's trigger box: its ref id, the place it stands at
         self.perk_names: dict[str, str] = {}      # a given perk's form key: the name the player sees
         self.spell_names: dict[str, str] = {}     # a taught spell's form key: the name the player sees
@@ -347,6 +348,9 @@ class Compiler:
                 return
             self.item(a[0], where)
             self._trigger("take", self.use(a[0], where), frm, to, until)
+        elif term == "takenInSight":            # the same take while a person detects the player: another stage
+            self.in_sight.setdefault(self.use(a[0], where), []).append(
+                {"by": self.use(a[1], where), "sets": to, "until": until, "prerequisite": frm, "where": where})
         elif term == "not" and _one(a[0])[0] == "npcAlive":
             npc = self.use(_args(_one(a[0])[1])[0], where)
             if self.stage_of.get(to, {}).get("ending") == "failed":
@@ -670,6 +674,7 @@ class Compiler:
                 self.refuse("death both ways", f"ref {npc}", "a person's death fails the quest (who must live) up to a "
                             "stage and may move it on only from the stage after; never both at one stage")
         self._held(stages)
+        self._in_sight()
         lines = self.lines(q)
         triggers = [{"id": f"{t['kind']}.{t.get('ref') or t['quest']}"
                            f"{'@' + str(t['quest_stage']) if 'quest_stage' in t else ''}.{t['prerequisite']}-{t['sets']}", **t}
@@ -749,6 +754,22 @@ class Compiler:
         for tid, n in sorted(rules.late_triggers(rules.Form(form)).items()):
             self.refuse("late trigger", f"trigger {tid}", f"it can still fire at stage {n}, after the step it stands "
                         "for: state the stage from which it no longer fires (`until` on its successor or fail-forward)")
+
+    # -- a thing taken in someone's sight: on the take trigger of the same thing ----------------------------------
+    def _in_sight(self):
+        """`takenInSight: [thing, person]` rides on the take the same stages have (`hasItem: [thing, 1]`): one event, two
+        outcomes, so the take carries `seen` {by, sets, until}, and both close at their `until`."""
+        for ref, rows in self.in_sight.items():
+            where, ask = rows[0]["where"], {(r["by"], r["sets"], r["until"]) for r in rows}
+            takes = [t for t in self.triggers if t["kind"] == "take" and t["ref"] == ref]
+            frm = {t["prerequisite"] for t in takes}
+            if len(ask) != 1 or rows[0]["until"] is None or not {r["prerequisite"] for r in rows} <= frm:
+                self.refuse("takenInSight", where, "one person, one stage and one `until` for the thing, on stages that each "
+                            "also move by hasItem of the same thing")
+                continue
+            by, sets, until = ask.pop()
+            for t in takes:
+                t["seen"] = {"by": by, "sets": sets, "until": until}
 
     # -- a thing already held: the take trigger's stage checks the count as it begins ----------------------------
     def _held(self, stages):

@@ -329,6 +329,12 @@
               "prerequisite": {"$ref": "#/$defs/stage"},
               "sets": {"$ref": "#/$defs/stage"},
               "until": {"$ref": "#/$defs/stage"},
+              "seen": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["by", "sets", "until"],
+                "properties": {"by": {"$ref": "#/$defs/id"}, "sets": {"$ref": "#/$defs/stage"}, "until": {"$ref": "#/$defs/stage"}}
+              },
               "choice": {"type": "boolean"}
             }
           },

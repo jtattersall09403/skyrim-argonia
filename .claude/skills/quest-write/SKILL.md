@@ -143,6 +143,10 @@ general.md's table of dramatic jobs, not scripted.
 7a. **The other moments a stage can stage:**
    - `fightToYield` [person] on a stage, `yielded` [person] on its successor: a duel the person gives up when badly
      hurt; nothing kills them while it runs.
+   - `takenInSight` [thing, person], with an `until`, beside `hasItem` [the same thing, 1] on the same stages: a thing taken
+     while that person sees the player moves to one stage, taken unseen to another. It is for a thing nobody owns whose
+     guardian answers the taking himself (usually by `fightToYield`); an owned thing is left to Skyrim's crime system.
+     The stage it sets lies above every stage the plain take is open at, and that take's `until` says so.
    - `killNpc`: a person is killed (their who-must-live row closes at the stage before).
    - `showChoice`: a message box after the line has ended, one button per choice, each with its `when`.
    - `setPlayerName`: the character menu.

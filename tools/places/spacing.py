@@ -211,14 +211,19 @@ class Sight:
         # so it is struck by its real triangles, the segment's first crossing of a wall, deck or beam of it
         shells = [p for p in near if self.holds(p, a)]
         near = [p for p in near if p not in shells]
-        if shells:
+
+        def struck(p) -> bool:
             from tools.places.look import rays
             o, dv = np.asarray(a, float), np.asarray(b, float) - np.asarray(a, float)
             ln = float(np.linalg.norm(dv))
-            for p in shells:
-                h = rays.hit_tris(rays.world_tris(p), o, dv / ln) if ln > 0 else None
-                if h and h[0] < ln - 4:
-                    return p["id"]
+            h = rays.hit_tris(rays.world_tris(p), o, dv / ln) if ln > 0 else None
+            return bool(h and h[0] < ln - 4)
+
+        for p in shells:
+            if struck(p):
+                return p["id"]
+        clear = set()       # pieces round the eye whose column stands there but whose triangles do not (a cave's roof
+        #                     beside the hole the eye stands under)
         for i in range(1, n):
             t = i / n
             x, y, z = (a[k] + (b[k] - a[k]) * t for k in range(3))
@@ -231,7 +236,10 @@ class Sight:
                     continue
                 S = self.posed(p)
                 u, top = S.at(x, y, "under"), S.at(x, y, "top")
-                if u is not None and top is not None and u - 4 <= z <= top + 4:
+                if p["id"] not in clear and u is not None and top is not None and u - 4 <= z <= top + 4:
+                    if np.all(blo <= np.asarray(a, float)) and np.all(np.asarray(a, float) <= bhi) and not struck(p):
+                        clear.add(p["id"])
+                        continue
                     return p["id"]
         return None
 

@@ -124,6 +124,22 @@ def test_a_fight_to_a_yield_compiles_to_its_start_and_its_trigger():
     assert made == [("yield", "npc.a", 15, 20, None)]
 
 
+def test_a_taking_in_sight_rides_on_the_plain_take_of_the_same_thing():
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    c.item, c.in_sight, c.triggers = (lambda *a: None), {}, []
+    for frm in (10, 15):
+        c.mover({"takenInSight": ["thing.moss", "npc.b"]}, frm, 17, "s", until=16)
+        c.mover({"hasItem": ["thing.moss", 1]}, frm, 20, "s", until=17)
+    c._in_sight()
+    assert not c.refused
+    assert [t["seen"] for t in c.triggers] == [{"by": "npc.b", "sets": 17, "until": 16}] * 2
+    alone = _compiler({"id": "quest.main.mnxx", "stages": []})
+    alone.in_sight, alone.triggers = {}, []
+    alone.mover({"takenInSight": ["thing.moss", "npc.b"]}, 10, 17, "s", until=16)
+    alone._in_sight()
+    assert alone.refused
+
+
 def test_a_choice_buttons_any_is_one_button_per_case_never_two_at_once():
     c = _compiler({"id": "quest.main.mnxx", "stages": []})
     ch = c.choice({"text": "Pick.", "buttons": [{"label": "Use", "sets": 31, "when": {"any": [

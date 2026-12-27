@@ -652,12 +652,12 @@
 {"place_id":"outpost-m11-m102","seq":1,"source_id":"dossier-story-lore-soulrest-md","rests":"the tribes destroyed Soulrest's gold mines in 3E 427"}
 {"place_id":"outpost-m11-m102","seq":2,"source_id":"dossier-newworld-sources-research-cultures-json","locator":"steel-blue","rests":"the Mine-Burners live at watch posts along the basin's edges"}
 {"place_id":"outpost-m11-m102","seq":3,"rests":"the mouths of one burning mine were built up in clay, because a family lives on top of it"}
-{"place_id":"outpost-m11-m63","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.seasonal-floods","rests":"the flood that fills the hollow every season: \"Rivers in Black Marsh flood several feet each season\""}
+{"place_id":"outpost-m11-m63","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.swallowed-grove-sinkhole","rests":"the roof that fell in over the cave: the Swallowed Grove is \"a subterranean jungle formed from a sinkhole\""}
 {"place_id":"outpost-m11-m63","seq":1,"source_id":"uesp-lore-blackwood","rests":"the sacred lotus, which is native to the region"}
 {"place_id":"outpost-m11-m63","seq":2,"source_id":"uesp-lore-flora-s","rests":"the sacred lotus as a water plant with wide floating leaves and a showy flower: the leaves, the stalks and the flower that the wardens sleep in"}
-{"place_id":"outpost-m11-m63","seq":3,"source_id":"uesp-lore-argonian","rests":"Argonians breathe water: why an old woman can live and fish in a cave that floods"}
+{"place_id":"outpost-m11-m63","seq":3,"source_id":"uesp-lore-argonian","rests":"Argonians breathe water: why an old woman can live alone over a lake in a cave and fish in it"}
 {"place_id":"outpost-m11-m63","seq":4,"source_id":"dossier-story-lore-topics-fauna-hazards-md","rests":"crocodiles, mudcrabs and slaughterfish among what lives in the marsh"}
-{"place_id":"outpost-m11-m63","seq":5,"rests":"one stand of the lotus has grown leaves as wide as a barn, because it is rooted in a wet cave and has never dried out"}
+{"place_id":"outpost-m11-m63","seq":5,"rests":"one stand of the lotus has grown leaves as wide as a barn, because it is rooted in the warm mud of a wet cave and has never dried out; its stalks grew bent under the rock until the rock gave way, and then they straightened in one night"}
 {"place_id":"outpost-m13-m65","seq":0,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"outpost-m13-m65","seq":1,"source_id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo"}
 {"place_id":"outpost-m13-m65","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}

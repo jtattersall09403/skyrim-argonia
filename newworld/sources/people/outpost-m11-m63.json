@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-m11-m63",
- "about": "Highwater's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The three wardens sleep in the dried flower on the first leaf, one household. Sinks-Slowly, Zee-nassa's mother, lives in the floating house in the cavern below (the space Cavern), a household of her own, and the wardens speak of her openly. The two young crocodiles of the main quest's second quest are the quest's to place.",
+ "about": "Risen Lotus's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The three wardens sleep in the dried flower on the first leaf, one household. Sinks-Slowly, Zee-nassa's mother, lives in the floating house in the cavern below (the space Cavern), a household of her own, and the wardens speak of her openly. The two young crocodiles of the main quest's second quest are the quest's to place.",
  "guard_body": "levy",
  "guard_name": "Warden",
  "cast_from": "fc232a12071a",
@@ -56,7 +56,7 @@
     "ties": [
      {
       "who": "Nur-daro",
-      "how": "her line-fisher, who says that the crocodiles will be under the ramp at the next flood; she thinks that he may be right"
+      "how": "her line-fisher, who says that the crocodiles will be under the ramp once they are grown; she thinks that he may be right"
      },
      {
       "who": "Dee-kai",
@@ -67,7 +67,7 @@
       "how": "her mother, whose catch she draws up in the basket every evening"
      }
     ],
-    "why": "the grown warden who leads the three; her mother fishes in the cave below"
+    "why": "the grown warden who leads the three; her mother tends the moss in the cave below"
    }
   },
   {
@@ -89,7 +89,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He came from Jal-Veesa three floods ago, and the gutting falls to him because he came last. He throws the guts in at the far end of the pool, where the young crocodiles wait for them.",
+     "text": "He came from Jal-Veesa three years ago, and the gutting falls to him because he came last. He throws the guts in at the far end of the pool, where the young crocodiles wait for them.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/people",
@@ -106,7 +106,7 @@
     },
     {
      "aspect": "news",
-     "text": "The two crocodiles are young and came in with the last flood. They lie at the eastern end, under the ninth leaf.",
+     "text": "The two crocodiles are young and came up from the river last year. They lie at the eastern end, under the ninth leaf.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/present",
@@ -154,7 +154,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He fished this hollow from a boat, as the first wardens did, and he helped to drag the flower up on to the first leaf. Between floods he sits on the rim with his feet over and lets a long line down into the pool, and in the flood he uses a short one.",
+     "text": "He fished this pool from a boat, as the first wardens did. He was asleep in the boat on the night when the lotus came up, and he woke in the air. He helped to drag the flower up on to the first leaf, and he sits on its rim with his feet over and lets a long line down into the pool.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/history",
@@ -189,7 +189,7 @@
    "personality": {
     "situation": "he can see from his seat on the rim where the crocodiles lie, and they are longer than they were",
     "attitude": "warm",
-    "cares": "his line, the height of the next flood, and keeping his feet",
+    "cares": "his line, how long the crocodiles are getting, and keeping his feet",
     "register": "plain",
     "ties": [
      {
@@ -201,7 +201,7 @@
       "how": "leads the three; he has told her twice what he thinks about the guts"
      }
     ],
-    "why": "the oldest hand on the leaves, who has watched a good many floods go down"
+    "why": "the oldest hand on the leaves, who was there on the night when they came up"
    }
   },
   {
@@ -216,7 +216,7 @@
     "role": "head"
    },
    "role": "resident",
-   "trade": "fisher of the lake in the cave, whose eels come up to the wardens in a basket",
+   "trade": "hermit of the cave, who tends the Sithis' beard on the stalks, lays it over the sick, and sends the wardens the eels that she catches in a basket",
    "wealth": "W1",
    "level": null,
    "status": "alive",
@@ -224,7 +224,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She was one of the first wardens, and she followed the eels down the hole and found them lying thick in the cave. She built her floating house down there out of the timber that the floods had carried in, and her daughter Zee-nassa leads the wardens now.",
+     "text": "She was one of the first wardens. When the lotus had come up she went down the hole to see what it stood on, and she found Sithis' beard growing on the warm stalks. A trader followed her down and cut one stalk bare in a night, and nothing has grown on it since. She stayed to watch over the rest. She built her floating house out of timber that fell in with the roof, and her daughter Zee-nassa leads the wardens now.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m11-m63/history",
@@ -234,10 +234,10 @@
     },
     {
      "aspect": "news",
-     "text": "The water in the cave goes on falling for weeks after the pool above has stopped feeding it. She thinks that there is a second hole in the floor of the lake.",
+     "text": "Water from the pool above runs down the stalks into the cave all year, but the lake never rises. She thinks that there is a second hole, in its floor.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/hooks"
+      "place_note:outpost-m11-m63/under"
      ]
     }
    ],
@@ -245,9 +245,9 @@
    "age_band": "old",
    "age_band_why": "mother of the grown warden who leads the three",
    "personality": {
-    "situation": "the eels are thickest just after the flood, so she fishes every day, and she watches the water go somewhere that she has not found",
+    "situation": "the moss grows slowly and the sick go on coming, and now a tree-minder is asking for some as well",
     "attitude": "warm",
-    "cares": "the eels, her lamp, and where the water goes",
+    "cares": "the moss, whoever is lying under it, and where the water goes",
     "plan": "means to drop a float on a long line and see where it is drawn to",
     "register": "plain",
     "ties": [
@@ -256,7 +256,7 @@
       "how": "her daughter, who draws up the catch every evening and sends down bread and oil"
      }
     ],
-    "why": "the first of the wardens, who went where the fish are"
+    "why": "the first of the wardens, who went down to see what the lotus stood on and found something that needed looking after"
    }
   }
  ]

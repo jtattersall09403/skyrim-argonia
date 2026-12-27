@@ -46,7 +46,7 @@ static class QuestForm
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
             StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59,
-            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70, IfHourIn = 71, MoveTo = 72, IfNumberIs = 73, IfNumberNot = 74;
+            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70, IfHourIn = 71, MoveTo = 72, IfNumberIs = 73, IfNumberNot = 74, IfSeenBy = 75;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -2771,12 +2771,25 @@ static class QuestForm
                     _ => throw c.No("vocabulary", $"no trigger kind {kind}"),
                 };
                 var ue = new ScriptEntry { Name = AliasScript };
-                ue.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, pre), new Row(Op.IfStageAtMost, b.Q.FormKey, u - 1), new Row(Op.SetStageIfRunning, b.Q.FormKey, sets)]));
+                // a taking in someone's sight (`seen`): the same event moves the quest to another stage while that person
+                // detects the player; its rows come first, and the stage they set closes the plain take's
+                var rows = new List<Row>(); var seenLabel = "";
+                if (t.TryGetProperty("seen", out var sight))
+                {
+                    var by = b.Refs[S(sight, "by")]; int su = I(sight, "until"), ss = I(sight, "sets");
+                    if (kind != "take" || !by.Npc) throw c.No("trigger", $"{id}: only a thing is taken in a person's sight");
+                    if (su <= pre || ss < u) throw c.No("trigger", $"{id}: in sight it sets {ss} until {su}, which leaves the plain take (until {u}) open after it");
+                    rows.AddRange([new(Op.IfStageDone, b.Q.FormKey, pre), new(Op.IfStageAtMost, b.Q.FormKey, su - 1), new(Op.IfSeenBy, by.Placed, 0), new(Op.SetStageIfRunning, b.Q.FormKey, ss)]);
+                    seenLabel = $"seen={by.Id}~{ss}~{su}|";
+                }
+                rows.AddRange([new(Op.IfStageDone, b.Q.FormKey, pre), new(Op.IfStageAtMost, b.Q.FormKey, u - 1), new(Op.SetStageIfRunning, b.Q.FormKey, sets)]);
+                ue.Properties.AddRange(Arrays(rows));
                 if (on != 0) ue.Properties.Add(QuestKit.Int("On", on));
                 AddAliasScript(c, b, r, ue, id);
-                b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{untilLabel}{pre}|{sets}|{(B(t, "choice") ? "choice" : "")}");
+                b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{untilLabel}{seenLabel}{pre}|{sets}|{(B(t, "choice") ? "choice" : "")}");
                 continue;
             }
+            if (t.TryGetProperty("seen", out _)) throw c.No("trigger", $"{id}: a taking in sight states the plain take's `until`");
             ScriptEntry s = kind switch
             {
                 // a thing picked from a plant is taken when the player harvests the plant: its activation

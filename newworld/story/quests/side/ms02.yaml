@@ -1,0 +1,147 @@
+# MS02 Sesk Pays Her Debt: the quest record's YAML view (new world; hidden: Sesk met again at Helstrom, outside the main quest).
+id: quest.local.ms02
+code: MS02
+title: Sesk Pays Her Debt
+line: quest.line.local
+group: local
+tier: 0
+status: concept
+shapes:
+- PEOPLE
+region: helstrom
+settlement: helstrom
+anchorPlaces:
+- helstrom
+premise: Sesk, whom the player let out of a cage at Karsh-Naal, waits at Helstrom's city landing for a raft. A player who finds her
+  there is given the best thing she carried out of the camp.
+costTier: S
+milestone: 1
+touches:
+- id: npc.mn04.sesk-landing
+  access: write
+- id: flag.mn04.sesk-paid
+  access: write
+sources:
+- 'owner, #131 item 77, 2026-12-26: "Shouldnt happen during mn04. Should happen in Helstrom if you find Sesk again (not part of the quest), she gives you this as a reward."'
+start: 0
+recordStatus: design
+foundation: 'Sesk''s cuirass is no part of Where the Jars Go (MN04). That quest''s ending puts her at Helstrom''s city landing (its
+  placement npc.mn04.sesk-landing, off until then). This one runs hidden from the start of the game, like The Gaol''s Dead
+  (GG01), with no journal entry, no ending, no objective and no marker: a player who finds her and speaks to her is paid once.'
+centrepiece: PEOPLE
+truth:
+- id: t1
+  when: after the player let her out
+  who:
+  - npc.mn04.sesk-landing
+  where: Helstrom's city landing
+  what: Sesk walked south through the marsh by night to Helstrom, and waits there for a raft down the river. She means to pay the
+    player for the cage if they meet again.
+cast:
+- id: npc.mn04.sesk-landing
+  persona:
+    status: invented
+    race: Argonian
+    sex: female
+    role: Sesk, freed, waiting for a raft at Helstrom's city landing
+    personality:
+      situation: out of the cage and away from the Unbound, waiting on the landing for a raft down the river
+      attitude: warm
+      cares: getting down the river and far from the Unbound; paying back the one who opened her cage
+      register: plain
+      why: the same Sesk the player freed, met again where she waits for a boat
+  wants: a raft down the river
+  fears: the Unbound finding her
+  name: Sesk
+things:
+- id: item.naga-leathers
+  kind: item
+  name: 'Naga Leathers'
+  source: 'ArgoniaNewWorld.esm:020217, the world file''s copy of Here There Be Monsters - Curse of Cipactli.esp:073E7D (CIPHTBMNagaLightCuirass), the Naga''s own light hide cuirass, as it is: armour 26, value 125, stock tier T2 (newworld/sources/stock/items.json; item_material.json gives it to the Naga), one step above the iron-tier pick of MN01; fixed, never levelled'
+  states:
+    all: with Sesk until she pays, then carried
+  where: given by Sesk at Helstrom's city landing
+placements:
+- ref: npc.mn04.sesk-landing
+  kind: person
+  base:
+    kind: template_person
+    id: '01412F:Skyrim.esm'
+    about: Sesk at the landing, the same base as at the camp; the ending switches the camp's Sesk off and this one on
+  name: Sesk
+  level: 5
+  anchor:
+    place: helstrom
+    rule: navmesh
+    need: outdoors at Helstrom's city landing, on the planks by the water a few steps from where the raft-master
+      Poles-Upriver works, at the end away from the Boatmen's Lodge door, facing
+      the river
+  enabled: false
+stages:
+- id: 0
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 5
+    when:
+      questStage:
+      - quest.main.mn04
+      - ≥
+      - 90
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.ms02-sesk-landing
+      - npc.mn04.sesk-landing
+- id: 5
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.ms02-sesk-landing
+      - npc.mn04.sesk-landing
+- id: 10
+  place: helstrom
+  hidden: 1
+hooks: []
+terms: []
+topics:
+- id: topic.ms02-sesk-landing
+  label: You got out of the camp, then.
+  person: npc.mn04.sesk-landing
+  stages:
+  - 0
+  - 5
+  essential: false
+  when:
+    flag:
+    - flag.mn04.sesk-paid
+    - false
+  intent: 'Sesk, at Helstrom''s city landing. Tells: she walked south through the marsh by night and came here for the
+    rafts; she waits for one going down the river, as far from the Unbound as the water runs. She has not forgotten the
+    cage: she owes the player, and a Naga pays what she owes. She gives the player a cuirass of Naga leathers, the light
+    hide armour her people wear in the deep swamp, the best thing she carried out of the camp (owner, #128). Does: gives
+    item.naga-leathers once and sets stage 10. Checks: she has not paid yet.'
+  grants:
+  - giveItem: ['020217:ArgoniaNewWorld.esm', 1]
+  - setFlag: [flag.mn04.sesk-paid, true]
+  new: true
+- id: topic.ms02-sesk-landing-paid
+  label: You got out of the camp, then.
+  person: npc.mn04.sesk-landing
+  stages:
+  - 0
+  - 5
+  - 10
+  essential: false
+  when:
+    flag:
+    - flag.mn04.sesk-paid
+    - true
+  intent: 'Sesk, at Helstrom''s city landing, once she has paid. Tells: she is still waiting for a raft down the river;
+    the debt for the cage is paid, and she hopes the leathers serve the player well. Checks: she has paid. Does: nothing.'
+  new: true
+review:
+  findings: []

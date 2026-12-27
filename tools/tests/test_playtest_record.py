@@ -435,6 +435,13 @@ def test_a_fight_to_a_yield_moves_the_quest_and_kills_nobody():
     assert g.holds({"yielded": who}) and who not in g.s["dead"]
 
 
+def test_a_taking_in_sight_holds_for_that_thing_and_person():
+    from tools.playtest.record import Game
+    g = Game.__new__(Game)
+    g.s = {"in_sight": [["thing.moss", "npc.b"]]}
+    assert g.holds({"takenInSight": ["thing.moss", "npc.b"]}) and not g.holds({"takenInSight": ["thing.moss", "npc.c"]})
+
+
 def test_a_run_starts_with_what_the_player_carries_and_the_purse_given(tmp_path):
     q = copy.deepcopy(rec())
     q["things"] = [*(q.get("things") or []), {"id": "thing.example.key", "kind": "item", "name": "Old Key",
@@ -494,3 +501,17 @@ def test_a_thing_laid_out_again_is_the_item_it_is_one_of():
     cls = next(c for c in vars(R).values() if isinstance(c, type) and "item_id" in vars(c))
     me = SimpleNamespace(rows=rows)
     assert cls.item_id(me, "thing.stone-1") == "thing.mn.seal-stone" and cls.item_id(me, "thing.box") == "thing.box"
+
+
+def test_a_stock_item_given_by_its_form_key_is_named_from_the_item_list():
+    assert R._stock_name("021090:ArgoniaNewWorld.esm") == "Bamboo Bow"
+    assert R._stock_name("03EADD:Skyrim.esm") == "Restore Health"
+    assert R._stock_name("000001:Nowhere.esp") is None
+
+
+def test_what_the_place_has_locks_a_box_and_puts_its_key_on_a_person():
+    q = R.load("newworld/story/quests/side/ms01.yaml")
+    rec = R.Record(q)
+    box = rec.rows["thing.ms01.strongbox"]
+    assert box["formKey"] and box["lock"]["level"] == "Novice"
+    assert rec.rows[box["lock"]["key"]]["carriedBy"] == "npc.mn.dralin-uveran"

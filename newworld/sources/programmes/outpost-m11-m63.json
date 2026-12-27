@@ -1,13 +1,13 @@
 {
  "schema": "argonia-place-programme-v1",
  "place": "outpost-m11-m63",
- "title": "Highwater",
+ "title": "Risen Lotus",
  "read_at": {
   "exterior": "452a6312",
   "interior": "452a6312"
  },
  "who": [
-  "Three wardens of the Veesa-Teeleel live in a dried flower on the first of nine giant lotus leaves, over a hollow that floods every season. An old woman, the mother of the one who leads them, lives in a floating house in the cave under it, where the eels are.",
+  "Three wardens of the Veesa-Teeleel live in a dried flower on the first of nine giant lotus leaves, over the pool that the lotus rose through. An old woman, the mother of the one who leads them, lives in a floating house in the cave under it, where she tends the moss that grows on the stalks.",
   "All four are Argonians."
  ],
  "rule": [
@@ -51,10 +51,10 @@
   {
    "id": "moss",
    "kind": "quest",
-   "what": "Main quest 2: the player gets one hank of Sithis' beard out of the moss-cutter's satchel, by talk, by stealth or by a fight",
+   "what": "Main quest 2: the player gets one hank of Sithis' beard off the stalk where it grows, by talk, by stealth or by a fight",
    "must": [
     "a level floating leaf against the stalk behind the old woman's house, six metres across, with room for two people to fight",
-    "the satchel out of the cutter's sight behind the stalk, three metres or more from him",
+    "the moss on the stalk behind the old woman's back as she sits, three metres or more from her, low enough to pick by hand",
     "a dry way that people can walk, from the beach to the porch and on to that leaf",
     "living moss on the stalk above head height, and a dead curtain on the ninth leaf"
    ],
@@ -209,7 +209,7 @@
   {
    "id": "lake-below",
    "kind": "colour",
-   "what": "The lake in the cave that the flood drains into, with the old woman's house afloat on it",
+   "what": "The lake in the cave where the lotus is rooted, with the old woman's house afloat on it",
    "must": [
     "the house seen from the foot of the throat before anything else",
     "a short swim and a way over the leaves to it",
@@ -228,7 +228,7 @@
   {
    "id": "strongbox",
    "kind": "colour",
-   "what": "The things that the floods have carried in, with a strongbox to open",
+   "what": "The things that fell in with the roof, with a strongbox to open",
    "must": [
     "on the floor of the lake, 4 metres down",
     "two small fish of prey near it"
@@ -336,7 +336,7 @@
     },
     {
      "kind": "knowledge",
-     "what": "where the flood goes when it goes down, and where the wardens' eels come from"
+     "what": "what the leaves stand on, and where the wardens' eels come from"
     }
    ],
    "errand": "Sinks-Slowly thinks that there is a second hole in the floor of the lake",

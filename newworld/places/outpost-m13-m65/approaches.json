@@ -16,14 +16,14 @@
  "ways": [
   {
    "id": "road",
-   "name": "the road from Highwater",
+   "name": "the road from Risen Lotus",
    "kind": "road",
    "road": "reed-sill",
    "threshold": [
     -131700,
     151350
    ],
-   "why": "the major road from Highwater comes in past the gang-master's hut; the travel power and the map marker land here",
+   "why": "the major road from Risen Lotus comes in past the gang-master's hut; the travel power and the map marker land here",
    "landmark": "barge",
    "route": [
     [

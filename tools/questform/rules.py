@@ -157,6 +157,10 @@ class Form:
         # a sequence's wrong strike moves the quest too, from the same prerequisite (QuestForm's sequence)
         self.triggers += [{"id": t["id"] + ".wrong", "kind": "sequence", "prerequisite": t["prerequisite"], "sets": t["wrong"]}
                           for t in f["triggers"] if t.get("kind") == "sequence" and "wrong" in t]
+        # a taking in someone's sight moves the quest to its own stage (QuestForm's `seen`)
+        self.triggers += [{"id": t["id"] + ".seen", "kind": "seen", "ref": t["ref"], "by": t["seen"]["by"],
+                           "prerequisite": t["prerequisite"], "sets": t["seen"]["sets"], "until": t["seen"]["until"]}
+                          for t in f["triggers"] if "seen" in t]
         self.casts = [t for t in f["triggers"] if "sets" not in t]
         self.endings = [n for n, s in self.stages.items() if s["ending"] != "none"]
         self.first_end = min(self.endings) if self.endings else None
@@ -300,6 +304,8 @@ def _named_refs(fm: Form):
     for t in fm.triggers:
         if "ref" in t:
             yield f"trigger {t['id']}", t["ref"]
+        if "by" in t:
+            yield f"trigger {t['id']}", t["by"]
         for r in t.get("refs") or []:
             yield f"trigger {t['id']}", r
     for m in fm.f["must_live"]:
@@ -462,7 +468,7 @@ def late_triggers(fm: Form) -> dict[str, int]:
         if fm.stages[n]["ending"] != "none":
             continue
         for t in trig:
-            if t["kind"] in ("death", "take", "use", "open") and n > t["sets"] and fm.stages[t["sets"]]["ending"] == "none":
+            if t["kind"] in ("death", "take", "seen", "use", "open") and n > t["sets"] and fm.stages[t["sets"]]["ending"] == "none":
                 out[t["id"]] = max(out.get(t["id"], 0), n)
     return out
 
@@ -599,6 +605,12 @@ def _builder(fm: Form):
             if len(stages) > (2 if fresh else 1):
                 out.append(("trigger", f"{ref} is taken towards {len(stages)} stages ({names}): a placed thing of "
                             "ours is taken towards two at most, any other thing one"))
+        elif kind == "seen":        # the plain take's rows run after these: the stage they set closes it
+            for t in ts:
+                plain = next(x for x in fm.triggers if x["id"] == t["id"].removesuffix(".seen"))
+                if plain["kind"] != "take" or t["sets"] < plain.get("until", 256) or fm.refs[t["by"]]["kind"] != "person":
+                    out.append(("trigger", f"{t['id']}: a thing taken in a person's sight sets a stage at or above the plain "
+                                "take's `until`, or both would move the quest"))
         elif len(ts) > 1:
             out.append(("trigger", f"{ref} carries {len(ts)} {kind} scripts ({names}): one trigger of a kind per "
                         "ref; make them one"))

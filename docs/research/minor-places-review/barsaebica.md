@@ -151,7 +151,7 @@ use them is in [the brief](../../briefs/minor-places-rewrite.md). A line "Review
 
 ### Gemin (`gemin`)
 
-- Region barsaebica, swamp, danger D4. Nearest: Highwater (470 m), Calvian Waystation (510 m), Jal-Veesa (610 m).
+- Region barsaebica, swamp, danger D4. Nearest: Risen Lotus (470 m), Calvian Waystation (510 m), Jal-Veesa (610 m).
 - **Form given to it**: delve.
 - **Verdict on the old draft**: MEND
 - One sentence: The lore has an eyeless people and a tablet from the Vaults of Gemin; here the vaults were the Orma's own, cut to be used without light.

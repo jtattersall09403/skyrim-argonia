@@ -69,5 +69,5 @@ keystones). Whatever the kept places have counts towards the 25 as well. Noota N
 **Out of this review: the main quest's destinations and the factions' chief places.** The owner, 24 December: "I don't want the other later
 main quest locations reauthored or changed"; and of the factions, "their most major places I think shouldn't be reauthored". The 40 of
 them that were judged here are marked VOID below and are not in the counts; they go back, names too, to what stood at 62df9bcb4 (list:
-keep.md). Highwater and Teel-Fen are the two exceptions. The shares above are drawn round what the
+keep.md). Risen Lotus and Teel-Fen are the two exceptions. The shares above are drawn round what the
 kept places already have.

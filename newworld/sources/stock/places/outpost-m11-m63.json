@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-m11-m63",
- "about": "Highwater's stock (place-stock skill). The find is the strongbox on the floor of the lake in the cave, with two blind slaughterfish round it. The boat's chest is the player's own and stands empty. The old woman's fish basket holds her catch. Smoked eels hang on the rack of the first leaf as things in the scene. Who the people are is newworld/sources/people/outpost-m11-m63.json.",
+ "about": "Risen Lotus's stock (place-stock skill). The find is the strongbox on the floor of the lake in the cave, with two blind slaughterfish round it. The boat's chest is the player's own and stands empty. The old woman's fish basket holds her catch. Smoked eels hang on the rack of the first leaf as things in the scene. Who the people are is newworld/sources/people/outpost-m11-m63.json.",
  "facts": {
   "wealth": "P1",
   "ceiling": "T1",
@@ -44,10 +44,10 @@
      "item": "Skyrim.esm:013986",
      "count": 1,
      "worn": false,
-     "why": "a good steel dagger, out of a boat that some old flood carried in"
+     "why": "a good steel dagger, out of a boat that went down with the roof"
     }
    ],
-   "why": "the strongbox on the bottom of the lake in the cave, four metres down, past two blind slaughterfish: the place's one find, a chest of tier T2 behind a lock, deep water and two fish; some old flood carried it down the hole, and it has no owner",
+   "why": "the strongbox on the bottom of the lake in the cave, four metres down, past two blind slaughterfish: the place's one find, a chest of tier T2 behind a lock, deep water and two fish; it fell in with the roof, and it has no owner",
    "cites": [
     "place_give:outpost-m11-m63/5"
    ]
@@ -262,7 +262,7 @@
     }
    ],
    "owner_household": "outpost-m11-m63.household.Cavern",
-   "why": "a sea chest the flood set down whole; she has not found its key: best tier T1, owned and unlocked (S1)",
+   "why": "a sea chest that came down with the roof and did not break; she has not found its key: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
     "person:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5"
@@ -306,7 +306,7 @@
    "item": "Skyrim.esm:01397E",
    "count": 1,
    "owner_person": "outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5",
-   "why": "laid out by the furnishing run: her netting tools, and a dagger the flood brought down"
+   "why": "laid out by the furnishing run: her netting tools, and a dagger that came down with the roof"
   },
   {
    "id": "LAYC3C70A2EA6PLACE",
@@ -314,7 +314,7 @@
    "item": "Skyrim.esm:01397E",
    "count": 1,
    "owner_person": "outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5",
-   "why": "laid out by the furnishing run: her netting tools, and a dagger the flood brought down"
+   "why": "laid out by the furnishing run: her netting tools, and a dagger that came down with the roof"
   }
  ],
  "possessions": [

@@ -1,12 +1,12 @@
 place: outpost-m11-m63
 scenes:
 - id: arrival
-  heard: '9e10ad331c2e'
+  heard: 'efa9014f07e2'
   kind: arrival
   near: ref:outpost-m11-m63.DA49JY8ZH6BNKD8VNSY5MX9KB9
   cites: place_note:outpost-m11-m63/arrival
   lines:
   - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Your two crocodiles are under the last leaf again. Bury those eel guts, Dee-kai. Don't throw them in the pool. You are teaching them to come to us for their dinner."]
   - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "I'm teaching them to stay at the far end. They have not come any nearer since I began."]
-  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "They will when the next flood comes. They'll be at the foot of the ramp, and you'll be standing there with a bucket."]
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "They will when they're grown. They'll be at the foot of the ramp and you'll be standing there with a bucket."]
   - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Then I'll throw it further. Is that line in the water, Nur-daro? I've nearly finished these eels."]
