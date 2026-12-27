@@ -101,6 +101,10 @@ One row per person, thing, door and marker, keyed by `ref` (the id the record us
 | `text` | a readable thing's words (a placed note) |
 | `at`, `placeName` | `{cell, interior, x, y, z}` (read from the census for an existing actor or door); the name the player knows the cell by where the census gives none (on a door: the place it leads to) |
 
+What the built place already gives (its own strongbox's lock, the key in a pocket) is not placed again. It goes in
+`placeHas`, a list of its own with the same fields, so that the paper game locks the box and puts the key on its bearer;
+`carriedBy: player` is what an earlier quest left in the pack. A theft or a lock with no such row cannot be played on paper.
+
 **One id for one thing.** A condition or action names a unique quest thing by its `ref` (`hasItem: [thing.mq03.sap-jar, 1]`),
 and a stock item by its item id (`item.lockpick`); never a unique thing's template, which would count every item of that
 base. A thing two quests place (MQ01 puts out the lockbox MQ03 uses) is stated alike in both.

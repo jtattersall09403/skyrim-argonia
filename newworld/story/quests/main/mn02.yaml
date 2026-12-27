@@ -631,7 +631,7 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.15
   told: 10
-  journalText: "Zee-nassa, who leads the wardens of Risen Lotus, says that the moss on the last leaf died when its stalk broke. Sithis' beard lives only on the stalks in the cave under the leaves, where the mud is warm. To get there I go down the second leaf, which leans to the grass, and follow the foot of the north bank east. The hole is under the leaf that touches the bank. The way down winds round and comes out on a stone beach beside a lake, and floating leaves lead from there to a house on the water. The best of the moss is on the big stalk behind that house. Her mother, Sinks-Slowly, lives there and tends it for the sick."
+  journalText: "Zee-nassa, who lives on the leaves at Risen Lotus, says that the moss on the last leaf died when its stalk broke. Sithis' beard lives only on the stalks in the cave under the leaves, where the mud is warm. To get there I go down the second leaf, which leans to the grass, and follow the foot of the north bank east. The hole is under the leaf that touches the bank. The way down winds round and comes out on a stone beach beside a lake, and floating leaves lead from there to a house on the water. The best of the moss is on the big stalk behind that house. Her mother, Sinks-Slowly, lives there and tends it for the sick."
   onEnter:
   - setFlag:
     - flag.mn02.zee-told
