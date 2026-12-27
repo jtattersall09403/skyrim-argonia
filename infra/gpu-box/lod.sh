@@ -23,7 +23,7 @@
 #                              world file settled (edit.sh settled), the plan against the world file and the profile,
 #                              tools, send and the machine's own checks (scripts parsed, tools at their hashes, disk,
 #                              memory, inputs as sent, DynDOLOD's preset holding our world alone), and each step's code
-#                              and the edit's proven on the small world
+#                              proven on the small world
 #   lod.sh keys                what the one make is called, what of it the machine holds, and the code proven
 #   THE ONE MAKE
 #   lod.sh stage [step ...]    NW_LOD=1: preflight, run [steps], check, made (recorded and stored): the far landscape made,
@@ -322,10 +322,10 @@ do_preflight() {  # every check that needs no long step; one FAULT line per faul
     lh=$("$run" ps "(Get-FileHash 'C:\\argonia\\MO2\\mods\\argonia-recolours\\${x//\//\\}' -Algorithm SHA256 -EA SilentlyContinue).Hash" </dev/null | tr -d '\r' | tail -1)
     [ "${lh,,}" = "$(sha256sum "$lf/$x" | cut -c1-64)" ] || fault "the machine's leaf texture $x is not the one laid here (stack.py push)"
   done < <(cd "$lf" 2>/dev/null && find . -type f -printf '%P\n' | sort)
-  # the small world first: the make's code (scripts, settings, tools, plan writer) and the edit's have run green on it,
-  # so the far landscape is never made by code that has not, nor before an edit of it is known to work
+  # the small world first: the make asks for the make's code (scripts, settings, tools, plan writer) run green on it, an
+  # edit for the edit's own (the trial)
   if [ -z "$SMALL" ]; then
-    local pv s steps="terrain texgen dyndolod edit"; pv=$(proved); [ -z "$EDITING" ] || steps=edit
+    local pv s steps="terrain texgen dyndolod"; pv=$(proved); [ -z "$EDITING" ] || steps=edit
     for s in $steps; do
       grep -qx "$s=$(proof $s)" <<<"$pv" || fault "the $s code (its scripts, settings, tools or plan writer) has not run green on the small world as it is now: infra/gpu-box/lod.sh $([ $s = edit ] && echo trial || echo selftest)"
     done
