@@ -393,7 +393,7 @@ def test_preflight_takes_a_plan_as_written_and_reads_each_trees_billboard_rule(t
     monkeypatch.setattr(lodplan, "build_rows", lambda *a, **k: rows)
     monkeypatch.setattr(lodplan, "leaf_kept", lambda *a: None)
     def run():
-        return lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: b"x", tex=lambda t: None)
+        return lodplan.preflight(plugin, tmp_path / "none.json", read=lambda m: None if "_lod" in m else b"x", tex=lambda t: None)
     ini.write_text(rule.format("Billboard1"))
     assert run() == 0, capsys.readouterr().out
     ini.write_text(rule.format("None"))                 # a leafy tree the map would not show
