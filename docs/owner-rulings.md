@@ -2621,3 +2621,7 @@ And on the list made from it: "remember it's not just argonians in the province.
 ## 2026-12-27: the display driver on the play machine (#131)
 
 Asked whether the next update may install the free Virtual Display Driver 25.7.23, which makes Windows there trust its publisher, SignPath Foundation, so that the game fills the unfolded screen: "Yes to the driver". It is taken off again if it does not give the right size.
+
+## 2026-12-27: Aunike Crown and the inland Kothringi (#166)
+
+"Make it just being that the cavern is a special burial place, no need for the "no stones for cairns" thing. And yeah if we can make the basket still usable then cool we can do that. We'll figure that out when we get to building it. Have you checked the other inland kothringi places for incongruous sailor references or hooks?" The rule: Aunike Crown's cavern is simply a special burial place of the ridge; no reason about loose stone or cairns. The basket is still usable if we can make it so, settled when the place is built. A Kothringi place's reason or image uses sailors, ships or rigging only where the place itself is on water that boats use or its own story is about boats; elsewhere it rests on their other crafts (metal rope, bells, stone, beads).

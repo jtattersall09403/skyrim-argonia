@@ -458,3 +458,6 @@
 {"kind": "ack", "issue": 131, "at": "2026-12-27T13:22:50Z", "url": ""}
 {"kind": "ack", "issue": 131, "at": "2026-12-27T13:41:46Z", "url": ""}
 {"kind": "ack", "issue": 131, "at": "2026-12-27T15:30:11Z", "url": ""}
+{"kind": "item", "issue": 166, "k": 10, "comment": 8128028795, "date": "2026-12-27", "item": "Make it just being that the cavern is a special burial place, no need for the \"no stones for cairns\" thing. And yeah if we can make the basket still usable then cool we can do that. We'll figure that out when we get to building it.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 166, "k": 11, "comment": 8128028795, "date": "2026-12-27", "item": "Have you checked the other inland kothringi places for incongruous sailor references or hooks?", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 166, "at": "2026-12-27T19:03:18Z", "url": ""}

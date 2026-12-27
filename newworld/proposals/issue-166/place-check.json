@@ -319,10 +319,12 @@
    "id": "nacydes",
    "builder": "chime-keepers",
    "lives": "chime-keepers",
-   "verdict": "fits",
+   "verdict": "small fix",
    "why": "Kothringi fieldstone fronts in a mine slot patched with wood and thatch, with the old casting work still going for small tin and copper chimes, is the Chime-Keepers mine hamlet.",
-   "fix": null,
-   "name": "Nacydes"
+   "fix": "In the look note, the 'huddle of crooked masts hung with new chimes' becomes a huddle of crooked poles: this is an inland mine, 145 m from boat water.",
+   "name": "Nacydes",
+   "group": "one",
+   "plain": "The chimes at the foot of the cliff hang from crooked masts, though this is a mine well away from the water. The masts become plain poles."
   },
   {
    "id": "peak-m11-m84",
@@ -337,10 +339,12 @@
    "id": "peak-m4-m90",
    "builder": "kothringi",
    "lives": null,
-   "verdict": "fits",
+   "verdict": "small fix",
    "why": "A mast with metal stays, bead-set cairns and a cavern of the dead is the Kothringi tomb.",
-   "fix": null,
-   "name": "Aunike Crown"
+   "fix": "The cavern is simply the ridge's special burial place (owner, #166, 2026-12-27): the history note and the lore row lose the bare summit's lack of loose stone as the reason.",
+   "name": "Aunike Crown",
+   "group": "one",
+   "plain": "The cavern becomes the ridge's special burial place. The line that says the summit had no loose stone for cairns goes."
   },
   {
    "id": "tydeos",

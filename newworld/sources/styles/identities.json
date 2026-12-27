@@ -824,7 +824,7 @@
    "group": "gone",
    "name": "Kothringi",
    "where": "The whole interior, until the Flu of 2E 560",
-   "idea": "They were sailors and bell-makers, and they built like it: stone drums on the ground, tall masts, and metal rope from mast to mast to carry the roofs and the streets.",
+   "idea": "They made bells and metal rope, and they built with them: stone drums on the ground, tall masts, and metal rope from mast to mast to carry the roofs and the streets. Those near the coast and the rivers were sailors too.",
    "built_of": "Grey-white fieldstone, thatch, tin and copper, metal rope, coloured glass bead, moonstone, dyed sailcloth and matting.",
    "shape": "Three things together: the round drum, the mast and the wire. In a ruin the thatch and cloth have gone, and a ring of leaning stone masts is left with its wires still up.",
    "types": {
@@ -833,7 +833,7 @@
     "Town": "the ground decides which of the three leads. Korydon had too little ground, so it hangs from its masts. Toklea has three channels, so its lanes are water",
     "Capital": "Orestheia: a hill of drums and domes, with a forest of chime-masts and rope bridges from terrace to terrace. Ayleid halls lie below",
     "Greathouse or hall": "one great roof with no post under it, hung on wire from a ring of masts outside. The floor is hollowed logs over a pit, so the whole hall is a drum",
-    "Knights' work": "stone ribs like a ship turned keel up, because the masons were shipwrights",
+    "Knights' work": "Eurydike, near Gideon and its harbour: stone ribs like a ship turned keel up, because shipwrights built it. Away from boat water a knights' hall is a long stone hall with columns",
     "Port": "round stone quays that go down into the water in steps, and boat-houses on posts",
     "Watch or bridge": "two drum towers with a wire bridge between them, and a leviathan horn to blow",
     "Shrine": "a ring open to the sky round a flat stone, hung with chimes for Z'en, Dibella, Mara and Kynareth",
@@ -867,7 +867,7 @@
      "glass beads, moonstone statues, cairns, and the vast complicated ruins of the capitals"
     ]
    ],
-   "ours": "One step: the rope and rigging that the lore gives their ships also carried their roofs and streets. The bead windows, the bell-shaped rooms and the three-lane plan are ours, each made from a thing the lore says they made.",
+   "ours": "One step: the metal rope that the lore gives their ships also carried their roofs and streets. The bead windows, the bell-shaped rooms and the three-lane plan are ours, each made from a thing the lore says they made.",
    "comment": "New. The comment only had the Chime-Keepers living in the ruins.",
    "places": [
     "orestheia",

@@ -113,9 +113,9 @@
   {
    "id": "peak-m4-m90",
    "kind": "identity",
-   "does": "The dead were lowered from the mast at the summit, and the basket still goes down.",
-   "lore": "The Kothringi were sailors who wove metal into ship's rope, and they buried their dead in cairns with glass beads.",
-   "people": "They lowered their dead the way a crew lowers a boat. The lowering is our idea. The rope, the cairns and the beads are from the lore.",
+   "does": "The mast at the summit lowered the dead into the cavern, and its basket still goes down.",
+   "lore": "The Kothringi buried their dead in cairns with glass beads, and they wove metal strands into rope.",
+   "people": "The cavern was a special burial place for the people of the ridge. That, and lowering the dead from the mast, are our own ideas. Whether you can ride in the basket is settled when the place is built.",
    "carries": true,
    "cite": [
     "Lore:Kothringi",
