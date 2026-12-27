@@ -55,7 +55,8 @@ candidates were seen.
    `terrain.json`) in a few lines of numpy; no verb gives it. `site`'s faults are notes on our record and the world
    build, never a pass mark: a carried place brings its own ground as a local patch (`place-site`). Sizes in the
    record are rough; a source is never ruled in or out by a size alone.
-2. **Culture and look.** What the place's people build: `python -m tools.places style <place_id>` prints its
+2. **Culture and look.** The people who built it, those who live there and its region have their rows in the one table of
+   identities (`newworld/sources/styles/identities.json`). What the place's people build: `python -m tools.places style <place_id>` prints its
    building style (what they build, materials, form, reference, the held mods that carry it, and its grounding),
    read from the place's design (its record's `made` and look), else its kind's (a ruin's builders), its culture's, else its
    region's row (`newworld/sources/styles/building_styles.jsonl`). Then what the region reads like: `region_note` (aspect look),

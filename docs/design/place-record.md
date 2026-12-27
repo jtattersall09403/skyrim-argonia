@@ -71,8 +71,8 @@ What follows from other facts, and is therefore not in a record:
 Some places stand as the owner signed them off: the destinations of the main quest, and the chief places of each faction. They are
 listed once, in his ruling's own row (`newworld/places/rulings.jsonl`, `kept-destinations`; `place_record.kept`), and no record says it
 again. The check fails any change of such a place's name, `what`, `under`, summary, notes, lore and gives. How it is made and what a quest
-needs of it stay open to its builder and the quests, and no limit, discovery rule or writing list is put to it. Only a later word of the
-owner's takes a place off the list.
+needs of it stay open to its builder and the quests, and no limit, discovery rule or writing list is put to it. A main quest
+destination may be reauthored as a proposal; it leaves the list when the owner has approved it, in the commit that writes its record.
 
 ## The check
 

@@ -1,0 +1,2115 @@
+{
+ "about": "Every place that issue 166 does not rewrite, read against newworld/sources/styles/identities.json. The fixes are proposals: none is applied.",
+ "places": [
+  {
+   "id": "estate-15-m110",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "small fix",
+   "why": "A Lilmoth-coast planter frame coated by a Shadowfen hut-maker is a reasoned exception, but the daub is called fat red clay from the red-clay-mound kit, and red clay is the Clay-Mound People colour with no reason for it here.",
+   "fix": "Make the daub the local brown or grey mud and retexture the red-clay-mound pieces to it.",
+   "name": "Daubed Hall",
+   "group": "clay"
+  },
+  {
+   "id": "estate-16-m108",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "An Archein planter house on a flooded undercroft taken over by a boat family, with thatch, salvage and stilt-reed kit, is the coast row Farm type.",
+   "fix": null,
+   "name": "Silt-Orrel Estate"
+  },
+  {
+   "id": "estate-23-m106",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "A planter house raised on thirty living palms with its old first house flooded below is stilt over drowned house, and the palms are explained by salt rot.",
+   "fix": null,
+   "name": "Palmwine House"
+  },
+  {
+   "id": "farm-14-m112",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "small fix",
+   "why": "A giant wooden vossa-satl with a thatch house is a lore-backed coast work, but the materials add brass keys, new metal from living Argonians with no reason.",
+   "fix": "Change brass keys to wood or bone keys.",
+   "name": "Singing Farm",
+   "group": "one",
+   "plain": "Its keys are new brass, and new metal is very rare. They become bone."
+  },
+  {
+   "id": "farm-15-m111",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "small fix",
+   "why": "The stake ring and plank bridge suit the coast, but the house is a fat clay one from the red-clay-mound kit, far from red clay country and with no reason given.",
+   "fix": "Build the house in reed, thatch and plaster on the stilt-reed kit, or give the clay a local colour and a reason.",
+   "name": "Guar Ring",
+   "group": "clay"
+  },
+  {
+   "id": "farm-18-m110",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "A family living in an abandoned wasp nest on a dead trunk is a found-trunk farm with its reason said.",
+   "fix": null,
+   "name": "Wasp Comb"
+  },
+  {
+   "id": "farm-22-m104",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "A fallen cypress hollowed by slug shaping is a found-trunk farm, explained by the storm and the lore craft.",
+   "fix": null,
+   "name": "Horned Barn"
+  },
+  {
+   "id": "fort-reedmoth",
+   "builder": "empire",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "A grey stone drum left by the Legion, with a burning well and Archwardens in it, is an Imperial fort with its own trouble.",
+   "fix": null,
+   "name": "Fort Reedmoth"
+  },
+  {
+   "id": "imperial-ruin-14-m109",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A brick corner of an emptied fort walled with looted Lilmoth furniture is Imperial work lived in by other people, with its history said.",
+   "fix": null,
+   "name": "Fort Halfwall"
+  },
+  {
+   "id": "imperial-ruin-18-m112",
+   "builder": "empire",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "A fallen grey stone lighthouse with a brick shed is Imperial work the marsh has beaten, and the Ayleid stone in its lamp is explained.",
+   "fix": null,
+   "name": "Toppled Tower"
+  },
+  {
+   "id": "imperial-ruin-22-m105",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A scorched grey stone block with an iron door, burnt by the An-Xileel, is a ruined Imperial fort.",
+   "fix": null,
+   "name": "Fort Blackdoor"
+  },
+  {
+   "id": "karketa",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "Stilt houses, fish racks and a whale jaw hung with woven cloth are the coast row Village type named almost word for word.",
+   "fix": null,
+   "name": "Karketa"
+  },
+  {
+   "id": "lilmothiit-ruin-12-m110",
+   "builder": "lilmothiit",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Turf domes and dug shell pits are fox-folk work, but the pits are bell-shaped, which is the Kothringi underground form.",
+   "fix": "Call and shape the pits round or egg-shaped instead of bell-shaped.",
+   "name": "White Pits",
+   "group": "one",
+   "plain": "The fox-folk's pits are shaped like bells, which is how the Kothringi dug. They become round."
+  },
+  {
+   "id": "lilmothiit-ruin-14-m113",
+   "builder": "lilmothiit",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "Buried domes under a dune with clay vents and tunnels are the fox-folk den, and the smugglers timber door is a plain join.",
+   "fix": null,
+   "name": "Kitsa Burrow"
+  },
+  {
+   "id": "lilmothiit-ruin-19-m110",
+   "builder": "lilmothiit",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Six round dug halls under a turf lip with mould light are the fox-folk den.",
+   "fix": null,
+   "name": "Bamboo Den"
+  },
+  {
+   "id": "lilmothiit-ruin-20-m105",
+   "builder": "lilmothiit",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A den dug under a dead giant crocodile is a striking found-thing exception whose reason, a bone roof does not fall, also covers the one straight passage.",
+   "fix": null,
+   "name": "Rormasu-Tzel"
+  },
+  {
+   "id": "lilmothiit-ruin-23-m103",
+   "builder": "lilmothiit",
+   "lives": "smugglers",
+   "verdict": "small fix",
+   "why": "A turf coil narrowing inward is fox-folk work, but it ends in a straight gallery and their row says never a straight passage.",
+   "fix": "Bend the gallery behind the worn post and drop the word straight.",
+   "name": "Coiled Mound",
+   "group": "one",
+   "plain": "One gallery of the fox-folk's den is straight, and theirs never are. It gets a bend."
+  },
+  {
+   "id": "nundi",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "Stilt huts on the family grave-stakes with plank walks and saltrice are coast building with a stated site reason.",
+   "fix": null,
+   "name": "Nundi"
+  },
+  {
+   "id": "sal-axan",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "Shell-scaled domes over clam beds in the lagoon are the coast row pearl domes.",
+   "fix": null,
+   "name": "Sal-Axan"
+  },
+  {
+   "id": "southwatch-keep",
+   "builder": "empire",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "Three Legion stone blocks with the Archwardens great wooden bow added is an Imperial fort with a plain join and a stated reason.",
+   "fix": null,
+   "name": "Southwatch Keep"
+  },
+  {
+   "id": "aphon-belvedere",
+   "builder": "empire",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "A whitewashed Imperial governor view-house and water tower, joined by the pirates own rope ladderway and ship figurehead, is Imperial work with a plain join.",
+   "fix": null,
+   "name": "Bramman's Watch"
+  },
+  {
+   "id": "cave-m32-m92",
+   "builder": null,
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "Nothing is built: a sea cave behind kelp used as the pirates store.",
+   "fix": null,
+   "name": "Kelp-Mouth Cave"
+  },
+  {
+   "id": "imperial-ruin-m34-m96",
+   "builder": "empire",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "A grey stone Legion signal tower with an outside stair, now the pirates lookout, is Imperial work.",
+   "fix": null,
+   "name": "Aphon Signal Tower"
+  },
+  {
+   "id": "shipwreck-m36-m95",
+   "builder": "smugglers",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Khajiit smuggler sloop wedged bow-down in a cleft is a wreck told apart by what she lies on.",
+   "fix": null,
+   "name": "The Sallow Anne"
+  },
+  {
+   "id": "fort-thornmoth",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A grey rough stone fort with red-brown tiles astride the Thorn road, run by Archwardens, is an Imperial fort.",
+   "fix": null,
+   "name": "Fort Thornmoth"
+  },
+  {
+   "id": "guxal",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Rooms melted into a gum drop on a depassa bough, with a Hist root in the bank, is a grown home whose reason (snakes will not climb gum) is said.",
+   "fix": null,
+   "name": "Guxal"
+  },
+  {
+   "id": "kharraluhl",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Kharraluhl"
+  },
+  {
+   "id": "logging-camp-25-m63",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "Huts in a notch sawn into one giant cypress are a one-found-thing camp of Thorn sawyers with the reason said (culture_id crimson-red is the Empire colour, and the table has no Thorn people).",
+   "fix": null,
+   "name": "Cutbank Camp"
+  },
+  {
+   "id": "outpost-12-m63",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Round floors inside a hollow dead cypress is the Root-Folk station as written.",
+   "fix": null,
+   "name": "Snakeskin Hollow"
+  },
+  {
+   "id": "outpost-23-m64",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Legion beast cage of iron on a stone drum, used as a bedroom against snakes, is an Imperial work with its reason said.",
+   "fix": null,
+   "name": "Thornway Watch"
+  },
+  {
+   "id": "ovezza",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Black stone arches, pitched hulls and green bronze of a drowned Velothi port, emptied by the flu, match the Velothi row and its sea tombs.",
+   "fix": null,
+   "name": "Ovezza"
+  },
+  {
+   "id": "thorn",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "fits",
+   "why": "An Ayleid-founded walled city rebuilt by Dunmer and Imperials with timber and reed Argonian quarters matches its layered history (culture_id crimson-red is the Empire colour, and the table has no row for Thorn or Thornmarsh).",
+   "fix": null,
+   "name": "Thorn"
+  },
+  {
+   "id": "tselan",
+   "builder": "stone-sleepers",
+   "lives": "stone-sleepers",
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Tselan"
+  },
+  {
+   "id": "tsonac",
+   "builder": "stone-sleepers",
+   "lives": "stone-sleepers",
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Tsonac"
+  },
+  {
+   "id": "nacydes",
+   "builder": "chime-keepers",
+   "lives": "chime-keepers",
+   "verdict": "fits",
+   "why": "Kothringi fieldstone fronts in a mine slot patched with wood and thatch, with the old casting work still going for small tin and copper chimes, is the Chime-Keepers mine hamlet.",
+   "fix": null,
+   "name": "Nacydes"
+  },
+  {
+   "id": "peak-m11-m84",
+   "builder": "kothringi",
+   "lives": "chime-keepers",
+   "verdict": "fits",
+   "why": "Round stone huts with chimneys sunk in a windy hilltop as a smoke watch are Kothringi work kept up by one Chime-Keeper.",
+   "fix": null,
+   "name": "Four Smokes"
+  },
+  {
+   "id": "peak-m4-m90",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A mast with metal stays, bead-set cairns and a cavern of the dead is the Kothringi tomb.",
+   "fix": null,
+   "name": "Aunike Crown"
+  },
+  {
+   "id": "tydeos",
+   "builder": "kothringi",
+   "lives": "chime-keepers",
+   "verdict": "fits",
+   "why": "Round fieldstone houses on a ledge reached by a harpoon stair and wire rail are Kothringi work lived in.",
+   "fix": null,
+   "name": "Tydeos"
+  },
+  {
+   "id": "abandoned-village-m10-m100",
+   "builder": "mine-burners",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "Black timber halls on piles round their Hist, older than the mine burning and sinking since, is a Mine-Burner village with its story said.",
+   "fix": null,
+   "name": "Xul-Uxith"
+  },
+  {
+   "id": "lilmothiit-ruin-m6-m97",
+   "builder": "lilmothiit",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "The turf dome and warren are the fox-folk den, but the record culture is steel-blue, the Mine-Burners colour, on a fox-folk ruin no one lives in.",
+   "fix": "Set culture_id to null as on the other Lilmothiit dens.",
+   "name": "Ra'tal Den",
+   "group": "label"
+  },
+  {
+   "id": "logging-camp-m19-m101",
+   "builder": "empire",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "The fellers sawn house lifted by a mangrove, with a Soulrest salvage crew in tents beside it, is Imperial work used by others.",
+   "fix": null,
+   "name": "Old Cookhouse"
+  },
+  {
+   "id": "oeneas",
+   "builder": "kothringi",
+   "lives": "chime-keepers",
+   "verdict": "fits",
+   "why": "Round fieldstone houses under a willow hung with old copper chimes, still cast from the Kothringi waste, is the grove of chimes in the row.",
+   "fix": null,
+   "name": "Oeneas"
+  },
+  {
+   "id": "outpost-m11-m102",
+   "builder": "mine-burners",
+   "lives": "mine-burners",
+   "verdict": "fits",
+   "why": "A banded clay hill with two smoking necks over the burnt company street is the clay hill with two chimneys named in the row.",
+   "fix": null,
+   "name": "Black Mouths"
+  },
+  {
+   "id": "outpost-m13-m96",
+   "builder": "mine-burners",
+   "lives": "mine-burners",
+   "verdict": "fits",
+   "why": "A hide lodge round a bared leviathan tusk is a one-family camp round a found bone, with the reason said.",
+   "fix": null,
+   "name": "Tusk Bend"
+  },
+  {
+   "id": "outpost-m14-m89",
+   "builder": "naka-desh",
+   "lives": "naka-desh",
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Gar Pens"
+  },
+  {
+   "id": "outpost-m16-m87",
+   "builder": "mine-burners",
+   "lives": "mine-burners",
+   "verdict": "fits",
+   "why": "Bells of the family own shed skin on poles with a low house is one odd family work with its reason said (the dead go to Jarecai).",
+   "fix": null,
+   "name": "Standing Skins"
+  },
+  {
+   "id": "outpost-m17-m97",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Egg baskets in a hollow dead cypress over Hist roots are Root-Folk egg nests built into wood.",
+   "fix": null,
+   "name": "Xal-Gah"
+  },
+  {
+   "id": "outpost-m19-m103",
+   "builder": "mine-burners",
+   "lives": "mine-burners",
+   "verdict": "fits",
+   "why": "Fire-made black glass trunks lived in are the burnt thing lived in that the row names at Glasswood.",
+   "fix": null,
+   "name": "Glasswood"
+  },
+  {
+   "id": "outpost-m9-m99",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "An arch of trained living roots over a channel with hung baskets is the Root-Folk station as written.",
+   "fix": null,
+   "name": "Rootsling"
+  },
+  {
+   "id": "tribal-camp-m18-m91",
+   "builder": "paatru",
+   "lives": "paatru",
+   "verdict": "small fix",
+   "why": "Flooded mud rooms dug below the river are Paatru, but they are roofed with red baked domes and lit vents from the Clay-Mound kit where the row says brown mud, little above ground and no light outside.",
+   "fix": "Make the domes low brown mud humps with no light showing.",
+   "name": "Red Wallow",
+   "group": "clay"
+  },
+  {
+   "id": "agia-nero",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Three leaning grey stone drums over a sunken well are an Imperial fort beaten by the marsh.",
+   "fix": null,
+   "name": "Agia Nero"
+  },
+  {
+   "id": "ayleid-ruin-m15-m69",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "fits",
+   "why": "One white arch, a light shaft and a sunk court of the lord sculptures are Barsaebic Ayleid work.",
+   "fix": null,
+   "name": "Aransel"
+  },
+  {
+   "id": "ayleid-ruin-m8-m65",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A sunk white marble bath with fallen columns is the Barsaebic baths named in the row.",
+   "fix": null,
+   "name": "Vanua Nen"
+  },
+  {
+   "id": "farm-m6-m64",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "fits",
+   "why": "A Dunmer and Argonian family farm on a raised mound, with ancestor stones and a Hist shoot side by side, is the northern row Farm.",
+   "fix": null,
+   "name": "Urvyn Farm"
+  },
+  {
+   "id": "fort-rustmoth",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A square grey granite fort crusted with its own bog iron is an Imperial fort with its own trouble.",
+   "fix": null,
+   "name": "Fort Rustmoth"
+  },
+  {
+   "id": "gandranen",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "A split white dome library over a Fenlord tomb is Barsaebic work, but its kits include kothringi-deep, another people's underground.",
+   "fix": "Cut the book tunnels and halls from ayleid-white (or a neutral book-tunnel set) instead of kothringi-deep.",
+   "name": "Gandranen",
+   "group": "one",
+   "plain": "The Ayleid library uses Kothringi tunnels below. They become white Ayleid stone."
+  },
+  {
+   "id": "gemin",
+   "builder": "orma",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Lightless rounded passages with a hand ridge are Orma, but the mouth is two white slabs from the ayleid-white kit, the Barsaebic stone.",
+   "fix": "Make the leaning slabs and halls of bare dark cut rock and drop white.",
+   "name": "Gemin",
+   "group": "one",
+   "plain": "The Orma's dark cut rock has two white Ayleid slabs at its mouth. They become the same dark rock."
+  },
+  {
+   "id": "loriasel",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A white limestone theatre with bronze gratings and a citadel inside the hill is Barsaebic Ayleid work.",
+   "fix": null,
+   "name": "Loriasel"
+  },
+  {
+   "id": "outpost-m11-m63",
+   "builder": "sedge-wardens",
+   "lives": "sedge-wardens",
+   "verdict": "fits",
+   "why": "Wardens living on dried giant lotus leaves with reed mats over a flooding hollow is one great light work with its reason said.",
+   "fix": null,
+   "name": "Highwater"
+  },
+  {
+   "id": "outpost-m13-m65",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "fits",
+   "why": "An old stone road post with hide tents, stacked reed and a moored barge is a plain Stormhold work camp with the join visible.",
+   "fix": null,
+   "name": "Ashgate Landing"
+  },
+  {
+   "id": "outpost-m16-m68",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Rooms of reed screens between great dead Hist roots with a young tree on top is Root-Folk building.",
+   "fix": null,
+   "name": "Tum-Deek"
+  },
+  {
+   "id": "outpost-m6-m66",
+   "builder": "sedge-wardens",
+   "lives": "sedge-wardens",
+   "verdict": "small fix",
+   "why": "The grown seed dolls are explained, but the egg house and dwelling are of grown root where the Sedge-Wardens weave reed and fence their young Hist.",
+   "fix": "Make the house and egg house woven reed and set a woven fence by the Hist.",
+   "name": "Hist-Deek Fen",
+   "group": "one",
+   "plain": "The egg house is grown from living root, as the Root-Folk build. The Sedge-Wardens weave, so it becomes woven reed."
+  },
+  {
+   "id": "slough-point",
+   "builder": "empire",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "An Imperial white ashlar bridge with driftwood houses hung under it is the frontier row's Imperial thing with an Argonian life in it.",
+   "fix": null,
+   "name": "Slough Point"
+  },
+  {
+   "id": "tribal-camp-m9-m70",
+   "builder": "naga",
+   "lives": "naga",
+   "verdict": "fits",
+   "why": "A ring of planted spears and hide shelters round a sunk court of a buried xanmeer is a Naga camp under a fence of spears.",
+   "fix": null,
+   "name": "Broken Spear Camp"
+  },
+  {
+   "id": "echo-deep",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "Nothing is built: a coral trench with eels, roots and wrecks.",
+   "fix": null,
+   "name": "Echo Deep"
+  },
+  {
+   "id": "shipwreck-25-m111",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Company salvage barge with a brass lantern, capsized lifting a xanmeer block, is a foreign wreck with its cause shown.",
+   "fix": null,
+   "name": "The Kelp Lantern"
+  },
+  {
+   "id": "sunken-ruin-24-m109",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A grey drowned xanmeer with drop floors and levers is Argonian work from before the Duskfall.",
+   "fix": null,
+   "name": "Stone Claws"
+  },
+  {
+   "id": "sunken-ruin-27-m111",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A dark leaning stepped tower on the sea floor is the xanmeer-age drowned spire.",
+   "fix": null,
+   "name": "Zeshul-Tha Spire"
+  },
+  {
+   "id": "sunken-ruin-28-m103",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A stepped temple and road round a drowned Hist, with a tower added to tend its crown, is xanmeer-age work.",
+   "fix": null,
+   "name": "Drowned Tree"
+  },
+  {
+   "id": "sunken-ruin-30-m101",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Sunstone Spire"
+  },
+  {
+   "id": "sunken-ruin-30-m108",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A drowned stone spire wrapped in Company chains with a salvage platform is xanmeer-age work with a plain later join.",
+   "fix": null,
+   "name": "Va-Seeth Spire"
+  },
+  {
+   "id": "sunken-ruin-31-m110",
+   "builder": "xanmeer-age",
+   "lives": "smugglers",
+   "verdict": "small fix",
+   "why": "The carved crocodile head is work of the xanmeer age, but its six rooms are round and theirs are square.",
+   "fix": "Make the rooms square.",
+   "name": "Crocodile Light",
+   "group": "one",
+   "plain": "Its six rooms are round. Argonians of that age built square, so they become square."
+  },
+  {
+   "id": "ayleid-ruin-m18-m71",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Three white Ayleid causeway arches over a sunk hall are Barsaebic work.",
+   "fix": null,
+   "name": "Anutasil"
+  },
+  {
+   "id": "imperial-ruin-m19-m74",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A grey Legion watchtower with a family street cut under it against the peat fire is Imperial work with its history said.",
+   "fix": null,
+   "name": "Forty Doors"
+  },
+  {
+   "id": "kothringi-ruin-m14-m71",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Rings of round fieldstone houses, standing stones and moonstone statues are the Kothringi hill town.",
+   "fix": null,
+   "name": "Moonstone Hill"
+  },
+  {
+   "id": "kothringi-ruin-m23-m76",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Glazed waste hills, kiln halls, a wire rope bridge and an older Ayleid store hall below are Kothringi work places.",
+   "fix": null,
+   "name": "Shard Hills"
+  },
+  {
+   "id": "outpost-m15-m73",
+   "builder": "hutan-tzel",
+   "lives": "hutan-tzel",
+   "verdict": "fits",
+   "why": "The mast of black wamasu bone and the ring of stakes are the Hutan-Tzel's spiked forms.",
+   "fix": null,
+   "name": "Lightning Mast"
+  },
+  {
+   "id": "outpost-m21-m74",
+   "builder": "hutan-tzel",
+   "lives": "hutan-tzel",
+   "verdict": "fits",
+   "why": "Trained willow warriors and rune-cut posts are the Hutan-Tzel's own boundary marks.",
+   "fix": null,
+   "name": "Spear Willows"
+  },
+  {
+   "id": "umpholo",
+   "builder": "empire",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "A mission chapel with stilt houses in its nave is the frontier's Imperial thing with an Argonian life in it.",
+   "fix": null,
+   "name": "Umpholo"
+  },
+  {
+   "id": "abandoned-village-m11-m107",
+   "builder": "soulrest-coast",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Trained vine is unlike Soulrest's materials, but HISTORY says the diggers' families trained it for roofs and it was left uncut since 3E 426.",
+   "fix": null,
+   "name": "Flintvine Halls"
+  },
+  {
+   "id": "acra-tiin",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "Boats turned over on the white beach are the Soulrest coast's ships taken apart.",
+   "fix": null,
+   "name": "Acra-Tiin"
+  },
+  {
+   "id": "chasepoint",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "A merchantman sawn into a street is the Soulrest coast's village type.",
+   "fix": null,
+   "name": "Chasepoint"
+  },
+  {
+   "id": "imperial-ruin-m17-m113",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A grey Legion tower with a smugglers' driftwood frame added shows the join plainly.",
+   "fix": null,
+   "name": "Mistwatch"
+  },
+  {
+   "id": "imperial-ruin-m23-m103",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A grey stone Legion fort, flooded and overgrown, is the Empire's work losing to the marsh.",
+   "fix": null,
+   "name": "Wrackmoth"
+  },
+  {
+   "id": "logging-camp-m20-m107",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "small fix",
+   "why": "Red gum heap and sawn plank suit the Soulrest coast, but the kit part is called the Mine-Burner set, the Banujha people's.",
+   "fix": "Rename the kit part in MADE from 'the Mine-Burner set' to a Soulrest red gum timber set, with nothing charred.",
+   "name": "Giant's Timber",
+   "group": "one",
+   "plain": "It borrows burnt timber from the Mine-Burners. It becomes red gum, which is what is cut there."
+  },
+  {
+   "id": "mine-m12-m107",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A timber trestle, rails and brick of the burned Imperial concession suit Cape Percar.",
+   "fix": null,
+   "name": "Old Goldseam"
+  },
+  {
+   "id": "mine-m17-m106",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Charred concession timber under fungus is a Soulrest mine the tribes burned.",
+   "fix": null,
+   "name": "Blackdrift"
+  },
+  {
+   "id": "mine-m17-m112",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Imperial headframe and levels, with an older xanmeer carved with Soulrest's wraxu, match the concession's history.",
+   "fix": null,
+   "name": "Ninth Shaft"
+  },
+  {
+   "id": "mine-m22-m103",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A burnt concession iron pit is the Soulrest coast's holes and fires.",
+   "fix": null,
+   "name": "Ashfall Cut"
+  },
+  {
+   "id": "naxan",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "Thatch on stilts is not Soulrest's named material, but HISTORY gives a timber landing and the monsoon as why eight houses share one roof.",
+   "fix": null,
+   "name": "Naxan"
+  },
+  {
+   "id": "outpost-m15-m112",
+   "builder": "mine-burners",
+   "lives": "mine-burners",
+   "verdict": "fits",
+   "why": "Scorched mine timber round the sunk flagship's mast is Mine-Burner building, and their war of 3E 427 explains their being here.",
+   "fix": null,
+   "name": "Kaal-Tzel"
+  },
+  {
+   "id": "outpost-m22-m98",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "A cane fish-basket hall over a roofless Kothringi round house keeps the old stone plain below the family's own work, built as their fish trap.",
+   "fix": null,
+   "name": "Creel Ford"
+  },
+  {
+   "id": "percar-scar",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "Nothing is built: the slab of Great Burn peat crust is the burnt country itself.",
+   "fix": null,
+   "name": "Percar Scar"
+  },
+  {
+   "id": "quarry-m14-m107",
+   "builder": "xanmeer-age",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "A stepped pit dug round the Duskfall to bury statues of Sithis is a reasoned inverted xanmeer, with Imperials living in a cave on it.",
+   "fix": null,
+   "name": "Leaning Idols"
+  },
+  {
+   "id": "quarry-m18-m109",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "Plank floors down a red quarry cleft suit the Soulrest coast's quarried holes, with no stone raised.",
+   "fix": null,
+   "name": "Red Chimney"
+  },
+  {
+   "id": "ayiin",
+   "builder": "xanmeer-age",
+   "lives": "stone-sleepers",
+   "verdict": "fits",
+   "why": "A black stepped waterwork from before the Duskfall, mended in stone by Stone-Sleepers, fits both rows.",
+   "fix": null,
+   "name": "Ayiin"
+  },
+  {
+   "id": "balormaak",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Tall narrow black towers with silt-strider doors are Cantemiric Velothi.",
+   "fix": null,
+   "name": "Balormaak"
+  },
+  {
+   "id": "cave-11-m71",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "A natural holed cliff of hackwings with nothing built.",
+   "fix": null,
+   "name": "Sawbeak Cliff"
+  },
+  {
+   "id": "hirecan",
+   "builder": "agaceph",
+   "lives": "agaceph",
+   "verdict": "fits",
+   "why": "A sinkhole street with bright rafts, limed reed gables and books is the Agaceph hamlet.",
+   "fix": null,
+   "name": "Hirecan"
+  },
+  {
+   "id": "kaochalit",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Black Velothi stone round a tomb well is right, but its culture is sky-blue, the Stone-Sleepers'; House Cardruhn and the Velothi are not them.",
+   "fix": "Set the record's culture to none, as at Balormaak.",
+   "name": "Kaochalit",
+   "group": "label"
+  },
+  {
+   "id": "mine-16-m69",
+   "builder": "stone-sleepers",
+   "lives": "stone-sleepers",
+   "verdict": "fits",
+   "why": "A stepped quarry under a lid of rock is a Stone-Sleeper work place.",
+   "fix": null,
+   "name": "Undercut Hill"
+  },
+  {
+   "id": "mine-20-m70",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "A leviathan jaw fired as a lime kiln is Noota Nara's clay-mound burners using one odd found thing, with the reason given.",
+   "fix": null,
+   "name": "Jawbone Kiln"
+  },
+  {
+   "id": "mine-25-m68",
+   "builder": "stone-sleepers",
+   "lives": "stone-sleepers",
+   "verdict": "fits",
+   "why": "A Stone-Sleeper quarry pool over a white Ayleid theatre lit by welkynd stones keeps each people's stone apart.",
+   "fix": null,
+   "name": "Daystone Cut"
+  },
+  {
+   "id": "noota-nara",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "Low domed clay houses on the lake clay, along the dragon's glass street, are clay-mound building with a striking reason.",
+   "fix": null,
+   "name": "Noota Nara"
+  },
+  {
+   "id": "outpost-25-m71",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Cypresses grafted into one house are Root-Folk building, set on the cliff to dry hides.",
+   "fix": null,
+   "name": "Cypress Edge"
+  },
+  {
+   "id": "outpost-6-m65",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "A leaning tree propped and lived on is Root-Folk dead wood, poles and vine.",
+   "fix": null,
+   "name": "Leaning Tree"
+  },
+  {
+   "id": "outpost-7-m69",
+   "builder": "sedge-wardens",
+   "lives": "sedge-wardens",
+   "verdict": "fits",
+   "why": "Woven round houses hung in a sinkhole are Sedge-Warden weaving, and HISTORY says they came from Jal-Veesa.",
+   "fix": null,
+   "name": "Sunken Grove"
+  },
+  {
+   "id": "oxayo",
+   "builder": "stone-sleepers",
+   "lives": "stone-sleepers",
+   "verdict": "small fix",
+   "why": "The stone is the Stone-Sleepers', but the whole tower is a round drum with a round bedroom and their row says never round plans; only the points are explained.",
+   "fix": "Add one line to HISTORY saying why it is round (no corner or ledge for a hackwing to grip), or square the tower.",
+   "name": "Oxayo",
+   "group": "one",
+   "plain": "It is a round tower in a country of square stone. It stays round and gets a reason: there is no corner for a hackwing to grip."
+  },
+  {
+   "id": "tribal-camp-12-m71",
+   "builder": "sarpa",
+   "lives": "naga",
+   "verdict": "fits",
+   "why": "Wings of the Sarpa dead on a high rock reached from above are the Sarpa roost, taken over by Naga who only camp.",
+   "fix": null,
+   "name": "Winged Rock"
+  },
+  {
+   "id": "arorha",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "A red clay hill with homes and kilns in one earthwork round a harbour is the clay-mound village.",
+   "fix": null,
+   "name": "Arorha"
+  },
+  {
+   "id": "bala-karag",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Seven black tomb towers are Velothi, but the flooded lowest hall is drawn from the drowned-xanmeer kit, the old Argonians'.",
+   "fix": "Build the flooded hall from velothi-stone.",
+   "name": "Bala Karag",
+   "group": "one",
+   "plain": "The flooded hall of this Velothi place uses old Argonian stone. It becomes black Velothi stone."
+  },
+  {
+   "id": "kornakim",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Black stone and a tall tower are Velothi, and the low domes are explained by sand burying the house to its roofs.",
+   "fix": null,
+   "name": "Kornakim"
+  },
+  {
+   "id": "mine-28-m65",
+   "builder": "thorn-dunmer",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Dres terraces worked by House Ulvarys carry culture crimson-red, which is the Empire's.",
+   "fix": "Set the record's culture to none.",
+   "name": "Coldbrine Mine",
+   "group": "label"
+  },
+  {
+   "id": "outpost-29-m66",
+   "builder": null,
+   "lives": "empire",
+   "verdict": "fits",
+   "why": "A mangrove hedge planted by House Dres, with a reed house hung in it by Argonian wardens, has its reason in HISTORY.",
+   "fix": null,
+   "name": "Marshgate Watch"
+  },
+  {
+   "id": "shipwreck-33-m67",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Company freighter with a crop in her hold is an Imperial ship of the story, with its reason given.",
+   "fix": null,
+   "name": "Wreck of the Pale Harvest"
+  },
+  {
+   "id": "shipwreck-35-m71",
+   "builder": "smugglers",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A clinker smuggler sloop broken on a rock is a wreck told apart by what she lies on.",
+   "fix": null,
+   "name": "Wreck of the Brindle Gull"
+  },
+  {
+   "id": "tribal-camp-28-m76",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "Totems of steel and a shield-shored trench are a one-off with its reason, the battle of the Arnesian War.",
+   "fix": null,
+   "name": "Field of Many Swords"
+  },
+  {
+   "id": "virtluush",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Black Velothi walls and a Mephala pit are right, but the cistern is drawn from the drowned-xanmeer kit, the old Argonians'.",
+   "fix": "Build the cistern from velothi-stone.",
+   "name": "Virtluush",
+   "group": "one",
+   "plain": "The cistern of this Velothi place uses old Argonian stone. It becomes black Velothi stone."
+  },
+  {
+   "id": "ysan",
+   "builder": "xanmeer-age",
+   "lives": "stone-sleepers",
+   "verdict": "fits",
+   "why": "Stone-Sleepers raising an older Argonian colossus in cut stone is their way taken further; reed awnings and tents are only a work camp.",
+   "fix": null,
+   "name": "Ysan"
+  },
+  {
+   "id": "yuva-goli",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Woven nests hung in one great mangrove are Root-Folk rooms round a tree, hung because the shore has no cliff.",
+   "fix": null,
+   "name": "Yuva-Goli"
+  },
+  {
+   "id": "fort-silvermoth",
+   "builder": "murkmire-coast",
+   "lives": "empire",
+   "verdict": "fits",
+   "why": "Reed towers on Legion brick stumps are Murkmire Archwardens building as at home, with the join plain.",
+   "fix": null,
+   "name": "Fort Silvermoth"
+  },
+  {
+   "id": "gideon",
+   "builder": "gideon-frontier",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "Brick, ochre plaster and red tile over Ayleid Twyllbek, with reed lodges on piles, is the frontier city row.",
+   "fix": null,
+   "name": "Gideon"
+  },
+  {
+   "id": "giovesse",
+   "builder": "empire",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "Plank and reed huts against a ruined Imperial castle are the frontier living on Cyrodiil's work.",
+   "fix": null,
+   "name": "Giovesse"
+  },
+  {
+   "id": "hixinoag",
+   "builder": "gideon-frontier",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "House fronts of four makes on a grounded raft are the frontier's village type.",
+   "fix": null,
+   "name": "Hixinoag"
+  },
+  {
+   "id": "imperial-ruin-m25-m85",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A leaning round Imperial tower used by smugglers is the Empire losing to the marsh.",
+   "fix": null,
+   "name": "Gideon South Watch"
+  },
+  {
+   "id": "kothringi-ruin-m24-m89",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "An open ring of columns, flat altar and dyed glass beads for Dibella is the Kothringi shrine, roofed since by roots.",
+   "fix": null,
+   "name": "Leafstone Shrine"
+  },
+  {
+   "id": "olvani",
+   "builder": "gideon-frontier",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "Huts on posts under wreck masts and nets round a moonstone Kothringi statue are a reasoned frontier fishing village.",
+   "fix": null,
+   "name": "Olvani"
+  },
+  {
+   "id": "outpost-m25-m90",
+   "builder": "naka-desh",
+   "lives": "naka-desh",
+   "verdict": "fits",
+   "why": "A house of coiled old Kothringi cable over their rope hall is the Naka-Desh rope house.",
+   "fix": null,
+   "name": "Ropewalk"
+  },
+  {
+   "id": "fort-gysilla",
+   "builder": "empire",
+   "lives": "empire",
+   "verdict": "fits",
+   "why": "A grey keep buried in layer on layer of Argonian thatch is an Imperial fort with its trouble and its reason.",
+   "fix": null,
+   "name": "Fort Gysilla"
+  },
+  {
+   "id": "julo",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "fits",
+   "why": "Stone footings, causeway and reed-and-mud walls are the Stormhold manner, and HISTORY says families from the northern river brought it.",
+   "fix": null,
+   "name": "Julo"
+  },
+  {
+   "id": "marzai",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "One red kiln up a whole hill with houses on its flanks is the clay-mound village.",
+   "fix": null,
+   "name": "Marzai"
+  },
+  {
+   "id": "outpost-14-m85",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Rooms cut in a drowned dead cypress that was never a Hist are Root-Folk hollow-trunk building.",
+   "fix": null,
+   "name": "Heartwood"
+  },
+  {
+   "id": "tribal-camp-9-m83",
+   "builder": "tumnatu",
+   "lives": "naga",
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "The Ribcage"
+  },
+  {
+   "id": "yalugo",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "fits",
+   "why": "Clay, reed and thatch farmhouses with found eggshells as sheds suit the lake's clay bank, with the oddity explained.",
+   "fix": null,
+   "name": "Yalugo"
+  },
+  {
+   "id": "helstrom",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Huts and mud domes among great roots round the Hist and the old xanmeer are the Root-Folk city (the owner says leave it as it is).",
+   "fix": null,
+   "name": "Helstrom"
+  },
+  {
+   "id": "nemeon",
+   "builder": "kothringi",
+   "lives": "chime-keepers",
+   "verdict": "fits",
+   "why": "Moored Kothringi boats wired to their drowned round houses, mended in reed, are the Chime-Keepers' moored fleet.",
+   "fix": null,
+   "name": "Nemeon"
+  },
+  {
+   "id": "outpost-1-m75",
+   "builder": null,
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "A dead bled Hist root with hide shelters round it is a found thing with its story, not a lived-in Hist.",
+   "fix": null,
+   "name": "Bled Root"
+  },
+  {
+   "id": "outpost-1-m81",
+   "builder": "root-folk",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Woven root cups over an old hatchery are grown root building, and HISTORY explains the Veeskhleel who took them.",
+   "fix": null,
+   "name": "Thtithil-Gah"
+  },
+  {
+   "id": "outpost-6-m77",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "A wild fig with lime-crusted dead has nothing built.",
+   "fix": null,
+   "name": "Medusa Fig"
+  },
+  {
+   "id": "outpost-m13-m79",
+   "builder": "hutan-tzel",
+   "lives": "hutan-tzel",
+   "verdict": "fits",
+   "why": "Round hide huts on black wamasu bone posts are Hutan-Tzel building.",
+   "fix": null,
+   "name": "Black-Bone Ferry"
+  },
+  {
+   "id": "outpost-m2-m79",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Stake rings are not grown work, but the record says why: to keep the lethal country off a rise with no Hist.",
+   "fix": null,
+   "name": "Ixu-Maan"
+  },
+  {
+   "id": "outpost-m3-m83",
+   "builder": "root-folk",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A mud burial mound with carved grave-stakes is an abandoned Root-Folk village's.",
+   "fix": null,
+   "name": "Leaning Stakes"
+  },
+  {
+   "id": "outpost-m7-m77",
+   "builder": "hutan-tzel",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A split rune totem, charred stockade and canoe shed are the dead Hutan-Tzel post's.",
+   "fix": null,
+   "name": "Wamasu-Uxith"
+  },
+  {
+   "id": "tribal-camp-m12-m74",
+   "builder": "naga",
+   "lives": "naga",
+   "verdict": "fits",
+   "why": "Skeletons in their gear on a root arch are the Naga camp.",
+   "fix": null,
+   "name": "The Spine"
+  },
+  {
+   "id": "tribal-camp-m13-m77",
+   "builder": "paatru",
+   "lives": "paatru",
+   "verdict": "small fix",
+   "why": "The mud totem and its galleries are reasoned, but it is red clay in Murkwood and carries culture forest-green, the Root-Folk's.",
+   "fix": "Make the clay brown swamp mud (not red clay) and set the culture to none.",
+   "name": "Clay-Face Mere",
+   "group": "clay"
+  },
+  {
+   "id": "tribal-camp-m2-m71",
+   "builder": "xanmeer-age",
+   "lives": "naga",
+   "verdict": "small fix",
+   "why": "A tipped black xanmeer with Naga tents is right, but the culture is forest-green, the Root-Folk's.",
+   "fix": "Set the record's culture to none, as at The Spine.",
+   "name": "Tumbled Xanmeer",
+   "group": "label"
+  },
+  {
+   "id": "tribal-camp-m7-m80",
+   "builder": "barsaebic",
+   "lives": "naga",
+   "verdict": "small fix",
+   "why": "White Ayleid pillars and blue lamps with Naga hide shelters are right, but the culture is forest-green, the Root-Folk's.",
+   "fix": "Set the record's culture to none, as at The Spine.",
+   "name": "White-Tooth Mound",
+   "group": "label"
+  },
+  {
+   "id": "armanias",
+   "builder": "gideon-frontier",
+   "lives": "gideon-frontier",
+   "verdict": "fits",
+   "why": "Houses coiled and fired like jars are shaped earth on a red clay rise, and HISTORY says their reed houses rotted.",
+   "fix": null,
+   "name": "Armanias"
+  },
+  {
+   "id": "imperial-ruin-m19-m82",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A sunken Imperial waystation held up by bamboo is the marsh winning.",
+   "fix": null,
+   "name": "Canebrake Waystation"
+  },
+  {
+   "id": "kothringi-ruin-m17-m86",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A round fieldstone vault, ring of stones, keel-worn slip and scarlet sail are Kothringi boatbuilders.",
+   "fix": null,
+   "name": "Boatbuilders' Slip"
+  },
+  {
+   "id": "kothringi-ruin-m19-m79",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Concentric fieldstone cairns to Z'en are Kothringi tombs taken further.",
+   "fix": null,
+   "name": "Ring Cairn"
+  },
+  {
+   "id": "kothringi-ruin-m21-m84",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Carved heads round a quarry pool with cairns behind are a reasoned Kothringi burial work, with no writing or square forms.",
+   "fix": null,
+   "name": "Quarry of Faces"
+  },
+  {
+   "id": "outpost-m18-m84",
+   "builder": "naka-desh",
+   "lives": "naka-desh",
+   "verdict": "fits",
+   "why": "Reed thatch running into the river and red dreugh shell are a Naka-Desh work built on and under the water.",
+   "fix": null,
+   "name": "Shellcutters' Landing"
+  },
+  {
+   "id": "outpost-m20-m77",
+   "builder": "naka-desh",
+   "lives": "naka-desh",
+   "verdict": "fits",
+   "why": "A hide sail on a wrecked fleet's masts over a Kothringi pebble floor is a fishing-river people's work with the reason given.",
+   "fix": null,
+   "name": "Hide Masts"
+  },
+  {
+   "id": "outpost-m23-m80",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "small fix",
+   "why": "The whole tower is woven black and white reed in open swamp, which is the woven-reed form the Root-Folk row warns off; the history explains why not stone but not why woven rather than grown.",
+   "fix": "Make the walls trained living root rising from the causeway roots (or woven panels on a grown root frame).",
+   "name": "Xal-Jum",
+   "group": "one",
+   "plain": "The Root-Folk's tower is woven reed. They grow their buildings, so it becomes woven panels on a frame of living root."
+  },
+  {
+   "id": "tribal-camp-m16-m82",
+   "builder": "paatru",
+   "lives": "paatru",
+   "verdict": "fits",
+   "why": "A low turfed wattle hump with nothing tall fits the Paatru, and the hunting screen gives the reason for a dry gallery.",
+   "fix": null,
+   "name": "Long Blind"
+  },
+  {
+   "id": "tribal-camp-m22-m83",
+   "builder": "kothringi",
+   "lives": "paatru",
+   "verdict": "small fix",
+   "why": "The gate and ring street are Kothringi, but MADE says dark fieldstone (theirs is grey-white), and the Paatru live in hide tents although their row digs mud humps with nothing showing.",
+   "fix": "Make the fieldstone grey-white and the tents low mud-and-reed-mat humps.",
+   "name": "Knocking Gate",
+   "group": "one",
+   "plain": "The Kothringi gate is dark stone, and theirs was grey-white. The Paatru there live in tents, and they become mud humps."
+  },
+  {
+   "id": "badal",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "Raw red clay towers built by diggers from Aroxhu, who still hatch there, take the Clay-Mound way to three coloured springs.",
+   "fix": null,
+   "name": "Badal"
+  },
+  {
+   "id": "fort-swiftmoth",
+   "builder": "empire",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "A roofless grey Legion keep mended with sail and hide by its squatters shows the join plainly.",
+   "fix": null,
+   "name": "Fort Swiftmoth"
+  },
+  {
+   "id": "inoio",
+   "builder": "three-waters",
+   "lives": "three-waters",
+   "verdict": "fits",
+   "why": "A bridge-house of one dead serpent's hide and ribs is a single found thing with its reason told.",
+   "fix": null,
+   "name": "Inoio"
+  },
+  {
+   "id": "oju",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "Reed houses lifted on mangrove backs above storm wrack are a Lilmoth-coast village with the reason given.",
+   "fix": null,
+   "name": "Oju"
+  },
+  {
+   "id": "shalaia",
+   "builder": "three-waters",
+   "lives": "three-waters",
+   "verdict": "fits",
+   "why": "Rooms dug into shell heaps over fox-folk rooms are a stated exception to reed, because a heap does not sink.",
+   "fix": null,
+   "name": "Shalaia"
+  },
+  {
+   "id": "shipwreck-25-m95",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Senchal Khajiit cog beached whole is a foreign wreck with its history told; the table has no row for such ships.",
+   "fix": null,
+   "name": "Wreck of the Tidewarden"
+  },
+  {
+   "id": "siluo",
+   "builder": "three-waters",
+   "lives": "three-waters",
+   "verdict": "fits",
+   "why": "A ring of woven reed humps renewed yearly is Three Waters reed work with its head and legs explained.",
+   "fix": null,
+   "name": "Siluo"
+  },
+  {
+   "id": "tapauo",
+   "builder": "three-waters",
+   "lives": "three-waters",
+   "verdict": "fits",
+   "why": "A hollow straw totem barn over a sunken Dres barge is a light woven work with the reason given.",
+   "fix": null,
+   "name": "Tapauo"
+  },
+  {
+   "id": "velothi-ruin-23-m97",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Dralas Tomb"
+  },
+  {
+   "id": "xi-inou",
+   "builder": "three-waters",
+   "lives": "three-waters",
+   "verdict": "small fix",
+   "why": "A moored hide lantern suits the channel fork, but its flat brass cap is new metal with no source.",
+   "fix": "Say the cap and ring are salvaged ship's brass, or make them wood and shell.",
+   "name": "Xi-Inou",
+   "group": "one",
+   "plain": "It has a new brass cap. It becomes salvaged ship's brass."
+  },
+  {
+   "id": "farm-28-m87",
+   "builder": "spray-folk",
+   "lives": "spray-folk",
+   "verdict": "fits",
+   "why": "A sawn salt house is the Spray-Folk's own gathered material, as their farm type says.",
+   "fix": null,
+   "name": "Saltstack"
+  },
+  {
+   "id": "farm-28-m89",
+   "builder": "spray-folk",
+   "lives": "spray-folk",
+   "verdict": "fits",
+   "why": "A turf barn with a clay smoke flue uses gathered turf, and the clay lies in red mound country.",
+   "fix": null,
+   "name": "Smoking Byre"
+  },
+  {
+   "id": "gaweja",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "One curved wall of lake clay raised storey on storey is a Clay-Mound earthwork.",
+   "fix": null,
+   "name": "Gaweja"
+  },
+  {
+   "id": "homestead-29-m88",
+   "builder": "spray-folk",
+   "lives": "spray-folk",
+   "verdict": "fits",
+   "why": "A ship's cabin on runners wound up the shingle is salvage stacked clear of the sea.",
+   "fix": null,
+   "name": "Capstan House"
+  },
+  {
+   "id": "icalca",
+   "builder": "agaceph",
+   "lives": "agaceph",
+   "verdict": "small fix",
+   "why": "Reed towers over air bells are Agaceph, but the look has no paint or colour and planks lead in from the shore, against 'every colour' and 'no path that leads a stranger in'.",
+   "fix": "Paint the towers in bright planes and stop the planks short of the shore.",
+   "name": "Icalca",
+   "group": "one",
+   "plain": "The Agaceph love colour, and their towers have none. They get painted, and the planks stop short of the shore."
+  },
+  {
+   "id": "joxhi",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "Red clay cut homes and a thatched cottage round an exiles' white Ayleid tower keep both ages plain.",
+   "fix": null,
+   "name": "Joxhi"
+  },
+  {
+   "id": "khiar",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "A whole ship fired as one red pot on a treeless cape takes Clay-Mound craft further with the reason said.",
+   "fix": null,
+   "name": "Khiar"
+  },
+  {
+   "id": "outpost-22-m77",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "fits",
+   "why": "Woven lodges under a root of Helstrom's own Hist explain Root-Folk building this far east.",
+   "fix": null,
+   "name": "Uxith-Tzel"
+  },
+  {
+   "id": "outpost-28-m86",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "small fix",
+   "why": "The red earth and wamasu drumhead fit, but the mound is a square block where the Clay-Mound shape is heavy and rounded.",
+   "fix": "Make the drum mound round.",
+   "name": "Redclay Watch",
+   "group": "one",
+   "plain": "The clay mound is square, and the mound people build round. It becomes round."
+  },
+  {
+   "id": "renhu",
+   "builder": "clay-mound",
+   "lives": "clay-mound",
+   "verdict": "fits",
+   "why": "Three round clay mounds on a clay causeway are a Clay-Mound village.",
+   "fix": null,
+   "name": "Renhu"
+  },
+  {
+   "id": "seafalls",
+   "builder": "spray-folk",
+   "lives": "spray-folk",
+   "verdict": "fits",
+   "why": "Stacks of ships and giant shells beside a fall are the table's own Spray-Folk village.",
+   "fix": null,
+   "name": "Seafalls"
+  },
+  {
+   "id": "seafalls-lighthouse",
+   "builder": "empire",
+   "lives": "spray-folk",
+   "verdict": "fits",
+   "why": "A Company tower stump hooded in sail and lit by wamasu organs is the Spray-Folk lighthouse type.",
+   "fix": null,
+   "name": "Seafalls Lighthouse"
+  },
+  {
+   "id": "tribal-camp-19-m79",
+   "builder": "naga",
+   "lives": "naga",
+   "verdict": "fits",
+   "why": "Hide tents under a huge bird nest with boat ribs is a Naga camp under something huge.",
+   "fix": null,
+   "name": "Hackwing Nest"
+  },
+  {
+   "id": "velothi-ruin-24-m84",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A huge black stone manor tipped whole into peat is a proud Velothi house with its sinking told.",
+   "fix": null,
+   "name": "Andalas Manor"
+  },
+  {
+   "id": "velothi-ruin-28-m82",
+   "builder": "velothi",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Two black towers, a vault and tomb niches are Velothi work of their age.",
+   "fix": null,
+   "name": "Ald Sethan"
+  },
+  {
+   "id": "velothi-ruin-28-m92",
+   "builder": "velothi",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "Rows of tomb doors cut in a sea cliff are the Velothi tomb type, with the reason said.",
+   "fix": null,
+   "name": "Maren Tomb"
+  },
+  {
+   "id": "xibcan",
+   "builder": "agaceph",
+   "lives": "agaceph",
+   "verdict": "fits",
+   "why": "A cone of painted rafts on a moored deck is the Agaceph's colour and odd shape on water.",
+   "fix": null,
+   "name": "Xibcan"
+  },
+  {
+   "id": "yina",
+   "builder": "velothi",
+   "lives": "agaceph",
+   "verdict": "small fix",
+   "why": "The Agaceph use of a drowned house fits, but the house is slate, brick and marble with thin chimneys, which reads Imperial though it was the Velothi Sethans' own.",
+   "fix": "Make the roof, chimneys and chimney-pieces black Velothi stone.",
+   "name": "Yina",
+   "group": "one",
+   "plain": "The drowned Velothi house has slate, brick and marble like an Imperial one. They become black Velothi stone."
+  },
+  {
+   "id": "shipwreck-32-m62",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "A black oak Dres slaver with shackles is a Morrowind ship of the late Third Era; the table has no row for foreign ships.",
+   "fix": null,
+   "name": "Wreck of the Silt Bride"
+  },
+  {
+   "id": "shipwreck-42-m78",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Septim man-of-war with bronze and gilding and drowned marines is Imperial and of Uriel V's time.",
+   "fix": null,
+   "name": "Wreck of the Resolute Crest"
+  },
+  {
+   "id": "lighthouse-9-m114",
+   "builder": "empire",
+   "lives": "empire",
+   "verdict": "fits",
+   "why": "The Empire's fallen blocks re-raised on a leviathan skull with a mud house show each hand plainly and give the reason.",
+   "fix": null,
+   "name": "Mistfall Light"
+  },
+  {
+   "id": "shipwreck-m25-m113",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "A grown-ribbed Bosmer hull is explained by the Green Pact; the table has no row for foreign ships.",
+   "fix": null,
+   "name": "Wreck of the Brine Gull"
+  },
+  {
+   "id": "outlaw-camp-38-m77",
+   "builder": "smugglers",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "Tented hulks chained along a broken Imperial mole are the pirates' own way.",
+   "fix": null,
+   "name": "Marque Landing"
+  },
+  {
+   "id": "rainbreaker-keep",
+   "builder": "empire",
+   "lives": "smugglers",
+   "verdict": "fits",
+   "why": "A grey Imperial sea keep hung with prize lanterns by the pirates shows builder and holder.",
+   "fix": null,
+   "name": "Rainbreaker Keep"
+  },
+  {
+   "id": "fort-shellmoth",
+   "builder": "empire",
+   "lives": "empire",
+   "verdict": "fits",
+   "why": "A grey stone wall-fort on sea arches, held now by Archein wardens, is a one-off Imperial plan.",
+   "fix": null,
+   "name": "Fort Shellmoth"
+  },
+  {
+   "id": "shipwreck-m30-m91",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A Leyawiin merchantman with wine and iron is Cyrodiilic and of the years before the secession.",
+   "fix": null,
+   "name": "The Grey Heron"
+  },
+  {
+   "id": "abandoned-village-2-m104",
+   "builder": "lake-people",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A ring wall of haj mota shells is one found thing turned into a village, with the reason told.",
+   "fix": null,
+   "name": "Broken Shell"
+  },
+  {
+   "id": "abandoned-village-9-m97",
+   "builder": "lake-people",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Stilt huts tipped on a slab fit, but the slab is 'red clay' in the drowned Tulmek lowland, another country's ground.",
+   "fix": "Make the slab brown lake mud and peat.",
+   "name": "Hanging Paddies",
+   "group": "clay"
+  },
+  {
+   "id": "amalaja",
+   "builder": "lake-people",
+   "lives": "lake-people",
+   "verdict": "fits",
+   "why": "A village in the wall of a woven drake trap is the lake people's own village type.",
+   "fix": null,
+   "name": "Amalaja"
+  },
+  {
+   "id": "bucalos",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "The stepped maze pyramid is of the xanmeer age, but the record gives it the colour of the Chime-Keepers, who did not build it and do not live here.",
+   "fix": "Clear the culture.",
+   "name": "Bucalos",
+   "group": "label"
+  },
+  {
+   "id": "delta-ferry",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "small fix",
+   "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the shafts, tunnel and middle room in the Tulmek delta, which is not red clay country.",
+   "fix": "Name a local mud kit or skin for the shafts, tunnel and middle room in place of red-clay-mound.",
+   "name": "Delta Ferry",
+   "group": "clay"
+  },
+  {
+   "id": "farm-6-m97",
+   "builder": "xanmeer-age",
+   "lives": "murkmire-coast",
+   "verdict": "fits",
+   "why": "Colossal carved stone hands of the old Sithis worship, farmed from a reed stilt house, keep old and new apart.",
+   "fix": null,
+   "name": "The Open Hands"
+  },
+  {
+   "id": "imperial-ruin-2-m109",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "Red brick and grey block fallen whole into a cavern is a Legion fort with its trouble.",
+   "fix": null,
+   "name": "Mudmoth"
+  },
+  {
+   "id": "ka-asei",
+   "builder": "lake-people",
+   "lives": "lake-people",
+   "verdict": "fits",
+   "why": "Boats hauled into dead cypresses are the lake people's treetop boats.",
+   "fix": null,
+   "name": "Ka-Asei"
+  },
+  {
+   "id": "khariton",
+   "builder": "kothringi",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "Kothringi ships, wire and fieldstone quay fit, but its culture is the Chime-Keepers' oxblood and only dead and Blackguards are here.",
+   "fix": "Clear the culture.",
+   "name": "Khariton",
+   "group": "label"
+  },
+  {
+   "id": "lilmothiit-ruin-1-m107",
+   "builder": "lilmothiit",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "The turf hump and den are fox-folk, but the materials say red clay in the Tulmek Washes.",
+   "fix": "Make the clay brown packed earth.",
+   "name": "Kite Hollow",
+   "group": "clay"
+  },
+  {
+   "id": "lilmothiit-ruin-10-m103",
+   "builder": "lilmothiit",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "The dug hall fits, but its shelves are red clay in the Tulmek Washes.",
+   "fix": "Make the clay brown packed earth.",
+   "name": "Brushmound",
+   "group": "clay"
+  },
+  {
+   "id": "lilmothiit-ruin-m6-m104",
+   "builder": "root-folk",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "A plaited willow tower is stated interior growers' work over an old fox hearth, but the materials list red clay in the Tulmek Washes.",
+   "fix": "Drop red clay or make it brown earth.",
+   "name": "Tailhollow",
+   "group": "clay"
+  },
+  {
+   "id": "lujei",
+   "builder": "lake-people",
+   "lives": "lake-people",
+   "verdict": "fits",
+   "why": "Eel-skin houses whose ground floor is the lake are the lake people's own village type.",
+   "fix": null,
+   "name": "Lujei"
+  },
+  {
+   "id": "lujei-ferry",
+   "builder": "lake-people",
+   "lives": "lake-people",
+   "verdict": "fits",
+   "why": "Carved oar stakes over a drowned raft and a low landing-house belong to the lake crossing.",
+   "fix": null,
+   "name": "Lujei Ferry"
+  },
+  {
+   "id": "natai",
+   "builder": "lake-people",
+   "lives": "lake-people",
+   "verdict": "fits",
+   "why": "Houses in the roots of washed-up trees with wreck plank are one found thing lived in high over the sand.",
+   "fix": null,
+   "name": "Natai"
+  },
+  {
+   "id": "salaxul",
+   "builder": "soulrest-coast",
+   "lives": "soulrest-coast",
+   "verdict": "fits",
+   "why": "Cask houses of wreck oak on a timberless beach are ship's timber reused, with the reason said.",
+   "fix": null,
+   "name": "Salaxul"
+  },
+  {
+   "id": "shipwreck-0-m111",
+   "builder": null,
+   "lives": null,
+   "verdict": "fits",
+   "why": "A stripped Senchal coaster is a foreign wreck with its history told; the table has no row for it.",
+   "fix": null,
+   "name": "Wreck of the Salt Heron"
+  },
+  {
+   "id": "tarak-shan",
+   "builder": "xanmeer-age",
+   "lives": null,
+   "verdict": "small fix",
+   "why": "The besieged pyramid and Legion ramp fit, but it carries the lake people's olive culture with nobody living there.",
+   "fix": "Clear the culture.",
+   "name": "Tarak Shan",
+   "group": "label"
+  },
+  {
+   "id": "tei-kur",
+   "builder": "murkmire-coast",
+   "lives": "murkmire-coast",
+   "verdict": "small fix",
+   "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the rice pits in the Tulmek Washes, which is not red clay country.",
+   "fix": "Name a local mud kit or skin for the rice pits in place of red-clay-mound.",
+   "name": "Tei-Kur",
+   "group": "clay"
+  },
+  {
+   "id": "myroleon",
+   "builder": "kothringi",
+   "lives": "chime-keepers",
+   "verdict": "fits",
+   "why": "Old round Kothringi fieldstone houses with copper pans beaten into gutters show the Chime-Keepers' mending.",
+   "fix": null,
+   "name": "Myroleon"
+  },
+  {
+   "id": "outpost-2-m96",
+   "builder": "root-folk",
+   "lives": "root-folk",
+   "verdict": "small fix",
+   "why": "Sawn fungus stems are a stated exception, but Helstrom's Root-Folk hatch and bury at Korydon, the Chime-Keepers' Hist, in Chime-Keeper country.",
+   "fix": "Make the five Chime-Keepers (culture oxblood), or send their eggs and dead to Helstrom.",
+   "name": "Three Caps",
+   "group": "one",
+   "plain": "The people are Root-Folk of Helstrom, but they live among the Chime-Keepers and hatch at Korydon. They become Chime-Keepers."
+  },
+  {
+   "id": "tribal-camp-4-m91",
+   "builder": "tumnatu",
+   "lives": "tumnatu",
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Fly Racks"
+  },
+  {
+   "id": "farm-m1-m64",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "small fix",
+   "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the bank and dome floors in the Valley of Storms, which is not red clay country.",
+   "fix": "Name a local mud kit or skin for the bank and dome floors in place of red-clay-mound.",
+   "name": "Crooked Causeway",
+   "group": "clay"
+  },
+  {
+   "id": "fort-willowmoth",
+   "builder": "empire",
+   "lives": "empire",
+   "verdict": "fits",
+   "why": "A Legion stockade of willow that rooted, between grey stone towers, is its own Imperial plan and trouble.",
+   "fix": null,
+   "name": "Fort Willowmoth"
+  },
+  {
+   "id": "imperial-ruin-m7-m61",
+   "builder": "empire",
+   "lives": null,
+   "verdict": "fits",
+   "why": "A sunken Legion post with a stone eagle and arch is Imperial and losing to the marsh.",
+   "fix": null,
+   "name": "Calvian Waystation"
+  },
+  {
+   "id": "jal-veesa",
+   "builder": "sedge-wardens",
+   "lives": "sedge-wardens",
+   "verdict": "fits",
+   "why": "Reed-thatched stilt houses, weirs and racks round a Hist are the Sedge-Wardens' town.",
+   "fix": null,
+   "name": "Jal-Veesa"
+  },
+  {
+   "id": "mine-5-m64",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "fits",
+   "why": "Huts on legs on a slope of crystal waste are a mine camp whose ground explains them.",
+   "fix": null,
+   "name": "Tenmal Pits"
+  },
+  {
+   "id": "nenria",
+   "builder": "barsaebic",
+   "lives": null,
+   "verdict": "fits",
+   "why": "White Ayleid columns, a blue stone and a crypt are Barsaebic work.",
+   "fix": null,
+   "name": "Nenria"
+  },
+  {
+   "id": "outpost-1-m67",
+   "builder": "sedge-wardens",
+   "lives": "sedge-wardens",
+   "verdict": "fits",
+   "why": "One long sedge roof over the river is the Sedge-Wardens' very large light work.",
+   "fix": null,
+   "name": "Thatched Reach"
+  },
+  {
+   "id": "outpost-2-m68",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "fits",
+   "why": "A dead silt strider lived in is the table's own northern example.",
+   "fix": null,
+   "name": "Ranor Landing"
+  },
+  {
+   "id": "outpost-m1-m61",
+   "builder": "xanmeer-age",
+   "lives": "stormhold-north",
+   "verdict": "small fix",
+   "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the wardens' two mud huts in the Valley of Storms, which is not red clay country.",
+   "fix": "Name a local mud kit or skin for the wardens' two mud huts in place of red-clay-mound.",
+   "name": "Turtle Gate",
+   "group": "clay"
+  },
+  {
+   "id": "outpost-m3-m60",
+   "builder": "sedge-wardens",
+   "lives": "sedge-wardens",
+   "verdict": "fits",
+   "why": "A camp cut into standing sedge is the Sedge-Wardens' outpost type.",
+   "fix": null,
+   "name": "Tall Sedge"
+  },
+  {
+   "id": "surkina",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "small fix",
+   "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the mounds and clay floors in the Valley of Storms, which is not red clay country.",
+   "fix": "Name a local mud kit or skin for the mounds and clay floors in place of red-clay-mound.",
+   "name": "Surkina",
+   "group": "clay"
+  },
+  {
+   "id": "tenmal",
+   "builder": "stormhold-north",
+   "lives": "stormhold-north",
+   "verdict": "small fix",
+   "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the seven mud houses and ramp in the Valley of Storms, which is not red clay country.",
+   "fix": "Name a local mud kit or skin for the seven mud houses and ramp in place of red-clay-mound.",
+   "name": "Tenmal",
+   "group": "clay"
+  },
+  {
+   "id": "tribal-camp-m2-m68",
+   "builder": "naga",
+   "lives": "naga",
+   "verdict": "fits",
+   "why": "Fits: the table was widened after this place showed that it was too narrow.",
+   "fix": null,
+   "name": "Karsh-Naal Camp"
+  }
+ ]
+}

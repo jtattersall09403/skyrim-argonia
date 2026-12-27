@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reauthored places review</title>
+<meta name="claude:search" content="A before and after review of fantasy game places. Each place is shown as it is now beside a proposed rewrite, with a black silhouette of both, and the reader takes the new one, keeps the old one, edits the text or leaves a note. Also lists small fixes to other places. A side by side comparison and approval page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12201d);--ink:light-dark(#14211e,#e8efe9);--sky:light-dark(#cfe0d4,#1c322d);--soft:light-dark(#edf3ee,#1a2c28);--dim:light-dark(#50625b,#a3b5ac);--line:light-dark(#c4d1c8,#35504a);--hot:light-dark(#a83a16,#ff9466);--hotink:light-dark(#fff,#22100a);--sans:"Alegreya Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0}h3{font:700 17px/1.3 var(--sans);margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}.dim{color:var(--dim)}.s{font:15px/1.45 var(--sans)}
+button,textarea{font:500 16px/1.3 var(--sans);color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);border-radius:6px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
+textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:16px;line-height:1.45;resize:vertical}
+#top{background:var(--sky)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px;margin-top:10px}
+.tile{display:grid;grid-template-rows:84px auto;text-align:left;background:var(--soft);border:0;border-radius:0;padding:12px 14px}
+.tile:hover{background:var(--sky)}.tile svg{width:100%;height:84px}.tile b{font:700 18px/1.2 Alegreya,serif;display:block;margin-top:8px}
+.tile i{font-style:normal;color:var(--hot);font-weight:700}
+svg polygon{fill:var(--ink)}svg .c{fill:var(--cut,var(--soft))}
+.group{margin:34px 0 4px}
+#place{display:none}body.one #place{display:block}body.one #home{display:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.hero{background:var(--sky);--cut:var(--sky);padding-bottom:0}.hero .pair{align-items:end;margin-top:14px}.hero svg{width:100%;height:clamp(110px,20vw,220px);display:block}
+.hero .lab{padding:6px 0 8px;font:700 16px var(--sans)}
+.row{border-top:1px solid var(--line);padding:14px 0}.row .old{color:var(--dim)}
+.row p{margin:0}.t{display:none;font:700 14px var(--sans)}
+.ed{min-height:32px;padding:3px 10px;font-size:14px;margin-top:8px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar .sp{flex:1}
+.idea{font-size:clamp(20px,2.4vw,26px);line-height:1.3;max-width:52ch}
+.need{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;border-top:1px solid var(--line);padding:10px 0}
+ul{margin:0;padding-left:20px}li{margin-bottom:4px}
+.fix{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:4px 24px;border-top:1px solid var(--line);padding:12px 0;align-items:start}
+.foot{display:none;flex-wrap:wrap;gap:8px;padding-top:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 40px}
+dl{margin:0}dt{font:700 15px var(--sans);margin-top:12px}dd{margin:0}
+@media(max-width:760px){.row .pair,.need{grid-template-columns:1fr;gap:10px}.t{display:block}.fix{grid-template-columns:1fr}.hero .pair{gap:0 12px}.bar button{padding:6px 11px}.bar .sp{display:none}.bar .in{gap:6px}.bar button{min-height:44px;font-size:15px}.bar [data-go]{display:none}.foot{display:flex!important}}
+</style></head><body>
+<div id="home">
+<div class="band" id="top"><div class="in"><h1>31 places, as they are and as they could be</h1>
+<p>Nothing here is in the game or in the quests yet. Open a place to see it now and proposed, side by side. Take the new one, keep the old one, or mix them. You can edit any proposed paragraph where it stands, and leave a note. Everything saves as you go.</p>
+<p>When you have finished, reply "done" on issue 166. You don't have to do them all at once.</p>
+<p class="s" id="tally"></p></div></div>
+<div class="band"><div class="in"><div id="lists"></div>
+<h2 class="group" id="koth">The Kothringi</h2><p class="idea" id="kidea"></p><p id="kshape"></p><div class="two" id="ktypes"></div>
+<p class="s dim" style="margin-top:16px" id="kours"></p>
+<h2 class="group" id="fixh">Small fixes to other places</h2><p id="fixp"></p><div id="fixes"></div>
+<h2 class="group">Anything else</h2><p>On the Kothringi, the table of peoples in the Atlas, the fixes, or the whole thing.</p><textarea id="general" rows="5" aria-label="Notes on anything else"></textarea>
+</div></div></div>
+<div id="place"></div>
+<script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const H={summary:"In short",look:"What you see",under:"Underneath",people:"Who lives there",economy:"What it lives on",present:"What is happening",history:"How it came to be",dangers:"Dangers"};
+const G=[["quest","Places the main quest uses","Each one still gives the quests everything they need. The list is at the foot of each place."],["town","The other towns and cities",""],["floating","Two that could float","Both are on small islands in Lake Ulaish today. The islands would go, and the places would float in open water."]];
+const LAB={new:"Taking the new one",old:"Keeping the old one",mix:"Mixing the two"};
+let st={},db=null,ready=false,cur=null;const by=Object.fromEntries(D.places.map(p=>[p.id,p])),tm={};
+try{st=JSON.parse(localStorage.getItem("re166")||"{}")}catch(e){}
+const svg=(s,W,Hh)=>{const w=Math.max(W||s.w,s.w)+4,h=Math.max(Hh||s.h,s.h)+2;return `<svg viewBox="${s.x+s.w/2-w/2} ${-h} ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s.p.map(([c,p])=>`<polygon${c?' class="c"':""} points="${p}"/>`).join("")}</svg>`};
+const say=t=>{const e=$("say");if(e)e.textContent=t};
+function put(id,ch){st[id]={...(st[id]||{}),...ch,updatedAt:Date.now()};try{localStorage.setItem("re166",JSON.stringify(st))}catch(e){}
+ say("Saving");clearTimeout(tm[id]);tm[id]=setTimeout(()=>send(id),500);tally()}
+async function send(id){if(!db||!ready){say("Saved in this browser only");return}try{await db.collection("choices").doc(id).set(st[id]);say("Saved")}catch(e){say("Not saved to your account yet. It is kept in this browser.")}}
+function tally(){const n=k=>D.places.filter(p=>st[p.id]?.choice===k).length,d=n("new")+n("old")+n("mix");
+ $("tally").textContent=d?`${d} of ${D.places.length} decided: ${n("new")} new, ${n("old")} old, ${n("mix")} mixed.`:"None decided yet.";
+ for(const p of D.places){const e=$("c-"+p.id);if(e)e.textContent=LAB[st[p.id]?.choice]||(st[p.id]?.note?"Note left":"")}}
+function home(){$("lists").innerHTML=G.map(([g,h,t])=>`<h2 class="group">${h}</h2>${t?`<p>${t}</p>`:""}<div class="grid">${D.places.filter(p=>p.group===g).map(p=>`<button class="tile" id="t-${p.id}" data-go="${p.id}">${svg(p.shape[1],70,24)}<span><b>${esc(p.name)}</b>${esc(p.what[1])}<br><i id="c-${p.id}"></i></span></button>`).join("")}</div>`).join("");
+ const k=D.koth;$("kidea").textContent=k.idea;$("kshape").textContent=k.shape+" "+k.colour_and_light;
+ $("ktypes").innerHTML=Object.entries(k.types).map(([a,b])=>`<div><h3>${esc(a)}</h3><p>${esc(b[0].toUpperCase()+b.slice(1))}.</p></div>`).join("");$("kours").textContent="What the lore gives: "+k.lore.map(l=>l[1]).join("; ")+". What is ours: "+k.ours;
+ const nm=g=>D.fixes.filter(f=>f.group===g),row=(id,h,t)=>`<div class="fix"><b>${esc(h)}</b><p style="margin:0">${esc(t)}</p><button data-no="${id}" aria-pressed="false">Leave as it is</button></div>`,list=a=>a.map(f=>f.name).join(", ");
+ $("fixp").textContent=`I read the other ${D.checked} places against the table of who builds how. None is the wrong kind of building altogether. ${D.fixes.length} need one small change. I'll make them all unless you say no to one.`;
+ $("fixes").innerHTML=row("clay",nm("clay").length+" places",`They use red clay, but red clay belongs to the mound country in the east. It becomes the brown mud of their own ground. ${list(nm("clay"))}.`)+row("label",nm("label").length+" places",`Our record puts them down to a people who neither built them nor live there. Only the record changes, and nothing that you would see. ${list(nm("label"))}.`)+nm("one").map(f=>row(f.id,f.name,f.plain)).join("");fresh()}
+function fresh(){tally();const no=st.fixes?.no||{};document.querySelectorAll("[data-no]").forEach(b=>b.setAttribute("aria-pressed",!!no[b.dataset.no]));if(document.activeElement!==$("general"))$("general").value=st.general?.note||""}
+function show(id){cur=id;const p=by[id],i=D.places.indexOf(p),n=D.places[(i+1)%D.places.length],b=D.places[(i+D.places.length-1)%D.places.length],W=Math.max(p.shape[0].w,p.shape[1].w),Hh=Math.max(p.shape[0].h,p.shape[1].h),s=st[id]||{};
+ $("place").innerHTML=`<div class="bar"><div class="in"><button id="all">All places</button>${Object.entries({new:"Take new",old:"Keep old",mix:"Mix them"}).map(([k,t])=>`<button data-ch="${k}" aria-pressed="${s.choice===k}">${t}</button>`).join("")}<span class="s dim" id="say" role="status"></span><span class="sp"></span><button data-go="${b.id}" aria-label="Previous place, ${esc(b.name)}">Previous</button><button data-go="${n.id}">Next: ${esc(n.name)}</button></div></div>
+ <div class="band hero"><div class="in"><h2>${esc(p.name)}</h2><p class="s">${esc(p.region)}. ${esc(p.who)}.</p><p class="idea">${esc(p.idea[0])} ${esc(p.idea[1])}</p><p>${esc(p.do)}</p>
+ <div class="pair"><div>${svg(p.shape[0],W,Hh)}<div class="lab">Now${p.what[0]?": "+esc(p.what[0]):""}</div></div><div>${svg(p.shape[1],W,Hh)}<div class="lab">Proposed: ${esc(p.what[1])}</div></div></div></div></div>
+ <div class="band"><div class="in"><h3>Your note</h3><textarea id="note" rows="3" placeholder="What to change, what to keep from the old one">${esc(s.note)}</textarea><div style="height:22px"></div>
+ ${Object.keys(H).map(f=>`<div class="row"><h3>${H[f]}</h3><div class="pair"><div class="old"><span class="t">Now</span><p>${esc(p.old[f]||"Nothing written.")}</p></div><div id="n-${f}"></div></div></div>`).join("")}
+ ${p.gives.length?`<div class="row"><h3>What you find there</h3>${p.gives.map(g=>`<div class="pair" style="margin-bottom:10px"><div class="old"><span class="t">Now</span><p>${esc(g[0])}</p></div><div><span class="t">Proposed</span><p>${esc(g[1])}</p></div></div>`).join("")}<p class="s dim">The other ${p.stay} things stay as they are.</p></div>`:`<div class="row"><h3>What you find there</h3><p>All ${p.stay} traders, services, fights and finds stay as they are.</p></div>`}
+ ${p.needs.length?`<div class="row"><h3>What the quests need, and where it is now</h3>${p.needs.map(q=>`<div class="need"><div class="old">${esc(q[0])}</div><div>${esc(q[1])}</div></div>`).join("")}</div>`:""}
+ <div class="row two"><div><h3>The ground</h3><p>${esc(p.ground)}</p></div><div><h3>Rooms</h3><p>${esc(p.rooms)}</p></div><div><h3>Pieces to make</h3><ul>${p.pieces.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>What else would change if you take it</h3><ul>${p.down.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+ <p class="s dim">Lore: ${esc(p.idea[2])}</p><div class="foot"><button data-go="${b.id}">Previous</button><button data-go="${n.id}">Next: ${esc(n.name)}</button></div></div></div>`;
+ for(const f in H)para(p,f);document.body.className="one";scrollTo(0,0)}
+function para(p,f){const e=$("n-"+f),t=st[p.id]?.edits?.[f];e.innerHTML=`<span class="t">Proposed</span><p>${esc(t??p.new[f])}</p><button class="ed" data-ed="${f}">Edit</button>${t!=null?` <button class="ed" data-un="${f}">Undo my edit</button>`:""}`}
+function route(){const id=location.hash.slice(1);if(by[id])show(id);else{const was=cur;cur=null;document.body.className="";$("place").innerHTML="";fresh();if(was)$("t-"+was)?.scrollIntoView({block:"center"})}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go)location.hash=d.go;else if(b.id==="all")location.hash="places";
+ else if(d.ch){const v=st[cur]?.choice===d.ch?null:d.ch;put(cur,{choice:v});document.querySelectorAll("[data-ch]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ch===v))}
+ else if(d.no){const no={...(st.fixes?.no||{})};no[d.no]?delete no[d.no]:no[d.no]=true;put("fixes",{no});fresh()}
+ else if(d.ed){const h=$("n-"+d.ed),t=st[cur]?.edits?.[d.ed]??by[cur].new[d.ed];h.innerHTML=`<span class="t">Proposed</span><textarea id="e-${d.ed}" rows="${Math.max(5,Math.ceil(t.length/48))}" data-f="${d.ed}" aria-label="Edit: ${H[d.ed]}"></textarea><button class="ed" data-ok="${d.ed}">Done</button>`;const x=$("e-"+d.ed);x.value=t;x.focus()}
+ else if(d.ok)para(by[cur],d.ok);else if(d.un){const ed={...st[cur].edits};delete ed[d.un];put(cur,{edits:ed});para(by[cur],d.un)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="note")put(cur,{note:t.value});else if(t.id==="general")put("general",{note:t.value});else if(t.dataset.f)put(cur,{edits:{...(st[cur]?.edits||{}),[t.dataset.f]:t.value}})});
+addEventListener("hashchange",route);home();route();
+(async()=>{db=window.claude?.use?await claude.use("db").catch(()=>null):null;if(!db)return;
+ try{const s=await db.collection("choices").get(),up=[];const seen={};for(const d of s.docs){seen[d.id]=1;const r=d.data();if(!st[d.id]||(r.updatedAt||0)>=(st[d.id].updatedAt||0))st[d.id]={...r};else up.push(d.id)}
+ for(const i in st)if(!seen[i])up.push(i);ready=true;for(const i of up)await send(i);const a=document.activeElement;if(!cur)fresh();else{tally();if(a?.tagName!=="TEXTAREA")show(cur)}}catch(e){say("Your saved choices could not be read. Reload the page to try again.")}})();
+}</script></body></html>

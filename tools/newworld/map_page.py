@@ -349,7 +349,8 @@ def data(w: db.World) -> dict:
     return {
         "limit": limit_data(), "worldspaces": worldspace_data(),
         "places": places, "regions": regs, "cells": cells, "roads": roads, "borders": bl, "frame": frame,
-        "cultures": {c.id: {"n": c.name, "hex": c.glyph_hex, "tint": c.tint_hex, "people": c.people,
+        "identities": json.loads((f.REPO / "newworld/sources/styles/identities.json").read_text()),
+            "cultures": {c.id: {"n": c.name, "hex": c.glyph_hex, "tint": c.tint_hex, "people": c.people,
                             "about": c.about, "why": c.why, "tier": c.statement_tier_id} for c in cultures.values()},
         "bands": {b.id: {"label": b.label, "about": b.about, "level": b.foe_level} for b in bands.values()},
         "dispositions": {d.id: {"label": d.label, "about": d.about} for d in dispositions.values()},

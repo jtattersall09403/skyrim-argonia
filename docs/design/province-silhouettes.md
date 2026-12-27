@@ -64,28 +64,8 @@ be more like its own design than like any other place's, and no more than the tw
 
 One people's places share a material and a way of building. Within a people each place has a different mass.
 
-| People | They build with | So their places are | The lore |
-|---|---|---|---|
-| Root-Folk of the inner swamp | living root, hollow trunks, decks and hung rooms | grown: a trunk, a root-arch, a crown full of decks | the Hist shape Argonian life and house it |
-| Sedge-Wardens | reed woven over bent poles | very large and very light: baskets, humps, screens, bridges | thatch and woven reed is the common Argonian material |
-| Three Waters | rafts, boats, floating beds of rice | flat, wide and moored, with one tall thing | river peoples who live by boats |
-| Spray-Folk | cliff ledges, net frames, shell | vertical: on, in or down a cliff | the sea coast of Seafalls |
-| Clay-Mound People | the ground itself | earthworks: rings, stairs, a pit, a wave, one great hill | red-clay mound country of Aroxhu |
-| Stone-Sleepers | squared stone, quarried in the mesas and raised over old foundations | one stone building each: a stair, a wall, a gate, a city of blocks | descendants who live on the old stone |
-| Mine-Burners | scorched mine timber | the shapes of a mine above ground: trestle, headframe, kiln | the burnt country |
-| Chime-Keepers | Kothringi fieldstone drums | round stone below and reed above, with chimes | they live on Kothringi footings |
-| Agaceph | painted screens, hooped tents, book houses | coloured planes standing in the water | painters and record-writers |
-| Naka-Desh | humped reed roofs near the ground | low round backs | turtle-people of the washes |
-| Hutan-Tzel | stakes, totems, black wamasu bone | spiked: masts, leaning stakes, split posts | wamasu bones "hold a charge for years" |
-| Blackrose | very tall stilts over drowned fox-folk domes | high and thin above, round below | the drowned Lilmothiit city |
-| Lilmoth and the Murkmire coast | decks piled on drowned villas | heaps, half ruin and half village | "Imperial houses built on the same soil sank" |
-| Soulrest and Topal Bay | ships | upturned hulls, sterns, masts | the harbour trade |
-| Gideon's frontier | Cyrodiilic brick and gables on Argonian platforms | gabled and long-roofed | the Imperial border |
-| Stormhold and the north | Dunmer stone, mud walls, causeways | blocks and terraces | Dres and Shadowfen border |
-| The Empire's forts | grey stone | a different plan each: a drum, a star of walls, three steps, one square box | built one by one over seven hundred years |
-| Naga | spears, hide, bone | camps under one large natural thing | raiders without towns |
-| Sarpa | poles, perches, feathers | roosts | winged hunters |
-| Tumnatu | reed and leviathan bone | ribs and reed walls in the lake | "swamp-leviathan skeletons" |
+The one table is `newworld/sources/styles/identities.json`, shown in the Atlas as "How each people builds": every people, living and gone, with what
+it builds by kind of place, what it never builds, the lore and what is ours; how each region varies it; and the forms with where each is used.
 
 The materials rest on the lore's own pages (`story/lore/topics/material-culture.md`, `story/lore/regions/` and the
 [state of Argonia in 4E 201](../../story/lore/extrapolation/argonia-4e201-state.md)). The step from a people's material

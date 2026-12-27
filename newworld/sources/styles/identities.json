@@ -1,0 +1,1573 @@
+{
+ "pending": "The towns, the cities and the main quest places are described here as they are proposed on the review page of issue 166. Their own pages in the Atlas still show them as they stand, until you have approved each one.",
+ "about": "The architectural identity of every people of Black Marsh: one table, the only one. A place takes its builder's row first, its region's row second and its own site and history last. Issue 166. Once he has approved it, the culture and region rows of building_styles.jsonl are read from here and deleted there. pending is shown at the head of the page while proposals wait.",
+ "how_to_use": [
+  "Find who built the place. That gives the material and the shape.",
+  "Find who lives in it now. If they are not the builders, they mend and add in their own material, and the join is plain to see.",
+  "Read the region's row for how things stand on that ground.",
+  "Take the row for the kind of place: a village, a town and a tomb of one people are different shapes.",
+  "Change one thing for this site and what happened there. No two places of one people have the same mass."
+ ],
+ "peoples": [
+  {
+   "id": "root-folk",
+   "group": "living",
+   "name": "Root-Folk of Helstrom",
+   "where": "Murkwood and the forest edges round it",
+   "idea": "They grow a building. They train living root and hollow out dead wood.",
+   "built_of": "Living root, dead cypress, woven wall panels, mud, hide. Nothing new in stone.",
+   "shape": "Grown and uneven. No straight line and no flat wall. The mass is a trunk, a root or a crown.",
+   "types": {
+    "Station or outpost": "one grown thing with a family in it: a root arch, a hollow trunk, a root on the bank",
+    "Hamlet": "a few rooms hung or grown round one tree",
+    "City": "Helstrom: rooms between great roots round the Hist and its xanmeer",
+    "Holy place": "the Hist and its sap pool, with room left round them",
+    "Work place": "sap taps, bow-makers' lofts and egg nests built into the wood",
+    "Below ground": "root tunnels and sap chambers"
+   },
+   "colour_and_light": "Bark brown and leaf green. Amber light through sap and hide.",
+   "forms": [
+    "living-root",
+    "hollow-trunk",
+    "canopy"
+   ],
+   "never": "Woven-reed walls on stilts over open water. A Hist that is hollowed out or lived in.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "Settlements of the interior are grown root; Argonians train root and wood into shape"
+    ],
+    [
+     "story/lore/topics/hist-and-sap.md",
+     "a tribe lives round its Hist"
+    ]
+   ],
+   "ours": "How large the trunks are, and that whole families live in them.",
+   "comment": "Taken as written.",
+   "places": [
+    "outpost-14-m85",
+    "outpost-m9-m99",
+    "outpost-1-m81",
+    "helstrom"
+   ],
+   "cultures": [
+    "forest-green"
+   ]
+  },
+  {
+   "id": "clay-mound",
+   "group": "living",
+   "name": "Clay-Mound People",
+   "where": "Okuwun-Rahei, with villages as far as Lake Ulaish and Hatandros Bight",
+   "idea": "They build with the ground itself. A house is dug, heaped, coiled or fired.",
+   "built_of": "Red clay, fired pot, tile, reed thatch, madder and ochre dye.",
+   "shape": "Heavy and rounded, one connected mass. Doors are round-topped and deep. Smoke comes out of the ground.",
+   "types": {
+    "Village": "one earthwork each: a wall of houses, a hill-long kiln, a harbour inside a hill",
+    "Town": "Inoja: a market built over the river in fired clay",
+    "City": "Aroxhu: seven villages in one hill, each with its own colour of clay",
+    "Holy place": "the Hist on the highest ground, with the dead in the mound beneath their own houses",
+    "Work place": "kilns that are part of the houses, dye pits, clay pits",
+    "Below ground": "egg pits warmed by the kilns, store rooms, root pools"
+   },
+   "colour_and_light": "Red, ochre, white slip and soot black. Kiln light at night.",
+   "forms": [
+    "shaped-earth"
+   ],
+   "never": "Stone walls. Timber stilts away from the water. Two villages with the same earthwork.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "Ceramic is commonplace; the red clay of the Onkobra delta makes distinctive pottery"
+    ],
+    [
+     "story/lore/topics/material-culture.md",
+     "mud is the building material of the north and the mound country"
+    ]
+   ],
+   "ours": "The size of the earthworks.",
+   "comment": "Taken as written.",
+   "places": [
+    "aroxhu",
+    "gaweja",
+    "marzai",
+    "arorha"
+   ],
+   "cultures": [
+    "rust"
+   ]
+  },
+  {
+   "id": "three-waters",
+   "group": "living",
+   "name": "Three Waters Tribe",
+   "where": "Nushara Bayou and the north shore of the Althii islands",
+   "idea": "They cut their ground out of the reed bed and moor it.",
+   "built_of": "Cut reed laid in thick beds, bundled reed, light timber, hide, shell, rope.",
+   "shape": "Low, wide and level with the water, with one tall thing on it that can be steered by.",
+   "types": {
+    "Hamlet": "one raft or one woven thing at a fork of the channels",
+    "Town": "Uluo: a town whose streets, squares and gardens are all cut reed, afloat",
+    "Holy place": "a young Hist on a real islet, with the reed moored round it",
+    "Work place": "fish racks, rice beds, boat slips cut into the edge",
+    "Below ground": "wells cut through the reed floor, by which the people come and go under the town"
+   },
+   "colour_and_light": "Straw gold when new, grey when old. Lamps low on the water.",
+   "forms": [
+    "afloat",
+    "woven-reed"
+   ],
+   "never": "Anything that drifts or swings while the player is there: it is moored and lies still. Stone.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "woven reed is the building material of the deltas; twin-hulled canoes carry living platforms"
+    ],
+    [
+     "story/lore/regions/secondary-settlements.md",
+     "Alten Meerhleel is a floating village and Hixinoag a drifting one"
+    ]
+   ],
+   "ours": "Ground made of cut reed. The model is the reed islands of Lake Titicaca.",
+   "comment": "Taken, but nothing drifts or is rearranged in play: the game has nothing that floats about with people on it.",
+   "places": [
+    "uluo",
+    "xi-inou",
+    "siluo",
+    "tapauo"
+   ],
+   "cultures": [
+    "plum"
+   ]
+  },
+  {
+   "id": "chime-keepers",
+   "group": "living",
+   "name": "Chime-Keepers",
+   "where": "Ultherus Swamp, the Tulmek Washes and the Aunike Ridge",
+   "idea": "They moved into the dead Kothringi's towns, and they mend them in reed.",
+   "built_of": "Old Kothringi stone drums, masts and wire below and between. New reed, plank and hide above.",
+   "shape": "Round stone feet, light reed tops, and wire overhead. The line between old and new is always plain to see.",
+   "types": {
+    "Hamlet": "one Kothringi work lived in: a mine, a ledge, a moored fleet, a grove of chimes",
+    "Town": "a whole Kothringi town plan still in use: Korydon hung on its wires, Toklea round its three channels",
+    "Holy place": "the Hist, with a small shrine to Z'en near it and a cairn that a family tends",
+    "Work place": "old casting pits and rope-walks still worked",
+    "Below ground": "Kothringi galleries, lived in only near the door"
+   },
+   "colour_and_light": "Grey-white stone, green copper, dyed red, blue and yellow mats and sailcloth. The sound of chimes.",
+   "forms": [
+    "half-in-water",
+    "cliff",
+    "living-root"
+   ],
+   "never": "New stone. New bronze: metal made since the Duskfall is very rare, so every large piece of metal is Kothringi and old.",
+   "lore": [
+    [
+     "story/lore/topics/lost-peoples.md",
+     "the Kothringi hung hundreds of tin and copper chimes and wove metal strands into rope"
+    ],
+    [
+     "newworld/sources/research/cultures.json",
+     "Argonians who are immune to the Flu settled the empty Kothringi towns"
+    ]
+   ],
+   "ours": "That the Argonians mend the old works in reed and never copy them.",
+   "comment": "Taken. 'Bronze structures' became old Kothringi metal that is lived among, because new metal is very rare.",
+   "places": [
+    "korydon",
+    "toklea",
+    "nacydes",
+    "nemeon"
+   ],
+   "cultures": [
+    "oxblood"
+   ]
+  },
+  {
+   "id": "stone-sleepers",
+   "group": "living",
+   "name": "Stone-Sleepers of Tsonac",
+   "where": "The Arnesian Jungle and the eastern mesas",
+   "idea": "They never gave up stone. They live in xanmeers and raise their own beside them.",
+   "built_of": "Squared stone, quarried on the mesas, with carved faces and right-angled patterns.",
+   "shape": "Stepped and square. One stone work to a place.",
+   "types": {
+    "Hamlet": "one stone building with a whole hamlet in it: a stair, a tower, a pyramid with the river running down it",
+    "City": "Tsonac: a pyramid, a Hist and raised plazas",
+    "Holy place": "the top of the pyramid",
+    "Work place": "quarries and water channels",
+    "Below ground": "mazes and sealed chambers under the steps"
+   },
+   "colour_and_light": "Pale or dark stone, as the quarry gives it. Moss, and red paint in the joints.",
+   "forms": [
+    "xanmeer",
+    "cliff"
+   ],
+   "never": "Thatched huts. A round plan with no reason given for it.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "xanmeers are stepped pyramids whose insides are large and mazelike"
+    ],
+    [
+     "docs/design/places-of-wonder.md",
+     "Stone: a tribe that never gave it up"
+    ]
+   ],
+   "ours": "That the Stone-Sleepers are such a tribe.",
+   "comment": "Taken as written.",
+   "places": [
+    "tsonac",
+    "ayiin",
+    "oxayo",
+    "ysan"
+   ],
+   "cultures": [
+    "sky-blue"
+   ]
+  },
+  {
+   "id": "sedge-wardens",
+   "group": "living",
+   "name": "Sedge-Wardens",
+   "where": "Barsaebica and the Valley of Storms",
+   "idea": "They weave. A great light thing of reed covers the river, the weir or the camp.",
+   "built_of": "Reed, sedge, bent poles, rope, mud at the foot.",
+   "shape": "Very large and very light: humps, screens, tunnels and bridges.",
+   "types": {
+    "Outpost": "one woven or cut work: a roof over a river, a camp cut into standing sedge",
+    "Town": "Jal-Veesa (built)",
+    "Holy place": "a young Hist inside a woven fence",
+    "Work place": "weirs, mat floors, drying screens",
+    "Below ground": "little: a wet cellar, or an older people's stone"
+   },
+   "colour_and_light": "Green to straw. Light comes through the walls in stripes.",
+   "forms": [
+    "woven-reed",
+    "living-root"
+   ],
+   "never": "Heavy walls. Carved stone of their own.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "thatch and woven reed is the common Argonian material"
+    ]
+   ],
+   "ours": "The size of the woven works.",
+   "comment": "Taken as written.",
+   "places": [
+    "outpost-1-m67",
+    "outpost-m3-m60",
+    "outpost-m6-m66",
+    "outpost-m11-m63"
+   ],
+   "cultures": [
+    "jade"
+   ]
+  },
+  {
+   "id": "mine-burners",
+   "group": "living",
+   "name": "Mine-Burners",
+   "where": "The Banujha Basin",
+   "idea": "They burned the Empire's mines in 3E 427 and built their towns out of what was left standing.",
+   "built_of": "Charred mine timber, slag, black glass, old iron, reed between the beams.",
+   "shape": "The shapes of a mine set up above the ground: headframe, galleries, wheels, kilns.",
+   "types": {
+    "Hamlet": "one burnt thing lived in: glass trunks, a clay hill with two chimneys",
+    "Town": "a whole piece of a mine: Jarecai is the galleries, Kharaxos the great wheels",
+    "Holy place": "a fire that is never let go out, near the Hist",
+    "Work place": "salvage yards and smelters",
+    "Below ground": "real mine mouths, treated as shrines"
+   },
+   "colour_and_light": "Black wood, red fire, rust.",
+   "forms": [
+    "shaped-earth",
+    "bone"
+   ],
+   "never": "Clean new timber. Anything Cyrodiilic in use as it was meant.",
+   "lore": [
+    [
+     "story/lore/soulrest.md",
+     "in 3E 427 the tribes destroyed the plantations and mines of Soulrest"
+    ],
+    [
+     "story/lore/extrapolation/argonia-4e201-state.md",
+     "Soulrest's mines and concessions, burned by the tribes"
+    ]
+   ],
+   "ours": "The towns made of mine works. Charred timber does not rot, which is why they build with it.",
+   "comment": "Taken. The obsidian is natural black glass at one place, Glasswood.",
+   "places": [
+    "jarecai",
+    "kharaxos",
+    "outpost-m19-m103",
+    "outpost-m11-m102"
+   ],
+   "cultures": [
+    "steel-blue"
+   ]
+  },
+  {
+   "id": "agaceph",
+   "group": "living",
+   "name": "Agaceph",
+   "where": "Scattered on the eastern waters",
+   "idea": "They live among books and paint, on or under the water and out of sight.",
+   "built_of": "Thin timber, painted hide and reed, clay bells, salvaged books.",
+   "shape": "Bright flat planes and strange regular shapes standing in the water.",
+   "types": {
+    "Hamlet": "one odd compound each: towers with air bells under them, a drowned house used on every floor, a sinkhole street"
+   },
+   "colour_and_light": "Every colour, like their own scales.",
+   "forms": [
+    "afloat",
+    "half-in-water",
+    "pit"
+   ],
+   "never": "A town. A sign that tells a stranger what is here.",
+   "lore": [
+    [
+     "story/lore/tribes.md",
+     "Agaceph come in a whole rainbow of scales, travel on razor-thin rafts and took the books of Umpholo"
+    ]
+   ],
+   "ours": "The compounds themselves.",
+   "comment": "Taken. The floating monasteries became book-houses, because the lore has the Agaceph take a monastery's library and not its faith.",
+   "places": [
+    "icalca",
+    "xibcan",
+    "yina",
+    "hirecan"
+   ],
+   "cultures": [
+    "lime"
+   ]
+  },
+  {
+   "id": "naka-desh",
+   "group": "living",
+   "name": "Naka-Desh, the Riverbacks",
+   "where": "Nha-Enasa and the rivers east of Gideon",
+   "idea": "They fish with gars, and they build where the fish are: across the river, on it and under it.",
+   "built_of": "Reed, cane, hide, old Kothringi rope, tin chimes.",
+   "shape": "Low round backs near the water, and works that go from bank to bank. A narrow house only where there is one post of ground.",
+   "types": {
+    "Station": "one fishing work: a maze of pens, a rope house, a workroom under the floor",
+    "Town": "none of their own. They share Gul-Tej with the traders of Gideon",
+    "Holy place": "the home Hist, from which few of them go far",
+    "Below ground": "pens and stores under the floor"
+   },
+   "colour_and_light": "Reed brown, wet hide, tin.",
+   "forms": [
+    "half-in-water",
+    "woven-reed"
+   ],
+   "never": "Tall buildings. Doors that face the road.",
+   "lore": [
+    [
+     "story/lore/tribes.md",
+     "the Naka-Desh use osheeja gars to catch fish, care for no exchange but riddles, and were close friends of the Kothringi"
+    ]
+   ],
+   "ours": "The river-wide works.",
+   "comment": "Taken as written.",
+   "places": [
+    "outpost-m14-m89",
+    "outpost-m18-m84",
+    "outpost-m25-m90",
+    "outpost-m20-m77"
+   ],
+   "cultures": [
+    "indigo"
+   ]
+  },
+  {
+   "id": "hutan-tzel",
+   "group": "living",
+   "name": "Hutan-Tzel",
+   "where": "The Panther River, in Blackwood and Murkwood",
+   "idea": "They mark the edge of their land with things that nobody would walk past.",
+   "built_of": "Stakes, carved totems, black wamasu bone, trained willow.",
+   "shape": "Spiked: masts, stakes, split posts.",
+   "types": {
+    "Outpost": "one tall marker with round huts behind it",
+    "Holy place": "rune-cut totems that draw beasts if they are touched",
+    "Below ground": "wamasu caves"
+   },
+   "colour_and_light": "Black bone, white paint, blue sparks in storms.",
+   "forms": [
+    "bone",
+    "living-root"
+   ],
+   "never": "A gate that welcomes. A smooth skyline.",
+   "lore": [
+    [
+     "story/lore/regions/secondary-settlements.md",
+     "Hutan-Tzel's totems carry runes that attract dangerous creatures"
+    ],
+    [
+     "story/lore/topics/fauna-hazards.md",
+     "wamasu bones hold a charge for years"
+    ]
+   ],
+   "ours": "The masts and hedges.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "outpost-m15-m73",
+    "outpost-m21-m74",
+    "outpost-m13-m79",
+    "outpost-m7-m77"
+   ],
+   "cultures": [
+    "magenta"
+   ]
+  },
+  {
+   "id": "spray-folk",
+   "group": "living",
+   "name": "Spray-Folk of Seafalls",
+   "where": "The cliffs of the Okuwun-Rahei coast",
+   "idea": "They take what the sea throws up and stack it where the sea cannot reach it.",
+   "built_of": "Wreck timber, giant shell, rope, salt, turf.",
+   "shape": "Vertical and ragged, against a cliff or a fall.",
+   "types": {
+    "Farm": "one salvaged or gathered material each: salt, turf, a hull wound up the beach",
+    "Village": "Seafalls: two stacks of ships and shells beside a waterfall",
+    "Lighthouse": "a tower stump, lit by what they catch"
+   },
+   "colour_and_light": "Bleached wood, white shell, wet rock.",
+   "forms": [
+    "ships",
+    "bone",
+    "cliff"
+   ],
+   "never": "Fields. Anything new from a sawmill.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "Argonians crew and salvage other peoples' ships"
+    ]
+   ],
+   "ours": "The stacked village.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "seafalls",
+    "farm-28-m87",
+    "homestead-29-m88",
+    "farm-28-m89"
+   ],
+   "cultures": [
+    "pearl"
+   ]
+  },
+  {
+   "id": "lake-people",
+   "group": "living",
+   "name": "The lake people of Blackrose",
+   "where": "The Tulmek Washes",
+   "idea": "Everything that was built here sank, and they built on top of it.",
+   "built_of": "Tall thin stilts, plank, hide and reed above. Fox-folk domes, Kothringi drums and Imperial roofs below, under water.",
+   "shape": "High and thin above the water, round and heavy under it.",
+   "types": {
+    "Village": "one found or caught thing turned into houses: eel skins, treetop boats, a sea-drake trap",
+    "City": "Blackrose: the quarried heart of a fox-folk city",
+    "Holy place": "a drowned Hist",
+    "Below ground": "rooms of the older towns, entered through the floor"
+   },
+   "colour_and_light": "Grey wood, brown water, lamps far apart.",
+   "forms": [
+    "half-in-water",
+    "canopy",
+    "bone"
+   ],
+   "never": "Ground floors at ground level. A clean single style.",
+   "lore": [
+    [
+     "story/lore/blackrose.md",
+     "Blackrose stands in a lake where three rivers meet, on Lilmothiit foundations"
+    ],
+    [
+     "story/lore/lilmoth.md",
+     "Imperial houses on the same soil sank"
+    ]
+   ],
+   "ours": "That the washes went on sinking.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "blackrose",
+    "lujei",
+    "ka-asei",
+    "amalaja"
+   ],
+   "cultures": [
+    "olive"
+   ]
+  },
+  {
+   "id": "murkmire-coast",
+   "group": "living",
+   "name": "Lilmoth and the Murkmire coast",
+   "where": "The Althii islands and the delta",
+   "idea": "Reed and stilt over a drowned Imperial town. The new house stands on the old one's roof.",
+   "built_of": "Timber piles, woven reed, thatch, rose-washed plaster on the richer houses, shell.",
+   "shape": "Piled decks and long legs. Below the water, white walls and columns.",
+   "types": {
+    "Village": "one coast trade as a building: pearl domes, a whale's jaw, a folded mat",
+    "Farm": "a found shell or trunk, or a planter's house taken over",
+    "City": "Lilmoth, and its daughter Truowa on the lake",
+    "Holy place": "a young Hist inside a wall with an open gate",
+    "Below ground": "villas, cellars and canals under water"
+   },
+   "colour_and_light": "Rose plaster, green mould, gold thatch, drifting shines.",
+   "forms": [
+    "half-in-water",
+    "woven-reed",
+    "canopy"
+   ],
+   "never": "Dry cellars. In Lilmoth, an Imperial house still standing on its own foundations.",
+   "lore": [
+    [
+     "story/lore/lilmoth.md",
+     "ninety percent of Lilmoth is stilts and platforms, sometimes extending high into the air; Imperial villas sank"
+    ]
+   ],
+   "ours": "The exact pairing of new house and old.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "lilmoth",
+    "sal-axan",
+    "karketa",
+    "oju"
+   ],
+   "cultures": [
+    "rose"
+   ]
+  },
+  {
+   "id": "archon-harbour",
+   "group": "living",
+   "name": "Archon Harbour Folk",
+   "where": "Archon and its landings",
+   "idea": "They use the harbour floor as part of the town.",
+   "built_of": "White Ayleid paving under the water, Company brick at the waterline, timber above.",
+   "shape": "Three towns one over another, each in its own material.",
+   "types": {
+    "City": "Archon: a drowned white square with a brick arcade round it and stilt houses on the roof",
+    "Holy place": "water stairs, and a small Hist inside the land gate",
+    "Below ground": "Company vaults, and the sealed Shadowscale school"
+   },
+   "colour_and_light": "White stone seen through clear water. Red brick. Tarred wood.",
+   "forms": [
+    "half-in-water"
+   ],
+   "never": "A harbour that is only a place for ships.",
+   "lore": [
+    [
+     "story/lore/archon.md",
+     "the Barsaebics founded Archon; its children play their games under water; the East Empire Company traded there"
+    ]
+   ],
+   "ours": "The drowned square.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "archon"
+   ],
+   "cultures": [
+    "gold"
+   ]
+  },
+  {
+   "id": "soulrest-coast",
+   "group": "living",
+   "name": "Soulrest and the Topal coast",
+   "where": "Cape Percar and Aphon Isle",
+   "idea": "The Empire built here on the front of something older. Then it left, and people live in what it dropped.",
+   "built_of": "White Imperial stone, ship's timber, red gum, burnt ground.",
+   "shape": "Upturned hulls, sterns and masts at the shore. Quarried and burnt holes inland.",
+   "types": {
+    "Village": "ships taken apart: a hull sawn into a street, boats turned over",
+    "Work place": "pits, shafts and timber yards that the tribes burned",
+    "Town": "Mir-Xal: the portage where ships were hauled overland",
+    "City": "Soulrest: an Imperial capital built onto the face of a xanmeer",
+    "Below ground": "mines that broke into older places"
+   },
+   "colour_and_light": "White, tar black, rust red. Fires in the ground at night.",
+   "forms": [
+    "ships",
+    "delve",
+    "cliff"
+   ],
+   "never": "A working Imperial office. A tidy harbour front.",
+   "lore": [
+    [
+     "story/lore/soulrest.md",
+     "Soulrest was the capital in the Third Era, exported gold and timber, and has wraxu cut on its xanmeers"
+    ]
+   ],
+   "ours": "The capital being attached to the xanmeer.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "soulrest",
+    "mir-xal",
+    "chasepoint",
+    "quarry-m18-m109"
+   ],
+   "cultures": [
+    "umber"
+   ]
+  },
+  {
+   "id": "gideon-frontier",
+   "group": "living",
+   "name": "Gideon's frontier",
+   "where": "Kotherra Mangroves and the western edge",
+   "idea": "Cyrodiil's houses, and what the marsh has done with them.",
+   "built_of": "Brick, plaster, tile and oak in the city. Reed, cane, mud and borrowed gables outside it.",
+   "shape": "Gables and long roofs, propped, floated or lived in by other people.",
+   "types": {
+    "Village": "one Imperial thing with an Argonian life in it: a chapel, a bridge, house-fronts on a raft",
+    "Town": "Gul-Tej: a market under living cane",
+    "City": "Gideon (built)",
+    "Below ground": "Ayleid Twyllbek"
+   },
+   "colour_and_light": "Ochre and red tile. Lantern light on wet brick.",
+   "forms": [
+    "afloat",
+    "woven-reed",
+    "shaped-earth"
+   ],
+   "never": "An untouched Imperial village.",
+   "lore": [
+    [
+     "story/lore/gideon.md",
+     "Gideon is the most Cyrodiilic town of Argonia, on the Ayleid ruins of Twyllbek"
+    ]
+   ],
+   "ours": "The mixed villages.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "gideon",
+    "hixinoag",
+    "umpholo",
+    "gul-tej"
+   ],
+   "cultures": [
+    "pale-green"
+   ]
+  },
+  {
+   "id": "stormhold-north",
+   "group": "living",
+   "name": "Stormhold and the northern border",
+   "where": "The Valley of Storms and the north shore of Lake Ulaish",
+   "idea": "Three peoples built here in turn. None of them pulled down what the last had left.",
+   "built_of": "Dunmer dressed stone, mud plaster, reed thatch, white Ayleid stone.",
+   "shape": "Square stone above, round mud below, white arches behind.",
+   "types": {
+    "Farm": "a Dunmer farm run by Argonians: a netch yard, a causeway",
+    "Village": "one large thing from before: a temple wall, a dead silt strider",
+    "City": "Stormhold: a white Ayleid tower with a waterfall inside it",
+    "Below ground": "crystal tunnels, Ayleid halls, a buried pyramid"
+   },
+   "colour_and_light": "Dark stone, pale mud, white water.",
+   "forms": [
+    "shaped-earth",
+    "delve",
+    "bone"
+   ],
+   "never": "Dunmer and Argonian work mixed in one wall.",
+   "lore": [
+    [
+     "story/lore/stormhold.md",
+     "a mix of Dunmer ornate stone and Argonian mud huts, over Silyanorn, which was built round a waterfall"
+    ]
+   ],
+   "ours": "The size of the Ayleid tower.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "stormhold",
+    "outpost-2-m68",
+    "tenmal",
+    "farm-m1-m64"
+   ],
+   "cultures": [
+    "stone-grey"
+   ]
+  },
+  {
+   "id": "sarpa",
+   "group": "breed",
+   "name": "Sarpa",
+   "where": "Mesas and high jungle",
+   "idea": "They nest. Whatever they live in is high, and is reached from above.",
+   "built_of": "Poles, hide, feather, bone.",
+   "shape": "Roosts on something tall that was there before them.",
+   "types": {
+    "Camp": "perches and hung hide on a rock, a cliff or a ruined tower"
+   },
+   "colour_and_light": "Bone white and feather.",
+   "forms": [
+    "canopy",
+    "cliff"
+   ],
+   "never": "A door at the ground. A fence.",
+   "lore": [
+    [
+     "story/lore/tribes.md",
+     "Sarpa are winged, live in Middle Argonia and kill outsiders on sight"
+    ]
+   ],
+   "ours": "The roosts.",
+   "comment": "Taken, as camps: no Sarpa settlement would let a player in.",
+   "places": [
+    "tribal-camp-12-m71"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "paatru",
+   "group": "breed",
+   "name": "Paatru",
+   "where": "Mires of Middle Argonia",
+   "idea": "They dig down into the mud and leave almost nothing above it.",
+   "built_of": "Mud, reed mat, wet clay.",
+   "shape": "A low hump with a wide wet mouth. The rooms are below, half full of water.",
+   "types": {
+    "Camp": "a mud mouth and flooded rooms"
+   },
+   "colour_and_light": "Brown on brown. No light outside.",
+   "forms": [
+    "shaped-earth",
+    "half-in-water"
+   ],
+   "never": "Anything that shows on the skyline.",
+   "lore": [
+    [
+     "story/lore/tribes.md",
+     "Paatru are toad-like and kill outsiders on sight"
+    ]
+   ],
+   "ours": "The burrows.",
+   "comment": "Taken as written.",
+   "places": [
+    "tribal-camp-m13-m77"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "naga",
+   "group": "breed",
+   "name": "Naga",
+   "where": "Everywhere, in small bands",
+   "idea": "They camp under one large dead thing and hang up what they have beaten.",
+   "built_of": "Spears, hide, bone, captured arms.",
+   "shape": "A camp in or under something huge: ribs, a root arch, a rock.",
+   "types": {
+    "Camp": "ribs, a root arch, a fence of spears",
+    "Stronghold": "somebody else's fort: Blackrose Prison"
+   },
+   "colour_and_light": "Black, bone, dried blood.",
+   "forms": [
+    "bone",
+    "living-root"
+   ],
+   "never": "A tidy village. A field.",
+   "lore": [
+    [
+     "story/lore/tribes.md",
+     "most of the native brigands and highwaymen are tribeless Naga"
+    ]
+   ],
+   "ours": "The choice of camp.",
+   "comment": "Taken as written.",
+   "places": [
+    "tribal-camp-9-m83",
+    "tribal-camp-m12-m74",
+    "tribal-camp-m9-m70"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "tumnatu",
+   "group": "breed",
+   "name": "Tumnatu",
+   "where": "Deep swamp and lake reed",
+   "idea": "They live by the hunt, out in the lake reed, in what they have killed. Their road is under the water.",
+   "built_of": "Reed, mud, leviathan bone.",
+   "shape": "Ribs and reed walls standing in the lake, easily taken for a wreck or a reed bank.",
+   "types": {
+    "Camp": "a camp inside a dead leviathan, or behind a false bank, with racks for the catch"
+   },
+   "colour_and_light": "The colour of the reeds and bones round it.",
+   "forms": [
+    "woven-reed",
+    "half-in-water"
+   ],
+   "never": "A house on dry land. A field.",
+   "lore": [
+    [
+     "story/lore/topics/fauna-hazards.md",
+     "swamp-leviathan skeletons litter the deep mire"
+    ]
+   ],
+   "ours": "The tribe itself: no lore text that we have found speaks of the Tumnatu, so all of it is ours.",
+   "comment": "Taken as written.",
+   "places": [
+    "tribal-camp-m16-m82"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "kothringi",
+   "group": "gone",
+   "name": "Kothringi",
+   "where": "The whole interior, until the Flu of 2E 560",
+   "idea": "They were sailors and bell-makers, and they built like it: stone drums on the ground, tall masts, and metal rope from mast to mast to carry the roofs and the streets.",
+   "built_of": "Grey-white fieldstone, thatch, tin and copper, metal rope, coloured glass bead, moonstone, dyed sailcloth and matting.",
+   "shape": "Three things together: the round drum, the mast and the wire. In a ruin the thatch and cloth have gone, and a ring of leaning stone masts is left with its wires still up.",
+   "types": {
+    "House": "a round stone hut with a chimney through a domed thatch. Larger houses are several drums grown together. Glass beads set in the wall let in spots of coloured light",
+    "Village": "huts along three curved lanes that meet at a hearth, the shape of the triskelion they cut on the rocks round it",
+    "Town": "the ground decides which of the three leads. Korydon had too little ground, so it hangs from its masts. Toklea has three channels, so its lanes are water",
+    "Capital": "Orestheia: a hill of drums and domes, with a forest of chime-masts and rope bridges from terrace to terrace. Ayleid halls lie below",
+    "Greathouse or hall": "one great roof with no post under it, hung on wire from a ring of masts outside. The floor is hollowed logs over a pit, so the whole hall is a drum",
+    "Knights' work": "stone ribs like a ship turned keel up, because the masons were shipwrights",
+    "Port": "round stone quays that go down into the water in steps, and boat-houses on posts",
+    "Watch or bridge": "two drum towers with a wire bridge between them, and a leviathan horn to blow",
+    "Shrine": "a ring open to the sky round a flat stone, hung with chimes for Z'en, Dibella, Mara and Kynareth",
+    "Music hall": "Kyrenos: a harp as large as a street, its strings of metal rope",
+    "Tomb": "a cairn outside, and inside it a beehive chamber whose walls glitter with beads",
+    "Work place": "pits in the ground for casting bells, rings of bead kilns, long rope-walks",
+    "Below ground": "bell-shaped rooms, narrow at the top and wide at the floor, strung along galleries that go round the older Ayleid halls"
+   },
+   "colour_and_light": "Pale stone, green copper, coloured points of light. Wire that hums in the wind.",
+   "forms": [
+    "half-in-water",
+    "delve",
+    "ships"
+   ],
+   "never": "A square room in a town. A stepped pyramid. Ayleid arches above the ground. Writing on a wall: they left music and the triskelion.",
+   "lore": [
+    [
+     "story/lore/topics/kothringi.md",
+     "round stone huts with chimneys under domed thatched roofs; the triskelion etched on the rocks"
+    ],
+    [
+     "story/lore/topics/lost-peoples.md",
+     "they wove metal strands into stronger rope for ships, and built shallow-draft boats with sails that could sail both swamp and sea"
+    ],
+    [
+     "story/lore/topics/lost-peoples.md",
+     "drums as large as a wamasu, bow-harps, and hundreds of tin and copper chimes"
+    ],
+    [
+     "story/lore/topics/lost-peoples.md",
+     "glass beads, moonstone statues, cairns, and the vast complicated ruins of the capitals"
+    ]
+   ],
+   "ours": "One step: the rope and rigging that the lore gives their ships also carried their roofs and streets. The bead windows, the bell-shaped rooms and the three-lane plan are ours, each made from a thing the lore says they made.",
+   "comment": "New. The comment only had the Chime-Keepers living in the ruins.",
+   "places": [
+    "orestheia",
+    "kothringi-ruin-m12-m93",
+    "kothringi-ruin-m25-m80",
+    "kothringi-ruin-m17-m86"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "xanmeer-age",
+   "group": "gone",
+   "name": "The Argonians before the Duskfall",
+   "where": "Everywhere, and the sea floor",
+   "idea": "They built in stone to outlast death, and it is the size of the fear that shows.",
+   "built_of": "Huge blocks of the nearest stone, pale or dark, carved reptile heads, bronze, sun stones.",
+   "shape": "Square and stepped, with a flat top. Everything is on a line with something in the sky.",
+   "types": {
+    "Temple": "a stepped pyramid with a maze inside",
+    "City": "spires that now stand on the sea floor",
+    "Road": "raised stone walks and causeways",
+    "Below ground": "sealed chambers, traps and drowned tiers"
+   },
+   "colour_and_light": "Weathered stone, moss, a little gold.",
+   "forms": [
+    "xanmeer",
+    "half-in-water"
+   ],
+   "never": "Round plans. Small stones. Mortar.",
+   "lore": [
+    [
+     "story/lore/topics/material-culture.md",
+     "stepped pyramids linked by stone bridges, their interiors deceptively large and mazelike"
+    ]
+   ],
+   "ours": "What has happened to each since.",
+   "comment": "Taken: the comment's inhabited xanmeers.",
+   "places": [
+    "sunken-ruin-23-m112",
+    "sunken-ruin-30-m101",
+    "bucalos",
+    "tarak-shan"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "barsaebic",
+   "group": "gone",
+   "name": "Barsaebic Ayleids",
+   "where": "Barsaebica, Stormhold, Gideon, Archon, Thorn",
+   "idea": "They went down. A little white stone shows, and the halls are under it.",
+   "built_of": "White dressed stone, blue-white welkynd light, meteoric glass.",
+   "shape": "Arches, wells and colonnades, half buried.",
+   "types": {
+    "City": "the white bottom layer of Stormhold, Gideon, Archon and Thorn",
+    "Hall": "libraries, baths and theatres sunk in the marsh",
+    "Below ground": "long halls round shafts of light"
+   },
+   "colour_and_light": "White and blue-white.",
+   "forms": [
+    "delve"
+   ],
+   "never": "Round huts or thatch in the same wall. Warm light.",
+   "lore": [
+    [
+     "story/lore/topics/lost-peoples.md",
+     "the Barsaebics founded Silyanorn, Twyllbek, Archon and Thorn, and made keystones and flesh sculptures"
+    ]
+   ],
+   "ours": "The state of each ruin.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "gandranen",
+    "loriasel",
+    "ayleid-ruin-m8-m65",
+    "nenria"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "lilmothiit",
+   "group": "gone",
+   "name": "Lilmothiit, the fox-folk",
+   "where": "The south coast and the Blackrose lake",
+   "idea": "They dug in and hid. Where they did build upward, they built domes.",
+   "built_of": "Turf, leaf, light wood, packed earth. Grey stone at Blackrose only.",
+   "shape": "Low humps outside. Inside, dens and runs, each to its own plan.",
+   "types": {
+    "Den": "one hump with a warren under it",
+    "City": "Blackrose: round stone rooms packed like eggs, most of them quarried away for the Rose"
+   },
+   "colour_and_light": "Leaf brown, orange cloth, mould light.",
+   "forms": [
+    "delve"
+   ],
+   "never": "A straight passage. A tower.",
+   "lore": [
+    [
+     "story/lore/topics/lost-peoples.md",
+     "nomadic and tribal; they founded Lilmoth and Blackrose, and once hid with their kits from elven invaders"
+    ]
+   ],
+   "ours": "The stone rooms of Blackrose.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "lilmothiit-ruin-23-m103",
+    "lilmothiit-ruin-1-m107",
+    "lilmothiit-ruin-12-m110",
+    "lilmothiit-ruin-20-m105"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "velothi",
+   "group": "gone",
+   "name": "Cantemiric Velothi",
+   "where": "The eastern seaboard between Archon and Thorn, and the mesas",
+   "idea": "Tall black houses for proud families, with the family's dead under each.",
+   "built_of": "Black stone, bronze, ash, silk.",
+   "shape": "Tall, narrow and close together: towers, a manor, a street of tombs.",
+   "types": {
+    "House": "a tower with its tomb below",
+    "Tomb": "doors in a cliff, towers in the sea",
+    "Below ground": "ash halls and burial vaults"
+   },
+   "colour_and_light": "Black, with red lamps.",
+   "forms": [
+    "delve",
+    "cliff",
+    "half-in-water"
+   ],
+   "never": "Thatch or mud. A low house: only tombs and halls are low.",
+   "lore": [
+    [
+     "story/lore/topics/lost-peoples.md",
+     "dissident Dunmer settlers on the seaboard between Archon, Arnesia and Thorn, dead of the Knahaten Flu"
+    ]
+   ],
+   "ours": "The height of the towers.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "bala-karag",
+    "balormaak",
+    "velothi-ruin-28-m92",
+    "velothi-ruin-23-m73"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "orma",
+   "group": "gone",
+   "name": "Orma",
+   "where": "Barsaebica",
+   "idea": "A people born without eyes. They cut rooms to be known by hand and by echo.",
+   "built_of": "Cut rock, worn smooth at the height of a hand.",
+   "shape": "Nothing shows above. Inside there is no light and no window, and every edge is rounded.",
+   "types": {
+    "Below ground": "vaults with a groove along the wall to follow"
+   },
+   "colour_and_light": "None: they had no use for it.",
+   "forms": [
+    "delve"
+   ],
+   "never": "Paint, windows, signs to be read by eye.",
+   "lore": [
+    [
+     "story/lore/topics/lost-peoples.md",
+     "the Orma were born without eyes and were masters of touch and hearing"
+    ]
+   ],
+   "ours": "Their one place, Gemin.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "gemin"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "empire",
+   "group": "foreign",
+   "name": "The Empire and its garrisons",
+   "where": "Roads, coasts and mines everywhere",
+   "idea": "Every fort is a different answer to one marsh, and the marsh is winning.",
+   "built_of": "Grey squared stone, brick, slate, iron.",
+   "shape": "A different plan each: a drum, a flower, one block, a row of stumps.",
+   "types": {
+    "Fort": "one plan and one trouble each",
+    "Waystation": "a tower or a road-house, sunk or roofless",
+    "Prison": "Blackrose Prison, made out of a stolen city",
+    "Mine": "pits, shafts and headframes",
+    "Lighthouse": "whatever would stand"
+   },
+   "colour_and_light": "Grey and brick red, with green damp.",
+   "forms": [
+    "delve",
+    "shaped-earth"
+   ],
+   "never": "A fort in good repair with its first owners in it.",
+   "lore": [
+    [
+     "story/lore/extrapolation/argonia-4e201-state.md",
+     "the Empire's forts are run by the Archwardens' garrisons since the secession"
+    ],
+    [
+     "story/lore/topics/material-culture.md",
+     "Imperial stone below, Argonian work above: layered, never blended"
+    ]
+   ],
+   "ours": "Each fort's trouble.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "fort-chalkmoth",
+    "blackrose-prison",
+    "fort-reedmoth",
+    "imperial-ruin-2-m109"
+   ],
+   "cultures": [
+    "crimson-red"
+   ]
+  },
+  {
+   "id": "thorn-dunmer",
+   "group": "foreign",
+   "name": "The Dunmer of Thorn",
+   "where": "Thornmarsh and the eastern border",
+   "idea": "Dunmer houses came for salt, rice and slaves, and built to own the ground.",
+   "built_of": "Dressed dark stone, brick terraces, red gum, salt.",
+   "shape": "Straight walls and level terraces cut into land that has no straight line in it.",
+   "types": {
+    "City": "Thorn (built): Dres stonework over an Ayleid base, with Argonian villages beyond",
+    "Work place": "salt terraces and rice fields"
+   },
+   "colour_and_light": "Dark stone, white salt, paper lanterns.",
+   "forms": [
+    "cliff"
+   ],
+   "never": "Argonian and Dunmer work mixed in one wall. Slaves: that ended by law.",
+   "lore": [
+    [
+     "story/lore/thorn.md",
+     "deep ties to House Dres, whose saltrice fields were in the outskirts"
+    ]
+   ],
+   "ours": "What became of their works.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "thorn",
+    "mine-28-m65"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "outlaws",
+   "group": "foreign",
+   "name": "Bandits, squatters and relic hunters",
+   "where": "The roads and the ruins",
+   "idea": "They build nothing. They move into what is there.",
+   "built_of": "Canvas, rope, planks and doors from somewhere else.",
+   "shape": "Somebody else's building with a fire in it.",
+   "types": {
+    "Camp": "a ruin or a cave with a fence across it"
+   },
+   "colour_and_light": "Firelight and rubbish.",
+   "forms": [
+    "delve"
+   ],
+   "never": "A building of their own.",
+   "lore": [
+    [
+     "story/lore/extrapolation/argonia-4e201-state.md",
+     "prison-born families, exiles and outlaws hold the Rose and work the roads"
+    ]
+   ],
+   "ours": "The camps.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "tribal-camp-28-m76"
+   ],
+   "cultures": []
+  },
+  {
+   "id": "smugglers",
+   "group": "foreign",
+   "name": "Pirates and smugglers",
+   "where": "Skeith Isle, the coasts, Alten Corimont",
+   "idea": "A ship is the only house they trust.",
+   "built_of": "Hulls, sailcloth, rope, barrels.",
+   "shape": "Hulls hung, moored, beached or cut open.",
+   "types": {
+    "Camp": "boats hung as roofs, hulks moored in the shallows",
+    "Town": "Alten Corimont, built round the berth of a ship that never came home",
+    "Wreck": "told apart by what she lies on"
+   },
+   "colour_and_light": "Tar, salt, lamps at a masthead.",
+   "forms": [
+    "ships"
+   ],
+   "never": "Stone walls. A crop.",
+   "lore": [
+    [
+     "story/lore/alten-corimont.md",
+     "a port with a beached ship as its social hub; its fleet sailed with the All Flags Navy and never returned"
+    ]
+   ],
+   "ours": "The camps.",
+   "comment": "Not in the comment's table. Written for our game.",
+   "places": [
+    "yulca",
+    "outlaw-camp-36-m80",
+    "outlaw-camp-38-m77"
+   ],
+   "cultures": []
+  }
+ ],
+ "regions": [
+  {
+   "id": "ultherus-swamp",
+   "name": "Ultherus Swamp",
+   "ground": "Flat black water, cattails higher than a head, and rings of firm ground a metre or two high.",
+   "identity": "The hung country. There is hardly any ground, so things hang: a town on wires, a garden over five houses, lodgings up mushroom stems. Every place has one tall thing that shows over the cattails, and most can be heard before they are seen.",
+   "peoples": [
+    "kothringi",
+    "chime-keepers"
+   ]
+  },
+  {
+   "id": "tulmek-washes",
+   "name": "Tulmek Washes",
+   "ground": "Drowned lowland round the Blackrose lake.",
+   "identity": "The sunk country. Fox-folk, Kothringi and Empire each built here and each sank. What stands now stands on tall thin legs over somebody's roof. Every place has an upper life in the air and an older one under the water, and the player can go down into it.",
+   "peoples": [
+    "lake-people",
+    "lilmothiit",
+    "kothringi",
+    "chime-keepers"
+   ]
+  },
+  {
+   "id": "murkwood",
+   "name": "Murkwood",
+   "ground": "A dark wood of huge roots.",
+   "identity": "Grown places. Nothing is square but what the dead left.",
+   "peoples": [
+    "root-folk",
+    "kothringi",
+    "hutan-tzel",
+    "chime-keepers",
+    "barsaebic",
+    "xanmeer-age",
+    "naga",
+    "paatru"
+   ]
+  },
+  {
+   "id": "lake-ulaish",
+   "name": "Lake Ulaish",
+   "ground": "A wide lake 15 metres deep, with low islets.",
+   "identity": "The lake country. Things stand in the water, or float on it: a drowned trunk, a floating garden, a mountain of thatch, a city on a table with its harbour underneath.",
+   "peoples": [
+    "murkmire-coast",
+    "root-folk",
+    "stormhold-north",
+    "empire"
+   ]
+  },
+  {
+   "id": "aunike-ridge",
+   "name": "Aunike Ridge",
+   "ground": "Grey tilted ridges with ore in them.",
+   "identity": "Kothringi rock work: slots, ledges and cairns, with chimes at the edge.",
+   "peoples": [
+    "kothringi",
+    "chime-keepers"
+   ]
+  },
+  {
+   "id": "banujha-basin",
+   "name": "Banujha Basin",
+   "ground": "Flooded channels, old burns and mine mouths.",
+   "identity": "Burnt country. Black timber, black glass and red fire over still water.",
+   "peoples": [
+    "mine-burners",
+    "root-folk",
+    "kothringi",
+    "naka-desh",
+    "lilmothiit",
+    "paatru",
+    "chime-keepers",
+    "empire"
+   ]
+  },
+  {
+   "id": "nha-enasa",
+   "name": "Nha Enasa",
+   "ground": "Black rivers and reed banks.",
+   "identity": "River country. Works go across the water, with grey Kothringi stone between them.",
+   "peoples": [
+    "naka-desh",
+    "kothringi",
+    "gideon-frontier"
+   ]
+  },
+  {
+   "id": "kotherra-mangroves",
+   "name": "Kotherra Mangroves",
+   "ground": "Mangrove and black water, with one dry road.",
+   "identity": "The frontier. Borrowed Cyrodiilic pieces among mangrove legs.",
+   "peoples": [
+    "gideon-frontier",
+    "kothringi",
+    "naka-desh",
+    "murkmire-coast",
+    "empire"
+   ]
+  },
+  {
+   "id": "blackwood",
+   "name": "Blackwood",
+   "ground": "Low hills above standing water.",
+   "identity": "Hills with something inside them: a quarry, a street, a tomb.",
+   "peoples": [
+    "hutan-tzel",
+    "kothringi",
+    "gideon-frontier",
+    "barsaebic",
+    "empire"
+   ]
+  },
+  {
+   "id": "barsaebica",
+   "name": "Barsaebica",
+   "ground": "Reed beds with white stone in them.",
+   "identity": "Light over buried. Woven reed above, Ayleid halls below.",
+   "peoples": [
+    "sedge-wardens",
+    "barsaebic",
+    "orma",
+    "root-folk",
+    "naga",
+    "gideon-frontier",
+    "stormhold-north",
+    "empire"
+   ]
+  },
+  {
+   "id": "valley-of-storms",
+   "name": "Valley of Storms",
+   "ground": "Ravines and mounds, with real height.",
+   "identity": "The old border. Dunmer stone, mud and white water, one over the other.",
+   "peoples": [
+    "stormhold-north",
+    "sedge-wardens",
+    "empire",
+    "barsaebic"
+   ]
+  },
+  {
+   "id": "chixathe-mesa",
+   "name": "Chixathe Mesa",
+   "ground": "Pale cliffs with a hard flat cap.",
+   "identity": "Cut country. People live in, under or on the edge of the rock.",
+   "peoples": [
+    "stone-sleepers",
+    "velothi",
+    "sarpa",
+    "empire",
+    "root-folk",
+    "sedge-wardens",
+    "agaceph",
+    "clay-mound",
+    "barsaebic"
+   ]
+  },
+  {
+   "id": "arnesian-jungle",
+   "name": "Arnesian Jungle",
+   "ground": "Tall hardwoods over old streets.",
+   "identity": "Stone terraces and giant trees.",
+   "peoples": [
+    "stone-sleepers",
+    "root-folk",
+    "velothi",
+    "empire"
+   ]
+  },
+  {
+   "id": "hatandros-bight",
+   "name": "Hatandros Bight",
+   "ground": "Red clay rises and mud flats, black headlands.",
+   "identity": "Red against black: clay villages and Velothi towers.",
+   "peoples": [
+    "clay-mound",
+    "velothi",
+    "stone-sleepers",
+    "root-folk",
+    "thorn-dunmer"
+   ]
+  },
+  {
+   "id": "okuwun-rahei",
+   "name": "Okuwun-Rahei",
+   "ground": "Red mounds, a great lake and a cliff coast.",
+   "identity": "Earthworks inland, salvage on the shore.",
+   "peoples": [
+    "clay-mound",
+    "agaceph",
+    "spray-folk",
+    "velothi"
+   ]
+  },
+  {
+   "id": "nushara-bayou",
+   "name": "Nushara Bayou",
+   "ground": "Brown channels between reed banks.",
+   "identity": "Low and woven. One tall thing at each fork to steer by.",
+   "peoples": [
+    "three-waters",
+    "archon-harbour",
+    "murkmire-coast"
+   ]
+  },
+  {
+   "id": "althii-archipelago",
+   "name": "Althii Archipelago",
+   "ground": "Rice islands and shallow lagoons.",
+   "identity": "Stilt and shell above, villas and fox dens below.",
+   "peoples": [
+    "murkmire-coast",
+    "three-waters",
+    "lilmothiit",
+    "empire"
+   ]
+  },
+  {
+   "id": "cape-percar",
+   "name": "Cape Percar",
+   "ground": "Burnt hills, red cliffs and a ship coast.",
+   "identity": "Holes inland and hulls on the shore.",
+   "peoples": [
+    "soulrest-coast",
+    "empire",
+    "mine-burners"
+   ]
+  },
+  {
+   "id": "aphon-isle",
+   "name": "Aphon Isle",
+   "ground": "Low grey rock in the bay.",
+   "identity": "Lookouts and wrecks.",
+   "peoples": [
+    "soulrest-coast",
+    "empire"
+   ]
+  },
+  {
+   "id": "skeith-isle",
+   "name": "Skeith Isle",
+   "ground": "One crag and grey beaches.",
+   "identity": "Pirates' ground: hulls, a keep and one great rock.",
+   "peoples": [
+    "smugglers",
+    "empire"
+   ]
+  },
+  {
+   "id": "benthic-yobesh",
+   "name": "Benthic Yobesh",
+   "ground": "Sea floor, 30 to 80 metres down.",
+   "identity": "The drowned first country. Spires, coral and one bell above them.",
+   "peoples": [
+    "xanmeer-age",
+    "empire"
+   ]
+  },
+  {
+   "id": "topal-bay",
+   "name": "Topal Bay",
+   "ground": "Shallow bay.",
+   "identity": "One sea fort and one wreck.",
+   "peoples": [
+    "empire"
+   ]
+  },
+  {
+   "id": "sea-of-mists",
+   "name": "Sea of Mists",
+   "ground": "Open water and fog.",
+   "identity": "A light on a dead thing's head.",
+   "peoples": [
+    "empire"
+   ]
+  },
+  {
+   "id": "padomaic-ocean",
+   "name": "Padomaic Ocean",
+   "ground": "Deep shelf.",
+   "identity": "Wrecks only.",
+   "peoples": [
+    "smugglers"
+   ]
+  }
+ ],
+ "forms": [
+  {
+   "id": "living-root",
+   "name": "Living root",
+   "minor": 7,
+   "major": "Helstrom (built)",
+   "note": "A living Hist is never cut into."
+  },
+  {
+   "id": "hollow-trunk",
+   "name": "Inside a hollow tree",
+   "minor": 5,
+   "major": "none",
+   "note": "Dead cypress, never a Hist."
+  },
+  {
+   "id": "canopy",
+   "name": "In the canopy",
+   "minor": 6,
+   "major": "Gul-Tej, under living cane",
+   "note": null
+  },
+  {
+   "id": "afloat",
+   "name": "Floating reed and rafts",
+   "minor": 4,
+   "major": "Uluo, a whole floating town",
+   "note": "Luntoc and Basket Willow would make six, with their islands taken away."
+  },
+  {
+   "id": "shaped-earth",
+   "name": "Sculpted earth",
+   "minor": 10,
+   "major": "Aroxhu and Inoja",
+   "note": null
+  },
+  {
+   "id": "woven-reed",
+   "name": "Woven reed",
+   "minor": 9,
+   "major": "none",
+   "note": null
+  },
+  {
+   "id": "xanmeer",
+   "name": "In, on or under a xanmeer",
+   "minor": 6,
+   "major": "Tsonac (in building) and Soulrest",
+   "note": null
+  },
+  {
+   "id": "half-in-water",
+   "name": "Half in the water",
+   "minor": 6,
+   "major": "Archon, Blackrose, Lilmoth, Toklea and Truowa",
+   "note": "People stand and trade only on dry floors."
+  },
+  {
+   "id": "bone",
+   "name": "Bone, shell and hide",
+   "minor": 10,
+   "major": "none",
+   "note": null
+  },
+  {
+   "id": "fungal",
+   "name": "Under great fungus",
+   "minor": 2,
+   "major": "none",
+   "note": "Three Caps and Blackdrift."
+  },
+  {
+   "id": "cliff",
+   "name": "Cut into a cliff",
+   "minor": 5,
+   "major": "none",
+   "note": null
+  },
+  {
+   "id": "pit",
+   "name": "Down a pit or a sinkhole",
+   "minor": 7,
+   "major": "Blackrose",
+   "note": null
+  },
+  {
+   "id": "ships",
+   "name": "Ships on land",
+   "minor": 6,
+   "major": "Mir-Xal and Alten Corimont",
+   "note": null
+  },
+  {
+   "id": "delve",
+   "name": "A delve",
+   "minor": 28,
+   "major": "under Stormhold, Aroxhu and Orestheia",
+   "note": null
+  }
+ ]
+}

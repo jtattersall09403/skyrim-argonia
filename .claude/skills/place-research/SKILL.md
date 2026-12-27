@@ -12,8 +12,9 @@ the skill `place-system`. The owner reads it on the Atlas, a minor place in abou
 and leaves out what no player would meet.
 
 A place that the owner has signed off is not written again (`newworld/places/rulings.jsonl`, `kept-destinations`: the main quest's
-destinations and the factions' chief places). Its name, summary, sections, lore and gives stay word for word, its writing faults
-included, until a later word of the owner's takes it off that list.
+destinations and the factions' chief places). Its name, summary, sections, lore and gives stay word for word until the owner takes it off
+that list. A main quest destination is reauthored as a proposal shown beside the place as it stands, with where each quest need is met;
+it leaves the list in the commit that writes its approved record.
 
 ## Batch
 
@@ -40,6 +41,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    place follows by extrapolation from the lore, its kind, its culture, its region and its neighbours on the map.
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
+   Who built it and who lives there now decide its form: read their rows, the region's row and the kind of place in
+   `newworld/sources/styles/identities.json`, then change one thing for this site.
    How it builds is read through `python -m tools.places style <place>`: from its `made` and its look, else its kind's, its
    culture's or its region's row in `newworld/sources/styles/building_styles.jsonl`. A new
    culture, region or ruin kind gets its row, grounded as LORE (file and line), OWNER (his words) or EXTRAPOLATED
