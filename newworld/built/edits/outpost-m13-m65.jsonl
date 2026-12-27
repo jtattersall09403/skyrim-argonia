@@ -2,3 +2,4 @@
 {"at": "2026-12-27T14:30:05Z", "gone": [], "made": [], "parts": ["approaches", "arrival", "ground", "place"], "why": "Highwater is renamed Risen Lotus, its hermit tends the moss (owner, 131, 2026-12-27, items 76 and 79)"}
 {"at": "2026-12-27T13:51:52Z", "gone": [], "made": ["mesh:-32,37", "mesh:-33,36", "mesh:-33,37", "mesh:-33,38", "mesh:-34,37", "outside:-33,37", "outside:-34,37", "people", "person:ARJW0CC9PXEFNEMD9CBT9DM11Q", "stock"], "parts": ["outside", "person:ARJW0CC9PXEFNEMD9CBT9DM11Q", "place"], "why": "issue 131 item 80: the Owing seen at Ashgate"}
 {"at": "2026-12-27T13:54:56Z", "gone": [], "made": ["outside:-33,37"], "parts": ["outside", "place"], "why": "issue 131 item 80: the Owing seen at Ashgate: the work roll on its crate"}
+{"at": "2026-12-27T15:05:59Z", "gone": [], "made": ["outside:-33,37"], "parts": ["outside"], "why": "issue 131 item 80: the Owing seen, worked and told here"}

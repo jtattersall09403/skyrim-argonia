@@ -593,6 +593,8 @@ def labour(pid: str, ctx, asks: list[list[str]]) -> tuple[list[dict], list[str]]
         if spot is None:
             said.append(f"  {p['name']} {start}: no free floor in the ring of {ring:.0f}")
             continue
+        if space == "exterior" and 0 < (ground.height(*spot["pos"][:2]) or spot["pos"][2]) - spot["pos"][2] < 60:     # the mesh cuts under a slope
+            spot["pos"] = (*spot["pos"][:2], ground.height(*spot["pos"][:2]))
         base, says = LABOUR[kind]
         told = called or (_plain(P, r) if r is not None else thing)
         made.append({"kind": kind, "base": base, "space": space, **spot, "thing": told, "why": f"{p['name']} {says.format(told)}", "for": p["id"],

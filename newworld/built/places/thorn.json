@@ -258,7 +258,7 @@
   "outside:49,42": "4ecfb0e4719d8aa8379069c3927d8a26383388375de39505351b5dea24f1e9cf",
   "outside:49,43": "773fa2f9dc373d0965692d58d23f857f9a76c645470fd8322ea9e14fb02bd7c3",
   "outside:50,37": "c41cd9f37b3663e85e7faa6c699052c05fd707dcd8881824e2259ea3ec0183fb",
-  "outside:50,38": "78502ee6d773bcf8b480a7a6b29b48f370299b1d7231abf68ddbc4235e0af640",
+  "outside:50,38": "a2d5eadc89d9fbb0f43f543e73708ac62ffa8e32fadc2273c69e20e3d1a3ff3e",
   "outside:50,39": "e2efeaaa9526f5fdca3965a65a1542b27fa11cd5185edf9c1f179c0f8caa80c6",
   "outside:50,40": "a5dcf9167f6d68c0951d28da838d19f343efb7a4c2858a3966b9d49f75ee1958",
   "outside:50,41": "84f317db6e47060e5cd8e307374ee516de5709dd6b141b46ca1748c85811631a",
@@ -801,7 +801,7 @@
   "spaces/Votives/space.json": "13f12b8ace528bd29eb7ddd555f02b78efb66ac9f8413dd819ac204f8a4af89e",
   "spaces/WestForge/refs.jsonl": "884c090d70c392913e7628e0194a3c1c343bcd5e9d14ab0eaf220ba42f7bd630",
   "spaces/WestForge/space.json": "afab38fbe099efeebe14646b6b6e88c2d13feefbacb53d9afbeed79435232f45",
-  "spaces/exterior/refs.jsonl": "ca8187a1509ccc5fda33caf23e990fab3aba40276646606d5bab22980ff3dfe2",
+  "spaces/exterior/refs.jsonl": "6c4f6a0115ec0ecefa122f35f503673e54a554844826b66baa401da8440c4c17",
   "walk.jsonl": "43f8a94982f930383c10072975c09dac7aaf4d6369e6fcefff5258bfd4881677"
  },
  "beside": {
