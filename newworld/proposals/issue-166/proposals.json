@@ -401,6 +401,9 @@
      "bench and shrine on the harbour floor",
      "lower warehouse door under the quay, with a flooded room and a stair up",
      "pale lamp stone under water",
+     "bench and shrine on the harbour floor",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
      "bench and shrine on the harbour floor"
     ]
    },
@@ -1449,9 +1452,9 @@
    "dangers": "Drowning on the way in. Slaughterfish at the windows. Dreugh and the giant mudcrab in the east halls.",
    "made": {
     "family": "drowned xanmeer",
-    "shape": "spiral",
+    "shape": "spike",
     "crown": "a snapped stepped tower with stone roots wrapped round it",
-    "outline": "b0,22,9;b0,17,17;b0,13,25;L2,30,6,2,-9;L-1,25,5,12,9;L1,18,4.5,20,-6;b-23,26,8;m-40,20,7;L24,10,8,0,6;e-1,4,4,24.5",
+    "outline": "b0,22,8;b0,17,16;b0,12,24;L0,8,31,24,2;L24,10,8,0,6;L-32,6,13,0,22;L30,5,14,0,-20;L-13,34,4,8,22;L12,26,4,14,-22;L-9,24,4,30,14;b-24,12,5",
     "materials": "Old dark stone, bronze, living root, coral.",
     "interiors": "One, from the stair through the east halls to the Kings' Gate, the great hall and the Root.",
     "kits": [
