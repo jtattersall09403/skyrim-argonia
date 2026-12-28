@@ -206,7 +206,7 @@
      "asked_by": [
       "mn15"
      ],
-     "needs": "A ruined Kothringi city in the heart of Murkwood. On the hill: a carved gate at the end of a broken causeway; the knights' dead in the streets; the royal hall, where an Unbound rearguard is camped before a great door with no lock to pick, and four chimes hang before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, out of the tune's order. Behind the door: the chime gallery with its side vault, the city in the caverns, and the drowned streets by the lake with a dry walk round them, which are the flooded undercroft. Below the lake: the Ayleid halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith."
+     "needs": "A ruined Kothringi city in the heart of Murkwood. On the hill: a carved gate at the end of a broken causeway; the knights' dead in the streets; the royal hall, where an Unbound rearguard is camped before a great door with no lock to pick, and four chimes hang before the door, each with its god's sign and the words Chime of Kynareth, Dibella, Z'en or Mara, out of the tune's order. Behind the door: the chime gallery with its side vault, the city in the caverns, and the drowned streets by the lake with a dry walk round them, which are the flooded undercroft. Below the lake: the Ayleid halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith."
     }
    ],
    "made": {
@@ -235,7 +235,7 @@
       "part": "the roots in the roof"
      }
     ],
-    "interiors": "A sprawling delve. On the hill are the royal hall and three or four round houses. Below are the chime gallery round its shaft, the three caverns, about ten houses to go into, the barracks, the foundry, the drowned streets, the Ayleid halls and the kings' vault.",
+    "interiors": "A sprawling dungeon. On the hill are the royal hall and three or four round houses. Below are the chime gallery round its shaft, the three caverns, about ten houses to go into, the barracks, the foundry, the drowned streets, the Ayleid halls and the kings' vault.",
     "brief": "Ground: The rise is shaped into a round hill 13 metres high. The causeway stays. The caverns are reached through the royal hall's doors, so nothing is dug in the marsh.",
     "pieces": [
      "chime-tower with iron arms, whole, broken and fallen",
