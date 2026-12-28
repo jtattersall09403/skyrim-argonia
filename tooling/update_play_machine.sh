@@ -29,7 +29,9 @@
 #      (lod.sh send: each file only when the machine's copy differs); the places' copy reads it back from Data.
 #   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
 #      started and checked to reach its main menu, each of our SKSE plugins read from the game's SKSE log as loaded.
-#   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
+#   6. The far landscape and the world map brought level with what was copied (lod.sh catch-up): a place built or changed
+#      since is given its far view and its buildings on the map by an edit of its own tiles; nothing else is touched. An
+#      edit that cannot be made is said first as owed and never undoes the update. A fast update leaves it owed.
 # It ends with one summary: what went on, what was skipped and why, what failed.
 # --fast, only on the owner's ask for a fast update (owner, chat, 2026-12-13: "make it as fast as possible, can override
 # all usual ways we do updates and override checks"), for small changes he tries himself one after another:
@@ -459,7 +461,14 @@ fi
 
 # the play machine's C: tidied: installers, temp, old logs; the SKSE build tree under the 30 GB floor (infra/gpu-box/tidy.ps1)
 while IFS= read -r l; do say "$l"; done < <(bash "$gpu/run.sh" ps 'powershell -ExecutionPolicy Bypass -File C:\argonia\infra\tidy.ps1' 2>&1 | tr -d '\r' | grep -E '^tidy: (C:|STILL)')
-# 6. the far landscape
-say "Far landscape (LOD): not copied; it is made once at the very end."
+# 6. the far landscape and the map: every built place on them (owner, chat, 2026-12-28)
+if [ $dry = 1 ]; then say "Far landscape and map: whatever was built or changed since the last edit would be put on them (lod.sh catch-up)."
+else
+  echo "== The far landscape and the map"
+  LOD_PLACES="$state/seals/$build/places/plugin/ArgoniaNWPlaces.esp" bash "$gpu/lod.sh" catch-up "main at ${ready:0:9}" 2>&1 | tee "$log"; rc=${PIPESTATUS[0]}
+  if [ $rc = 0 ] && grep -q "nothing to edit" "$log"; then say "Far landscape and map: every built place was on them already."
+  elif [ $rc = 0 ] && ! grep -q "^  FAIL\|^world map: .* [1-9][0-9]* faults" "$log"; then say "Far landscape and map: what was built or changed is on them ($(sed -n 's/^built places: //p' "$log" | tail -1))."
+  else owed+=("the far landscape and the map are not level with the places copied: $(grep -E "FAIL|refused|lod.sh|farland" "$log" | tail -1 | cut -c1-200). Mend it and run infra/gpu-box/lod.sh catch-up (skill world-lod, section 10)"); fi
+fi
 [ -z "$bo" ] || say "BLACKOUT: skipped $bon checks, kept: assets guard, build (python3 tooling/blackout.py off restores them)"
 finish 0

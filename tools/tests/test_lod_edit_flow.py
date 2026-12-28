@@ -95,7 +95,8 @@ def machine(made):
     box.mkdir(parents=True)
     for f in ("lod.sh", "lod-settings.json", "lod-tools.json", "readback.sh", "stream_guard.sh", "lod.ps1", "stack.ps1", "pscheck.ps1", "tidy.ps1"):
         shutil.copyfile(REPO / "infra/gpu-box" / f, box / f)
-    s = (box / "lod.sh").read_text().replace("\ncmd=${1:-}; shift || true", "\ndo_preflight() { echo preflight >> \"$M/steps\"; \"$run\" put \"$esm\" C:/argonia/ours/newworld/ >/dev/null; }\ncmd=${1:-}; shift || true")
+    s = (box / "lod.sh").read_text().replace("\ncmd=${1:-}; shift || true", "\ndo_preflight() { echo preflight >> \"$M/steps\"; \"$run\" put \"$esm\" C:/argonia/ours/newworld/ >/dev/null; }\ndo_mapcheck() { echo mapcheck >> \"$M/steps\"; }\n"
+                                              "do_models() { echo models >> \"$M/steps\"; }\ndotnet() { :; }\ncmd=${1:-}; shift || true")
     (box / "lod.sh").write_text(s.replace('. "$here/stream_guard.sh"\n', "stream_guard() { :; }\n").replace("tools.newworld.maproads", "roads_stand_in"))
     (root / "roads_stand_in.py").write_text("")
     (box / "run.sh").write_text(RUN)
@@ -157,7 +158,7 @@ def test_an_edit_writes_its_own_files_and_no_other(machine):
     assert rc == 3 and "things: 1 cell(s)" in out
     rc, out = machine.sh("edit", "--moved", "--why", "the rock is larger")
     assert rc == 0 and "EDIT OK" in out, out
-    assert machine.steps == ["preflight", "objects -Edit", "lay -Edit", "made"]          # no TexGen, DynDOLOD or terrain run
+    assert machine.steps == ["preflight", "objects -Edit", "lay -Edit", "made", "mapcheck"]          # no TexGen, DynDOLOD or terrain run
     now, e = machine.files(), machine.home.record()["edits"][-1]
     assert {f for f in now if now[f] != was[f]} == set(e["files"]) and len(e["files"]) == 3 and e["why"] == "the rock is larger"
     assert f"stored-{e['id']}.tar" in machine.stored
@@ -170,7 +171,7 @@ def test_moved_ground_runs_the_terrain_tool_too(machine):
     machine.esm.write_bytes(T.world(ground={(-30, 7): b"\x01" * 1096}))
     rc, out = machine.sh("edit", "--moved", "--why", "a dip filled")
     assert rc == 0, out
-    assert machine.steps == ["preflight", "terrain -Edit", "objects -Edit", "lay -Edit", "made"]
+    assert machine.steps == ["preflight", "terrain -Edit", "objects -Edit", "lay -Edit", "made", "mapcheck"]
 
 
 def test_a_stopped_edit_is_carried_on_from_where_it_stopped(machine):
@@ -181,7 +182,7 @@ def test_a_stopped_edit_is_carried_on_from_where_it_stopped(machine):
     assert rc and "a dip filled" in out and not machine.steps
     rc, out = machine.sh("edit", "resume")
     assert rc == 0, out
-    assert machine.steps == ["objects -Edit", "lay -Edit", "made"]
+    assert machine.steps == ["objects -Edit", "lay -Edit", "made", "mapcheck"]
 
 
 def test_an_edit_given_up_before_it_lays_leaves_every_file(machine):
@@ -243,3 +244,14 @@ def test_a_far_folder_stored_short_is_not_recorded(machine):
     F.begin(machine.home, [machine.esm])
     rc, out = machine.sh("made", CUT="1")
     assert rc != 0 and re.search(r"the store holds 100 bytes", out) and not machine.home.made.exists()
+
+
+def test_catching_up_puts_what_was_built_since_on_the_map_and_does_nothing_when_level(machine):
+    plan = '"$PY" -m tools.newworld.world.lodplan build'
+    machine.box.write_text(machine.box.read_text().replace(plan, "echo plan >> \"$M/steps\"; :"))
+    rc, out = machine.sh("catch-up")
+    assert rc == 0 and "nothing to edit" in out and machine.steps == ["plan", "models", "plan"], out
+    machine.esm.write_bytes(T.world(scale={0x901: 2.0}))
+    rc, out = machine.sh("catch-up", "main at abc")
+    assert rc == 0 and "CAUGHT UP" in out and machine.steps[3:] == ["preflight", "objects -Edit", "lay -Edit", "made", "mapcheck"], out
+    assert machine.home.record()["edits"][-1]["why"] == "main at abc"

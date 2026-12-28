@@ -35,6 +35,9 @@
 #   AN EDIT
 #   lod.sh moved               the cells whose ground, paint or far things are not as the far landscape was made (reads
 #                              files here only)
+#   lod.sh catch-up            the far landscape and the map brought level with the game files: the plan and the far models of
+#                              what is new, then edit --moved where a cell differs, and the map check. Every update of the
+#                              play machine runs it, so each place built since is on the map with it
 #   lod.sh edit --why "<what for>" (--moved | --cells World:x,y ... --kind ground|paint|things|road | --model <mesh> |
 #              --redo <base>)  their files made again, and no other: ordered, made, laid, every other file of the far
 #                              landscape proven as it was, recorded and stored. lod.sh edit resume carries a stopped one
@@ -177,6 +180,26 @@ do_map_only() {  # the world map alone (map data, applied and checked), no far-o
   "$PY" -m tools.newworld.world.mapdata build --plugin "$plug"
   dotnet "$bin/ArgoniaPlugin.dll" nwmap apply "$esm" "$plug/map" "$data"
   dotnet "$bin/ArgoniaPlugin.dll" nwmap check "$esm" "$plug/map" | tee "$out/map-check.txt"
+}
+
+do_catch_up() {  # the far landscape and the map brought level with the game files: what is new or changed since, and nothing else
+  local t rc
+  farland fetch >/dev/null
+  [ -f "$FAR/made.json" ] || { echo "lod.sh catch-up: no far landscape is made yet" >&2; return 1; }
+  if [ -d "$EDIT" ]; then do_edit resume; fi
+  plan_again() { "$PY" -m tools.newworld.world.lodplan build --plugin "$plug" --lodmodels "$lm/manifest.json" --places "$PLACES" >/dev/null; }
+  plan_again; do_models; plan_again      # the far models of a new place's buildings, and the plan that names them
+  mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null
+  t=$(mktemp -d); cp "$esm" "$t/$ESM"     # the tools' rules for them, written beside the plan; the world file itself never changes for it
+  dotnet "$bin/ArgoniaPlugin.dll" nwmap apply "$t/$ESM" "$plug/map" "$data" >/dev/null && cmp -s "$esm" "$t/$ESM" && rc=0 || rc=1
+  rm -rf "$t"
+  [ $rc = 0 ] || { echo "lod.sh catch-up: today's LOD plan would change the world file: the world is written again first (tools/newworld/edit.sh)" >&2; return 1; }
+  rc=0; farland moved $(over) --plan "$plug/map/lodplan.json" || rc=$?
+  case $rc in
+    0) echo "CAUGHT UP: nothing to edit" ;;
+    3) do_edit --moved --why "${1:-what was built or changed since the last edit}"; echo "CAUGHT UP" ;;
+    *) return $rc ;;
+  esac
 }
 
 do_tools() {
@@ -510,9 +533,9 @@ do_edit() {  # one edit of the made far landscape, each part of it done once: a 
   if ! did taken; then made_hashes; farland take --order "$EDIT" --hashes "$out/made-hashes.txt" $(over); now_did taken; fi
   finish_made
   "$run" ps "Remove-Item $MWORK\\edit -Recurse -Force -EA SilentlyContinue" >/dev/null
-  s=$("$PY" -c 'import json,sys; print(int(any(f.endswith("maptrees.dds") for f in json.load(open(sys.argv[1]))["files"])))' "$EDIT/edit.json")
+  s=$("$PY" -c 'import json,sys; print(int(any(".16." in f or f.endswith("maptrees.dds") for f in json.load(open(sys.argv[1]))["files"])))' "$EDIT/edit.json")
   fetch_back; rm -rf "$EDIT"
-  if [ "$s" = 1 ]; then local lg="$out/logs"; [ -z "$SMALL" ] || lg="$out/real"; do_mapcheck "$lg"; fi      # the map read back, every tree in its crown
+  if [ "$s" = 1 ] && [ -z "${TRIED:-}" ]; then local lg="$out/logs"; [ -z "$SMALL" ] || lg="$out/real"; do_mapcheck "$lg"; fi      # an edit that reaches the map: the map read back, every built place on it
   echo "EDIT OK: $id"
 }
 grass_on() { "$PY" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["grass"]["on"] else 1)' "$here/lod-settings.json"; }
@@ -539,6 +562,7 @@ do_trial() {  # the edit's own code on the small world, against the edited world
   e=$(farland trial-world --esm "$first" --out "$t/$ESM"); echo "trial: $e"
   redo=$("$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["redo"])' "$e")
   esm="$t/$ESM"; KEYS=
+  TRIED=1               # from here the small world is not as its plan has it: its map was read above
   do_edit --moved --why "trial: a far thing moved on raised ground"
   do_edit --redo "$redo" --why "trial: a base's lines and billboard made anew by the tools"
   laid_copy "$t/edited"
@@ -603,7 +627,7 @@ cmd=${1:-}; shift || true
 # never under the owner's stream: these steps lay the world file and LOD in the game's folders or start the LOD tools
 . "$here/stream_guard.sh"
 case "$cmd:${NW_LOD:-0}" in
-  send:*|deploy:*|preflight:*|run:*|survey:*|selftest:*|trial:*|edit:*|made:*|restore:*|check-made:*|stage:1) stream_guard || exit $? ;;
+  send:*|deploy:*|preflight:*|run:*|survey:*|selftest:*|trial:*|edit:*|catch-up:*|made:*|restore:*|check-made:*|stage:1) stream_guard || exit $? ;;
 esac
 case "$cmd" in
   map) do_map ;;
@@ -613,6 +637,7 @@ case "$cmd" in
   keys) put_ps1; echo "the make: $(want terrain)$([ ! -f "$FAR/made.json" ] || echo " (made)"); on the machine: $(machine_keys | tr '\n' ' ')"
         echo "code: $(for s in terrain texgen dyndolod edit; do printf '%s=%s ' $s "$(proof $s)"; done); proven on the small world: $(proved | tr '\n' ' ')" ;;
   moved) farland fetch >/dev/null; farland moved $(over) --plan "$plug/map/lodplan.json" ;;
+  catch-up) put_ps1; do_catch_up "${1:-}" ;;
   made) do_made ;;
   edit) put_ps1; do_edit "$@" ;;
   check-made) put_ps1; farland fetch >/dev/null; do_check_made ;;
@@ -628,11 +653,11 @@ case "$cmd" in
   run) refuse_made; put_ps1; do_run "$@" ;;
   check) put_ps1; do_check ;;
   mapcheck) do_mapcheck ;;
-  survey) [ -n "${1:-}" ] || { sed -n '2,73p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
+  survey) [ -n "${1:-}" ] || { sed -n '2,76p' "$0"; exit 2; }; put_ps1; DESKTOP_WAIT=400 ps1 survey -Tool "$1"; fetch_back ;;
   stage)
     # the map, the LOD plan and their apply into the world file are the rebuild's map and esm stages' outputs: the LOD
     # stage reads them and never writes them (a stage run that rewrote lodplan.json left the world file stale, 12-19)
     if [ "${NW_LOD:-0}" = 1 ]; then refuse_made; do_models; else t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"; fi
     if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_made; echo "owed: the map's trees wear crossed cards until lod.sh edit --crowns --why '...'"; fi ;;
-  *) sed -n '2,73p' "$0"; exit 2 ;;
+  *) sed -n '2,76p' "$0"; exit 2 ;;
 esac
