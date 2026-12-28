@@ -8,8 +8,10 @@
 {"region_id":"arnesian-jungle","good_id":"sap","why":"sap"}
 {"region_id":"arnesian-jungle","good_id":"timber-and-stone","why":"timber and quarried stone"}
 {"region_id":"aunike-ridge","good_id":"bone-and-horn","why":"hunting and penned lizards: bone and horn"}
-{"region_id":"aunike-ridge","good_id":"chimes","why":"tin chimes traded at the Root Talk"}
 {"region_id":"aunike-ridge","good_id":"hide-and-leather","why":"hides"}
+{"region_id":"aunike-ridge","good_id":"ironwork","why":"steel maces and tools from the casting forge at Nacydes"}
+{"region_id":"banujha-basin","good_id":"flint-and-obsidian","why":"black glass from Jarecai"}
+{"region_id":"banujha-basin","good_id":"hide-and-leather","why":"crocodile armour and lacquered skin of the river villages"}
 {"region_id":"banujha-basin","good_id":"ironwork","why":"salvaged mine metal reworked"}
 {"region_id":"banujha-basin","good_id":"river-fish","why":"fishing"}
 {"region_id":"banujha-basin","good_id":"salvage","why":"salvaged mine metal"}
@@ -36,20 +38,26 @@
 {"region_id":"lake-ulaish","good_id":"pottery","why":"pottery"}
 {"region_id":"lake-ulaish","good_id":"river-fish","why":"fish and eels"}
 {"region_id":"lake-ulaish","good_id":"saltrice","why":"saltrice"}
+{"region_id":"lake-ulaish","good_id":"shell-work","why":"shields of shell and leviathan bone"}
+{"region_id":"lake-ulaish","good_id":"timber-and-stone","why":"black cypress for bows"}
 {"region_id":"murkwood","good_id":"bone-and-horn","why":"the hunters' bone and horn"}
 {"region_id":"murkwood","good_id":"eggs","why":"eggs"}
 {"region_id":"murkwood","good_id":"feathers","why":"fellrunner feathers"}
 {"region_id":"murkwood","good_id":"river-fish","why":"river fish"}
 {"region_id":"murkwood","good_id":"sap","why":"sap"}
+{"region_id":"nha-enasa","good_id":"hide-and-leather","why":"crocodile armour and hunters' hides"}
 {"region_id":"nha-enasa","good_id":"river-fish","why":"gar fishing"}
 {"region_id":"nha-enasa","good_id":"salt","why":"salt-and-iron barter"}
+{"region_id":"nha-enasa","good_id":"shell-work","why":"shields and helms of thick river shell"}
 {"region_id":"nushara-bayou","good_id":"reed-weaving","why":"reed"}
 {"region_id":"nushara-bayou","good_id":"river-fish","why":"fish and shellfish"}
 {"region_id":"nushara-bayou","good_id":"saltrice","why":"rice"}
+{"region_id":"nushara-bayou","good_id":"salvage","why":"weapons and armour taken at sea"}
 {"region_id":"nushara-bayou","good_id":"shell-work","why":"shellfish of the bayou"}
 {"region_id":"okuwun-rahei","good_id":"pottery","why":"clay, pottery, dye and ochre"}
 {"region_id":"okuwun-rahei","good_id":"river-fish","why":"fish"}
 {"region_id":"okuwun-rahei","good_id":"saltrice","why":"rice"}
+{"region_id":"okuwun-rahei","good_id":"sap","why":"the alchemy ingredients of Aroxhu"}
 {"region_id":"padomaic-ocean","good_id":"river-fish","why":"fishing"}
 {"region_id":"padomaic-ocean","good_id":"salvage","why":"salvage and piracy"}
 {"region_id":"sea-of-mists","good_id":"river-fish","why":"fishing"}
@@ -57,11 +65,11 @@
 {"region_id":"skeith-isle","good_id":"salvage","why":"piracy and salvage"}
 {"region_id":"topal-bay","good_id":"river-fish","why":"fishing"}
 {"region_id":"topal-bay","good_id":"salvage","why":"salvage"}
-{"region_id":"tulmek-washes","good_id":"chimes","why":"chimes"}
 {"region_id":"tulmek-washes","good_id":"reed-weaving","why":"reeds"}
 {"region_id":"tulmek-washes","good_id":"river-fish","why":"fish"}
+{"region_id":"tulmek-washes","good_id":"river-goods","why":"Blackrose trades with every country round it"}
 {"region_id":"tulmek-washes","good_id":"saltrice","why":"rice"}
-{"region_id":"ultherus-swamp","good_id":"chimes","why":"chimes"}
+{"region_id":"tulmek-washes","good_id":"salvage","why":"stolen weapons, wreck goods and old Kothringi arms"}
 {"region_id":"ultherus-swamp","good_id":"reed-weaving","why":"rope"}
 {"region_id":"ultherus-swamp","good_id":"sap","why":"dragon's-tongue and swamp herbs"}
 {"region_id":"valley-of-storms","good_id":"chitin-work","why":"chitin from the Morrowind trade"}

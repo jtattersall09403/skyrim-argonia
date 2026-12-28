@@ -105,7 +105,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hunting, herbs, red-clay pottery, fishing and the Leyawiin trade along the Blackwood Road.",
+     "text": "Leyawiin's steel, potions, books and wine come in by the Blackwood Road to Gideon. The marsh sends out herbs, poisons, red-clay pottery and what diggers find in the Kothringi ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -361,7 +361,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The river-folk live by gar fishing, salt-and-iron barter, herbs and the caravan trade.",
+     "text": "Bamboo bows, crocodile armour, shell shields and arrows that whistle. The caravans at Gul-Tej carry them with salt, iron and herbs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -633,7 +633,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The bay's people live by fishing, shipping, smuggling and salvage along its shores.",
+     "text": "People on the shores of the bay ship goods, smuggle and salvage wrecks. Fort Shellmoth sells heavy steel.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -1152,7 +1152,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fishing, salvaged mine metal, tolls on Soulrest's Argonians and a little timber.",
+     "text": "Iron from the burnt mines is melted down and forged again as plate armour, hammers and picks. Black glass and fire spells come from Jarecai, and hide armour and antidotes from the river villages.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

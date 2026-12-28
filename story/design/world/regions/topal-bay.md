@@ -26,7 +26,7 @@ The Imperial fleet policed the bay until the secession; Red Bramman's pirates us
 
 Sailors keep charms and make offerings to the Nine and to Sithis on the bay. <!-- region_note:topal-bay/faith -->
 
-The bay's people live by fishing, shipping, smuggling and salvage along its shores. <!-- region_note:topal-bay/economy -->
+People on the shores of the bay ship goods, smuggle and salvage wrecks. Fort Shellmoth sells heavy steel. <!-- region_note:topal-bay/economy -->
 
 Piracy continues on the eastern coast; the Archwardens have no navy and Soulrest's merchants hire their own boats. <!-- region_note:topal-bay/present -->
 
@@ -85,4 +85,4 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **The region as a whole.**
 
 - The Imperial fleet policed the bay until the secession; Red Bramman's pirates used its mangrove river in the First Era. <!-- region_note:topal-bay/history -->
-- The bay's people live by fishing, shipping, smuggling and salvage along its shores. <!-- region_note:topal-bay/economy -->
+- People on the shores of the bay ship goods, smuggle and salvage wrecks. <!-- region_note:topal-bay/economy -->

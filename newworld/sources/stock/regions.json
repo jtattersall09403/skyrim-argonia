@@ -208,15 +208,11 @@
     },
     {
      "material": "bog-iron",
-     "band": "scarce",
-     "why": "only tin comes in, for the chimes"
+     "band": "local",
+     "why": "the casting forge at Nacydes makes steel"
     }
    ],
    "goods": [
-    {
-     "good": "chimes",
-     "why": "tin chimes traded at the Root Talk"
-    },
     {
      "good": "hide-and-leather",
      "why": "hides"
@@ -224,10 +220,14 @@
     {
      "good": "bone-and-horn",
      "why": "hunting and penned lizards: bone and horn"
+    },
+    {
+     "good": "ironwork",
+     "why": "steel maces and tools from the casting forge at Nacydes"
     }
    ],
-   "signature": "tin chimes in every doorway; penned-lizard hides and hunting spears",
-   "missing": "iron: tin is the only metal worked"
+   "signature": "bows of horn and sinew, bell-metal maces and penned-lizard hides",
+   "missing": "Imperial and Dunmer goods"
   },
   "banujha-basin": {
    "peoples": [
@@ -266,6 +266,14 @@
     {
      "good": "ironwork",
      "why": "salvaged mine metal reworked"
+    },
+    {
+     "good": "flint-and-obsidian",
+     "why": "black glass from Jarecai"
+    },
+    {
+     "good": "hide-and-leather",
+     "why": "crocodile armour and lacquered skin of the river villages"
     }
    ],
    "signature": "salvaged Imperial mine iron reworked into tools and blades; the Mine-Burners' scorched trophies",
@@ -673,6 +681,14 @@
     {
      "good": "pottery",
      "why": "pottery"
+    },
+    {
+     "good": "shell-work",
+     "why": "shields of shell and leviathan bone"
+    },
+    {
+     "good": "timber-and-stone",
+     "why": "black cypress for bows"
     }
    ],
    "signature": "eel traps and boats as the roads; cloth, tin and salt from the through trade",
@@ -791,6 +807,14 @@
     {
      "good": "salt",
      "why": "salt-and-iron barter"
+    },
+    {
+     "good": "shell-work",
+     "why": "shields and helms of thick river shell"
+    },
+    {
+     "good": "hide-and-leather",
+     "why": "crocodile armour and hunters' hides"
     }
    ],
    "signature": "gar spears and salt bags; caravan barter goods",
@@ -847,6 +871,10 @@
     {
      "good": "shell-work",
      "why": "shellfish of the bayou"
+    },
+    {
+     "good": "salvage",
+     "why": "weapons and armour taken at sea"
     }
    ],
    "signature": "raft-houses with rice and shellfish; untaxed goods hidden in the reeds",
@@ -899,6 +927,10 @@
     {
      "good": "river-fish",
      "why": "fish"
+    },
+    {
+     "good": "sap",
+     "why": "the alchemy ingredients of Aroxhu"
     }
    ],
    "signature": "painted clay ware and ochre dyes; Agaceph books",
@@ -1159,10 +1191,6 @@
    ],
    "goods": [
     {
-     "good": "chimes",
-     "why": "chimes"
-    },
-    {
      "good": "saltrice",
      "why": "rice"
     },
@@ -1173,9 +1201,17 @@
     {
      "good": "river-fish",
      "why": "fish"
+    },
+    {
+     "good": "river-goods",
+     "why": "Blackrose trades with every country round it"
+    },
+    {
+     "good": "salvage",
+     "why": "stolen weapons, wreck goods and old Kothringi arms"
     }
    ],
-   "signature": "prison-made goods, chimes and toll tokens at the confluence",
+   "signature": "Murkwood bows, foreign steel, pearls and restored Kothringi arms on Blackrose's boardwalks",
    "missing": "Hist forest goods"
   },
   "ultherus-swamp": {
@@ -1209,15 +1245,11 @@
      "why": "dragon's-tongue and swamp herbs"
     },
     {
-     "good": "chimes",
-     "why": "chimes"
-    },
-    {
      "good": "reed-weaving",
      "why": "rope"
     }
    ],
-   "signature": "dragon's-tongue drying in every house; rope and boats",
+   "signature": "dragon's-tongue drying in every house, potions, enchanted glass beads and boats",
    "missing": "metal and anything Imperial"
   },
   "valley-of-storms": {

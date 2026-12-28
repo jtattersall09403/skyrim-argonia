@@ -1062,7 +1062,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the potters' stall at the landing, with strong potions of health and stamina in glazed jars, lockpicks, arrows, lamp oil and dyed cloth",
+     "detail": "the brewers' stall above the kilns, with strong potions of health and stamina in glazed jars, lockpicks, arrows, lamp oil and dyed cloth",
      "count": 1
     },
     {
@@ -2605,7 +2605,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "flakes of old Hist sap from the road's walls, which make a strong resistance potion",
+     "detail": "flakes of old Hist sap at the foot of the taps, which make a strong resistance potion",
      "count": 1
     }
    ],
@@ -2966,7 +2966,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Fellrunner Armband, a band of pale down that muffles its wearer's movements, on the arm of the dead hunter by the pool",
+     "detail": "the Fellrunner Armband, a band of pale down that makes its wearer hard to see in Murkwood, on the arm of the dead hunter by the pool",
      "count": 1,
      "sharp": true
     },
@@ -4206,7 +4206,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "shed wamasu scale in the canoe shed and the shallows, for armour that resists shock",
+     "detail": "shed wamasu scale and shell in the canoe shed and the shallows, for armour that resists shock",
      "count": 1
     }
    ],
@@ -4969,7 +4969,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "mudpot herbs, frogspawn and jars of numbing poison along the ledges",
+     "detail": "mudpot herbs, frogspawn and jars of numbing poison, left along the ledges for whoever leaves tin",
      "count": 1
     }
    ],

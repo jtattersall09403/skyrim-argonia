@@ -1851,6 +1851,11 @@
      "kind": "trader-general",
      "detail": "the trader under the striped awning sells jade necklaces that ease the breath, torches, arrows, healing potions, lockpicks and food",
      "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "jade beads in the floor of the cavern",
+     "count": 1
     }
    ],
    "made": {
@@ -2236,6 +2241,11 @@
     {
      "kind": "smelter",
      "detail": "in the yard beside the lowest hut",
+     "count": 1
+    },
+    {
+     "kind": "trader-jeweller",
+     "detail": "a miner in the lowest hut, who sells raw blue crystal that can hold a small soul for less than it costs in Stormhold",
      "count": 1
     }
    ],

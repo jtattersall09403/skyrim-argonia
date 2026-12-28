@@ -103,7 +103,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Timber, stone, fish and salt for Soulrest; the mines are derelict.",
+     "text": "Red gum, heavy axes, fire salts and garnets go to Soulrest, where Valenwood bows and Legion steel are sold. Gold and iron are left in the burnt mines.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -331,7 +331,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Tolls at the confluence, fish, reeds, rice, chimes, smuggling.",
+     "text": "Blackrose trades with every country round it: Murkwood's bows and resin, pearls, foreign steel and stolen weapons. Toklea restores old Kothringi arms. The haulers of Mir-Xal brew draughts for the road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -572,7 +572,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fishing, wreck salvage, coastal freight and smuggling in small boats are the trades of the people on the sea's coast.",
+     "text": "People on the sea's coast salvage wrecks, carry freight and smuggle in small boats. Lamp oil is ground from the fat of a sea beast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

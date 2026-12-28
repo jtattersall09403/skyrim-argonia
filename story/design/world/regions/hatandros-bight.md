@@ -28,7 +28,7 @@ Cantemiric Velothi lived along this coast from Thorn to Archon until the Knahate
 
 Mostly Hist-less: coast villages send eggs inland; Velothi ancestor tablets mark the ruins. <!-- region_note:hatandros-bight/faith -->
 
-Salt, stone, timber, clay and pottery, sold up and down the coast to Thorn and Archon. The wardens at their posts take a share in tolls, and smugglers take another at the landings. <!-- region_note:hatandros-bight/economy -->
+Salt, stone, timber and red clay go up and down the coast to Thorn and Archon. Divers buy breathing jars from the potters of Arorha, and the hunters on the shore string their bows with silk. <!-- region_note:hatandros-bight/economy -->
 
 A thinly peopled coast: Arorha at its south end, small hamlets of Tsonac's stone-folk and Helstrom's Root-Folk, Warden posts toward Thorn and three dead Velothi ruins. The coast road from Thorn to Seafalls and Archon runs through it. <!-- region_note:hatandros-bight/present -->
 
@@ -48,7 +48,7 @@ Short kiln chimneys smoke along a flat, ragged rim where samphire grows. Inside,
 
 Built custom from the kits Red-clay mound with its the hill, the homes and the kilns, Wild Deep with its the slope of pots and Outdoor and half-open dressing with its the quay. <!-- place_design:arorha -->
 
-It promises the player: Boat stop: Arorha's flat-boat at the quay inside the hill, for Archon, Inoja and Skeith Isle; General goods trader: the pot-painter elder's shop on the quay sells healing potions, lamp oil, arrows, rope, lockpicks and food in stoppered jars, and heavy clay jars that a diver can breathe from; Unique item: the diving jar, worn as a helmet, with the enchantment of Waterbreathing, sold by the divers on the quay to dry-landers; Alchemy lab: the tree-minder's table in her hut on the quay; Common harvestables: swamp fungal pods and butterflies along the shore road to the north, and red clay in the bank beside it (x4); Cooking pot: a cooking pot over the boat crew's fire on the quay; Dangerous wildlife: mudcrabs and giant snakes along the shore road to the north (x3), 130 m north at along the shore road to the north; Lesser treasure: a dead peddler's pack under the bank of the shore road; Lesser treasure: a potter's strongbox on the slope of broken pots by the mouth of the drowned kiln, with silver. <!-- place_give:arorha/0; place_give:arorha/1; place_give:arorha/2; place_give:arorha/3; place_give:arorha/4; place_give:arorha/5; place_give:arorha/6; place_give:arorha/7; place_give:arorha/8 -->
+It promises the player: Boat stop: Arorha's flat-boat at the quay inside the hill, for Archon, Inoja and Skeith Isle; General goods trader: the pot-painter elder's shop on the quay sells healing potions, lamp oil, arrows, rope, lockpicks and food in stoppered jars, and heavy clay jars that a diver can breathe from; Unique item: the diving jar, worn as a helmet, with the enchantment of Waterbreathing, sold by the potters to dry-landers; Alchemy lab: the tree-minder's table in her hut on the quay; Common harvestables: swamp fungal pods and butterflies along the shore road to the north, and red clay in the bank beside it (x4); Cooking pot: a cooking pot over the boat crew's fire on the quay; Dangerous wildlife: mudcrabs and giant snakes along the shore road to the north (x3), 130 m north at along the shore road to the north; Lesser treasure: a dead peddler's pack under the bank of the shore road; Lesser treasure: a potter's strongbox on the slope of broken pots by the mouth of the drowned kiln, with silver. <!-- place_give:arorha/0; place_give:arorha/1; place_give:arorha/2; place_give:arorha/3; place_give:arorha/4; place_give:arorha/5; place_give:arorha/6; place_give:arorha/7; place_give:arorha/8 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Giant snakes and mudcrabs on the shore road north. The harbour is safe. <!-- place_note:arorha/dangers --> <!-- place_law:arorha; place_danger:arorha -->
 
@@ -242,7 +242,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - Cantemiric Velothi lived along this coast from Thorn to Archon until the Knahaten Flu of 2E 560 killed them. <!-- region_note:hatandros-bight/history -->
 - Dres slave-ships sailed from Thorn across it, and battles of the Arnesian War of 3E 396 took place on its margins. <!-- region_note:hatandros-bight/history -->
-- The wardens at their posts take a share in tolls, and smugglers take another at the landings. <!-- region_note:hatandros-bight/economy -->
 
 **Arorha.**
 

@@ -11,7 +11,7 @@
 {"region_id":"arnesian-jungle","material_id":"hide","band":"local","why":"hides sold to Thorn"}
 {"region_id":"arnesian-jungle","material_id":"imperial","band":"local","why":"the Warden forts"}
 {"region_id":"arnesian-jungle","material_id":"wood","band":"local","why":"timber is the jungle's first export"}
-{"region_id":"aunike-ridge","material_id":"bog-iron","band":"scarce","why":"only tin comes in, for the chimes"}
+{"region_id":"aunike-ridge","material_id":"bog-iron","band":"local","why":"the casting forge at Nacydes makes steel"}
 {"region_id":"aunike-ridge","material_id":"hide","band":"local","why":"penned marsh-lizards and hunting"}
 {"region_id":"aunike-ridge","material_id":"leather","band":"local","why":"lizard hides"}
 {"region_id":"banujha-basin","material_id":"bog-iron","band":"local","why":"salvaged mine metal from the burned Imperial mines"}

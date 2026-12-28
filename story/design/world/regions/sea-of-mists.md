@@ -26,7 +26,7 @@ Pirates of the Southern Sea avoid attention. Many of its seafarers are Khajiit. 
 
 Sailors perform rites for the drowned. Argonian boats carry a Sithis token on the stem. <!-- region_note:sea-of-mists/faith -->
 
-Fishing, wreck salvage, coastal freight and smuggling in small boats are the trades of the people on the sea's coast. <!-- region_note:sea-of-mists/economy -->
+People on the sea's coast salvage wrecks, carry freight and smuggle in small boats. Lamp oil is ground from the fat of a sea beast. <!-- region_note:sea-of-mists/economy -->
 
 Fishing boats and small coasters ply it, with salvagers at the wrecks and smugglers' landings. <!-- region_note:sea-of-mists/present -->
 
@@ -85,7 +85,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **The region as a whole.**
 
 - Fishing boats and small coasters ply it, with salvagers at the wrecks and smugglers' landings. <!-- region_note:sea-of-mists/present -->
-- Fishing, wreck salvage, coastal freight and smuggling in small boats are the trades of the people on the sea's coast. <!-- region_note:sea-of-mists/economy -->
+- People on the sea's coast salvage wrecks, carry freight and smuggle in small boats. <!-- region_note:sea-of-mists/economy -->
 - Sailors perform rites for the drowned. <!-- region_note:sea-of-mists/faith -->
 
 **Wreck of the Brine Gull.**

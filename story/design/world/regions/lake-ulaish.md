@@ -28,7 +28,7 @@ No song or stake about the lake survives from before the Empire. The interior ri
 
 The Hist at each village tree; Sithis in private. Foreign factors at Truowa and a few Archein households tend shrines of the Nine. <!-- region_note:lake-ulaish/faith -->
 
-Fish, eels, saltrice, pottery, sap and a through trade in cloth, tin and salt, with tolls taken at Gysilla and Truowa. <!-- region_note:lake-ulaish/economy -->
+Gear for fighting in water comes from Truowa, bows from the lake's black cypress and shields from shell and leviathan bone. The lake people brew poisons and healing draughts. Cloth, tin and salt pass through. <!-- region_note:lake-ulaish/economy -->
 
 In 4E 201 boats cross the lake between Helstrom, Aroxhu and Truowa and head on toward the waters of Korydon and Blackrose. From Fort Gysilla, Archein families collect tolls on the lake in the Archwardens' name. Truowa's merchants and the mound people of Aroxhu compete for its trade. <!-- region_note:lake-ulaish/present -->
 
@@ -82,7 +82,7 @@ Red humps climb the slope, each higher than the last, with smoke along the ridge
 
 Built custom from the kits Red-clay mound and Imperial Workings. <!-- place_design:marzai -->
 
-It promises the player: Unique item: the Kilnman's Gauntlets, which make their wearer better at smithing, on the bones of the stoker in the deepest gallery; Boss fight: the voriplasm in the clay diggings, inside; Hist communion: the power Blinding Light, given by the Hist on the summit for killing the wisp that draws egg-carriers into deep water; General goods trader: the potters' stall at the landing, with strong potions of health and stamina in glazed jars, lockpicks, arrows, lamp oil and dyed cloth; Cooking pot: a cooking pot in the warm mouth of the third chamber; Free bed: a guest bed in a house against the fourth chamber, where the wall is warm; Fish and clams: fishing for perch off the jetty; Dangerous wildlife: slaughterfish round the sunken canoe (x3), 130 m south-west at round the sunken canoe; Lesser treasure: a sealed jar in the sunken canoe, with silver in it. <!-- place_give:marzai/0; place_give:marzai/1; place_give:marzai/2; place_give:marzai/3; place_give:marzai/4; place_give:marzai/5; place_give:marzai/6; place_give:marzai/7; place_give:marzai/8 -->
+It promises the player: Unique item: the Kilnman's Gauntlets, which make their wearer better at smithing, on the bones of the stoker in the deepest gallery; Boss fight: the voriplasm in the clay diggings, inside; Hist communion: the power Blinding Light, given by the Hist on the summit for killing the wisp that draws egg-carriers into deep water; General goods trader: the brewers' stall above the kilns, with strong potions of health and stamina in glazed jars, lockpicks, arrows, lamp oil and dyed cloth; Cooking pot: a cooking pot in the warm mouth of the third chamber; Free bed: a guest bed in a house against the fourth chamber, where the wall is warm; Fish and clams: fishing for perch off the jetty; Dangerous wildlife: slaughterfish round the sunken canoe (x3), 130 m south-west at round the sunken canoe; Lesser treasure: a sealed jar in the sunken canoe, with silver in it. <!-- place_give:marzai/0; place_give:marzai/1; place_give:marzai/2; place_give:marzai/3; place_give:marzai/4; place_give:marzai/5; place_give:marzai/6; place_give:marzai/7; place_give:marzai/8 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. The lowest chamber is alight. A voriplasm is in the diggings, a wisp on the lake, slaughterfish off the jetty. <!-- place_note:marzai/dangers --> <!-- place_law:marzai; place_danger:marzai -->
 
@@ -200,6 +200,10 @@ Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10
 ## Hooks the data already holds
 
 Each is quoted from the notes and cited to its row. The place's own hooks note comes first; then the tensions, shortages, rivalries, mysteries and losses its other notes state.
+
+**The region as a whole.**
+
+- The lake people brew poisons and healing draughts. <!-- region_note:lake-ulaish/economy -->
 
 **Fort Gysilla.**
 

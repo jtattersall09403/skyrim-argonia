@@ -90,7 +90,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fellrunner feathers, sap, eggs, hides and river fish; farmers trade sacks of feathers to hunters, and a single armband of the pale down lets a hunter move through Murkwood undetected.",
+     "text": "Fellrunner feathers, Hist sap, eggs and hides. A single armband of the pale down lets a hunter move through Murkwood undetected. Hide-workers boil rubber sap into coats that protect against lightning.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -323,7 +323,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish, eels, saltrice, pottery, sap and a through trade in cloth, tin and salt, with tolls taken at Gysilla and Truowa.",
+     "text": "Gear for fighting in water comes from Truowa, bows from the lake's black cypress and shields from shell and leviathan bone. The lake people brew poisons and healing draughts. Cloth, tin and salt pass through.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -573,7 +573,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Penned marsh-lizards, hides, hunting and tin chimes traded with the Paatru and with Korydon and taken to Helstrom at the Root Talk.",
+     "text": "The ridge people hunt, pen marsh-lizards for their hides and make bows of horn and sinew. Steel maces with bell-metal heads come from Nacydes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -801,7 +801,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Dragon's-tongue and other swamp herbs, chimes, rope and boats from Korydon, fish and pelts traded north to Helstrom and south to Blackrose.",
+     "text": "Dragon's-tongue and other swamp herbs, the potions and poisons brewed from them, and enchanted glass beads from Korydon. Pelts go north to Helstrom and south to Blackrose.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

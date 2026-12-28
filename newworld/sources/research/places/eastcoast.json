@@ -87,7 +87,7 @@
     },
     {
      "kind": "unique-item",
-     "detail": "the diving jar, worn as a helmet, with the enchantment of Waterbreathing, sold by the divers on the quay to dry-landers",
+     "detail": "the diving jar, worn as a helmet, with the enchantment of Waterbreathing, sold by the potters to dry-landers",
      "count": 1,
      "sharp": true
     },
@@ -2505,7 +2505,7 @@
     {
      "count": 1,
      "kind": "fence",
-     "detail": "a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods",
+     "detail": "a Khajiit under the largest boat, who sells skooma, moon sugar, daril and untaxed wine and buys stolen goods",
      "sharp": true
     }
    ],
@@ -3279,7 +3279,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the dyers' market: alchemy ingredients from the whole east and clay potion jars. A dyer tells a buyer what an ingredient does",
+     "detail": "the market of the dyers and the Sisei-Xul: alchemy ingredients from the whole east and clay potion jars. The sellers tell a buyer what an ingredient does",
      "count": 1
     },
     {
@@ -3685,6 +3685,11 @@
      "detail": "robbers who store stolen grave-stakes in the round hall",
      "reward": "boss-chest",
      "setting": "interior"
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "scraps of elven metal in the red clay of the pit, for whoever digs",
+     "count": 1
     }
    ],
    "quest_needs": [
@@ -4360,7 +4365,7 @@
    "gives": [
     {
      "kind": "trainer",
-     "detail": "the watch-leader, a Journeyman trainer in Block, who teaches fighting with spear and shield on the drumhead",
+     "detail": "the watch-leader, a Journeyman trainer in Block, who teaches fighting with spear and shield on the drumhead to those who stand a night with the watch",
      "count": 1,
      "sharp": true
     },
@@ -4777,6 +4782,11 @@
     {
      "kind": "treasure",
      "detail": "a dead pilot's locked case in the chart cave",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a diver at the landing, who sells pearls, potions of Waterbreathing and scrolls of Swift Swim",
      "count": 1
     }
    ],
@@ -5469,7 +5479,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the niece's stall by the capstan, with fine-fingered leather gloves, lockpicks, fishing spears, hide boots, iron tools, arrows and rope",
+     "detail": "the net-maker's stall by the capstan, with fine-fingered leather gloves, lockpicks, fishing spears, hide boots, iron tools, arrows and rope",
      "count": 1
     },
     {
@@ -6191,7 +6201,7 @@
     },
     {
      "kind": "fence",
-     "detail": "a Khajiit fence in the beached ship's hold",
+     "detail": "a Khajiit fence in the beached ship's hold, who sells contraband and sap and buys stolen goods",
      "count": 1
     },
     {
@@ -6243,6 +6253,11 @@
     {
      "kind": "treasure",
      "detail": "the turned-out crew's stash",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "Clay-mound villagers at the docks, who sell cooked rice, lake fish and raw clay",
      "count": 1
     }
    ],
@@ -7156,6 +7171,11 @@
      "count": 4,
      "detail": "the second gang of smugglers, in the sea cave",
      "reward": "treasure"
+    },
+    {
+     "kind": "fence",
+     "detail": "the smugglers' lookout, who sells sealed moon sugar and grave bronze to whoever knows their sign",
+     "count": 1
     }
    ],
    "quest_needs": [

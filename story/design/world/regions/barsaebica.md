@@ -28,7 +28,7 @@ Barsaebic Ayleids were driven east after 1E 198 and occupied north-eastern Black
 
 The Hist pool at Jal-Veesa is the living shrine of the region, while the Ayleid shrines lie in ruin. <!-- region_note:barsaebica/faith -->
 
-The people of the region make their living from reed, fish, tolls and scavenging in the Ayleid ruins. <!-- region_note:barsaebica/economy -->
+Saltrice, cooking herbs and fungus, with cures brewed from them. Fort Rustmoth forges steel from its own ore. Scavengers bring silver, arrows and spell tomes out of the Ayleid ruins. <!-- region_note:barsaebica/economy -->
 
 A country of ruins, weirs and one frontier village; the Veesa-Teeleel guard the ruins as sick ground. <!-- region_note:barsaebica/present -->
 

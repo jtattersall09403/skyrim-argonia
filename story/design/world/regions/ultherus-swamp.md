@@ -28,7 +28,7 @@ No song of this swamp's past survives. Korydon, Myroleon and Nemeon have Kothrin
 
 Sithis and the Hist. At Korydon the people also worship Z'en, at a shrine hung with chimes. <!-- region_note:ultherus-swamp/faith -->
 
-Dragon's-tongue and other swamp herbs, chimes, rope and boats from Korydon, fish and pelts traded north to Helstrom and south to Blackrose. <!-- region_note:ultherus-swamp/economy -->
+Dragon's-tongue and other swamp herbs, the potions and poisons brewed from them, and enchanted glass beads from Korydon. Pelts go north to Helstrom and south to Blackrose. <!-- region_note:ultherus-swamp/economy -->
 
 In 4E 201 people cross the swamp by boat. Korydon's Chime-Keepers harvest the dragon's-tongue; Tumnatu hunters stay among the reeds; a Root-Folk waystation stands at the south end. <!-- region_note:ultherus-swamp/present -->
 
@@ -115,6 +115,10 @@ Away from roads and towns its baseline is dangerous (band 3 of 5, foes about lev
 ## Hooks the data already holds
 
 Each is quoted from the notes and cited to its row. The place's own hooks note comes first; then the tensions, shortages, rivalries, mysteries and losses its other notes state.
+
+**The region as a whole.**
+
+- Dragon's-tongue and other swamp herbs, the potions and poisons brewed from them, and enchanted glass beads from Korydon. <!-- region_note:ultherus-swamp/economy -->
 
 **Korydon.**
 

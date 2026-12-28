@@ -109,7 +109,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "Wharf smith in the old Company yard: iron and steel arms and armour, foreign blades taken at sea, hooks, ingots, ore and hides",
+     "detail": "Wharf smith in the old Company yard: iron and steel arms and armour, foreign weapons and armour taken at sea, hooks, ingots, ore and hides",
      "count": 1
     },
     {
@@ -139,7 +139,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "Pearl and shell jeweller: gems, silver rings, ingots",
+     "detail": "Pearl and shell jeweller: pearls, gems, silver rings, ingots",
      "count": 1
     },
     {
@@ -1639,7 +1639,7 @@
     },
     {
      "kind": "inn-room",
-     "detail": "a bunk in the round hostel on the sixth tree",
+     "detail": "a hammock in the round hostel on the sixth tree",
      "count": 1
     },
     {
@@ -1793,7 +1793,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the potter, who sells the dyers' plants and minerals and explains each one, potion bottles, healing herbs, sulphur, picks and lamp oil",
+     "detail": "the dyers' store beside the kiln, where a dyer sells their plants and minerals and explains each one, with potion bottles, healing herbs, sulphur, picks and lamp oil",
      "count": 1
     },
     {
@@ -3814,7 +3814,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the mother, who sells frog pipes, soup, eggs and roasted roots from the kitchen",
+     "detail": "the mother, who sells frog pipes, the slime of the singing frogs, soup, eggs and roasted roots from the kitchen",
      "count": 1
     },
     {
@@ -7290,6 +7290,11 @@
      "kind": "harvest-rare",
      "detail": "white anemones on the ledge under the water",
      "count": 3
+    },
+    {
+     "kind": "fence",
+     "detail": "a hand of the crew at the steps under the lamp, who sells brandy and moon sugar to boats that come to it",
+     "count": 1
     }
    ],
    "quest_needs": [

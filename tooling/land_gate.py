@@ -1377,6 +1377,11 @@ def _main(argv=None) -> int:
         ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
                   "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
                   "(place-research, step 8)")
+    if ok and any(p.startswith("newworld/sources/research/places/") or p == "tools/newworld/economy_gives.py" for p in paths):
+        ok = step("what a place lives on and what it gives agree (changed places)",
+                  [_py(), "-m", "tools.newworld.economy_gives", "--base", a.base or "HEAD"],
+                  "python -m tools.newworld.economy_gives --base <base> lists each place: what its economy line offers is a give, "
+                  "and a give of a trade the line has dropped goes (place-research, step 8)")
     if ok and any(p.startswith("newworld/sources/research/places/") or p == "tools/newworld/discovery.py" for p in paths):
         ok = step("every minor place a discovery of its own (changed places)",
                   [_py(), "-m", "tools.newworld.discovery", "check", "--base", a.base or "HEAD"],

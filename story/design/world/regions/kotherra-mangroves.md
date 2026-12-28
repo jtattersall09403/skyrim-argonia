@@ -28,7 +28,7 @@ Barsaebic Ayleids, Kothringi and Imperial settlers each built here. The Kothring
 
 Dibella in Gideon, Sithis in the villages; Kothringi chimes in the ruins; the Hist is a planted cutting. <!-- region_note:kotherra-mangroves/faith -->
 
-Hunting, herbs, red-clay pottery, fishing and the Leyawiin trade along the Blackwood Road. <!-- region_note:kotherra-mangroves/economy -->
+Leyawiin's steel, potions, books and wine come in by the Blackwood Road to Gideon. The marsh sends out herbs, poisons, red-clay pottery and what diggers find in the Kothringi ruins. <!-- region_note:kotherra-mangroves/economy -->
 
 Gideon's council governs the dry land and an Archwarden garrison mans Fort Silvermoth on the south road. The rest is mangrove; only the Blackwood Way and the delta channels cross it. <!-- region_note:kotherra-mangroves/present -->
 
@@ -82,7 +82,7 @@ The masts came out of ships that the bar wrecked, whose names are still cut in t
 
 Built custom from the kits Wreck timber with its the masts and the barge and Argonian stilt and reed with its the huts, the ale-house and the jetty. <!-- place_design:olvani -->
 
-It promises the player: Unique item: Kynareth's Band, a circlet of copper and moonstone that makes Alteration spells cost less, in the silt behind the statue's head; Dangerous wildlife: slaughterfish in the harbour (x4); Boat stop: the ferryman at the jetty takes passengers across the strait to Aphon Isle; Innkeeper or food seller: the ale-wife sells ale, wine, eel stew and fried fish; General goods trader: the net-mender sells oilskins, short spears, jars of fish fat against the cold, leather, daggers, arrows and torches; Cooking pot: the pot under the middle mast; Fish and clams: the jetty and the flat. <!-- place_give:olvani/0; place_give:olvani/1; place_give:olvani/2; place_give:olvani/3; place_give:olvani/4; place_give:olvani/5; place_give:olvani/6 -->
+It promises the player: Unique item: Kynareth's Band, a circlet of copper and moonstone that makes Alteration spells cost less, in the silt behind the statue's head; Dangerous wildlife: slaughterfish in the harbour (x4); Boat stop: the ferryman at the jetty takes passengers across the strait to Aphon Isle; Innkeeper or food seller: the ale-wife sells ale, wine, eel stew and fried fish; General goods trader: the net-mender sells oilskins, leather, daggers, arrows and torches; Cooking pot: the pot under the middle mast; Fish and clams: the jetty and the flat; Hunter buyer: a strait diver, who sells jars of fish fat against the cold and short spears. <!-- place_give:olvani/0; place_give:olvani/1; place_give:olvani/2; place_give:olvani/3; place_give:olvani/4; place_give:olvani/5; place_give:olvani/6; place_give:olvani/7 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Slaughterfish in the harbour and past the bar. The jetty and the flat are safe. <!-- place_note:olvani/dangers --> <!-- place_law:olvani; place_danger:olvani -->
 
@@ -133,7 +133,7 @@ From the Gideon road it looks like two ranks of giants with their swords raised.
 
 Built custom from the kits Kothringi stone and Kothringi Deep. <!-- place_design:kothringi-ruin-m25-m80 -->
 
-It promises the player: Hostile occupants: skeletons of the knights in the barracks (x5); Boss fight: the knight-captain's skeleton, in mail, in the tomb under the end wall; Boss chest: the knight-captain's tomb chest behind the sealed door, with one piece of his Kothringi armour; Lesser treasure: Kothringi arms and burial urns in the barracks and the tomb (x3); Dangerous wildlife: wild boars and wolves among the blades of the open hall; Lesser treasure: bottles of the Unbound's paralysis poison in the packs behind their fire. <!-- place_give:kothringi-ruin-m25-m80/0; place_give:kothringi-ruin-m25-m80/1; place_give:kothringi-ruin-m25-m80/2; place_give:kothringi-ruin-m25-m80/3; place_give:kothringi-ruin-m25-m80/4; place_give:kothringi-ruin-m25-m80/5 -->
+It promises the player: Hostile occupants: skeletons of the knights in the barracks (x5); Boss fight: the knight-captain's skeleton, in mail, in the tomb under the end wall; Boss chest: the knight-captain's tomb chest behind the sealed door, with one piece of his Kothringi armour; Lesser treasure: Kothringi armour, arms and burial urns in the barracks and the tomb (x3); Dangerous wildlife: wild boars and wolves among the blades of the open hall; Lesser treasure: bottles of the Unbound's paralysis poison in the packs behind their fire. <!-- place_give:kothringi-ruin-m25-m80/0; place_give:kothringi-ruin-m25-m80/1; place_give:kothringi-ruin-m25-m80/2; place_give:kothringi-ruin-m25-m80/3; place_give:kothringi-ruin-m25-m80/4; place_give:kothringi-ruin-m25-m80/5 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Five dead knights in the barracks and their captain in the tomb. Three of the Unbound in the side room. Boars and wolves in the open hall. <!-- place_note:kothringi-ruin-m25-m80/dangers --> <!-- place_law:kothringi-ruin-m25-m80; place_danger:kothringi-ruin-m25-m80 -->
 
@@ -167,7 +167,7 @@ From the water it is a round hump of arched roots with broad leaves on top. The 
 
 Built custom from the kits Root and Sap (the Root-Roads) with its the cage of roots, Kothringi stone with its the ring, the floor and the altar and Kothringi Deep with its the cellar. <!-- place_design:kothringi-ruin-m24-m89 -->
 
-It promises the player: Unique item: the Leaf Beads, a pendant of dyed glass beads that makes its wearer more persuasive, which the youngest digger gives up when the other three are dead; Hostile occupants: quarrelling diggers in the cellar (x3); Dangerous wildlife: crocodiles in the channel beside the hummock (x2); Lesser treasure: the offerings on the cellar's shelves and in the roots: beads, bronze and silver mirrors, gems and scent jars, which Ovinius Calo in Gideon buys; Common harvestables: water flowers round the hummock (x4). <!-- place_give:kothringi-ruin-m24-m89/0; place_give:kothringi-ruin-m24-m89/1; place_give:kothringi-ruin-m24-m89/2; place_give:kothringi-ruin-m24-m89/3; place_give:kothringi-ruin-m24-m89/4 -->
+It promises the player: Unique item: the Leaf Beads, a pendant of dyed glass beads that makes its wearer more persuasive, which the youngest digger gives up when the other three are dead; Hostile occupants: quarrelling diggers in the cellar (x3); Dangerous wildlife: crocodiles in the channel beside the hummock (x2); Lesser treasure: the offerings on the cellar's shelves and in the roots: beads, bronze and silver mirrors, carved stone, gems and scent jars, which Ovinius Calo in Gideon buys; Common harvestables: water flowers round the hummock (x4). <!-- place_give:kothringi-ruin-m24-m89/0; place_give:kothringi-ruin-m24-m89/1; place_give:kothringi-ruin-m24-m89/2; place_give:kothringi-ruin-m24-m89/3; place_give:kothringi-ruin-m24-m89/4 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Three armed diggers in the cellar. Crocodiles in the channel. <!-- place_note:kothringi-ruin-m24-m89/dangers --> <!-- place_law:kothringi-ruin-m24-m89; place_danger:kothringi-ruin-m24-m89 -->
 
@@ -202,6 +202,10 @@ Places that fight a visitor: Eurydike (abandoned, dangerous: ruined; what moved 
 ## Hooks the data already holds
 
 Each is quoted from the notes and cited to its row. The place's own hooks note comes first; then the tensions, shortages, rivalries, mysteries and losses its other notes state.
+
+**The region as a whole.**
+
+- The marsh sends out herbs, poisons, red-clay pottery and what diggers find in the Kothringi ruins. <!-- region_note:kotherra-mangroves/economy -->
 
 **Gideon.**
 

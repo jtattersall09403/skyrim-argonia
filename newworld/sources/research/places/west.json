@@ -942,7 +942,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the net-mender sells oilskins, short spears, jars of fish fat against the cold, leather, daggers, arrows and torches",
+     "detail": "the net-mender sells oilskins, leather, daggers, arrows and torches",
      "count": 1
     },
     {
@@ -953,6 +953,11 @@
     {
      "kind": "fishing",
      "detail": "the jetty and the flat",
+     "count": 1
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "a strait diver, who sells jars of fish fat against the cold and short spears",
      "count": 1
     }
    ],
@@ -1662,7 +1667,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the offerings on the cellar's shelves and in the roots: beads, bronze and silver mirrors, gems and scent jars, which Ovinius Calo in Gideon buys",
+     "detail": "the offerings on the cellar's shelves and in the roots: beads, bronze and silver mirrors, carved stone, gems and scent jars, which Ovinius Calo in Gideon buys",
      "count": 1
     },
     {
@@ -1840,7 +1845,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Kothringi arms and burial urns in the barracks and the tomb",
+     "detail": "Kothringi armour, arms and burial urns in the barracks and the tomb",
      "count": 3
     },
     {
@@ -2314,7 +2319,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Founder's Ring, silver, which gives its wearer more stamina. The leader of the robbers took it from the grave in the middle and now wears it",
+     "detail": "the Founder's Ring, silver, which gives its wearer more stamina, on the hand of the robbers' leader",
      "count": 1,
      "sharp": true
     },
@@ -2332,7 +2337,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the robbers' sacks of Kothringi bronze and silver in the fourth ring",
+     "detail": "the robbers' sacks of Kothringi bronze and silver in the third ring",
      "count": 1
     },
     {
@@ -4406,7 +4411,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "hardened beads of Hist resin on the inside of the weave",
+     "detail": "hardened beads of Hist resin inside the weave, which close wounds. The keepers give a few to a guest who brings food",
      "count": 1
     },
     {
@@ -4592,7 +4597,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "a tender sells healing potions, herbs and an antidote for viper bite",
+     "detail": "a tender sells cures for disease, an antidote for viper bite, healing potions and herbs",
      "count": 1
     },
     {
@@ -5134,7 +5139,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the hide-worker sells crocodile armour in two layers that stops an arrow, leather and bows. He works the hides that a buyer brings",
+     "detail": "the hide-worker sells crocodile armour in two layers that stops an arrow, leather and bows. She works the hides that a buyer brings",
      "count": 1
     },
     {
@@ -5691,6 +5696,11 @@
      "kind": "communion",
      "detail": "the Hist's communion Ring of Fire (for 30 seconds a ring of flame burns round the player and sets alight whoever crosses it), given once by the elders for a deed. The player takes a young warrior's trial at the burned mine and fights its champion until he yields.",
      "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "volcanic glass, dug where gas burns out of the ground",
+     "count": 1
     }
    ],
    "made": {
@@ -5850,7 +5860,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the smiths at the first wheel: heavy iron and steel armour, war hammers, picks and ingots",
+     "detail": "the metal-trader and the smiths at the first wheel, who sell heavy iron and steel armour, war hammers, picks and ingots and temper a customer's weapon",
      "count": 1
     },
     {

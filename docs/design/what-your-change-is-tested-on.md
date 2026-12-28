@@ -133,6 +133,9 @@ makes your branch's edits over main's (`built over`); a part both edited stops i
   are judged by the life rule at the lane check and by the built checks after landing.
 - A seller's give in a place record names goods the player can use, a general trader two beyond food and plain
   wares (**sellers' goods**): `python3 -m tools.newworld.seller_lint` (seconds), run by `make land` on every record change.
+- What a place lives on and what it gives agree (**economy and gives**): `~/.argonia/venv/bin/python -m tools.newworld.economy_gives
+  --base origin/main` (seconds), run by `make land` on a change to a record. It fails a place whose `economy` note offers a thing that
+  no give speaks of, teaches with no trainer or sells with no seller, and prints as owed what a built or signed off place still says.
 - Every place's record is in the one form (**the one form**): `~/.argonia/venv/bin/python -m tools.newworld.place_record check --base
   origin/main` (seconds), run by `make land` on a change to a record. It fails a field the form lacks, a missing one, a fact stored beside
   the one it follows from, a sentence said twice, a key that points at nothing, and, in a record written again, a section over its limit,

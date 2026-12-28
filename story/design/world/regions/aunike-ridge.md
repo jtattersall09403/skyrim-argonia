@@ -28,7 +28,7 @@ The ridge's past is recorded on no stake. Its hamlets, Nacydes and Tydeos, bear 
 
 Sithis and the Hist among the Chime-Keepers; watchfires on the peaks are a small offering to the Hist. <!-- region_note:aunike-ridge/faith -->
 
-Penned marsh-lizards, hides, hunting and tin chimes traded with the Paatru and with Korydon and taken to Helstrom at the Root Talk. <!-- region_note:aunike-ridge/economy -->
+The ridge people hunt, pen marsh-lizards for their hides and make bows of horn and sinew. Steel maces with bell-metal heads come from Nacydes. <!-- region_note:aunike-ridge/economy -->
 
 In 4E 201 a sentry from Nacydes watches from one peak and a mender from Tydeos tends a fire on another. The Paatru of the camp to the west leave tin, spawn and mudpots at the edge of a chime-caster's field and take a chime in return. Naga bands from White-Tooth Mound range across the ridge. <!-- region_note:aunike-ridge/present -->
 

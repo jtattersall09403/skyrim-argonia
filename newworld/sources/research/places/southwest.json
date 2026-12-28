@@ -226,6 +226,11 @@
      "kind": "fishing",
      "detail": "fishing from the harbour wall",
      "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Archery trainer, the Bosmer clothier of the wharf",
+     "count": 1
     }
    ],
    "quest_needs": [
@@ -854,12 +859,12 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the relic-buyer on the top ring: old Kothringi blades, harpoons, restored burial masks and armour, picks and hooks",
+     "detail": "the smiths' shop on the top ring, which buys relics and sells restored Kothringi blades, harpoons, burial masks and armour one at a time, with picks and hooks",
      "count": 1
     },
     {
-     "kind": "trader-jeweller",
-     "detail": "the smith who restores a corroded Kothringi piece for a fee, buys and sells ingots and gems",
+     "kind": "trader-blacksmith",
+     "detail": "the smith who restores a corroded Kothringi piece that a customer has found, for a fee, and buys and sells ingots and gems",
      "count": 1
     },
     {
@@ -1537,7 +1542,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the salt-pan couple, who sell Khajiit daggers, ingots, brass lamps, tools and lockpicks from the wreck of the Salt Heron, with salt and shellfish",
+     "detail": "the divers' store by the salt pans, with Khajiit daggers, ingots, brass lamps, tools and lockpicks from the wreck of the Salt Heron, with salt and shellfish",
      "count": 1
     },
     {
@@ -2494,7 +2499,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the trader in the nearest cask, who sells Khajiit claws, curved daggers and moon sugar landed by night, lockpicks, healing potions, torches and arrows",
+     "detail": "the Khajiit boatmen in the nearest cask, who sell claws, curved daggers and moon sugar by night, with lockpicks, healing potions, torches and arrows",
      "count": 1
     },
     {
@@ -2674,6 +2679,11 @@
      "count": 1,
      "kind": "treasure",
      "detail": "tin and copper ingots stacked in the holds"
+    },
+    {
+     "kind": "fence",
+     "detail": "a Blackguard on the decks, who sells stolen goods to whoever hails the watch",
+     "count": 1
     }
    ],
    "quest_needs": [
@@ -7068,6 +7078,11 @@
     {
      "kind": "harvest-rare",
      "detail": "sulphur along the cracks of the plain",
+     "count": 1
+    },
+    {
+     "kind": "fence",
+     "detail": "an outlaw at the edge of the hollow, who sells fire-oil in flasks to a buyer who calls out first",
      "count": 1
     }
    ],

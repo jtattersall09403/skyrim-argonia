@@ -28,7 +28,7 @@ The Lilmothiit withdrew inland over generations and the Knahaten Flu (2E 560-603
 
 Lilmoth's second Hist, grown in 4E 8 and cut off from the others, is the tree that the islanders fear. The Three Waters people tend their own pool. <!-- region_note:althii-archipelago/faith -->
 
-The people of the islands live on rice, fish, salvage and ferrying; Lilmoth is the market for all of it. <!-- region_note:althii-archipelago/economy -->
+Farms sell cooked dishes and brews that strengthen or restore whoever eats them. The islands also have pearls, sea-drake armour, wasp poison and blowguns, and Lilmoth is the market for all of it. <!-- region_note:althii-archipelago/economy -->
 
 Lilmoth's merchant council leads the islands. Archwarden garrisons man forts in the east and the south-west, some of them against the council's wishes. Uluo's Three Waters people live in the north. <!-- region_note:althii-archipelago/present -->
 
@@ -371,7 +371,7 @@ The upper leaf tilts against the sky, ribbed and polished brown. The lower leaf 
 
 Built custom from the kits Root and Sap (the Root-Roads) with its the carved and polished wood and Argonian stilt and reed with its the house and the gangway. <!-- place_design:farm-14-m112 -->
 
-It promises the player: Unique item: a frog pipe the size of a jaw-harp, on a cord, which makes its wearer more persuasive, given for seating a toad in the deepest chamber; Innkeeper or food seller: the mother, who sells frog pipes, soup, eggs and roasted roots from the kitchen; Free bed: a hammock under the hinge; Common harvestables: slime of the singing frogs, roots in the garden and reeds round the pond (x3); Fish and clams: fish in the shallows below the garden. <!-- place_give:farm-14-m112/0; place_give:farm-14-m112/1; place_give:farm-14-m112/2; place_give:farm-14-m112/3; place_give:farm-14-m112/4 -->
+It promises the player: Unique item: a frog pipe the size of a jaw-harp, on a cord, which makes its wearer more persuasive, given for seating a toad in the deepest chamber; Innkeeper or food seller: the mother, who sells frog pipes, the slime of the singing frogs, soup, eggs and roasted roots from the kitchen; Free bed: a hammock under the hinge; Common harvestables: slime of the singing frogs, roots in the garden and reeds round the pond (x3); Fish and clams: fish in the shallows below the garden. <!-- place_give:farm-14-m112/0; place_give:farm-14-m112/1; place_give:farm-14-m112/2; place_give:farm-14-m112/3; place_give:farm-14-m112/4 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Fleshflies come to the pond at dusk. <!-- place_note:farm-14-m112/dangers --> <!-- place_law:farm-14-m112; place_danger:farm-14-m112 -->
 
@@ -428,6 +428,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The Lilmothiit withdrew inland over generations and the Knahaten Flu (2E 560-603) finished their remnant. <!-- region_note:althii-archipelago/history -->
 - The planters' estates had emptied in the Third Era. <!-- region_note:althii-archipelago/history -->
+- The islands also have pearls, sea-drake armour, wasp poison and blowguns, and Lilmoth is the market for all of it. <!-- region_note:althii-archipelago/economy -->
 - Lilmoth's second Hist, grown in 4E 8 and cut off from the others, is the tree that the islanders fear. <!-- region_note:althii-archipelago/faith -->
 
 **Lilmoth.**

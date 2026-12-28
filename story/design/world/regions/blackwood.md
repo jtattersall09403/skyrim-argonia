@@ -28,7 +28,7 @@ Kothringi homeland in large numbers; the Knahaten Flu emptied it by 2E 603; the 
 
 Dibella and Z'en remembered; Hist shoots; the Sul-Xan's Dagon heresy. <!-- region_note:blackwood/faith -->
 
-Fish, clay, hunting, herbs and trade along the Blackwood Road support the frontier's people. <!-- region_note:blackwood/economy -->
+Hunting and herbs support the frontier's people. Bows are grown on the living willow, knives are cut from wamasu bone and moonstone can be dug under Moonstone Hill. The Blackwood Road carries it to Gideon. <!-- region_note:blackwood/economy -->
 
 Dead towns, a few river villages and Hutan-Tzel outposts. The villagers and the Hutan-Tzel fear the Sul-Xan raiders. <!-- region_note:blackwood/present -->
 

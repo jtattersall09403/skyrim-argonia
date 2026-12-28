@@ -1,7 +1,7 @@
 {"region_id":"althii-archipelago","aspect_id":"climate","text":"The islands are hot and humid; the region's fixed weather is a steady sea wind and warm rain.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"althii-archipelago","aspect_id":"dangers","text":"Risky in the interior: bandits in the burnt forts, predators in the dens, slaughterfish in the shallows at the coast.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"althii-archipelago","aspect_id":"ecology","text":"Mangrove coasts, paddy fauna, wading birds, guar and crabs fill the islands.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"althii-archipelago","aspect_id":"economy","text":"The people of the islands live on rice, fish, salvage and ferrying; Lilmoth is the market for all of it.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"althii-archipelago","aspect_id":"economy","text":"Farms sell cooked dishes and brews that strengthen or restore whoever eats them. The islands also have pearls, sea-drake armour, wasp poison and blowguns, and Lilmoth is the market for all of it.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"althii-archipelago","aspect_id":"faith","text":"Lilmoth's second Hist, grown in 4E 8 and cut off from the others, is the tree that the islanders fear. The Three Waters people tend their own pool.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"althii-archipelago","aspect_id":"history","text":"The Lilmothiit withdrew inland over generations and the Knahaten Flu (2E 560-603) finished their remnant. The Empire's forts and road came later and were left at the secession (4E 5-10). The planters' estates had emptied in the Third Era. Lilmoth was destroyed in 4E 48, and the islands were refilled in the generations after.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"althii-archipelago","aspect_id":"landscape","text":"Low and flat with a few low hills, cut by inlets and inner channels; roads link the towns across land and ferries.","statement_tier_id":"EXTRAPOLATED"}
@@ -34,7 +34,7 @@
 {"region_id":"aunike-ridge","aspect_id":"climate","text":"Breezy and a little drier than the forest, with morning mist and rain the commonest weathers.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aunike-ridge","aspect_id":"dangers","text":"Naga and Paatru raiders, giant snakes, falls on the summit paths and cold wind at night on the open top.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aunike-ridge","aspect_id":"ecology","text":"Grass, scrub, stunted trees and lizards; giant snakes and wild marsh-lizards; fewer insects than the forest.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aunike-ridge","aspect_id":"economy","text":"Penned marsh-lizards, hides, hunting and tin chimes traded with the Paatru and with Korydon and taken to Helstrom at the Root Talk.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aunike-ridge","aspect_id":"economy","text":"The ridge people hunt, pen marsh-lizards for their hides and make bows of horn and sinew. Steel maces with bell-metal heads come from Nacydes.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aunike-ridge","aspect_id":"faith","text":"Sithis and the Hist among the Chime-Keepers; watchfires on the peaks are a small offering to the Hist.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aunike-ridge","aspect_id":"history","text":"The ridge's past is recorded on no stake. Its hamlets, Nacydes and Tydeos, bear Kothringi names. They are probably Kothringi places that Argonians resettled after 2E 560 because the ridge is dry.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aunike-ridge","aspect_id":"landscape","text":"A long spine of firm ground rising from marsh, with rock outcrops, two summits, steep faces on the north and shelving slopes on the south.","statement_tier_id":"EXTRAPOLATED"}
@@ -45,7 +45,7 @@
 {"region_id":"banujha-basin","aspect_id":"climate","text":"The basin is hot and humid, with heavy rain and steam rising off the water after it.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"banujha-basin","aspect_id":"dangers","text":"Hostile posts, swamp predators and haunted ruins make the basin dangerous.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"banujha-basin","aspect_id":"ecology","text":"Reeds and mangrove grow in the basin, with gar, mudcrabs and hackwings.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"banujha-basin","aspect_id":"economy","text":"Fishing, salvaged mine metal, tolls on Soulrest's Argonians and a little timber.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"banujha-basin","aspect_id":"economy","text":"Iron from the burnt mines is melted down and forged again as plate armour, hammers and picks. Black glass and fire spells come from Jarecai, and hide armour and antidotes from the river villages.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"banujha-basin","aspect_id":"faith","text":"Sithis, the nearest Hist to Soulrest and burned-mine shrines.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"banujha-basin","aspect_id":"history","text":"In 3E 427 the tribes destroyed the Imperial mines and timber concessions here; the Mine-Burners have controlled the basin ever since.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"banujha-basin","aspect_id":"landscape","text":"A shallow basin of channels and islets, with dark water between them.","statement_tier_id":"EXTRAPOLATED"}
@@ -56,7 +56,7 @@
 {"region_id":"barsaebica","aspect_id":"climate","text":"The air is humid and the rain frequent. Black tidal water fills the western river mouths, brackish and slow.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"barsaebica","aspect_id":"dangers","text":"The ruins and the marsh between them are dangerous, while the roads are far safer.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"barsaebica","aspect_id":"ecology","text":"Lamias live in Loriasel's caverns, and giant snakes, wamasu and hackwings range the plain.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"barsaebica","aspect_id":"economy","text":"The people of the region make their living from reed, fish, tolls and scavenging in the Ayleid ruins.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"barsaebica","aspect_id":"economy","text":"Saltrice, cooking herbs and fungus, with cures brewed from them. Fort Rustmoth forges steel from its own ore. Scavengers bring silver, arrows and spell tomes out of the Ayleid ruins.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"barsaebica","aspect_id":"faith","text":"The Hist pool at Jal-Veesa is the living shrine of the region, while the Ayleid shrines lie in ruin.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"barsaebica","aspect_id":"history","text":"Barsaebic Ayleids were driven east after 1E 198 and occupied north-eastern Black Marsh and parts of Blackwood, founding Silyanorn, Twyllbek, Archon, Thorn, Loriasel and Gandranen.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"barsaebica","aspect_id":"landscape","text":"A hummocky plain west of Stormhold, with ruins standing on mounds and hills.","statement_tier_id":"EXTRAPOLATED"}
@@ -78,7 +78,7 @@
 {"region_id":"blackwood","aspect_id":"climate","text":"The air is humid. Long rains and fog lie over the bogs; the frontier roads are mud where they are not causeway.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"dangers","text":"Sul-Xan raiders, giant spiders and hackwings make the frontier dangerous away from the roads.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"ecology","text":"Giant spiders, hackwings and crocodiles live in the hills and bogs.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"blackwood","aspect_id":"economy","text":"Fish, clay, hunting, herbs and trade along the Blackwood Road support the frontier's people.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"blackwood","aspect_id":"economy","text":"Hunting and herbs support the frontier's people. Bows are grown on the living willow, knives are cut from wamasu bone and moonstone can be dug under Moonstone Hill. The Blackwood Road carries it to Gideon.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"faith","text":"Dibella and Z'en remembered; Hist shoots; the Sul-Xan's Dagon heresy.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"history","text":"Kothringi homeland in large numbers; the Knahaten Flu emptied it by 2E 603; the Maran mission died at Umpholo in the 3E.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"blackwood","aspect_id":"landscape","text":"Flooded hillscape with steep, lightly forested hills at the western frontier of Black Marsh.","statement_tier_id":"CANON_EXPLICIT"}
@@ -89,7 +89,7 @@
 {"region_id":"cape-percar","aspect_id":"climate","text":"Humid and warm; sea mist on the south coast; rain is frequent and the low creeks stand full.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"cape-percar","aspect_id":"dangers","text":"Highwaymen, burn-gas, flooded mines and hostile tribes; roads and towns are safer.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"cape-percar","aspect_id":"ecology","text":"Red gum, mangrove, wading birds, sea-drakes at the shore; the burn-scar is bare.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"cape-percar","aspect_id":"economy","text":"Timber, stone, fish and salt for Soulrest; the mines are derelict.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"cape-percar","aspect_id":"economy","text":"Red gum, heavy axes, fire salts and garnets go to Soulrest, where Valenwood bows and Legion steel are sold. Gold and iron are left in the burnt mines.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"cape-percar","aspect_id":"faith","text":"Sithis and the Hist through inland trees; a few Nine shrines of Imperial families.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"cape-percar","aspect_id":"history","text":"Gold and timber concessions ran here until the tribes burned them in 3E 427; the Great Burn's underground network reached the cape in 1E 2828.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"cape-percar","aspect_id":"landscape","text":"Low hills up to about 45 m behind the coast, flat sandy shores, salt creeks and mangrove edges.","statement_tier_id":"EXTRAPOLATED"}
@@ -111,7 +111,7 @@
 {"region_id":"hatandros-bight","aspect_id":"climate","text":"Milder than the interior, with fog and frequent rain.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"hatandros-bight","aspect_id":"dangers","text":"Smuggler landings, mudcrabs, giant snakes and ghosts in the three ruins, with giant spiders in one of them.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"hatandros-bight","aspect_id":"ecology","text":"Marsh grasses, reeds and salt-tolerant shrubs; crabs, eels, hackwings and coastal crocodiles; temperate grassland more than swamp, as in the rest of the north.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"hatandros-bight","aspect_id":"economy","text":"Salt, stone, timber, clay and pottery, sold up and down the coast to Thorn and Archon. The wardens at their posts take a share in tolls, and smugglers take another at the landings.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"hatandros-bight","aspect_id":"economy","text":"Salt, stone, timber and red clay go up and down the coast to Thorn and Archon. Divers buy breathing jars from the potters of Arorha, and the hunters on the shore string their bows with silk.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"hatandros-bight","aspect_id":"faith","text":"Mostly Hist-less: coast villages send eggs inland; Velothi ancestor tablets mark the ruins.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"hatandros-bight","aspect_id":"history","text":"Cantemiric Velothi lived along this coast from Thorn to Archon until the Knahaten Flu of 2E 560 killed them. Dres slave-ships sailed from Thorn across it, and battles of the Arnesian War of 3E 396 took place on its margins.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"hatandros-bight","aspect_id":"landscape","text":"A flat to gently rolling plain behind a wide bay, cut by shallow rivers that end in mud-flats at the coast. The villages stand on low clay rises, and the ruins lie on headlands of dark stone.","statement_tier_id":"EXTRAPOLATED"}
@@ -122,7 +122,7 @@
 {"region_id":"kotherra-mangroves","aspect_id":"climate","text":"Hot and humid, with frequent heavy rain and fog off the estuary at dawn.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"kotherra-mangroves","aspect_id":"dangers","text":"Hackwings, crocodiles and haunted Kothringi and Imperial ruins; the north is wilder than the road.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"kotherra-mangroves","aspect_id":"ecology","text":"Mangrove, reed and fern; hackwings, eels and crows over the mud; gar in the channels.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"kotherra-mangroves","aspect_id":"economy","text":"Hunting, herbs, red-clay pottery, fishing and the Leyawiin trade along the Blackwood Road.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"kotherra-mangroves","aspect_id":"economy","text":"Leyawiin's steel, potions, books and wine come in by the Blackwood Road to Gideon. The marsh sends out herbs, poisons, red-clay pottery and what diggers find in the Kothringi ruins.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"kotherra-mangroves","aspect_id":"faith","text":"Dibella in Gideon, Sithis in the villages; Kothringi chimes in the ruins; the Hist is a planted cutting.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"kotherra-mangroves","aspect_id":"history","text":"Barsaebic Ayleids, Kothringi and Imperial settlers each built here. The Kothringi died in the Knahaten Flu; the Imperial garrisons left at the secession. Only Gideon's people went on using their Imperial courthouse.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"kotherra-mangroves","aspect_id":"landscape","text":"Mudflats and mangrove channels with a few raised banks; the Onkobra delta lays down red clay and the estuary's low ground stands under water.","statement_tier_id":"CANON_DERIVED"}
@@ -133,7 +133,7 @@
 {"region_id":"lake-ulaish","aspect_id":"climate","text":"Warm and humid, with rain squalls over the open water and fog on the shores the commonest weathers.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"lake-ulaish","aspect_id":"dangers","text":"Slaughterfish in the deep water, boat-robbers and smugglers; the Gysilla toll and Truowa's quarrels are the social hazards.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"lake-ulaish","aspect_id":"ecology","text":"Eels, reed fish, crocodiles in the delta, water-birds in the reed beds and rice paddies on raised banks.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"lake-ulaish","aspect_id":"economy","text":"Fish, eels, saltrice, pottery, sap and a through trade in cloth, tin and salt, with tolls taken at Gysilla and Truowa.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"lake-ulaish","aspect_id":"economy","text":"Gear for fighting in water comes from Truowa, bows from the lake's black cypress and shields from shell and leviathan bone. The lake people brew poisons and healing draughts. Cloth, tin and salt pass through.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"lake-ulaish","aspect_id":"faith","text":"The Hist at each village tree; Sithis in private. Foreign factors at Truowa and a few Archein households tend shrines of the Nine.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"lake-ulaish","aspect_id":"history","text":"No song or stake about the lake survives from before the Empire. The interior rivers pool here, so traders met on its shores long before the Empire built a post at Gysilla.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"lake-ulaish","aspect_id":"landscape","text":"A shallow basin with flat shores, silt islets and a delta of river arms at the north-west; the south shore is firmer.","statement_tier_id":"EXTRAPOLATED"}
@@ -144,7 +144,7 @@
 {"region_id":"murkwood","aspect_id":"climate","text":"Hot, wet and still, with heavy rain and morning fog the commonest weathers and clear days rare.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"murkwood","aspect_id":"dangers","text":"Medusas in the deep wood, Naga ambushes on the river arms, Paatru who kill on sight and the moving wood itself, which can swallow a path overnight.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"murkwood","aspect_id":"ecology","text":"Great Hist trees, mosses and ferns; fellrunners, medusas, rootworms, crocodiles, flesh-flies and torchbugs. Fellrunner pale down is the region's famous good.","statement_tier_id":"CANON_DERIVED"}
-{"region_id":"murkwood","aspect_id":"economy","text":"Fellrunner feathers, sap, eggs, hides and river fish; farmers trade sacks of feathers to hunters, and a single armband of the pale down lets a hunter move through Murkwood undetected.","statement_tier_id":"CANON_EXPLICIT"}
+{"region_id":"murkwood","aspect_id":"economy","text":"Fellrunner feathers, Hist sap, eggs and hides. A single armband of the pale down lets a hunter move through Murkwood undetected. Hide-workers boil rubber sap into coats that protect against lightning.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"murkwood","aspect_id":"faith","text":"The Hist is the faith, and every settlement sends its people to a village tree to hatch and bury. The Root Talk at Helstrom is the occasion on which the tribes hear the Hist through the tree-minders.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"murkwood","aspect_id":"history","text":"In the Imperial Simulacrum of 3E 399 Jagar Tharn hid a piece of the Staff of Chaos in Murkwood. The Eternal Champion fetched it. The forest has moved many times since, but through every move Helstrom has stood beside it and the Root-Folk have lived there.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"murkwood","aspect_id":"landscape","text":"Low, wet ground cut by braided river arms flowing toward the lake, with dry rises where the roots hold the soil. Heart-Mud flats lie on the south.","statement_tier_id":"EXTRAPOLATED"}
@@ -155,7 +155,7 @@
 {"region_id":"nha-enasa","aspect_id":"climate","text":"The country is hot and humid, with heavy rain and low cloud over the channels.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nha-enasa","aspect_id":"dangers","text":"Paatru camps, haunted Kothringi ruins and wild predators threaten travellers away from the stations.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nha-enasa","aspect_id":"ecology","text":"Reeds, ferns, osheeja gar and mudcrabs; hackwings over the banks.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"nha-enasa","aspect_id":"economy","text":"The river-folk live by gar fishing, salt-and-iron barter, herbs and the caravan trade.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"nha-enasa","aspect_id":"economy","text":"Bamboo bows, crocodile armour, shell shields and arrows that whistle. The caravans at Gul-Tej carry them with salt, iron and herbs.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nha-enasa","aspect_id":"faith","text":"Hist roots and chimes in memory of the Kothringi; Dibella wayside shrines.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nha-enasa","aspect_id":"history","text":"Kothringi land until the Knahaten Flu, then empty; it became the Gideon-Leyawiin trade route and a river-folk country.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nha-enasa","aspect_id":"landscape","text":"Low river banks and reed flats, drier than the delta, cut by channels.","statement_tier_id":"EXTRAPOLATED"}
@@ -166,7 +166,7 @@
 {"region_id":"nushara-bayou","aspect_id":"climate","text":"Hot and humid all year; the region's fixed weather is heavy warm rain and low mist over the water.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nushara-bayou","aspect_id":"dangers","text":"Risky away from the road: slaughterfish in every deep channel, crocodilians on the hummocks, smugglers and swamp disease.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nushara-bayou","aspect_id":"ecology","text":"Reed, mangrove, saltrice, slaughterfish, wading birds and mud-crabs.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"nushara-bayou","aspect_id":"economy","text":"Rice, fish, reed, shellfish and back-water freight that avoids customs; Archon is the market.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"nushara-bayou","aspect_id":"economy","text":"Archon is the market for weapons taken at sea, pearls, spider silk, snake venom, dyes and rice spirit. The back-water boats carry freight that avoids customs.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nushara-bayou","aspect_id":"faith","text":"Sithis and the Hist; the people of Uluo tend the nearest tree for hatching.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nushara-bayou","aspect_id":"history","text":"The bayou was Lilmothiit and Cantemiric Velothi ground; no Lilmothiit or Velothi lives here after the Knahaten Flu (2E 560-603), while the Three Waters Tribe survived and spread. Its villages lie east of the island path through Murkmire that Umbriel laid waste in 4E 48.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"nushara-bayou","aspect_id":"landscape","text":"Flat and braided. Channels split and rejoin around thin ridges of firm ground, and the walkable ground is a chain of hummocks joined by raft-bridges. The north climbs slightly to clay mounds.","statement_tier_id":"EXTRAPOLATED"}
@@ -177,7 +177,7 @@
 {"region_id":"okuwun-rahei","aspect_id":"climate","text":"Hot, humid and rainy; rain falls often and the mounds stand dry above the marsh.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"okuwun-rahei","aspect_id":"dangers","text":"Crocodiles, giant snakes, hackwings, tribeless Naga robbers, smuggler landings and ghosts in the Velothi ruins.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"okuwun-rahei","aspect_id":"ecology","text":"Reeds, rice, madder and ochre-stained marsh plants; crocodiles, eels, giant snakes and hackwings; guar on the meadows.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"okuwun-rahei","aspect_id":"economy","text":"Clay, pottery, dye and ochre; fish and rice; books and illusion-work from the Agaceph; piloting and pearls at Seafalls. Clay is the chief cargo of the river trade to Archon and Thorn.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"okuwun-rahei","aspect_id":"economy","text":"Dyes, ochre and alchemy ingredients are sold at Aroxhu, and clay jars of medicine at Inoja. The Agaceph work ash-glass into blades and sell books and Illusion spells. Pearls come from Seafalls. River boats carry it all to Archon and Thorn.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"okuwun-rahei","aspect_id":"faith","text":"The Aroxhu Hist at the centre; the Spray-Folk's sea-memory; the Agaceph's detachment; Velothi ancestor tablets in the ruins.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"okuwun-rahei","aspect_id":"history","text":"It was tribal country long before the Empire. The East Empire Company's crews worked its clay. Cantemiric Velothi once ruled its coast. Since the secession the clay-mound people have been the dominant power.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"okuwun-rahei","aspect_id":"landscape","text":"Low red clay mounds above flat marsh, big lakes in the west and a maze of creeks in the south-east, ending in cliffs and a falls at the coast.","statement_tier_id":"EXTRAPOLATED"}
@@ -199,7 +199,7 @@
 {"region_id":"sea-of-mists","aspect_id":"climate","text":"The Sea of Mists is warm and humid with mist most mornings; rain and thunderstorms are common.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"sea-of-mists","aspect_id":"dangers","text":"Sea-drakes, shoals, pirates and sudden fog threaten every boat that leaves the shore.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"sea-of-mists","aspect_id":"ecology","text":"Sea-drakes, fat sleeper, longlure eelfin, spotted seatrout, seabirds.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"sea-of-mists","aspect_id":"economy","text":"Fishing, wreck salvage, coastal freight and smuggling in small boats are the trades of the people on the sea's coast.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"sea-of-mists","aspect_id":"economy","text":"People on the sea's coast salvage wrecks, carry freight and smuggle in small boats. Lamp oil is ground from the fat of a sea beast.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"sea-of-mists","aspect_id":"faith","text":"Sailors perform rites for the drowned. Argonian boats carry a Sithis token on the stem.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"sea-of-mists","aspect_id":"history","text":"Pirates of the Southern Sea avoid attention. Many of its seafarers are Khajiit. In legend, Murkmire once reached further south before it sank beneath the sea.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"sea-of-mists","aspect_id":"landscape","text":"The sea is a shelf about 35 m deep, scattered with sandbars and low islets.","statement_tier_id":"EXTRAPOLATED"}
@@ -221,7 +221,7 @@
 {"region_id":"topal-bay","aspect_id":"climate","text":"The bay is warm. Sea breezes, sea fog and passing rain storms come over it.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"dangers","text":"Pirates, reefs and old wrecks threaten boats on the eastern coast of the bay and slaughterfish crowd the reef water.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"ecology","text":"Sharks, crabs, mullet, eels and sea-birds live in the bay's shallow waters.","statement_tier_id":"CANON_DERIVED"}
-{"region_id":"topal-bay","aspect_id":"economy","text":"The bay's people live by fishing, shipping, smuggling and salvage along its shores.","statement_tier_id":"CANON_DERIVED"}
+{"region_id":"topal-bay","aspect_id":"economy","text":"People on the shores of the bay ship goods, smuggle and salvage wrecks. Fort Shellmoth sells heavy steel.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"faith","text":"Sailors keep charms and make offerings to the Nine and to Sithis on the bay.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"history","text":"The Imperial fleet policed the bay until the secession; Red Bramman's pirates used its mangrove river in the First Era.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"landscape","text":"A shallow bay with a mangrove shoreline over sand and mud flats.","statement_tier_id":"CANON_DERIVED"}
@@ -232,7 +232,7 @@
 {"region_id":"tulmek-washes","aspect_id":"climate","text":"The washes are hot, humid and still; rain falls most days and the water stands across the whole lowland between the cape and the delta.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"tulmek-washes","aspect_id":"dangers","text":"Crocodilians, gar, deep channels, bandits and the Rose; the deep washes are dangerous.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"tulmek-washes","aspect_id":"ecology","text":"Reeds, mangroves, cypress, gar, crocodilians, herons; sea-drakes at the south shore.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"tulmek-washes","aspect_id":"economy","text":"Tolls at the confluence, fish, reeds, rice, chimes, smuggling.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"tulmek-washes","aspect_id":"economy","text":"Blackrose trades with every country round it: Murkwood's bows and resin, pearls, foreign steel and stolen weapons. Toklea restores old Kothringi arms. The haulers of Mir-Xal brew draughts for the road.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"tulmek-washes","aspect_id":"faith","text":"Drowned Hist at Blackrose, Sithis and a regard for Z'en and Dibella at Toklea.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"tulmek-washes","aspect_id":"history","text":"Lilmothiit lands, then Kothringi towns, then the Imperial prison and city; Murkmire lies to the south-east.","statement_tier_id":"CANON_EXPLICIT"}
 {"region_id":"tulmek-washes","aspect_id":"landscape","text":"Dead-flat lowland of standing water with tiny rises; channels braid round low islands of reed and mud.","statement_tier_id":"EXTRAPOLATED"}
@@ -243,7 +243,7 @@
 {"region_id":"ultherus-swamp","aspect_id":"climate","text":"Hot and heavy, with rain and a warm fog on the channels the commonest weathers.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"ultherus-swamp","aspect_id":"dangers","text":"Dragon's-tongue patches that kill the careless, deep-water predators, Tumnatu parties and fog-bound channels in which boats lose their way.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"ultherus-swamp","aspect_id":"ecology","text":"Dragon's-tongue, cattails, reed, water-lilies; eels, crocodiles, marsh-lizards and swarms of flesh-flies.","statement_tier_id":"CANON_DERIVED"}
-{"region_id":"ultherus-swamp","aspect_id":"economy","text":"Dragon's-tongue and other swamp herbs, chimes, rope and boats from Korydon, fish and pelts traded north to Helstrom and south to Blackrose.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"ultherus-swamp","aspect_id":"economy","text":"Dragon's-tongue and other swamp herbs, the potions and poisons brewed from them, and enchanted glass beads from Korydon. Pelts go north to Helstrom and south to Blackrose.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"ultherus-swamp","aspect_id":"faith","text":"Sithis and the Hist. At Korydon the people also worship Z'en, at a shrine hung with chimes.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"ultherus-swamp","aspect_id":"history","text":"No song of this swamp's past survives. Korydon, Myroleon and Nemeon have Kothringi names. The likeliest reading is that they were old Kothringi places and that Argonians resettled them after the Knahaten Flu (2E 560 to 603).","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"ultherus-swamp","aspect_id":"landscape","text":"Flat and low, cut by many channels, with ring-like firm ground such as the one under Korydon; the south opens into the larger waters toward Blackrose.","statement_tier_id":"EXTRAPOLATED"}

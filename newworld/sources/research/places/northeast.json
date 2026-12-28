@@ -1698,7 +1698,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the elder's family sells picks, lamps, arrows, river fish and healing herbs that the boatman brings from up the river",
+     "detail": "the boatman's shop in the elder's house, with healing herbs from up the river, picks, lamps, arrows and river fish",
      "count": 1
     },
     {
@@ -3570,7 +3570,7 @@
     },
     {
      "kind": "trainer",
-     "detail": "Smithing, Journeyman, the elder of the spear-smiths, who teaches how steel is hardened in the glassy ground",
+     "detail": "Smithing, Journeyman, the elder of the spear-smiths, who teaches a smith who helps them how steel is hardened in the glassy ground",
      "count": 1
     },
     {
@@ -3775,7 +3775,7 @@
    "gives": [
     {
      "kind": "trainer",
-     "detail": "Illusion, Expert, the teacher on the second terrace",
+     "detail": "Illusion, Expert, the elder pupil on the second terrace",
      "count": 1
     },
     {

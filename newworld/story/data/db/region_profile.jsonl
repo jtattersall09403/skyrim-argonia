@@ -1,7 +1,7 @@
 {"region_id":"althii-archipelago","signature":"saltrice dishes and salvaged coast goods in every house; estate tenants' plain gear beside garrison issue","missing":"no Hist forest goods: feathers and sap come from the mainland"}
 {"region_id":"aphon-isle","signature":"contraband in the smugglers' cave: moon sugar, foreign coin, salvaged Imperial kit","missing":"no farms and no craft: everything is landed or taken"}
 {"region_id":"arnesian-jungle","signature":"stone-cutters' tools and heavy timber axes; the Stone-Sleepers' stone ware","missing":"little fish or reed: an upland people"}
-{"region_id":"aunike-ridge","signature":"tin chimes in every doorway; penned-lizard hides and hunting spears","missing":"iron: tin is the only metal worked"}
+{"region_id":"aunike-ridge","signature":"bows of horn and sinew, bell-metal maces and penned-lizard hides","missing":"Imperial and Dunmer goods"}
 {"region_id":"banujha-basin","signature":"salvaged Imperial mine iron reworked into tools and blades; the Mine-Burners' scorched trophies","missing":"whole Imperial gear: the basin burned it"}
 {"region_id":"barsaebica","signature":"reed mats and weirs; an Ayleid oddment kept as a charm in a reed-warden's house","missing":"smiths: metal is tolled in, not worked"}
 {"region_id":"benthic-yobesh","signature":"coral-crusted relics and drowned metal","missing":"people: no one lives on the sea floor"}
@@ -19,6 +19,6 @@
 {"region_id":"sea-of-mists","signature":"wreck salvage and coasters' wares","missing":"people ashore"}
 {"region_id":"skeith-isle","signature":"a pirates' mixed hoard: Imperial, Dunmer and Argonian pieces side by side, moon sugar","missing":"food: imported from the mainland"}
 {"region_id":"topal-bay","signature":"sailors' gear and moon sugar","missing":"people ashore"}
-{"region_id":"tulmek-washes","signature":"prison-made goods, chimes and toll tokens at the confluence","missing":"Hist forest goods"}
-{"region_id":"ultherus-swamp","signature":"dragon's-tongue drying in every house; rope and boats","missing":"metal and anything Imperial"}
+{"region_id":"tulmek-washes","signature":"Murkwood bows, foreign steel, pearls and restored Kothringi arms on Blackrose's boardwalks","missing":"Hist forest goods"}
+{"region_id":"ultherus-swamp","signature":"dragon's-tongue drying in every house, potions, enchanted glass beads and boats","missing":"metal and anything Imperial"}
 {"region_id":"valley-of-storms","signature":"Morrowind goods in Argonian houses: chitin, saltrice and crystals; reed everywhere","missing":"Cyrodiilic goods: the valley looks to Morrowind"}

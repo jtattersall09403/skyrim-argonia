@@ -28,7 +28,7 @@ Kothringi land until the Knahaten Flu, then empty; it became the Gideon-Leyawiin
 
 Hist roots and chimes in memory of the Kothringi; Dibella wayside shrines. <!-- region_note:nha-enasa/faith -->
 
-The river-folk live by gar fishing, salt-and-iron barter, herbs and the caravan trade. <!-- region_note:nha-enasa/economy -->
+Bamboo bows, crocodile armour, shell shields and arrows that whistle. The caravans at Gul-Tej carry them with salt, iron and herbs. <!-- region_note:nha-enasa/economy -->
 
 The trader families of Gul-Tej control the road; the Naka-Desh man their stations; Paatru hunters from the camps range along the west edge. <!-- region_note:nha-enasa/present -->
 
@@ -133,7 +133,7 @@ The tower is slender and flares at the lip. Red flowers above it glow at night. 
 
 Built custom from the kits Woven reed and Root and Sap (the Root-Roads). <!-- place_design:outpost-m23-m80 -->
 
-It promises the player: Unique item: the Resin Bead, a necklace that blunts lightning, in the hollow under the causeway; Hist communion: the power Hide in the Reeds, which leaves its user unseen and silent for a short while, given at the tree to whoever heals the hurt hunter; Rare harvestable: hardened beads of Hist resin on the inside of the weave; Skill trainer: Archery, Journeyman, taught by the archer on the rim; Cooking pot: a cooking pot at the first turn of the stair; Dangerous wildlife: crocodiles round the hurt hunter (x3), 120 m south-west at the reed beds south of the tower; Lesser treasure: a bundle of arms and coin on a drowned raft in the reed beds. <!-- place_give:outpost-m23-m80/0; place_give:outpost-m23-m80/1; place_give:outpost-m23-m80/2; place_give:outpost-m23-m80/3; place_give:outpost-m23-m80/4; place_give:outpost-m23-m80/5; place_give:outpost-m23-m80/6 -->
+It promises the player: Unique item: the Resin Bead, a necklace that blunts lightning, in the hollow under the causeway; Hist communion: the power Hide in the Reeds, which leaves its user unseen and silent for a short while, given at the tree to whoever heals the hurt hunter; Rare harvestable: hardened beads of Hist resin inside the weave, which close wounds. The keepers give a few to a guest who brings food; Skill trainer: Archery, Journeyman, taught by the archer on the rim; Cooking pot: a cooking pot at the first turn of the stair; Dangerous wildlife: crocodiles round the hurt hunter (x3), 120 m south-west at the reed beds south of the tower; Lesser treasure: a bundle of arms and coin on a drowned raft in the reed beds. <!-- place_give:outpost-m23-m80/0; place_give:outpost-m23-m80/1; place_give:outpost-m23-m80/2; place_give:outpost-m23-m80/3; place_give:outpost-m23-m80/4; place_give:outpost-m23-m80/5; place_give:outpost-m23-m80/6 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Crocodiles hunt the reed beds. The causeway and the tower are safe. <!-- place_note:outpost-m23-m80/dangers --> <!-- place_law:outpost-m23-m80; place_danger:outpost-m23-m80 -->
 
@@ -218,7 +218,7 @@ The cut face shows curved walls of fieldstone, one inside another, with dark gap
 
 Built custom from the kits Kothringi stone and Kothringi Deep. <!-- place_design:kothringi-ruin-m19-m79 -->
 
-It promises the player: Unique item: the Founder's Ring, silver, which gives its wearer more stamina. The leader of the robbers took it from the grave in the middle and now wears it; Hostile occupants: grave-robbers in the curved passages (x5); Boss fight: the leader of the robbers, in the domed room; Lesser treasure: the robbers' sacks of Kothringi bronze and silver in the fourth ring; Dangerous wildlife: snakes in the dry valley after dark (x2). <!-- place_give:kothringi-ruin-m19-m79/0; place_give:kothringi-ruin-m19-m79/1; place_give:kothringi-ruin-m19-m79/2; place_give:kothringi-ruin-m19-m79/3; place_give:kothringi-ruin-m19-m79/4 -->
+It promises the player: Unique item: the Founder's Ring, silver, which gives its wearer more stamina, on the hand of the robbers' leader; Hostile occupants: grave-robbers in the curved passages (x5); Boss fight: the leader of the robbers, in the domed room; Lesser treasure: the robbers' sacks of Kothringi bronze and silver in the third ring; Dangerous wildlife: snakes in the dry valley after dark (x2). <!-- place_give:kothringi-ruin-m19-m79/0; place_give:kothringi-ruin-m19-m79/1; place_give:kothringi-ruin-m19-m79/2; place_give:kothringi-ruin-m19-m79/3; place_give:kothringi-ruin-m19-m79/4 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Snakes hunt in the dry valley after dark. The robbers' lookout sits just inside the first doorway. <!-- place_note:kothringi-ruin-m19-m79/dangers --> <!-- place_law:kothringi-ruin-m19-m79; place_danger:kothringi-ruin-m19-m79 -->
 

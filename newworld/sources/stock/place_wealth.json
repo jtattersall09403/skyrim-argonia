@@ -1554,11 +1554,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 30,
+   "wealth_score": 32,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 30 = mine 10 + importance 2 10 + population 6 8 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
+   "why": "score 32 = mine 10 + importance 2 10 + population 6 8 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
    "owner": null
   },
   {
@@ -1762,11 +1762,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 46,
+   "wealth_score": 48,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 46 = village 10 + importance 2 10 + population 10 10 + trade 16 (2 roads, major, boat stop, 2 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
+   "why": "score 48 = village 10 + importance 2 10 + population 10 10 + trade 18 (2 roads, major, boat stop, 3 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
    "owner": null
   },
   {
@@ -2516,11 +2516,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 59,
+   "wealth_score": 61,
    "band": "P3",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 59 = village 10 + importance 4 20 + population 14 12 + trade 14 (2 roads, boat stop, 3 traders) + economy +3 (+pearl) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D2 T2)",
+   "why": "score 61 = village 10 + importance 4 20 + population 14 12 + trade 16 (2 roads, boat stop, 4 traders) + economy +3 (+pearl) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D2 T2)",
    "owner": null
   },
   {
