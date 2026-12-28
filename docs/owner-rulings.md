@@ -2656,3 +2656,7 @@ Asked whether the next update may install the free Virtual Display Driver 25.7.2
 ## 2026-12-28: services and finds match what a place lives on (chat)
 
 "Also just thought, in the place records and data (is our database getting updated as it should be?) the sections on services (and any other relevant ones - "what it gives the player"/what the player finds there? Local goods and loot?) need to match up with the new "what it lives on" sections that have all been reauthored around things that are actually useful for the player" The rule: A place's services, sellers, trainers, what it gives the player, local goods and loot match what it lives on, so that what its economy line says a player can buy, learn or have made is really there; the database is rebuilt from the records with every change to them.
+
+## 2026-12-28: every built place is on the world map (chat)
+
+"On the map, I will want *all* built places on it, now (I.e. those already built) and going forward (when we add/build new places), not just Helstrom" The rule: Every built place is on the world map with its own buildings, walls and great trees, in their own shapes, those built already and each new one: a place put on the play machine gets its far view and map form in the same update, and a check fails for a built place whose buildings the map does not draw.
